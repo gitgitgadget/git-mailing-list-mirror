@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884829;
-	b=wtVpSy4P1NBDhySUPOLnEZisRjOV346I/zwIsWWB/+e27gHrYOzbym+4sDWQXpzinAHM
-	 sPTBtDHC0OvotIlsnauLgrBaqXUn1CZI88X13QDtvT7crnXSnc+/6IfeeyGgmbGY8ELNT
-	 vMx+BQfsgbMq9CHjFzSNdwhl/63FJAZjkqVx5yFtu/ZSYG25IkflHEDG6sWus185rS3wG
-	 5IlFT2Ev1j5rKN8NvTyUyI0VGU/o7MMpw1rJWJ5aCVcbVhyen203kjm2K07Vb1+3ZUuJe
-	 smEGmabxPYeN6qznGS3XZRVMohEW0IMEiQhqvqKB6h2qhUizk4hyPKkcnsMnZrb9KLQ==
+	t=1795884830;
+	b=bGrdMQ9OQjFnxLwuFoU5Q7FvnTA1zEjbO2x+SvK/g1Ib9NVOEeTRUjrSXxAiffPFrPkj
+	 Y2Bc+Cia+Pnr9AFiom+aPI4rJTvfeX/2joFg+V+FhCeODZtBKQk7afelnSUYxq61x4EAH
+	 9XgCUlbfeKagemlmRJWTO5vAc5fLS3XGa+T2sJb+iSjg4loZEiyOaJXeyBohVpuG1qA4Y
+	 vNe87DJzYnrH5s5sTN3zdL0ipwLD1fnw2vCWO3Db4W2aGeJNYyVL6nCuXqoeHgqswK6XC
+	 DPr6mrxbyntcUBbK63BMy0gb+8Yt8ZvUNoOxfl5JjVvT4OSUPgE+KkSitIZPF4PdJzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884830;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=ECN27Zle4dY/PadAtIHXa/VfdWt+tjNay4JhwEjzaTA=;
-	b=sbVh495cxAQCQnfgpzwBR+hW09GCSLNkrAwWVSG+7b4y+JNS/sV5FtX5/0SIDApUD7Gs
-	 7wb/83HXZoUlSykQSBd2pImjj2WEZsyA+LVZ2t9QW+rkAXM8Q3KYHnVb9JGdETXgbQ/qz
-	 2Z1UM7+SuJPEHEk2wB/TsO8isafaK1xlmF6E6Kkfclw3NbjPhiELDNrqnue/Qi/Zq63e3
-	 v7SbEgBG8lEM/WHW3VhWRYG4eJNhTDgwziOiPY+4egUPfIWzURny5+2AqVzsYo39p8LKK
-	 ftsxsgsUmbNBPHaPSWIemNzjasS5YDzU8b5gSKbhWT1MKjH3NcoimxuWAATHt9+xBOQ==
+	bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
+	b=ffjPw8Fwp3cIEnHU2ooY2mA3kTzndkHmx9C+pyex5JoF92yT58cHQ1SJ88Z2V4A1YBja
+	 iJ2pyZJcANMY2M3GJavbJxQu9foCUQ5wY7BXjUmJ67s+wYu8Xx4PTvPkHEIRTGfoxRN5+
+	 Upj+71x8ilCzH3n+4DhVo03G7WDk0+DNeB8k0OlsycorgGVocuyGLBiaZxHOzSIAXOjUw
+	 ZQKfIcOVLn4nEv77Oil8L6/RAyjq177Zke01kXmuQxzEZKKGvUSZqhsVC8iBuSQx1sizS
+	 nZ0tAoKxcMCVPxRKqhDudClH4xMY5pupmoI+LSynH/imYAeXH4nkJZV7YC7G2O2hYEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2upAP9z;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNKud13C;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C445B606A32A
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 16:53:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C445B606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6064A606A31C
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 16:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6064A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2upAP9z
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso78117437b3.2
-        for <git@vger.kernel.org>; Sat, 28 Nov 2026 08:53:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNKud13C
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4c685c751so79496667b3.1
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 08:53:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795884828; x=1796489628; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795884829; x=1796489629; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ECN27Zle4dY/PadAtIHXa/VfdWt+tjNay4JhwEjzaTA=;
-        b=g2upAP9ztxwVqha10aABH2fdUax8Ka9fZZGNW9hZXuen0OzeKxH33f1RGem1Zq7WBS
-         HsNUxjiqFULoK5zd+lihGek9o0cnbrgf0B/NIBZJ0zwErxLAp+t4uL0sMZ/qnSsq6hom
-         UC3ZUQ/YxbuWLO4LAvwpVrANveqZ7oUvGhgiuu0n8UBVu3fFBYvHzWDRyeN5r0olWDXd
-         1jc7xLMaEzh1IJtPlzPZhSR0Aq9qYbYcFqgpZaKtt4e3vdQ7VogrxR7kkBFzWYvt7+p/
-         ZKTctsPD8QPQ9E4zMfI3AJa3YpS6+5tv1OY2RSQJfHHoXsZvuRXxnwIV8UhPm08GXQ/l
-         IMGA==
+        bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
+        b=rNKud13CSNWSJjIYjtkanOPW82eHT2XnsHBtMISCnQnTzUP3u40opfuyTON5g/A6R4
+         CLgcnBqhYO9RiVETQg1/P5yFEFH4VkyLLYL4uBM3ZuRRx2Pnyh1/ap+fInzYYz8cwPlg
+         KvSuQMw+Qt3bXwvwVvj1oyyAjuEurtc3JmtzjhCfvcap1lcKDKkeHeB8rTzUieE+KeLb
+         rIT8y8vtgi4iJcqQjS9Ri5+j8+Q50EeO/jZ6QjY5Tynyg0evkN9WRtuEAgzbgp1BlQlS
+         Hc4kuGmNEyNFwdqzzPetFHnmJSfVoGgMeNVYwKKZxZL59BCoFrm3euRV8lFClYIYsp0l
+         7k4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884828; x=1796489628;
+        d=1e100.net; s=20260707; t=1795884829; x=1796489629;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ECN27Zle4dY/PadAtIHXa/VfdWt+tjNay4JhwEjzaTA=;
-        b=wIcBGDrf3cCLpUiwH94mvjVa7Ru1X81qB1ZTxZSMpT29aTge2Fe5Hxc3+3yLsl+DWM
-         Ps49VFKxCUiFMLO1UYFx0ypJDX4yUm3j67lPl80kTYZ3wPL9t4Gf2RO6jhftg164scWw
-         3JgkbX1Ai/hLO0Oy2iOlFDfRReM/vYDSfWm6L5sV20oqoXsJU11BQwvRrTlbj92t7kCw
-         wtq1OdwDEYA9GziZLR9QQM/5VChK9Uwt0YLEvhKKEbxOIRi109do59PnanPO9Y1OleQz
-         TR770t30lMXK7iGQOJJZ2SbY1X5kMB/opamc9vb21wlV89iBKo1uoJUXAoiuoM0PCISc
-         jFNQ==
-X-Gm-Message-State: APuU4Z8cpcDsH3m+hLWNCj8y3Ah+cDo0Y7dGyqs0LXKaTTBMaoFE+QmP
-	pDmUTiN7ZdQ09Q+cuv1blT9dOrThSE8GA+mu/hY3JJpo6BJXBPEgsfPEoCu+ME8O
-X-Gm-Gg: AZFdTZfKykAjSW8EvEKYcnWUrU9Xti8Jps2Drh0L/74mLOVn8IfMbLHCGSDtOA2CeSg
-	jNR4wj42IUQsjJmI/2lQo+yMQBf06We0ruE0ihpEprWkowFUgNCwrI+PCeNaNWAuUcDpS7aK1Ey
-	ByEeAE3DJLMp8Ew0+B0PhDAFvvf/SspkVnVQNePJ23Hl5k0O21Vri2/J/X+DNlZsnZGG/Ji6+cI
-	AVKxhz/oHrwUY455koIFI4QSXGKFdFINMl2ht9LNSdN9COH0Q+3/iUpxvPEAYWbqY3Qdmsz1MtY
-	ePyRmShYyFA7sduzX3oEadOVMaqgvXBk8jv3sRq5pxGjclkHwu0fZXNVnLdS8D7dSG10ZocHbXV
-	gEbrJ2mPkFfxET0fSkmaQ9OsEiJoBAz8MyI/CV84lVBPO+XXxFluL6VhZoviyz4ZGuTSeY2NGfi
-	kJu6BUtAaPtY4ezwMqyXNEnol84R11ZF8YTPmKPNGwCEbI3iJRQwgpNPsEsnGLhFAjDiA2U5gE7
-	b6GtXWVGb9LRsee5EaTRcKKpNAxm8hRkWqN7oUdb37QAd8Z5Cv8jX9D9G4igQuX3NwLbwBwwNIR
-	JwCdKmIxukH6vXNau7i09sHZCqRyfk4iGw==
-X-Received: by 2002:a05:690c:6d8b:b0:8b0:7c07:559e with SMTP id 00721157ae682-8b5204b53a4mr133613747b3.36.1795884827721;
-        Sat, 28 Nov 2026 08:53:47 -0800 (PST)
+        bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
+        b=P8pvZS8RqSGWoMKYl2lMS2bznbbjQJmZeQeOe0ECxVbwackGk+TDVkR5iCSwbqHiFo
+         Knrc5abZyOgMLC6JdwR/+GQZk74BEXAJMQPNvxVTh2WLQ/KCf/Z0dKeq1TrZ442CA4/A
+         MlLzZR/0fy+1czZUc3VFKT0XCr4pvHU2/OvKJERFevCsjupHtzc5MzgaT5qYvUOBSt38
+         paDilszr8bNBIbfLcHMD5lOLrwRj3FUM36d2U6MjDI4AeIhAzXoFocaviMA2egHfVI+D
+         Pb4qStM52KJ1rGI7A8dVAcyW+cyS53PlRBe04PWO5Ea1j2WtkDT4vImuj/k/vND9mqd2
+         WWVw==
+X-Gm-Message-State: APuU4Z+A4hSUeKm/G0ZohRJM1aB7Xfn6If4piZ/jqJ40CiPXbyey5Och
+	Ijbib3MoUYeWFEZOim+dZXvhV1jabBDXmIwtiJJXdXFoAsq1Ulrlp+jfyVIjf0Q1
+X-Gm-Gg: AZFdTZeCy1BonwuH18gWHAA138VSHGEd9EaFhp70dGCA7ff0c+LfyDad24LnQ0aOKta
+	x0Z0+rjJaZ3EMeOQ6XfqvlMAacyHhI74zr7xv6Qk+A13ToGNROZWmozAu6eGVMd1av0ZRTCqCp4
+	U5JSPDix2vvtV9Y7yHryzPQUOsj3kQA8LY+qcKdO7DmVMOrDo5C680diIcvf80xxp4heBILvmUm
+	z/zYopg2ZUgNObmgk3+uZ8H7OT0DbQzVd4xZhEBsY7Rc2oBU1je3M1AcIbYnHNr43cRh8ZRb/Bk
+	sWEUh1ns7eCiaIYeIqmFc/sLCbjTa8V6Rex58owfF07YA6LDzgWoxxPGeOOIT5pauFtgSo+9a5T
+	xWDnL+YJwNFLs5olFlHKzhDSJWsEpUcJGs/6DOrUL4cyixcMuVN7KffFe6Hmoj+xkf7xvWuXObm
+	Hi4O86/SZ32oW9XfDGS1DZH4kpToSUc0P8tZLO+zIlA88N1astTJfx8nhMLe6Ua9KqHcwvT4H1t
+	IbYiGXYH7arLDyKD9NsQTg/DlnwnSekJAIE8wUdiYAOdXWeDkP2jL9F5g6/Wbz1frmri1UYifpL
+	Rb1+mfVXy2ZxU1mPX2y+zuaJYCFhNi1Bug==
+X-Received: by 2002:a05:690c:6986:b0:8b4:c469:bfcc with SMTP id 00721157ae682-8b5204ba6aamr102447947b3.65.1795884829232;
+        Sat, 28 Nov 2026 08:53:49 -0800 (PST)
 Received: from [127.0.0.1] ([134.138.59.129])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028bfa2sm107332677b3.14.2026.11.28.08.53.46
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52034f7absm107693107b3.41.2026.11.28.08.53.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:53:47 -0800 (PST)
-Message-Id: <ad4dafd82bb3759ab77805bb2fbc27ffd33c4e52.1795884822.git.gitgitgadget@gmail.com>
+        Sat, 28 Nov 2026 08:53:48 -0800 (PST)
+Message-Id: <619101d5e124115a43faf51c84655b7b99a431dd.1795884822.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2509.v4.git.git.1795884822.gitgitgadget@gmail.com>
 References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
 	<pull.2509.v4.git.git.1795884822.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 28 Nov 2026 16:53:41 +0000
-Subject: [PATCH v4 2/3] submodule: make URL resolution repository-aware
+Date: Sat, 28 Nov 2026 16:53:42 +0000
+Subject: [PATCH v4 3/3] status: report when submodule URLs are out of sync
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -103,143 +103,335 @@ Cc: Alessio Attilio <attilio.alessio@protonmail.com>,
 
 From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-Pass the repository explicitly to resolve_submodule_url() instead
-of relying on the_repository, and update existing callers. Resolve
-relative URLs against the repository worktree when no default
-remote URL is configured.
+When the URL in .gitmodules differs from the cached URL in the
+superproject config, git status can help users discover that
+submodule operations may use a stale location. Resolve relative
+URLs the same way as git submodule sync does.
 
-Keep this API change separate from moving the helpers. The
-non-relative URL fast path is established in the preparatory
-patch and remains independent of repository lookup.
+For populated submodules, compare the default remote URL as well.
+If it matches neither the cached URL nor the newly declared URL,
+treat it as a local customization and do not suggest a sync that
+would overwrite it. Multiple remote URLs are also treated as a
+customization.
+
+Emit the warning on standard error for long, short, and porcelain
+formats. Respect pathspecs and suppress the check only when
+--ignore-submodules=all (or its bare form) is given. Run the check
+only for git status, not other users of the wt-status machinery.
 
 Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
 ---
- builtin/submodule--helper.c | 12 ++++++------
- submodule.c                 | 23 +++++++++--------------
- submodule.h                 | 12 +++++++++++-
- 3 files changed, 26 insertions(+), 21 deletions(-)
+ Documentation/git-status.adoc |  12 ++++
+ builtin/commit.c              |   1 +
+ t/t7508-status.sh             | 100 ++++++++++++++++++++++++++++
+ wt-status.c                   | 120 ++++++++++++++++++++++++++++++++++
+ wt-status.h                   |   1 +
+ 5 files changed, 234 insertions(+)
 
-diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-index cc84968bd3..a05372bae8 100644
---- a/builtin/submodule--helper.c
-+++ b/builtin/submodule--helper.c
-@@ -63,7 +63,7 @@ static int get_default_remote_submodule(const char *module_path, char **default_
- 		    starts_with_dot_slash(url)) {
- 			char *oldurl = url;
+diff --git a/Documentation/git-status.adoc b/Documentation/git-status.adoc
+index 9acca52bfb..6e997fbef0 100644
+--- a/Documentation/git-status.adoc
++++ b/Documentation/git-status.adoc
+@@ -22,6 +22,18 @@ are what you _would_ commit by running `git commit`; the second and
+ third are what you _could_ commit by running `git add` before running
+ `git commit`.
  
--			url = resolve_submodule_url(oldurl, NULL, 1);
-+			url = resolve_submodule_url(the_repository, oldurl, NULL, 1);
- 			free(oldurl);
- 		}
++When a submodule's URL in `.gitmodules` differs from the URL cached in
++`.git/config`, `git status` warns that `git submodule sync` can update the
++cached URL. For a populated submodule, the warning is suppressed when its
++default remote URL differs from both URLs, since syncing would overwrite a
++customized remote. Relative URLs are resolved as `git submodule sync`
++resolves them.
++
++The warning is written to standard error in long, short, and porcelain
++formats, and is limited to submodules matched by the pathspec. It is
++suppressed when `--ignore-submodules` or `--ignore-submodules=all` is
++specified.
++
+ OPTIONS
+ -------
+ 
+diff --git a/builtin/commit.c b/builtin/commit.c
+index 36e47e18ed..577b097aa0 100644
+--- a/builtin/commit.c
++++ b/builtin/commit.c
+@@ -1636,6 +1636,7 @@ struct repository *repo UNUSED)
+ 
+ 	s.ignore_submodule_arg = ignore_submodule_arg;
+ 	s.status_format = status_format;
++	s.check_submodule_urls = 1;
+ 	s.verbose = verbose;
+ 	if (no_renames != -1)
+ 		s.detect_rename = !no_renames;
+diff --git a/t/t7508-status.sh b/t/t7508-status.sh
+index e10c961268..ce85920380 100755
+--- a/t/t7508-status.sh
++++ b/t/t7508-status.sh
+@@ -921,6 +921,106 @@ test_expect_success 'setup status submodule summary' '
+ 	git add sm
+ '
+ 
++test_expect_success 'status reports submodule URL mismatch' '
++	test_when_finished "rm -rf url-test" &&
++	test_create_repo url-test/source &&
++	test_commit -C url-test/source initial &&
++	test_create_repo url-test/super &&
++	git -C url-test/super -c protocol.file.allow=always \
++		submodule add "$PWD/url-test/source" module &&
++	git -C url-test/super commit -m "add submodule" &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super config -f .gitmodules submodule.module.url \
++		"$PWD/url-test/updated-source" &&
++	git -C url-test/super status --porcelain >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	cat >url-test/editor <<\EOF &&
++#!/bin/sh
++echo "status test commit" >"$1"
++EOF
++	chmod +x url-test/editor &&
++	echo staged >url-test/super/staged &&
++	git -C url-test/super add staged &&
++	test_set_editor "$PWD/url-test/editor" &&
++	git -C url-test/super commit >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super status --short >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super status --porcelain=v2 >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super status --ignore-submodules=none >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super status --ignore-submodules=dirty >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super status --ignore-submodules=all >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super status --ignore-submodules >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super status -- .gitmodules >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super status -- module >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	test_grep "git submodule sync" url-test/err &&
++	git -C url-test/super submodule sync &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super remote add origin ../source-parent &&
++	git -C url-test/super config -f .gitmodules submodule.module.url \
++		../relative-source &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super submodule sync &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super config -f .gitmodules submodule.module.url \
++		../another-relative-source &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err &&
++	git -C url-test/super submodule sync &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super/module config remote.origin.url \
++		"$PWD/url-test/fork" &&
++	git -C url-test/super config -f .gitmodules submodule.module.url \
++		../fork-source &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super/module config --add remote.origin.url \
++		"$PWD/url-test/another-fork" &&
++	git -C url-test/super config -f .gitmodules submodule.module.url \
++		../another-fork-source &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/super/module config --unset-all remote.origin.url &&
++	git -C url-test/super config --add submodule.module.url \
++		"$PWD/url-test/another-configured-source" &&
++	git -C url-test/super status >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err
++'
++
++test_expect_success 'status compares relative submodule URLs only once' '
++	test_when_finished "rm -rf url-test" &&
++	test_create_repo url-test/relative-source &&
++	test_commit -C url-test/relative-source initial &&
++	test_create_repo url-test/relative-super &&
++	git -C url-test/relative-super -c protocol.file.allow=always \
++		submodule add "$PWD/url-test/relative-source" module &&
++	git -C url-test/relative-super commit -m "add submodule" &&
++	git -C url-test/relative-super remote add origin ../a/b &&
++	git -C url-test/relative-super config -f .gitmodules \
++		submodule.module.url ../mod1 &&
++	git -C url-test/relative-super submodule sync &&
++	git -C url-test/relative-super status >url-test/actual 2>url-test/err &&
++	test_must_be_empty url-test/err &&
++	git -C url-test/relative-super config -f .gitmodules \
++		submodule.module.url ../mod2 &&
++	git -C url-test/relative-super status >url-test/actual 2>url-test/err &&
++	test_grep "module.*different URL" url-test/err
++'
++
+ test_expect_success 'status submodule summary is disabled by default' '
+ 	cat >expect <<EOF &&
+ On branch main
+diff --git a/wt-status.c b/wt-status.c
+index 238bb48643..84fb985a4e 100644
+--- a/wt-status.c
++++ b/wt-status.c
+@@ -3,6 +3,8 @@
+ 
+ #include "git-compat-util.h"
+ #include "advice.h"
++#include "abspath.h"
++#include "config.h"
+ #include "wt-status.h"
+ #include "object.h"
+ #include "dir.h"
+@@ -23,6 +25,8 @@
+ #include "remote.h"
+ #include "refs.h"
+ #include "submodule.h"
++#include "url.h"
++#include "submodule-config.h"
+ #include "column.h"
+ #include "read-cache.h"
+ #include "setup.h"
+@@ -2692,8 +2696,124 @@ static void wt_porcelain_v2_print(struct wt_status *s)
  	}
-@@ -577,7 +577,7 @@ static void init_submodule(const char *path, const char *prefix,
- 		    starts_with_dot_slash(url)) {
- 			char *oldurl = url;
- 
--			url = resolve_submodule_url(oldurl, NULL, 0);
-+			url = resolve_submodule_url(the_repository, oldurl, NULL, 0);
- 			free(oldurl);
- 		}
- 
-@@ -1409,8 +1409,8 @@ static void sync_submodule(const char *path, const char *prefix,
- 		    starts_with_dot_slash(sub->url)) {
- 			char *up_path = get_submodule_up_path(path);
- 
--			sub_origin_url = resolve_submodule_url(sub->url, up_path, 1);
--			super_config_url = resolve_submodule_url(sub->url, NULL, 1);
-+			sub_origin_url = resolve_submodule_url(the_repository, sub->url, up_path, 1);
-+			super_config_url = resolve_submodule_url(the_repository, sub->url, NULL, 1);
- 			free(up_path);
- 		} else {
- 			sub_origin_url = xstrdup(sub->url);
-@@ -2288,7 +2288,7 @@ static int prepare_to_clone_next_submodule(const struct cache_entry *ce,
- 	if (repo_config_get_string_tmp(the_repository, sb.buf, &url)) {
- 		if (sub->url && (starts_with_dot_slash(sub->url) ||
- 				 starts_with_dot_dot_slash(sub->url))) {
--			url = resolve_submodule_url(sub->url, NULL, 0);
-+			url = resolve_submodule_url(the_repository, sub->url, NULL, 0);
- 			need_free_url = 1;
- 		} else
- 			url = sub->url;
-@@ -3715,7 +3715,7 @@ static int module_add(int argc, const char **argv, const char *prefix,
- 			      "of the working tree"));
- 
- 		/* dereference source url relative to parent's url */
--		to_free = resolve_submodule_url(add_data.repo, NULL, 1);
-+		to_free = resolve_submodule_url(the_repository, add_data.repo, NULL, 1);
- 		add_data.realrepo = to_free;
- 	} else if (is_dir_sep(add_data.repo[0]) || strchr(add_data.repo, ':')) {
- 		add_data.realrepo = add_data.repo;
-diff --git a/submodule.c b/submodule.c
-index 9b7bb5c2f3..c8d95538d0 100644
---- a/submodule.c
-+++ b/submodule.c
-@@ -292,33 +292,28 @@ int is_submodule_active(struct repository *repo, const char *path)
- 	return is_tree_submodule_active(repo, null_oid(the_hash_algo), path);
  }
  
--static char *get_default_remote(void)
--{
--	return xstrdup(repo_default_remote(the_repository));
--}
--
--char *resolve_submodule_url(const char *rel_url, const char *up_path, int quiet)
-+char *resolve_submodule_url(struct repository *repo, const char *url,
-+			    const char *up_path, int quiet)
- {
- 	char *remoteurl, *resolved_url;
--	char *remote;
++static int submodule_has_custom_remote_url(struct repository *repo,
++					  const char *path,
++					  const char *gitmodules_url,
++					  const char *config_url)
++{
++	struct repository subrepo = { 0 };
++	const struct string_list *remote_urls = NULL;
 +	const char *remote;
- 	struct strbuf remotesb = STRBUF_INIT;
- 
--	if (!starts_with_dot_dot_slash(rel_url) && !starts_with_dot_slash(rel_url))
--		return xstrdup(rel_url);
-+	if (!starts_with_dot_dot_slash(url) && !starts_with_dot_slash(url))
-+		return xstrdup(url);
- 
--	remote = get_default_remote();
-+	remote = repo_default_remote(repo);
- 	strbuf_addf(&remotesb, "remote.%s.url", remote);
--	if (repo_config_get_string(the_repository, remotesb.buf, &remoteurl)) {
-+	if (repo_config_get_string(repo, remotesb.buf, &remoteurl)) {
- 		if (!quiet)
- 			warning(_("could not look up configuration '%s'. "
- 				  "Assuming this repository is its own "
- 				  "authoritative upstream."),
- 				remotesb.buf);
--		remoteurl = xgetcwd();
-+		remoteurl = repo->worktree ? xstrdup(repo->worktree) : xgetcwd();
- 	}
--	resolved_url = relative_url(remoteurl, rel_url, up_path);
-+	resolved_url = relative_url(remoteurl, url, up_path);
- 
--	free(remote);
- 	free(remoteurl);
- 	strbuf_release(&remotesb);
- 
-diff --git a/submodule.h b/submodule.h
-index 82972781b4..477091cd3c 100644
---- a/submodule.h
-+++ b/submodule.h
-@@ -62,7 +62,17 @@ int is_tree_submodule_active(struct repository *repo,
- 			     const struct object_id *treeish_name,
- 			     const char *path);
- int is_submodule_active(struct repository *repo, const char *path);
--char *resolve_submodule_url(const char *url, const char *up_path, int quiet);
-+/*
-+ * Resolve a relative submodule URL against the superproject's default remote.
-+ * 'url' must be non-NULL; 'up_path' may be NULL. The caller must free the
-+ * returned string.
-+ */
-+char *resolve_submodule_url(struct repository *repo, const char *url,
-+			    const char *up_path, int quiet);
-+/*
-+ * Return the path prefix from a submodule back to its superproject. 'path'
-+ * must be non-NULL and non-empty. The caller must free the returned string.
-+ */
- char *get_submodule_up_path(const char *path);
- /*
-  * Determine if a submodule has been populated at a given 'path' by checking if
++	const char *remote_url;
++	char *key, *up_path, *config_remote_url, *gitmodules_remote_url;
++	int error_code, ret = 0;
++
++	if (!is_submodule_populated_gently(path, &error_code))
++		return 0;
++
++	if (repo_submodule_init(&subrepo, repo, path,
++				null_oid(repo->hash_algo)) < 0) {
++		repo_clear(&subrepo);
++		return 0;
++	}
++
++	remote = repo_default_remote(&subrepo);
++
++	key = xstrfmt("remote.%s.url", remote);
++	if (!repo_config_get_value_multi(&subrepo, key, &remote_urls) &&
++	    remote_urls->nr == 1 &&
++	    (remote_url = remote_urls->items[0].string)) {
++		up_path = get_submodule_up_path(path);
++		/*
++		 * sync_submodule() stores a relative URL in the superproject's
++		 * config without the submodule path prefix, but adds that prefix
++		 * when storing the URL in the submodule's remote configuration.
++		 */
++		if (url_is_local_not_ssh(config_url) && !is_absolute_path(config_url)) {
++			struct strbuf sb = STRBUF_INIT;
++
++			strbuf_addstr(&sb, up_path);
++			strbuf_addstr(&sb, config_url);
++			config_remote_url = strbuf_detach(&sb, NULL);
++		} else {
++			config_remote_url = xstrdup(config_url);
++		}
++		gitmodules_remote_url = resolve_submodule_url(repo, gitmodules_url,
++							      up_path, 1);
++		/*
++		 * The submodule's remote URL may be a local fork. If it matches
++		 * neither the old cached URL nor the new .gitmodules URL, leave it
++		 * alone; syncing would overwrite that customization.
++		 */
++		ret = strcmp(remote_url, config_remote_url) != 0 &&
++			strcmp(remote_url, gitmodules_remote_url) != 0;
++		free(gitmodules_remote_url);
++		free(config_remote_url);
++		free(up_path);
++	} else {
++		/*
++		 * Multiple URLs are a local customization; sync would replace
++		 * them all with a single URL.
++		 */
++		ret = remote_urls && remote_urls->nr > 1;
++	}
++	free(key);
++	repo_clear(&subrepo);
++
++	return ret;
++}
++
++static void wt_status_check_submodule_urls(struct wt_status *s)
++{
++	int i;
++
++	if (s->ignore_submodule_arg &&
++	    !strcmp(s->ignore_submodule_arg, "all"))
++		return;
++
++	if (is_gitmodules_unmerged(s->repo->index))
++		return;
++
++	for (i = 0; i < s->repo->index->cache_nr; i++) {
++		struct cache_entry *ce = s->repo->index->cache[i];
++		const struct submodule *sub;
++		const char *config_url;
++		char *key, *gitmodules_url;
++
++		if (ce_stage(ce) || !S_ISGITLINK(ce->ce_mode) ||
++		    !ce_path_match(s->repo->index, ce, &s->pathspec, NULL))
++			continue;
++
++		sub = submodule_from_path(s->repo, null_oid(s->repo->hash_algo),
++					  ce->name);
++		if (!sub || !sub->url || !is_submodule_active(s->repo, ce->name))
++			continue;
++
++		key = xstrfmt("submodule.%s.url", sub->name);
++		if (repo_config_get_value(s->repo, key, &config_url) || !config_url) {
++			free(key);
++			continue;
++		}
++		free(key);
++
++		gitmodules_url = resolve_submodule_url(s->repo, sub->url, NULL, 1);
++		if (strcmp(config_url, gitmodules_url) &&
++		    !submodule_has_custom_remote_url(s->repo, ce->name,
++						     sub->url,
++						     config_url))
++			warning(_("submodule '%s' has a different URL in .git/config "
++				  "than in .gitmodules\n"
++				  "  run 'git submodule sync' to update it"), ce->name);
++
++		free(gitmodules_url);
++	}
++}
++
+ void wt_status_print(struct wt_status *s)
+ {
++	if (s->check_submodule_urls)
++		wt_status_check_submodule_urls(s);
++
+ 	trace2_data_intmax("status", s->repo, "count/changed", s->change.nr);
+ 	trace2_data_intmax("status", s->repo, "count/untracked",
+ 			   s->untracked.nr);
+diff --git a/wt-status.h b/wt-status.h
+index e9fe32e98c..45eeb8b558 100644
+--- a/wt-status.h
++++ b/wt-status.h
+@@ -123,6 +123,7 @@ struct wt_status {
+ 	unsigned colopts;
+ 	int null_termination;
+ 	int commit_template;
++	int check_submodule_urls;
+ 	int show_branch;
+ 	int show_stash;
+ 	int hints;
 -- 
 gitgitgadget
-
