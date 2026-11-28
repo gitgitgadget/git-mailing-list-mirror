@@ -1,103 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795896624;
-	b=TWsjy+fk4Pgp5qNzNmT4LgNNjmuXCz2fjAy8fupDJ9JFGbViY53gL8buR4FytfMW8dp/
-	 rkK9y1B9yKcN3QMWqBBHTEzJNxpGq2gH1zvLMzt3wi25BNks7LIQCSYbt6YIYY+EpF7C0
-	 OC2ujOa8y7qLAEiMaIquekVBO8U4c+pgNqtfpODA+pjYYd+ZYNXUuIt1nU8CyrC81a5t1
-	 cOWlhIPoXhIG8WaGxyc81WYWz2aqgoEJp7k7D2J5od3nCTweQjYvey49OMh+C0XBOlNJD
-	 BldfE9vOHCOXIIHeEMElesgVVyNdtCMzj7pCwMbV1qumfLdYV0VoXILHrO8usa/zl2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795896624;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=OEw115XG5DHpTm8RIg5nVJ3cEVjso+b7hUWxBwenAKM=;
-	b=xa7RflrnroVSpjLIwS2k3VBB4/lAJ2eKQbUo3j2DyMCyto5Twc/zv2CdQK9O7zD5vtJb
-	 zW+2h3vhj3+f98lNNVg5h3/cs/+fi/Yl1m82BEUgcTmOFTRWHfNoVpwHHqF/EONdWHecv
-	 wrpjnmiOIsKQOBU1Pe4sBI1X9RL9fcN7VGRm0m3L7H2te3c6WFmow7re2tJk2m/Z4q1OC
-	 MO3eEjnNgJKyToE7hsoQSodsjrF6nvS6Kso7tEpTWTiRYviRcQdUiwgzT/sP1mr2vfGKW
-	 XAt1aWCW5anQCV/NRF/fneXJO+rkl9Qk1rSUsDt4pU2w0kI57aOkWiHa7fa/X+K4kHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=theorem.dev;
-	spf=pass smtp.mailfrom=theorem.dev;
-	dkim=pass header.d=theorem-dev.20260707.gappssmtp.com header.i=@theorem-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="HKL/mB42";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795902065;
+	b=5iGP3irBWQKIVEFWfnXLUPm4Z+Xn9nwAC4dx5qZH8IfgXo/eM9i25XIWP4rBGkNTcQVU
+	 tv58qSm4c0Dgo5u7ItLMypggE22NmRhCd2ds8bFXXXHmrW2lGBnn6bowVtWqtKTICecHZ
+	 rKqscwu0mb/A2Fue7qx3cZcYeXB4EJmFVeOVBFPrkubx5CMLN1D9L+17iybJAaOkKofxu
+	 8u1uLAdYhM3xOURz3aS2zuiDbzu+ehc0/EdD9l4js9UuhOw8A+6wXQHdJTTKXu47vUEar
+	 q6Evcb1pGqxYmkfKS8JlCQjvRXn65tfRZk1/JmhegT6V2H8l1PStrThd1raZDttnvDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795902065;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=4BOMo1pS+YltNMo04V4f7jT6OmuQUZMTL9L4kozH0O0=;
+	b=AUf38tSKd/97AsgmCZMDLFBQmbcFVLpxaUpp8SyRCp2gmEfJ/ysfrtlQo4R1bZizRHpH
+	 Mot7DFM4ddGoi8GqbhKaC0Y+aSrah6DVE333Zb8AhRRJDqvQsfPlO2SIYWdgXS0dKgeba
+	 0u/3yy4nJl7qJiN3Qk/9dXksnuWlMnyOCDP9gcCVmAfg3MrY765MAKHf3JZOK/ysm/rrc
+	 mtsGBchEcQBl4GbuU0Yb6Hi18VyYTK6nRgMOdN2WmPaGlGO9zi5WYNVLz1/F2a4APaFxR
+	 dp01l2vzDsS/LKtZfQLS646+jQM4tKtK3aQ1zCRaFaWvz3KPKw/wnRPeOD1MwKp7CyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ZsnHrIHI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5sEUWFbP;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04087606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 20:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04087606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=theorem.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=theorem.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE5C606A31C
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 21:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE5C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=theorem-dev.20260707.gappssmtp.com header.i=@theorem-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HKL/mB42
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d427836e9so1196140566b.1
-        for <git@vger.kernel.org>; Sat, 28 Nov 2026 12:10:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795896622; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nUiZjPR/FMukAd6QezIMkCkVzTsAPH0tulUaQzdP3mt+ZaVvKjvuZXzc63skRDa9bl
-         gNp1u/ZoIqxJWD+67ajZ0lwrzcVU0dCWP19i5TagbQysGDHDpM7ofVvllo0V+k0yaENH
-         tlZqNPLyQNnDuQLh4JHCwSAQu6MBXO1SgGyf/GNYEuNkH7pQCgcgvf+3qypTCX2Vc7hH
-         4P3IlL355+SrOJUTxHEflPUdbwggg4SNqMjbENfcy8pY2mQy1fYE5MSBBIOpdvyjzA6h
-         8P0YfKGfsZ67Xakn8ftZb0+cTKbrm7NuyzvrTjoGFEvC9zjNHyQfm2cw1ERVabnm3BZ4
-         mQyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=OEw115XG5DHpTm8RIg5nVJ3cEVjso+b7hUWxBwenAKM=;
-        fh=Mpii3t0KJ+KwEsbiz+YXyqXbQgm76sJSR3oZJueSVdg=;
-        b=iKYDyc1TSs8SaerpUOESCMfQdBvCmd3vAbWShBjeKqc8rsaAOGFc6MChJGM1bou7Z/
-         ztS/djIDqpy5NYRyVPMBR3h1Td71NePQ+rAn3HpPTKzNVktOOJOAKpgOPpNmuoQ6vAIb
-         Kbr7WwER0xpeBmCm7El66suQWFWpGpzdb++SJvKgNr+IO6f2rjuuyC0gciCIRGFjRzoB
-         DUNsPAPFn2krODl7GcabEa66EjpoM5GJ2L3Hk+6hFLNRNZMxRoPj+FPSjLO6BPndS0LD
-         ojjhjh8BmCvI3vdH63hCjTTyDL77e2eV/R8/kO2Xhkpo5OE+89+XBrovb2BUKTmHl73Z
-         9UcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=theorem-dev.20260707.gappssmtp.com; s=20260707; t=1795896622; x=1796501422; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OEw115XG5DHpTm8RIg5nVJ3cEVjso+b7hUWxBwenAKM=;
-        b=HKL/mB42HdupBaOENwDc03Y5+giHiu/bAe+pwdzcbzzKxbejZaGPoK/ma3W72dhzrv
-         qjjIaXNmaZmVflJJjOqkIlp8jXtYIl6shhUjW48soTobWJLX77U/XePIjd1VycZic/QF
-         2LvNjAwIAhQGMuMtaxlk4Gkj+fKX6Tt8cZMZ5xKmDDDuiBbgzYpvO3BhmWHL1QKfoGRN
-         dw1/wOv5gDiqGmwiflKZ2YeQ4fnsAoH9K3kCS39qDeFUr9Xhv9FY4JDVk8muisOgyI9Q
-         L03r0V0391Mwd8SJvdcc91g4F5+keG7Cj6sNBsn37zow79rn4Zx7DINW/unTzELpBImg
-         OqlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795896622; x=1796501422;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OEw115XG5DHpTm8RIg5nVJ3cEVjso+b7hUWxBwenAKM=;
-        b=VrLR74DyC9QIUMGHsMxIJQmINn+KDsZLUTs5QYU8G8tDThqMrwifEsBpKV/JHghpk5
-         swADsDijpK217IUoF88/i20k5fiDrdEYyqDnvnQ307U01GWwtIj7XG0mc98jIXl/kEad
-         TJyLyAZRjBY7WsnliC2gD0g6T42rkINBlCgELDYxmq+MqGU5pueqMVPvlGSj+ouj607G
-         i8fA85tTaVuOD7rPKGeCtso1sK8HvB1hQZR+RDTKVhbJR+hsOyQokaKt27BhJt5k+UBQ
-         OYUpP0B8z0ZXoGNYzxRjflqJAG85biCUXtvK3gXFRRd8QMWK8C+HfY87vPcD4zp7C+YJ
-         36HA==
-X-Gm-Message-State: APuU4Z8/yUK1yQkqRQaSqzA9muI0Zlk9ZmH/txZkB8SO3l5wIXn41ws2
-	IpapjjuTGPVEKsuiQ1ADWdF4/RieCJDrNZffJzScS4jcm4AACQU1glApqAnvKGD9d6sPS8cYexY
-	GmUWxnO0raadYp5bj1hmUUiO+up+YQfStZHYLd3qNkw==
-X-Gm-Gg: AZFdTZcVQ3abxbbpXtxzwa8wtpZtKMpcAceRTwpAf43Xp+Y/CMXXqqY7o5jArJKISaE
-	NEBB3HjfVYDUyIh5FCeFDavBYUdfNdqwMq+mRYIq1ulFh12T+xtOcqUX0YkwLODrybThXASZUdY
-	HUQItk4EmwLJ23381DCdAvYOljpawex1RK2qBEo4LDabZw4RnKJLfEg/O84aVsYr3MKFCjbvxWc
-	BUNDtLITOvAMbYoElTt0nVrRQOu7Ik/n8eS5RfYduGgzuSehxtwbNSWFFRzBeYIDNSQUecoVya2
-	0TFSem/xiO/OCj+wnd/kbhk+P5AbOn97b2LSfqOmDzMhVGOLfn5rVLn4dKT/8tGHuFeED2fk/7s
-	Is2X/cj8Cq1zvzUp0wLPY+aoOw/dOEyFVGOVP0fwtUd1EEklSE9FJNkVpJQ==
-X-Received: by 2002:a17:907:3e1c:b0:c51:53bb:8d70 with SMTP id
- a640c23a62f3a-c5153bb8ed8mr1979471566b.16.1795896622309; Sat, 28 Nov 2026
- 12:10:22 -0800 (PST)
-Received: from 410317164191 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 28 Nov 2026 14:10:21 -0600
-From: Sami Jawhar <sami@theorem.dev>
-In-Reply-To: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
-References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ZsnHrIHI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5sEUWFbP
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 1C31414001FC
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 16:41:04 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-02.internal (MEProxy); Sat, 28 Nov 2026 16:41:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1795902064; x=1795988464; bh=4BOMo1pS+Y
+	ltNMo04V4f7jT6OmuQUZMTL9L4kozH0O0=; b=ZsnHrIHIew6jjYkVs7smFINZ8Q
+	+DEoG5AjVpGP2QI7Rw5QmMgud/VI5eP4Zq8Iica6SHkgPHhL+yhctvt+FUqzuPFE
+	3UcuJ/avbbOq/79iwvkafkIS1a0fPdY7qBkeqOXm5xW760+JRPk1lpszKTQQX51e
+	wJB8f02FG5Rd7ZVd1cnQAu2VD2bDy71Nkky6jA4gXtfA8sEJqsn0olIa1HZcMo3L
+	WIdtB9KJsOzbq+VSC8xHGE8aWzB8SH7JCywhbZdZuPqLnuxKDUEokn5ZhgFSEzBa
+	SpoH1h6SmChM1qFLYhFbzLBDmr2gC84WZYnxGRTQnKxAbq+FAzUI9q58Fzyw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795902064; x=1795988464; bh=4BOMo1pS+YltNMo04V4f7jT6OmuQUZMTL9L
+	4kozH0O0=; b=5sEUWFbPaalLDzkBpRJ/SBEw73DtpFlDi5SebXIRWCAJfwA4480
+	TpI53MbB69UDqo9QzffqZs2mG7EvDCWzGRoBOMxk0nULdCAK+wA62kezrcgdM8x1
+	Q7yiAbVW4YFv19l+WZyp9J5zyE2K7LTSD9pfuLtLQFcYgNsvdYaEBw+9JHzq8zYk
+	1ySRNOG6wDvhvPzhpL5kq6cPjk0i5DFJP7Qma5GRCDH9wLd+MLBXmYgHDL4RMvDZ
+	IXNgzveryqryb2ng2LiewfXSADQPiqUhF5Y3EBwFpXfxHfn8DM7pTKJQ350gaHAK
+	bJXVBb3F8zu7B2pyAyQGoKcDfmfyCPanmmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795902064; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:nNrHfsZVqN7AogUvgLEEGhq4e2+8V/QDqdYvOKUYQfP8sD4
+	QYHxwC0k7ZcvvK2354fPL5Bd/arRyHMbenT5rnjJ0PNeQ0vevMyZvCZ6/6ZzhraL
+	hV8hDucR6Z2B2yhcUCgJdfPSzYuTI9JWbcY++MlFnjtbIsEWCfPAAQd2P0+7QHu8
+	+5ajvuRy5aMdAgboZfjQtMLqjsY8P1FpovIfWKjDe2vN7Ai5I5IBP3hsxxP3SGaO
+	fAId/651/jqEII4S/TunM9mVN1HI4ZV18BATvt/rpGr/9/iK/ecPaovKxVj0FaL6
+	mEbmcCQJ1MdJlSgxqtV1+7SyCTNkOA7/ZipwAew==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:gIA5QJ2lmqObgHJo5XW8pRqsDTQDSWKKczMV4cFCnCc=:dGJv3as52rL7q0viQmt/8/cMk/jmkDq90GW7lHHVw0Q=;
+X-ME-Sender: <xms:b0oLa0AEPS1eLk9IfWttRIPBITy7x8aP3fOP1cj-rmRhV-MSfjK5fA>
+    <xme:b0oLa9Y1-ZoqMm_WxzE8K_lu-3nYMcxkKS8t8uPtvJzsWyObi_wdcSSahIk5QDwbU
+    cVJdvYx8YLK1Sl5ssEQhsosK7LooBsS4X7PsbJt31zKvgmCvTjbEek>
+X-ME-Received: <xmr:b0oLa_7C1Lp0LS-fth4SslyDNU_hHNrgEcriU8Sq5b96LjSk6_8wrjawtP74TZZHzsXndemYm5tfC_Ts2-SfmBYxmKE_jx4w9TR-zbA>
+X-ME-Proxy-Cause: dmFkZTGUSS4mUvcdz1YSRlnnx5rOOsaeeD0fxgz4v9N83e0EMHNYiA5YRKu64ZSBZ6eMT2
+    QRDXkV0cfTQorXtc2itqFOEeoFdaWg+4l25AGKcsGfrAbtVYy0rx9WjhY1xck++5GIos26
+    N4wprn+Qye8bibosdqoRNg/CylK4s3bqDkF1aEcQ+RG1d0v1JQ/HohJWqMvClaQ7h9WRhG
+    PeoK63B7p9pxFbbQ/OdUAA2qnmL/pjz80Mt7Ql7gr5P6m3Es525Yx7a1UdEF9gfWZDtCQ5
+    wVfcQkFZBmbVOiWA3/y7Hrn7aufIdkBxFgd8/EXVtm0jLpjY9x+U3gqIndnKx047gERCD1
+    9BkD5QtdVj+cazjbUhXall8YimOgxf8Pk2O3q1mny3gxUNgFITsI1Urc4QLkJHOKW2LHYC
+    lovTK7JUn2uZZNqVH+HpSuG5n217cQ9X1qdJ4T7Jc/tmIEpbaeotBS7uij0qMdoBA7Z65j
+    f5kpr5+ozAu8YeRxRCWFcaq+sxNJJgmdV9OlEnAi+VUhdK9NpE/DptAcDSd1qj06pVrRH/
+    fz/WBkRONKCQmRtSNqb1DSAbhMDK3r2ikvVY19eWTMXhfJsc2EHLkvsDtW7GeLL5dhtbuD
+    aOSKOSpVwyiQQv1m/NcweE2Y7im/43gn+xI/w5nWFpnOypribZ9BZkkul1IA
+X-ME-Proxy: <xmx:b0oLa2ZkkD-XDCl278BKnoeowKij1zCAduJvbeSOMJD6lw8_mKxInQ>
+    <xmx:b0oLa2ggzAGhjtledDz-aq4_5Kdz7exg3deJ9mgi9FeQRz8s4SYPwQ>
+    <xmx:b0oLa_-V4zz25tToj9qs2bSthhYTmBUZrU4nHvmtAhLuDIq6ALjyCQ>
+    <xmx:b0oLa5o_9ySye1lU0iyOq_NLOu3n0OuPdeSnp0bbY2Cyugv98WbEeg>
+    <xmx:cEoLayVNHjQKjZOrMpQLzz1Zx81VMUZro1ZYyIzQkrYI1JOEvQrX-wwo>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 28 Nov 2026 16:41:03 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "blanet via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  blanet <bupt_xingxin@163.com>,  Xing Xin
+ <xingxin.xx@bytedance.com>
+Subject: Re: [PATCH v2] read-cache: hash the shared index even with
+ index.skipHash
+In-Reply-To: <pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com> (blanet
+	via GitGitGadget's message of "Sat, 28 Nov 2026 09:27:19 +0000")
+References: <pull.2337.git.1795701443098.gitgitgadget@gmail.com>
+	<pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com>
+Date: Sat, 28 Nov 2026 13:41:01 -0800
+Message-ID: <xmqq7bhwvdle.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -107,58 +126,46 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 28 Nov 2026 14:10:20 -0600
-X-Gm-Features: Aa3M54qd1q5luMxLD7BfuxcRS_71JSNYB5lneTAe835xMN0uSWzgHPET-Cpu2mY
-Message-ID: <CAOJ8FdcTRUEOJhTnUzX5a4F2H+34PwG_GuXEtW-nO3pY-ULh8Q@mail.gmail.com>
-Subject: Re: [PATCH] pack-objects: handle missing objects when excluding
- promisor objects
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org, Daniel Zoghalchali <daniel@latchkey.dev>, 
-	Alessio Attilio <attilio.alessio@protonmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 
-On Tue, Oct 27, 2026 at 08:00:28AM +0100, Patrick Steinhardt wrote:
-> This bug can trigger in situations where we have e.g. a combination of
-> shallow and partial clones, [...]
+"blanet via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-The BUG occurs with no moved ref, in a depth-2 clone of a merge
-commit. A CI job in one repository ran this fetch after a
-depth-2 checkout of a pull request's merge commit:
+> From: Xing Xin <xingxin.xx@bytedance.com>
+>
+> The shared index of a split index is named after its trailing hash,
+> which the split index records in its "link" extension to find it.
+> Since ee1f0c242e (read-cache: add index.skipHash config option,
+> 2023-01-06), do_write_index() skips that hash for the shared index
+> too, so with index.skipHash and core.splitIndex both set, the shared
+> index is written as "sharedindex.<null OID>" and the split index
+> records a null OID as its base. Reading the index back, a null base
+> ...
+> This gives up index.skipHash on the file where skipping the hash would
+> save the most per write, as the shared index holds nearly all the
+> entries. But what index.skipHash saves is the hashing done on each
+> write, and the split index is designed to make writing a shared index
+> rare: once there is one, a new one is written only when more than
+> splitIndex.maxPercentChange of the entries (20% by default) are not
+> in it. The frequent writes are of the split index, which holds the
+> entries added or changed since the shared index was written, as well
+> as all the extensions, and still skips the hash.
 
-    set -e
-    export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com
-    export GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
-    cd "$(mktemp -d)"
-    git init -q -b main origin
-    cd origin
-    git config uploadpack.allowFilter true
-    echo root >f && git add f && git commit -q -m root
-    echo main >f && git commit -q -am main1
-    git checkout -q -b side
-    echo 1 >s && git add s && git commit -q -m side1
-    echo 2 >s && git commit -q -am side2
-    git checkout -q main
-    git merge -q --no-ff -m merge side
-    cd ..
-    git clone -q --depth 2 "file://$PWD/origin" clone
-    git -C clone fetch --filter=tree:0 --unshallow origin
+The updated commit message explains both the failure mode and the
+trade-off clearly, without overstating the savings on split-index
+writes.
 
-Exit status of the last command:
+It is also worth checking how concurrent-update detection behaves when
+both features are active.  Suppose a repository has both core.splitIndex
+and index.skipHash enabled, and "git status" reads the split index and
+later calls repo_verify_index() before writing back.
 
-    d43b9acb05^                 0
-    d43b9acb05                  128, BUG at pack-objects.c:5004
-    v2.56.1                     128, BUG at pack-objects.c:5098
-    master (acba8bf975)         128, BUG at pack-objects.c:5139
-    v2.56.1 with this patch     0, and "git fsck" exits 0
-    master with v5 of [1]       0, and "git fsck" exits 0
+Because do_write_locked_index() still writes the split index with
+skip_hash enabled, the split index has a null trailing hash on disk, and
+merge_base_index() does not overwrite '.oid' or '.file_stat' on the main
+index_state.  Thus verify_index_from() still sees a null '.oid' and
+falls back to index_file_unchanged() on .git/index, so concurrent
+updates are still detected correctly?  
 
-On v2.56.1 the fetch exits 0 in each of these cases:
-
-  - --filter=blob:none in place of --filter=tree:0
-  - no filter
-  - side has one commit
-  - side forks from root
-
-[1] <pull.2333.v5.git.1795650160536.gitgitgadget@gmail.com>
-
-Tested-by: Sami Jawhar <sami@theorem.dev>
+Likewise, "git fsck" runs read_index_from() with verify_index_checksum
+set, so verify_hdr() accepts the null trailer on .git/index while
+verifying the real hash on the shared index file.
