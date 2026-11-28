@@ -1,93 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884830;
-	b=bGrdMQ9OQjFnxLwuFoU5Q7FvnTA1zEjbO2x+SvK/g1Ib9NVOEeTRUjrSXxAiffPFrPkj
-	 Y2Bc+Cia+Pnr9AFiom+aPI4rJTvfeX/2joFg+V+FhCeODZtBKQk7afelnSUYxq61x4EAH
-	 9XgCUlbfeKagemlmRJWTO5vAc5fLS3XGa+T2sJb+iSjg4loZEiyOaJXeyBohVpuG1qA4Y
-	 vNe87DJzYnrH5s5sTN3zdL0ipwLD1fnw2vCWO3Db4W2aGeJNYyVL6nCuXqoeHgqswK6XC
-	 DPr6mrxbyntcUBbK63BMy0gb+8Yt8ZvUNoOxfl5JjVvT4OSUPgE+KkSitIZPF4PdJzw==
+	t=1795885942;
+	b=3+3zbkod9FENFeKO4iYNxzMGMhQafwVdLS/BZ/e8ZKajVbQWr26O+vhGiIy88KZlFgai
+	 VZ4+r5Ek6GM8GoSON9Gsbaw1UtGKKJ/eZ0bJDcFxQoziYtoKGsaY6Zj9+hsuMcbm4RAUk
+	 B2XiDEGn+ffBPlKJeBlWgYSPN5Cn79sPW5GuFZHXr/d0FvV2oXqcamPDl3TgfA0x1EzDW
+	 /im/mgW52YQdGRkaPXlQTtZq223LCdlpHg5Sfavf7Yh8f1fem0zg6WF3KlnX5FbstIXIM
+	 WanPwBkCdW0gla9DsB3nErkhSFA9vcF/hZ7KDE4oJgHRzH1PuCn9LdcUEZPO/jxjgZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
-	b=ffjPw8Fwp3cIEnHU2ooY2mA3kTzndkHmx9C+pyex5JoF92yT58cHQ1SJ88Z2V4A1YBja
-	 iJ2pyZJcANMY2M3GJavbJxQu9foCUQ5wY7BXjUmJ67s+wYu8Xx4PTvPkHEIRTGfoxRN5+
-	 Upj+71x8ilCzH3n+4DhVo03G7WDk0+DNeB8k0OlsycorgGVocuyGLBiaZxHOzSIAXOjUw
-	 ZQKfIcOVLn4nEv77Oil8L6/RAyjq177Zke01kXmuQxzEZKKGvUSZqhsVC8iBuSQx1sizS
-	 nZ0tAoKxcMCVPxRKqhDudClH4xMY5pupmoI+LSynH/imYAeXH4nkJZV7YC7G2O2hYEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795885942;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Fkh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=;
+	b=2kjLj6Om6CoZ82mkqfurvPw7suF1I7/b5cGD0ldm6Oh+gtyoizLLBRMMV/K4lkM/U9IU
+	 /nprNnRlmqCJtErEXhzGIeTu8/gOU7E2Erva32gOJm8RJwpJZa0QUQq/DKDlicb/FzcLG
+	 Xl/7wJZd9zF1TWe78CpgVZaWWaJWP4pCz115blExi4X+maEvtA3ymjVM4V0IPg5q3czXG
+	 RdAuQmTUDq2pDHCR9UXDd2Xy/A9tYHgUHHgOV8RFuIIDf6HVbqhd3l4VrIhuk7/2l+LrR
+	 IhQ2N3tE2NRwmMox7SMmmmnLCX2jagzRMuTw6ofP8iRYeKm/T9dvQYIJPwSLW//szQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNKud13C;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b="JwYyPn/a";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="cR/QphwG";
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6064A606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 16:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6064A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A4606A31C
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 17:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829A4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNKud13C
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4c685c751so79496667b3.1
-        for <git@vger.kernel.org>; Sat, 28 Nov 2026 08:53:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795884829; x=1796489629; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
-        b=rNKud13CSNWSJjIYjtkanOPW82eHT2XnsHBtMISCnQnTzUP3u40opfuyTON5g/A6R4
-         CLgcnBqhYO9RiVETQg1/P5yFEFH4VkyLLYL4uBM3ZuRRx2Pnyh1/ap+fInzYYz8cwPlg
-         KvSuQMw+Qt3bXwvwVvj1oyyAjuEurtc3JmtzjhCfvcap1lcKDKkeHeB8rTzUieE+KeLb
-         rIT8y8vtgi4iJcqQjS9Ri5+j8+Q50EeO/jZ6QjY5Tynyg0evkN9WRtuEAgzbgp1BlQlS
-         Hc4kuGmNEyNFwdqzzPetFHnmJSfVoGgMeNVYwKKZxZL59BCoFrm3euRV8lFClYIYsp0l
-         7k4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884829; x=1796489629;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w9S/dC4aiSB3lyeoSH8gnxim19b8FMFDBkP8eCEh7Vc=;
-        b=P8pvZS8RqSGWoMKYl2lMS2bznbbjQJmZeQeOe0ECxVbwackGk+TDVkR5iCSwbqHiFo
-         Knrc5abZyOgMLC6JdwR/+GQZk74BEXAJMQPNvxVTh2WLQ/KCf/Z0dKeq1TrZ442CA4/A
-         MlLzZR/0fy+1czZUc3VFKT0XCr4pvHU2/OvKJERFevCsjupHtzc5MzgaT5qYvUOBSt38
-         paDilszr8bNBIbfLcHMD5lOLrwRj3FUM36d2U6MjDI4AeIhAzXoFocaviMA2egHfVI+D
-         Pb4qStM52KJ1rGI7A8dVAcyW+cyS53PlRBe04PWO5Ea1j2WtkDT4vImuj/k/vND9mqd2
-         WWVw==
-X-Gm-Message-State: APuU4Z+A4hSUeKm/G0ZohRJM1aB7Xfn6If4piZ/jqJ40CiPXbyey5Och
-	Ijbib3MoUYeWFEZOim+dZXvhV1jabBDXmIwtiJJXdXFoAsq1Ulrlp+jfyVIjf0Q1
-X-Gm-Gg: AZFdTZeCy1BonwuH18gWHAA138VSHGEd9EaFhp70dGCA7ff0c+LfyDad24LnQ0aOKta
-	x0Z0+rjJaZ3EMeOQ6XfqvlMAacyHhI74zr7xv6Qk+A13ToGNROZWmozAu6eGVMd1av0ZRTCqCp4
-	U5JSPDix2vvtV9Y7yHryzPQUOsj3kQA8LY+qcKdO7DmVMOrDo5C680diIcvf80xxp4heBILvmUm
-	z/zYopg2ZUgNObmgk3+uZ8H7OT0DbQzVd4xZhEBsY7Rc2oBU1je3M1AcIbYnHNr43cRh8ZRb/Bk
-	sWEUh1ns7eCiaIYeIqmFc/sLCbjTa8V6Rex58owfF07YA6LDzgWoxxPGeOOIT5pauFtgSo+9a5T
-	xWDnL+YJwNFLs5olFlHKzhDSJWsEpUcJGs/6DOrUL4cyixcMuVN7KffFe6Hmoj+xkf7xvWuXObm
-	Hi4O86/SZ32oW9XfDGS1DZH4kpToSUc0P8tZLO+zIlA88N1astTJfx8nhMLe6Ua9KqHcwvT4H1t
-	IbYiGXYH7arLDyKD9NsQTg/DlnwnSekJAIE8wUdiYAOdXWeDkP2jL9F5g6/Wbz1frmri1UYifpL
-	Rb1+mfVXy2ZxU1mPX2y+zuaJYCFhNi1Bug==
-X-Received: by 2002:a05:690c:6986:b0:8b4:c469:bfcc with SMTP id 00721157ae682-8b5204ba6aamr102447947b3.65.1795884829232;
-        Sat, 28 Nov 2026 08:53:49 -0800 (PST)
-Received: from [127.0.0.1] ([134.138.59.129])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52034f7absm107693107b3.41.2026.11.28.08.53.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:53:48 -0800 (PST)
-Message-Id: <619101d5e124115a43faf51c84655b7b99a431dd.1795884822.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2509.v4.git.git.1795884822.gitgitgadget@gmail.com>
-References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
-	<pull.2509.v4.git.git.1795884822.gitgitgadget@gmail.com>
-From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 28 Nov 2026 16:53:42 +0000
-Subject: [PATCH v4 3/3] status: report when submodule URLs are out of sync
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=JwYyPn/a;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cR/QphwG
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 768F11400234
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 12:12:20 -0500 (EST)
+Received: from ams-imap-15 ([10.64.2.35])
+  by ams-compute-01.internal (MEProxy); Sat, 28 Nov 2026 12:12:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1795885939;
+	 x=1795972339; bh=Fkh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=; b=
+	JwYyPn/ab2/owgM1voCmk89Tmqmvsd00n3vyQhPLZXWxDXFMEovdRlwnvfqxs0kf
+	p9bYfkzbQQSjzwXnMTgaFwRY3V71vbmIOcP5h0wd+Q22GLnPmc7gj/MX3rEKrqg/
+	CWhkD5cIrvoz5fvS8lHhlCTDvBJoKhMslANyIzaKhgYKK49/b3Khs3iv7TcvuDgI
+	ux6CzRW2RwvKzg2kkI3YgBliMMcqq2ujlKPYxfM6yr+04zv7SU2qBcPqM13/Y74/
+	IJccKAtsspW40q/srRSG1gOaaLND7Pw8nlxZzLUBb2T9+YOZZcBsmpqnBso225M5
+	iTiQ4xGGdDdOCHUppOyc5A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795885939; x=1795972339; bh=F
+	kh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=; b=cR/QphwGy45WGxATG
+	J3xqH2MC5Xnq0LeTR8Dt61OX4B63NXgd37Xwf+swT46i0SmDAKE1VwkcBpjgPimV
+	GCBaGIf7ky/rZugFJHxFxn0bc+G+QeFnGSBr78mywJBC66uam5Er2OyQdabqcrqc
+	64+M71KMh5FSsIfZ2B9ij9LfB32LqjfgGFs53QZcauErwck9RoUVJSVYmpcyh1o0
+	yuKBJep+sTbq8FEXjAeOKgg7gr/YlP+hcKU5oSSQeGPx+XCqBxUzRsF8mdI/H4C9
+	9hw1nuVCyJlSQTIbJ9eX7Ao6MMgTxAiykS69HzW1zk6Wg5QIIxnUZWVppf90sU4X
+	TmKqg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795885939; d=fastmail.com;
+	mf=PGtyaXN0b2ZmZXJoYXVnc2Jha2tAZmFzdG1haWwuY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:eeaJNj6H5vwQ+yBqNIAqru5JBd4s37BPwWxnBw3v8ZHspcK
+	JOs1zfAMElRf1I1OUxg8HCZHjfAXVDXuP0M8V9qkPB34CdxG9bGpcAi+UvgVXmWQ
+	jQCJJZWlWEp2Lte5UaypUY7XaAfinakx5mfD9V3rFJnH4E4dn8Jv/UdkX17oAFj2
+	YllLsfOKec5FDrQwqqeW0jUivEoUTM4pSjv6iddc1tLwj/h+G58rukDEkV7j9qYa
+	QqEJvL7aVLG6sN8MiGsWpf3FS2S7JyM0KWEPdXTve5axtEWJ4mm+1xJGdo6fVmiW
+	Gp+WY7opapSpBZ7DTZMsMf1ffsH3hSN0jIbsLAg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:zE+uiVpVD1sUtr4sJ4svkSV0IEoqW6Jo7Z5NzwLXWk0=:N/T5+iYbgJ1iQu58a9bWnaZAjZ2hdD0JkjOsHiy8PA8=;
+X-ME-Sender: <xms:cgsLayC3uUpYi1Ubu-K0HeWPhNmr48gRj85Gs6WY5JVkQT31JRgYho8>
+    <xme:cgsLa3WMqBjFY6Ez266XvbU9zzJSOr2uZMVMuqv2I9d2QcfDrnp9wRYnoL025HGYL
+    8OqM2id_cgJnKw-LDIfVHbVw1P_8Fltnvq96fAG6pG6sWS7NjvcqgM>
+X-ME-Proxy-Cause: dmFkZTFmmVCT6wz2NV96rkgReWyjiGdI+1KusHJ5YY5u2we7MQ6Z3/nTJpl+0lZUyrkjG/
+    ZqD6aM2ZcDpi41liUadrcY6Ktura14++dKHozaRSy8ELRCYIwBIXwDOUy45tGuNbsppIYt
+    dfQAcc1eQ7xQXDpW4y/e2hGr81Zu8jqwrjXO7HAOYtcZ47n0u2YLU/4rJUegdsahwidZc6
+    GJgBuuB2a7S526Rj1CxJfv9it+wzHTFGIGnQ8n0pwSBAg2azn9jJ4xgK8wnkxWPMHRZqOP
+    dXk17akzcdrQcYcaXJAh9FSgliYkB8mjAu5xFiJkb3LNpjSDkDxy8KpexGVZ10Mjr0pyJF
+    XHEx/1kHwENtabj4illQBcrzran9o+TJxmWL3FDodv3VhmWIS95YyHsCknCWrnsE++9Tak
+    5LmGs63eAM76RYMdhxBiZcKYZXo2DF7BBvyasZfXFA32WziH5S7k1tCJ/5vV7FRZwv6nVG
+    Rs6JFC6plb46+cw5Fp8bJ0/0dbSpgupVN4eaYcZJcNZCNQo0Sw0tFY8xuu+pJEWXkYF5q+
+    zPzLVCpj2dmuV1lc/kK1NlmhyN37RwicLqnU8uaxay5WCkRPDhylGUHmgEZ24ubjZIMX4i
+    W00s9/rJbeaLqslDxTH170kOO7S8JNyCTLjHXyIjh99F1rExDCTSKKZOb21w
+X-ME-Proxy: <xmx:cgsLa_TgXPxgpEryzU3TGDEGhlXvVBJ8x6Zh_bqZ3cazF9o_6H5Kmw>
+    <xmx:cgsLawuBDEcHS84Ce3l6mZYKPHxUU-Ev90tMtkzqT3H0H11fDfpYNA>
+    <xmx:cgsLaxvJi53wjHkyo3DfnPPFk-77CBKyrlvje_KaG5_tuwGClpVv9g>
+    <xmx:cgsLa2zPwTtkML4FzfOI4uSMkvakkHH8DbQb5jlhlFR48WRHQAAvxA>
+    <xmx:cwsLaxmIdDoPmXsZQqKcgZruG1xpbZrCvAS5moa7AHNar13Gimj_R8L2>
+Feedback-ID: i8b11424c:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E349222C009C; Sat, 28 Nov 2026 12:12:17 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,341 +115,212 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: AlYZHBqOGPC7
+Date: Sat, 28 Nov 2026 18:11:57 +0100
+From: "Kristoffer Haugsbakk" <kristofferhaugsbakk@fastmail.com>
 To: git@vger.kernel.org
-Cc: Alessio Attilio <attilio.alessio@protonmail.com>,
-    Alessio Attilio <attilio.alessio@protonmail.com>
+Message-Id: <74409b35-70c8-4ab3-948d-3541435b6db4@app.fastmail.com>
+In-Reply-To: <0AB3AB52-1F14-4C72-ABE8-46B635F463CE@gmail.com>
+References: <0AB3AB52-1F14-4C72-ABE8-46B635F463CE@gmail.com>
+Subject: Re: [RFC] git task: grouping commits into named units of work
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Alessio Attilio <attilio.alessio@protonmail.com>
+On Fri, Nov 27, 2026, at 00:44, Hamdan wrote:
+> Hi all,
+>
+> I'd like to share an early idea and hear whether it makes sense for Gi=
+t.
+>
+> The idea
+>
+> Most of the time, developers (and now AI coding agents) work in
+> discrete tasks: adding a payment gateway to an existing app, building a
+> versioned update system, and so on. While doing a task, we commit
+> periodically as we hit milestones, so the work stays saved and
+> traceable.
+>
+> Today, if you want those commits to read as one unit later, you usually
+> create a branch or worktree, commit there, then bring it back into main
+> with a rebase, a merge, or a pull request. In a commit graph it looks
+> like this: the branch splits off at commit 187, runs through to 247,
+> and merges back into main at 248.
+>
+> What I'm proposing is a native Task primitive that gives you the
+> grouping without the branching:
+>
+>     git task start "add payment gateway"
+>     git commit ...
+>     git commit ...
+>     git task done
+>
+> A task is a box around a unit of work. You can stay on main the whole
+> time. When you look at history later, commits 187 to 247 show up as one
+> task that you can collapse or expand, like a collapsible list, so it's
+> clear what was built there.
 
-When the URL in .gitmodules differs from the cached URL in the
-superproject config, git status can help users discover that
-submodule operations may use a stale location. Resolve relative
-URLs the same way as git submodule sync does.
+You should write what you want to achieve first and then how it works.
 
-For populated submodules, compare the default remote URL as well.
-If it matches neither the cached URL nor the newly declared URL,
-treat it as a local customization and do not suggest a sync that
-would overwrite it. Multiple remote URLs are also treated as a
-customization.
+=E2=80=A2 =E2=80=9CYou can stay on main=E2=80=9D=E2=80=94so it=E2=80=99s=
+ like a branch, but different?
+=E2=80=A2 =E2=80=9Cthat you can collapse and expand=E2=80=9D=E2=80=94you=
+ can collapse and expand (sort
+  of) the history according to merges, `--first-parent`, and so on
 
-Emit the warning on standard error for long, short, and porcelain
-formats. Respect pathspecs and suppress the check only when
---ignore-submodules=all (or its bare form) is given. Run the check
-only for git status, not other users of the wt-status machinery.
+What I often see is that people want this:
 
-Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
----
- Documentation/git-status.adoc |  12 ++++
- builtin/commit.c              |   1 +
- t/t7508-status.sh             | 100 ++++++++++++++++++++++++++++
- wt-status.c                   | 120 ++++++++++++++++++++++++++++++++++
- wt-status.h                   |   1 +
- 5 files changed, 234 insertions(+)
+=E2=80=A2 Person A: I would like a sort of subcommit: it=E2=80=99s less =
+important than a
+  mainline (`--first-parent`) commit. You can hide it if you want. Or
+  show it.
+=E2=80=A2 Person B: Oh, but you can use merges for that
+  =E2=80=A2 (The most =E2=80=9Cdiligent=E2=80=9D approach is to rebase t=
+he branch against
+    upstream before the non-fast forward merge, so the first parent of
+    the merge commit is the same parent as the first commit =E2=80=9Con =
+the
+    branch=E2=80=9D. This approach is an alternative to having all commi=
+ts on
+    mainline without any merge commits. It won=E2=80=99t work for workfl=
+ows
+    where you might fix an old bug on top of the buggy commit and then
+    merge it into five release branches.)
 
-diff --git a/Documentation/git-status.adoc b/Documentation/git-status.adoc
-index 9acca52bfb..6e997fbef0 100644
---- a/Documentation/git-status.adoc
-+++ b/Documentation/git-status.adoc
-@@ -22,6 +22,18 @@ are what you _would_ commit by running `git commit`; the second and
- third are what you _could_ commit by running `git add` before running
- `git commit`.
- 
-+When a submodule's URL in `.gitmodules` differs from the URL cached in
-+`.git/config`, `git status` warns that `git submodule sync` can update the
-+cached URL. For a populated submodule, the warning is suppressed when its
-+default remote URL differs from both URLs, since syncing would overwrite a
-+customized remote. Relative URLs are resolved as `git submodule sync`
-+resolves them.
-+
-+The warning is written to standard error in long, short, and porcelain
-+formats, and is limited to submodules matched by the pathspec. It is
-+suppressed when `--ignore-submodules` or `--ignore-submodules=all` is
-+specified.
-+
- OPTIONS
- -------
- 
-diff --git a/builtin/commit.c b/builtin/commit.c
-index 36e47e18ed..577b097aa0 100644
---- a/builtin/commit.c
-+++ b/builtin/commit.c
-@@ -1636,6 +1636,7 @@ struct repository *repo UNUSED)
- 
- 	s.ignore_submodule_arg = ignore_submodule_arg;
- 	s.status_format = status_format;
-+	s.check_submodule_urls = 1;
- 	s.verbose = verbose;
- 	if (no_renames != -1)
- 		s.detect_rename = !no_renames;
-diff --git a/t/t7508-status.sh b/t/t7508-status.sh
-index e10c961268..ce85920380 100755
---- a/t/t7508-status.sh
-+++ b/t/t7508-status.sh
-@@ -921,6 +921,106 @@ test_expect_success 'setup status submodule summary' '
- 	git add sm
- '
- 
-+test_expect_success 'status reports submodule URL mismatch' '
-+	test_when_finished "rm -rf url-test" &&
-+	test_create_repo url-test/source &&
-+	test_commit -C url-test/source initial &&
-+	test_create_repo url-test/super &&
-+	git -C url-test/super -c protocol.file.allow=always \
-+		submodule add "$PWD/url-test/source" module &&
-+	git -C url-test/super commit -m "add submodule" &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super config -f .gitmodules submodule.module.url \
-+		"$PWD/url-test/updated-source" &&
-+	git -C url-test/super status --porcelain >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	cat >url-test/editor <<\EOF &&
-+#!/bin/sh
-+echo "status test commit" >"$1"
-+EOF
-+	chmod +x url-test/editor &&
-+	echo staged >url-test/super/staged &&
-+	git -C url-test/super add staged &&
-+	test_set_editor "$PWD/url-test/editor" &&
-+	git -C url-test/super commit >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super status --short >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super status --porcelain=v2 >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super status --ignore-submodules=none >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super status --ignore-submodules=dirty >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super status --ignore-submodules=all >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super status --ignore-submodules >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super status -- .gitmodules >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super status -- module >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	test_grep "git submodule sync" url-test/err &&
-+	git -C url-test/super submodule sync &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super remote add origin ../source-parent &&
-+	git -C url-test/super config -f .gitmodules submodule.module.url \
-+		../relative-source &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super submodule sync &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super config -f .gitmodules submodule.module.url \
-+		../another-relative-source &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err &&
-+	git -C url-test/super submodule sync &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super/module config remote.origin.url \
-+		"$PWD/url-test/fork" &&
-+	git -C url-test/super config -f .gitmodules submodule.module.url \
-+		../fork-source &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super/module config --add remote.origin.url \
-+		"$PWD/url-test/another-fork" &&
-+	git -C url-test/super config -f .gitmodules submodule.module.url \
-+		../another-fork-source &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/super/module config --unset-all remote.origin.url &&
-+	git -C url-test/super config --add submodule.module.url \
-+		"$PWD/url-test/another-configured-source" &&
-+	git -C url-test/super status >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err
-+'
-+
-+test_expect_success 'status compares relative submodule URLs only once' '
-+	test_when_finished "rm -rf url-test" &&
-+	test_create_repo url-test/relative-source &&
-+	test_commit -C url-test/relative-source initial &&
-+	test_create_repo url-test/relative-super &&
-+	git -C url-test/relative-super -c protocol.file.allow=always \
-+		submodule add "$PWD/url-test/relative-source" module &&
-+	git -C url-test/relative-super commit -m "add submodule" &&
-+	git -C url-test/relative-super remote add origin ../a/b &&
-+	git -C url-test/relative-super config -f .gitmodules \
-+		submodule.module.url ../mod1 &&
-+	git -C url-test/relative-super submodule sync &&
-+	git -C url-test/relative-super status >url-test/actual 2>url-test/err &&
-+	test_must_be_empty url-test/err &&
-+	git -C url-test/relative-super config -f .gitmodules \
-+		submodule.module.url ../mod2 &&
-+	git -C url-test/relative-super status >url-test/actual 2>url-test/err &&
-+	test_grep "module.*different URL" url-test/err
-+'
-+
- test_expect_success 'status submodule summary is disabled by default' '
- 	cat >expect <<EOF &&
- On branch main
-diff --git a/wt-status.c b/wt-status.c
-index 238bb48643..84fb985a4e 100644
---- a/wt-status.c
-+++ b/wt-status.c
-@@ -3,6 +3,8 @@
- 
- #include "git-compat-util.h"
- #include "advice.h"
-+#include "abspath.h"
-+#include "config.h"
- #include "wt-status.h"
- #include "object.h"
- #include "dir.h"
-@@ -23,6 +25,8 @@
- #include "remote.h"
- #include "refs.h"
- #include "submodule.h"
-+#include "url.h"
-+#include "submodule-config.h"
- #include "column.h"
- #include "read-cache.h"
- #include "setup.h"
-@@ -2692,8 +2696,124 @@ static void wt_porcelain_v2_print(struct wt_status *s)
- 	}
- }
- 
-+static int submodule_has_custom_remote_url(struct repository *repo,
-+					  const char *path,
-+					  const char *gitmodules_url,
-+					  const char *config_url)
-+{
-+	struct repository subrepo = { 0 };
-+	const struct string_list *remote_urls = NULL;
-+	const char *remote;
-+	const char *remote_url;
-+	char *key, *up_path, *config_remote_url, *gitmodules_remote_url;
-+	int error_code, ret = 0;
-+
-+	if (!is_submodule_populated_gently(path, &error_code))
-+		return 0;
-+
-+	if (repo_submodule_init(&subrepo, repo, path,
-+				null_oid(repo->hash_algo)) < 0) {
-+		repo_clear(&subrepo);
-+		return 0;
-+	}
-+
-+	remote = repo_default_remote(&subrepo);
-+
-+	key = xstrfmt("remote.%s.url", remote);
-+	if (!repo_config_get_value_multi(&subrepo, key, &remote_urls) &&
-+	    remote_urls->nr == 1 &&
-+	    (remote_url = remote_urls->items[0].string)) {
-+		up_path = get_submodule_up_path(path);
-+		/*
-+		 * sync_submodule() stores a relative URL in the superproject's
-+		 * config without the submodule path prefix, but adds that prefix
-+		 * when storing the URL in the submodule's remote configuration.
-+		 */
-+		if (url_is_local_not_ssh(config_url) && !is_absolute_path(config_url)) {
-+			struct strbuf sb = STRBUF_INIT;
-+
-+			strbuf_addstr(&sb, up_path);
-+			strbuf_addstr(&sb, config_url);
-+			config_remote_url = strbuf_detach(&sb, NULL);
-+		} else {
-+			config_remote_url = xstrdup(config_url);
-+		}
-+		gitmodules_remote_url = resolve_submodule_url(repo, gitmodules_url,
-+							      up_path, 1);
-+		/*
-+		 * The submodule's remote URL may be a local fork. If it matches
-+		 * neither the old cached URL nor the new .gitmodules URL, leave it
-+		 * alone; syncing would overwrite that customization.
-+		 */
-+		ret = strcmp(remote_url, config_remote_url) != 0 &&
-+			strcmp(remote_url, gitmodules_remote_url) != 0;
-+		free(gitmodules_remote_url);
-+		free(config_remote_url);
-+		free(up_path);
-+	} else {
-+		/*
-+		 * Multiple URLs are a local customization; sync would replace
-+		 * them all with a single URL.
-+		 */
-+		ret = remote_urls && remote_urls->nr > 1;
-+	}
-+	free(key);
-+	repo_clear(&subrepo);
-+
-+	return ret;
-+}
-+
-+static void wt_status_check_submodule_urls(struct wt_status *s)
-+{
-+	int i;
-+
-+	if (s->ignore_submodule_arg &&
-+	    !strcmp(s->ignore_submodule_arg, "all"))
-+		return;
-+
-+	if (is_gitmodules_unmerged(s->repo->index))
-+		return;
-+
-+	for (i = 0; i < s->repo->index->cache_nr; i++) {
-+		struct cache_entry *ce = s->repo->index->cache[i];
-+		const struct submodule *sub;
-+		const char *config_url;
-+		char *key, *gitmodules_url;
-+
-+		if (ce_stage(ce) || !S_ISGITLINK(ce->ce_mode) ||
-+		    !ce_path_match(s->repo->index, ce, &s->pathspec, NULL))
-+			continue;
-+
-+		sub = submodule_from_path(s->repo, null_oid(s->repo->hash_algo),
-+					  ce->name);
-+		if (!sub || !sub->url || !is_submodule_active(s->repo, ce->name))
-+			continue;
-+
-+		key = xstrfmt("submodule.%s.url", sub->name);
-+		if (repo_config_get_value(s->repo, key, &config_url) || !config_url) {
-+			free(key);
-+			continue;
-+		}
-+		free(key);
-+
-+		gitmodules_url = resolve_submodule_url(s->repo, sub->url, NULL, 1);
-+		if (strcmp(config_url, gitmodules_url) &&
-+		    !submodule_has_custom_remote_url(s->repo, ce->name,
-+						     sub->url,
-+						     config_url))
-+			warning(_("submodule '%s' has a different URL in .git/config "
-+				  "than in .gitmodules\n"
-+				  "  run 'git submodule sync' to update it"), ce->name);
-+
-+		free(gitmodules_url);
-+	}
-+}
-+
- void wt_status_print(struct wt_status *s)
- {
-+	if (s->check_submodule_urls)
-+		wt_status_check_submodule_urls(s);
-+
- 	trace2_data_intmax("status", s->repo, "count/changed", s->change.nr);
- 	trace2_data_intmax("status", s->repo, "count/untracked",
- 			   s->untracked.nr);
-diff --git a/wt-status.h b/wt-status.h
-index e9fe32e98c..45eeb8b558 100644
---- a/wt-status.h
-+++ b/wt-status.h
-@@ -123,6 +123,7 @@ struct wt_status {
- 	unsigned colopts;
- 	int null_termination;
- 	int commit_template;
-+	int check_submodule_urls;
- 	int show_branch;
- 	int show_stash;
- 	int hints;
--- 
-gitgitgadget
+The conversation ends there if person A is fine with merges.
+
+But some are not, for some reason. They still want to make all commits
+on mainline while being able to expand and collapse them.
+
+>
+> Why it matters
+>
+> - Readability: on large codebases, history reads as a list of tasks
+> instead of a flat stream of commits.
+
+Many projects use pull requests where a merge on mainline means one
+finished task.
+
+>
+> - Lower friction: for beginners, small tasks, small teams, and
+> early-stage startups, "start a task, commit, finish the task" is
+> simpler than creating branches, switching context, rebasing, merging,
+> and managing merge commits or PR overhead.
+
+I notice that for tasks here you just start a task, do the work, then
+finish. But for branches you start them, do the work, *switch contexts*,
+*rebase*, ... you=E2=80=99re comparing a clean and perfect execution for=
+ tasks
+ with an imperfect, interrupted, and time-worn (rebase) approach with
+ branches.
+
+>
+> - Agents: an AI agent can open a task, checkpoint freely inside it,
+
+Like with branches.
+
+> and the whole task can be reviewed or reverted as one unit.
+
+Reviewed yeah. You can also =E2=80=9Crevert=E2=80=9D a branch by reverti=
+ng a
+merge. Although, I feel that reverting a merge is more advanced and has
+more caveats than reverting a single commit.
+
+But I am skeptical when people say that reverting whole tasks is
+important. Having to revert entire tasks suggests code churn, and
+frequent reverts lead to more maintenance burden. A revert is just a
+reversed diff, so the extra code change leads to the same issues with
+potential merge conflicts when multiple people are working together.
+
+>
+> Single-branch and multi-branch tasks
+>
+> A task doesn't have to be tied to one branch. It can live:
+>
+> - on a single branch, e.g. a feature built directly on main, even if
+> unrelated commits land in between;
+
+Next you propose using trailers to implement this. As such a task cannot
+be tied to a branch since a branch is a ref. So that=E2=80=99s fine.
+
+>
+> - across several branches, e.g. a fix on main that is also
+> cherry-picked to two release branches, or a feature with a backend part
+> and a frontend part on different branches. Four commits on four
+> branches, one task.
+
+Oh, here=E2=80=99s something that makes me glad that git(1) has not supp=
+orted
+some kind of persisted ID for commits beyond `git cherry-pick -x`;[1]
+it makes it *less tempting* to use cherry picks and whatnot to
+effectively duplicate commits for releases. Cherry picks are the
+copy=E2=80=93paste of Git. The commit graph is first-class and you can e=
+asily
+query for one commit being present in however many branches. Cherry
+picks (or equivalent) are just duplicated changesets: more costly to
+query for, you have to make sure to mark the origin, and they clutter
+the history when you go spelunking later (you might hit some commit that
+you were looking for, but it turns out that it=E2=80=99s the cherry pick=
+ on some
+release branch that you didn=E2=80=99t care about.[2])
+
+Making it easier to duplicate changesets is not a good thing.
+
+=E2=80=A0 1: A patch ID can identify a change, but I=E2=80=99m talking a=
+bout marking the
+     commit itself with it.
+=E2=80=A0 2: I imagine. Haven=E2=80=99t done much of that in anger.
+
+>
+> To support both, a task would be identified by an ID stored in each
+> commit (a trailer such as "Task: payment-gateway"), not by a commit
+> range. That ID survives rebase and cherry-pick, so Git could answer
+> "which commits belong to this task?" and "which branches has it landed
+> on?"
+
+The implementation is fine and aligns well with people=E2=80=99s apparen=
+t love
+for issue managers. I mean, so many people put issue keys in the commit
+message. They might as well put it in a `Task` trailer.
+
+Note: that `payment-gateway` task might come up again as the same string
+in two years time. Issue keys often work better in practice if you want
+a unique key since they use some prefix with an incrementing number.
+
+>
+> What this isn't
+>
+> This doesn't replace branches. Branches give isolation: your unfinished
+> work doesn't affect anyone until you merge it. Tasks only give
+> grouping. Larger teams that need review before code lands would still
+> use branches and PRs, and tasks could work alongside them.
+
+LLM waffling but okay. The branch =E2=80=9Cgrouping=E2=80=9D is implicit=
+, so I can see
+how the task grouping is different (explicit).
+
+>
+> I know related things exist: --no-ff merges read back with
+> --first-parent, commit trailers, GitButler's virtual branches, and
+> Jujutsu's change IDs. My feeling is that none of them make "this is one
+> task" a simple, first-class concept.
+
+Again, you have to work more on the motivation. There=E2=80=99s a lot of=
+ text
+here on agents, multi-branch setups, small teams, early stage startups=E2=
+=80=94a
+lot of talk about how it fits in with everything before it has been
+established how useful it is.
+
+Most people are in fact fine with most things being second
+class. Motivating raising it to being first class can be a tall order.
+
+>
+> This is an early concept, and I'm not sure it beats branches in every
+> case,
+
+But two paragraphs ago you said that it wasn=E2=80=99t supposed to beat
+(replace) branches.
+
+> but I think keeping the mental model this simple is worth
+> exploring. I'm happy to build a prototype first if that's the preferred
+> path.
