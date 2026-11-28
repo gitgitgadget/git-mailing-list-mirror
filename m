@@ -1,122 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795902065;
-	b=5iGP3irBWQKIVEFWfnXLUPm4Z+Xn9nwAC4dx5qZH8IfgXo/eM9i25XIWP4rBGkNTcQVU
-	 tv58qSm4c0Dgo5u7ItLMypggE22NmRhCd2ds8bFXXXHmrW2lGBnn6bowVtWqtKTICecHZ
-	 rKqscwu0mb/A2Fue7qx3cZcYeXB4EJmFVeOVBFPrkubx5CMLN1D9L+17iybJAaOkKofxu
-	 8u1uLAdYhM3xOURz3aS2zuiDbzu+ehc0/EdD9l4js9UuhOw8A+6wXQHdJTTKXu47vUEar
-	 q6Evcb1pGqxYmkfKS8JlCQjvRXn65tfRZk1/JmhegT6V2H8l1PStrThd1raZDttnvDQ==
+	t=1795903561;
+	b=lYzROnvHZBcVDbGDHhkTUeXhpqfuJTXKILAyfldF3cZKa6HftIl5o+upLeDV6650QGGr
+	 uKq5S7Rt7FaDPr6S5nxhVrXa0+78P5CTMJHYoAJaeuJf2a1gioiS/T+05qWLxWBAvC+fT
+	 34NC/jnWh4ZJ9j/J3BZr+G4EQ3CU0xq/uaGbPeGJJlTRzZa02WLs9Mz2SB7PQox/oG9x9
+	 SGiIfeRFUqE9J7OifincLYSZ9arsQxJv7Nadq7qx6tx9fTy1ZjEJjB0zSB90EmKhtWGrg
+	 zFB7+qCnVZgrRx/5kpbNanB8/C2QDXIouxo7eTJ6c/7IzkFPhz/hsux/4l8rQxqkPGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795902065;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=4BOMo1pS+YltNMo04V4f7jT6OmuQUZMTL9L4kozH0O0=;
-	b=AUf38tSKd/97AsgmCZMDLFBQmbcFVLpxaUpp8SyRCp2gmEfJ/ysfrtlQo4R1bZizRHpH
-	 Mot7DFM4ddGoi8GqbhKaC0Y+aSrah6DVE333Zb8AhRRJDqvQsfPlO2SIYWdgXS0dKgeba
-	 0u/3yy4nJl7qJiN3Qk/9dXksnuWlMnyOCDP9gcCVmAfg3MrY765MAKHf3JZOK/ysm/rrc
-	 mtsGBchEcQBl4GbuU0Yb6Hi18VyYTK6nRgMOdN2WmPaGlGO9zi5WYNVLz1/F2a4APaFxR
-	 dp01l2vzDsS/LKtZfQLS646+jQM4tKtK3aQ1zCRaFaWvz3KPKw/wnRPeOD1MwKp7CyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903561;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=Y2BgnUTbiYoXCwBBtyREDrFn+CW/eEzu5eGRM0ijmOQ=;
+	b=s6FpcZ1+TBoQXKU2ncGQUVd2fgVAJZ2oE2fFYQxFdhYFr5Oonz71qVj5gz/uF/HbuFPZ
+	 UBqFTeiZHnL1LbPvUh9ijeTXFs6wZyeVQk21OWbXueZYQGCooB8R8yan1u3HoIi68w1ND
+	 erKW0Gx37JHG5KkGXWtVOR09MqdAxyt6l2Bnd1gRQEuO/JDYbjecc/kKLnxhX5AdfMOAP
+	 9RY7IZ3q8fdr7J12USbJfxRCt/ipFqo6+U3AwPll1wSTZylH5DJ2rJBqKYZrBdGFucROn
+	 Axvahl1oVX6qSEeQO7CbtgBhehWd3eLVqK84BMvD6gCVIVzDMtDNx3VZhdkxkTh5k4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ZsnHrIHI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5sEUWFbP;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vddbLE+F;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE5C606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 21:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE5C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8940F606A321
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 22:06:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8940F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ZsnHrIHI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5sEUWFbP
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 1C31414001FC
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 16:41:04 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Sat, 28 Nov 2026 16:41:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1795902064; x=1795988464; bh=4BOMo1pS+Y
-	ltNMo04V4f7jT6OmuQUZMTL9L4kozH0O0=; b=ZsnHrIHIew6jjYkVs7smFINZ8Q
-	+DEoG5AjVpGP2QI7Rw5QmMgud/VI5eP4Zq8Iica6SHkgPHhL+yhctvt+FUqzuPFE
-	3UcuJ/avbbOq/79iwvkafkIS1a0fPdY7qBkeqOXm5xW760+JRPk1lpszKTQQX51e
-	wJB8f02FG5Rd7ZVd1cnQAu2VD2bDy71Nkky6jA4gXtfA8sEJqsn0olIa1HZcMo3L
-	WIdtB9KJsOzbq+VSC8xHGE8aWzB8SH7JCywhbZdZuPqLnuxKDUEokn5ZhgFSEzBa
-	SpoH1h6SmChM1qFLYhFbzLBDmr2gC84WZYnxGRTQnKxAbq+FAzUI9q58Fzyw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795902064; x=1795988464; bh=4BOMo1pS+YltNMo04V4f7jT6OmuQUZMTL9L
-	4kozH0O0=; b=5sEUWFbPaalLDzkBpRJ/SBEw73DtpFlDi5SebXIRWCAJfwA4480
-	TpI53MbB69UDqo9QzffqZs2mG7EvDCWzGRoBOMxk0nULdCAK+wA62kezrcgdM8x1
-	Q7yiAbVW4YFv19l+WZyp9J5zyE2K7LTSD9pfuLtLQFcYgNsvdYaEBw+9JHzq8zYk
-	1ySRNOG6wDvhvPzhpL5kq6cPjk0i5DFJP7Qma5GRCDH9wLd+MLBXmYgHDL4RMvDZ
-	IXNgzveryqryb2ng2LiewfXSADQPiqUhF5Y3EBwFpXfxHfn8DM7pTKJQ350gaHAK
-	bJXVBb3F8zu7B2pyAyQGoKcDfmfyCPanmmg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795902064; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:nNrHfsZVqN7AogUvgLEEGhq4e2+8V/QDqdYvOKUYQfP8sD4
-	QYHxwC0k7ZcvvK2354fPL5Bd/arRyHMbenT5rnjJ0PNeQ0vevMyZvCZ6/6ZzhraL
-	hV8hDucR6Z2B2yhcUCgJdfPSzYuTI9JWbcY++MlFnjtbIsEWCfPAAQd2P0+7QHu8
-	+5ajvuRy5aMdAgboZfjQtMLqjsY8P1FpovIfWKjDe2vN7Ai5I5IBP3hsxxP3SGaO
-	fAId/651/jqEII4S/TunM9mVN1HI4ZV18BATvt/rpGr/9/iK/ecPaovKxVj0FaL6
-	mEbmcCQJ1MdJlSgxqtV1+7SyCTNkOA7/ZipwAew==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:gIA5QJ2lmqObgHJo5XW8pRqsDTQDSWKKczMV4cFCnCc=:dGJv3as52rL7q0viQmt/8/cMk/jmkDq90GW7lHHVw0Q=;
-X-ME-Sender: <xms:b0oLa0AEPS1eLk9IfWttRIPBITy7x8aP3fOP1cj-rmRhV-MSfjK5fA>
-    <xme:b0oLa9Y1-ZoqMm_WxzE8K_lu-3nYMcxkKS8t8uPtvJzsWyObi_wdcSSahIk5QDwbU
-    cVJdvYx8YLK1Sl5ssEQhsosK7LooBsS4X7PsbJt31zKvgmCvTjbEek>
-X-ME-Received: <xmr:b0oLa_7C1Lp0LS-fth4SslyDNU_hHNrgEcriU8Sq5b96LjSk6_8wrjawtP74TZZHzsXndemYm5tfC_Ts2-SfmBYxmKE_jx4w9TR-zbA>
-X-ME-Proxy-Cause: dmFkZTGUSS4mUvcdz1YSRlnnx5rOOsaeeD0fxgz4v9N83e0EMHNYiA5YRKu64ZSBZ6eMT2
-    QRDXkV0cfTQorXtc2itqFOEeoFdaWg+4l25AGKcsGfrAbtVYy0rx9WjhY1xck++5GIos26
-    N4wprn+Qye8bibosdqoRNg/CylK4s3bqDkF1aEcQ+RG1d0v1JQ/HohJWqMvClaQ7h9WRhG
-    PeoK63B7p9pxFbbQ/OdUAA2qnmL/pjz80Mt7Ql7gr5P6m3Es525Yx7a1UdEF9gfWZDtCQ5
-    wVfcQkFZBmbVOiWA3/y7Hrn7aufIdkBxFgd8/EXVtm0jLpjY9x+U3gqIndnKx047gERCD1
-    9BkD5QtdVj+cazjbUhXall8YimOgxf8Pk2O3q1mny3gxUNgFITsI1Urc4QLkJHOKW2LHYC
-    lovTK7JUn2uZZNqVH+HpSuG5n217cQ9X1qdJ4T7Jc/tmIEpbaeotBS7uij0qMdoBA7Z65j
-    f5kpr5+ozAu8YeRxRCWFcaq+sxNJJgmdV9OlEnAi+VUhdK9NpE/DptAcDSd1qj06pVrRH/
-    fz/WBkRONKCQmRtSNqb1DSAbhMDK3r2ikvVY19eWTMXhfJsc2EHLkvsDtW7GeLL5dhtbuD
-    aOSKOSpVwyiQQv1m/NcweE2Y7im/43gn+xI/w5nWFpnOypribZ9BZkkul1IA
-X-ME-Proxy: <xmx:b0oLa2ZkkD-XDCl278BKnoeowKij1zCAduJvbeSOMJD6lw8_mKxInQ>
-    <xmx:b0oLa2ggzAGhjtledDz-aq4_5Kdz7exg3deJ9mgi9FeQRz8s4SYPwQ>
-    <xmx:b0oLa_-V4zz25tToj9qs2bSthhYTmBUZrU4nHvmtAhLuDIq6ALjyCQ>
-    <xmx:b0oLa5o_9ySye1lU0iyOq_NLOu3n0OuPdeSnp0bbY2Cyugv98WbEeg>
-    <xmx:cEoLayVNHjQKjZOrMpQLzz1Zx81VMUZro1ZYyIzQkrYI1JOEvQrX-wwo>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 28 Nov 2026 16:41:03 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "blanet via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  blanet <bupt_xingxin@163.com>,  Xing Xin
- <xingxin.xx@bytedance.com>
-Subject: Re: [PATCH v2] read-cache: hash the shared index even with
- index.skipHash
-In-Reply-To: <pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com> (blanet
-	via GitGitGadget's message of "Sat, 28 Nov 2026 09:27:19 +0000")
-References: <pull.2337.git.1795701443098.gitgitgadget@gmail.com>
-	<pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com>
-Date: Sat, 28 Nov 2026 13:41:01 -0800
-Message-ID: <xmqq7bhwvdle.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vddbLE+F
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso14248518c88.0
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 14:06:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795903559; x=1796508359; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y2BgnUTbiYoXCwBBtyREDrFn+CW/eEzu5eGRM0ijmOQ=;
+        b=vddbLE+F4G+1FAseSumTZg5lfelf9aXscyctjhp6jWyJGehbleop7pSwoJ9fSotHEq
+         NAZFBsfJjoe4KDwjd+5E+Ae0o0PKnsdM86GoYYIyxvOm8+Zj9W8gsdJN57Q+BWBTqHF9
+         FlK+wobYo70mMZCC545k/3IPbEGg6PfIMwW6HMBNBTO62Y79s6uYgcbNz98H6BO8Y0W1
+         xsGE11OLQtLm4Is3D7uFOZC9pZeHwsWSF5a7uC52rctHUr19hMWyE2Un8Nwp+ijTAIUD
+         YCu0XSd6cyTMvcur4JOVWM1/8DAc7Fr4KpBTc+YFdwX6gnW8K7V0Lt3IPWcpv+GT/kF9
+         ageA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795903559; x=1796508359;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y2BgnUTbiYoXCwBBtyREDrFn+CW/eEzu5eGRM0ijmOQ=;
+        b=qeFITIBxza8t8XC0pc38zRjL+K35AFob6Evv1zA6bTTncDGzaqzw/OX9UAXFFYpuWj
+         HyAYUzKrdHoXg1IB6J30L2bhqx6R7moGa9HJlaGJTZ0HVKeGJPjEv44VjNyRpK+ZZJtX
+         jbpLp1Wg/Kg15sR96zdIq6gSsZMx9rftBL2WIIQ/i9DkFJW3UY355PIVlOKavkUFPdcZ
+         Bj0bB6kZA2KbXrRR6cpaHl+8LKeggk8hhtMAB9XQqmP00l2a5UrtfweMgTFhCoLNyYZa
+         XzzhFdFPqakZJv1uZXSyDaFWobTJmTXgk9rK0kS7P89CvhrgfR4pfM/BYRoICg/j+snC
+         WZZA==
+X-Gm-Message-State: APuU4Z/EfUKIueljXEqDRPWBRJ37UaXOjjE30HPARTwopbEwUDgpgWxT
+	W+3EOGDy/9R2PklBTG7VuwdXEExi8U0RpZHGAQcuRGLY4Fb5rMkrKNnJi0s7Jc+x
+X-Gm-Gg: AZFdTZd96+2/B8zoigOjnCzuR0DcTKC2lIEq0/cXz5NlgO/cHc2KAt8TfcGH/OMCZxu
+	xtQ8qAkFvZis1z0fAuldietWdwvYYus9j8rkkeS/+rKYxcBvu723m5eILpL3z7znp5G+K0vHTYu
+	B4mgbPXiBWPewf4bx3psRsPiMFFeCsMUsrpetHPR/gCygy1gwpo/kgh1p82vI15JM1wiqiARtx6
+	b/ddd85iXWH7TbvdEEK7+r2J5LEC7xMh/Uyy5t+23hG37u0AYnR+gpms2JUcutpUGAqy+uekP+j
+	VZuUqVvGlNyNP88ZpLPVLr9yn05IkrB3tZFogn3bp9PpWJxpDVFCB3HUcpU0TCY+MgLtDW+xRaf
+	ahAO0NtowdbVthMn/fFVG8qwa7iLkhvxUfszkshZW0bky8PNrA83btVJsahMiX/6uheMcYFEGAV
+	E/HDZw7hzRkCT+F4Acox0dqN4fxK0LLtcgsYVQcoa9LK/8HGCj1WxAH4chUqiO3Am8+aspVlYQk
+	bFYuxRbRj0qnEK6eKmTBXeQv96Mksavho/fyuP6EjTkg91bN3nghoUUItcNkyslsNr877tMBdWt
+	L6n+t3Gse470y4RPdedy+Brfl9hbhHPdz84=
+X-Received: by 2002:a05:701b:4558:10b0:1b3:b4cf:8f18 with SMTP id a92af1059eb24-1b556926cfbmr29112197c88.41.1795903559219;
+        Sat, 28 Nov 2026 14:05:59 -0800 (PST)
+Received: from [127.0.0.1] ([52.160.138.198])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm109743781c88.9.2026.11.28.14.05.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 14:05:58 -0800 (PST)
+Message-Id: <pull.2306.v3.git.1795903557.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sat, 28 Nov 2026 22:05:53 +0000
+Subject: [PATCH v3 0/4] submodule: support worktree-specific configuration
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,46 +96,374 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
+    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-"blanet via GitGitGadget" <gitgitgadget@gmail.com> writes:
+When using multiple worktrees, submodule settings stored in the repository
+config are shared between all worktrees, even when they need to differ.
 
-> From: Xing Xin <xingxin.xx@bytedance.com>
->
-> The shared index of a split index is named after its trailing hash,
-> which the split index records in its "link" extension to find it.
-> Since ee1f0c242e (read-cache: add index.skipHash config option,
-> 2023-01-06), do_write_index() skips that hash for the shared index
-> too, so with index.skipHash and core.splitIndex both set, the shared
-> index is written as "sharedindex.<null OID>" and the split index
-> records a null OID as its base. Reading the index back, a null base
-> ...
-> This gives up index.skipHash on the file where skipping the hash would
-> save the most per write, as the shared index holds nearly all the
-> entries. But what index.skipHash saves is the hashing done on each
-> write, and the split index is designed to make writing a shared index
-> rare: once there is one, a new one is written only when more than
-> splitIndex.maxPercentChange of the entries (20% by default) are not
-> in it. The frequent writes are of the split index, which holds the
-> entries added or changed since the shared index was written, as well
-> as all the extensions, and still skips the hash.
+For example, different branches may use different URLs for the same
+submodule. More importantly, sharing submodule.<name>.gitdir causes
+submodule worktrees to share the same HEAD and index, even when the
+corresponding superproject worktrees record different commits for the
+submodule.
 
-The updated commit message explains both the failure mode and the
-trade-off clearly, without overstating the savings on split-index
-writes.
+This series makes submodule settings worktree-specific when
+extensions.worktreeConfig is enabled. It also keeps submodule.<name>.gitdir
+relative for linked worktrees, so it continues to work when the worktree is
+moved along with the main worktree.
 
-It is also worth checking how concurrent-update detection behaves when
-both features are active.  Suppose a repository has both core.splitIndex
-and index.skipHash enabled, and "git status" reads the split index and
-later calls repo_verify_index() before writing back.
+Included commits:
 
-Because do_write_locked_index() still writes the split index with
-skip_hash enabled, the split index has a null trailing hash on disk, and
-merge_base_index() does not overwrite '.oid' or '.file_stat' on the main
-index_state.  Thus verify_index_from() still sees a null '.oid' and
-falls back to index_file_unchanged() on .git/index, so concurrent
-updates are still detected correctly?  
+ * [1/4] Keep submodule.<name>.gitdir relative for linked worktrees.
+ * [2/4] Resolve symlinks in submodule.<name>.gitdir.
+ * [3/4] Store submodule settings in the worktree config when
+   extensions.worktreeConfig is enabled.
+ * [4/4] Make git submodule init copy an existing gitdir setting to the
+   current worktree config only when it belongs to that worktree.
 
-Likewise, "git fsck" runs read_index_from() with verify_index_checksum
-set, so verify_hdr() accepts the null trailer on .git/index while
-verifying the real hash on the shared index file.
+
+Changes in v3
+=============
+
+ * [1/4] Copy the path early, as relative_path may continue to use the
+   provided buffer
+ * [2/4] Add new commit to resolve symlinks in submodule.<name>.gitdir value
+ * [3/4] Handle duplicate submodule.<name>.gitdir on 'git worktree add'
+ * [3/4] Add more explanations
+ * [4/4] Resolve symlinks in submodule_git_dir_matches_current_worktree()
+
+
+Changes in v2
+=============
+
+ * Update the cover letter to better explain the problems this series
+   addresses.
+ * [1/3] Copy the string returned by worktree_git_path() early.
+ * [2/3] Expand the explanation in the commit message for why the gitdir
+   config is excluded from worktree add.
+ * [3/3] Explain the case where the repository config contains a gitdir
+   setting for another worktree, and warn when the setting is not copied.
+
+Included commits:
+
+ * [1/3] Keep submodule.<name>.gitdir relative for linked worktrees.
+ * [2/3] Store submodule settings in the worktree config when
+   extensions.worktreeConfig is enabled.
+ * [3/3] Make git submodule init copy an existing gitdir setting to the
+   current worktree config only when it belongs to that worktree.
+
+Yoichi NAKAYAMA (4):
+  submodule init: make submodule.<name>.gitdir relative for worktrees
+  submodule init: resolve symlinks in submodule.<name>.gitdir
+  submodule: store settings in worktree config when enabled
+  submodule init: copy submodule.<name>.gitdir to config.worktree
+
+ Documentation/config/extensions.adoc       |   9 +
+ Documentation/config/submodule.adoc        |  14 +-
+ Documentation/gitsubmodules.adoc           |  26 ++-
+ builtin/submodule--helper.c                | 211 ++++++++++++++++-----
+ builtin/worktree.c                         |  23 +++
+ t/t2405-worktree-submodule.sh              | 157 +++++++++++++++
+ t/t7425-submodule-gitdir-path-extension.sh | 147 +++++++++++++-
+ 7 files changed, 530 insertions(+), 57 deletions(-)
+
+
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2306%2Fyoichi%2Fsubmodule-with-worktree-v3
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2306/yoichi/submodule-with-worktree-v3
+Pull-Request: https://github.com/gitgitgadget/git/pull/2306
+
+Range-diff vs v2:
+
+ 1:  435ca42ec9 ! 1:  6ed1297d8f submodule: make submodule.<name>.gitdir relative for worktrees
+     @@ Metadata
+      Author: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+       ## Commit message ##
+     -    submodule: make submodule.<name>.gitdir relative for worktrees
+     +    submodule init: make submodule.<name>.gitdir relative for worktrees
+      
+     -    For a linked worktree, always keep `submodule.<name>.gitdir` relative
+     -    to ensure it continues to work when the worktree is moved along with
+     -    the main worktree. (This benefit also requires
+     -    worktree.useRelativePaths to be set to true.)
+     +    Currently, repo_git_path_append() can produce an absolute path when
+     +    running in a linked worktree or when GIT_DIR is set to an absolute
+     +    path. As a result, `submodule.<name>.gitdir` can be stored as an
+     +    absolute path.
+     +
+     +    Always store `submodule.<name>.gitdir` as a relative path to ensure
+     +    that it continues to work when the worktree is moved along with the
+     +    main worktree. The worktree must also use relative paths for this
+     +    benefit, which requires `worktree.useRelativePaths` to be set to true.
+      
+          Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+     @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct
+       static void create_default_gitdir_config(const char *submodule_name)
+       {
+      +	struct worktree *wt = get_current_worktree(the_repository);
+     -+	const char *modules_dir;
+     ++	const char *raw_modules_dir;
+      +	struct strbuf tmp = STRBUF_INIT;
+     ++	char *modules_dir;
+       	struct strbuf gitdir_path = STRBUF_INIT;
+       	struct git_hash_ctx ctx;
+       	char hex_name_hash[GIT_MAX_HEXSZ + 1], header[128];
+       	unsigned char raw_name_hash[GIT_MAX_RAWSZ];
+       	int header_len;
+       
+     --	/* Case 1: try the plain module name */
+     ++	raw_modules_dir = worktree_git_path(wt, "modules/");
+     ++	modules_dir = xstrdup(is_absolute_path(raw_modules_dir) ?
+     ++			      relative_path(raw_modules_dir, wt->path, &tmp) :
+     ++			      raw_modules_dir);
+     ++	strbuf_release(&tmp);
+     ++
+     + 	/* Case 1: try the plain module name */
+      -	repo_git_path_append(the_repository, &gitdir_path, "modules/%s", submodule_name);
+      -	if (!validate_and_set_submodule_gitdir(&gitdir_path, submodule_name)) {
+      -		strbuf_release(&gitdir_path);
+      -		return;
+     -+	modules_dir = worktree_git_path(wt, "modules/");
+     -+	if (is_absolute_path(modules_dir)) {
+     -+		modules_dir = relative_path(modules_dir, wt->path, &tmp);
+     -+	} else {
+     -+		strbuf_addstr(&tmp, modules_dir);
+     -+		modules_dir = tmp.buf;
+     - 	}
+     - 
+     -+	/* Case 1: try the plain module name */
+     +-	}
+      +	strbuf_addstr(&gitdir_path, modules_dir);
+      +	strbuf_addstr(&gitdir_path, submodule_name);
+      +	if (!validate_and_set_submodule_gitdir(&gitdir_path,
+      +					       submodule_name))
+      +		goto cleanup;
+     -+
+     + 
+       	/* Case 2.1: Try URI-safe (RFC3986) encoding first, this fixes nested gitdirs */
+       	strbuf_reset(&gitdir_path);
+      -	repo_git_path_append(the_repository, &gitdir_path, "modules/");
+     @@ builtin/submodule--helper.c: static void create_default_gitdir_config(const char
+      +
+      +cleanup:
+      +	strbuf_release(&gitdir_path);
+     -+	strbuf_release(&tmp);
+     ++	free(modules_dir);
+      +	free_worktree(wt);
+       }
+       
+ -:  ---------- > 2:  594eefeceb submodule init: resolve symlinks in submodule.<name>.gitdir
+ 2:  e816484923 ! 3:  f5d3f71748 submodule: store settings in worktree config when enabled
+     @@ Commit message
+      
+          Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+     + ## Documentation/config/extensions.adoc ##
+     +@@ Documentation/config/extensions.adoc: these config values on a per-worktree basis, and uses the
+     + worktree independently. See linkgit:git-sparse-checkout[1] for more
+     + details.
+     + +
+     ++Submodule configuration is also affected by this extension.
+     ++The `submodule.<name>.gitdir` variable must be worktree-specific, as
+     ++each worktree must use a separate gitdir for the same submodule.
+     ++Other submodule configuration variables may be shared between worktrees,
+     ++but Git commands that update submodule configuration store these
+     ++variables in the worktree-specific `config.worktree` file when this
+     ++extension is enabled, so that each worktree can have its own submodule
+     ++configuration.
+     +++
+     + For historical reasons, this extension is respected regardless of the
+     + `core.repositoryFormatVersion` setting.
+     +
+       ## Documentation/config/submodule.adoc ##
+     -@@ Documentation/config/submodule.adoc: submodule.<name>.gitdir::
+     +@@ Documentation/config/submodule.adoc: submodule.<name>.url::
+     + 	set, the presence of this variable is used as a fallback to indicate
+     + 	whether the submodule is of interest to git commands.
+     + 	See linkgit:git-submodule[1] and linkgit:gitmodules[5] for details.
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule init' and
+     ++	'git submodule sync' store this setting in each worktree's config.
+     ++	See linkgit:git-config[1] for details.
+     + 
+     + submodule.<name>.update::
+     + 	The method by which a submodule is updated by 'git submodule update',
+     +@@ Documentation/config/submodule.adoc: submodule.<name>.update::
+     + 	and `pull.rebase` are more specific. It is populated by
+     + 	`git submodule init` from the linkgit:gitmodules[5] file.
+     + 	See description of 'update' command in linkgit:git-submodule[1].
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     ++	this setting in each worktree's config. See linkgit:git-config[1] for
+     ++	details.
+     + 
+     + submodule.<name>.branch::
+     + 	The remote branch name for a submodule, used by `git submodule
+     +@@ Documentation/config/submodule.adoc: submodule.<name>.active::
+     + 	commands.  This config option takes precedence over the
+     + 	submodule.active config option. See linkgit:gitsubmodules[7] for
+     + 	details.
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     ++	this setting in each worktree's config. See linkgit:git-config[1] for
+     ++	details.
+     + 
+     + submodule.<name>.gitdir::
+     + 	This sets the gitdir path for submodule <name>. This configuration is
+       	respected when `extensions.submodulePathConfig` is enabled, otherwise it
+       	has no effect. When enabled, this config becomes the single source of
+       	truth for submodule gitdir paths and Git will error if it is missing.
+      -	See linkgit:git-config[1] for details.
+     -+	When `extensions.worktreeConfig` is enabled, this setting is stored in
+     -+	each worktree's config. See linkgit:git-config[1] for details.
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     ++	this setting in each worktree's config. See linkgit:git-config[1] for
+     ++	details.
+       
+       submodule.active::
+       	A repeated field which contains a pathspec used to match against a
+      
+     + ## Documentation/gitsubmodules.adoc ##
+     +@@ Documentation/gitsubmodules.adoc: check if the submodule has any changes not published to any remote. The
+     + remotes are configured in the submodule as usual in the `$GIT_DIR/config`
+     + file.
+     + 
+     +- * The configuration file `$GIT_DIR/config` in the superproject.
+     +-   Git only recurses into active submodules
+     ++ * The configuration files `$GIT_DIR/config` and, when the
+     ++   `extensions.worktreeConfig` extension is enabled, `$GIT_DIR/config.worktree`
+     ++   in the superproject. Git only recurses into active submodules
+     +    (see <<ACTIVE_SUBMODULES,"ACTIVE SUBMODULES">> section below).
+     + +
+     + If the submodule is not yet initialized, then the configuration
+     +@@ Documentation/gitsubmodules.adoc: If the submodule has never been initialized, this is the only place
+     + where submodule configuration is found. It serves as the last fallback
+     + to specify where to obtain the submodule from.
+     + 
+     ++MULTIPLE WORKTREES
+     ++------------------
+     ++
+     ++When using multiple worktrees, it is recommended to enable the
+     ++`extensions.worktreeConfig` extension. Without this extension,
+     ++submodule configuration is shared between worktrees, which can
+     ++cause unexpected interactions. For example, if different branches
+     ++use different URLs for a submodule, a URL configured in one
+     ++worktree may be used by another worktree, preventing it from
+     ++fetching the required commits.
+     ++
+     ++Enabling this extension allows Git commands to store submodule
+     ++configuration in each worktree's `config.worktree` file, keeping
+     ++the configuration independent between worktrees.
+     ++
+     + [[FORMS]]
+     + FORMS
+     + -----
+     +@@ Documentation/gitsubmodules.adoc: The directory which is supposed to be the working directory is empty instead.
+     + +
+     + A submodule can be deinitialized by running `git submodule deinit`.
+     + Besides emptying the working directory, this command only modifies
+     +-the superproject's `$GIT_DIR/config` file, so the superproject's history
+     +-is not affected. This can be undone using `git submodule init`.
+     ++the superproject's configuration file (`$GIT_DIR/config` or
+     ++`$GIT_DIR/config.worktree`, depending on whether the
+     ++`extensions.worktreeConfig` extension is enabled), so the superproject's
+     ++history is not affected. This can be undone using `git submodule init`.
+     + 
+     +  * Deleted submodule: A submodule can be deleted by running
+     + `git rm <submodule-path> && git commit`. This can be undone
+     +
+       ## builtin/submodule--helper.c ##
+      @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct strbuf *gitdir_path,
+       		return 0;
+     @@ builtin/submodule--helper.c: static void deinit_submodule(const char *path, cons
+      +			char *key = xstrfmt("submodule.%s.active", sub->name);
+      +
+      +			repo_config_clear(the_repository);
+     -+			if (is_submodule_active(the_repository, sub->name))
+     ++			if (is_submodule_active(the_repository, path))
+      +				repo_config_set_worktree_gently(the_repository,
+      +								key, "false");
+      +			free(key);
+     @@ builtin/worktree.c: static void copy_filtered_worktree_config(const char *worktr
+      +				string_list_insert(&keys, var);
+      +		}
+      +		for_each_string_list_item(item, &keys) {
+     -+			if (repo_config_set_in_file_gently(the_repository,
+     -+							   to_file, item->string,
+     -+							   NULL, NULL))
+     ++			if (repo_config_set_multivar_in_file_gently(
+     ++				the_repository, to_file, item->string,
+     ++				NULL, NULL, NULL, CONFIG_FLAGS_MULTI_REPLACE))
+      +				error(_("failed to unset '%s' in '%s'"),
+      +				      item->string, to_file);
+      +		}
+     @@ t/t2405-worktree-submodule.sh: test_expect_success 'unsetting core.worktree does
+      +	)
+      +'
+      +
+     ++test_expect_success 'deinit overwrites active config (name != path)' '
+     ++	test_when_finished "rm -rf repo-wt-config" &&
+     ++	git clone "$base_path/origin/main" repo-wt-config &&
+     ++	(
+     ++		cd repo-wt-config &&
+     ++		git submodule update --init &&
+     ++		git mv sub sub_ &&
+     ++		git commit -m "move submodule" &&
+     ++		git config extensions.worktreeConfig true &&
+     ++		git worktree add wt &&
+     ++		cat .git/config >.git/expect-config &&
+     ++
+     ++		git submodule deinit sub_ &&
+     ++		test_cmp .git/expect-config .git/config &&
+     ++		echo "false" >expect &&
+     ++		git config --worktree submodule.sub.active >actual &&
+     ++		test_cmp expect actual &&
+     ++
+     ++		cd wt &&
+     ++
+     ++		git submodule deinit sub_ &&
+     ++		test_cmp ../.git/expect-config ../.git/config &&
+     ++		echo "false" >expect &&
+     ++		git config --worktree submodule.sub.active >actual &&
+     ++		test_cmp expect actual
+     ++	)
+     ++'
+     ++
+      +test_expect_success 'do not copy gitdir in config.worktree' '
+      +	test_when_finished "rm -rf copy-wt-config" &&
+      +	git clone "$base_path/origin/main" copy-wt-config &&
+ 3:  b5d203d014 ! 4:  3e2c161298 submodule init: copy submodule.<name>.gitdir to config.worktree
+     @@ Commit message
+      
+          Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+     + ## Documentation/config/submodule.adoc ##
+     +@@ Documentation/config/submodule.adoc: submodule.<name>.gitdir::
+     + 	has no effect. When enabled, this config becomes the single source of
+     + 	truth for submodule gitdir paths and Git will error if it is missing.
+     + 	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     +-	this setting in each worktree's config. See linkgit:git-config[1] for
+     +-	details.
+     ++	this setting in each worktree's config. If this setting already exists
+     ++	in the repository config, copy the value only if it belongs to the
+     ++	current worktree. See linkgit:git-config[1] for details.
+     + 
+     + submodule.active::
+     + 	A repeated field which contains a pathspec used to match against a
+     +
+       ## builtin/submodule--helper.c ##
+      @@ builtin/submodule--helper.c: struct init_cb {
+       };
+     @@ builtin/submodule--helper.c: struct init_cb {
+      +		return false;
+      +	}
+      +
+     -+	super = absolute_pathdup(repo_get_git_dir(the_repository));
+     ++	super = real_pathdup(repo_get_git_dir(the_repository), 1);
+      +	matches = starts_with(relative_path(submodule.buf, super, &tmp),
+      +			      "modules/");
+      +
+
+-- 
+gitgitgadget
