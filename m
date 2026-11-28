@@ -1,111 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795885942;
-	b=3+3zbkod9FENFeKO4iYNxzMGMhQafwVdLS/BZ/e8ZKajVbQWr26O+vhGiIy88KZlFgai
-	 VZ4+r5Ek6GM8GoSON9Gsbaw1UtGKKJ/eZ0bJDcFxQoziYtoKGsaY6Zj9+hsuMcbm4RAUk
-	 B2XiDEGn+ffBPlKJeBlWgYSPN5Cn79sPW5GuFZHXr/d0FvV2oXqcamPDl3TgfA0x1EzDW
-	 /im/mgW52YQdGRkaPXlQTtZq223LCdlpHg5Sfavf7Yh8f1fem0zg6WF3KlnX5FbstIXIM
-	 WanPwBkCdW0gla9DsB3nErkhSFA9vcF/hZ7KDE4oJgHRzH1PuCn9LdcUEZPO/jxjgZw==
+	t=1795889613;
+	b=OcW/Cc5N7ziLa5bbjuJYErIXysxULflSzUp61r7t9fQs+cZPzjc2MYbzX/LIfc/RntXW
+	 jmEkMma6mpd3KblzJkXIL96kGlNLW0BSAv/AMVhKliTppSoO4q6tItUKZVlCb9m/O6UCE
+	 v5H8t7RdZ16ZdZlr+vBtRNO0m1R1WApf6K607z7jkN4oMtwg0dgxk/yUl5kvuhujYysWZ
+	 3kEi34XQzgkjzZaarkG1qqFgktzlDYvnM/bPmTsRbTQUGHn2uGVp7V90wDHQnE3Jfnu4L
+	 vk3s+PqWKXbaID+EdsriQJi6TbPyw6tXXAi3+wPJytLDbTjyOCsfFJh4+vLDQ3lm8GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795885942;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Fkh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=;
-	b=2kjLj6Om6CoZ82mkqfurvPw7suF1I7/b5cGD0ldm6Oh+gtyoizLLBRMMV/K4lkM/U9IU
-	 /nprNnRlmqCJtErEXhzGIeTu8/gOU7E2Erva32gOJm8RJwpJZa0QUQq/DKDlicb/FzcLG
-	 Xl/7wJZd9zF1TWe78CpgVZaWWaJWP4pCz115blExi4X+maEvtA3ymjVM4V0IPg5q3czXG
-	 RdAuQmTUDq2pDHCR9UXDd2Xy/A9tYHgUHHgOV8RFuIIDf6HVbqhd3l4VrIhuk7/2l+LrR
-	 IhQ2N3tE2NRwmMox7SMmmmnLCX2jagzRMuTw6ofP8iRYeKm/T9dvQYIJPwSLW//szQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795889613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=iPCN9njAQScE/lHui76tqPKUniGB4HR3sJq5jmoYvFs=;
+	b=mauR2CoZePQjHnzy5UnCo+WVggQvb73DoefZLmY/ouEgCSI9ekwdwbnJhWIm7gbK0BYl
+	 1DYO9ODJJsTietFvvZIVcOagc2Wqyd1V+mmLaG6xGqBbkY0IfOaeKTzF19U50vYBYhyKb
+	 R4BZapLD8aHT1PniojVaEigBfFwlF/yRa/zTWiHGfAVyb4ObW6lhBhvrwyYCRMYpxwoaB
+	 qDMUv9Q4qF9PfKpeNAi+/bi/fmZsKkKqHTyPAf02R56O/g53TtQxcdcY3NwB7jc1TkF0D
+	 3XVNdjuv5FqjM2t1pSWiVEXubb053D1WGT5vbh7zJLi4om4n5EuUKNFSU/4swi+qK+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b="JwYyPn/a";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="cR/QphwG";
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VagI4NHY;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A4606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 17:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829A4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE356606A31C
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 18:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE356606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=JwYyPn/a;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cR/QphwG
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 768F11400234
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 12:12:20 -0500 (EST)
-Received: from ams-imap-15 ([10.64.2.35])
-  by ams-compute-01.internal (MEProxy); Sat, 28 Nov 2026 12:12:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1795885939;
-	 x=1795972339; bh=Fkh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=; b=
-	JwYyPn/ab2/owgM1voCmk89Tmqmvsd00n3vyQhPLZXWxDXFMEovdRlwnvfqxs0kf
-	p9bYfkzbQQSjzwXnMTgaFwRY3V71vbmIOcP5h0wd+Q22GLnPmc7gj/MX3rEKrqg/
-	CWhkD5cIrvoz5fvS8lHhlCTDvBJoKhMslANyIzaKhgYKK49/b3Khs3iv7TcvuDgI
-	ux6CzRW2RwvKzg2kkI3YgBliMMcqq2ujlKPYxfM6yr+04zv7SU2qBcPqM13/Y74/
-	IJccKAtsspW40q/srRSG1gOaaLND7Pw8nlxZzLUBb2T9+YOZZcBsmpqnBso225M5
-	iTiQ4xGGdDdOCHUppOyc5A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795885939; x=1795972339; bh=F
-	kh1WN0w7jmrzOVRrdhmyXwwhE7HTfZNB4ACr7w23qQ=; b=cR/QphwGy45WGxATG
-	J3xqH2MC5Xnq0LeTR8Dt61OX4B63NXgd37Xwf+swT46i0SmDAKE1VwkcBpjgPimV
-	GCBaGIf7ky/rZugFJHxFxn0bc+G+QeFnGSBr78mywJBC66uam5Er2OyQdabqcrqc
-	64+M71KMh5FSsIfZ2B9ij9LfB32LqjfgGFs53QZcauErwck9RoUVJSVYmpcyh1o0
-	yuKBJep+sTbq8FEXjAeOKgg7gr/YlP+hcKU5oSSQeGPx+XCqBxUzRsF8mdI/H4C9
-	9hw1nuVCyJlSQTIbJ9eX7Ao6MMgTxAiykS69HzW1zk6Wg5QIIxnUZWVppf90sU4X
-	TmKqg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795885939; d=fastmail.com;
-	mf=PGtyaXN0b2ZmZXJoYXVnc2Jha2tAZmFzdG1haWwuY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:eeaJNj6H5vwQ+yBqNIAqru5JBd4s37BPwWxnBw3v8ZHspcK
-	JOs1zfAMElRf1I1OUxg8HCZHjfAXVDXuP0M8V9qkPB34CdxG9bGpcAi+UvgVXmWQ
-	jQCJJZWlWEp2Lte5UaypUY7XaAfinakx5mfD9V3rFJnH4E4dn8Jv/UdkX17oAFj2
-	YllLsfOKec5FDrQwqqeW0jUivEoUTM4pSjv6iddc1tLwj/h+G58rukDEkV7j9qYa
-	QqEJvL7aVLG6sN8MiGsWpf3FS2S7JyM0KWEPdXTve5axtEWJ4mm+1xJGdo6fVmiW
-	Gp+WY7opapSpBZ7DTZMsMf1ffsH3hSN0jIbsLAg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:zE+uiVpVD1sUtr4sJ4svkSV0IEoqW6Jo7Z5NzwLXWk0=:N/T5+iYbgJ1iQu58a9bWnaZAjZ2hdD0JkjOsHiy8PA8=;
-X-ME-Sender: <xms:cgsLayC3uUpYi1Ubu-K0HeWPhNmr48gRj85Gs6WY5JVkQT31JRgYho8>
-    <xme:cgsLa3WMqBjFY6Ez266XvbU9zzJSOr2uZMVMuqv2I9d2QcfDrnp9wRYnoL025HGYL
-    8OqM2id_cgJnKw-LDIfVHbVw1P_8Fltnvq96fAG6pG6sWS7NjvcqgM>
-X-ME-Proxy-Cause: dmFkZTFmmVCT6wz2NV96rkgReWyjiGdI+1KusHJ5YY5u2we7MQ6Z3/nTJpl+0lZUyrkjG/
-    ZqD6aM2ZcDpi41liUadrcY6Ktura14++dKHozaRSy8ELRCYIwBIXwDOUy45tGuNbsppIYt
-    dfQAcc1eQ7xQXDpW4y/e2hGr81Zu8jqwrjXO7HAOYtcZ47n0u2YLU/4rJUegdsahwidZc6
-    GJgBuuB2a7S526Rj1CxJfv9it+wzHTFGIGnQ8n0pwSBAg2azn9jJ4xgK8wnkxWPMHRZqOP
-    dXk17akzcdrQcYcaXJAh9FSgliYkB8mjAu5xFiJkb3LNpjSDkDxy8KpexGVZ10Mjr0pyJF
-    XHEx/1kHwENtabj4illQBcrzran9o+TJxmWL3FDodv3VhmWIS95YyHsCknCWrnsE++9Tak
-    5LmGs63eAM76RYMdhxBiZcKYZXo2DF7BBvyasZfXFA32WziH5S7k1tCJ/5vV7FRZwv6nVG
-    Rs6JFC6plb46+cw5Fp8bJ0/0dbSpgupVN4eaYcZJcNZCNQo0Sw0tFY8xuu+pJEWXkYF5q+
-    zPzLVCpj2dmuV1lc/kK1NlmhyN37RwicLqnU8uaxay5WCkRPDhylGUHmgEZ24ubjZIMX4i
-    W00s9/rJbeaLqslDxTH170kOO7S8JNyCTLjHXyIjh99F1rExDCTSKKZOb21w
-X-ME-Proxy: <xmx:cgsLa_TgXPxgpEryzU3TGDEGhlXvVBJ8x6Zh_bqZ3cazF9o_6H5Kmw>
-    <xmx:cgsLawuBDEcHS84Ce3l6mZYKPHxUU-Ev90tMtkzqT3H0H11fDfpYNA>
-    <xmx:cgsLaxvJi53wjHkyo3DfnPPFk-77CBKyrlvje_KaG5_tuwGClpVv9g>
-    <xmx:cgsLa2zPwTtkML4FzfOI4uSMkvakkHH8DbQb5jlhlFR48WRHQAAvxA>
-    <xmx:cwsLaxmIdDoPmXsZQqKcgZruG1xpbZrCvAS5moa7AHNar13Gimj_R8L2>
-Feedback-ID: i8b11424c:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E349222C009C; Sat, 28 Nov 2026 12:12:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VagI4NHY
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94958650b09so868167785a.1
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 10:13:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795889612; x=1796494412; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iPCN9njAQScE/lHui76tqPKUniGB4HR3sJq5jmoYvFs=;
+        b=VagI4NHYUlEW4hM+E80OBr4vbJ7n8S3augxLNzf0DGQgh9kfR60ivIBbtPaUuQd/ou
+         XTDIjweETcZBaJ0FRLavvJ3foCdZEGfCyca2mDzWKDAFdym3IoCU1IQlRmIOoxTVfneN
+         ZvHwA/7mdXCKONg13wTfuWZhbHHB0EvFwVsFe9xap8i19xp3H0nt4Zi/f8UvTKHfByqx
+         oW8suqHgGXR4tez/MUEvqYUo4TlXCHuRCKOhN0OYGBTFB1bXl10L5UtoyLLEtdnR44PU
+         Q/WlwhT/6b00+mF8kFTgenM1oDXLx3shcjJMp46FXxubY7a/rMMhg/jPXJ55AjPKLTFg
+         tM9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795889612; x=1796494412;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iPCN9njAQScE/lHui76tqPKUniGB4HR3sJq5jmoYvFs=;
+        b=eNCtOeMs5mcO5sfkCUEyuEvYTmIkoPcsKf2KD2YIjuOIfecpREvi9ibUA8J++/IXiq
+         RhJSR1ZsEE0L4eQJVm44cPPvMEJwKd3qvLpXr+B4DwNatIzcBI1qUUQetItT9Tu0jqOJ
+         nVPjGU0R5xD89ViKLOU5432FVlLnACNKc0JGuYwU3HcqUE2StGa+2xbQr2QMXRdwNMY4
+         tiEbNJWWNpz8v/ZRKshmpxExz3BZ0qxRRJkYWL4cPSdOUL3aWNllE7SZWFbc/xRHc3TQ
+         UTUqcmxoPmIcB4frocBW6Yd4UM1uHuWLWegtPuvAuaHyIWEn9Abfo/3KovBxoo1oXxg/
+         Y7Lw==
+X-Gm-Message-State: APuU4Z+0Djdkq1iBvXIgvmYVfJLXb5qxjq6I9QKRB1bhoDKpo/PkX60d
+	gua/g+/epi8QYCm/tObpq4c2OGkSuW4WLZzLaZJV29B9T2AuRHRMnXv1oezc1g==
+X-Gm-Gg: AZFdTZcvbdAmDC6id3VVjtGuWQX9MfRUAXC5/UPQC8+bzS1wcgSljAu8B1sBowJI/S/
+	IymQjV3c12YFIStxYEs4yPqzo6wnpSeulGjWKx0LHYGAkGlTeg0+viL5A+rJ3f6Tm/jwwCGAIb5
+	hmkbED1tGhGB9ojQWoKXHKJCkU0+MEEGtS76Hk/D1f5KZp8TeSNpSV8dEb1ktZhaouSc9qpaZzf
+	t5hBtpNo9Jk00eMgl5V4TSfbjI73mxXVmoITo8jiU5hj5zdYk4M4hpzbgJvuOoqvJWcCwxszQSb
+	ZMedOHpCb7k2LnVm6HtISOZmV9TSdvBk+AbFS0YgkoHkvPfIeBQGJYRRP24pjoPtqn+kBk4jWIz
+	5OVyYcHxiO2fz1vTkwQ+jOzVNdhjvWSjOA8i+keYNyXwmxbxhIH6s9Ak0hJSzd6qtulFfQZ+yNz
+	ZrBIshJQooAYRAC5o8RnAzhvJ1nLsrIkt105TC5F5zXXcX0jtOVLSkRv+OvXFoBmVQdpT5F2PPl
+	WbcP9hwaTsTCYwKl6Yg1jyA9cQRZkplpOPluGbYxM+gXvuN2vr7SFN490ys+Po8Fu3hbP0IljDv
+	kntrvX4kJWY9pt7VwJ3tYhqI5XklHZ1u4NJZiUXEbj2Gb5boIgqQtj6p8vZo6EQmDWi0ancyQb4
+	=
+X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id af79cd13be357-949baa151a2mr5443143585a.64.1795889611522;
+        Sat, 28 Nov 2026 10:13:31 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-41-210-134.compute-1.amazonaws.com. [3.41.210.134])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb418241sm2093513285a.38.2026.11.28.10.13.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:13:30 -0800 (PST)
+Message-Id: <pull.2457.v2.git.git.1795889610538.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2457.git.git.1795632875345.gitgitgadget@gmail.com>
+References: <pull.2457.git.git.1795632875345.gitgitgadget@gmail.com>
+From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sat, 28 Nov 2026 18:13:30 +0000
+Subject: [PATCH v2] config: make the suggested "set" command safe to paste
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -115,212 +97,234 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlYZHBqOGPC7
-Date: Sat, 28 Nov 2026 18:11:57 +0100
-From: "Kristoffer Haugsbakk" <kristofferhaugsbakk@fastmail.com>
 To: git@vger.kernel.org
-Message-Id: <74409b35-70c8-4ab3-948d-3541435b6db4@app.fastmail.com>
-In-Reply-To: <0AB3AB52-1F14-4C72-ABE8-46B635F463CE@gmail.com>
-References: <0AB3AB52-1F14-4C72-ABE8-46B635F463CE@gmail.com>
-Subject: Re: [RFC] git task: grouping commits into named units of work
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Cc: Ben Knoble <ben.knoble@gmail.com>,
+    Phillip Wood <phillip.wood123@gmail.com>,
+    Harald Nordgren <haraldnordgren@gmail.com>,
+    Harald Nordgren <haraldnordgren@gmail.com>
 
-On Fri, Nov 27, 2026, at 00:44, Hamdan wrote:
-> Hi all,
->
-> I'd like to share an early idea and hear whether it makes sense for Gi=
-t.
->
-> The idea
->
-> Most of the time, developers (and now AI coding agents) work in
-> discrete tasks: adding a payment gateway to an existing app, building a
-> versioned update system, and so on. While doing a task, we commit
-> periodically as we hit milestones, so the work stays saved and
-> traceable.
->
-> Today, if you want those commits to read as one unit later, you usually
-> create a branch or worktree, commit there, then bring it back into main
-> with a rebase, a merge, or a pull request. In a commit graph it looks
-> like this: the branch splits off at commit 187, runs through to 247,
-> and merges back into main at 248.
->
-> What I'm proposing is a native Task primitive that gives you the
-> grouping without the branching:
->
->     git task start "add payment gateway"
->     git commit ...
->     git commit ...
->     git task done
->
-> A task is a box around a unit of work. You can stay on main the whole
-> time. When you look at history later, commits 187 to 247 show up as one
-> task that you can collapse or expand, like a collapsible list, so it's
-> clear what was built there.
+From: Harald Nordgren <haraldnordgren@gmail.com>
 
-You should write what you want to achieve first and then how it works.
+When "git config" is given "<key>=<value>" as a single argument and
+the value contains spaces, the suggested command does not work when
+pasted back into a shell:
 
-=E2=80=A2 =E2=80=9CYou can stay on main=E2=80=9D=E2=80=94so it=E2=80=99s=
- like a branch, but different?
-=E2=80=A2 =E2=80=9Cthat you can collapse and expand=E2=80=9D=E2=80=94you=
- can collapse and expand (sort
-  of) the history according to merges, `--first-parent`, and so on
+    $ git config status.comparebranches="@{upstream} @{push}"
+    error: missing value to set to the variable 'status.comparebranches=@{upstream} @{push}'
+    hint: did you mean "git config set status.comparebranches @{upstream} @{push}"?
 
-What I often see is that people want this:
+The shell splits the value into two arguments and the command fails
+with "wrong number of arguments".
 
-=E2=80=A2 Person A: I would like a sort of subcommit: it=E2=80=99s less =
-important than a
-  mainline (`--first-parent`) commit. You can hide it if you want. Or
-  show it.
-=E2=80=A2 Person B: Oh, but you can use merges for that
-  =E2=80=A2 (The most =E2=80=9Cdiligent=E2=80=9D approach is to rebase t=
-he branch against
-    upstream before the non-fast forward merge, so the first parent of
-    the merge commit is the same parent as the first commit =E2=80=9Con =
-the
-    branch=E2=80=9D. This approach is an alternative to having all commi=
-ts on
-    mainline without any merge commits. It won=E2=80=99t work for workfl=
-ows
-    where you might fix an old bug on top of the buggy commit and then
-    merge it into five release branches.)
+Quote the key and the value when they need it, and put the command
+on a line of its own the way other hints show commands, so it can be
+copied without the surrounding quotes:
 
-The conversation ends there if person A is fine with merges.
+    hint: did you mean:
+    hint:
+    hint:   git config set status.comparebranches '@{upstream} @{push}'
 
-But some are not, for some reason. They still want to make all commits
-on mainline while being able to expand and collapse them.
+Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+---
+    config: make the suggested "set" command safe to paste
+    
+    When git config <key>=<value> is given a value with spaces, the
+    suggested command fails when pasted back into a shell. Quote the key and
+    the value when they need it and put the command on its own line, the way
+    other hints show commands:
+    
+    $ git config status.comparebranches="@{upstream} @{push}"
+    error: missing value to set to the variable 'status.comparebranches=@{upstream} @{push}'
+    hint: did you mean:
+    hint:
+    hint: 	git config set status.comparebranches '@{upstream} @{push}'
+    
+    
+    Changes in v2:
+    
+     * Quote the suggested key and value with sq_quote_buf_pretty()
+       directly, without post-processing its output. A value like !git
+       status is now shown as ''\!'git status'.
+     * Add a test that a key with spaces is quoted.
+     * Drop the test for the ! alias value.
 
->
-> Why it matters
->
-> - Readability: on large codebases, history reads as a list of tasks
-> instead of a flat stream of commits.
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2457%2FHaraldNordgren%2Fconfig-set-hint-quote-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2457/HaraldNordgren/config-set-hint-quote-v2
+Pull-Request: https://github.com/git/git/pull/2457
 
-Many projects use pull requests where a merge on mainline means one
-finished task.
+Range-diff vs v1:
 
->
-> - Lower friction: for beginners, small tasks, small teams, and
-> early-stage startups, "start a task, commit, finish the task" is
-> simpler than creating branches, switching context, rebasing, merging,
-> and managing merge commits or PR overhead.
+ 1:  2aeb767b21 ! 1:  e3f2747c22 config: make the suggested "set" command safe to paste
+     @@ Commit message
+          The shell splits the value into two arguments and the command fails
+          with "wrong number of arguments".
+      
+     -    Quote the value when it needs it, and put the command on a line of
+     -    its own the way other hints show commands, so it can be copied
+     -    without the surrounding quotes:
+     +    Quote the key and the value when they need it, and put the command
+     +    on a line of its own the way other hints show commands, so it can be
+     +    copied without the surrounding quotes:
+      
+              hint: did you mean:
+              hint:
+     @@ Commit message
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+       ## builtin/config.c ##
+     -@@ builtin/config.c: static void check_argc(int argc, int min, int max)
+     - 	exit(129);
+     - }
+     - 
+     -+static void add_suggested_arg(struct strbuf *buf, const char *arg)
+     -+{
+     -+	struct strbuf quoted = STRBUF_INIT;
+     -+
+     -+	sq_quote_buf_pretty(&quoted, arg);
+     -+	if (strcmp(quoted.buf, arg) && !strchr(arg, '\''))
+     -+		strbuf_addf(buf, "'%s'", arg);
+     -+	else
+     -+		strbuf_addbuf(buf, &quoted);
+     -+	strbuf_release(&quoted);
+     -+}
+     -+
+     - static NORETURN void die_missing_set_value(const char *arg)
+     - {
+     - 	const char *last_dot = strrchr(arg, '.');
+      @@ builtin/config.c: static NORETURN void die_missing_set_value(const char *arg)
+       	char *prefix = eq ? xstrndup(arg, eq - arg) : NULL;
+       
+       	if (prefix && git_config_key_is_valid(prefix)) {
+      +		struct strbuf suggestion = STRBUF_INIT;
+      +
+     -+		add_suggested_arg(&suggestion, prefix);
+     ++		sq_quote_buf_pretty(&suggestion, prefix);
+      +		strbuf_addch(&suggestion, ' ');
+     -+		add_suggested_arg(&suggestion, eq + 1);
+     ++		sq_quote_buf_pretty(&suggestion, eq + 1);
+       		error(_("missing value to set to the variable '%s'"), arg);
+      -		advise(_("did you mean \"git config set %s %s\"?"),
+      -		       prefix, eq + 1);
+     @@ t/t1300-config.sh: test_expect_success 'invalid key' '
+      +	test_cmp expect err
+      +'
+      +
+     -+test_expect_success 'set with 1 arg of "key=value": suggestion keeps shell alias readable' '
+     ++test_expect_success 'set with 1 arg of "key=value": suggestion quotes key with spaces' '
+      +	cat >expect <<-EOF &&
+     -+	error: missing value to set to the variable ${SQ}alias.st=!git status${SQ}
+     ++	error: missing value to set to the variable ${SQ}branch.my topic.remote=origin${SQ}
+      +	hint: did you mean:
+      +	hint:
+     -+	hint: 	git config set alias.st ${SQ}!git status${SQ}
+     ++	hint: 	git config set ${SQ}branch.my topic.remote${SQ} origin
+      +	EOF
+     -+	test_must_fail git config alias.st="!git status" 2>err &&
+     ++	test_must_fail git config "branch.my topic.remote=origin" 2>err &&
+      +	test_cmp expect err
+       '
+       
 
-I notice that for tasks here you just start a task, do the work, then
-finish. But for branches you start them, do the work, *switch contexts*,
-*rebase*, ... you=E2=80=99re comparing a clean and perfect execution for=
- tasks
- with an imperfect, interrupted, and time-worn (rebase) approach with
- branches.
 
->
-> - Agents: an AI agent can open a task, checkpoint freely inside it,
+ builtin/config.c  |  9 +++++++--
+ t/t1300-config.sh | 49 +++++++++++++++++++++++++++++++++++++++++------
+ 2 files changed, 50 insertions(+), 8 deletions(-)
 
-Like with branches.
+diff --git a/builtin/config.c b/builtin/config.c
+index f786c0b123..736df8ba0f 100644
+--- a/builtin/config.c
++++ b/builtin/config.c
+@@ -218,9 +218,14 @@ static NORETURN void die_missing_set_value(const char *arg)
+ 	char *prefix = eq ? xstrndup(arg, eq - arg) : NULL;
+ 
+ 	if (prefix && git_config_key_is_valid(prefix)) {
++		struct strbuf suggestion = STRBUF_INIT;
++
++		sq_quote_buf_pretty(&suggestion, prefix);
++		strbuf_addch(&suggestion, ' ');
++		sq_quote_buf_pretty(&suggestion, eq + 1);
+ 		error(_("missing value to set to the variable '%s'"), arg);
+-		advise(_("did you mean \"git config set %s %s\"?"),
+-		       prefix, eq + 1);
++		advise(_("did you mean:\n\n\tgit config set %s"), suggestion.buf);
++		strbuf_release(&suggestion);
+ 	} else if (git_config_key_is_valid(arg)) {
+ 		error(_("missing value to set to the variable '%s'"), arg);
+ 	} else {
+diff --git a/t/t1300-config.sh b/t/t1300-config.sh
+index 16bb396b63..e7b5bde7af 100755
+--- a/t/t1300-config.sh
++++ b/t/t1300-config.sh
+@@ -470,15 +470,47 @@ test_expect_success 'invalid key' '
+ '
+ 
+ test_expect_success 'set with 1 arg of "key=value": valid key suggests split form' '
++	cat >expect <<-EOF &&
++	error: missing value to set to the variable ${SQ}pull.rebase=false${SQ}
++	hint: did you mean:
++	hint:
++	hint: 	git config set pull.rebase false
++	EOF
+ 	test_must_fail git config set pull.rebase=false 2>err &&
+-	test_grep "missing value to set to the variable .pull\\.rebase=false." err &&
+-	test_grep "did you mean .git config set pull\\.rebase false." err
++	test_cmp expect err
+ '
+ 
+ test_expect_success 'set with 1 arg of "key=value": implicit form suggests split form' '
++	cat >expect <<-EOF &&
++	error: missing value to set to the variable ${SQ}pull.rebase=false${SQ}
++	hint: did you mean:
++	hint:
++	hint: 	git config set pull.rebase false
++	EOF
+ 	test_must_fail git config pull.rebase=false 2>err &&
+-	test_grep "missing value to set to the variable .pull\\.rebase=false." err &&
+-	test_grep "did you mean .git config set pull\\.rebase false." err
++	test_cmp expect err
++'
++
++test_expect_success 'set with 1 arg of "key=value": suggestion quotes value with spaces' '
++	cat >expect <<-EOF &&
++	error: missing value to set to the variable ${SQ}status.comparebranches=@{upstream} @{push}${SQ}
++	hint: did you mean:
++	hint:
++	hint: 	git config set status.comparebranches ${SQ}@{upstream} @{push}${SQ}
++	EOF
++	test_must_fail git config status.comparebranches="@{upstream} @{push}" 2>err &&
++	test_cmp expect err
++'
++
++test_expect_success 'set with 1 arg of "key=value": suggestion quotes key with spaces' '
++	cat >expect <<-EOF &&
++	error: missing value to set to the variable ${SQ}branch.my topic.remote=origin${SQ}
++	hint: did you mean:
++	hint:
++	hint: 	git config set ${SQ}branch.my topic.remote${SQ} origin
++	EOF
++	test_must_fail git config "branch.my topic.remote=origin" 2>err &&
++	test_cmp expect err
+ '
+ 
+ test_expect_success 'set with 1 arg of "key=value": invalid key does not suggest split form' '
+@@ -494,9 +526,14 @@ test_expect_success 'set with 1 arg: variable name starting with digit is invali
+ '
+ 
+ test_expect_success 'set with 1 arg: digit-led section name is valid' '
++	cat >expect <<-EOF &&
++	error: missing value to set to the variable ${SQ}1foo.bar=baz${SQ}
++	hint: did you mean:
++	hint:
++	hint: 	git config set 1foo.bar baz
++	EOF
+ 	test_must_fail git config set 1foo.bar=baz 2>err &&
+-	test_grep "missing value to set to the variable .1foo\\.bar=baz." err &&
+-	test_grep "did you mean .git config set 1foo\\.bar baz." err
++	test_cmp expect err
+ '
+ 
+ test_expect_success 'set with 1 arg: subsection plus invalid variable name' '
 
-> and the whole task can be reviewed or reverted as one unit.
-
-Reviewed yeah. You can also =E2=80=9Crevert=E2=80=9D a branch by reverti=
-ng a
-merge. Although, I feel that reverting a merge is more advanced and has
-more caveats than reverting a single commit.
-
-But I am skeptical when people say that reverting whole tasks is
-important. Having to revert entire tasks suggests code churn, and
-frequent reverts lead to more maintenance burden. A revert is just a
-reversed diff, so the extra code change leads to the same issues with
-potential merge conflicts when multiple people are working together.
-
->
-> Single-branch and multi-branch tasks
->
-> A task doesn't have to be tied to one branch. It can live:
->
-> - on a single branch, e.g. a feature built directly on main, even if
-> unrelated commits land in between;
-
-Next you propose using trailers to implement this. As such a task cannot
-be tied to a branch since a branch is a ref. So that=E2=80=99s fine.
-
->
-> - across several branches, e.g. a fix on main that is also
-> cherry-picked to two release branches, or a feature with a backend part
-> and a frontend part on different branches. Four commits on four
-> branches, one task.
-
-Oh, here=E2=80=99s something that makes me glad that git(1) has not supp=
-orted
-some kind of persisted ID for commits beyond `git cherry-pick -x`;[1]
-it makes it *less tempting* to use cherry picks and whatnot to
-effectively duplicate commits for releases. Cherry picks are the
-copy=E2=80=93paste of Git. The commit graph is first-class and you can e=
-asily
-query for one commit being present in however many branches. Cherry
-picks (or equivalent) are just duplicated changesets: more costly to
-query for, you have to make sure to mark the origin, and they clutter
-the history when you go spelunking later (you might hit some commit that
-you were looking for, but it turns out that it=E2=80=99s the cherry pick=
- on some
-release branch that you didn=E2=80=99t care about.[2])
-
-Making it easier to duplicate changesets is not a good thing.
-
-=E2=80=A0 1: A patch ID can identify a change, but I=E2=80=99m talking a=
-bout marking the
-     commit itself with it.
-=E2=80=A0 2: I imagine. Haven=E2=80=99t done much of that in anger.
-
->
-> To support both, a task would be identified by an ID stored in each
-> commit (a trailer such as "Task: payment-gateway"), not by a commit
-> range. That ID survives rebase and cherry-pick, so Git could answer
-> "which commits belong to this task?" and "which branches has it landed
-> on?"
-
-The implementation is fine and aligns well with people=E2=80=99s apparen=
-t love
-for issue managers. I mean, so many people put issue keys in the commit
-message. They might as well put it in a `Task` trailer.
-
-Note: that `payment-gateway` task might come up again as the same string
-in two years time. Issue keys often work better in practice if you want
-a unique key since they use some prefix with an incrementing number.
-
->
-> What this isn't
->
-> This doesn't replace branches. Branches give isolation: your unfinished
-> work doesn't affect anyone until you merge it. Tasks only give
-> grouping. Larger teams that need review before code lands would still
-> use branches and PRs, and tasks could work alongside them.
-
-LLM waffling but okay. The branch =E2=80=9Cgrouping=E2=80=9D is implicit=
-, so I can see
-how the task grouping is different (explicit).
-
->
-> I know related things exist: --no-ff merges read back with
-> --first-parent, commit trailers, GitButler's virtual branches, and
-> Jujutsu's change IDs. My feeling is that none of them make "this is one
-> task" a simple, first-class concept.
-
-Again, you have to work more on the motivation. There=E2=80=99s a lot of=
- text
-here on agents, multi-branch setups, small teams, early stage startups=E2=
-=80=94a
-lot of talk about how it fits in with everything before it has been
-established how useful it is.
-
-Most people are in fact fine with most things being second
-class. Motivating raising it to being first class can be a tall order.
-
->
-> This is an early concept, and I'm not sure it beats branches in every
-> case,
-
-But two paragraphs ago you said that it wasn=E2=80=99t supposed to beat
-(replace) branches.
-
-> but I think keeping the mental model this simple is worth
-> exploring. I'm happy to build a prototype first if that's the preferred
-> path.
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+-- 
+gitgitgadget
