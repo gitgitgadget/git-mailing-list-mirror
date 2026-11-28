@@ -1,123 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905492;
-	b=QqMweltFwuptKP+D+Dg3Gr1R3ZR77ukTuNZwHHzPAz5VDK1DkuTnEsaCS3nKg2OdOBgw
-	 vZbpYe3KL7A+I1rTpSOJX4Q5jRdLWA646Y+tPoHdk4LCdux1uCleKafqFyqhNpsogP5qd
-	 75ywJKQsRq0YVhajo2ovZBSPDhnGYW2yznWUl4oM+HRfDBgALxDRUZiTrpLjQSumMfABI
-	 1XK7ju8r6z7ejdDz/WIxKe8J5zrysUCsaJ2A74jEMgu85uG/wnusSoDzVuH82ucHRdJXz
-	 Mo/2pPRdP/H42sVj7M7W6fZHXBRC5FHiiPgjXErFZWK6aBoIdngoDfYbDVWntBhk+Nw==
+	t=1795907204;
+	b=AvKPLuuo2aNSOnk8F2nWkgQHCLtG+4rympOtm5zQzTg8QzuXrsHoDkPk1uEFbi92LGii
+	 fWWOHEIpZhQVWVG47R2eTk+MCrVBCfaK6h/rYu86qwb9pHmJMajhoGIx1T9JOJ10pNzDy
+	 AP9e3uwkaMxb5QuOxc3Yb/Uqr4VqtS5xCg/YGxXRWMpIuG37zEJrzmR6y9+RyCDAUxeIE
+	 EgcQ7tSp09mPxUQ5vTflmt20SOTt+cpfwfVpeEfd00O12Re0Hm3flxcHs0MdH/PsVxu1D
+	 P2B8SND4IPcqNgqHBcKR7+miYrQHLsSvAfOCKjVxhmzzWJ6gHYEL1U+/jhr9zcbqKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905492;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ykF7uneJ7bcrLJfW/IiTJliu4rbao6Y9y7OOKM5VfIo=;
-	b=dF6WkEPgaWwQfSe2hQ5T1F3kNG/pM+DpwnOE6iqekxg6xcjvrryj43YJtTbIVC6fX9+H
-	 R/cA3ZhslvKtoRGKb81A7sIcOWX5n0DnnbzXSyUpaHvDLtSdhYlh13e4OcTa9LYoKXe4P
-	 15cjk9AbuRvdttk/Mbejg+jUxygKUV3CzbI1qXfndf1d4KsxIwHmDWAdgwbOESPHD5kjv
-	 zmCbr2FVQeggmcBfd4jp9NZHkRFH8tLNvKM+0QQxOlUyQp9kCikDLulL8iqQIOYsB9D4L
-	 nIt5A09m05+lIwhcVzVmdEx5gSrqiWdF/ntWp/kGpYxz0mPoVmnA2KDFxFRRP2El6dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795907204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
+	b=vobQqu4T6/5+EwGxytv4dAZHTI+6jttc7UQJR/UM6dfiAOl0yFhft/zZG36ufCT01bwH
+	 XBIyj9FNtUODk0+GZfsnD8wjm8z0yMP3WzIOtEH8hybWPaTpfBNXwg0a8U8Dk48wMmeb6
+	 ZKX8/LfBuUroRl9Sctj1dRlRX7BZgKYtcg8ZeduCZFCnmxoa2s5BJWGM2ZvVoQMCsyPZe
+	 shQyL6iAjYhCJTK0jFXj1/AlA9ZNm5biciibjPIhbdxSchswdYwbfxJahzVOpak6VnL7o
+	 DDqx/twHEG/k+aAGP2jfo4u30gbCiHtbonfa8nNGM1rMu5/ta0ddsuRkzfOYFhlZf5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=TlN+yw52;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oDMfdH+A;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9PwBEYP;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AAA606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 22:38:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AAA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC39606A31C
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 23:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC39606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=TlN+yw52;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oDMfdH+A
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0B033EC0A08
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 17:38:11 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-01.internal (MEProxy); Sat, 28 Nov 2026 17:38:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795905491;
-	 x=1795991891; bh=ykF7uneJ7bcrLJfW/IiTJliu4rbao6Y9y7OOKM5VfIo=; b=
-	TlN+yw52/kOFJx0pkNGg6PWaRMo+cDMCcxwmHNc4vZYcM2CG0mZ1xYtmjXQJrYCg
-	nCUYcSv6pm3XOyB+ieaTAyr6atZ9JGbWC6TINIPlr+Vl2FBTeizN+U2SswiFoNwc
-	0Fyx0juUAqt5TW/5H4NhzU7ndcpEBBwwVfnfxyAjWf/xHmwfVOoomX7Ged+W81F3
-	bGZgz8GDUOQYwYOY2wjMGxWPkUKEqHhHIabfhix5p2cJ1L4zUHB81Whd9ZpjnHkf
-	VW8uGBGyUgKJVGtTr+jw0kibLQifAfHemo2wUv51gqhfFtCHjt7x+gs3P4+jXwa+
-	u/oz7FgCJJQjNcfzduJuiA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795905491; x=
-	1795991891; bh=ykF7uneJ7bcrLJfW/IiTJliu4rbao6Y9y7OOKM5VfIo=; b=o
-	DMfdH+A7l6Ke/72iLQIyhqOa5swtM6yjnZMh53QYkFmhw3jsZZHQFkOQyaTPPUj4
-	VKnuOcPh/B6JMk8ZP0IocNRcsM7rLWTl8jelE9KuVuS2KSdFdpnV6mplnkXyMsvg
-	BbTCVPH4OB4ekxDdE+YAPjoVUqU5Csj+vppX52/SSSkpkTjsMffGU1n9+ZQqaOX+
-	4DDxqAg9pXW6X1q+rTQKISFEMYnS52+qylld9ofuhBFOphUL+YcQ8dNilr61VuDN
-	GmVijNthdJGzAkH8551whBv7tL7povp22OaPtIwmOAJ1R+XmgUxzXlydUl5XENMC
-	HrTO69HtMEAC4M/D/CtNw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795905491; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:DpV8NcRddoqb5lPCNeuupsk2O/GjySg3bbjHEuaM+JDAeSm
-	AWRVfOZkC2H9Ii+QQZcJL5Hsk2icgTn3U/hYQmbK7GXQH4kC+EQUXkmYwJLSMPfc
-	tGeCDrHNxgGbqXQ3XxEUEmncfJRt5ha2kSl24NUV5Nvz1GCr8IG9xubdzSBk4nrY
-	BQGAOOW43d/3iry2PJmdJwrrL0GmXE4LlLNPwSGsxMKrFzDaQgUDlqNyTGB/epk7
-	tKkzCEeTwwew0UQXKGCjpC2VepLCHBAMIBZvqO6rzeXPEKIz528RcJi8eWJeAsb9
-	UTNLMOpENjyCHWIXTgqQf+NpRtm+cjWFrgCSO/A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:nwNpmB9L5C1MiDHUuKfZeibiFatym9hDsBw/4/IFicU=:Ef+Uas4PWwv598aywVkRhtgpUsabb9Y6xErHpRc7Yfc=;
-X-ME-Sender: <xms:0lcLaz8lyFRbEKDBtmr7aka1CLHwe3aoxcd2yHNVR4Stpvbz8n90rg>
-    <xme:0lcLa3JtlJQUSpwBL_tWfCViYLWJhiXuMnSjki0I4rP5x3EfCgDfsiTFw6PBddkX4
-    eD44tFKhVeXiM0l23Ruuvn0sl5p2EV1kywU4xw3WTydM8G5Lya7Zw>
-X-ME-Received: <xmr:0lcLa-YNHZOZNYe220ZzRxWjSPRaSr6wmumbk8PdEk-D0kfBcAS4gpSKeUxBigwQES1l5zATNowCCwkNwftUK0GYz53TT7AyMs5NgC0>
-X-ME-Proxy-Cause: dmFkZTFaMT9J0W/C5ABZp93tpG49IzsyQRG1EaOs6HoyXgzZNDeu/ieFf5c2zHDeNq69HN
-    MePt7RmvQhzAnCcZO5A7FuD3nAlmbljMZK65PKCboVt0aHm/F0KsVcl55SXeNasH5bEeK/
-    6gd7AcVMdMUWGeDn93aqL3xIFY6lvvk8vman6jk1CEPzBF17Vh6EhQFNP9fCw0YK0QsFHb
-    hf/Fgq0i4bp4WBMpi/zsJNUsKJOb5bbsm67LWyW6TkgTWD+fgPhenutvft5QrijJjRz9eI
-    uT5WRaTneHPs9d6qcateOVD3zbvz6UpLVorn8lECBH1xYvTrxgtPqn0JMf28EAI/FKuFML
-    c+hQ5o7rBaMvFWa/F8JVqxcimaFkqhr+qBKwWC/4HqoYNUIg+IHdXj2pbE5RZrSCcgBEhg
-    AI/vVvpeenlMSXGYtILGK/fgEj/XK7LHK2IYgoqHy6c07ra6S4riZuTTduw6IoJa9GfKsI
-    fPqDkdbZrRhvHu02uuZ+PA8AS0UNepLgQsXwpUYlTkDXx3XVmX0XEgV5PyKfxVDufUxiaO
-    5yXJivb+8yeD3Gnxzjd+A6zltlA4lm5RRisVkUO2jm0tsgtaffBjC8w28gHtfzSqWdmwO6
-    5iQpupbnryIQlhhekozC+QZzxgZqH1LY+GND7UN5H1w31inXe0jPNg6uWrjg
-X-ME-Proxy: <xmx:0lcLa5ISrupX_oJi0DEajvPPGb20orjZc0EHF4x_pdnkXf68cgs4cg>
-    <xmx:0lcLa8CPxnWuMeJupkcgcIQuJCEm0dZboMjVapi3-UGPGMirFZuDCQ>
-    <xmx:0lcLa-o1Q5oQY1QpqKjYv7vFVBlBEpdCX8Ka-5uZBHegG_F6yUKeEg>
-    <xmx:0lcLa3g6mR5TmIyGPk7Kkvgxv9hZ0ssH9G5NtxDsWIf06p_YoWLLSQ>
-    <xmx:01cLa6zJ_vlnLfRxvU1RTYLggCFRy40LKDo6HIAl0CDTerHfUPxoLHbP>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 28 Nov 2026 17:38:10 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: =?utf-8?Q?Ren=C3=A9?= Scharfe <l.s.r@web.de>
-Cc: Git List <git@vger.kernel.org>
-Subject: Re: [PATCH] archive: pass export-subst attribute value as parameter
-In-Reply-To: <6c09fc91-b461-451d-90d6-512a4f785d8a@web.de> (=?utf-8?Q?=22R?=
- =?utf-8?Q?en=C3=A9?= Scharfe"'s
-	message of "Sat, 28 Nov 2026 19:47:49 +0100")
-References: <6c09fc91-b461-451d-90d6-512a4f785d8a@web.de>
-Date: Sat, 28 Nov 2026 14:38:09 -0800
-Message-ID: <xmqqv75gtwdq.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9PwBEYP
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38644aedba1so14973107eec.0
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 15:06:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795907203; x=1796512003; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
+        b=C9PwBEYPUGbYxIZ/pPq4FlemnEC/N2MVfi2HWwF5B6hSYt/IAo0IIyl9kEIVhdIGUe
+         7D3w46rI4WryRACR9/Fidr4IPMHQrU0xyuH+nTwHP98D42MQp/zBZrftYGm4IcyZMAOn
+         7UG9S0TeTy9oFa8eqSeMLUxeVR7j+EJKmF4zKg+JWkNwxBi50l5svoq1wIQ3y46WJwhX
+         WMAvkIwDvlRXARuixYi06kr80SaSUjLk/iLCEW8kL/xK5JRtelOYY9Mfj1LDjgQxx3EZ
+         xrudDa2ICSdDv35N03SnSfGmyoLEcLNxoIw07j8/WYtsBTENQs/UMDyaGbadQ0po4D3P
+         SE1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795907203; x=1796512003;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
+        b=pEKrDN2pnZB2PDC6bmQpVsXU2BHz2OYG96Ey/4Wh5HCLEoucU54oaGD8pbVCl7g15K
+         P9oujm+xcMxqYTKoy3LyytkyvSUbnSz/D1EZ5ywPoEjX8ATCeYq1cT1F2x95l5YSvFZB
+         hiwW9KKVqvkxsXG5u2/q4AZfZtVrZ3jLAAecnN4hTt2Wh8J6LEd0CjAKwaaN264Wjt0T
+         Z4n8WfrXcF0WgZoT1FzCPTFWeZFpchRUVat3qcjI8JlU+hPNz0V5bqTJloOA0VAnPaB+
+         LLvgMz7bY0YWnyIJU3z9Q2896tlqe0S36PsWuECd18+Wo2c+ftk2zPRz1hmihO/7nay3
+         d2Cg==
+X-Gm-Message-State: APuU4Z83QFaHr4vG6ZlifTPxSg3J9FEOpLqKcwLHGNBpOShoISHl6XV2
+	UN6lUnXQuuwoNO/hG08U6bhbZB6C8h49Ki7UxHq9IbaJbypFjcQa3XU2QAy94ON5
+X-Gm-Gg: AZFdTZcaaFpdZLBpmDG22FWfUgsKTV1f9sUm9neOKrIiF4oUiUUElahAle2S3tmy1No
+	1b97k5gCu+Ogl7qsDlOdUfGzh6IUo6pDBO7eY20kPmojKQXKoSG91BRZ0blYm2LkW3hB4sQtXlM
+	mhorL81SRxTbF2fh9+1ILsS9e31POnmD26Oaqku26P6/P88n80hm3ONRgXBLAaRNQV/lMV3B0NO
+	cQIfI0ctnAX1H2QSV/2MKIsO3PA9ctv8NKXatQuYHm6KlAfwgEpj9w9HD8UEJpcV3R0PN3cWf4F
+	5Sj7RJcB71UFqbXUjQwR56q+HX8J7vvj2517k+BdFecxHKSXBODBkx/Uxgc6q2FPLnaYsr/DnZx
+	Y+ael0/Rsos/2gAwLtvUW5kVU+sRP564nrm30K+rMIvykrq3EMDv7z5uxtbxelb1hQB9RYgU0UD
+	KPIOExvrRkEXSrDZ/Nt26RU9g0Od0DJqB555NFg1+RZwWYMnCNRreX/LLG1VVLXXB5TMUHYcNJY
+	eRqqlNBRd/AbkLtmBsi5QwAXrQ8x2L3NC56pzHeiaFze7569cJv1Qh7RySFECTk8e7JAqviGOl5
+	VeHKiqEOk/6ekZsaU8f1FeRgaN0Edc4=
+X-Received: by 2002:a05:701b:4586:10b0:1a3:9936:d11e with SMTP id a92af1059eb24-1b558384bf2mr26526219c88.41.1795907203279;
+        Sat, 28 Nov 2026 15:06:43 -0800 (PST)
+Received: from [127.0.0.1] ([20.168.100.97])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm109975319c88.9.2026.11.28.15.06.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 15:06:42 -0800 (PST)
+Message-Id: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
+From: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sat, 28 Nov 2026 23:06:42 +0000
+Subject: [PATCH] worktree add: skip HEAD reads for destination checks
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,48 +93,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+To: git@vger.kernel.org
+Cc: Eric Sunshine <sunshine@sunshineco.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Maik Riechert <letmaik@outlook.com>,
+    Maik Riechert <letmaik@outlook.com>
 
-René Scharfe <l.s.r@web.de> writes:
+From: Maik Riechert <letmaik@outlook.com>
 
-> The member "convert" of struct archiver_args is used to pass the value
-> of blob attribute export-subst to object_file_to_archive().  That's an
-> unusual place and a misleading name.  Add and use an appropriately named
-> parameter to that function instead.
->
-> Signed-off-by: René Scharfe <l.s.r@web.de>
-> ---
->  archive.c | 12 +++++++-----
->  archive.h |  1 -
->  2 files changed, 7 insertions(+), 6 deletions(-)
+add_worktree() calls get_worktrees() to check whether the destination
+matches a registered worktree. This also resolves HEAD for the
+enumerated worktrees, although check_candidate_path() only needs their
+paths, IDs and lock state.
 
-The name is misleading indeed.  Why it is "an unusual place" needs a bit
-of explanation to convince others, I am afraid, so let me try to spell
-out the reason why, as I understand it, and see if that matches yours
-(and if so, "an unusual place" above may want to be strengthened by the
-reason why).
+Use get_worktrees_without_reading_head() for the destination check to
+avoid these unnecessary lookups.
 
-There are two ways this function and write_entry() (and possibly others)
-receive settings from their caller, write_archive_entry().
+Detached git worktree add --no-checkout with 200 existing linked
+worktrees. Median of seven runs per version, with warm caches:
 
-The archiver_args structure is meant to hold the settings common across
-different entries to be written.  In addition, per-call parameters give
-information specific to each entry being written by a particular call,
-like the path of the entry and its file mode.
+              before     after
+files         11.13 ms    6.77 ms
+reftable      18.86 ms    7.60 ms
 
-The 'export_subst' setting is per path and specified via attributes, so
-it definitely is not common across entries.  It does not belong there,
-and making it a parameter passed to object_file_to_archive() moves it to
-the right place.  And with a more correct name, which is very nice ;-)
+Signed-off-by: Maik Riechert <letmaik@outlook.com>
+---
+    worktree add: skip HEAD reads for destination checks
 
-Now, are there members other than '.convert' in the archiver_args that
-should be moved out of there for the same reason?  The '.convert' member
-needs to be reset in write_archive_entry() for each and every path
-because of this misplacement.  If there is no longer any member that is
-not common across entries, perhaps many of the consumers of
-'struct archiver_args *' can take a const pointer, most notably the
-write_archive_entry() function?  It needs to propagate the constness
-down to write_entry(), and is better left outside this patch, perhaps.
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2339%2Fletmaik%2Fworktree-add-path-checks-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2339/letmaik/worktree-add-path-checks-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2339
 
-The patch of looks good to me.  Thanks.
+ builtin/worktree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/builtin/worktree.c b/builtin/worktree.c
+index 77ecd0f71f..82a93b0adf 100644
+--- a/builtin/worktree.c
++++ b/builtin/worktree.c
+@@ -473,7 +473,7 @@ static int add_worktree(const char *path, const char *refname,
+ 	struct ref_store *wt_refs;
+ 	struct repo_config_values *cfg = repo_config_values(the_repository);
+ 
+-	worktrees = get_worktrees(the_repository);
++	worktrees = get_worktrees_without_reading_head(the_repository);
+ 	check_candidate_path(path, opts->force, worktrees, "add");
+ 	free_worktrees(worktrees);
+ 	worktrees = NULL;
+
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+-- 
+gitgitgadget
