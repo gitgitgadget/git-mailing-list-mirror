@@ -1,121 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989199;
-	b=Uae7JMY2vEDB92tUm4aTr6GBcAsjiFQWWNl5xeP6GtI1Fd+Ks9JrAH0ID0PBfhISHM00
-	 2uvF22omG/ig+f+U3qeHgdwsm4kNH0Cf6EV17ClumND/Gw0t7ZVvnAsBgXn5oSXKgL+LG
-	 9hDqMUhMmGNdVfULsmICvtOvDQmws54YTWQIJWgIjz3zE9WJ4Cb3jpl9GzPCFh7dM+1Zq
-	 ItrlRvyZBd5elJt23VWnesk/GrKXm4lOIMVFjS0SVCEjfdFQhxif22UvtfRSbyQ/0Kzoj
-	 hOKMbmsQ3CGIDECydsmBAkTTNb5DNhKD4IA8GAv98eLEv/mEOaza/yxFRt2ScKgZPUw==
+	t=1795989775;
+	b=co/4AekndJB8Twy/5hSsacNt1x2NNtJDTi5+UGrVvZySwq5cjdSajxug3Kz5O3G5i8tu
+	 xI/p3z3LKrvwTk+hjmRTSoiCTph+MdjOpzFtrylipCqExHGibjBfLh3Cmtg81Kf3TSwxp
+	 ZdYS6HCF+Dqv065XBkZkvagmPcAV55M5rI8MW1Z1XPs2YrHviv9d7apBvQi6CcXehr34g
+	 vrNtGjjELWxvtEoGotYHKfNWBeIny1PXiARjsZA0y84RJ5QdvAZvXdD1HoeZWziF6rUXR
+	 PMYQwm0WmZp6vm7YLFkYIvU8i2zPtn6YlfpItgspSZkQGiYeu7Iw6T8jOt46ZsxFiIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989199;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=NCQkN79ihBZ1XMjxttkST7DWQUotqHmQ5wcf+Lry2cs=;
-	b=3elbP10xB15HWzaZ0AS4JoQ0UB/S2j/8rtxjPATON1vvwyDReytSYxLptO7HhsTipN8d
-	 tbw7zsfvOHKB+I2OOBddo1H5cyVJSBIpQaq6cAg8p04g6ma3dMHqNf4HML6vMyWi1udjm
-	 9eKhz+S79ba73AGVR2UPAoA6qIlm16zqgF3Nt48PJ+oWhi/qFG8j6zAtqZkCS5/E75/eE
-	 5SxelA9d7M3hUMK1X1bv2O0cXYQWuW1qLCn6jgrZvZ78jCYRHwlnWvYBm6MAsH//gXpqo
-	 v7aptdFbqy4LJedaiKIzLP3GzJnfscqZ4bCdjdUiFYjoeOajnhUZHM+1U5YyPVSesnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=us6h6obf7CCYGOEz46Z14/ZyjejUmm4nfqHksRtLbMg=;
+	b=IDdzE/kaG4w+V57z4+DOJE4SW6ZfV/lu+iPSguyJ1+2eg0AFZfdrZMu645Y5/2iFnRss
+	 D7H0wyMD7CzGGofzT9C0L2hwYe495GQApiGMMYNqUCuU1lsQRNOpMvHuyoS9dEJCKQ8lm
+	 iM+7ZYm51WSQDIgHualBAQWahSCb878jYDVvrHjmKh9BFKSGrarJi6fNiAroIpfHG9y8Q
+	 Q0PNWuYXpSCuLL5C1oO2TKYXFjqSyZwEIs7kRbTyhlOgDH+lFazsWsAzUoodfPJtFeVcD
+	 nTtsm2fb22Pr6DlWOXLk//mNnnL3a4Ep544F+uD0WjDXhPliVI4k9d8QQhL7ttGrg+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=UtoLBors;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="qTm5j/yL";
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDFraCrw;
+	arc=none smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B89606A31C
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 21:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B89606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F62606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 22:02:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F62606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=UtoLBors;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qTm5j/yL
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8E298140023B
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 16:53:17 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 16:53:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1795989197; x=1796075597; bh=NCQkN79ihB
-	Z1XMjxttkST7DWQUotqHmQ5wcf+Lry2cs=; b=UtoLBorsIn0LiO14lP+gBNwqIn
-	QIjkm5WmbjChCb+Uq2XOPQ/vfGDHk0SP+OQrRKKoo8KyBzS30jqPh3O1tWWC/aGL
-	BBNBj+dD6/L+bsKMd8hCGhrt23yPKg6k8eouTjUzqh5fKsFBYTZEvttNEVja5uQB
-	Rj/stfE5xdzmIAYivscZDom86uQv97I5oSmWwGuKstOU+nptraMaIaTr4OUPDSMo
-	v265NTvVereDB1PoxqJPNZnY6pkIs5fRU6E/KR7j7l9gMiZbtRUomYLfKs+0aEgp
-	ueUhxGG4OEvGoYtlUzv5Msv15+L7iT7cQO+ZHpufSvgWm5fAuIwTOB0j8wAA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795989197; x=1796075597; bh=NCQkN79ihBZ1XMjxttkST7DWQUotqHmQ5wc
-	f+Lry2cs=; b=qTm5j/yLw8HqxsYT1PH6tLQxqaiHoZZoUXGqZuweGpF72DGJXVp
-	Wy4W20SvgAja15oYd8gsA8pj/1QhDWizn/HgXSf3Or7U0bmPrCUbVhR1g/n8llqU
-	yws36hUiFxcGv/Q6aGzbsiOmDbq50LRM+IBiSlxMdCtNukDjptNeojF/pvjYJhgE
-	9UHZDTmEcNK8aonz7jg4gshxeABJiutyCufjOYj7h+1qRlYJ2aX8iSs4rS/4S6sa
-	fMGHBa5ie6fpzrSe06N4Hf2LSAnrlFOD1BgI0WlrEFevujRtBrbqdUZCg+Aggzpz
-	7tm4wjLKCzkd2PODAZJJaupUYog0wmtpbPA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795989197; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:K5E5532qlqpGUJm3TcrLj8PZp2ztgqgEQylspHrbwj0G+qL
-	hGNHu+BteTM1b8uhgxAb+zcbXOJJ6Bd/p/TJXAt/jKaryW/38zzX6OqtulcUVCg7
-	BntNchEB3T2p0/uhKKOl8C2jRHI7W1/wyWAHvtmPHgTqeMeeGVOuJbYO76242Cp5
-	Q1fayv8IcNaxAhoRIy40EbdkiOxF1t3bd3C+/C1KbZ2+1n8G/kfl1AEFmbtnLYIe
-	ph4R7Lh8PQAg6GsFeSe3nOKx+QSapk66MnBYc/ceuNbDBFdKQpMEapv4nrgPeiDH
-	G27H1Aj9ifxS1oON2gE0AvYhbwM1pqSd8RhNDBg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:2sdOAlIlEvZQgW3gMJF7yHL7P0jnOohsVzMk07w9GG0=:GAvFOQaKNLKXRKZeApVYSfpfw4+Ykf+fD+qaMFgKKYM=;
-X-ME-Sender: <xms:zZ4Ma2ooQs3b4-JITNr_YBwy1KFITHDosFZhWFbl4adi_PM1J5rOZg>
-    <xme:zZ4Ma7oxYWYtIj6xC_8Y791iTJy27ruvaXfm_V4x8s_cWbMS9R9tG5Tr1xjo3cyZU
-    boTzeZMDjeow78UTrKqscyvjKqZBE6s0VcPGT1pugQbXEOk_kjbpgw>
-X-ME-Received: <xmr:zZ4MawNWcXvMJxAleCUXJVhYu2nFdSuUhvr4X7u-a28ZVLi9F_eLQ2DuQBHmBJ3Rfvh9qmb2SeW5Um0d8B8JoUXgAeglEphvQw>
-X-ME-Proxy-Cause: dmFkZTGhF754zlgMB26xR0OpmtVUvL2RU1SxS+hyzKT0tTXkWT2L7rbWhwmfK31XSN7hDF
-    nWOqeZ1TwXu5CBlXa0yoGLOjuHEzu3pAxzgcoefAJnouLdJkLmcSPszVss9PCCBiKLQ0m0
-    mFiyyhrVm4wDV4Gq24UEOOEXhpdwG3VwfjmvZ6KHcYQukmr3H2klUT/pF1zJKGL7E3sw+f
-    iIeR70BvtJwJctXTYogJFAUGhopCHqeuwnyYJy7OM1EF2t9EZxAWJzUXYIp9Gm3DQgcHF9
-    94eE6yQfA9iks3NQGoKUHD8m/5n0q50Ix5NQ90f9FjBrehn6B/XirQS3NGwWdWyQqZGRlP
-    bHU9WbCJhVScRD7iemOlJnlH2Tgbafr68FujDTQTpMmOvk9ZbMzOO+IZetOvBHOuT7GQqc
-    7eITsdJi9NYZeTVl6lfUoM8EmW67rbuQMUWRB7hUC1HafzXIOVGSw6ig7ZC8QoDBXR3XpW
-    Yus22qpvllOTj0njvR9+v7y3aMJeZqL2RlOMJJ2t+A71393OEjMPwMXJeMilsEk/fFeUrd
-    ob1Z/JnTkwhCEgmbsBIg9cwJE4O6G/alp9TLmwr7m/KG2bRHNPTdbPyJYuHoYqGoTagaRj
-    YssgksIDIKVxUlhEyeuIHiQt2jV6S57TdEKGx6I2NY8yTxJiBWBw4D/kEP1Q
-X-ME-Proxy: <xmx:zZ4Ma0xfbCBNyb2FqHsAk1ZNBXiwpenJ7GaoJ2G8eF_UImw10-xgJg>
-    <xmx:zZ4MaxsRFJuQjqfeMAArRAcLyL2VhK07yLtriU4qY5U1UxW94XlgXQ>
-    <xmx:zZ4Ma17YY4zvM0KlAvKDHrYcw1iI9ThkHC2Shz2kLrwIKR-w9wb0jw>
-    <xmx:zZ4Ma4Snev2YLoXPsR2MlV5KSf6MmfJCHJoi0SfNXv-Q_LJjlOPvcQ>
-    <xmx:zZ4MaxNjC5_98IVA728uE5NsQAx4ztOIbUwMTr4TcXZsiVNPZYusmbKi>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:53:16 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: tboegi@web.de
-Cc: git@vger.kernel.org,  curtis.allen.smith@gmail.com
-Subject: Re: [PATCH v7 1/1] read-cache: do not trust a size change when
- conversion is active
-In-Reply-To: <xmqq1p83flbg.fsf@gitster.g> (Junio C. Hamano's message of "Sun,
-	29 Nov 2026 12:13:07 -0800")
-References: <xmqqwm1no29m.fsf@gitster.g>
-	<20261129152805.758456-1-tboegi@web.de> <xmqq1p83flbg.fsf@gitster.g>
-Date: Sun, 29 Nov 2026 13:53:14 -0800
-Message-ID: <xmqqh5gze245.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDFraCrw
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-6798eb0d190so7771220d50.3
+        for <git@vger.kernel.org>; Sun, 29 Nov 2026 14:02:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795989774; x=1796594574; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=us6h6obf7CCYGOEz46Z14/ZyjejUmm4nfqHksRtLbMg=;
+        b=ZDFraCrwHKjl/uneBbIPBHQPPeG6TFuoxC4NwqXK8/Iaic7bg38AF7BnQFxZI9dNaA
+         uRvcoOW9fBbZ1R4EhR7vkul9hr3rGtTFl6pWqXbth4kyf/x2Tk/QFGJLXdcEJ2L8JIYd
+         ZWGcSOKrSads/0jowjFECKy9PzcAN/P0qDWIy814tN7K0ViSfoFQqRtiJcYIoZQySIlY
+         SMzCDYQgnfiDlS899k56m2Ww+c1Y1prbM146PQStaxch6s1PSKNrUrxEmFzKOTnfKBLN
+         aSfD2B6sT2nqWC7/REs4Z3JchXZaSwXkhfQ4YZoy1KOmLeXka9CC26TP2HbDCnE2zpoj
+         /5CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795989774; x=1796594574;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=us6h6obf7CCYGOEz46Z14/ZyjejUmm4nfqHksRtLbMg=;
+        b=SCXlDdNVfp4fK52bNW2oqiTNptheK8CZ7rsPAudQpfEEby+JCn2h63yjEV154rAr1R
+         oeO9zRNZBP2XMRDnk7swrJgN/cgPV1ASPQA13ZQLUMI9LrFyLBZTMV7WjwYxhznuIo4X
+         AzVG2zFhFjdYi2+mT+EOUVbHAYNR0wwSQ9UOrhHf71PBVY09EMeMVP5SpMZGSpHKygIe
+         mFfwifzPvihqoHKy7tRBSc6vIOs64Qcly3CNi9x6q5Htfn8anQ+eRGpE5s7tQ+CS1OBF
+         1LAcSJokdeXTkmJ99Wv5T1HIR7sP/Ul752vRwRdT4CRNaofZt21hMbW5rrbzaovHFFDF
+         DNqg==
+X-Gm-Message-State: APuU4Z/+LdpLpDhMhGEvD6QV2fPZv3pYD7x0g+zVxUmOYPtGzll+5Suw
+	3rAUq9t97ile+oRqREdpiCzuqEP0PgK1TREianzDbC6FxjTAH2rdSz3qzrC6bEgV
+X-Gm-Gg: AZFdTZdbZ4LzzjM7s6KESF7yXwTCoa+pdsjiE/qvsII6BwppLH4Q3dfSQ/gZIoC4i39
+	7JjogtMcL5EryZZ0wVXDMxTYiL12H0m1Ske4oQkRh6GbpJqQCyUCZxkzJk0dezz3GJ+D5w6N1BQ
+	BxyhjwMNc1gLCuGhF2+b8fGmZ//VTawpbETpy9DwfcJFcI/aL++VU9A3olUtdOls/fIyk5NitzN
+	dBiRRgj1sancgKk4U7AEu08cQJvxk/Jbs0p/mqrq1Q5W9YkcE2W+A3kFaa6DRVl0Kouyc7bm7O9
+	I1eqr29l3rpBL/xCRU61xx92Ru8iBiTkDyaOLJsoL7I13yfP89VDQe1QY51Nqop+39WeJT6mJs8
+	8TG9LaxoEfmhwxg7DtRJM1MXAY+CR3rpWZSSJ/wtP6qh1AuffpW55SsSshpkAsxAqGVxxL1cMhq
+	dzycEJwMjM9UTVMBxIAPtpBytqMc65bPvM2jzcEnmndJ35MkODcLe9rsrBoNLlqIYrn2CLrO7Uo
+	iF5H/jdD8vpg92hbwcALCVsmbpLr22nL/KMHfL5HVJh0x+3fJpNZaaYLihfICkBrFeXFAxr9tyM
+	4uloOkQ5jFz70ZCSHyQdOtau5VCXmDE=
+X-Received: by 2002:a53:d006:0:b0:679:992e:3ac2 with SMTP id 956f58d0204a3-67df43f7eb1mr11195402d50.40.1795989774239;
+        Sun, 29 Nov 2026 14:02:54 -0800 (PST)
+Received: from [127.0.0.1] ([20.49.62.214])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bf848dsm280068366d6.44.2026.11.29.14.02.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:02:53 -0800 (PST)
+Message-Id: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sun, 29 Nov 2026 22:02:51 +0000
+Subject: [PATCH 0/2] submodule: fix handling of unusual submodule names
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,14 +93,36 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-Junio C Hamano <gitster@pobox.com> writes:
+This series fixes issues with unusual submodule names.
 
-> This paragraph describes checking only paths subject to conversion,
-> but the diff itself removes the shortcut unconditionally for all
-> ...
+The first patch fixes 'git submodule deinit' failing to remove the
+configuration section for submodules whose names contain regexp
+metacharacters.
 
-Sorry for a doubled message.  This one was sent by mistake before
-completing proofreading.  Please ignore.
+The second patch rejects "." as a submodule name in 'git submodule add'.
+This avoids a confusing error and prevents an invalid submodule...gitdir
+entry from being written to the configuration when
+extensions.submodulePathConfig is enabled.
 
+ * [1/2] submodule deinit: handle regexp metacharacters in names
+ * [2/2] submodule add: reject "." as submodule name
+
+Yoichi NAKAYAMA (2):
+  submodule deinit: handle regexp metacharacters in names
+  submodule add: reject "." as submodule name
+
+ builtin/submodule--helper.c | 26 +++++++++++++++++++++++---
+ submodule-config.c          |  4 ++--
+ t/t7400-submodule-basic.sh  | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 53 insertions(+), 5 deletions(-)
+
+
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2340%2Fyoichi%2Fhandle-unusual-submodule-name-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2340/yoichi/handle-unusual-submodule-name-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2340
+-- 
+gitgitgadget
