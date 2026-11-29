@@ -1,93 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946540;
-	b=wJC2cCDydg6bV1WltnVyWPCqDX0fDT4Lc7GMC7CSoPjAQgsdYEjMZMWgSWHGCmz28ZLo
-	 vUKcKj2zLwvHf8FMD0Uhba3z+ss7ynCnwosSJKvnu1M/mhf24JfHIq78dqcJgllt1t4i6
-	 ugELaow9LZo9o0ttDYV34A55z4yG//X3AS8LuDq4mUFHhxYjVPF9RkFnMmbpnKqeM1ERS
-	 LEIEpDRRBGIygeQ7+zdr7WxIL7/hI+uoneXLiyQPQOKsLUA6c/HbExVTfZbHwq1+ISsFh
-	 uTz6Ju37tljCwGGOee60LnA1m0RkYf+OJhvqjYMl0GxTZvI6XbZ6xGcR6M1P7gMZX+A==
+	t=1795950889;
+	b=u4feQNb0SGVFBAAVyL1Ap4nka+KdiTKAZhUNVAcNmMg5yJ/Rz8K+y/B0HeWmOU/hYMl5
+	 HC5o0LbMat2zbWdoqR8le4MSVMFrh7GvW0vrUpgKreLmU3Ic8DbTrig7zjqFOlP9u1sHZ
+	 D7poqeOCJL1ZgBLHcOaGbj8XA8kQ7aRiS6wshOPfnJ2gDaXpb/Ej+veBLr94Ega5MxJ8L
+	 2SZXOqDe+bXNrQu0VPh3aB/B+X4e+KAOpNAzxwb9rSYNwBdGopmjsL1EbFU5GD2qBumk1
+	 FLe1KnJe7GUxDRIot9U0rZ3tPgpI41kvN8HvPJSY0s8jfwmu4y96TwiGpzW30fY1e1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RWczS3/9dMNfAb4qTpTQbj9T2Rdx4Y3T0hEt3qEI870=;
-	b=2m3l3hn2QFyDwMom/lgc7FzC15I6lIarx3EP9xkkBZGjlC24sobSgvFeaqWcO62H2cBX
-	 m+E8opw5fMMFK2G/vvsrbeFSLiYa9RjRWoxmz44C7BjaMmskByVmBuvcgXp5jC3GN+AgE
-	 Rnyh0h4TeyX+eow2lEGYPUCfXMQhWjqTPFz/I4IsgH/nzDecUn3YsPRMshefqXGDCJdRG
-	 bmfmH8GGJjxG7kK1bhevSkYXSQfMt4FhFzWFri0VAx7ils/A30wtzOV4gesyPG48DknPe
-	 nK4A5I31RBUPgiUvueec+Sd0yi0zVBANg+93fbH3A69rHQZhvUveqnx0LKoZGH/whqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950889;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=WbnUDAOH/zhfwqmdHLkpLDhaTvgHMVRkOv1wsUARMvk=;
+	b=ybkhdfpVknOh2jwE8BiL4UtXn154GWkeQFVLNpujvnGBlLQnyTpi+qr915hycRkDhS+B
+	 XH5lPDMtcNj/vJrm/UfgekppFAEI6cJyZVaBfwGZTDMsE6JYgKtWr2ZdappXd9ISCcjCa
+	 HmjDd7BX7sAOncRfryWvfK5qHLQ6SmhDovfpnOksOYD0fBUISZcphngaPdeV6AxKn4oyi
+	 IIk6WB4zHmBkfmwdq7GKpa91kkZ9lS4uOUxmliT+Ao/3x5R+HlIT6wqK0F0FoSP0Q4EsL
+	 oB4r31Q1iy2NNLd+AMhYm0G1qIEioZP/0VbnkzeWYeQ18T5Evs79olFCeEV31M1C3sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZwSAh0d;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lfurio.us;
+	spf=pass smtp.mailfrom=lfurio.us;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=Px5tNFkN;
+	arc=none smtp.remote-ip=157.230.60.252
+Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793EF606A31C
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 10:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793EF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10BA606A323
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 11:14:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10BA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZwSAh0d
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0458cc9easo74013085ad.3
-        for <git@vger.kernel.org>; Sun, 29 Nov 2026 02:02:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795946540; x=1796551340; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RWczS3/9dMNfAb4qTpTQbj9T2Rdx4Y3T0hEt3qEI870=;
-        b=SZwSAh0dtv8jozYxZVXpiDuJg10KrKhjM+FbOof93Gf4QX0xMvJbEz4ZA7pIZFdkr5
-         J5BrF3NtdVm2QNi8kiPO16W9wwJXTIBbYGRkiJ9rjNcozcYoSfViTjUbIjgcCO6UzPXE
-         BMP0lQNyh8Vo903bZABUJxSFZYymfuvJ+z+Gb3K6jfU+1jAyIyt+sdW4D8Rx6iWNCOXF
-         xvBHlLYmLfRZhlxbxNvzdka+C+etB6cl3g7oCGtFTb4R6svnEJMd9Dj0vnBX/4cEP0DB
-         MqSZf43m7Yzj3aXsX0gfkVViFAdZ+JEMH0avOuOAyGphBpRAy6BWHqeIyN2z/HPWowHh
-         4ytQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795946540; x=1796551340;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RWczS3/9dMNfAb4qTpTQbj9T2Rdx4Y3T0hEt3qEI870=;
-        b=2dhROlMbwzqqnfLzN4yEuLWuRnOyhVJtuXXP2y1zQRNkUqjlpfCT7Q0Iy3EAt+F571
-         HHtn6dFIfAHUAiWMPLXKGqK6OVHuam8kl46YLi94Lir2QpR8DnaCKUHoUyLsMdHYSTa+
-         ml552q+UGKy3b1Q1393Y7f3FxMrjui6WK4JNQMMk1t615bA00EzWJmlD3FEDf1xgWJga
-         eXPV6/cEb8ry18sMbrKARqwmMkgEfAvHBYb7DRq3o+95snAPDuJ1muP0E1jyOlYUT81M
-         +n6tCS3n8j6ki8beKTDL8WUG7BY7KlZ4n7k5kAAZD+pytB+TtoVgHF6f4qv5bbWTjLDZ
-         n56g==
-X-Gm-Message-State: APuU4Z9pY59/vgNKljT1LZdyIhspkvQUWs0cjtt8tnNlV41Yr7Zv2/82
-	po/Wi9ekPH9pCjL7ijCKjp1buv4L+W4zUX1cl3fbu//bHrVkIjLuDquso1heDayI
-X-Gm-Gg: AZFdTZdtpDk/S17vgVr38ib3HlcCb2IPhhE3RVUGJJwRCLGLo3W8lhKQsygs0M+A2SS
-	3zAq4Adgc8X6sM2GMwSiiR/d6Z3pV0n1ifEQk8gpWEKWns5Nz1QAnFibk6ZJoPahQRAFsh8D7vM
-	kDA7nRlHZ2raT9/LvUMzZrFOyNIKZ2Oc/eMcNLHuLMnh9y3A+q5RNviNJVIWaHpGV628wVrgTyR
-	qUp1PLgfgJGFHKIRny9rnHDgcpeXZCN0pkdzAgIWxPyXd1ArtDC1BfQDNl80S7YIKzntchd+yrd
-	RVm1EOVq/8WbinFtArRp7XrEkAJeGlnmaA7a7rrkZzWOAduQ7fDHzjOdjz0BbHWrKzprhcgpm8U
-	OSmW2d/6Eq1z2y1nhmRnFDsnpa+ev681gyL59kM41CSuoDPAoIXVjOMDT2OEFk6FrRaxjqGWWFr
-	lIsedycLuAQudIiPM4FHzbLJsMVnO3VJg+Oh63WXVL93kI2A6ExYMbYg8lavK53/5rKsT2TV0rb
-	VKpPbgfu9BliUq9n9Co7TFBJgGjxqcUwlfiaRZm9b8TQPfx5GT2GP+ya6eRWHWic86BFuq5LZcZ
-	tpZrhsFrsSqKGlXUb4uX9Qd0At51v1JVVXle9sB7JLKXhc6QypOIOQQ5j7lcWkj0KuR8F32GU1T
-	E2irMP0w5eJUDh3M9ad4S
-X-Received: by 2002:a17:903:19e7:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f03f1a1bd7mr305316015ad.25.1795946539692;
-        Sun, 29 Nov 2026 02:02:19 -0800 (PST)
-Received: from localhost.localdomain ([223.190.82.63])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm106404585ad.37.2026.11.29.02.02.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 02:02:19 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>,
-	Laveesh Bansal <laveeshb@laveeshbansal.com>
-Subject: [GSoC PATCH v2] fsck: report the number of objects in the connectivity message
-Date: Sun, 29 Nov 2026 15:32:14 +0530
-Message-ID: <20261129100214.46634-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261020102134.42151-1-aniketgupta3001@gmail.com>
-References: <20261020102134.42151-1-aniketgupta3001@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=Px5tNFkN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
+	t=1795950887; bh=cBsDkeDamnQXdtGibvU7oszkl3chOwShRBiYX5I1RmQ=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To:From;
+	b=Px5tNFkNmZYj3MxD6qyWOuHs5thGc2wBts9OcWFW+ebFKWTViyV0zZB0NkAbkIVeN
+	 NXMvd384YZh+DMwD8d4q7jUg3P0XBQG4P7mn0Sx6ipi2gzts3Br/xUfWDLZ3ZASwO8
+	 +WDt9h/Om3AZneFeNUcDEpAzVw2VexqsDSeNIoF0=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id 7C2BB63B1E;
+	Sun, 29 Nov 2026 11:14:47 +0000 (UTC)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,119 +49,91 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 06:14:21 -0500
+Message-Id: <DN7NG3OHVFKZ.X7LE2MUJVZJ8@lfurio.us>
+Subject: Re: [PATCH v2] dir: ignore CRLF-empty and space-only lines in
+ pattern files
+Cc: "Junio C Hamano" <gitster@pobox.com>, "Mike Beaton"
+ <mjsbeaton@gmail.com>, "Phillip Wood" <phillip.wood123@gmail.com>
+To: "Aniket Gupta" <aniketgupta3001@gmail.com>, <git@vger.kernel.org>
+From: "Matt Hunter" <m@lfurio.us>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261106182945.1316297-1-aniketgupta3001@gmail.com>
+ <20261129060057.74590-1-aniketgupta3001@gmail.com>
+In-Reply-To: <20261129060057.74590-1-aniketgupta3001@gmail.com>
 
-The verbose "Checking connectivity" message prints the value of
-get_max_object_index(), which is number of buckets in the object hash
-and not the number of objects in it. The hash is larger than what it
-holds so a repository with 21 objects says 64 objects.
+On Sun Nov 29, 2026 at 1:00 AM EST, Aniket Gupta wrote:
+> add_patterns_from_buffer() skips an empty line which starts right at the
+> '\n', before it strips the '\r' or any trailing spaces. A two byte
+> "\r\n" line in a CRLF file, or a line that holds only spaces (with or
+> without the '\r') is not empty at that point. Stripping the '\r' and
+> calling trim_trailing_spaces() reduces it to an empty string, which is
+> then passed to add_pattern().
+>
+> parse_path_pattern() turns that empty string into a 0 length pattern
+> with PATTERN_FLAG_NODIR. The directory walk checks a directory before it
+> appends the trailing slash. Thus, status and a plain add are not
+> affected. A path that ends in a slash is a different scenario. For eg,
 
-Add get_object_count() to return the number of objects in the hash and
-use it for the message. The loop below will still walk every bucket and
-it keeps using get_max_object_index().
+s/path/path argument/ ?
 
-Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
-Reviewed-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
-Changes in v2:
+Outside of a user's spelling, a directory name would not actually
+contain a slash, right?
 
- - Retitle as Laveesh suggested. In a partial clone the count also
-   includes the blobs that the trees refer to, so "number of objects"
-   fits better.
- - Add Laveesh's Reviewed-by.
- - Rebase onto current master.
+> with "git check-ignore foo/", the basename is empty and match_basename()
+> matches the 0 length pattern and "check-ignore -v" names that line as
+> the reason foo/ is ignored.
+>
+> Cone-mode sparse-checkout is affected as well. For such a line,
+> add_pattern_to_hashsets() sees a pattern shorter than 2 characters,
+> warns "unrecognized pattern: ''" and disables cone pattern matching.
+>
+> Skip calling add_pattern() when the trimmed line is empty. This follows
+> gitignore(5) which says that trailing spaces are ignored unless quoted
+> with backslash. A file name made of spaces can still be matched by
+> quoting the spaces, like before.
 
- builtin/fsck.c  | 13 ++++++++-----
- object.c        |  5 +++++
- object.h        |  7 +++++++
- t/t1450-fsck.sh | 15 +++++++++++++++
- 4 files changed, 35 insertions(+), 5 deletions(-)
+Perhaps drop the "like before", since "still be matched" suggests
+unchanged behavior.
 
-diff --git a/builtin/fsck.c b/builtin/fsck.c
-index c4558efcf1..3aca0736d4 100644
---- a/builtin/fsck.c
-+++ b/builtin/fsck.c
-@@ -377,11 +377,14 @@ static void check_connectivity(struct repository *repo)
- 
- 	/* Look up all the requirements, warn about missing objects.. */
- 	max = get_max_object_index(repo);
--	if (verbose)
--		fprintf_ln(stderr, Q_("Checking connectivity (%d object)",
--				      "Checking connectivity (%d objects)",
--				      max),
--			   max);
-+	if (verbose) {
-+		unsigned int nr = get_object_count(repo);
-+
-+		fprintf_ln(stderr, Q_("Checking connectivity (%u object)",
-+				      "Checking connectivity (%u objects)",
-+				      nr),
-+			   nr);
-+	}
- 
- 	for (i = 0; i < max; i++) {
- 		struct object *obj = get_indexed_object(repo, i);
-diff --git a/object.c b/object.c
-index 97f7fc0e87..2fdba93d4c 100644
---- a/object.c
-+++ b/object.c
-@@ -20,6 +20,11 @@ unsigned int get_max_object_index(const struct repository *repo)
- 	return repo->parsed_objects->obj_hash_size;
- }
- 
-+unsigned int get_object_count(const struct repository *repo)
-+{
-+	return repo->parsed_objects->nr_objs;
-+}
-+
- struct object *get_indexed_object(const struct repository *repo,
- 				       unsigned int idx)
- {
-diff --git a/object.h b/object.h
-index 46cade33fb..20ea6f5c0c 100644
---- a/object.h
-+++ b/object.h
-@@ -173,6 +173,13 @@ int type_from_string_gently(const char *str, ssize_t, int gentle);
-  */
- unsigned int get_max_object_index(const struct repository *repo);
- 
-+/*
-+ * Return the number of objects currently in the object hashmap. This
-+ * is smaller than the value get_max_object_index() returns, as that
-+ * counts the buckets, which are not all in use.
-+ */
-+unsigned int get_object_count(const struct repository *repo);
-+
- /*
-  * Return the object from the specified bucket in the object hashmap.
-  */
-diff --git a/t/t1450-fsck.sh b/t/t1450-fsck.sh
-index 3e9eb251cb..c871ad8edf 100755
---- a/t/t1450-fsck.sh
-+++ b/t/t1450-fsck.sh
-@@ -1165,4 +1165,19 @@ test_expect_success 'fsck with blob size equal to core.bigFileThreshold' '
- 	)
- '
- 
-+test_expect_success 'fsck --verbose reports the number of objects' '
-+	git init count &&
-+	test_commit -C count one &&
-+	git -C count fsck --verbose 2>err &&
-+	test_grep "Checking connectivity (3 objects)" err
-+'
-+
-+test_expect_success 'fsck --verbose uses the singular for a single object' '
-+	git init single &&
-+	blob=$(echo single | git -C single hash-object -w --stdin) &&
-+	git -C single update-ref refs/tags/blob $blob &&
-+	git -C single fsck --verbose 2>err &&
-+	test_grep "Checking connectivity (1 object)" err
-+'
-+
- test_done
+>
+> Reported-by: Mike Beaton <mjsbeaton@gmail.com>
+> Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
+> ---
+> Changes in v2:
+>
+>  - Rewrite the log message without the word "blank" (Junio).
+>  - Explain in the log message why status and add are not affected,
+>    with check-ignore as the example (Matt), and mention that
+>    cone-mode sparse-checkout warns on such lines (Junio).
+>  - Rename the test and drop the mkdir (Matt).
+>  - Keep the fix in add_patterns_from_buffer() instead of moving it
+>    into match_basename() as I suggested to Matt. Cone mode warns
+>    before any matching runs (Junio), so the line has to be skipped
+>    here.
 
-base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
--- 
-2.54.0 (Apple Git-157)
+I think this is the better choice.
 
+>    Making match_basename() reject empty patterns can be a
+>    separate change.
+>
+> @@ -875,6 +875,13 @@ EOF
+>  	test_must_be_empty err
+>  '
+> =20
+> +test_expect_success 'trailing-slash directory is not ignored by CRLF-emp=
+ty or space-only lines' '
+
+I debated suggesting to say "patterns" instead of "lines" here.  But the
+word "lines" is used much more consistently throughout the patch (and
+doing so makes more sense).  So never mind?
+
+> +	printf "\r\n   \n   \r\n" >empty-lines &&
+> +	test_expect_code 1 git -c core.excludesfile=3Dempty-lines \
+> +		check-ignore dir/ >actual &&
+> +	test_must_be_empty actual
+
+The updated test looks good.
