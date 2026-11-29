@@ -1,121 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928464;
-	b=VCzJsfylOGeU00nzIeXlGty/nxTIUqVFM9I1bUVljSzHBn/9aLRQk/Z8WKXfjuouOmLL
-	 LxWhDGDH326mLPFWP1utT0GxZSDb90GAqXnFRdc6R3fjJb3z6l19Baxookd0pIHDJdfRn
-	 oCkuohhwD3/pORJvCEAT1yHyxEdsRuwSWoz566eEEuiHyXNkhts0IhshGZvuXQKqjaXGp
-	 h39aB/VTMhZgB/QnDEDq7ycyr7/xeD/mGE1B5aTLkk3ly6oyPYY9YZt0xS+RUvcvN9Eu5
-	 9kwBuQ5jwdWfeG7vwEvvexgt8G6AXWwNk+Z3dQup2IPKioDYDn5HSBGhPLjB0/daVSg==
+	t=1795930876;
+	b=NBsnsfwWKRFmR5wWgwbZXhRJiY8n81Sea67hHETPX/lsgOdL8t1JlDxAJ99kdivAPS8f
+	 ihfvWGep36vHnlLdP2GMHCzU4ljUENvwfOVUOES1bZwQwCdY6Pg8jSFZhsfF2A/gqkbDP
+	 x3y34FoSBU3WSkcaHjkFwlEem++HZiJU1/NnfsS81t+19UCNo78M8KMOrIKqjNxVxPmmV
+	 Vk29Bfi/yyS+wu6CvAPDL2LYHMd9/J2TiW0AbTHX3A2hLs3jK8+e239sXx7Fe3uCimNgV
+	 U7vNCcjE1BjHweMUebOjN3a8cCjZ2Oh+PcDkTEHNaQhWGI1EQ4ykTj7LQ7ODxBfGg/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928464;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=8fog0MGtennwy4WDn2bAC/kki9V0l5RFmFzuvuiJoAs=;
-	b=a8agUMHsIZFe/JBX1po1DE6tg17uEVtLYebkyfc16SLv80TtK+B/XgVdjXrTBgQCf+23
-	 UXWT/pQMT7UWH2tSuEzm1lnNwIiHQ7IYJoU+Ynu6dLeVazG/4OCvZssfmUyxN7BL/jGx4
-	 vPJRHHsi2A362gtQCDvGrcbBsbMv9oYt/0juQ09e4uv2Q7Qpo5Kd7x7XXwbLhZIF3bTGT
-	 V5K3Sj886EppVrDlqB7RPesoQ/cx1f10UWsfQAXjPmsZqTl8nXoipkUjWrp0vaulBn3EF
-	 Tka/KLVmu0rJyxAPfkgBvD5Uua23AdjaY9s5oltRFO9pbgA0ZkMEBos2IW9y5zbhvFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930876;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
+	b=ZGX7jmK1efCHk8XL61Rm1fFHD5Y0zAFY4LUbhT0mSY/WxdgjQlBF/N8rna+vEbcGtY/A
+	 FlfwQ0bGcZnzXSdISlnAb0+m4TM7Wru4J4+seDj7NBcLBSnAnhQ/TuhGeqIhLNaAcmUm3
+	 XTHC7Ec4y4Czn3JaHwPftfBrDVNJKq9LLPO9CEXex3RsN1uHEyiRD8kjzD9hA5ybJpvs3
+	 vFOHssem21mcx8yFtRQ+1/GJyI/btbMsVj3QvI9FdcusyT+YizP+M5W6B/5uzNRSTnIr0
+	 rFRKMePbl/onQn5ViS2Fo1aekzpydQ/ci39kE73T7XHLOZnUVhMkpRae5ovq3fU7oaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=RU6nKQAN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kCyktHha;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix4VbKqf;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164D3606A31C
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 05:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164D3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F393606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 05:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F393606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=RU6nKQAN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kCyktHha
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 09E42EC0A08
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 00:01:03 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 00:01:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1795928462; x=1796014862; bh=8fog0MGten
-	nwy4WDn2bAC/kki9V0l5RFmFzuvuiJoAs=; b=RU6nKQANzduOAMTe8jp1uSMbOF
-	ALechQYXTK7GL73Ol6VUR0LfOlukRlqahdu2+7owly+vBrdHKYO9LfovaM/lkCXG
-	vmgp2Hvw2Spgea6aNPSJMPL6QOG43I/Op2izDh0oFwqF6KBGN20HFlDLoCF+EBqc
-	9ojntYiMzZsB82sTpX+U1ONAm23bFBv6uadnqzZwm2gsbE6x12W3ZAm/MBqV5875
-	9gwVKNouJwfZJXXgh6O1S9nbqh34uQGfjTKMxCM5F39A+gO17ui+FEuoa4tQdb1M
-	uph776y3V8ZBKmzX1Ho5U5nN0bbwfhbmjAZMgFhRrM7RA/sBdlDGgcJ78Vvw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795928462; x=1796014862; bh=8fog0MGtennwy4WDn2bAC/kki9V0l5RFmFz
-	uvuiJoAs=; b=kCyktHhaoIPuzHw8G+ujpg3rjJEnAMM5kJxalP9eo6cGc5FAQHo
-	/AS19sLzRmDL39K2lsz/NwhZWBmg6ND3C4XLLsn59s5rQ7ELzGIEkfPsmGZotR4y
-	nux5s1JcImeyRNElWcv5vqObMis6OIXkzVKsJrKfCRHT4drYPJL+DIlvGn9LajpV
-	ceWgOvgGx4lbBgCgdIpbqyXsu4opZzUtb2z4NH83+Wn8iypuNlM9JlNSXHkiHcpu
-	Cq3m39VEX0oA6JIl7cB7qhiVJqiPCoT7OHfkEGiO5INHXT+tHeUoQutvJqXp+H2n
-	ZChvmkrDKkYwj3geWXBSXbTBMQ0c1PHAgDQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795928462; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:K7nlqgiQkif4SZL+sFUuckbbiEjy1lXoalIKUq/D5o9qTpR
-	fX2jCUx6b8MAJzCaERugU/sgHbv0BK0BVrf1tQi5wTzX4cmx/O5OPmlhPfT3qFUY
-	A1UJh8Z2CrCauJOD3cOQDky4hE6rPyddDNIr76cRPWyihZAkzhv73JGGzfye6ifR
-	P+X6Lt1bbXH8noPxYXG7a0wlLHNiZkbPgDmmuFuMLJlRyF0p678tuipsewU3KhpQ
-	mEbAKBXoycaumukzFdHXrc9m5l/e0ze8mEFnXg6iPqTDvTZ29aQG1lPiajzw5DG6
-	exLB3W7z9T4I6RaSF/t1Tm94ObanNy15IUv873Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:W0qyjAUvTSNxUDfQRIx6bip7eKaiM85L8ARaWY8PI3o=:DEzNgw/RQpVqhaUsx/4X2yYcpJhjUUghNDAMsGR9v+s=;
-X-ME-Sender: <xms:jrELa7jpy7AxmxXJSoFXO0WvIK9brJtOzbqkwpe0ZcSYqk6kUehZvA>
-    <xme:jrELa7sU33dkVs-punlvJyMNtnlZfNleh3ZMX3rvnVWFkC_djyV4op7i-XQNSxWwn
-    D7ESX2vZ3cnK6ODgmvczfWNJgE9qfLnsPTLo2KTqOnQYgbFsj7Os1s>
-X-ME-Received: <xmr:jrELa04wwwUDzGb5Ns6BhQ7rNvWVeUi_K3hrYAVKD0VjNNxuw29YIGesUZexynDrGXDM2Rj0iuSnPVGkABrbiWQND6pWjNi2X4Yxlnw>
-X-ME-Proxy-Cause: dmFkZTEn5RrMEILNG3Xw64o7KCnG6Fb9lHE/eQPARB8lhT3WzX9OcvZNP3H6Ya2HZW39mO
-    l+y82mI/ZJiApePmWd/H1ayA/7VaoPE19DzJZOD0LWTHPi2vWwoMUZz+tmluuvk0wNgaVC
-    BUlF+uvPpouuSGi9LoVZ3Liavd0qc1zMODVWEerC8zrwLPI4BMsXwf2AoL02VmFDIK1yz0
-    4peDsoAbZAN2F5ItFkQOYyue6HrqSRJxgi4OsCWda9Cv7zFywquqCIpOU+5Jk5Gjl1X1J9
-    Z+Q3C15ia/qpZQvHd5Jy893xRU2bldn7bWM5B3cKBVct8xDrZwHIwJq7vKEZg/CquqdpEX
-    c+OljjXCTyzRM1oDTNCDfCjhtBFeEBKzAqPj5Q2ImVfhtjKcTvCmpEcXowMWSw0Kdx88xn
-    ZXt9P6oZO5RI99sWLH48W+vhii4dcGj982mLlFjnRlr57kWv+mSWEPfNyX2WtjAPZtTF4p
-    /Ft87mZdtuTCK+QTUa8C8svYx6dOW12lK10VwRdF6e4MV4d7uojeb6DUwdOKFK3HeEyqf5
-    W0TpVo2lEYSK60N1ZuUsZ3zjYD+P+xztYpeVhvoaiyxIvah5AqKdotPuEKuSY1/Og6Zoi8
-    2FziSbWZsN8No1JoKqqmRqNsVI4HZttqXcP3i5GVtWeZrvWYwniLpSJ3IRKA
-X-ME-Proxy: <xmx:jrELa_MUV-H6hcDwNpefnPWdvemSDnJhOVzofJcF-8do6OBomlFjLA>
-    <xmx:jrELa6sMYJ_O1IOxehqwqI8EDdumGlN6gVNQMzF1X48te-ANBgFqaA>
-    <xmx:jrELa6YlG66oL2wyouXTKg76dm74NxYQq1k4vfjWIHar2TD8i-Lzcg>
-    <xmx:jrELa0yicjweDh_dBRlOPYxBJ1AlczRTKGqnffTu_7tuJ7QEsmqgmA>
-    <xmx:jrELax901xCten4AuCleij_ykBCn9BVEx-n6XxBweAS8x-z3dXJ793wb>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 00:01:02 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Eric Sunshine <sunshine@sunshineco.com>,  Patrick
- Steinhardt <ps@pks.im>,  Maik Riechert <letmaik@outlook.com>
-Subject: Re: [PATCH] worktree add: skip HEAD reads for destination checks
-In-Reply-To: <pull.2339.git.1795907202117.gitgitgadget@gmail.com> (Maik
-	Riechert via GitGitGadget's message of "Sat, 28 Nov 2026 23:06:42
-	+0000")
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix4VbKqf
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9213922de73so70174196d6.1
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 21:41:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795930875; x=1796535675; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
+        b=ix4VbKqfoAArDbP+RLKlke3aqs+Q42FIrCw5Rn3sn9A1+PO3W2yZBGgzMVi5l92uzz
+         jFqkhbh8P/swB8GLPqQndB4HVPYRJpmy48K6j2PJs9ytqNASD+S58cHCAS5ZT4hMjLuv
+         erR7FIXmtkwtB1SKzBHEeT3Op2sO+2S/gF1vgajCvfqYmfZ/GQFR0tAfAJ0ngOri5/qC
+         BaVT2vIeOhEu0J8VYHgTUbFKBMrEo+d4oxv3kyn4/4VJ61AyWlvv+OadjnehmxeQ9HfC
+         mOJ02Atie4iiCUeb4vU3crOK4myNAR4br2dwgYNGmWsuvDSJEHFJ0iI/UhyFdSZVavkK
+         4R/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795930875; x=1796535675;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
+        b=t2sraafx+A588FO3OGfVhxuEQK9az5bXdpmFkrgx7g8lkLsI458HeiX/LqrkbIpJS6
+         +n2pbEa3uMNzvmZ5UWtbmh5vLiu4oBGgHZRHVkMxQ3J4jZzywpsvOBN1uwEuSkcOWahh
+         KpGHjYRgFbhEkUGhbLfxRdlD4druv+leZyJhGwT/yyrbF3a2/uMgmggmLLGRGSyJvzhg
+         3XF8SZV4n9zbX5MMAg3/y4fI6o7jXFB+q9+/JHHECBCnxLTY37YcVtia81xsf3fQRbo3
+         UYzG9Ab8wuwMgpwW6m7YZwWLIQImB7y4wgsF5dWYjPiWiQV4VfwKEZhBASoQ78u4mkH4
+         Hqcg==
+X-Gm-Message-State: APuU4Z8VufQG2/WGEJA78WN7G0sRcPJv4JDSicMThN2cFmNXkTybogtu
+	PbSu0W0PwRuSNnaLIZG01vWFT1fMOPP3yYi0XjrhX6xtLbh6Ul+/y+cSFMVIBA==
+X-Gm-Gg: AZFdTZeWp4I8fJ9LS55pjtArFUZd3+mzpKFWrPz1lIKs6Y7b9rVkQVKcgnnhOgp9cqd
+	AtQILGauZwAmb9qmSIVFf/13CchlQ5Q4PyIJSL+dyZvAsZ2J8NySWlBBJCM1NmCg9vq1+TnNThM
+	pMAhlDCff/bUvAwM70dnHGHzPdlHx0NlAOkIRknBFDXQHxq7ZNYDxPktCAWAH+oKiwywsFlSd0L
+	0rgGYVn/kifxxZImZbY2r6QxgB9bfde1CDO9lUWeXSiSj14SU+uXGDXyynWqAsvo+Q3pqoRgorg
+	H8VbJclyLV1hYmawE1HtM8C39SSTCqQLmKZ5UWSpMSx+9YpbtfaoPlFbXH+pYITsn/MSB0i6aSX
+	/nScPad2yCYlMYmuOcNizSJA5t2TQnj8sNcxf2ovRJLNf4o01f2br8Ou4iu0giatR49BeD71n97
+	XY3bvrt7seZfHS0iGPri8kYwRJJWSdGTo6zAKyTiUDFVA+M6KP4M9rpeSzbqpnYG1Ae4HKfi9fs
+	D3CRfb8mvZokzFLs4fK5monklvu7r9rcRWLeG5wYx3iV5twV7RIbzEe5tNEKnDWhIedQR7kd796
+	h1lToaYIhnmDEBJjyma7sogs/ko8QBnHOHqKoNUFTiQoCsndGUNIe6nWWtacqKq/kMXE8m1SEHU
+	26uIV
+X-Received: by 2002:a05:622a:4184:b0:535:266e:f121 with SMTP id d75a77b69052e-55d768a324cmr543315951cf.1.1795930875320;
+        Sat, 28 Nov 2026 21:41:15 -0800 (PST)
+Received: from [127.0.0.1] (ec2-100-62-139-158.compute-1.amazonaws.com. [100.62.139.158])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm251856451cf.2.2026.11.28.21.41.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:41:14 -0800 (PST)
+Message-Id: <pull.2339.v2.git.1795930874388.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
 References: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
-Date: Sat, 28 Nov 2026 21:01:01 -0800
-Message-ID: <xmqqzeusp6ya.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+From: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sun, 29 Nov 2026 05:41:14 +0000
+Subject: [PATCH v2] worktree add: skip HEAD reads for destination checks
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,33 +97,77 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Eric Sunshine <sunshine@sunshineco.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Maik Riechert <letmaik@outlook.com>,
+    Maik Riechert <letmaik@outlook.com>
 
-"Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com> writes:
+From: Maik Riechert <letmaik@outlook.com>
 
-> From: Maik Riechert <letmaik@outlook.com>
->
-> add_worktree() calls get_worktrees() to check whether the destination
-> matches a registered worktree. This also resolves HEAD for the
-> enumerated worktrees, although check_candidate_path() only needs their
-> paths, IDs and lock state.
->
-> Use get_worktrees_without_reading_head() for the destination check to
-> avoid these unnecessary lookups.
->
-> Detached git worktree add --no-checkout with 200 existing linked
-> worktrees. Median of seven runs per version, with warm caches:
+add_worktree() calls get_worktrees() to check whether the destination
+matches a registered worktree. This also resolves HEAD for the
+enumerated worktrees, although check_candidate_path() only needs their
+paths, IDs and lock state.
 
-This is a very minor nit, but the above reads like a note fragment
-without a verb.  Something like "Measured with 'git worktree add
---detach --no-checkout' on a repository with 200 existing linked
-worktrees (median of seven runs per version, warm caches)" might read a
-bit more smoothly.
+Use get_worktrees_without_reading_head() for the destination check to
+avoid these unnecessary lookups.
 
->               before     after
-> files         11.13 ms    6.77 ms
-> reftable      18.86 ms    7.60 ms
+Measured with 'git worktree add --detach --no-checkout' on a repository
+with 200 existing linked worktrees (median of seven runs per version,
+warm caches):
 
-Nice to see that avoiding extra work yields a simple, straightforward,
-and expected payoff ;-)
+              before     after
+files         11.13 ms    6.77 ms
+reftable      18.86 ms    7.60 ms
 
+Signed-off-by: Maik Riechert <letmaik@outlook.com>
+---
+    worktree add: skip HEAD reads for destination checks
+    
+    Changes since v1:
+    
+    Reworded the benchmark introduction as suggested by Junio. No code
+    changes.
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2339%2Fletmaik%2Fworktree-add-path-checks-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2339/letmaik/worktree-add-path-checks-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2339
+
+Range-diff vs v1:
+
+ 1:  17946461ad ! 1:  054d208b66 worktree add: skip HEAD reads for destination checks
+     @@ Commit message
+          Use get_worktrees_without_reading_head() for the destination check to
+          avoid these unnecessary lookups.
+      
+     -    Detached git worktree add --no-checkout with 200 existing linked
+     -    worktrees. Median of seven runs per version, with warm caches:
+     +    Measured with 'git worktree add --detach --no-checkout' on a repository
+     +    with 200 existing linked worktrees (median of seven runs per version,
+     +    warm caches):
+      
+                        before     after
+          files         11.13 ms    6.77 ms
+
+
+ builtin/worktree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/builtin/worktree.c b/builtin/worktree.c
+index 77ecd0f71f..82a93b0adf 100644
+--- a/builtin/worktree.c
++++ b/builtin/worktree.c
+@@ -473,7 +473,7 @@ static int add_worktree(const char *path, const char *refname,
+ 	struct ref_store *wt_refs;
+ 	struct repo_config_values *cfg = repo_config_values(the_repository);
+ 
+-	worktrees = get_worktrees(the_repository);
++	worktrees = get_worktrees_without_reading_head(the_repository);
+ 	check_candidate_path(path, opts->force, worktrees, "add");
+ 	free_worktrees(worktrees);
+ 	worktrees = NULL;
+
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+-- 
+gitgitgadget
