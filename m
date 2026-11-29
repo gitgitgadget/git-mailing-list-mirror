@@ -1,126 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974256;
-	b=ujzDcPy/p+//TfyF1AwixJ5hj7TUwHcv6hL+rRjKidFL5SfAcxNwan9NnYOE52i6lYzw
-	 OBBaQY8IciTgTa4/U0h+3lElN3d7NHkoueA7fX0PBCo1hxwjNsyghLYfw39PeswnSD56i
-	 GwBRbWcyNWvmK+HYNKeIH3GvFXILVOdXj4GqoJ7LJqZxOs7EI0XmOr0Py6/ykIzg0prvF
-	 XJk+9TdayDV7ISNXjhpHimMsmBmLo4DpsCEgdDWko+XMYGjz4LIdCyCwObfb+CozalX6Y
-	 6x/NsJ8Z2gJMt5CA01K/HxZE5lC9tlG49REar/Ob2z2g0QeSe8yZdFmmqks7q98cRNg==
+	t=1795974513;
+	b=BX8MgvZo48escjEmgZX96qOMFa8/uXzIp2yf8wvBXlqPxI8qIMsc6SR9/OQZnjZMJaKa
+	 H4tEj4x3vtJLfaPqw5nM4RNvOdd3CUCIBsbDtThGwTqBVtTIdx4k1KmpD8ezypMQdzTdE
+	 rj6SlcC3wRQYdoxMRp6Yef4EkPMAVsYIjTsnP/mmaBF3NXXuhydI4Lp3i5crVTUYaM1Ep
+	 2qRkaI7hz3960cuUU135eV7XKC9yX6jYPuiD1qqyHicJ3ZyxqN6Kt08YolVHZqXezOpc5
+	 Abxz2R6jBaVH7oZuVN5MxaHgNQL6P7Njmhdiaby5lYWD9QCCD8Kx3ydTHhNWngiWbAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974256;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cDwEBFySPodyJwl88suE8jBw6el+2LyY0z7NQMy2VJA=;
-	b=R6mNkw5TbqnC9OCiTMcO5XRBqXQni79Dx8cDDxzYbcgn/UaEhjcnZSmDlfF1NwhT5tBb
-	 kMuT3IkTlwJ85LheL9s+Ip1n8OU0N1NmgsnlEb692UOV5BVkrktix0CPagRY7uMijlRI7
-	 BYuXTiu76gOevNpLYjxCzNTzuPmWKvyBBobIZcNBxC/9dWzzUwgSAm2jI51l/D/4yxlfX
-	 qiIMudyePvoc+oGMZiMenQwefZUp9K+vVzEkluxQHGaCqV9eG2n5ol4P7wFUBrj8uTy9E
-	 mREDYMKTrQWppNq8FB29nJ/jpDdZx9WpZ1MEsdn0s1NNwFg30BQxQvovfixcMGB9EVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=lbteZmIleHd6IB3HnIVT/B0Ww+z5F0pYgzyhQ6pgO+4=;
+	b=PcZph6gY381gGqcKdynox/ErI3k6tHVKZ+lvF00QzEZTyS9xwD3pbckQuq+n7DzSG9PH
+	 C5ROTrNr7emLziLDM0LWs0iKbfP5wVEn2mcwq4oljnoQhg80tY6Qs6l1KyeJjbqpKCa/f
+	 x15WjKnsiEN1L1Qj02ZMlfNzsSmhIK3m7ZPMBxNSFwEvX9MkA5nPMJdXKujhQ8BpirU04
+	 P19Gwf3dPAXqVnvjQvX5XNSU60n6oJXqaV7ra0yLB2MNdfmTYeTOuJchetrQoUkA8mHhj
+	 JYnzIkOcum1XyfjueYJUDNa/8gQK2MdkaLPn1v1Vg2R6s8Y5y4YzJMcTNG2QOiJpF1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=IHkRhoe+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Jtx9N61u;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nOJHlsxv;
+	arc=none smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF817606A323
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 17:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF817606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9380E606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 17:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9380E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=IHkRhoe+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Jtx9N61u
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id F102C14002FC
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 12:44:14 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:44:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795974254;
-	 x=1796060654; bh=cDwEBFySPodyJwl88suE8jBw6el+2LyY0z7NQMy2VJA=; b=
-	IHkRhoe+gY81qKJNmYeEL6ZCMjlO0bi3HPXbwiyRQfyrM1ZH1/9canOGciwTohdx
-	G9VCG879dy0/lPTKmmdBnsYsjJpzZ9DVfsTAyVEkid54BEr1JkMMUR0fVn0kX4c8
-	DhRYgbuY3L/7g6A+aZFzpDBQQvYDdQzT8p48zYIveeZE3eyF+9syyuNCWc2/y+ca
-	wdlEw2r//23jYjw3spjOWpXbD47lKwxHSHG64WwqK3CYataVRWrQD4YwY7oBRJbz
-	n3tg7EL1RCSymuwvePeatOyOemG0wCs5WVd3RwTVCIdjBT1ab/lZZ3Keffiwidib
-	cFx/GS9HPFqYeFstfEtjOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795974254; x=
-	1796060654; bh=cDwEBFySPodyJwl88suE8jBw6el+2LyY0z7NQMy2VJA=; b=J
-	tx9N61us2AquGHCX4JdcMpe3Qy2bD3l4IoxoEwcZM0hTWqHZjUN42RDBiROeWhBQ
-	e0zRaqRiJsrDR+w1BY15TU4wflKNzo1XoQQa6aD1t+rCiYVKKaeBNnx0ceSMdZ3V
-	bVqJue3w4aN9z+aQT/R/u7vI26uLAKWnXzyVCdNNxeOYD94+bdBDWLa+suW/E0qv
-	GbjiXqU6afvt+79H6zJ/dsNnE5D+Eu+6bdEv9BxV2Fq6EOml3IX6PCMCXHqm2Ar2
-	mC5xzLUO4px51hb5RxCx3TDxxwNLXFte4GMJ8xSVRQcJZc/uRsbx+cY7RswlKcSf
-	KwJtWZFQOjYN4nQ9uG7VQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795974254; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:VCBg6caTTJ/hzj9X6c24kZqF/HSVyrU60Lc6FnWuLjfnYLH
-	0YwA/DXq89L1/J+I6F8kQQpMUVpCC4OwJxJWARh8RO4dgQXZbLykKtfLJPZ/fjj9
-	Rwkcp1bk1203YZyGnzCCd6jJcVVmZCQzD6b3NwC9FRfIFoGp1brhSJ5DND+PjY+N
-	uNaeADwbHP1yOmFRi1GuXM2HZkr96mqFWNN8ZySSK5IV2r2MeqU7b4LkSeYNT/yv
-	mP7vqEmLLB2TIt7yIeF2qwJPjTpZidxmU/j5BMT42N88oXfBIWZ7jXyII9FTX/Lf
-	yy8V5PT2vWFIcd2p2JO/5X6xZsCae81oghDzO/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:v5Tgo9NZYa6t/4M1EGXi7uNN6yObIGFAXBjZaxJ7prE=:SzpbNgtFz0hoHLZwx1XnJH/pbUWK2eAYsqIB109gkV4=;
-X-ME-Sender: <xms:bmQMa3iCuHB79lD8AGP4dfkhlAIjQAUQq7lvBIIeQJOoDquSYgOmCQ>
-    <xme:bmQMa7Adln2Gt27d4Rl0ba9JTJ-LImGDVUhpVyMX27WskAMzJOiKC68J6oIdtNgZK
-    GykZUw7Vcc9rnZ0724ZJeTBKU3tVVoQ35cwf3u34RqNJ0umY4AQqg>
-X-ME-Received: <xmr:bmQMa8HRwMONyaVIvmD3MJHyno5fLr01kLumKsBkzVFpsFsPY0tI_V7EhG0OmNi4lF-hDNS6fE0xyRkjot5gVg0mgWuiPYe4Kg>
-X-ME-Proxy-Cause: dmFkZTE1FuF9uYjUGhasgYc9AEFqnmz1rEM8tudQ86eEmNwKT469daD667UKfsagxKG56r
-    wNDuKucXWE02RrtxTsbSP2J3/7dSB++I/8v1RjnQi/1pA1qdPn/5EbJ0PCzwCZjW5ZmzKh
-    v+UUMiVvoHzNGg5CHzs8E6vfGVUf0Ok5Q9zj7IXiK7VEworTTxzpg6vgWmFUmx+f3Cn8Al
-    mzokiS+woWPOjH1ljxut4xoEmYvElXHdrSbSZ0u8k/I91BFhIBETHxtXJDbnTJ3c8SaL7o
-    721teuv+u2L4rrEx/sZ+0ZC/DUMKRQHekPdhFHgpJdHQiduPysBC2bLUb7Cr9X2QMxvwX8
-    zIhNaNIIWLtScC+1n9f+nc0SwuFjIOh5wnkIee4ik/DveU0XyKYP/+sTHSUTqimJz3Kk6f
-    w85Ofxz6DENTywPC4tuLY4ZrrfOpoY8wf2gvuWPC7GkgcIRhT7YFSwxMbB9oJVi61Bi3Dw
-    ADDV2J0Fl/CFN36rGpsA5geM+ENqtOLiEUx/51GNzbtCCb/YUzGSXLBMS5ASzTrA63kE26
-    ZN5r7HKio0KJYPy4pu36dwAbQdgyYl2QXHhT2VeUV+bKbjmg7sKXWK3jlyl2S8qJg5rwmX
-    /m6eniKcjX/yy4M97pZ08vh943X0mw6I8HZutDdui+qFmLmSslk2svYlonFw
-X-ME-Proxy: <xmx:bmQMazLDmCr-PasLVnbnlbQMBwTGtwmuZ7o3LFYktMj85TAmuHU3vQ>
-    <xmx:bmQMawk-w12XsZVgrVJE3wnOXwZffAp3Iun25uMIO7oAtZHrZIjNZg>
-    <xmx:bmQMa7TNv6LgAH6Qw_EiM-irv8FNo5HmSEFL6G8U26evLUC56HT2KA>
-    <xmx:bmQMayJhVeC_ckmXQhhumY4iBQTDGXqYmP8m612rppvhgAnBiCj-RQ>
-    <xmx:bmQMa_ETaHB55tHFYTU_PQVyNrIyB6Hl3oMLZYPWTqN7fXFIQySx4Zrr>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 12:44:14 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Torsten =?utf-8?Q?B=C3=B6gershausen?= <tboegi@web.de>
-Cc: git@vger.kernel.org,  curtis.allen.smith@gmail.com
-Subject: Re: [PATCH/RESEND v6 1/2] read-cache: do not trust a size change
- when conversion is active
-In-Reply-To: <20261128073840.GA23645@tb-raspi4> ("Torsten =?utf-8?Q?B?=
- =?utf-8?Q?=C3=B6gershausen=22's?=
-	message of "Sat, 28 Nov 2026 08:38:40 +0100")
-References: <xmqqwm1no29m.fsf@gitster.g>
-	<20261127194241.10085-1-tboegi@web.de> <xmqq8q2dzlae.fsf@gitster.g>
-	<20261128073840.GA23645@tb-raspi4>
-Date: Sun, 29 Nov 2026 09:44:13 -0800
-Message-ID: <xmqqqzg3ilci.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nOJHlsxv
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-572a102ae27so2531788b6e.3
+        for <git@vger.kernel.org>; Sun, 29 Nov 2026 09:48:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795974511; x=1796579311; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lbteZmIleHd6IB3HnIVT/B0Ww+z5F0pYgzyhQ6pgO+4=;
+        b=nOJHlsxv4gs0c8doutDu3dkCFHXU99sIbfZa0QkwgIV5dd6jMp/SLImtEL0q1RR2Mu
+         weqURd8mgQrqTLJauGURqKu6xgDabpb19TcFqQ6zXzSKH5RpH728gsmJ+NzIdbmTwMDB
+         NiwsihMxb56QjQWqrfrrN4bUrEy7CULACn4AycMFxeXb+WTmz8mEFUgroB+DrBMtb6ib
+         8OooR1GlJjPkHPTzEDFo34dptHj8ssGCbHBRAF6E/UsVz/XQte8ViykhbzToIClnUN65
+         7lCQENNtpdCJDwfdv9OWbEp0aQwDkAyP4xeDtrVrdDyREmynVnCl3K/izIHmy6rT30ry
+         LSGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795974511; x=1796579311;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lbteZmIleHd6IB3HnIVT/B0Ww+z5F0pYgzyhQ6pgO+4=;
+        b=JjFxp11rKxitCpf5nQ89sFgI3JK5LbLj27tGhY0nA3sH2mKaeXoBx/1pphr7o3PP+u
+         Xty5+mAgC/9S1W5arHCPIEoXfg1OgN9pnPqPNp96c0ylkhs/uVBMnlAZZnfFFLb5h3Hj
+         HdUyZWPl2b6igtk4kO7V8BZUzh3WSwOVJqg01VQvhnygSy6d8M5pGc6MOAAcr9q4n9IT
+         EO2MJQT1O6NPR6SoFX3VtEe2RT3MV0UqqVmN3hUPWAToOAkFrdJquCDiE6FC/MkfbHs/
+         /nA8LDxYCzSWKqNKq04TNuXOfWJy8vepIPNlpHK1u9eyonPsS5HajSPMDsstYI5xJM/I
+         PGBw==
+X-Gm-Message-State: APuU4Z/1HcBVJgDHCtWa1rFDUlVFea03UyfSkzQ0hWUdMJLfg+laMczb
+	5hP9r+7a+jr+mfbZI6dznWckBSnPv8UZi7ux1+W/9lHVuZHNcK2ZUFjCxKi7yyUU
+X-Gm-Gg: AZFdTZf49s6Cnv2pRD2ifm/xB4vzGL1O3gVYX7135pqFkH1mx28vWfrDaozOEOGcwnI
+	Enfoo+ju7ZLbySO3uZ7Mq2dPMNa6Jpv6t5x5K7yK6Hn+ihFtJJI8XK3DwlUFlPeAM/x0zJ9upQG
+	Sz/AomlYVvL9ST+eG706aG3XLidlY58QFCWYDiQf5UrJYI1GslAH6AXV5/yhjYaCkhXz0dqDZv7
+	7BV/ZBL+KXkNQ3usRzT6Dv4q7Ct0cnPpY7v8spxhhx88OvZkSG7UfW4TXRrcgjaOWmnbQp2qVfO
+	T/P3PJse3Fno7UQXZA5Gvg0XxovDFqnVOlwzw0Np3jp876nxRZGEX3cmeWbFA9vhW9A6VY0tA9A
+	yPNp7MOQFIJlqTftPZqfHTOOukv4vb+WqKthq0kuLaWzUtiRvECEvUCA3m4X7J1ZN8hVSXqnJla
+	uqpIqCfCR58ZunImwzGzhYAF72XykgtBWN0U0eTKdX3HIbIbukHksyQ9sxgE1jxQJi8aQ5R0xRf
+	kl58ncXGq2O0cZPLvIfPua9i72/J0+WNXzmuKCC9nNOkK+g2vbSKrTAZHPVI3itjmD7X0ZXokfT
+	nvTfuxRy6iqe9zUowEsekoLlKRTsDKSiXA==
+X-Received: by 2002:a05:6808:1306:b0:573:c73e:6102 with SMTP id 5614622812f47-57a0bb538damr32174253b6e.49.1795974511418;
+        Sun, 29 Nov 2026 09:48:31 -0800 (PST)
+Received: from [127.0.0.1] ([172.171.15.17])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bcf0794755sm26075852fac.10.2026.11.29.09.48.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:48:30 -0800 (PST)
+Message-Id: <pull.2335.git.1795974509492.gitgitgadget@gmail.com>
+From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sun, 29 Nov 2026 17:48:29 +0000
+Subject: [PATCH] ci: use sudo when replacing dirname
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -130,38 +93,41 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+To: git@vger.kernel.org
+Cc: Alessio Attilio <attilio.alessio@protonmail.com>,
+    Alessio Attilio <attilio.alessio@protonmail.com>
 
-Torsten Bögershausen <tboegi@web.de> writes:
+From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-> On Fri, Nov 27, 2026 at 07:28:57PM -0800, Junio C Hamano wrote:
->> tboegi@web.de writes:
->> 
->> > Helped-by: Torsten Bögershausen <tboegi@web.de>
->> > Signed-off-by: Curtis Allen Smith <curtis.allen.smith@gmail.com>
->> > Signed-off-by: Junio C Hamano <gitster@pobox.com>
->> > Signed-off-by: Torsten Bögershausen <tboegi@web.de>
->> > ---
->> 
->> I would have pretended that the patch was relayed directly from the list
->> message by omitting my sign-off from the list if I were you, but I
->> presume that the above accurately records the chain of custody by
->> stating that you did not pick up Curtis's message from the list but
->> picked up the copy I queued to my tree (and later got timed out).  What
->> we see above is not wrong, but I do not know if the distinction matters.
->> 
->
-> As a side note: There was no LLM involved, just an overloaded
-> HI (Human Inteligence).
+Ubuntu 26.04 already provides /usr/bin/dirname. The dependency
+installer replaces it with gnudirname to work around a bug in
+uutils, but needs elevated privileges to replace the existing file.
 
-I understand that this [1/2] step were simply relayed without rewriting
-what Curtis originally sent.  I did not think it was your LLM, but I do
-not know how Cutris came up with the log message.
+Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+---
+    ci: use sudo when replacing dirname
 
-> While probably the resulting code is in a good shape,
-> I take the challange to come up with a good commit message.
->
-> Thanks for the review, Junio.
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2335%2Fkairosci%2Fattilio%2Fci-dirname-fix-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2335/kairosci/attilio/ci-dirname-fix-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2335
 
-Thanks.  I may have already said, but I am reasonably happy with [1/2].
+ ci/install-dependencies.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/install-dependencies.sh b/ci/install-dependencies.sh
+index 10c3530d1a..fc506c436d 100755
+--- a/ci/install-dependencies.sh
++++ b/ci/install-dependencies.sh
+@@ -84,7 +84,7 @@ ubuntu-*|i386/ubuntu-*|debian-*)
+ 	# See <https://github.com/uutils/coreutils/issues/10508>.
+ 	if test -x /usr/bin/gnudirname
+ 	then
+-		ln -sfT /usr/bin/gnudirname /usr/bin/dirname
++		sudo ln -sfT /usr/bin/gnudirname /usr/bin/dirname
+ 	fi
+ 
+ 	case "$distro" in
+
+base-commit: 1630431f326e15fcde608827b5ff38422528eb59
+-- 
+gitgitgadget
