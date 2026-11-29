@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981840;
-	b=LTWq6FRSedFRYhUu22m+mw0XuXiWa86k5kPZ9lSqmY8ZpkAye23hnOZyrbJWEqZ2Mqc0
-	 vtbmLnAJieXP54AvMCNIjk/A8lOuvtWBu9/jJoozSDRRUxKW39c9H4iuueu8TyJ518OIg
-	 kyoEuqQ5VyJ+vhk9/pFxjMKyPLLNd3mRjaQ3uua2+WskwSwr4GBWFTMeTX7HcYnyZT5ua
-	 +xzuZmthRT8XIYjpLUgSXx0Kl3gqx5erf4aIC91UVjcgvAT6xQu3gn3HxxUmIRg5TDmFI
-	 uhnUkyhwle4EFnelXMXcFxK40lq+e7NzWJ+B1B9Pq/XHY+SNsOyWdoTi1DOL7lrGTgA==
+	t=1795983191;
+	b=o879tEmf95Yq3u+JJjAJzWHzaM9g07zmdGDXGs4VhS4PNMBbKfbQOgwN6p5imZ1/XgNP
+	 O2UBpGo9KKj16trY2wSvo/5dKvu17bm7wTRz1cyO1csx6bJrMZ+fdYhr91XvVg3qPwotP
+	 ouNc9qW3iPZaiWQ9TX0mYNuAzEoYjSC5dcxYYmJGpx6wQv4HFWwD22seh7Td1iFTc/tDR
+	 tLY78QI96BXE79I1J95f6usjpx3tru/A/liC8fa5KPNw6LsMLp/61d4FN0WWhRTQUwB2S
+	 Dhpf4dvBn9bhcT7aH3eB//0pBuKPF1hOnTDBU+d6gklzF7Lb7pPgseRMy/jUGsUUdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983191;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=81jhfQu5Rkw/rtRSJIUkovznjNQTUSNvErmOP48n8bs=;
-	b=g8/Ii+5VFwb7HcAyLdVC2pbzNmxPB2g/kKiUd8wdbdUtSdgVblhY//FKbK5PJXF/O8di
-	 VNs0kS4mNVB3O5nN/Jj3GDSBDaHI8DBus77ZVznYi4tWzK7N1SZl7IoekP+pFgtj2x3+x
-	 83u+pnwprQsDVHp2z9kCkIXmazUibXqi9PU6xXCOyrUMkt7TKav7EYsWZwh0ykUNvYaBl
-	 O7KoZtCllS5NK66kVGSVjpSPzaqOR+R/XQnKnpZViDw9+TD01ifPUqbIn7GtuqQpEvYxj
-	 pUBy8sF8OlcSWiZcEQjRJ3kI2650W4elKIYaEuZC/nfwiF6LU0z+46Mb4fU3ATnPvMg==
+	bh=7rIFEZgDxatbjck/Vxn6I4VA/gyh+DSQK58BXORbgRA=;
+	b=iqzy+eHh3zQGMqoafS0UQk+JI4FZ5t9hhTolFnUSLdVdWBr7usk0OtGF1Svsxl4gSF+6
+	 Hp5rwEfJe7WPIVfPsyrzKTT6zb5TJVNttzEnvVzZHJBeW/21MTFdwYvj/OChe6+DnWqiM
+	 CBrtR96xtK8POffFcdBGXI/9dkpYu4yj5dfNxdbQ5jutD0sZONXvycIpGub8z5pVDmOfn
+	 P75iXtntwZofeIs2a5j5rwUSbxPEy9BlDsWGzzigFfnMrl0Zmb7YfiuCLCbofj9Uh1LUW
+	 cjR1Zo919GiFenRzF5ZL9e6PEwXpXWK+JnVWOIYXoCmx7SOxsb1RjRR+KAefIjFT0KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b="HM0x/svA";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="Crw5/WcK";
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=Q5MjVHG3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JM4KvWj6;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D860606A31C
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 19:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D860606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1439D606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 20:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1439D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=HM0x/svA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Crw5/WcK
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 892441400306
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 14:50:39 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=Q5MjVHG3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JM4KvWj6
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 26245EC0A64
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 15:13:09 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Sun, 29 Nov 2026 14:50:39 -0500
+  by phl-compute-06.internal (MEProxy); Sun, 29 Nov 2026 15:13:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1795981839; x=1796068239; bh=81jhfQu5Rk
-	w/rtRSJIUkovznjNQTUSNvErmOP48n8bs=; b=HM0x/svA3D9eCfzzXXYQ5iOLJ1
-	YxALa0aDU5j4K/Y5JKPVrHzBQwbjgqfvnTKQ5sQy7M2hwmUeEVf50nM8RsAkMsmb
-	6O6Q0QydmDiwrN53T1s3WPwmSXw131gnjUI/7w1JS5gQon/AeheUhI3tNgqXaMzu
-	4F7jufa3NXfRk2/0hdA5N2//XFFtRpIykyag3I4BxdQVuynW4mZNjMA/hCaQJn6w
-	RXT2UrSIUcWMhW30lYOud1jGz/EiXIT2nQtobQt+mSR1dcSd1QsEiGdCR1VJhfcc
-	/U7WxQQXRfqfxNDJqLdCxIgpKqgou/pRe+oQRq3702UI1M9R3Ved3W1x+oKw==
+	:subject:to:to; s=fm2; t=1795983189; x=1796069589; bh=7rIFEZgDxa
+	tbjck/Vxn6I4VA/gyh+DSQK58BXORbgRA=; b=Q5MjVHG31d2H+dgnTqwuF24Ahj
+	lhi5DwrHpkjuIpGTDpfPQv6ps++7E1U4QjUD9Tj/6B8fqzJUetCR5FPl4c7mZRHe
+	xMyJIBMrlH7QJGEaKDb72qHhPGVbGoe+xUcYKCiv62fn8y9oydItXT3vw2hkJtE5
+	DffewgSuvMrVDt6sMJBMJzDB4bLwqZ2AvZp9N9yIE4kSkbcnuFRZXcmeOuerKBtg
+	bQzYsHfE9xd08jedfSrFVwZF65kecFvZO5ZGQldgPbWpLfx0aT5ztUkW3UHzOYug
+	aWhq0r/5hCHnfUtP5jMpIdOEOaev2HH6umXFIobyd2OKTJOVEWi/Uroi/1Aw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795981839; x=1796068239; bh=81jhfQu5Rkw/rtRSJIUkovznjNQTUSNvErm
-	OP48n8bs=; b=Crw5/WcKMM7O+xUwj5sCnIw+Y/gLddd80xZ7vBhDOoJ26hw3xTx
-	YosAnprU+yqX2yJQKGMKGZYcGwhOiymumktVN0N3yGBLN8R47vKAaBvK5dEmD3Ia
-	PCxzyNdBIDMDXGM5h6v1Dp2rd7UvPoMOxMtCLhUy2wDGT2reSe4D1FnSCYy4Dhbz
-	MLUumiDaNz1Bqal7XqQRcoyPwTU9nIywlh1lTY7+bCaz0FcNrE67IJyfruyvsBTk
-	9OwOJZIg4uTFeVvybwM/iFVjQTK8knsg55XFg1GG2HUZWlHgWMgqv6mpfyO+CnTA
-	Kl6n5xKNrMd5MLHiuW2v+g8iHxnLPtQFzDw==
+	1795983189; x=1796069589; bh=7rIFEZgDxatbjck/Vxn6I4VA/gyh+DSQK58
+	BXORbgRA=; b=JM4KvWj6eOs23qbvDz6RB0e+O72IFZezlWlzccnlfHbA6QeBP2P
+	DxQyXx66TSh9qUn6lIe57ANLId0R1C6r+GC/DHcg+X9T99N1ELy3tNkhRZny+7I+
+	llsgM3JQ0Knj7hFBTVkVvM9pEQsF+CsSfBwPNzpOIeAuFv//FnTsPaB2GryaFV0Q
+	bm7JhOaSdGXnvf2Cdvax22TwWK2LMWbk0BtWKNkVHtEyNffc4izIukkYEBDA9+QI
+	xNG0xdZWDjuXEN1Jx2NUDX+ujEfoNY1g4JX2WBN5+sW4Pgs8t8wjtGBnfdQEXf/V
+	QaievYwxSqe/Bvp88H3N+nl2P2pC7mZ+hNg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795981839; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1795983189; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:SMwW1kIzfcB1D1tXV9cd60vB+f1Gg33VMdtDWrKiHkhc3JX
-	vy69TpenM3RkDJvq92jn8jkg26UBF6vAYbDJtJgL/MnAkma507RyxoYw90AOZl9L
-	EQXDOpYozA8sfog4jSz7iAu3UgNAwiAMCbuulamwsDCFKe8Zajg8Xt5A0MIKMr3r
-	ptpxsSwNRURV1LTO1ce2a0ILRsrsBP2rdgNw00mj/DcNVV2NnqE8TEEBXdBokoyM
-	RBelSiBVSqS5utqNzplcmMZwo5ILqV8TQuP3u1y/KZ5HnNFghygnGU3fMJU+uOCu
-	9in28xserPFm1WcwiaW6mIQGSTLEzLMqsZameMg==;
+	s=fm2:rsa-sha256:VXCTR+Sxmy15Z6u5ztsqdwuqN+Sbr6cU6kpkl5JFPSlJ5uC
+	9PxABXC4OaZ2DRTnFANDWyIV8c6js7+oYKzPPj+zqKfo2ur5KXkzJE+dh8YVNE1D
+	lFIgpO7NmBcRVp/1ahwCqceJWM0MgpSX/KzzqeP5yL1lPWv9qZizen8QpdGi7qY8
+	L9vz4oAk7fVHRqBR4QgH8xbfi9Qn1RO+yp0wnTU9jaVFwIC8RgkfoWrslAeQU6cs
+	bTEKhk/xNq61yED35iwgznMPgjyAdXf82JMhjDd1QUkEAIIyMmIbn9HK1+yccwYP
+	VgG3eS05LoPo+txbeD+XvzRTl26gZLY2rXB1tzA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:O/kDAaZkqDfwGVh7Vy0TOm9+poKyzvdrt6LuhghiVYw=:OjQuaHObpaPPUrb6/pzKmO9yzdE+3Nb98qN/UsBiSD4=;
-X-ME-Sender: <xms:D4IMa3PvvVIJRSEpf0XIDGyy1YEYs5uMUJT2YeNyj_khTpvHCUNWqQ>
-    <xme:D4IMa48GM7tPjZ4zqvP1XE9Akm0Jow0c1k2my-A3MOjZw400F_xZ_EVijTXdGPCrY
-    JkHmA4fb0Cp9mMMWptLbDtjXep6AvjwpuNYC5JP4Q4-PEafEx-B1bs>
-X-ME-Received: <xmr:D4IMa7RSXAgkv8KaAHxqJ47R5RQJ_-LMsLsEdP8QlS1FT1XTnKJ1SKotA_zw5T7JN9KI7Q8xMNhxqqNvmTqjdAOrNw4LG2lDew>
-X-ME-Proxy-Cause: dmFkZTEZXj4FgfsJoZqE7Js41dIxtO2AWKYj1QupsKLpQz47f58S/cOGYI5Ja5jD8LjOUC
-    r4ojigZgEOze//yQUgvrjKDVU4xHR9qs/N6PAMsJIgEQb5prZiP7cFVAssIJc4V+8XAGsV
-    u6wYThg3ID+XscKW7R+TIIu/t0N5jRXLPWsjVot6VkbQyPNov0Q/5Vw37FYgviZ/tvE7Sd
-    TK3hL7qPob+npeCqoG2QpurWn/d+WMUyrZ/S0qkFF1ibhxj+RwvAhNTfLklvieVsh022Pf
-    gjtKyYvVHcYZH9lYr6GVkvGinSCKntVYCNUPHa5eFrWHoS2+EMfAAndFhSLzh0dQSbAom2
-    qLioCzbFWgWNgnobqCEKovY8D2+F4IdKpiUYwkoSyJe9+m4HaaqGny2xwOMKsvuR0K/s9P
-    MofHAafsQQ+N4vKJ6cAnMZXdqZ627zyn3Y5ISgRdMgMLcRpRXBtgixyVibE6BJXKcDD4zE
-    FY5AtsY23gKpCN6lgn9qZYbqlQKOh0q4kQhbqFymLxSaUfxYL3+JOzmOMKhufgpOl0MSQS
-    ucFKw6hzbeHh7uXpmfLu6HE2TjOCR00ia7Jj+wNE/ZzbASXqweQlJmWdkiskz4HvhAMbgG
-    Noq5pW6gfploIwO6NqQ2BRc2ZtT0IyK/K79Wn8UaqXC32tAbc97A40MSwxiQ
-X-ME-Proxy: <xmx:D4IMa6n8rLBZ3TJy4xsIJaFvtZXwY2wIrNRG6ySeqUUml6z8fLuUmQ>
-    <xmx:D4IMa7SftMsDUc-RE7vEZMEzHtRSGS28BNZ-em3FZqTKwYY-KFLJOQ>
-    <xmx:D4IMa4MF6qPp6DTyEm0MdSIozhzSCSzAQF_iOThZix2MNQJFTPBOzg>
-    <xmx:D4IMa0UeR0IMYHFwlmP0iw_HfgbMAScZ42wpassuRUEY86K0gkMokQ>
-    <xmx:D4IMa3igwBlkMlry8ZcImP08aukz_FYSgskdSMc_YBojYuYntZNA1Tjs>
+Message-Instance: m=1; h=sha256:7/oa446YQ9m98Tcs9QLogLzeLQE2LnUppYogImTkQP8=:CS6SE/qJkPPaFihzqgnF1hHCbwRCYdwk3QJHyRR85Js=;
+X-ME-Sender: <xms:VIcMa2lPsY0FYklVg5I80ywMSYhjsVSY-2uh7mDJrpcu25AwPExpuA>
+    <xme:VIcMa03m0UfPRBhGqCd8s_QQpVfDBWyTJ2_e1dTNUuF3Y4qqwS9AWSfjnEaPHYqwq
+    sk3QMD4I0Oxet5zdbDVZu9aUSvCxqRFrPUmddkBRtidmLnObdTrioo>
+X-ME-Received: <xmr:VIcMa5pKLqx8rCbjZR2kZz0jbRgQFgV9mjeCS3Im7TU2vVmfKLoZax-a0AzFrO47WmarXLPbkZcLlrVvl91UxgNrYyjx7E1gFg>
+X-ME-Proxy-Cause: dmFkZTFQqG3zkVxYio+jMwzfm9s7nTX5YKSPSEH4hMTesvJrcIu3vklbP/QK2zoUxWcFVz
+    /hLV3b93sKdSkwMV47wiNYKgNMUl1ldMJypanu1gD6oTCWPrJg9pYdGbBjhp9jgcUB0Dic
+    kqmNEUpATgBjG/048ekLBF3UpicFsBzvgQDWy5RYDXSTXE/yuVJIGSdyWdwstSdYgxC83k
+    EQslIvCN3KouTgasRu0w+2E/xpmy1KURIUQF0nN3p3oK3uqAntoxj7hNMUpW7RZIa2UoL7
+    loRbMxkHmXB7eiv/r7qMMK4aHk6W70YsyiBnneT0AGKQO7MSaCYaJsWV2xltpZvaBez5P5
+    HwT9wQL626gjRlKcfcbsS6+CW1FjRUOtj3ncsmwyVwwKRcxoVQ0it0rwORIcuwTKJZeCd2
+    FecE3Yk49+6VTVZMDWnrl3kamfyjfH2oUP8geug9UWeyNm8UMQHYxa409Kjki8XkUxJvT1
+    D8g4w84E4qYXgI8NCN0E9ZnMOCAUMeEyVz+1HplpwxzaKpt4ffgP/04WEc0o1/xvy4GTCD
+    PTeSC8keTpvvOHcdYukG5V06vNnl6U0Eh+tKiwEWNtxuxAFOH2/5xvW0AvBt7x5DFAqqov
+    en1nlfp9J11e0IAyoUntCmlSSJxsTFfYCBz/VyhyiKqzBYGxcEyXJ1CXhBjQ
+X-ME-Proxy: <xmx:VIcMa5ct1BHlqEF6Njlq_4ONRz-rAs1mNfo7DqtNvtwPA7-xrVEUow>
+    <xmx:VYcMawpJwt4bs6PuOmlKL-jxLB2VXocpKuyMPUKhYV0nXKLKOvRW-g>
+    <xmx:VYcMayFjJrayU4a_LjVVLPytQP4kuGFXf2HoLyzi_GWpm76h98p3KQ>
+    <xmx:VYcMa4vuvpP0zo6Zhfyt2-Hi0PqC7QkHr7Vv3XjifGJsr2zxU4jiHg>
+    <xmx:VYcMa7pqRaOTDfy_NEypu8hjaRqorLSKvj2GpCHq84NZV9K8gfBAxto_>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 14:50:39 -0500 (EST)
+ 29 Nov 2026 15:13:08 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: "Matt Hunter" <m@lfurio.us>
-Cc: <git@vger.kernel.org>,  "Windl, Ulrich" <u.windl@ukr.de>
-Subject: Re: [PATCH v3] gitignore: rewrite wildcard description
-In-Reply-To: <DN7KY29ND3ZO.2AE1ZE3KDJAJ1@lfurio.us> (Matt Hunter's message of
-	"Sun, 29 Nov 2026 04:16:45 -0500")
-References: <07b3498d83424cac87221724b371839a@ukr.de>
-	<xmqq5wyjxgyn.fsf@gitster.g> <xmqqh5hx4jz3.fsf_-_@gitster.g>
-	<xmqqcxrowzjn.fsf_-_@gitster.g> <DN7KY29ND3ZO.2AE1ZE3KDJAJ1@lfurio.us>
-Date: Sun, 29 Nov 2026 11:50:37 -0800
-Message-ID: <xmqqqzg3fmcy.fsf@gitster.g>
+To: tboegi@web.de
+Cc: git@vger.kernel.org,  curtis.allen.smith@gmail.com
+Subject: Re: [PATCH v7 1/1] read-cache: do not trust a size change when
+ conversion is active
+In-Reply-To: <20261129152805.758456-1-tboegi@web.de> (tboegi@web.de's message
+	of "Sun, 29 Nov 2026 16:28:05 +0100")
+References: <xmqqwm1no29m.fsf@gitster.g>
+	<20261129152805.758456-1-tboegi@web.de>
+Date: Sun, 29 Nov 2026 12:13:07 -0800
+Message-ID: <xmqq1p83flbg.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,55 +127,198 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-"Matt Hunter" <m@lfurio.us> writes:
+tboegi@web.de writes:
 
-> It's unfortunate how long this bullet becomes with all the interjections
-> stating "/" is excluded.  I tried to write a version of this myself to
-> condense the explanation.  It's not much shorter, but is maybe easier to
-> follow?  I dunno.
+>   git status --short      # ->  M file.txt
+>   git ls-files --debug file.txt | grep size # size: 14 (*)
 >
->    - A pair of brackets that enclose characters matches any single
->      character from the listed characters, and a range notation inside
->      them, e.g., "`[a-zA-Z]`", behaves as if all the characters in the
->      range were listed there instead.  However a leading "`!`" or "`^`"
->      negates the list.  A slash character "`/`" can not be matched using
->      this construct, even if the list is negated or a range containing a
->      slash is present.  Wildcard characters "`*`" and "`?`" lose their
->      special meaning inside a pair of brackets, e.g., "`[*]`" matches an
->      asterisk and nothing else.
+>   git diff                # -> empty
+>   git add file.txt        # -> nothing to commit
 
-This improves over mine on two points by unifying the cases to have
-individual characters case and character range in a pair of
-brackets, and by stating more explicitly how negation and '/'
-exclusion interacts.  It probably makes sense to fold the [*?]  into
-the description on "any single character from the listed characters".
+As pointed out earlier, 'git add' does not say "nothing to commit".
+Running 'git commit file.txt' after 'git add file.txt' (or 'git
+status' after 'git add file.txt') is what reports "nothing to
+commit".
 
-	... listed there instead.  Wildcard characters "`*`" and
-	"`?`"' lose their special meaning inside a pair of brackets,
-	e.g., ... nothing else.
+> Today different different file contents and/or file length may result
+> in the same content in the index using `git add`, when all input
+> conversions are run.
+> (*) With this change: size: 17
 
-I personally feel that this also disimproves on two points, though.
+There is a doubled word ("different different"), and this log
+message uses markdown backticks around commands, which we tend to
+avoid in plain-text commit logs.  Also, placing the "(*)" note
+between prose paragraphs breaks the flow; folding that note right
+below the transcript (or showing the refreshed size directly in a
+short post-patch snippet) would read more smoothly.
 
- - "However a leading ... negates the list." makes it sound as if it
-   is a bad thing.  It is an additional useful feature, and I'd
-   prefer to phrase it as such.  E.g.,
+> This change removes the 'shortcut' in read-cache/ie_modified():
+> when a regular file has a different size compared to what is
+> recorded in the index then the file is modified.
+> When the path is subject to conversion
+> (the "text" and "eol" attributes, core.autocrlf, a clean filter),
+> different bytes can convert to the same blob, as the CRLF rewrite
+> above does.
 
-	The list can be negated by having "`!`" or "`^`" as the
-	first character in the bracket, e.g., "`[^0-9]`" matches
-	characters that are not ASCII digits.
+This paragraph describes checking only paths subject to conversion,
+but the diff itself removes the shortcut unconditionally for all
+regular files and symlinks, which may be a serious regression I
+already pointed out in the review of [2/2] in an earlier round.
 
- - "A slash character cannot be matched" also makes it sound as if
-   it is a bad thing.  Wildcard sequence matching only one path
-   component at a time is a feature, and I'd prefer to phrase it as
-   such.
+In style, the log message also uses reporting prose ("This change
+removes...", "Now ...") instead of ending with an imperative command
+telling the codebase what to change.
 
-	Neither bracket construct (negated or not) nor a wildcard
-	matches the slash "`!`" character, which is matched only by
-	itself (e.g., the pattern "`a/b*`" matches `a/bc` but not
-	`a/b/c`).
+> read-cache.c    | 26 ++++++++++++--------------
+>  t/t0020-crlf.sh | 39 +++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 51 insertions(+), 14 deletions(-)
+>
+> diff --git a/read-cache.c b/read-cache.c
+> index 595497d14c..2757bbb6ff 100644
+> --- a/read-cache.c
+> +++ b/read-cache.c
+> @@ -593,20 +593,18 @@ int ie_modified(struct index_state *istate,
+>  		return changed;
+>  
+>  	/*
+> -	 * Immediately after read-tree or update-index --cacheinfo,
+> -	 * the length field is zero, as we have never even read the
+> -	 * lstat(2) information once, and we cannot trust DATA_CHANGED
+> -	 * returned by ie_match_stat() which in turn was returned by
+> -	 * ce_match_stat_basic() to signal that the filesize of the
+> -	 * blob changed.  We have to actually go to the filesystem to
+> -	 * see if the contents match, and if so, should answer "unchanged".
+> +	 * gitlinks do not go through any conversion, see below.
+> +	 * When the size if different, the content is different.
 
-Also, it might make it easier to read if we split this large single
-bullet into three, by the way.  (1) brackets, (2) negation, (3)
-slash-exclusion.
+"if" -> "is".
 
-What do you think?
+I do not think gitlinks compare file sizes at all.
+
+In ce_match_stat_basic(), gitlinks enter a dedicated S_IFGITLINK
+branch that ignores '.st_size' and sets DATA_CHANGED only when
+ce_compare_gitlink() detects that the subproject's HEAD differs from
+the recorded object ID.  Keeping the original explanation for
+gitlinks and symlinks alongside the new note for converted regular
+files would be much clearer.
+
+> +	 *
+> +	 * When the length field of a regular file is zero or changed,
+> +	 * this does not always mean a changed blob in the index.
+> +	 * All input filters (CRLF line endings, clean filter..)
+> +	 * need to be applied followed by a hash and oideq().
+> +	 * This is done in ce_modified_check_fs() below,
+> +	 * which calls ce_compare_data().
+>  	 *
+
+This becomes a stray empty comment line.
+
+> -	 * The logic does not apply to gitlinks, as ce_match_stat_basic()
+> -	 * already has checked the actual HEAD from the filesystem in the
+> -	 * subproject.  If ie_match_stat() already said it is different,
+> -	 * then we know it is.
+>  	 */
+
+
+> -	if ((changed & DATA_CHANGED) &&
+> +	if ((S_ISGITLINK(ce->ce_mode) &&
+>  #ifdef GIT_WINDOWS_NATIVE
+>  	    /*
+>  	     * Work around Git for Windows v2.27.0 fixing a bug where symlinks'
+> @@ -616,9 +614,9 @@ int ie_modified(struct index_state *istate,
+>  	     * So let's just special-case symlinks with a target path length
+>  	     * (i.e. `sd_size`) of 4096 and force them to be re-checked.
+>  	     */
+> -	    (!S_ISLNK(st->st_mode) || ce->ce_stat_data.sd_size != MAX_PATH) &&
+> +	    (ce->ce_stat_data.sd_size != MAX_PATH) &&
+>  #endif
+> -	    (S_ISGITLINK(ce->ce_mode) || ce->ce_stat_data.sd_size != 0))
+> +	    (changed & DATA_CHANGED)))
+>  		return changed;
+
+Squashing v6 1/2 and 2/2 into one commit carried forward the two bugs
+that was already flagged against v6 [PATCH 2/2], doesn't it?
+
+Keeping the check in ie_modified() rather than ie_match_stat() is
+the right design so that preload_index() worker threads never run
+attribute lookups, I think.
+
+By dropping would_convert_to_git() and the non-zero check on
+'.sd_size', you remove the size-change fast path even when no
+conversion is active.  Imagine a repository has 'core.autocrlf' set
+to false (or marks a large binary file with '-text' in
+.gitattributes).  The user modifies that file so its size changes.
+
+When 'git status' runs refresh_index(), ie_modified() now sees that
+S_ISGITLINK() is false and unconditionally falls through to
+ce_modified_check_fs(), which calls ce_compare_data() and
+index_fd().  Although index_fd() calls would_convert_to_git() and
+notices that there is no need for conversion, it is too late.  It
+does not know that it is only called to see if there is a change,
+and the fact that the caller knows that the last-known size is
+different from what is on the disk, and it does not know its work to
+read (or mmap), stream, and hash the entire file is wasted.
+
+Removing "!S_ISLNK(st->st_mode) ||" and using the remaining
+'.sd_size != MAX_PATH' check on S_ISGITLINK() breaks both symlinks
+and the GIT_WINDOWS_NATIVE workaround.  Because S_ISGITLINK() is
+always false for symlinks, the Windows MAX_PATH workaround is dead
+for symlinks and instead applies a symlink length check to gitlinks.
+Meanwhile, every size-changed symlink on all platforms now falls
+through to ce_compare_link(), reading the symlink target and the
+object database blob even though symlinks never undergo input
+conversion.
+
+
+
+> diff --git a/t/t0020-crlf.sh b/t/t0020-crlf.sh
+> index fd1cae09ed..9c8d07cfc4 100755
+> --- a/t/t0020-crlf.sh
+> +++ b/t/t0020-crlf.sh
+> @@ -397,4 +397,43 @@ test_expect_success 'New CRLF file gets LF in repo' '
+>  	test_cmp alllf alllf2
+>  '
+>  
+> +test_expect_success 'status does not report a CRLF-only rewrite as modified' '
+> +	test_when_finished "git reset --hard autocrlf-checkpoint" &&
+> +	echo "eol.txt text eol=lf" >.gitattributes &&
+> +	printf "one\ntwo\nthree\n" >eol.txt &&
+> +	git add .gitattributes eol.txt &&
+> +	git commit -m "eol.txt" &&
+> +
+> +	# a generator rewrites the file with CRLF, same content
+> +	printf "one\r\ntwo\r\nthree\r\n" >eol.txt &&
+> +	git status --porcelain -uno >actual &&
+> +	test_must_be_empty actual &&
+> +	git diff --exit-code &&
+> +
+> +	# a real change is still reported
+> +	printf "one\r\ntwo\r\nfour\r\n" >eol.txt &&
+> +	git status --porcelain -uno >actual &&
+> +	echo " M eol.txt" >expect &&
+> +	test_cmp expect actual
+> +'
+> +
+> +test_expect_success 'status sees through a CRLF rewrite of a file with a lone CR' '
+> +	test_when_finished "git reset --hard autocrlf-checkpoint" &&
+> +	echo "cr.txt text eol=lf" >.gitattributes &&
+> +	printf "one\rtwo\nthree\n" >cr.txt &&
+> +	git add .gitattributes cr.txt &&
+> +	git commit -m "cr.txt" &&
+> +
+> +	# "git add" keeps the lone CR and drops the others
+> +	printf "one\rtwo\r\nthree\r\n" >cr.txt &&
+> +	git status --porcelain -uno >actual &&
+> +	test_must_be_empty actual &&
+> +
+> +	# the converted length matches the blob, the content does not
+> +	printf "one\rtwo\nthrEE\r\n" >cr.txt &&
+> +	git status --porcelain -uno >actual &&
+> +	echo " M cr.txt" >expect &&
+> +	test_cmp expect actual
+> +'
+
+Both new tests in t/t0020-crlf.sh are nicely scoped to their own
+paths and clean up cleanly against autocrlf-checkpoint, covering
+both the plain CRLF rewrite and the lone-CR case where converted
+size equals the original blob size.
