@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795930876;
-	b=NBsnsfwWKRFmR5wWgwbZXhRJiY8n81Sea67hHETPX/lsgOdL8t1JlDxAJ99kdivAPS8f
-	 ihfvWGep36vHnlLdP2GMHCzU4ljUENvwfOVUOES1bZwQwCdY6Pg8jSFZhsfF2A/gqkbDP
-	 x3y34FoSBU3WSkcaHjkFwlEem++HZiJU1/NnfsS81t+19UCNo78M8KMOrIKqjNxVxPmmV
-	 Vk29Bfi/yyS+wu6CvAPDL2LYHMd9/J2TiW0AbTHX3A2hLs3jK8+e239sXx7Fe3uCimNgV
-	 U7vNCcjE1BjHweMUebOjN3a8cCjZ2Oh+PcDkTEHNaQhWGI1EQ4ykTj7LQ7ODxBfGg/w==
+	t=1795932065;
+	b=Qbqz3LFSSOQeBVEnI3rM+4SrIPuQeE7gCOsZFn3UzCdHzKnTsS3uMrr8h49aH8hW6w2v
+	 ufD1hePmgbc1jWKJxvAqtVF+sQXVyeE7843jhlj8GqQKN7yhpE9PUUncN5R5cWwCooNs1
+	 A/Q5uj8utg2Kdt/veRhtkunKy41R07sGTclxztnpBKqZsRyWbtmOGdweWIMobb67TvBIa
+	 sFUdchExQa7daFbq4PNfH0rUk9Y+rG+QqeaaYnzVYFt7sidav9wgRP7RMruJ2nBNWRx7v
+	 YB2pBPLbuyNoVPZQomSz7s4u+Lxf33MCIs8mxzu34WRTeE/1xZZFNAP+2vRvu5WbwZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
-	b=ZGX7jmK1efCHk8XL61Rm1fFHD5Y0zAFY4LUbhT0mSY/WxdgjQlBF/N8rna+vEbcGtY/A
-	 FlfwQ0bGcZnzXSdISlnAb0+m4TM7Wru4J4+seDj7NBcLBSnAnhQ/TuhGeqIhLNaAcmUm3
-	 XTHC7Ec4y4Czn3JaHwPftfBrDVNJKq9LLPO9CEXex3RsN1uHEyiRD8kjzD9hA5ybJpvs3
-	 vFOHssem21mcx8yFtRQ+1/GJyI/btbMsVj3QvI9FdcusyT+YizP+M5W6B/5uzNRSTnIr0
-	 rFRKMePbl/onQn5ViS2Fo1aekzpydQ/ci39kE73T7XHLOZnUVhMkpRae5ovq3fU7oaQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+YUObsSmi8Tv9FrxZlFrFnkotLzkUnUi32Y1NGh1KnQ=;
+	b=OEBsLIz05B3q+2eYza9bvRt9sNicd/EE0S/dzXy3jNhrXZqrNzGVfqINdntVDkxO000R
+	 CRWqvmzgaP0aEqhQ3kRvJccHv0tvph/1Q3rGe/96Tvvj8wPU89lngFJqievQOJUeEcEsc
+	 s5JRFrJ0XYsYQfP5y5cxDVld7nF8qfD1PeHIMvRck+0pr3L7/eI5I4hWkSujrXv23aVQW
+	 zKYb1yeQ+xP+xsKKNdPESN5dSeGQHapJSuY2IhKOdjW7xsmCeUPR1tVfZ1/VgDafFzNAJ
+	 wscQzouRCwXD6tcaYqt8SuZI7WLjfOgaxYnjSy/wZyMOsPKGD5U4yAz6pfXlK6w6qQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix4VbKqf;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=issRkgJc;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F393606A31C
-	for <git@vger.kernel.org>; Sun, 29 Nov 2026 05:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F393606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECA1606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 06:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECA1606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix4VbKqf
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9213922de73so70174196d6.1
-        for <git@vger.kernel.org>; Sat, 28 Nov 2026 21:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=issRkgJc
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0426a65e0so54913065ad.3
+        for <git@vger.kernel.org>; Sat, 28 Nov 2026 22:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795930875; x=1796535675; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
-        b=ix4VbKqfoAArDbP+RLKlke3aqs+Q42FIrCw5Rn3sn9A1+PO3W2yZBGgzMVi5l92uzz
-         jFqkhbh8P/swB8GLPqQndB4HVPYRJpmy48K6j2PJs9ytqNASD+S58cHCAS5ZT4hMjLuv
-         erR7FIXmtkwtB1SKzBHEeT3Op2sO+2S/gF1vgajCvfqYmfZ/GQFR0tAfAJ0ngOri5/qC
-         BaVT2vIeOhEu0J8VYHgTUbFKBMrEo+d4oxv3kyn4/4VJ61AyWlvv+OadjnehmxeQ9HfC
-         mOJ02Atie4iiCUeb4vU3crOK4myNAR4br2dwgYNGmWsuvDSJEHFJ0iI/UhyFdSZVavkK
-         4R/g==
+        d=gmail.com; s=20260707; t=1795932064; x=1796536864; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+YUObsSmi8Tv9FrxZlFrFnkotLzkUnUi32Y1NGh1KnQ=;
+        b=issRkgJcHnX3Hlq4yFEMDqosDR6oxyf9JWNRU//bf1zeIZK1ezEUwxbu05kQo8U3OW
+         2MJ/tyJc6CQy1iJIQNuGFV+lunyMQm1KvV9CVS/FKKb8TrnjbqpT0LfwYzxVIIBdbLaU
+         4MTvz+wCYb0mbBpKHt+Evmv4Q/YRa8WtwLDQ0iES6eE9YFnhmY2DNzM+ydvXmAFeyYt8
+         ht8mGdHyxIfeyqMzrW3TQyszxkzwHCK5cr0J5Hwmu1IXxrusRLB5umUv+PCx3EfRxAm4
+         HNza/6W89EXKvZKRzqvsdxdQ7g4GiKq/PLg08KzT9S2SM24MAKyK5+k/5hoOXNmVP0fa
+         85vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930875; x=1796535675;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H3EVpU6g7aEkG6TcaQZ5iVZ3wQsAg7kKS1tLA1PXyT4=;
-        b=t2sraafx+A588FO3OGfVhxuEQK9az5bXdpmFkrgx7g8lkLsI458HeiX/LqrkbIpJS6
-         +n2pbEa3uMNzvmZ5UWtbmh5vLiu4oBGgHZRHVkMxQ3J4jZzywpsvOBN1uwEuSkcOWahh
-         KpGHjYRgFbhEkUGhbLfxRdlD4druv+leZyJhGwT/yyrbF3a2/uMgmggmLLGRGSyJvzhg
-         3XF8SZV4n9zbX5MMAg3/y4fI6o7jXFB+q9+/JHHECBCnxLTY37YcVtia81xsf3fQRbo3
-         UYzG9Ab8wuwMgpwW6m7YZwWLIQImB7y4wgsF5dWYjPiWiQV4VfwKEZhBASoQ78u4mkH4
-         Hqcg==
-X-Gm-Message-State: APuU4Z8VufQG2/WGEJA78WN7G0sRcPJv4JDSicMThN2cFmNXkTybogtu
-	PbSu0W0PwRuSNnaLIZG01vWFT1fMOPP3yYi0XjrhX6xtLbh6Ul+/y+cSFMVIBA==
-X-Gm-Gg: AZFdTZeWp4I8fJ9LS55pjtArFUZd3+mzpKFWrPz1lIKs6Y7b9rVkQVKcgnnhOgp9cqd
-	AtQILGauZwAmb9qmSIVFf/13CchlQ5Q4PyIJSL+dyZvAsZ2J8NySWlBBJCM1NmCg9vq1+TnNThM
-	pMAhlDCff/bUvAwM70dnHGHzPdlHx0NlAOkIRknBFDXQHxq7ZNYDxPktCAWAH+oKiwywsFlSd0L
-	0rgGYVn/kifxxZImZbY2r6QxgB9bfde1CDO9lUWeXSiSj14SU+uXGDXyynWqAsvo+Q3pqoRgorg
-	H8VbJclyLV1hYmawE1HtM8C39SSTCqQLmKZ5UWSpMSx+9YpbtfaoPlFbXH+pYITsn/MSB0i6aSX
-	/nScPad2yCYlMYmuOcNizSJA5t2TQnj8sNcxf2ovRJLNf4o01f2br8Ou4iu0giatR49BeD71n97
-	XY3bvrt7seZfHS0iGPri8kYwRJJWSdGTo6zAKyTiUDFVA+M6KP4M9rpeSzbqpnYG1Ae4HKfi9fs
-	D3CRfb8mvZokzFLs4fK5monklvu7r9rcRWLeG5wYx3iV5twV7RIbzEe5tNEKnDWhIedQR7kd796
-	h1lToaYIhnmDEBJjyma7sogs/ko8QBnHOHqKoNUFTiQoCsndGUNIe6nWWtacqKq/kMXE8m1SEHU
-	26uIV
-X-Received: by 2002:a05:622a:4184:b0:535:266e:f121 with SMTP id d75a77b69052e-55d768a324cmr543315951cf.1.1795930875320;
-        Sat, 28 Nov 2026 21:41:15 -0800 (PST)
-Received: from [127.0.0.1] (ec2-100-62-139-158.compute-1.amazonaws.com. [100.62.139.158])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm251856451cf.2.2026.11.28.21.41.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:41:14 -0800 (PST)
-Message-Id: <pull.2339.v2.git.1795930874388.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
-References: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
-From: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sun, 29 Nov 2026 05:41:14 +0000
-Subject: [PATCH v2] worktree add: skip HEAD reads for destination checks
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1795932064; x=1796536864;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+YUObsSmi8Tv9FrxZlFrFnkotLzkUnUi32Y1NGh1KnQ=;
+        b=AwtIwjw0DlCT4eV+YiWyboSdt1Yi0ODZ0+H8Q7Y0fqNQPUjNKk6tazfoxDyifwFv28
+         m/jXrYHIOMsmTDtehbpeFhCXbb0NUKL3DFjTvm0Cf4st/9HSYg3nj6a5LDAD8awp8b7/
+         T2Nf0HDNj2R3UiiABFd+KMKXATBwYh4eQX91OD3BmbX25yt+CbEgJOAMWpxv0nDTONd7
+         cXZjN17qq9dNtzLN7QUG5wQTfjsaW77MVvvsaPOngQtX1dW9c+5ZFbYrkSdE1i+ZyWSI
+         KIXUSqTcuUuT35YeNPfnkSMeOllNPCKSuZp6utFEPEdlz7ZuwgxoewFioKZ984xR+h8Q
+         gHwA==
+X-Gm-Message-State: APuU4Z8uU3zcD91JgMiF3K0ZERGV3D3S4uLemyAemS0mjkS/ug0VHk9g
+	tL7QGMi/5sHZbSQBJBunQq0dIZ1l6POkZaVCQGzcrRzz2oLWmKZOT2LeeMg+PXsJjDY=
+X-Gm-Gg: AZFdTZcZJdKae2E6S+rQqJuKoOcJ2op6zkyuKwg4k8okI3fYNz3cWNdMTGYBsgMdnH4
+	Zq6oIZOHGwaX69Zfa/D/XILExgTdwOKm8qUNmlGJW/maQS7DCjY+V83jU6eVQ0ReaDtp4KW4k1K
+	JcDc10UDNbNmss9HJhX5oxcZrwFiTxdyN/UjrdRS6Oy/nYEDZReia6DMN7l8V3ESdoyaDpV7+rD
+	kZdaU1ZfdsGEajtMyAlFR0Tn046pSwPr9/sYszVLNxxfYqtPdDJfRkmmP18pmQOdqBuVTu2bu0q
+	V5NHU+L0PR8u21vdkUuEAwVTxiC6Fg0byo/lyqqNWfGz+rMbAW4wg//L+F7TpFFqPqvzzNn7mjA
+	qRRqVIT/4OUC8oFxl/kJ72scQKlKR3E8o6zv8PoF+p5856O+T83IOC2d+6xryLJw+3iqTI1bqMA
+	RCItjTc6ceVZy0rY0aDxh1DtO0qEoVhXDVQnN2SRO9YwYsu3LelvKaWAjHZOYPVKnpLuSWa8Ddj
+	FCOQMFk1N3GWC+AMzUF6YWO+RPWEvcy0svyjmq4NpXV0Ptsd1tDKJ2b3NMITrV2TGm3NGQuUxPB
+	PuP7FhxZ1cSF8p8m6bg1SVtt+QOS/DuKyKbvg6GWA0MZS3ti9w6aC5IWZdr61fGfQEOLLFqKJic
+	fHMIKGyO9h1libP1CQDQG
+X-Received: by 2002:a17:902:cec4:b0:2f0:436d:bdc1 with SMTP id d9443c01a7336-2f0436dc431mr270748675ad.33.1795932064109;
+        Sat, 28 Nov 2026 22:01:04 -0800 (PST)
+Received: from localhost.localdomain ([223.190.82.63])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm143553065ad.76.2026.11.28.22.01.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 22:01:03 -0800 (PST)
+From: Aniket Gupta <aniketgupta3001@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Matt Hunter <m@lfurio.us>,
+	Mike Beaton <mjsbeaton@gmail.com>,
+	Phillip Wood <phillip.wood123@gmail.com>
+Subject: [PATCH v2] dir: ignore CRLF-empty and space-only lines in pattern files
+Date: Sun, 29 Nov 2026 11:30:57 +0530
+Message-ID: <20261129060057.74590-1-aniketgupta3001@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261106182945.1316297-1-aniketgupta3001@gmail.com>
+References: <20261106182945.1316297-1-aniketgupta3001@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,77 +99,88 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Eric Sunshine <sunshine@sunshineco.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Maik Riechert <letmaik@outlook.com>,
-    Maik Riechert <letmaik@outlook.com>
+Content-Transfer-Encoding: 8bit
 
-From: Maik Riechert <letmaik@outlook.com>
+add_patterns_from_buffer() skips an empty line which starts right at the
+'\n', before it strips the '\r' or any trailing spaces. A two byte
+"\r\n" line in a CRLF file, or a line that holds only spaces (with or
+without the '\r') is not empty at that point. Stripping the '\r' and
+calling trim_trailing_spaces() reduces it to an empty string, which is
+then passed to add_pattern().
 
-add_worktree() calls get_worktrees() to check whether the destination
-matches a registered worktree. This also resolves HEAD for the
-enumerated worktrees, although check_candidate_path() only needs their
-paths, IDs and lock state.
+parse_path_pattern() turns that empty string into a 0 length pattern
+with PATTERN_FLAG_NODIR. The directory walk checks a directory before it
+appends the trailing slash. Thus, status and a plain add are not
+affected. A path that ends in a slash is a different scenario. For eg,
+with "git check-ignore foo/", the basename is empty and match_basename()
+matches the 0 length pattern and "check-ignore -v" names that line as
+the reason foo/ is ignored.
 
-Use get_worktrees_without_reading_head() for the destination check to
-avoid these unnecessary lookups.
+Cone-mode sparse-checkout is affected as well. For such a line,
+add_pattern_to_hashsets() sees a pattern shorter than 2 characters,
+warns "unrecognized pattern: ''" and disables cone pattern matching.
 
-Measured with 'git worktree add --detach --no-checkout' on a repository
-with 200 existing linked worktrees (median of seven runs per version,
-warm caches):
+Skip calling add_pattern() when the trimmed line is empty. This follows
+gitignore(5) which says that trailing spaces are ignored unless quoted
+with backslash. A file name made of spaces can still be matched by
+quoting the spaces, like before.
 
-              before     after
-files         11.13 ms    6.77 ms
-reftable      18.86 ms    7.60 ms
-
-Signed-off-by: Maik Riechert <letmaik@outlook.com>
+Reported-by: Mike Beaton <mjsbeaton@gmail.com>
+Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
 ---
-    worktree add: skip HEAD reads for destination checks
-    
-    Changes since v1:
-    
-    Reworded the benchmark introduction as suggested by Junio. No code
-    changes.
+Changes in v2:
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2339%2Fletmaik%2Fworktree-add-path-checks-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2339/letmaik/worktree-add-path-checks-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2339
+ - Rewrite the log message without the word "blank" (Junio).
+ - Explain in the log message why status and add are not affected,
+   with check-ignore as the example (Matt), and mention that
+   cone-mode sparse-checkout warns on such lines (Junio).
+ - Rename the test and drop the mkdir (Matt).
+ - Keep the fix in add_patterns_from_buffer() instead of moving it
+   into match_basename() as I suggested to Matt. Cone mode warns
+   before any matching runs (Junio), so the line has to be skipped
+   here. Making match_basename() reject empty patterns can be a
+   separate change.
 
-Range-diff vs v1:
+Thanks Junio and Matt for the review.
 
- 1:  17946461ad ! 1:  054d208b66 worktree add: skip HEAD reads for destination checks
-     @@ Commit message
-          Use get_worktrees_without_reading_head() for the destination check to
-          avoid these unnecessary lookups.
-      
-     -    Detached git worktree add --no-checkout with 200 existing linked
-     -    worktrees. Median of seven runs per version, with warm caches:
-     +    Measured with 'git worktree add --detach --no-checkout' on a repository
-     +    with 200 existing linked worktrees (median of seven runs per version,
-     +    warm caches):
-      
-                        before     after
-          files         11.13 ms    6.77 ms
+ dir.c              | 3 ++-
+ t/t0008-ignores.sh | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-
- builtin/worktree.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/builtin/worktree.c b/builtin/worktree.c
-index 77ecd0f71f..82a93b0adf 100644
---- a/builtin/worktree.c
-+++ b/builtin/worktree.c
-@@ -473,7 +473,7 @@ static int add_worktree(const char *path, const char *refname,
- 	struct ref_store *wt_refs;
- 	struct repo_config_values *cfg = repo_config_values(the_repository);
+diff --git a/dir.c b/dir.c
+index d896e7be4b..5a8a28afef 100644
+--- a/dir.c
++++ b/dir.c
+@@ -1249,7 +1249,8 @@ int add_patterns_from_buffer(char *buf, size_t size,
+ 			if (entry != buf + i && entry[0] != '#') {
+ 				buf[i - (i && buf[i-1] == '\r')] = 0;
+ 				trim_trailing_spaces(entry);
+-				add_pattern(entry, base, baselen, pl, lineno);
++				if (*entry)
++					add_pattern(entry, base, baselen, pl, lineno);
+ 			}
+ 			lineno++;
+ 			entry = buf + i + 1;
+diff --git a/t/t0008-ignores.sh b/t/t0008-ignores.sh
+index ed95faf327..9884f67650 100755
+--- a/t/t0008-ignores.sh
++++ b/t/t0008-ignores.sh
+@@ -875,6 +875,13 @@ EOF
+ 	test_must_be_empty err
+ '
  
--	worktrees = get_worktrees(the_repository);
-+	worktrees = get_worktrees_without_reading_head(the_repository);
- 	check_candidate_path(path, opts->force, worktrees, "add");
- 	free_worktrees(worktrees);
- 	worktrees = NULL;
++test_expect_success 'trailing-slash directory is not ignored by CRLF-empty or space-only lines' '
++	printf "\r\n   \n   \r\n" >empty-lines &&
++	test_expect_code 1 git -c core.excludesfile=empty-lines \
++		check-ignore dir/ >actual &&
++	test_must_be_empty actual
++'
++
+ test_expect_success !MINGW 'quoting allows trailing whitespace' '
+ 	rm -rf whitespace &&
+ 	mkdir whitespace &&
 
-base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
 -- 
-gitgitgadget
+2.54.0 (Apple Git-157)
+
