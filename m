@@ -1,89 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795907204;
-	b=AvKPLuuo2aNSOnk8F2nWkgQHCLtG+4rympOtm5zQzTg8QzuXrsHoDkPk1uEFbi92LGii
-	 fWWOHEIpZhQVWVG47R2eTk+MCrVBCfaK6h/rYu86qwb9pHmJMajhoGIx1T9JOJ10pNzDy
-	 AP9e3uwkaMxb5QuOxc3Yb/Uqr4VqtS5xCg/YGxXRWMpIuG37zEJrzmR6y9+RyCDAUxeIE
-	 EgcQ7tSp09mPxUQ5vTflmt20SOTt+cpfwfVpeEfd00O12Re0Hm3flxcHs0MdH/PsVxu1D
-	 P2B8SND4IPcqNgqHBcKR7+miYrQHLsSvAfOCKjVxhmzzWJ6gHYEL1U+/jhr9zcbqKdA==
+	t=1795915865;
+	b=qbcMocxrgP5NWVrXSTG4f0ADyE+T6FWjDubBRa35EwQD++Iczy/0AqH9oMn4v/UEJvhD
+	 njf2sgh84B8v6pMdgiacfOnqDtvyYbeV1XImGYVfnTdszPBV+AwhdtN6vFpH7Sac8aRS4
+	 KQS0umWMG9mUDdn1R/CsJ6NpC+/q9RbIhcwtfFaQwdqDgbZh4MPGg6pDFrm8FDU3krTJI
+	 FX80srG2inGyNP/+41F+HlQoDJEuDtbJcXv4k8NXIixl6yY8d0RCIQoOwluxt06SrPxH2
+	 Yxpw7s1eigfLg2gPPLdkPHBreOEhPKxraciHXLZX+3zYP8pW5CA3CKFpPZjcdzkytOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795907204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
-	b=vobQqu4T6/5+EwGxytv4dAZHTI+6jttc7UQJR/UM6dfiAOl0yFhft/zZG36ufCT01bwH
-	 XBIyj9FNtUODk0+GZfsnD8wjm8z0yMP3WzIOtEH8hybWPaTpfBNXwg0a8U8Dk48wMmeb6
-	 ZKX8/LfBuUroRl9Sctj1dRlRX7BZgKYtcg8ZeduCZFCnmxoa2s5BJWGM2ZvVoQMCsyPZe
-	 shQyL6iAjYhCJTK0jFXj1/AlA9ZNm5biciibjPIhbdxSchswdYwbfxJahzVOpak6VnL7o
-	 DDqx/twHEG/k+aAGP2jfo4u30gbCiHtbonfa8nNGM1rMu5/ta0ddsuRkzfOYFhlZf5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915865;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=XmwFikw5s01WtB3xd9K8G0W906aKueaiO60GJgHXPeY=;
+	b=IQAMZ3cIM/DCfKN6lGTcZScgNU+jYN7TnEUZGgnu2yFBqrja84z3yHuJKQXpqAboO+O+
+	 AtrD7pMBvQk9itP+V+WJBlvEKk9KXJaW53FzElqFFnXzw+w6ZuxCjSXOhVJ1lm0L3hOrG
+	 ijvZBhWdKzR5MKEaRx5J6Qv/FRkUI5Oz5S/pGhvQz4Es7UPkXzKxWHWO7eD1yg4W65nji
+	 HjJWqh1VF1GeczM7OZy4VvHmZiISCV6uZZ6+i4vJEjUYG9j9kcMym+XeyUKRKO8lqcziP
+	 f+2OFIrvIP3Ud88I9+8PMx0x+uJ6VywSTRM/aQtOyTCIpSIPwa461U2XODfc4YhjESA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9PwBEYP;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=b8S6T3uU;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5H7ETYG;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC39606A31C
-	for <git@vger.kernel.org>; Sat, 28 Nov 2026 23:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC39606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C537606A31C
+	for <git@vger.kernel.org>; Sun, 29 Nov 2026 01:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C537606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9PwBEYP
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38644aedba1so14973107eec.0
-        for <git@vger.kernel.org>; Sat, 28 Nov 2026 15:06:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795907203; x=1796512003; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
-        b=C9PwBEYPUGbYxIZ/pPq4FlemnEC/N2MVfi2HWwF5B6hSYt/IAo0IIyl9kEIVhdIGUe
-         7D3w46rI4WryRACR9/Fidr4IPMHQrU0xyuH+nTwHP98D42MQp/zBZrftYGm4IcyZMAOn
-         7UG9S0TeTy9oFa8eqSeMLUxeVR7j+EJKmF4zKg+JWkNwxBi50l5svoq1wIQ3y46WJwhX
-         WMAvkIwDvlRXARuixYi06kr80SaSUjLk/iLCEW8kL/xK5JRtelOYY9Mfj1LDjgQxx3EZ
-         xrudDa2ICSdDv35N03SnSfGmyoLEcLNxoIw07j8/WYtsBTENQs/UMDyaGbadQ0po4D3P
-         SE1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795907203; x=1796512003;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JRe9wjRx+lSFqjm2bqXlm3wdPdVAJBOWgVFFhfgmi1Q=;
-        b=pEKrDN2pnZB2PDC6bmQpVsXU2BHz2OYG96Ey/4Wh5HCLEoucU54oaGD8pbVCl7g15K
-         P9oujm+xcMxqYTKoy3LyytkyvSUbnSz/D1EZ5ywPoEjX8ATCeYq1cT1F2x95l5YSvFZB
-         hiwW9KKVqvkxsXG5u2/q4AZfZtVrZ3jLAAecnN4hTt2Wh8J6LEd0CjAKwaaN264Wjt0T
-         Z4n8WfrXcF0WgZoT1FzCPTFWeZFpchRUVat3qcjI8JlU+hPNz0V5bqTJloOA0VAnPaB+
-         LLvgMz7bY0YWnyIJU3z9Q2896tlqe0S36PsWuECd18+Wo2c+ftk2zPRz1hmihO/7nay3
-         d2Cg==
-X-Gm-Message-State: APuU4Z83QFaHr4vG6ZlifTPxSg3J9FEOpLqKcwLHGNBpOShoISHl6XV2
-	UN6lUnXQuuwoNO/hG08U6bhbZB6C8h49Ki7UxHq9IbaJbypFjcQa3XU2QAy94ON5
-X-Gm-Gg: AZFdTZcaaFpdZLBpmDG22FWfUgsKTV1f9sUm9neOKrIiF4oUiUUElahAle2S3tmy1No
-	1b97k5gCu+Ogl7qsDlOdUfGzh6IUo6pDBO7eY20kPmojKQXKoSG91BRZ0blYm2LkW3hB4sQtXlM
-	mhorL81SRxTbF2fh9+1ILsS9e31POnmD26Oaqku26P6/P88n80hm3ONRgXBLAaRNQV/lMV3B0NO
-	cQIfI0ctnAX1H2QSV/2MKIsO3PA9ctv8NKXatQuYHm6KlAfwgEpj9w9HD8UEJpcV3R0PN3cWf4F
-	5Sj7RJcB71UFqbXUjQwR56q+HX8J7vvj2517k+BdFecxHKSXBODBkx/Uxgc6q2FPLnaYsr/DnZx
-	Y+ael0/Rsos/2gAwLtvUW5kVU+sRP564nrm30K+rMIvykrq3EMDv7z5uxtbxelb1hQB9RYgU0UD
-	KPIOExvrRkEXSrDZ/Nt26RU9g0Od0DJqB555NFg1+RZwWYMnCNRreX/LLG1VVLXXB5TMUHYcNJY
-	eRqqlNBRd/AbkLtmBsi5QwAXrQ8x2L3NC56pzHeiaFze7569cJv1Qh7RySFECTk8e7JAqviGOl5
-	VeHKiqEOk/6ekZsaU8f1FeRgaN0Edc4=
-X-Received: by 2002:a05:701b:4586:10b0:1a3:9936:d11e with SMTP id a92af1059eb24-1b558384bf2mr26526219c88.41.1795907203279;
-        Sat, 28 Nov 2026 15:06:43 -0800 (PST)
-Received: from [127.0.0.1] ([20.168.100.97])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm109975319c88.9.2026.11.28.15.06.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:06:42 -0800 (PST)
-Message-Id: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
-From: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 28 Nov 2026 23:06:42 +0000
-Subject: [PATCH] worktree add: skip HEAD reads for destination checks
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=b8S6T3uU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5H7ETYG
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 72EF7EC093A
+	for <git@vger.kernel.org>; Sat, 28 Nov 2026 20:31:03 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-03.internal (MEProxy); Sat, 28 Nov 2026 20:31:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1795915863; x=1796002263; bh=XmwFikw5s0
+	1WtB3xd9K8G0W906aKueaiO60GJgHXPeY=; b=b8S6T3uUXwiS8arZyHg+Gs/C4Q
+	8F9kwBxjrVaOpP7erVZt8/yF8tpXTL1e2qDzWWLCEtG2+m6w9bHvjLG2aozv9W62
+	9gcYHbxuDjCgjNPDOwcxMWf7dscZsqwNAO6D0CgvVPGz4piMfyfMWPmtB30est5D
+	vClwB12a2C/PPQcFAI0TuPZMVdAHCTyOHNnjU0fpgat5UUxco+ixKyXot4PFakjK
+	36YQZxFXo7/mxm48XCF9svjrxkiE2AZ4V/iFtnhVO8EU+NiMXytY66uiDkJ8mWux
+	u/Y1T8Dpw1mLheqHPOR4L/XEmNYFp4kVbyi6fHoRdTIWSNzxlQBDRUCn+iiw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795915863; x=1796002263; bh=XmwFikw5s01WtB3xd9K8G0W906aKueaiO60
+	GJgHXPeY=; b=i5H7ETYGlEHcTbzM5sncfB5qk76LHSVz/svI2Pc+AbK4SxHgPUL
+	huMJCNfRd2Sg1OcqUz5r3gR5E4FbCF7WUjW+DTIeRj0MvbG44yK7Ey3QzbVJ/L3D
+	vjZJu68x81R6VG0io5P6B6+GBgtO1G3Cxijb+TFjE4V0iho/yeE5J/825IyOGnMX
+	Bq29SZnJyPA01LEjH2knFajISl0Yj3mdywbBS2GgM0wyfRV9o1BYO6b+RbfrWs/y
+	Jrzkk3sxtkLM89xIUJhlZu7MBvXzdoPHNJARqdTZ/JuiCthA8jDav+rFtcBHaYBz
+	mCMrwwX6umfV121EQuRIMxokAE3cVeKWK8A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795915863; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:AN/9QkEUACeosTYr3qKgft5h3WyyUUansDl4lYgCh4m7VD1
+	h7NupPXUuWbUsrx/wX0sCXNHRzo7Nyzdt9m9uw/Wi5/NbdxXqGSzaBf+Z7nbXBI4
+	M1PoHzI89PI6hQIWeqlU1DxkABRQoWj2bMwxGETaRFs0sl7rCkL9N/a9nQ2owRkX
+	o3gsV1+jXasl82C3mGRhA8kN+APeWXAnQfCg/dG1BP70aK47onz8+Q5v/P3GTpcm
+	CEGAi038vXt481HIZQ9Jpl3LcNufmmQpfgJ6ePRSlp9N1BisQXRk1PDmtj8uH8p5
+	C3L7cjpl5vBFxD2FHdt7eY6x11+drA191skyIjA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:DBSGyQZ35zNDcGfo8i/RtThg11oL6FNBcBjc+B7Lho8=:Yh3lTvE/NTE7dWnZxR7fgYLXo+tHREay/N3T1rNgGpY=;
+X-ME-Sender: <xms:V4ALa3vZrVhRhIlWDwJR_odcQbYssuf0NzBpqo_7GOO2YoRAKSbpvA>
+    <xme:V4ALa_fb_H1CsMdoSu2wVcH1GMLUCJ9eKhJqVev4kV3BAzLo6tb9FfZTjO-lS7o47
+    -pLONElkWEDO_NcQU-joJ9lHKsJhEeT8QOki9IL8kifu0uiJvct2GQ>
+X-ME-Received: <xmr:V4ALa_yf5zmjKT59-UJddnh7AkY8QST2fP1hdsP_7a8wiCgBwm11MfAIPZowupoPN8_vYhXFkbB26FdtEipYNgSuLOYxYL4kksjAuhU>
+X-ME-Proxy-Cause: dmFkZTEBseu65OWvBLyW8n1fpGW+gvC6cnsWUioHuNFIMEIqIozi6idk06BIody7+FIfPF
+    jGhqSNvnrwAfgBKBLTLiFTEf36CRjFs6pp4x/5V9YmaJ710J3nIZC0TgSlMDvRaq7Kckji
+    VQAAhmymVCtM7uy0ECvcbai9rJ0LCOuSNy5WdIonz66uPr8x0RpvqrIbYEv2LsOniojvji
+    R2yv7KYgZlssbnKAK01Adbi0PpaRLE8OAq7pJB2TVG8KWLLdRtd1MaPiYyuyvQD6d+Dvu4
+    R3SWG5OSBXJwpyEwNzJLHgNPyAaO2gNTFKVRN0Z8n5Q6DZbazeYolEGLWisaTEpvq+3APj
+    IjOq668d3V3jXNHxk7Ct0izrX7C2wgs73mHUAys1FZ97dtzKQjKacAI9/iLj9/haOkkJpB
+    JsLSJJcknqqSNw9X5eierYdE+JA+pcvr6JKlD6Ub321LAwvnuLoFiiFPmoaXFkStyInUbU
+    tJL8n/6abyKH7ptxUuAvAlp+LJuFcb0mF2qZxPN8uPGCMTnWl7dAADPGSt9U7L7nbBgVWI
+    xufHedBRFlYJskING4jYPq/YOPhnFQMM5IxKUNUOWarCHt+svJQ/tVYWvWm6+4ArnnMYPl
+    OjBgI0g7mnTwlyLstqWEhyRHOpaeXTms3lSaL/EJnyNKQJXo/vNHfwtTAiKg
+X-ME-Proxy: <xmx:V4ALa1GUy55Gh9SSTVitdKVZFuOpgTum7qB6xq68w2kPm2XeFfxaCQ>
+    <xmx:V4ALazwi3CmSXslAxCSGJutPcUHn7CgO7xuSpOz2gVubY_g_ASFYMg>
+    <xmx:V4ALa2vJYn-GFJRGX8Jx5SUFEg-PNGqxQFmLr6Y8a3MEnqP2jQlrDg>
+    <xmx:V4ALaw34lP4g_kQWC3wKOpsInK_tgmwI280svVNr-xeNK_jgI5zAzw>
+    <xmx:V4ALa_w1v5Y7Y3kXKBoTWCb4fUE_tfJ7gwbKabd9PFbzjwjh90ye1LcP>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 28 Nov 2026 20:31:02 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Erik Cervin-Edin <erik@cervined.in>
+Cc: git@vger.kernel.org,  phillip.wood123@gmail.com
+Subject: Re: [PATCH v5 1/3] commit: write the --fixup subject the way
+ --squash does
+In-Reply-To: <ebae1fbe0586bc3c396c26aaf044149a0b9a16bb.1795867565.git.erik@cervined.in>
+	(Erik Cervin-Edin's message of "Sat, 28 Nov 2026 13:13:58 +0100")
+References: <cover.1795562078.git.erik@cervined.in>
+	<cover.1795867565.git.erik@cervined.in>
+	<ebae1fbe0586bc3c396c26aaf044149a0b9a16bb.1795867565.git.erik@cervined.in>
+Date: Sat, 28 Nov 2026 17:31:01 -0800
+Message-ID: <xmqqmrqss9t6.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,54 +126,76 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Eric Sunshine <sunshine@sunshineco.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Maik Riechert <letmaik@outlook.com>,
-    Maik Riechert <letmaik@outlook.com>
+Content-Type: text/plain
 
-From: Maik Riechert <letmaik@outlook.com>
+Erik Cervin-Edin <erik@cervined.in> writes:
 
-add_worktree() calls get_worktrees() to check whether the destination
-matches a registered worktree. This also resolves HEAD for the
-enumerated worktrees, although check_candidate_path() only needs their
-paths, IDs and lock state.
+> Two commits that follow teach commit --fixup how to take messages like
+> --squash.  In preparation for that, refactor prepare_to_commit() to
+> write the --fixup subject in a block before the chain, as --squash does.
+> Since the two options are mutually exclusive, put each subject block in
+> its own branch of an if/else-if.
 
-Use get_worktrees_without_reading_head() for the destination check to
-avoid these unnecessary lookups.
+Because parse_and_validate_options() already rejects combining --fixup
+and --squash with a die(), placing the fixup_message and squash_message
+subject blocks in an if/else-if ahead of the message-source chain is
+safe and mirrors how --squash already works.
 
-Detached git worktree add --no-checkout with 200 existing linked
-worktrees. Median of seven runs per version, with warm caches:
+> diff --git a/builtin/commit.c b/builtin/commit.c
+> index 36e47e18ed..698823d4fa 100644
+> --- a/builtin/commit.c
+> +++ b/builtin/commit.c
+> @@ -781,7 +781,21 @@ static int prepare_to_commit(const char *index_file, const char *prefix,
+>  					  "pre-commit", NULL))
+>  		return 0;
+>  
+> -	if (squash_message) {
+> +	if (fixup_message) {
+> +		struct pretty_print_context ctx = {0};
+> +		struct commit *c;
+> +		char *fmt;
+> +		c = lookup_commit_reference_by_name(fixup_commit);
+> +		if (!c)
+> +			die(_("could not lookup commit '%s'"), fixup_commit);
+> +		ctx.output_encoding = get_commit_output_encoding();
+> +		fmt = xstrfmt("%s! %%s\n\n", fixup_prefix);
+> +		repo_format_commit_message(the_repository, c, fmt, &sb,
+> +					   &ctx);
+> +		free(fmt);
+> +		if (have_option_m && !strcmp(fixup_prefix, "amend"))
+> +			die(_("options '%s' and '%s:%s' cannot be used together"), "-m", "--fixup", fixup_message);
+> +	} else if (squash_message) {
 
-              before     after
-files         11.13 ms    6.77 ms
-reftable      18.86 ms    7.60 ms
+Checking the remaining arms in prepare_to_commit() confirms that
+observable behavior is unchanged.
 
-Signed-off-by: Maik Riechert <letmaik@outlook.com>
----
-    worktree add: skip HEAD reads for destination checks
+At this point in the series, -C, -c, and -F are still rejected alongside
+--fixup in parse_and_validate_options(), and combining --amend with
+--fixup explicitly leaves use_message NULL there.
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2339%2Fletmaik%2Fworktree-add-path-checks-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2339/letmaik/worktree-add-path-checks-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2339
+As a result, --fixup either enters the have_option_m arm (which now sets
+hook_arg1 to "message" and appends &message for plain --fixup, while
+amend/reword with -m already died above) or falls through to the
+fixup_message arm, which sets hook_arg1 to "message" and calls
+prepare_amend_commit() for amend/reword.
 
- builtin/worktree.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+>  		if (!strcmp(fixup_prefix, "amend")) {
+> -			if (have_option_m)
+> -				die(_("options '%s' and '%s:%s' cannot be used together"), "-m", "--fixup", fixup_message);
+> -			prepare_amend_commit(commit, &sb, &ctx);
+> +			struct pretty_print_context ctx = {0};
+> +			struct commit *c = lookup_commit_reference_by_name(fixup_commit);
+> +			if (!c)
+> +				die(_("could not lookup commit '%s'"), fixup_commit);
+> +			ctx.output_encoding = get_commit_output_encoding();
+> +			prepare_amend_commit(c, &sb, &ctx);
+>  		}
+>  	} else if (!stat(git_path_merge_msg(the_repository), &statbuf)) {
+>  		size_t merge_msg_start;
 
-diff --git a/builtin/worktree.c b/builtin/worktree.c
-index 77ecd0f71f..82a93b0adf 100644
---- a/builtin/worktree.c
-+++ b/builtin/worktree.c
-@@ -473,7 +473,7 @@ static int add_worktree(const char *path, const char *refname,
- 	struct ref_store *wt_refs;
- 	struct repo_config_values *cfg = repo_config_values(the_repository);
- 
--	worktrees = get_worktrees(the_repository);
-+	worktrees = get_worktrees_without_reading_head(the_repository);
- 	check_candidate_path(path, opts->force, worktrees, "add");
- 	free_worktrees(worktrees);
- 	worktrees = NULL;
+Doing a second lookup_commit_reference_by_name(fixup_commit) inside the
+fixup_message arm for the amend case feels a little bit wasteful, but
+keeps the subject block cleanly separated from the body block ahead of
+the final patch.
 
-base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
--- 
-gitgitgadget
+Looking good.
