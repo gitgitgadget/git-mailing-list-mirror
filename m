@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082113;
-	b=MrC67Eo7oUGith3bC60xyB6bM4YOJK/D+49vOFL4LObt7v80/uyaE5K4ekI9VYmdAxq/
-	 qMLkz0YsdQY75iNT6oo9BNDMVbU+K2dZ+jPB6ekVmENSgyzI4nrML6/TqNR18bW3+9DtP
-	 6Rg+cqryC01nTVzeWxj9kiWJ/MULBPXHxLI4Hs9TsF6ghOGFO6Chmtk6mK2slJtWxI0vJ
-	 f7nzRHTydx1dj9Mhk7YY3CL8PB7c6mPKQOjihsC7ngwftMFDtxLBLTZPtJbg4MhXwWuj2
-	 9W2/TFFRo1XGmDidqZtpDEmYHusVbF81+/FMlws8TH3pFkq9diTrG4qvzs9bxXRI5sQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082113;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796082663;
+	b=jtuq+BzVTXO9U61THdxepCL+HDOFdvumtn3X3ZJox9KP8h5M0BIQ906BTZTHnu/lxn5S
+	 nVVITONprJ77oEmxn2CEjSzIu4hZI3CNsxiGi2q1LhNLoPT7EUyFCv5km8jYvL68nvH9/
+	 uJ9eKrcbKbeWewICsj6+6gr/bPbTjDsG6+ezBQy8Vka1yENwBAHfUrMB3JGyKcUgh3elN
+	 lsVMuTHei237FiP2gM/BsDu0vXiq3vcmVgg+u2rTzD3/xjuFTtxoDklIUMTm5XXMhfw8/
+	 K/42dZUXdN3/Hsyw8rYLYBFSMEhFcYwxnlJNfbqhu/vPpRvqiI4rVgAXDhf5Iid6hVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082663;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
-	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
-	bh=Cc34054S7qoYMEEnBN0KEpWSbJajXvujbnvb3nr6cZo=;
-	b=vWjYe4gk6VKxlIzJLaxrsFG9mCEiUb44mtu4qCH45jTp2GlwtrFPcq8JJMLcEAMNa5iC
-	 hAKP4gu1IcSk3yW28xL+QCvLAHKnB6tBpwoFGTEP42g1PmFzo8gdxM/ilE7FLMum6u6+7
-	 qDZTP1kQVa16W03jYWmXwGQnrgRDoj+33nQoS7uhDHB+xQm1KZaNSdLzWzVeWAUwwC2IH
-	 YtBS0W5/APEVmFXdmHoYzSlZxx3NmCNTtRO2X8QubbUT2z8hLPX56xFY9F/ys3IUPQ2Lf
-	 1X0F7sMQu07jKtinIbarP3hdBI669kwDnZUuHwe+69jV3VxA42908HjcbxtEEldKVzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=83g31O7TKYEMxoMbHr0V1U2YBKAd1doQX5oKSFsQcOc=;
+	b=FrzdGqNO3WuenOR9FhT2O4yVfwyRUw7r6LU8G2UxQdj5hv6zkmKV/SscYUF1Yy9+jlI3
+	 ror0gbXYiy8ZxrhVZA103NqCy3TvL7AhTtsdz9TlTPqOzH9esdb6sX1dUuVyh2C4w3IC2
+	 WGAFqeCadpP35sz/lwwN2XjxR65wZsAQ1kjVXwOVlyrQhFcaW+7rLwH+9dCs2x9CkjdQl
+	 OA+Dgcp0Gy//LNuH7ZeksDBDCFVR/ZULWrjQybn/rlPF6Ynb6bxkkBvHoEmeA1WNN3oP2
+	 E4sW+cZWXM5YXFo92dnkoQTt9gZ5NxB+8aDH25Bb2rhwMvAtJba3kbp+S4ix780yV3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YzGV/q/K";
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibAFaPSM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002AC606A31A
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 23:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 002AC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A4E606A32D
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 23:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A4E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzGV/q/K
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b2d14968c9so106332267b3.0
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:41:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibAFaPSM
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b563e32936so6706906c88.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:51:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796082662; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o3ceyLJ6hIqBid1wX6pW4SpPfUXoqIbyzbzAXfrOs1+9AhJw7UG8VassdAVtfRzghL
+         GMlh8XNfa47C0GeSlt4vw/zQ/M6w3bB9CUy02PjIs3OernrGEF+T0oljvsE1AsFp9a5c
+         e78pDHzLO0m7gstIQNB4TZ3dbEx0uydud5HvUijGh0Aq702t/Dha6T+O2FUyKR0VI1W+
+         XkM753v7NHEpJluRqpK0uesDqEei5Z5/QhFZZgCUcLBTlZY1p40PrtbPqSBORt1UGuyO
+         ovC3Jcm0ljezG62MJALBo+JcapVq5J9MiwaVfCA6O3A2bgJuEetij12+06m+SOnMS0pj
+         aXDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=83g31O7TKYEMxoMbHr0V1U2YBKAd1doQX5oKSFsQcOc=;
+        fh=szIIhz9HuXoQXVQ7lpxSfRjJOHRBI2TL8kJy2xAJu7E=;
+        b=fG0Rx4sRzcGkNtBSIaVdkFkDh73Z5aJ9SS4imuauJCCpsdl3MvMpMwwwqU6HtBKbUl
+         oI5eTkcK850pdeRZjvAyMcYqHh9byPJLFvSoRLYYxUzExZRbRCX5SEWwJJpUEpuv0IUa
+         8b4h6ThouLYh69DroHLRyCDF7ViyaN7l+sWAKEcAvr3pv2lKQgJcZ5vpqkiX7VqHZDWz
+         0h/tMiKL1BGL7EwNoiCya9Rv1+BUH5dkYvvU2MQ8/poD/DmpECVKxhu5L8QNwiQFt4xM
+         7eiru263iejuzL5V+AWFFQpEC84hZSiq+UzTuUSDsAoE5lGmk/DgfIZoQdra4M92jTtX
+         ZsJw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796082112; x=1796686912; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cc34054S7qoYMEEnBN0KEpWSbJajXvujbnvb3nr6cZo=;
-        b=YzGV/q/KsJ+mol2yOO55vJQUQOhm0HhJ+dEnaZno4AQMZmrKjrujEQKrMyVG5Cpl/i
-         vDjFtoxcOb/p5T1f9tPpDIL3Op9mcBpLyyhylodpYEQZyakPInCp7lCvp1/NvZEl9JGS
-         LDXvCEEAGkRliCIlpckuCewpTzfww7x2cdzVKzZQarsgMFVO//MBYxWWRQXDvGXrcMjc
-         pIHtqbGLh8Xl2rtEV2kL6dONsOPHpTTMIYlV8iLnEvV8YEBRZn+djfydrHe2vSagAfuK
-         m4oXGt+gDiIXmMMKjH8c7IMSqo7MspWHXGtiLE8S8x2sZ5C2TsTsBMPgKIpMT6BxLnl5
-         K0ow==
+        d=gmail.com; s=20260707; t=1796082662; x=1796687462; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=83g31O7TKYEMxoMbHr0V1U2YBKAd1doQX5oKSFsQcOc=;
+        b=ibAFaPSM1i+mgYX8i8aPwP4b7qzXSJCS4qGo9UtNfgZZ5swOgTCTW8fTobZaAxFapA
+         NUgiBtA4PC5iY0aC1J0ICcNRGV/rmWnDU4UCm4bmKfW8cxyG+z+HhWMuTObbdYOyo60N
+         1vrtjGca2YXBUdEBhdZ2rBbtThk2GXYa7ZgMULYeutaIFzWweb1A8msByvImRp15S1Xs
+         y3R0FZihg01GqWZ1DZSjn5ugJeZ4cW4dmVf7FN0qJc6Tz0GlJ01GLhvPD4FoVngIAout
+         WU5Yqx9TNMdtUO1o3kundMdkAafQZ8oBljYJucflzjshiPr5V0CBKh4tsL5qz696NY2l
+         8s1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796082112; x=1796686912;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cc34054S7qoYMEEnBN0KEpWSbJajXvujbnvb3nr6cZo=;
-        b=sMovmiZDETKCPOrocnZ8FUFiXSc4rnUEC8YkDgKCNHaPaa5/yrCdzj/y/WEHQr0M3M
-         gCSwBqeQ2r02Diq0+Ei/hYqKkF4H7VkTkBYiVVn3ANlTMvJuziZGH7OYC+1ZK0DnU3rU
-         mibpOPQgLmVC8MDd6TplqXpddP0BiOlEXK+zTIkj4r2QMih4uScd+2e/qmIC84rVVo2e
-         ziZAvIqTI2YZYCks5VkhphcwUO60wBNwMH0KA7XBgPmK3J41odjBV3c09adl20o5Q2Om
-         xNdMniFCxs5MXEFd78Xwk4aiN3vRlIAn2AU4LibkYT6gd2ilhbJADtF8mEF5KPsfvdp6
-         QpzA==
-X-Forwarded-Encrypted: i=1; AL+hErHNWtY9vSWiwIlYPKppCsvF48y54Zl+hzEfpe6KPZjFthKvGqv1PbxxEFWxMj5OOR4S7q0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BSEgTIY+kcF7/3/Ug9rESshzVm0cbOXT+4OfHWCFgTseI2440
-	1yndbzJEeC8vCvgIngHa7KILEn2k9HXtL8iV55UpAL/PNhJ5WZffuqj0
-X-Gm-Gg: AZFdTZfoU6xRCxJu7hHVQ4m3KpBtnugU96MDiau+sWd06HmeHJys2xtL0WDHBvxYg5a
-	Q0tunwsH576QpOsO9isB0PhMGZgsnB5i3sbOPiuJZbmvM1n+5v/UAXiaFG3MJL/Zo5qWctC/z1D
-	+yF/0SWsuWVXROkfUM2rBcosIGC02DBF7PWWNlOpYTrIfJTyrGpx0tocPIlv452DLgoAfh/EcVV
-	5tIJ5X3Enqf5BEqUHzmEh84NI17dpVLUKRXQCYLgeTKwIFcHzrlwT7Om1S2+aPkqjmIV+JqZSkX
-	50zkH/ULHkCM71UkkK6sXuAWvo6phELOkZVOWxTq7SQjiLfLVDAUPiKCxHWwd8byouAdvlJl2Hi
-	t7D10GZzt7GU28NgOYCxZOJ5HH3qk07Jg1reIBW/nbHdgLL++xe6Ld7EVx2vQhoL4TfRLPk01GG
-	6HqIT3x0lS307/SxaotP+BGzfKJ+YJYW7o2dvn5SPOLuLwvswgvO1V2XNk6Gutkg9iao531Twc5
-	FAThrJJLpBoasYp94pAhw9UApYVlS8hpTYFS1b8ytZmj8zcQiBB9MxZtjdzAJaEdetIZucEW2Uc
-	TQ2EpoxBXMZCLPyWHTeXnk0YHaGoRkb+3iGLn0VGcRnrz51hVRIS8A2AwFoXBhn77LThy6TnMhs
-	6vZQ3e1xtjKldQoUK6DAutoEeUErH6zGJ51ZPnWS/tHWCMgJlNAwqfZeM2cy/m8rwxcFcGMYzG7
-	E3hw==
-X-Received: by 2002:a05:690c:6c86:b0:8b3:c81:aba3 with SMTP id 00721157ae682-8b5204ab3e5mr118332897b3.40.1796082111856;
-        Mon, 30 Nov 2026 15:41:51 -0800 (PST)
-Received: from smtpclient.apple ([2605:a601:9d46:600:b80c:bb2d:2327:e685])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202b085bsm137936687b3.16.2026.11.30.15.41.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 15:41:51 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Ben Knoble <ben.knoble@gmail.com>
+        d=1e100.net; s=20260707; t=1796082662; x=1796687462;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=83g31O7TKYEMxoMbHr0V1U2YBKAd1doQX5oKSFsQcOc=;
+        b=yDP8DkMwSZ+zpXPSSBgNUXVpymlP6y8a6LKmfVRSLgfuV003065i4xzl2Wch3ih0Fx
+         XYVnt1CCDZKCE6qdpjGt/lkGH6uin/mNYJQfxJjWyvnQ44SsZlSihZniz/Sf6iR7Q2CM
+         rU8HBvOdEZdw1CoMLw8nmUIvOTlALy0G8pPG3ouR8iEDJBpMV2LhssGu6FzyM5sS4xbZ
+         BbJkAIrrmRQpqcGlgVVJgua12FTwTt5DXQxDudd5DIIwuowWYPTStICkt3ON5UxPv7ht
+         oNR2o2P40zRbWtYyB0FpCYs05o8dAJlF+uJkRQYWRdHC1Z+N6y7nYzTvuoFfjq1qrA2E
+         WwkA==
+X-Gm-Message-State: APuU4Z/LLIyWhQQ/dOW99TUw6JKsbaxdhe9WZsabeDnaNOvde29X48Cx
+	atuKRERCEW8pZIYSDM6QA9E4ZMXMvJ6I+S2cdYi00hi2A5Av1raMuT0nluDMt8ZnYLBfWdv7JtL
+	BsRdjJtYvZjF5QNToV2LLQ6VyUqaYgvDCjiWl5vQ=
+X-Gm-Gg: AZFdTZfR46mtG8iKiYWbAUuXbNpJwjPk/hov0zQIJjPxTLzyeUrt942PrCBKjtKbLpH
+	j4Mkn9jC+qKWZRjWnlg+gsfNtsQ0HgGInP257y+iUNpOf8/jT7Se35jYIMGp1rIq+mLOimofa9V
+	Vb8QSDBWFrGRLnhu3dHbRSVGAYvuGw0gOqKpuawSqlum4zw0uS9bNgRjFzlUxSYH0dKr+AWhR/2
+	n+TRcVOoghO6fcpyhvMQzaAz84tK3Nc0ILuNyXjyQE3tUJ8lu0juwRc5EBGE1Wv0SwMrYh9x94U
+	SrusszVSPBQ6Q+c9WHhuxRdTj84U/A0Ab+jx6NqhVmY2vDTGUxtQCZKSzsFWYh0gWx6RAd3BT6e
+	UmJELxTnlR+U1JtahSt3Y+ykk1frGBjIxQ/MuyV+O/9J1eHec2yERLjh3sT5TxDf64opCB8f3mj
+	ZxHSgXBvwZOcadXa+d6urqshJ2Ue+YQLpX+Sg+qKNZSqK6bo0IH5L/AVCstDuLViHLNr2F1m3v0
+	TfCUxi40QzF1alSiYHdjQNK
+X-Received: by 2002:a05:701a:844d:10b0:181:5cac:8f27 with SMTP id
+ a92af1059eb24-1b5824b61d9mr20517649c88.35.1796082662487; Mon, 30 Nov 2026
+ 15:51:02 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,79 +100,46 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH v9 3/4] branch: add --delete-integrated to delete rebase and squash merged branches
-Date: Mon, 30 Nov 2026 18:41:40 -0500
-Message-Id: <1D9D2E5D-904D-4799-B751-AC90913738D4@gmail.com>
-References: <CAHwyqnUc19VhV-NWu0GdK5Q2YT01u7ufn2CpSaq_mcpyzupMhg@mail.gmail.com>
-Cc: Junio C Hamano <gitster@pobox.com>,
- Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
- git@vger.kernel.org,
- Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
- Phillip Wood <phillip.wood123@gmail.com>,
- Jasper Mayone <me@jaspermayone.com>, Tuomas Ahola <taahol@utu.fi>
-In-Reply-To: <CAHwyqnUc19VhV-NWu0GdK5Q2YT01u7ufn2CpSaq_mcpyzupMhg@mail.gmail.com>
-To: Harald Nordgren <haraldnordgren@gmail.com>
-X-Mailer: iPhone Mail (23D8133)
+MIME-Version: 1.0
+From: Christian Couder <christian.couder@gmail.com>
+Date: Tue, 1 Dec 2026 00:50:50 +0100
+X-Gm-Features: Aa3M54px7FbipV_npfIZ1JiXY7-u_68a75czPpMzi_JE9epmgSqjZ9oVLfkcRFk
+Message-ID: <CAP8UFD0g8mCfPi0dkySDSPfncP8tBqVzQ3oOLCfr1xdFMoSBNA@mail.gmail.com>
+Subject: Draft of Git Rev News edition 141
+To: git <git@vger.kernel.org>
+Cc: Junio C Hamano <gitster@pobox.com>, Jakub Narebski <jnareb@gmail.com>, 
+	Markus Jansen <mja@jansen-preisler.de>, Kaartic Sivaraam <kaartic.sivaraam@gmail.com>, 
+	=?UTF-8?B?xaB0xJtww6FuIE7Em21lYw==?= <stepnem@gmail.com>, 
+	Taylor Blau <me@ttaylorr.com>, Johannes Schindelin <Johannes.Schindelin@gmx.de>, 
+	Tian Yuchen <cat@malon.dev>, Ravi Mistry <rmistry@google.com>, 
+	Eric Sunshine <sunshine@sunshineco.com>, Abhijeetsingh Meena <abhijeet040403@gmail.com>, 
+	Kristoffer Haugsbakk <code@khaugsbakk.name>, Phillip Wood <phillip.wood@dunelm.org.uk>
+Content-Type: text/plain; charset="UTF-8"
 
-> Le 30 nov. 2026 =C3=A0 15:22, Harald Nordgren <haraldnordgren@gmail.com> a=
- =C3=A9crit :
->=20
-> =EF=BB=BF
->>=20
->>> diff --git a/Documentation/config/branch.adoc b/Documentation/config/bra=
-nch.adoc
->>> index c2acd89c99..be9b296bda 100644
->>> --- a/Documentation/config/branch.adoc
->>> +++ b/Documentation/config/branch.adoc
->>> @@ -106,7 +106,7 @@ for details).
->>>=20
->>> `branch.<name>.deleteMerged`::
->>>      If set to `false`, branch _<name>_ is exempt from
->>> -     `git branch --delete-merged`.  Useful for a topic branch you
->>> -     intend to develop further after an initial round has been
->>> -     merged upstream.  Defaults to true.  Explicit deletion via
->>> -     `git branch -d` is unaffected.
->>> +     `git branch --delete-merged` and `--delete-integrated`.  Useful
->>> +     for a topic branch you intend to develop further after an
->>> +     initial round has been merged upstream.  Defaults to true.
->>> +     Explicit deletion via `git branch -d` is unaffected.
->>=20
->> Does the deleteMerged configuration variable affect the behavior of
->> the "--delete-integrated" option?  Knowing how the feature evolved,
->> it is understandable to me, but I suspect it won't be natural for
->> mere mortals.
->>=20
->> Perhaps a single .deleteDone variable that governs both would be
->> more future-proof, as it anticipates that we may find other ways a
->> branch becomes "done", other than by getting merged or otherwise
->> integrated, and when that happens this variable will also deal with
->> such a new destructive operation.
->=20
-> I thought about this some more, because I'm sketching out a
-> '--delete-merged --remove-worktrees' follow-up, and realized that this
-> will need to be added to two places as well, '--delete-merged' and
-> '--delete-integrated'.
->=20
-> So it seems maybe it's better to not have '--delete-integrated' as a
-> separate thing? Should we unify it now when we still have the chance?
+Hi everyone,
 
-With context well paged out of my working memory, I cannot recall
-the distinction between the 2 already. I *guess* one is merged and
-the other is non-merge integrations (squash, rebase). But I still find that
-more complex than
+A draft of a new Git Rev News edition is available here:
 
-    --delete-integrated[=3Dmerged,squashed,rebased]
+  https://github.com/git/git.github.io/blob/master/rev_news/drafts/edition-141.md
 
-where we accept more than one comma-separated modifier,
-and =C2=AB all =C2=BB is an alias for all 3. And possibly the default if non=
-e are
-specified ?
+Everyone is welcome to contribute in any section either by editing the
+above page on GitHub and sending a pull request, or by commenting on
+this GitHub issue:
 
-We could (later) support ^merged or -merged as negatives so that
-=C2=AB all,-merged =C2=BB means the same as =C2=AB squashed,rebased =C2=BB.
-And we could *maybe* shoehorn remove-worktrees there, too,
-or make it a separate modifier flag.
+  https://github.com/git/git.github.io/issues/880
 
-Anyway, yes, I=E2=80=99m in favor of simplifying and unifying related concep=
-ts.=20=
+You can also reply to this email.
+
+In general all kinds of contributions, for example proofreading,
+suggestions for articles or links, help on the issues in GitHub,
+volunteering for being interviewed and so on, are very much
+appreciated.
+
+I tried to Cc everyone who appears in this edition, but maybe I missed
+some people, sorry about that.
+
+Jakub, Markus, Kaartic and I plan to publish this edition early on Wednesday
+December 2nd, 2026.
+
+Thanks,
+Christian.
