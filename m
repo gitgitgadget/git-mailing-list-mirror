@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046385;
-	b=nB7AZjwaOYZphhFBx2fySGS3xk/FI7TOWY4cSv3lNEqEe88iVjCY+i9RAtP+dSYLHo6q
-	 SYl0PaJKg86hCG3P3Ia6LYpxjIJ5QCbrrDe64FS4lWoh4CIIaKUqQSgPZStJ3jyA+60kE
-	 PapVvs1N7Gk0CWhcu1lvmxF3eCbthyhrcGPXZUX7PwLi4mJn7kBnaIRFsFSdForak9hNj
-	 dD3P4WPYHK9WwPwmUbSDrMls2UY7OKrZSW1c2L50eU4JvKWwAe4j0yv0vrXzd4cPYx+fh
-	 Bli53+nMXU+sZCxj5hdV0SxOaDsnbAA66Ki5csygO6CNCLMMtZwYCngQIzwuFZCUxtA==
+	t=1796046741;
+	b=OQIuvGbymrLgqq6YjlsT1ooD2d0fDYZh3IT8muaa0evZ7oVSzHF3yKFyyNvVkJ0jQBUA
+	 KtkVCRwlwziDDWXgKwX/lVfKSAFJOubud8x/Q05bx6omVFTjZOfSCOqwOX7FCXsGI2Vvn
+	 5Oegett+hGWQcSdm9wEKOza5AQNFUe0bUaoTKwXZvbky1q3vgeeVagefWL9ID0o2ZfkoH
+	 H06zu49ork7ZmGb5gnZa+jSHL41cQJLDBWKfhEaUSS7lr+SV9cnXnxu0OtgDib8Lm3M+t
+	 maFUcHV3CtHv/3K9ryXfZktq/VQiiS0G6qdlLnbCkdC/E8pCUdv+XM38/+HAlD6bYow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=vbRNLKO3gfTSOvrqwgbMcGUgGCsHsjFQg4+4l8TI+QM=;
-	b=DfJ0+XAQd1ush1UHf5Qkz3v4dq0sYT57YcTDropGUWNdaE+9JLnK6gJA+U9E44QpD0CE
-	 B6vf2uTL5sUh+jPD83YnfBWKfbVmdFUWWK4azzeJ320K0X50t25yoRzsc4dieJC3lY+lu
-	 TiRbSWBiLA7/9KkTB78RvSsPMkg0G0ccmk1ebZj+zU33ia7RmwUITPTf0dkWiOECDHghg
-	 GsQDC9XbmqH9ZdeVhXNeHvMq4FUDK7OIMGrfuKQbrbfzYqQQwjAXvtapvHLN3UjDpLYNN
-	 IoYWnUnZVyNOFZ7hewcl3RmV53PCuaumxTNK8cS7WVCxtLViO3OAmJcUtOMePB1IxUw==
+	bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
+	b=g3RUL5Y80FPh+SVkFXDMn8dUooyTQqUvPtvjJjqrTmWcTmq61oQRy3YHzSB5fVkT7xwt
+	 h31O6z4h1lcBfYRJN/VsWKiT2X5z/2cl9OHfNePAX0+eWVWn6ivYKPoXLUCrqYh2LHfxa
+	 HOHg+6WJU7kiD8GHDDTr4qjeqsw7Mj0vuR1doFQoE1yiaovZDVCBdLyP1nWLjaU39svAI
+	 2Wrjt8Fd+clvzeoLFquhsRm8v6Mza7NnpLu/EiMpqc1MlgXyRa3h/lA1qAJN0UobraW7M
+	 QBw3SJGplMHL/Cx2R/mJ9KyZbkL7UXhBVB8Nszt7q9/FPhlkvoX5c37p8okJR6oRitw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaAU75u5;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K8hv/FAd";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1BC606A333
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E1BC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B246B606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B246B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaAU75u5
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51389f58cso111958967b3.3
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 05:46:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8hv/FAd
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so6240227b3a.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 05:52:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046384; x=1796651184; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796046740; x=1796651540; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=vbRNLKO3gfTSOvrqwgbMcGUgGCsHsjFQg4+4l8TI+QM=;
-        b=JaAU75u5tUfyzGb+lcPj8gfU7vhlsiStNv0YWglGTg9BGxRbbXeBgKbe9rzH2qFzT7
-         DvL/Oa6kPO+x7y7Y6kKJVcgHYumuMitngoGA3Qt9umKDHhI/mPUSYyAQy5s874brLUDH
-         0OLmQRmINeKwB1cpUhGUM9oEh6ncii7vOmCZXKiypt5S8/sikJr6ufwQS0YHAUtCsvxR
-         8vILQmjYD0YeuJXR2HaHlMjunx46tvo48LsQB8J6V0JCW0Xapems4TwIHQNKIEqJwFVu
-         UjRHADRDXsJJTAO9oWn7aBCcSVSuyrTeGgwzmwRZTBDxdjVet6OyWjEq7N+5nrd7+NCn
-         Ippg==
+        bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
+        b=K8hv/FAddbZH29IlQ+koQmVrF25C8bHrynNkgMzjVEpe2JHWEqSyOdAlgB51kUbL9z
+         4qD7mN3y6CIUylCVnL+DZSbGK37dO3STWHvWazCt2ppJyvbkbLalvn6BElZtxdO8BgGI
+         fCawRlomm4fbNpdkESHhQPMnl4PLByUHNHEFHVhtRzIFwuxTwVtfHWkOcZ/BuOyDpzN6
+         s3fbcMnY78TWuveMZ/thPRhfHK6oLZwMEzmCic8IJXXUpXThLwM/1uZ8ijl1B9A1N8/4
+         utbc3hIBfioEIsdI7ABgG27OR/b2u9kbrgmWDBNzW9AMZG43U3txaEztpxTeMu8DYd1y
+         6H0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046384; x=1796651184;
+        d=1e100.net; s=20260707; t=1796046740; x=1796651540;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vbRNLKO3gfTSOvrqwgbMcGUgGCsHsjFQg4+4l8TI+QM=;
-        b=kpsQr62Vr4v7ei/3JAy8TUaMi+ibYbF75Qac71ViSwZVjaFxsjAVc+LxJOnySh3ivt
-         p9zV4Dn1Snmj9azkG2mlag1ueHZcCgsNq4xctHPN+bdgTEj9kMk+bRzhFjoUVEsyDm6n
-         PtzhqBvKEY0nUyd2ZuBwE3yRGj7ErCz+5guB9QTLmSJTma1Snl9M8KjD7P8+MoDlLSa1
-         XngpAdBIZklabMn/OhaOGofAkCQKwdKcn71S6YhIoMj/h0TIs+x7tzr7FbvHKWD9BMst
-         75vb2GsOiAlx89F2FN6lxdlyfWStWXAZ9DNIJYXHc5SjaDZCbQM26wSIYs0h7Nd47sAn
-         ix0w==
-X-Gm-Message-State: APuU4Z+XcAn6MA3w7983OehBAsDeusC1QgaTGGphkmnp4lnEm0jlkPfl
-	5hhxxMPSxmEblMqh5KXvoQDd9Isc3VAciQ2Xamz/4VqpP6E+FBv1SrEPfhSFz8Of
-X-Gm-Gg: AZFdTZegMYqqAnnDRvHeH3AXAqhJ7+s5wfx4w5n/yxyV/mlmwUBgUx/2OhJYla6PPRO
-	3SQnreyYIs9mPozNMZTqKL5TTsoF7skpwtGazKb5iGKFk15FVP/FT50dMGbUB7KEPptsg8xYNv+
-	uba1yLQ1vIYtMHvrJIs5SQJU0yzBlAb4bOqu3yx087q81RuiHp6W1Py0/o+Dsx/Pgw6ke/+e5yH
-	qlEgApRe3GPo17rc3x772f+Pv71EfztJNsA2JGsWONJN5EWdkOkVa3ax6gmxWpU98sHVrR4nMw4
-	5MJLrL+0Ppp/UQ43W46aX3c7HTuQBZi/IAXFyjzLAc5GeOPrTLVVZ12PS/sd9Z5iQsAmPxDq1Vd
-	qPWkFv2F8hc5yoCf+gC+wLd/ZcpNgF9hrK4YHWXW+NzXKFy4Z6E3vby/ho+gyuSHduczE06YDFr
-	m0kDkMvyJrvPAFqeio0BtqJqFk+POFcdf4QAeSFzEk55h5ZBTy5Y3TJ65mnJJXuBZ8dV2hn/YZS
-	8pHWbxjOWqw3LT92+qPBDcD0zy5KFX2SLT2jm7LbdHFcq/zUccoqPCAWAEVrmcQ5qLWUjbS4mN6
-	TcT5ZoV2BzmaKJ/7pZpDyuYLCf2drV0=
-X-Received: by 2002:a05:690c:445:b0:8b5:9d75:1855 with SMTP id 00721157ae682-8b59d751d05mr25376537b3.28.1796046384090;
+        bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
+        b=c+jpBsRvgnt8NBENk8EwoxRjnWz+i28dGxHKW/mSw62MvHR8KW6M9Gj/jyvYVy9aR7
+         4b/7EJtD4a48IDgFQLjWgoYGX/PbyW9bBDwMHuOwpKsr0ry2F57yVkNPtBIIYHOXaK7u
+         4nAs/nJ92hyfk6h5bxhZOdmvQvF2pYl6upfCVKHKg2UO1q4dsmUZHSlh8149FsZt9Y7u
+         L6gg3bOoSModTI3Y+WqaQuYIDcU9cLEpS3ze+FNNn6SRuNEUCappNndoNYoYF486IuCC
+         7w7EIp2TjR6E9nxtsXhMhbFFX5CO8xkxOrCJ0YUtpiUVdEwC2hW/0nWwMiQRPZ+hdiMD
+         pxTw==
+X-Gm-Message-State: APuU4Z8daqCrLh/R+co4IF1ClqJOLPR4bNL360d/F5aoawwkQVYkwC4g
+	pxdL7MtX0fP7PIM+sKaB9N/r+QWkPE0Jn8OoszjcO+01syESmlIw1cUBpd+RcLId
+X-Gm-Gg: AZFdTZek/zsFqdBR/H81FZ7PeR+o5eAXYyapKcm34UWiDQdpVLzapvW52uzBQax9KUq
+	C2fWciTsAzt94AmdqQFZHDG/wwJhUeAi/IbUa4+b+RNNm+aFTfyYFvxKHVuflcz0xBjs5oRPpjV
+	uJ56vpwEpRMvmD0zGDzyXB3A08NNqZ7LxHRrpZvT/jMEPdyBltYt8l42p4bZcJMbI8dSX2gBWGY
+	G424QXSakNzi4zvEsc59CoVYsGylmtTVfhCCFiY9R6nfqnN9B0y0lJo757Ra1/CnuTaIfkojsP7
+	HsJCIKrP5kxiKQeY4Oy2kWK84cyr5jtfPM1VW2ZOHDVhkIiGtQxO1biU1nSjmPlzEMvKNaZGBAG
+	i3ZtZty57Rs2nG3z0RPFB4d6G41pJi4v3oLjWLAlsG8d5L4g0IGwvqBIpsuYaMaDJ6+OGdbc50W
+	ON5HETMmjmRv/lN23t/OlGA668tq/aBb+aQkZe365T6LSEDawNpsH5ksoufvxZB+hxG8DYNXQNP
+	ONnlKVkc1xLy4729v07ULq8U2fjeIYFm7h2/K1W4OT0AyK+LGPKNye69Q+Fx+FoqlXiYIFDdD71
+	VCKxNoVfvG7LD4JvYhtIvR55bUP/ZVw=
+X-Received: by 2002:a05:690e:812:10b0:679:9bc4:cc03 with SMTP id 956f58d0204a3-67df4452f0cmr9371980d50.69.1796046384997;
         Mon, 30 Nov 2026 05:46:24 -0800 (PST)
 Received: from [127.0.0.1] ([20.49.63.207])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ac1esm2548559485a.15.2026.11.30.05.46.23
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm156997366d6.12.2026.11.30.05.46.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:46:23 -0800 (PST)
-Message-Id: <955040d79c11d770844958ca68e92bf452906f8c.1796046376.git.gitgitgadget@gmail.com>
+        Mon, 30 Nov 2026 05:46:24 -0800 (PST)
+Message-Id: <49ec3aaed9940c56724943501be7b06e6402bcbd.1796046376.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
 References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
 	<pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
 From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:15 +0000
-Subject: [PATCH v17 6/7] remote: add "git remote add --limited-fetch"
+Date: Mon, 30 Nov 2026 13:46:16 +0000
+Subject: [PATCH v17 7/7] remote: default to --limited-fetch in a shallow
+ repository
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -107,144 +108,147 @@ Cc: Phillip Wood <phillip.wood123@gmail.com>,
 
 From: Harald Nordgren <haraldnordgren@gmail.com>
 
-A remote added the ordinary way tracks every branch it has, via a
-wildcard remote.<name>.fetch refspec. That is wasteful for a remote
-whose history is only worth following for the branches actually in
-use locally, and it can make "git fetch" negotiate history for
-branches nobody asked for.
+Adding a second remote to a shallow clone used to still fetch every
+branch that remote has, since "git remote add" always set up a
+wildcard remote.<name>.fetch refspec regardless of how shallow the
+repository already was. That defeats the purpose of having cloned
+shallow in the first place (for example with --single-branch), and
+can make a plain "git fetch" on that remote hang or take a very long
+time on a repository with many branches.
 
-Give "git remote add" a --limited-fetch option that sets up
-remote.<name>.fetchRefmap and remote.<name>.fetchUpstreams instead
-of remote.<name>.fetch, so that "git fetch <name>" only fetches the
-branches already tracked, as described in the previous commit. It
-is rejected together with -t/--track or --mirror, since those
-already say explicitly what to fetch.
+Turn --limited-fetch on by default when the repository is already
+shallow and neither -t/--track nor --mirror was given, so that
+adding a remote there does not by itself commit to following every
+branch it has. --no-limited-fetch keeps the previous behavior for
+whoever wants it.
 
 Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
 ---
- Documentation/git-remote.adoc |  8 +++++++-
- builtin/remote.c              | 31 +++++++++++++++++++++++++------
- t/t5505-remote.sh             | 17 +++++++++++++++++
- 3 files changed, 49 insertions(+), 7 deletions(-)
+ Documentation/git-remote.adoc |  9 +++++-
+ builtin/remote.c              |  5 ++-
+ t/t5505-remote.sh             | 60 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 72 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/git-remote.adoc b/Documentation/git-remote.adoc
-index 315100409d..39b9281293 100644
+index 39b9281293..2216a2a752 100644
 --- a/Documentation/git-remote.adoc
 +++ b/Documentation/git-remote.adoc
-@@ -10,7 +10,7 @@ SYNOPSIS
- --------
- [synopsis]
- git remote [-v | --verbose]
--git remote add [-t <branch>] [-m <master>] [-f] [--[no-]tags] [--mirror=(fetch|push)] <name> <URL>
-+git remote add [-t <branch>] [-m <master>] [-f] [--[no-]tags] [--mirror=(fetch|push)] [--[no-]limited-fetch] <name> <URL>
- git remote rename [--[no-]progress] <old> <new>
- git remote remove <name>
- git remote set-head <name> (-a | --auto | -d | --delete | <branch>)
-@@ -75,6 +75,12 @@ the `refs/remotes/<name>/` namespace, a refspec to track only _<branch>_
- is created.  You can give more than one `-t <branch>` to track
- multiple branches without grabbing all branches.
+@@ -57,6 +57,11 @@ Add a remote named _<name>_ for the repository at
+ _<URL>_.  The command `git fetch <name>` can then be used to create and
+ update remote-tracking branches `<name>/<branch>`.
  +
-+With `--limited-fetch` option, instead of a `remote.<name>.fetch` refspec
-+that tracks all branches, `remote.<name>.fetchRefmap` and
-+`remote.<name>.fetchUpstreams` are set up so that a refspec-less
-+`git fetch <name>` only fetches branches our local branches are built
-+on. See linkgit:git-config[1] for details.
++If the repository is already a shallow repository (see linkgit:git-clone[1]
++`--depth`) and neither `-t`, `--mirror` nor `--no-limited-fetch` is given,
++`--limited-fetch` is turned on by default, so that `git fetch <name>` does
++not need to negotiate history for every branch the remote has.
 ++
+ With `-f` option, `git fetch <name>` is run immediately after
+ the remote information is set up.
+ +
+@@ -79,7 +84,9 @@ With `--limited-fetch` option, instead of a `remote.<name>.fetch` refspec
+ that tracks all branches, `remote.<name>.fetchRefmap` and
+ `remote.<name>.fetchUpstreams` are set up so that a refspec-less
+ `git fetch <name>` only fetches branches our local branches are built
+-on. See linkgit:git-config[1] for details.
++on. See linkgit:git-config[1] for details. `--no-limited-fetch`
++explicitly disables this, overriding the shallow-repository default
++described above.
+ +
  With `-m <master>` option, a symbolic-ref `refs/remotes/<name>/HEAD` is set
  up to point at remote's _<master>_ branch. See also the set-head command.
- +
 diff --git a/builtin/remote.c b/builtin/remote.c
-index fb7e5b114f..18fe6f697c 100644
+index 18fe6f697c..8163fcc618 100644
 --- a/builtin/remote.c
 +++ b/builtin/remote.c
-@@ -179,6 +179,7 @@ static int add(int argc, const char **argv, const char *prefix,
- {
- 	int fetch = 0, fetch_tags = TAGS_DEFAULT;
- 	unsigned mirror = MIRROR_NONE;
-+	int limited_fetch = -1; /* unspecified */
- 	struct string_list track = STRING_LIST_INIT_NODUP;
- 	const char *master = NULL;
- 	struct remote *remote;
-@@ -198,6 +199,8 @@ static int add(int argc, const char **argv, const char *prefix,
- 		OPT_CALLBACK_F(0, "mirror", &mirror, "(push|fetch)",
- 			N_("set up remote as a mirror to push to or fetch from"),
- 			PARSE_OPT_OPTARG | PARSE_OPT_COMP_ARG, parse_mirror_opt),
-+		OPT_BOOL(0, "limited-fetch", &limited_fetch,
-+			N_("fetch only the branches we build on, instead of every branch")),
- 		OPT_END()
- 	};
- 
-@@ -211,6 +214,10 @@ static int add(int argc, const char **argv, const char *prefix,
- 		die(_("specifying a master branch makes no sense with --mirror"));
- 	if (mirror && !(mirror & MIRROR_FETCH) && track.nr)
- 		die(_("specifying branches to track makes sense only with fetch mirrors"));
-+	if (limited_fetch == 1 && track.nr)
-+		die(_("--limited-fetch does not make sense with -t/--track"));
-+	if (limited_fetch == 1 && mirror)
-+		die(_("--limited-fetch does not make sense with --mirror"));
- 
- 	name = argv[0];
- 	url = argv[1];
-@@ -230,13 +237,25 @@ static int add(int argc, const char **argv, const char *prefix,
- 	repo_config_set(the_repository, buf.buf, url);
+@@ -16,6 +16,7 @@
+ #include "rebase.h"
+ #include "refs.h"
+ #include "refspec.h"
++#include "shallow.h"
+ #include "odb.h"
+ #include "strvec.h"
+ #include "commit-reach.h"
+@@ -238,7 +239,9 @@ static int add(int argc, const char **argv, const char *prefix,
  
  	if (!mirror || mirror & MIRROR_FETCH) {
-+		bool use_limited_fetch = mirror == MIRROR_NONE && track.nr == 0 &&
-+			limited_fetch == 1;
-+
- 		strbuf_reset(&buf);
--		strbuf_addf(&buf, "remote.%s.fetch", name);
--		if (track.nr == 0)
--			string_list_append(&track, "*");
--		for (size_t i = 0; i < track.nr; i++) {
--			add_branch(buf.buf, track.items[i].string,
--				   name, mirror, &buf2);
-+		if (use_limited_fetch) {
-+			strbuf_addf(&buf, "remote.%s.fetchRefmap", name);
-+			strbuf_reset(&buf2);
-+			strbuf_addf(&buf2, "+refs/heads/*:refs/remotes/%s/*", name);
-+			repo_config_set(the_repository, buf.buf, buf2.buf);
-+			strbuf_reset(&buf);
-+			strbuf_addf(&buf, "remote.%s.fetchUpstreams", name);
-+			repo_config_set(the_repository, buf.buf, "true");
-+		} else {
-+			strbuf_addf(&buf, "remote.%s.fetch", name);
-+			if (track.nr == 0)
-+				string_list_append(&track, "*");
-+			for (size_t i = 0; i < track.nr; i++)
-+				add_branch(buf.buf, track.items[i].string,
-+					   name, mirror, &buf2);
- 		}
- 	}
+ 		bool use_limited_fetch = mirror == MIRROR_NONE && track.nr == 0 &&
+-			limited_fetch == 1;
++			(limited_fetch == 1 ||
++			 (limited_fetch == -1 &&
++			  is_repository_shallow(the_repository)));
  
+ 		strbuf_reset(&buf);
+ 		if (use_limited_fetch) {
 diff --git a/t/t5505-remote.sh b/t/t5505-remote.sh
-index 8b4c7006ec..679d22fcec 100755
+index 679d22fcec..61cb53a589 100755
 --- a/t/t5505-remote.sh
 +++ b/t/t5505-remote.sh
-@@ -144,6 +144,23 @@ test_expect_success 'filters are listed by git remote -v only' '
+@@ -144,6 +144,66 @@ test_expect_success 'filters are listed by git remote -v only' '
  	test_grep ! "\[blob:none\]" out
  '
  
-+test_expect_success '--limited-fetch works in a full repository too' '
++test_expect_success 'add remote -t keeps an explicit refspec in a shallow repository' '
++	test_when_finished "rm -rf shallow-add" &&
++	git clone --no-local --depth=1 --branch main --single-branch \
++		one shallow-add &&
++	(
++		cd shallow-add &&
++		git remote add -t main upstream ../two &&
++		test_cmp_config "+refs/heads/main:refs/remotes/upstream/main" \
++			remote.upstream.fetch
++	)
++'
++
++test_expect_success 'add remote keeps the wildcard refspec in a full repository' '
 +	test_when_finished "rm -rf full-add" &&
 +	git clone --no-local one full-add &&
 +	(
 +		cd full-add &&
-+		git remote add --limited-fetch upstream ../two &&
++		git remote add upstream ../two &&
 +		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
-+			remote.upstream.fetchRefmap &&
-+		test_cmp_config true remote.upstream.fetchUpstreams &&
-+		test_must_fail git config get remote.upstream.fetch
++			remote.upstream.fetch
 +	)
 +'
 +
-+test_expect_success '--limited-fetch conflicts with -t' '
-+	test_must_fail git remote add --limited-fetch -t main upstream ../two
++test_expect_success 'a remote added in a shallow repository defaults to --limited-fetch' '
++	test_when_finished "rm -rf shallow-add" &&
++	git clone --no-local --depth=1 --branch main --single-branch \
++		one shallow-add &&
++	(
++		cd shallow-add &&
++		git remote add upstream ../two &&
++		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
++			remote.upstream.fetchRefmap &&
++		test_cmp_config true remote.upstream.fetchUpstreams &&
++		test_must_fail git config get remote.upstream.fetch &&
++		git fetch upstream main &&
++		git branch --set-upstream-to=upstream/main &&
++		git fetch upstream &&
++		git for-each-ref --format="%(refname)" refs/remotes/upstream >actual &&
++		cat >expect <<-\EOF &&
++		refs/remotes/upstream/HEAD
++		refs/remotes/upstream/main
++		EOF
++		test_cmp expect actual
++	)
 +'
 +
- test_expect_success 'check remote-tracking' '
- 	(
- 		cd test &&
++test_expect_success '--no-limited-fetch overrides the shallow-repository default' '
++	test_when_finished "rm -rf shallow-add" &&
++	git clone --no-local --depth=1 --branch main --single-branch \
++		one shallow-add &&
++	(
++		cd shallow-add &&
++		git remote add --no-limited-fetch upstream ../two &&
++		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
++			remote.upstream.fetch &&
++		test_must_fail git config get remote.upstream.fetchRefmap &&
++		test_must_fail git config get remote.upstream.fetchUpstreams
++	)
++'
++
+ test_expect_success '--limited-fetch works in a full repository too' '
+ 	test_when_finished "rm -rf full-add" &&
+ 	git clone --no-local one full-add &&
 -- 
 gitgitgadget
-
