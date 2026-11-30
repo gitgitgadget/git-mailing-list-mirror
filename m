@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014446;
-	b=uLchZuhUc3oMjO82Ch5IgMQsQlB/pUuuKBZfS/cnGALEI3xL9JSQNf5drqdqexRhKrGc
-	 Ebraknj8yajU9U6xQsOaFamfi3NdbM9QbuBXtgU3tlaxw7koo4ZzxRWSh8eaJufvOta84
-	 XQ4lsgW7Hx70n2cwg+o1pc88vpXUE9AjL/6uNFUV9TC4mbP7h1RddwzxysDxfIOHhHvjb
-	 cmvoclPgpMPnlwvFpsTnzn5kb2k9HHfhvIulcb+FUyMPMLqF3chnFWAFbhaL5xVsDjMNR
-	 9RoA55u62SaiZ26iTNFKJuS4ruT1rr/KZ+jjOYGhujaXzZzf1kR/6Foj97KUIvn4lrA==
+	t=1796018798;
+	b=cRqxgZj4e96Nj5O6KwqEFBjQmwmyVNZaVy6u8ZkFWIJ30ly6XcjMmTG0kt6gn6Ah7fs2
+	 +qtA/r187CgkXFKto3ynUqIwci0ECD7V6lZkZ9anW97r4aJFIzkAwa9pKD95SDoe9wkCx
+	 lb81cs8vNzg6pqpmz/2XvjKMJr0CpQoSnC3F5HU6eq15TN508NTModLFN54AamPIVk1Tk
+	 tmPl+1hcKb8CMF4MEv9lmkOIYVNlaqg6t5OWdWsts2rYlxuUMq76fLZBrE8OqjU0q1nDU
+	 mtHUTKJsJzNLul8VN7HF1NRPPrRRpJz3h/4JjM6FcejwBJaRWi8FMqAB2vDcj6NE4rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018798;
 	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
 	 From:X-Mailer:References:In-Reply-To;
-	bh=vs5pRN8Ht0niG4bSHklyk2SiYfeUhYzBVLmk8De2bNI=;
-	b=0KiP4+9biqjGkn0jdVLQvFhHZLiAJ1VgJKkBSzaLoOymuaSelcIayFO6BTouK7reKywa
-	 TExx76W8LXUxpnYGkFARgrOf2Aa6RGO6/kfiBhAiq19r7ERhWCuZ53+at7nmZwRklnY/F
-	 43dsDseF/7uabKOo9KFEGN+ev7iMaW2DF76R7X6DA0ag8gRpp6oOZSu8MlF7P/6SCmTPC
-	 HisW3Kt2mnX+35tLWUSx2gbtl8qgm60u1H95xbriokxf4loHTF11otfekAtZIcJuqf4Iq
-	 ww0E4dZGF4oUqiUeRbWyNhVWSENSjUJ9kVmN107RfOLgXYbI48PyWwC9WV6bFiLCRCw==
+	bh=u2WUFUPk5PzWuIO9mYJbKPHMIAebNC9yRojj3G7v+g4=;
+	b=mfkO2A7BWTDpCFbbspW+Nv3ChPfi3yt97zOK69GQK4hTRioFUC2ueMWvQlIiEhkpCT9h
+	 SYdjXR62rrIiw9BnlDITI3f3vqIG5nduofCHpE2gKNqg+kP8dbwmxq/H9h9lOSIcTZpi4
+	 GcqQyO3aGr8w1ILNSPOLMRh9kd7rKu1+pfkmBAzg+4ZKeAglCbKbOuAAFabH3G6FPsa/x
+	 lFAI0H2zw18VMGX33fl8WoK83LCG0vIxSwDxA/Ryd6QZgxd0JLQ38+h4K7edMNqhK66Bw
+	 N+yXEOqURBpKKSwBYLvqctlsWRhqylmBNRlaNCs4o/2736bUUc/fEtho5lbH+SAXNag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lfurio.us;
 	spf=pass smtp.mailfrom=lfurio.us;
-	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=L+NpENAe;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=J9FBHPm7;
 	arc=none smtp.remote-ip=157.230.60.252
 Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BDF606A31C
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 04:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BDF606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD0D606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 06:06:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD0D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=L+NpENAe
+	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=J9FBHPm7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
-	t=1796014444; bh=b5bpLg44aBuTwaCdEZ+srxrH+HkWuVvIKY6Wp7TWFxk=;
+	t=1796018796; bh=WqCvUi4TXQnFbgey6ZkTXTIUIcAbNRz8ZHWNVxbx6uA=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To:From;
-	b=L+NpENAezPrprr7qZHC/qZGZVtp/pLgjqaSPCQ5NkDiKoptnQrpAmfCjy4BScWte8
-	 zv4uHhzp1gyOQmOQI+S46eXZwkl/jHKDXZ/hdqOp4rO0sFQJmrkK3uMHOb6o/N+rZ5
-	 6yf7a2YpHgAvZ3KedmDBy0PlkcodfnyUc7G7YbjU=
-Received: by mail.normalmode.org (Postfix) with ESMTPSA id CE338600E7;
-	Mon, 30 Nov 2026 04:54:04 +0000 (UTC)
+	b=J9FBHPm7I1cLcO6GrWmSp4boWUzkV2IW8JiX1yvnuCLnGrrLnPzu++h2q8XaE0+Rw
+	 m6gfn9Z6QoGrUQxBNyWs9sy4iOd8irkKfNBmHRklQOpaPpkmVkVuWt2oY0ndhRy8Us
+	 oEX8NKVISxQQ8TkfFlDzx1l2OVfz0s/pgmpgHlxo=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id F400563C81;
+	Mon, 30 Nov 2026 06:06:35 +0000 (UTC)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -52,76 +52,43 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 23:53:39 -0500
-Message-Id: <DN89Z5SM4TOZ.1O2FW6P94MMPS@lfurio.us>
-Subject: Re: [PATCH v3] gitignore: rewrite wildcard description
-Cc: <git@vger.kernel.org>, "Windl, Ulrich" <u.windl@ukr.de>
-To: "Junio C Hamano" <gitster@pobox.com>
+Date: Mon, 30 Nov 2026 01:06:10 -0500
+Message-Id: <DN8BIOM8AOTQ.1GA0RVPYOPYVZ@lfurio.us>
+Subject: Re: What's cooking in git.git (Nov 2026, #11)
+Cc: "Colin Hinton" <colinlewishinton@gmail.com>
+To: "Junio C Hamano" <gitster@pobox.com>, <git@vger.kernel.org>
 From: "Matt Hunter" <m@lfurio.us>
 X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <07b3498d83424cac87221724b371839a@ukr.de>
- <xmqq5wyjxgyn.fsf@gitster.g> <xmqqh5hx4jz3.fsf_-_@gitster.g>
- <xmqqcxrowzjn.fsf_-_@gitster.g> <DN7KY29ND3ZO.2AE1ZE3KDJAJ1@lfurio.us>
- <xmqqqzg3fmcy.fsf@gitster.g>
-In-Reply-To: <xmqqqzg3fmcy.fsf@gitster.g>
+References: <xmqqfqwjcly1.fsf@gitster.g>
+In-Reply-To: <xmqqfqwjcly1.fsf@gitster.g>
 
-On Sun Nov 29, 2026 at 2:50 PM EST, Junio C Hamano wrote:
+On Sun Nov 29, 2026 at 5:27 PM EST, Junio C Hamano wrote:
 >
-> This improves over mine on two points by unifying the cases to have
-> individual characters case and character range in a pair of
-> brackets, and by stating more explicitly how negation and '/'
-> exclusion interacts.  It probably makes sense to fold the [*?]  into
-> the description on "any single character from the listed characters".
+> * ch/remote-defer-follow-remote-head-validation (2026-10-24) 2 commits
+>  . SQUASH??? factor out parsing of follow-remote-head-raw into a helper
+>  . remote.c: defer remote.<name>.followRemoteHEAD validation
 >
-> 	... listed there instead.  Wildcard characters "`*`" and
-> 	"`?`"' lose their special meaning inside a pair of brackets,
-> 	e.g., ... nothing else.
-
-Agreed
-
+>  The configuration validation for 'remote.<name>.followRemoteHEAD' has
+>  been deferred from parse time to execution time, preventing commands
+>  that do not use the setting (like 'git push' or 'git remote -v') from
+>  emitting spurious warnings about unrecognized values.
 >
-> I personally feel that this also disimproves on two points, though.
->
->  - "However a leading ... negates the list." makes it sound as if it
->    is a bad thing.  It is an additional useful feature, and I'd
->    prefer to phrase it as such.  E.g.,
->
-> 	The list can be negated by having "`!`" or "`^`" as the
-> 	first character in the bracket, e.g., "`[^0-9]`" matches
-> 	characters that are not ASCII digits.
+>  Expecting a reroll for too long, stalled.
+>  cf. <CAHeTm9NOqLA=3DBfTU9ABDFt8+jOzaRDPRrMNP8thzAQN2NVZAew@mail.gmail.co=
+m>
+>  cf. <DMCYNNPMFVMA.S74D9Y3OQ9QE@lfurio.us>
+>  cf. <DMHZCS9LOW3N.ZJ3947HUCXZ8@lfurio.us>
+>  cf. <DMJFKJCI5DLL.12R7AMFO4DK2Y@lfurio.us>
+>  cf. <DMO0XC1PL4MP.1J5830XZ4GCS5@lfurio.us>
+>  cf. <DN6PMVT20638.3D2CG0PJ6RIXX@lfurio.us>
+>  cf. <xmqq1p8ylywh.fsf@gitster.g>
+>  cf. <xmqq33tnz0hb.fsf@gitster.g>
+>  cf. <xmqq33tw3wol.fsf@gitster.g>
+>  cf. <xmqqecdezfr1.fsf@gitster.g>
+>  cf. <xmqqjymqobc3.fsf@gitster.g>
+>  cf. <xmqqmrrxdhox.fsf@gitster.g>
+>  source: <20261023185007.21642-1-colinlewishinton@gmail.com>
 
-If the interpretation here of "negates the list" is to apply some bad
-attribute to the list, you could revert back to your phrasing "negates
-the match" instead.  Another possible wording is "invert" instead of
-"negate".
+Junio,
 
-I like what you propose here too, especially if splitting the bullet up
-like mentioned below.  Though as a separate bullet, I would make this
-change for context:
-
-s/The list/A bracketed list/  (or something like that)
-
->
->  - "A slash character cannot be matched" also makes it sound as if
->    it is a bad thing.  Wildcard sequence matching only one path
->    component at a time is a feature, and I'd prefer to phrase it as
->    such.
->
-> 	Neither bracket construct (negated or not) nor a wildcard
-> 	matches the slash "`!`" character, which is matched only by
-
-"`/`"
-
-> 	itself (e.g., the pattern "`a/b*`" matches `a/bc` but not
-> 	`a/b/c`).
-
-This reads well as its own bullet as well.
-
->
-> Also, it might make it easier to read if we split this large single
-> bullet into three, by the way.  (1) brackets, (2) negation, (3)
-> slash-exclusion.
->
-> What do you think?
-
-As hinted above, I'm in favor of splitting it up this way.
+I could take this over and submit a v3 to the thread if you would like?
