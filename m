@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996891;
-	b=QURgPxT75xB8JnIHa9/RmvNN4ntmQX58AmqgHnR1SkUksw/q69/pwHHsjQ2aWF+XXCZA
-	 T7PVsyO0Kny00C6nHD5rYYaB52q+F+v5AQ7cKLkOZ8z0L+D56xxIl9AGXtJdKUquztYuX
-	 Z3LTCWSJ3wgs9Y7FrKZ4xVbnfEFSpg1BqsTsXbZKJ+kooDoJ55UWO078ctKcMuRnGuMug
-	 /JNb/5M6M8I2lEs9aA88AsKOfWsQsl4tThu56gDlEWQ9nBCaKlK0MGV1Uxai8m+Yz2c/0
-	 +Dh3vt7tjJDpqM8UId6C2SJd+t1grzG9KUBJjId1SK1HdI1SmkMWzKsmPUwlJI0yFFA==
+	t=1795996892;
+	b=oVjbHoc8wCuh4dTNdIqtb8Qaj6co765F+5o5TnDGEitUXglBfoGWm/USI0C1oc+Yfj4L
+	 yavpvweDZa5zjEiGM6BBy+L8Msa0HxkpKjuo3uuHXdu66LAHAfvtxKiYVG8vphf7hE8vm
+	 Fb5ZtL8peusWAjCx5hzOw0TNs23Qd5CBTXjaCjsQwXbU568dXd3x9ILdFK5WYdGkpp9Ch
+	 TnNnzgXFRp8p5DksIjUAVPxamfqrBeHraEle/NketUNkRtdhArELaHRwUM8ODu8rfbjTX
+	 MCqUsizI/e7PABJ7h87MhzLFRhgzqGWxYrGZxsEjDBLfOI4vmW1lzZwwJUjH8sct22w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=psqJW/VyD71zJ/AWwHQkieF9owTyook/zodtbz5J250=;
-	b=o9xEF3UVsrb04Vcpai78zEgxbd3Dlw8gtpj69hYNo9JmKyZMW/PRfr7UJZH2HbTS1uf9
-	 FF84aWoMqM3+ECLTzNtAYq9qXq1a1JjmrgdDzVj9K0///ODUNgHelQZZEgr4XTo05rZBm
-	 pSd1sZBiHlHLhzzWIEeel8YAm6yPIT4POqe080R2w/RPf7TP54s1CJNA67V9F8ylKI1Rr
-	 75Ma48waACzx2k5aK7M/27lfOHQxilmXmpRj2hlIwzXaKjIR4J+KZtflHhqU5QrZX2kyn
-	 zzJYQ5TiGuH47wAUL0GbHP76GxJSDdp5R0Qc15jAyzlXkroRrg5YNxqa8WfhrB7p9aw==
+	bh=WO+OTriZByMV2NX5WoFCXQE0teoAYngL19a5NfyThV4=;
+	b=Sv62ahn7XFfRqqfn7Zo7S5yRQQtGSH/14Fesz6ZOWwRgKDggmzH8LSyVyFziloy1Vpv7
+	 dC811jaM/CEdXCUDLwD6M3gOzpmFEbS5DkHETWRYVQGtYxQ64beFdKaewQ8gwqHQPcXNq
+	 Kc7e98d60MG0JZjUStD0UtG5hubJUyNEauGaZ7bOiztFa+YWFkwrl40jtIMI8miEU5jyE
+	 LO4EIL7gVfYk8SKBukCYAqhAOpLrOgIeY8vIO0FvqyQ5yu3PZRcbqquC//aF6VdddslKd
+	 ehAXqPBf9Fekrla3JuRc7l22OOl+Nr2t+og8jIqFdSH4ro0PjcP7ipkeETmPMS+VAFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7JaZYk7;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnSWTzHp;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1812D606A325
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 00:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1812D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E40E606A32E
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 00:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E40E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7JaZYk7
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-949680e6d82so1030459085a.2
-        for <git@vger.kernel.org>; Sun, 29 Nov 2026 16:01:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnSWTzHp
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d2b4a99d4so95903981cf.1
+        for <git@vger.kernel.org>; Sun, 29 Nov 2026 16:01:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795996890; x=1796601690; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795996891; x=1796601691; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=psqJW/VyD71zJ/AWwHQkieF9owTyook/zodtbz5J250=;
-        b=v7JaZYk7jQoQNpmTdqshMZNQecBh0ttV0frWMeVxdeA+/IZdZAaUxB+kg272tF7wLP
-         4hiz3uzHEn9hRQZGg6s8gZZ+gcks7rXQispQjG6fnQn4Oc+gbMAA4HACQG3L7nQiF/2+
-         EbjpGqMVKYngM4fMrTT3/ZojCcGd8OlO/6W3FklWqOVzSb1+mBvBRlyHymbzQ2PRKgrm
-         RlRR++l/y1G2U/7CvZC8lhLR4t85gsfTjPM/G/tTpBygV9cYSnSuuDXk70XW57gaCuwR
-         qTopqLpojGIFnsux37UopslxfNahmx73ScpSIhirKPZwJAvHgJVmJFBYFCfK8wGEdxPP
-         IYOg==
+        bh=WO+OTriZByMV2NX5WoFCXQE0teoAYngL19a5NfyThV4=;
+        b=GnSWTzHpki/NrJFZeO78HJ+LZq2IBj1w75IAQ+xZNhup/wjvED4oHIsSW7NHRI/xdg
+         /jxI5vekHHpzXZ31Tj0EZ6IocBoz5j8atcMXi8gYnzKrApnr7OSRE212H8EXAnIvcTv6
+         mHk+ikKR1J+VvrnHXdYKC3PBSqVdVskjn6ylpk6CFj1nKRevvclE84reBX5tMeQ5QSc4
+         qkVFvkxtwbicMPpAMXqG5r3kKC5KJhfGHuVopvfKyEbVxRVwCQArgj9RbyXHoZFlKHjy
+         n+BRw60XicIUZKohOzhvLD0PdV6Lu/5UFjYYNEkelBqwrOPO7LeV0xn+13naLFbPjj/0
+         q2Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996890; x=1796601690;
+        d=1e100.net; s=20260707; t=1795996891; x=1796601691;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=psqJW/VyD71zJ/AWwHQkieF9owTyook/zodtbz5J250=;
-        b=XN9HhSk4qzDisr4tfauXio9kcFMnPORgst6VNznBVvLowOPmey71ojl7wVS2dIOu0Y
-         X07Mnxoh+s3DPMtxSaTb6KavAP2GUDLREsxo3gAYcDTgooCZBbeRP76EptqMscUDpWiG
-         8Jir2pI1o40qL4vNxnhgcDXbAY/Njhy+nNxk/9GTbzwi/MqlcqO4wemMoY8cK6p9VQrZ
-         YI8Jp6inzuZxKf+b9NPc40CAQ3fFSHwll0eDyjFp+U0RqeR8h2zqQqYRYMW/axaZJR9h
-         hgZ5oDr2IhgNihpnZrWwqEz9Dezvg3HVsNteXQEp7GYOKrU7RHhyhXIaFqKb2aZfwL+u
-         nPDw==
-X-Gm-Message-State: APuU4Z8u5fJ4nVgWGi7QEPlKz7Ajlam0vvgUEdc4oVzck0HfKlTVE1mS
-	JNfd+uc+1lChoz2Xce6zXPkI1VO1zmlqiePF5ae4wFqXdRSF3I6g9i1Ar1BTCRPu
-X-Gm-Gg: AZFdTZcsFXc0hI2n5rq6LWFym2siGJxZOQ1WxKyYwrs29V3GK4HlU2j73CGiiBrlpb/
-	0K6u9bOVwWUcmL/45m30kC+FApZ7U7pdeiUFa+W0uXVutC8wBZHambuqpKmE8RdVDxnYCk7L2DW
-	M9IKC4slW4TxKgGNLUl8uRnpz7wWgOXyFAfaX+hV+Rs59Zg94vE+hWLzCCYqMx7BgAl6X3xmC2Z
-	bCwWFFDEi7ekWq9gO4q5P1Bk4PVmhBN/AJCwepe2Xvdo3JZxTeNb29wyeRHKUe52D2UOp/nxqSO
-	ntMAXVlyqKMWfBCzSX2FBUjKsmi7OguprnkiJd/kiYpI5mKIZFUz2KgG+183zqE7Sa4tQnv+I5d
-	JEW/htwwmrfzvGvU6G0GoH8Xf9p1M6PLly+Pe+zYOvcTFcz+tKOnPD0PmOsPGiVaJ01wUIgi7qY
-	E7A3LB1XO6oW4O6pA7VKopfjV8fh2u1ftlEGdY1cjA5CknmPmzEad9m1hdqBR6BDqo7sFyAqrT9
-	uqD+RjV3q1xTVjHz5C3SjjBgCrZcC9ImCpIcCm4I66o4qz3iQFQnZaK25apdVmtguzJ0Uss3Ulr
-	6FiBIgZh7q8nMX09fXnmeECrV83GZJY=
-X-Received: by 2002:a05:620a:468b:b0:949:6668:a8d8 with SMTP id af79cd13be357-949baa12a77mr5910740085a.66.1795996889640;
-        Sun, 29 Nov 2026 16:01:29 -0800 (PST)
+        bh=WO+OTriZByMV2NX5WoFCXQE0teoAYngL19a5NfyThV4=;
+        b=ra767ePB4oL1LrxvqjKOwCxNoXGuW/OgUJro4EL3NNmqinrlKZXV94+vaYYbx1ntQg
+         n7Bx8cXvt3UR4LIghToXGR91a+U4pONuHcWJmwlMXfoJpQxySJgTiMYl1e3TZlWoSXIa
+         +falacakF6f0wrwtodFA58P2R3nVh804kLkCM9BPjj8eV0hO9b7Vh3jyIx304ysoPXa7
+         ssRUrSNItpsddFmXpHQBasj3hHz5D5thh+pmPrsGOwZdgFg/1E+iQbRfshSRyS0Qv5jo
+         6oAQxLTpfd8sK5dxbM8sm0djAYcV6W6Cf+Jrv5nZjECDrMZJdvtDiew5oTpO2sGkB8EJ
+         rwFw==
+X-Gm-Message-State: APuU4Z9H15aY9iEpfItuxjBkNvyxb91oF3hpkyo6ua6Kh7gTfmeuXQHN
+	zr2zaKXN2NK2lMefC5U/3A3UtNqDT3xRB2p3bw35v6X2S40n/NI+StGkfjE4l7Iq
+X-Gm-Gg: AZFdTZdLCH0zrfBByI8dmL7+okQ7w3v41D/E3tnqtnNJfUCqepJxBFULwLo9HiOMzjb
+	oGA4tHyLMG4X+Gvojd7MLMLESSU5hxa4kNOjmSp0U6L1YDTiBKKwlVc+ILn3MMzFsbpH1uej8v4
+	Xslsiwqmll9M1EXKwDibQK7pGvx+6rK8Dr5gsjVhmVjAtaeg6RLIjGPGb84I/mFgWw6PgVeJfUW
+	xtV3xmUBQ7tuGGM31u8Rlf0MG2fWK3yKU4bF1pdPzE8Zn8etUke2DOsfElfUm3wJxsEgeQKKh75
+	uVo/oe9hhwt8874pn/UyovqZh8wipR6Z4CXtvU6d2iIVzZkKJGBHL1QdtddbEmFhXsL+mA2yxya
+	IQmVMUcFZ355NN82jsUjhcGmxYifekToKoz/wsY+ydP00ZAeNos7kPwwnkjLoi9F573xiH8G+jX
+	/5aOpwONuEQbhWrgUKeqkk57Mo3YMPEFT3zsWb7AvdtmE4sET2de6HbSuRA2EhznlyIKsIZ1xhg
+	Hhc7o65DSSPdcnJA9JKk0K+qIfRn8KDjefyS20n6oiqON5fynpYundDOYsifSi8gfZEa8FuWvj7
+	FCId/GaOmfrRdemlhCnhJyEm3ql7qzU=
+X-Received: by 2002:a05:622a:903:b0:533:33c6:e635 with SMTP id d75a77b69052e-55d7690fe9bmr613793891cf.8.1795996891208;
+        Sun, 29 Nov 2026 16:01:31 -0800 (PST)
 Received: from [127.0.0.1] ([20.64.247.97])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2399729985a.36.2026.11.29.16.01.29
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm270750751cf.2.2026.11.29.16.01.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:01:29 -0800 (PST)
-Message-Id: <279ec378886f3ffce3690f7fcd3a8d5e3916d62a.1795996885.git.gitgitgadget@gmail.com>
+        Sun, 29 Nov 2026 16:01:30 -0800 (PST)
+Message-Id: <5ddfdca00e646bdc87b0dd09ffbee2c9398f9b1e.1795996885.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2511.git.git.1795996885.gitgitgadget@gmail.com>
 References: <pull.2511.git.git.1795996885.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 30 Nov 2026 00:01:22 +0000
-Subject: [PATCH 1/4] xdiff: support transformed records in merge matching
+Date: Mon, 30 Nov 2026 00:01:23 +0000
+Subject: [PATCH 2/4] merge-ort: fix whitespace in replayed changes
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -103,286 +103,394 @@ Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
 
 From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-The merge backend compares lines from both sides before deciding whether
-changes overlap.  Whitespace fixes can make otherwise identical lines
-differ, so let xdiff compare transformed records while retaining the
-original records for output.
+The apply backend passes --whitespace=fix to git apply, which fixes
+introduced lines while applying each commit.  The merge backend instead
+replays commits through a three-way merge, so it needs to identify the
+resulting changes and fix them after merging.
 
-Add an optional line transformation to xdiff's record preparation and use
-the transformed bytes for hashing and matching.  Keeping transformation
-separate from the source records lets callers normalize only for matching
-without changing unchanged text in the result.
+Use the path's whitespace rules to compare and repair changed lines in
+the merge result.  Leave lines inherited from our side untouched, and
+handle files added by the replayed commit as having an empty base.
 
 Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
 ---
- xdiff/xdiff.h    |  4 ++++
- xdiff/xmerge.c   | 16 ++++++--------
- xdiff/xprepare.c | 57 +++++++++++++++++++++++++++++++++++++++---------
- xdiff/xtypes.h   |  2 ++
- xdiff/xutils.c   | 14 ++++++++++++
- xdiff/xutils.h   |  2 ++
- 6 files changed, 76 insertions(+), 19 deletions(-)
+ merge-ll.c  | 182 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ merge-ll.h  |   5 ++
+ merge-ort.c |  52 +++++++++++++++
+ merge-ort.h |   1 +
+ 4 files changed, 239 insertions(+), 1 deletion(-)
 
-diff --git a/xdiff/xdiff.h b/xdiff/xdiff.h
-index 8fa513fc4e..07c15c630e 100644
---- a/xdiff/xdiff.h
-+++ b/xdiff/xdiff.h
-@@ -73,6 +73,8 @@ typedef struct s_mmfile {
- 	size_t size;
- } mmfile_t;
+diff --git a/merge-ll.c b/merge-ll.c
+index 996a38113f..a47aa7cb24 100644
+--- a/merge-ll.c
++++ b/merge-ll.c
+@@ -18,6 +18,7 @@
+ #include "strbuf.h"
+ #include "gettext.h"
+ #include "tempfile.h"
++#include "ws.h"
  
-+typedef int (*xdl_line_transform_fn)(const char *, long, int, char **, long *, void *);
+ struct ll_merge_driver;
+ 
+@@ -101,6 +102,152 @@ static enum ll_merge_result ll_binary_merge(const struct ll_merge_driver *drv UN
+ 	return ret;
+ }
+ 
++struct whitespace_fix_data {
++	unsigned char *changed;
++	int line_nr;
++};
 +
- typedef struct s_xpparam {
- 	unsigned long flags;
- 
-@@ -83,6 +85,8 @@ typedef struct s_xpparam {
- 	/* See Documentation/diff-options.adoc. */
- 	char **anchors;
- 	size_t anchors_nr;
-+	xdl_line_transform_fn line_transform;
-+	void *line_transform_data;
- } xpparam_t;
- 
- typedef struct s_xdemitcb {
-diff --git a/xdiff/xmerge.c b/xdiff/xmerge.c
-index 5a78b88fad..0e335e2658 100644
---- a/xdiff/xmerge.c
-+++ b/xdiff/xmerge.c
-@@ -94,15 +94,14 @@ static int xdl_cleanup_merge(xdmerge_t *c)
- }
- 
- static int xdl_merge_cmp_lines(xdfenv_t *xe1, int i1, xdfenv_t *xe2, int i2,
--		int line_count, long flags)
-+		int line_count, xpparam_t const *xpp)
- {
- 	int i;
- 	xrecord_t *rec1 = xe1->xdf2.recs + i1;
- 	xrecord_t *rec2 = xe2->xdf2.recs + i2;
- 
- 	for (i = 0; i < line_count; i++) {
--		int result = xdl_recmatch((const char *)rec1[i].ptr, (long)rec1[i].size,
--			(const char *)rec2[i].ptr, (long)rec2[i].size, flags);
-+		int result = xdl_recmatch_records(&rec1[i], &rec2[i], xpp);
- 		if (!result)
- 			return -1;
- 	}
-@@ -323,10 +322,9 @@ static size_t xdl_fill_merge_buffer(xdfenv_t *xe1, const char *name1,
- 	return size;
- }
- 
--static int recmatch(xrecord_t *rec1, xrecord_t *rec2, unsigned long flags)
-+static int recmatch(xrecord_t *rec1, xrecord_t *rec2, xpparam_t const *xpp)
- {
--	return xdl_recmatch((const char *)rec1->ptr, (long)rec1->size,
--			    (const char *)rec2->ptr, (long)rec2->size, flags);
-+	return xdl_recmatch_records(rec1, rec2, xpp);
- }
- 
- /*
-@@ -342,7 +340,7 @@ static void xdl_refine_zdiff3_conflicts(xdfenv_t *xe1, xdfenv_t *xe2, xdmerge_t
- 			continue;
- 
- 		while(m->chg1 && m->chg2 &&
--		      recmatch(&rec1[m->i1], &rec2[m->i2], xpp->flags)) {
-+		      recmatch(&rec1[m->i1], &rec2[m->i2], xpp)) {
- 			m->chg1--;
- 			m->chg2--;
- 			m->i1++;
-@@ -350,7 +348,7 @@ static void xdl_refine_zdiff3_conflicts(xdfenv_t *xe1, xdfenv_t *xe2, xdmerge_t
- 		}
- 		while (m->chg1 && m->chg2 &&
- 		       recmatch(&rec1[m->i1 + m->chg1 - 1],
--				&rec2[m->i2 + m->chg2 - 1], xpp->flags)) {
-+				&rec2[m->i2 + m->chg2 - 1], xpp)) {
- 			m->chg1--;
- 			m->chg2--;
- 		}
-@@ -581,7 +579,7 @@ static int xdl_do_merge(xdfenv_t *xe1, xdchange_t *xscr1,
- 				xscr1->chg2 != xscr2->chg2 ||
- 				xdl_merge_cmp_lines(xe1, xscr1->i2,
- 					xe2, xscr2->i2,
--					xscr1->chg2, xpp->flags)) {
-+					xscr1->chg2, xpp)) {
- 			/* conflict */
- 			int off = xscr1->i1 - xscr2->i1;
- 			int ffo = off + xscr1->chg1 - xscr2->chg1;
-diff --git a/xdiff/xprepare.c b/xdiff/xprepare.c
-index 11bada2608..3d6df505c3 100644
---- a/xdiff/xprepare.c
-+++ b/xdiff/xprepare.c
-@@ -56,8 +56,9 @@ typedef struct s_xdlclassifier {
- 
- 
- 
--static int xdl_init_classifier(xdlclassifier_t *cf, long size, long flags) {
--	cf->flags = flags;
-+static int xdl_init_classifier(xdlclassifier_t *cf, long size,
-+			       xpparam_t const *xpp) {
-+	cf->flags = xpp->flags;
- 
- 	cf->hbits = xdl_hashbits((unsigned int) size);
- 	cf->hsize = 1 << cf->hbits;
-@@ -98,12 +99,15 @@ static int xdl_classify_record(unsigned int pass, xdlclassifier_t *cf, xrecord_t
- 			       uint64_t line_hash) {
- 	size_t hi;
- 	xdlclass_t *rcrec;
-+	const uint8_t *ptr = rec->match_ptr ? (uint8_t *)rec->match_ptr : rec->ptr;
-+	size_t size = rec->match_ptr ? rec->match_size : rec->size;
- 
- 	hi = XDL_HASHLONG(line_hash, cf->hbits);
- 	for (rcrec = cf->rchash[hi]; rcrec; rcrec = rcrec->next)
- 		if (rcrec->line_hash == line_hash &&
--				xdl_recmatch((const char *)rcrec->ptr, (long)rcrec->size,
--					(const char *)rec->ptr, (long)rec->size, cf->flags))
-+				xdl_recmatch((const char *)rcrec->ptr,
-+					(long)rcrec->size, (const char *)ptr,
-+					(long)size, cf->flags))
- 			break;
- 
- 	if (!rcrec) {
-@@ -116,8 +120,8 @@ static int xdl_classify_record(unsigned int pass, xdlclassifier_t *cf, xrecord_t
- 				return -1;
- 		cf->rcrecs[rcrec->idx] = rcrec;
- 		rcrec->line_hash = line_hash;
--		rcrec->ptr = rec->ptr;
--		rcrec->size = rec->size;
-+		rcrec->ptr = ptr;
-+		rcrec->size = size;
- 		rcrec->len1 = rcrec->len2 = 0;
- 		rcrec->next = cf->rchash[hi];
- 		cf->rchash[hi] = rcrec;
-@@ -133,6 +137,9 @@ static int xdl_classify_record(unsigned int pass, xdlclassifier_t *cf, xrecord_t
- 
- static void xdl_free_ctx(xdfile_t *xdf)
- {
-+	size_t i;
-+	for (i = 0; i < xdf->nrec; i++)
-+		free(xdf->recs[i].match_ptr);
- 	xdl_free(xdf->reference_index);
- 	xdl_free(xdf->changed - 1);
- 	xdl_free(xdf->recs);
-@@ -142,13 +149,14 @@ static void xdl_free_ctx(xdfile_t *xdf)
- static int xdl_prepare_ctx(unsigned int pass, mmfile_t *mf, long narec, xpparam_t const *xpp,
- 			   xdlclassifier_t *cf, xdfile_t *xdf) {
- 	long bsize;
--	uint64_t hav;
-+	uint64_t hav = 0;
- 	uint8_t const *blk, *cur, *top, *prev;
- 	xrecord_t *crec;
- 
- 	xdf->reference_index = NULL;
- 	xdf->changed = NULL;
- 	xdf->recs = NULL;
-+	xdf->nrec = 0;
- 
- 	if (!XDL_ALLOC_ARRAY(xdf->recs, narec))
- 		goto abort;
-@@ -156,13 +164,42 @@ static int xdl_prepare_ctx(unsigned int pass, mmfile_t *mf, long narec, xpparam_
- 	xdf->nrec = 0;
- 	if ((cur = blk = xdl_mmfile_first(mf, &bsize))) {
- 		for (top = blk + bsize; cur < top; ) {
-+			long line_size;
-+			int is_eof;
-+			char *transformed = NULL;
-+			long transformed_size = 0;
-+			uint8_t const *transformed_ptr;
++struct whitespace_transform_data {
++	unsigned ws_rule;
++};
 +
- 			prev = cur;
--			hav = xdl_hash_record(&cur, top, xpp->flags);
-+			if (xpp->line_transform) {
-+				const uint8_t *line_end = memchr(cur, '\n', top - cur);
-+				line_size = line_end ? line_end + 1 - cur : top - cur;
-+				is_eof = cur + line_size == top;
-+				cur += line_size;
-+			} else {
-+				hav = xdl_hash_record(&cur, top, xpp->flags);
-+				line_size = cur - prev;
-+				is_eof = cur == top;
-+			}
- 			if (XDL_ALLOC_GROW(xdf->recs, (long)xdf->nrec + 1, narec))
- 				goto abort;
- 			crec = &xdf->recs[xdf->nrec++];
- 			crec->ptr = prev;
--			crec->size = cur - prev;
-+			crec->size = line_size;
-+			crec->match_ptr = NULL;
-+			crec->match_size = 0;
-+			if (xpp->line_transform) {
-+				if (xpp->line_transform((const char *)prev, line_size,
-+						is_eof, &transformed,
-+						&transformed_size,
-+						xpp->line_transform_data) < 0)
-+					goto abort;
-+				crec->match_ptr = transformed;
-+				crec->match_size = (size_t)transformed_size;
-+				transformed_ptr = (uint8_t *)transformed;
-+				hav = xdl_hash_record_verbatim(&transformed_ptr,
-+					transformed_ptr + transformed_size);
-+			}
- 			if (xdl_classify_record(pass, cf, crec, hav) < 0)
- 				goto abort;
- 		}
-@@ -442,7 +479,7 @@ int xdl_prepare_env(mmfile_t *mf1, mmfile_t *mf2, xpparam_t const *xpp,
- 	enl1 = xdl_guess_lines(mf1, sample) + 1;
- 	enl2 = xdl_guess_lines(mf2, sample) + 1;
- 
--	if (xdl_init_classifier(&cf, enl1 + enl2 + 1, xpp->flags) < 0)
-+	if (xdl_init_classifier(&cf, enl1 + enl2 + 1, xpp) < 0)
- 		return -1;
- 
- 	if (xdl_prepare_ctx(1, mf1, enl1, xpp, &cf, &xe->xdf1) < 0) {
-diff --git a/xdiff/xtypes.h b/xdiff/xtypes.h
-index 50aee779be..714153a86e 100644
---- a/xdiff/xtypes.h
-+++ b/xdiff/xtypes.h
-@@ -42,6 +42,8 @@ typedef struct s_xrecord {
- 	uint8_t const *ptr;
- 	size_t size;
- 	size_t minimal_perfect_hash;
-+	char *match_ptr;
-+	size_t match_size;
- } xrecord_t;
- 
- typedef struct s_xdfile {
-diff --git a/xdiff/xutils.c b/xdiff/xutils.c
-index 4215f646c5..5b1c0edc3d 100644
---- a/xdiff/xutils.c
-+++ b/xdiff/xutils.c
-@@ -249,6 +249,20 @@ int xdl_recmatch(const char *l1, long s1, const char *l2, long s2, long flags)
- 	return 1;
- }
- 
-+int xdl_recmatch_records(xrecord_t *rec1, xrecord_t *rec2,
-+			 xpparam_t const *xpp)
++static int transform_whitespace_record(const char *line, long len, int is_eof,
++				       char **transformed,
++				       long *transformed_len, void *data)
 +{
-+	const char *line1 = rec1->match_ptr ? rec1->match_ptr :
-+		(const char *)rec1->ptr;
-+	const char *line2 = rec2->match_ptr ? rec2->match_ptr :
-+		(const char *)rec2->ptr;
-+	size_t size1 = rec1->match_ptr ? rec1->match_size : rec1->size;
-+	size_t size2 = rec2->match_ptr ? rec2->match_size : rec2->size;
++	struct whitespace_transform_data *transform = data;
++	struct strbuf fixed = STRBUF_INIT;
++	size_t size;
 +
-+	return xdl_recmatch(line1, (long)size1, line2, (long)size2,
-+			    xpp->flags);
++	if (is_eof && (transform->ws_rule & WS_BLANK_AT_EOF) &&
++	    ws_blank_line(line, len)) {
++		*transformed = xstrdup("");
++		*transformed_len = 0;
++		return 0;
++	}
++	ws_fix_copy(&fixed, line, len,
++		    transform->ws_rule & ~WS_BLANK_AT_EOF, NULL);
++	*transformed = strbuf_detach(&fixed, &size);
++	*transformed_len = size;
++	return 0;
 +}
 +
- uint64_t xdl_hash_record_with_whitespace(uint8_t const **data,
- 		uint8_t const *top, uint64_t flags) {
- 	uint64_t ha = 5381;
-diff --git a/xdiff/xutils.h b/xdiff/xutils.h
-index 58f9d74cda..51217d99c6 100644
---- a/xdiff/xutils.h
-+++ b/xdiff/xutils.h
-@@ -34,6 +34,8 @@ void *xdl_cha_alloc(chastore_t *cha);
- long xdl_guess_lines(mmfile_t *mf, long sample);
- int xdl_blankline(const char *line, long size, long flags);
- int xdl_recmatch(const char *l1, long s1, const char *l2, long s2, long flags);
-+int xdl_recmatch_records(xrecord_t *rec1, xrecord_t *rec2,
-+			 xpparam_t const *xpp);
- uint64_t xdl_hash_record_verbatim(uint8_t const **data, uint8_t const *top);
- uint64_t xdl_hash_record_with_whitespace(uint8_t const **data, uint8_t const *top, uint64_t flags);
- static inline uint64_t xdl_hash_record(uint8_t const **data, uint8_t const *top, uint64_t flags)
++static int mark_whitespace_fix_hunk(void *data_, long old_begin UNUSED,
++				    long old_nr UNUSED, long new_begin,
++				    long new_nr, const char *func UNUSED,
++				    long funclen UNUSED)
++{
++	struct whitespace_fix_data *data = data_;
++	long start = new_nr ? new_begin - 1 : new_begin;
++	long i;
++
++	for (i = start; i < start + new_nr && i < data->line_nr; i++)
++		if (data->changed && i >= 0)
++			data->changed[i] = 1;
++	return 0;
++}
++
++static int no_op_diff_line(void *data UNUSED, mmfile_t *mb UNUSED,
++			   int nbuf UNUSED)
++{
++	return 0;
++}
++
++static size_t trim_blank_lines_at_eof(mmfile_t *file)
++{
++	size_t end = file->size;
++
++	while (end) {
++		size_t start = end;
++		if (file->ptr[start - 1] == '\n')
++			start--;
++		while (start && file->ptr[start - 1] != '\n')
++			start--;
++		if (!ws_blank_line(file->ptr + start, end - start))
++			break;
++		end = start;
++	}
++	return end;
++}
++
++static mmfile_t *trimmed_copy(mmfile_t *file, size_t size, mmfile_t *copy)
++{
++	if (size == file->size)
++		return file;
++	copy->ptr = xmalloc(size ? size : 1);
++	memcpy(copy->ptr, file->ptr, size);
++	copy->size = size;
++	return copy;
++}
++
++int ll_merge_fix_whitespace(mmfile_t *result, mmfile_t *ours,
++			    unsigned ws_rule)
++{
++	struct whitespace_fix_data data = { 0 };
++	struct strbuf fixed = STRBUF_INIT;
++	xpparam_t xpp = { 0 };
++	xdemitconf_t xecfg = { .ctxlen = 0 };
++	xdemitcb_t ecb = {
++		.out_hunk = mark_whitespace_fix_hunk,
++		.out_line = no_op_diff_line,
++		.priv = &data,
++	};
++	size_t pos = 0, cut = result->size;
++	int ret = -1, i = 0;
++
++	for (pos = 0; pos < result->size; pos++)
++		if (result->ptr[pos] == '\n')
++			i++;
++	if (result->size && result->ptr[result->size - 1] != '\n')
++		i++;
++	data.line_nr = i;
++	CALLOC_ARRAY(data.changed, data.line_nr);
++	if (xdi_diff(ours, result, &xpp, &xecfg, &ecb))
++		goto out;
++
++	if (ws_rule & WS_BLANK_AT_EOF) {
++		int line = data.line_nr;
++		pos = result->size;
++		while (line > 0 && data.changed[line - 1]) {
++			size_t start = pos;
++			if (start > 0 && result->ptr[start - 1] == '\n')
++				start--;
++			while (start > 0 && result->ptr[start - 1] != '\n')
++				start--;
++			if (!ws_blank_line(result->ptr + start, pos - start))
++				break;
++			cut = start;
++			pos = start;
++			line--;
++		}
++	}
++
++	strbuf_init(&fixed, result->size);
++	pos = 0;
++	for (i = 0; i < data.line_nr; i++) {
++		size_t end = pos;
++		while (end < cut && result->ptr[end] != '\n')
++			end++;
++		if (end < cut)
++			end++;
++		if (data.changed[i])
++			ws_fix_copy(&fixed, result->ptr + pos, end - pos,
++				    ws_rule, NULL);
++		else
++			strbuf_add(&fixed, result->ptr + pos, end - pos);
++		pos = end;
++	}
++	if (pos < cut)
++		strbuf_add(&fixed, result->ptr + pos, cut - pos);
++	free(result->ptr);
++	result->ptr = strbuf_detach(&fixed, &result->size);
++	ret = 0;
++out:
++	strbuf_release(&fixed);
++	free(data.changed);
++	return ret;
++}
++
+ static enum ll_merge_result ll_xdl_merge(const struct ll_merge_driver *drv_unused,
+ 			mmfile_t *result,
+ 			const char *path,
+@@ -112,8 +259,14 @@ static enum ll_merge_result ll_xdl_merge(const struct ll_merge_driver *drv_unuse
+ {
+ 	enum ll_merge_result ret;
+ 	xmparam_t xmp;
++	mmfile_t orig_copy = { 0 }, src1_copy = { 0 }, src2_copy = { 0 };
++	mmfile_t *merge_orig = orig, *merge_src1 = src1, *merge_src2 = src2;
++	size_t src1_size;
+ 	int status;
++	struct whitespace_transform_data transform_data;
+ 	assert(opts);
++	src1_size = src1->size;
++	transform_data.ws_rule = opts->whitespace_rule;
+ 
+ 	if (orig->size > MAX_XDIFF_SIZE ||
+ 	    src1->size > MAX_XDIFF_SIZE ||
+@@ -133,6 +286,19 @@ static enum ll_merge_result ll_xdl_merge(const struct ll_merge_driver *drv_unuse
+ 	xmp.level = XDL_MERGE_ZEALOUS;
+ 	xmp.favor = opts->variant;
+ 	xmp.xpp.flags = opts->xdl_opts;
++	if (opts->whitespace_fix) {
++		xmp.xpp.line_transform = transform_whitespace_record;
++		xmp.xpp.line_transform_data = &transform_data;
++		if (opts->whitespace_rule & WS_BLANK_AT_EOF) {
++			merge_orig = trimmed_copy(orig,
++				trim_blank_lines_at_eof(orig), &orig_copy);
++			merge_src1 = trimmed_copy(src1,
++				trim_blank_lines_at_eof(src1), &src1_copy);
++			merge_src2 = trimmed_copy(src2,
++				trim_blank_lines_at_eof(src2), &src2_copy);
++			src1_size = merge_src1->size;
++		}
++	}
+ 	if (opts->conflict_style >= 0)
+ 		xmp.style = opts->conflict_style;
+ 	else if (git_xmerge_style >= 0)
+@@ -142,8 +308,22 @@ static enum ll_merge_result ll_xdl_merge(const struct ll_merge_driver *drv_unuse
+ 	xmp.ancestor = orig_name;
+ 	xmp.file1 = name1;
+ 	xmp.file2 = name2;
+-	status = xdl_merge(orig, src1, src2, &xmp, result);
++	status = xdl_merge(merge_orig, merge_src1, merge_src2, &xmp, result);
+ 	ret = (status > 0) ? LL_MERGE_CONFLICT : status;
++	if (opts->whitespace_fix && status >= 0) {
++		if (src1_size < src1->size) {
++			size_t suffix_size = src1->size - src1_size;
++			result->ptr = xrealloc(result->ptr, result->size + suffix_size);
++			memcpy(result->ptr + result->size,
++			       src1->ptr + src1_size, suffix_size);
++			result->size += suffix_size;
++		}
++		if (ll_merge_fix_whitespace(result, src1, opts->whitespace_rule))
++			ret = LL_MERGE_ERROR;
++	}
++	free(orig_copy.ptr);
++	free(src1_copy.ptr);
++	free(src2_copy.ptr);
+ 	return ret;
+ }
+ 
+diff --git a/merge-ll.h b/merge-ll.h
+index f95332c682..5a81aa2d65 100644
+--- a/merge-ll.h
++++ b/merge-ll.h
+@@ -83,6 +83,8 @@ struct ll_merge_options {
+ 
+ 	/* Extra xpparam_t flags as defined in xdiff/xdiff.h. */
+ 	long xdl_opts;
++	unsigned whitespace_fix : 1;
++	unsigned whitespace_rule;
+ };
+ 
+ #define LL_MERGE_OPTIONS_INIT { .conflict_style = -1 }
+@@ -108,6 +110,9 @@ enum ll_merge_result ll_merge(mmfile_t *result_buf,
+ 	     struct index_state *istate,
+ 	     const struct ll_merge_options *opts);
+ 
++int ll_merge_fix_whitespace(mmfile_t *result, mmfile_t *ours,
++			    unsigned ws_rule);
++
+ int ll_merge_marker_size(struct index_state *istate, const char *path);
+ int is_conflict_marker_line(const char *line, unsigned long len, int marker_size);
+ int has_conflict_markers(struct index_state *istate, const char *path);
+diff --git a/merge-ort.c b/merge-ort.c
+index 1383f7b256..912df3cb9e 100644
+--- a/merge-ort.c
++++ b/merge-ort.c
+@@ -52,6 +52,7 @@
+ #include "trace2.h"
+ #include "tree.h"
+ #include "unpack-trees.h"
++#include "ws.h"
+ #include "xdiff-interface.h"
+ 
+ /*
+@@ -1260,6 +1261,11 @@ static void collect_rename_info(struct merge_options *opt,
+ 	}
+ }
+ 
++static int fix_blob_whitespace(struct merge_options *opt,
++			       const struct object_id *base_oid,
++			       struct object_id *result_oid,
++			       const char *path);
++
+ static int collect_merge_info_callback(int n,
+ 				       unsigned long mask,
+ 				       unsigned long dirmask,
+@@ -1385,6 +1391,11 @@ static int collect_merge_info_callback(int n,
+ 	 * destinations within side2.
+ 	 */
+ 	if (side1_matches_mbase && filemask == 0x07) {
++		if (opt->whitespace_fix && S_ISREG(names[2].mode)) {
++			if (fix_blob_whitespace(opt, &names[0].oid, &names[2].oid,
++						fullpath))
++				return -1;
++		}
+ 		/* use side2 version as resolution */
+ 		if (setup_path_info(opt, &pi, dirname, info->pathlen, fullpath,
+ 				    names, names+2, side2_null, 0,
+@@ -2128,6 +2139,10 @@ static int merge_3way(struct merge_options *opt,
+ 	ll_opts.renormalize = opt->renormalize;
+ 	ll_opts.extra_marker_size = extra_marker_size;
+ 	ll_opts.xdl_opts = opt->xdl_opts;
++	ll_opts.whitespace_fix = opt->whitespace_fix;
++	if (ll_opts.whitespace_fix)
++		ll_opts.whitespace_rule = whitespace_rule(opt->repo->index,
++							  path);
+ 	ll_opts.conflict_style = opt->conflict_style;
+ 
+ 	if (opt->priv->call_depth) {
+@@ -2180,6 +2195,30 @@ static int merge_3way(struct merge_options *opt,
+ 	return merge_status;
+ }
+ 
++static int fix_blob_whitespace(struct merge_options *opt,
++			       const struct object_id *base_oid,
++			       struct object_id *result_oid,
++			       const char *path)
++{
++	mmfile_t base = { 0 }, result;
++	struct object_id fixed_oid;
++	int ret;
++
++	if (!is_null_oid(base_oid))
++		read_mmblob(&base, opt->repo->objects, base_oid);
++	read_mmblob(&result, opt->repo->objects, result_oid);
++	ret = ll_merge_fix_whitespace(&result, &base,
++				      whitespace_rule(opt->repo->index, path));
++	if (!ret)
++		ret = odb_write_object(opt->repo->objects, result.ptr, result.size,
++					OBJ_BLOB, &fixed_oid);
++	if (!ret)
++		oidcpy(result_oid, &fixed_oid);
++	free(base.ptr);
++	free(result.ptr);
++	return ret;
++}
++
+ static int handle_content_merge(struct merge_options *opt,
+ 				const char *path,
+ 				const struct version_info *o,
+@@ -4222,6 +4261,12 @@ static int process_entry(struct merge_options *opt,
+ 			if (ci->merged.is_null)
+ 				ci->merged.clean = 1;
+ 			oidcpy(&ci->merged.result.oid, &ci->stages[side].oid);
++			if (side == 2 && opt->whitespace_fix &&
++			    S_ISREG(ci->merged.result.mode)) {
++				if (fix_blob_whitespace(opt, &ci->stages[0].oid,
++							&ci->merged.result.oid, path))
++					return -1;
++			}
+ 
+ 			assert(othermask == 2 || othermask == 4);
+ 			assert(ci->merged.is_null ==
+@@ -4428,6 +4473,11 @@ static int process_entry(struct merge_options *opt,
+ 		int side = (ci->filemask == 4) ? 2 : 1;
+ 		ci->merged.result.mode = ci->stages[side].mode;
+ 		oidcpy(&ci->merged.result.oid, &ci->stages[side].oid);
++		if (side == 2 && opt->whitespace_fix &&
++		    S_ISREG(ci->merged.result.mode) &&
++		    fix_blob_whitespace(opt, null_oid(opt->repo->hash_algo),
++					&ci->merged.result.oid, path))
++			return -1;
+ 		ci->merged.clean = !ci->df_conflict && !ci->path_conflict;
+ 	} else if (ci->filemask == 1) {
+ 		/* Deleted on both sides */
+@@ -5598,6 +5648,8 @@ int parse_merge_opt(struct merge_options *opt, const char *s)
+ 		DIFF_XDL_SET(opt, IGNORE_WHITESPACE_AT_EOL);
+ 	else if (!strcmp(s, "ignore-cr-at-eol"))
+ 		DIFF_XDL_SET(opt, IGNORE_CR_AT_EOL);
++	else if (!strcmp(s, "whitespace=fix"))
++		opt->whitespace_fix = 1;
+ 	else if (!strcmp(s, "renormalize"))
+ 		opt->renormalize = 1;
+ 	else if (!strcmp(s, "no-renormalize"))
+diff --git a/merge-ort.h b/merge-ort.h
+index 6045579825..e446600fee 100644
+--- a/merge-ort.h
++++ b/merge-ort.h
+@@ -67,6 +67,7 @@ struct merge_options {
+ 
+ 	/* xdiff-related options (patience, ignore whitespace, ours/theirs) */
+ 	long xdl_opts;
++	unsigned whitespace_fix : 1;
+ 	int conflict_style;
+ 	enum {
+ 		MERGE_VARIANT_NORMAL = 0,
 -- 
 gitgitgadget
 
