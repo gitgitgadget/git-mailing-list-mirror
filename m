@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.244.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024898;
-	b=soqNVGlyMVK7orp89PjinPVUWDCjL4vL70wx0kj0/gVrbm3DA/llacnvVkBCNd/gv2Gb
-	 6Z4B8Obo2gHynEyDO2NZiEgtoDeTVZ9bfrYQzEVa//Nbom5i8/sBIBIckoEYDkWI42uYk
-	 bv2fGZrADN+fd46vb3NffYBAVe7lKlOKDtqjlSVJTWH6e2XujFDYpdg9ECBwlJbqUGA8B
-	 0ahNeGFLn9JItQpGa6MVANF4rBDf9TPgg8Cmozvxiyt1wVmTOQUEl6R73hFywttQ5ADEH
-	 UvZsmDjwdPKzCA4humL/lOZrR/LIcGrriSsE9LhP7cpEMwaMbQq2R3itDym9ADWB7IA==
+	t=1796029139;
+	b=bh06cO6GB+4klrHr42GRl6G0876wTR0PANbwaRMtBJMAQ/ycTsV7uek4IXIglgElPoGk
+	 VQZ60as3e34B0Bv0/3uJ8KedZEvZPQxatqmyd5fJ+egXnRFX3/NWyvDGe611aHpBMIeUH
+	 1SKV7cUdRg6M5w1N9rwl4VhJKmjznjfDVNQnMnseL+YljyqqL/MtxeK8Inu8QbP/d6fz5
+	 jVQ476/nYMKE6y5zDRN1Dkg3I59TdcbkFDvJ56raRN4JciHaLQfnGoZZlDwTbjRczwfXx
+	 9vhlMyYgKb/Qd/vDgSD98tVYWQffjzAb6hAYmBOhmyg99dKABC3YQ/DebOyPguFctxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024898;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=TR7Uqd0pOyWKIkM3qoBPFa7tj/OhQCf161k4Z2U5aag=;
-	b=behvJx52CcLXJW7Uok/eB5amxxyvLSEGsKERzdWCbjhg+sJ3One4I3W/hcbI0RX+XgDS
-	 cekALX5LMl2ZrPmrI8c4sPoWRZiBs4ukWiuFuVeEu0IyJEanT7veFIq0QaX/IojxkIhg0
-	 DehKvT7mEvtEEcWz6BHXufiK7VshU/qlZplAGvcWj/ftyU22YXqLqcQC4hmT88rLUYFy3
-	 lclDuL1dNfvbEhwsRl/ZYd+mkhOc6gz0COiLW3S/lptXMK0jzyvwZvrqxBEHtWrv89RFf
-	 VimEo52BjOVZhWwcnb8vFZz0EdskhGXkOfK641xJfy9Qn2t2dhL7uuRrcWEmflVaajg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029139;
+	h=DMARC-Filter:DKIM-Signature:Received:To:Subject:X-PHP-Script:
+	 X-PHP-Originating-Script:Date:From:Reply-To:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=js3E1ECwnHgG6NWc3sKq7TUoMDMfVNjfpfMo27JmPEk=;
+	b=MT2Yr/0o6kXO8XnYqd0d/TCdpdSNS0TRCx7r883AeVjAWAAnMenuRZdRTitw/BrqW/b0
+	 titgGLbN4Rg8NAHiseSNn1ehXfcmSKvQ5l1GBMihMM9rK+dEOArL9yJfR8FZ5Pdlrj4qD
+	 Ap8vMFoivYa15v+G2DBifsjdgCaHGlawtvOXBdPLjAQSM6Y3G4TDY/KXKcMHc9FVyw4gY
+	 ShNCVPwHlxXsNmMLMqkXYZekOQrFNwKoP7uqcwrJIcDaYbdmqpgufuKW7dIcF1MrkNMGk
+	 PE2UNzPz+QJRkllvrRQxTngnCgW+g5kPqs2o7LNYcYyfrPUXnqOjMd22LTaWPTSh/Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GvxO77pQ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=none header.from=visefest.no;
+	spf=pass smtp.mailfrom=visefest.no;
+	dkim=pass header.d=visefest.no header.i=@visefest.no header.a=rsa-sha256 header.s=default header.b=BDGVOy6k;
+	arc=none smtp.remote-ip=67.231.244.115
+Received: from nicolayleganger.no (nicolayleganger.no [67.231.244.115])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5295606A33A
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5295606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04050606A32A
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04050606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=visefest.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=visefest.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GvxO77pQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=TR7Uqd0pOyWKIkM3qoBPFa7tj/OhQCf161k4Z2U5aag=; b=G
-	vxO77pQx5Kg8FnDuIyB6JS0vc49yBj75y0qHyDm1YTSrWNYr0jeQIXIbwxT/iHB9
-	USvuvho+00BPJkmuMG1x6pEUVtkLUWJ4JC7Lnf+FyYZFExDmYHICmCxWr9WK4hzw
-	+cFiDvGGGswUdV+7uV3Kdm4eTjEPtXaT3saqeepnDA=
-Date: Mon, 30 Nov 2026 15:47:53 +0800 (CST)
-From: "Xing Xin" <bupt_xingxin@163.com>
-To: "Junio C Hamano" <gitster@pobox.com>
-Cc: "blanet via GitGitGadget" <gitgitgadget@gmail.com>, git@vger.kernel.org,
-	"Xing Xin" <xingxin.xx@bytedance.com>
-Subject: Re:Re: [PATCH v2] read-cache: hash the shared index even with
- index.skipHash
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <xmqq7bhwvdle.fsf@gitster.g>
-References: <pull.2337.git.1795701443098.gitgitgadget@gmail.com>
- <pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com>
- <xmqq7bhwvdle.fsf@gitster.g>
-X-NTES-SC: AL_Qu2SBPyZu0As5SiaZukfmU4Xg+42Xsa1uf4n3oNUPJ94jCHr/RAHVnxjAV/14v6RBhmhqTmQVSBf2uBZfJZbT6MBWn3G3JXaMK5sauuGBLHItg==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key, unprotected) header.d=visefest.no header.i=@visefest.no header.a=rsa-sha256 header.s=default header.b=BDGVOy6k
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=visefest.no
+	; s=default; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID
+	:Reply-To:From:Date:Subject:To:Sender:Cc:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=js3E1ECwnHgG6NWc3sKq7TUoMDMfVNjfpfMo27JmPEk=; b=BDGVOy6kUGTyuW5ps18pgCy7sg
+	T2Kc8r2Fa8Y3S2xSB1iqAfggSqyhKNE3YPc4k1mamec2PUPNT75Kk9i3LAlFuO35m+SVE9x9/eh9q
+	g5BqMVqPKgc2BmzwCTWmvrXcu6jUESQ0GrdF4ZNN+nE3tWGLMhuGWtwzYnDTerZguZwM7/LOf2oBE
+	t2VV2qx+CVhI9STOhmCbkKB3hUZg5u6QL6+YQlH82zR/VszteweS7gGRMCFWwiwqvHpXvzQRBMRpS
+	upGCtNp2v/Rne9R6hWlNJ+TwnUCfBGcF44fx04FwwU1IRLG83RGVLKScnQUtId8rxp3s7wFQ3lhES
+	7fHO35Xw==;
+Received: from nicolayl by webserver96.turnkeywebspace.com with local (Exim 4.100.2)
+	(envelope-from <support@visefest.no>)
+	id 1xXxDn-00000008LwE-3Uif
+	for git@vger.kernel.org;
+	Mon, 30 Nov 2026 03:58:52 -0500
+To: git@vger.kernel.org
+Subject: AR Position/Remote Position
+X-PHP-Script: visefest.no/g1xhsro/vpladmw/sflzhrg/index.php for 191.101.51.108
+X-PHP-Originating-Script: 1009:index.php
+Date: Mon, 30 Nov 2026 03:58:51 -0500
+From: Nico Nego <support@visefest.no>
+Reply-To: nico.nego@nicnegometalworks.com
+Message-ID: <6a91f1edc2c0a070add3e6d97d56f658@visefest.no>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -66,57 +69,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <47be148e.6b3d.1a22b6cb367.Coremail.bupt_xingxin@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lCgvCgDXz9QqKg1rpHd4AA--.269W
-X-CM-SenderInfo: xexs3sp0lqw5llq6il2tof0z/xtbC7wqyIGsNKipetgAA35
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - webserver96.turnkeywebspace.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [1009 992] / [47 12]
+X-AntiAbuse: Sender Address Domain - visefest.no
+X-Get-Message-Sender-Via: webserver96.turnkeywebspace.com: authenticated_id: nicolayl/from_h
+X-Authenticated-Sender: webserver96.turnkeywebspace.com: support@visefest.no
+X-Source: 
+X-Source-Args: php-fpm: pool visefest_no                                
+X-Source-Dir: nicolayleganger.no:/visefest.no/g1xhsro/vpladmw/sflzhrg
 
-QXQgMjAyNi0xMS0yOSAwNTo0MTowMSwgIkp1bmlvIEMgSGFtYW5vIiA8Z2l0c3RlckBwb2JveC5j
-b20+IHdyb3RlOgoKPiBUaGUgdXBkYXRlZCBjb21taXQgbWVzc2FnZSBleHBsYWlucyBib3RoIHRo
-ZSBmYWlsdXJlIG1vZGUgYW5kIHRoZQo+IHRyYWRlLW9mZiBjbGVhcmx5LCB3aXRob3V0IG92ZXJz
-dGF0aW5nIHRoZSBzYXZpbmdzIG9uIHNwbGl0LWluZGV4Cj4gd3JpdGVzLgoKVGhhbmtzLgoKPiBJ
-dCBpcyBhbHNvIHdvcnRoIGNoZWNraW5nIGhvdyBjb25jdXJyZW50LXVwZGF0ZSBkZXRlY3Rpb24g
-YmVoYXZlcyB3aGVuCj4gYm90aCBmZWF0dXJlcyBhcmUgYWN0aXZlLiAgU3VwcG9zZSBhIHJlcG9z
-aXRvcnkgaGFzIGJvdGggY29yZS5zcGxpdEluZGV4Cj4gYW5kIGluZGV4LnNraXBIYXNoIGVuYWJs
-ZWQsIGFuZCAiZ2l0IHN0YXR1cyIgcmVhZHMgdGhlIHNwbGl0IGluZGV4IGFuZAo+IGxhdGVyIGNh
-bGxzIHJlcG9fdmVyaWZ5X2luZGV4KCkgYmVmb3JlIHdyaXRpbmcgYmFjay4KPgo+IEJlY2F1c2Ug
-ZG9fd3JpdGVfbG9ja2VkX2luZGV4KCkgc3RpbGwgd3JpdGVzIHRoZSBzcGxpdCBpbmRleCB3aXRo
-Cj4gc2tpcF9oYXNoIGVuYWJsZWQsIHRoZSBzcGxpdCBpbmRleCBoYXMgYSBudWxsIHRyYWlsaW5n
-IGhhc2ggb24gZGlzaywgYW5kCj4gbWVyZ2VfYmFzZV9pbmRleCgpIGRvZXMgbm90IG92ZXJ3cml0
-ZSAnLm9pZCcgb3IgJy5maWxlX3N0YXQnIG9uIHRoZSBtYWluCj4gaW5kZXhfc3RhdGUuICBUaHVz
-IHZlcmlmeV9pbmRleF9mcm9tKCkgc3RpbGwgc2VlcyBhIG51bGwgJy5vaWQnIGFuZAo+IGZhbGxz
-IGJhY2sgdG8gaW5kZXhfZmlsZV91bmNoYW5nZWQoKSBvbiAuZ2l0L2luZGV4LCBzbyBjb25jdXJy
-ZW50Cj4gdXBkYXRlcyBhcmUgc3RpbGwgZGV0ZWN0ZWQgY29ycmVjdGx5PwoKWWVzLiByZWFkX2lu
-ZGV4X2Zyb20oKSByZWFkcyAuZ2l0L2luZGV4IGludG8gdGhlIGluZGV4X3N0YXRlIGl0c2VsZiwK
-d2hlcmUgZG9fcmVhZF9pbmRleCgpIHJlY29yZHMgaXRzIG51bGwgdHJhaWxlciBpbiBpc3RhdGUt
-Pm9pZCBhbmQgaXRzCnN0YXQgZGF0YSBpbiBpc3RhdGUtPmZpbGVfc3RhdCwgYW5kIHJlYWRzIHRo
-ZSBzaGFyZWQgaW5kZXggaW50byB0aGUKc2VwYXJhdGUgaXN0YXRlLT5zcGxpdF9pbmRleC0+YmFz
-ZS4gTm90aGluZyB0b3VjaGVzIHRoZXNlIHR3byBmaWVsZHMKb2YgdGhlIG1haW4gaW5kZXhfc3Rh
-dGUgYWZ0ZXIgdGhhdDogbWVyZ2VfYmFzZV9pbmRleCgpIG9ubHkgY29waWVzCmNhY2hlIGVudHJp
-ZXMgb3V0IG9mIGlzdGF0ZS0+c3BsaXRfaW5kZXgtPmJhc2UsIGFuZCBkb193cml0ZV9pbmRleCgp
-CnNldHMgdGhlbSBvbmx5IG9uIHRoZSBpbmRleF9zdGF0ZSB0aGF0IGl0IHdyaXRlcywgd2hpY2gg
-aXMKaXN0YXRlLT5zcGxpdF9pbmRleC0+YmFzZSBmb3IgdGhlIHNoYXJlZCBpbmRleC4gU28gdmVy
-aWZ5X2luZGV4X2Zyb20oKQphbHdheXMgY2hlY2tzIC5naXQvaW5kZXgsIGFuZCBzaW5jZSBldmVy
-eSBpbmRleCB1cGRhdGUsIHdpdGggb3IKd2l0aG91dCBhIG5ldyBzaGFyZWQgaW5kZXgsIGVuZHMg
-YnkgcmVuYW1pbmcgYSBuZXcgLmdpdC9pbmRleCBpbnRvCnBsYWNlLCBpbmRleF9maWxlX3VuY2hh
-bmdlZCgpIG5vdGljZXMgaXQuCgpUaGUgdHdvIGluZGV4LnNraXBIYXNoPXRydWUgdGVzdHMgaW4g
-dDc1MDgsICJzdGF0dXMga2VlcHMgYW4gaW5kZXgKdXBkYXRlIG1hZGUgYWZ0ZXIgaXQgcmVhZCB0
-aGUgaW5kZXgiIGFuZCAic3RhdHVzIHJlZnJlc2ggZG9lcyBub3QKb3ZlcndyaXRlIGFuIGluZGV4
-IHVwZGF0ZSBtYWRlIHdoaWxlIGNvbGxlY3RpbmciLCBjaGVjayBleGFjdGx5IHRoaXMuClRoaXMg
-cGF0Y2ggZHJvcHMgdGhlIHdvcmthcm91bmQgdGhhdCBtYWRlIHRoZW0gdW5zZXQKR0lUX1RFU1Rf
-U1BMSVRfSU5ERVgsIHNvIHRoZXkgbm93IGFsc28gcnVuIHdpdGggYSBzcGxpdCBpbmRleCBpbiB0
-aGUKbGludXgtZmVhdHVyZS10ZXN0YmVkIENJIGpvYiwgd2hpY2ggc2V0cyBpdC4gV2l0aApHSVRf
-VEVTVF9TUExJVF9JTkRFWD0xIHRoZXkgcGFzcywgYW5kIHRoZXkgZmFpbCB3aGVuCnZlcmlmeV9p
-bmRleF9mcm9tKCkgc2tpcHMgdGhlIHN0YXQgY2hlY2suIEkgYWxzbyByYW4gdGhlIGZpcnN0IG9u
-ZQp3aXRoIGNvcmUuc3BsaXRJbmRleD10cnVlIGluc3RlYWQsIHdpdGggdGhlIHNhbWUgcmVzdWx0
-cy4KCj4gTGlrZXdpc2UsICJnaXQgZnNjayIgcnVucyByZWFkX2luZGV4X2Zyb20oKSB3aXRoIHZl
-cmlmeV9pbmRleF9jaGVja3N1bQo+IHNldCwgc28gdmVyaWZ5X2hkcigpIGFjY2VwdHMgdGhlIG51
-bGwgdHJhaWxlciBvbiAuZ2l0L2luZGV4IHdoaWxlCj4gdmVyaWZ5aW5nIHRoZSByZWFsIGhhc2gg
-b24gdGhlIHNoYXJlZCBpbmRleCBmaWxlLgoKUmlnaHQuIGRvX3JlYWRfaW5kZXgoKSBjYWxscyB2
-ZXJpZnlfaGRyKCkgZm9yIGJvdGggZmlsZXMsIGFuZCB3aXRoCnRoaXMgcGF0Y2ggdGhlIHNoYXJl
-ZCBpbmRleCBhbHdheXMgaGFzIGEgcmVhbCB0cmFpbGVyLCBzbyAiZ2l0IGZzY2siCnZlcmlmaWVz
-IGl0OiBmbGlwcGluZyBhIGJ5dGUgaW4gYW4gZW50cnkgb2YgdGhlIHNoYXJlZCBpbmRleCBtYWtl
-cyBpdApmYWlsIHdpdGggImJhZCBpbmRleCBmaWxlIHNoYTEgc2lnbmF0dXJlIi4gVGhlIHNwbGl0
-IGluZGV4LCBsaWtlIGFueQppbmRleCB3cml0dGVuIHdpdGggaW5kZXguc2tpcEhhc2gsIGhhcyBu
-byBjaGVja3N1bSB0byB2ZXJpZnkuCg==
+Hello,
+
+I am writing to propose a strategic partnership between our organizations. We are currently seeking a reputable firm to represent our company in recovering overdue accounts from our commercial customers based in North America.
+
+We are looking for a reliable representative to manage these collections using standard, straightforward communication channels. The entire process is designed to be stress-free and handled remotely; there is absolutely no travel or physical customer visits required. All communication with overdue accounts can be managed entirely via telephone and email. Furthermore, no specialized software or complex integration is needed on your end.
+
+For every account assigned, we will provide you with a comprehensive documentation package, including the invoice copies, shipment documents, and complete customer contact details.
+
+Financial Terms & Compensation
+
+We offer a highly competitive compensation structure for your representation, which includes both a monthly fixed salary and a percentage-based commission:
+
+• Monthly Salary: A flat retainer of $6,200 USD per month.
+• Collection Incentives (30% Total Deduction):
+• 10% Collection Fee / Commission
+• 20% Allocated for Local Taxes
+• Net Remittance: Your firm will deduct the 30% combined fee from every payment collected and remit the 70% NET balance to our company.
+
+Payment Logistics
+
+Depending on the specific arrangement made with each customer, payments will be collected via:
+
+• Cashier's Check
+• Wire Transfer
+
+We are eager to establish this partnership and move forward quickly. Please review this proposal and let us know your decision at your earliest convenience so we can discuss the next steps and formalize an agreement.
+
+Thank you for your time and consideration. I look forward to your prompt response.
+
+Sincerely,
+
+Nico A. Nego
+PT. Nico Metal Indonesia
+JL. Kran 3 Dalam No 7A 06/05,
+Gunung Sahari Selatan, Kemayoran,
+Jakarta Pusat 10610, Indonesia
+nico.nego@nicnegometalworks.com
+
