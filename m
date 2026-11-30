@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052791;
-	b=gtuDhKpCdAXSd6jhwRgTg//CWTC92N/vsFM0iC7VzMIBF8s4SaFtGzwQlfA8+MQm0Uxx
-	 Vvz/Yebspsm+X52Z3kEMUWIHVxw7Wo+1ss1/UTw0JNSwL8+5BldAUSH09rwRn9orzccxE
-	 paAdUP+xEVKUW4rsptdA4uFBtg0ChxsEgBOE4/0tQMEULF8IFrCCyOyM7oKaRe26+yTRK
-	 T1hWI04JEk80jH8xcK5jPoU3Lj22dWM/fYgihcNy4+8hbW1nyUp0TrxhKzYgaqdwAaZIq
-	 moVrnH3lPGRbI5CqX09FWEKKLbgFuM2N8/Mp/6ZmCwYicm+YM53c/u5ejkd4mop/eKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052791;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5tIcmPAcziM6M9MfqsP2gKmtmU3ESvB14KY/flpGwP4=;
-	b=ZPMa5TrcC64ELdLdvWiUSK3a1xNlDrbMWp1KXbWPRl79SKSA3rQiR5nNRr7Lq1c7GQRQ
-	 3pWjV1gHrnBDyB8HjvhtZr31tTdeew4rFXBe/eUIova9vlBkAmk6oTq+W7VvgLTPKq2OL
-	 L78be6rFtg19EO+PpVsPtx3p2ImhPzHzg0rktcnHMttr6cB6td5jXmyB6JvigvsNsC8Tw
-	 jfvm4IkkarRSlfxslBWqlCCOpHtvoRt8UR+X0Jh49RmO3Nuc8Nff2Y1hHdLXphv9wjOKf
-	 JPWX6bU/8XGiMkMO2/cpPvbat1HDT7KEapX1qRmQtQjLtfotDe1vavlC9as6kqz9x1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp9KsHBT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053493;
+	b=P/Td616UfL3V5nfO1vbjWvFbL2oMW+jCnW3Gvgpn1HshJauOsdyUtvlLhrPzx+Qtk7gO
+	 u4kU5eDtBSIbcF2zuvBdTCS4M8yBFxZPEdSofhrxnyyanHRMHSQ3JxneKPZYpRVDgCA6E
+	 6e7MVx/4clS885uKqZwoUSoDt4FVi2U24+uQAJxkYTLf/YKYU7NdsVjn8CQ5vWNI1dLt3
+	 PFZY9jDv0uJVxPyr7TvR7DKwmJfB23pbmJ95m59hu56kt2r8IWAwTxXu7dU9BOKT56FB6
+	 vZtKLWu0gvIqKRZWNE0TLUFPa5PKkl4qsaBpKL+PbOcjP3Fl5RZ0HoVV2/E+cma37LA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053493;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Mime-Version:Content-Transfer-Encoding:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=;
+	b=AK+i4IN5+bYo43hfi119qkzT1rGPtYxv1ZXCvQ7hF5OOWpDBidOars/0cJE4jiBR1JQg
+	 aH1vX9JoFroWbw08wZqcf6pLdL1lbt3Rc6DHmIj0A+31HVmG+jic7gZX9BJQG91kH7ePn
+	 RBERnFajIBsQyWiNfu79zP/KH0JoUmu9MFQhLtPKmi1rFqISMDVyk0dsxCIBFCeopbZa/
+	 OyTZCdCDY5bqJOl/oV83ZQuWTeyfbbSMtKeZxYaC4uj7InlKyWKPM9U0xU1Cheuo+hNMX
+	 RiL2nN7WGNdo4+s/RHGpRd9Kc9Af1vqoi3okcjCoGZY0Leid52hhQpnq+A6Z0fZmLpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=cnzBMakk;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CnE8Ccyh;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C58B606A327
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C58B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13464606A320
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13464606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp9KsHBT
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so7755490b3a.2
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:33:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796052790; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kgNd9qXZ6r6Sbu/t1YURT+yB8xLiq4QuomOW7G2qLCoO8te7KBD4aJ0G8j6A+Spe2x
-         O7PX4X84DSqNgiyMnyqM6BD4mBOXzJwCEJAR2Xq42MT6vzF50jI5+nSlQpc3ncLCWtBt
-         pNguuRJ1rsfC7FQ/7qtfFiBMq/O0M/LwQe3TEHP/9dyYrQ31h9NJpYUUyvoMeNA+cWFa
-         tGBCUtBP6pG4fsPQbIlilhO4+RvdVhhhxxsmtKTDU/DJpLT3fCTfbeJOdaGNaq1He8J1
-         bt77O8ONIEgIwfVwYfbcQrC8mEFXFKaIQAoq8ZbrQtyLhF8GBpVNLpBwjpO5F3bZq4g6
-         X1Fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5tIcmPAcziM6M9MfqsP2gKmtmU3ESvB14KY/flpGwP4=;
-        fh=jYsmfx1On68GW1xCi/MpzEcFZZFY9NzahGvy2Pkikdg=;
-        b=QboJerTKZuVL4mMP64wPY0md7sVP9e3lIb+KXye6KYWb478xSJsiiDZJ3PabjhyWjT
-         PKFpAbGmFNkw7Ec9RSSUrRNDnAZXHPhcQ+t3J5cXizeIdca0AY0VekwaaugmjMOEkPV0
-         902Sc7a2AvLNl2OIiVeiB2Do7MCCRjiFkX3IgZwlCe2c6oA5UnQDuBqFVFfaBLh8orcZ
-         SAEx+Lb0GbZP/xD5mYZAt5HPcW7sJOQvEpSP7IFnbt6qrtsvqGJ+o2joj+aYQFDyeXuM
-         kH6nbGzhGsMAPDo5X5e39eagdN1nXzW0iuasmggbPKM6xibcsWBWGy5RgHSa1kn2ItEg
-         QWOw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796052790; x=1796657590; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5tIcmPAcziM6M9MfqsP2gKmtmU3ESvB14KY/flpGwP4=;
-        b=Wp9KsHBTHWzu3rlqqPZOx9s+j9MDmRboA+NyPhPI0C7QaiEzsHhKUPQ602QOOHb2MC
-         Uf1As6X/ez/NcVHV2VHrSgYORHTkQ81vYCoq7ZrOvuW4qHUcFpegqGevFqIJl3hJAbzr
-         hmd926s1Y07oyEiQnd44t5fncDRAyOsR1skFzIPIsPv0dnK5jnm1ryvMSNJ0uGvsgMOW
-         wtDsGtoL6buZ9kA/TNULKbqVdY9LJFF/NSsozqBslCeStXWvo0dzBundIs2RFxkjzaXZ
-         PN9/BkWeFbph44YjLU35kS7x6/bd+3gohkvrF4mG6q+Jppv336ZdoDtZgisrWha1UP6T
-         qAcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052790; x=1796657590;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5tIcmPAcziM6M9MfqsP2gKmtmU3ESvB14KY/flpGwP4=;
-        b=pksmBumIqPgAzt6nAKMVtGWhysHwXZh4eDapuTV3KNppYM+9yta6pv7uELhxwUowan
-         xZXZrL+PCqdMgdBQ7CSXrnl+ePHkp/V7BawrWsINYKkn9x5T7NXA53oVfvO+bSw0R3pY
-         v3sOKzYZCZ+WfgBUfY7ykNRZ3u7D2yve+w4wnwLWgbDWXxtpMKc0UzqTFLeFsUImwqPR
-         GO7YEdMVIeV+2K9HccBzVd6H5S1KfoY6ytHB/ihXG2XMs796M1ched6DvIIkBtPn8Flk
-         e1Jt5qP6ZPpBy52tEnFPtoKHdS7QmHSDRrFZaj/dJlur2/s+rInq71nh3i3zDqNXsbqt
-         Wt+A==
-X-Gm-Message-State: APuU4Z9Ew0BnIGJCdHjyU9Re+sa2hNDO0GYU7919wbbtWbCuvoxpmqJo
-	XNZpza8Lm0WeqkIOkXZcL7KakNWNI0833I7o6hHc15rDji2QG7NhW9yfxjVEmFJxpZQlLZSVoOx
-	wZzE3+lZbWw3UbuYtnLI0KTR8xaucRN9BTw==
-X-Gm-Gg: AZFdTZd8uU8lWyCilLQQFZ90AG47WwcC+i0LrDjM8rdayUSh0vf7KOdxpW8hPRsGEzr
-	hsYSTMqK2y+8zi+bKAgJjManxwzCNz+ILfK2KRMyLDMRWFhaTKKuzjMdI/nBfwunn40iD6OkqX7
-	KA4PXXAbtJGuReEqePDJDzJJW4Yg5y8vmDU/SBre89iRVh6/BGOeg+oGUJalKMlP2xG5myZ1o3q
-	GKP6iuNTqr/YGUBtIzoW2iOd0eZoE5p5UHvKF8TTbclmg2Ax1aPwUvTJFE6ibNCaNQlUK9E9O0P
-	xD9+TA8jmmmKg42ZI37MomVnJNJ7Y0KCmVjftqyzRlafyyR3/7w520GXOLcZuAJGCOE+zfD0+IT
-	JeQEVO6EonilHq/Y1UwGpp4hSBcw/zQYF0EWAvy+QEGt6dt6cRLRwQqN3XFd9+1VAxR99MW6Znn
-	b3uH8qqWZ7y9Kr2f+dSZ/J7H3UzQdJk6HCucpqCS9LTQV9D9zvRl7LhY6fcvPVb61wQQ==
-X-Received: by 2002:a05:6a21:46c5:b0:3e2:b87a:9cf with SMTP id
- adf61e73a8af0-4014d25de06mr34949249637.68.1796052790135; Mon, 30 Nov 2026
- 07:33:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=cnzBMakk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CnE8Ccyh
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id 692C91D00441
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 10:44:51 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Mon, 30 Nov 2026 10:44:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796053490;
+	 x=1796139890; bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=; b=
+	cnzBMakkTkwdLQzfjm+T73KrKORu6l8cbTccRURXiATlxS9hofzdLQe3x6Jf6k25
+	XK1g3J6FfeNAaBiNFPXpTkEdY37nVjPaCAGpJICYbu2MABjwUPKJ8ijS3TC5pAbX
+	a42/qUeEYEf6RLAKZp4ufm4onAX5L17w3aRAieGdNU+gP5pQ+of9K1XCNQOsgvl8
+	uGBG/l5nmHLx5dqxhtwJhBILZozzbjfgHbOrWO1JWQn9vUztQELpHXvIU+N8yhfx
+	A8kKbcNM0+lihizmViA8ZYxduEUlyuIZrk+iuqT6akEFeSGswsTbZQgq60UCiA5d
+	YAmLifRhIFpgXAb/qgDuqQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796053490; x=
+	1796139890; bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=; b=C
+	nE8Ccyhk0dLq/7CZYeug6aL0HX+qruvlsme+tWVsmNiFAMRe89KHqnie1cPABHXZ
+	oh2r2yubG3JU4SJc/pEOKhVABBDfuQxn53kgw5EqMji4Nc+yzz2o+0c1Xo6/tEDm
+	33oPICZ+123fZ73QfkycFtveXb3kVD0AOPGaoXvjivO2fBWQP5yvcwNrN++a49EC
+	G4wu8T9QLWzPS9vczWLaWMHAIsTsOeMedmN6fnsQxuAwUDH1+SkzBvV/iQFaEkN8
+	roGP5GCMNsAcuzp652K17qmMQ3BNRXy9NDQvTd2rmcdKNz4NcOZER4gT0PLTBkbK
+	W5AV/9gyhlOIr2uu5oKBQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796053490; d=fastmail.com;
+	mf=PG1hcmtjaHVjYXJyb2xsQGZhc3RtYWlsLmNvbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:ZSv8pfIvKeQoSSu6+mFD54QqJVIXqyIORqi0doHH3CR0iZp
+	A12lcIIdVc4L7NkBK9i6t9mf1rOYI46XhTr7IJeWpiOLf1jPiSQ4NiLJeAgMN6x2
+	sjw83mehn8+SLwzCAx6NfD4Tlg3j3cTeOrLBZnTDxRdp/gVK7H0X3rX/dTaiZ0QE
+	RX7Oi4FVXEhCB1/0BnT/qWi9NL+rarQ/HVBRcEMQaVJMlglQlwX/+G4EMtdq6Pfb
+	ko3nRUNMhZvsZ2yDFyRWt7X+Fa+WvWGB5VczU+btthrDVHsRElt+IZWwzTKw2ilE
+	OAQhjNQgxPL+7FdUa23XqPnbZg1ju/Y2Wb2tJ+A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:cWuqtBu+tf0qruaqW5lbcVui0gK9YZpTMHbx005bYac=:4xHmquZGDOrNRpcHVYbUR2mj5TgbMj92opGDtddwnzw=;
+X-ME-Sender: <xms:8pkNa9Eeg61-EuRgdlB5S19QSryNcKQ0Ccq9Cxtj6kls2tXQnWBm7A>
+    <xme:8pkNa5zcAQcUqoVEG4CNFeRTb4-eUrER_SVllctBY10dpYvXpkCVJ_NOI2SdDxVGy
+    FuEWgA5KO7VDbCd8N_OmmZ2nvWplm3Aj2_MdNZWGbiF7w-o7tHyJw>
+X-ME-Received: <xmr:8pkNa8geTYRriPLtiUwKrLzrzJZRV5fHIcStaqoCX4eXaggpe8xXG-GqK2aomSj0i6Clmy4GDVN_zC_N_V4Yl1sE>
+X-ME-Proxy-Cause: dmFkZTGGJDQXTwP8kGLtIdKAyBQ8zgpA2Rsq5Ff3ARaMWARpV4dRRLE64ViiQkTX/MkOAz
+    P0makkAJw32nEZjJZawwp6wJDVNQZ0Sr5cb+oUYVLNwHI5yXnQqf1HzOxo00PA7NxrCQiE
+    4AmsGDIf8YJoU+zA3LKcyslGA5GEx6258ymjp1Yi5iy62oWwCP7W+wwawyX5soNAQ+A4pQ
+    M8SdXn7maSXQQClUTpxAupGKHCO8hfRim7cyeRMjobD/pTAMlDddrlKHOlUMyqwlLste8j
+    TqUzDMceW7l55U7HfDeXmOigh3k8d6XclL7bWvOnMIrQbK629ANR7wyyTB8mEESu9I1qpF
+    hnADY7JG/bjve7iJJp+aLTvjlCxIWdvt940YgaI16QDRQ4QMOSQrmxNGPvAGlFnreefkE1
+    Vrkh5c1VpTElD8/MnJ1Ux76yko0qzEad3hJu6WlZPTKuqBrbx41EavooIfGgMKa76Nhauj
+    zQ2wxbeZIW3+1cplOB3m4pMQgolRpd3yB5SQAZB2/CmOVvp0TS1Zb0VqkUhh7YGZeHKW81
+    yIYrVmEutcV95zdayyMbT2i70kFN7LSGPX1YcuPx6WFssnXeehsk3LAiqo46zpr++IS2bi
+    wXg1Y+qycksIsyow25nVdM+AZ9Hz/maiGiqjSMSuc0H5wG1sDEwArwfqc+Ww
+X-ME-Proxy: <xmx:8pkNa8xOqFe7M7VyjIJDfpvuIsplgUn6HjnATAOv2k-JDZgpjHw9_g>
+    <xmx:8pkNa3JQ5n-PTtRxJ1KomuZOyk5HwC-vV_rZS79oLjMnjB2sDgglWA>
+    <xmx:8pkNa7QtAHG5Cd7pqXR_wyLkeTQ1KU1QNnLA0VARPP_7ifiph_x2_Q>
+    <xmx:8pkNa3o35u39kTTc1r2v6vtWHJAop-oqozlpEAgZskpSY5YnUI7ooA>
+    <xmx:8pkNa9zhSoVPG-8ufojr8cCLSidqGHRhZbHmTs8exgTNu0sxsh-rb-hi>
+Feedback-ID: id2564aa6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 10:44:50 -0500 (EST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,190 +114,258 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CANUHOw0B3xeCw9TDBDV1n5pkwRLBgYEBuY4ZuBmTpeVgDU09Pw@mail.gmail.com>
-In-Reply-To: <CANUHOw0B3xeCw9TDBDV1n5pkwRLBgYEBuY4ZuBmTpeVgDU09Pw@mail.gmail.com>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Mon, 30 Nov 2026 10:32:59 -0500
-X-Gm-Features: Aa3M54pnZpfa5gfxuT8INtvdFBK_CfCGW9OJXEAm1CXUsplXJWiA9bz3OzniG1k
-Message-ID: <CALnO6CC6dnwsMCSauO=Ky=h2uSqX4_zQ0b+_FNXG=jWTNoTNNw@mail.gmail.com>
-Subject: Re: [RFC] stash: interaction between -u and -a
-To: =?UTF-8?B?6YeN55Sw5LiA6IGW?= <kazumasa.shigeta@kanamei.com>
-Cc: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 10:44:50 -0500
+Message-Id: <DN8NTQVTG5OJ.3P2Y8DP4XDR8@fastmail.com>
+Cc: <git@vger.kernel.org>
+Subject: Re: [PATCH v5 1/2] repo: add level of concern reporting
+From: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
+To: "Christian Couder" <christian.couder@gmail.com>, "Mark C. Chu-Carroll"
+ <markchucarroll@fastmail.com>
+X-Mailer: aerc 0.21.0
+References: <20261102-b4-repo-structure-concern-v5-0-2d8f37b70b75@fastmail.com> <20261102-b4-repo-structure-concern-v5-1-2d8f37b70b75@fastmail.com> <CAP8UFD2rmfaSrNJsBcSyWPJiPneFrJyXxT5KtJUWz-SNU8=8SQ@mail.gmail.com>
+In-Reply-To: <CAP8UFD2rmfaSrNJsBcSyWPJiPneFrJyXxT5KtJUWz-SNU8=8SQ@mail.gmail.com>
 
-Hi Kazumasa,
+On Wed Nov 18, 2026 at 12:34 PM EST, Christian Couder wrote:
+> On Mon, Nov 2, 2026 at 9:52=E2=80=AFPM Mark C. Chu-Carroll
+> <markchucarroll@fastmail.com> wrote:
+>>
+> diff --git a/builtin/repo.c b/builtin/repo.c
+>> index 84e012f83f..7a50605779 100644
+>> --- a/builtin/repo.c
+>> +++ b/builtin/repo.c
+>> @@ -1,7 +1,9 @@
+>>  #define USE_THE_REPOSITORY_VARIABLE
+>>
+>> +#include "git-compat-util.h"
+>>  #include "builtin.h"
+>>  #include "commit.h"
+>> +#include "config.h"
+>
+> This may be only needed by the second patch.
 
-On Mon, Nov 30, 2026 at 1:12=E2=80=AFAM =E9=87=8D=E7=94=B0=E4=B8=80=E8=81=
-=96 <kazumasa.shigeta@kanamei.com> wrote:
->
-> Hi,
->
-> While preparing an RFC about adding option support to
-> `git stash create`, I was looking more closely at `-u` and
-> `-a` when I noticed something interesting about how they
-> behave in `git stash push` and `git stash save`.
->
-> The `-u` option includes untracked files, while `-a` includes
-> both untracked and ignored files.
->
-> However, when both options are given, their order matters:
->
->     git stash push -u -a
->         untracked and ignored files
->
->     git stash push -a -u
->         untracked files only
->
-> Both `--no-include-untracked` and `--no-all` cancel the
-> selection of untracked and ignored files, regardless of
-> whether `-u` or `-a` was specified earlier:
->
->     git stash push -a --no-include-untracked
->         neither untracked nor ignored files
->
->     git stash push -a --no-include-untracked -u
->         untracked files only
->
-> The documentation explains each option separately, but not what
-> happens when they are combined. This may be confusing for users.
+Yup, you're right.
 
-On the one hand, this is somewhat convenient for aliases that include
-one of the two flags but the user wishes to override the choice when
-invoking the alias.
+>
+>>  #define REPO_INFO_USAGE \
+>>         "git repo info [--format=3D(lines|nul) | -z] [--all | <key>...]"=
+, \
+>>         "git repo info --keys [--format=3D(lines|nul) | -z]"
+>>
+>>  #define REPO_STRUCTURE_USAGE \
+>> -       "git repo structure [--format=3D(table|lines|nul) | -z]"
+>> +       "git repo structure [--format=3D(table|lines|nul) | -z] [--[no-]=
+concern]"
+>> +
+>> +#define REPO_STRUCTURE_CONFIG_PREFIX "repo.concern."
+>
+> The above constants could be defined like the following:
+>
+> static const char rs_config_prefix[] =3D "repo.concern.";
+>
+> This improves type checking and debugging. Also as the constants are
+> internal to this file, I don't think it's worth spelling out
+> "REPO_STRUCTURE" in their names.
 
-OTOH, this seems a bit of a niche corner for such a thing, and while
-"last one wins" is clear, it being undocumented is definitely
-confusing.
+The two usage strings weren't added in this patch; I think=20
+changing them is out of scope. It's probably a good change, but=20
+I don't think it belongs here. For the prefix, I'll change it.
 
-> (A) Make `-a` take precedence over `-u` when both are enabled,
-> regardless of order.
+>>  static const char *const repo_usage[] =3D {
+>>         REPO_INFO_USAGE,
+>> @@ -348,8 +353,93 @@ struct stats_table {
+>>         int name_col_width;
+>>         int value_col_width;
+>>         int unit_col_width;
+>> +       size_t max_concern_value;
+>> +};
+>> +
+>> +/*
+>> + * For computing level of concern about a stat, we need to have some
+>> + * baseline values. For each of these, we define a minimum level
+>> + * of concern, which will appear as 1 star. Then we scale exponentially=
+:
+>> + * each time that value doubles, we add another star.
+>> + *
+>> + * The threshold values for concern are expressed as log_2 values of th=
+e size
+>> + * at which the statistic becomes concerning. The default values for th=
+e
+>> + * threshold were selected based on observed values from a collection o=
+f
+>> + * representative-ish repositories of varying size, by finding the mean=
+ log_2
+>> + * value and standard deviation (sigma) for each statistic over the col=
+lection.
+>> + * The threshold for each metric is then set at mean(log_2) + sigma.
+>> + */
+>> +struct concern_stat_threshold {
+>> +       const char *name;
+>> +       size_t threshold;
+>>  };
+>>
+>> +#define CONCERN_STAT_COMMIT_COUNT "commit-count"
+>> +#define CONCERN_STAT_TREE_COUNT "tree-count"
+>> +#define CONCERN_STAT_BLOB_COUNT "blob-count"
+>> +#define CONCERN_STAT_TAG_COUNT "tag-count"
+>> +#define CONCERN_STAT_COMMIT_SIZE "commit-size"
+>> +#define CONCERN_STAT_TREE_SIZE "tree-size"
+>> +#define CONCERN_STAT_BLOB_SIZE "blob-size"
+>> +#define CONCERN_STAT_TAG_SIZE "tag-size"
+>> +#define CONCERN_STAT_COMMIT_LARGEST "commit-largest"
+>> +#define CONCERN_STAT_TREE_LARGEST "tree-largest"
+>> +#define CONCERN_STAT_BLOB_LARGEST "blob-largest"
+>> +#define CONCERN_STAT_TAG_LARGEST "tag-largest"
+>> +#define CONCERN_STAT_COMMIT_INFLATED_SIZE "commit-inflated-size"
+>> +#define CONCERN_STAT_TREE_INFLATED_SIZE "tree-inflated-size"
+>> +#define CONCERN_STAT_BLOB_INFLATED_SIZE "blob-inflated-size"
+>> +#define CONCERN_STAT_TAG_INFLATED_SIZE "tag-inflated-size"
 >
-> Both `-u -a` and `-a -u` would include untracked and ignored
-> files. Today, `-a -u` leaves ignored files alone.
+> Same comment as above about using something for example like:
 >
-> (B) Treat `-u` and `-a` as mutually exclusive, as `git add`
-> does with `-u` and `-A`.
->
-> If both remain enabled after option parsing, this would be an
-> error. Both `-u -a` and `-a -u` would then fail, whereas they
-> are currently accepted.
->
-> For (A) and (B), I'll assume `-u` and `-a` are tracked
-> separately, with each negated option canceling only its
-> corresponding positive option. This seems easier to
-> reason about, so I'll use that assumption here. A
-> negated option would not cause an error even if its
-> positive option had not been given.
->
-> For example, `-a -u --no-all` would leave `-u` enabled,
-> selecting untracked files only, whereas it currently
-> selects neither class.
->
-> Similarly, `-a --no-include-untracked` would leave
-> `-a` enabled and select both untracked and ignored files,
-> unlike today.
->
-> (C) Add `-X` (or `--include-ignored`) for ignored files only,
-> similar to `git clean -X`.
->
-> For (C), I'll consider `-u` and `-X` as two independent
-> flags instead.
->
-> Here, `-a` would be an alias for `-u -X`, and `--no-all`
-> would be an alias for `--no-include-untracked` and
-> `--no-include-ignored` together.
->
-> This would allow untracked and ignored files to be selected
-> independently. Both `-u -a` and `-a -u` would select both
-> classes.
->
-> The negated options would also work independently.
-> One possible advantage is that each option's effect would
-> follow directly from its meaning, even in combinations.
-> For example:
->
->     -a --no-include-untracked
->         ignored files only
->
->     -a --no-include-ignored
->         untracked files only
->
->     -a --no-all
->         neither untracked nor ignored files
->
-> `-a --no-include-untracked` illustrates the difference:
-> unlike (A) and (B), (C) would remove untracked files from
-> the selection, as the negated option suggests. This would
-> also differ from today's behavior.
->
-> To compare some less obvious combinations, I made this
-> table. I assume the documentation would describe (B)'s
-> conflict error and (C)'s aliases. Each cell shows the
-> result and whether I find it intuitive (Yes/No):
->
->     Option sequence                   Current   A         B         C
->     -u -a                             UI/Yes    UI/Yes    Err/Yes   UI/Ye=
-s
->     -a -u                             U/No      UI/Yes    Err/Yes   UI/Ye=
-s
->     -a --no-include-untracked         -/No      UI/No     UI/No     I/Yes
->     -a -u --no-all                    -/Yes     U/No      U/No      -/Yes
->     -u -a --no-all                    -/Yes     U/No      U/No      -/Yes
->     -a -u --no-include-untracked      -/No      UI/No     UI/No     I/Yes
->     -a --no-include-untracked -u      U/No      UI/Yes    Err/Yes   UI/Ye=
-s
->     -a --no-all -u                    U/Yes     U/Yes     U/Yes     U/Yes
->     -a --no-include-ignored           N/A/-     N/A/-     N/A/-     U/Yes
->
-> Here, U means untracked files, I ignored files, UI both,
-> and "-" neither. Err means an error; N/A means the option
-> is not available.
->
-> Writing this out, I find (C) more consistent than I had
-> expected, and I'm tempted to favor it. But it would change
-> the behavior of some existing combinations, so backward
-> compatibility is still a concern.
->
-> (I'm not sure how difficult (C) would be to implement.)
->
-> For now, I think documenting the current behavior would
-> be the better step. If needed, we could continue to discuss
-> possible changes separately. What do you think?
+> static const char concern_tag_inflated_size[] =3D "tag-inflated-size";
 
-[editing before sending: I wrote ~95% of the below having skipped the
-(C) idea, since it seemed like a lot of words=3Dcomplexity, and then
-ended up reinventing it! I've left the whole thing untouched except to
-mention that it's equivalent, since it shows there is a somewhat
-concise way to lay out the idea.]
+Yup, will do.
 
-All of this suggests to me that "--all" is doing too much. It seems
-like what we really want are 2 options "--include-untracked" and
-"--include-ignored" (which can be combined/negated independently).
-Then "--all" and its negation are typing shortcuts for specifying both
-in positive or negative form, and processing the command line in order
-explains the results:
+>> +static struct concern_stat_threshold repo_structure_concern_thresholds[=
+] =3D {
+>> +       { .name =3D CONCERN_STAT_COMMIT_COUNT, .threshold =3D 19 },
+>> +       { .name =3D CONCERN_STAT_TREE_COUNT, .threshold =3D 21 },
+>> +       { .name =3D CONCERN_STAT_BLOB_COUNT, .threshold =3D 22 },
+>> +       { .name =3D CONCERN_STAT_TAG_COUNT, .threshold =3D 15 },
+>> +       { .name =3D CONCERN_STAT_COMMIT_SIZE, .threshold =3D 28 },
+>> +       { .name =3D CONCERN_STAT_TREE_SIZE, .threshold =3D 27 },
+>> +       { .name =3D CONCERN_STAT_BLOB_SIZE, .threshold =3D 36 },
+>> +       { .name =3D CONCERN_STAT_TAG_SIZE, .threshold =3D 18 },
+>> +       { .name =3D CONCERN_STAT_COMMIT_LARGEST, .threshold =3D 18  },
+>> +       { .name =3D CONCERN_STAT_TREE_LARGEST, .threshold =3D 18 },
+>> +       { .name =3D CONCERN_STAT_BLOB_LARGEST, .threshold =3D 26 },
+>> +       { .name =3D CONCERN_STAT_TAG_LARGEST, .threshold =3D  15 },
+>> +       { .name =3D CONCERN_STAT_COMMIT_INFLATED_SIZE, .threshold =3D 28=
+ },
+>> +       { .name =3D CONCERN_STAT_TREE_INFLATED_SIZE, .threshold =3D 32 }=
+,
+>> +       { .name =3D CONCERN_STAT_BLOB_INFLATED_SIZE, .threshold =3D 34 }=
+,
+>> +       { .name =3D CONCERN_STAT_TAG_INFLATED_SIZE, .threshold =3D 25 },
+>> +       { 0 }
+>> +};
+>
+> Actually it might be better to use enums like for example:
+>
+> enum concern_stat {
+>        CONCERN_COMMIT_COUNT =3D 0,
+>        CONCERN_TREE_COUNT,
+>        ...
+>        CONCERN_TAG_INFLATED_SIZE,
+>        CONCERN_STAT_NR
+> };
+>
+> static const char *concern_stat_names[CONCERN_STAT_NR] =3D {
+>        [CONCERN_COMMIT_COUNT] =3D "commit-count",
+>        [CONCERN_TREE_COUNT] =3D "tree-count",
+>        ...
+>        [CONCERN_TAG_INFLATED_SIZE] =3D "tag-inflated-size",
+> };
+>
+> static const size_t default_concern_thresholds[CONCERN_STAT_NR] =3D {
+>        [CONCERN_COMMIT_COUNT] =3D 19,
+>        [CONCERN_TREE_COUNT] =3D 21,
+>        ...
+>        [CONCERN_TAG_INFLATED_SIZE] =3D 25,
+> };
+>
+> struct concern_thresholds {
+>        size_t log2[CONCERN_STAT_NR];
+> };
+>
+> See `enum color_branch` and the following related definitions in
+> "builtin/branch.c" for example.
 
-    -a --no-include-untracked #=3D> --include-ignored
-    -a -u #=3D> -a
-    -u -a #=3D> -a
-    etc.
+This is something that I went back and forth on - I actually did this=20
+in an early version of the change. Using the strings the way I landed=20
+on isn't great; but the amount of duplication in having the strings and=20
+the enum and converting between them felt off, but I'm happy to go=20
+back to this approach since you think it reads better.
 
-I think this is similar (nay, on reread---identical!) to your proposal
-(C)? This is also a behavior change, though. I don't think we have any
-tests pinning down the behavior of the combined options:
+>
+>> +static int get_concern_threshold(const char *name, struct concern_stat_=
+threshold *thresholds)
+>
+> I think this should return a `size_t` as `thresholds[i].threshold` is a `=
+size_t`
 
-    git grep -e -a t/*stash*
-    git grep include-unt t/*stash*
-    git grep -e -u t/*stash*
+Ok.
 
-doesn't appear to show any where both are used. And as you point out,
-it's not documented.
+>
+>> +{
+>> +       for (size_t i =3D 0; thresholds[i].name; i++) {
+>> +               if (!strcmp(thresholds[i].name, name))
+>> +                       return thresholds[i].threshold;
+>> +       }
+>> +       return -1;
+>
+> We could just BUG() here instead of doing so in the caller.
 
-So, I'd be in favor of simplifying the interaction along these lines
-(or making their combined use an error) even if that might hurt some
-scripts, but that's just me.
+Ok.
+
+>
+>> +}
+>> +
+>> +static int repo_structure_concern_level(const char *concern_name,
+>> +                                       size_t value,
+>> +                                       struct concern_stat_threshold *t=
+hresholds,
+>> +                                       bool show_concern)
+>
+> This function could also return a `size_t` instead of an `int` as it
+> never returns a negative value.
+
+Ok.
+
+>> +{
+>> +       if (show_concern) {
+>> +               size_t log_value;
+>> +               const int threshold =3D get_concern_threshold(concern_na=
+me, thresholds);
+>> +               if (threshold < 0)
+>> +                       BUG("unexpected repository stat threshold: '%s'"=
+, concern_name);
+>> +               log_value =3D (size_t)log2u(value);
+>> +               if (log_value > (size_t)threshold)
+>> +                       return log_value - threshold;
+>> +               else
+>> +                       return 0;
+>> +       } else {
+>> +               return 0;
+>> +       }
+>> +}
+>
+> [...]
+>
+>> +/*
+>> + * Define a symbol for 'no concern value for this stat'; this will
+>> + * make the code below easier to read.
+>> + */
+>> +#define CONCERN_STAT_VALUE_NONE 0
+>
+> This could also be for example:
+>
+> static const size_t concern_value_none =3D 0;
+
+Again, right.
+
+Thanks for the review!
+
+      Mark
+
 
 --=20
-D. Ben Knoble
+Mark Craig Chu-Carroll (@MarkChuCarroll at gitlab)
+*** Software Tools/Math Geek - Software Engineer at Gitlab
+*** Work Email: mcarroll@gitlab.com / markchucarroll@fastmail.com
+*** Personal Blog: http://goodmath.org/blog / Personal email: markcc@gmail.=
+com
+
