@@ -1,118 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059467;
-	b=zYSO5uq2iAarEFKIxqILtINuFUs7y0um4NBPSVM6CPPDrnOOCOfhwUBagI46pRNWXmHx
-	 l9knt07btC+mvktcimFYAZt0CV9On93VVAtT7+72MEC0Pnu1AwVN4dT1i+dNb/92S65SN
-	 bYNjJtfuK1bXDrVZweb0Ji0INSiiY02MgqmWPz4sXtJ3nPnKJw7ng2oz4n+Xvp9sG2czl
-	 PRphj6h6UmEaV7m8pvvWOXYFCzZDAu2WaGN0fYldYHP3q1WGH8+Uy44m/1UWEQToFwKPZ
-	 EHfx3KpjW8xFisxu5nFLdUFrZb18s/WdxcbRKnjx8y//rF2CDOv54QBip5/kKCBnqxw==
+	t=1796063362;
+	b=HmyG8fXAff26csAOvAcXa1TMLAh0COR70CTtuXUPbRDl2RJci4eXmnjPWQFwk+cL4/XN
+	 jY6qPUbH0EFBVe63FspufA39IKUJ6YESdu0sAVq4dcr3zWVClnaZVXlgpPabOfsSoaYex
+	 4fyBi89owN01qswEIwh9u7VUdwSF21yHIODjg9P9+L0N5OmkiVQTrJVKOI7FAlBIiIhLO
+	 B30IbnnwEcsiUPjmKpfJM1exQsPXkxNnUajBg/iETIe6sfGbH7zDvBGmGMJlNU7bEk7ad
+	 PrObl/otQ7U5IrvJkzKGYYEWZSu1zs8E1wJkKR5QuRXbWpVSkyZ59AqHh1170suKKuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059467;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:User-Agent:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=e3gd+gSAllOo2OPnhAdSslxVDRQYh9hvKU0FI1Fs0u8=;
-	b=XiK7yA58eBSXfzV1UCY0n97jtSxyzFemNcugs972+vNFp+sd4eoLcLU0L+drNQLr8s+1
-	 wdi3Xm8m3M5AIMD/EnSSTQpRR1q5n3XVGSvFolp7ca9LRjzIIo0gL3Z1y+dhFFEIR3iny
-	 zUPkPBAAOmVHiSV2QQBKa761digJt776hJG/i3KLeRdkfDsEqsdbBy6tJ/cE1XQbiUMZl
-	 k+Bf+8HC6Au8sZmuZgtmoLgp9ENiHptrsw1mtIjY4mZ9AAV5rv/SoLIJKZr9vNKZJuy0v
-	 U56hRELbdKEn3pKBBCEdjSC+uGb8tvg1kMKmXMizgGdd9pNkSbtf3mLqibU6HvBAv2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063362;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Date:From:To:Subject:MIME-Version:
+	 Content-Type:Message-ID:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=xOKRJS6S6wHqmyiEQBFpJc4S0mJhhYMzslGNlM5KTzs=;
+	b=xjKo3yvK76kNt72LSLPN9USGKKWOjGTGJMqmIUAUN/Eo6AL183Jn/L2ZGeMb1CZ9Drwh
+	 AVybomoNIL5dzc6GDlSDVOLjZx07KTnr8WjP5pR8jO8XHHCOBvZ64mzYKUr62PHeRvfre
+	 IE582rOyvUP3WZRn3vsAfCprxr55D6ZI4tmAmBVKgsxsj1KP26FzAe9p9bBvmh+1MHe7u
+	 uiE6arIrf+KWTNm8i8phHZL7piUezIy7zvPAgT8JMOn5lV/O6Vqrah4p99PkjFSKzKPV5
+	 MdcLapjvDYZ+7bCL1AnMeseiVET3N+5+7iKEpjZyakDQl42Hdp2VB7GH+kibMZKciUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=JyiKQma3;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v58OHPeu;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sibgzNa+;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCFA606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 17:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCFA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60033606A320
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 18:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60033606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=JyiKQma3;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v58OHPeu
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id CC8EF1400751
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 12:24:24 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Mon, 30 Nov 2026 12:24:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm2; t=1796059464; x=1796145864; bh=e3
-	gd+gSAllOo2OPnhAdSslxVDRQYh9hvKU0FI1Fs0u8=; b=JyiKQma3xKfSAqdPHn
-	+TjqDyi4i6EzTgC3OcoFj5V85wCuXLMtWW3Fc64tE3+rN1K+mAsOMCuTqT9b7UH9
-	buXH61zooShPNepDv3+jR1jyOTOJ0VCNyxxB6GLUZm48drSTYMS3qo2XwOpHguyJ
-	/hEuDgJnvrcoGn05GI6C9szjl/aswPPo5YExJdmxEXaHeAts7VQ2JT6SA0jJ5N0I
-	VjqJeE3ivp3sxfYS4AaKd8PQN2dh1xGJI5y5GM441PGev8bbr/ei+RDpJsrSY4dn
-	gfXSg+3G2RPHGH6HinT9Bc3Syt/icZZJle23ndhFDsYMA2khXyXK85wQEUA1XiJS
-	u9tw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796059464; x=1796145864; bh=e3gd+gSAllOo2OPnhAdSslxVDRQY
-	h9hvKU0FI1Fs0u8=; b=v58OHPeuoVZ/FEU2IsHY5dwcaMEaFuLVXBofbFLPVe62
-	l8zYMF4mBlXJQwBlooNVj9W6+Fymwi175b93zXWuuKMpfvT5c4+40G1zSz3OcKMX
-	L+XjmgBtUOH7ZDMw7vwvCXOfbOBRnNdRYKgF5InCy0Gz2UP1d5O34FCYo1vcAN93
-	8bHUi0BIcv/nnf1nH+CXAM2GbapprQJrXruOsObmTcbHPNIKQAdMrbKysnKyKbXv
-	gfYjqyPM8L1iYktWwm6vx5iFwmpjkrYcB2V2/2xZoyXit128Fm8ey8C3Cba9Jiea
-	lPyhg3YgZ95MKeK6jA1fuwzX6Tmc8ijYHw2AacAUxQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796059464; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:He5bi7aswCUUKxb2VTFAR/80+pemdJEplM7Vg63wzwA0Go8
-	5qOw3kfWcpH1iqWWzExmYNUUDPUxu9tH7RzS09kwsHfVEv5VneQwLl2QpvVWXpbE
-	Zz9zjZV9sSbBKzFeteCeV8TFOzB7hECfMYudN1Af7U0V/2VRxSPVPgaS1N1/ALn8
-	CbJsE6LHPgdr1yqcGUw9jDOwNkPwSDFuWO4+0+fY2je0BgrjbPGjUSpqyZs8JK5J
-	vsJFbXXXyMClC3UWP94Yu+jiKe/9GFPk1zmcZD4do9eKSWYvGOV36qXZvJHH3Igh
-	BL3w3RXKeTI3Uym1225iXxWkqHnsV/eTi/gsrQA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:lmO6rdoXI/wom6ittYHrMqfRIl8iYCPa2ihlM5StUQg=:GjPfeAUS7eLtVzLca1U6l5FauVF4FJZQpnBjsCqIM6s=;
-X-ME-Sender: <xms:SLENa-v-ZUAiJ6H07vq01D1Mdjr8vegP7Z8HIbuBuJUmjvzA1VvfGg>
-    <xme:SLENa0_WuV440qN8WvP1WHyt3rsuTXTTz8x1dO_U3X3BgusASYfBuGpUZj8l7oQ8L
-    487UoyN8q-hLE51QPm_LCUXtqzFb2PkeP-48I7h1GWopRtKBCKb2A>
-X-ME-Received: <xmr:SLENa532lJPgySIH_mZN_WEKupbJi4FfxZAhYs-uS9h1PCnw4X5O8tzSzukFLeS0blLtyB-UwpRmg2jBtOnVFjQx9xVHCAFqZg>
-X-ME-Proxy-Cause: dmFkZTGydKixX+KgxoeeIjAz8qqEuaA7N+cERUSqWVtsX+041CeyHXpZt+tr73On4rlHKq
-    KWNnChBjcmV16oSqzE2nHbAC218sqyKEIyG/M3BF+NztaiNSpf7WOcd4CjCA0XEob3BQHv
-    HlKQMr/xEiBXQ7cgEYrWVL3RDNzJSIZkBnGRhHULlgCT4ZRyXRZ04o1nsuwFG1lTWkrRa5
-    oXIEHAMwIv7nvhxmkBgtfwnm8ad+B1kwpwB6MjibTgzqRQOz93rDAKjNCPsEQQpphFyUzW
-    Bzl8B0S2urdxsm+S7Doq0frHodUkk3podRK+YOu9kW7FIHfbpWm1lvdiXS3VZdQ6ea20B+
-    OUXX7sQDDTKVeQnL9ZYcLD2fmMxpQl4YEQBy+sNiHzjF9cAMLVA3JLQ0DBvcrA25X0IlQx
-    R8k0wjxilbz5ETJAT71ju/k/hygcFXdli4yOXWkwfXC5L6A1pWMhSquHPy2kks/z0DmzcU
-    8J/GTPXrSa2NqX63NdXJ6WMlBOouwfx7pF1ypqChLEHYEetQKWAL9SZX5d8lG5W8gXsU0z
-    h5eOzM6xXwHzpowOjE4zMAgSyQY7Tj7bc2HIeFRGQjx4VgIChLZWLHwllC/cuJlbIf8rGz
-    am+/4dIZrHVVZBNS3LNYO3F34qoeguGgmIYQn5jAXtPp5DzJh0qeUUKOjK2A
-X-ME-Proxy: <xmx:SLENa5Boti6fQfcpSL1HX_qiExAyBmcOMmKFEeFze_eIdPNIDVm68A>
-    <xmx:SLENa1ctlWCQoxZ7amzMOoVIfX-IjAnVIgs12lpjzbbw6viLIrKu3Q>
-    <xmx:SLENa2655Vt1yQbqvh1rgjq1A1x2WsQkUFrPeVchGZrvqn54WSEV5g>
-    <xmx:SLENa4UilCPilAWhK_SkxZ7tGETa022ZY9K5Ign_9doaihEdyFgAEw>
-    <xmx:SLENa8CuD1zGz1ZgEOmYcR3ZoqGc51daUga1IwptmWEJGZCrvu8BEjHA>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 12:24:23 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: git@vger.kernel.org
-Cc: Linux Kernel <linux-kernel@vger.kernel.org>,
-    git-packagers@googlegroups.com
-Subject: [ANNOUNCE] Git v2.98.0-rc0
-Date: Mon, 30 Nov 2026 09:24:22 -0800
-Message-ID: <xmqqbj768c6x.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sibgzNa+
+DKIM2-Signature:  i=1; m=1; t=1796063359;
+ mf=PGpvaGFubmVzLnNjaGluZGVsaW5AZ214LmRlPg==;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:WJcn8bAiJvR0izBCAdwdCI37kiWv
+   7iInFxINvrVHQJxTBbD5VWUU5vRNDgOXYWRJJKV+IOqzEWArxcSih0aBfP3Fts0hD7D4S3yqh16
+   dOS3dmAV6pdXk7GrY9wGm4hbq/zthxLzngj5RJ/ycPWhBaGiGgDm2PSh5nBJwdoL3vN22j2DwuQ
+   efXIxEki4/54Ktft92Nix9l/F1ywU5kikXGvA07/3y613le5bnZDyWZCSUq7FI+accPPKgcrF/5
+   /tm1LfmMjwgBicmTUfNAR3JE0bONI0v4WIyGXswn6eRxSaxu17xs20OBS+67doUcV42YVoea+BJ
+   t7LLAi54SQBD7A==;
+Message-Instance:  m=1;
+ h=sha256:
+   o86kbQNhHfCghgO7sHpc9ZrsHpNAb0mdjCJdXmmA/rc=:
+   61sARd2hhIpWaUGM0EC+d4RIxszpJ/blo0EsYLSBcKE=,
+  sha512:
+   SSsZkx6ojwy7q92flxM4WTvZN3GDoYM2rUcTgp3m2Ee/pUtgCGrlKLUIPQs4CFGteVMkKyxeCOSDilm20CiC8g==:
+   /kUXDxz8bRIyIBdfny5Y8yw5UP9YOP8XiJddAC6WBEz59mHK50knN8U0T8y3Z9O8OHgAGFZRXJSpoBgCDGQHzw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796063359; x=1796668159;
+	i=johannes.schindelin@gmx.de;
+	bh=xOKRJS6S6wHqmyiEQBFpJc4S0mJhhYMzslGNlM5KTzs=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:MIME-Version:Content-Type:
+	 Message-ID:cc:content-transfer-encoding:content-type:date:from:
+	 message-id:mime-version:reply-to:subject:to;
+	b=sibgzNa+kW4rWH0R9njaR8nmcjwkOeyIf7Eos52CcUSnvdUjEpDBWy1KMraB4uCb
+	 ztSrXrx0ACtN4+LkQHZIcxEZej3m8fn/jsUyX0gdIeccbAhZ7i8vr7fy/93NmxlGJ
+	 ujHygvX4uWeboVwFzaSFI8I5Bi7nJRDTETFaRTRpgpL2iAs3WvBatwq7x6pd9CnA/
+	 mp2UgqV0wroCPFIuzEA6bTzYmpblcoo3Lh61TJYIsA+w6IfWmRicpOJoN+rvcDeIk
+	 eDIOCe7b2oC6DFb5D5Lk+ndrZA4PVK1D8faa8mqUSrEHouPmcK5vqcLrSs/UxIiQR
+	 7JfkngD8WrnIxQE3Ig==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M3DJv-1xUXLv3UmD-00Eofl; Mon, 30
+ Nov 2026 19:29:18 +0100
+Date: Mon, 30 Nov 2026 19:29:17 +0100 (CET)
+From: Johannes Schindelin <johannes.schindelin@gmx.de>
+To: git@vger.kernel.org, git-packagers@googlegroups.com
+Subject: [ANNOUNCE] Git for Windows 2.56.1(2)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,1891 +80,159 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-
-An early preview release Git v2.98.0-rc0 is now available for
-testing at the usual places.  It is comprised of 610 non-merge
-commits since v2.56.0, contributed by 131 people, 71 of which
-are new faces [*].
-
-The tarballs are found at:
-
-    https://www.kernel.org/pub/software/scm/git/testing/
-
-The following public repositories all have a copy of the
-'v2.98.0-rc0' tag and the 'master' branch that the tag points at:
-
-  url = https://git.kernel.org/pub/scm/git/git
-  url = https://kernel.googlesource.com/pub/scm/git/git
-  url = git://repo.or.cz/alt-git.git
-  url = https://github.com/gitster/git
-
-New contributors whose contributions weren't in v2.56.0 are as follows.
-Welcome to the Git development community!
-
-  Abhishek Agarwal, André Düwel, Andrew Pleeter, Aniket Gupta,
-  Ariel Keselman, Christian Noé Ramos López, Coy Geek, Cynthia
-  Uche, Dorine Tipo, Fien Dora, Francisco Boni, Grant Moyer,
-  Guillaume Chauvel, Haokai Ding, Hussain Sitamouwala, Igor Wiedler,
-  Ilia K, Jakub Kulik, Jean Delvare, Jiri Kuncar, Josh McKinney,
-  jyotish kumar, Keryle Fondji, Khan Zimov, Laveesh Bansal, Lester
-  Longley, Long 76, Lorenz Leutgeb, Maik Riechert, Marc Becker,
-  Marie Claire LeBlanc Flanagan, Matthew E. Luallen, Matthias
-  Goergens, Michal Koutný, Mihai Cosma, Mitja Bezenšek, Muhammed
-  Dilshad A, Mustafa Bayar, Noam Cohen, Ogundipe Sola Taiwo,
-  Okhuomon Ajayi, Olof Fairbrook, Ophir Bleicher, Orestis Floros,
-  Patrick Ohly, Pia Park, pwn2addr, Qin ShiCheng, Ravi Mistry,
-  r.norouzi, Robert Chen, Roger Koranteng, Root, Royce Remer,
-  Sami Jawhar, Sean Whitton, Shashank, Shashank S Mogaveera, Simon
-  Richter, Souma, Srujith A Poojary, Srujith Poojary, Sven Weiland,
-  Szymon Wilczek, Tanga Joris, Tilak Kumar, tsukasa inoue, Tyrie
-  Vella, Wolfgang Kritzinger, Yongqiang Tian, and Yusuke Hayashi.
-
-Returning contributors who helped this release are as follows.
-Thanks for your continued support.
-
-  Adrian Ratiu, Aleksei Sviridkin, Anders Kaseorg, Andy Koppe,
-  Beat Bolli, brian m. carlson, Brigham Campbell, Caspar Duregger,
-  Christian Couder, Colin Hinton, Colin Stagner, Collin Funk, D. Ben
-  Knoble, Derrick Stolee, Elia Pinto, Eli Barzilay, Elijah Newren,
-  Eric Sunshine, Florian Schmidt, Harald Nordgren, Hardik Kumar,
-  Isabella Caselli, Jacob Keller, Jeff King, Johannes Schindelin,
-  Johannes Sixt, Jon Simons, Julia Evans, Junio C Hamano, Justin
-  Tobler, Kaartic Sivaraam, Karthik Nayak, K Jayatheerth, Koji
-  Nakamaru, Kristofer Karlsson, Kristoffer Haugsbakk, Lucas Seiki
-  Oshiro, Luke Martin, Matt Hunter, Michele Locati, Miklos Vajna,
-  Mirko Faina, Omri Sarig, Patrick Steinhardt, Paul Tarjan, Philippe
-  Blain, Phillip Wood, Pushkar Singh, René Scharfe, Shardul Natu,
-  Siddharth Shrimali, SZEDER Gábor, Tamir Duberstein, Taylor Blau,
-  Thomas Bachem, Todd Zullinger, Toon Claes, Torsten Bögershausen,
-  Tuomas Ahola, and Yoichi NAKAYAMA.
-
-[*] We are counting not just the authorship contribution but issue
-    reporting, mentoring, helping and reviewing that are recorded in
-    the commit trailers.
-
-----------------------------------------------------------------
-
-Git v2.98 Release Notes (draft)
-===============================
-
-This is meant to be the antepenultimate release to prepare for the
-long anticipated Git 3.0 which has been vaporware for so long.
-
-
-UI, Workflows & Features
-------------------------
-
- * The experimental 'git history' command has been taught a new 'squash'
-   subcommand to fold a range of commits into a single commit, with any
-   descendants replayed on top.
-
- * A new hook 'report' is added to 'git receive-pack', which runs after
-   reference updates and allows the server to filter or modify the
-   packet-line status report sent back to the client.
-
- * The terminology regarding reference storage formats has been unified
-   across command-line options, environment variables, configuration
-   variables, and source code, standardizing on the phrase "ref storage
-   format" (e.g., `--ref-storage-format`, `'GIT_REF_STORAGE_FORMAT'`).
-   Additionally, the `--ref-storage-format` option has been updated to
-   accept payloads in the form `<format>://<payload>`.
-
- * The build-time knob 'USE_NSEC' for nanosecond stat precision has been
-   converted to a runtime configuration 'core.useNanosec', allowing
-   distributions to bundle one binary that adapts to filesystem
-   capabilities dynamically.
-
- * The command-line completion script (in 'contrib/') has been taught
-   to complete the 'repair' subcommand for 'git worktree'.
-
- * Various documentation files have been updated to use explicit
-   '<<TARGET,TARGET>>' AsciiDoc cross-references instead of plain text
-   references.  This improves rendering on the web and avoids broken
-   links when manual pages are included into other pages.
-
- * The 'git var' command has been updated to output individual components
-   of the author and committer identities, take multiple keys on the
-   command-line, and support NUL-delimited output with the '-z' option.
-
- * The 'git-contacts' program (in contrib/) has been taught to read
-   patches from the standard input stream when an explicit dash ('-') is
-   passed in place of a file.
-
- * The @{upstream} notation had short-hand @{u} from the beginning,
-   and @{push} learned corresponding @{p} to match.
-
- * The 'format-patch' command has been updated with options to
-   configure notes specifically for range-diff output, allowing them to
-   differ from the notes displayed on the patches themselves.
-
- * Validation of the 'fetch.followRemoteHEAD' configuration variable
-   has been deferred to when it is actually used, preventing irrelevant
-   warnings during 'git fetch' invocations that do not consult it.
-
- * "git status" now suggests to use 'git merge --continue', not 'git commit',
-   when done with conflicts during a 'git merge'.
-
- * A new 'uploadpack.lazyFetchTrusted' configuration variable has been
-   introduced to allow 'upload-pack' to lazily fetch missing objects from
-   configured promisor remotes when serving trusted repositories.
-
- * Unicode character width table has been updated to match
-   Unicode 18 announced on 2026-09-16.
-
- * When recreating a merge conflict using 'git checkout -m', the
-   original conflict labels (such as branch names) were lost and
-   replaced with generic ones.  The merge machinery has been updated to
-   record the original labels in '.git/MERGE_LABELS', allowing 'git
-   checkout -m' to restore them.
-
- * The git history command and its subcommands have been updated to
-   honor the commit.gpgSign configuration variable and accept the
-   --gpg-sign and --no-gpg-sign command-line options, ensuring both
-   rewritten commits and their replayed descendants are
-   cryptographically signed by the committer.
-
- * The progress message emitted by the 'delta-islands' subsystem has
-   been updated to use the Q_() macro, allowing translators to properly
-   handle plural forms based on the number of islands marked.
-
- * 'git blame' and 'git annotate' have been updated to automatically
-   use the '.git-blame-ignore-revs' file from the working tree (or
-   'HEAD:.git-blame-ignore-revs' in bare repositories) as the default
-   ignore list if it exists, and the parser has been hardened.
-
- * The earliest part of 'man git' has been rewritten to explain various
-   ways to use 'git help' to get help.
-
- * The conditional configuration inclusion mechanism via 'includeIf'
-   has been extended to support matching the machine's hostname, and
-   the system's hostname as seen by Git can now be queried using 'git
-   var GIT_HOSTNAME'.
-
- * The hint printed when tracking configuration fails to be written has
-   been corrected to produce a valid remote-tracking branch name.
-
- * The 'git switch' and 'git checkout' commands have been updated to
-   complete the branch switch instead of aborting when the tracking
-   configuration fails to write, matching the behavior of 'git push -u'.
-
- * The hook.<event>.enabled configuration variable has been extended to
-   also disable traditional hookdir hooks in addition to configured
-   hooks.  In addition, the hook configuration parser has been updated
-   to treat missing values for boolean variables like enabled and
-   parallel as true.
-
- * The advice subsystem has been updated to suggest using the
-   '--global' option when recommending a command snippet to squelch
-   future advice messages, since global configuration is generally
-   more appropriate for user-level preferences than per-repository
-   settings.
-
- * The command-line completion for 'git stash' has been updated to
-   dynamically discover subcommands and to correct a Zsh-specific
-   formatting issue where stash references were improperly unquoted.
-   Additionally, the deprecated 'save' subcommand has been removed from
-   completions and synopsis documentation.
-
- * A new user manual page on how to resolve merge conflicts has been
-   introduced, and other commands that could encounter conflicts have
-   been updated to link to it.
-
- * The error message given when pathname is too long has been updated
-   to use the pluralized translation function, Q_().
-
- * The obsolete 'gittutorial-2' documentation and all references to it
-   have been removed from the documentation tree and 'command-list.txt'.
-
- * The output of 'git repo info' has been updated to use
-   'references.storageFormat' instead of 'references.format' for
-   consistency with recent ref-storage-format terminology updates.
-
- * The object storage format has been made configurable via the
-   'extensions.objectStorage' configuration variable, allowing users
-   to specify the storage backend and an optional payload, mirroring
-   the design of 'extensions.refStorage'.
-
- * The test script 't0001-init' has been updated to avoid piping the
-   output of 'git version' directly into 'sed', ensuring command failures
-   are properly caught.
-
- * The commit-graph fuzzer has been updated to supply a placeholder
-   '.gitdir' to the repository. This prevents early failures when
-   prepare_repo_settings() is called, allowing the fuzzer to proceed and
-   test optional chunks such as generation data and Bloom filters.
-
- * Test updates (in 't5300') to use the 'test_path_is_file' helper for
-   checking file existence.
-
- * A test script has been updated to use the test_path_exists helper
-   instead of a raw test -e command, improving diagnostic output on
-   failure.
-
- * Tests for the option precedence of '--allow-onelevel' and its
-   negated form have been added to 'git check-ref-format',
-   establishing the current behavior before a planned migration to the
-   'parse_options()' API.
-
- * The documentation for SSH signature verification has been updated to
-   clarify that key lifetime checks depend on spoofable dates.
-
- * The output from 'git init' has been corrected to display the
-   absolute path of the created repository, addressing a recent
-   regression.
-
- * The beginner's tutorial in 'gittutorial.adoc' has been rewritten to
-   focus on a minimal set of commands needed to create a repository,
-   make commits, and push to a remote host, optimizing for a quick
-   one-hour learning experience.
-
- * The 'simple' push resolution in 'git rev-parse @{push}' has been
-   updated to mirror the behavior of 'git push'. When the configured push
-   remote differs from the fetch remote, it now resolves to the branch of
-   the same name on the push remote instead of failing.
-
- * A new document, gitsecurityboundary(7), has been added to clarify
-   the security boundaries Git guarantees and the responsibilities of
-   the user, aiming to provide a clear reference for what constitutes a
-   security vulnerability in Git.
-
- * The configuration file writing machinery has been updated to inspect
-   the permission bits of the original configuration file and refrain
-   from overwriting a read-only file using its lockfile renaming
-   mechanism.
-
- * The remote helper documentation for the 'pushcert' option has been
-   updated to mention that it can also take 'if-asked', reflecting the
-   existing implementation in the code.
-
- * The documentation for 'git branch' has been updated to consistently
-   use 'git switch -c' instead of 'git checkout -b' in its examples,
-   aligning with the earlier promotion of 'git switch'.
-
- * The command line completion script (in contrib/) has been taught to
-   complete the '--[no-]graph-indent' and '--graph-lane-limit' options of
-   'git log'.
-
- * The documentation on partial clone has been updated to describe the
-   order in which promisor remotes are tried when fetching missing
-   objects.
-
- * Outdated cross-references to the 'INCOMPATIBLE OPTIONS' section in the
-   'git rebase' documentation have been removed, and a missing one for
-   the '--onto' option has been added.
-
- * The 'EXAMPLES' section of the 'git diff' manual page has been
-   rewritten to use a more readable cheat-sheet format, incorporating
-   commonly used examples while preserving historical ones.
-
- * The terminology in the documentation and tests has been updated to
-   consistently distinguish between root refs (like 'HEAD' and
-   'ORIG_HEAD' that are stored in the ref backends) and pseudorefs
-   (like 'FETCH_HEAD' and 'MERGE_HEAD' that are not).
-
- * The 'git repo info' command has been taught more keys to output paths
-   of various repository components, such as the working tree,
-   superproject working tree, index, and prefix, supporting both absolute
-   and relative path formats.
-
- * 'git ls-remote' has been taught a new '--show-object-format' option
-   to output the hash algorithm learned from the remote during the
-   handshake, helping to identify the object format of empty
-   repositories.
-
- * A few API around a tree object have been upgraded to use size_t
-   instead of unsigned long to express its size.
-
- * The "files" object database transaction backend has been updated to
-   create its temporary object directory eagerly when a transaction
-   starts, rather than lazily on the first loose object write when
-   batched fsync is enabled.
-
- * check_removed() in 'diff-lib.c' has been taught to return early
-   after fake_lstat() when 'CE_FSMONITOR_VALID' is set, skipping the
-   redundant has_symlink_leading_path() check just like preload_index()
-   and refresh_cache_ent() already do.
-
- * The guideline in 'Documentation/CodingGuidelines' discouraging
-   "clever tricks" such as using the '!!' operator with arithmetic
-   constructs has been removed, as normalizing a value to 0/1 with '!!'
-   is standard practice across the codebase.
-
- * A stale reference in 'Documentation/MyFirstContribution.adoc' has
-   been updated from 'po/README' to 'po/README.md'.
-
- * A Markdown-formatted link has been converted to AsciiDoc URL macro
-   syntax in 'Documentation/MyFirstContribution.adoc'.
-
- * A missing closing parenthesis in the usage example comment of
-   'compat/win32/lazyload.h' has been added.
-
- * A code comment above verify_filename() in 'setup.c' has been
-   updated to replace the incorrect word "inexisting" with
-   "non-existent".
-
- * The configuration variable credentialStore.lockTimeoutMS has been
-   renamed to credentialStore.lockTimeout because the time unit is
-   redundant in the context of lock timeout variables, since all the
-   other lock timeout variables consistently measure their duration in
-   milliseconds.
-
-
-Performance, Internal Implementation, Development Support etc.
---------------------------------------------------------------
-
- * The setup of alternates has been deferred to object database
-   creation time during clone, which drops the unused ad-hoc alternate
-   writing API, simplifying the object database backend interface.
-
- * Updates to Coccinelle semantic patches to correctly handle the
-   'FREE_AND_NULL()' macro and avoid generating broken transformations
-   for negated pointer checks.
-
- * The 'Makefile' has been taught to precompile 'git-compat-util.h' to
-   speed up overall compilation, while excluding sources that do not
-   include the compatibility header.
-
- * The can_all_from_reach() and can_all_from_reach_with_flag()
-   functions have been updated to accept a repository context,
-   preventing bugs where submodule merging incorrectly reads from the
-   superproject's commit-graph.
-
- * The error reporting machinery in the WinANSI compatibility layer has
-   been simplified to pass the exact Windows error code and correctly
-   format arguments for fatal errors.
-
- * The Debian 12 CI job has been updated to skip a half-auth clone test
-   that occasionally fails due to a bug in the packaged curl version
-   handling early HTTP/2 responses.
-
- * The CI script has been updated to check for one-indexed slice numbers
-   when deciding to run unit tests on Windows, mirroring the behaviour in
-   the modern GitHub and GitLab workflows.
-
- * The Windows GitLab CI job has been updated to provision and use the
-   GCC-targeting Rust toolchain for MinGW builds, fixing job failures
-   caused by incomplete Rust setup and missing linker support.
-
- * The external merge driver in 'git merge' now uses the tempfile API
-   to create its temporary files.  This ensures that these temporaries
-   are reliably cleaned up even when the merge driver or its parent Git
-   process is terminated abruptly.
-
- * The performance test for `git fetch` pack-dir rescans has been
-   updated to use the `--no-deref` option when cleaning up
-   remote-tracking branches.  This prevents `git update-ref` from
-   failing with a multiple updates error when both a symref and its
-   target are deleted in the same transaction.
-
- * The build configurations for Meson have been optimized to avoid
-   recompiling HTTP sources multiple times and to utilize precompiled
-   headers for test-helpers and unit tests, reducing clean build times.
-   Additionally, the shell completion tests and GitLab CI MSVC runner
-   jobs have been fixed.
-
- * The handling of index conflicts in 'git stash apply --index' has
-   been optimized.  Instead of relying on expensive external
-   subprocesses using 'git diff-tree' and 'git apply', the index is now
-   merged in-core using the merge-ort machinery, which fixes a
-   concurrent lock file issue with autostash.
-
- * The parse-options API has been updated to support grouping
-   subcommands, and the 'git refs' command has been updated to use this
-   new feature to categorize its subcommands in its help output.
-
- * Fix definition for the "--all" option to use symbolic constant
-   in the options[] array passed to parse_options API.
-
- * The shell quoting of a lazy prereq script was quoted incorrectly and
-   allowed variables dereferenced at the wrong moment, breaking the
-   curl version detection.
-
- * The requirement for a 'SYNOPSIS' section in section 7 manual pages
-   has been relaxed by updating the linter script, and dummy
-   'SYNOPSIS' sections from existing section 7 documentation have been
-   removed to improve the rendered output
-
- * A test script (t0450) has been updated to use the test_path_is_file
-   and test_path_is_missing helper functions, which provides better
-   diagnostic output on failure.
-
- * The routine that rewrites the packed-refs file has been optimized to
-   directly pass unmodified reference records verbatim to the output
-   via fwrite(3p), instead of redundantly re-formatting them with
-   fprintf(3p).
-
- * The fetch.writeCommitGraph behavior has been optimized to
-   incrementally update the commit graph using only the newly fetched
-   commits as seeds.  This avoids a full reachability scan of all
-   references and drastically reduces the post-fetch commit-graph
-   update time for repositories with many references.
-
- * The odb_source API has been refactored to make alternates an
-   implementation detail of the files backend instead of managing them
-   at the core object database layer.
-
- * The test for verifying a signed tag with a missing key has been
-   updated to point GNUPGHOME to an unused directory rather than
-   deleting the active gpghome directory, working around a flaky rm
-   failure caused by the background gpg-agent observed on Alpine.
-
- * CI on GitHub Actions gets a better annotation experience.  Leak test
-   scripts are stopped at their first failure with --immediate to
-   prevent flooding the log, and failures are correctly annotated with
-   their file and line number.
-
- * The repository initialization sequence has been refactored to treat
-   the repository object passed to create_repository() purely as an
-   out-parameter.
-
- * The object database "files" backend has been optimized to check
-   packfiles across all alternate object directories before falling
-   back to checking loose objects, significantly reducing the number of
-   'stat(3p)' system calls.  Additional refactoring drops the generic
-   'local' flag from the object database source interface in favor of
-   backend-specific fields, and simplifies the retry loop for missing
-   objects.
-
- * The lazy prerequisite set-up script can be fed as a here-doc, just
-   like test_expect_{success,failure} scripts these days.
-
- * The 'git bundle create' command has been updated to initialize the
-   revs_copy structure at declaration. This prevents a potential crash
-   caused by reading uninitialized stack memory during cleanup when an
-   unrecognized argument is provided.
-
- * The macOS CI jobs have been updated to use a mixture of 'macos-15' and
-   'macos-latest' images, as the 'macos-14' hosted runner image is being
-   deprecated by GitHub.
-
- * The test in 't5301' has been modernized to use the
-   'test_path_is_file' helper instead of the raw 'test -f' command.
-
- * The Makefile has been updated to explicitly pass '--target-dir
-   target' to 'cargo' when building the 'gitcore' library, fixing a
-   link error that occurs when the user has a custom target directory
-   configured via 'CARGO_TARGET_DIR' or their Cargo configuration.
-
- * A test script ('t2104') has been updated to avoid piping the output of
-   a 'git' command into another command, which would hide its exit code.
-
- * The creation of '.keep' lockfiles during object database
-   transactions has been deferred to commit time, explicitly managing
-   the lockfiles within the files backend rather than relying on
-   'git-index-pack', to prevent race conditions that could lead to
-   concurrent lockfiles being erroneously deleted.
-
- * The connectivity check in 'git fetch' and 'git receive-pack' has
-   been optimized with an alternative incremental mode, available via
-   'transfer.connectivityCheck=incremental'.  Instead of walking the
-   full object closure of the boundary commits, it compares the trees
-   of incoming commits against their trusted parent trees, skipping
-   unchanged subtrees.
-
- * The verbose "Checking connectivity" message in 'git fsck' has been
-   updated to use the pluralizing translation macro.
-
- * The messages 'git checkout' prints to describe orphaned commits and
-   multiple references have been updated to use the Q_() macro, allowing
-   translators to use the correct plural forms for numbers greater than
-   one.
-
- * The 'rerere' subsystem has been libified to remove its dependency on
-   the global 'the_repository' state and global tracking variables,
-   allowing it to operate correctly in multi-repository contexts.
-
- * The test script 't0081-find-pack.sh' has been updated to use the
-   'test_path_is_file' helper instead of the raw 'test -f' command.
-
- * The documentation on contributing has been updated to emphasize the
-   importance of discussing review feedback before sending the next
-   iteration, and the section on sending an updated version has been
-   moved to appear after the discussion of the review process.
-
- * The global state 'the_repository' in 'diffcore-rename.c' has been
-   removed by utilizing the repository pointer available within the
-   'diff_options' context structure.
-
- * The 'unit-test' runner has been taught to safely ignore the
-   '--long-tests' ('-l') option, preventing it from failing when the
-   same compatibility arguments are passed to both unit and
-   integration tests.  The list of ignored arguments has also been
-   sorted.
-
- * The unused 'USE_THE_REPOSITORY_VARIABLE' macro has been removed from
-   'diffcore-break.c'.
-
- * The coding guidelines have been updated to officially allow the use
-   of C99 compound literals, as the test balloon has been flying
-   without issues since late 2024.
-
- * A test script 't7104' has been modernized to use 'test_path_is_file'
-   instead of 'test -f'.
-
- * The 'git status' command has been optimized to acquire the index
-   lock only when writing the updated index, rather than holding it
-   during the entire working tree traversal, avoiding lock
-   contention. Index validation has also been improved to use stat
-   data to detect concurrent modifications when 'index.skipHash' is
-   enabled.
-
- * The 'bundle-uri' subsystem has been updated to stop using the global
-   'the_repository' variable by passing down the repository context to
-   helper functions, allowing the removal of the
-   'USE_THE_REPOSITORY_VARIABLE' macro.
-
- * The tag backfilling negotiation in 'git fetch' has been updated to
-   explicitly include the in-flight fetched tips as 'haves', preventing
-   the server from resending objects when batched reference updates are
-   used.
-
- * The GitLab CI configuration has been updated to disable shallow clones
-   for the 'check-whitespace' and 'check-style' jobs by setting
-   'GIT_DEPTH' to 0, preventing them from failing on large merge requests
-   that exceed the default shallow clone depth.
-
- * The 'git multi-pack-index write' command has been updated to silently
-   return success when there are no object entries to index. This avoids
-   writing empty 'multi-pack-index' layers, which previously caused
-   subsequent incremental midx writes using the '--bitmap' option to fail
-   when attempting to load the missing reverse index.
-
- * Use of "test -e" and "! test -e" in t5402 have been updated
-   to use test_path_exists and test_path_missing.
-
- * The prune_packed_objects() API and its callbacks have been updated to
-   take a 'struct repository' pointer instead of relying on the global
-   'the_repository' variable, moving the subsystem closer to being fully
-   libified.
-
- * The 't1467-refs-rename.sh' test script has been updated to use the
-   'test_must_fail' helper instead of the '!' operator when checking for
-   expected command failures, ensuring that crashes are not silently
-   ignored.
-
- * Various cleanups in the 'commit-graph' builtin command, removing
-   global state and updating to not rely on the implicit
-   'the_repository' variable, in preparation for making the
-   commit-graph subsystem pluggable.
-
- * Various functions and data structures that no longer need to be
-   globally visible, such as those exposed for the now-removed
-   'recursive' merge strategy, have been made file-scope static or
-   removed entirely to shrink the public API surface.
-
- * The 'range-diff' command has been updated to use the repository
-   context pointer from 'diff_options' instead of relying on the global
-   'the_repository' and 'the_hash_algo' variables, as part of the
-   libification effort.
-
- * The test environment setup in the CI scripts has been consolidated and
-   deduplicated to remove redundancies and simplify test flag management.
-
- * The process of parsing command-line options in commands that perform
-   an early scan over their arguments has been unified using a new
-   early-scan sub-API. The 'git fast-import' command has been converted
-   to use this API, safely parsing and skipping known options taking
-   separate values to prevent logic bugs.
-
- * The temporary object directory migration logic, used for batch
-   fsyncing, has been updated to correctly merge the loose object index
-   file ('loose-object-idx') when migrating to the primary object
-   directory, fixing a migration failure when a compatibility hash is
-   enabled.
-
- * The connectivity check algorithm has been updated to ignore
-   replacement objects, aligning its behavior with operations like 'fsck'
-   and 'pack-objects' that also require the original underlying objects
-   to be present.
-
- * The 'struct repo_config_values' structure has been documented to
-   explicitly discourage adding new members to it, pending a wider
-   cleanup of repository configuration and settings.
-
- * The code in 'git pack-objects' used to truncate object sizes on
-   platforms where 'long' is 32-bit but 'size_t' is larger (like 64-bit
-   Windows) when handling large objects exceeding 4GiB, which has been
-   corrected by using 'size_t' and 'off_t' appropriately.
-
- * The index loading and refreshing logic in 'git stash create' and 'git
-   stash push' has been optimized by eliminating redundant change
-   detection checks and preload_index() calls, saving several lstat()
-   calls per changed path.
-
- * The 'path-walk' traversal has been corrected to allow revisiting paths
-   from tagged trees by removing processed paths from the queue
-   suppression set, ensuring objects introduced by tagged trees at
-   previously visited paths are no longer skipped.
-
- * The git annotate command has been simplified to pass its arguments
-   down to git blame unchanged, as the redundant string array
-   manipulation was causing an issue with --git-completion-helper.
-
- * The 'SubmittingPatches' document has been updated to discourage the
-   anti-pattern of adding a failing test in one commit and fixing it in
-   a subsequent one, advising contributors to combine the test and fix
-   into a single commit for easier review
-
- * The object database alternate iteration code has been updated to avoid
-   listing the repository's own refs as alternate refs.  This fixes a
-   significant performance issue where hidden refs were being loaded
-   unnecessarily during the connectivity check in 'git-receive-pack(1)'.
-
- * Various refactoring patches around the commit-graph writing code have
-   been applied to modernize interfaces and consolidate parameters into a
-   single options structure, in preparation for pluggable commit-graph
-   backends.
-
- * CodingGuidelines has been updated to state that Perl 5.26.0 is
-   required these days, which is the case since late 2024.
-
- * The 'NO_PARSEOPT' macro has been removed from a few commands that have
-   migrated to use the parse_options() API, so that they will be included
-   in the output of 'git --list-cmds=parseopt' for shell completion, and
-   'git fast-import' has been updated to handle shell completion requests
-   without blocking on standard input.
-
- * The handling of reference and object storage formats has been enhanced
-   to properly support formats carrying payloads. Leading directories are
-   now created automatically when initializing storage backends on disk,
-   and the testing framework has been updated to allow running tests with
-   a non-default object storage format.
-
- * The 'unpack-objects' tool has been fixed to use 'size_t' instead of
-   'unsigned long' when streaming large blobs, preventing size
-   truncation on Windows.  The setup for 't5608' has also been updated
-   to correctly synthesize packs larger than 2GB, with new assertions
-   added to ensure the packs are indeed that large.
-
- * The low level functions in the unpack-trees API have been updated to
-   rely on the repository instance pointed at by the 'struct
-   index_state' and 'struct unpack_trees_options' variables instead of
-   implicitly depending on the global 'the_repository'.
-
- * The test for worktree removal in 't/t2403-worktree-move.sh' has been
-   modernized to use the 'test_path_is_dir' helper instead of the raw
-   'test -d' shell command.
-
- * The 'merge.c' code has been updated to eliminate its reliance on the
-   global 'the_repository' and 'the_hash_algo' variables by passing down
-   the repository context already available to its entry points.
-
- * The merge-blobs subsystem has been updated to remove its reliance on
-   the global the_repository variable by threading the repository
-   context available from the index_state down to its helper functions.
-
- * A test script has been modernized to use 'test_path_is_file' and
-   'test_path_is_missing' helpers.
-
- * The technical documentation for the parse-options API has been
-   updated to include descriptions for various missing flags and
-   macros.
-
- * The client-side refspec matching during 'git push' has been
-   optimized by replacing linear traversals with string map lookups,
-   speeding up pushes with lots of delete refspecs against a server
-   with many advertised refs.
-
- * The index writer has been taught to check the untracked cache
-   against the filesystem when an FSMonitor trivial response is
-   received, preventing commands like 'git add' from saving a new token
-   while leaving stale untracked cache entries intact.
-
- * The test helper used for generating large files with repeated bytes
-   has been updated to avoid slow 'tr' performance on macOS. A new
-   'test-tool genbytes' now generates repeated bytes natively, replacing
-   the 'genzeros | tr' pipeline in several tests.
-
- * The GitLab CI and testing frameworks have been optimized to reduce
-   execution time, bypassing some intermediate artifact extraction and
-   redundant processes, and utilizing reftables to speed up tests
-   dealing with large number of references.
-
- * The test for 'git worktree prune' in 't2401' has been updated to
-   avoid using 'sed' string substitution to mutate worktree paths,
-   fixing a failure when the trash directory path itself contains the
-   substring 'w2'.
-
- * The layout of 'struct commit' has been rearranged to eliminate padding
-   bytes, reducing its memory footprint by 8 bytes per allocated commit
-   on 64-bit platforms.
-
- * The unused declaration of peel_iterated_oid() and its associated
-   comment have been removed from the 'refs.h' header, as the function
-   itself was dropped in an earlier commit.
-
- * Various tests have been updated to use 'test_must_fail' instead of
-   the '!' operator for git commands. This ensures that crashes are
-   correctly reported as test failures rather than being treated as
-   expected command failures.
-
- * The code in 'http-backend.c' used to make a preliminary pass to
-   count the number of packs in the repository to optimize the size of
-   a buffer allocation, which has been removed as the size computation
-   undercounted for SHA-256 repositories and the buffer grows itself
-   just fine.
-
- * The missing-tree test in 't0410' has been cleaned up to avoid
-   dropped exit codes and hardcoded assumptions about the length of
-   object names.
-
-
-Fixes since v2.56
------------------
-
- * Updates to Coccinelle semantic patches to correctly handle the
-   'FREE_AND_NULL()' macro and avoid generating broken transformations
-   for negated pointer checks.
-   (merge 32814b69d0 jc/cocci-free-updates later to maint).
-
- * The files backend has been updated to avoid unconditionally locking
-   the 'packed-refs' file when deleting a root ref (which are never
-   packed).
-   (merge d8e4585822 ak/refs-files-root-ref-lock later to maint).
-
- * The server-side protocol v2 response order for 'wanted-refs' and
-   'shallow-info' has been swapped to match the client's expectation,
-   fixing a fetch failure when the server has 'uploadpack.allowRefInWant'
-   enabled and the client performs a shallow fetch.
-   (merge 191740edaa rr/upload-pack-swap-shallow-wanted-ref later to maint).
-
- * Assorted fixes for code paths that are not careful with boundary and
-   error conditions.
-   (merge c88341b7e1 js/coverity-fixes later to maint).
-
- * A bug in git diff --no-index that mishandled reverse (-R) output
-   when conflicts existed between a file and a directory has been
-   fixed.
-   (merge 9a13b3742b hd/diff-no-index-reverse-fix later to maint).
-
- * 'git pull' has been taught to fail more gracefully instead of
-   segfaulting when lookup_commit_reference() fails on unparseable
-   objects.
-   (merge 38bdda17dd jk/pull-null-merge-head later to maint).
-
- * The sequencer machinery (used by 'git rebase', 'git cherry-pick', and
-   'git revert') has been updated to defer automatic maintenance tasks
-   until the end of the operation, preventing nested 'git commit', 'git
-   merge', and 'exec' commands from triggering GC operations that could
-   contend for locks or delete open packs while the sequence is in
-   progress.
-   (merge eba1a1c5dd tb/rerere-lock-grace later to maint).
-
- * When 'core.fsyncMethod' is set to 'batch', the ODB transaction
-   failed to properly flush large blob packfiles residing in the
-   temporary directory before migrating the directory's contents to the
-   main object store.  The execution sequence has been corrected by
-   performing the packfile flush before the temporary directory
-   migration, averting failure.
-   (merge ef7faa6350 jt/object-file-batch-fsync-fix later to maint).
-
- * The default expiry periods for both reachable and unreachable reflog
-   entries have been corrected from a past regression that swapped
-   them.
-   (merge 60cf500551 ps/reflog-expiry-fix later to maint).
-
- * The directory traversal logic has been updated to correctly evaluate
-   pathspecs for ignored directories containing nested repositories,
-   and has been fortified to gracefully handle null pathspecs during
-   checkout operations.
-   (merge ebc067f3cc rs/dir-skip-nested-repo-fix later to maint).
-
- * The command-line parsing of revision options has been updated to
-   properly distinguish between malformed and unknown options, and to
-   correctly report the name of unknown options after they have been
-   moved during the option parsing process.
-   (merge da2926c8f5 jk/parse-revision-opt-fixes later to maint).
-
- * The documentation for 'git-name-rev' has been updated to refer to
-   object IDs instead of SHA-1, to more accurately reflect that the
-   active hash algorithm is used.
-   (merge b2ab8fccc3 jk/name-rev-update-hash-descriptions later to maint).
-
- * The HTTP transport has been updated to handle changes in recent curl
-   versions that strip credentials from the effective URL, preventing
-   unnecessary credential prompts during redirects.
-   (merge 76524c2604 jk/http-curl-strip-creds later to maint).
-
- * The timestamp used for checking the reflog of a remote-tracking
-   branch during 'git push --force-if-includes' was left uninitialized
-   when the reflog was completely empty, which has been corrected.
-   (merge c84ed3a0ab as/push-force-if-includes-no-reflog later to maint).
-
- * CI resource exhaustion during test runs on GitHub Actions has been
-   mitigated by switching a comparison of a huge output to use a binary
-   comparison, and by capping the parallel jobs on Linux to the number
-   of available CPUs.
-   (merge 4f956cf43a td/ci-large-test-resources later to maint).
-
- * The `t5520` test script has been updated to disable reflog expiration.
-   This prevents test flakiness caused by the auto-maintenance
-   reflog-expire task, which would otherwise immediately expire the
-   test's reflogs due to them carrying hardcoded timestamps from 2005.
-   (merge a68cca9953 tb/t5520-reflog-expire later to maint).
-
- * The internal representation of timezones in the reflog for the
-   reftable format has been fixed to match the specification, which
-   dictates an offset in minutes rather than the parsed "+HHMM" integer
-   representation.
-   (merge e14e2b6cf2 ps/reftable-reflog-timezone later to maint).
-
- * The internal diff and merge machinery has been updated to use
-   standard size_t types rather than signed longs for buffer
-   allocations and offsets, preventing subtle overflow issues on LLP64
-   architectures, and plugging uninitialized memory leaks along error
-   paths.
-   (merge 5b0456361d jk/xdiff-size_t later to maint).
-
- * The documentation for 'git remote set-head' has been updated to
-   clarify that it only modifies the local repository's remote-tracking
-   symbolic reference, and does not alter the target remote
-   repository's own 'HEAD'.
-   (merge c5f8f60719 mg/doc-remote-set-head later to maint).
-
- * The commit map populated from the state branch in 'git
-   filter-branch' has been corrected to parse the map using the
-   original-to-rewritten order.
-   (merge 4811dabed7 gm/filter-branch-state-map-fix later to maint).
-
- * The documentation for core.pager has been updated to provide
-   examples of overriding the LESS environment variable for custom
-   pagers by prefixing the pager command in the configuration.
-   (merge c7860da7db tz/doc-override-less-env later to maint).
-
- * Closing a packfile did not evict the entries belonging to it from
-   the delta base cache, which could lead to data corruption when a
-   newly allocated packfile happened to reuse the same memory address.
-   The cache eviction logic has been updated to remove these stale
-   entries upon closing a pack
-   (merge 8d596ea8e7 ps/packfile-stale-delta-base-cache-fix later to maint).
-
- * A boundary check in 'git fsck' against the big file threshold has
-   been corrected to prevent bogus corruption reports on packed objects
-   whose sizes exactly match the threshold.
-   (merge a9456705f1 ps/pack-check-bigfile-threshold later to maint).
-
- * The 'from' command in 'git fast-import' has been updated to
-   correctly resolve references to newly created commits and tags by
-   checking the internal object table, preventing a crash when the
-   objects are not yet available in the object database.
-   (merge c1cdd3151e mb/fast-import-reference-pending later to maint).
-
- * The branch decoration logic in the sequencer has been updated to use
-   an allocated buffer for the HEAD reference name, preventing it from
-   being clobbered when evaluating branches checked out in other
-   worktrees.
-   (merge 56e490a9b5 ak/sequencer-head-refdup later to maint).
-
- * Various CI jobs have been updated to use modern OS images, drop dead
-   code, and remove redundant jobs. Support for Python 2 in CI has been
-   removed, and the linux-TEST-vars job has been renamed to
-   linux-feature-testbed.
-   (merge 3fff230cf5 ps/ci-housekeeping-and-modernizations later to maint).
-
-
- * Instead of failing to record conflicts to be resolved immediately,
-   wait while "rerere gc" is ongoing.
-   (merge 5f6b6aa3ab tb/rerere-wait-for-merge-rr-lock later to maint).
-
- * The '--dry-run' option of 'git repack --drop-filtered' used to
-   actually rebuild packs and delete redundant ones, which has been
-   corrected to only list the candidates without making changes.
-   (merge facedc705c ss/repack-drop-filtered-dry-run later to maint).
-
- * The internal write_index_as_tree() function has been updated to
-   take the index lock gently. This allows it to skip the optional
-   cache-tree write-back when the lock is held by another process,
-   preventing commands like 'git rebase' from dying due to background
-   tasks holding the lock.
-   (merge 440b7035bb sw/cache-tree-ignore-locked-index later to maint).
-
- * The internal config file parser has been updated to treat the
-   content read from a blob as a sequence of unsigned bytes, preventing
-   bytes with the high bit set from being mistakenly interpreted as
-   'EOF'.
-   (merge 074aaaf4f0 of/config-buf-fgetc-unsigned later to maint).
-
- * The ZIP archive creation code has been updated to omit the 'UT'
-   extended timestamp extra field when the commit time exceeds the
-   32-bit positive signed integer limit, avoiding integer wraparound
-   for dates past the year 2038.
-   (merge 24e00cde86 rs/archive-zip-omit-out-of-range-mtime later to maint).
-
- * The loose refs cache in the files backend has been updated to avoid
-   caching root refs (like 'HEAD'), preventing them from being omitted
-   from subsequent iterators that explicitly request them when a
-   previous iterator populated the cache without them.
-   (merge 7f4e8cd956 ak/refs-files-root-refs-cache later to maint).
-
- * The --dry-run option of git reflog expire has been corrected to
-   report "would prune" instead of "prune" when refs are named on the
-   command line, bringing it in line with the behavior of the --all
-   option.
-
- * A test in 't1450-fsck.sh' failed on older macOS when overwriting a
-   read-only loose object, which has been corrected by using 'mv -f'.
-   (merge 830758c33a tb/t1450-use-mv-f later to maint).
-
- * The CI workflow has been updated to pin GitHub Actions to their full
-   commit IDs rather than version tags, which secures the CI
-   environment against potential supply-chain attacks.
-   (merge 10df2126aa tb/ci-pin-actions later to maint).
-
- * The CI scripts have been updated to fail the build immediately when
-   optional dependencies like Perforce, Git-LFS, or JGit fail to
-   install, instead of silently skipping their tests.
-   (merge 266e43f1f7 hn/ci-fail-on-missing-deps later to maint).
-
- * The sequencer has been fixed to ensure that the 'REBASE_HEAD' and
-   'AUTO_MERGE' refs are properly removed after a rebase finishes,
-   even when the final pick stops for conflicts and is later resumed
-   or skipped.
-
- * The post-fetch connectivity check in 'git fetch' has been corrected
-   to avoid passing alternate refs as positive revisions during a
-   deepening fetch, plugging a severe performance bug.
-   (merge c741c37a4a iw/connected-deepen-fetch-no-alternate-refs later to maint).
-
- * The object database files backend has been updated to reload
-   alternates when an object lookup fails on retry. This restores a lost
-   capability to find objects moved to a newly added alternate during a
-   concurrent repository rewrite, with caching and deduplication
-   optimizations to avoid performance regressions.
-
- * The configuration parsing in the 'merge-ort' backend has been updated
-   to accept valueless settings for 'diff.renames', 'merge.renames', and
-   'merge.directoryRenames', which are now properly treated as true.
-   (merge 95694f2cf1 tb/merge-ort-valueless-rename-config later to maint).
-
- * Tests in 't5702' that grep the output of 'env' to check for the
-   'GIT_PROTOCOL' environment variable have been updated to explicitly
-   echo the variable instead, making them resilient to quoting changes
-   introduced in newer GNU coreutils.
-   (merge a861abbd6d jk/test-env-quoting-fix later to maint).
-
- * The code in 'git pack-objects' used to truncate object sizes on
-   platforms where 'long' is 32-bit but 'size_t' is larger (like 64-bit
-   Windows) when handling large objects exceeding 4GiB, which has been
-   corrected by using 'size_t' and 'off_t' appropriately.
-   (merge 87c2c94614 ep/pack-objects-streamed-large-blobs later to maint).
-
- * The GitHub Actions CI jobs have been updated to fix breakages caused
-   by the move to Ubuntu 26.04 runner images, including using 'apt-get'
-   instead of 'apt' for stable CLI output, elevating permissions when
-   replacing system binaries, and temporarily pinning the 'linux32' job
-   to Ubuntu 24.04 to avoid seccomp-related networking failures.
-   (merge 0efc4612a5 hn/ci-ubuntu-26.04-fixes later to maint).
-
- * The graph drawing logic has been updated to avoid indenting visual
-   roots when there are columns to their right, which prevents rendering
-   artifacts.
-   (merge c967b353c0 cd/shift-root-in-graph-fix later to maint).
-
- * Various corner cases in the cruft-less MIDX feature have been fixed
-   to ensure reachability closure when writing reachability bitmaps,
-   such as properly retaining cruft packs after incremental repacks or
-   when containing kept packs.
-   (merge 407e999528 tb/repack-cruft-less-midx-corner-cases later to maint).
-
- * Error handling in the object file writing paths has been polished to
-   properly surface failures when 'index-pack' exits abnormally, and to
-   issue a warning rather than failing silently when the cleanup of
-   temporary lockfiles fails.
-
- * The Cirrus CI configuration file has been deleted, as the service
-   was shut down and the configuration is no longer functional.
-
- * The abbreviation of commit IDs in submodule diff headers has been
-   corrected to use the submodule's object database instead of the
-   superproject's, avoiding potential ambiguity.
-   (merge 96909c142c sp/submodule-abbrev-fix later to maint).
-
- * The configuration parser for 'sideband.allowControlCharacters' has
-   been updated to correctly advance past unrecognized values,
-   preventing an infinite loop when an unknown control character
-   keyword is encountered.
-
- * A regression where 'git grep --recurse-submodules' failed to read
-   nested trees in a submodule has been fixed by passing the correct
-   repository context pointer instead of relying on the global
-   'the_repository' variable. Additional latent bugs where grep_cache()
-   and grep_objects() incorrectly referenced the global state have also
-   been corrected.
-   (merge 8fa399d6f2 ps/grep-recurse-submodules-fix later to maint).
-
- * The 'git imap-send' command has been updated to accept message
-   headers in any order and to match header names case-insensitively,
-   allowing it to properly process messages saved by 'git send-email'.
-   A memory leak in the IMAP tunnel initialization has also been
-   plugged.
-   (merge adb109c851 hn/imap-send-header-fix later to maint).
-
- * Various commands have been updated to check for missing configuration
-   values (where a config key is provided without an '=' sign) to prevent
-   NULL pointer dereferences in config callbacks.
-   (merge 7d792a2562 tb/config-null-values later to maint).
-
- * The loose object cache has been updated to track newly written loose
-   objects to prevent stale cache entries from causing existence checks
-   to fail, which previously caused issues when lazy-fetching missing
-   objects during a partial clone.
-   (merge 6fc023ccfb ps/odb-loose-stale-cache later to maint).
-
- * The command-line parser for 'git for-each-ref' has been updated to
-   assign the default format string after parsing options instead of
-   before, preventing a segmentation fault when the '--no-format'
-   option clears the format.
-   (merge 4011cc6242 aa/for-each-ref-no-format-fix later to maint).
-
- * When a ref points to a missing object, 'git for-each-ref' could
-   abort with a double free if a previous iteration had successfully
-   parsed an object.  This has been corrected by resetting the buffer
-   pointer to NULL at the start of each iteration.
-   (merge b20f82b0fb mb/ref-filter-missing-object-double-free later to maint).
-
- * The performance of 'git log --follow' was severely degraded by a
-   recent enhancement to follow renames across non-linear history.
-   The expensive per-parent rename detection has been made opt-in,
-   enabled via '--follow=merges' or 'log.follow=merges'.
-   (merge 1f8ddba9df mv/log-follow-merge-opt-in later to maint).
-
- * The object graph traversal in 'git repo structure' unnecessarily
-   parsed blobs and tags, and cached fully parsed tree objects in
-   memory.  The object counting logic has been optimized to only parse
-   needed objects and read raw tree buffers for entry counting,
-   drastically reducing its memory footprint and runtime.
-   (merge f5959787cb ps/repo-count-objects-speedup later to maint).
-
- * get_uname_info() assumed any non-zero return from uname(2) was an
-   error, which has been corrected to diagnose only negative returns
-   as errors.
-   (merge eb02a1f84a jk/uname-errors-are-negative later to maint).
-
- * Two variable redirection targets in 't1017' have been double-quoted
-   and formatted without a space after '>' to follow the coding
-   guidelines and fix failures under non-POSIX shells caused by the
-   whitespace in the trash directory path.
-   (merge 7d78739eee jk/t1017-quote-redirection-target later to maint).
-
- * 'git ls-tree --format' has been updated to honor '-z' and emit the
-   '%(path)' placeholder verbatim instead of C-quoting it, matching
-   'git ls-files --format' and the documented behavior.
-   (merge 70da19118c nc/ls-tree-format-z later to maint).
-
- * Other code cleanup, docfix, build fix, etc.
-   (merge e638de60bc kz/doc-add-rm-typofix later to maint).
-   (merge 778c73948a kz/doc-user-manual-typo later to maint).
-   (merge 42017ff979 kh/doc-trailers-cmd-examples later to maint).
-   (merge 49e646f1c9 dk/fix-shattered-io-link later to maint).
-   (merge 154a141f20 hk/config-log-typofix later to maint).
-   (merge 9f825c8f84 cu/doc-api-parse-options later to maint).
-
-----------------------------------------------------------------
-
-Changes since v2.56.0 are as follows:
-
-Abhishek Agarwal (1):
-      for-each-ref: avoid segfault on --no-format
-
-Adrian Ratiu (1):
-      ls-remote: add --show-object-format
-
-Aleksei Sviridkin (1):
-      push: fix --force-if-includes when remote-tracking ref has no reflog
-
-Anders Kaseorg (1):
-      t2401: fix misfiring substitution when path contains w2
-
-Andrew Pleeter (4):
-      var: represent multi-valued variables with a string_list
-      var: add "-z" output mode
-      var: accept more than one variable
-      var: add broken-out identity variables
-
-Andy Koppe (8):
-      sequencer: don't clobber HEAD ref name in worktree lookup
-      Makefile: pin cargo --target-dir to ./target
-      refs/files: keep root refs out of loose ref cache
-      doc: glossary: add root ref and clarify pseudorefs
-      doc: glossary: update per-worktree refs
-      doc: stop calling root refs pseudorefs
-      refs: stop calling root refs pseudorefs
-      t: stop calling root refs pseudorefs
-
-Aniket Gupta (1):
-      fsck: use Q_() for the verbose connectivity message
-
-Ariel Keselman (1):
-      refs/files: avoid packed-refs lock for root ref deletion
-
-Beat Bolli (4):
-      unicode: update the width tables to Unicode 18
-      imap-send: use the OpenSSL API to access the subject alternative names
-      imap-send: use the OpenSSL API to access the subject common name
-      imap-send: move common code into function host_matches()
-
-Brigham Campbell (1):
-      git-contacts: allow inputting patch via stdin
-
-Caspar Duregger (1):
-      graph: do not indent visual roots with columns to their right
-
-Christian Couder (9):
-      promisor-remote: factor out lazy_fetch_objects()
-      setup: extract path_allowlist_apply()
-      upload-pack: read uploadpack.lazyFetchTrusted
-      promisor-remote: prevent infinite recursion when lazy fetching
-      builtin/upload-pack: don't disable lazy fetching on trusted repo
-      parse-options: add parse_options_takes_argument()
-      parse-options: extract lookup_long_opt() from parse_long_opt()
-      parse-options: add early_scan_options()
-      fast-import: use early_scan_options() for --allow-unsafe-features
-
-Christian Noé Ramos López (1):
-      doc: gpg: say which date SSH key lifetimes are checked against
-
-Colin Hinton (1):
-      fetch.c: defer fetch.followRemoteHEAD validation
-
-Colin Stagner (1):
-      ci: ubuntu: use GNU coreutils for dirname
-
-Collin Funk (4):
-      global: constify some pointers that are not written to
-      gpg-interface: remove an unnecessary NULL initialization
-      bloom: remove a misleading const qualifier
-      dir: avoid -Wdiscarded-qualifiers in remove_path()
-
-Cynthia Uche (2):
-      t2104: avoid suppressing git's exit code
-      api-parse-options.adoc: restore a dropped word
-
-D. Ben Knoble (13):
-      meson: expose knob for xmlto relative links in manuals
-      environment: align repo_config_values_init with struct declaration
-      core: convert build-time USE_NSEC into runtime core.useNanosec
-      builtin/stash: remove unused header
-      stash: prepare merge options earlier
-      t3903: test failed "stash apply --index"
-      builtin/stash: merge index in-core
-      doc: fix shattered.io link
-      completion: simplify stash subcommand completion
-      Completion: extract common stash listing code
-      completion: fix Zsh handling of stash names
-      doc: drop usage mentions of "git stash save"
-      completion: drop "stash save" completion altogether
-
-Derrick Stolee (1):
-      path-walk: allow revisiting paths from tagged trees
-
-Dorine Tipo (2):
-      t0410: use rev-parse to get the subtree OID
-      t0410: keep git's exit code in test_grep calls
-
-Elia Pinto (4):
-      pack-objects: use size_t for streamed large blobs
-      pack-objects: use size_t for streamed large blobs
-      tree-walk: use size_t for the size of tree buffers
-      tree: use size_t for the size of parsed trees
-
-Elijah Newren (1):
-      read-cache: reject cache entries with over-long names
-
-Fien Dora (1):
-      t1402: test --no-allow-onelevel option precedence
-
-Grant Moyer (1):
-      filter-branch: fix commit map init from state branch
-
-Haokai Ding (1):
-      diff --no-index: fix -R with file/directory conflicts
-
-Harald Nordgren (23):
-      history: extract helper for a commit's parent tree
-      history: give commit_tree_ext a message template
-      sequencer: share the squash message marker helpers and flags
-      history: add skeleton for squash subcommand
-      history: validate squash revision ranges
-      history: protect branches when squashing a range
-      history: create squashed commits without editing
-      history: support editing squashed commit messages
-      object-name: accept @{p} as short for @{push}
-      ci: annotate leaks and stop a leak-sanitizer script at its first failure
-      ci: point test failures and fixed known breakages at their file and line
-      t7004: check a missing key without deleting gpghome
-      ci: drop quarantine removal for macos perforce binaries
-      ci: fail the build if perforce, git-lfs, or JGit fail to install
-      imap-send: wait for the tunnel command to finish
-      imap-send: accept messages with Subject before Date
-      imap-send: check git send-email copies like other messages
-      imap-send: match header names case insensitively
-      remote: move "simple" @{push} resolution into a helper
-      remote: resolve "simple" @{push} when pushing to another remote
-      ci: use apt-get in the linux32 job
-      install-dependencies: work around a permission problem
-      ci: pin linux32 to ubuntu-24.04 to restore networking
-
-Hardik Kumar (3):
-      t/t1467: use test_must_fail in place of NOT operator
-      doc: config/log: fix typo in git config docs
-      t: use test_must_fail instead of NOT operator
-
-Hussain Sitamouwala (1):
-      doc: describe promisor remote fetch order
-
-Igor Wiedler (2):
-      connected: negate alternate refs in deepening fetches too
-      odb: ignore refs of shallow and grafted alternates
-
-Ilia K (1):
-      fsmonitor: check the untracked cache after a trivial response
-
-Isabella Caselli (3):
-      var: add GIT_HOSTNAME
-      t6500: get hostname from "git var"
-      config: learn the "hostname:" includeIf condition
-
-Jakub Kulik (2):
-      t1017: add missing quotes
-      version: accept positive uname(2) return values
-
-Jeff King (45):
-      revision: avoid reporting known options as unknown on error
-      revision: handle argv movement in parse_revision_opt()
-      http: handle curl stripping creds from effective url
-      merge-ll: catch close() errors when writing external tempfiles
-      merge-ll: use tempfile API for external driver files
-      xdiff: clean up read_mmfile() allocations on error
-      xdiff: replace mmbuffer_t with mmfile_t
-      xdiff: use size_t for buffer sizes
-      xdiff: NUL-terminate buffers read by read_mmfile()
-      merge-ll: use read_mmfile() to read external merge results
-      merge-ll: handle external driver status before reading result
-      merge-ll: report an error when reading external merge results fails
-      t5551: fix quoting in curl version bug prereq
-      test-lib: allow lazy prerequisite snippets as here-docs
-      revision: make handle_dotdot() interface less confusing
-      convert: add const to fix strchr() warnings
-      http: add const to fix strchr() warnings
-      transport-helper: drop const to fix strchr() warnings
-      pager: explicitly cast away strchr() constness
-      run-command: explicitly cast away constness when assigning to void
-      pseudo-merge: fix disk reads from find_pseudo_merge()
-      rev-parse: simplify dotdot parsing
-      skip_prefix(): check const match between in and out params
-      revision: avoid writing to const string for parent marks
-      pkt-line: make packet_reader.line non-const
-      rev-parse: avoid writing to const string for parent marks
-      range-diff: drop const to fix strstr() warnings
-      config: store allocated string in non-const pointer
-      http: drop const to fix strstr() warning
-      ref-filter: factor out refname component counting
-      refs/files-backend: drop const to fix strchr() warning
-      ref-filter: simplify lstrip_ref_components() memory handling
-      git-compat-util: fix CONST_OUTPARAM typo and indentation
-      ref-filter: simplify rstrip_ref_components() memory handling
-      ref-filter: avoid strrchr() in rstrip_ref_components()
-      ref-filter: clarify lstrip/rstrip component counting
-      find_last_dir_sep(): convert inline function to macro
-      ci: bump debian-11 job to debian-12
-      test-lib: allow lazy prerequisite snippets as here-docs
-      t5551: handle trailing slashes in expected cookies output
-      t5563: add missing end-of-line in HTTP header
-      revert: initialize const value
-      curl: add support for curl_global_trace() components
-      http: handle curl stripping creds from effective url
-      t5702: be more resilient to env quoting
-
-Jiri Kuncar (1):
-      pull: avoid segfault when commit lookup fails
-
-Johannes Schindelin (31):
-      wrapper: guard writev_in_full() against signed overflow
-      gpg-interface: make signature-prefix matching length-aware
-      midx: validate incremental MIDX pack IDs
-      rerere: do not record failed conflict resolution data
-      t/unit-tests: check reftable iterator initialization
-      oss-fuzz: handle reftable iterator initialization failures
-      test-read-midx: check midx_fill_entry() result
-      ci(gitlab,windows): provision GNU Rust for SDK-based MinGW builds
-      ci(gitlab,windows): preserve exclusions during dependency setup
-      ci(gitlab,windows): fix Rust setup for GitLab's MinGW build
-      ci(gitlab,windows): provide GNU Rust's host-linker support
-      ci: work around Debian 12's HTTP/2 authentication failures
-      ci(dockerized): raise the PID limit for private repositories
-      ci: work around Debian 12's HTTP/2 authentication failures
-      ci(vs-build): adapt to Visual Studio 2026 default on windows-latest
-      mingw: drop the -D_USE_32BIT_TIME_T option
-      mingw: stop using nedmalloc
-      mingw: only use -Wl,--large-address-aware for 32-bit builds
-      t5564: use a short path for the SOCKS proxy socket
-      checkout: use size_t and st_add() for cache entry length in update_some()
-      read-cache: use size_t and st_add() for cache entry size in read_one_entry_opt()
-      cmake: stop trying to build the reftable and xdiff libraries
-      t1600-index: add expensive tests for over-long tree paths
-      ci(vs-build) make the VS-built git.exe adjust MSYSTEM/PATH
-      Git 2.50.2
-      Git 2.51.3
-      Git 2.52.1
-      Git 2.53.1
-      Git 2.54.1
-      Git 2.55.1
-      Git 2.56.1
-
-Jon Simons (14):
-      p5551: fix repeated runs with update-ref --no-deref
-      SubmittingPatches: avoid add-failing-test-then-fix anti-pattern
-      remote: validate --force-with-lease <refname> argument
-      t/perf: add explicit delete refspec matching test
-      refs: stop using mkpath() in refname_match()
-      remote: use strmap for check_push_refs()
-      send-pack: plug leak upon match_push_refs failure
-      t5408, t5410: test duplicate updates without relying on the client
-      t5408: check refspec order with distinct destinations
-      remote: reject duplicate destinations on an empty remote
-      remote: use strmap for match_explicit_refs()
-      t/perf: measure --force-with-lease in p5516
-      remote: restructure apply_push_cas() loops
-      remote: use strmap for apply_push_cas()
-
-Julia Evans (15):
-      doc: add more AsciiDoc cross-references
-      doc: don't require a SYNOPSIS in section 7
-      status: suggest `git merge --continue`, not `git commit`
-      doc: use `man git` to teach users how to navigate the docs
-      doc: add new gitmergeconflicts man page
-      doc: git-merge: link to new merge conflicts guide
-      doc: git-rebase: link to new merge conflicts guide
-      doc: git-revert: link to new merge conflicts guide
-      doc: git-cherry-pick: link to new merge conflicts guide
-      doc: git-pull: link to new merge conflicts guide
-      doc: remove gittutorial-2
-      doc: remove references to gittutorial-2
-      doc: remove gittutorial
-      doc: add new Git tutorial for beginners
-      doc: git-diff: rewrite EXAMPLES section
-
-Junio C Hamano (47):
-      cocci: remove risky "if (!E) free(E)" conversion
-      cocci: FREE_AND_NULL(E) is safe to call on NULL
-      receive-pack: coccinelle fix
-      advice: give cut-and-pasteable advice to squelch
-      Start Git 2.98 cycle
-      The 2nd batch
-      The 3rd batch
-      The 4th batch
-      checkout -m <path>: cache merge settings
-      The 5th batch
-      The 6th batch
-      GitHub CI: macos-13 images are no more
-      ci: skip CVS and P4 tests in leaks job, too
-      The 7th batch
-      github-ci: update macos jobs from macos-14
-      The 8th batch
-      MyFirstContribution: move "how to send v2" after discussing reviews
-      MyFirstContribution: clarify that "reviewing" is a discussion
-      The 9th batch
-      config: honor file permission bits
-      The 10th batch
-      The 11th batch
-      ident: remove unused author_ident_sufficiently_given()
-      The 12th batch
-      The 13th batch
-      add -i: hide init/clear_add_i_state() functions
-      read-cache: hide refresh_cache_entry()
-      unpack-trees: hide verify_uptodate()
-      The 14th batch
-      repo_config_values: freeze the structure for now
-      The 15th batch
-      branch doc: consistently promote 'switch'
-      The 16th batch
-      The 17th batch
-      unpack-trees: lose USE_THE_REPOSITORY
-      unpack-trees: consistently use "struct index_state *istate"
-      The 18th batch
-      The 19th batch
-      The 20th batch
-      The 21st batch
-      The 22nd batch
-      The 23rd batch
-      CodingGuidelines: !! is not all that exotic
-      The 24th batch
-      The 25th batch
-      The 26th batch
-      Git 2.98-rc0
-
-Justin Tobler (18):
-      object-file: lift ODB reprepare out of packfile flush
-      object-file: flush transaction packfile before migrating objects
-      pack-write: make index-pack output comment hash agnostic
-      pack-write: lift and expose index-pack report parsing
-      object-file: explicitly write ".keep" lockfile
-      object-file: write ".keep" lockfiles during transaction commit
-      loose: use finite timeout when locking "loose-object-idx" file
-      loose: lift loose object index parsing logic into helper
-      loose: lift loose object index writing logic into helper
-      tmp-objdir: merge loose object index when migrating tmpdir
-      object-file: warn on failed unlink
-      object-file: return error on index-pack abnormal exit
-      object-file: rename default transaction prefix
-      object-file: only flush batched fsync writes when enabled
-      tmp-objdir: inline `setup_tmp_objdir()`
-      tmp-objdir: preserve errno when directory creation fails
-      odb/transaction: avoid "ODB" in error messages
-      object-file: create ODB transaction temporary directory eagerly
-
-K Jayatheerth (5):
-      repo: add path.workingtree with absolute and relative suffix formatting
-      submodule: use repository to find superproject
-      repo: add path.superprojectworkingtree with absolute and relative suffixes
-      repo: add path.index with absolute and relative suffixes
-      repo: add path.prefix
-
-Kaartic Sivaraam (5):
-      git-compat-util: add st_add5() helper to detect size_t overflow
-      xdiff: use size_t for merge buffer size computations
-      xdiff: check for overflow when computing merge buffer size
-      unit-tests: reshuffle NOOP arguments to maintain order
-      unit-tests: ignore --long-tests
-
-Karthik Nayak (18):
-      doc: add proc-receive hook info in 'git-receive-pack.adoc'
-      receive-pack: drop static variables to track report status version
-      receive-pack: move message generation to separate function
-      hook: introduce the receive-report hook
-      ci: fix unit tests not running on windows
-      packed-refs: use `fwrite()` when passing refs verbatim
-      base85: cleanup unused debug code
-      base85: introduce a new `chunk_and_encode85()` function
-      test-tool: add command to encode-chunk base85
-      apply: reject binary patches greater than MAX_APPLY_SIZE
-      apply: add tests mismatch in binary patch size
-      commit: rewrite `remove_signature()` to work with multiple signatures
-      fast-import: add safeguard around rewrite-submodules features
-      fast-import: add safeguard around 'export-pack-edges'
-      t5510: cover upstream info update on fetch failure
-      transport: add `transport_options_release()`
-      fetch: advertise fetched refs when backfilling tags
-      api-parse-options: add missing flags and macros
-
-Keryle Fondji (1):
-      archive-zip: refactor 'path too long' error message to use Q_()
-
-Khan Zimov (2):
-      doc: remove unnecessary commas in git-add and git-rm documentation
-      doc: fix typo in user manual
-
-Kristofer Karlsson (14):
-      test-tool read-graph: add commit-info subcommand
-      fetch: write commit-graph using updated refs only
-      Documentation: describe connectivity checking
-      p5413: add perf tests for connectivity check
-      connected: drop dependency on `the_repository`
-      connected: add transfer.connectivityCheck config
-      connected: add incremental connectivity check via rev-list
-      connected: add "auto" connectivity check mode
-      rev-list: ignore replacements in the connectivity check
-      odb: do not list our own refs as alternate refs
-      unpack-objects: pass the size of a streamed blob as size_t
-      t5608: assert that the packs involved really are that large
-      t: add "test-tool genbytes" to avoid slow tr(1) on macOS
-      commit: remove padding from struct commit
-
-Kristoffer Haugsbakk (3):
-      doc: interpret-trailers: fix cmd examples
-      format-patch: simplify get_notes_arg parameters
-      format-patch: learn --[no-]range-diff-notes
-
-Laveesh Bansal (1):
-      builtin/reflog: say "would prune" for named refs with --dry-run
-
-Lorenz Leutgeb (1):
-      doc: remote-helpers: option pushcert if-asked
-
-Maik Riechert (1):
-      diff-lib: skip leading path check for fsmonitor-valid entries
-
-Marc Becker (1):
-      fast-import: allow 'from' to reference new commits and tags by oid
-
-Matt Hunter (1):
-      init: show absolute path of (re)initialized repository
-
-Matthias Goergens (1):
-      doc: remote: say that it only affects the local repository
-
-Mihai Cosma (2):
-      read-cache: verify skipHash index by stat data
-      status: lock the index only to write it
-
-Miklos Vajna (1):
-      log: make --follow following renames for non-linear history optional
-
-Mirko Faina (1):
-      completions: add some missing options for git log
-
-Muhammed Dilshad A (1):
-      t0450: use test_path_is_file and test_path_is_missing
-
-Mustafa Bayar (1):
-      ref-filter: fix double free when an object is missing
-
-Noam Cohen (1):
-      ls-tree: do not quote %(path) with -z
-
-Ogundipe Sola Taiwo (1):
-      t5300: modernize test path checks in t5300
-
-Okhuomon Ajayi (8):
-      delta-islands: use Q_() for island count
-      merge: stop using the_repository
-      merge-blobs: stop using the_repository
-      diffcore-rename: stop using the_repository
-      diffcore-break: remove USE_THE_REPOSITORY_VARIABLE
-      bundle-uri: stop using the_repository
-      range-diff: use diffopt->repo instead of the_repository
-      credential-store: add lockTimeout config option
-
-Olof Fairbrook (2):
-      bundle: do not free uninitialized memory on bad arguments
-      config: read the bytes of a blob as unsigned characters
-
-Omri Sarig (1):
-      doc: git-rebase: update incompatible options
-
-Ophir Bleicher (4):
-      doc: update README file name in my first contribution
-      doc: fix AsciiDoc syntax
-      setup: fix incorrect word in code comment
-      lazyload: fix typo in comment
-
-Orestis Floros (1):
-      commit-reach: parse commits in the given repository
-
-Patrick Steinhardt (153):
-      parse-options: allow for hidden aliases
-      builtin/init: rename "--ref-format=" to "--ref-storage-format="
-      builtin/clone: rename "--ref-format=" to "--ref-storage-format="
-      builtin/refs: rename "--ref-format=" to "--ref-storage-format="
-      builtin/submodule: rename "--ref-format=" to "--ref-storage-format="
-      builtin/rev-parse: rename "--show-ref-format" to "--show-ref-storage-format"
-      help: rename "default-ref-format" to "default-ref-storage-format"
-      refs: expose function to parse reference URIs
-      setup: refactor how we configure the ref storage format
-      setup: rename ref storage format environment variables
-      t: rename GIT_TEST_DEFAULT_REF_FORMAT
-      setup: rename "init.defaultRefFormat" to "init.defaultRefStorageFormat"
-      setup: allow "--ref-storage-format=" to specify a payload
-      setup: split up concerns of `init_db()`
-      builtin/clone: defer setup of the object database
-      builtin/clone: move around `setup_reference()`
-      builtin/clone: refactor handling of "--reference{,-if-able}"
-      builtin/clone: move setup of alternates for shared local clones
-      builtin/clone: move setup of alternates for non-shared local clones
-      odb/source: support writing alternates when creating the database
-      builtin/clone: write alternates via `odb_create_on_disk()`
-      odb/source: remove the ability to write alternates
-      meson: avoid recompiling HTTP sources several times
-      meson: don't recompile git-remote-http(1) multiple times for tests
-      meson: use precompiled headers for our test-helper
-      meson: use precompiled headers for unit tests
-      meson: fix outdated completion helpers
-      meson: update wrappers
-      gitlab-ci: fix hanging MSVC jobs
-      path: drop useless `safe_create_leading_directories_1()`
-      path: introduce `safe_create_leading_directories_no_share_const()`
-      builtin/init: refactor messy creation of leading directories
-      builtin/init: move handling of "core.sharedRepository" into "setup.c"
-      builtin/clone: don't apply "core.sharedRepository" to leading dirs
-      repository: adapt `repo_clear()` to fully reset the repository
-      setup: enforce that passed-in repo does not carry relevant state
-      date: add helpers to convert between "+HHMM" timezones and minutes
-      t/helper: fix segfault in "dump-reftable -t"
-      refs/reftable: fix on-disk representation of reflog timezones
-      parse-options: fix completion format when first option is skipped
-      parse-options: extract functions to print single option
-      parse-options: allow grouping subcommands
-      builtin/refs: introduce subcommand groups
-      builtin/repo: rename "references.format" to "references.storageFormat"
-      packfile: move around `close_pack()`
-      packfile: fix corruption due to stale delta base cache entries
-      commit-graph: require resolved packfile paths for `stdin_packs`
-      commit-graph: stop depending on `struct odb_source`
-      odb/source-files: introduce `struct odb_files_dir`
-      odb: refactor `odb_for_each_alternate()` to yield dirs
-      odb: refactor `odb_find_source()` to yield dirs
-      odb/source-files: add the ability to have multiple object dirs
-      tmp-objdir: absorb logic to set and restore primary sources
-      tmp-objdir: manage quarantine as an object directory
-      tmp-objdir: replace primary source at creation time
-      odb/source: make `will_destroy` an implementation detail
-      odb/source-files: extract reading alternates
-      odb/source-files: move alternates into the backend
-      odb/source: drop `read_alternates` callback
-      pack-check: fix bogus corruption report with core.bigFileThreshold
-      odb/source-files: fix performance when reading objects with alternates
-      odb/source-files: fix performance when streaming objects with alternates
-      odb/source-files: make the second read an implementation detail
-      odb: remove read loop for found objects
-      odb: don't try re-fetching corrupt objects
-      odb/source: drop `local` flag
-      t5004: fix test creating an archive with large objects under SHA256
-      ci: fix "fedora-breaking-changes-meson" job
-      ci: drop unused "linux-clang" logic
-      ci: switch away from unsupported i386/ubuntu image
-      ci: rename linux-TEST-vars job
-      ci: switch away from EOL'd Ubuntu version in linux-feature-testbed
-      ci: drop now-dead Python 2 coverage
-      ci: improve reftable test coverage
-      build: tolerate use of _Generic from glibc 2.43 with Clang
-      ci: fix broken jobs on Ubuntu 25.10 caused by switch to sudo-rs(1)
-      gitlab-ci: fix "check" jobs with large merge requests
-      t7528: work around ETOOMANY in OpenSSH 10.1 and newer
-      meson: simplify iconv-emits-BOM check
-      meson: detect broken iconv that requires ICONV_RESTART_RESET
-      gitlab-ci: update to macOS 15 images
-      README: add GitLab CI badge to make it more discoverable
-      t0021: skip EXPENSIVE test that is broken without SIZE_T_IS_64BIT
-      t4141: fix inefficient use of dd(1)
-      t5608: reduce maximum disk usage
-      t7508: skip EXPENSIVE test that is broken without SIZE_T_IS_64BIT
-      t7900: clean up large EXPENSIVE repository
-      t: use `test_bool_env` to parse GIT_TEST_LONG
-      gitlab-ci: disable RAM disk on macOS jobs
-      gitlab-ci: enable "GIT_TEST_LONG"
-      rerere: stop using `the_repository` in `rerere_path()`
-      rerere: stop using `the_repository` in internal helpers
-      rerere: remove redundant calls to `repo_config()`
-      rerere: cache result of `is_rerere_enabled()`
-      rerere: stop using `the_repository`
-      rerere: bundle global state into a struct
-      rerere: get rid of global rerere cache state
-      loose: drop unused `repo_write_loose_object_map()`
-      odb/source-files: rename alternates-related functions
-      odb/source-files: always load alternates via primary object directory
-      odb/source-files: reload alternates on retry
-      odb/source-files: simplify directory duplication detection
-      odb/source-files: avoid stat'ing already-known alternates
-      odb/source-files: only reload alternates when the file has changed
-      builtin/commit-graph: rename subcommand functions
-      builtin/commit-graph: drop declaration for `read_replace_refs`
-      builtin/commit-graph: get rid of `the_repository`
-      builtin/commit-graph: drop global "--object-dir=" switch
-      builtin/commit-graph: simplify how we wire up common options
-      builtin/commit-graph: de-globalize write options handling
-      builtin/commit-graph: de-globalize options handling
-      setup: introduce object storage extension
-      setup: allow overriding object storage format via environment
-      builtin: expose the object storage format
-      builtin/init: introduce handling of object storage format
-      builtin/clone: introduce "--object-storage-format="
-      builtin/submodule: propagate "--object-storage-format="
-      ci: consolidate setup of test environment
-      ci/lib: always set GIT_TEST_USE_SET_E on Linux jobs
-      ci/lib: deduplicate test variables by pattern matching
-      ci/lib: merge switches for specific job names
-      t: honor default ref storage format
-      ci/lib: add another NO_RUST build using glibc
-      ci: don't override initial branch name in testbed job
-      builtin/grep: read submodule trees via their repository
-      builtin/grep: read sparse directory trees via passed-in repository
-      builtin/grep: read ".gitmodules" via passed-in repository
-      odb/source-loose: extract logic to retrieve subdirectory bitmap
-      odb/source-loose: fix existence checks for newly written objects
-      commit-graph: rename `struct commit_graph_opts`
-      commit-graph: pass writer flags via options
-      commit-graph: drop `NULL` checks for write options
-      commit-graph: drop redundant flags in write context
-      commit-graph: merge the two commit graph writers
-      commit-graph: move remaining write parameters into options
-      commit-graph: fix mixup of write/verify flags
-      builtin/commit-graph: set flags directly
-      odb/source-files: verify commit-graphs as part of fsck
-      commit-graph: modernize function names
-      refs: create leading directories
-      odb/files: create leading directories
-      setup: allow speciyfing payloads with default storage formats
-      builtin/rev-parse: print payload for the ref storage format
-      t: allow testing with a non-default object storage format
-      gitlab-ci: speed up installation of Git for Windows SDK
-      gitlab-ci: exclude intermediate outputs from Windows artifacts
-      ci: build optimized binaries with Meson
-      t0027: optimize how we reset repository state
-      t0027: cache expected output files
-      t1092: set up repositories from templates
-      t5551: use reftables for repositories with many refs
-      builtin/repo: only parse objects as needed
-      builtin/repo: don't fully parse trees
-
-Paul Tarjan (1):
-      t7800: fix racy "difftool --dir-diff syncs worktree" test
-
-Phillip Wood (14):
-      stash: use named constant when parsing "--all"
-      remove_branch_state: convert boolean argument to flags
-      merge: remember conflict labels
-      stash: use an enum for create status
-      stash create: remove duplicate changes detection
-      stash push: remove duplicate changes detection
-      stash push: avoid duplicate calls to preload_index()
-      stash create: rework temporary index creation
-      stash create: remove unnecessary index load and refresh
-      stash: simplify reset_tree() function signature
-      CodingGuidelines: allow compound literals
-      test_ref_missing(): improve error message
-      sequencer: remove REBASE_HEAD at the end of a rebase
-      sequencer: remove AUTO_MERGE at the end of a rebase
-
-Pia Park (1):
-      midx-write: skip writes with no object entries
-
-Pushkar Singh (1):
-      reflog: fix default expiry periods
-
-Ravi Mistry (2):
-      blame: harden ignore-revs parser and tag peeling
-      blame: ignore revs in .git-blame-ignore-revs by default
-
-René Scharfe (4):
-      dir: skip excluded directory with nested repo on prefix match
-      macOS: make Homebrew use configurable
-      macOS: use iconv from Homebrew if needed and present
-      archive-zip: omit UT extra field if mtime is out of range
-
-Roger Koranteng (1):
-      t5301: use test_path_is_file instead of test -f
-
-Royce Remer (1):
-      upload-pack: swap wanted-ref/shallow-info responses
-
-SZEDER Gábor (4):
-      Makefile: remove XDIFF_OBJS initialization
-      cmake: remove any "$(*_OBJS)" variables when parsing Makefile for sources
-      Makefile: reintroduce REFTABLE_OBJS
-      Makefile: precompile "git-compat-util.h"
-
-Sami Jawhar (1):
-      oss-fuzz: set a gitdir in the commit-graph fuzzer
-
-Shashank (2):
-      t2403: modernize test for directory existence
-      t0081: modernize the code testing whether a file exists
-
-Shashank S Mogaveera (1):
-      prune-packed: remove USE_THE_REPOSITORY_VARIABLE
-
-Siddharth Shrimali (1):
-      repack: do not rebuild packs on --dry-run
-
-Souma (2):
-      replay: allow callers to sign commits
-      history: sign rewritten commits
-
-Srujith A Poojary (1):
-      submodule: use the submodule repository to abbreviate commits
-
-Srujith Poojary (2):
-      t2030: modernize test path checks
-      t0001: avoid pipes in test scripts
-
-Szymon Wilczek (1):
-      cache-tree: do not die when the index is locked
-
-Tamir Duberstein (4):
-      t4205: compare huge output without diff
-      ci: use twice the CPU count on both providers
-      t4205: compare huge output without diff
-      ci: use twice the CPU count on both providers
-
-Tanga Joris (5):
-      checkout: use Q_() for messages with counts
-      annotate: pass the arguments to blame unchanged
-      parse-options: answer --git-completion-helper before command runs
-      git.c: drop NO_PARSEOPT from builtins that use parse-options
-      t0012: catch builtins that keep NO_PARSEOPT after conversion
-
-Taylor Blau (9):
-      pack-objects: introduce `stdin_packs_context` struct
-      pack-objects: ensure tree/tag closure with '--stdin-packs=follow'
-      repack: retain cruft packs in MIDXs after incremental repacks
-      repack: use a sorted list for explicitly kept packs
-      repack: follow kept packs when omitting cruft from the MIDX
-      repack: track the preferred pack explicitly in MIDX write steps
-      repack: defer allocating the append plan's write step
-      repack: include required packs in incremental MIDX writes
-      ci: pin actions in the main workflow to full commit IDs
-
-Thomas Bachem (25):
-      config: add git_config_append_parameter()
-      rebase, cherry-pick, revert: run auto maintenance when done
-      sequencer: disable auto maintenance in spawned commands
-      t5520: don't expire reflogs where it matters
-      rerere: wait for MERGE_RR.lock before giving up
-      rerere: add "gc --skip-locked" for auto maintenance
-      sideband: skip unrecognized allowControlCharacters keywords
-      hook: make hook.<event>.enabled cover the hookdir hook
-      hook: accept .enabled and .parallel given without a value
-      merge-ort: accept rename settings given without a value
-      rebase -i: handle NULL value for rebase.missingCommitsCheck
-      odb: handle NULL values for core.alternateRefs* config
-      add-patch: handle NULL value for color slots
-      bundle-uri: handle NULL value for fetch.bundleCreationToken
-      grep: handle NULL value for grep.patternType
-      remote: handle NULL value for remote.<name>.tagOpt
-      blame: handle NULL values for color.blame.* config
-      merge: handle NULL value for branch.<name>.mergeOptions
-      remote: handle NULL value for remotes.<group>
-      setup: handle NULL value for safe.bareRepository
-      pseudo-merge: handle NULL value for bitmapPseudoMerge.<name>.pattern
-      scalar: handle NULL value for scalar.repo
-      config: handle NULL value for remote URLs in hasconfig includes
-      bundle-uri: handle NULL values in bundle lists
-      config: handle NULL values when listing colors and expiry dates
-
-Tilak Kumar (3):
-      t7104: use test_path_is_file instead of test -f
-      t0410: use test_path_exists instead of test -e
-      t5402: use test_path_* helpers instead of test -e and test -f
-
-Todd Zullinger (1):
-      doc: add more examples of overriding LESS in core.pager
-
-Toon Claes (7):
-      meson: ignore subprojects/.wraplock
-      meson: only detect ICONV_OMITS_BOM if possible
-      meson: use is_cross_build() where possible
-      connect: validate unborn HEAD symref-target in protocol v2
-      connect: validate born ref symref-target in protocol v2
-      connect: validate ref names in protocol v2 ls-refs response
-      Documentation: clarify Git's security boundary
-
-Torsten Bögershausen (3):
-      utf8.c: prepare workaround for iconv under macOS 14/15
-      utf8.c: enable workaround for iconv under macOS 14/15
-      t1450: use 'mv -f' when overwriting a read-only file
-
-Tuomas Ahola (2):
-      ci: delete defunct Cirrus CI configuration
-      CodingGuidelines: update the required Perl version
-
-Yoichi NAKAYAMA (1):
-      completion: complete 'git worktree repair'
-
-Yongqiang Tian (1):
-      compat/winansi: fix die_lasterr() argument formatting
-
-Yusuke Hayashi (2):
-      refs: drop unused `peel_iterated_oid()` declaration
-      http-backend: drop strbuf pre-sizing from get_info_packs()
-
-jyotish kumar (1):
-      name-rev: update hash descriptions
-
-tsukasa inoue (3):
-      branch: strip refs/heads/ from the --set-upstream-to hint
-      branch: return an error from setup_tracking()
-      checkout: finish switching when the tracking config cannot be written
-
-
+Content-Type: text/plain; charset=us-ascii
+Message-ID: <1Msq6M-1yMUsw3i4u-0142Nc@mail.gmx.net>
+X-Provags-ID: V03:K1:Af4e0L743aDjXw36DjAxDrEtjOv9LLQ1E5JoShPdd3bmztYT7qk
+ 90zveEH4QDzShc37ZT7HJk57YAoSLgZ3390dE9I3TVVnyBRO6QMqQqMXgepBdnRXHBpoUmx
+ Q4kNdEx9/sZpr/Psb1tdAJfEtmADfcL4fCGZbcOI7ZN4QJBZFP4n/WZPg7kVmzrJULGZ3Wu
+ cuvEWHZsXmbrGkb2MJhPQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:OcBI4jaziWs=;ZbcioDAzm5Xb3EZMBCoyB2GO/o2
+ zYIAaUvojNaM4zQVAK/FdGdbtIDaJI318fE3YI0uaGCOrT1/Ujo6pJkyIw144B4XuHU/onje3
+ RzqL4iZPad3R4RHGBQMbuP1eVV2cI3dD/kOS+hdZTrhLbEli1qjHzSwSg87Lbu49zq/6Mk0C9
+ KAjJWIlviGoj/MIwBUBjAu1QGDmc6eko9Q5NM6oCR9ZmNDLXTHqfyjX6MDLjCIPsvivKuz6Ub
+ 0/tOR9ncZKtpV3mmZp85f7grxCR5+CEE0XR9+SXyz6fiSC36uwf+zqZm1g4KdaVHn/NIEci/h
+ naC0CjyuVooOcJXz0mi2sHoMZjMDo7dX+qELUD6fnFqw4r7rFwtQleT5QB3ezCaCl4TUKidUK
+ 4sTGOPqvxwxz2db0AmT3UJO+LpgiPngF3atV75WCOmdYSxJu0aOVH41jKxbT/GPYPE4HGbrfV
+ IzJhvjiXnbIRuGkmb7qVBxDZeXeDveAibeuBu1zpeLQUiLOYFYZw14Kcb+5aMLVWeJvk59gS+
+ wV4f7MFJSnVzuP41AG2b5ArvyX3JRnSyTCkeBlws8oUs23td5Mxfi5xEDtiTEG1pA2rludfWP
+ iMAVOeYtByoPRLdvnnrTE4/qPl9kQcZxKRNa59nrJc3sZtI82AcA4tc4SJg2RVP3AAow8U7sx
+ qznwn7y+AZkCKVfEb65Vm0vuXJNP/leWbB7+ElTI9s/HGijRfL3Nvr2iRFdMzPd24kWL5AMdj
+ DZaNayuSVLByWprY5A4HcWabzRiswWwSoT1ePyOSTvQ9pZlA8iS+F71I5vWp4DmjuE2vRLuXY
+ VOAlKS8nBMXXIcEHtHJQxKZaX8GdEz0YVZvHG//fdRHPBkethfLc/1hpUYE6xTTRLXF3Iu3+A
+ jpTrAWL1Qhlw+DsQkadjp8a9RSMNxwuJewom3KflWAr0tq9rLAL0urtFJSaed8jcqLld909Gu
+ HWtm3qQBhUqxZYejYy2o26tqlosyW7SBfpnQhftKanI6P58YOpORZ2KTwhuSxPVwTs2W8UF+8
+ fr1QQxd8/4arERxWn3gxnrhyZPfkos9ODb5GcTqyMdk1kHhm8at5akEHBBudKGer4G1tZnj1P
+ v6yI36yoymYz1WZ+2QDxKufKkt52O0V1Xied9tNjwc7J7PrDG+eOJc/hJ+AtQoDqbOnCr1/q5
+ 37btyhU7BU6Se8kZBCMWyALowbqlQ98mUFpO3WLouQBFbdd8GiUnZa4gDuOG/B+NhjCV3YBAr
+ 8Vkpc0S/8ozyfOIAiQPalxZO84vpQb/EjWi7EXGntImXMRITuQm3RfMQ8tH/YLfGhvEXoJ2s5
+ s4bYuAl1cI+D+DNf5+D11wpiQc2e6A3JrZ3XWMRXWI8K6yOBv53r2u+RQNl3QlsbpTliPtPNX
+ Av7VzaB8t5t90b3CkneItzPGAuzsP+egVnYQS4o7MUxxb0IhX1ujlaeB/8Ct+JL9xgGm8xuUU
+ A/+049pTKb2BLVgjURmUHhtUCu1QI14r24qL320n9/arRc/8mCUm+X3guXarRNQ7kQc2Yd70K
+ pza/q6yebIfE0WLD2IEfTJjK9kmb4VKbEr6j6THTLwrCDKGbEgAv6gxRa6CbuL1KymuIfbHJC
+ AXrRav7bVqvA7KUH4/7JgMdRzy8XYF8LEGkd0R9lSGWco42Mv8W21+0WAoXpHuUwkTcIeM2l6
+ R/UdaRJLmkqRlDbSnZ0/Ym026S7h42jpIQig62vRJOnlKna+fv0hjUobecNn2lbrkqWp2BjbB
+ FnBM2dgVvx4DaLmyYLQcfutOFLrVPn9MDwiARvM42dkxG3XPHZ5StilL9hIgNxDo4IEU/TDg1
+ tpGYPTah5M8SF9hNPGs08tiQdiQH4x7s6Wr1wEcQ/lZqiXjgqtzMbEfUlGRNmyGXuDSA8HnOU
+ oifZTwZ4uGHMdPuFbMHKdMaQRbEBd6MA3sKE8CItvBevb+u+/acoiJ4y7s2lOTSSU1HhIvAWk
+ P1w8Az/xim7sceHuBl2RxrXYMaxgjMOJbzzqmPmlQRiK6DFdtxCJF/r/gSSZIHBwP6HdWUEBf
+ oSvYqFRVEn8iUYCRh4ScqHEi7FGbOu7ENmt3KoVeejUMmWENqTzV9jMqN2WP3syatfThSiQTj
+ xG+zyK6Hh/PJwDp4ESXsARBEBgeGlxQXmRfe7ZRxaa57eTOjDbozDYsZHlPa0vGd53ex1ZMAa
+ N6J5jPgP28fU2yvZkWdAKbRivA+0R0chXkGyjuxT6GjWD7wM4qiJPTE+TQ/OcAXyJK533EO2B
+ kn2a8C9uuPm5r/ySKQKQTbUKbjau8nBSbMwWfl7+nsvEMJOSisY0hrkGCmXNx3SlZEwYIQWwR
+ Y2LQbGX2tDOoZ05wOMuWunnRP2ErqNX/TUQRAHfdxCNmwIFfNsN3GaGYlRzTv135GgzyUZz8l
+ cmjpZNgDl/pHJTSFYRMdwk+wFwF+vGFuft/+hqGPuHVVtdfJdVQmgB07GqjaLAqZwtLvadsbX
+ NR77mYwLVsmzP2YFd8ptjZTc/mlljKhJHew1MQGqhEc/GQmN9A2vQmk/Hp50KxcMOjajUShN8
+ wK90ItcYwmp7clluoq0izeVW8ALXUl0cAlKijO64oapyXO7FJffByAoLacR9JvCh65KTJkS6c
+ qY0kVKyoyRj5Kwil1PnPX7wrzIBDAyBcaT+bZxOJH5Zcj0Z9IPnyQ3hDZr9ZBYub452VIxLCN
+ D9sfG57sohwIS1uDlgDd/Y2XvHd9TQHSQIIxAmOYsMoxjoXx0+q7EBVUIRcirCtezVEtDCeB5
+ ELMYxBQIEtaPjhCVdqEZY0F/cwCwEPwfI3S86kcDqHRtU4YwWHcdZ8sc3/7Hp6LXczN8dQMJw
+ xsDpfbIlVSRKqcdWq8Clq++XlgK59RNbV59nxw7HMU7q+Yy4mMq+ZTBGIOnCqZnSI45sNAqXM
+ 8PnnPbQj/266cOPQ9BsD4yRjb/kOOhHyQ4wXeYe3jOjWBEBlXQmDWPSBLPbS77mDZGnF5Qjzi
+ pcmp1/kgsgIQGXTAZ64ars/tXhUOIQfLLpN1GPpLSmzqPk3mncNi8Z5sy6xUV6IU+aH5IJrLJ
+ EgFl195AYVZmnMqz5ZmaYWvn5qiaTpKWYzw+IVcaeFZrZ+d63SbcyCIFssSJoKXHvo4Wn+AQh
+ rqfEIUAhnBnQHWHOuiV7iat1C8FBBFanzq2bebOM4p2N8Yf+cGPauD7j6vfYPO2cdeRtAV3mU
+ Bou2RQirgjXtTbHAwAkBWzhj2WSsbXX5RaqOPCmiy1Af98vt9JhP9Cc6O9DWOYEjyZ0j1gl/X
+ m836RPzLu5eNq/jbx3+GEwLXwLPEF1d/KyrlFUZiAScXAfLfq7NRChyHfcmX2ZD8HnTAo0C9c
+ GDuWHGDCJ8JVglxpwMhOaWJ2szuHfgwSVI27oH0QLWErYdiQfRV1KuCXnsw7YGL6cpBb8jKfU
+ 4XqtgKwIZCTTWO3/J3D+YOgkuVjwHsgX3HITPLsu4sWmXT8cpixEvBc7lrLybzAQgQ+a+cDjQ
+ dCh2NyfjdSJ9XUmCiPpStI9429aaOctJQ3ab/6G9M8IveOJH4qOOLNnXCv0K4l07T2ePTcCju
+ g33XF2rnxneNZ3xEc1jQnWxkTa/aTK7xbw/V+pWq5gxNg5WKDmZrtB//6g4cXVe32l7TqVjVl
+ suRCdbRydulbDJ3soplXzD+2I0j54iNcCfrYAHWLNZasWR5sgay8DKxdv20v7zpGrfwjDJ3s6
+ PX2ccN8XfuUpC697nwewLShyA99aPngQrThgakJ/fB5gfMmsk1jGmEsGvPhLtJTj6QK7smp/S
+ 4fY6w7yJGrJNI+akRRH7j7NS4a0QHP+4F0rg/ajJI5FYG75Gm+LuCCOIzfd1HGd6hxI6JPykz
+ yP3NtAGdtvy6S2mkpjSJVb1CYmOlLToa0eH1hGaeqW009z1TnIqqEhjtkWRThCT8cOgRrlu7Q
+ WrYWOyD+jF99XhKrRSyaRKbwQNlnpjnLcTfpqvmdDuBz5KkB4WAFmf6SnbRExQZglKhHzovEV
+ 8Ja0ad2ISPkvNuEzhxvjHSVGDKMdMftBuXnH84lR5n83SOi3LXYhteECqNPY3VT0qZ4ZrhIaP
+ WEJ+yaIFfxuIyRoWuwbPTPC4YEo4hesMajqIN+FIoVDD9+NqsdYTW2Y1/79YVmigWwIgFqf0V
+ ayZY6ayE9V8kzLc0zFXOtDm5+Z9GjRBioBdCD+z5Gn6UqJGDHW3oQhG+4IsU5j5Uy4K98v/Ch
+ CTM3qgi8iIjpHPSUMFJwBUfZDvEDt/6E/gpiZmn5B/6kGH562PN9hXpKJi02vxIhjbtPy02JK
+ mHOQfONlo1RrzdhN8a0CHoSzkEPaAacsHL3NRJH95NtWLYpAUP0JcmY8ByWOkuz59/0QhaWw+
+ oA9gAQ9907zQy1XcFZKh8mLUqLjdyOquLoynNqpDI+FLiSlV8WlWwNvnogi8XtHioQhJR3W4h
+ doYod7tkxkizcW3JF1EN6ZRDfFJKjnG1xBCN+TJTiEjLEZKVlneJShbjjcHeXQHHvMe/Yvy+j
+ Dg8UiZgvmWjL+wYy5tlxFKbcCvYHVnT5Xw3hrUCvKYZe8NaoYAu9RUe6O0F7ZIjNLLeqPcOXK
+ jN6heJ24Vj6JqYBmfM4A31uhUCQz+zUYCsgPyC224B3KIKekIRpp/zVHWiihHRxyWmyJOMWsB
+ bwRA1v2dc5mpN8HxAG3gY72gzjYVdBthz6lwdsTal2z8kTL1wA4+GuPz5Fm5uT280ElxSY9jJ
+ foYPPZz2JqexxfQd8HCGQNGA4IfdzoZobaqC3lm+CbossA8oNHPdyZClR8do0K0FaYpMQx+KG
+ /X+0oC3bGt12eoyG9Qw3zu8rWL6uhGZFyulKJ/AgWQPVdATsqNJiH+XOOMedpz9M1lET+zeIO
+ jcIpzNgNDsAK5Xo75wFpifYNOg8SXcI5Peo+G5JvW5k/oZHxFBASotqgIi+mRwMcNhtBrj/pd
+ HvmgRilSEWIBRPrKGx4ldP5+xs0KIlnDopYNMkiUXh1/Lt2Ssg62LKMlb0jLiyDKZfMuZb1bl
+ MUN3HTWlIPFpuZvDBPEVLTIcnxBMB6lr1dRxSYe6lhGaFTFQQUzne+AsJ1JMIhUh6Zbo+jqPk
+ IkyYSorVLjRCCTIliZ+XIxvxS4i948Xs8M2+Rlij/+RnOQep76rl/6EjY12obvDgJhPvk1vBg
+ Hh/7tMcSJ/eR9+SzejDnj0QKcB7tQV/X9bqFurH+6lBSNUl/aNfbbnncdB0temSEMJSnnSWn0
+ j4Z5VX9S50DJ2RhH29tMnJ288h5Z5qiZsCpxEK+mXtJ4mHb3K5Kb+IUncAptqm00lQFNK1UFz
+ FqfSSjEFXsrRQBBSVYoeNeIhgMybRqGQdkM+W+nU1OTMVgQwRJSkTrboqzwEYxBptPwLZaX6b
+ BUzj3nMshan8YVgUwIX6qmVJhogn++7O31U3wrYtAE0Ow0H6tGPFjQcb2xvyfltU5/DzJlhRD
+ nQev5rNwIRFvqcQzNtIBdhfMFSGQA+F9rfjKj/TTXddRzq8Z/DHdPPXaQ9uyaU0QsG7YLr/r5
+ o91AaC5L/D0zaxAouqewqgpJNO0uyIlsNt7s1LUIlfxvfaLn9HM1wBoQhugristPVcPT9t0eV
+ tmvyzcXqihbIEc0ZZE5K7NMv4bDVrx2MAlAo+JbmM9+CDM8+15gqgck5UDoLNCN2NomqZCFcm
+ nXO+3r7e2W1vTPeINqVmLN8CirZBTH5IJJzxJdE+/kGFCAi4Vd3+A7q4F9mP0LphUEjXh5Hso
+ 3DyYc2k3F3EVOQHKdBm3tY4AFpWioadtd75PhmCfEogaKc48L1GF+b78fqs41j/DZlLenmA9S
+ O6geUn0Z2rpXBoAqKQZV+mUh3X+AoVz2TLSgBTcHsVfAyUAyHMa0+U7rPsgHfmlLdbIGO5HUq
+ wJEe+3GSp1RJTa42DlJxE5UNHLygXm/lFgHBQZpk/r9A7aB1O3hDRCfjh3gCvpXoG3xQ1UNvH
+ NdhbfrokDeXRRdHImfdzwPPgyCc8Apcr7t1V0nyODd4Y0f8V9pUKBmipXiZKeSRW0cQAuqNpT
+ MlsXOuilyB3KCTDRQStJkcCunxEi4oXuhet06Njv+bhMb14PirlDg6eRgSPqFmwv58LOS2605
+ zxdkG6nhlBPyT7yLp7noJG7e3iypXcLhIXJpX4JHQpi38XJll2CgdrmxfLaXqxdSYUHBRRJhp
+ e/dAOrGCS4zddXnCG7m2yOaK5F+IyCxOF31HpdwSTG9kZOT1OVR02QSlK3PjBDQd8MSCNODRW
+ IWsMExZ+ma0fQKjtvLQy/6fef3pAEiYMaSXVlwq+7hmxjkNzociIyEBkKzlBmhDYm4+wdy/LW
+ 88atyHB/5Qo9O8/PwozCJhQBYdVKy79ZB5oV0oFqmRNtTb7RSoVyTf0KWPqqKaEZi8LkkV7TF
+ iW/hWzoEFvDO4RQ48K8mvIaXmFwYNY7w7Fj8lum4Ssthj93jDblG8M31Px6wPHm3CEjBKzN4V
+ KKT2tOezWY50V1C2VD/9bBoK31jZ47bGV/PltuSvYbr3gzQET5qkgrptibOxiL79n1b0yMbtA
+ DeiIPNCKN4vdN2P7CLj38KdaqSAJA/3gEcwxbzwd7SXxvMF9I5rRL+i35go0t+cIcL42+0cFe
+ 2aKSS80DGs68HwqskrIuMH2n1+0HzyZy9V4YlNo6A1zLs76yeFjs8bMOlfNQni38/uhPbuWme
+ 0azLuUnVSm4MR82QN5chhf5Bhe/v3SN3PpIl/s4DadIzrYVVe06+UWo1tBSH82oBv1DWBhb/L
+ GugL9xBFp14yBMuO2xCkHP9lypJTV7aut9WujL1lmnEhwxdCNpdcKmptgyKxDuvF0hj4kZ36O
+ FfepswEDIqZoP/JWUU5SsvHZczk8vhCADSxs7/Jk4UM4SCBymEuzqumUEljd5InC/9nZtSWgm
+ tdSTM9MOliIC35pP8+Vox2zzUqbIVXXvYOAlEt+jv2gnZNbVrmkPHqccePjF5j4K8XLTYwo2A
+ Bkhvurq1nGzA2GaT4T/MJk09IiFQ1+3tR95kwj4wjRwz9AQVESapeh2vhU8peUfb7eYRzjRV/
+ Er9nngvdIbrRfIzxb7SxOK2ahpvH6zRQZEl2Jgo=
+
+Dear Git users,
+
+I hereby announce that Git for Windows 2.56.1(2) is available from:
+
+    https://gitforwindows.org/
+
+Changes since Git for Windows v2.56.1 (November 10th 2026)
+
+The most exciting part about this release is support for running the
+SHA-1 computation with hardware-acceleration. To opt in, set
+core.sha1dcBackend either to accel or to rust. To force the computation
+back to the safe-but-slow default, you can set it to c. Let us know in
+the Discussion about your experience with this feature!
+
+New Features
+
+  * Comes with Bash v5.3.20.
+  * The startup cost of running git.exe has been optimized a little.
+  * Comes with the MSYS2 runtime (Git for Windows flavor) based on
+    Cygwin v3.6.12.
+  * Comes with Git Credential Manager v3.1.0.
+  * Git for Windows now offers hardware-accelerated implementations of
+    collision-detecting SHA-1. The original implementation remains the
+    default; set core.sha1dcBackend to accel for accelerated C or to
+    rust for the Rust implementation, where available.
+
+Bug Fixes
+
+  * Checking out repositories with large numbers of symbolic links used
+    to take an unexpectedly long time, which has been addressed.
+  * In some sandboxes (as AI agents increasingly use), Git for Windows'
+    sh.exe is hidden, inadvertently causing git.exe to crash. This bug
+    has been fixed by showing a proper error message instead.
+
+Git-2.56.1.2-64-bit.exe | 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f
+Git-2.56.1.2-arm64.exe | 5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff
+PortableGit-2.56.1.2-64-bit.7z.exe | 61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391
+PortableGit-2.56.1.2-arm64.7z.exe | 6f417e0941afd7fb2db81ffea2984bb77b8df23e595cb183bc38fb3b6d43e30e
+MinGit-2.56.1.2-64-bit.zip | e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28
+MinGit-2.56.1.2-arm64.zip | 84ae1d8b39131a6ad363004a3681cc9fa7490ce8eb82bc4f956fa047a2701caf
+MinGit-2.56.1.2-32-bit.zip | b6bd0d1622437f11bb9183b9eea50ef0b1d5f172bc2f4b645f774473b51b0036
+MinGit-2.56.1.2-busybox-64-bit.zip | 5384d777e7254568dc79a137e7d04e2b6070076af399d574bff06c3f3ffa53f0
+MinGit-2.56.1.2-busybox-arm64.zip | 48e35f581a2d9d79d815665cee289f9f7036f37399a010de82f31555b2e454db
+MinGit-2.56.1.2-busybox-32-bit.zip | 15fbaafbf17d5210f6882ffab2e087d17a371ce2ccf1d2d1c1cd74aaf47f810a
+Git-2.56.1.2-64-bit.tar.bz2 | 72af905d9b890c0d3f9d5107dad790cc9a6218d9fd66514556cb790e5ea91875
+Git-2.56.1.2-arm64.tar.bz2 | 6cc5b9c246d3419efe8ecbd210edc7ae0049d54375ec39bdc531593f3cf5416f
+
+Ciao,
+Johannes
