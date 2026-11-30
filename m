@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053572;
-	b=WE/IAMFgWH8iR7Idp4jTX5Y+DYY8Ooy+i1Xd8QkH1QFqIEmkKyz4wXC0nAFGAYsCE5Uy
-	 nMeCof6tEueXlyXkv1b8lapPhpKAxlNRDPxZ0faXcmAmKCrpZYgD7CjCWMexCwtQz6eaU
-	 ni98fORx3SF/7KlSXmsxica+95Sc1oypgb1g7PfIx91dIOTScJQYdpyPEkO7H0sgVTyN5
-	 UsIsiaPZmS7qx68KjyZet9uvoOqLzXukpzsfa4Rdendf+E7DrFKyHvt+W2/CqVAsw+ybS
-	 +qz6IV2dyer61y5nr1QZtFiECAMXFqG8C1rfhcoaxDTV4mRdTjsUIEHa7QQireIgDnw==
+	t=1796054078;
+	b=2nSTRbegK4cfsK+HpZ2WQ51YhoqLMfukiMoTn/5FIgf+Xt/Fec6YSv36uGtXLtBb2FFs
+	 BtL+MRMEkPhqQK7EZxc2z9GTgzlpbmX+BZ9LS6hugVfXFYE8gKaR8YWBwtGtV38DLUScz
+	 gyBFdW0gKdffRIfeEDhxsAGGdn4BNxvsuN28LnKT89fPdbLfK8rlBFlr1DHyhFo3zAmv/
+	 1we007h30QpqibvdQpoRZ806ssgxZmnqKoxhF7bjzNcyaVOyP/EA3qr1h4Q8RfEUTh+KD
+	 xprWo7/Y9+vcjL6dBR1SN3eXLQvTMEo3sT9xvnk9+omM+oCXAfR/CbRbYXrX6J6sC1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
-	b=iv2wlzzL5/jLBsH2LLvYrKmeOmyTjxxJMQI3M/G8OtGrSaDI5Hr3EB4qqX74v9uNFPAB
-	 HAkBW8CskILGj8XJOhYNREtL9wzoqS9xKnj1d3glzpohbvfVDILD0I+uRGrKFfQ1vv1xz
-	 vO/LLcig1XHPpZRH2nuCY514qV3G8mzMiPdErJSXc+uZVg0fQQxOV+lqmgVJzLmUcWAjP
-	 e2RVpEXXaDFLfkpF8pNoat/z6sVod5BAIAWjtYTE9a6TZM3hWSEuTEyaMqDhaFaMgnuO2
-	 Yuc7Llo2JbCkwFFeTQuYeAnQfm4ZAj+tx1OV7TDFB0tYmH+81YarZIbFumWkW1MTrdg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xn8k47bi9G4N2hWlkXQagVasoHqIUgMVIH8957oWsUE=;
+	b=cxQnd8rXy4YMz2lsIEF6XYrsbX4lbnDjxsI8DUB3xben+PCVmKciyVYvpVPENcWuvrve
+	 X2arJmefsIQnOXXVnWIhN6/vy5dM/7gS7ndGOV50r0R2zagIZclFB18OuTAnpi87QaJxm
+	 0yUe449fInLpQvnGGZLBpFfl3XRrPw/amHkSYcSSh4zrl0ueeujTnu1xEy/92fqIG3o/C
+	 vCDVGs/XE9U5lmHZtNDxXWavsASjq+4P/5BsNxSB/SncKreQYKaUsueLJnxurIpCYyeHN
+	 4DIyeQfmqgt7SbsnRprLy40/72pq4BK7GBX7Anr8igqSUDZ5LlURrfgiLDcQrLadeQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjWptkIv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6dNpgFG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CAF606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CAF606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0CB606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0CB606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjWptkIv
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1368786a12.1
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:46:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796053572; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6dNpgFG
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb684859cbso6174948a12.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:54:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054077; cv=none;
         d=google.com; s=arc-20260327;
-        b=JXyJMtb/4wQhkdCEBP/x1ud0/Mvszu8+GZ2r9AUNfqyM+n3dH1LA17cXMJ3evhNwB7
-         U09NjJTIbu1jTehucoIaJyBrb5habLT78ReH/YxcWFu2EZLFcHJXQCF3qZYS+9jbzJcT
-         YOfsbAuCQQ9jnj+4jsPnxjMd0VTKymtz73Ihh4puxI66yD4gFuRtWTBxcTwwahFmQ+EM
-         gpR3sOPoUpWpdpZL1+3I847UtT3PSFWXnHQTIt2hvWa419YbmYCtcm4KMAHWVfPanEVy
-         RO1+CMTEhvVIyjgrCqfYNLUcQrBHzN+lmcaivyysVmOSweyNdKmgec4vsm7vVdsEWH+N
-         7aZQ==
+        b=V88s9+++K0gRnCI/Neb6V+6/y15j/ZDo3DkZEy8KDsGstC2GYqE/Z/mB0NFJN9FNlo
+         wXwQH94eetKhz/8u5jLP6ObH0DDekXT2Af++7DA/wwCDDCudtiRIAHBvb5sSs2mESRyk
+         S6aNHDaZytilWt0ySALezUd99o3yfIX2oKWadYZZvQUv/9P8ml5r3afsIsPeeHGJ66I/
+         W4Z/bcglHmmKX229WoAdIvTHjj/dModXOsOX+K35+OiVLghKaakLTZa1DZvkkkYBnlRk
+         yiOLMynJlwz/s1XllkOnoCT1wLWDueg5wdqPS62f/g74RFl62JDFUXXf4D2CDORzxhyE
+         9pJg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
-        fh=ATVnp9/wopskT5H8dOyHprErOhGINrmqS1k4D/IHkHc=;
-        b=XwY9xm9BV0FGDgL3LerUQkjZRxU/cJi4KMq/FIrOCCXYEqV1v/t6UXY6QKQ9yJr+Qh
-         duNpTLk/Oh+Se67g4WRAHBWHBdSHUvmwtMJicCrcN0MD2s2gqTGIB4BJSCI6Mcvldt6W
-         o8qJUPcMXYXeuaiPRx3xYHvO8Y+7t2JxGILLA1sv67sRX8cUSLjZLEwx8MPaVpMqgCAC
-         EEB0CDCU5p6kjF5cvEDomriwDxQCfXJx1mpmSp7+Z4aiETmxHrRapcOQCDLtSGtzpMjH
-         hbzNiyLUKJ18p3cSwoGBFEeRf26GjzfiT+wCGmZt54gLS2OU0wuFejaXc9PF/hr1LUhm
-         +5Zg==;
+        bh=Xn8k47bi9G4N2hWlkXQagVasoHqIUgMVIH8957oWsUE=;
+        fh=phSBB4Gfy8m+acE4awDfjgHwyCVFHuNo6MV9aQvmtHc=;
+        b=UM6i/C7AVk80YpxrS2SYhDyQp0QBZVjUpIUBH6cwMwYQHJ8zNuhvhHP/0Jm+CYyMJF
+         6pVNviEt3QBLE3yQd+APlfb5m2nz//dsplzjpR10AYIPyrdqO66Fau3jXWmsl1bs9yo0
+         6U+vSaCEtFi5pQvLC4EQiJ0IoQbnN36aI8GRFw24Hw3bQRuEHUatKo/tEHI9xhovIzBa
+         jaVV6ajqMwby4HxfU3Qoc8i/45B+7nvKJ78gSGQAgavfuoy4A5KgZcpO1JiipjOjbLbX
+         +aQd5+nNZthU/Wa3jEr+r31OtyE7dQ0CQriWM4YUOVCg99gxEbIY8yh/W91z3tC6JRZI
+         RFxw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796053572; x=1796658372; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796054077; x=1796658877; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
-        b=QjWptkIvh6qBYsTruy1CMIiUHVz0DaEMlQEXaA8geBxeC/7heeRoga0CpdWf4FEct7
-         erFzpUHQZ8d2fXjKng+NBw8B7GOCmRtwnKNyFooSoGF2xmqq/uKF8yG5XgYbz8mSRpPH
-         wE2xBpPOBmDE1WsC2PQqZdFAwcSlf2wTL/tQXoVcgT7QU0C3VSkzKxGsnMLhRvj+Z1UN
-         NMu4J7eNiaW/15R8dhpoF+ePph9OXYaMg+LT4GhUvtQ0sPtmSc5F3QFjuYo9no1oy0HV
-         QMcWduC5NkWYKvDTgJ7kxqWfe72eDxpYIFFXVStFuo1p5qkzDUpgFJb20Fn+Uej3ob2B
-         M35g==
+        bh=Xn8k47bi9G4N2hWlkXQagVasoHqIUgMVIH8957oWsUE=;
+        b=l6dNpgFGrrPZFXhYYO9SOzXwsWI01dUxo6QlsEORBtCAmvmU8c0XKOOVU/8+DRb5Sa
+         yl8rVSrWnTUum55na8LnaFIq47aPubIIyIb/xdkQ2qUdDm7oMvBmSDZacbO5mJNHGx4E
+         SbPhmXeYHPWrHPoQoe3+5MMMXwPtgVlrnlEH3zwkF8Ccdes/22h2PbftmO/hg7AAMGxq
+         rMunzXMxAzwL3FNqitoMp1frtkqjJDmlOJK6uxYMdRhmSQuuDp5+CurhzKBzqMicutRQ
+         mvXxP1mKQdBXsQawemVh53tWVPitGNmuufof60HWGGdQzuqJVi1/yTZXlbUsuMHUC08a
+         bHcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053572; x=1796658372;
+        d=1e100.net; s=20260707; t=1796054077; x=1796658877;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
-        b=vAo0bfEZ4sUGq0zi2MbUTD53JtrLcvHbDyEhHYeZLNcXtzSB0Tyw7EHh2Wtq3DxoUf
-         qdQeX2sNEl9KQBAroN46yedto7KUpXI1Muyyf/ujrJp6BpmftPN8TGr1lBsmPADF0A2x
-         7GnifvFuFa2Gef/tSd5/cQj4ODP4+nfoHelDWz7iMifxiha4rZ/H+vxBFzSba7UEj2Qi
-         gyguO7mNICmObifpTqBHn9kiT5qMZvyryMuxTU5rjGcy8aeMdG5FvhBYixBbDrFFsFzt
-         gWEs/BLIxYoKQ2EOHh8kc3+IUywh69AuzTOI3/Ca+qVXZA8utSNVWdei+ht7Rk5YsK9o
-         Yugg==
-X-Forwarded-Encrypted: i=1; AL+hErFp+Ojuh4Fagt4rNUErPlw/DKaN9DhuZf8LMV0Sr55CccFlJRh4yVOh1gq5gjuU4Vc5B14=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZE6XdEFM0b3YRC+X8t3iHdGhAQFJSFIz5d/vTP/d/RgGsxmve
-	tIVl0/6HZk5caMMjCgrtmHE50ZwTrgMyTdOuo+ZB90a2Hfvke16lvCAe7OXVm6sbDEpxNM3ZA2g
-	npmRZ7qqcuI53yjMl8wHKxXkz4VgjCps=
-X-Gm-Gg: AZFdTZfrTi60cycTH2lIDAEXQZwshoFsYcJr3kyCUtBBTQ1Hdtzmf+zIoP/7hgBwnxw
-	r5nVzbPJVDu4Qw5nCwMUmYPsuphp/M6hVJN6klYYdd3AkD8371mmijXW31Wq68Oeq1kXAxd6cKc
-	siuJOiSOgqpkYPC+w/ij9+xhfdIQIcSP+MbU+hawqOS3ZSBNgEAS/9NNVG+u28BlnnM7P592pw9
-	y0D/22a60RoL9y1eyyBDrP30jX64C+lmqKvz3QtRUjHLwWYYStzpNDYrg9geXOU4a14OM+xYVhQ
-	h49ZQyJre02TbwuHn8W0wsKwpW5HTscH/yETlX1sLcNI2lUEVui3xS5Z/mBfvEVe1EQC4RH5aNi
-	gb0v3PsQ4YOvNTVkgFGPZK5BdXYdA/LwuPoPDnvBPErtJNRCl1p95wiO646e0SC5rc4nZysyYCP
-	JxBzocCekfIxZWrabtV+e7I6G/AapcZsdGmHhbhuoGrWkR7qUENsGjcEuzPoI0HVbU
-X-Received: by 2002:a17:90b:4c4e:b0:3b4:d22:85fa with SMTP id
- 98e67ed59e1d1-3b41c98a150mr32971631a91.14.1796053571505; Mon, 30 Nov 2026
- 07:46:11 -0800 (PST)
+        bh=Xn8k47bi9G4N2hWlkXQagVasoHqIUgMVIH8957oWsUE=;
+        b=Cb98AkIskWTqOgjS7v2JE3SFWJcMy+lnaEg58ew218Ey+eQf6nL7+U/MdzIZsFdDCk
+         KG1fMjJjNvSWcPHwf0cIedUu3YYtBPq+LVu0ryfx4POLji9F7h5UwlhTHpZXsxeYZB49
+         iglhsdEyvBz9DUBaNmlytAVW8z0bkfxJLRKAcv1fQ/N9An03Q4Vd05UpCL/n0iZg8Sul
+         5a5FtKy/kMFOaLC2BsWXj/bTMJO1JtEmhCYyyJbC2Dmu8wwEKfRfQog1ZgRKheX2kSbe
+         OC1qYAQdVd8qeTgMSlmYn3zJ5CBG6I29s6ZXk/aHmQ0Dv5wR03xbAcl67HFgqXHQ2Q7y
+         A1jw==
+X-Gm-Message-State: APuU4Z/HVqOwqQsAEMlzH2BGpoMkKssv42YpFIDTDrOwfJCjD8pNAg/W
+	aAwkzhyrl7Ej06+v8iuHquA/S8UVHtEEnDR2wNoYwrcNBmxg1E16AHOTKgR8VcCXF5NogIZwpD4
+	HYBHrWcBOu/R4lkIrt/nGP0W3fBjebiIye7qH
+X-Gm-Gg: AZFdTZfqRtcD2BrpmIOebzUke8fonL5eWnafE/dDLNaT6gZDYShStsGRd4hZ09owUtd
+	nBXhfYpfr5EDSsdIK8lOG6hbtZrCzt4e+NCGyEoMLJLvX2eTKIA0f/gJ6IoTBsgJPe/e5HvR4Oc
+	6n1BgzJT53GlFJqyzC6/xdAq4srWAJ75RvhtTrkuFlnbGAN7MhQPIA1yth3E1gR/8tjxjQuMiOl
+	K/fcxVfzMU6du06ZunSd8f6LLyG5UzswbHjvLIL8eQLag9U2uIuPHO2THzjWDyTaiefCg81AU+/
+	3qQPFqjuNVRwSaTbkEn+NxUgHUVFCaPl82s9LMs3RYdT4L9Yy3yJrUbGT1q15cGKieXbOxlLSBp
+	8V2iL2eUOOeg53imXXCuVgOAqo2nzkgYKN09RmFMd64M/OOmejK0bd5SplPPVJdUkcXdDWPRMm9
+	d2bnLrLhmjfz7rUyCHXggKmV6YXYJT1SaAx+KpZO+lWRfhDT4gvcbfnOau6ebeBIw9
+X-Received: by 2002:a17:90b:57cc:b0:3a8:185:cf40 with SMTP id
+ 98e67ed59e1d1-3b41c9b2d2emr36346168a91.10.1796054077366; Mon, 30 Nov 2026
+ 07:54:37 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -106,133 +105,49 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
- <pull.2509.v2.git.git.1795796162.gitgitgadget@gmail.com> <b0dd21100ccfe4411ccc1237fdb7ddedb66075e8.1795796162.git.gitgitgadget@gmail.com>
- <xmqqecc69maa.fsf@gitster.g>
-In-Reply-To: <xmqqecc69maa.fsf@gitster.g>
+ <pull.2509.v4.git.git.1795884822.gitgitgadget@gmail.com> <b09e8501ed8c6d29b75e021b72dccad81a03cfbd.1795884822.git.gitgitgadget@gmail.com>
+In-Reply-To: <b09e8501ed8c6d29b75e021b72dccad81a03cfbd.1795884822.git.gitgitgadget@gmail.com>
 From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Mon, 30 Nov 2026 10:46:00 -0500
-X-Gm-Features: Aa3M54pL6jNLRMD0CiNeO59msVwypKp4tkfar5bBjGJAEkQU-snyflF2WPwgNdg
-Message-ID: <CALnO6CBdBZYTHpRRtdctoHDdXiDs-PBuNrxoW9SULk3-WZJC6A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] status: warn about stale submodule URLs
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Alessio Attilio via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
-	Alessio Attilio <attilio.alessio@protonmail.com>
+Date: Mon, 30 Nov 2026 10:54:26 -0500
+X-Gm-Features: Aa3M54rQrXLK877c0eR172_VcvCoZWB2Co2mqBmLKnH5E3z0j8dkaO-UZVmHs8o
+Message-ID: <CALnO6CCP1=G0eF_GTgCkc4MxiK-zXS7yk_q_v5sMxOxVC6afTQ@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] submodule: move URL helpers into submodule.c
+To: Alessio Attilio via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Alessio Attilio <attilio.alessio@protonmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 1:12=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
-wrote:
->
-> "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com> writes:
->
-> > From: Alessio Attilio <attilio.alessio@protonmail.com>
-> >
-> > When a submodule URL changes in .gitmodules, the cached
-> > submodule.<name>.url in the superproject config can stay stale. Warn
-> > in git status so users can run git submodule sync before a later
-> > submodule operation uses the outdated URL.
-> >
-> > Resolve relative URLs using the same paths as git submodule sync.
-> > Avoid warning when the submodule remote indicates a local
-> > customization that sync would overwrite.
-> >
-> > Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
-> > ---
->
-> Surfacing stale submodule configuration in "git status" is a very useful
-> improvement.  Like Ben noted, splitting the helper extraction out into a
-> preparatory commit made the series easier to follow.
->
-> It would help to explain in the proposed log message why three URLs are
-> compared and under what condition, and which status formats emit the
-> warning.
+Hi Alessio,
 
-Indeed, I was minded of "reviewing is a discussion"
-(https://lore.kernel.org/git/20261022211404.380904-3-gitster@pobox.com/)
-and "good manners" being to discuss before sending off v2
-(https://lore.kernel.org/git/xmqqmrquetqq.fsf@gitster.g/).
+On Sat, Nov 28, 2026 at 11:53=E2=80=AFAM Alessio Attilio via GitGitGadget
+<gitgitgadget@gmail.com> wrote:
+>
+> From: Alessio Attilio <attilio.alessio@protonmail.com>
+>
+> Move the relative submodule URL resolver and the helper that
+> computes the path back to the superproject from
+> builtin/submodule--helper.c to submodule.c. This lets other
+> callers reuse the helpers.
+>
+> Return non-relative URLs unchanged before consulting remote
+> configuration, so the resolver handles every URL form itself.
+> Keep the repository parameter change for the next patch.
 
-> > +             up_path =3D get_submodule_up_path(path);
-> > +             config_remote_url =3D resolve_submodule_url(repo, config_=
-url,
-> > +                                                       up_path, 1);
-> > +             gitmodules_remote_url =3D resolve_submodule_url(repo, git=
-modules_url,
-> > +                                                           up_path, 1)=
-;
-> > +             /*
-> > +              * The submodule's remote URL may be a local fork. If it =
-matches
-> > +              * neither the old cached URL nor the new .gitmodules URL=
-, leave it
-> > +              * alone; syncing would overwrite that customization.
-> > +              */
-> > +             ret =3D strcmp(remote_url, config_remote_url) !=3D 0 &&
-> > +                     strcmp(remote_url, gitmodules_remote_url) !=3D 0;
->
-> Renaming of new/old may address one of the points of confusion Ben had.
+This comment applies to [2/3] also: it is normal to explain a
+preparatory commit by discussing what it prepares for ("lets other
+callers reuse the helpers"), but I find the sentence "Keep the
+repository parameter change for the next patch" very unusual.
 
-I think so: it now seems that "remote_url" is the one from the
-submodule (e.g., git -C sub remote -v), config_*url is the cached URL,
-and gitmodules_*url is, well, the .gitmodules URL.
+A future reader must wonder: what change? (And why "the change"?) The
+answers only make sense in context of prior iterations, not
+necessarily in context of the final commits upstream.
 
-> When the superproject's own default remote URL is relative, doesn't
-> this logic break?
->
-> In wt_status_check_submodule_urls() we see below, 'gitmodules_url' was
-> already computed by resolving sub->url against the superproject's
-> default remote with 'up_path' set to NULL.  Likewise, 'config_url' from
-> submodule.<name>.url in .git/config was already resolved once with
-> 'up_path' set to NULL when init_submodule() or sync_submodule() wrote
-> it.
->
-> Passing already-resolved URLs into resolve_submodule_url() again smells
-> fishy.  There are a few ways I can think of that this can break.  I may
-> be misreading the code flow, and these may be no issue, or there may be
-> other issues.
+I would rephrase (or drop that line altogether):
 
-I mentioned the double-resolution in passing before, thanks for making
-the potential issues (which I only thought of for performance) more
-explicit.
+    We also want to make these helpers repository-aware, but do that
+in a later step to make it easy to see the code movement.
 
->  * When the superproject has "remote.origin.url =3D a/b" (relative withou=
-t
->    "./" or "../") and .gitmodules has "../mod1", sync_submodule() stores
->    "a/mod1" in submodule.module.url and "../a/mod1" in the submodule's
->    remote.origin.url.
->
->    submodule_has_custom_remote_url() calls resolve_submodule_url() on
->    "a/mod1".  It hits the early return without prepending 'up_path', so
->    'config_remote_url' is "a/mod1" instead of "../a/mod1" and fails to
->    match.
->
->  * When the superproject has "remote.origin.url =3D ../a/b", .gitmodules
->    initially has "submodule.module.url =3D ../mod1", and the user runs
->    "git submodule sync".  In sync_submodule(), relative_url() stores
->    "../a/mod1" in submodule.module.url and "../../a/mod1" in the
->    submodule's remote.origin.url.
->
->    If submodule.module.url in .gitmodules then changes to "../mod2",
->    wt_status_check_submodule_urls() sets 'gitmodules_remote_url' to
->    "../a/mod2".  Inside submodule_has_custom_remote_url(), both
->    "../a/mod1" and "../a/mod2" still start with "../", so
->    resolve_submodule_url() resolves them a second time against "../a/b".
->
->    Wouldn't the result be "../../a/a/mod1" and "../../a/a/mod2" in such
->    a case?
->
->    Neither matches "../../a/mod1", so submodule_has_custom_remote_url()
->    returns 1 and suppresses the warning even though the submodule remote
->    was never customized.  The new test in t7508 used "../source-parent"
->    with only one path component after "..", where the second resolution
->    happened to be a no-op, so it may not have noticed the breakage.
->
-> In order to match what sync_submodule() does, 'gitmodules_remote_url'
-> should be computed from the raw 'sub->url', not from 'gitmodules_url',
-> no?  For 'config_remote_url', we do not want to run relative_url() again
-> on 'config_url', I think.  You only need to prepend 'up_path', or
-> something, no?  I didn't think this one through, so take it with a huge
-> grain of salt.
+perhaps?
 
-Thanks,
-Ben
+--=20
+D. Ben Knoble
