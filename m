@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046741;
-	b=OQIuvGbymrLgqq6YjlsT1ooD2d0fDYZh3IT8muaa0evZ7oVSzHF3yKFyyNvVkJ0jQBUA
-	 KtkVCRwlwziDDWXgKwX/lVfKSAFJOubud8x/Q05bx6omVFTjZOfSCOqwOX7FCXsGI2Vvn
-	 5Oegett+hGWQcSdm9wEKOza5AQNFUe0bUaoTKwXZvbky1q3vgeeVagefWL9ID0o2ZfkoH
-	 H06zu49ork7ZmGb5gnZa+jSHL41cQJLDBWKfhEaUSS7lr+SV9cnXnxu0OtgDib8Lm3M+t
-	 maFUcHV3CtHv/3K9ryXfZktq/VQiiS0G6qdlLnbCkdC/E8pCUdv+XM38/+HAlD6bYow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046741;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796048043;
+	b=OVZvsydgG8k85ecX+F6jbog7OUEzfKxisyzmCeoPBMNzPNxwgPji702rofOpt2Qp2RrN
+	 EzDPzK2XNki0Pl6UVfOP3IG4jzBKZ9CxPEmqsKwdNqIxCiJ7qlz05Mz7AJWn8n1xMz/tT
+	 ljKnUcEEioKXC4wUezIfIGbmlZhQxXSW4FziOa/0QdTu2YDuIpFNf5hIX7LTw8HeJjwPJ
+	 AHtqRB0YsPLNgbK+ZiW9xdTyr/UkT1gkb6pFqpvgxODKndHg5BgpXcgAkl1Od9U1eqr9X
+	 05NOt6EnBxiAXl4ToiRDr0NNgRH34168Vda84eo1vR17KfwIHFyKNfHQ3y2ZtojSnMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
-	b=g3RUL5Y80FPh+SVkFXDMn8dUooyTQqUvPtvjJjqrTmWcTmq61oQRy3YHzSB5fVkT7xwt
-	 h31O6z4h1lcBfYRJN/VsWKiT2X5z/2cl9OHfNePAX0+eWVWn6ivYKPoXLUCrqYh2LHfxa
-	 HOHg+6WJU7kiD8GHDDTr4qjeqsw7Mj0vuR1doFQoE1yiaovZDVCBdLyP1nWLjaU39svAI
-	 2Wrjt8Fd+clvzeoLFquhsRm8v6Mza7NnpLu/EiMpqc1MlgXyRa3h/lA1qAJN0UobraW7M
-	 QBw3SJGplMHL/Cx2R/mJ9KyZbkL7UXhBVB8Nszt7q9/FPhlkvoX5c37p8okJR6oRitw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IAjQJm1SSsOlrOTmCy9qBTXjQi0/96KVjlRaQPIy3Zg=;
+	b=YKbHEk/tW+PShjD5wJKkklcDtIv5Zyu4XWbDlt5t2zpW7TRVmxxoe+lZTaTSQmNn+mhb
+	 lxykolkZ1+JZPrkNN7YfzqKiJAU8/fNCJZrwukQ/pgptGEAQSdEXlj1gPH/KeRSMkuf0L
+	 lOuE/+fGYGz9OL7A8jcUlyVhgn3Qa30ubVaQjlazf5HOiRvdJZujCQ6COd0fJMuyDRCAz
+	 IPQewTip3g5ykhBj9QPg5D1CC0I/Hz0SVzr1EmLFaxGvVBqv67htq5QXZ0XjGNMJxnnQ0
+	 PdNsMPv3VKityTKqHgyqNPXdnArx93/tQCXfKEHdYz4wMZHfX6VwWy+fu++z4kJWW5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K8hv/FAd";
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bH++XQ/w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B246B606A31C
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B246B606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6506C606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 14:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6506C606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8hv/FAd
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so6240227b3a.1
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 05:52:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bH++XQ/w
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso398090c88.0
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 06:14:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796048042; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FCfVEICmCEXnWy193Z8CQXAfUBsKGc/+7bA3DXLj04CkBXPUrsb2G65mMBhBN6dZX5
+         6A+RD0GA/Zow3k5/ZCz1HtaHCr+SgECH8la1Dsv4HXKNLfpzQ+ge05vbeNkXRC09Ggyv
+         B/NcAyw0M8BTUHri9ztOdgwvindYBwLgM7tJfnKbWjizIWaQxwwcD08vyjO7W9oK4yPN
+         PVDNbHjNRW55IwgfigIt9UmVumjXsmHGF6IlL6prCFopE9EwCBMy9hna47r8nYL2x2dr
+         x+kQZJhMJFv4LhhuYzAXXzYQxaF00DjDgyfqEEEnhNblttqC9Xak7RwH9IeOho7ZoDvn
+         rg0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IAjQJm1SSsOlrOTmCy9qBTXjQi0/96KVjlRaQPIy3Zg=;
+        fh=IlT1XuPZ17vC4UxFpc73tDcz2vFGmMA4AluYUro87G4=;
+        b=UwfagYtjE7J4hbY/tJnJGtOGKZOMgCT/N8Ja6of8lcpoE4A56uxaKSCmG3N6Earrsl
+         9QGctbJ8xf0WPbLUKPiySVZbLxwzOgIt1jZuvZzPxWbBBDUHcb53vQ54C7UGeKJi5tgO
+         MnN+EzMdki2Jfv29AqlQLx9oltkBqWsqRZL2jw2uxb6BlPZd3zlwOi2WLGN28Q5F4/X0
+         TdpH1UCfbCgql5sVclR/LmAYIu8JK+d1cumH2w5mjBUQgnEBZvASoYf+T3s5Ygbd3GUt
+         IvLLwAe8t/DkeTQZQKLLGNrXbiijhERlAWOrO7oqjc2DWAw9jkh91y5YA3PvNEEvmiYz
+         qCKg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046740; x=1796651540; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
-        b=K8hv/FAddbZH29IlQ+koQmVrF25C8bHrynNkgMzjVEpe2JHWEqSyOdAlgB51kUbL9z
-         4qD7mN3y6CIUylCVnL+DZSbGK37dO3STWHvWazCt2ppJyvbkbLalvn6BElZtxdO8BgGI
-         fCawRlomm4fbNpdkESHhQPMnl4PLByUHNHEFHVhtRzIFwuxTwVtfHWkOcZ/BuOyDpzN6
-         s3fbcMnY78TWuveMZ/thPRhfHK6oLZwMEzmCic8IJXXUpXThLwM/1uZ8ijl1B9A1N8/4
-         utbc3hIBfioEIsdI7ABgG27OR/b2u9kbrgmWDBNzW9AMZG43U3txaEztpxTeMu8DYd1y
-         6H0A==
+        d=gmail.com; s=20260707; t=1796048042; x=1796652842; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IAjQJm1SSsOlrOTmCy9qBTXjQi0/96KVjlRaQPIy3Zg=;
+        b=bH++XQ/wSZmwRGuc09sDBJmhN4HGIdzf2Gt+d0tionulk7KTBNUWVJKiwytCSu8BTT
+         CbHKl6NL6RVHaI6xH60n64O+BuEZDP7+/qWRyQ9iMKPY57i/R1J8lYD5aHCooUAifxge
+         xkZZ28umHIG4MAs1MfyDS6nWt4SF3odjJ+ImXkI/wCEnRHMiB180CHDfwDBJJ1++NHBP
+         TNarnUlbq4RDU8Nn8pfPfvI9B5+GP+UWVSBvjdoqq6c8DfD9PLSinzT7WSoz/bSd/xzc
+         +41Yow/Yozgs26kd9lYRBl5GQXMZJv2y0eh5Sn/Vx2CZPknJLOCMfenedEzrfL6jX1af
+         RVWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046740; x=1796651540;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796048042; x=1796652842;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z0Akfym+JPHTsS7/MhXnnLGPx6jZ8aVxbXnnuCNSxZ4=;
-        b=c+jpBsRvgnt8NBENk8EwoxRjnWz+i28dGxHKW/mSw62MvHR8KW6M9Gj/jyvYVy9aR7
-         4b/7EJtD4a48IDgFQLjWgoYGX/PbyW9bBDwMHuOwpKsr0ry2F57yVkNPtBIIYHOXaK7u
-         4nAs/nJ92hyfk6h5bxhZOdmvQvF2pYl6upfCVKHKg2UO1q4dsmUZHSlh8149FsZt9Y7u
-         L6gg3bOoSModTI3Y+WqaQuYIDcU9cLEpS3ze+FNNn6SRuNEUCappNndoNYoYF486IuCC
-         7w7EIp2TjR6E9nxtsXhMhbFFX5CO8xkxOrCJ0YUtpiUVdEwC2hW/0nWwMiQRPZ+hdiMD
-         pxTw==
-X-Gm-Message-State: APuU4Z8daqCrLh/R+co4IF1ClqJOLPR4bNL360d/F5aoawwkQVYkwC4g
-	pxdL7MtX0fP7PIM+sKaB9N/r+QWkPE0Jn8OoszjcO+01syESmlIw1cUBpd+RcLId
-X-Gm-Gg: AZFdTZek/zsFqdBR/H81FZ7PeR+o5eAXYyapKcm34UWiDQdpVLzapvW52uzBQax9KUq
-	C2fWciTsAzt94AmdqQFZHDG/wwJhUeAi/IbUa4+b+RNNm+aFTfyYFvxKHVuflcz0xBjs5oRPpjV
-	uJ56vpwEpRMvmD0zGDzyXB3A08NNqZ7LxHRrpZvT/jMEPdyBltYt8l42p4bZcJMbI8dSX2gBWGY
-	G424QXSakNzi4zvEsc59CoVYsGylmtTVfhCCFiY9R6nfqnN9B0y0lJo757Ra1/CnuTaIfkojsP7
-	HsJCIKrP5kxiKQeY4Oy2kWK84cyr5jtfPM1VW2ZOHDVhkIiGtQxO1biU1nSjmPlzEMvKNaZGBAG
-	i3ZtZty57Rs2nG3z0RPFB4d6G41pJi4v3oLjWLAlsG8d5L4g0IGwvqBIpsuYaMaDJ6+OGdbc50W
-	ON5HETMmjmRv/lN23t/OlGA668tq/aBb+aQkZe365T6LSEDawNpsH5ksoufvxZB+hxG8DYNXQNP
-	ONnlKVkc1xLy4729v07ULq8U2fjeIYFm7h2/K1W4OT0AyK+LGPKNye69Q+Fx+FoqlXiYIFDdD71
-	VCKxNoVfvG7LD4JvYhtIvR55bUP/ZVw=
-X-Received: by 2002:a05:690e:812:10b0:679:9bc4:cc03 with SMTP id 956f58d0204a3-67df4452f0cmr9371980d50.69.1796046384997;
-        Mon, 30 Nov 2026 05:46:24 -0800 (PST)
-Received: from [127.0.0.1] ([20.49.63.207])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm156997366d6.12.2026.11.30.05.46.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:46:24 -0800 (PST)
-Message-Id: <49ec3aaed9940c56724943501be7b06e6402bcbd.1796046376.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
-References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
-	<pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
-From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:16 +0000
-Subject: [PATCH v17 7/7] remote: default to --limited-fetch in a shallow
- repository
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        bh=IAjQJm1SSsOlrOTmCy9qBTXjQi0/96KVjlRaQPIy3Zg=;
+        b=Bvufvv72f6jNui+z3BL1sru2jacptEL4uZLEcxWqRtrXGQDk79kT38BlNBIv10wKxU
+         3QeXEgWQzghqFoDruCfsADFE94Ak7+JP9vvIPfLcqnI7lMPH4aB/BsYQHO1saLfp+IV0
+         xXpieri/VzEaouBlBK8FIBojRLUWHOcK2DMwa8FrHOCvG6aZd+OzouAuSo8GrV7Q9Y2j
+         cbd3ExGI0msk29U5+0CaC8IqqsqUCL6t8I/QaxylZC5qf3t4Q59z2Qex4Tj5GJzuJW5I
+         saB/4EJSmCVKlNv5Y4cjdvuaWWSOj3WutoFrC/p9gcxDjpZfVhs3GwwZ4Dc9xZpovOcH
+         uG1w==
+X-Gm-Message-State: APuU4Z+abgO0gNchcsRM0lesds75Had6DKrhbdLgj7vvu1T6FLalhPXi
+	EMkvtbG2wUTmSY743yj+6pTrgTl7Uw/2Jom7TTiKKhk3Si9siReBiHWrKeznrl2WiIRTssxrDBT
+	YysyHg9sIG5s3pRliV70PWAfFbRqghB0=
+X-Gm-Gg: AZFdTZc5WPwv4GXHgCylqUG7sCpnzShRGP+8rwInJQZtkbE91rrRRrTyg8aRdnzPhfM
+	TQGrj9IGyD9eH/GnyOs3Cu4w3idEAb78uOidtFtMmzKGCSGmmSdD/jwWo4Q2/7Qsp7ql/L0oYh8
+	nQCKJT4Mdei0uqiPYfelgv5vtPK5jxh0tttMi6NVbDeOEoqBiiEoPa+dxCje+lI5u8pm4CxdB44
+	i+iEHsxIIWPuxibkzYJC24vKK6qR6nj+KkGlX8/A0r9+B0QJMu8wBlF0TKOZa3oUVJMWgx/SJoE
+	/d4twggSH/MrQGrLb7E6EnmgGLErB3Kb1oGZb+IltVw6MKt9i3nKlttC3vWkyEbrr71h/Ea4UyG
+	oEdtuhgTy7GR5iaPag9sd3BHwqQDw+p2JsRw33qeEOfUNPskoX5F+qDuxVXPJg1x8O742W6oNEI
+	IsoupcW9mEpsh7dPh5yOGh4fHNmcYO/2cKNAipdOCbodqlBnRMY6t8DiY9NAr5FWToXzixOh6sq
+	bLt2VWg0VY92HUDu3//hV30
+X-Received: by 2002:a05:7022:1587:b0:1b5:a243:198a with SMTP id
+ a92af1059eb24-1b5a24319bamr10460288c88.18.1796048042256; Mon, 30 Nov 2026
+ 06:14:02 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,157 +105,176 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Phillip Wood <phillip.wood123@gmail.com>,
-    "D. Ben Knoble" <ben.knoble@gmail.com>,
-    Matt Hunter <m@lfurio.us>,
-    Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
-    Harald Nordgren <haraldnordgren@gmail.com>,
-    Harald Nordgren <haraldnordgren@gmail.com>
+References: <20261128-ks-ci-long-test-hang-fix-v4-0-f117badd2e13@gmail.com> <20261128-ks-ci-long-test-hang-fix-v4-1-f117badd2e13@gmail.com>
+In-Reply-To: <20261128-ks-ci-long-test-hang-fix-v4-1-f117badd2e13@gmail.com>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Mon, 30 Nov 2026 15:13:50 +0100
+X-Gm-Features: Aa3M54pHzmHGqbvbSy23KsQPnhN20xKdSkK5xmrXsrE_-NOfb-Z3TRFP_02pPg0
+Message-ID: <CAP8UFD3V8hb+uHzCeEP1Tx8+kPi3rWyrTP7d_4QerJ6XPn+CtQ@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] test-lib: run EXPENSIVE tests one at a time
+To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Cc: Git mailing list <git@vger.kernel.org>, Harald Nordgren <haraldnordgren@gmail.com>, 
+	Junio C Hamano <gitster@pobox.com>, Patrick Steinhardt <ps@pks.im>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Harald Nordgren <haraldnordgren@gmail.com>
+On Sat, Nov 28, 2026 at 3:59=E2=80=AFPM Kaartic Sivaraam
+<kaartic.sivaraam@gmail.com> wrote:
 
-Adding a second remote to a shallow clone used to still fetch every
-branch that remote has, since "git remote add" always set up a
-wildcard remote.<name>.fetch refspec regardless of how shallow the
-repository already was. That defeats the purpose of having cloned
-shallow in the first place (for example with --single-branch), and
-can make a plain "git fetch" on that remote hang or take a very long
-time on a repository with many branches.
+[...]
 
-Turn --limited-fetch on by default when the repository is already
-shallow and neither -t/--track nor --mirror was given, so that
-adding a remote there does not by itself commit to following every
-branch it has. --no-limited-fetch keeps the previous behavior for
-whoever wants it.
+> Take a lock shared by all test scripts around each EXPENSIVE test, so
+> only one of them runs at a time. Cheap tests in the same scripts keep
+> running in parallel. Only the expensive ones wait for each other.
 
-Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
----
- Documentation/git-remote.adoc |  9 +++++-
- builtin/remote.c              |  5 ++-
- t/t5505-remote.sh             | 60 +++++++++++++++++++++++++++++++++++
- 3 files changed, 72 insertions(+), 2 deletions(-)
+This looks good to me and we might want to merge this soon to unblock
+CI, but here are still some optional suggestions for a v5 or a
+separate hardening or polishing series.
 
-diff --git a/Documentation/git-remote.adoc b/Documentation/git-remote.adoc
-index 39b9281293..2216a2a752 100644
---- a/Documentation/git-remote.adoc
-+++ b/Documentation/git-remote.adoc
-@@ -57,6 +57,11 @@ Add a remote named _<name>_ for the repository at
- _<URL>_.  The command `git fetch <name>` can then be used to create and
- update remote-tracking branches `<name>/<branch>`.
- +
-+If the repository is already a shallow repository (see linkgit:git-clone[1]
-+`--depth`) and neither `-t`, `--mirror` nor `--no-limited-fetch` is given,
-+`--limited-fetch` is turned on by default, so that `git fetch <name>` does
-+not need to negotiate history for every branch the remote has.
-++
- With `-f` option, `git fetch <name>` is run immediately after
- the remote information is set up.
- +
-@@ -79,7 +84,9 @@ With `--limited-fetch` option, instead of a `remote.<name>.fetch` refspec
- that tracks all branches, `remote.<name>.fetchRefmap` and
- `remote.<name>.fetchUpstreams` are set up so that a refspec-less
- `git fetch <name>` only fetches branches our local branches are built
--on. See linkgit:git-config[1] for details.
-+on. See linkgit:git-config[1] for details. `--no-limited-fetch`
-+explicitly disables this, overriding the shallow-repository default
-+described above.
- +
- With `-m <master>` option, a symbolic-ref `refs/remotes/<name>/HEAD` is set
- up to point at remote's _<master>_ branch. See also the set-head command.
-diff --git a/builtin/remote.c b/builtin/remote.c
-index 18fe6f697c..8163fcc618 100644
---- a/builtin/remote.c
-+++ b/builtin/remote.c
-@@ -16,6 +16,7 @@
- #include "rebase.h"
- #include "refs.h"
- #include "refspec.h"
-+#include "shallow.h"
- #include "odb.h"
- #include "strvec.h"
- #include "commit-reach.h"
-@@ -238,7 +239,9 @@ static int add(int argc, const char **argv, const char *prefix,
- 
- 	if (!mirror || mirror & MIRROR_FETCH) {
- 		bool use_limited_fetch = mirror == MIRROR_NONE && track.nr == 0 &&
--			limited_fetch == 1;
-+			(limited_fetch == 1 ||
-+			 (limited_fetch == -1 &&
-+			  is_repository_shallow(the_repository)));
- 
- 		strbuf_reset(&buf);
- 		if (use_limited_fetch) {
-diff --git a/t/t5505-remote.sh b/t/t5505-remote.sh
-index 679d22fcec..61cb53a589 100755
---- a/t/t5505-remote.sh
-+++ b/t/t5505-remote.sh
-@@ -144,6 +144,66 @@ test_expect_success 'filters are listed by git remote -v only' '
- 	test_grep ! "\[blob:none\]" out
- '
- 
-+test_expect_success 'add remote -t keeps an explicit refspec in a shallow repository' '
-+	test_when_finished "rm -rf shallow-add" &&
-+	git clone --no-local --depth=1 --branch main --single-branch \
-+		one shallow-add &&
-+	(
-+		cd shallow-add &&
-+		git remote add -t main upstream ../two &&
-+		test_cmp_config "+refs/heads/main:refs/remotes/upstream/main" \
-+			remote.upstream.fetch
-+	)
-+'
-+
-+test_expect_success 'add remote keeps the wildcard refspec in a full repository' '
-+	test_when_finished "rm -rf full-add" &&
-+	git clone --no-local one full-add &&
-+	(
-+		cd full-add &&
-+		git remote add upstream ../two &&
-+		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
-+			remote.upstream.fetch
-+	)
-+'
-+
-+test_expect_success 'a remote added in a shallow repository defaults to --limited-fetch' '
-+	test_when_finished "rm -rf shallow-add" &&
-+	git clone --no-local --depth=1 --branch main --single-branch \
-+		one shallow-add &&
-+	(
-+		cd shallow-add &&
-+		git remote add upstream ../two &&
-+		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
-+			remote.upstream.fetchRefmap &&
-+		test_cmp_config true remote.upstream.fetchUpstreams &&
-+		test_must_fail git config get remote.upstream.fetch &&
-+		git fetch upstream main &&
-+		git branch --set-upstream-to=upstream/main &&
-+		git fetch upstream &&
-+		git for-each-ref --format="%(refname)" refs/remotes/upstream >actual &&
-+		cat >expect <<-\EOF &&
-+		refs/remotes/upstream/HEAD
-+		refs/remotes/upstream/main
-+		EOF
-+		test_cmp expect actual
-+	)
-+'
-+
-+test_expect_success '--no-limited-fetch overrides the shallow-repository default' '
-+	test_when_finished "rm -rf shallow-add" &&
-+	git clone --no-local --depth=1 --branch main --single-branch \
-+		one shallow-add &&
-+	(
-+		cd shallow-add &&
-+		git remote add --no-limited-fetch upstream ../two &&
-+		test_cmp_config "+refs/heads/*:refs/remotes/upstream/*" \
-+			remote.upstream.fetch &&
-+		test_must_fail git config get remote.upstream.fetchRefmap &&
-+		test_must_fail git config get remote.upstream.fetchUpstreams
-+	)
-+'
-+
- test_expect_success '--limited-fetch works in a full repository too' '
- 	test_when_finished "rm -rf full-add" &&
- 	git clone --no-local one full-add &&
--- 
-gitgitgadget
+> +# This function takes care of cleaning up the lock we
+> +# acquire in acquire_expensive_lock_. It is defined
+> +# up here as we refer to it in die().
+> +release_expensive_lock_ () {
+> +       test -n "$have_expensive_lock_" || return 0
+> +       rm -f "$expensive_lock_"
+> +       have_expensive_lock_=3D
+> +}
+
+Something like the following would check whose lock it is before releasing =
+it:
+
+------------
+
+# Remove the lock only if it still names $1 as its owner, so that
+# a lock someone else has just taken is left alone.
+remove_expensive_lock_owned_by_ () {
+       test "$(cat "$expensive_lock_" 2>/dev/null)" =3D "$1" &&
+       rm -f "$expensive_lock_"
+}
+
+release_expensive_lock_ () {
+       test -n "$have_expensive_lock_" || return 0
+       remove_expensive_lock_owned_by_ $$
+       have_expensive_lock_=3D
+}
+
+------------
+
+This would limit the damage in the case (mentioned in the commit
+message) where two waiters clearing the same stale lock at once let
+two expensive tests run together:
+
+- waiters A and B both see a stale lock,
+- A removes it and takes the lock, then B, which re-checked before A
+removed it, removes A's lock and takes it too,
+- both run, and when A finishes it deletes B's lock, so C starts while
+B is still running.
+
+With the ownership check, A leaves B's lock alone, so the damage stays
+at two tests instead of growing.
+
+[...]
+
+> +acquire_expensive_lock_ () {
+> +       local owner waited=3D tmp=3D"$expensive_lock_.$$" misses=3D0
+> +       mkdir -p "$TEST_RESULTS_DIR" ||
+> +       { expensive_lock_unavailable_; return 0; }
+> +       # The lock is a hard link to a file that already holds our PID, s=
+o
+> +       # it never exists without its owner recorded in it. Remove any
+> +       # $tmp left by a dead process with our PID first: it may still be
+> +       # linked to that process's lock, which writing to it would empty.
+> +       rm -f "$tmp"
+> +       echo $$ >"$tmp" ||
+> +       { expensive_lock_unavailable_; return 0; }
+> +       while ! ln "$tmp" "$expensive_lock_" 2>/dev/null
+> +       do
+> +               if ! test -f "$expensive_lock_"
+> +               then
+> +                       # Nobody holds the lock, yet we cannot create it =
+(no
+> +                       # hard links, disk full, ...). Retry in case it w=
+as
+> +                       # just released, then run anyway rather than wait
+> +                       # forever.
+> +                       misses=3D$((misses + 1))
+> +                       test $misses -lt 3 && continue
+> +                       expensive_lock_unavailable_
+> +                       return 0
+> +               fi
+> +               misses=3D0
+> +               owner=3D$(cat "$expensive_lock_" 2>/dev/null)
+> +               # A lock carrying our own PID was left by a dead holder w=
+hose
+> +               # PID we were given again; we know we do not hold it.
+> +               if test -n "$owner" &&
+> +                  { test "$owner" =3D $$ || ! kill -0 "$owner" 2>/dev/nu=
+ll; }
+> +               then
+> +                       # The holder was killed without releasing the loc=
+k.
+> +                       #
+> +                       # Another waiter may have taken it over since we
+> +                       # looked, so only remove it if it is still the sa=
+me.
+> +                       if test "$(cat "$expensive_lock_" 2>/dev/null)" =
+=3D "$owner"
+> +                       then
+> +                               rm -f "$expensive_lock_"
+> +                       fi
+
+Here we could both reuse the remove_expensive_lock_owned_by_() helper
+and be a bit more verbose, for example:
+
+       # Another waiter may have taken it over since we
+       # looked, so only remove it if it is still the same.
+       if remove_expensive_lock_owned_by_ "$owner"
+       then
+              say >&3 "removing stale EXPENSIVE lock left by PID $owner"
+       fi
+
+The extra message might help when reading the logs of a run where a
+script was killed.
+
+> +                       continue
+> +               fi
+> +               if test -z "$waited"
+> +               then
+> +                       say >&3 "waiting for another EXPENSIVE test to fi=
+nish"
+
+This and the message in expensive_lock_unavailable_() use `say >&3`
+which prints to /dev/null when `-v` or `--verbose-log` is not passed.
+
+This is not an issue for CI runs as `--verbose-log` is used then. But
+someone running tests locally without `-v` might wonder why their
+local run is stuck.
+
+With Meson, or when running scripts or `prove` directly, nothing
+cleans test-results/. So a lock left behind by SIGKILL (including the
+OOM killer) can still be there days later. The same PID could then be
+reused by a long-running process of the same user. This would result
+in the script silently waiting forever.
+
+In such a case, printing something even if `-v` or `--verbose-log` is
+not used, would likely make it much easier to understand what's going
+on.
+
+So I would suggest sending this message, as well as the "running
+anyway" and "removing stale" messages, to stderr instead. There are
+only a few dozen EXPENSIVE tests, so this should not add much output.
+The subtests in 2/2 that go through the stale lock removal would then
+need to expect that message on stderr though.
+
+The message would also help even more if it included the holder's PID,
+for example like "waiting for EXPENSIVE lock held by PID 1234".
+
+> +                       waited=3Dt
+> +               fi
+> +               sleep 1
+> +       done
+> +       have_expensive_lock_=3Dt
+> +       rm -f "$tmp"
+> +}
+
+Thanks.
