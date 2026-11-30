@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063362;
-	b=HmyG8fXAff26csAOvAcXa1TMLAh0COR70CTtuXUPbRDl2RJci4eXmnjPWQFwk+cL4/XN
-	 jY6qPUbH0EFBVe63FspufA39IKUJ6YESdu0sAVq4dcr3zWVClnaZVXlgpPabOfsSoaYex
-	 4fyBi89owN01qswEIwh9u7VUdwSF21yHIODjg9P9+L0N5OmkiVQTrJVKOI7FAlBIiIhLO
-	 B30IbnnwEcsiUPjmKpfJM1exQsPXkxNnUajBg/iETIe6sfGbH7zDvBGmGMJlNU7bEk7ad
-	 PrObl/otQ7U5IrvJkzKGYYEWZSu1zs8E1wJkKR5QuRXbWpVSkyZ59AqHh1170suKKuQ==
+	t=1796064529;
+	b=kDl5ME+5MBSdaeuWDykeMK1HaOXPboncwxkhzKslqI5eOFKbeUj5EXpivfh7FDqP32/T
+	 DI4dAoCDN0+LfbzQgxaREzCHbjeSBXE4D9R2Mq3vLKhd3GqgN53PcnnTrpiVMyH5ktMD7
+	 NcyiIoPydwMIw4l3OCvHGuh6VPHV9EJF9oIBw5jmXkaf4X6f/EjfWV86jF8cepfF5korB
+	 p71MeMfdKC+TV+rebNwUKp2lwCAfTqzfhl3AGtSSXwgfurqIutGrTMgS/5xjTtUsttNaF
+	 zhqnPmtBB9AI0mKlrrsRzXqCeRN0or0jGQ5Pkbld6LivxEbUTwMfUPb6hY2N3OLK8uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063362;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Date:From:To:Subject:MIME-Version:
-	 Content-Type:Message-ID:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=xOKRJS6S6wHqmyiEQBFpJc4S0mJhhYMzslGNlM5KTzs=;
-	b=xjKo3yvK76kNt72LSLPN9USGKKWOjGTGJMqmIUAUN/Eo6AL183Jn/L2ZGeMb1CZ9Drwh
-	 AVybomoNIL5dzc6GDlSDVOLjZx07KTnr8WjP5pR8jO8XHHCOBvZ64mzYKUr62PHeRvfre
-	 IE582rOyvUP3WZRn3vsAfCprxr55D6ZI4tmAmBVKgsxsj1KP26FzAe9p9bBvmh+1MHe7u
-	 uiE6arIrf+KWTNm8i8phHZL7piUezIy7zvPAgT8JMOn5lV/O6Vqrah4p99PkjFSKzKPV5
-	 MdcLapjvDYZ+7bCL1AnMeseiVET3N+5+7iKEpjZyakDQl42Hdp2VB7GH+kibMZKciUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064529;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Mime-Version:Content-Transfer-Encoding:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=rIgU0KmWCGuoxRaTcK6R88DJwm+BtvyaWPy1GrtuLgY=;
+	b=RpcWVSC4LvaJUHnGq05GS2KVoX7k+eJia1VwlCEtqJbHyW6Nn0hEdc9K0HDUiXT90dZU
+	 jmPwyjPB1uQDR6rj9FReFRg8KZrIOfw4RMMGVoM9gGlACBPMjLlB3wltTb84mJpm4pl7N
+	 sSH8DItwo1kcS14bkeICidVIejX+iqx5MzFhz91+aOiLBjcg33TZ8xNxq0Ja13R+J/j6+
+	 Se+LtFpt1SOSRhApbVNB2VSImsfcsg0H9JjpLoYW0FMI5tvkzOLN08Hmkxrt7qeMC+yD7
+	 P/FpBr1RyGsdbM6BFysjuhDr+Zh1mLayN8eGw9MKONLPZWb/PGyMyeKzPTdDxmyINVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sibgzNa+;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=JP2rQfn1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YRPBZ9Vt;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60033606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 18:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60033606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46A5606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 18:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A46A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sibgzNa+
-DKIM2-Signature:  i=1; m=1; t=1796063359;
- mf=PGpvaGFubmVzLnNjaGluZGVsaW5AZ214LmRlPg==;
- rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:WJcn8bAiJvR0izBCAdwdCI37kiWv
-   7iInFxINvrVHQJxTBbD5VWUU5vRNDgOXYWRJJKV+IOqzEWArxcSih0aBfP3Fts0hD7D4S3yqh16
-   dOS3dmAV6pdXk7GrY9wGm4hbq/zthxLzngj5RJ/ycPWhBaGiGgDm2PSh5nBJwdoL3vN22j2DwuQ
-   efXIxEki4/54Ktft92Nix9l/F1ywU5kikXGvA07/3y613le5bnZDyWZCSUq7FI+accPPKgcrF/5
-   /tm1LfmMjwgBicmTUfNAR3JE0bONI0v4WIyGXswn6eRxSaxu17xs20OBS+67doUcV42YVoea+BJ
-   t7LLAi54SQBD7A==;
-Message-Instance:  m=1;
- h=sha256:
-   o86kbQNhHfCghgO7sHpc9ZrsHpNAb0mdjCJdXmmA/rc=:
-   61sARd2hhIpWaUGM0EC+d4RIxszpJ/blo0EsYLSBcKE=,
-  sha512:
-   SSsZkx6ojwy7q92flxM4WTvZN3GDoYM2rUcTgp3m2Ee/pUtgCGrlKLUIPQs4CFGteVMkKyxeCOSDilm20CiC8g==:
-   /kUXDxz8bRIyIBdfny5Y8yw5UP9YOP8XiJddAC6WBEz59mHK50knN8U0T8y3Z9O8OHgAGFZRXJSpoBgCDGQHzw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796063359; x=1796668159;
-	i=johannes.schindelin@gmx.de;
-	bh=xOKRJS6S6wHqmyiEQBFpJc4S0mJhhYMzslGNlM5KTzs=;
-	h=X-UI-Sender-Class:Date:From:To:Subject:MIME-Version:Content-Type:
-	 Message-ID:cc:content-transfer-encoding:content-type:date:from:
-	 message-id:mime-version:reply-to:subject:to;
-	b=sibgzNa+kW4rWH0R9njaR8nmcjwkOeyIf7Eos52CcUSnvdUjEpDBWy1KMraB4uCb
-	 ztSrXrx0ACtN4+LkQHZIcxEZej3m8fn/jsUyX0gdIeccbAhZ7i8vr7fy/93NmxlGJ
-	 ujHygvX4uWeboVwFzaSFI8I5Bi7nJRDTETFaRTRpgpL2iAs3WvBatwq7x6pd9CnA/
-	 mp2UgqV0wroCPFIuzEA6bTzYmpblcoo3Lh61TJYIsA+w6IfWmRicpOJoN+rvcDeIk
-	 eDIOCe7b2oC6DFb5D5Lk+ndrZA4PVK1D8faa8mqUSrEHouPmcK5vqcLrSs/UxIiQR
-	 7JfkngD8WrnIxQE3Ig==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M3DJv-1xUXLv3UmD-00Eofl; Mon, 30
- Nov 2026 19:29:18 +0100
-Date: Mon, 30 Nov 2026 19:29:17 +0100 (CET)
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
-To: git@vger.kernel.org, git-packagers@googlegroups.com
-Subject: [ANNOUNCE] Git for Windows 2.56.1(2)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=JP2rQfn1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YRPBZ9Vt
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id B0080EC4E70
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:48:47 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Mon, 30 Nov 2026 13:48:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796064527;
+	 x=1796150927; bh=rIgU0KmWCGuoxRaTcK6R88DJwm+BtvyaWPy1GrtuLgY=; b=
+	JP2rQfn1hyU3zeYL1emI1om+nc2W4+ls5+m3CKfI1bzPuXlVpi9PjZUo7+WClwCG
+	fvvbwMLamDmETDlEJ5swBbBb1UYPxEmY2LUggmmcnJGtkUhOn7Wrro/Ln457n3hT
+	4rgDTxd8wUBVDR+g9aJMVmeRfnobN6bZUgeqmVWStmXA77feptBx38sfAQ0yXpMt
+	SPWD4SdpKIWGehQX1OBVNzTdsK6Ma3Kx6XxD2hB295ql5ET7DypsHz+KOYY7pWQ/
+	epLxXLPlrRgdqM487ypN12x86kQDp69MHaz3YNO1gIDQEHF7pJKcwZIx823+fVa5
+	SGeYVGrd3ycOM/gRti3d1Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796064527; x=
+	1796150927; bh=rIgU0KmWCGuoxRaTcK6R88DJwm+BtvyaWPy1GrtuLgY=; b=Y
+	RPBZ9VtsYzNyN2vq7J5WbEFp1jvLT5siRY3x+lzNObdNmLoKOZ7bU2Uoeykh/0Ti
+	8qhebtHCkLnC1bHnKkjS3bl0kzcjmSaEXbWocMSTmaU+MMf2FX/lhGHGyfjj6j/V
+	+DIkWFRSELsJg98YbIzTjtsihqQueL86Cqrn/u04z/NlMWhI9E8kDgqxAv0wQc4v
+	1kqhWYOI4CI07r3qoMnPt/Xaa8O/u7UaznJIcu5Uh6qYxacZiKRY8EI4jVHLKr7J
+	7vQa1LXEDv17l8F5ancMXuzQldsqqHifsvyWILl+Jm0OCibBI77wbqbTlAuAOnc7
+	XoLdvpJ+B09Kvbw3phBgw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796064527; d=fastmail.com;
+	mf=PG1hcmtjaHVjYXJyb2xsQGZhc3RtYWlsLmNvbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:LXWaCB5+Gmao1hE2vNMBeNJ28rXc11G3seZJdCh97M48qu4
+	B1A8RChpg8R8BvsjGKGziFU/nCXxkd+HOMfxypGvEE5Bq17dy+MiAV/jm1ZOGns6
+	IjHMRhZSFsqD9oGKyhQPxnd444RIm8tosNS2mowrcMH5OGawMdUVpkTN2WuzSgAJ
+	yvIspyUehCx8p68+3IQyTrRGDGGcMxYjOsqpYgTAKP9HOdKRALQlWXkXGHwFh+FM
+	Rz39GMZT5Ucl7tXdWYWokOW3fU+YLh/p3o6NwX9S5vBkIVhbIL3CATvVHiqG6jYB
+	eRr2aciPz82Cefwu9E3NV1wn60rKCXmOVO5xifQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:9/eEMddyJLbqy1A9ZkzHhi5p2zJMbrSuBRzU7QSUgnc=:8vgTrDjdr4z3zu/gpmZRK18UhSLpMS/kH/RB5GSBshg=;
+X-ME-Sender: <xms:D8UNa7mUNuqy5mAsWx_BM5s_uvZ7EW49Jf0vhQGdfKsDeEKsU8w5rw>
+    <xme:D8UNa2SAOf06z7VTKZupAlnRC44wLvQu5SUpy5a_WD2zo9Io_6r4hRfL7vPnvKhXL
+    CjyFYWrANYhXZDc5qqjAM2MOLu2FmnslOqMlr2U7nPcLU8mYVi13wgY>
+X-ME-Received: <xmr:D8UNa_CKg8PT2GDxfWGisE23yc6c2Oh29M-6qgowho5JnSqvt3MABWR5apqfQDLpu6tGz2g3OnNv6r_2o623d3_o>
+X-ME-Proxy-Cause: dmFkZTGqw4fMluwTQgkvHmXQon/6YkDzWKtY6P86wWk7K85KnXEnGGGVpHqVUU/ytWMt+K
+    z4NfnQIzunsEZtYu0/gL8IG6QkMWV06FfPT85Q2datLKy1b4yFJB4BixQzcSLDblcrASzr
+    RmqXRN9fiCohgn05ThFzKwg1Q31uMbzNxfx1+FB1WQCPJ3HM2tBKlIdW9LUHbUKefYkldK
+    tcLZS/UyPyFi/Tyd0jqw6BHpiwcWBadzj8vnPefG2bh359GA7aEOu6OsN7S0nsIWuX02Ci
+    vZeiporHIAvw7ciAiGJYfLMKcAoUR2UIx0bvGXwrwr8PZkc/WVbbvIDS/+1LgdNcHo06R/
+    +WOA81TvC1KHVrFEGeE2zGS8HYpj6Xm+lzL/3bN2h5V9ZveH3ZoiISnrVglmT2DJIdvssj
+    kjgZf5ktKjhQBkR56+aamv9RpkaQtKErzN8/f133e6ConIcPYZzS6YC+N6nlvbslvWqv3N
+    Yaio5dAngcOp8uULOlj5pOQcqWjlzjkfldyp/T+Xo2fqXf7djdoqhiG8v6D++PgKxncbkx
+    8LafLI+xspqmQtxyRKIfehdUMLzOM0e5puhxtmfQMBL+EgMHW9Q4ujL0moBnor/9HDFiJT
+    wkSaTsDJpC/JnCY8DhNC4S1E+imNF5mzSrl1x3aeCtPlji//yPyjtp3mMysQ
+X-ME-Proxy: <xmx:D8UNa9RL4IvXGERAOPPvd0zrCBZqL2s2yADH0X3zg3Xi9l194Bisfg>
+    <xmx:D8UNa9o8cjwZyVIn1MX-jXzj6boZf9uVxTsKQZjPKAtHcIzTDo6otw>
+    <xmx:D8UNa_xF2Y4kzgVn-9A36P5QFpYFMFyJiBvELSrutpP989ce0WVu9g>
+    <xmx:D8UNayI-hoEAuu_fL70y7b-1yoUg-c0Ly8eiGoNWZcMIrwRVo7CMKg>
+    <xmx:D8UNa6QPQv_FPY9vVcGZpf2ai77BD4ZYndjV0CFAZ6HukTIQsLYfKSTW>
+Feedback-ID: id2564aa6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 13:48:47 -0500 (EST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -79,160 +114,72 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Message-ID: <1Msq6M-1yMUsw3i4u-0142Nc@mail.gmx.net>
-X-Provags-ID: V03:K1:Af4e0L743aDjXw36DjAxDrEtjOv9LLQ1E5JoShPdd3bmztYT7qk
- 90zveEH4QDzShc37ZT7HJk57YAoSLgZ3390dE9I3TVVnyBRO6QMqQqMXgepBdnRXHBpoUmx
- Q4kNdEx9/sZpr/Psb1tdAJfEtmADfcL4fCGZbcOI7ZN4QJBZFP4n/WZPg7kVmzrJULGZ3Wu
- cuvEWHZsXmbrGkb2MJhPQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:OcBI4jaziWs=;ZbcioDAzm5Xb3EZMBCoyB2GO/o2
- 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
- Er9nngvdIbrRfIzxb7SxOK2ahpvH6zRQZEl2Jgo=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 13:48:47 -0500
+Message-Id: <DN8RQL4KLDF2.DMJ9DQS9Y13Q@fastmail.com>
+Cc: <git@vger.kernel.org>
+Subject: Re: [PATCH v5 2/2] repo: make concern thresholds configurable
+From: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
+To: "Christian Couder" <christian.couder@gmail.com>, "Mark C. Chu-Carroll"
+ <markchucarroll@fastmail.com>
+X-Mailer: aerc 0.21.0
+References: <20261102-b4-repo-structure-concern-v5-0-2d8f37b70b75@fastmail.com> <20261102-b4-repo-structure-concern-v5-2-2d8f37b70b75@fastmail.com> <CAP8UFD39_1Km5JL9tZu1L+JDYxG5fyfAoLT1X55km85P=-o+BQ@mail.gmail.com>
+In-Reply-To: <CAP8UFD39_1Km5JL9tZu1L+JDYxG5fyfAoLT1X55km85P=-o+BQ@mail.gmail.com>
 
-Dear Git users,
+On Wed Nov 18, 2026 at 12:36 PM EST, Christian Couder wrote:
+> On Mon, Nov 2, 2026 at 7:39=E2=80=AFPM Mark C. Chu-Carroll
+> <markchucarroll@fastmail.com> wrote:
+>
+>> +static int config_concern_thresholds(const char *config_val_name,
+>> +                                    const char *str_val,
+>> +                                    const struct config_context *ctx,
+>> +                                    void *cb)
+>> +{
+>> +       struct concern_stat_threshold *thresholds =3D cb;
+>> +       const char *concern_name;
+>> +       if (skip_prefix(config_val_name, REPO_STRUCTURE_CONFIG_PREFIX, &=
+concern_name)) {
+>> +               for (int i =3D 0; thresholds[i].name; i++) {
+>
+> In the previous patch `size_t i =3D 0` is used in the `for (...)`, so I
+> think the same should be used here.
 
-I hereby announce that Git for Windows 2.56.1(2) is available from:
+Absolutely.
 
-    https://gitforwindows.org/
+>> +                       if (!strcmp(thresholds[i].name, concern_name)) {
+>> +                               int threshold =3D git_config_int(concern=
+_name, str_val, ctx->kvi);
+>
+> The `threshold` member in `struct concern_stat_threshold` is a
+> `size_t` and that's where we are going to store the value from
+> nearest_log2_value() below. So it seems strange that we read only an
+> `int` from the config. I think this should use git_config_size_t() to
+> read a `size_t` instead.
+>
+> Not sure also if the whole feature is supposed to work on 32 bit
+> systems. But maybe Git on a 32 bit system just cannot reach concerning
+> levels of anything.
 
-Changes since Git for Windows v2.56.1 (November 10th 2026)
+I agree about the size_t. I'm not sure what do do about the latter=20
+part; I think size_t is semantically the right type for these values,=20
+but it's true that on a 32 bit system, size_t is probably going to be=20
+a 32 bit value, which will make this go awry.  But I don't know of=20
+a good solution for that. I mean, I suppose we could use something like=20
+`unsigned long long`, but that feels really ugly.
 
-The most exciting part about this release is support for running the
-SHA-1 computation with hardware-acceleration. To opt in, set
-core.sha1dcBackend either to accel or to rust. To force the computation
-back to the safe-but-slow default, you can set it to c. Let us know in
-the Discussion about your experience with this feature!
+Thanks for the review!
 
-New Features
+           -Mark
 
-  * Comes with Bash v5.3.20.
-  * The startup cost of running git.exe has been optimized a little.
-  * Comes with the MSYS2 runtime (Git for Windows flavor) based on
-    Cygwin v3.6.12.
-  * Comes with Git Credential Manager v3.1.0.
-  * Git for Windows now offers hardware-accelerated implementations of
-    collision-detecting SHA-1. The original implementation remains the
-    default; set core.sha1dcBackend to accel for accelerated C or to
-    rust for the Rust implementation, where available.
 
-Bug Fixes
 
-  * Checking out repositories with large numbers of symbolic links used
-    to take an unexpectedly long time, which has been addressed.
-  * In some sandboxes (as AI agents increasingly use), Git for Windows'
-    sh.exe is hidden, inadvertently causing git.exe to crash. This bug
-    has been fixed by showing a proper error message instead.
 
-Git-2.56.1.2-64-bit.exe | 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f
-Git-2.56.1.2-arm64.exe | 5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff
-PortableGit-2.56.1.2-64-bit.7z.exe | 61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391
-PortableGit-2.56.1.2-arm64.7z.exe | 6f417e0941afd7fb2db81ffea2984bb77b8df23e595cb183bc38fb3b6d43e30e
-MinGit-2.56.1.2-64-bit.zip | e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28
-MinGit-2.56.1.2-arm64.zip | 84ae1d8b39131a6ad363004a3681cc9fa7490ce8eb82bc4f956fa047a2701caf
-MinGit-2.56.1.2-32-bit.zip | b6bd0d1622437f11bb9183b9eea50ef0b1d5f172bc2f4b645f774473b51b0036
-MinGit-2.56.1.2-busybox-64-bit.zip | 5384d777e7254568dc79a137e7d04e2b6070076af399d574bff06c3f3ffa53f0
-MinGit-2.56.1.2-busybox-arm64.zip | 48e35f581a2d9d79d815665cee289f9f7036f37399a010de82f31555b2e454db
-MinGit-2.56.1.2-busybox-32-bit.zip | 15fbaafbf17d5210f6882ffab2e087d17a371ce2ccf1d2d1c1cd74aaf47f810a
-Git-2.56.1.2-64-bit.tar.bz2 | 72af905d9b890c0d3f9d5107dad790cc9a6218d9fd66514556cb790e5ea91875
-Git-2.56.1.2-arm64.tar.bz2 | 6cc5b9c246d3419efe8ecbd210edc7ae0049d54375ec39bdc531593f3cf5416f
+--=20
+Mark Craig Chu-Carroll (@MarkChuCarroll at gitlab)
+*** Software Tools/Math Geek - Software Engineer at Gitlab
+*** Work Email: mcarroll@gitlab.com / markchucarroll@fastmail.com
+*** Personal Blog: http://goodmath.org/blog / Personal email: markcc@gmail.=
+com
 
-Ciao,
-Johannes
