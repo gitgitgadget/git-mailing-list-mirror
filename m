@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040925;
-	b=fa00KxHJm2bNRno0Wo/aySDw1jOCUMOYM4hs2aZbq9iV3vgMPjPDec29qrn27ymAv7Sw
-	 vrMLLgAumeR86QZOMxZefyQmxryaJPYioWmYmEewAvKALikxDKxYwz/pKf0Qaaj9FLSCm
-	 PWnMXxY/Lpdpcb7qEyxxP0LUZYMBEN1AxY4S/SIaxsqmO+sGSBh/hHvqovRx2aIX/5DT2
-	 yqoqr5ZjIcLwAED+5yBlxLY0jWt+raP/fqlwIJnlIIGolqfKsOhXjOVTUwZq6KB00XpqU
-	 tiW4VuTPi8vFJg2kOARuDk0gbF6Jt7qudf/O8DfbCyqZXGv6PsksnSgS68SLiJ1sGiQ==
+	t=1796042179;
+	b=sP+2SrCT85FM1WDcl4HJJPboe+d82Zm4BHuBa6lwaf4e5qu6YUg+PElmIKmKEdB6dIFY
+	 /buYgUSxtDs/yBaPHFlTDt/22kb9+CaWnz1kJkvG/k4QSKSwA4QipMZu63tsPD2jvzRIR
+	 Kbm2fDEkjdy9a5YMOtPIDOU3vgG9IIPF66gq4T2eNVnOwdboEZ2y7gIkR8EyxaiYfJPU2
+	 ZhuXpGccsvq8EIdZ/xUa+iFp2lsFKUUuYlp11XgUD+3+t5n3I3Pd9uC1Sso+bcAUV1WoW
+	 kP7UaJiKlescXdnrL1kZC00KaYPmTfspZlYf5yzC0ln/Wjgb0XtzS81UFf7m4jK1WNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ngM2NEIo2unpeS3aMaa2Zs2XvyekcfrsItBWWmhwmKY=;
-	b=yuFoUZJ8coexKCEiy39XBIeW8NgRNoYt4l9jJNaCGtK4eUCivHqRjdcDkUcyyteP8/Z8
-	 EuMcns3ra/LCejYtG9uQmqr24ffWFsVb1CNuJO+EDWbf8Uk8b+EBo9QdmNHBpmP/2wHQM
-	 Md8CdEQiuyg9ISq5p+sQ10upDM4ioM/pFRO4fMHrRa7eTQNwPckl/yz7PEejTujK1jf4a
-	 PgiwT6K1wT6JSCpevqat4fOmBDvdmjgFRlZXzaNJTdXBxl50O9JuKhmF7pj3KUnBNlv23
-	 BqlY1tkb7FgTu2+4CYvXEJWaopC18YpX71ZPvQZTMy2UZv8sm6J/DeREArchwkq/2Xg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uLJhT051EkabIA57aocYPf8M/FxZqL85QdLGfrKlCJw=;
+	b=e9EMKO1MwJjMLSkCgp5G0txsyhe533Di/81bAG86iRb3pIjr6si3V7ouZRX1teUuWQxP
+	 vVERsfgSXqVTOslBZnOHtcw4YSTwaFcytuG4phr3S64gJPA9UwewywxFEPD7yDfsLCPye
+	 mQvCNLVMvPjZgMa5nnLUZdHlbUua3fgkMXeZUgtsEz1TZu+D7WMaTZztHf75ukp+qTPjV
+	 MXGah5wjoIG9srTybogHt4tcPnVghCexwyGtcZmhlEfu9SWihRRq6MWuFUexA5SdWl86c
+	 17CSjT807iPJHPDpoHIyKN4qA0Fu/JKOKpeqAXwTNJ2spQ8Vk9QsqlP8VWYYoFGtY9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00NPQnd5;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWSVjOk0;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE0F606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 12:15:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE0F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBBC606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 12:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FBBC606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00NPQnd5
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso5403566b3a.1
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 04:15:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWSVjOk0
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so19631482eec.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 04:36:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796040924; x=1796645724; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796042178; x=1796646978; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ngM2NEIo2unpeS3aMaa2Zs2XvyekcfrsItBWWmhwmKY=;
-        b=00NPQnd5Zpnbvmh8RRIlnbrRc30CnRlNi95rvO+rbEd1pDiMS1N4mzkwXNzE89hLN7
-         KL4h9Alpt+h8QouKyvzp+WpF0ymm5tFtWZ/CdHF97rMEQE9gLe2jotb/wp1gnTTQkV8R
-         Lbmnqb9FnmhQFOHYDwF2NGtjFugxVZpFcY/SSUTFSh2GJC3YqO4cK2ZZsYnw2cIo09iE
-         VFk8R1STCsATDmUWchuIGP0h7oP4Agz2jMuyroNJdA5ZDOoXGJKwykBy3JiFgL+7qM6R
-         /4pzfwbcxyeJswiKLuAUOlxGtA7St9tJHQz/IqcQux11OjHjD5bT09Uymg9NeaqAjihx
-         oB0A==
+        bh=uLJhT051EkabIA57aocYPf8M/FxZqL85QdLGfrKlCJw=;
+        b=SWSVjOk03gk6tV2fTz80Kv+c3raW8bYKCKaGHkasmfjJG2g/n/T6Y3bzL8QD2iuWU6
+         ZlbsadyD3WhEHUwx9tsbAkTbWi7aBG2cxVaV9lqIpNTFYOSVVg5klQkW+147tmKzIyAj
+         sXCuMKtW3YvRFBKNv1bEMmLCeZLgKo9z/DOM/ST+3lsXBvvJGQKowmk2M7hy4+Tny9mU
+         8DSAPsP4QbTQaeL0uj885gb0oeabENuUWZGG56zfNTGH1sV0k0pkrNxyy1ah+XjfqOhH
+         dvDoE5215uTS/ufSL6PAxddUsCNYg9KdN3/l7NmN52KCM/o/Hmh21/UYEew/7fV6aLUi
+         //+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796040924; x=1796645724;
+        d=1e100.net; s=20260707; t=1796042178; x=1796646978;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ngM2NEIo2unpeS3aMaa2Zs2XvyekcfrsItBWWmhwmKY=;
-        b=u8t8eq/LESI8PJm31fE7UONLKdnAD+3I8TPbg2/iwS549JlL38UnCzMHAPMXOgehK0
-         kAo03B6DelrXvIPQ+6DM8VBlEMt6zZ2N1CPp2BSODjWFBJNtr8QbLX9mYx6BT3Jz92gc
-         X+lXZ1cqjA6fwpc+eN4ZLqVS/Q7ynM955VB7UNG5c1/wPGhQccmeZE41u+6hp0ksEMJP
-         8ugA6IJqkCucSlXmeOPoYaQJd750kezV2fKoYFsXBzqv1XhslCl8AnHbyTgLYAltKB7u
-         zgtqU7HXenRbMep7i4GmBivjALoQmQ6PsvcYcy2Mh1lShqPzQxALXrqLmtSutpmSnanf
-         U1lg==
-X-Forwarded-Encrypted: i=1; AL+hErGsCaQslppQguv+4btnBo5D7dF5vx+HjQrMoGZg45LN9hLxRNjwq08BZJVTIorrj+bgy5s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tWwnzSmVyojiNZLbD5qjd8oIln9CPdkXIM0XvM/tLpSDWHa7T
-	2qB4rg6jLPqSWA+p/5KpuF9FPYg/oRyN41G5VblDMz4VSpcPExjs489Mi5PoHBAD0G4=
-X-Gm-Gg: AZFdTZd6NnvkQTHeu68OD0x5YgZGFEwPdZchcjHfyBY7sa+B+QTJaTvN0ccdsknGN5w
-	M1nm0899iUPefbH4tXXUtpfemNvUeBxzcNaCVoF5gMLsnkrUujcfYHwZNqmqhvnrDAOgo2ixFFi
-	T3KdZU6h62Rv2Wf9jl2dKBfvcokado9mSxJTPZeEvZfZcG6y8t4DKUmS4KkaTItJtV/CRJ2+i5l
-	hXW56HfviOqXx0bzERqkPbtTHHLzFrjdUARJpsA96FcN+Hq1H8/Ab+KH/HLBVX0KxOh7k0h89rd
-	MbpnWod/XdZiD8FuBdJY9UclcOaE9v0SRe4LEA8p9Qysngf6nz8GYw5+3bG5i+ezAFYdhY17ySx
-	+WPk/MwX7bLJpgEgrOEOqmxfg+hxTrZPUyz2nKKprtaqWytLYgntd5XrgMr6EPry6FfL66HhI28
-	CI6c5+rcic4ipbympxHJgAv9NAS500Ku8avKyH3Phdje/QK1CJNYA0Z28rJiX23hOLoyB3ZynRY
-	vNVa4lTBWs/6WicGxPVJc/dJM0PzoRfv5CELKOZYnTMZC3Pu722WnbKkxk+9H20Ur3GhTZAgKA/
-	pX15YadCoBS8pIW5VGwiEpA4wkPwth3N55oJD9sWPULjTmkPLEMUVLQPkTBX+oVHbbTuGhforBp
-	+cL6b5gjkHZM6NbdJLbMP4g==
-X-Received: by 2002:a05:6a00:3e23:b0:8b6:9702:7f3d with SMTP id d2e1a72fcca58-8c7dd306d3bmr22888259b3a.14.1796040923814;
-        Mon, 30 Nov 2026 04:15:23 -0800 (PST)
+        bh=uLJhT051EkabIA57aocYPf8M/FxZqL85QdLGfrKlCJw=;
+        b=zsrmL9370IjCHRV0X/3U77E1m4mNbX6ySMAktGrOkmRpMfXK6ive5/uNHozc+FzBPR
+         HweWpcYsx3CMy796pLFgP+jZtOh5EjpO+XPNFogKn05cTUwc1mYJd8oRsIXTrOPWuD8k
+         oNC0e+RwbowQv/EgVOzQbOywHHkBktWh7STW0bQTp0AEFNJr17qOHKxxtitlE5P/Ii1z
+         Su6jIpIe44eV0bKMSQMhT9Tas0Y+84M7rfy0MuCCuNlWmhGWHO4Geb89Y6Pljra23sfX
+         lj5FjtNhQlpLy/7QZ/YBMUGw+3Io4p/Tf8in91BG/KGf0W2QibsiFOSDbStzffzh6NPV
+         geLg==
+X-Gm-Message-State: APuU4Z/k4yZJxE+tfrWhWqsdJ3A7IxsTroOg62PpTP8GJgNr6XqjaFDQ
+	0q/Dsvqwdk0MtyG9zkxLTJH3RUJCPhEIuwAHBU8ACInNnDFt61Qy+ZnpdWk7g9P5
+X-Gm-Gg: AZFdTZecZ1Csv/exwlCCjNWBPI/dlHsMjX+42X26/qdOJosP9sj1ptQSlCLV4zoTvH4
+	XSu6H2Lp1NZ1udxY/IWp4lfGX11qJTXbnQE4vit7ptyQLkFEY/e8Bp8fp0w/L0ZNVg56dCDFEsf
+	TeXEUsnYebLPG1FKmAAN3iVIPjvckQGEGE+mVHdVD2X5M5z9liewzSjwUlSPuRbAaKa+vXWQa2G
+	n1tNyjIAKNNbHSVrbpaln3jbyGZhDt2Jhgv2JlTeib17dWgIzkcFuWnAmKDa05B7xeyfOPtG73w
+	wD2eJUN9CL4pUvFSDlkQa1M4vCG2d1/8o7Ul2tfikhlv3dCGqc4UAnC9IRYEkgKVMqPvH4lnJyl
+	enyg5Dk0I+nxrHYiUUol2r9dr/zA7CCghYBpGmtlIR/aDM6aQDpgKEnTMr7W/hs88Kv86nN/SIv
+	9yTBA+lO5E2sIg6SA2QmLltq2iNhfwFTGFuFNIH0m71VzYIOphAO9snjN6eI3mvWZvMOE0nmOZa
+	piLhSPsCVeDa77uG1vzaFAOOqx3L0vAwn31JA6ODOl23e7VtexJrkErnJyWPKz0y15rtGoXIgcF
+	JAfr7o/0Lu0WcxiRkGVQikod3HN4Wzl6UV8HtKwFEwaDJ1Q+dy2WhJaNL9JKSAXIYWWOeCEzE6n
+	u4lGzvuOmqYagXYjyPGwEhgzuRn18f/8nfmKlk0kw0XI=
+X-Received: by 2002:a05:693c:8642:20b0:386:9e22:ca4c with SMTP id 5a478bee46e88-3869e22cc7emr33383150eec.35.1796042178121;
+        Mon, 30 Nov 2026 04:36:18 -0800 (PST)
 Received: from localhost.localdomain ([103.25.231.125])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm17728928b3a.27.2026.11.30.04.15.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm125214106eec.11.2026.11.30.04.36.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 04:15:23 -0800 (PST)
+        Mon, 30 Nov 2026 04:36:17 -0800 (PST)
 From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: Toon Claes <toon@iotcl.com>,
-	git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-	Junio C Hamano <gitster@pobox.com>,
-	Phillip Wood <phillip.wood123@gmail.com>,
-	Nikita Bobko <nikita@nbobko.com>
-Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other worktrees
-Date: Mon, 30 Nov 2026 17:45:18 +0530
-Message-ID: <20261130121518.70958-1-aniketgupta3001@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Laveesh Bansal <laveeshb@laveeshbansal.com>
+Subject: [GSoC PATCH v3] fsck: report the number of objects in the connectivity message
+Date: Mon, 30 Nov 2026 18:06:13 +0530
+Message-ID: <20261130123613.75255-1-aniketgupta3001@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <87qzg2r1wj.fsf@dev.null.iotcl.com.invalid>
-References: <20261123103911.98860-1-aniketgupta3001@gmail.com> <20261127173252.7794-1-aniketgupta3001@gmail.com> <87qzg2r1wj.fsf@dev.null.iotcl.com.invalid>
+In-Reply-To: <20261129100214.46634-1-aniketgupta3001@gmail.com>
+References: <20261020102134.42151-1-aniketgupta3001@gmail.com> <20261129100214.46634-1-aniketgupta3001@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,32 +99,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> By reading the comment above is_shared_symref() I've noticed this
-> leaves a gap open. When a branch is checked out in another worktree,
-> but has an ongoing rebase or bisect, it is not detected.
+The verbose "Checking connectivity" message prints the value of
+get_max_object_index(), which is the number of buckets in the object
+hashtable and not the number of objects in it. In a non-empty
+repository the hashtable is larger than what it holds, so a repository
+with 21 objects says 64 objects.
 
-Thanks. I indeed can repro this. "git history drop --update-refs=head
-second" exits 0 and moves 'other', and the rebase in wt then fails with
-the "cannot lock ref" error which you showed.
+Add get_object_count() to return the number of objects in the
+hashtable and use it for the message, printed with "%u" as the count is
+unsigned. The loop below will still walk every bucket and it keeps
+using get_max_object_index().
 
-A rebase or bisect of the branch itself is detected. I checked both. The
-gap is a branch that another worktree's "rebase --update-refs" is going
-to update. The default mode misses it as well when the other worktree
-rebases a detached HEAD.
+Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
+Reviewed-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+---
+Changes in v3:
 
-> I realize this is pretty much an edge case, and I'm not saying you
-> should address that gap in is_shared_symref() in this series, but I
-> think it's worthwhile to mention that in the commit message.
+ - Reword the log message: "the number of buckets", "hashtable"
+   instead of "hash", and the hashtable is larger than what it holds
+   only in a non-empty repository (Junio).
+ - Mention in the log message that the count is printed with "%u"
+   (Junio).
+ - Say in the comment above get_object_count() that the count is
+   smaller only when the hashmap is not empty (Junio).
+ - In the singular test, add a file to the index instead of creating a
+   blob and pointing a tag at it (Junio).
+ - Clean up the repositories the two new tests create with
+   test_when_finished (Junio).
 
-I think I can close it in builtin/history.c by also looking at the
-update-refs state of the other worktrees, so I will try that in v3 with
-your test. If it turns out to be bigger than that, I will mention it in
-the commit message as you suggested.
+ builtin/fsck.c  | 13 ++++++++-----
+ object.c        |  5 +++++
+ object.h        |  8 ++++++++
+ t/t1450-fsck.sh | 17 +++++++++++++++++
+ 4 files changed, 38 insertions(+), 5 deletions(-)
 
-> There are situations where using '--update-refs=head' would not help.
-> For example when a branch is checked out in another worktree (using
-> --force), or when you're operating on a bare repository.
+diff --git a/builtin/fsck.c b/builtin/fsck.c
+index c4558efcf1..3aca0736d4 100644
+--- a/builtin/fsck.c
++++ b/builtin/fsck.c
+@@ -377,11 +377,14 @@ static void check_connectivity(struct repository *repo)
+ 
+ 	/* Look up all the requirements, warn about missing objects.. */
+ 	max = get_max_object_index(repo);
+-	if (verbose)
+-		fprintf_ln(stderr, Q_("Checking connectivity (%d object)",
+-				      "Checking connectivity (%d objects)",
+-				      max),
+-			   max);
++	if (verbose) {
++		unsigned int nr = get_object_count(repo);
++
++		fprintf_ln(stderr, Q_("Checking connectivity (%u object)",
++				      "Checking connectivity (%u objects)",
++				      nr),
++			   nr);
++	}
+ 
+ 	for (i = 0; i < max; i++) {
+ 		struct object *obj = get_indexed_object(repo, i);
+diff --git a/object.c b/object.c
+index 97f7fc0e87..2fdba93d4c 100644
+--- a/object.c
++++ b/object.c
+@@ -20,6 +20,11 @@ unsigned int get_max_object_index(const struct repository *repo)
+ 	return repo->parsed_objects->obj_hash_size;
+ }
+ 
++unsigned int get_object_count(const struct repository *repo)
++{
++	return repo->parsed_objects->nr_objs;
++}
++
+ struct object *get_indexed_object(const struct repository *repo,
+ 				       unsigned int idx)
+ {
+diff --git a/object.h b/object.h
+index 46cade33fb..21e0837ed2 100644
+--- a/object.h
++++ b/object.h
+@@ -173,6 +173,14 @@ int type_from_string_gently(const char *str, ssize_t, int gentle);
+  */
+ unsigned int get_max_object_index(const struct repository *repo);
+ 
++/*
++ * Return the number of objects currently in the object hashmap. This
++ * is smaller than the value get_max_object_index() returns when the
++ * object hashmap is not empty, as that counts the buckets, which are
++ * not all in use.
++ */
++unsigned int get_object_count(const struct repository *repo);
++
+ /*
+  * Return the object from the specified bucket in the object hashmap.
+  */
+diff --git a/t/t1450-fsck.sh b/t/t1450-fsck.sh
+index 3e9eb251cb..5503bd2533 100755
+--- a/t/t1450-fsck.sh
++++ b/t/t1450-fsck.sh
+@@ -1165,4 +1165,21 @@ test_expect_success 'fsck with blob size equal to core.bigFileThreshold' '
+ 	)
+ '
+ 
++test_expect_success 'fsck --verbose reports the number of objects' '
++	test_when_finished rm -rf count &&
++	git init count &&
++	test_commit -C count one &&
++	git -C count fsck --verbose 2>err &&
++	test_grep "Checking connectivity (3 objects)" err
++'
++
++test_expect_success 'fsck --verbose uses the singular for a single object' '
++	test_when_finished rm -rf single &&
++	git init single &&
++	echo single >single/file &&
++	git -C single add file &&
++	git -C single fsck --verbose 2>err &&
++	test_grep "Checking connectivity (1 object)" err
++'
++
+ test_done
 
-True. Can repro both when the branch is the one HEAD points to. It also
-happens when the current worktree is in the middle of a rebase. In v3, I
-will not show the hint when --update-refs=head would refuse too.
+base-commit: acba8bf9753134d9bde89f94369f775838a8c5fe
+-- 
+2.54.0 (Apple Git-157)
+
