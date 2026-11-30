@@ -1,74 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.232.247.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055734;
-	b=LUU+lalwUBDSddswrVf2MU5Szv7NHMqUxT2vo2fwVhE+uAzoVXAqxMSs+rSvDQrKkGfq
-	 GUi7FdR1G7moxChGzXcGgG24Grn28rsUibWDd+uX1O2WuYk0gCZzwiO/UKI4YDbx7DZ4s
-	 y3oPnnAHuDVDfo2gsMXK8Vko+erGxAapd5SjcO8v6hHDDEdZNFKmmi/FJ7KiDRQ9EjJOu
-	 p0twglC/7mT3S2+0+sLBrv5fVWKFTMPXjEG3Jc/F99YXFBv+Tdnx60RIOVlrWYhhHnRO2
-	 vhHLIjDmCTpE20pRX+XSci9GX7k+LRH95qii86lJGSTrCd90Q0oxlyM8aeKyFf3XwEg==
+	t=1796055797;
+	b=NFGge+PhxNQO81fPti4Sj6KtOD8OtzoKDraEBHjVktZgtnummeRlBu6rWjtrJv/KHPVO
+	 WiYhirOL2pETg3Hk5T/d6/QCUU2QE40HYBjYUThi7xuX5JbUpPQZaCqvAEKTjcn3Qdi4F
+	 RUd9U0AbYoSbmS6LzOZ7M32ZuiDATwSci9Mc8BbmtGE0qsVXeleRUWBzcmePtIPoP08OP
+	 BJq1jPIt/yXodxUxHol3fwHdxB+/r6U1KcZwV9oLsVtmBxCiUwNZSADVRXm66qC3SBgsw
+	 NG5BVmu9XM2fSbvKZa68sjkPBk3cfX8AmgBmZE1jf6cmtAcf3rRJYVTzSvb1fJMHxkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
-	b=NF3Sr/2NRyGY553yG0fYEIgRy9QW62YvHBlZ5YkV0v+RK9+D8gIv+iEgCMhHJLYRnQXQ
-	 9djUU09lIQ6gC8VUxRVgDmUGP4a8yEkhKynS6XZkYpO4lT2Nl8ZsV3xU6IpA6u89TeKhq
-	 dWiw0ZpYdMrDwcagwvW26WC96n0F0ZXR/3SAjvQZ386CEC5Udwu7mwgs8OSsDzQUjX5us
-	 gWyePi1ucDNJD1cEA8MI+2tjZjJSLzXkSZS2b1KYX3Kyrexp/l2JiywLybdWEfQxgN/30
-	 utxHovb5UZQvKOY4u9KSYmBYc3/LYU7nI5yyYjtBL+lOmZbfH4797OCakDFYHs51amw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055797;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-FEAS-BEC-Info:X-FEAS-Client-IP:
+	 X-FE-Last-Public-Client-IP:X-FE-Policy-ID:X-FE-Hostname:
+	 DKIM-Signature;
+	bh=VHyXRQh8sxdepnobLunGv8HRMUQgPNtVe+9cTKhA7bE=;
+	b=IorK3NIvMNeU7S3XXGp18U/wWze3pnsxQjNsnwDKsRfdKimqZvSUy2HqKENrQWTHFhuo
+	 7FP52AIEg/q54GAwfX+U75KrUANIK5VqejRUtXVm2Vr16aSiT7ml/IrzGMlMNJInAYP4o
+	 EwSGDuyQhR1+ylMXAv1OUW4MyHoyL9jaGJBuVQLddjoYcX5+Qf9M/qvt0T+GIvIwJ6nD4
+	 lEjosd/EQhzaPxIB+e1Aa3k94mYxQjxXKgZ3NdhsNzf7ogRgjxq/SBxvrT9Kj6ExJTzt5
+	 mEvFvyTIb04IBnTFxxD16oF5sZZ7rIzmWRr+ziw0izkIwN8avC24fljx+ZO0eC947cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pAvDmLOW;
-	arc=none smtp.remote-ip=209.85.208.72
-Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=utu.fi;
+	spf=pass smtp.mailfrom=utu.fi;
+	dkim=pass header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=O27jSGMj;
+	arc=none smtp.remote-ip=130.232.247.4
+Received: from fortymile.utu.fi (fortymile.utu.fi [130.232.247.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABC2606A325
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABC2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1534B606A325
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1534B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=utu.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=utu.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pAvDmLOW
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b3f6d9827eso3720235a12.2
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:22:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796055733; x=1796660533; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
-        b=pAvDmLOW3M9dTRl8o/Gw8cMPyVD/LVD0uU1eENTlRMaQRdh3cuK+8L7U7JTq8IlavA
-         cN7lqEtJDBX73QT3L1QJSCjbcLq4KHiVCgpKnodOI9aO7j1a+naDNBWo6+B/BeJZXz1M
-         PNEbBzyUR7Ja8PoJ6lmLQqoCUKOPb0rm02xWoBZjqHBBFNrWQqNWTStTNTd+Ger+Fp/D
-         iuHZSPbymSGGGYKrlQW8508Uu1uNlwyz13Dh5Moq5lS3MHKpeAIRJ3o1RqBgrXUSSJJN
-         raw1E7zZSKsD8EIBDmYJpSjvkhK3tZx0MOrR4us5StgUHmZucYgyeRFH7dTkWhAAQfJk
-         3Q3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796055733; x=1796660533;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
-        b=T3hil2s9zgdZ4XvuQCNtYqxzJSmb+hknkjB0pLDNnTFn1OtSCxRJ89exVITJ51EpPi
-         H20PFBiqwmXDB5GhorqKjbx/tlpT3BaRzD7iKaoJLCqMDv/8AuGfu2GCaeEehYm73OV1
-         eS17bTjN1ejVL4j0bLliOde82SGhu+dFHaNCWnHNq3EEv+pbqip1+XAUl/M6ZOfmE8ol
-         MaDUgUczY9NlbewCXK1PEF2SoekMFlcKRENzIzn8SUDvO6dwRs/sFyfKqLbLcfCiST4R
-         9BNF9vSF1kqzod1Im2DmiyhpKLh3JX2/zmmbn0zP+cN0aLobB9B7gJv1ngXKbdCy4gi3
-         Hc4A==
-X-Gm-Message-State: APuU4Z9hk6GfByOY9Q8/OcJb8pO4V5OJLn8izORE881XYgDx48V5k5YN
-	pcGGHtJcA68avIV/ADvpr5ecD2A5bqXmo01/0Lx55a561x8Yi8Np76mDHJoxR23FMk3zyPPDEJy
-	J/oQrhOeVamyR2U04juDJ2nAdRwgs4+mHp0N1j1Pywhx7KousbvPBuOeZM3lGAe44+1TFBFg8un
-	0z3eXNC8gSh4D/UCvf1E3O4A==
-X-Received: from edcnu17-n1.prod.google.com ([2002:a05:6402:c511:10b0:6bb:bfae:6e7d])
- (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:210e:b0:6b8:6e5d:31c8
- with SMTP id 4fb4d7f45d1cf-6ba37d34b4emr24716218a12.16.1796055732449; Mon, 30
- Nov 2026 08:22:12 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:22:11 +0100
-In-Reply-To: <xmqqmrqyqbq3.fsf@gitster.g>
+	dkim=pass (2048-bit key) header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=O27jSGMj
+Received: from smtp-04.utu.fi (smtp-04.utu.fi [130.232.207.47])
+	by fortymile.utu.fi  with ESMTPS id 6AUGMxpF020019-6AUGMxpH020019
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 18:22:59 +0200
+Received: from ex19-06.utu.fi ([130.232.247.46])
+	by smtp-04.utu.fi with esmtps  (TLS1.2) tls TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <taahol@utu.fi>)
+	id 1xY49b-0000Us-Bj;
+	Mon, 30 Nov 2026 18:22:59 +0200
+Received: from localhost (86.50.95.90) by ex19-06.utu.fi (130.232.247.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 18:22:59 +0200
+Received: from localhost (localhost [local])
+	by localhost (OpenSMTPD) with ESMTPA id 51889fab;
+	Mon, 30 Nov 2026 16:22:58 +0000 (UTC)
+From: Tuomas Ahola <taahol@utu.fi>
+To: <git@vger.kernel.org>
+CC: Junio C Hamano <gitster@pobox.com>, Julia Evans <julia@jvns.ca>,
+	Kristoffer Haugsbakk <code@khaugsbakk.name>, Tuomas Ahola <taahol@utu.fi>
+Subject: [PATCH v5 0/2] guides: keep Documentation/Makefile and command-list.txt in sync
+Date: Mon, 30 Nov 2026 18:22:55 +0200
+Message-ID: <20261130162257.24770-1-taahol@utu.fi>
+X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20260909052501.8448-1-taahol@utu.fi>
+References: <20260909052501.8448-1-taahol@utu.fi>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -77,101 +71,196 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <xmqqmrqyqbq3.fsf@gitster.g>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130162211.3369007-1-dmnk@google.com>
-Subject: [PATCH v2] filter-branch: check hex oids in state-branch map
-From: Dominik Maier <dmnk@google.com>
-To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>, Grant Moyer <dev@grantmoyer.com>, 
-	Michele Locati <michele@locati.it>, Patrick Steinhardt <ps@pks.im>, dmnk+artist@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ex19-06.utu.fi (130.232.247.46) To ex19-06.utu.fi
+ (130.232.247.46)
+X-FEAS-BEC-Info: WlpIGw0aAQkEARIJHAEHBlJSCRoLAAEeDUhZUEhYSFhIWkhZXkguLT4lWFxYWFhYWFBeUVxfSFhISFlbSBwJCQAHBCgdHB1GDgFIWUhZX0gPARwbHA0aKBgHCgcQRgsH
+ BUhYSFpIWVxIWVtYRlpbWkZaWF9GXF9IUEhYSFhIXEhYSFhIWEhaWEgLBwwNKAMACR0PGwoJAwNGBgkFDUhYSFlRSA8BHCgeDw0aRgMNGgYNBEYHGg9IWEhZX0gPARwb
+ HA0aKBgHCgcQRgsHBUhYSFlbSAIdBAEJKAIeBhtGCwlIWA==
+X-FEAS-Client-IP: 130.232.207.47
+X-FE-Last-Public-Client-IP: 130.232.207.47
+X-FE-Policy-ID: 3:5:2:SYSTEM
+X-FE-Hostname: fortymile.utu.fi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; d=utu.fi; s=out-utu-v3; c=relaxed/relaxed;
+ h=from:to:cc:subject:date:message-id:references:mime-version:content-type;
+ bh=VHyXRQh8sxdepnobLunGv8HRMUQgPNtVe+9cTKhA7bE=;
+ b=O27jSGMjQ8XNatd5R63cht3gHLjanwk303KYaXBgszBVRT7ifMS6PbGu4KEy2ZN/yVkyRITpZRHU
+	ra2XpJbRrzAIdIgMK6nffd6QDB+EZpXByGXoS7cUvlJzYTHkKs0mkag2iDoXfuOKrAaKnL69pLdL
+	DI0/7JEjZtNOGE9N5dgxLwXQReh9t65vDQ75mdro7Zl+wCoOyj4TtO41V7AA8NUyxnCPKrC74nit
+	zdGKHPwGpJO/h0FLZLap3GQ/C7Vrx9bUMAAkfA6VC6BodtC1wEON29FYwq2b23A/8tnKbPECaZCv
+	tS2bqbVnmDVDIZIKxjZ7/Bn84fzNm/9kZsN4EA==
 
-Loading a state branch in git-filter-branch writes commit-map files
-using unvalidated names from filter.map, allowing entries with slashes
-or ".." to write outside the temporary map directory.
+A new linter test has been added to Documentation/lint-manpages.sh
+to ensure that all non-command manual pages (concept guides and
+interface manuals) listed in Documentation/Makefile are present in
+command-list.txt.
 
-When --state-branch restores filter.map, each "from:to" line is split
-and written directly to "../map/$from_commit" without checking either
-side.
+Changes in v5:
 
-Read entries with "IFS= read -r" and require the source ID to be
-non-empty lowercase hex and the target field to contain only lowercase
-hex digits and spaces (it may be empty for pruned commits, or list
-multiple space-separated commits expected by $(map "$parent")).
+* [1/2]: Changed commit log message.
+* [2/2]: Refactored not to use extract_variable()
 
-Signed-off-by: Dominik Maier <dmnk@google.com>
----
+Changes in v4:
+
+* [1/2]: Rebased to 0ffa3e35c7 (The 15th batch, 2026-11-04)
+* [2/2]: Changed the signature of extract_variable()
+  	 to extract_variable <Makefile> <variable>...
+
+Changes in v3:
+
+* [2/2]:
+   - Exempt obsoleted gittutorial-2(7).
+   - Even more defensive quotation.
+
 Changes in v2:
-- Note in the commit message why "$to_commit" accepts spaces for
-  multi-commit mappings read via $(map "$parent") (Junio C Hamano).
-- Rebase onto master (86e79b2795).
-- v1: https://lore.kernel.org/git/20261119192316.2688525-1-dmnk@google.com/
 
- git-filter-branch.sh     | 14 ++++++++++++--
- t/t7003-filter-branch.sh | 19 +++++++++++++++++++
- 2 files changed, 31 insertions(+), 2 deletions(-)
+* [1/2]: Use command-list.txt as the area identifier.
+* [2/2]: Protect variables against whitespace breakage per review comment.
 
-diff --git a/git-filter-branch.sh b/git-filter-branch.sh
-index 9aa07be6e..fbf7882a7 100755
---- a/git-filter-branch.sh
-+++ b/git-filter-branch.sh
-@@ -298,13 +298,23 @@ then
- 
- 		git show "$state_commit:filter.map" >"$tempdir"/filter-map ||
- 			die "Unable to load state from $state_branch:filter.map"
--		while read line
-+		while IFS= read -r line
- 		do
- 			case "$line" in
- 			*:*)
- 				from_commit=${line%:*}
- 				to_commit=${line#*:}
--				echo "$to_commit" >../map/"$from_commit";;
-+				case "$from_commit" in
-+				"" | *[!0-9a-f]*)
-+					die "Unable to load state from $state_branch:filter.map"
-+					;;
-+				esac
-+				case "$to_commit" in
-+				*[!0-9a-f\ ]*)
-+					die "Unable to load state from $state_branch:filter.map"
-+					;;
-+				esac
-+				printf '%s\n' "$to_commit" >../map/"$from_commit";;
- 			*)
- 				die "Unable to load state from $state_branch:filter.map";;
- 			esac
-diff --git a/t/t7003-filter-branch.sh b/t/t7003-filter-branch.sh
-index 801cc83e5..cab97e0e0 100755
---- a/t/t7003-filter-branch.sh
-+++ b/t/t7003-filter-branch.sh
-@@ -560,4 +560,23 @@ test_expect_success 'filter-branch handles ancestor rewrite' '
- 	git diff-tree HEAD^ ancestor
- '
- 
-+test_expect_success 'state-branch rejects non-hex or path-traversing filter.map entries' '
-+	test_when_finished "rm -f escaped && git update-ref -d refs/heads/bad-state" &&
-+	bad_blob=$(printf "../../escaped:injected\n" | git hash-object -w --stdin) &&
-+	bad_tree=$(printf "100644 blob %s\tfilter.map\n" "$bad_blob" | git mktree) &&
-+	bad_commit=$(echo "bad state" | git commit-tree "$bad_tree") &&
-+	git update-ref refs/heads/bad-state "$bad_commit" &&
-+	test_must_fail git filter-branch -f --state-branch refs/heads/bad-state HEAD 2>err &&
-+	test_grep "Unable to load state from refs/heads/bad-state:filter.map" err &&
-+	test_path_is_missing escaped &&
-+
-+	head_oid=$(git rev-parse HEAD) &&
-+	bs_blob=$(printf "%s\\\\:%s\n" "$head_oid" "$head_oid" | git hash-object -w --stdin) &&
-+	bs_tree=$(printf "100644 blob %s\tfilter.map\n" "$bs_blob" | git mktree) &&
-+	bs_commit=$(echo "backslash state" | git commit-tree "$bs_tree") &&
-+	git update-ref refs/heads/bad-state "$bs_commit" &&
-+	test_must_fail git filter-branch -f --state-branch refs/heads/bad-state HEAD 2>err &&
-+	test_grep "Unable to load state from refs/heads/bad-state:filter.map" err
-+'
-+
- test_done
+Tuomas Ahola (2):
+  command-list.txt: add gitformat-loose(5) and gitpacking(7)
+  lint-docs: ensure command-list.txt lists all guides
 
+ Documentation/Makefile         | 3 ++-
+ Documentation/lint-manpages.sh | 5 ++++-
+ command-list.txt               | 2 ++
+ 3 files changed, 8 insertions(+), 2 deletions(-)
+
+Intervall-diff mot v4:
+1:  a21c0e2bf7 ! 1:  6ebae33b99 command-list.txt: add gitformat-loose(5) and gitpacking(7)
+    @@ Metadata
+      ## Commit message ##
+         command-list.txt: add gitformat-loose(5) and gitpacking(7)
+     
+    -    Three manpages from sections 5 and 7 are not featured in
+    +    Four manpages from sections 5 and 7 are not featured in
+         command-list.txt as concept guides or interface manuals.
+     
+    -    As easy fixes, add gitformat-loose(5) to 'developerinterfaces'
+    -    and make gitpacking(7) a 'guide'.
+    +    Two of those omissions are intentional: gittutorial(7) is a mere stub
+    +    since bfae357a46 (doc: remove gittutorial-2, 2026-10-26), and listing
+    +    gitweb.conf(5) was explicitly decided against in [1].
+     
+    -    That leaves only gitweb.conf(5) which could be added to
+    -    'userinterfaces'.  However, the manual would then appear
+    -    as "web.conf" in `git help -a` which is just confusing.
+    -    So, perhaps we are better off by leaving it out.
+    +    The other two cases, however, are genuine documentation bugs.  Fix the
+    +    gaps by adding gitformat-loose(5) to 'developerinterfaces', and by
+    +    marking gitpacking(7) as a 'guide'.
+    +
+    +    Links:
+    +      1. <pull.691.v3.git.1596590347.gitgitgadget@gmail.com>
+     
+         Signed-off-by: Tuomas Ahola <taahol@utu.fi>
+     
+    +
+    + ## Notes ##
+    +    Command:
+    +
+    +      for i in Documentation/git[^-]*.adoc
+    +      do
+    +      	grep -q ^$(basename --suffix=.adoc $i)[\ ] command-list.txt || head -n 1 $i
+    +      done
+    +
+    +    Output:
+    +
+    +      gitformat-loose(5)
+    +      gitpacking(7)
+    +      gittutorial-2(7)
+    +      gitweb.conf(5)
+    +
+      ## command-list.txt ##
+     @@ command-list.txt: gitformat-bundle                        developerinterfaces
+      gitformat-chunk                         developerinterfaces
+2:  4e41401866 ! 2:  fcc9260153 lint-docs: ensure command-list.txt lists all guides
+    @@ Commit message
+         Documentation/Makefile reminding developers to add new guides also to
+         command-list.txt.  However, there is no linter script to enforce that.
+     
+    -    Adapt Documentation/lint-manpages.sh to fill that role.  Extract
+    -    MAN5_TXT and MAN7_TXT from the docs Makefile and check command-list.txt
+    -    against them.  Exempt gitweb.conf(5) and gittutorial-2(7) from the
+    -    new linter routine as deliberate omissions.
+    +    Adapt Documentation/lint-manpages.sh to fill that role, and let it
+    +    scrutinize command-list.txt against MAN5_TXT and MAN7_TXT.  Exempt
+    +    gitweb.conf(5) and gittutorial-2(7) from the new linter routine as
+    +    deliberate omissions.
+    +
+    +    While at it, mark lint-docs-manpages as a .PHONY target.
+     
+         Signed-off-by: Tuomas Ahola <taahol@utu.fi>
+     
+    - ## Documentation/lint-manpages.sh ##
+    -@@
+    - #!/bin/sh
+    + ## Documentation/Makefile ##
+    +@@ Documentation/Makefile: $(LINT_DOCS_DOC_STYLE): .build/lint-docs/doc-style/%.ok: %.adoc
+    + .PHONY: lint-docs-doc-style
+    + lint-docs-doc-style: $(LINT_DOCS_DOC_STYLE)
+      
+    - extract_variable () {
+    --	(
+    --		cat ../Makefile
+    --		cat <<EOF
+    -+	file="$1"
+    -+	directory="$(dirname "$file")"
+    -+	shift
+    -+	for i in "$@"
+    -+	do
+    -+		(
+    -+			cat "$file"
+    -+			cat <<EOF
+    - print_variable:
+    - 	@\$(foreach b,\$($1),echo XXX \$(b:\$X=) YYY;)
+    - EOF
+    --	) |
+    --	make -C .. -f - print_variable 2>/dev/null |
+    --	sed -n -e 's/.*XXX \(.*\) YYY.*/\1/p'
+    -+		) |
+    -+		make -C "$directory" -f - print_variable 2>/dev/null |
+    -+		sed -n -e 's/.*XXX \(.*\) YYY.*/\1/p'
+    -+	done
+    - }
+    ++.PHONY: lint-docs-manpages
+    + lint-docs-manpages:
+    +-	$(QUIET_GEN)./lint-manpages.sh
+    ++	$(QUIET_GEN)./lint-manpages.sh $(patsubst %.adoc,%,$(MAN5_TXT) $(MAN7_TXT))
+      
+    + .PHONY: lint-docs-meson
+    + lint-docs-meson:
+    +
+    + ## Documentation/lint-manpages.sh ##
+    +@@ Documentation/lint-manpages.sh: EOF
+      check_missing_docs () (
+      	ret=0
+      
+    @@ Documentation/lint-manpages.sh: check_missing_docs () (
+      
+      		if ! test -f "$v.adoc"
+     @@ Documentation/lint-manpages.sh: check_extraneous_docs () {
+    - 	)
+    - }
+    - 
+    --BUILT_INS="$(extract_variable BUILT_INS)"
+    --ALL_COMMANDS="$(extract_variable ALL_COMMANDS)"
+    --EXCLUDED_PROGRAMS="$(extract_variable EXCLUDED_PROGRAMS)"
+    -+BUILT_INS="$(extract_variable ../Makefile BUILT_INS)"
+    -+ALL_COMMANDS="$(extract_variable ../Makefile ALL_COMMANDS)"
+    -+EXCLUDED_PROGRAMS="$(extract_variable ../Makefile EXCLUDED_PROGRAMS)"
+    -+MAN_GUIDES="$(extract_variable Makefile MAN5_TXT MAN7_TXT | sed -e 's/\.adoc//')"
+    + BUILT_INS="$(extract_variable BUILT_INS)"
+    + ALL_COMMANDS="$(extract_variable ALL_COMMANDS)"
+    + EXCLUDED_PROGRAMS="$(extract_variable EXCLUDED_PROGRAMS)"
+    ++MAN_GUIDES="$@"
+      
+      findings=$(
+      	if ! check_missing_docs
+
+base-commit: 0ffa3e35c7c82ab8d0de226149fb03b3f7674d05
 -- 
-2.56.1.911.g883d8bcb20-goog
+ta/command-list-guides-sync-lint
 
