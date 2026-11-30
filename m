@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054737;
-	b=h0OpN3P7y7NgRqVLzBVm54THRu4Ram1TQ5wQLOTyt6nRI4hGT3ccLK7O8s3Zck2Ki2Y7
-	 1N7odpngTfOdSkJfy5PdM6rsfJGn2LHq9LARcpOcG2CmtSPcnRIIN0Hp7Lwhk9pLhSpVI
-	 QRquCHdI/fCkmK6u4D2Zs1F7JYsMi4/r44CER+Fbiqmzy8Q501bRR+tQazdfcLA8F1pqw
-	 HT62Vdy5sta+w5ChxZgMsMKyORwUscbI3+wz3dgzGuMzRVIkQgtNBRi35HXxaDjsWoFN9
-	 THCdX7TkSvVMGLn6uvhaaJLHyey66XCAEfea4sBfHuCqXaW3Cv5KMLFVt/wUDyr741w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054737;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796054896;
+	b=cYP8WCxgdzWUpFQ8h9kyVvxrHhfQ04oLO9iHcwdC5mnfMcgLupzolrovqwA0seKEZKn1
+	 G4LolGpxnBOo8MkODFiPs7qzvb1Objk2ZmzjVA+arH8MYhcoFBV2LX9opVTkO5AMRPqen
+	 efGblSvkVg3sjw7QOI9pMWtV/qEYwKnS5+aR6p7cyLGPnQUaynWC8hBcAgvzK3lQeKhqJ
+	 LEWW7IHl6FhRSfTha2rQ9htCmNnuUg8NFY6UKWrOuP7M+VIFoUXXlRrT28NUwnko8yc+U
+	 k7CJLywqM7nklsuXJs3yKb8OSVXg1M1Oyb2GSUrsj/NXci4BcFl7H8N3ls5Gfqn+yJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dPpZZUN7pI3CeH0XDLRq/XTXEEASzdvEm4DU3oLpP+o=;
-	b=R8QGnpwfO7OX25g+6/DUdRbTaFZ/3bpa0SaIZZ9Z0H8L3OlvpGIrcxQ5ymDJGi4e3z/V
-	 bE3bq9aG0eeYQC6Ue5ivwunRTxPXbOpfVqqO6Z1wuTCuTo6x7sp0x9EHIyDZZEgf+4SH7
-	 zwle54XZCUAwZgxun47Wpv62JWLWrdB5lB8Av2xw3Rqp+9LPcJYSmlFSCkPQ148ssbmqN
-	 5wKUqTWEyffEwxiDDuhhq0ZZX0cZIjEuCTN5UdIVe+P24Tn6vy/KutFcnldh+5xTzzq1a
-	 J9ZpjJdvZ2l1qvPJmZpSm0ZR8xujsTHi/zWFw4sc2zfCCVTm+Bx6PbB56eiZwlv77VQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wkxddSg8XU5fFUpTAWiPLVJ9ua2O6KI+fKcyxG2mhas=;
+	b=AbHnAL8GEcC8pGTveAnP4igL0aZWyiC/PZdv1pbEKp3nnQNIeg0KBwFitZk993xZMZ31
+	 +IuTnW9zcYEpiqtwxx8kKJEH7T5CII42zdEq55qtfqJufKjGtjPLZ4x75kXw8/hNw0oyJ
+	 cQHevuwaGXEKmSxH4HKy+FrHQVKx8NGtYytGAER9tN6AD062dO5F22jyFs75oWfkOUl6P
+	 DZCFp+HC4Z0ttnLnDCv3Z4liDyNHPA0GoJa7uD/ushnvK3km20vpfpjoBixLo4Q02BK0c
+	 LkUUQ2kMRs/qa51JRvjuh7o+WPTCgLd6b/p13EKdlBVW/UgNVY8CBB9seFjUXFlbrnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bII6e4Ki;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWtDW6Jy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDD0606A31C
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CDD0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506EB606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 506EB606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bII6e4Ki
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso6098702a12.0
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:05:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWtDW6Jy
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdb9f760337so5663207a12.0
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:08:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054895; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j8y+oirXJ+sQJXgGDKn/QWn7MFyWxYeaaT5EC3zC9WFbrCralkCwQvDWVOUBkrL1pv
+         yClf3ylUYTX6XjC5bgAaPeCBlbGZ/Xf7CunEOIl3olgtqv+1rIJfFXUA8pqfN6rf/NXz
+         RTTIYB/HdSXHZYytLYF4nUyMRdABLCbXeinWuARPQWXuQaG4J4N8cRM7zq+GOpVMyrsI
+         VM4AmMjYIg7zd12XCUlYTWl0zEdMoYR/CvF/USrWxU5GNioycwIQdPzPZ5W8UgMCDxV8
+         IkzbqhMSV4rNw0i/1EH689yfNV8hsMrofIWpaxjCZqpJeJiJEOexzoY2nCnX9vC1IghA
+         SHYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wkxddSg8XU5fFUpTAWiPLVJ9ua2O6KI+fKcyxG2mhas=;
+        fh=gVwzpjkP2Z8g2NKCRpQUy12hhlYzm2h+b5IEdS7z8Sk=;
+        b=PCx/4mLVbbG5CrtU2zkGP8peNq4TI3RPwEfZRUyxjNcNO246dUgRUJ4C8xGscQsA/B
+         D3xGXRUeErPsBFBdqoaDQ9Wdk+VlC0L1B9rJG9Zjy78V9xf9k5a1blorqSDXcAyE8n6F
+         yuWafuRAwNT9AWxcUmbKrcsSAUv8R3PfHy+u8XnvymcrfYHKixsmS/OAILGi7Q8u7T+0
+         2ObWc1SxEOVQqvJjFNQOfUXR8ebeewyhL0WPnfma9V6YHjNQ3qbpG8jjPLZY5PIjbIMP
+         25/6M5F5q/oLuJKROPNC8O1IsdHMDjrZd25TXjECYq3rWB2qPR9WIsm3Q7jmsnAs9HAS
+         VtYw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054736; x=1796659536; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dPpZZUN7pI3CeH0XDLRq/XTXEEASzdvEm4DU3oLpP+o=;
-        b=bII6e4Ki3T7C8e7BIMRzLBU1Bp2fM4Qs+r3r0HxM1P/KdDBQC4EtcVsGodhl8HPC3D
-         G0BIMISiR+NZA0ZC70OYrxRRQQTuOHPQT1Nbo646Uc0+0Q9PVJ/KVY1Ql2J5q9HzI1WO
-         I+rC0QhU4kTWqSoHYUKpeSAQfPXiZIaViddWCzjKfk7OGa6a3zBG627c+TIRGBzT4d6M
-         JINf7SBvOyu2fzKILz94iK/5rsleRzUAZ56uGYl09xAufTFNGuL4mjpGgTQJm5m/oa2U
-         G/Ahb/eYctUSkOHa2rn+tFo/OThOCcg+blfV0jJHyLd7w5a5aUQpk9uQ280DpYqNKHcR
-         3ltA==
+        d=gmail.com; s=20260707; t=1796054895; x=1796659695; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wkxddSg8XU5fFUpTAWiPLVJ9ua2O6KI+fKcyxG2mhas=;
+        b=OWtDW6Jy8MmVqDvBWdHsvNcUeSE/9BJqqZt0zXlL99GAioVm/wn1EreVjmQnSEmq7t
+         AvOSuF9ivSS8ad94RHsE8vqq2h5qg9MIXFws07w54Y4e7aLTBvFIbsgDx/GyQRibynUT
+         MKZy2zmyTmANjPiCjI964w/r/dQgIRj73/9nazETMkT3pmD0mpF2aVZd3hBZxwuVrnXX
+         fmLhDZin7F55tl/lwxXP9FNU41CMkC6m7k9bxa2M+V4kYmzCVVspEzScT3fnz32Vegpz
+         IRUtbUsyCtF+xah0oBwsHT65b6x/GQ8QX1p1I5eyDX/ldhNEDbCIBiifBIOKYh8/oUC/
+         p3GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054736; x=1796659536;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dPpZZUN7pI3CeH0XDLRq/XTXEEASzdvEm4DU3oLpP+o=;
-        b=jn/8cQFeo9oxWSzt1TtZK3xs/MXZrYI/Zqgn9ZZbkdhMDauUODRu3LZzWJ9/eIY17M
-         6Bq+IXhoX+FL51L4L18oe1d2wb7lGeC1qBb3T7DU7+4MZHEWO/3xQTulWQhJI+VEmSUm
-         7D8B8DWjC00C8lEj1S4nQ2bOg3JhMmrIjcAmLIi06oW2ts/kfi6ADNwZD4dyLNMZYkk5
-         6JVR3UJR1vej8cKDOsRSpJkIVfd5nwYng3KXzEL2yGhsvBNs6Pc27iuWSOovauXXT1g9
-         a0nw90rXnw2h3gBO3qZKMJOH2a+wvnIKxj8m3SS8ejAmuYW6MrgDJBwmOnSDk5Uae8BU
-         5E8Q==
-X-Forwarded-Encrypted: i=1; AL+hErG03RShMrU7K7ayrZu+dGM+W+19A4gZi0S3uyVtmDsrNvXaM/WyWGJ4qIvLoI+Y9oTo4zY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PYEPcujNSQ2MfqdCdcRGRxGQKVR7yZ35vcyp+0HTxwNcLzOTr
-	4BS13O1u8uI6AM3Zbt7ZRn5AoHEk+CivMLPRIdIspQw5BOy5p6D3aAwb
-X-Gm-Gg: AZFdTZe+UkgX1l3pfn7ExQgfIPmaKVjQ0dBNE67Xpa5EQOHLjpYJ19ZIeHQh3EGJuTE
-	YdE27z9hnBridOvMV/PspIiIWdzpfmQ7tPPNwBcKzU+vcI4IriFg00UDTDEoKGGBtXep7tlrH/S
-	jTnfMh1fRZy3I2s/FI8cplVx666gKYYfwDqhmO3+xCJxhga/Gt9KDBVsxm4ylwFuO76TUWmZOBQ
-	sq1Xt5zUC6I3RAbNfOeVr551pI6HNdNlZA16TCR+51CQoUHy0F/46sLdQ0goPFXcnYQ6zZ0b4F5
-	XONcBmDNCNtSd0zEgI71JJSLRznM8mMSGKxM5oc46scZiglNtwBzW5EkdzPkgcgItOz4CvTtpuN
-	mrnP2wDCJeZYt2+P91XZT1hL9ar9u9I2i9kZpwfArbK6u+V+Vzo2sa+s943BWA/qUWDPk1uVmKR
-	K8sXWNppDSwq6wteiF4DAWQgbxTf76ckgs0VFx2qq0qhn0M1xlYw+JIoqF/BmkKHS2XD259E+DJ
-	VowGbx/oSoDuV7VFEn7euiIDNMw+YQCCxY/IV4t3IwGnCum0WeSTb6Xd0wCpvhRqEt9x9Bd1HDi
-	eQljZoL+Mar4qe5gCmtK4II22LI5DxnmDJH+tvh/Omo=
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr36499362a91.11.1796054734608;
-        Mon, 30 Nov 2026 08:05:34 -0800 (PST)
-Received: from [192.168.1.34] ([103.215.237.185])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea770asm18680549a12.3.2026.11.30.08.05.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 08:05:34 -0800 (PST)
-Message-ID: <54a6e8aa-e112-4686-b34b-5857f5060e27@gmail.com>
-Date: Mon, 30 Nov 2026 21:35:29 +0530
+        d=1e100.net; s=20260707; t=1796054895; x=1796659695;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wkxddSg8XU5fFUpTAWiPLVJ9ua2O6KI+fKcyxG2mhas=;
+        b=F7zesXatVlmHi9S/SWGqrMdSQiP3qGK/4WFBeIOaHNyi+iJ2JS1pwtfgvP1UNKRpxN
+         4Il6kodj3Xtjp12f61nzVEnTMGnjh6NdLowa+03UQ3yJkO9+HoCPxhM93PvMf01VZyls
+         /kFyD3Rno14X0/qqE3ww36D4FJndy4mEMfitnN74/qIyfC6dVrNVQM7TAzsULekgHkig
+         bJLdCHHFh4kLY5AsmQ1L9fQvFftoAO2Dboj0L992ChlX35mkGSMEjnrytkjTMBZALYgt
+         Vak3/JmlP6i+jrZAwRWSjq6BRgJxP22WcH8eMm5Jx6ASOcoUYwiYLldZgoDXUzGFYkH+
+         Ey7g==
+X-Gm-Message-State: APuU4Z9+7B/RaUZynlbnvFbXr868i1nBK0JNTUDTHGpl00qYwZ4lkPxe
+	bDSSjw4SRzu0PSz2xzfby910NrmYCuDWj7RVygOhHRz2yDN7apDofw1E4qhX/b6eO0hm+T21PHt
+	R3KgFOajUON5QWS4aajk1dYC4UwsRI665AoFCuho=
+X-Gm-Gg: AZFdTZdMnBKRloNHCC3Y3MwWNDl+a9Mdi5eADJEErpOHfaNq2sI7wfIKWmiXwoHw/aC
+	6d9PZWR3Gales3G/cUzaOy13hno8P4XYbLAtmjHVhgNmJ8NesltYmtjQZOgvkIHJGtR2EzLZdtT
+	JeSZnCgCr3w92OS+xXRIfgREczZH0JUVi9zkYbPtZjpshOemPYM0JsC5GY8o2eDGsYRpOmrEjzP
+	URVe8EZc/c+jMEP9fI4n7T2n6JRJlktplHIyDm3hmpY/tHRATLGUOypYXSpaJOY8l16HcT4w5HI
+	yjhi2JQYH2k9/SnaIt60wtzhUgu2xIqq0P+yqEcGkUAm+Aen6GrtI96LKppnycEM5jVQSZ2pILR
+	i0wVHPSuhedjVjAuvB7YXHeNfGeZBdY5mBYwudeMQ1IahnazcyETsDA3GK4R3c9kYj1W0XB4X6d
+	S87YnwDeEMur0AnucHUIQkwfGoxZvQiooOJZNirjH6ToO0sQcy8LZHdnk7cvbOhTvz
+X-Received: by 2002:a17:90a:c88d:b0:3b5:2790:e0ee with SMTP id
+ 98e67ed59e1d1-3b52790edecmr9874873a91.51.1796054895324; Mon, 30 Nov 2026
+ 08:08:15 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,241 +104,64 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 06/13] pack-write: add support for pack index v3
-To: Christian Couder <christian.couder@gmail.com>, git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>,
- "brian m . carlson" <sandals@crustytoothpaste.net>,
- Patrick Steinhardt <ps@pks.im>, Elijah Newren <newren@gmail.com>,
- Jeff King <peff@peff.net>, Johannes Schindelin <Johannes.Schindelin@gmx.de>
-References: <20261023072559.3204273-1-christian.couder@gmail.com>
- <20261023072559.3204273-7-christian.couder@gmail.com>
-Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261023072559.3204273-7-christian.couder@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <pull.2245.git.1795717517830.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2245.git.1795717517830.gitgitgadget@gmail.com>
+From: "D. Ben Knoble" <ben.knoble@gmail.com>
+Date: Mon, 30 Nov 2026 11:08:03 -0500
+X-Gm-Features: Aa3M54rvD-2jo9mE15b1DyZSs7anH_VAPBkmE_NdOY1mrEEeMWOw1ae76oOnMm0
+Message-ID: <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
+Subject: Re: [PATCH] worktree: allow sharing root files with linked worktrees
+To: Bhushan Gaikwad via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Bhushan Gaikwad <bhushan@alfredscholar.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-With the caveat that I'm not an expert in index formats, I thought I'll 
-leave some comments to the best of my understanding.
+See also https://lore.kernel.org/git/CAA8YNQAsyUe275DLPRnB4dym5aq9ZyemA39u+=
+HJciKzat5tNQA@mail.gmail.com/,
+perhaps?
 
-On 10/23/26 12:55, Christian Couder wrote:
- >
-> We choose to always write the main hash algorithm first in the pack.
-> This optimizes for the case when we're interacting natively with the
-> remote side by permitting us to use the CRC32 entries.
-> 
-> Note that we never write index v3, since we cannot read it yet, and
-> doing so will break the tests.  In a future commit, once we can read it,
-> we'll enable it by default when a compatibility algorithm is enabled.
-> 
-
-Could we be more explicit about when we polan to enable v3 by default? 
-For instance, do we plan to do it in this series or in a later series?
-
-> diff --git a/pack-write.c b/pack-write.c
-> index 85674e4b72..1834394a77 100644
-> --- a/pack-write.c
-> +++ b/pack-write.c
-> @@ -22,13 +22,20 @@ void reset_pack_idx_option(struct pack_idx_option *opts)
->   	opts->delta_base_cache_limit = DEFAULT_DELTA_BASE_CACHE_LIMIT;
->   }
->   
-> -static int sha1_compare(const void *_a, const void *_b)
-> +static int oid_compare(const void *_a, const void *_b)
->   {
->   	struct pack_idx_entry *a = *(struct pack_idx_entry **)_a;
->   	struct pack_idx_entry *b = *(struct pack_idx_entry **)_b;
->   	return oidcmp(&a->oid, &b->oid);
->   }
->   
-> +static int oid_compare_compat(const void *_a, const void *_b)
-> +{
-> +	struct pack_idx_entry *a = *(struct pack_idx_entry **)_a;
-> +	struct pack_idx_entry *b = *(struct pack_idx_entry **)_b;
-> +	return oidcmp(&a->compat_oid, &b->compat_oid);
-> +}
-> +
-
-I wonder if we could've split the rename and the introduction of the 
-helper function into its own commit for the sake of better readability. 
-I don't feel strongly, though. I'm just suggesting it as a way to 
-possibly simplify this otherwise dense patch.
-
->   static int cmp_uint32(const void *a_, const void *b_)
->   {
->   	uint32_t a = *((uint32_t *)a_);
-> @@ -50,30 +57,156 @@ static int need_large_offset(off_t offset, const struct pack_idx_option *opts)
->   			 sizeof(ofsval), cmp_uint32);
->   }
->   
-> +static inline int last_matching_offset(const struct object_id *a, const struct object_id *b,
-> +				       const struct git_hash_algo *algop)
-> +{
-> +	size_t i;
-> +	for (i = 0; i < algop->rawsz; i++)
-> +		if (a->hash[i] != b->hash[i])
-> +			return i;
-> +	/* We should never hit this case. */
-> +	return i;
-> +}
-
-This returns the index of the first byte that *differs*, so the name 
-says the opposite of what it does. Something like first_differing_byte() 
-would read better at the call site. It also returns an int computed from 
-a size_t, and the caller stores it back in a size_t.
-
-> +
-> +struct pack_idx_format_header {
-> +	uint32_t id;
-> +	uint32_t short_name_len;
-> +	uint64_t offset;
-> +};
-> +
-> [ ... snip ...]
- >
-> +	hdr.hdr_len = htonl(hdrlen);
-> +	hdr.nr_objects = htonl(nr_objects);
-> +	hdr.nr_formats = htonl(nformats);
-> +	hashwrite(f, &hdr, sizeof(hdr));
-> +
-
-Given the struct is essentially a set of uint32_t and uint64_t, is there 
-a specific reason that we prefer packing data into a struct and writing 
-it using hashwrite rather than just writing them directly using 
-hashwrite_be32() / hashwrite_be64()?
-
-+static void write_v3_header(struct repository *repo,
-+			    int nr_objects, int nr_large_offset,
-+			    uint32_t short_name_len[2], int padding[2],
-+			    struct hashfile *f)
-+{
-
-Shall we define nr_large_offset as an unsigned int to be consistent with 
-the caller?
-
- > +	uint64_t short_table = short_name_len[0] * nr_objects;
-
-Can we cast to uint64_t before doing the arithmetic similar to how it is 
-done below?
-
-> +	/* padding */
-> +	if (short_table & 3) {
-> +		padding[0] = 4 - (short_table & 3);
-> +		offset += padding[0];
-> +	}
-> +
-> +	format[0].id = htonl(repo->hash_algo->format_id);
-> +	format[0].offset = htonll(offset);
-> +	format[0].short_name_len = htonl(short_name_len[0]);
-> +	hashwrite(f, &format[0], sizeof(format[0]));
-> +	offset += (uint64_t)(short_name_len[0] + repo->hash_algo->rawsz + 4 + 4 + 4) * nr_objects +
-> +		  8 * nr_large_offset;
-> +
-
-"8 * nr_large_offset" is int arithmetic, Can we make it "(uint64_t)8 * 
-nr_large_offset" to keep the arithmetic uint64_t?
-
-> +	if (compat) {
-> +		short_table = short_name_len[1] * nr_objects;
-> +		/* padding */
-> +		if (short_table & 3) {
-> +			padding[1] = 4 - (short_table & 3);
-> +			offset += padding[1];
-> +		}
-> +
-> +		format[1].id = htonl(compat->format_id);
-> +		format[1].offset = htonll(offset);
-> +		format[1].short_name_len = htonl(short_name_len[1]);
-> +		hashwrite(f, &format[1], sizeof(format[1]));
-> +		offset += (uint64_t)(short_name_len[1] + compat->rawsz + 4) * nr_objects;
-> +	}
-> +
-> +	offset = htonll(offset);
-> +	hashwrite(f, &offset, sizeof(offset));
-> +}
-> +
->   /*
-> - * The *sha1 contains the pack content SHA1 hash.
-> - * The objects array passed in will be sorted by SHA1 on exit.
-> + * The *hash contains the pack content hash.
-> + * The objects array passed in should be in pack order and will be sorted by
-> + * object ID on return.
->    */
-
-
-"Should be in pack order" is a new requirement on existing callers. Have 
-we verified that all callers give us the array in pack order? Shall we 
-try to enforce the order in write_idx_file rather than expecting that 
-callers would've already verified it?
-
->   
->   	if (nr_objects) {
->   		sorted_by_sha = objects;
->   		list = sorted_by_sha;
->   		last = sorted_by_sha + nr_objects;
->   		for (i = 0; i < nr_objects; ++i) {
-> -			if (objects[i]->offset > last_obj_offset)
-> -				last_obj_offset = objects[i]->offset;
-> +			objects[i]->idx = i;
-> +			if (need_large_offset(objects[i]->offset, opts))
-> +				nr_large_offset++;
->   		}
- > [... snip ...]
- >
-> @@ -95,7 +228,8 @@ const char *write_idx_file(struct repository *repo,
->   	}
->   
->   	/* if last object's offset is >= 2^31 we should use index V2 */
-> -	index_version = need_large_offset(last_obj_offset, opts) ? 2 : opts->version;
-> +	if (index_version == 1 && nr_large_offset)
-> +		index_version = 2;
-
-It seems like we're changing the specific object in which we were 
-calling needs_large_offset. I'm not very sure why. I suppose it may be 
-worth a mention in the commit message, though.
-
-Also, I suppose the comment above became stale.
-
-> +	if (index_version >= 3) {
-> +		/* write the sorted-to-pack index */
-> +		list = sorted_by_sha;
-> +		for (i = 0; i < nr_objects; i++) {
-> +			struct pack_idx_entry *obj = *list++;
-> +			uint32_t index = htonl(obj->idx);
-> +			hashwrite(f, &index, 4);
-> +		}
-> +	}
-> +
->   	if (index_version >= 2) {
->   		unsigned int nr_large_offset = 0;
+On Thu, Nov 26, 2026 at 1:25=E2=80=AFPM Bhushan Gaikwad via GitGitGadget
+<gitgitgadget@gmail.com> wrote:
 >
+> From: Bhushan Gaikwad <bhushan@alfredscholar.com>
+>
+> Ignored configuration files such as .env often need to remain identical
+> across linked worktrees. Today users must copy them manually or install a
+> post-checkout hook, which is easy to forget and can create divergent loca=
+l
+> configuration.
+>
+> Add a multi-valued worktree.sharedFile setting. For each configured
+> root-level regular file, worktree add creates an absolute symbolic link
+> from the new worktree to the primary worktree before running the
+> post-checkout hook.
+>
+> Reject nested paths and source symlinks, avoid replacing checkout files,
+> and fail cleanly when symbolic links are unavailable.
 
-Can we avoiding redefining nr_large_offset here now that it is defined 
-at the function level?
+The limitations and design choices seem odd to me:
 
->   
-> diff --git a/pack.h b/pack.h
-> index ada506b5c5..86b2a8ba7b 100644
-> --- a/pack.h
-> +++ b/pack.h
-> @@ -79,7 +79,9 @@ struct pack_idx_header {
->    */
->   struct pack_idx_entry {
->   	struct object_id oid;
-> +	struct object_id compat_oid;
->   	uint32_t crc32;
-> +	uint32_t idx;
->   	off_t offset;
->   };
->   
+=E2=80=A2 On what platforms do we not support symlinks? Wikipedia suggests
+Windows has equivalents, but our mingw compatibility layer says they
+are disabled unless MSYS contains winsymlinks:nativestrict, and of
+course I don't know what other platforms do to customize the build.
+=E2=80=A2 Why reject nested paths? A project at work has api/.env{,.example=
+}
+which might benefit.
+=E2=80=A2 Why use absolute symlinks? I suppose that might be annoying when =
+a
+directory might have a different absolute path on different machines
+(due to NFS or something)? Is it a security thing, something about
+relative symlinks becoming a nice target for some kind of exploit?
 
-I suppose this would increase the pack_idx_entry size by roughly 40 
-bytes even for those users who don't use the compat algo. Is this 
-additional memory increase acceptable? Or shall we think of a better 
-alternative where only users who use a compat algo pay with additional 
-memory?
+I wonder if instead we could just copy the paths, which lets them
+diverge (in case a worktree wants differing settings!), though at risk
+of forgetting the divergence in a long-lived worktree?
 
--- 
-Sivaraam
+I am somewhat negative on making Git do this automatically,
+personally, especially since the example ".env" is typically ignored
+(i.e., not managed by Git at all). But that's just my opinion, so if
+the design is fleshed out and others are positive, ok.
 
+--=20
+D. Ben Knoble
