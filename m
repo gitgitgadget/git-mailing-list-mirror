@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053493;
-	b=P/Td616UfL3V5nfO1vbjWvFbL2oMW+jCnW3Gvgpn1HshJauOsdyUtvlLhrPzx+Qtk7gO
-	 u4kU5eDtBSIbcF2zuvBdTCS4M8yBFxZPEdSofhrxnyyanHRMHSQ3JxneKPZYpRVDgCA6E
-	 6e7MVx/4clS885uKqZwoUSoDt4FVi2U24+uQAJxkYTLf/YKYU7NdsVjn8CQ5vWNI1dLt3
-	 PFZY9jDv0uJVxPyr7TvR7DKwmJfB23pbmJ95m59hu56kt2r8IWAwTxXu7dU9BOKT56FB6
-	 vZtKLWu0gvIqKRZWNE0TLUFPa5PKkl4qsaBpKL+PbOcjP3Fl5RZ0HoVV2/E+cma37LA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053493;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Mime-Version:Content-Transfer-Encoding:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=;
-	b=AK+i4IN5+bYo43hfi119qkzT1rGPtYxv1ZXCvQ7hF5OOWpDBidOars/0cJE4jiBR1JQg
-	 aH1vX9JoFroWbw08wZqcf6pLdL1lbt3Rc6DHmIj0A+31HVmG+jic7gZX9BJQG91kH7ePn
-	 RBERnFajIBsQyWiNfu79zP/KH0JoUmu9MFQhLtPKmi1rFqISMDVyk0dsxCIBFCeopbZa/
-	 OyTZCdCDY5bqJOl/oV83ZQuWTeyfbbSMtKeZxYaC4uj7InlKyWKPM9U0xU1Cheuo+hNMX
-	 RiL2nN7WGNdo4+s/RHGpRd9Kc9Af1vqoi3okcjCoGZY0Leid52hhQpnq+A6Z0fZmLpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=cnzBMakk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CnE8Ccyh;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053572;
+	b=WE/IAMFgWH8iR7Idp4jTX5Y+DYY8Ooy+i1Xd8QkH1QFqIEmkKyz4wXC0nAFGAYsCE5Uy
+	 nMeCof6tEueXlyXkv1b8lapPhpKAxlNRDPxZ0faXcmAmKCrpZYgD7CjCWMexCwtQz6eaU
+	 ni98fORx3SF/7KlSXmsxica+95Sc1oypgb1g7PfIx91dIOTScJQYdpyPEkO7H0sgVTyN5
+	 UsIsiaPZmS7qx68KjyZet9uvoOqLzXukpzsfa4Rdendf+E7DrFKyHvt+W2/CqVAsw+ybS
+	 +qz6IV2dyer61y5nr1QZtFiECAMXFqG8C1rfhcoaxDTV4mRdTjsUIEHa7QQireIgDnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
+	b=iv2wlzzL5/jLBsH2LLvYrKmeOmyTjxxJMQI3M/G8OtGrSaDI5Hr3EB4qqX74v9uNFPAB
+	 HAkBW8CskILGj8XJOhYNREtL9wzoqS9xKnj1d3glzpohbvfVDILD0I+uRGrKFfQ1vv1xz
+	 vO/LLcig1XHPpZRH2nuCY514qV3G8mzMiPdErJSXc+uZVg0fQQxOV+lqmgVJzLmUcWAjP
+	 e2RVpEXXaDFLfkpF8pNoat/z6sVod5BAIAWjtYTE9a6TZM3hWSEuTEyaMqDhaFaMgnuO2
+	 Yuc7Llo2JbCkwFFeTQuYeAnQfm4ZAj+tx1OV7TDFB0tYmH+81YarZIbFumWkW1MTrdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjWptkIv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13464606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13464606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CAF606A320
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CAF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=cnzBMakk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CnE8Ccyh
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id 692C91D00441
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 10:44:51 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Mon, 30 Nov 2026 10:44:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796053490;
-	 x=1796139890; bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=; b=
-	cnzBMakkTkwdLQzfjm+T73KrKORu6l8cbTccRURXiATlxS9hofzdLQe3x6Jf6k25
-	XK1g3J6FfeNAaBiNFPXpTkEdY37nVjPaCAGpJICYbu2MABjwUPKJ8ijS3TC5pAbX
-	a42/qUeEYEf6RLAKZp4ufm4onAX5L17w3aRAieGdNU+gP5pQ+of9K1XCNQOsgvl8
-	uGBG/l5nmHLx5dqxhtwJhBILZozzbjfgHbOrWO1JWQn9vUztQELpHXvIU+N8yhfx
-	A8kKbcNM0+lihizmViA8ZYxduEUlyuIZrk+iuqT6akEFeSGswsTbZQgq60UCiA5d
-	YAmLifRhIFpgXAb/qgDuqQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796053490; x=
-	1796139890; bh=kXNtzB4PynWPj3w0uBDfIsmGWlj7jO1HVyoPzt0Ya2Q=; b=C
-	nE8Ccyhk0dLq/7CZYeug6aL0HX+qruvlsme+tWVsmNiFAMRe89KHqnie1cPABHXZ
-	oh2r2yubG3JU4SJc/pEOKhVABBDfuQxn53kgw5EqMji4Nc+yzz2o+0c1Xo6/tEDm
-	33oPICZ+123fZ73QfkycFtveXb3kVD0AOPGaoXvjivO2fBWQP5yvcwNrN++a49EC
-	G4wu8T9QLWzPS9vczWLaWMHAIsTsOeMedmN6fnsQxuAwUDH1+SkzBvV/iQFaEkN8
-	roGP5GCMNsAcuzp652K17qmMQ3BNRXy9NDQvTd2rmcdKNz4NcOZER4gT0PLTBkbK
-	W5AV/9gyhlOIr2uu5oKBQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796053490; d=fastmail.com;
-	mf=PG1hcmtjaHVjYXJyb2xsQGZhc3RtYWlsLmNvbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ZSv8pfIvKeQoSSu6+mFD54QqJVIXqyIORqi0doHH3CR0iZp
-	A12lcIIdVc4L7NkBK9i6t9mf1rOYI46XhTr7IJeWpiOLf1jPiSQ4NiLJeAgMN6x2
-	sjw83mehn8+SLwzCAx6NfD4Tlg3j3cTeOrLBZnTDxRdp/gVK7H0X3rX/dTaiZ0QE
-	RX7Oi4FVXEhCB1/0BnT/qWi9NL+rarQ/HVBRcEMQaVJMlglQlwX/+G4EMtdq6Pfb
-	ko3nRUNMhZvsZ2yDFyRWt7X+Fa+WvWGB5VczU+btthrDVHsRElt+IZWwzTKw2ilE
-	OAQhjNQgxPL+7FdUa23XqPnbZg1ju/Y2Wb2tJ+A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cWuqtBu+tf0qruaqW5lbcVui0gK9YZpTMHbx005bYac=:4xHmquZGDOrNRpcHVYbUR2mj5TgbMj92opGDtddwnzw=;
-X-ME-Sender: <xms:8pkNa9Eeg61-EuRgdlB5S19QSryNcKQ0Ccq9Cxtj6kls2tXQnWBm7A>
-    <xme:8pkNa5zcAQcUqoVEG4CNFeRTb4-eUrER_SVllctBY10dpYvXpkCVJ_NOI2SdDxVGy
-    FuEWgA5KO7VDbCd8N_OmmZ2nvWplm3Aj2_MdNZWGbiF7w-o7tHyJw>
-X-ME-Received: <xmr:8pkNa8geTYRriPLtiUwKrLzrzJZRV5fHIcStaqoCX4eXaggpe8xXG-GqK2aomSj0i6Clmy4GDVN_zC_N_V4Yl1sE>
-X-ME-Proxy-Cause: dmFkZTGGJDQXTwP8kGLtIdKAyBQ8zgpA2Rsq5Ff3ARaMWARpV4dRRLE64ViiQkTX/MkOAz
-    P0makkAJw32nEZjJZawwp6wJDVNQZ0Sr5cb+oUYVLNwHI5yXnQqf1HzOxo00PA7NxrCQiE
-    4AmsGDIf8YJoU+zA3LKcyslGA5GEx6258ymjp1Yi5iy62oWwCP7W+wwawyX5soNAQ+A4pQ
-    M8SdXn7maSXQQClUTpxAupGKHCO8hfRim7cyeRMjobD/pTAMlDddrlKHOlUMyqwlLste8j
-    TqUzDMceW7l55U7HfDeXmOigh3k8d6XclL7bWvOnMIrQbK629ANR7wyyTB8mEESu9I1qpF
-    hnADY7JG/bjve7iJJp+aLTvjlCxIWdvt940YgaI16QDRQ4QMOSQrmxNGPvAGlFnreefkE1
-    Vrkh5c1VpTElD8/MnJ1Ux76yko0qzEad3hJu6WlZPTKuqBrbx41EavooIfGgMKa76Nhauj
-    zQ2wxbeZIW3+1cplOB3m4pMQgolRpd3yB5SQAZB2/CmOVvp0TS1Zb0VqkUhh7YGZeHKW81
-    yIYrVmEutcV95zdayyMbT2i70kFN7LSGPX1YcuPx6WFssnXeehsk3LAiqo46zpr++IS2bi
-    wXg1Y+qycksIsyow25nVdM+AZ9Hz/maiGiqjSMSuc0H5wG1sDEwArwfqc+Ww
-X-ME-Proxy: <xmx:8pkNa8xOqFe7M7VyjIJDfpvuIsplgUn6HjnATAOv2k-JDZgpjHw9_g>
-    <xmx:8pkNa3JQ5n-PTtRxJ1KomuZOyk5HwC-vV_rZS79oLjMnjB2sDgglWA>
-    <xmx:8pkNa7QtAHG5Cd7pqXR_wyLkeTQ1KU1QNnLA0VARPP_7ifiph_x2_Q>
-    <xmx:8pkNa3o35u39kTTc1r2v6vtWHJAop-oqozlpEAgZskpSY5YnUI7ooA>
-    <xmx:8pkNa9zhSoVPG-8ufojr8cCLSidqGHRhZbHmTs8exgTNu0sxsh-rb-hi>
-Feedback-ID: id2564aa6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 10:44:50 -0500 (EST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjWptkIv
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1368786a12.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:46:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796053572; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JXyJMtb/4wQhkdCEBP/x1ud0/Mvszu8+GZ2r9AUNfqyM+n3dH1LA17cXMJ3evhNwB7
+         U09NjJTIbu1jTehucoIaJyBrb5habLT78ReH/YxcWFu2EZLFcHJXQCF3qZYS+9jbzJcT
+         YOfsbAuCQQ9jnj+4jsPnxjMd0VTKymtz73Ihh4puxI66yD4gFuRtWTBxcTwwahFmQ+EM
+         gpR3sOPoUpWpdpZL1+3I847UtT3PSFWXnHQTIt2hvWa419YbmYCtcm4KMAHWVfPanEVy
+         RO1+CMTEhvVIyjgrCqfYNLUcQrBHzN+lmcaivyysVmOSweyNdKmgec4vsm7vVdsEWH+N
+         7aZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
+        fh=ATVnp9/wopskT5H8dOyHprErOhGINrmqS1k4D/IHkHc=;
+        b=XwY9xm9BV0FGDgL3LerUQkjZRxU/cJi4KMq/FIrOCCXYEqV1v/t6UXY6QKQ9yJr+Qh
+         duNpTLk/Oh+Se67g4WRAHBWHBdSHUvmwtMJicCrcN0MD2s2gqTGIB4BJSCI6Mcvldt6W
+         o8qJUPcMXYXeuaiPRx3xYHvO8Y+7t2JxGILLA1sv67sRX8cUSLjZLEwx8MPaVpMqgCAC
+         EEB0CDCU5p6kjF5cvEDomriwDxQCfXJx1mpmSp7+Z4aiETmxHrRapcOQCDLtSGtzpMjH
+         hbzNiyLUKJ18p3cSwoGBFEeRf26GjzfiT+wCGmZt54gLS2OU0wuFejaXc9PF/hr1LUhm
+         +5Zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796053572; x=1796658372; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
+        b=QjWptkIvh6qBYsTruy1CMIiUHVz0DaEMlQEXaA8geBxeC/7heeRoga0CpdWf4FEct7
+         erFzpUHQZ8d2fXjKng+NBw8B7GOCmRtwnKNyFooSoGF2xmqq/uKF8yG5XgYbz8mSRpPH
+         wE2xBpPOBmDE1WsC2PQqZdFAwcSlf2wTL/tQXoVcgT7QU0C3VSkzKxGsnMLhRvj+Z1UN
+         NMu4J7eNiaW/15R8dhpoF+ePph9OXYaMg+LT4GhUvtQ0sPtmSc5F3QFjuYo9no1oy0HV
+         QMcWduC5NkWYKvDTgJ7kxqWfe72eDxpYIFFXVStFuo1p5qkzDUpgFJb20Fn+Uej3ob2B
+         M35g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053572; x=1796658372;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7sshevtgPVUtlJSLjI/xVmayfsFasfTuSrYmJI7383E=;
+        b=vAo0bfEZ4sUGq0zi2MbUTD53JtrLcvHbDyEhHYeZLNcXtzSB0Tyw7EHh2Wtq3DxoUf
+         qdQeX2sNEl9KQBAroN46yedto7KUpXI1Muyyf/ujrJp6BpmftPN8TGr1lBsmPADF0A2x
+         7GnifvFuFa2Gef/tSd5/cQj4ODP4+nfoHelDWz7iMifxiha4rZ/H+vxBFzSba7UEj2Qi
+         gyguO7mNICmObifpTqBHn9kiT5qMZvyryMuxTU5rjGcy8aeMdG5FvhBYixBbDrFFsFzt
+         gWEs/BLIxYoKQ2EOHh8kc3+IUywh69AuzTOI3/Ca+qVXZA8utSNVWdei+ht7Rk5YsK9o
+         Yugg==
+X-Forwarded-Encrypted: i=1; AL+hErFp+Ojuh4Fagt4rNUErPlw/DKaN9DhuZf8LMV0Sr55CccFlJRh4yVOh1gq5gjuU4Vc5B14=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZE6XdEFM0b3YRC+X8t3iHdGhAQFJSFIz5d/vTP/d/RgGsxmve
+	tIVl0/6HZk5caMMjCgrtmHE50ZwTrgMyTdOuo+ZB90a2Hfvke16lvCAe7OXVm6sbDEpxNM3ZA2g
+	npmRZ7qqcuI53yjMl8wHKxXkz4VgjCps=
+X-Gm-Gg: AZFdTZfrTi60cycTH2lIDAEXQZwshoFsYcJr3kyCUtBBTQ1Hdtzmf+zIoP/7hgBwnxw
+	r5nVzbPJVDu4Qw5nCwMUmYPsuphp/M6hVJN6klYYdd3AkD8371mmijXW31Wq68Oeq1kXAxd6cKc
+	siuJOiSOgqpkYPC+w/ij9+xhfdIQIcSP+MbU+hawqOS3ZSBNgEAS/9NNVG+u28BlnnM7P592pw9
+	y0D/22a60RoL9y1eyyBDrP30jX64C+lmqKvz3QtRUjHLwWYYStzpNDYrg9geXOU4a14OM+xYVhQ
+	h49ZQyJre02TbwuHn8W0wsKwpW5HTscH/yETlX1sLcNI2lUEVui3xS5Z/mBfvEVe1EQC4RH5aNi
+	gb0v3PsQ4YOvNTVkgFGPZK5BdXYdA/LwuPoPDnvBPErtJNRCl1p95wiO646e0SC5rc4nZysyYCP
+	JxBzocCekfIxZWrabtV+e7I6G/AapcZsdGmHhbhuoGrWkR7qUENsGjcEuzPoI0HVbU
+X-Received: by 2002:a17:90b:4c4e:b0:3b4:d22:85fa with SMTP id
+ 98e67ed59e1d1-3b41c98a150mr32971631a91.14.1796053571505; Mon, 30 Nov 2026
+ 07:46:11 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -114,258 +104,135 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
+ <pull.2509.v2.git.git.1795796162.gitgitgadget@gmail.com> <b0dd21100ccfe4411ccc1237fdb7ddedb66075e8.1795796162.git.gitgitgadget@gmail.com>
+ <xmqqecc69maa.fsf@gitster.g>
+In-Reply-To: <xmqqecc69maa.fsf@gitster.g>
+From: "D. Ben Knoble" <ben.knoble@gmail.com>
+Date: Mon, 30 Nov 2026 10:46:00 -0500
+X-Gm-Features: Aa3M54pL6jNLRMD0CiNeO59msVwypKp4tkfar5bBjGJAEkQU-snyflF2WPwgNdg
+Message-ID: <CALnO6CBdBZYTHpRRtdctoHDdXiDs-PBuNrxoW9SULk3-WZJC6A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] status: warn about stale submodule URLs
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Alessio Attilio via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Alessio Attilio <attilio.alessio@protonmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 10:44:50 -0500
-Message-Id: <DN8NTQVTG5OJ.3P2Y8DP4XDR8@fastmail.com>
-Cc: <git@vger.kernel.org>
-Subject: Re: [PATCH v5 1/2] repo: add level of concern reporting
-From: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
-To: "Christian Couder" <christian.couder@gmail.com>, "Mark C. Chu-Carroll"
- <markchucarroll@fastmail.com>
-X-Mailer: aerc 0.21.0
-References: <20261102-b4-repo-structure-concern-v5-0-2d8f37b70b75@fastmail.com> <20261102-b4-repo-structure-concern-v5-1-2d8f37b70b75@fastmail.com> <CAP8UFD2rmfaSrNJsBcSyWPJiPneFrJyXxT5KtJUWz-SNU8=8SQ@mail.gmail.com>
-In-Reply-To: <CAP8UFD2rmfaSrNJsBcSyWPJiPneFrJyXxT5KtJUWz-SNU8=8SQ@mail.gmail.com>
 
-On Wed Nov 18, 2026 at 12:34 PM EST, Christian Couder wrote:
-> On Mon, Nov 2, 2026 at 9:52=E2=80=AFPM Mark C. Chu-Carroll
-> <markchucarroll@fastmail.com> wrote:
->>
-> diff --git a/builtin/repo.c b/builtin/repo.c
->> index 84e012f83f..7a50605779 100644
->> --- a/builtin/repo.c
->> +++ b/builtin/repo.c
->> @@ -1,7 +1,9 @@
->>  #define USE_THE_REPOSITORY_VARIABLE
->>
->> +#include "git-compat-util.h"
->>  #include "builtin.h"
->>  #include "commit.h"
->> +#include "config.h"
+On Fri, Nov 27, 2026 at 1:12=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
 >
-> This may be only needed by the second patch.
+> "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com> writes:
+>
+> > From: Alessio Attilio <attilio.alessio@protonmail.com>
+> >
+> > When a submodule URL changes in .gitmodules, the cached
+> > submodule.<name>.url in the superproject config can stay stale. Warn
+> > in git status so users can run git submodule sync before a later
+> > submodule operation uses the outdated URL.
+> >
+> > Resolve relative URLs using the same paths as git submodule sync.
+> > Avoid warning when the submodule remote indicates a local
+> > customization that sync would overwrite.
+> >
+> > Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+> > ---
+>
+> Surfacing stale submodule configuration in "git status" is a very useful
+> improvement.  Like Ben noted, splitting the helper extraction out into a
+> preparatory commit made the series easier to follow.
+>
+> It would help to explain in the proposed log message why three URLs are
+> compared and under what condition, and which status formats emit the
+> warning.
 
-Yup, you're right.
+Indeed, I was minded of "reviewing is a discussion"
+(https://lore.kernel.org/git/20261022211404.380904-3-gitster@pobox.com/)
+and "good manners" being to discuss before sending off v2
+(https://lore.kernel.org/git/xmqqmrquetqq.fsf@gitster.g/).
 
+> > +             up_path =3D get_submodule_up_path(path);
+> > +             config_remote_url =3D resolve_submodule_url(repo, config_=
+url,
+> > +                                                       up_path, 1);
+> > +             gitmodules_remote_url =3D resolve_submodule_url(repo, git=
+modules_url,
+> > +                                                           up_path, 1)=
+;
+> > +             /*
+> > +              * The submodule's remote URL may be a local fork. If it =
+matches
+> > +              * neither the old cached URL nor the new .gitmodules URL=
+, leave it
+> > +              * alone; syncing would overwrite that customization.
+> > +              */
+> > +             ret =3D strcmp(remote_url, config_remote_url) !=3D 0 &&
+> > +                     strcmp(remote_url, gitmodules_remote_url) !=3D 0;
 >
->>  #define REPO_INFO_USAGE \
->>         "git repo info [--format=3D(lines|nul) | -z] [--all | <key>...]"=
-, \
->>         "git repo info --keys [--format=3D(lines|nul) | -z]"
->>
->>  #define REPO_STRUCTURE_USAGE \
->> -       "git repo structure [--format=3D(table|lines|nul) | -z]"
->> +       "git repo structure [--format=3D(table|lines|nul) | -z] [--[no-]=
-concern]"
->> +
->> +#define REPO_STRUCTURE_CONFIG_PREFIX "repo.concern."
->
-> The above constants could be defined like the following:
->
-> static const char rs_config_prefix[] =3D "repo.concern.";
->
-> This improves type checking and debugging. Also as the constants are
-> internal to this file, I don't think it's worth spelling out
-> "REPO_STRUCTURE" in their names.
+> Renaming of new/old may address one of the points of confusion Ben had.
 
-The two usage strings weren't added in this patch; I think=20
-changing them is out of scope. It's probably a good change, but=20
-I don't think it belongs here. For the prefix, I'll change it.
+I think so: it now seems that "remote_url" is the one from the
+submodule (e.g., git -C sub remote -v), config_*url is the cached URL,
+and gitmodules_*url is, well, the .gitmodules URL.
 
->>  static const char *const repo_usage[] =3D {
->>         REPO_INFO_USAGE,
->> @@ -348,8 +353,93 @@ struct stats_table {
->>         int name_col_width;
->>         int value_col_width;
->>         int unit_col_width;
->> +       size_t max_concern_value;
->> +};
->> +
->> +/*
->> + * For computing level of concern about a stat, we need to have some
->> + * baseline values. For each of these, we define a minimum level
->> + * of concern, which will appear as 1 star. Then we scale exponentially=
-:
->> + * each time that value doubles, we add another star.
->> + *
->> + * The threshold values for concern are expressed as log_2 values of th=
-e size
->> + * at which the statistic becomes concerning. The default values for th=
-e
->> + * threshold were selected based on observed values from a collection o=
-f
->> + * representative-ish repositories of varying size, by finding the mean=
- log_2
->> + * value and standard deviation (sigma) for each statistic over the col=
-lection.
->> + * The threshold for each metric is then set at mean(log_2) + sigma.
->> + */
->> +struct concern_stat_threshold {
->> +       const char *name;
->> +       size_t threshold;
->>  };
->>
->> +#define CONCERN_STAT_COMMIT_COUNT "commit-count"
->> +#define CONCERN_STAT_TREE_COUNT "tree-count"
->> +#define CONCERN_STAT_BLOB_COUNT "blob-count"
->> +#define CONCERN_STAT_TAG_COUNT "tag-count"
->> +#define CONCERN_STAT_COMMIT_SIZE "commit-size"
->> +#define CONCERN_STAT_TREE_SIZE "tree-size"
->> +#define CONCERN_STAT_BLOB_SIZE "blob-size"
->> +#define CONCERN_STAT_TAG_SIZE "tag-size"
->> +#define CONCERN_STAT_COMMIT_LARGEST "commit-largest"
->> +#define CONCERN_STAT_TREE_LARGEST "tree-largest"
->> +#define CONCERN_STAT_BLOB_LARGEST "blob-largest"
->> +#define CONCERN_STAT_TAG_LARGEST "tag-largest"
->> +#define CONCERN_STAT_COMMIT_INFLATED_SIZE "commit-inflated-size"
->> +#define CONCERN_STAT_TREE_INFLATED_SIZE "tree-inflated-size"
->> +#define CONCERN_STAT_BLOB_INFLATED_SIZE "blob-inflated-size"
->> +#define CONCERN_STAT_TAG_INFLATED_SIZE "tag-inflated-size"
+> When the superproject's own default remote URL is relative, doesn't
+> this logic break?
 >
-> Same comment as above about using something for example like:
+> In wt_status_check_submodule_urls() we see below, 'gitmodules_url' was
+> already computed by resolving sub->url against the superproject's
+> default remote with 'up_path' set to NULL.  Likewise, 'config_url' from
+> submodule.<name>.url in .git/config was already resolved once with
+> 'up_path' set to NULL when init_submodule() or sync_submodule() wrote
+> it.
 >
-> static const char concern_tag_inflated_size[] =3D "tag-inflated-size";
+> Passing already-resolved URLs into resolve_submodule_url() again smells
+> fishy.  There are a few ways I can think of that this can break.  I may
+> be misreading the code flow, and these may be no issue, or there may be
+> other issues.
 
-Yup, will do.
+I mentioned the double-resolution in passing before, thanks for making
+the potential issues (which I only thought of for performance) more
+explicit.
 
->> +static struct concern_stat_threshold repo_structure_concern_thresholds[=
-] =3D {
->> +       { .name =3D CONCERN_STAT_COMMIT_COUNT, .threshold =3D 19 },
->> +       { .name =3D CONCERN_STAT_TREE_COUNT, .threshold =3D 21 },
->> +       { .name =3D CONCERN_STAT_BLOB_COUNT, .threshold =3D 22 },
->> +       { .name =3D CONCERN_STAT_TAG_COUNT, .threshold =3D 15 },
->> +       { .name =3D CONCERN_STAT_COMMIT_SIZE, .threshold =3D 28 },
->> +       { .name =3D CONCERN_STAT_TREE_SIZE, .threshold =3D 27 },
->> +       { .name =3D CONCERN_STAT_BLOB_SIZE, .threshold =3D 36 },
->> +       { .name =3D CONCERN_STAT_TAG_SIZE, .threshold =3D 18 },
->> +       { .name =3D CONCERN_STAT_COMMIT_LARGEST, .threshold =3D 18  },
->> +       { .name =3D CONCERN_STAT_TREE_LARGEST, .threshold =3D 18 },
->> +       { .name =3D CONCERN_STAT_BLOB_LARGEST, .threshold =3D 26 },
->> +       { .name =3D CONCERN_STAT_TAG_LARGEST, .threshold =3D  15 },
->> +       { .name =3D CONCERN_STAT_COMMIT_INFLATED_SIZE, .threshold =3D 28=
- },
->> +       { .name =3D CONCERN_STAT_TREE_INFLATED_SIZE, .threshold =3D 32 }=
-,
->> +       { .name =3D CONCERN_STAT_BLOB_INFLATED_SIZE, .threshold =3D 34 }=
-,
->> +       { .name =3D CONCERN_STAT_TAG_INFLATED_SIZE, .threshold =3D 25 },
->> +       { 0 }
->> +};
+>  * When the superproject has "remote.origin.url =3D a/b" (relative withou=
+t
+>    "./" or "../") and .gitmodules has "../mod1", sync_submodule() stores
+>    "a/mod1" in submodule.module.url and "../a/mod1" in the submodule's
+>    remote.origin.url.
 >
-> Actually it might be better to use enums like for example:
+>    submodule_has_custom_remote_url() calls resolve_submodule_url() on
+>    "a/mod1".  It hits the early return without prepending 'up_path', so
+>    'config_remote_url' is "a/mod1" instead of "../a/mod1" and fails to
+>    match.
 >
-> enum concern_stat {
->        CONCERN_COMMIT_COUNT =3D 0,
->        CONCERN_TREE_COUNT,
->        ...
->        CONCERN_TAG_INFLATED_SIZE,
->        CONCERN_STAT_NR
-> };
+>  * When the superproject has "remote.origin.url =3D ../a/b", .gitmodules
+>    initially has "submodule.module.url =3D ../mod1", and the user runs
+>    "git submodule sync".  In sync_submodule(), relative_url() stores
+>    "../a/mod1" in submodule.module.url and "../../a/mod1" in the
+>    submodule's remote.origin.url.
 >
-> static const char *concern_stat_names[CONCERN_STAT_NR] =3D {
->        [CONCERN_COMMIT_COUNT] =3D "commit-count",
->        [CONCERN_TREE_COUNT] =3D "tree-count",
->        ...
->        [CONCERN_TAG_INFLATED_SIZE] =3D "tag-inflated-size",
-> };
+>    If submodule.module.url in .gitmodules then changes to "../mod2",
+>    wt_status_check_submodule_urls() sets 'gitmodules_remote_url' to
+>    "../a/mod2".  Inside submodule_has_custom_remote_url(), both
+>    "../a/mod1" and "../a/mod2" still start with "../", so
+>    resolve_submodule_url() resolves them a second time against "../a/b".
 >
-> static const size_t default_concern_thresholds[CONCERN_STAT_NR] =3D {
->        [CONCERN_COMMIT_COUNT] =3D 19,
->        [CONCERN_TREE_COUNT] =3D 21,
->        ...
->        [CONCERN_TAG_INFLATED_SIZE] =3D 25,
-> };
+>    Wouldn't the result be "../../a/a/mod1" and "../../a/a/mod2" in such
+>    a case?
 >
-> struct concern_thresholds {
->        size_t log2[CONCERN_STAT_NR];
-> };
+>    Neither matches "../../a/mod1", so submodule_has_custom_remote_url()
+>    returns 1 and suppresses the warning even though the submodule remote
+>    was never customized.  The new test in t7508 used "../source-parent"
+>    with only one path component after "..", where the second resolution
+>    happened to be a no-op, so it may not have noticed the breakage.
 >
-> See `enum color_branch` and the following related definitions in
-> "builtin/branch.c" for example.
+> In order to match what sync_submodule() does, 'gitmodules_remote_url'
+> should be computed from the raw 'sub->url', not from 'gitmodules_url',
+> no?  For 'config_remote_url', we do not want to run relative_url() again
+> on 'config_url', I think.  You only need to prepend 'up_path', or
+> something, no?  I didn't think this one through, so take it with a huge
+> grain of salt.
 
-This is something that I went back and forth on - I actually did this=20
-in an early version of the change. Using the strings the way I landed=20
-on isn't great; but the amount of duplication in having the strings and=20
-the enum and converting between them felt off, but I'm happy to go=20
-back to this approach since you think it reads better.
-
->
->> +static int get_concern_threshold(const char *name, struct concern_stat_=
-threshold *thresholds)
->
-> I think this should return a `size_t` as `thresholds[i].threshold` is a `=
-size_t`
-
-Ok.
-
->
->> +{
->> +       for (size_t i =3D 0; thresholds[i].name; i++) {
->> +               if (!strcmp(thresholds[i].name, name))
->> +                       return thresholds[i].threshold;
->> +       }
->> +       return -1;
->
-> We could just BUG() here instead of doing so in the caller.
-
-Ok.
-
->
->> +}
->> +
->> +static int repo_structure_concern_level(const char *concern_name,
->> +                                       size_t value,
->> +                                       struct concern_stat_threshold *t=
-hresholds,
->> +                                       bool show_concern)
->
-> This function could also return a `size_t` instead of an `int` as it
-> never returns a negative value.
-
-Ok.
-
->> +{
->> +       if (show_concern) {
->> +               size_t log_value;
->> +               const int threshold =3D get_concern_threshold(concern_na=
-me, thresholds);
->> +               if (threshold < 0)
->> +                       BUG("unexpected repository stat threshold: '%s'"=
-, concern_name);
->> +               log_value =3D (size_t)log2u(value);
->> +               if (log_value > (size_t)threshold)
->> +                       return log_value - threshold;
->> +               else
->> +                       return 0;
->> +       } else {
->> +               return 0;
->> +       }
->> +}
->
-> [...]
->
->> +/*
->> + * Define a symbol for 'no concern value for this stat'; this will
->> + * make the code below easier to read.
->> + */
->> +#define CONCERN_STAT_VALUE_NONE 0
->
-> This could also be for example:
->
-> static const size_t concern_value_none =3D 0;
-
-Again, right.
-
-Thanks for the review!
-
-      Mark
-
-
---=20
-Mark Craig Chu-Carroll (@MarkChuCarroll at gitlab)
-*** Software Tools/Math Geek - Software Engineer at Gitlab
-*** Work Email: mcarroll@gitlab.com / markchucarroll@fastmail.com
-*** Personal Blog: http://goodmath.org/blog / Personal email: markcc@gmail.=
-com
-
+Thanks,
+Ben
