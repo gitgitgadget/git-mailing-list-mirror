@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075925;
-	b=RhYVilBVzVrmZkWXn41gf3oUKwEAwIVjWVUM6tMsZsWTC/a8++Y1xCE95fmj3sCS0UfQ
-	 BYqKYt8KRZJ/Tiqpirk0Jv2oyD2pbIKDDX076aqh4reRrfURoUj9dy95u6kl6FPqIzRFn
-	 rX/zkczx3/eH+B+sgOyKMLuwQBpZLWLyooZgMlMbaM87bNx+9zXzSkYuPXyg5LQVZ4W9/
-	 UJi4Ux/Irxu+zBk5ZvHmRu1sgrCLmO+yjCdmURiwS5lkdpYBH7m3miphTTPSC5vzTBJe5
-	 EvZ46EFdwiTuGVYEBB6ze9J2O8Lge5SRzxTRnaNC+k8ZRNjONXZzkkm2xPHyyxXaIjA==
+	t=1796075926;
+	b=ICDMGJkGDfPitfCSyl74TwqpRqP4xdZ+4ik1mbZM8ghzLLaDhxPKXraTsA7AUAEqAvMX
+	 fDKQaR0FnVlONq0wwTOYaDfKqYqIg+VcIZIautHjUwczgb9P0/Ho/l8yvKdbYTR959aG/
+	 +pvyCXZXqmlTdiWFcHHGjw34WUa1gv4asoO42aKzZaiwXtYFizIpXlImjJqOpFWE9G2Ek
+	 G68g+OqSkGzM7ARhToHnGOriT3aeA0i/gRyR9IbtNe8xRDJ/JS2UReD149bSQ4kioCKiW
+	 B3U9mn1J8OKcDWoXK49qbg/h0/rzF0+Sj8gYPxiZ0yU5jdNcOgvKepavsl4y0ddnuJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J4o3K8knKSn/j1mfc14UVf96j4/0icTgia0FriBf594=;
-	b=OB7QMVKQ3dueR/SGIzedtF9cLIqspdvGCN6H59EqJjzaR3hsqVR69/Pfr0XWL/Fp0/o7
-	 RrL9MmBRBwvtA28CkU0CaV4hoD3+ew3OHE82njO+Ebn2N4jkdLqFWBn2Fbn02FUla3N9S
-	 q9mArhawa0w6PrATWZF0zBzfpOkSmMS83miSbbQ9sWHs5+g1Gui1ggI27f9Rcy04Nk1yP
-	 eLn9/tiBe6Prd/hTEIrMx4yGqhyJUQ1+uLpbSJSh1fWeytyd0+mVyt3E6VBu7tvJ+ZUdF
-	 kXgJ+JIg+MxjhHj5XAJpLAErIFVRpOhZqKhfTmJFvUPq+zKqhUtnj/3iBN4BA6i/DYQ==
+	bh=vDN6UPLV/PKxIqTchbUS7m0OeKJDdau3P7kqpcmdkME=;
+	b=U+C11E7qF2vj/c8K1YQoGOjhpSLQq9f+xvxASUdQt3S3TlQgo2oZgNVfykZz1Uo8DHJm
+	 Qq7Mwp1Sn4+KK1AIvKGTXvDh4TI2FGxyjl82aow8IfYUKxTKS8P+h/kwnePNQs/V6n2/H
+	 KrfDif8ntjZvXYEycIvxiHWQ+q8K9UgvkEaAiZtr+Skqs5S8gUIyvqXvz8LGXvM5iP5Yz
+	 i+sQV9RzbCebENn1NlGb+Wz7Lc6QWfMGu0Q9sBMQil1uvzbRh2Eo6xcZ7OtuHL62ZnJKd
+	 eFlKlS5C2F0CRYRUvPELlm2PAdY25LIbWqeKIRWOZNiaoQp9L82388A6DqnAOq2MsFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bNyqTlfD;
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjyrI0PB;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3049A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C9A606A333
 	for <git@vger.kernel.org>; Mon, 30 Nov 2026 21:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3049A606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C9A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bNyqTlfD
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-717080a2d50so10195087eaf.0
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:58:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjyrI0PB
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71b30ed75a1so6247946eaf.0
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 13:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796075924; x=1796680724; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796075925; x=1796680725; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J4o3K8knKSn/j1mfc14UVf96j4/0icTgia0FriBf594=;
-        b=bNyqTlfDoyqaKAmy+6RLazRS/dMvYSERVwJrDnoLlIveDMJlpIVXyT9KNJThH76DbH
-         fCI/mmbUZgUQmNvK+9bN4A/r2ZiCV9R3cmIHabM8/ZWAPKhKxxqLEwFXzt+sdoznu7kT
-         iNg69MDrtxjTndG4ic761DyE5NeP1JCXgrmbUOeZau5lIbqooipsROpq2bgCy7/c2DWY
-         qlxi4hcjy/oqprrIeThZ4Yv8ZKhr6GZPrUmi1RtmyhanMyilaHoAtZrr57YHX84qzx30
-         TP0GGK4+jDFyh4/RjsIZ8xYXzAIJe/90DKK2Pp4kEIwVR18d+MUvKSRdKPutBUWstEIo
-         PVCA==
+        bh=vDN6UPLV/PKxIqTchbUS7m0OeKJDdau3P7kqpcmdkME=;
+        b=KjyrI0PBIN9rzMebHfT0i6ZHf6o1lOqsRgx6R1GKfaNwDEmhAkLCOty5AnJyw2s/RV
+         LLqABXp45r21P5Y4PXFQ0ZWSqd6Rg4rBaXZFYfzy7GjcvAy4fbYqlHYOqwFREU/j7gq8
+         JSUehE4CZHiG4DHpnTaUIm4KnrwGhaCoRWKzoapJ3JCs6vVIxs/kT2wy8smdFoGlI82c
+         Puxc4yo+LrQ3eKt6a2GuHSofl/WD7lNHMf1pxQDe0xySXgxD7sAK+24bp9LZkwZdFz6r
+         C5FCQ4HmW1ttGLZYcO//LIoc3TlQVqwtOxgz04/w42UAuITPnAsyappM894LxGJ4aVdY
+         VTIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075924; x=1796680724;
+        d=1e100.net; s=20260707; t=1796075925; x=1796680725;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J4o3K8knKSn/j1mfc14UVf96j4/0icTgia0FriBf594=;
-        b=mvM9A8sqgNOdAaBBqZPF0RDUuAoyGsPJRGF+c0eNfcH0UvXBOqaSgzdq4kAit9ETBy
-         rkJ5HwCZh8QvhWvHzjMPhW4MFPKFOjbCacX1lZEw+To3FVeGIJTVO3ZDKkOHn8cEPDpu
-         YC18DYKGbv6HchYoYROXaJQMBB5qV7erEP1+KWzAwz0hZPqOb3xJtHCsD0CdcR6bvxJM
-         83FLOJQZfEhq9f3M2RLnlWtcdrFcj414Vz4YeM3locpzcNMn4nwSno5CuChssttjpuw1
-         VX5KB2p/u41C/9btTZWe+i7/ck4UQsgMw/Jr3Jaqhgq0vujd8OVQPTE/oz3ZmaI8hdKA
-         /vrg==
-X-Gm-Message-State: APuU4Z9xBvLpwwYaLEfSW4NqVBFMjOf4DkOIdL0N6oNX2mU1yX+Hi3FM
-	WJtIEwoGmUHSP3MSC1GLC+9YCK3hCadaFbbUldKdlAijMNBU3stz2lG8vKp3lA==
-X-Gm-Gg: AZFdTZe75zn2YZjcgtwsZWJUXHKLc3coCBJppO9EQ+JhnWHqodiHUvHmLlf+2hbjQNE
-	92OjRkM4Oth6UuCY2hC4XByvN18pbJh2ni259+nzR0ZetsSdYwt+7cBM0ltOyat2br4JUIF0zva
-	E8dxwsZhfSt2B8wZXi72Tpg5w5ECmA/q6wy+wCAfrCbPg0I+8v5Ts6cG4yGDWhmYv3J2iDx4S2p
-	D0sugIJNc1wyVEHPXkBvm6/8aoXDM3P5DPhGcodx7WAgWV9gIYpgF/Bhrqn+W55+pI6wS/X/gOa
-	+u2w2igLMdp8GVfijl0BuEWFONf6y6czvdd/Mb7g8u9RTkGf6ejXKB5pzSUfklvAOdoHAAgZjm6
-	6wx1rnq39mivmECYK7KGnm0Paf0S5FqwDJCgxuZVxDk6MPUKtYECp/WB6q1ZPtiTp+mnrKjJFYo
-	nPEH1rPTHHWqreY6z1oYYPP4tPAnSBZ0Ipc1xn7F+fuId1eLvhVLGzlkljIG7r9eKq1KsIbIAdY
-	0L+vUIE7i7t+HTGuvAcqx/JzRCY2LrMrcVav8KeGy2S3tPRB+rmKJKCdpHeaSnyGC5YWLvbW+BC
-	66PYMgKv8VzLXr5HWqrormQvHPiZmRag4D33lkoW37VH1y659blnFLOPPcsxd4Fbd7pfl7MF8mT
-	Zlfa5ydD6Mo0cL5jTgZFecnCzMe/uWdnHNw==
-X-Received: by 2002:a05:6820:7090:10b0:71a:f498:303f with SMTP id 006d021491bc7-71b39528bd4mr19619147eaf.64.1796075923989;
-        Mon, 30 Nov 2026 13:58:43 -0800 (PST)
+        bh=vDN6UPLV/PKxIqTchbUS7m0OeKJDdau3P7kqpcmdkME=;
+        b=uhV1c5CZgyRWOwIuxYMafaUCvQanAWuAPhCmPwKOaiSyCU/FVwgrd1Abh+6AxoGD7g
+         CUXDBF9wL+ktHeSOZrNLq4s5N/1zn9Kw1/4yiAE1S67GbW77fao9EHVdWhXrWW2Ch38s
+         0UeDnWe8TGBXb4yfDiMKd3gUjLQWzmZNMcpcDtTm0zpnOWDBQrkHaiMeIPJPtujW6JpH
+         WDSiHy4zMMJpsiO7dV484tPuiRBw7A52zUxZfDEl9MsgfUkxlm8iiykgYlT7nHHH7uxT
+         nz9m6RjL4I+7EkvLXaxzEcJgs1ZjFl/ntP8CtzoRE2bhfa0ipcSt9YIxS5I1OLnoym9A
+         wBAg==
+X-Gm-Message-State: APuU4Z+uoPP5qv6q6eDdjqyefjG9w9pXTr9Avxqs4lrA5Wzu2u37jtVp
+	hbch5SXUGGdSJO8/MT89z+SvGl6jwSW7Z6cd07vM9re/cF9ID2ddE1fIm4uEhQ==
+X-Gm-Gg: AZFdTZd1pn4ig1hHUQWFvmFC8uSUVHRHAU+DF4iea3k7z1SOJfahXgfiipUS5NGg7ll
+	t/2LCwMI4z5poqHgzhtNcZlnXp6Z+prYobMkbl/gFmCpVdbwVXKKyIOHI3AlTkKQNHV9qruhn+U
+	RPQyKuJPJJ2zN9yqO1QBIglwUo8XUAnxZw/K6G0wLp3IceARnSBIyRouTbgHIF4m+oeWlLySQ9C
+	+jOnncLiWYDe71uZGCxBBx3L9bZvmocx+ADVJdazWAl+77LzwPbYrf5KijFMwdd4JgNwbtQCJD2
+	zCIJFVXJxRckX1WLbdm5mTsiaXFn/pbUKjJe/yDnQ75ckTYKqQxgSqJiOKzq7l/lhLtnPdQLEWw
+	uENnG2jZzk0ODsc3V1/57qBf1B8M4hX0tWcjWP6Ekt6/Z9YwvpCAHerqRWebZaia09nhl9Vl5fZ
+	AcVEcK3++4lfrG2ya/7vDaGd2GnGGFloYAAiv2v7IegLIzEdh9eo/veXWSqqBc/uwtQ6VJgKRPH
+	+bVi0vL2uFz+eQoHhUzj7XNhY17br/Eqv5gPBRFI0WRbWVPss6XPtHa15iZF+wzWB2jC6Ulgx1T
+	P7G0DDxgNzfRWq9QpkzdVKKAJ00ixedlblwzGOzfmJwhSg8Ha1GU2LQtoXkd1xGZfhRPw8eEAGX
+	V0/qeph3g+bWm
+X-Received: by 2002:a05:6820:1353:b0:71b:c097:e22a with SMTP id 006d021491bc7-71bc097f9f8mr2248688eaf.87.1796075924925;
+        Mon, 30 Nov 2026 13:58:44 -0800 (PST)
 Received: from jtobler--20250820-SHC54.localdomain ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b37c52ae6sm23479986eaf.0.2026.11.30.13.58.43
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b37c52ae6sm23479986eaf.0.2026.11.30.13.58.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:58:43 -0800 (PST)
+        Mon, 30 Nov 2026 13:58:44 -0800 (PST)
 From: Justin Tobler <jltobler@gmail.com>
 To: git@vger.kernel.org
 Cc: Justin Tobler <jltobler@gmail.com>
-Subject: [PATCH 3/5] builtin/multi-pack-index: drop top-level options
-Date: Mon, 30 Nov 2026 15:54:59 -0600
-Message-ID: <cc2876d6803f4ac5d504ce18a5380949b97e65cf.1796075503.git.jltobler@gmail.com>
+Subject: [PATCH 4/5] builtin/multi-pack-index: simplify how common options are wired up
+Date: Mon, 30 Nov 2026 15:55:00 -0600
+Message-ID: <1c16a0988239253b3695c68c138b4b71ccc00de9.1796075503.git.jltobler@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796075503.git.jltobler@gmail.com>
 References: <cover.1796075503.git.jltobler@gmail.com>
@@ -98,280 +98,203 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When invoking git-multi-pack-index(1), the "--object-dir=" and
-"--[no-]progress" options can be given either before or after the
-subcommand. This calling convention is atypical for Git commands, and it
-requires the options parsed by `cmd_multi_pack_index()` to be stored in
-global state so that they can be accessed by the subcommands. Neither
-option needs to be accepted before the subcommand though.
+All git-multi-pack-index(1) subcommands accept the "--object-dir=" and
+"--progress" options. To avoid duplicating these common options, a
+helper function concatenates them with the options array of each
+subcommand. This works, but requires a separate options array to be
+allocated and freed for every subcommand.
 
-The "--[no-]progress" option was already removed from the top-level
-builtin in 0394f8d002 (builtin/multi-pack-index.c: disable top-level
---[no-]progress, 2021-09-20). When given before the subcommand, the
-option is not always respected, as each subcommand overrides it
-depending on whether stderr is connected to a terminal. Furthermore, a
-subcommand without a notion of progress would have to ignore the option
-altogether. The option was inadvertently reintroduced by 6b8fb17490
-(builtin/multi-pack-index.c: make '--progress' a common option,
-2026-02-24), which moved it into the common options that are also parsed
-by `cmd_multi_pack_index()`. Consequently, "git multi-pack-index
---no-progress write" still shows progress when stderr is connected to a
-terminal.
-
-Unlike "--[no-]progress", the "--object-dir=" option was kept at the top
-level when 60ca94769c (builtin/multi-pack-index.c: split sub-commands,
-2021-03-30) taught each subcommand to parse its own options. Giving the
-option after the subcommand is the preferred form, so also accepting it
-at the top level is no longer necessary.
-
-Drop both options from the top-level builtin so that they are only
-accepted by the subcommands. This brings the command in line with how
-Git typically handles options and avoids the need for global state to
-pass the options down to the subcommands. Update the synopsis, the usage
-strings and the example in the documentation accordingly.
+Define the common options via a preprocessor macro instead, which each
+options array can include directly. This avoids the extra allocations
+and is less verbose overall.
 
 Signed-off-by: Justin Tobler <jltobler@gmail.com>
 ---
- Documentation/git-multi-pack-index.adoc | 12 +++++-----
- builtin/multi-pack-index.c              | 14 +++++------
- t/lib-midx.sh                           |  2 +-
- t/t5319-multi-pack-index.sh             | 32 ++++++++++++-------------
- 4 files changed, 29 insertions(+), 31 deletions(-)
+ builtin/multi-pack-index.c | 61 +++++++++++---------------------------
+ 1 file changed, 17 insertions(+), 44 deletions(-)
 
-diff --git a/Documentation/git-multi-pack-index.adoc b/Documentation/git-multi-pack-index.adoc
-index c6d23aeeb9a0..0dd675f3fd46 100644
---- a/Documentation/git-multi-pack-index.adoc
-+++ b/Documentation/git-multi-pack-index.adoc
-@@ -9,16 +9,16 @@ git-multi-pack-index - Write and verify multi-pack-indexes
- SYNOPSIS
- --------
- [verse]
--'git multi-pack-index' [<options>] write [--preferred-pack=<pack>]
-+'git multi-pack-index' write [<options>] [--preferred-pack=<pack>]
- 		         [--[no-]bitmap] [--[no-]incremental] [--[no-]stdin-packs]
- 		         [--refs-snapshot=<path>] [--[no-]write-chain-file]
- 			 [--base=<checksum>]
--'git multi-pack-index' [<options>] compact [--[no-]incremental]
-+'git multi-pack-index' compact [<options>] [--[no-]incremental]
- 		         [--[no-]bitmap] [--base=<checksum>] [--[no-]write-chain-file]
- 			 <from> <to>
--'git multi-pack-index' [<options>] verify
--'git multi-pack-index' [<options>] expire
--'git multi-pack-index' [<options>] repack [--batch-size=<size>]
-+'git multi-pack-index' verify [<options>]
-+'git multi-pack-index' expire [<options>]
-+'git multi-pack-index' repack [<options>] [--batch-size=<size>]
- 
- DESCRIPTION
- -----------
-@@ -183,7 +183,7 @@ $ git multi-pack-index write --preferred-pack=<pack> --bitmap
- * Write a MIDX file for the packfiles in an alternate object store.
- +
- -----------------------------------------------
--$ git multi-pack-index --object-dir <alt> write
-+$ git multi-pack-index write --object-dir <alt>
- -----------------------------------------------
- 
- * Verify the MIDX file for the packfiles in the current `.git` directory.
 diff --git a/builtin/multi-pack-index.c b/builtin/multi-pack-index.c
-index 8528f4f513ef..2b4e2f0cce9e 100644
+index 2b4e2f0cce9e..d3881aee6a11 100644
 --- a/builtin/multi-pack-index.c
 +++ b/builtin/multi-pack-index.c
-@@ -14,24 +14,24 @@
- #include "repository.h"
- 
- #define BUILTIN_MIDX_WRITE_USAGE \
--	N_("git multi-pack-index [<options>] write [--preferred-pack=<pack>]\n" \
-+	N_("git multi-pack-index write [<options>] [--preferred-pack=<pack>]\n" \
- 	   "  [--[no-]bitmap] [--[no-]incremental] [--[no-]stdin-packs]\n" \
- 	   "  [--refs-snapshot=<path>] [--[no-]write-chain-file]\n" \
- 	   "  [--base=<checksum>]")
- 
- #define BUILTIN_MIDX_COMPACT_USAGE \
--	N_("git multi-pack-index [<options>] compact [--[no-]incremental]\n" \
-+	N_("git multi-pack-index compact [<options>] [--[no-]incremental]\n" \
- 	   "  [--[no-]bitmap] [--base=<checksum>] [--[no-]write-chain-file]\n" \
- 	   "  <from> <to>")
- 
- #define BUILTIN_MIDX_VERIFY_USAGE \
--	N_("git multi-pack-index [<options>] verify")
-+	N_("git multi-pack-index verify [<options>]")
- 
- #define BUILTIN_MIDX_EXPIRE_USAGE \
--	N_("git multi-pack-index [<options>] expire")
-+	N_("git multi-pack-index expire [<options>]")
- 
- #define BUILTIN_MIDX_REPACK_USAGE \
--	N_("git multi-pack-index [<options>] repack [--batch-size=<size>]")
-+	N_("git multi-pack-index repack [<options>] [--batch-size=<size>]")
- 
- static char const * const builtin_multi_pack_index_write_usage[] = {
- 	BUILTIN_MIDX_WRITE_USAGE,
-@@ -415,7 +415,7 @@ int cmd_multi_pack_index(int argc,
- {
- 	int res;
- 	parse_opt_subcommand_fn *fn = NULL;
--	struct option builtin_multi_pack_index_options[] = {
-+	struct option options[] = {
- 		OPT_SUBCOMMAND("repack", &fn, cmd_multi_pack_index_repack),
- 		OPT_SUBCOMMAND("write", &fn, cmd_multi_pack_index_write),
- 		OPT_SUBCOMMAND("compact", &fn, cmd_multi_pack_index_compact),
-@@ -423,7 +423,6 @@ int cmd_multi_pack_index(int argc,
- 		OPT_SUBCOMMAND("expire", &fn, cmd_multi_pack_index_expire),
- 		OPT_END(),
- 	};
--	struct option *options = parse_options_concat(builtin_multi_pack_index_options, common_opts);
- 
- 	disable_replace_refs();
- 
-@@ -431,7 +430,6 @@ int cmd_multi_pack_index(int argc,
- 
- 	argc = parse_options(argc, argv, prefix, options,
- 			     builtin_multi_pack_index_usage, 0);
--	FREE_AND_NULL(options);
- 
- 	res = fn(argc, argv, prefix, repo);
- 
-diff --git a/t/lib-midx.sh b/t/lib-midx.sh
-index e38c609604c3..d7dc09b382ec 100644
---- a/t/lib-midx.sh
-+++ b/t/lib-midx.sh
-@@ -4,7 +4,7 @@ test_midx_consistent () {
- 	test-tool read-midx $1 | grep ^pack-.*\.idx$ | sort >actual &&
- 
- 	test_cmp expect actual &&
--	git multi-pack-index --object-dir=$1 verify
-+	git multi-pack-index verify --object-dir=$1
+@@ -100,20 +100,13 @@ static struct odb_source_packed *handle_object_dir_option(struct repository *rep
+ 	return dir->packed;
  }
  
- midx_checksum () {
-diff --git a/t/t5319-multi-pack-index.sh b/t/t5319-multi-pack-index.sh
-index e1684e3e69d7..b366add863d1 100755
---- a/t/t5319-multi-pack-index.sh
-+++ b/t/t5319-multi-pack-index.sh
-@@ -50,7 +50,7 @@ test_expect_success 'setup' '
- '
+-static struct option common_opts[] = {
+-	OPT_CALLBACK(0, "object-dir", &opts.object_dir,
+-	  N_("directory"),
+-	  N_("object directory containing set of packfile and pack-index pairs"),
+-	  parse_object_dir),
+-	OPT_BIT(0, "progress", &opts.flags, N_("force progress reporting"),
+-		MIDX_PROGRESS),
+-	OPT_END(),
+-};
+-
+-static struct option *add_common_options(struct option *prev)
+-{
+-	return parse_options_concat(common_opts, prev);
+-}
++#define MULTI_PACK_INDEX_COMMON_OPTIONS(opts) \
++	OPT_CALLBACK(0, "object-dir", &(opts)->object_dir, \
++	  N_("directory"), \
++	  N_("object directory containing set of packfile and pack-index pairs"), \
++	  parse_object_dir), \
++	OPT_BIT(0, "progress", &(opts)->flags, N_("force progress reporting"), \
++		MIDX_PROGRESS)
  
- test_expect_success "don't write midx with no packs" '
--	test_must_fail git multi-pack-index --object-dir=. write &&
-+	test_must_fail git multi-pack-index write --object-dir=. &&
- 	test_path_is_missing pack/multi-pack-index
- '
+ static int git_multi_pack_index_write_config(const char *var, const char *value,
+ 					     const struct config_context *ctx UNUSED,
+@@ -154,8 +147,7 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
+ 				      const char *prefix,
+ 				      struct repository *repo)
+ {
+-	struct option *options;
+-	static struct option builtin_multi_pack_index_write_options[] = {
++	static struct option options[] = {
+ 		OPT_STRING(0, "preferred-pack", &opts.preferred_pack,
+ 			   N_("preferred-pack"),
+ 			   N_("pack for reuse when computing a multi-pack bitmap")),
+@@ -172,6 +164,7 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
+ 			 N_("write multi-pack index containing only given indexes")),
+ 		OPT_FILENAME(0, "refs-snapshot", &opts.refs_snapshot,
+ 			     N_("refs snapshot for selecting bitmap commits")),
++		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
+ 		OPT_END(),
+ 	};
+ 	struct odb_source_packed *packed_source;
+@@ -181,8 +174,6 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
  
-@@ -122,13 +122,13 @@ test_expect_success 'write midx with one v1 pack' '
- 	pack=$(git pack-objects --index-version=1 $objdir/pack/test <obj-list) &&
- 	test_when_finished rm $objdir/pack/test-$pack.pack \
- 		$objdir/pack/test-$pack.idx $objdir/pack/multi-pack-index &&
--	git multi-pack-index --object-dir=$objdir write &&
-+	git multi-pack-index write --object-dir=$objdir &&
- 	midx_read_expect 1 18 4 $objdir
- '
+ 	repo_config(repo, git_multi_pack_index_write_config, NULL);
  
- test_expect_success 'write midx with one v2 pack' '
- 	git pack-objects --index-version=2,0x40 $objdir/pack/test <obj-list &&
--	git multi-pack-index --object-dir=$objdir write &&
-+	git multi-pack-index write --object-dir=$objdir &&
- 	midx_read_expect 1 18 4 $objdir
- '
+-	options = add_common_options(builtin_multi_pack_index_write_options);
+-
+ 	trace2_cmd_mode(argv[0]);
  
-@@ -158,7 +158,7 @@ test_expect_success 'add more objects' '
+ 	if (isatty(2))
+@@ -211,8 +202,6 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
  
- test_expect_success 'write midx with two packs' '
- 	git pack-objects --index-version=1 $objdir/pack/test-2 <obj-list &&
--	git multi-pack-index --object-dir=$objdir write &&
-+	git multi-pack-index write --object-dir=$objdir &&
- 	midx_read_expect 2 34 4 $objdir
- '
+ 	packed_source = handle_object_dir_option(repo);
  
-@@ -192,17 +192,17 @@ test_expect_success 'write with no objects and preferred pack' '
- '
+-	FREE_AND_NULL(options);
+-
+ 	if (opts.stdin_packs) {
+ 		struct string_list packs = STRING_LIST_INIT_DUP;
  
- test_expect_success 'write progress off for redirected stderr' '
--	git multi-pack-index --object-dir=$objdir write 2>err &&
-+	git multi-pack-index write --object-dir=$objdir 2>err &&
- 	test_line_count = 0 err
- '
+@@ -247,8 +236,7 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
+ 	struct odb_source_packed *packed_source;
+ 	int ret;
  
- test_expect_success 'write force progress on for stderr' '
--	GIT_PROGRESS_DELAY=0 git multi-pack-index --object-dir=$objdir write --progress 2>err &&
-+	GIT_PROGRESS_DELAY=0 git multi-pack-index write --object-dir=$objdir --progress 2>err &&
- 	test_file_not_empty err
- '
+-	struct option *options;
+-	static struct option builtin_multi_pack_index_compact_options[] = {
++	static struct option options[] = {
+ 		OPT_STRING(0, "base", &opts.incremental_base, N_("checksum"),
+ 			   N_("base MIDX for incremental writes")),
+ 		OPT_BIT(0, "bitmap", &opts.flags, N_("write multi-pack bitmap"),
+@@ -258,13 +246,12 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
+ 		OPT_NEGBIT(0, "write-chain-file", &opts.flags,
+ 			N_("write the multi-pack-index chain file"),
+ 			MIDX_WRITE_NO_CHAIN),
++		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
+ 		OPT_END(),
+ 	};
  
- test_expect_success 'write with the --no-progress option' '
--	GIT_PROGRESS_DELAY=0 git multi-pack-index --object-dir=$objdir write --no-progress 2>err &&
-+	GIT_PROGRESS_DELAY=0 git multi-pack-index write --object-dir=$objdir --no-progress 2>err &&
- 	test_line_count = 0 err
- '
+ 	repo_config(repo, git_multi_pack_index_write_config, NULL);
  
-@@ -218,7 +218,7 @@ test_expect_success 'add more packs' '
- compare_results_with_midx "mixed mode (two packs + extra)"
+-	options = add_common_options(builtin_multi_pack_index_compact_options);
+-
+ 	trace2_cmd_mode(argv[0]);
  
- test_expect_success 'write midx with twelve packs' '
--	git multi-pack-index --object-dir=$objdir write &&
-+	git multi-pack-index write --object-dir=$objdir &&
- 	midx_read_expect 12 74 4 $objdir
- '
+ 	if (isatty(2))
+@@ -287,8 +274,6 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
  
-@@ -242,7 +242,7 @@ test_expect_success 'multi-pack-index *.rev cleanup with --object-dir' '
+ 	packed_source = handle_object_dir_option(repo);
  
- 	(
- 		cd alternate &&
--		git multi-pack-index --object-dir ../repo/.git/objects write
-+		git multi-pack-index write --object-dir ../repo/.git/objects
- 	) &&
+-	FREE_AND_NULL(options);
+-
+ 	m = get_multi_pack_index(packed_source);
  
- 	# writing a midx in "repo" should not remove the .rev file in the
-@@ -312,8 +312,8 @@ test_expect_success 'midx picks objects from preferred pack' '
- 		EOF
- 		) &&
+ 	for (cur = m; cur && !(from_midx && to_midx); cur = cur->base_midx) {
+@@ -322,14 +307,12 @@ static int cmd_multi_pack_index_verify(int argc, const char **argv,
+ 				       const char *prefix,
+ 				       struct repository *repo)
+ {
+-	struct option *options;
+-	static struct option builtin_multi_pack_index_verify_options[] = {
++	static struct option options[] = {
++		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
+ 		OPT_END(),
+ 	};
+ 	struct odb_source_packed *packed_source;
  
--		git multi-pack-index --object-dir=objects \
--			write --preferred-pack=test-BC-$bc.idx 2>err &&
-+		git multi-pack-index write --object-dir=objects \
-+			--preferred-pack=test-BC-$bc.idx 2>err &&
- 		test_must_be_empty err &&
+-	options = add_common_options(builtin_multi_pack_index_verify_options);
+-
+ 	trace2_cmd_mode(argv[0]);
  
- 		test-tool read-midx --show-objects objects >out &&
-@@ -611,17 +611,17 @@ test_expect_success 'verify packnames out of order (v1)' '
- '
+ 	if (isatty(2))
+@@ -342,8 +325,6 @@ static int cmd_multi_pack_index_verify(int argc, const char **argv,
+ 				   options);
+ 	packed_source = handle_object_dir_option(repo);
  
- test_expect_success 'repack progress off for redirected stderr' '
--	GIT_PROGRESS_DELAY=0 git multi-pack-index --object-dir=$objdir repack 2>err &&
-+	GIT_PROGRESS_DELAY=0 git multi-pack-index repack --object-dir=$objdir 2>err &&
- 	test_line_count = 0 err
- '
+-	FREE_AND_NULL(options);
+-
+ 	return verify_midx_file(packed_source, opts.flags);
+ }
  
- test_expect_success 'repack force progress on for stderr' '
--	GIT_PROGRESS_DELAY=0 git multi-pack-index --object-dir=$objdir repack --progress 2>err &&
-+	GIT_PROGRESS_DELAY=0 git multi-pack-index repack --object-dir=$objdir --progress 2>err &&
- 	test_file_not_empty err
- '
+@@ -351,14 +332,12 @@ static int cmd_multi_pack_index_expire(int argc, const char **argv,
+ 				       const char *prefix,
+ 				       struct repository *repo)
+ {
+-	struct option *options;
+-	static struct option builtin_multi_pack_index_expire_options[] = {
++	static struct option options[] = {
++		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
+ 		OPT_END(),
+ 	};
+ 	struct odb_source_packed *packed_source;
  
- test_expect_success 'repack with the --no-progress option' '
--	GIT_PROGRESS_DELAY=0 git multi-pack-index --object-dir=$objdir repack --no-progress 2>err &&
-+	GIT_PROGRESS_DELAY=0 git multi-pack-index repack --object-dir=$objdir --no-progress 2>err &&
- 	test_line_count = 0 err
- '
+-	options = add_common_options(builtin_multi_pack_index_expire_options);
+-
+ 	trace2_cmd_mode(argv[0]);
  
-@@ -730,7 +730,7 @@ test_expect_success 'force some 64-bit offsets with pack-objects' '
- 	(
- 		cd repo64 &&
- 		( cd ../objects64 && pwd ) >.git/objects/info/alternates &&
--		midx64=$(git multi-pack-index --object-dir=../objects64 write)
-+		midx64=$(git multi-pack-index write --object-dir=../objects64)
- 	) &&
- 	midx_read_expect 1 63 5 "$(pwd)/objects64" " large-offsets"
- '
-@@ -1296,7 +1296,7 @@ test_expect_success PERL_TEST_HELPERS 'reader bounds-checks large offset table'
- 	(
- 		cd repo &&
- 		(cd ../objects64 && pwd) >.git/objects/info/alternates &&
--		git multi-pack-index --object-dir=../objects64 write &&
-+		git multi-pack-index write --object-dir=../objects64 &&
- 		midx=../objects64/pack/multi-pack-index &&
- 		corrupt_chunk_file $midx LOFF clear &&
- 		# using only %(objectsize) is important here; see the commit
+ 	if (isatty(2))
+@@ -371,8 +350,6 @@ static int cmd_multi_pack_index_expire(int argc, const char **argv,
+ 				   options);
+ 	packed_source = handle_object_dir_option(repo);
+ 
+-	FREE_AND_NULL(options);
+-
+ 	return expire_midx_packs(packed_source, opts.flags);
+ }
+ 
+@@ -380,16 +357,14 @@ static int cmd_multi_pack_index_repack(int argc, const char **argv,
+ 				       const char *prefix,
+ 				       struct repository *repo)
+ {
+-	struct option *options;
+-	static struct option builtin_multi_pack_index_repack_options[] = {
++	static struct option options[] = {
+ 		OPT_UNSIGNED(0, "batch-size", &opts.batch_size,
+ 		  N_("during repack, collect pack-files of smaller size into a batch that is larger than this size")),
++		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
+ 		OPT_END(),
+ 	};
+ 	struct odb_source_packed *packed_source;
+ 
+-	options = add_common_options(builtin_multi_pack_index_repack_options);
+-
+ 	trace2_cmd_mode(argv[0]);
+ 
+ 	if (isatty(2))
+@@ -403,8 +378,6 @@ static int cmd_multi_pack_index_repack(int argc, const char **argv,
+ 				   options);
+ 	packed_source = handle_object_dir_option(repo);
+ 
+-	FREE_AND_NULL(options);
+-
+ 	return midx_repack(packed_source, (size_t)opts.batch_size, opts.flags);
+ }
+ 
 -- 
 2.56.0
 
