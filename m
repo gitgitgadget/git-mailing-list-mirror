@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796058139;
-	b=DOzc052Qr6kuuA7jGk3ntGnQOkihGOfaPsPyhQvWP283amqMKL9zxgx0beKmK7X7/OuV
-	 oJ3bXjSANw6aTugNJ1YasMkDEZStpqURWgizNUyrswIcHZALQjU+jErVvzaO08/K+yA0O
-	 AxRFRqF2ka3Y6CVc1nHPzjVzmIiWddjOjsSLcjR4ns4V0xkcCSlHu009WKQGCVni6Mcpu
-	 eF9x1olMGs0pxWWS0Shwj0AJInNkQrrHkzTyWj344ka7J71EG+tfpretPaXS9SWL2PMSA
-	 KMwztZNveap5LsEHnaY917QNFt3xVlFTvOjbJUG8qWNrpAJIR4mZ07BFW/vMzvr2qKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058139;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kFNUdMwazqciRnBv+rz8y4ciGeQBYiYKCYc8rl49zT0=;
-	b=hEoH6W6VHQK4wzIHkObvZ56+LZuIJxk1tDnkVKc9hSeLvjMHd5EBevHn1xrt7OX1UDH1
-	 4FNeki9nIB/Idc05o+hnEWtDPC51FPRaO6yINmGg/4t2bEv8ehuyB7f9yXXSnAlNZgmSy
-	 O/pHhemccPJCLIBlUt2m6Pjdc3VozYwa8s+Jr/9QaLQpXJQWlfagkEWImks84/nCaA4DD
-	 gkoYgs+4uLxXR/7g8xdWxiVm0QJGuB52RjeOfu5O67W73wa+BIg5MwsjGIIZW9E9FOveu
-	 oiVssbs+Eg2J5c0WAwY5anjeiDTKTA/NOWwop4sMF+1AGSH0MUwuvxvxMMHBSm+ZTbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E6EkCSd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796058702;
+	b=k6rVDbiG4fp0Gy/BC+02JptQ2vNby3vf2wg0Gm6S+vsuvVBZZ2v5ZEkx59V7gaW65M/e
+	 Te1yZayHOZIF5oUzlqrlM2oqIcqxXMQ3Ep6o2KYrUJxboLkh7/N4U2nY0+hD/Ikro8hvf
+	 MrfqnUriE9f0Iaqibma48VaCL3zZfXWjgkfl2fNuBkaOOKrGCz71tZoxhoV2wdkYSaP8r
+	 +l5punKK3aXfmTY32AGdB8SJbXjSGHuX4J3HVebBbW2h9g9JaHEDYZ4yDXfI7zo02zqiN
+	 Br4P7Z09lNxoITdIAxjGV9E1tW39Q0d/cu9ZIE8YqgJPRisNVoHXY6Tg7wMRVQYJi1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058702;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=LCQavPmJroLB6aPpMl+tWdHaBeaH2lymfLoAYDTvHuE=;
+	b=THcLEI4blwOqLE48Z2yXZtNUn/DQKtf1QXGQfzeJIkdIYYdhL8tC/P+Q/Pys+a2PLTMj
+	 KO0FplfaAVeGvK31iRMeGlKFJYbseJzlwvmrrux0tzHQVWGtZo2sZtkz8xMnB6RJqokmy
+	 xdZOnxm3NRMwXJ4tOFJNytQWI2I3ARnD/CVBmX1ArITI3ofKwpZ1QbDdwuWQh3XdeCWT+
+	 igzR86WvOpDZkynvC8Ku8t8lvDKI09gaFZQOcEyRHEy+FbiQJoH1ouO4XypPUfvdlQteZ
+	 7i+nxEw1TxSp8TtNxzyhLnNIiesj+ajRs5jrn0QA7bNxxkjaQ5cjy1whVos/Zx+9DKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zo8Am+8V;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507E7606A31C
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 17:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507E7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13894606A31C
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 17:11:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13894606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E6EkCSd
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b413997581so7432620a91.2
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 09:02:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796058139; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XRbsyudpbNNyAcaX4V1tiSYNMaBcBPa4BGqM4HUoQgX3k2PfxRlhmuPMSSDH+GUcNU
-         J8s0phheSLbnG+Kd6mTa8yT63Cye7y/8AMtOHCbb6xDUS3QQjguKpr5fFh9A9vmsukF5
-         3KEpP7b49ZM2MrSTbnt9njvJUkeiMoMX8tR4mUTXxUU3N9pZo+zgsJyJGWTLzUM0iPk0
-         zOv44Lx1CrkEAAuxnjtkOcj8WOqKv8r9cW3rNY1rjm9zpsCgD+2fczxYHq1EeW/YE0dA
-         3eqhbMZLq5+Lpki0pCRtOrbFiNtLSURZB/rmi5QPbVKNkhTrjOnbf+pG7fjex/pi9VVt
-         dj8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kFNUdMwazqciRnBv+rz8y4ciGeQBYiYKCYc8rl49zT0=;
-        fh=V15g25dQ0Z8NAYfnKi4FHqeNtPtvnIvT/pVDW497QhI=;
-        b=VLY7o3+FOdRg9H3zi/PRjrb48UAc0zpZSytzD6fsTmc//gebOk+7nXKBSNKvfxBDAH
-         sUzbhIa93JosSlKOO0WBQoIkXS3Bpz9vWZ6Sphu5thoA+T0cDFrGHWg0HigoF84oif5k
-         37goMQGqL5jBZfFgfxOyaHCJcM43wC7dFcYRMbX6uifcc6EqPuTz1zK71srPmO84hSQD
-         WEHbg0lg2O2x2UIN7xj1mhpOO/Mwj1hayY2JmP28xAWLx+PG35Z/vaSwm53UmVHQmIxD
-         NW6wLn3L/Ujc50D47KdY0aF2xJrACtsq6Nr6uozSwIKUfb2o/YBlVudiFudfylnXIE0G
-         LvVg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058139; x=1796662939; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kFNUdMwazqciRnBv+rz8y4ciGeQBYiYKCYc8rl49zT0=;
-        b=0E6EkCSdp/P57v0PH+duDntcF5BGWKRpsW90GGFPPWNh/VlFmM3HOrHs3wk68qi5r4
-         DFuAtasxBOeekYpjdXvdcJz1iuz2QRKHVGEBVR9fnGt5Od0V8SPXyd1nh06gqoU0BgQc
-         DVrSx2+XAfKDNHXbr0YW6rLcfvzz3fQkmjyLRAAtu88q52Sjwo7aF+pZgSKOyqrmFN+p
-         8AZt/LE5cGNlhxqbFvy/f0cWZhOP2zbn6MuEmJMTvh6yyIgT7CN5ywlEqbq/qua0pef5
-         DuEFjs1GYE0Oe8wVmhPZl5bXlrEBJfcj3J435Q8BOuWcFL6wCRKkNpQ/R0WAygaUT9z5
-         P5JA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058139; x=1796662939;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kFNUdMwazqciRnBv+rz8y4ciGeQBYiYKCYc8rl49zT0=;
-        b=iencnECN3FiVflcV98KziEWjcwcnVD47V9z6lyNk/2v1MySWmg37cabHzHfq0Pz5ki
-         4Q2wmnznkLn5scemfno3+DLS8gNGF3yYnmQxPrVdxqDmG4xv/pY+BPQVIJWEhB1Qbmtk
-         UgnLkJAxUvmdpaJ8t18eH/oga39+BPBmOaYW4pZo9yYBL4IhqRPCJ3bh1eCuTn9UhDkm
-         wKETTmjVZ4ysOlcZSmyIMjGVWOLFWKJHSTdNN21oSLy5kuiRY2ojgXFhdEQOtSf7dMHr
-         Sq6WbN+bi45+8RDouUfTTsNahPpBSWF0sGmt0Xd69FS+mXhsVgHpgQPhUZAc8vLz99Hy
-         yTGQ==
-X-Gm-Message-State: APuU4Z+nuDwDP8iZ/T9cNMCRgpJnLTvX45yeB8kIhcvbuIvLVjIZPDYW
-	wpcp4mHOEg9WUGIjNNjumfV4EjvTPQCIkqBaK+ymPKhWjBPEfX4daOAYFyslMPPdBWKBrL44Dad
-	PYG7+qlYDUooYwdg6GEh+3eZBmV/sMoc=
-X-Gm-Gg: AZFdTZcG/GrFXY2Q6cOEp1adRfa6FhHBadxD1CAaFkkMVE+/om+LadLkbM0FlZdye/t
-	S6mxGMIzqZR9InO+1Y19cNz5i3BxqJGK4RfS9JsI7cUzC6UXHTvuV+QLF31nJiwoWFlf6UEwQCB
-	vxXqBIEeKMRRQCSI+Uy8Y15SgfZ+EYtG2dvBgSyUHXh/S6LyZzCfx1WXtWC/1YyzMgat6g5w78Q
-	/dWWbAJ2CE29p3ogC9cNrGVnBlhrTCOSIKFfsvde85YS7I3i9J/ujJgRDCIzkE0gnTazmgKhcVe
-	k3iqMYtKHcGUCUzkZQaOLvT6rcPvzXXOeTEDtnLMbhd58RRdA4hjBMmPLtQLzY+qB7sl8dz/eQG
-	JEOOFgL0/6xE5Q90bQIi1Y1/4AupPF0qMFQdvfnXXx0LUQqK/5x5pI3d5wK2VwMXKX55m9jg12u
-	vRBPMFcbOonUehKsloAnFIA2aBC13FRdhopPlQ/fCrYAbJtimY/JxCwDcAMJLVpWN0blYVr7+jr
-	U+joTKL6PxEQQ==
-X-Received: by 2002:a17:90b:4d86:b0:3ad:4a8b:c6fd with SMTP id
- 98e67ed59e1d1-3b41c93b159mr29160351a91.28.1796058137961; Mon, 30 Nov 2026
- 09:02:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zo8Am+8V
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8FEFCA84B9;
+	Mon, 30 Nov 2026 17:11:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 099EC20027;
+	Mon, 30 Nov 2026 17:11:38 +0000 (UTC)
+Date: Mon, 30 Nov 2026 12:11:37 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "D. Ben Knoble" <ben.knoble@gmail.com>
+Cc: Mirko Faina <mroik@delayed.space>, git@vger.kernel.org
+Subject: Re: Prevent git reset --hard from losing data
+Message-ID: <20261130121137.2fbafcef@gandalf.local.home>
+In-Reply-To: <CALnO6CBXGn4SneyZvSL6PztGBkFJ9r-PQnv3CkVL9CYvm4F0aQ@mail.gmail.com>
+References: <20261120145444.13061eb7@gandalf.local.home>
+	<awC0MJDYS88yEtgm@exploit>
+	<20261123160009.61bf0bce@gandalf.local.home>
+	<CALnO6CBXGn4SneyZvSL6PztGBkFJ9r-PQnv3CkVL9CYvm4F0aQ@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,46 +61,126 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ee7de58093c69fbbab686a68b5b781bc60d90a2b.1795798429.git.phillip.wood@dunelm.org.uk>
- <CALnO6CDyTh+O_S6Q6Nq46wckLGXdvTKJmU6uK_SKn5S=p4X20g@mail.gmail.com> <27a384cb-7279-4061-9925-c55107575f6d@gmail.com>
-In-Reply-To: <27a384cb-7279-4061-9925-c55107575f6d@gmail.com>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Mon, 30 Nov 2026 12:02:05 -0500
-X-Gm-Features: Aa3M54ptjAHRlZanwmHvIBXmdlVBIMfc0C1Q2WqsWna7TLxWAyqHPivqoMEPO7k
-Message-ID: <CALnO6CCKMRx8=LS34kadG75Xeh0q6DVO8sEGNO1Mv1ty1HMyXg@mail.gmail.com>
-Subject: Re: [RFC PATCH] quote: make sq_quote_buf_pretty() prettier
-To: phillip.wood@dunelm.org.uk
-Cc: git@vger.kernel.org, Harald Nordgren <haraldnordgren@gmail.com>, 
-	Junio C Hamano <gitster@pobox.com>, MD Nahid Hasan Sagor <nahidhasan141400@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 099EC20027
+X-Stat-Signature: 9p5brp3eeerbq8pu8wxasbe83ujysj8b
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/a3rMz8+yPMJjsmKm/3Ml2ZvzEbqF4wbs=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LCQavPmJroLB6aPpMl+tWdHaBeaH2lymfLoAYDTvHuE=; b=zo8Am+8VMCdXVCK5URQDPKORTb6LqiLPcEQPxLSztXklxzo8+tFf6AoyfnrX4xJpB8qrs4TaBzdTHjRA/IY+RjhA5tV8UEOOpXBSmec5cp5b75FPoqkkcWKFnZPBX0N4LrL7+Z+1rx9ukh07GCpO8GT1bUjZomeXBmTBTvCeoQY=
+X-HE-Tag: 1796058698-463940
+X-HE-Meta: U2FsdGVkX1+xzqRujyYAZaup+HmwQ6d1HCiDnpNLMGmIebRdDpRc+02T2wkR/lJkpybl51Fd/DcToCEYcPdYXnAUjvpNZBw4RolLNTAk9QowW8zigZdSwAt8Rqha32IZV03LqmXTOCnzkCfYJitOFpFpUNjJAFrkqYAr5H8HuQY6jCoAgcQ7pRD+r4xNZmr6b8Tr6l4F0Pzo8kuu4x48yl9sAJ99zLFkNFWQ72yaCdf+i4UzqQxdFFQCdHS/JGnw+kNmhkNE6rVtSv9dsuMHv/NFt07BfTxiwg2E/rKl32NPsPnb6nW1nZTK/745PnGLCQD19Rva5nFDAZRMp0NKC6CMqHGijqkn4DvjJdKqdJK0R9kQJtqPXEMc6fvyo6K4xXLKRYgx7PYyN1GXSm/0Mg==
 
-On Mon, Nov 30, 2026 at 11:39=E2=80=AFAM Phillip Wood <phillip.wood123@gmai=
-l.com> wrote:
-> On 30/11/2026 15:19, D. Ben Knoble wrote:
-> > On Fri, Nov 27, 2026 at 11:54=E2=80=AFAM Phillip Wood <phillip.wood123@=
-gmail.com> wrote:
+On Mon, 30 Nov 2026 09:54:55 -0500
+"D. Ben Knoble" <ben.knoble@gmail.com> wrote:
 
-> >> +               } else if (*q =3D=3D '}' && brace) {
-> >> +                       brace--;
+> Hi Steven, forgive the incoming question if it appears rude (I am
+> genuinely curious):
+
+I take no offense to this ;-)
+
+>=20
+> On Mon, Nov 23, 2026 at 4:00=E2=80=AFPM Steven Rostedt <rostedt@goodmis.o=
+rg> wrote:
 > >
-> > I think this simple counter may count wrongly for scenarios like
-> > "}{a,b}", but I haven't tried it myself yet. My shells (Zsh and Bash)
-> > both do the following:
+> > On Fri, 20 Nov 2026 22:09:32 +0100
+> > Mirko Faina <mroik@delayed.space> wrote:
+> > =20
+> > > You could just reset without the --hard option and restore what you
+> > > don't want to keep. Otherwise there's the --keep option that aborts t=
+he
+> > > reset if there's local changes, but you'd have to remember to type it
+> > > out every time. =20
 > >
-> >      $ echo }{a,b}
-> >      }a }b
+> > I just tried it without the --hard and it reminded me why I never use t=
+hat.
 > >
-> > and I *think* that brace=3D=3D0 when we see the comma here, even though=
- it
-> > would need quoted to avoid expansion.
->
-> We only decrement "brace" when we see '}' if "brace > 0". If we see '}'
-> when "brace =3D=3D 0" then we quote everything up to the next backslash
-> escape or the end of the string. So we decide to quote this before we
-> see the comma.
+> > I just wanted to update one of my branches to one of my devel branches =
+and
+> > did a git reset without the hard and at the end it gives me: =20
+>=20
+> [a large diff between HEAD and working tree]
 
-Doh, I missed the "&& brace"---thanks!
+Which is pretty much always the case when working on the Linux kernel. I
+have branches based on various rc releases and each one has thousands of
+changes between them.
 
-Some other time, I (or anyone interested) should throw a fuzzer at
-this and see what happens ;)
+>=20
+> Here a simple "git restore ." would restore the working tree to match
+> the index (which should be equivalent to HEAD), right?
+
+Hmm, I actually wasn't familiar with the restore option. Thanks!
+
+>=20
+> I confess I'm very confused about why you use reset to update a branch
+> in the first place: you also wrote
+>=20
+> > The reason I use git reset --hard is because I work on several topic
+> > branches and create development ones all the time. Sometimes I add comm=
+its
+> > across branches. I'll create a temp branch and work on it until I like =
+it
+> > and then copy the sha1 of that branch, checkout the branch I want to us=
+e,
+> > and do a "git reset --hard sha1" to convert the actual branch to the te=
+mp
+> > one. =20
+>=20
+> It seems to me you could instead do
+>=20
+>     git switch -c temp <some-useful-base>
+>     =E2=80=A6 work, commit =E2=80=A6
+>     git switch branch-i-care-about
+>     git merge temp
+>=20
+> and edit the commit message as needed, or replace the merge with "git
+> cherry-pick ..temp" (or rebase "temp" before merging) if you prefer a
+> (simulated) fast-forward.
+>=20
+> On the other hand, you could also do "git branch -f
+> branch-i-care-about temp", with the same kinds of "force flags can
+> lose work" caveats, though at least in that case you only risk losing
+> the commits referred to by branch-i-care-about@{1} when the GC runs
+> (as opposed to potentially losing uncommitted work with reset).
+>=20
+> So, have you not considered those options? Or have you, and what about
+> them is unsuitable compared to git-reset? (Yes, I know the document
+> point of git-reset is to "Set 'HEAD' or the index to a known state,"
+> so it's not totally out of the ordinary to use it to set a branch
+> [HEAD] to another branch [known state], but I find the pattern a bit
+> odd.)
+>=20
+
+My workflow usually contains me working on several different topic branches
+at the same time. (I'll switch between them quickly, while one is being
+tested so I can work on another as the tests can last for 10s of minutes).
+These branches have a development, for-next, and urgent focus. The
+development is me trying all sorts of things. When I feel ready, I'll
+usually cherry pick to the for-next branch.
+
+When I checkout a for-next and cherry pick from the development, I
+sometimes realize I screwed something up and need to reset the branch back
+to its original state. If the work I was doing was a 'work-in-progress' I
+tend to create a branch to keep that work before doing the reset. Hence,
+something like this:
+
+  $ git checkout trace/trace/for-next
+  $ git cherry-pick trace/trace/devel SHA-1..SHA-2
+  [ work on it, rebase, etc ]
+
+Realize it isn't what I want:
+
+  $ git branch trace/save-this-work
+  $ git reset --hard <original-sha>
+
+What I sometimes forget, is that I didn't commit my last updates, so the
+branch with save-this-work doesn't include them. After the reset --hard, I
+lost what I had done.
+
+Over the years I just default to "reset --hard" all the time. This may be
+my own issue and I can accept that. In which case, I'll just create a
+"git-reset" script I use that adds the "--hard" option but does a git diff
+first and asks me if I want to continue if it finds any changes.
+
+-- Steve
