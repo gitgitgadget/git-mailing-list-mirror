@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796050508;
-	b=xMAB+SQt0UJ/T/EFcpRXiJuGqPNfcdnsYJ8uivHbCdFFKEWPYf5Wg9lH26uLHIzA4XLg
-	 /QjD+fD4svdLWsgBJ6/d2lYU2Rn4W2spHqBP3/W8IQwM+kEBF/MG5cIFRD53WmALScQj4
-	 H9OQgFHJXbUnxlOfokoU+p+Nx6b+dMk3RQMoJ4Rm3e4Bz8URTA6PXx9uKXXmA9z4STJjR
-	 +1qL5LHJLVeO8TE2KRC9MBClQrZW2E4+pFTVKn6B19TTXmY489C4vZiybunptJPX+CjmZ
-	 amvuHZSUoIbcYTDMeipqCtcfTD62Jj1nv1RGjW6w05lb5x+H53d56poZ/yRKiwPKo8g==
+	t=1796051408;
+	b=nVvnjH90KMg67lqSYpsk470+y9sE4J6sIVSok7umeKjIAqb4FBNHMcvkzCQt63h5Tmhm
+	 FWpxLxc2WgY0x3VCR+q5Zf/N2C4T9lG3P6s4gGmbjD8DAvTYRibKyJ4Ol8X/spDRnlbf0
+	 DvlpZ5V8OcxihLAGuikNtSCqORIsRTk8dXys4BJMXJLNwg44/bJNRchDd0IeWy+DWnNAu
+	 nrzvUK3NbqCegdlEcNKgPCi5Cj3fkGFUuaTZU6OBdDQUoR5LBZYsPu5/Sw9X8OJOop7Om
+	 3/F+wyto7vn+jd4s/DN26LAcTZNWST5LIlGj5Dl/heBcn0O3CaEomlZloDw07aLRbCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XtonR6A2IClIMTzj6FeeA7NI+ZtICXC3ZfmYDFbM2lo=;
-	b=AVgEIGZyUrbflVERdSB6e7caP4Fkna/b2AuMCiJPf7NJN1HLM6v7QP41f9tfEfZZRAKU
-	 cUZDBFH4tJ/uzf45/c+UJei22MQyoa7WD/TGn+mrD3ZyjZeI+g6V7rlhxlwooyglEMOCp
-	 E3m++ixWptWYg8tPxpfapn4gipnzUsjYtoXVQtXWt5qHlh0I3knelt+RWtWeYXdefdC5z
-	 QsUnZepXmuuLbPVF8a+XgsqCejsupNF6NLiv5Xo+mIC7frLCH/CC09GRFXdDeu6FUuZwl
-	 WmlFdGMTgHiQ8V5DX60sUdfqhoRhRNuiSjkRLpqU6iAjE194GQ7sTr5ZVpOG7+pEdpw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yc9pll8BSG8XmEbGvztarrQmSqK/vEbg7S3TxM0rsQA=;
+	b=l1QRIcm5OV+hvS0INkj0rbheGRlLeKmjQYdW44TJLCsPyyNOCmPPR97+/J5NBqU9GfjB
+	 u7VJYRpKhpFagpvWkyaJ5tkflz3p3/XI6Jk/MRFHFOPqB7Dp8COfNRXTRpbK9ZfiEBWAW
+	 EQ73Vw4PatYzxsW41vcgb6cera3cLUHC/Oq9tdL6PiC5KRfrT7pnICqDNxSziJx7JtDAe
+	 iUqTqIkSKRy8lQhV7fMdeu0vvbebM9CCR3eKTExGdZrDAcGlajstJ/qKZDC9BFCppHqqb
+	 tB0Fna/l62koaiT6iN2sjRmHeVs7Bmu4u7zb4g+Q/XgnhxG66UzO/SOtPMghBNDX6LA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mU5OrH8F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esVX0q16;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A6C606A320
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 14:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A6C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74267606A336
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 15:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74267606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mU5OrH8F
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0918f9e6cso33693545ad.1
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 06:55:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796050507; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esVX0q16
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1427159a91.1
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 07:10:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796051408; cv=none;
         d=google.com; s=arc-20260327;
-        b=YP2bT9os7+oLLTeywNaQcwn+A/DJUUYQ52E3WpzNalV5MWEnKvIyWOGijXu9tQg1tq
-         tIACDrZQSTKFM/H3rGzMydi8fioh8FuEQH+FIDPaz4FOSDU/sso1dh6Q2vfD1zjKUwMB
-         62D+pQzeU08D8ivSC6Mj+S++A1V0xikntmI8+LTwYILg+mrLg6NAP8KAnn+msIF6s2U5
-         Y4Yp+GIdbFSzOTa6D1iBGczWeoRHJdqUgQJaUtSfWbREb4trocNX+8JKA24WfcQCCRAC
-         EuOIpy3J+hPjBYUBUHUDHp1QZywUo3Raii1EAbfpEPnZsBfN1HB230cRXN46u2jKLvKr
-         RY0Q==
+        b=nsM498Kz063b+FOjzA1whpukcAOAqIDcOO1DQPn6iyiZJATFm4VPqeaZduFcwQtLn/
+         TobfKc0bhtVHSQ1s46BmbGcaUfOa7nB5v0KgAp9RpHrfaLBkSxDxhHm8XPuxfBAxnC9M
+         SJ13YULTmTf58NcarvDUiuNniSepcHpBQeNOka45FDwKWoukYO5Z1A+3P/VL9ZSmf1sZ
+         cYjmQkGkqMEPl7GQTqguOUWcaVGj4VZuFIhVjyLjNtI09FItvnlUdIfa1R5Xa8fL9JC3
+         N+QIPEp3mhrMhY73vY2cF5lqGpw5rXJyak7fVRUmdBZXgMepvgNd5oWsszNn/Z9h41+Q
+         EJyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=XtonR6A2IClIMTzj6FeeA7NI+ZtICXC3ZfmYDFbM2lo=;
-        fh=PAw7hej1sGvuTF8p6k7fIhBtRXmUsKdV/f+ygvQOUcQ=;
-        b=jr45/eiBNKIZ4xYrJqfR+6ZDNhrOqyN1fTKkG/lEnRsOmQg1+qQco6VjxPaGG3kopj
-         zWLy4h3MeC3dcfwfX7QIn0LO8kYwL/42mJ6D1rTNt/EQYKLagYL71yDURm9pKLij3NYi
-         y/Cv5Gwjh8flyxg8pan2tiSwd+TxssKvaHrOMdkgsiubveq37z9ajbpiPbUm/0xLyDoS
-         HPbuzZoWf2EwsyyBp5dS2hk4XDNZfSlVAtfobRhbv0F8cj+CvSz9hnEKaPA+9JVXGeOm
-         ZYzS4L33IW2k9ZecKjWh7KdhHLosCQPFAcuSQyX4HRPi3Keuf3MQ0uq0P0lySa47Hvlb
-         X7hA==;
+        bh=yc9pll8BSG8XmEbGvztarrQmSqK/vEbg7S3TxM0rsQA=;
+        fh=5cBHY3USooCla+yv481n9hsB6we/sj4VskIBrYs8/9g=;
+        b=ZOVLaOgvysX5zGfBrzsADgDn4uj4PxvDrTRwF+Xhdj0cyZNRi3a3eSqogCSMBYxT85
+         hAtK2bTiStHw+ejp199L+W6fgbsLmInt9CZgZgqzXH0JtYdur5B2OlL+2lmUZXh6qYsf
+         LcUQcUSCkmgRdlw2sZc302cHEO4n10ELlEJ90Sn2LYUqj50GpzXKflzGbDoKryM72L0K
+         CbQNkYBvmZCrilkO+kJuvhfgnjl/tbUByVBUzZ4rrEQq+WLwApqxwvbMdh479ZJZr8x1
+         XRnZYWzLX55E75MtQyW9fZZlhAZ0f1pR0owjvDP1d5TlBoyZGn6rorDS5lIhAXywa9Eg
+         z7xA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796050507; x=1796655307; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796051408; x=1796656208; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XtonR6A2IClIMTzj6FeeA7NI+ZtICXC3ZfmYDFbM2lo=;
-        b=mU5OrH8FPNzMtDJPMz3uavvhBfB207tRcd+CuoNrsy1rsQSXGiSJtJUBxfoHypvIze
-         C8WM0GCD0WOZj4JaZHkTw69h6DcoILrp+Dd4pwg71sOODle9s8H8pJFipxLgKx2nGCQo
-         SX7/uLZmKu+zSB59GwP3h4KzF8YpW7tpzZbefo+g1WovNbk5COw8A11nRW7E18O7DC8K
-         yGU8AfrD5PqGzIToxPOqZAaK326fCjEFlImm/nJ+fmCNnVMFOi8uu1gUuL6py/Vms849
-         Uzk8w4ye59bLbQIXPh8mAfqppCxlreg37hNidYRt/pDXuiByMgevZyV1Vo+RepEYOrp3
-         J+kg==
+        bh=yc9pll8BSG8XmEbGvztarrQmSqK/vEbg7S3TxM0rsQA=;
+        b=esVX0q161jqVMdkd8kCRdPYvYNmL+R5FwtfZgP9sVBeLNidYPr3jkT2G4k81fFG0pl
+         a6k2T2JT4ZS6Fpv5wancQNoZFfe5x/5hM/kLkB2G+QndW6rk+nDQa8nkZAS//+/F1oat
+         mU7t8vK97Fgu56/j8FIFt2inSdfhsyup6KrWR6gedgKGSvI9QbBVsQ2lBv3LlRzkxqxM
+         AcCAwvC6g312wMilPxmV53i6OPbzHdzvlYrip+inAuoYsUvxZdnb9coTjLEFGwO1Q7YI
+         c20QUBkCghz5bcrlmuSlNtW0iO3K0y3NHFwb19CUtE9vvjUV42wXMoQpCisYstF8bEYK
+         bwBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050507; x=1796655307;
+        d=1e100.net; s=20260707; t=1796051408; x=1796656208;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XtonR6A2IClIMTzj6FeeA7NI+ZtICXC3ZfmYDFbM2lo=;
-        b=Fc6vqPc08iIoNb2diLMV2VYOf00X7YjGi+m2zhHF1RJEi2OAc5ufpa3SyMZtLsuqQW
-         8lueX39axvVKqP9swr1tmsPVP4GzJk/7VIZK/b/ddUy2A9ps4m0q+MNW4UYAteD5DZuo
-         k8E14N1NgIUdsp4Fh+elurSbem8Jse6KKFC7srUgCyLCAAs8EIuDfAAwYgve+/aqx6Re
-         x6C9qc6M99QG/LJdh2jB+hId4W30BDxV0I+eSktwF0qD9+/qUR4p/1EB6gb0dgsXuCk7
-         2URSemr+khZSul6vDjRVN7onLsvLJNrMWpfDtI1jBDuUrVifR0e284g8etQGfwZDZxMW
-         cGiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDG1HJzzQKkROZpYJvUu+HbMeAarEki90qvl3cJMQvw7BWEy+rJwPuhVMbQde1JVI5OBM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ROUtQ11mOu+tn8Mx/cr0ua1Zb0UbwbzN0lEyHoO19taNEjwJg
-	sORtLzUOPADOLkhtYdV36WKYqoRt3qNyCoZC9TALllQVRmZHwkhik2aAgE0nGvEZ6UOVw3+efNE
-	FZdxdo9F7HDdc852M7TYfDwtLug0h2cPD5GND
-X-Gm-Gg: AZFdTZdDMZUjlZ1bXB+wRTUDQpdsybVyXOQFUOuT6pCOBilDHJwZFpqxgiae+8s5wJs
-	4BudLE2iFaqmT24ahQmT6Gg3n+NV1939X/YbLS7GAo2V3FS2kqSNI3QCib0WcVGvsNHKTQ0OQHz
-	kUu0lPoKUQJOsTAr5lmjXWMMIKMZLxsoRCcB7arYogz7ukFE7tEc82e1QRxzq38Rhv9ckFVXxTF
-	yL7I1X1c7iD3LZVRV+3O86wGeDBauewehjOVaS4XPaYZ6oZbXLteNYTvbp2krqJScdQKHTEe6Qj
-	v8akmcfbDNANlfDBMEa6Jp4+dgrKltHMrIZ3snG0eVFv3SlfG8nLyX/iGhHCi5zChzwm6Mb4h3W
-	yCYAjKrBYY5453dCTMnBjXy42OQQDVpn1mnCrGRU/G1x3JlUdPU2bMySBsm+yzmkeDUfMXg0CCX
-	4mq9sGDjgECd6+763htHueCJTMxc8XxHBQrdDIMTEr1yxq7NGaXc+AMuOXcp5YQxSYJw==
-X-Received: by 2002:a17:902:cec4:b0:2f0:436d:bdc1 with SMTP id
- d9443c01a7336-2f0436dc431mr314101875ad.33.1796050506959; Mon, 30 Nov 2026
- 06:55:06 -0800 (PST)
+        bh=yc9pll8BSG8XmEbGvztarrQmSqK/vEbg7S3TxM0rsQA=;
+        b=y0hSOMzS9Om6Z+cN1MZHDCE10kSmVECK04D3D0GZrHB6OhC2OYXHVD7urLJ/KrlkPh
+         /0LU4ZXqYDRfHVRRZVwfSWZ6PhUGRJ4lCXewe+6pgk3ZlpJdrY2xs3Xf7XZo8d7LqsVr
+         lOol6TVdlBvNxDRKNJDmHHw67OaZCVB9cV2gZFuDWpL7eEyuYn2dKXssNivZTD6OPshF
+         urohxAfUS2qTuFt3zUCTelPftH/1FJubH1erabQj1/3ednHkD642vUUUmLmwZ1B40cOO
+         cOQhdmEMZWMemji/r5CYMcX1WQ3YTCTHuTGbXUx+H7ciVKp9WVIJDZZixqtV2g2y4Dcg
+         EMVQ==
+X-Gm-Message-State: APuU4Z8PKITtor2T67OUloDnXnKdKRHupU7LlKd8YEkbFC9Y/A4ipHhB
+	q0N8bppaegZ5b1452QfgMzObCoRufGRkJyAzPhJHy3PBbu/d2L92hlQ9J8psjZezL30RWr2foIx
+	Xe/y05prgu6WN5AG0KTyg+mCHgpRTmwU4CJ3G
+X-Gm-Gg: AZFdTZdGmrMMR+ufNsSxli0RW4czCi6V1ey44MJQ9fX3Elng/Bg0oDBD6YC6wS1cqZF
+	xXRcKIwUCQjQuGRA49TgUmSGWqr3/vx+0KjEJbOzfcE4fp7FJVnJVz8EHHpIO9wEN3Qn3J9sC9G
+	aTHjmgfdmrYcD8viplXs/W97LW1Di/X1LBIdrZwXk7wtAAIkeTy2bhhMgrvQR6obTMMcgDi0R+F
+	uI3sbP6WGAJCUgm23hl3L8Ye5N6NVqTSL3yHk8tBvT5Rvi8D7+IOFSFpps69XXRYGlFPERMOr6n
+	K0nneWzy+g3I2brZVEK/B79zOzxnmcupvLTlkL0A42fS1mL09FeXstn3BlxX7BNylvI9RxIUV5S
+	bSPlZoSq0tRyV9QxKakVnqUd5KaDTGZ2/6y5IazTo1MCBkcgr1NlpyfD/w/iA0SgpxNvayW4gqg
+	3Cjz4W5wqkXfe42ZEww26vrjk2vT/DAWT0UxKGhJxEPniEppfGHQUwko2EO2LcVL4y
+X-Received: by 2002:a17:90b:390f:b0:3b0:9cc6:62c1 with SMTP id
+ 98e67ed59e1d1-3b41c9aeaa6mr35208988a91.63.1796051407267; Mon, 30 Nov 2026
+ 07:10:07 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,79 +104,228 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120145444.13061eb7@gandalf.local.home> <awC0MJDYS88yEtgm@exploit>
- <20261123160009.61bf0bce@gandalf.local.home>
-In-Reply-To: <20261123160009.61bf0bce@gandalf.local.home>
+References: <pull.2307.git.1794259990263.gitgitgadget@gmail.com> <pull.2307.v2.git.1795554788715.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2307.v2.git.1795554788715.gitgitgadget@gmail.com>
 From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Mon, 30 Nov 2026 09:54:55 -0500
-X-Gm-Features: Aa3M54punQDP2Le9plWg4XEYoshGKGLDSqmqUfAnx-nDTWOyZTb9S_wOv2v4pME
-Message-ID: <CALnO6CBXGn4SneyZvSL6PztGBkFJ9r-PQnv3CkVL9CYvm4F0aQ@mail.gmail.com>
-Subject: Re: Prevent git reset --hard from losing data
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mirko Faina <mroik@delayed.space>, git@vger.kernel.org
+Date: Mon, 30 Nov 2026 10:09:56 -0500
+X-Gm-Features: Aa3M54rH0miMbK7W-XJYRITVIjECv_KCIlrQ6LjKzKkl2Ano0AnUx2NkfNJst0Y
+Message-ID: <CALnO6CC-yRZ8W6MN7=X=nrP=TDObpY4a31o1jr-g3byfsC1UOg@mail.gmail.com>
+Subject: Re: [PATCH v2] doc: add tutorial on branches for beginners
+To: Julia Evans via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Patrick Steinhardt <ps@pks.im>, Julia Evans <julia@jvns.ca>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Steven, forgive the incoming question if it appears rude (I am
-genuinely curious):
-
-On Mon, Nov 23, 2026 at 4:00=E2=80=AFPM Steven Rostedt <rostedt@goodmis.org=
-> wrote:
+On Tue, Nov 24, 2026 at 4:13=E2=80=AFPM Julia Evans via GitGitGadget
+<gitgitgadget@gmail.com> wrote:
 >
-> On Fri, 20 Nov 2026 22:09:32 +0100
-> Mirko Faina <mroik@delayed.space> wrote:
+> From: Julia Evans <julia@jvns.ca>
 >
-> > You could just reset without the --hard option and restore what you
-> > don't want to keep. Otherwise there's the --keep option that aborts the
-> > reset if there's local changes, but you'd have to remember to type it
-> > out every time.
+> Because Git's branches are so flexible and the meaning of a branch is
+> only what people assign to it, it's important to talk about some of the
+> social context about branches. Do this in two ways:
 >
-> I just tried it without the --hard and it reminded me why I never use tha=
-t.
+> 1. Introduce some imaginary characters who are learning branches for the
+>    first time and examples of workflows they might use. Test readers
+>    said this was helpful because it helped them see different ways
+>    they might use branches.
+> 2. Explain the importance of a "main" or "master" branch in many
+>    projects, and give a few examples of how projects might use it.
 >
-> I just wanted to update one of my branches to one of my devel branches an=
+> On `git log`:
+>
+> - Use the output of `git log --graph` to visualize branches instead of
+>   a more abstract ASCII diagram, since it serves a double purpose of
+>   teaching people how to read `git log`'s output.
+>   But also mention that folks may prefer to use a GUI to visualize
+>   branches.
+> - Include two sections to explain the output of `git log`, since several
+>   test readers found it very hard to understand. In that explanation,
+>   only explain `HEAD` fairly briefly and instead keep the focus on the
+>   idea of a "current branch", since that's the term Git's UI normally
+>   uses.
+>
+> On the conceptual introduction at the beginning:
+>
+> - One of the biggest issues with explaining branches is that there are 3
+>   ways in Git to think of branches and it's not straightforward to
+>   explain how to reconcile them:
+>   1. just the commits that "branch off"
+>   2. the latest commit on the branch
+>   3. the full history since the beginning of time
+>   Handle this by starting with the "tree" metaphor where branches
+>   "branch off" a central trunk (way 1), since this makes sense with how
+>   people actually want to use branches. Point out some issues with the
+>   tree metaphor and talk about how it relates to the way Git represents
+>   branches (way 2).
+> - Avoid using computer science jargon, because it's a major barrier to
+>   folks without a CS background. It's not useful or realistic to teach
+>   most beginners the term "directed acyclic graph" just so they can
+>   learn branches. Mention the term "directed acyclic graph" briefly in a
+>   note for folks who are already familiar with that term and link folks
+>   to the data model if they'd like more information.
+> - Include some basic facts about commits. Folks seemed to find this
+>   helpful, one person said they didn't realize it would be so hard to
+>   change their email address later.
+>
+> To keep it readable:
+> - Don't assume that the reader has read `gittutorial`, and instead
+>   refer back to it explicitly if it's relevant.
+> - Always include the output for every command. Test readers said
+>   this was helpful.
+>
+> Other choices about material that is/isn't included:
+>
+> - `git-prompt.sh` (yes): Mention how important it is to be aware
+>   what branch you're on, and suggest using `git-prompt.sh`. Link to
+>   git-prompt.sh on GitHub since several test readers couldn't find it on
+>   their machine. The test readers liked this.
+> - fast-forward merges (yes): Explain the difference between a fast-forwar=
 d
-> did a git reset without the hard and at the end it gives me:
+>   merge and a merge commit by giving examples of what each one looks
+>   like.
+> - upstreams/rebase (no): Don't explain what an upstream is or introduce
+>   rebase, since we're already introducing a lot of concepts. Instead
+>   include a "Where to learn more" section with some pointers to where to
+>   continue learning.
+> - GUIs (yes): Some readers wanted a suggestion for what GUI to use. It's
+>   very hard to suggest an appropriate GUI because there are so many and
+>   so many of them are not open source, but give a couple of suggestions
+>   of open source tools that seem to be popular with the community. Also
+>   mention that many non-open-source IDEs have built-in Git integrations
+>   for folks who are already using those tools who might not be aware,
+>   since they're a popular way to use Git.
+>
+> Co-Authored-By: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
+> Signed-off-by: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
+> Signed-off-by: Julia Evans <julia@jvns.ca>
+> ---
+>     doc: add tutorial on branches for beginners
+>
+>     This was reviewed by 17 test readers who overall said it helped them
+>     understand branches. We addressed the feedback from the test readers =
+to
+>     improve it before submitting it here.
+>
+>     I think it would be good to add a little table of contents to
+>     gittutorial.adoc to match this one's TOC as well. I'm not sure what t=
+he
+>     best way to do that is since my understanding is that rebasing on the
+>     latest master causes problems.
+>
+>     Changes in v2:
+>
+>      * Use a $ for the commands for consistency (thanks to Junio)
+>      * Add more details in the example workflows to make sure they make
+>        sense logically (thanks to Junio)
+>      * Make sure the characters are alphabetized in the section order and=
+ in
+>        sentences. Rename Emilia -> Anita, Abdul -> Bruno, Betsy -> Carmen=
+,
+>        Carmen and Daniela -> Daniela and Emilia. Keep the genders the sam=
+e
+>        so we don't have to change all the pronouns. (thanks to Junio)
+>      * Deal with the poorly structured sections that Ben pointed at the e=
+nd
+>        as follows:
+>        * Add a summary at the beginning to explain the overall structure
+>        * Move "3 ways to think about a branch" to the middle, right after
+>          creating the branch we're using as an example
+>        * Move the merge conflicts section to a note at the end of Step 13
+>        * Rename some of the headings to more clearly explain the structur=
+e
+>          (around "the step by step tutorial" and "Examples of using branc=
+hes
+>          to collaborate")
+>      * Delete the "We normally start from main because if you create a
+>        branch called two..." explanation and instead just say that we wan=
+t
+>        to keep branches independent (thanks to Ben)
+>      * One test reader said that in "3 ways to think about a branch", it =
+was
+>        confusing to them than #1 and #3 were the same (just one commit). =
+Add
+>        an extra commit to the add-fruits branch so that the branch has 2
+>        commits, to make it more clear what a branch with multiple commits=
+ on
+>        it looks like.
+>
+>     Note: I used this script
+>     https://gist.github.com/jvns/bcd36fdd42952b9ec9a67ec139dba13e to crea=
+te
+>     the example repository used in this document and to copy and paste th=
+e
+>     example output from. Not sure if we should store the contents of that
+>     script somewhere: it's very annoying to update the examples without i=
+t.
+>     I also realized there's an issue with that script where, because it
+>     hardcodes GIT_COMMITTER_DATE, all the commits happen at the same time=
+,
+>     which makes the order of git log a bit weird. I manually adjusted Ste=
+p
+>     12 to account for that.
+>
+> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2307%2F=
+jvns%2Ftutorial-branches-v2
+> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2307/jvns/=
+tutorial-branches-v2
+> Pull-Request: https://github.com/gitgitgadget/git/pull/2307
+>
+> Range-diff vs v1:
 
-[a large diff between HEAD and working tree]
+From the range-diff, I can see all my feedback was addressed (and I
+like the new table of contents), along with some of what Junio
+mentioned (I didn't look for "all", I'm not making a claim anything
+was missed) and some typo-fixes. Very nice!
 
-Here a simple "git restore ." would restore the working tree to match
-the index (which should be equivalent to HEAD), right?
+> +Step 8: Create another branch
+> +-----------------------------
+> +
+> +Now create a second branch called `add-animals`. We're creating two
+> +branches to show what the process of working on multiple changes at the
+> +same time looks like.
+> +
+> +You'll usually want to start all new branches from the `main` branch
+> +to keep your branches independent from each other. Right now
+> +we're on the `add-fruits` branch, so we need to switch back to the
+> +`main` branch:
+> +
+> +-----
+> +$ git switch main
+> +-----
+> +
+> +Then create a branch called `add-animals`.
+> +
+> +-----
+> +$ git switch -c add-animals
+> +-----
 
-I confess I'm very confused about why you use reset to update a branch
-in the first place: you also wrote
+I assume we are choosing not to teach "git switch -c add-animals main" for =
+some
+reason here?
 
-> The reason I use git reset --hard is because I work on several topic
-> branches and create development ones all the time. Sometimes I add commit=
-s
-> across branches. I'll create a temp branch and work on it until I like it
-> and then copy the sha1 of that branch, checkout the branch I want to use,
-> and do a "git reset --hard sha1" to convert the actual branch to the temp
-> one.
+One reason I can imagine is that, depending on config like branch.autoSetup=
+Merge
+and the shape of the 2nd argument (main with config=3Dinherit, origin/main =
+with
+default config, etc.), we end up configuring an upstream, and you said this
+tutorial intentionally omits that. So while someone following the tutorial =
+who
+has not configured branch.autoSetupMerge away from the default would not ha=
+ve
+any surprising upstream behavior from "git switch -c add-animals main" we c=
+annot
+control what will or won't happen, which might be confusing.
 
-It seems to me you could instead do
+Is that what you were thinking, or something else?
 
-    git switch -c temp <some-useful-base>
-    =E2=80=A6 work, commit =E2=80=A6
-    git switch branch-i-care-about
-    git merge temp
-
-and edit the commit message as needed, or replace the merge with "git
-cherry-pick ..temp" (or rebase "temp" before merging) if you prefer a
-(simulated) fast-forward.
-
-On the other hand, you could also do "git branch -f
-branch-i-care-about temp", with the same kinds of "force flags can
-lose work" caveats, though at least in that case you only risk losing
-the commits referred to by branch-i-care-about@{1} when the GC runs
-(as opposed to potentially losing uncommitted work with reset).
-
-So, have you not considered those options? Or have you, and what about
-them is unsuitable compared to git-reset? (Yes, I know the document
-point of git-reset is to "Set 'HEAD' or the index to a known state,"
-so it's not totally out of the ordinary to use it to set a branch
-[HEAD] to another branch [known state], but I find the pattern a bit
-odd.)
+(One reason I point it out is that I'm a personal fan of the ways Git helps=
+ me
+type *less*, and I think the "multiple commands to achieve one logical thin=
+g"
+contributes to the scary/complex reputation---OTOH, avoiding upstream stuff=
+ here
+seems like the right way to go.)
 
 --=20
 D. Ben Knoble
