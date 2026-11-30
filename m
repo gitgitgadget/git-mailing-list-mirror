@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796055734;
-	b=uxSNZfCJLh9iqavSKrPb8zw2LTX3a0MUbxTkNreSveB/1mZmJ0tEGO85D/frCmZsF7Pa
-	 ElBf/b2f1JguJp7EUS/6egD9rHAVcNYdnsvMTiIM89jbJjxM+/L+sGOdCCS62RQyAg2p+
-	 D7t3A290fCZUa/A9COlToKmkAYJvCXK/UrDQJWwnR/Qy0ovM8K65XDpwihiNdGFiSHCvY
-	 Ln7auseynEPhpVXaCRH3FGA/db1rSUMXIYfkDW0UeTdotK/Bb9r9/FCTTyQJnhamihnLS
-	 8qSLILqWZOKw98vF8onO6eMzTLHZfvi5iBEAOljSE2ysVC4fCpONgZXHneiA4c1D2jA==
+	b=LUU+lalwUBDSddswrVf2MU5Szv7NHMqUxT2vo2fwVhE+uAzoVXAqxMSs+rSvDQrKkGfq
+	 GUi7FdR1G7moxChGzXcGgG24Grn28rsUibWDd+uX1O2WuYk0gCZzwiO/UKI4YDbx7DZ4s
+	 y3oPnnAHuDVDfo2gsMXK8Vko+erGxAapd5SjcO8v6hHDDEdZNFKmmi/FJ7KiDRQ9EjJOu
+	 p0twglC/7mT3S2+0+sLBrv5fVWKFTMPXjEG3Jc/F99YXFBv+Tdnx60RIOVlrWYhhHnRO2
+	 vhHLIjDmCTpE20pRX+XSci9GX7k+LRH95qii86lJGSTrCd90Q0oxlyM8aeKyFf3XwEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796055734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=b3AumBVKDWuHrkKpAuUBvNfSnuagTTXyF9O5qoIR7uM=;
-	b=cr+QDQw9KJcAzPstiJ8IUy6JeW504NMdhJLdv0OxIBf6sJqjfJmddmouyPAFHuPddBCo
-	 69SZNQ5UrU06xt5BDV6z+RWdRb37nJxmF3nR7TAk1o2Gm4yQtZhRRBEaVNMw2Edyupa4O
-	 Dhio9jf1pU8Zvwk+gh2Jcoy7737loj0uIYbmgucXz3Xdbe45MSLOC+F+f9zGSKIk9X5W3
-	 Sh5uN/RHuCY4c9kJheFOEBI6ZJYP+b/P4Hy0HuuhzHtnI1ttv8+gYGKDMbQmMXrxsjcIl
-	 CBli5YveXrcYqbVcDo48whFD8+GbkedUnm+d294oThvYbClWCB2u69nj7DW14ucHOtA==
+	bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
+	b=NF3Sr/2NRyGY553yG0fYEIgRy9QW62YvHBlZ5YkV0v+RK9+D8gIv+iEgCMhHJLYRnQXQ
+	 9djUU09lIQ6gC8VUxRVgDmUGP4a8yEkhKynS6XZkYpO4lT2Nl8ZsV3xU6IpA6u89TeKhq
+	 dWiw0ZpYdMrDwcagwvW26WC96n0F0ZXR/3SAjvQZ386CEC5Udwu7mwgs8OSsDzQUjX5us
+	 gWyePi1ucDNJD1cEA8MI+2tjZjJSLzXkSZS2b1KYX3Kyrexp/l2JiywLybdWEfQxgN/30
+	 utxHovb5UZQvKOY4u9KSYmBYc3/LYU7nI5yyYjtBL+lOmZbfH4797OCakDFYHs51amw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pDTby0Qw;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pAvDmLOW;
 	arc=none smtp.remote-ip=209.85.208.72
 Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE29606A32F
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE29606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABC2606A325
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 16:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABC2606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pDTby0Qw
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b3dc91781fso2339261a12.0
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:22:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pAvDmLOW
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b3f6d9827eso3720235a12.2
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 08:22:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796055731; x=1796660531; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796055733; x=1796660533; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=b3AumBVKDWuHrkKpAuUBvNfSnuagTTXyF9O5qoIR7uM=;
-        b=pDTby0QwzveTVo6yIm4S3XCppFZPvZfCZJzD8Al+YoGDPTMsMQQ0A5HsPXMLt3T2LH
-         eWJ8tdBckjnxSrB3hcIlPd4YlrfKvHe9NAvRfxXRxXEPN3wdV2I2PiIVWjtvGwwTEJDZ
-         FfJuU0hBztaFvJhSIT3xCPg/6biIy8loIYcy5wcVk9RJILEh9zGUABhFrUtQbiA2KtF6
-         q1ao5ruCsn6P9RnaxrvLrM2k+vUB4ruBDXsP8KxhPMstl8MI1FjsmlmqSN/1NdAmxReE
-         s7ljpxjXJiW/7TYf2ZldiMtNZVtjkvIkOtc+V8kE5mTGQOOpE5IPdTA1yIJi8Kh/fJtM
-         CFzQ==
+        bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
+        b=pAvDmLOW3M9dTRl8o/Gw8cMPyVD/LVD0uU1eENTlRMaQRdh3cuK+8L7U7JTq8IlavA
+         cN7lqEtJDBX73QT3L1QJSCjbcLq4KHiVCgpKnodOI9aO7j1a+naDNBWo6+B/BeJZXz1M
+         PNEbBzyUR7Ja8PoJ6lmLQqoCUKOPb0rm02xWoBZjqHBBFNrWQqNWTStTNTd+Ger+Fp/D
+         iuHZSPbymSGGGYKrlQW8508Uu1uNlwyz13Dh5Moq5lS3MHKpeAIRJ3o1RqBgrXUSSJJN
+         raw1E7zZSKsD8EIBDmYJpSjvkhK3tZx0MOrR4us5StgUHmZucYgyeRFH7dTkWhAAQfJk
+         3Q3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796055731; x=1796660531;
+        d=1e100.net; s=20260707; t=1796055733; x=1796660533;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b3AumBVKDWuHrkKpAuUBvNfSnuagTTXyF9O5qoIR7uM=;
-        b=rAjj/BcvotaDfR4nCooYrmjq/KZ4BmmA52xPKwg16PWK2QE3qL2wZjinXR8Li/POPq
-         qLQ/JCqUUxD5+/qPHlDgJsCJ72CdEnDcc44rXDz84fszl96zVYPVKdErzcz6XgfEy1qC
-         RcUNCO0jdwaptAGIqaY0BU5a26T4B+3hb8rOWzwWre1VabSZw9vs8tiTMnBEOTIrJc7W
-         F7ZtmIN5heSuNBaDrRndPgmuuQOk7kDgXUGCIfZ8IOhsLwTRYCnupEZnC8UoI/IOdy2Y
-         n8ojgqiJYeIhiZ1VO2Pxy0qrYqUoClPm47mIVUKObBpbpQzfzxY7aa5s5xVmnXfxotdJ
-         AxHQ==
-X-Gm-Message-State: APuU4Z/oCkYIJR/IFeblkRFfpDnBCSrW223/Cnmgr68bqwKWFDDg0RJJ
-	LW35+fpUMi3ma+Tbe41UKj5NAIxqEybz6ClewugGFu1rPEHI5iIoPgjo6oBfMW5mGj3orAI8JMB
-	T0XJxC2iRlbgZF/CKcwPXFm2Fx/ShYCgfv1n7LobzzEoHVIxBeP0EvaYILLoeneSkwqYq5/ZBDC
-	lqwTOlVPQpyVCKgYf3OD2scw==
-X-Received: from edyd13.prod.google.com ([2002:a05:6402:78d:b0:6b8:a034:6b10])
- (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:aa7:d587:0:b0:6b7:a647:c28d
- with SMTP id 4fb4d7f45d1cf-6ba37eb44b0mr16657063a12.32.1796055731217; Mon, 30
- Nov 2026 08:22:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:22:10 +0100
-In-Reply-To: <xmqqtsl3op3h.fsf@gitster.g>
+        bh=Eg9my6ygKgvXjFpSGkebSYtUozYD1UTJNEDqIACoXyQ=;
+        b=T3hil2s9zgdZ4XvuQCNtYqxzJSmb+hknkjB0pLDNnTFn1OtSCxRJ89exVITJ51EpPi
+         H20PFBiqwmXDB5GhorqKjbx/tlpT3BaRzD7iKaoJLCqMDv/8AuGfu2GCaeEehYm73OV1
+         eS17bTjN1ejVL4j0bLliOde82SGhu+dFHaNCWnHNq3EEv+pbqip1+XAUl/M6ZOfmE8ol
+         MaDUgUczY9NlbewCXK1PEF2SoekMFlcKRENzIzn8SUDvO6dwRs/sFyfKqLbLcfCiST4R
+         9BNF9vSF1kqzod1Im2DmiyhpKLh3JX2/zmmbn0zP+cN0aLobB9B7gJv1ngXKbdCy4gi3
+         Hc4A==
+X-Gm-Message-State: APuU4Z9hk6GfByOY9Q8/OcJb8pO4V5OJLn8izORE881XYgDx48V5k5YN
+	pcGGHtJcA68avIV/ADvpr5ecD2A5bqXmo01/0Lx55a561x8Yi8Np76mDHJoxR23FMk3zyPPDEJy
+	J/oQrhOeVamyR2U04juDJ2nAdRwgs4+mHp0N1j1Pywhx7KousbvPBuOeZM3lGAe44+1TFBFg8un
+	0z3eXNC8gSh4D/UCvf1E3O4A==
+X-Received: from edcnu17-n1.prod.google.com ([2002:a05:6402:c511:10b0:6bb:bfae:6e7d])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:210e:b0:6b8:6e5d:31c8
+ with SMTP id 4fb4d7f45d1cf-6ba37d34b4emr24716218a12.16.1796055732449; Mon, 30
+ Nov 2026 08:22:12 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:22:11 +0100
+In-Reply-To: <xmqqmrqyqbq3.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -78,321 +78,96 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <xmqqtsl3op3h.fsf@gitster.g>
+References: <xmqqmrqyqbq3.fsf@gitster.g>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130162210.3368215-1-dmnk@google.com>
-Subject: [PATCH v3] config: skip continued lines when matching section
+Message-ID: <20261130162211.3369007-1-dmnk@google.com>
+Subject: [PATCH v2] filter-branch: check hex oids in state-branch map
 From: Dominik Maier <dmnk@google.com>
 To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>, Phillip Wood <phillip.wood@dunelm.org.uk>, 
-	Chris Torek <chris.torek@gmail.com>, dmnk+artist@google.com
+Cc: Junio C Hamano <gitster@pobox.com>, Grant Moyer <dev@grantmoyer.com>, 
+	Michele Locati <michele@locati.it>, Patrick Steinhardt <ps@pks.im>, dmnk+artist@google.com
 Content-Type: text/plain; charset="UTF-8"
 
-Renaming, copying, or removing a config section treats a continued
-multiline value starting with '[' as a new section header.
+Loading a state branch in git-filter-branch writes commit-map files
+using unvalidated names from filter.map, allowing entries with slashes
+or ".." to write outside the temporary map directory.
 
-Unlike the main config parser, the section rewriter scans each physical
-line on its own without tracking trailing backslash continuations. When
-a value in the target section continues onto a line starting with
-"[other]", removing or renaming the section stops early and leaves the
-rest of the value behind as a real "[other]" section.
+When --state-branch restores filter.map, each "from:to" line is split
+and written directly to "../map/$from_commit" without checking either
+side.
 
-Track backslash and quote continuations across physical lines (including
-CRLF endings, bare carriage returns, quoted subsections, and empty "[]"
-or "[ ]" headers, which git_parse_source() rejects rather than reading
-as key-value lines), match section headers only at the start of a
-logical line, and keep any inline entry after a copied header.
+Read entries with "IFS= read -r" and require the source ID to be
+non-empty lowercase hex and the target field to contain only lowercase
+hex digits and spaces (it may be empty for pruned commits, or list
+multiple space-separated commits expected by $(map "$parent")).
 
 Signed-off-by: Dominik Maier <dmnk@google.com>
 ---
-Changes in v3:
-- Simplify the opening guard in skip_section_header() to
-  "if (end <= p || *p != '[')" (Junio C Hamano).
-- Explain why empty "[]" and "[ ]" headers are rejected to match
-  git_parse_source(), and add a "[ ]" test case (Junio C Hamano).
+Changes in v2:
+- Note in the commit message why "$to_commit" accepts spaces for
+  multi-commit mappings read via $(map "$parent") (Junio C Hamano).
 - Rebase onto master (86e79b2795).
-- v2: https://lore.kernel.org/git/20261124180556.69724-1-dmnk@google.com/
+- v1: https://lore.kernel.org/git/20261119192316.2688525-1-dmnk@google.com/
 
- config.c          | 146 +++++++++++++++++++++++++++++++++++++++++++++-
- t/t1300-config.sh |  85 +++++++++++++++++++++++++++
- 2 files changed, 228 insertions(+), 3 deletions(-)
+ git-filter-branch.sh     | 14 ++++++++++++--
+ t/t7003-filter-branch.sh | 19 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
 
-diff --git a/config.c b/config.c
-index 275e709f0..40eb1f15d 100644
---- a/config.c
-+++ b/config.c
-@@ -3428,6 +3428,140 @@ static int section_name_is_ok(const char *name)
+diff --git a/git-filter-branch.sh b/git-filter-branch.sh
+index 9aa07be6e..fbf7882a7 100755
+--- a/git-filter-branch.sh
++++ b/git-filter-branch.sh
+@@ -298,13 +298,23 @@ then
  
- #define GIT_CONFIG_MAX_LINE_LEN (512 * 1024)
- 
-+static int is_config_eol(const char *p, const char *end)
-+{
-+	return p >= end || *p == '\n' ||
-+	       (*p == '\r' && p + 1 < end && p[1] == '\n');
-+}
-+
-+static const char *skip_section_header(const char *p, const char *end)
-+{
-+	const char *start;
-+
-+	if (end <= p || *p != '[')
-+		return NULL;
-+	for (start = ++p; !is_config_eol(p, end); p++) {
-+		if (*p == ']')
-+			return p > start ? p + 1 : NULL;
-+		if (isspace(*p)) {
-+			while (!is_config_eol(p, end) && isspace(*p))
-+				p++;
-+			if (is_config_eol(p, end) || *p != '"')
-+				return NULL;
-+			for (p++; !is_config_eol(p, end); p++) {
-+				if (*p == '\\') {
-+					p++;
-+					if (is_config_eol(p, end))
-+						return NULL;
-+					continue;
-+				}
-+				if (*p == '"') {
-+					p++;
-+					return (!is_config_eol(p, end) &&
-+						*p == ']') ? p + 1 : NULL;
-+				}
-+			}
-+			return NULL;
-+		}
-+		if (!iskeychar(*p) && *p != '.')
-+			return NULL;
-+	}
-+	return NULL;
-+}
-+
-+static void update_line_continuation(const char *p, const char *end,
-+				     int is_first_line, int *continued,
-+				     int *in_quote)
-+{
-+	int in_value = *continued;
-+
-+	if (is_first_line) {
-+		size_t rem = end - p;
-+		skip_prefix_mem(p, rem, utf8_bom, &p, &rem);
-+	}
-+
-+	if (!in_value) {
-+		while (!is_config_eol(p, end)) {
-+			if (isspace(*p)) {
-+				p++;
-+				continue;
-+			}
-+			if (*p == '#' || *p == ';') {
-+				*continued = 0;
-+				*in_quote = 0;
-+				return;
-+			}
-+			if (*p == '[') {
-+				p = skip_section_header(p, end);
-+				if (!p) {
-+					*continued = 0;
-+					*in_quote = 0;
-+					return;
-+				}
-+				continue;
-+			}
-+			if (!isalpha(*p)) {
-+				*continued = 0;
-+				*in_quote = 0;
-+				return;
-+			}
-+			for (p++; !is_config_eol(p, end) && iskeychar(*p); p++)
-+				; /* skip key name */
-+			while (!is_config_eol(p, end) &&
-+			       (*p == ' ' || *p == '\t'))
-+				p++;
-+			if (!is_config_eol(p, end) && *p == '=') {
-+				p++;
-+				in_value = 1;
-+				break;
-+			}
-+			*continued = 0;
-+			*in_quote = 0;
-+			return;
-+		}
-+		if (!in_value) {
-+			*continued = 0;
-+			*in_quote = 0;
-+			return;
-+		}
-+	}
-+
-+	for (; !is_config_eol(p, end); p++) {
-+		if (!*in_quote && (*p == '#' || *p == ';')) {
-+			*continued = 0;
-+			return;
-+		}
-+		if (*p == '"') {
-+			*in_quote = !*in_quote;
-+			continue;
-+		}
-+		if (*p == '\\') {
-+			p++;
-+			if (is_config_eol(p, end)) {
-+				*continued = (p < end);
-+				if (!*continued)
-+					*in_quote = 0;
-+				return;
-+			}
-+			switch (*p) {
-+			case 't':
-+			case 'b':
-+			case 'n':
-+			case '\\':
-+			case '"':
-+				break;
-+			default:
-+				*continued = 0;
-+				*in_quote = 0;
-+				return;
-+			}
-+		}
-+	}
-+
-+	*continued = 0;
-+	*in_quote = 0;
-+}
-+
- /* if new_name == NULL, the section is removed instead */
- static int repo_config_copy_or_rename_section_in_file(
- 	struct repository *r,
-@@ -3435,7 +3569,7 @@ static int repo_config_copy_or_rename_section_in_file(
- 	const char *old_name,
- 	const char *new_name, int copy)
- {
--	int ret = 0, remove = 0;
-+	int ret = 0, remove = 0, continued = 0, in_quote = 0;
- 	char *filename_buf = NULL;
- 	struct lock_file lock = LOCK_INIT;
- 	int out_fd;
-@@ -3485,7 +3619,7 @@ static int repo_config_copy_or_rename_section_in_file(
- 
- 	while (!strbuf_getwholeline(&buf, config_file, '\n')) {
- 		size_t i, length;
--		int is_section = 0;
-+		int is_section = 0, was_continued = continued;
- 		char *output = buf.buf;
- 
- 		line_nr++;
-@@ -3499,7 +3633,9 @@ static int repo_config_copy_or_rename_section_in_file(
- 
- 		for (i = 0; buf.buf[i] && isspace(buf.buf[i]); i++)
- 			; /* do nothing */
--		if (buf.buf[i] == '[') {
-+		update_line_continuation(buf.buf, buf.buf + buf.len,
-+					 line_nr == 1, &continued, &in_quote);
-+		if (!was_continued && buf.buf[i] == '[') {
- 			/* it's a section */
- 			size_t offset;
- 			is_section = 1;
-@@ -3550,6 +3686,10 @@ static int repo_config_copy_or_rename_section_in_file(
- 				} else {
- 					strbuf_release(&copystr);
- 					copystr = store_create_section(new_name, &store);
-+					if (output[offset + i]) {
-+						strbuf_addch(&copystr, '\t');
-+						strbuf_addstr(&copystr, output + offset + i);
-+					}
- 				}
- 			}
- 			remove = 0;
-diff --git a/t/t1300-config.sh b/t/t1300-config.sh
-index 16bb396b6..d1bf5327f 100755
---- a/t/t1300-config.sh
-+++ b/t/t1300-config.sh
-@@ -3081,4 +3081,89 @@ test_expect_success POSIXPERM 'refuse to "overwrite" a read-only file' '
- 	)
+ 		git show "$state_commit:filter.map" >"$tempdir"/filter-map ||
+ 			die "Unable to load state from $state_branch:filter.map"
+-		while read line
++		while IFS= read -r line
+ 		do
+ 			case "$line" in
+ 			*:*)
+ 				from_commit=${line%:*}
+ 				to_commit=${line#*:}
+-				echo "$to_commit" >../map/"$from_commit";;
++				case "$from_commit" in
++				"" | *[!0-9a-f]*)
++					die "Unable to load state from $state_branch:filter.map"
++					;;
++				esac
++				case "$to_commit" in
++				*[!0-9a-f\ ]*)
++					die "Unable to load state from $state_branch:filter.map"
++					;;
++				esac
++				printf '%s\n' "$to_commit" >../map/"$from_commit";;
+ 			*)
+ 				die "Unable to load state from $state_branch:filter.map";;
+ 			esac
+diff --git a/t/t7003-filter-branch.sh b/t/t7003-filter-branch.sh
+index 801cc83e5..cab97e0e0 100755
+--- a/t/t7003-filter-branch.sh
++++ b/t/t7003-filter-branch.sh
+@@ -560,4 +560,23 @@ test_expect_success 'filter-branch handles ancestor rewrite' '
+ 	git diff-tree HEAD^ ancestor
  '
  
-+test_expect_success 'remove-section and rename-section ignore bracketed continuation lines' '
-+	test_when_finished "rm -f multiline.cfg rename.cfg subbracket.cfg cr.cfg crlf.cfg emptysec.cfg spacesec.cfg raw actual expect" &&
-+	cat >multiline.cfg <<-\EOF &&
-+	[old]
-+		key = "first \
-+	[smuggled] \
-+	# quoted hash \
-+		evil = yes" ; comment \
-+	[keep]
-+		ok = true
-+	EOF
-+	cp multiline.cfg rename.cfg &&
++test_expect_success 'state-branch rejects non-hex or path-traversing filter.map entries' '
++	test_when_finished "rm -f escaped && git update-ref -d refs/heads/bad-state" &&
++	bad_blob=$(printf "../../escaped:injected\n" | git hash-object -w --stdin) &&
++	bad_tree=$(printf "100644 blob %s\tfilter.map\n" "$bad_blob" | git mktree) &&
++	bad_commit=$(echo "bad state" | git commit-tree "$bad_tree") &&
++	git update-ref refs/heads/bad-state "$bad_commit" &&
++	test_must_fail git filter-branch -f --state-branch refs/heads/bad-state HEAD 2>err &&
++	test_grep "Unable to load state from refs/heads/bad-state:filter.map" err &&
++	test_path_is_missing escaped &&
 +
-+	git config --file=multiline.cfg --remove-section old &&
-+	test_must_fail git config --file=multiline.cfg --get smuggled.evil &&
-+	test "$(git config --file=multiline.cfg --get keep.ok)" = true &&
-+
-+	git config --file=rename.cfg --rename-section old renamed &&
-+	test_must_fail git config --file=rename.cfg --get smuggled.evil &&
-+	git config --file=rename.cfg --get renamed.key >actual &&
-+	test_grep "\[smuggled\]" actual &&
-+	test "$(git config --file=rename.cfg --get keep.ok)" = true &&
-+
-+	cat >subbracket.cfg <<-\EOF &&
-+	[keep "a] = \""] k = v ; \
-+	[old]
-+		secret = should_be_removed
-+	EOF
-+	git config --file=subbracket.cfg --remove-section old &&
-+	test_must_fail git config --file=subbracket.cfg --get old.secret &&
-+	test "$(git config --file=subbracket.cfg --get "keep.a] = \".k")" = v &&
-+
-+	printf "[a \"b\rc\"]\rkey=\rv\ralue\\\\\n[smuggled]\n\tevil = yes\n[keep]\n\tok = true\n" >cr.cfg &&
-+	git config --file=cr.cfg --rename-section "$(printf "a.b\rc")" renamed &&
-+	test_must_fail git config --file=cr.cfg --get smuggled.evil &&
-+	git config --file=cr.cfg --get renamed.key >raw &&
-+	tr "\r" Q <raw >actual &&
-+	echo "vQalue[smuggled]" >expect &&
-+	test_cmp expect actual &&
-+	git config --file=cr.cfg --remove-section renamed &&
-+	test_must_fail git config --file=cr.cfg --get smuggled.evil &&
-+	test "$(git config --file=cr.cfg --get keep.ok)" = true &&
-+
-+	printf "[old]\r\n\tkey = first \\\\\r\n[smuggled]\r\n\tevil = yes\r\n[keep]\r\n\tok = true\r\n" >crlf.cfg &&
-+	git config --file=crlf.cfg --remove-section old &&
-+	test_must_fail git config --file=crlf.cfg --get smuggled.evil &&
-+	test "$(git config --file=crlf.cfg --get keep.ok)" = true &&
-+
-+	cat >emptysec.cfg <<-\EOF &&
-+	[] k = v \
-+	[old]
-+		secret = gone
-+	EOF
-+	git config --file=emptysec.cfg --remove-section old &&
-+	test_grep ! "secret" emptysec.cfg &&
-+
-+	cat >spacesec.cfg <<-\EOF &&
-+	[ ] k = v \
-+	[old]
-+		secret = gone
-+	EOF
-+	git config --file=spacesec.cfg --remove-section old &&
-+	test_grep ! "secret" spacesec.cfg &&
-+
-+	test_when_finished "rm -rf copy-repo" &&
-+	git init copy-repo &&
-+	(
-+		cd copy-repo &&
-+		test_commit init &&
-+		git branch src &&
-+		cat >>.git/config <<-\EOF &&
-+		[branch "src"] note = first \
-+		[smuggled]
-+			evil = yes
-+		[keep]
-+			ok = true
-+		EOF
-+		git branch -c src dst &&
-+		test_must_fail git config --get smuggled.evil &&
-+		test "$(git config --get branch.dst.note)" = "first [smuggled]" &&
-+		test "$(git config --get branch.dst.evil)" = yes &&
-+		test "$(git config --get keep.ok)" = true
-+	)
++	head_oid=$(git rev-parse HEAD) &&
++	bs_blob=$(printf "%s\\\\:%s\n" "$head_oid" "$head_oid" | git hash-object -w --stdin) &&
++	bs_tree=$(printf "100644 blob %s\tfilter.map\n" "$bs_blob" | git mktree) &&
++	bs_commit=$(echo "backslash state" | git commit-tree "$bs_tree") &&
++	git update-ref refs/heads/bad-state "$bs_commit" &&
++	test_must_fail git filter-branch -f --state-branch refs/heads/bad-state HEAD 2>err &&
++	test_grep "Unable to load state from refs/heads/bad-state:filter.map" err
 +'
 +
  test_done
