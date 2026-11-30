@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796049137;
-	b=LrdNd78ecnf/2uAT3XnWdxrsR4IsdNwrnxUu6zurpVW3lELWfslILhIPFjJYqAj0MMec
-	 jqVwSx48tT09TTuj5QL+W44BAQ/m1Pm34AfdotxW4Y0Nh3oTkizwIRwD//0fhIXpEIVfK
-	 0eQzxZrDQgAZY0mv5feBxIkIVnBJxAZG+ssXCvlgl3w121Gm7bt9OZwdmr9jHoHcq4GqG
-	 W6LsB2sYtToIhXXYhvA3nwxgAln7KQCHnba2/LZpax0LXzKQ2JJvw/1pRqqyBnn4BPOcX
-	 UqyROa+rg1FWR3FD5vCTpepUh89s2mHh18N++Tub8JzKgsGBvC4FfxibVu5voVl9sNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049137;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796049590;
+	b=OSkm20tXWHCqZl5cvHX2awHCE3y6PcGZCk1exwANOXuLMbwHXh4e8IQ9Y2Usa5wGHMO2
+	 XipUCSBN8GBLp9QY+fnO/ZeItZI5DzOGh86jpdOXqb0pnXV+5WlE+Z+uMF7S0JAXqpzfg
+	 hYS3AaOUmOreSUt922XNiire/ZnoU7XFn03ZjaeJGig/YxPfCu95DaZBDE2EHmnVUI60c
+	 bttMnpM4cD4z26wbSyms7TSA0f84RJ1oini0+J4CVwPWyRtFlIJYWYN83/XsA5XMPyedM
+	 tHqvDkYW/HzFIseDwH85QDwKjWWxNujs4+2Cn1YnxMDPzJizTD48xQ4tn//HzH1yhdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ge9cGbNKRgAqOP2kv3Ndz8AJA2SH0YFzW5l+R8oKO/E=;
-	b=j/pG95uShIBvsmnDp6RGvQixVbRXQCNYpnaBBwUEuJA6Q7TNXC4Rb+6iRY6UdwgPnC6R
-	 FtR/4ZPQAxpTCEw//vUEVI0ZPhy6BpEXem58yY7KP1ycf4JhlX78/LxieTqTlR5Xgjoqq
-	 evbW+gNvYDoVK3FwJKxGIPRvM8Xm6JPtqKgOe2unJb42hxr+9vpGITOl+iYTgmZW+fqSf
-	 exEO+GA7xzrAUra2tlkLIAG2Osc+4zh4x9bZgbp7d3S8r7Wj5P3hHaGhjLlo0NkaVHlCp
-	 5dIC1htFy1OGBjl85VJytbW519V5QwqodZ0UY03I3KYKJ2L2oUN3fbeEC9u6T51gVKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yc3vPpOSWzLh6NarlVF4C2p7tssjFjGZozjFQUzTvwA=;
+	b=pVwPdQqm1ANV954xaGnadf91gfrhu3YsV93sMTs8F6hnx1pCTKy9s3yxqLrOaJBIvuRh
+	 NERgnOjNn0sVvu51L7LstyaxijqEnUqIU3qweXS21kqeIVjRFTeJfZLWKI2swLaZqCKqH
+	 nL9MHgphOix8meFLuN8fXeh4maQ2MHk7TkJrQu4bPMr0p/22CpgYxb/VqUSnZ65wPvsBT
+	 FX+2JTWojaEvdI5dvk4XTLvClpuGrmWitHCOI3WjTS7LvpgkZgyB90tIsHz9GxE9Fum7k
+	 xR5h07mWFZB8rIU21X90/rtyO16D2/wgnp0VtPdZl5saOR676txiAmbwzjSy1OVeQjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhk8m+Mw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z0Fxu/SL";
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094C9606A338
-	for <git@vger.kernel.org>; Mon, 30 Nov 2026 14:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094C9606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0D8606A32F
+	for <git@vger.kernel.org>; Mon, 30 Nov 2026 14:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0D8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhk8m+Mw
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cddac941ed1so4710937a12.2
-        for <git@vger.kernel.org>; Mon, 30 Nov 2026 06:32:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796049136; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lr/d298yyK5pmU306swjeQv33rqQYwYKYi/8wLT3t4pss02sJBg0H4mGvhr+flADVO
-         icqDknCD+VY++lbeb0O8gLKTj2EKYhdNSSn5SIN2lkojp6tjPOnEULdU4OENSa+2Lr04
-         kkrtc3zJ6keUhEnp/a3s4D41R/bLh984S3Zg7W6ikc3z14cF9e0ScJKYL9qU2zKEI/KB
-         ixVKIdLaJKjQ8Ij4ueURk+q7JDu4aeC6dtO2AlC/pxzwkg0yX2P5Lou79Ht1ZsKRghAA
-         rjTNJFGTTIJ4/F55Sg+YJVaWXv3LMSMH2wBl5Nm9UbaiLju3pLiXs1iKbmZUUXeJw61D
-         syIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ge9cGbNKRgAqOP2kv3Ndz8AJA2SH0YFzW5l+R8oKO/E=;
-        fh=eTbup3dHWFgd5UZJ4cdzvJklmut1XZ6A08VkPoZlo1k=;
-        b=d+gu2PikJASGao0JZ08+vlscO5k6p6U8CPLLmtu4u7/dvJdTnLiu3+IrOqBrOrbMEB
-         Ln0udjSV1MWT9zfL5GW4M0Yt8YksEcvzsXET3YMejDqxmFcXa1H3XiHBbolIsVIuBbXg
-         ovalme0Uoc9r1mDzDz9gnXFjU/91vUjd5Niwtmjr3aLFXWjJ7Ee1921QX5wZ2vGAAn+0
-         +ZtdnZoRN2lFSd7MAn4zbfLaeH+82fPY65ZCzByL6YCEVl1Jm2PQWgPMaWnoXsnmmtJg
-         pVQ73SzDZK/SGgQP5Ptes6qHTixRQpNTrKbuS9xBxrh9UJq7gYRHbDawYWonUKGld5Gt
-         D3eg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0Fxu/SL
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ae85e3685cso74451651fa.2
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 06:39:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796049136; x=1796653936; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ge9cGbNKRgAqOP2kv3Ndz8AJA2SH0YFzW5l+R8oKO/E=;
-        b=lhk8m+MwVYtNcffRx6eJmyW1b4Btf6284g4L7p3DMZTR6iu4NaaL/T+IuT8pj+pAf/
-         99cNJeHevTNJrrGnJYJDbpJ05W+iPDBDEWnKbuY9dzAeZTTuqEF9e8LhdQl1aHiGKMYe
-         QEe7xMj3GKJDn42KpuL219HHfdQ12ckH3D+9OKJm+f8R508yhVolVRGwYNjKSldBXxAW
-         3d1/cv0Vubc8MxWjI1ISzdTLPnu4xfkBAAJD81bDmw8yC7bBVDH33GEIqWyIKUJc62XR
-         DlW2H1N0Qrkp+opht6Xx4CXQdGjWzDXljQKO4hrhiMWrQku9zFOIpbW4Nk+BjIGUX2MJ
-         6Ujw==
+        d=gmail.com; s=20260707; t=1796049587; x=1796654387; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yc3vPpOSWzLh6NarlVF4C2p7tssjFjGZozjFQUzTvwA=;
+        b=z0Fxu/SLWfJx26JmzQP32KhpOAwwDhRRmBdxdXJE/fqeD2H616lM6B/hR2FyZ8kaMt
+         HE+1dEeaKHWHDUxw0hWFzgIFC/OG14t6xGNllMyRQdzWeompjh+5r7omAzESdNF7WJ0L
+         MhyNcQtKTLaNd6W2tjdyAvOgcGDA4nRQRF1bFJkuKSwVF7OG2GmIHFkDd8B7usSsoJKG
+         E2OmNGoQFrBRwJ1FPqXPHVvpwBH/YyVD/5cb7x8d4w81GIa5WrM1oJHU5cLqY3wB3gEZ
+         WHKXGW0c8PYAadrdnSn09oLk8KnqwGXjO7GheWXST3ZGHFx/8eYjUa7nByMPyoav4TtC
+         LfeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049136; x=1796653936;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ge9cGbNKRgAqOP2kv3Ndz8AJA2SH0YFzW5l+R8oKO/E=;
-        b=csv0BsmDEGXzPYiUrzVOFBg1tuqfBjTqGhPXjXsRqpGS2BFl8j2RW1kkkOfDlILRod
-         nBW4WewbQ/Zxz2VTQV/o8XtdBfc5nlwiaajA7Ynb6LBJR3tLxzrwICu9odbm5XuwxCuE
-         N4AlbN8WawYUltiV8gYV7BwQC09dnQr/8WzUTTGQi6U8piI1BDdFZCumyEPAy9O7Wgk5
-         j58QQ1O12mPV75OlNvxAZynDNbVaH8F1LaLZcydlHKP6JoRHjuD/EGDIsxTK7610E5UE
-         bawMfysTs+VLso2ts78QUfDmIeeobSOV46KVfl4+tQl4KXs+6Ahb3zDeL4UESAd1RdwJ
-         NOSA==
-X-Gm-Message-State: APuU4Z9BicJ6cLniU/6ghxVA/7BDGm9JWeulGy62yVwmriMdBTWSNcx3
-	qnSILRxzspEDvfjrHnC8+sw8R/wO229jrNzSfEERrRuDaEvxkvqbwuWHNTBfMVoB4Y1tavySlBx
-	GSZqkzZr1MB1n4bOhCfQeEaDYm05PE5A=
-X-Gm-Gg: AZFdTZdqbG6bnd3ccxWus6aYtaj9NCc+7NOJLx1Aefbp2cuib4E1lSfEU5pxgKr9/o7
-	0DDm9zaAqj3HszhnJfCQdKijaVJzWJrvVH45nqQOPTr6U793pfL1c510p7/p0Aw5Mr9kJGIF9SV
-	ScTYytP2vazoRsg9uio/EOmKYNOC3K3L5hDFxF2XG1QcxykpCB0aWh6NHb5N2bmjkSHJ8pZEqkF
-	xuJaCKFoQk2b1T7NnH67UjbSthKVzNN/8Q/gLe8OWwzbr+nRnR+FDkvfpIEZV0Ei654hgCi5eeM
-	G9zF/zAIplKvvc5BTkansi8JHLNJf8Qm0drfw+1Sld+sQQhDz76aQr1J6dOc0jtNvsqq+/OTHLx
-	iX+oOcChRZd4mKXmT8womQRP/Bz5tQxY3K1cXZuv+HvhewdYIvnUqunU85tIxMWdAFVxmjEcSGj
-	oGzpHZFaRvaNfYqQ8bGl1hqRG+gMaz4ogM0igJA/mIYoeJgis0fZvSJD6pHG05ZsKg
-X-Received: by 2002:a17:90b:2f8f:b0:3b3:ba43:54c3 with SMTP id
- 98e67ed59e1d1-3b41c942998mr29988261a91.33.1796049136132; Mon, 30 Nov 2026
- 06:32:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796049587; x=1796654387;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yc3vPpOSWzLh6NarlVF4C2p7tssjFjGZozjFQUzTvwA=;
+        b=ohpJMe24CH6jrj4nPl9qluS/a/+PzRIvwbk8IxQfVg3RKEMlXCdJhtxMvtKN7sck9v
+         37qoeCvnEH/ztqhsNiIaLJTjtGgqXHhkL9EPFu7Cllf6extXAPgbePE0eqe8KNtC0aBD
+         JayVHTgyhSKClSxBh34pGJrgDz/P4/QtfwGPw3P2yi7mcV8YpD+LeRh/lnd8O9Itwlha
+         WoOUqqJcYXFsfJst0ehh2cls+yqHczO9vy8a1kTracGVMLH+ejgO1mOfbrF7g9UqlbOC
+         nPqfBLW5F6OgwVifgbrjPTfBkc2wfj5g9QxMLbUFsZbMxSAs2GA96lYrkJ3IdGmlWzlZ
+         ALCQ==
+X-Forwarded-Encrypted: i=1; AL+hErH49wfbTXqnmc1+sApa4kWzj9Wh8LiAPTCieHUWMlwCvag1wYptCr4ljWYLvPl3Z5c1iyE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xQbWpand2OBgKRVBNtKvB/csVtVlnjv1LTSQBCOINkjW/vz65
+	kxiX35ULnACnC8fxt1Uw6h0dqhgS2qtNov7K9vgaMlOyF4qWdtR4tBjV
+X-Gm-Gg: AZFdTZeRNQ4fBF7RRhU6gdSslJnlke66rAvW6uFcm8k7fSJsXwGPrXiPa/1bApVFuew
+	NwGAxDpY+kflunV1c3Bqt4iAcCcmlHe5GeOOuYZ8YsXsZiz2jIALlX4aVSBQEZWJLxpCyjb5A8W
+	GnhHxuYMcuU87rz8/+XnU1z5W4B7vlwgVnAExrCdmTDZBILoe1RFG1JaTcHENv8HkpMjdbU1JFN
+	kgc7svb4gN5IzsBxihnx4nPoQWjpuFJBNKcNaeTLnFoVdzCyDAD1Fxuulr66GcTBnir/kA+yRf5
+	To6/lE9kHO4hXuyDyzbxZW+/Bi0PpVQ6vuDqSOIp+xgCBpQBs6M/b+U1S5YCsqpfzhqFvaWh2Rc
+	fbqrNeImdTyaiyrtg3csehgmr2ZwM2rTPU/4H6/a1U2USTp4JfUVBQQbhjKB5UrAoPzOxyN4T0F
+	Eg50/iApe5+/BeM2Ppn8apvrollYRFjrxX1/R9QSbuZHeNM3i0lxulkLpFqq8Lp5UV7A4JSlDDL
+	wodwReufCwMIRptDpYIis7i7rMCcIf3m/guE12nOySfsAEe75PeA8s1j2GRZiTAcRTyzmbFMvSL
+	eUzA+bNx+I0i2Fk8n9jI7qwDvpHP6WthOJkNuLla7Pj+K8ceQRkgb2NGqFX2+G28i/3Wd379ycA
+	AqOi5aOXvvJ5PVEb8lu+KB06fmEJW
+X-Received: by 2002:a05:651c:a210:10b0:3af:acfe:6ca6 with SMTP id 38308e7fff4ca-3afacfe6e0bmr28139941fa.23.1796049586889;
+        Mon, 30 Nov 2026 06:39:46 -0800 (PST)
+Received: from ?IPV6:2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f? ([2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad644140b5sm61815094f8f.17.2026.11.30.06.39.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 06:39:46 -0800 (PST)
+Message-ID: <644b3ff8-7443-4887-9cea-b649a9382fe1@gmail.com>
+Date: Mon, 30 Nov 2026 14:39:41 +0000
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,176 +92,210 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2250.git.1791384721919.gitgitgadget@gmail.com> <pull.2250.v7.git.1794843180501.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2250.v7.git.1794843180501.gitgitgadget@gmail.com>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Mon, 30 Nov 2026 09:32:05 -0500
-X-Gm-Features: Aa3M54rfnc2VlzgiN0C8sh0mjgXCsUWPS-v8YRcI6rEIzI3DHoZB4EAB2T7ZvaA
-Message-ID: <CALnO6CDDQ9o0CBKLSyBOu+PN3ugyApiLevYjxmjn3_gw1S-XLw@mail.gmail.com>
-Subject: Re: [PATCH v7] doc: add new detached HEAD state guide
-To: Julia Evans via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, 
-	Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>, Julia Evans <julia@jvns.ca>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Phillip Wood <phillip.wood123@gmail.com>
+Reply-To: phillip.wood@dunelm.org.uk
+Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other
+ worktrees
+To: Toon Claes <toon@iotcl.com>, Aniket Gupta <aniketgupta3001@gmail.com>,
+ git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>, Junio C Hamano <gitster@pobox.com>,
+ Nikita Bobko <nikita@nbobko.com>
+References: <20261123103911.98860-1-aniketgupta3001@gmail.com>
+ <20261127173252.7794-1-aniketgupta3001@gmail.com>
+ <87qzg2r1wj.fsf@dev.null.iotcl.com.invalid>
+Content-Language: en-US
+In-Reply-To: <87qzg2r1wj.fsf@dev.null.iotcl.com.invalid>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-I think we may be nearing (or at?) the final version.
+On 30/11/2026 11:31, Toon Claes wrote:
+> Aniket Gupta <aniketgupta3001@gmail.com> writes:
+> 
+>> +static char *branch_used_elsewhere(struct repository *repo,
+>> +				   const char *refname,
+>> +				   const char *head_target)
+>> +{
+>> +	char *path = NULL;
+>> +
+>> +	if (head_target && !strcmp(refname, head_target)) {
+>> +		struct worktree **worktrees = get_worktrees(repo);
+>> +
+>> +		for (int i = 0; worktrees[i]; i++) {
+>> +			if (!worktrees[i]->is_current &&
+>> +			    is_shared_symref(worktrees[i], "HEAD", refname)) {
+> 
+> By reading the comment above is_shared_symref() I've noticed this leaves
+> a gap open. When a branch is checked out in another worktree, but has an
+> ongoing rebase or bisect, it is not detected.
 
-On Mon, Nov 16, 2026 at 10:33=E2=80=AFAM Julia Evans via GitGitGadget
-<gitgitgadget@gmail.com> wrote:
->
-> From: Julia Evans <julia@jvns.ca>
->
-> Add a new guide (`git help detached-head`) to help users who
-> accidentally end up in detached HEAD state without understanding why.
-> Make it dual-purpose so that it can also be used as the DETACHED HEAD
-> section in `git-checkout.adoc`. The result is a shorter guide that
-> covers more material than the previous section.
->
-> This fixes the following issues with the current DETACHED HEAD section:
->
-> - Says detached HEAD state is useful but doesn't explain why
-> - Takes many paragraphs before explaining what detached HEAD state is
-> - It's common for users to accidentally end up in detached HEAD state,
->   but it doesn't explain why that might happen
-> - One of the UI improvements in `git switch` is to make it harder
->   to detach accidentally, but that isn't advertised.
->   See 7968bef06b (switch: only allow explicit detached HEAD, 2019-03-29)
-> - Too many confusing diagrams
->
-> To help users who end up in detached HEAD state by accident, explain
-> the following, making all the explanations dual-purpose so they also
-> work in the context of `git-checkout.adoc`.
->
-> 1. What detached HEAD state is
-> 2. What the risks of detached HEAD state are, to help show folks that
->    the risks are pretty limited and there's no need to be afraid
-> 3. How you might end up there accidentally (or on purpose)
-> 4. How to avoid entering detached HEAD state accidentally by using
->    `git switch`
-> 5. The options for getting out of detached HEAD state
->
-> The framing that "Git considers commits that aren't on a branch/other
-> reference to be garbage" is taken from Steve Klabnik's tutorial
-> https://steveklabnik.github.io/jujutsu-tutorial/branching-merging-and-con=
-flicts/anonymous-branches.html.
-> It's funny and it's consistent with the way Git uses the term
-> "garbage collection".
->
-> Co-authored-by: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
-> Signed-off-by: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
-> Signed-off-by: Julia Evans <julia@jvns.ca>
-> ---
+Good catch.
 
->  Documentation/Makefile              |   1 +
->  Documentation/detached-head.adoc    |  65 ++++++++++++++
->  Documentation/git-checkout.adoc     | 129 +---------------------------
->  Documentation/gitdetached-head.adoc |  14 +++
->  Documentation/meson.build           |   1 +
->  advice.c                            |   1 +
->  command-list.txt                    |   1 +
->  t/t2020-checkout-detach.sh          |   2 +
->  8 files changed, 86 insertions(+), 128 deletions(-)
->  create mode 100644 Documentation/detached-head.adoc
->  create mode 100644 Documentation/gitdetached-head.adoc
->
-> diff --git a/Documentation/Makefile b/Documentation/Makefile
-> index f8dea4b395..5892f48b06 100644
-> --- a/Documentation/Makefile
-> +++ b/Documentation/Makefile
-> @@ -54,6 +54,7 @@ MAN7_TXT +=3D gitcore-tutorial.adoc
->  MAN7_TXT +=3D gitcredentials.adoc
->  MAN7_TXT +=3D gitcvs-migration.adoc
->  MAN7_TXT +=3D gitdatamodel.adoc
-> +MAN7_TXT +=3D gitdetached-head.adoc
->  MAN7_TXT +=3D gitdiffcore.adoc
->  MAN7_TXT +=3D giteveryday.adoc
->  MAN7_TXT +=3D gitfaq.adoc
-> diff --git a/Documentation/detached-head.adoc b/Documentation/detached-he=
-ad.adoc
-> new file mode 100644
-> index 0000000000..36fa422753
-> --- /dev/null
-> +++ b/Documentation/detached-head.adoc
-> @@ -0,0 +1,65 @@
-> +In Git, you can always use `HEAD` to refer to the commit you have
-> +checked out. But `HEAD` is also where Git stores the name of your
-> +current branch. Internally in Git, `HEAD` can store either:
-> +
-> +1. A branch name, which is your current branch.
-> +   The commit you have checked out is the latest commit on that branch.
-> +2. A commit ID, when you don't have a current branch.
-> +   This is called "detached HEAD state".
-> +
-> +It can sometimes be useful for `HEAD` to be a commit ID, because
-> +it lets you easily check out an old version of your project. For
-> +example, a data scientist could use this to run an old version of a
-> +data pipeline or a programmer could use this to figure out when a bug
-> +was introduced. You can also use this to make experimental commits
-> +without being on a branch. By detaching `HEAD`, you don't need to create
-> +a temporary branch.
-> +
-> +But it's important to know that if you create new commits while in
-> +detached HEAD state, those commits won't be on a branch. This makes
-> +those new commits much harder to find later. Also, Git considers commits
-> +that aren't on any branch (or a tag or other reference) to be garbage.
-> +Git will eventually permanently delete those "garbage" commits during
-> +garbage collection. Those commits will be deleted after 30 days by
-> +default, see linkgit:git-gc[1] for more.
-> +
-> +There are 3 main ways you can end up in detached HEAD state:
-> +
-> +1. `git checkout COMMIT_ID` or `git switch --detach COMMIT_ID`,
-> +   where `COMMIT_ID` is a commit ID.
-> +2. `git checkout v1.3`, where v1.3 is a tag name
-> +3. `git checkout origin/main`, where `origin/main` is
-> +   a remote-tracking branch
+I wonder if branch_used_elsewhere() would better in branch.c and based 
+around register_checked_out_branch(). For example "git checkout" calls 
+branch_checked_out() but I think it really wants to know if a branch is 
+in use elsewhere.
 
-A small nit, probably not worth re-rolling for on its own: what do you
-think about backtick-quoting "v1.3" (in part for parallelism with the
-other examples)?
+Thanks
 
-> +Checking out a tag puts you in detached HEAD state because `HEAD` can
-> +only be a branch or a commit, not a tag or any other reference.
-> +So `git checkout TAG` will set HEAD to the tagged commit.
+Phillip
 
-Related: I'm not sure I understand the rules for when "HEAD" is
-backtick-quoted and not. It seems that "detached HEAD state" or
-similar avoided quotes, but the rest I'm not clear on.
+> 
+>> +				path = xstrdup(worktrees[i]->path);
+>> +				break;
+>> +			}
+>> +		}
+>> +		free_worktrees(worktrees);
+>> +	} else {
+>> +		const char *checked_out = branch_checked_out(refname);
+>> +
+>> +		if (checked_out)
+>> +			path = xstrdup(checked_out);
+>> +	}
+>> +
+>> +	return path;
+>> +}
+>> +
+>> +/* "git rebase --abort" would throw away a rewrite of the detached HEAD. */
+>> +static bool rebase_in_progress(struct repository *repo)
+>> +{
+>> +	struct worktree **worktrees = get_worktrees(repo);
+>> +	struct wt_status_state state = { 0 };
+>> +	bool ret = false;
+>> +
+>> +	for (int i = 0; worktrees[i]; i++) {
+>> +		if (worktrees[i]->is_current) {
+>> +			wt_status_check_rebase(worktrees[i], &state);
+>> +			ret = state.rebase_in_progress ||
+>> +			      state.rebase_interactive_in_progress;
+>> +			break;
+>> +		}
+>> +	}
+>> +
+>> +	wt_status_state_free_buffers(&state);
+>> +	free_worktrees(worktrees);
+>> +	return ret;
+>> +}
+>> +
+>> +static void collect_used_branches(struct repository *repo,
+>> +				  const struct commit *commit,
+>> +				  const char *head_target,
+>> +				  struct string_list *used,
+>> +				  bool *rewrites_head)
+>>   {
+>> +	const struct name_decoration *decoration;
+>> +
+>> +	for (decoration = get_name_decoration(&commit->object);
+>> +	     decoration;
+>> +	     decoration = decoration->next) {
+>> +		char *path;
+>> +
+>> +		if (decoration->type == DECORATION_REF_HEAD)
+>> +			*rewrites_head = true;
+>> +		if (decoration->type != DECORATION_REF_LOCAL)
+>> +			continue;
+>> +		path = branch_used_elsewhere(repo, decoration->name, head_target);
+>> +		if (path)
+>> +			string_list_append(used, decoration->name)->util = path;
+>> +	}
+>> +}
+>> +
+>> +static int validate_revwalk(struct repository *repo,
+>> +			    enum ref_action action,
+>> +			    struct commit *original,
+>> +			    const struct strvec *revwalk_args)
+>> +{
+>> +	struct string_list used = STRING_LIST_INIT_DUP;
+>>   	struct strvec args = STRVEC_INIT;
+>>   	struct rev_info revs;
+>> +	struct commit *commit;
+>> +	bool rewrites_head = action == REF_ACTION_HEAD;
+>> +	char *head_target;
+>>   	int ret;
+>>   
+>> +	head_target = refs_resolve_refdup(get_main_ref_store(repo), "HEAD",
+>> +					  0, NULL, NULL);
+>> +
+>>   	strvec_pushv(&args, revwalk_args->v);
+>> -	strvec_push(&args, "--min-parents=2");
+>>   
+>>   	repo_init_revisions(repo, &revs, NULL);
+>>   
+>> @@ -281,17 +369,59 @@ static int revwalk_contains_merges(struct repository *repo,
+>>   		goto out;
+>>   	}
+>>   
+>> -	if (get_revision(&revs)) {
+>> -		ret = error(_("replaying merge commits is not supported yet!"));
+>> +	if (action == REF_ACTION_BRANCHES)
+>> +		collect_used_branches(repo, original, head_target, &used,
+>> +				      &rewrites_head);
+>> +
+>> +	while ((commit = get_revision(&revs))) {
+>> +		if (commit->parents && commit->parents->next) {
+>> +			ret = error(_("replaying merge commits is not supported yet!"));
+>> +			goto out;
+>> +		}
+>> +		if (action == REF_ACTION_BRANCHES)
+>> +			collect_used_branches(repo, commit, head_target, &used,
+>> +					      &rewrites_head);
+>> +	}
+>> +
+>> +	if (action == REF_ACTION_HEAD && head_target &&
+>> +	    starts_with(head_target, "refs/heads/")) {
+>> +		char *path = branch_used_elsewhere(repo, head_target, head_target);
+>> +		if (path)
+>> +			string_list_append(&used, head_target)->util = path;
+>> +	}
+>> +
+>> +	if (used.nr) {
+>> +		string_list_sort(&used);
+>> +		for (size_t i = 0; i < used.nr; i++) {
+>> +			const char *branch;
+>> +
+>> +			if (!skip_prefix(used.items[i].string, "refs/heads/", &branch))
+>> +				BUG("branch decoration without refs/heads/ prefix");
+>> +			error(_("cannot rewrite branch '%s' used by worktree at '%s'"),
+>> +			      branch, (const char *)used.items[i].util);
+>> +		}
+>> +		if (action == REF_ACTION_BRANCHES)
+>> +			advise_if_enabled(ADVICE_HISTORY_UPDATE_REFS,
+>> +					  _("Use --update-refs=head to rewrite only "
+>> +					    "the current branch and leave such branches "
+>> +					    "untouched."));
+> 
+> There are situations where using '--update-refs=head' would not help.
+> For example when a branch is checked out in another worktree (using
+> --force), or when you're operating on a bare repository.
+> 
+>> +		ret = -1;
+>> +		goto out;
+>> +	}
+>> +
+>> +	if (rewrites_head && rebase_in_progress(repo)) {
+>> +		ret = error(_("cannot rewrite HEAD while a rebase is in progress"));
+>>   		goto out;
+>>   	}
+>>   
+>> -	reset_revision_walk();
+>>   	ret = 0;
+>>   
+>>   out:
+>> +	reset_revision_walk();
+>>   	release_revisions(&revs);
+>> +	string_list_clear(&used, 1);
+>>   	strvec_clear(&args);
+>> +	free(head_target);
+>>   	return ret;
+>>   }
+>>   
+>> @@ -354,7 +484,7 @@ static int setup_revwalk(struct repository *repo,
+>>   		strvec_push(&args, "HEAD");
+>>   	}
+>>   
+>> -	ret = revwalk_contains_merges(repo, &args);
+>> +	ret = validate_revwalk(repo, action, original, &args);
+>>   	if (ret < 0)
+>>   		goto out;
+> 
 
-> +The easiest way to avoid accidentally ending up in detached HEAD state
-> +is to use linkgit:git-switch[1] instead of linkgit:git-checkout[1] to
-> +switch branches. `git switch` won't let you detach unless you explicitly
-> +pass the `--detach` argument.
-> +
-> +To get back onto a branch, you can:
-> +
-> +1. Switch to the branch you want to be on, with `git switch BRANCHNAME`.
-> +2. Create a new branch at the current commit, with `git switch -c BRANCH=
-NAME`.
-> +   You might want to do this if you've created new commits, so that you =
-can
-> +   find the commit later and so that it won't be garbage collected.
-> +
-> +If you switch branches after making commits in detached HEAD state, Git
-> +will warn you that you might be about to "lose" those commits and print
-> +out the commit ID. You can also always find those commits later using
-> +linkgit:git-reflog[1].
-> +
-> +Here's what that warning looks like:
-> +
-> +-------------------------
-> +Warning: you are leaving 1 commit behind, not connected to
-> +any of your branches:
-> +
-> +  48c09f6 fix bug
-> +-------------------------
-
-Is it worth mentioning that we can make that commit findable again
-(and not garbage) with "git branch BRANCHNAME ID" (or "=E2=80=A6 HEAD@{1}")=
-?
-
-Other than that, all looks good to me. I do sometimes wonder about
-lots of "include" documents in our documentation (vs. having a central
-doc and having, say, git-checkout(1) refer to gitdetachedhead(1)), but
-that's not something we need to deal with in this series.
