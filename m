@@ -1,94 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139825;
-	b=M6qDLM9Ad/7jJFEDwh8QCHas19s7F4eKiz8HI2Ilo5zAHu2PkKrt2L/90twyowXzCh2d
-	 w6GYZkCw7yzGfS2bL+jcLuY1F1WsOYKKkgv2jRsk7bAMKcXYjQesXOnu4FdmsDvo5CEz3
-	 lY8OmMyGPIuTqNszTIqoMjH1zd3yxUdOwnD8EfdW2g53K3TyiHwiEyFN8IiOcGjndaE8g
-	 Y7BB8eNs0jU1YX6a/iECX6ELp01L4rN9ibdbXViqNIwz6t/5GJTbDL7wLjTXB5cnS8s0a
-	 YBEzS4qPeCWIeBU+UP5hz5INAdYU/w41M+K2HvyLDEzRkFBo0jWXinqBtP7VPe2sy5g==
+	t=1796140070;
+	b=Y8h1/jE1q3cLASsx+J9vCL8m3FFzLca7GeHmOr37mYTndExxbuA71w2z1CWltR+gyyin
+	 gkfja08K+qEfLsTjB+QFu1Q1iE9RLEC0po85LH6Q6LRaxJekVlg7t9J2y27TymoXrVZQ+
+	 /Y9gomzUSFZQ0fb5iUqP5dJKUEN3Gc14HlARTyVY1nwBFDCfPFpWba17U7y+IbFmVmj61
+	 F6WD7F+MQvcWoZr3misAySKHzQwTJ2Jwx1tmS2mn9lWOYKrQeI5D0GmxMdg9eGsdj3NFc
+	 psofK8w84g05pFFicq3fQIhR5HPil7pepd4m/XLlhGIonKVlN/5AS3tI7kUbsmNTcVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139825;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mSFhQws1YNYPgfe0nLjLbq/vfZRAjOQOOHJrxJjmARU=;
-	b=23QdttPrf1V+7CZBEarNtnbUT7B7uHGOPzcl3QQBcZfYXYeNB9sNYKK54Pi+Qfpu0IjL
-	 kGAte4X2YeVc8G+HeX/35sF2IoFhy844+6BCuHn/U3RQQirEWDCzVTyhy/sDPnBgiyViv
-	 dL0YU6tC/g/oISqDYoigD3cH9kxj8lDPrkrvqtMDZJPidF/Phsc3kSdztP2ipI8/LYTC+
-	 x0gLKvIca7LnOjxOUvwzSrssdrIH+bhzjkv7nsnf9uhww/6TWmG3xRgdNWaqs7+/5OcSA
-	 BnnRvTCqBBmLIDRsgBQ9nqyYQQ/noR/+1nd2toVAakQaGS1eDHpiip2cpvUGpKyz+Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140070;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Xp9BZ92DO856NgpbOO+Xn/n8rFsOe7+ww0lSYtg7mZE=;
+	b=IjjFIsKS/GgI+NwSAc0qIfKBYiIgnxaKR+7sSMveM9N/q6/qWg8B7rqw39HagFCRISYH
+	 kPhYJBYMdCi5CWnkO4W3H7NU3btyh4JA+GIbbn3hXRYK/tC4RN+okWL/1EK188iIz/5aK
+	 wd/DxDcD7s3V/pSSeXEnpc4TlFALW4Ga1LnbJ7Lt8mpstD84hKjH66NihlSCX3ysLW6je
+	 AEWWCsDYGllByFXXTxUaDIHFFFbp8/cH75Xw4FjosOBcqV5Vz/Z/9BT2D3okKDRslvLgs
+	 bCnJLj+8h6lAyEmBf8sqj0UnaVe2E68WizY5icVxZ4mo23KwMNZDW7e9pa008GAceNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDVW5y+D;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=B+bKiDPc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BOWXKTmI;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446CA606A327
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:43:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446CA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B414606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B414606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDVW5y+D
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so3717476a91.3
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 07:43:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796139824; x=1796744624; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mSFhQws1YNYPgfe0nLjLbq/vfZRAjOQOOHJrxJjmARU=;
-        b=rDVW5y+DCiHCh8X86KEEvpAwpNxqDKRWLFpaSau2Be6sbkgEwN21cnMVvwVaZSjAB8
-         CskqiA3KpxuL5CpJdex2cm/UcG+JFqRCo1NcbI8e2bbF0xmtOW8YHUWwa03YLxR58/et
-         wCnq81jG5ztPyKnOBWMpda6ZCLz0TkdZT3S85+GmJQz4P8ObLqv/fj08BJFKMHhVQGK0
-         mp+uZFC/fJdi8JGfNTbKHzskhiTu4oeb9MJHeBdSFfiQrwZarbgIQlLh8Nn4ytmp/IS+
-         CSERKFIL/viKLFikpQaKvmwvRUQS3RFUTiZh38upt0h8BjGG8PT2zZ06NhbWNmd06+3o
-         uUrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139824; x=1796744624;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mSFhQws1YNYPgfe0nLjLbq/vfZRAjOQOOHJrxJjmARU=;
-        b=BeZRGaCa89wwHWqc0nzZUdrMcuAr5ZtbHL/LJGhOaCkWMZDgy9fJIhKna10+KOE/lM
-         HkGxYhS17e3gNCTNs2WH7+h5eeFL95pfnIHqNJKdX59XMcrqvhz3oIPlGCrg/QIfADKW
-         9EdmfuxwRTRiBYx71YWXn85qhV5IbcTXvOuXmnyToXtX5mLSapHEgRqFrAIPpegpr2Sf
-         5OCBYpY4O6OTbaTI1ntBqAXgVh2vwnGzMoCC+EB7+vJ/oWWtVFnLICG4YB1EvRATvCTD
-         v/QnfCYNX13upYBXi9SA/uITTdgWbdLIPhc80SK8Q5aO/pau9SY0in6BW3FWL/LUKY5j
-         UiMA==
-X-Gm-Message-State: APuU4Z+g+QqIufwwmm6O/Ua+D9ExdeJAtELQLk6MEQaYMnXAaUZuoeVa
-	OhmK2QMCS/iptOiKmUchhVBO6Dy8G3mQk6/7g5eIzYKOPs62tjXhBz/u
-X-Gm-Gg: AZFdTZeE52mxGmAbPZIqLl/vlxmf6ScnRiBhx7t1I06hNLtJLCvfQuX8Qy16Zh6vi9v
-	/LkF8PZy2w4lJnTu2Fwx0iz+fV1fmFMzOnCx/v5EFKHCOXjc8qLG4eeNYTDk0eqmVBIv8roOKFb
-	xkVHniB/IqOXYVZtu7S6pautqKGLNDe0CLZGFT5CAkVKsaaEaOrSKwIr0KA997JVqUmW1pa8uiz
-	upXDCgWUTBcgX2nhK6aCmoTzA06qGx4O/0Qg42qBxUc1cwKqcEmY7IEJ6aGpFWj0BQ9Az4JfmFc
-	RDZLFKQ27yYvCM6XVnV0nZOK9v62QSDpfawC93GfI7gCH+lPEJnFVYNdZIkH9hylXo8prDN+bct
-	VW7U0dLsLORZC0++Vzbg0le+tnR6pLNjSljNqTdAS2reHnkCrn6/w6SrtwK6wwf4a7kGOZwyVir
-	w+ccSiWiN7lIanhT5WzYhDzBoC7+ZIW6odT1z3wuEgmHXV7U9ZT5hzRzHqWIeTYiARai4FMIhLL
-	oKZEbpbwR71oxwdMh5zPT3q9+EMS4d2OB+A2GrhNvb+1uwwGbfwEcq9y+VYcDspGUZEYPU37L85
-	sBQcbVCOgOggbpvpyZ4Ujg7mk9soWYABs3ZCuD68Kx8PbOFrwu4OtpatrEvsiiVdBDtFh+kIbmP
-	odT8ECE2gGYxu8IAL0OK3sw==
-X-Received: by 2002:a17:90b:5546:b0:3b3:c44b:b779 with SMTP id 98e67ed59e1d1-3b41c935639mr40788246a91.46.1796139824370;
-        Tue, 01 Dec 2026 07:43:44 -0800 (PST)
-Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b52dsm62591072a91.5.2026.12.01.07.43.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 07:43:43 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,
-	Junio C Hamano <gitster@pobox.com>,
-	Derrick Stolee <stolee@gmail.com>
-Subject: Re: [PATCH v5 3/3] bundle-uri: do not die on unresolvable relative URIs
-Date: Tue,  1 Dec 2026 21:13:38 +0530
-Message-ID: <20261201154338.51613-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <aw6--STmep1UZ3qy@pks.im>
-References: <20261105152842.566318-1-aniketgupta3001@gmail.com> <20261126115803.30015-1-aniketgupta3001@gmail.com> <20261126115803.30015-4-aniketgupta3001@gmail.com> <aw6--STmep1UZ3qy@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=B+bKiDPc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BOWXKTmI
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id CB1437A0497
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:47:49 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 10:47:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796140069; x=1796226469; bh=Xp9BZ92DO8
+	56NgpbOO+Xn/n8rFsOe7+ww0lSYtg7mZE=; b=B+bKiDPcqE/Dgo++9XTYpcgTFm
+	2s8eH6c1fizQhGMDrMnY2d6O6KkBkLh9PxfbvYGUMbj50BF2CBRlB0LkVX7zDxci
+	A+jLBHnsBPmti/nxC4+SGrdQ6PSIu0snW9JeRfmnUIBvaRGQfTFrJ40ra9ZJUimf
+	EwhSInZ0RMUBgcuHgSd7rKaisQXRAQT+rk5q3ddsG/E4ptbWIQSz+ITmV5YXFKYV
+	GG2KXCqdxw8YN/w2a3YKay9bOmx38rbtzVRExYAbJX6Ff3sbx5GsW7bIFMslw49R
+	tnUZKKWn68N7LB8EMn/bCqd4OAtGPCffNKlW4nULz/Ts/WJQj2k+oLC9EXEQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796140069; x=1796226469; bh=Xp9BZ92DO856NgpbOO+Xn/n8rFsOe7+ww0l
+	SYtg7mZE=; b=BOWXKTmII3bCSu0HzLP6zzVNhvjT5AIZzt2ax5BK8n0uVvd5MQA
+	bKoWUzrq/7EoStZx4GSsejF8Skz+lWHGVWl1KZWOuFeNPwv8+HK6oVfh7MgH/HVd
+	tmxxl3q3YH8y2LFI4ds5Fms4JxyY2B9c/mDzJRjnxJZPMdIDr/T078+wijdPTEXM
+	BlxSmKB/Ry16Rg9gEioEwWXbcCvMI0mKOHllBK7IdmOcRZzRaBAevRI3SJgqORAK
+	PgbT8+9QtGxZgAleHOCsir/qsN0yeMi6Eetj71aDdgCUt94G+kOLv9Umsj9FktaT
+	o7HzVDd+uXy0xI0MiWrop2CW4l/QLqR1pqw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796140069; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:eFBkm1DsBeP0xyi+FzZLhT39PxuBYyT9hDqGVFjAYyXIoYZ
+	1UGXPspnubhYX9h5XSnmSM7e74AJTk0YH5XnYKvAfG+1bY5t9ElWdKD7gSlO2P78
+	WXNB2/RKKDxM8q1HL164E/PA2etLfbsdUqV90hlscNYXqRB9smPjNXueLZO4pQbf
+	xNVPubKIzPwnqN3Sfy2hzIjhZ2xW3COvyaa1H3APLdDykObCgm1nhf1elQqpP8Z+
+	cZLXz6l077WsllywU7aKtZFUc57mDMSG8n6p2MWQaiA0oG1m7s6LjW6PGHFcJxXa
+	mvvitsKl4lb0j0XWllzxXrgg5pSN7bjrY93s7cw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:LpcHc2e69d5ZSr4wU3WE8QdmMbgZq5TaOiFcN1SvkqQ=:vFJD9p5Uzy3ymeM1/IRZk3hlmlSrs5pIrraZce7XtBw=;
+X-ME-Sender: <xms:JewOaxmoqnYh6wP-0JbHnMuFzRGhLSn3yKTbQf1gqOyTjGKZXxMvXw>
+    <xme:JewOa0QAjjCQrctbYRPAreON6zGSgx6eMA39FL4O0UEDswgMlt6h8eVcHS0Hr4hGB
+    v726QP0GhSFmHvPDd31Wefro_5tjtG5SaoRJikoUiV_Q_CIz3tG5qc>
+X-ME-Received: <xmr:JewOa1A94au5JxVW5PeGtLfyznn26qEjkcmoVr75f8il1Xm9p0FdWkhCxUQH0hc_4HJCVQ>
+X-ME-Proxy-Cause: dmFkZTFaJEmliM/vL9YTObyCcOA/NNfqGom6Jng0z/0tVgsSdvzPPjsldcKTdugUnZyPIK
+    mvFOuGOhCHjB81vPXVeUyH4QZ/xe9IJAKqUZRuXow5n/1xO0S5UXvfvc2on7Q51iys1yb7
+    kiax7D5rUUZXSrTz/WfabshvuVmDWkOSIF9WjZE3WkDl9lZbHqXaBH6fB8ryOrhCdGx5Tc
+    uFiuvQtt+VCUJtwXtbHR+GISOVBEb5T6caleiOALKNdeZ51rVbFOpoyVSL9w5FMf3xkYle
+    ruufNW3Kg+BJ4pFNsUQm/P8WYahdNB7mFZNGZB7fgpa59LbQbp+2zz0L3ZkYs5aoRTrafa
+    +4rKM7oOqE1CtMCZXYZgavY9OsdfEW/fJMbqiZegogzgtumWVigQjwP5zdLvmGI6ePc1Y2
+    NWb+6pY8SaAMhiibzRSeiUzhGatTehNLd1GbsbYAPKrGuN7f1p0htUcSTEeFvfVTFoxgUd
+    bgeKsGsS6Mgf2ivxhYCh5LPFJb/CqjLWzFIiWsJ3aTwMVOWvFXeGVDGZaeUMAQio8nzATp
+    05eZKuuAzp/i0mD8o+o4wjoaPkmKVGrU4yJdHtOeoP4cxwtl3GdYZj4NAc9NQpW9/wwkH2
+    gtgs1kL/GU7c6QQ5DKlNo2+mMiG2dIGRiAaSb2oY4gq5t9GvJz7QOsQFgkiQ
+X-ME-Proxy: <xmx:JewOa7R-h1pmiBLaxNX-SeXdn_2x77KIxjqGa4SKA9UKWUobRtTN0Q>
+    <xmx:JewOazom2JdViAd3LGpvcQUm11hE6QG-Gx8dXjumcA36hiSLiInH0g>
+    <xmx:JewOa9zjaW2TdVjEttpy7URVa8LBPM2Nd7o94Y76HmgRiHGhEMPE_g>
+    <xmx:JewOa4K2cP0Hs04V4WdReMqq_1jEL1hObawp0GYMIgr4e2dZxpi4_w>
+    <xmx:JewOa8s8tZSd3XC9tLoT8GYnXHC8AvRSoRVv6f8WYtrnh1Q6e51vUKzG>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 10:47:48 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id d6e6b122 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 15:47:46 +0000 (UTC)
+Date: Tue, 1 Dec 2026 16:47:43 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Harald Nordgren <haraldnordgren@gmail.com>
+Subject: Re: [PATCH] history: squash the commits not in the upstream by
+ default
+Message-ID: <aw7sH9-JCd43kCDX@pks.im>
+References: <pull.2463.git.git.1795633401382.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,33 +123,33 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <pull.2463.git.git.1795633401382.gitgitgadget@gmail.com>
 
-> This is now weirdly inconsistent. [...]
+On Wed, Nov 25, 2026 at 07:03:21PM +0000, Harald Nordgren via GitGitGadget wrote:
+> From: Harald Nordgren <haraldnordgren@gmail.com>
+> 
+> "git history squash" with no arguments refuses to run and asks for a
+> revision range, even though the commits to squash are usually the ones
+> on the current branch that its upstream does not have.
+> 
+> The subcommand added in 6fd039c984 (history: add skeleton for squash
+> subcommand, 2026-09-08) started out on the list as "git rebase --squash
+> [<upstream>]", which folded "@{upstream}..HEAD" when given no argument.
+> It moved to "git history" to take any range, and that default was lost
+> in the move.
 
-I had added the removal in v5 because of Junio's v4 review. A bad URI
-left an entry without a uri in the map. For a list that a server
-advertises, the clone then reported the same bundle a second time, as
-having no uri. The check for a missing value didnt come from me
-though... it landed upstream while v4 was in review ("bundle-uri: handle
-NULL values in bundle lists"). It cannot cause the second error: a line
-without a value in the server's advertisement is rejected earlier, and a
-list file with one is rejected as a whole. I agree that it reads oddly
-that the 2 cases differ. How about I drop the bundle in both in v6?
+Yes, but isn't that a good thing? I wonder whether it becomes too
+magical when we start to assume the user's intention like this, and
+users may have a hard time to recover from such an operation. So
+honestly, I'm not sure that just doing something and hoping that this is
+what the user wants is sensible and I'd rather prefer to keep the status
+quo.
 
-> This change also raises the question why we error on a broken URI, but
-> not on a broken creation token. Maybe the creation token isn't needed?
+I am of course open to have my opinion changed in case there are good
+arguments for it.
 
-I did not change how the creation token is handled, and a broken one
-warns like before. It is needed for the creationToken heuristic and a
-bundle with token 0 gets skipped. Making it an error feels like a
-separate change... how about we leave it?
+Thanks!
 
-> In any case, this could have been avoided if we add the entry to the
-> map at the end of the function, only, after we have parsed everything.
-
-I tested this. The function only sees one key at a time. If another key
-of the same bundle, for eg creationToken, comes first, the entry is
-already in the map. Adding it last fixes the case where the bad uri
-comes first, but if creationToken comes first the clone still prints
-"bundle '<id>' has no uri". It made sense to keep the removal.
+Patrick
