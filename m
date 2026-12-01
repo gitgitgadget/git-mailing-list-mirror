@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.7.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167173;
-	b=Z04PTkH6qEaiYqGaifgBZIc/8icgXlNsiGTvrRg0SCO5VWbPkDYNzkal7TuhXpxb0rP5
-	 0DHR/gQk/peYpo/BnlVxCYByoz74wkUSi8EbwzE5D7/jt7qKWkX6QGIoUiVvj257m/AcS
-	 shqgtpQFEyZJ1zhIhlB5rjbnI/y0/vCv8niHVctyHypGSfpo/GRrwjuH7o3hp3fEKxHo/
-	 3vBq7wNgUDpYtzbMg+gmQEtpGn/hm6BqVK2rDxiiGHD3VerFR9Aj2ISFh67Pgkm0bYvBI
-	 NsH32f99aEX5h/+Ph6WST8Eo3Ct6ueHSx3/RrhzWKR9paQJaH+5650w52sz+qdc5aMQ==
+	t=1796169489;
+	b=vYnISc72UDWirCrjsuF44cO/qNmaJFjmLrR//y4MzQG4uKKAI2e6UKVmnVVzun6PAOMS
+	 oiqkTOGYMSXcaijW3GPcHvbCUvB1UTO2JI2rZnNMSKbluTd8VwpQqMNbph33xkeA+M/mW
+	 I1XfX0aSRTsOYFf0xzj1NlB/9uXEryDqsOEeeU72MXjF71a+uw4T2w7ViPS4SFONxRwle
+	 3Smh4RX3xy2X7SP9d9e5SpBZVvdPOZUBVQo0v6UZ4EOOSmRvwYlvEgKOjWln1m2y0IZfk
+	 F95fbAMrIQ9Fc7YTM2GYDQPyUfV5v5HFAuIXVXQrOdpmUYoqgGYLpeIjMFtZFYY6cpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167173;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=YKjQccknYcYF4DW3iX6B6SvefoO6lGT6ZZspOGzgrWQ=;
-	b=RO5D++IyVfArohHduFgS6RLnW9gQPIwbKFGTwSC6LdR99XD04keFGXKwMaZNXUL4bceh
-	 JIDkGNGxL0BmJ4V0hIR6JPfYUqz4iPJ3LgzD3kdY1w3YYP/k1Mk1rCw1FvpxX367670uy
-	 SOSMrLfyOT6Pue7WFCP+pp8Ikebr2N2n+4FUPGjcVrWJCA34udgoqIXn0CMECjEgRcRtd
-	 UhQe6pWkrKqfKOpE83zbNsfc0trvvK9uAUsr1QbEae7aKz7umr5irOV1RBTjjQhL41tLX
-	 weoOdegwE6sbmPRMly0/hLn8xhkRPWOrrnFeVY9ZDWMa4SxPudyq9Ouy1+yyiRdL+tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169489;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kC7cudhThE5O0PE2E5jsCe5aTSQ5DQhpUq6Ebw2rqKM=;
+	b=gUyflC4UQ8RHPuiy0bUyhE6iN5nbB80nrHNecugxzQPRa6NTgHAr7RbHiz9rFY8tbVLX
+	 2VijZSOalqalnJs/dpH81ceTGFbNKlsWtWG2kqyI92nuTZrxIUdsqOcNS4ePPpbX+cR8E
+	 3EXwv5XNkl2MiWzFcX5aUYpAKnF864Xlqkh3bq3WIUgaVxEFLQDUzDbr+f4mgz2Hf1/yo
+	 w4WGCITzFTWNzoTawBIEUEOGKPQmiPQNMLnZJTDzu4qTLwbkODnjilktCq+q3vd6n66fI
+	 WvvEyBqnsrgE28QZlJcOT6OEitKKBZGW+acn37/v2++A3CYnMpqgVO8L6R36JY3Zzpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crustytoothpaste.net;
-	spf=pass smtp.mailfrom=crustytoothpaste.net;
-	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b="UEk1K6/2";
-	arc=none smtp.remote-ip=172.105.7.114
-Received: from complex.crustytoothpaste.net (complex.crustytoothpaste.net [172.105.7.114])
+	dmarc=pass header.from=lfurio.us;
+	spf=pass smtp.mailfrom=lfurio.us;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b="f7/Beo5J";
+	arc=none smtp.remote-ip=157.230.60.252
+Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64365606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 23:19:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64365606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E37606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 23:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20E37606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=UEk1K6/2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
-	s=default; t=1796167165;
-	bh=Gm98Rr+nTbNmE3jP8WdmE7B7+sqP5s3zBxzAQ3uaLb0=;
-	h=Date:From:To:Cc:Subject:References:Content-Type:
-	 Content-Disposition:In-Reply-To:From:Reply-To:Subject:Date:To:CC:
-	 Resent-Date:Resent-From:Resent-To:Resent-Cc:In-Reply-To:References:
-	 Content-Type:Content-Disposition;
-	b=UEk1K6/29d7OqAq5e0WHhKEq8du00+Alw6yXII2oRaWgM3CdmmwplK3+oY6lR+hQE
-	 ic8obxVg2uo1jhOEtG21nuKzJrhH634Gj1L5SNvSm0BZmnHeSGV8zMSL73V3/tKSF0
-	 mdXjbVqCC2EnCEw1TDiRlA/IZTOw89dl0eFy8I4WCCcyRauQamtV/qav110d+DKQ5F
-	 GA/JhnTp6thtMOcWD6K1yrsjCofvmiIJfx/FuyKQJznNw72d49UOEG335ZxNEFq5OU
-	 uugFPI3a+fNwVHyhy2w+QXGqKKEdulRlUg3kFYa9SzuV/IHy/U9hqIEludMpd2HpkN
-	 u+hC1ICPhIUZAORS9Ym6unBTpdg6Qelgp0iHOcSSv6PaRWtOIrbNHBFXMoXkZgcA/j
-	 /dMIwfxNstymt37JF4Lm5KzCq6JbNUGEg+d5WK8K1AYzZr5EA7PFb+enRGgTWY/fyj
-	 UCLOYVClLcC7DuHqrT0GMqMiQ1gVcyCiJbHQ1y6okPB8C1b1QSQ
-Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:7c88:3a44:d23a:1092])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by complex.crustytoothpaste.net (Postfix) with ESMTPSA id 264E1200B1;
-	Tue,  1 Dec 2026 23:19:25 +0000 (UTC)
-Date: Tue, 1 Dec 2026 23:19:23 +0000
-From: "brian m. carlson" <sandals@crustytoothpaste.net>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH] setup: use SHA-256 when experimental features are enabled
-Message-ID: <aw9V-9vK1ut5MggZ@fruit.crustytoothpaste.net>
-Mail-Followup-To: "brian m. carlson" <sandals@crustytoothpaste.net>,
-	Toon Claes <toon@iotcl.com>, git@vger.kernel.org
-References: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
+	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=f7/Beo5J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
+	t=1796169488; bh=wyzEu3zDG0Oi2quYcCOt/oUczMu38FqSOD5ol+81p6g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=f7/Beo5JyHPjCMQDrLQtluduA19nmTmFkA7Kxo3jjlVCIJftxSI//+8k9rAZoUf2p
+	 JXZV8oVA2h6vlMx50e4l341pvmLBWlEJoS7uQKWQZ/No6y69uHifpC3GgUc/tQwEL9
+	 QMghzdb4GNgBHv0KKqLlHtkXhQg2gF7D+gpOWEWI=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id D4B32640AA;
+	Tue,  1 Dec 2026 23:58:07 +0000 (UTC)
+From: Matt Hunter <m@lfurio.us>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>
+Subject: [PATCH v2] doc: gitignore: rejoin related paragraphs
+Date: Tue,  1 Dec 2026 18:49:52 -0500
+Message-ID: <20261201235723.1920134-1-m@lfurio.us>
+X-Mailer: git-send-email 2.98.0.rc0.260.g8fecd35053
+In-Reply-To: <20261128071613.3386188-1-m@lfurio.us>
+References: <20261128071613.3386188-1-m@lfurio.us>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -72,93 +59,108 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dfekXErJUD9RThE/"
-Content-Disposition: inline
-In-Reply-To: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
-User-Agent: Mutt/2.4.1 (2026-07-04)
+Content-Transfer-Encoding: 8bit
 
---dfekXErJUD9RThE/
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Commit 0f0ce0762503 (doc: gitignore: clarify pattern base for
+info/exclude and core.excludesFile, 2026-03-28) added an explanation for
+interpreting patterns found in ignore files outside the working tree.
 
-On 2026-12-01 at 06:47:09, Toon Claes wrote:
-> In 793b14e1c8 (setup: use "reftable" format when experimental features
-> are enabled, 2025-07-04), git-init(1) learned to create new repositories
-> with the reftable backend when "feature.experimental" is enabled, so
-> that users can test the format that is planned to become the default in
-> Git 3.0. The SHA-256 object format is also planned to become the default
-> in Git 3.0, but "feature.experimental" does not affect the object
-> format, so new repositories still use SHA-1.
->=20
-> Teach "feature.experimental" to also make SHA-256 the default object
-> format for new repositories. As with the ref storage format, this
-> default can still be overridden by setting "init.defaultObjectFormat",
-> setting the GIT_DEFAULT_HASH environment variable, or passing
-> "--object-format=3D".
->=20
-> Signed-off-by: Toon Claes <toon@iotcl.com>
-> ---
-> With the release of Git 3.0 being planned, I noticed SHA-256 isn't
-> default-selected when "feature.experimental" is set. This small patch
-> fixes that.
->=20
-> This follows what Patrick did for the reftable backend in [1], which
-> made "feature.experimental" select the reftable format for new
-> repositories.
->=20
-> There is a related topic in flight, bc/setup-default-hash-algo [2],
-> which fixes the default hash algorithm not being applied by git-init(1)
-> in WITH_BREAKING_CHANGES builds. It touches the same area of setup.c,
-> but this patch does not depend on it and both merge cleanly together.
+This bullet is somewhat complementary to the preceding one.  A reader
+may use them to better understand when patterns are interpreted relative
+to the repository root.  However, by inserting the bullet here, it
+breaks up a sequence of a few more-closely related ones, added in
+1a58bad0144d (gitignore.txt: make slash-rules more readable,
+2019-06-04).
 
-This seems like a sensible patch and a sensible default.  It looks good
-to me.
+Move this bullet down below the "For example..." text, to restore the
+original sequence from 1a58bad0144d while keeping the bullet after the
 
-> diff --git a/setup.c b/setup.c
-> index f9c03b6c47..d4c263d599 100644
-> --- a/setup.c
-> +++ b/setup.c
-> @@ -2850,13 +2850,16 @@ static int read_default_format_config(const char =
-*key, const char *value,
->  	}
-> =20
->  	/*
-> -	 * Enable the reftable format when "features.experimental" is enabled.
-> -	 * "init.defaultRefStorageFormat" takes precedence over this setting.
-> +	 * Enable the reftable format and the SHA-256 object format when
-> +	 * "features.experimental" is enabled. "init.defaultRefStorageFormat"
-> +	 * and "init.defaultObjectFormat" take precedence over this setting.
->  	 */
->  	if (!strcmp(key, "feature.experimental") &&
-> -	    cfg->ref_storage_format =3D=3D REF_STORAGE_FORMAT_UNKNOWN &&
->  	    git_config_bool(key, value)) {
-> -		cfg->ref_storage_format =3D REF_STORAGE_FORMAT_REFTABLE;
-> +		if (cfg->ref_storage_format =3D=3D REF_STORAGE_FORMAT_UNKNOWN)
-> +			cfg->ref_storage_format =3D REF_STORAGE_FORMAT_REFTABLE;
-> +		if (cfg->hash =3D=3D GIT_HASH_UNKNOWN)
-> +			cfg->hash =3D GIT_HASH_SHA256;
+    "If there is a separator at the beginning or middle (or both)..."
 
-I was curious as to whether this would actually ever be set to
-`GIT_HASH_UNKNOWN` and therefore whether this would actually work, given
-the conversation I recently had with Junio, but the tests you wrote
-answered that question for me, so thank you for those.
---=20
-brian m. carlson (they/them)
-Toronto, Ontario, CA
-Speaking for myself only
+text that it builds from.
 
---dfekXErJUD9RThE/
-Content-Type: application/pgp-signature; name=signature.asc
+Signed-off-by: Matt Hunter <m@lfurio.us>
+---
 
------BEGIN PGP SIGNATURE-----
+ Changes in v2:
+  - Only move the "exclude sources" bullet (below the example), and
+    preserve the original order from commit 1a58bad0144d
+  - Link to v1: https://patch.msgid.link/20261128071613.3386188-1-m@lfurio.us
 
-wr0EABYKAG8FgmsPVfsJEHwMSWKIh6KBRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
-LnNlcXVvaWEtcGdwLm9yZ1DOjAcs/2ObYfyhUpsjdexgMgIQZq8v3xTeLBfuHB2o
-FiEECCzmip28ZfuD0cORfAxJYoiHooEAAGV9AQCQWHq9Ezbvky8g6a7e+WAUwOar
-FZcLz/VAEfhFNPj2owEAwYfYiL3KuQP9kYUSS5/Eh7gz3DIcgCQTbLN1Za/MlQY=
-=0p8B
------END PGP SIGNATURE-----
+ Documentation/gitignore.adoc | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---dfekXErJUD9RThE/--
+diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
+index 7979e50f187e..a4f32f76acc9 100644
+--- a/Documentation/gitignore.adoc
++++ b/Documentation/gitignore.adoc
+@@ -96,11 +96,6 @@ PATTERN FORMAT
+    particular `.gitignore` file itself. Otherwise the pattern may also
+    match at any level below the `.gitignore` level.
+ 
+- - Patterns read from exclude sources that are outside the working tree,
+-   such as $GIT_COMMON_DIR/info/exclude and core.excludesFile, are treated as if
+-   they are specified at the root of the working tree, i.e. a leading "/"
+-   in such patterns anchors the match at the root of the repository.
+-
+  - If there is a separator at the end of the pattern then the pattern
+    will only match directories, otherwise the pattern can match both
+    files and directories.
+@@ -110,6 +105,11 @@ PATTERN FORMAT
+    and `a/frotz` that is a directory (all paths are relative from
+    the `.gitignore` file).
+ 
++ - Patterns read from exclude sources that are outside the working tree,
++   such as $GIT_COMMON_DIR/info/exclude and core.excludesFile, are treated as if
++   they are specified at the root of the working tree, i.e. a leading "/"
++   in such patterns anchors the match at the root of the repository.
++
+  - An asterisk "`*`" matches anything except a slash.
+    The character "`?`" matches any one character except "`/`".
+    The range notation, e.g. `[a-zA-Z]`, can be used to match
+
+Interdiff against v1:
+  diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
+  index 662632bdefc9..a4f32f76acc9 100644
+  --- a/Documentation/gitignore.adoc
+  +++ b/Documentation/gitignore.adoc
+  @@ -91,25 +91,25 @@ PATTERN FORMAT
+    - The slash "`/`" is used as the directory separator. Separators may
+      occur at the beginning, middle or end of the `.gitignore` search pattern.
+   
+  - - Patterns read from exclude sources that are outside the working tree,
+  -   such as $GIT_COMMON_DIR/info/exclude and core.excludesFile, are treated as if
+  -   they are specified at the root of the working tree, i.e. a leading "/"
+  -   in such patterns anchors the match at the root of the repository.
+  -
+  - - If there is a separator at the end of the pattern then the pattern
+  -   will only match directories, otherwise the pattern can match both
+  -   files and directories.
+  -
+    - If there is a separator at the beginning or middle (or both) of the
+      pattern, then the pattern is relative to the directory level of the
+      particular `.gitignore` file itself. Otherwise the pattern may also
+      match at any level below the `.gitignore` level.
+   
+  + - If there is a separator at the end of the pattern then the pattern
+  +   will only match directories, otherwise the pattern can match both
+  +   files and directories.
+  +
+    - For example, a pattern `doc/frotz/` matches `doc/frotz` directory,
+      but not `a/doc/frotz` directory; however `frotz/` matches `frotz`
+      and `a/frotz` that is a directory (all paths are relative from
+      the `.gitignore` file).
+   
+  + - Patterns read from exclude sources that are outside the working tree,
+  +   such as $GIT_COMMON_DIR/info/exclude and core.excludesFile, are treated as if
+  +   they are specified at the root of the working tree, i.e. a leading "/"
+  +   in such patterns anchors the match at the root of the repository.
+  +
+    - An asterisk "`*`" matches anything except a slash.
+      The character "`?`" matches any one character except "`/`".
+      The range notation, e.g. `[a-zA-Z]`, can be used to match
+
+base-commit: a018953688f1b10bddf91bff8747068f5f4746a4
+-- 
+2.98.0.rc0.260.g8fecd35053
+
