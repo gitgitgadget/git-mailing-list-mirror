@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796123428;
-	b=1+fvnb9WePwgVkSXdc8v4Sn9D8cd+rd1onKR7ESYkq33Ky0cNcqpGuyTOTBeRdmVdXHC
-	 BJ+BTcpe1B9UCbhku8DGf0CPV0PImqaPa9b4mUBTrdpVPZuFgsZotg31prcdP5xzADrTf
-	 cMIZeClcLX5K4TdO4oW52+rdjXWHfwojNKKlhyd1dwLISIp0Uy6CIMy5xHYgzKpyQRUk+
-	 Ph2Bi48LuKyUDKui9cap8LMvcoAqI5LbLGqnkeOCqu04UHj6RKmeA/jklChtSzJ27Uf7U
-	 L2fuvA7g1bZk9eubtuTD1O5SCTbEIyfQC6w1zpz8HGdG0Qu7Q4ylXN9WhNN9Nx4kbfw==
+	t=1796124607;
+	b=uFfdSdsm5BeuaKPrxEopXp8Dk5d5e7Ns5Ro0nl1GDYrj0AqH+YqeGgd2iEeY7pY/NQBx
+	 XcyeqywqtN48/lIwaQOqfl4JMUCiBnBcY7GcRAySeIZSNsuazqvQc1YVEpaNludA2PfeU
+	 WKyfv3GxmtdAy9ikL4zxXzhyhloLCUFDL4R7HQi9hCt6uNc8T5kg32D5hS2eNsEl6auY3
+	 nCj87l3thrtGSnJy2x0aTgVM+KZ35qiiSnJsigM8VGpcCo9BV7h4oo/EXiVr8h/6y5dpB
+	 p4sdT6hXyc6L+KWNtb0Kr82GT47eDghsB0YtQ/Zj9ia+iNt7STvazTK8g+qlKQsp23w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tJ7R3PSM+vLH4nWcH513Tn7MzYXLQlM0M0HQopCrBzM=;
-	b=LDY2P9XWrUHmyRgGgHaEGYrIfDeS05+326mYZTJjUd0t687y3bKSBNztHKbLihjBfbUn
-	 jeyrmK8EBFxY2fd8EgcJPxNy/SUCJhBs930x3uzpoe5RFFicq5zZvQzBQuAxsY9qtoEgu
-	 SW3F34RznRRLcwZRwpsr7H4Gul5sn2uc5HPNIYQ6yWpADSten1sgAXxJYEKvBUC17FR0c
-	 ple7eoNcjS7a6tzq6eVmPb7S3Vhr6dGJ7zSaMn/EgumhL7yQoswOMsbfHoFA4lPOi3MIE
-	 l6a6VMNAsnwzK6NR3UrzJ3h1tTGoCT0P3Tw1FtKUMpVA6ID9rQI6kQE7MJHm36l7UAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124607;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=MA/dXuQgHaYdEO6mMUQ1CkZZrTTZTFCUdd/kZI+s55o=;
+	b=rxAdS33M0ab8WqUqDEWM35tcaweFpeNaBoPr6sCURlSxNeH16OJFL+Zjlncx9kcLYpTK
+	 7XZD9SdCgHwpq0ZpM8DGl1fBtFe7hSRlS9Wszv9isXJ7+UxLsuc+Uj8kSrKBI08h9aTfo
+	 7o04puGI8Qj4ek9FXcvrPbDbc/p08fbkgu+dp1u8NPTFuyhnLZClR+9foKiZgS6NgNfpH
+	 qbXxzxEpVIi9JN3yhX9JccDRvNmV4ue7GtmY/FF4s++sHQmAwSb/w5zqMZYgZb8BMMD+B
+	 Qwq4sCGY8xAPTk8F46m1T6hlZ3fggx+OoTUNZ/75NxSMemA2eDcL0O39pgyJ4SB2dlQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyR1erAa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CAj0rkrH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
+Received: from sender6-pp-e107.zoho.com (sender6-pp-e107.zoho.com [165.173.180.107])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD72606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 11:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD72606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7E4606A32E
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 11:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7E4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyR1erAa
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso19500722c88.0
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 03:10:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796123427; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nXmUTDvE7VHJWqz21G5cPKorEcA+p6xF0N0VW9jDbV8l1RLeZoR2SXZh24HLQRAaGG
-         lwApI8CO498lVrU0XeNUlRjifhu9R1C5j0S8gKbNBlmaZ9DwESs5ulFRAMRyoCiSwOyp
-         eWZTzh7q24yeWOfVQv46snpkxfGkf58pXgEQncl4ei7x0vcwzRHe5zRhU0wVqXAZzWxC
-         YwFynOb239z4HXWGU0bvA6KehRO8ikeMohK2ISp/GreFfH8puFRwE0lhusitRF9X2rFk
-         aAY9R0UUWV4IoTbzjjpGXynFpzUMYehFSDcoBU8tGG/kXi350T82wY/QgbDHdkGnLaLA
-         kKxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tJ7R3PSM+vLH4nWcH513Tn7MzYXLQlM0M0HQopCrBzM=;
-        fh=IlT1XuPZ17vC4UxFpc73tDcz2vFGmMA4AluYUro87G4=;
-        b=fL2PXCsCNcwe5PKb4yPPnxK6++8cA9dEcfO+ogRyYakySq4rNevz/pneQFOmhp6pO/
-         VUcPRI6nGea4Z8Q1ryMqVAU/G3v8lu2bn1qOhOa2S5nwYJrb5xVffBntHNDAwPs5I1oL
-         pp/OqQQFStz/oL1KtkRxTdO+Sg0oeYd+fJYNqgvEIzy3QkCdAjJIT873OCjffNIjl+Tu
-         IZCRB1TrAzI9ScqghCAX99Su7xxhEtIRGXr7I7ylqzmaSpvvzl6WLtmAIHtxLKmYzAPf
-         7EitEE4ikpuD6DdW1lGzbuyLKuWXNJuJxN2hYC47FtYcdCIx2WRstlAezQhsBdm4ZVu4
-         fYtw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796123427; x=1796728227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tJ7R3PSM+vLH4nWcH513Tn7MzYXLQlM0M0HQopCrBzM=;
-        b=vyR1erAaLxg9o8mheTia3HgRUqQTVZbQr752AkftoCQZW0JbILyZtiQLAjiDX/fHbZ
-         cm9VLBN2R6hUEVahQWq5GTVgAtpj+GlwKzAocO+VxqQGY4JUvpATeN0W9W4oU8tKGa2J
-         5EArDg3SCcJAGlEo1FCZwTyF7xHs55jlaSZI9UMobyk/0SKjXzZP1bwml48bXPzYAhM5
-         1pXUljjaGYQ4PnA9lxwJBDhgNdcjR1jwgNfjKBVZelrGqbOThji1WbwlMvDjTkaIUvKn
-         e3B07B/IUvOe7aaDVTvL9YmuK7D8YHQEgOxFlJv1c7xKJDNRixo+S8cN4DIUG4rKHNbt
-         F55g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796123427; x=1796728227;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tJ7R3PSM+vLH4nWcH513Tn7MzYXLQlM0M0HQopCrBzM=;
-        b=uaHRrOCf3eEs9vXniDWe+5KBQjvNBd2OKaCx0kfASQcQPyIzXszlTc+fp/eRc9jbeL
-         NNt8C5z9Sh0fF2eJ0Wpfqmc3eLFItWX5nycG3QuxyxFeX8cqkQuZzb2/8lnXefxwMyvi
-         D/R5osPWkxVEs3PnOuzgYydeouydLz7HDpgpM01MKlxp1UJRxSl8K/m0cmnw7PX+KNls
-         WPDaUBWWzuBbKU4K+XxLCmAdvjOYxOC4BRURyrvGFyiMGx247oypaFkgTFm/yNaffNa3
-         b8johb9T19ZjkVOLj86Z5ITLjUZI5JHc+pBjzWoIeIQZhI9yZfaZTTUp/Iw7gZUCgVkZ
-         Qx4Q==
-X-Gm-Message-State: APuU4Z/DSHefUyXOK8rLluky/47P2Oh2nr8fMbKDaY9IXDzEoV9Y1wiU
-	O1Q6tgmvjng2DgAwrI0gf0UYSbFfQqsTZzvENMHHqJEeVEvo/A01Icc7PazZqRsAIpKRS3TXhOi
-	ZI9j+NZf4qwLDF3QWXwnAKGvBx6rk9iw=
-X-Gm-Gg: AZFdTZfQteeqSrFDdVJY/IP16ZJ+dvr9V81PL+U4qETDRaLeMrEp89V69an9pw4jxL0
-	ELxiTxpBAHqI5XftAaXNAvOmnXo39eSNmL1Zo524Vy7lrzp8zJRsinimcXTTKV1uj+mZt5Pl96K
-	TOFlnRQhAyqHlnHD3+7yzoU3kus9IFTw1ec6htu0NmgCpChCgygLzsYqKNrEhAI7Gi2W7syj1kx
-	ll01wcuqVa1GeEjtZUEE80GDSTbqz4vSDCNH7CoM6a+YxG63VSKsN5jFKhQCZQuExz9ZP9OQUF0
-	pbB1KV235c9Z5asLlO/FX6P3AoDnlXJdy9Xx/VCJyKBi4b5zMMRc22/tn1iLAvqhcVaHsa9DzX3
-	JaA4P+FWYt7uQgJJCmcwGEljrSJVcu9pZKQNn6TfcSZXOrHa8JTdiIwbtjDCMnkhXaMFwK8NZ+c
-	KNeYOTWoeEiwftxA9eILxXg48QB+pOqu+3Gy48tAUN3PIsmo4frVLCJGw5oiqFB/IMHnqD29Osr
-	56whw2L7LoRJu5eCunRajb8TeaW0UbhVZsAkPlv4hR5VA==
-X-Received: by 2002:a05:701b:240b:b0:1b5:c1c7:6a4a with SMTP id
- a92af1059eb24-1b5c1c76b44mr329898c88.25.1796123427408; Tue, 01 Dec 2026
- 03:10:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CAj0rkrH
+ARC-Seal: i=1; a=rsa-sha256; t=1796124573; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dbYkQkFkD92bfUK84NZbDpYliGUaK0Pz2u2MmmQfmp5vZzzjGiwsf1Q6DM+S04UqBJQiz5D+ksbn821J2yOGYlp7X4+rC2yAxd6k3ZyEN7WjoIjKQx8ndziRcgYTDHwvWJiW/84phV4YkYvR83gdohyLWXfHKiiZXUJZ6bj09fM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796124573; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=MA/dXuQgHaYdEO6mMUQ1CkZZrTTZTFCUdd/kZI+s55o=; 
+	b=Epu6NFSGYeJ3kcAzx2s29oFhPaKADHS5rFjsQMXZdLiGiGRebbsERo+vkKixiprscapx7hS0pTkmMtFBLdJVTFZkuycRkOJ2XtUiWclc7ihh+OhP5j23wuIPlLSJXFAe21TQBUhNBhyxjmYYeIAT28M3Dmr3diXTOkZPcCfPxG8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=adrian.ratiu@collabora.com;
+	dmarc=pass header.from=<adrian.ratiu@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=CAj0rkrHir6J0V8LC3MbIJYETVD/Ca+OOrjbDl92p4jwCm1n04b6TMJm+K6ZUd/uwJoVQ3Tq50yjtFRZK5pruRF29OBdKLbousbnUcEnPGbQUGxpcLDFEAVOlCz8fnyL0kMn2AyYsdZg3C/ZicPdItRPL7sva/k39X7O/Vi/Rds=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=MA/dXuQgHaYdEO6mMUQ1CkZZrTTZTFCUdd/kZI+s55o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796124571066373.9891582731658;
+	Tue, 1 Dec 2026 03:29:31 -0800 (PST)
+From: Adrian Ratiu <adrian.ratiu@collabora.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, "Eric W .
+ Biederman" <ebiederm@xmission.com>, "brian m . carlson"
+ <sandals@crustytoothpaste.net>
+Subject: Re: [PATCH v3 3/4] object-file-convert: match tree, parent and
+ mergetag headers by key
+In-Reply-To: <aw6CIb_2kc_f2vAP@pks.im>
+References: <cover.1794932695.git.adrian.ratiu@collabora.com>
+ <cover.1795455594.git.adrian.ratiu@collabora.com>
+ <ed6dcdd93dde4294ad940e501b52f44b43d41be9.1795455594.git.adrian.ratiu@collabora.com>
+ <aw6CIb_2kc_f2vAP@pks.im>
+Date: Tue, 01 Dec 2026 13:29:24 +0200
+Message-ID: <87jyltxmqz.fsf@collabora.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,74 +69,40 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-ks-ci-long-test-hang-fix-v4-0-f117badd2e13@gmail.com>
- <20261128-ks-ci-long-test-hang-fix-v4-1-f117badd2e13@gmail.com>
- <CAP8UFD3V8hb+uHzCeEP1Tx8+kPi3rWyrTP7d_4QerJ6XPn+CtQ@mail.gmail.com> <8427f816-2d04-460e-8909-f0740724f2a5@gmail.com>
-In-Reply-To: <8427f816-2d04-460e-8909-f0740724f2a5@gmail.com>
-From: Christian Couder <christian.couder@gmail.com>
-Date: Tue, 1 Dec 2026 12:10:15 +0100
-X-Gm-Features: Aa3M54pfhWazUQOIJzD1ciLR2aqy2AelF8iOVSV3foYcg2Oi3RXTjtQaVAtpcis
-Message-ID: <CAP8UFD3XPr_rfv6dui4ExLnhRkmyL71bqT1POwVHiGqigVO60Q@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] test-lib: run EXPENSIVE tests one at a time
-To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Cc: Git mailing list <git@vger.kernel.org>, Harald Nordgren <haraldnordgren@gmail.com>, 
-	Junio C Hamano <gitster@pobox.com>, Patrick Steinhardt <ps@pks.im>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Tue, Dec 1, 2026 at 11:14=E2=80=AFAM Kaartic Sivaraam
-<kaartic.sivaraam@gmail.com> wrote:
-
-> >> +                       continue
-> >> +               fi
-> >> +               if test -z "$waited"
-> >> +               then
-> >> +                       say >&3 "waiting for another EXPENSIVE test to=
- finish"
-> >
-> > This and the message in expensive_lock_unavailable_() use `say >&3`
-> > which prints to /dev/null when `-v` or `--verbose-log` is not passed.
-> >
-> > This is not an issue for CI runs as `--verbose-log` is used then. But
-> > someone running tests locally without `-v` might wonder why their
-> > local run is stuck.
+On Tue, 01 Dec 2026, Patrick Steinhardt <ps@pks.im> wrote:
+> On Mon, Nov 30, 2026 at 03:43:24PM +0200, Adrian Ratiu wrote:
+>> convert_commit_object() only enters the "tree ", "parent " and
+>> "mergetag " cases when something follows the space.
+>> 
+>> A line like "parent \n" falls through to the final "else", which
+>> rejects any line it does not know.
+>> 
+>> The next commit makes that "else" copy unknown lines unchanged. Then
+>> "parent \n" would be copied into the compat object instead of being
+>> rejected. Worse, a "mergetag " line whose tag starts on the next line
+>> would be copied together with the unconverted object ID in that tag.
+>> 
+>> Use "<=" instead of "<", so that these lines enter their own case and
+>> are rejected there.
+>> 
+>> An empty "tree " or "parent " fails the length check before
+>> parse_oid_hex_algop() is reached. An empty "mergetag " leaves a tag
+>> that doesn't start with "object ", which convert_tag_object() rejects.
+>> 
+>> This doesn't change behaviour: these lines are rejected as before,
+>> only now with an error saying why, e.g. "bad parent in commit".
 >
-> Indeed. But I kind of assumed anyone wanting more diagnostics would run
-> with '-v' anyways.
-
-People might not know they need diagnostics as a script waiting on the
-lock looks just like a slow EXPENSIVE test. And, when using `-v`, the
-output is around 20 times (60 times if `-x` is also used) more verbose
-than without it, so there are good reasons not to use `-v`.
-
-Also under `prove`, `-v` is not even allowed ("verbose mode forbidden
-under TAP harness; try --verbose-log"), and not sure a lot of people
-use `--verbose-log` with it.
-
-> > With Meson, or when running scripts or `prove` directly, nothing
-> > cleans test-results/. So a lock left behind by SIGKILL (including the
-> > OOM killer) can still be there days later. The same PID could then be
-> > reused by a long-running process of the same user. This would result
-> > in the script silently waiting forever.
-> >
-> > In such a case, printing something even if `-v` or `--verbose-log` is
-> > not used, would likely make it much easier to understand what's going
-> > on.
-> >
-> > So I would suggest sending this message, as well as the "running
-> > anyway" and "removing stale" messages, to stderr instead. There are
-> > only a few dozen EXPENSIVE tests, so this should not add much output.
-> > The subtests in 2/2 that go through the stale lock removal would then
-> > need to expect that message on stderr though.
-> >
-> > The message would also help even more if it included the holder's PID,
-> > for example like "waiting for EXPENSIVE lock held by PID 1234".
-> >
+> This almost feels like we could've added some tests to verify the new
+> behaviour. But on the other hand, I'm not sure it's worth it to verify
+> that we have a slightly different error message now *shrug*
 >
-> Okay. I guess sending to stderr doesn't do us much harm either. I'll
-> prefix it with a '#' to ensure it doesn't interfere with TAP.
+> On the other hand, the mergetag change sounds like a potential
+> regression that could have been introduced by the next patch. So maybe
+> we should at least add a test for that particular part?
 
-Great, but don't TAP parsers only read stdout? If sending to stderr, a
-'#' might not be needed.
+Yes that is all correct and we do have a mergetag test in patch 4, I
+just forgot to move the test here when I split the code from patch 4. :)
 
-Anyway thanks for working on this.
+I'll move the test here and reword to clarify. Thanks!
