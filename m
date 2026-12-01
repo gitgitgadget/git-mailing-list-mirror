@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100998;
-	b=q2HtckHHdxTH8we28BfIWyhrccHxZCPwyAD6wfcrCAVLBI8/wkeNjKBKiUxf/cLbMqux
-	 FniZS4oiiSGhHsG/KHVTbAnx8ybIJXxXyD86HQIjCvmLZahrYBPgT/knN2CpsGQ3UuET0
-	 yyFsbISGePNk39/WeAvMdwSetjNOEv3C6WsRV5lN+JF3UKRsLPHWLuoPsFScnnPllGSX4
-	 LfhWadKCdYGBaUxsTOjz+PqkuiwaRP3vMNZdrwTC9VqqhpctbOFPFw3sG8ztXRcpfmV/z
-	 arf111pUiJffiPJ8/tUXNpKLzXqt49U0e1du5VCcrdJmVa867yDPWDj9UtEUSBDuKEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100998;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=ijer/jYXdn96Os8c7l3KHUKrcXHrZ0tIS7NLgeRRknU=;
-	b=RdnGfR75qnnf+Pcp5NnDDTPGqVNkUMaxnQF7zrvbIgOtTk1QJYwnRQ4CibkKVJzkxjhE
-	 UIl168iXq/eKlbZal183WEd7IE8rc0VJxrQViUOGUtJoApil9gDMC4MvLlCCRp3fLKBIy
-	 uHDjVmg9NubiGfR3Hrrrau5fYjYQruT02KiU9FaX6t2mm2xKcAKS2eu9A+JRD1t66bbWE
-	 2C+0KM3wgUVzvlLiBV2SWN5Oqed2+Xjmwe6+zkdv8R+V3Qb8/s+lYluWm9KObWaK9Ir16
-	 rRZeVWvz4wCodtiMDGmgCc+J0E6mbfN5vgJmKavDkPfeXHSUbxiXp1gH8NnKCaUxWpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alfredscholar.com;
-	spf=pass smtp.mailfrom=rsend.alfredscholar.com;
-	dkim=pass header.d=alfredscholar.com header.i=@alfredscholar.com header.a=rsa-sha256 header.s=resend header.b=SJBBSABo;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fR0jFNv5;
-	arc=none smtp.remote-ip=23.251.234.54
-Received: from e234-54.smtp-out.ap-northeast-1.amazonses.com (e234-54.smtp-out.ap-northeast-1.amazonses.com [23.251.234.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796103093;
+	b=KYZ38i5Hv8vwXQlwt0gsrTNLa10W+ZOY2MlbuU+CXGZGsMpEH/BO3ie1w4yUb6QE0BQ3
+	 6nq/Gtp15mgsvaCWhHEAqOMvgUaFXreRT1QjlsDgybvxhAUyVu/GAeNDZVgLQ0iVQ9HL9
+	 XNsYU6sXZoybEami0YtyoCRuma6efudV/zQQVTT6cfKSYU9q8b5Z3TC9rDPCUKkEYGSC9
+	 AxDMVGtD45QUNdPsF6Jnc7SUWui9g/wdhD/FhxuaBji/ZbobLFtEGjjvF7c3YTI8vGKx2
+	 dek7ZKMY5r3CuLMN6QXlE21F1odEpkYyXLpBQb1OPfI0Qsb8a/dB0Xy2hRGORgd0/jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ABYm0cwCqi3Hc33YNvLNApm4ixTT9nMwBLhaVsL344U=;
+	b=OouZcuj4yXqUBk8moRLnoZ9A/wQ7GR6BP4onkk3f0o8Eq+ibMwFfli7nA0VA73MUrs88
+	 5BBEAsWpBXuGFsYSLGkvmsiFAIf8qyg7wBrDeEyOHjPnvirOkJNEg23TNmtbsl2HMhVV+
+	 01WU8mWkXG2gBsfbvQXxpN+jIKEirra8BqBtXIHleFz9s5xK1B3SrAuMVPbyKJeSGrFog
+	 vDKTWUTJjOSsGHJC+QlOISkwnuE9vbuRLMy2G7d8D95I+lOoSn/7lOOE+oUbYQoPI1odn
+	 ymljAVqOUyfcrbZhgh+zGMEg07YV02tLW/LqjspDpq5KsIa506K3HUbCq1JzX4LHpvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXptfBZd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C21F1606A32C
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 04:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21F1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=alfredscholar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.alfredscholar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94467606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 05:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94467606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alfredscholar.com header.i=@alfredscholar.com header.a=rsa-sha256 header.s=resend header.b=SJBBSABo;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fR0jFNv5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=alfredscholar.com; t=1796100996;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=cTynLwXayFj4RM3ZN71abo/FaYfRQ4nXirkBPxZxML4=;
-	b=SJBBSABo6Ptz1bWkVx9Afwq1A+8PqhKsxMT4yIKOkw89UPV6pRSMUFxTaoI/2OzW
-	AwxILkY/I8gSaXlx9m8hL0QFoifx4q8+XCdIxzbKCwkice6YtLR+VbVrSqON/+vWFQt
-	HlI9+v148bgGhIQz8VchhNVaWq63+RXkX1F8JOcM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796100996;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=cTynLwXayFj4RM3ZN71abo/FaYfRQ4nXirkBPxZxML4=;
-	b=fR0jFNv5TaaAYonCI/RSIUJ8ScwaTEoAob0J8MHpnw9HD9xh537N6r+LO7VdE/yE
-	9hhbZ2HgCerxdJHHvhujKJB6Dfaz1kbAsCL6Coo3LAH5w5sJ2luZhM6b87CgDhLksU8
-	TYtEUwNdUKh4N9VwHb10LngfMp5yo12NoVVLdFPY=
-In-Reply-To:
- <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
-References:
- <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
-X-Mailer: git-send-email 2.55.0
-From: Bhushan Gaikwad <bhushan@alfredscholar.com>
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH] worktree: allow sharing root files with linked
- worktrees
-Message-ID: <010601a22ff63cd4-ad6646b6-c34d-414e-ad82-1338e97b7d96-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Tue, 1 Dec 2026 04:56:36 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXptfBZd
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386a2dc17adso1130884eec.0
+        for <git@vger.kernel.org>; Mon, 30 Nov 2026 21:31:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796103092; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JDFA6pqRUm8dZFnd4YaYGrJNU5A0pwsUUB75Dqi+8VcnpTlqkv+9j3fjVK9RYYD5ai
+         Wrv3eHEQk7U0ZWHn3UcZbnyQPeFLStnOepHGAhqhVEdLmYOt9Khj08ys9UqI7pts1OYL
+         dxayVHtsVrKq6Z8XtYIGbzu8EPAI1iki+MlBdDM9nTg2lb/GlxmKhQ61JMVyxSI+yBYG
+         9iqs4GGjnli7u3TwirM8VT6wtz6n/N1srvoRGglcelTquZHV3NmoN0l3YL73XsXbM8Aq
+         OSqLHCYcM/EuTWMMtmPnG2r1Ijb8wJBa/jFpNJO0fMO+6QB1JRnyLaJNKtrLTCL8XpsD
+         jbdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ABYm0cwCqi3Hc33YNvLNApm4ixTT9nMwBLhaVsL344U=;
+        fh=CocEs8unc8Vw4TE9EPbIe13nF+3+e250UeTPFTHN9SY=;
+        b=tBWFvSrNewZoPq+wjxtGLiaqbsSpIPOWnVt0h/h089nl+VXwHXxdKv0WXb1fl+CjIG
+         BLPH3DZgFyDGBzvMj0eGHXz4sGWrQLqexEn1yfH8JUfgQYChnXo+GbtmzRB/kbatK2+s
+         M+eeesoQpbS1FB/RELdVVGhtPPyQjm2NlJU8p4uQ+0ns07E4wKoHNAaqPtE5rf4a8tN5
+         U+gXRrOyQif9g2EzYA85EZlnTj9YVgvH+f96ascwzPLBpB/SmyhPIjHXeO3C5go6feLx
+         3YeZBqpRE/4vXMXMRb8a8w5KYzWabjMGqpNonTqC6bRNavr1sFEgXKV6XfFJjWandWqL
+         5Q/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796103092; x=1796707892; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ABYm0cwCqi3Hc33YNvLNApm4ixTT9nMwBLhaVsL344U=;
+        b=iXptfBZdk3zFPsgBYolmadWpx9KYEGsr6/YOm9pPLQUu/M2VkMKdvQIyA3w7t/Q6Ux
+         Whyv3CrkLDoNrtpxH3Thgbn44WrTewD5E9qvZ8k6OUYLIH/iqTNySZllKjp/s3iOgDpT
+         jKHW4aDV8I2vwb8hzmOaOBVRhTGWIE7L1BEuPnCym2aBjri2Y6ET64XmOVheziztdd7g
+         z03y6IERSBiYoFkYcpI3V1bALZikucSe27vuiM+Esc4GPwRa8YJxUGqnkU3NwCHZRW8j
+         bph1udZ/Pxbs3J0kzohhm7cbhXlkEWaRdadMSlXYjXd5I9dLH8lekJcPS/1fU04N9vPD
+         a3iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796103092; x=1796707892;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ABYm0cwCqi3Hc33YNvLNApm4ixTT9nMwBLhaVsL344U=;
+        b=teTmRNuO0MZ/bN7FRtUCB7LjWMevV7AngdPRhAb1F8pI9En44e/D7GpAj/W+BxCNjw
+         Z26KoyeWzxSV7m74IK7yZqllBF8LLiPJ19cMultom/6ehymejtZ7ZchaXkNJlP4XSUC5
+         +D+7jk0l7a9Qs/2SjS6rwgDFuHjSId8bAOsNOImfjobJnwCZ7/NLNPeF3bpGcVwwz0PN
+         yi989L1b5IJI4iqMoiWxXTO/fHQsyP1SsWwJgDUNJoFTT5BnhqcNT4YH57oAtLhyW0Uf
+         whFn+rfH1eilS0eR0GCXMkb4T1PDqQM9TN449QSPyvUcudi0fOCAZe0PoWaxd0nUratv
+         cZ7A==
+X-Forwarded-Encrypted: i=1; AL+hErHFslqoMmAZFFr9BOAOF1YbaQdt2m5oCdquT4PpR+AnSPYDl1nBVseDqFmQnFJaCsDkFyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WqulqVcLNsUPCR8P+ja6dTrQjsAFrM1kz2fpaWm7wB18qbM2G
+	bl6JXbC1DGuC9Rp99pMmnNqWFDxo4EtfMLvIjrLemOr+18hgV8Juje0TGmd3gccIG/OF39Pr+Zh
+	KN6afyIMLyI+D0S0PU2wLlExd519SMsw=
+X-Gm-Gg: AZFdTZdlxxzoy59CU3ArQGhWV9U4p90N9df/HLt31g3sx6KaUsYPGnb421kpRa4P+la
+	LQMgL6t2JLAsExajpGyxdGT8aOUI0FQZO2mGjt3tBqTentimnFmVMwm6A6Exh/q/K7Mmrxucbvl
+	16B9vjgffqsH7Fvt6JiAzhMSFtJVbQjcn3xGU+XE8EXuMlXukY4XzXm49GNUwsfc5sQ+POKAIr6
+	7lWW+rzCdSbe9iVHaCEWTjZsykzDawT4xy8dalPrZ8AJWSaCb7xzQYWjtvP+FJJHmxXnveS2hWc
+	zq5UwqZ5Uxrcc7N6tNufNOlGhQUDdSPpXnYeDaxP84brp6U82IMbySu4mE04kH9kHqkVI3lFzd4
+	ZE1jwT1fvyulb5Z4vQ0i2M/0ltkZwHPguXqWLxl41ud6rFvW5jY46i6wS86X+u9vcaABLeWgo
+X-Received: by 2002:a05:7300:1c24:b0:384:a0cb:a6d0 with SMTP id
+ 5a478bee46e88-3856de58f7fmr57819832eec.1.1796103091368; Mon, 30 Nov 2026
+ 21:31:31 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -71,68 +104,75 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.xPZkrewUVuW98XMUGh0cBPBuvoWkxaQpnF90L6edysMNbBjldt1SqKzg3uNM7mh8rjfS9XOVFNsGmSa+6Ls1U05p6Xk3f+wjC+kjoivZGu6cqt47FRtm6f+8OXzGGuXN1XL7JhhW3r19+iFx6TmHAwh+6g8kiDuLz/p3WtnvruLIEAOkCw7zpYvoVAItQKg6:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
-X-SES-Outgoing: 2026.12.01-23.251.234.54
+References: <pull.2245.git.1795717517830.gitgitgadget@gmail.com> <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
+In-Reply-To: <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
+From: Eric Sunshine <ericsunshine@gmail.com>
+Date: Tue, 1 Dec 2026 00:31:20 -0500
+X-Gm-Features: Aa3M54qQ8ptiWJ7zT-lrn7rwLRsIwPV5w4KNqPX2tcYuSn3v5ljaHM6Zg_qKLEE
+Message-ID: <CAPig+cSLCcMzQGZggOBDnwjveKBqKuhNr5c=HFbnbvox1Fm0oA@mail.gmail.com>
+Subject: Re: [PATCH] worktree: allow sharing root files with linked worktrees
+To: "D. Ben Knoble" <ben.knoble@gmail.com>
+Cc: Bhushan Gaikwad via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Bhushan Gaikwad <bhushan@alfredscholar.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ben,
+On Mon, Nov 30, 2026 at 11:08=E2=80=AFAM D. Ben Knoble <ben.knoble@gmail.co=
+m> wrote:
+> On Thu, Nov 26, 2026 at 1:25=E2=80=AFPM Bhushan Gaikwad via GitGitGadget
+> <gitgitgadget@gmail.com> wrote:
+> > Ignored configuration files such as .env often need to remain identical
+> > across linked worktrees. Today users must copy them manually or install=
+ a
+> > post-checkout hook, which is easy to forget and can create divergent lo=
+cal
+> > configuration.
+> >
+> > Add a multi-valued worktree.sharedFile setting. For each configured
+> > root-level regular file, worktree add creates an absolute symbolic link
+> > from the new worktree to the primary worktree before running the
+> > post-checkout hook.
+> >
+> > Reject nested paths and source symlinks, avoid replacing checkout files=
+,
+> > and fail cleanly when symbolic links are unavailable.
+>
+> The limitations and design choices seem odd to me:
+>
+> =E2=80=A2 On what platforms do we not support symlinks? Wikipedia suggest=
+s
+> Windows has equivalents, but our mingw compatibility layer says they
+> are disabled unless MSYS contains winsymlinks:nativestrict, and of
+> course I don't know what other platforms do to customize the build.
+> =E2=80=A2 Why reject nested paths? A project at work has api/.env{,.examp=
+le}
+> which might benefit.
+> =E2=80=A2 Why use absolute symlinks? I suppose that might be annoying whe=
+n a
+> directory might have a different absolute path on different machines
+> (due to NFS or something)? Is it a security thing, something about
+> relative symlinks becoming a nice target for some kind of exploit?
 
-Thanks for looking at this, and for the pointer to the "Branch
-Awareness" thread. That thread is the same need from another angle:
-people carry local, untracked config (settings.py, .env made from
-.env.example) next to tracked code. includeIf "onbranch:" solves the
-ignore side, but nothing gets the file into a new worktree.
+For what it's worth, these are the exact same questions/oddities which
+came to my mind upon reading the commit message.
 
-D. Ben Knoble wrote:
-> On what platforms do we not support symlinks?
+> I am somewhat negative on making Git do this automatically,
+> personally, especially since the example ".env" is typically ignored
+> (i.e., not managed by Git at all). But that's just my opinion, so if
+> the design is fleshed out and others are positive, ok.
 
-platform_has_symlinks() is true everywhere except the MinGW build,
-where it is true only with MSYS=winsymlinks:nativestrict. Separately,
-clone and init set core.symlinks=false on file systems that cannot
-store links (FAT and similar). v1 handles this badly: with
-worktree.sharedFile set and no symlink support, the whole "worktree
-add" fails and the new worktree is removed. That alone is a good
-reason to change the default.
+I am similarly negative on this proposal. While I understand that it
+addresses a real need, I can't help but feel that it is too
+specialized and narrowly focused. It feels quite out of place for the
+otherwise generic worktree mechanism. I could imagine having a more
+favorable reaction to a proposal for a more generally applicable
+solution, however, a very general mechanism already exists in the form
+of hooks. (And, yes, I am aware that the commit message mentions the
+potential downside of employing a hook for this case.)
 
-> Why reject nested paths?
+Bhushan's alternative proposal[*] of instead documenting a hook recipe
+in git-worktree(1), on the other hand, seems reasonable. Adding a
+sample hook to .git/hooks/ might be even better.
 
-Only to keep v1 small. With nested paths, a leading directory could
-be a symlink (tracked or not) and send the file outside the worktree.
-That is solvable: reject ".." and absolute paths, refuse a symlinked
-leading directory in the source and the destination, and create
-missing leading directories. I plan to allow api/.env in v2.
-
-> Why use absolute symlinks?
-
-No security reason. A relative link breaks when "worktree move"
-changes the relative position of the two worktrees, and an absolute
-link breaks when the primary worktree moves. Git already lets users
-pick with worktree.useRelativePaths, so v2 should follow that setting
-instead of hard-coding absolute links.
-
-> I wonder if instead we could just copy the paths
-
-I agree that copy is the better default. It works on every platform,
-and it lets a worktree keep its own settings. My plan for v2:
-
-  worktree.sharedFile      multi-valued path, nested paths allowed
-  worktree.sharedFileMode  "copy" (default) or "symlink"
-
-The file is copied or linked after checkout and before the
-post-checkout hook. An existing path is never overwritten.
-
-> I am somewhat negative on making Git do this automatically
-
-Fair. It is opt-in: nothing happens unless a user sets the key, and it
-is local config, so it is never forced on anyone through the repo.
-The alternative today is a post-checkout hook that every user writes
-again, which has to work out where the primary worktree is and must
-skip normal branch switches. If the list prefers that route, I am
-happy to document a hook recipe in git-worktree(1) instead.
-
-Before I send v2, does copy-by-default with an opt-in symlink mode
-address your concerns? I would also welcome other opinions on the
-config names.
-
-Thanks,
-Bhushan
+[*]: https://lore.kernel.org/git/010601a22ff63cd4-ad6646b6-c34d-414e-ad82-1=
+338e97b7d96-000000@ap-northeast-1.amazonses.com/
