@@ -1,86 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129457;
-	b=tDOb3qCoF6GAxzSDIg1FKL2/Gz9MROfGVv5G9jy/afj947hehgb5hxyfJEorUtt/qXUx
-	 EHiBQFytjaccNz4jML2LG9WAJ8GzCTJEO+HSzuywNrxKGCkeUZV3EblGzo4gD+gxCfj/y
-	 wRN+/cYnKPtOzVGdyDne1jJn26pEE8uf92YBi20UloLqKNPDakIhu9FMKrG5QMK7JnvGB
-	 /2pOQhXuiRFgsayS+d51RuVdlzGS0Z3YA42dtuCCDHya0kUcOzBYw2jrhSWhkjulIhj+W
-	 a9HzE+r3c4x0GbCqs0jk7auEjECbZUrlNy3AWtA+TE0OpvbW3qT1XuvlgYnsFBE3Yjw==
+	t=1796129721;
+	b=z3Zv/Mh3/6ZSxbGsFvz+NadDUkfTBc71/tgO8ztaJ1bRt2tmBZFcNAQEPfwLlaYK9hxJ
+	 hAvRcZlb2jgBHwxDOVrIvagfktTWxAz+2rXRcVu/KbD2f72SRgtId9rN5lS03Iz1BQo3V
+	 MrBBgm+gIPldmTWeCYh2LdXFJbGMqLs9zAlHiRNkhfPw1FM42XsOcOX8nBD5H+wQWtC/O
+	 VQIfrHMBh72KYSNi01PRWKVghUsbmA9WgGZPFwdBX4IQkL4s8J6c8fp44b+t9DezQg8no
+	 c/rOBG7hkfiBvFzB1im64pp8EnjkbrmR+dPtWAXQC5wdMcCSzksMCVD5aKHmnhUeSnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129457;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VzRZkrKfBbSa72u1vONDu8DNher5d6SusJoNxo+00d8=;
-	b=2vVcAbBh5+zimr7l0102a9ehvb4Xwm55sv0tcPBBHBEZwAkkktVpguZ83PjLBE77lg9k
-	 Gy+/qE1ilCz40Gf2sJL6hpV/35njZcbtzKMhPZitt5CaE7QpOOJlkbMyPgWI/pjsuQ+Jq
-	 QPOwvDrlxLNqS6vapTciAaQ9ZrSdt7u5u6K0NejARsgHO7RP0Nx11lInNK+16GkDNkM6D
-	 bt7qOj+DWhDOrlxmhb6zhmXlwgTe8wy4Xn91UVuMqlSH18mFVzYqCsD6eSOWFOShcq7qt
-	 Y1KUsqYXZMgHA+Lk/k1vI9HScxWOE04m3JqkjwO49fQeDzlQ7Gh0uB6q+xP9DQsFuMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129721;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:In-Reply-To:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=My7qnyqAapRurKeb9JU/9Y28nPSQgP3YFIWrkZ0hWZo=;
+	b=nW0QI4FhcuN776Hoh63vSjqi7nnSvUavYpklsyGqS50LbRRLLWrCxVhPlEHN6k/BuTGP
+	 BcpLfm0+E5VV/7GK+RJWoo+PyIIcmxfSy07oEmIA3Q3bN9ac8j+jAngIHiEo45M+324lc
+	 yhHJqu/LL8w2in36qnSPujG3JzF2bo41w6Toh/nl5ceApJtavUU6M/9HX/O03eRut23u5
+	 wa0lM6uLknVEo462bgQKlRQmJc+cBWZmNDBwiJmuz1qtzLCqBogO9eM8JT7HOhOfwPU8M
+	 QsLyse4dqKJHxm+Wn1K083Yry5+hzkf8Ua59hPWnXO7n8O2ML7ojUVp5xAY17UpJg0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XJT0uck8;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=adamatec.com;
+	spf=pass smtp.mailfrom=adamatec.com;
+	dkim=pass header.d=adamatec.com header.i=nicolas@adamatec.com header.a=rsa-sha256 header.s=s1-ionos header.b=R5DQg4yw;
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF3C606A325
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 12:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF3C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F399606A320
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 12:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F399606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adamatec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adamatec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XJT0uck8
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so5015045a12.1
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 04:50:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796129456; x=1796734256; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VzRZkrKfBbSa72u1vONDu8DNher5d6SusJoNxo+00d8=;
-        b=XJT0uck84Y31pp4p899XrG/OdhHaC6Ok9F0gNhdzz+OGYYd4yYsGyH9Wm15Qm/x6DP
-         58RS9vU4f2ZkSW3Iy3Q2h5QiqALl6i+f+Pz2e4YpvcsRzUZlquvpbxuXzosPtMIxRK94
-         rbBaAhPIP6KsSi3eBmdM50+d6fSa/Q1jWndFpC9SX4fKUmB6aGDnBJUw5WpIWPuw9Xsy
-         RL2aUd/Q9Djg05A/E5kXH4yvMjSatq/UaUcj7MygNoHPKtFLrP1uYr7tKIZCP283Q4Y/
-         hZu0AtHOpu0Ud1VFJS0W90ev3u6dvf5wcO0hPpokiTlcFkh5TNbkMIA0prKginXJ3pjM
-         tUXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129456; x=1796734256;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VzRZkrKfBbSa72u1vONDu8DNher5d6SusJoNxo+00d8=;
-        b=ntxsnJK76AwB9FluuyBkr9f2KXMW8yXepwSkHzivRNUK6Q3pg29QdzYKZSH3t1Ryiy
-         aOH+m8C/++NQNSzTjucSfloxDPkjfJucvkYFYi7sFDIzKIlK+RArp0XPOBg0p8XWckSB
-         FyQH984pKJ+o8lm8YxDAnyG6h3XEvtQLQfrmlrNVDkEQ/D7zup78NseTgpxQEvgyITQ4
-         lQ8SBUQW152Vo3TWfU7UHLpjSLuZjW2kurD3Py/n8ykwjmyRhGTtIqip3J+DiSi0WN9S
-         CSE/j125ZTkTxjr5WgNhiYTqvLVTlAfbuSbOpqv7hQeOBlKTp6WY5FAJc/W6/10K/T/q
-         K8xA==
-X-Gm-Message-State: APuU4Z+H0LAlsUuXIqvDAPf8MeEw3KRnzdszT4G0YAqpxWnDHI2JAFSu
-	c5c9L0Wz0EC0aaiA/wjHcwSu2cfQzac8Sq/EgBxJJIr81rpYu69Or884
-X-Gm-Gg: AZFdTZcaehh2P1LhdWBsA4OHVPuGZ6D/BvmIG/BqbjQ3de0BTaxSjPloQ50ZABM7vCn
-	CZys7YlhJ42iw/qE00xNcJx5rD+arhk13HxWYJy/OQDb/ikJCHDCqY97nDYigmrD4rkfiFoC+z3
-	6I+1aa1P3ekMCJfSg+UScxILbfEQGCy+yfJj0JcDclXQqO6LXbA1ILAKRZ52nUc1dtAbEroSOrj
-	Yms9+d2lm0ftEbH0LMjYkHGAK6hmLB7SUDKqYnHTx+RIAYOTLB2hqr4o2gU+GOMYk7T2eLn4KDI
-	Gn3OpiwZKeAx15TmdNtI594KmRsFVILhkn7qCztq7D/qBYN4ZbnXT3lvrHJNMZ7ITeZ3ZCc64TK
-	0cFbfUUALs1PN3Hm0sKTDP/QbpfyX8cOilu5+KB22BOEiLE9xBANQUk3cTs0LOvHSV3Q+GC7WGm
-	xc4s8qfKTEWoXxoycwBOBjSvbAB1P/5q0iODC9/c86UetVQ0xL+s51+4xPRLx3TIsVpZTwmZ7hI
-	6L4Vez4kvfhB4TXAcVpgt4ltvhwZXZv3Lc+f8pSWvaEz96jh2hahZonDRcyRnw9WrFynwhxgSp3
-	AEX4e9xjQSKlBGE/CZk7b755OAPsh4rb8nWTVyvZyg==
-X-Received: by 2002:a05:6300:8095:b0:3f8:f792:2373 with SMTP id adf61e73a8af0-4014c2573b2mr33757063637.48.1796129456002;
-        Tue, 01 Dec 2026 04:50:56 -0800 (PST)
-Received: from [192.168.1.34] ([103.215.237.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm8004593b3a.38.2026.12.01.04.50.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:50:55 -0800 (PST)
-Message-ID: <3fba9f96-47e3-47c0-b540-92af0190fdc3@gmail.com>
-Date: Tue, 1 Dec 2026 18:20:52 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=adamatec.com header.i=nicolas@adamatec.com header.a=rsa-sha256 header.s=s1-ionos header.b=R5DQg4yw
+DKIM2-Signature:  i=1; m=1; t=1796129712;
+ mf=PG5pY29sYXNAYWRhbWF0ZWMuY29tPg==;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=adamatec.com;
+ s=s1-ionos:rsa-sha256:GS9Qm4ZBbkCQvOr+IwR0ePaffGEQ
+   iVywuOwUH5mbgRfMHrRs8K3zSOsLrsp40mnasCJysPj9BmArsIQsnhDaqW+jVpeNpY9soFtcPk1
+   96GBlUR+PnTKgg+MOYLQT5/qIEuTdp8+5NOmMTQk/S6XBcwMhUAImplWOZdDYaleTVmf77aDKXs
+   Fm3xRcjutmRyBA1HxLqOcGW9MpQWAVdDu57cYq4vP4ztJnFcbXz5wA5dFLrvzXeMqIOKiOU3w2i
+   rKMwNEk13B1iSZrtF42z/S/hpC2MDErDBPuuzONOSvaElIRtbYZ1g3Ovh0+9JWNF5XDRpeUBjQM
+   v1mpJ6ZBHx8xmQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   TUSTCeg/YmVONUlHmT3NU6ilPKBYxoNlk2Y8uZLxZ1s=:
+   My7qnyqAapRurKeb9JU/9Y28nPSQgP3YFIWrkZ0hWZo=,
+  sha512:
+   VLsMIAtHB46paVmIbTfQTr1e7/TsvkQk+YRvaWyy69p41b8lxT1zCjanD/Ydu/It2pMh8tYbhoXP9Fyh3teIlw==:
+   bFhG0MVGPdwn34/VZ1NCYNljdBMrEap0GyskjU1FAlPAD+MJ5u3EB3YcGDD0rcof7guerm2LHThyWQ2y0QRdpw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=adamatec.com;
+	s=s1-ionos; t=1796129710; x=1796734510; i=nicolas@adamatec.com;
+	bh=My7qnyqAapRurKeb9JU/9Y28nPSQgP3YFIWrkZ0hWZo=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:In-Reply-To:To:Cc:
+	 From:Subject:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=R5DQg4ywgBKLgA10OAvlwBa3NA5uPVG+ADiPBsgXJW0MGIS97BWC2uAXDZ6exp17
+	 c28R0Q5WfGr5idnHPaMK1ozGXtB1Jhkl+LL8cdx7xUxuINFviiXj8ncdzMvn2he20
+	 v3k4iZadTZP6ETYAmPdNmilPkE0rfMCF+7SuMdY0gI3pyoX2Jdar9nkkP5Lrleo/v
+	 mr73wzLSRqySlOBFi2n+QbhJBc8SFY3cDe1aIA87L/SqykuKuwAglbrODMY6l4Cm+
+	 wgrCc+bLOiePZMKaslR3akcOkKDf+L7FJ2HCMMn8jMzQziw2/udA5xlgROadsZgUK
+	 naARnE1M53Pg6kgshQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1Mgvev-1y8q8G3TY5-00p8Zb; Tue, 01
+ Dec 2026 13:55:09 +0100
+Message-ID: <833d94b8-f313-4717-8e48-48bd35a6ab4f@adamatec.com>
+Date: Tue, 1 Dec 2026 13:55:09 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,99 +80,124 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] test-lib: run EXPENSIVE tests one at a time
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Git mailing list <git@vger.kernel.org>,
- Harald Nordgren <haraldnordgren@gmail.com>,
- Junio C Hamano <gitster@pobox.com>
-References: <20261128-ks-ci-long-test-hang-fix-v4-0-f117badd2e13@gmail.com>
- <20261128-ks-ci-long-test-hang-fix-v4-1-f117badd2e13@gmail.com>
- <aw51wkqQQ8kgXkzI@pks.im> <17e17015-53a8-4887-9891-7a7f2f16ea6c@gmail.com>
- <aw6qhTYmIMTdid8U@pks.im>
 Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <aw6qhTYmIMTdid8U@pks.im>
+In-Reply-To: <as4z1SskiPyrSKIa@vader>
+To: Erik Cervin-Edin <erik@cervined.in>
+Cc: git@vger.kernel.org, Paul Tarjan <github@paulisageek.com>,
+ Patrick Steinhardt <ps@pks.im>
+From: Nicolas Riebesel <nicolas@adamatec.com>
+Subject: Re: fsmonitor (Linux): edits in subdirectories of a renamed directory
+ are missed
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:n7fIMfKIwPAFYuL9BJbPvH9wFxob2ys84H+qe61WudEQq3SXxme
+ 2C/HXYS4CEhhZVpzYKpUxuPsOMBg1KfD+ZhdmAWl1YNJZVAUn7ZisGuEWuAqMJcjHgcbwa2
+ ZnZdlZTKK8DCbfm0KckBZiZeftmSLUxmMd9DY8PZHbzuV+syvPijxbFFLTeV68Pjf5lk7eB
+ b7se0bO6WxlNcoG2XH8Zg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:ls30wsqpfHQ=;xltmzJbwD3anEjfFNmb0mlAy/SM
+ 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
+ y3YTTv7yCle6L5rb+vtm+yLHmdmw==
 
-On 12/1/26 16:37, Patrick Steinhardt wrote:
-> On Tue, Dec 01, 2026 at 02:17:48PM +0530, Kaartic Sivaraam wrote:
->> On 12/1/26 12:52, Patrick Steinhardt wrote:
->>>> +
->>>> +acquire_expensive_lock_ () {
->>>> +	local owner waited= tmp="$expensive_lock_.$$" misses=0
->>>> +	mkdir -p "$TEST_RESULTS_DIR" ||
->>>> +	{ expensive_lock_unavailable_; return 0; }
->>>> +	# The lock is a hard link to a file that already holds our PID, so
->>>> +	# it never exists without its owner recorded in it. Remove any
->>>> +	# $tmp left by a dead process with our PID first: it may still be
->>>> +	# linked to that process's lock, which writing to it would empty.
->>>> +	rm -f "$tmp"
->>>
->>> Nit: it is expected that in most cases this won't do anything, so in the
->>> expected common case we'll see an error message. Do we want to silence
->>> this?
->>>
->>
->> I guess that was mostly done to keep things consistent as we pretty much
->> silence everything in this function. So, I tend to prefer keeping the '-f'
->> on this one too.
-> 
-> Oh, the "-f" should be kept indeed. But shouldn't it be `2>/dev/null`?
-> 
-> Ah, no, rm(1) doesn't actually complain in case the target path does not
-> exist. I thought it did. One week off and I've already forgotten
-> everything.
->
+Hi Erik,
 
-I guess you're just warming up from the time off ;-)
+On Tue, 13 Oct 2026 15:39:28 +0200, Erik Cervin-Edin wrote:
+ > With the built-in fsmonitor daemon on Linux, I renamed a directory that
+ > has a subdirectory, then edited a file in each:
+[...]
+ > Only the file directly in the renamed directory is listed. The daemon
+ > reports the edit in the subdirectory under its path from before the
+ > rename
 
->>> I feel like re-checking the lock owner is kind of pointless here. The
->>> check doesn't fix the race, but it suggests it to the reader. And that
->>> is overall fine, because the intent now is to fail in a way that we
->>> prefer to run the test instead of blocking forever.
->>>
->>> But it raises the question why we even bother to check again. To me it
->>> only causes puzzlement.
->>>
->>
->> The re-check is present in order to prevent a specific race scenario pointed
->> out by Junio:
->>
->>>   * T1 holds $expensive_lock_, finishes its last EXPENSIVE test,
->>>     calls release_expensive_lock_ (rm -rf "$expensive_lock_"), and
->>>     exits.
->>>
->>>   * Waiter T2 read owner=$(cat "$expensive_lock_/pid" 2>/dev/null)
->>>     (obtaining T1's PID) just before T1 removed the directory.
->>>
->>>   * Waiter T3 runs mkdir "$expensive_lock_", succeeds, writes T3's
->>>     PID to pid, and begins its EXPENSIVE test.
->>>
->>>   * T2 now checks test -n "$owner" && ! kill -0 "$owner" 2>/dev/null
->>>     against T1's exited PID, finds that T1 is gone, runs rm -rf
->>>     "$expensive_lock_", which deletes T3's active lock.  It loops,
->>>     succeeds on mkdir "$expensive_lock_", and runs its EXPENSIVE test
->>>     concurrently with T3.
->>
->>
->> It talks about the variant that created directories but it applies for the
->> current linking variant also.
->>
->> If we could improve the comment above the relevant code in someway, do let
->> me know. It tries to convey it but I unfortunately couldn't get what detail
->> it is missing.
-> 
-> But the race isn't fully fixed, is it? You have simply narrowed the race
-> window, but the race itself still exists between `test $(cat
-> "$expensive_lock_" = "$owner")` and the `rm -f`, doesn't it?
->
+I can confirm this with the released git 2.56.0 (NixOS, x86_64,
+core.fsmonitor=3Dtrue set globally), using a slightly smaller
+reproduction:
 
-Ah. That is true indeed. Though, without the re-check, makes overlaps 
-after a SIGKILL more common: in a small stress test they went from about 
-3 per run to about 15. So, I kind of lean towards keeping it since it 
-doesn't cost us much.
+ =C2=A0 =C2=A0 git init repro && cd repro
+ =C2=A0 =C2=A0 mkdir -p old/sub
+ =C2=A0 =C2=A0 echo a >old/top.txt
+ =C2=A0 =C2=A0 echo a >old/sub/f.txt
+ =C2=A0 =C2=A0 git add . && git commit -qm init
+ =C2=A0 =C2=A0 git status --short=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # star=
+ts the daemon
+ =C2=A0 =C2=A0 git mv old new
+ =C2=A0 =C2=A0 git commit -qm rename
+ =C2=A0 =C2=A0 echo b >>new/top.txt
+ =C2=A0 =C2=A0 echo b >>new/sub/f.txt
+ =C2=A0 =C2=A0 GIT_TRACE_FSMONITOR=3D1 git status --short
 
--- 
-Sivaraam
+Only "M new/top.txt" is listed; the trace shows the edit in the
+subdirectory reported as 'old/sub/f.txt'.
+"git -c core.fsmonitor=3Dfalse status --short" lists both files.
+
+ > Changes anywhere below a subdirectory of a renamed directory are
+ > missing from status and diff, with no warning.
+
+This bit me in practice as well: after renaming a directory, a whole
+series of later edits in its subdirectories was silently missing from
+"git add -A". The resulting commits did not build, while the working
+tree did, so nothing looked wrong until the commits were checked out
+on their own.
+
+ > I believe the cause is in add_watch() in
+ > compat/fsmonitor/fsm-listen-linux.c. [...] When the rename is
+ > processed, they are registered again under their new paths with
+ > IN_MASK_CREATE, inotify_add_watch() fails with EEXIST, and add_watch()
+ > returns early without updating the descriptor-to-path map.
+
+I came to the same conclusion reading the code on master: after
+rename_dir(), register_inotify() recurses into the subdirectories and
+calls add_watch() for each new path, which hits the EEXIST early
+return, so the watch descriptors of the subdirectories keep their old
+paths.
+
+As far as I can tell, master has no change to fsm-listen-linux.c since
+the series was merged, and t7527's "rename directory" test only checks
+the rename event itself, not later edits below the renamed directory,
+so this is not covered.
+
+Until this is fixed, setting core.fsmonitor=3Dfalse in affected
+repositories is the only workaround I am aware of; restarting the
+daemon helps only until the next directory rename.
+
+Thanks,
+Nicolas Riebesel
 
