@@ -1,123 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137900;
-	b=YAm3UVNLcdDQVy/ogcrwBradc64luGI4c8vKXZ3nIWHYPcZSXDGWm+GrPBTXCCndAylB
-	 Dkx1o4QMaZuL7zLzzf3Fy5ysBMUpcZ5NCrAE9bTeMrtc0xHIrkwVvrxPxQkFJORiRluIH
-	 BmoSonfoNQdkAht4pe0zUd4QW5Gx6NKDW1Ws94zNUNi25QMjySrErhmwnECGewW79RNgA
-	 LfsQO/l7KTLrU/fS7EU/+XAwf2/DRV5vsmVD+6zEo2CBjHqIJ9ZFial3BL+AP+rRev+iB
-	 r4r+qeq9ANP88XJQnIeeAz5Ww614BpaKZulu1jggH5xy/CZCY6qT455xNw8/znpk+wQ==
+	t=1796138358;
+	b=HtYZflprWy4IcASgZJBhKpvrEumUATFaTDqW2CUSVXmWnzybHpR5LtV9+OxqT/O0EZQX
+	 aamnqM5cnGEwJq26Rjn5hRLf5a9vjy36McpJlFnxi2LwwN6jNtViJps8CqhMHXqCll1+C
+	 1ezrEpJvey/Nvuua6f+WomE33Q/2SwAi4mZqrWw2iUk6vhSVB1jgYXrrSsRlIwpxzlOly
+	 ZAvJ08BvvHmqZpAQP2ljMYxMfYiiYX+xbDN24GrVWqYvYyFw6rgxSMdA93B/X/VDm735I
+	 ab0NNU6tuhUlXAOntVw5SUNzw9HcUDo/66wuwt/DPngXjuoTGIMfIMAy4+kAiMYNm6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138358;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0JOo8rGrHBwt201J/HSEnjiXKhaIsXnrDMbfon0Ir44=;
-	b=zR7OxwfDeqrO71jnaPhGGR664sMxewsuPHPF5ecAqmMn6PwcjQD/fEjBB+pK6u1VXJNX
-	 P74U2Fbx+cSyIUE/YIZHfeE35CDWVBqRKc9KrmdElkow1OV3F5VFefkJmW1KoiAnqQb7N
-	 B2cZCOISSlf9iDwIHjthF45qOxUNzp+jqYBhvwQBFs8VVBpd096OJsdl9rDRDch6PxqY5
-	 jT3J9aivP33ASizZcNDVjaGxuIMOvgpDSqQtc7ukpDB3yF6yntFmc9jif7ClOFV3uhIqh
-	 wCfVagYisr8UCR+4EK3ZPB6Bbz8Va7qC7BKnhOm4RY09BX18klGo+WOw4y4+l921JtA==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LAJcRR7deh5jTjeqgIfnw5RUvJUY5NV5R92wl5unRC8=;
+	b=qeJab7aWuL0nn7Xjy8FvmVAwrQeZAvQWUNdWPrlDSrnz1ojgHKolXfSu4nHFU+Y7N7JX
+	 Rj95JV9N+DDXqf96maVYdSrQ8I1g2TN862vWWKu9caiE0lwc7Afo6ZIIUu4tfSJY/GiaB
+	 6OjcsVX3I0cCmX0vyZAXwuarQz6tBJ+g7UCKIuk/py/xPGt1L62VIFoX8iHS2XqP1ZqLB
+	 sJv0PjT8vlDa46ra6qs8UNKWfgFh8dhzCcGwQJyj8ucXCiiojZjiAEaN2BdNZvsW2J86g
+	 sZgHCQ8G5f9BX1bEdzP83qprfByCeS1gm0FANhvughi69eD7QGQDU6vvZMoE8pnysUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=eJ67CCpB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IP36Sudz;
-	arc=none smtp.remote-ip=202.12.124.148
-Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=jtyBleRW;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v8sGbyg3;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3B4606A320
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3B4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BF0606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BF0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=eJ67CCpB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IP36Sudz
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id E8DCB1D0059F
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:11:38 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 10:11:38 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=jtyBleRW;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v8sGbyg3
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DE8057A0546
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:19:16 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 10:19:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796137898; x=1796224298; bh=0JOo8rGrHB
-	wt201J/HSEnjiXKhaIsXnrDMbfon0Ir44=; b=eJ67CCpBZU1c/Q5Z+XmDQlTSlC
-	ph7dXzmC/GuqtivrIZ7VTzco9ucK8vrZooiH+sm/1QVZbZN/JzhtFjSoRXuTy5yv
-	kFpRepy4sn5CeBDWuvtQrEPrvWaHQcThnxhCfUfLiLZTlxqhx5OBJBvtmA8QdVV3
-	EZycYTB8+0sMgRO5s6PAAx74rhGPc6kZkBw1Z0Xu6xRlsK7ScPeC9QCxNZSGo7XH
-	9E1uwFhG5HbIKSX36UZllHYiCODr9U4FDRtEh4GK3UeRg0St/4UZvHSoj3PITY7w
-	Lf0IlrDAH7lzNfUV5KeGUx+SaK1fATXjR9Ohw3hl9FbWX6F2RxP4q8w79Y1Q==
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796138356;
+	 x=1796224756; bh=LAJcRR7deh5jTjeqgIfnw5RUvJUY5NV5R92wl5unRC8=; b=
+	jtyBleRWZUZXQqR22f3R6LPvXl6YAjVGu7Qi9WGld7ygXK5rTHXHXcRTWBFWpBFE
+	zz7+PihqqpsxuWRNba2jL4i6MdA5kCATXzJqhiARaJsTI/UeyeokbFrJ8gNnxb8f
+	JQeGFEjAdypFYQnkVjmCFm/Ilf5X15QrSALklr8W/I3OsEoSzBkhYlrnh4Gkcx8x
+	pcnVgFTZyrHhaMGvUpOOW0BcxXxxCkGBECLvKGgw0Xrmy5Vn7apLWXZc4ykkN9AW
+	Ab3HxT5RYKtCxi6Aujhns6uf3e6vVLb4msR8c9khqfN/tHKo/+bdl3qa6D5bh1fi
+	xioqd2wlspzqbQQjvuiGsA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796137898; x=1796224298; bh=0JOo8rGrHBwt201J/HSEnjiXKhaIsXnrDMb
-	fon0Ir44=; b=IP36SudzMFnyyc+rpq5TlG+bbGB64PjcKN2YhmKVE3Rk2gvCP8+
-	G2QZNMLgATKNs9wU3iOEcdDKFvUOTEl+6PXjG/WFxt/xlPWlD5+GssBHs85OcjMY
-	sFNX01O42b0kw8u8wQW5dXi/qHYGK2vObhS8odV+fgW88kgXS5bEBr3O/kmTcGHK
-	IMPf4+1mqKZUq/Ju7ER3zMzJHJeTom7KrScb69H5KUFSD9t/bdM/D8XTG1dmrRZp
-	qoOpS4vBbdb86oJogYldSiT5xKJCjtFa0hZEOmM5z/PLgYAOTIFAG3xTjlORn50D
-	Gh2yO8Yjvb71XgPBb3kfxo6EUGmMBQdDUwQ==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796138356; x=
+	1796224756; bh=LAJcRR7deh5jTjeqgIfnw5RUvJUY5NV5R92wl5unRC8=; b=v
+	8sGbyg3sWiw4gWqHaFuXoIRfxXpYsBJuUGsY31/THu+0+Npuox2EqBEmGpuLcuby
+	yZA/f78oT2jweFIzBxvli/ojUCnO0WY9wyqLRmvJluPEu0T+NraVXVmSUYppJ37i
+	8UHHmaP8OAiQVRGytGWCWm3KLXR+HdJtReitxw3W7vl1QD5SDd6pGuwpW4ir4Ust
+	pHGBXzrpXFKaTEuk3yinS4Fno1shMZUD4zH+cR9OfVXcb78giY0iP1a47M8qcBKs
+	LmJqV1DYrmKfVuDWjpcedSLpYDCcR1V+hMJxKE2/FKfz8nZsV7zTAyMLiXLS2gQn
+	mRCWQKufWa46MT7ThQrnw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796137898; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796138356; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:VfdnA7fQ76OItUAzrodAnnu4eTQtPXmWyQZepRUpV/1PmFV
-	sGw7pyskgZi7mIEy6Okov3PQSN+yqSMWXwgMY+rjRkORyjVOqCY4etLk5sthw6EC
-	caQ3b61rygdEkK2ABUT9pAXomKeRP/z4uRroa6JTGABwr/EEnDwfc3AoKictsVG4
-	rQvUn6THud+k8joCOfXNcWe1gJ9a1LGWjxBEp+CFSImz8yub9c+g/Eb7LFIXArdY
-	bfyXhUQemcJa7zkZHPX9h0j6mT9Gy7has7LRIUYtK8DujME6rL4g2Q7tJzCvMlL5
-	gTl5xKAvL6B2lXcw58IEwWiY7vJUBodgPNTY/XA==;
+	s=fm3:rsa-sha256:sUFHOUgzT1opJMUsVnbv8wIFuOzPgjWIekcdCI64gVxVUUD
+	9nBVX7WFf3uT6OoRgC1dSkpER/12m1Rvh9tIkl5TxHT3uiO9iOphqX38wzhZBnmZ
+	0fAugwOHtBiIitP1P9r7HWfOLv/mZFsHrEIP5MvExURHnuBhguIkFvZfHQC2uZJV
+	6b+BCu/e8VWwuaaNr4oiSjYWMAbSz1fwXnkY01g1FwgqwIbKlcKgVkxoWpDsKSx3
+	uOhotE8Z4J4OEhL4vnJchx3odBrTkRtB/WJC+P7iBoeis6AlX9uSd4RN6ix0Wfhy
+	lsQ23JaZEO/vUtaHF2dMaOoIgiOMd/qoS6w/+iQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A8DKcOYFcX7C3Q4fuJ0QA+6vGV1KVuNGFi7L8IWWMro=:2nTx99fZHQQ7NYS8dijGssdR4yOJ5emu7618RFH3LcA=;
-X-ME-Sender: <xms:quMOa9JaIGusBbVj24t48tx--rsTD-ZW3lUNmbt6WUH7BVKprhPyRw>
-    <xme:quMOa7ZbxYJcXUuhEKwFlNjwYw-ABLDYt-8UItvMg73tgRJsq-ynWOW5Kx_F382tP
-    91De41JkDLuiHjxz6vuCCI78nKf_QN9xRNRexxegvjYHrHIfu1UBw4>
-X-ME-Received: <xmr:quMOa39seUnnXNfgS7XuCXuSE1sEw6hnHfn-Pb-u15vYBhoGYOx1NK7Oksc0ffbFVw9vlA>
-X-ME-Proxy-Cause: dmFkZTEdZN2tMCz0T8gsKfKn1Y7RtyBmJnC5MJG5eOV3g6O5GXkGLLB3JkFkY1SH5+M+Oe
-    2glxgSPrp/9EkyLlgApmQIrG5fuXQx853NwDveUuKCVk2acU7Pg8qmK8Gouddp1sp0txa+
-    y+QOJksDaE6CJPFRFEUVdXr6SHL9yQb/pAL0cXLrEArmkKCFF/bj+n+4lmnWqM1XPAfUJh
-    aiD+pbzKirUFy37r8VHsT5b5/1wBxKCbB8P6Rj+zMEm7a0PAQIENMZQCSLyvCMq7adrbre
-    vGBaGoaNLoxR9XEDwGTzjNwV6AD0pTMTozkL9IqPy714znBPnpuoquRFWX90jwFQqwBjVa
-    HaPDVwXF6W7SlCCSQkaIWNgXRPz+x/Qj4LWrT1yFiOxXyH+pdVs4uT55hD79pruPDH+mBk
-    APTPW3PbDq+jTVy+pybjDzeq2Mghw64n+gsHm4Sy8WrBwE2LdSzTOgtxeZSSf35Ehw8b/q
-    TtEz4PZDp46InIPATuVhyTOblAN8MKPLBnggfWLAtL27UkPFDDTsCZoiUrXs8mwai/OqCS
-    eQH1DUAti/pERppQnX1kH8cW1z/XvLvRMB1NCLZZFYyLViax7ymeRYN1b2NLBEW0CPDK9S
-    Ayysoeihm5Ott5beMWkNtCwgH6NNLUywU2zUu77E1lTFkm8HXzfWj+MewR0Q
-X-ME-Proxy: <xmx:quMOa0a68BU57qxEAdje1qg9wtTS26BZw9NgsEFDnq63QpnzVrOS0g>
-    <xmx:quMOazMIF1MCxaNfEbDPZEsyvDCz4fhvsfkvRnRCjyvF3JrUIg-apw>
-    <xmx:quMOa4CvfS0u9TfdE2nQX2owtNWZi6II5vfMrQd00VlBjhAGIpty6Q>
-    <xmx:quMOayIVC4jxM-PXfSHBpzY33ahlDo2OrWPM5qWU8WMpGVJAGwqCzQ>
-    <xmx:quMOa9EEPb-KDVbNrHfQfnA8kU8azBkIkBwbiWnUooHgTL8DTuSkeYoW>
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mdwrhavCQIND9PGNgXYGzjaOluLK90MSmPZRaiwbl/U=:i15TdvR+UH4UnLPi87LHJJaOcphhvcXKCRbaZBGYuXk=;
+X-ME-Sender: <xms:dOUOa6PQkL4ZcqrlTBfmJpJsQBDSxkjGRZfwTVM5NJ_Yv4JOU3g-QQ>
+    <xme:dOUOawY_MaG70MU6vcN25xS_hl5P8AvbyfALOLhs0JrKzJ16athK_yK2JkwDiHpwr
+    YqTVq92bZ1zFlwr87pZTpg1IaJaY9y9ENzUbNakxxWHvdQ-IIKxE2XQ>
+X-ME-Received: <xmr:dOUOa-pBnWJzF1dxrt7tz93sy9e5QxOft54-ueQlwpB8UlY0xB3Q-cd-3HwZ2oYLVgkJIQ>
+X-ME-Proxy-Cause: dmFkZTE0b3G6ZNJ828jYDxjId7U3prIWIbHt45sen3Vf5IECuCflSz0/ZTnZlQPr6n0f4z
+    AWvRM8bwGusxtfBIiD/ZhF/3ZmeUK4HqbPIUi9ZxmrfbuTZo/+Eu7gPOMiLLRDL8BJ56De
+    qtR+HBaIE+zUs/mU/j6LvqGnEdOcnZcTBcqbjGUqxm0oy8BOpnfmX8zBF1okLZnb0YsZjw
+    ETFjA8B3dDlXw4FKB299ebesFMrTdUkWdW0JmW4jsLblNMPY5uzzlQzRkEkx8WFkReFK7N
+    1NArHxDD15oIj1B/aO9ep0lzuWb9GajUr+g0+52ADJzkiay424oWo3isGTWqgBtj/kLHLX
+    6DYMsY0DHe36QZ6Nuc5VmoVIt/jxbFFwtQigtxMRMjN6XyRBF0AHYoxAqK4VhLumxGqNqs
+    A1DZ1HZp0NOAGvcBunQWJz4bs831PfUxf9e+akckY8rJv5eGDrOssN8d359X7Emq/1/1zx
+    +DHNDnVqW0bpD5OvcKbe7rQB5MRIMXDyn2keke9E5YOlnxQJa1AhfWMqsauSHztE7p8oev
+    k55iWNpdSHW3j5k+t/5lacbUDYyZKt0sSyJ61p75RLeclCuCfzyVzzNjc8ysm9w0pHsgsb
+    Oug3zGjTjZnJnrzI2NDpbOVcRxNTYvP6Fc3zJaC8/JnnSnCY87YQHh6tf15Q
+X-ME-Proxy: <xmx:dOUOa0bQr96Lx4L-Xu_IJiwW3c1wM2gWy4sG4gvTyNklqypRzI_FZw>
+    <xmx:dOUOa2QN5OT5MKTAOaCmzrjO7ssyPXikCiQ78ACyS5IwJowK-2qPEQ>
+    <xmx:dOUOa74M43PFMS5x9ylS1e1nw7PvKKCsOMTUuJFHzpmVdWQw4fprcQ>
+    <xmx:dOUOa7wqGkYK4_BICTjL7Kc9MEtYrTe51x-8lpP-eCjNCA6QIYk4LA>
+    <xmx:dOUOa60XLwQj1b0gsZLCCUNJwMkALex8mbzXQdZ-2pdu7xes6z6lvbW4>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 10:11:36 -0500 (EST)
+ 1 Dec 2026 10:19:15 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id b4f7d75c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 15:11:35 +0000 (UTC)
-Date: Tue, 1 Dec 2026 16:11:33 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 0a3d3cba (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 15:19:14 +0000 (UTC)
+Date: Tue, 1 Dec 2026 16:19:11 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Kristofer Karlsson via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Elia Pinto <gitter.spiros@gmail.com>,
-	Elijah Newren <newren@gmail.com>,
-	Johannes Schindelin <johannes.schindelin@gmx.de>,
-	Harald Nordgren <haraldnordgren@gmail.com>,
-	Kristofer Karlsson <krka@spotify.com>
-Subject: Re: [PATCH] tree-walk: reject tree entries whose name length
- overflows an int
-Message-ID: <aw7jpRvNW53QBXtF@pks.im>
-References: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
+To: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
+Subject: Re: [PATCH] refs/debug: free the wrapped ref iterator
+Message-ID: <aw7lb299-Z2Hb_uY@pks.im>
+References: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,74 +126,49 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
 
-On Mon, Nov 30, 2026 at 02:42:52PM +0000, Kristofer Karlsson via GitGitGadget wrote:
-> From: Kristofer Karlsson <krka@spotify.com>
-> 
-> The EXPENSIVE tests 13-15 in t1600 have been failing in CI on all
-> 64-bit platforms since 53d5cfc3b8 (tree-walk: use size_t for the size
-> of tree buffers, 2026-10-30) was merged:
-> 
->   -fatal: index entry path is too long (4294967298 bytes)
->   +fatal: malformed mode in tree entry
-> 
-> The tests were added in 89048b48fb (t1600-index: add expensive tests
-> for over-long tree paths, 2026-10-16).  They use a tree with a single
-> entry whose name is 2^32 - 2 bytes long.  decode_tree_entry() stores
-> that length in the "int" pathlen of struct name_entry, where it wraps
-> to -2.  update_tree_entry() then uses it to find the next entry, ends
-> up in the middle of the name, and fails to parse it.
-
-Things like this in central data structures make me wonder whether we
-should be explicit with types. That is, do we really want to have a
-different maximum tree entry length depending on the platform that
-you're on?
-
-I myself don't think that's sensible, so I wonder whether we should
-convert this to e.g. an `uint32_t` (or an `int32_t` in case we need
-negative values). But that's of course outside of the scope of this
-patch series.
-
-> diff --git a/tree-walk.c b/tree-walk.c
-> index aaac1fd48d..f4b4d3fed7 100644
-> --- a/tree-walk.c
-> +++ b/tree-walk.c
-> @@ -17,7 +17,7 @@
->  static int decode_tree_entry(struct tree_desc *desc, const char *buf, size_t size, struct strbuf *err)
+On Thu, Nov 26, 2026 at 03:37:43AM +0000, Onur Gündüz via GitGitGadget wrote:
+> diff --git a/refs/debug.c b/refs/debug.c
+> index 639db0f26e..96bf9d55d3 100644
+> --- a/refs/debug.c
+> +++ b/refs/debug.c
+> @@ -200,7 +200,7 @@ static void debug_ref_iterator_release(struct ref_iterator *ref_iterator)
 >  {
->  	const char *path;
-> -	unsigned int len;
-> +	size_t len;
->  	uint16_t mode;
->  	const unsigned hashsz = desc->algo->rawsz;
+>  	struct debug_ref_iterator *diter =
+>  		(struct debug_ref_iterator *)ref_iterator;
+> -	diter->iter->vtable->release(diter->iter);
+> +	ref_iterator_free(diter->iter);
+>  	trace_printf_key(&trace_refs, "iterator_abort\n");
+>  }
+
+Do we maybe want to also NULL `diter->iter` to not leave the pointer
+dangling? In theory that shouldn't ever be a problem as we'd free the
+debug ref iterator, anyway. But it might make sense to do it regardless.
+
+> diff --git a/t/t1405-main-ref-store.sh b/t/t1405-main-ref-store.sh
+> index 6d8f401a2a..e414b61c10 100755
+> --- a/t/t1405-main-ref-store.sh
+> +++ b/t/t1405-main-ref-store.sh
+> @@ -55,6 +55,12 @@ test_expect_success 'for_each_ref() is sorted' '
+>  	test_cmp expected actual
+>  '
 >  
-> @@ -36,6 +36,11 @@ static int decode_tree_entry(struct tree_desc *desc, const char *buf, size_t siz
->  		return -1;
->  	}
->  	len = strlen(path) + 1;
+> +test_expect_success 'for_each_ref() with tracing' '
+> +	$RUN for-each-ref refs/heads/ >expected &&
+> +	GIT_TRACE_REFS=1 $RUN for-each-ref refs/heads/ >actual &&
+> +	test_cmp expected actual
+> +'
 
-Makes sense to change the type of `len`, as we assign the result of
-`strlen()` to it.
+This would of course succeed without the patch without leak sanitizer,
+but our CI also runs with leak sanitizer. So this test is good enough.
 
-> +	if (len - 1 > INT_MAX) {
-> +		strbuf_addf(err, _("too long filename in tree entry (%"PRIuMAX" bytes)"),
-> +			    (uintmax_t)(len - 1));
-> +		return -1;
-> +	}
-
-So restricting the length makes sense to me. But as mentioned above, do
-we maybe want to check against `INT32_MAX`? I don't think we support any
-platforms (or whether those even exist) with where int is 16 bits, but I
-think it does make a ton of sense to behave the same on all platforms.
-
-We can then still adapt `struct name_entry::len` at a later point in
-time.
-
-Ideally, we'd also have documentation around this somewhere to spell out
-that tree entries may at most be INT32_MAX.
+Do we maybe want to verify that `GIT_TRACE_REFS` does anything by also
+redirecting stderr and then doing something like `test_grep
+iterator_advance`?
 
 Thanks!
 
