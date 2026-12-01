@@ -1,89 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137250;
-	b=nVSVBOPSKNbca9Pkz+ZUB7hjn5UIa5t0fKZJLcaq/ym0pF9lTTn/GhdJ/FRMbwHNQRyM
-	 Ht6FTFzyKRXqjqEj4iKERvYa1zO0rmEAHYgritkOOnCy8jJ2l6dgKQt73aBFcS8yYfOzK
-	 znso2s6poG4v60u+w80+HMw+YynglqBMCsah4kmpvjwUxCbdthIrusl1Zh94kjj9vy2gt
-	 B3RIYm2NIZ/3Elwgth/CHsSUfMJMk8GrJa2DORRINgSUvxcGMT5kabb7se3Zf2x5zMGz2
-	 6yLbGaDRE5WY3CPWaL5itOtI7ZDvbhyoq8yWtdftH7ZuFWfWh0B4hKdw0ay5x/MqowQ==
+	t=1796137900;
+	b=YAm3UVNLcdDQVy/ogcrwBradc64luGI4c8vKXZ3nIWHYPcZSXDGWm+GrPBTXCCndAylB
+	 Dkx1o4QMaZuL7zLzzf3Fy5ysBMUpcZ5NCrAE9bTeMrtc0xHIrkwVvrxPxQkFJORiRluIH
+	 BmoSonfoNQdkAht4pe0zUd4QW5Gx6NKDW1Ws94zNUNi25QMjySrErhmwnECGewW79RNgA
+	 LfsQO/l7KTLrU/fS7EU/+XAwf2/DRV5vsmVD+6zEo2CBjHqIJ9ZFial3BL+AP+rRev+iB
+	 r4r+qeq9ANP88XJQnIeeAz5Ww614BpaKZulu1jggH5xy/CZCY6qT455xNw8/znpk+wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137250;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DwG0/n3eLx9GkWeSTBcxYncJMzmBeLFQyfKyQkdTN24=;
-	b=rD0jinCQIxGIQpp0ed2FOifDTfnBmQIjndwuEG1ssch7nSivsx9cO9yJJpPRokpLlqNa
-	 AXZ4X/vZPPK6iEjrLLR+d1AlCidn69ddo30UDYYuNCPRWsYrvx3Ufek1VXRYqutlZuWFx
-	 tqP0SC7yU6c3x8dGdWY1gX6ySc6EjnSHsbLjlbxyNeVQPdtmU5vFhNhwNRcy/t0LwIaM4
-	 kW3/eXz1E5zbS54/L9LuOAH3lwhTPjywTtXZmi4qwrlLzuJTrrq/SfwehS+OmeNHIVDex
-	 RscKzIb1jmoDh4SY5PDqXE55axpcu47bldHMAox1x6GuJE9qyv3aPac59sU+AvTfIIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137900;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0JOo8rGrHBwt201J/HSEnjiXKhaIsXnrDMbfon0Ir44=;
+	b=zR7OxwfDeqrO71jnaPhGGR664sMxewsuPHPF5ecAqmMn6PwcjQD/fEjBB+pK6u1VXJNX
+	 P74U2Fbx+cSyIUE/YIZHfeE35CDWVBqRKc9KrmdElkow1OV3F5VFefkJmW1KoiAnqQb7N
+	 B2cZCOISSlf9iDwIHjthF45qOxUNzp+jqYBhvwQBFs8VVBpd096OJsdl9rDRDch6PxqY5
+	 jT3J9aivP33ASizZcNDVjaGxuIMOvgpDSqQtc7ukpDB3yF6yntFmc9jif7ClOFV3uhIqh
+	 wCfVagYisr8UCR+4EK3ZPB6Bbz8Va7qC7BKnhOm4RY09BX18klGo+WOw4y4+l921JtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0ip4Icp;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=eJ67CCpB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IP36Sudz;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5DB606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:00:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3B4606A320
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 15:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3B4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0ip4Icp
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so11347925f8f.3
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 07:00:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796137248; x=1796742048; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DwG0/n3eLx9GkWeSTBcxYncJMzmBeLFQyfKyQkdTN24=;
-        b=a0ip4IcpXbCing0wPnGxhKewyfn7NadgnFmLXIA9/Qf6X7Nsj4d2AcYvbRT1LituBN
-         Eh5/oNvPKBriDCe5teo7YqSgKMGaM/CdUqHOvQCH95YipmpUGCsNCuDiZH9gDdW9HC/2
-         yZEX3kWFDzBV5wjNsducSWlVVFCmucZ3p7yXiyCGOAFNQtTGquFCHgh4209hHFhI4SAj
-         CseF0xjX87+SYFz68FhR8tBHKG036pGKsqYd1DGG9Kfxc5LTI/n6Hh29FrZbKAi29Ai2
-         FwIN26/5eQhH5O6QOPcFn701D0sgzMHnn3r5dmip6dFnzHva3F1ER/naJ5tDh0XmZCiR
-         sHPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137248; x=1796742048;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DwG0/n3eLx9GkWeSTBcxYncJMzmBeLFQyfKyQkdTN24=;
-        b=zt2CYdjeR5UkV4eYucdBD5LDy2VbPwChJPiUxWPuBQzspIi66l0lGxskLvAM4yYXzd
-         oFpihT2nISk91eVKnL7RX0GalmS0khUnzX1hE7a3aRU6PhXWMAvfIStIf4YTtqOu3WZP
-         BFiZpBjk+bqhbTUsbbpNIkEirlTIQP5xbuYEQIfAsjc4hrxgMnKNQ0UJN1DeVhPbJh9t
-         PGPbHRb8jj7uWh11JXpGsNYKEioT4UzdlIPVdIHKpmY1EFxwLkyxlitOChMUYkJp/HO5
-         ftp5wplRXPhl6hR6PZgsyEmNMvTEIf8YiFQe0GCNWiOMIMdQqQoXDORh2q5JKLqcQoXd
-         hk3A==
-X-Forwarded-Encrypted: i=1; AL+hErFKO3ONXNxPXvxa0Bw6xuZszKIP8i/NrRX1Gnr0+X1naRV8VxcIP6mG0wGB7a5EcrNFRmQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/v+M6vQhpjOjdYpZtDdoTAFjQk7WOgX9ZLd5PQB51Lz+4V6USw
-	86wt5jrz7hbb682jasGLfnd1cBSrXwmVPqTbn1Pe85l796WIWTPcQ9qX
-X-Gm-Gg: AZFdTZc7bBfFj7dYfgWSM2k512mX3b2FnCNHwXuT65zDTKtZlErjG6AaE9SKVFf6Kql
-	pN6BIKFQV89Z/heaOFnb055xEsSGdcrMdbIz3JOkBRen0YxxuKJBglyCOX1dCjOA8wsr0cPHwFv
-	OHyXNk3Zpw7Huo4bnVul3OydwLC8OsA/P0BlzYwCgeH1AvDRtl/sub1JgZ9uOW4VCU/OgazrC1Z
-	04x18cSmrQIGv3NqPvMe04E7mtiDBLqODUgwzAscfHyZ73Y7oL5nqn1NDqcArrNfWybtaqGFguk
-	IOUQv6oIlVn+2wAikOza+Dzp9VK4yoWxYKH8spXWo7YmPTzEeZGyBvYy+f5fI+sjaaHdoXosMrn
-	R33+tbKFE2ZDM1CTVhHJnyYghLKS3dDnsoZbHy7nk7tVwa6zAIPwxatVCIK68te3bXmGvIhivSl
-	DaWub3D95+Qv5hkKmOiBZDOQkYWlnZIYrvwgRGRSxMYPqMWr4pjhTOynkwcfWQ2Ycd4/KnUEYYv
-	pVoKSarmGaOFRcy2j6dxkLj9qaEm4/jnrvJc70oecnxz/F43kcFr2PL8dRYqloLZ4jDF6XS1MO/
-	8yGX6u6h1KuuEjAYLNEc8sMNNJIpnKlc29FG4l38U4U+1Ux4PTL3xKnemT2yLlrS3Ha76nkVBMn
-	W2GRh9UKmVqXk96WWAdopPi1RDgE=
-X-Received: by 2002:a05:6000:4617:b0:48e:2bdc:5e5e with SMTP id ffacd0b85a97d-4abb30b83aamr72213622f8f.29.1796137248090;
-        Tue, 01 Dec 2026 07:00:48 -0800 (PST)
-Received: from ?IPV6:2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f? ([2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm75701458f8f.39.2026.12.01.07.00.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:00:47 -0800 (PST)
-Message-ID: <5f7111ef-f6de-41ab-9a94-50eca30176f9@gmail.com>
-Date: Tue, 1 Dec 2026 15:00:46 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=eJ67CCpB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IP36Sudz
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id E8DCB1D0059F
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:11:38 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 10:11:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796137898; x=1796224298; bh=0JOo8rGrHB
+	wt201J/HSEnjiXKhaIsXnrDMbfon0Ir44=; b=eJ67CCpBZU1c/Q5Z+XmDQlTSlC
+	ph7dXzmC/GuqtivrIZ7VTzco9ucK8vrZooiH+sm/1QVZbZN/JzhtFjSoRXuTy5yv
+	kFpRepy4sn5CeBDWuvtQrEPrvWaHQcThnxhCfUfLiLZTlxqhx5OBJBvtmA8QdVV3
+	EZycYTB8+0sMgRO5s6PAAx74rhGPc6kZkBw1Z0Xu6xRlsK7ScPeC9QCxNZSGo7XH
+	9E1uwFhG5HbIKSX36UZllHYiCODr9U4FDRtEh4GK3UeRg0St/4UZvHSoj3PITY7w
+	Lf0IlrDAH7lzNfUV5KeGUx+SaK1fATXjR9Ohw3hl9FbWX6F2RxP4q8w79Y1Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796137898; x=1796224298; bh=0JOo8rGrHBwt201J/HSEnjiXKhaIsXnrDMb
+	fon0Ir44=; b=IP36SudzMFnyyc+rpq5TlG+bbGB64PjcKN2YhmKVE3Rk2gvCP8+
+	G2QZNMLgATKNs9wU3iOEcdDKFvUOTEl+6PXjG/WFxt/xlPWlD5+GssBHs85OcjMY
+	sFNX01O42b0kw8u8wQW5dXi/qHYGK2vObhS8odV+fgW88kgXS5bEBr3O/kmTcGHK
+	IMPf4+1mqKZUq/Ju7ER3zMzJHJeTom7KrScb69H5KUFSD9t/bdM/D8XTG1dmrRZp
+	qoOpS4vBbdb86oJogYldSiT5xKJCjtFa0hZEOmM5z/PLgYAOTIFAG3xTjlORn50D
+	Gh2yO8Yjvb71XgPBb3kfxo6EUGmMBQdDUwQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796137898; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:VfdnA7fQ76OItUAzrodAnnu4eTQtPXmWyQZepRUpV/1PmFV
+	sGw7pyskgZi7mIEy6Okov3PQSN+yqSMWXwgMY+rjRkORyjVOqCY4etLk5sthw6EC
+	caQ3b61rygdEkK2ABUT9pAXomKeRP/z4uRroa6JTGABwr/EEnDwfc3AoKictsVG4
+	rQvUn6THud+k8joCOfXNcWe1gJ9a1LGWjxBEp+CFSImz8yub9c+g/Eb7LFIXArdY
+	bfyXhUQemcJa7zkZHPX9h0j6mT9Gy7has7LRIUYtK8DujME6rL4g2Q7tJzCvMlL5
+	gTl5xKAvL6B2lXcw58IEwWiY7vJUBodgPNTY/XA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A8DKcOYFcX7C3Q4fuJ0QA+6vGV1KVuNGFi7L8IWWMro=:2nTx99fZHQQ7NYS8dijGssdR4yOJ5emu7618RFH3LcA=;
+X-ME-Sender: <xms:quMOa9JaIGusBbVj24t48tx--rsTD-ZW3lUNmbt6WUH7BVKprhPyRw>
+    <xme:quMOa7ZbxYJcXUuhEKwFlNjwYw-ABLDYt-8UItvMg73tgRJsq-ynWOW5Kx_F382tP
+    91De41JkDLuiHjxz6vuCCI78nKf_QN9xRNRexxegvjYHrHIfu1UBw4>
+X-ME-Received: <xmr:quMOa39seUnnXNfgS7XuCXuSE1sEw6hnHfn-Pb-u15vYBhoGYOx1NK7Oksc0ffbFVw9vlA>
+X-ME-Proxy-Cause: dmFkZTEdZN2tMCz0T8gsKfKn1Y7RtyBmJnC5MJG5eOV3g6O5GXkGLLB3JkFkY1SH5+M+Oe
+    2glxgSPrp/9EkyLlgApmQIrG5fuXQx853NwDveUuKCVk2acU7Pg8qmK8Gouddp1sp0txa+
+    y+QOJksDaE6CJPFRFEUVdXr6SHL9yQb/pAL0cXLrEArmkKCFF/bj+n+4lmnWqM1XPAfUJh
+    aiD+pbzKirUFy37r8VHsT5b5/1wBxKCbB8P6Rj+zMEm7a0PAQIENMZQCSLyvCMq7adrbre
+    vGBaGoaNLoxR9XEDwGTzjNwV6AD0pTMTozkL9IqPy714znBPnpuoquRFWX90jwFQqwBjVa
+    HaPDVwXF6W7SlCCSQkaIWNgXRPz+x/Qj4LWrT1yFiOxXyH+pdVs4uT55hD79pruPDH+mBk
+    APTPW3PbDq+jTVy+pybjDzeq2Mghw64n+gsHm4Sy8WrBwE2LdSzTOgtxeZSSf35Ehw8b/q
+    TtEz4PZDp46InIPATuVhyTOblAN8MKPLBnggfWLAtL27UkPFDDTsCZoiUrXs8mwai/OqCS
+    eQH1DUAti/pERppQnX1kH8cW1z/XvLvRMB1NCLZZFYyLViax7ymeRYN1b2NLBEW0CPDK9S
+    Ayysoeihm5Ott5beMWkNtCwgH6NNLUywU2zUu77E1lTFkm8HXzfWj+MewR0Q
+X-ME-Proxy: <xmx:quMOa0a68BU57qxEAdje1qg9wtTS26BZw9NgsEFDnq63QpnzVrOS0g>
+    <xmx:quMOazMIF1MCxaNfEbDPZEsyvDCz4fhvsfkvRnRCjyvF3JrUIg-apw>
+    <xmx:quMOa4CvfS0u9TfdE2nQX2owtNWZi6II5vfMrQd00VlBjhAGIpty6Q>
+    <xmx:quMOayIVC4jxM-PXfSHBpzY33ahlDo2OrWPM5qWU8WMpGVJAGwqCzQ>
+    <xmx:quMOa9EEPb-KDVbNrHfQfnA8kU8azBkIkBwbiWnUooHgTL8DTuSkeYoW>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 10:11:36 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id b4f7d75c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 15:11:35 +0000 (UTC)
+Date: Tue, 1 Dec 2026 16:11:33 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Kristofer Karlsson via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Elia Pinto <gitter.spiros@gmail.com>,
+	Elijah Newren <newren@gmail.com>,
+	Johannes Schindelin <johannes.schindelin@gmx.de>,
+	Harald Nordgren <haraldnordgren@gmail.com>,
+	Kristofer Karlsson <krka@spotify.com>
+Subject: Re: [PATCH] tree-walk: reject tree entries whose name length
+ overflows an int
+Message-ID: <aw7jpRvNW53QBXtF@pks.im>
+References: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,569 +127,75 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: phillip.wood@dunelm.org.uk
-Subject: Re: [PATCH v5 0/5] worktree: treat a branch being rebased or bisected
- as checked out
-To: Jasper Mayone <me@jaspermayone.com>, git@vger.kernel.org
-Cc: gitster@pobox.com, sunshine@sunshineco.com,
- kristofferhaugsbakk@fastmail.com, ben.knoble@gmail.com,
- haraldnordgren@gmail.com
-References: <20261102182930.3511-1-me@jaspermayone.com>
- <20261111152811.99986-1-me@jaspermayone.com>
-Content-Language: en-US
-From: Phillip Wood <phillip.wood123@gmail.com>
-In-Reply-To: <20261111152811.99986-1-me@jaspermayone.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
 
-Hi Jasper
+On Mon, Nov 30, 2026 at 02:42:52PM +0000, Kristofer Karlsson via GitGitGadget wrote:
+> From: Kristofer Karlsson <krka@spotify.com>
+> 
+> The EXPENSIVE tests 13-15 in t1600 have been failing in CI on all
+> 64-bit platforms since 53d5cfc3b8 (tree-walk: use size_t for the size
+> of tree buffers, 2026-10-30) was merged:
+> 
+>   -fatal: index entry path is too long (4294967298 bytes)
+>   +fatal: malformed mode in tree entry
+> 
+> The tests were added in 89048b48fb (t1600-index: add expensive tests
+> for over-long tree paths, 2026-10-16).  They use a tree with a single
+> entry whose name is 2^32 - 2 bytes long.  decode_tree_entry() stores
+> that length in the "int" pathlen of struct name_entry, where it wraps
+> to -2.  update_tree_entry() then uses it to find the next entry, ends
+> up in the middle of the name, and fails to parse it.
 
-On 11/11/2026 15:28, Jasper Mayone wrote:
-> 
-> Changes since v4 [1]:
-> 
->   * Patch 1: each item in the list of cases that need --force is now a
->     complete sentence, and all the commands are in the same font, as
->     Phillip asked. Ben was happy with the old wording, and I hope this
->     suits both of you.
-> 
->   * Patch 2: no change.
-> 
->   * Patch 3: branch.c records the branches in a map, so
->     branch_checked_out_worktree() is one map lookup in place of a loop
->     over every worktree for each ref.
+Things like this in central data structures make me wonder whether we
+should be explicit with types. That is, do we really want to have a
+different maximum tree entry length depending on the platform that
+you're on?
 
-These three patches look fine to me. Keeping these three and dropping 
-patches 4 & 5 makes sense.
+I myself don't think that's sensible, so I wonder whether we should
+convert this to e.g. an `uint32_t` (or an `int32_t` in case we need
+negative values). But that's of course outside of the scope of this
+patch series.
 
-Thanks for working on it
+> diff --git a/tree-walk.c b/tree-walk.c
+> index aaac1fd48d..f4b4d3fed7 100644
+> --- a/tree-walk.c
+> +++ b/tree-walk.c
+> @@ -17,7 +17,7 @@
+>  static int decode_tree_entry(struct tree_desc *desc, const char *buf, size_t size, struct strbuf *err)
+>  {
+>  	const char *path;
+> -	unsigned int len;
+> +	size_t len;
+>  	uint16_t mode;
+>  	const unsigned hashsz = desc->algo->rawsz;
+>  
+> @@ -36,6 +36,11 @@ static int decode_tree_entry(struct tree_desc *desc, const char *buf, size_t siz
+>  		return -1;
+>  	}
+>  	len = strlen(path) + 1;
 
-Phillip
+Makes sense to change the type of `len`, as we assign the result of
+`strlen()` to it.
 
->   * Patch 4 is new. It adds %(currentworktree), which Phillip
->     suggested. It uses a second map in branch.c for the branches that
->     the current worktree has.
-> 
->   * Patch 5 replaces v4's patch 4. The default "git branch" format now
->     uses %(currentworktree), so print_ref_list() is unchanged and the
->     patch is a few lines in build_format().
-> 
-> [1] https://lore.kernel.org/git/20261102182930.3511-1-me@jaspermayone.com/
-> 
-> Jasper Mayone (5):
->    worktree remove: refuse a worktree in the middle of an operation
->    doc: for-each-ref: say how to read %(worktreepath) safely
->    ref-filter: name the worktree of a branch being rebased or bisected
->    ref-filter: add %(currentworktree)
->    branch: do not mark the branch the current worktree is rebasing
-> 
->   Documentation/git-branch.adoc       |  6 +-
->   Documentation/git-for-each-ref.adoc | 19 +++++-
->   Documentation/git-worktree.adoc     | 17 +++--
->   branch.c                            | 33 ++++++++--
->   branch.h                            | 16 +++++
->   builtin/branch.c                    | 10 ++-
->   builtin/worktree.c                  | 37 ++++++++++-
->   ref-filter.c                        | 84 ++++---------------------
->   t/t2403-worktree-move.sh            | 94 ++++++++++++++++++++++++++++
->   t/t3203-branch-output.sh            | 49 +++++++++++++++
->   t/t6302-for-each-ref-filter.sh      | 97 +++++++++++++++++++++++++++++
->   11 files changed, 373 insertions(+), 89 deletions(-)
-> 
-> Range-diff against v4:
-> 1:  bca692b844 ! 1:  69668bf9b1 worktree remove: refuse a worktree in the middle of an operation
->      @@ Documentation/git-worktree.adoc: the new working tree location.
->       -with submodules can be removed with `--force`. The main worktree cannot be
->       -removed.
->       +Remove a worktree. The main worktree cannot be removed. Without
->      -+`--force`, a worktree is not removed when:
->      ++`--force`, a worktree is not removed in these cases:
->       ++
->       +--
->      -+* it has untracked files or modifications in tracked files,
->      -+* it has submodules, or
->      -+* it is in the middle of a rebase, a `git am` session, a bisect, a
->      -+  cherry-pick or a revert, because removing it loses the state of that
->      -+  operation.
->      ++* The worktree has untracked files or modifications in tracked files.
->      ++* The worktree has submodules.
->      ++* The worktree is in the middle of a `git rebase`, `git am`,
->      ++  `git bisect`, `git cherry-pick` or `git revert`. Removing the
->      ++  worktree would lose the state of that operation.
->       +--
->        
->        `repair [<path>...]`::
-> 2:  39eb92d441 = 2:  35035d30e2 doc: for-each-ref: say how to read %(worktreepath) safely
-> 3:  990a19fd11 ! 3:  4484dfff22 ref-filter: name the worktree of a branch being rebased or bisected
->      @@ Commit message
->       
->           branch.c already knows the answer, as prepare_checked_out_branches()
->           records the branch that each worktree has checked out, is rebasing or
->      -    is bisecting. Add branch_checked_out_worktree() to look a branch up in
->      -    that list, and use it for %(worktreepath) in place of the map that
->      -    ref-filter.c builds from the HEAD of each worktree.
->      +    is bisecting. Record those branches in a map as well, add
->      +    branch_checked_out_worktree() to look a branch up in it, and use that
->      +    for %(worktreepath) in place of the map that ref-filter.c builds from
->      +    the HEAD of each worktree.
->       
->           The new function skips the branches that "rebase --update-refs" will
->           update. branch_checked_out() includes them, so that they cannot be
->      @@ Documentation/git-for-each-ref.adoc: but if used together the last option is sel
->        	use one of the quoting options such as `--shell`, or follow
->       
->        ## branch.c ##
->      +@@ branch.c: int validate_branchname(const char *name, struct strbuf *ref)
->      +
->      + static int initialized_checked_out_branches;
->      + static struct strmap current_checked_out_branches = STRMAP_INIT;
->      ++/* Like current_checked_out_branches, without the "update-ref" branches. */
->      ++static struct strmap checked_out_worktrees = STRMAP_INIT;
->      +
->      + enum branch_checkout_kind {
->      + 	BRANCH_CHECKOUT_KIND_CHECKOUT,
->      +@@ branch.c: static void register_checked_out_branch(const char *prefix, const char *name,
->      + 	checked_out_branches_nr++;
->      +
->      + 	strmap_put(&current_checked_out_branches, refname, path_copy);
->      ++	if (kind != BRANCH_CHECKOUT_KIND_UPDATE_REF)
->      ++		strmap_put(&checked_out_worktrees, refname, path_copy);
->      + }
->      +
->      + static void prepare_checked_out_branches(void)
->       @@ branch.c: const char *branch_checked_out(const char *refname)
->        	return strmap_get(&current_checked_out_branches, refname);
->        }
->        
->       +const char *branch_checked_out_worktree(const char *refname)
->       +{
->      -+	const char *path = NULL;
->      -+
->       +	prepare_checked_out_branches();
->      -+	for (size_t i = 0; i < checked_out_branches_nr; i++) {
->      -+		if (checked_out_branches[i].kind != BRANCH_CHECKOUT_KIND_UPDATE_REF &&
->      -+		    !strcmp(refname, checked_out_branches[i].refname))
->      -+			path = checked_out_branches[i].path;
->      -+	}
->      -+	return path;
->      ++	return strmap_get(&checked_out_worktrees, refname);
->       +}
->       +
->        const char *branch_bisecting(const char *refname)
-> 4:  56e29c448f ! 4:  944ce70324 branch: do not mark the branch the current worktree is rebasing
->      @@ Metadata
->       Author: Jasper Mayone <me@jaspermayone.com>
->       
->        ## Commit message ##
->      -    branch: do not mark the branch the current worktree is rebasing
->      +    ref-filter: add %(currentworktree)
->       
->      -    Since the previous commit, "git branch" marks a branch with "+" when a
->      -    worktree is rebasing or bisecting it. In that worktree itself, the
->      -    list already starts with "* (no branch, rebasing topic)", so the
->      -    "+ topic" line below it says the same thing twice.
->      +    %(worktreepath) names the worktree that has a branch checked out, or
->      +    is rebasing or bisecting it, but a format cannot tell if that worktree
->      +    is the current one. Comparing %(worktreepath) with a fixed path in
->      +    %(if:equals=...) does not work for every path, because a ")" ends the
->      +    atom.
->       
->      -    The default format cannot tell that apart: %(worktreepath) gives the
->      -    same path either way, and comparing it with %(if:equals=...) is not
->      -    safe because a path, or a branch name, can contain the ")" that ends
->      -    the atom. So build a second format that has no "+" marker and no
->      -    "(path)" for -vv, and use it for each branch that
->      -    branch_checked_out_worktree() maps to the current worktree. A branch
->      -    that is checked out normally in the current worktree also gets that
->      -    format, but %(HEAD) still marks it with "*" and -vv already hides
->      -    its path, so its output does not change.
->      +    Add %(currentworktree), which gives the path of the current worktree
->      +    when that worktree has the branch, and an empty string otherwise.
->      +    branch.c records these branches when it reads the worktrees, in a
->      +    second map next to the one that %(worktreepath) uses, so the lookup is
->      +    one map lookup per ref.
->       
->      -    To pick a format for each branch, print_ref_list() now formats the
->      -    branches itself in place of print_formatted_ref_array(), keeping
->      -    --omit-empty. A format given with --format is used for every branch,
->      -    as before.
->      +    The next commit uses it in "git branch".
->       
->           Suggested-by: Phillip Wood <phillip.wood123@gmail.com>
->           Signed-off-by: Jasper Mayone <me@jaspermayone.com>
->       
->      - ## builtin/branch.c ##
->      -@@ builtin/branch.c: static const char *quote_literal_for_format(const char *s)
->      - 	return buf.buf;
->      - }
->      + ## Documentation/git-for-each-ref.adoc ##
->      +@@ Documentation/git-for-each-ref.adoc: but if used together the last option is selected.
->      + 	the `NUL` after the path and then for the `LF` that ends each
->      + 	record.
->        
->      --static char *build_format(struct ref_filter *filter, int maxwidth, const char *remote_prefix)
->      -+/*
->      -+ * With "show_worktree" unset, the format does not mark a branch that is
->      -+ * checked out in a worktree, nor show the path of that worktree. It is
->      -+ * used for a branch that the current worktree is rebasing or bisecting,
->      -+ * because the "(no branch, ...)" line already names it.
->      -+ */
->      -+static char *build_format(struct ref_filter *filter, int maxwidth,
->      -+			  const char *remote_prefix, int show_worktree)
->      - {
->      - 	struct strbuf fmt = STRBUF_INIT;
->      - 	struct strbuf local = STRBUF_INIT;
->      - 	struct strbuf remote = STRBUF_INIT;
->      -
->      --	strbuf_addf(&local, "%%(if)%%(HEAD)%%(then)* %s%%(else)%%(if)%%(worktreepath)%%(then)+ %s%%(else)  %s%%(end)%%(end)",
->      --			branch_get_color(BRANCH_COLOR_CURRENT),
->      --			branch_get_color(BRANCH_COLOR_WORKTREE),
->      --			branch_get_color(BRANCH_COLOR_LOCAL));
->      -+	if (show_worktree)
->      -+		strbuf_addf(&local, "%%(if)%%(HEAD)%%(then)* %s%%(else)%%(if)%%(worktreepath)%%(then)+ %s%%(else)  %s%%(end)%%(end)",
->      -+			    branch_get_color(BRANCH_COLOR_CURRENT),
->      -+			    branch_get_color(BRANCH_COLOR_WORKTREE),
->      -+			    branch_get_color(BRANCH_COLOR_LOCAL));
->      -+	else
->      -+		strbuf_addf(&local, "%%(if)%%(HEAD)%%(then)* %s%%(else)  %s%%(end)",
->      -+			    branch_get_color(BRANCH_COLOR_CURRENT),
->      -+			    branch_get_color(BRANCH_COLOR_LOCAL));
->      - 	strbuf_addf(&remote, "  %s",
->      - 		    branch_get_color(BRANCH_COLOR_REMOTE));
->      -
->      -@@ builtin/branch.c: static char *build_format(struct ref_filter *filter, int maxwidth, const char *r
->      -
->      - 		if (filter->verbose > 1)
->      - 		{
->      --			strbuf_addf(&local, "%%(if:notequals=*)%%(HEAD)%%(then)%%(if)%%(worktreepath)%%(then)(%s%%(worktreepath)%s) %%(end)%%(end)",
->      --				    branch_get_color(BRANCH_COLOR_WORKTREE), branch_get_color(BRANCH_COLOR_RESET));
->      -+			if (show_worktree)
->      -+				strbuf_addf(&local, "%%(if:notequals=*)%%(HEAD)%%(then)%%(if)%%(worktreepath)%%(then)(%s%%(worktreepath)%s) %%(end)%%(end)",
->      -+					    branch_get_color(BRANCH_COLOR_WORKTREE), branch_get_color(BRANCH_COLOR_RESET));
->      - 			strbuf_addf(&local, "%%(if)%%(upstream)%%(then)[%s%%(upstream:short)%s%%(if)%%(upstream:track)"
->      - 				    "%%(then): %%(upstream:track,nobracket)%%(end)] %%(end)%%(contents:subject)",
->      - 				    branch_get_color(BRANCH_COLOR_UPSTREAM), branch_get_color(BRANCH_COLOR_RESET));
->      -@@ builtin/branch.c: static char *build_format(struct ref_filter *filter, int maxwidth, const char *r
->      - 	return strbuf_detach(&fmt, NULL);
->      - }
->      -
->      -+static char *current_worktree_path(void)
->      -+{
->      -+	struct worktree **worktrees = get_worktrees(the_repository);
->      -+	char *path = NULL;
->      ++`currentworktree`::
->      ++	The absolute path to the current worktree, if the ref is checked
->      ++	out there, in the same sense as for `worktreepath`. Empty string
->      ++	otherwise, also when the ref is checked out only in other
->      ++	worktrees. Use it with `%(if)` to treat the current worktree
->      ++	differently from the others.
->       +
->      -+	for (size_t i = 0; worktrees[i]; i++) {
->      -+		if (worktrees[i]->is_current) {
->      -+			path = xstrdup(worktrees[i]->path);
->      -+			break;
->      -+		}
->      -+	}
->      -+	free_worktrees(worktrees);
->      -+	return path;
->      -+}
->      -+
->      -+/*
->      -+ * Is "refname" checked out in the worktree at "here", or is that
->      -+ * worktree rebasing or bisecting it?
->      -+ */
->      -+static int checked_out_here(const char *refname, const char *here)
->      -+{
->      -+	const char *path = branch_checked_out_worktree(refname);
->      -+
->      -+	return path && !strcmp(path, here);
->      -+}
->      -+
->      - static void print_ref_list(struct ref_filter *filter, struct ref_sorting *sorting,
->      - 			   struct ref_format *format, struct string_list *output)
->      - {
->      -@@ builtin/branch.c: static void print_ref_list(struct ref_filter *filter, struct ref_sorting *sortin
->      - 	int maxwidth = 0;
->      - 	const char *remote_prefix = "";
->      - 	char *to_free = NULL;
->      -+	struct ref_format here_format = REF_FORMAT_INIT;
->      -+	char *here_to_free = NULL, *here = NULL;
->      -+	struct strbuf out = STRBUF_INIT, err = STRBUF_INIT;
->      -
->      - 	/*
->      - 	 * If we are listing more than just remote branches,
->      -@@ builtin/branch.c: static void print_ref_list(struct ref_filter *filter, struct ref_sorting *sortin
->      - 	if (filter->verbose)
->      - 		maxwidth = calc_maxwidth(&array, strlen(remote_prefix));
->      -
->      --	if (!format->format)
->      --		format->format = to_free = build_format(filter, maxwidth, remote_prefix);
->      -+	if (!format->format) {
->      -+		format->format = to_free = build_format(filter, maxwidth,
->      -+							remote_prefix, 1);
->      -+		here = current_worktree_path();
->      -+		here_format = *format;
->      -+		here_format.format = here_to_free = build_format(filter, maxwidth,
->      -+								 remote_prefix, 0);
->      -+	}
->      - 	format->use_color = branch_use_color;
->      -+	here_format.use_color = branch_use_color;
->      -
->      --	if (verify_ref_format(format))
->      -+	if (verify_ref_format(format) ||
->      -+	    (here && verify_ref_format(&here_format)))
->      - 		die(_("unable to parse format string"));
->      -
->      - 	filter_ahead_behind(the_repository, &array);
->      - 	ref_array_sort(sorting, &array);
->      -
->      --	if (column_active(colopts)) {
->      --		struct strbuf out = STRBUF_INIT, err = STRBUF_INIT;
->      --
->      -+	if (column_active(colopts))
->      - 		assert(!filter->verbose && "--column and --verbose are incompatible");
->      -
->      --		for (i = 0; i < array.nr; i++) {
->      --			strbuf_reset(&err);
->      --			strbuf_reset(&out);
->      --			if (format_ref_array_item(array.items[i], format, &out, &err))
->      --				die("%s", err.buf);
->      -+	for (i = 0; i < array.nr; i++) {
->      -+		struct ref_array_item *item = array.items[i];
->      -+		struct ref_format *f = format;
->      -
->      -+		if (here && checked_out_here(item->refname, here))
->      -+			f = &here_format;
->      -+
->      -+		strbuf_reset(&err);
->      -+		strbuf_reset(&out);
->      -+		if (format_ref_array_item(item, f, &out, &err))
->      -+			die("%s", err.buf);
->      -+
->      -+		if (column_active(colopts))
->      - 			/* format to a string_list to let print_columns() do its job */
->      - 			string_list_append(output, out.buf);
->      -+		else if (out.len || !format->array_opts.omit_empty) {
->      -+			fwrite(out.buf, 1, out.len, stdout);
->      -+			putchar('\n');
->      - 		}
->      --
->      --		strbuf_release(&err);
->      --		strbuf_release(&out);
->      --	} else {
->      --		print_formatted_ref_array(&array, format);
->      - 	}
->      -
->      -+	strbuf_release(&err);
->      -+	strbuf_release(&out);
->      - 	ref_array_clear(&array);
->      - 	free(to_free);
->      -+	free(here_to_free);
->      -+	free(here);
->      - }
->      -
->      - static void print_current_branch_name(void)
->      + `ahead-behind:<commit-ish>`::
->      + 	Two integers, separated by a space, demonstrating the number of
->      + 	commits ahead and behind, respectively, when comparing the output
->       
->      - ## t/t3203-branch-output.sh ##
->      -@@ t/t3203-branch-output.sh: test_expect_success 'branch being rebased in a worktree is marked' '
->      + ## branch.c ##
->      +@@ branch.c: static int initialized_checked_out_branches;
->      + static struct strmap current_checked_out_branches = STRMAP_INIT;
->      + /* Like current_checked_out_branches, without the "update-ref" branches. */
->      + static struct strmap checked_out_worktrees = STRMAP_INIT;
->      ++/* The subset of checked_out_worktrees that the current worktree has. */
->      ++static struct strmap current_worktree_branches = STRMAP_INIT;
->      +
->      + enum branch_checkout_kind {
->      + 	BRANCH_CHECKOUT_KIND_CHECKOUT,
->      +@@ branch.c: static struct checked_out_branch *checked_out_branches;
->      + static size_t checked_out_branches_alloc, checked_out_branches_nr;
->      +
->      + static void register_checked_out_branch(const char *prefix, const char *name,
->      +-					const char *path,
->      ++					const struct worktree *wt,
->      + 					enum branch_checkout_kind kind)
->      + {
->      + 	char *refname = xstrfmt("%s%s", prefix, name);
->      +-	char *path_copy = xstrdup(path);
->      ++	char *path_copy = xstrdup(wt->path);
->      +
->      + 	ALLOC_GROW(checked_out_branches, checked_out_branches_nr + 1,
->      + 		   checked_out_branches_alloc);
->      +@@ branch.c: static void register_checked_out_branch(const char *prefix, const char *name,
->      + 	checked_out_branches_nr++;
->      +
->      + 	strmap_put(&current_checked_out_branches, refname, path_copy);
->      +-	if (kind != BRANCH_CHECKOUT_KIND_UPDATE_REF)
->      ++	if (kind != BRANCH_CHECKOUT_KIND_UPDATE_REF) {
->      + 		strmap_put(&checked_out_worktrees, refname, path_copy);
->      ++		if (wt->is_current)
->      ++			strmap_put(&current_worktree_branches, refname, path_copy);
->      ++	}
->      + }
->      +
->      + static void prepare_checked_out_branches(void)
->      +@@ branch.c: static void prepare_checked_out_branches(void)
->      + 			continue;
->      +
->      + 		if (wt->head_ref) {
->      +-			register_checked_out_branch("", wt->head_ref, wt->path,
->      ++			register_checked_out_branch("", wt->head_ref, wt,
->      + 						    BRANCH_CHECKOUT_KIND_CHECKOUT);
->      + 		}
->      +
->      +@@ branch.c: static void prepare_checked_out_branches(void)
->      + 		    (state.rebase_in_progress || state.rebase_interactive_in_progress) &&
->      + 		    state.branch) {
->      + 			register_checked_out_branch("refs/heads/", state.branch,
->      +-						    wt->path,
->      ++						    wt,
->      + 						    BRANCH_CHECKOUT_KIND_REBASE);
->      + 		}
->      + 		wt_status_state_free_buffers(&state);
->      +@@ branch.c: static void prepare_checked_out_branches(void)
->      + 		    state.bisecting_from) {
->      + 			register_checked_out_branch("refs/heads/",
->      + 						    state.bisecting_from,
->      +-						    wt->path,
->      ++						    wt,
->      + 						    BRANCH_CHECKOUT_KIND_BISECT);
->      + 		}
->      + 		wt_status_state_free_buffers(&state);
->      +@@ branch.c: static void prepare_checked_out_branches(void)
->      + 			struct string_list_item *item;
->      + 			for_each_string_list_item(item, &update_refs) {
->      + 				register_checked_out_branch("", item->string,
->      +-							    wt->path,
->      ++							    wt,
->      + 							    BRANCH_CHECKOUT_KIND_UPDATE_REF);
->      + 			}
->      + 			string_list_clear(&update_refs, 1);
->      +@@ branch.c: const char *branch_checked_out_worktree(const char *refname)
->      + 	return strmap_get(&checked_out_worktrees, refname);
->      + }
->      +
->      ++const char *branch_checked_out_current_worktree(const char *refname)
->      ++{
->      ++	prepare_checked_out_branches();
->      ++	return strmap_get(&current_worktree_branches, refname);
->      ++}
->      ++
->      + const char *branch_bisecting(const char *refname)
->      + {
->      + 	prepare_checked_out_branches();
->      +
->      + ## branch.h ##
->      +@@ branch.h: const char *branch_checked_out(const char *refname);
->      +  */
->      + const char *branch_checked_out_worktree(const char *refname);
->      +
->      ++/*
->      ++ * Like branch_checked_out_worktree(), but only for the current
->      ++ * worktree: return its path if it has the branch 'refname' checked
->      ++ * out, or is rebasing or bisecting it. Otherwise return NULL.
->      ++ */
->      ++const char *branch_checked_out_current_worktree(const char *refname);
->      ++
->      + /*
->      +  * If the branch at 'refname' is currently used for bisecting in a
->      +  * worktree, then return the path to that worktree.
->      +
->      + ## ref-filter.c ##
->      +@@ ref-filter.c: enum atom_type {
->      + 	ATOM_HEAD,
->      + 	ATOM_COLOR,
->      + 	ATOM_WORKTREEPATH,
->      ++	ATOM_CURRENTWORKTREE,
->      + 	ATOM_ALIGN,
->      + 	ATOM_END,
->      + 	ATOM_IF,
->      +@@ ref-filter.c: static struct {
->      + 	[ATOM_HEAD] = { "HEAD", SOURCE_NONE, FIELD_STR, head_atom_parser },
->      + 	[ATOM_COLOR] = { "color", SOURCE_NONE, FIELD_STR, color_atom_parser },
->      + 	[ATOM_WORKTREEPATH] = { "worktreepath", SOURCE_NONE },
->      ++	[ATOM_CURRENTWORKTREE] = { "currentworktree", SOURCE_NONE },
->      + 	[ATOM_ALIGN] = { "align", SOURCE_NONE, FIELD_STR, align_atom_parser },
->      + 	[ATOM_END] = { "end", SOURCE_NONE },
->      + 	[ATOM_IF] = { "if", SOURCE_NONE, FIELD_STR, if_atom_parser },
->      +@@ ref-filter.c: static int populate_value(struct ref_array_item *ref, struct strbuf *err)
->      + 				v->s = xstrdup("");
->      + 			continue;
->      + 		}
->      ++		else if (atom_type == ATOM_CURRENTWORKTREE) {
->      ++			const char *path = NULL;
->      ++
->      ++			if (ref->kind == FILTER_REFS_BRANCHES)
->      ++				path = branch_checked_out_current_worktree(ref->refname);
->      ++			v->s = xstrdup(path ? path : "");
->      ++			continue;
->      ++		}
->      + 		else if (atom_type == ATOM_SYMREF)
->      + 			refname = get_symref(atom, ref);
->      + 		else if (atom_type == ATOM_UPSTREAM) {
->      +
->      + ## t/t6302-for-each-ref-filter.sh ##
->      +@@ t/t6302-for-each-ref-filter.sh: test_expect_success 'worktree atom ignores the HEAD of a bare repository' '
->        	test_cmp expect actual
->        '
->        
->      -+test_expect_success 'branch being rebased is not marked in its own worktree' '
->      -+	test_when_finished "git -C rebase_dir rebase --abort; rm -rf rebase_dir; git worktree prune; git branch -D rebasing" &&
->      -+	git worktree add -b rebasing rebase_dir branch-two &&
->      -+	(
->      -+		cd rebase_dir &&
->      -+		git commit --allow-empty -m rebase-me &&
->      -+		test_must_fail git rebase -f -x false HEAD~1 &&
->      -+		git branch --list rebasing >actual &&
->      -+		echo "  rebasing" >expect &&
->      -+		test_cmp expect actual &&
->      -+		git branch -vv --list rebasing >actual &&
->      -+		test_grep ! "$(pwd)" actual &&
->      -+		git branch >actual &&
->      -+		test_grep "^\* (no branch, rebasing rebasing)" actual
->      -+	)
->      ++test_expect_success 'currentworktree atom' '
->      ++	test_when_finished "git -C current rebase --abort; rm -rf current; git worktree prune; git branch -D current" &&
->      ++	git worktree add -b current current main &&
->      ++	git -C current commit --allow-empty -m rebase-me &&
->      ++	test_must_fail git -C current rebase -f -x false main &&
->      ++	git for-each-ref --format="%(refname:short) [%(currentworktree)]" \
->      ++		refs/heads/main refs/heads/current >actual &&
->      ++	cat >expect <<-EOF &&
->      ++	current []
->      ++	main [$(pwd)]
->      ++	EOF
->      ++	test_cmp expect actual &&
->      ++	git -C current for-each-ref --format="%(refname:short) [%(currentworktree)]" \
->      ++		refs/heads/main refs/heads/current >actual &&
->      ++	cat >expect <<-EOF &&
->      ++	current [$(pwd)/current]
->      ++	main []
->      ++	EOF
->      ++	test_cmp expect actual
->       +'
->       +
->      - test_expect_success 'branch being bisected in a worktree is marked' '
->      - 	test_when_finished "git -C bisect_dir bisect reset; rm -rf bisect_dir; git worktree prune; git branch -D bisecting" &&
->      - 	git worktree add -b bisecting bisect_dir branch-two &&
->      -@@ t/t3203-branch-output.sh: test_expect_success 'branch being bisected in a worktree is marked' '
->      - 		git commit --allow-empty -m bisect-one &&
->      - 		git commit --allow-empty -m bisect-two &&
->      - 		git bisect start HEAD HEAD~2 &&
->      --		test_must_fail git symbolic-ref -q HEAD
->      -+		test_must_fail git symbolic-ref -q HEAD &&
->      -+		git branch --list bisecting >actual &&
->      -+		echo "  bisecting" >expect &&
->      -+		test_cmp expect actual
->      - 	) &&
->      - 	git branch --list bisecting >actual &&
->      - 	echo "+ bisecting" >expect &&
->      + test_expect_success 'start after with empty value' '
->      + 	cat >expect <<-\EOF &&
->      + 	refs/heads/main
-> -:  ---------- > 5:  4177c84d31 branch: do not mark the branch the current worktree is rebasing
+> +	if (len - 1 > INT_MAX) {
+> +		strbuf_addf(err, _("too long filename in tree entry (%"PRIuMAX" bytes)"),
+> +			    (uintmax_t)(len - 1));
+> +		return -1;
+> +	}
 
+So restricting the length makes sense to me. But as mentioned above, do
+we maybe want to check against `INT32_MAX`? I don't think we support any
+platforms (or whether those even exist) with where int is 16 bits, but I
+think it does make a ton of sense to behave the same on all platforms.
+
+We can then still adapt `struct name_entry::len` at a later point in
+time.
+
+Ideally, we'd also have documentation around this somewhere to spell out
+that tree entries may at most be INT32_MAX.
+
+Thanks!
+
+Patrick
