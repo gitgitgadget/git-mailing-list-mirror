@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.209.179.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135501;
-	b=a2lgq1p7j7PVxxz85FrNDTe/KtFbJq4+xTv3e71yY4L6qFBoeTDsTltN2cZQMsD4T6un
-	 3uXU6TDrwWoNC0NFKjntyDVyFrzTstzH8OrveXnRjm7rigEzxRoDPooC8UHq0lQ/iYJdq
-	 jMfwOj2EYUnmYJ9o+PJ5Axk91FGXHsX4ZaujeoSO2ztlp/IlpY4aRSHyNyaOBqP15owow
-	 5jbujEMNJKvHF3nI+NulB7u1vDz/v9UQcgALUKffOVDgdy8Gis7YjJl3IV4pcanp8qv9S
-	 8tB+akcYD/0ucXKf5mVH22XyNZL9+DwNU+3aSFrBknWoAcObHvfbhMohraMPkiHwVhA==
+	t=1796136386;
+	b=WXnVokzlMZciUp3PvNUHdQ8rq39uLtVPgkPZbN9pb73VfpbQtIGO1EtXT5g7Jf1NvpcY
+	 CT2A4GF4O0IPt9tjPZ8oTJSbq+THJtdzMMLGDH9/Ko0o0uMfZLrdaq2ApwYmex36sj/Cs
+	 Aooy0SruDjNSW65WD6OtLcbv+uScZ6TvcF+lzCjKEXENK7rj7fsX0f8MjxK9++wan/z+V
+	 nxerFSzpM7v0KZDSBBefi+OwINH8DhWk8zumHrnHWZnoWCYfzTNWZ+RTbUQ+r3SGjw3yc
+	 TCTy1D4EEcPc3AGDABCbSlq8vdeQ1jiRP998K1fw4MESEX1jxcaLLeL4i/Y8b9VbGIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135501;
-	h=DMARC-Filter:X-Virus-Scanned:X-Amavis-Alert:Received:Reply-To:From:
-	 To:Subject:Date:Organization:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:Content-Language:Thread-Index:
-	 x-ms-exchange-organization-originalclientipaddress:
-	 x-ms-exchange-organization-originalserveripaddress:
-	 x-ms-exchange-organization-wascl-properties:X-Antivirus:
-	 X-Antivirus-Status;
-	bh=rM4QtjqB9h5T5nXfrg0IbYA/f/39eC9ZXIbHmbWjvaI=;
-	b=URscRAD/o2w8WMkPKSeJMW31DimkKqDdM9TwsQsPwDs+SUhqSD8NSyt665bpH4HV99NO
-	 jYTOsYK+0rXNrHGq24cC+OX5KsIJsAB6qqDwu09GDAl8SrfFNwu6BBfMNJLCKXIL/KxvC
-	 jJ3jStQpMiKVchbhCPPyQJOczcdRAoxrRByCQaLo78gJkZ/FpoIJ/xfIoiiwUrX8U6/nc
-	 sFPMRVF8LIPrPsKwFy2hAc/N7LRKHgOcPGlyhj0js+F22OOcobyzHomzHd2ckByCR/2Q5
-	 meUF2RsTJE3KhtaDjiACQD1rXwDYBH0P1hRDnYBalDMJd1A1vaV/am+4STLxs3R4OoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4iDKEofcrFJlokpKRUmnR+o6nEpXLarU03CoyxOuFxk=;
+	b=hhC8G8RMxr8ynTjO9rPYXF2A8mvK9K0kMZAVDfHRuL3b+dpfSZT+LTF0dOPauyNX4pKX
+	 brtiXLa1VI4DWAkGNmnuNR7CGm8E8rz8944W83bUkXUqbDhRxSlIR/xVlzRCknh5fcVQm
+	 eJR3d2PLKpZkdb9aCrOrfGgFJCoSIsjw9VS+imfW/MaJdsdzeKsj/EP1t69OoZTOJR8dM
+	 8PCElcBvG8i709vjwXz4x0TJx+tum0Ow1oZlbhoPyurXmD8WQ3rkGsDQVGF8dOaetxdxW
+	 vOxdzVD8/cTESB48VJecLHif58J0YGCdz+LgxdgkcL3dS55MqUQDxCSAGsxiKIcJb0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexbridge.com;
-	spf=pass smtp.mailfrom=nexbridge.com;
-	arc=none smtp.remote-ip=185.209.179.11
-Received: from secure.elehost.com (secure.elehost.com [185.209.179.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CluG/vLh";
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6BD606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 14:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6BD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexbridge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexbridge.com
-X-Virus-Scanned: Debian amavisd-new at secure.elehost.com
-X-Amavis-Alert: BAD HEADER SECTION, Header line longer than 998 characters:
-	x-ms-exchange-organization-wascl-properties: X-ORI[...]
-Received: from Mazikeen (pool-99-255-187-253.cpe.net.cable.rogers.com [99.255.187.253])
-	(authenticated bits=0)
-	by secure.elehost.com (8.15.2/8.15.2/Debian-22ubuntu3) with ESMTPSA id 6B1EVWbV2744705
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <git@vger.kernel.org>; Tue, 1 Dec 2026 14:31:32 GMT
-Reply-To: <rsbecker@nexbridge.com>
-From: <rsbecker@nexbridge.com>
-To: <git@vger.kernel.org>
-Subject: 2.98.0-rc0 Does not Build on NonStop x86
-Date: Tue, 1 Dec 2026 09:31:26 -0500
-Organization: Nexbridge Inc.
-Message-ID: <059301dd81a0$a9109690$fb31c3b0$@nexbridge.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C54606A320
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 14:46:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59C54606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CluG/vLh
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde84cb8803so3567351a12.1
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 06:46:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796136385; x=1796741185; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4iDKEofcrFJlokpKRUmnR+o6nEpXLarU03CoyxOuFxk=;
+        b=CluG/vLh+QF/cQ8lNNf8ODGnOVSebcC9H2rIbz94FtNSTLPOsr6eOjcKYtriH/8s+z
+         ltL0Ce2EeRbo8lPl3Gu3sO3TTmWiBYXxT+InSHq6PTSbqZyU9oYBiov1ZUWe5nvQg/+X
+         5leDIqShcqpNGFiKPa0UNLzueN/o4imDMVNgADZWPUM48nPa9ZgBEP0TNtYyPWITD3pJ
+         JGXZATxiwdOzmTsQYdVtZyno2QDeaIimNhbGAqPtp+WXyEs01LLcGVdSJcT8oJ+1pjBw
+         UW4k2hE1I9aFNicad7CAIyVTJVf8NJKZQGluvEJTfTig+oF4xuZzzO6weyyuXs7nTppN
+         ObXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136385; x=1796741185;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4iDKEofcrFJlokpKRUmnR+o6nEpXLarU03CoyxOuFxk=;
+        b=LruTT0moWgdFtG+joDp8K7HDhyPleYZ/Ocv+3eb3REv7F1luIa8pVfQnKuGyX/Nwj5
+         wN/pD1a3yUta3UUu8YzeMwJKH9GkPB5c35SH4wMcGGcDV4iy38lnENpqkRq85S91+p6J
+         FSEJ7GcTDbKr3ayizOTCTppdz1u8GXjWgQtk3rn5Tpeun/ua2a3y9ZJVct7+7+yiyOi0
+         m2xIQ8F9Ihsgdn0B4KMnz7TujNnmJ/Y9MVfiywaoORDQseQy0RLsf7wtk/rho0R8jMrI
+         uggusfCOPaAUdYaec64dv4UhE3V/4Z8Psr0FoFHHLUcKkT5gj3vhuxf0EmDC77d+hZgr
+         RGiA==
+X-Gm-Message-State: APuU4Z+Y/CJ/pJ9usEcKkUnW4QibXhbj8/7HaIEYS5+OevmLSQOK8Kn7
+	KSRfalJ3J1Q9hW658nTOBIFpCyR/aNrqa3B9lo6JmOd2xNqlJ2V+EzTF
+X-Gm-Gg: AZFdTZeH+KAob2lEYM12/GOH2Lgk/cTgFIrYbFe0meNsBzuZePXakd3b2+qD0ahDqgK
+	BBY8vDv/Tqm1QxRcUg1C5ZRNWdALF1aPIl8O+k2lIvtPUyy8UIzcuxiKte1fNjIx4lo1PahkGdP
+	eQLCg/boEZgP76rWMkyyVuiJoJLhXgMPIoAFqVmu5ejqDo2ZXLRUKdP5euWDJzr+gGgs+vxzhDh
+	Y4VUSADRPYQAZxsq8dFZDe9GXMwc0c8UKcFGCHeRgl/i6yQdM4woHJVymTO9lJrbuTB3WbX5g3k
+	NKPrS/SDG5tImJp6Q/1Ay2Xx/fd4vnCru7qUSCHTauE6L3wGUBmy21NDqx8BFAC9GE6E/VA6Otp
+	EF3RWmox6uUjDk4OXNzXeN7/D8+wTyVR+GIdhERycQFMR9xpAyz8laChGnUAIs13syxC8aK1n7+
+	71YFGg3LrV3Xtay6RdzHr8/KFti5FKu/u/0qEFcbP9k+A6cPcaaZRNcJMgpcdEjLekh4VEPg7NA
+	VYMO+SZCd/W4m753xhGdqtUloNfVJk5VY8jzihAuc+tRNgA4Eo1o/taJQE7/IP/wniVjJxdMqAx
+	fK8co57afNy/ldMTyRSycPCj6FjO9q7hLYPfv1/8XNJ6Z83ZkI5pOOBcNxJKGppMcajTBW504gh
+	02BFRsXEBD8bHIHxC27WMFw==
+X-Received: by 2002:a17:90b:5543:b0:3b1:6cab:f68b with SMTP id 98e67ed59e1d1-3b41c8d49a0mr37480207a91.11.1796136385332;
+        Tue, 01 Dec 2026 06:46:25 -0800 (PST)
+Received: from localhost.localdomain ([223.190.80.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm58044780a91.4.2026.12.01.06.46.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 06:46:24 -0800 (PST)
+From: Aniket Gupta <aniketgupta3001@gmail.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org,
+	Junio C Hamano <gitster@pobox.com>,
+	Derrick Stolee <stolee@gmail.com>
+Subject: Re: [PATCH v5 0/3] bundle-uri: do not die on unresolvable relative URIs
+Date: Tue,  1 Dec 2026 20:16:19 +0530
+Message-ID: <20261201144619.26830-1-aniketgupta3001@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <aw6-7tJO2kOwKL7U@pks.im>
+References: <20261105152842.566318-1-aniketgupta3001@gmail.com> <20261126115803.30015-1-aniketgupta3001@gmail.com> <aw6-7tJO2kOwKL7U@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -58,77 +98,15 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Content-Language: en-ca
-Thread-Index: Ad2BoBMib6cIbw/bTf6y9QPvud1rcw==
-x-ms-exchange-organization-originalclientipaddress: 2607:fea8:3f9b:a900:e964:d364:b694:b9ba
-x-ms-exchange-organization-originalserveripaddress: 2603:10b6:208:ab::32
-x-ms-exchange-organization-wascl-properties: X-ORIGINATING-IPV628655b51-e21e-4007-f0d4-05a24782cc192607:fea8:3f9b:a900:e964:d364:b694:b9bab6878c88-1dfb-4b97-a3a3-c89406dad6feX-TR28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TS28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-LG28655b51-e21e-4007-f0d4-05a24782cc19ENb6878c88-1dfb-4b97-a3a3-c89406dad6feX-MI28655b51-e21e-4007-f0d4-05a24782cc194c41b11e-50dc-4145-9eb4-83a18a80a164b6878c88-1dfb-4b97-a3a3-c89406dad6feX-LN28655b51-e21e-4007-f0d4-05a24782cc19randall_s_becker@hotmail.comb6878c88-1dfb-4b97-a3a3-c89406dad6feX-UC28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-GL28655b51-e21e-4007-f0d4-05a24782cc19USb6878c88-1dfb-4b97-a3a3-c89406dad6feX-PC28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TW28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-FC28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b9!
- 7-a3a3-c89406dad6feX-CRD28655b51-e21e-4007-f0d4-05a24782
-	cc192006-11-04 19:21:35Zb6878c88-1dfb-4b97-a3a3-c89406dad6feX-RD28655b51-e21e-4007-f0d4-05a24782cc191970-01-01 00:00:00Zb6878c88-1dfb-4b97-a3a3-c89406dad6feX-WLSPTrainingID28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-PUID28655b51-e21e-4007-f0d4-05a24782cc19402562902766661b6878c88-1dfb-4b97-a3a3-c89406dad6feX-UT28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPO28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPB28655b51-e21e-4007-f0d4-05a24782cc194b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPS28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TC28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TWPX10028655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-FCPX10028655b51-e21e-4007-f0d4-05a24782cc1910000b6878c88-1dfb-4b97-a3a3-c89406dad6feX-UWT28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-Originating-IP!
- 28655b51-e21
-	e-4007-f0d4-05a24782cc192607:fea8:3f9b:a900:e964:d364:b694:b9bab6878c88-1dfb-4b97-a3a3-c89406dad6feX-Rcpt-Count28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-Message-Type28655b51-e21e-4007-f0d4-05a24782cc19HUB-EXOb6878c88-1dfb-4b97-a3a3-c89406dad6feX-WomsAsPrimary28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feGEOLOCALE28655b51-e21e-4007-f0d4-05a24782cc19USb6878c88-1dfb-4b97-a3a3-c89406dad6feREJECTSCL28655b51-e21e-4007-f0d4-05a24782cc197b6878c88-1dfb-4b97-a3a3-c89406dad6feREJECTPOLICY28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feISPROTOCOLCLIENT28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feV28655b51-e21e-4007-f0d4-05a24782cc192.1b6878c88-1dfb-4b97-a3a3-c89406dad6feWomsAction28655b51-e21e-4007-f0d4-05a24782cc19NoSpamb6878c88-1dfb-4b97-a3a3-c89406dad6feX-SendOnlyContactsCount28655b51-e21e-4007-f0d4-05a24782cc198b6878c88-1dfb-4b97-a3a3-c89406dad6feX-ContactsSentMsgCountSt!
- dDev28655b51
-	-e21e-4007-f0d4-05a24782cc198009b6878c88-1dfb-4b97-a3a3-c89406dad6feX-ReadMsgCount28655b51-e21e-4007-f0d4-05a24782cc192620b6878c88-1dfb-4b97-a3a3-c89406dad6feUSERINFO28655b51-e21e-4007-f0d4-05a24782cc19256b6878c88-1dfb-4b97-a3a3-c89406dad6feApplyCD28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feWS28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-OlcToOlc28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-AddSL28655b51-e21e-4007-f0d4-05a24782cc19false
-X-Antivirus: Norton (VPS 261130-2, 11/30/2026), Outbound message
-X-Antivirus-Status: Clean
+Content-Transfer-Encoding: 8bit
 
-The built for 2.98.0-rc0 fails immediately on NonStop. This appears to =
-be a
-portability issue.
+> It would help if you could also include a range-diff between the
+> versions so that reviewers know what they need to focus on. Tools like
+> b4 help greatly with this, as they manage most of that bookkeeping for
+> you.
 
-/usr/coreutils/bin/bash t/unit-tests/generate-clar-decls.sh
-"t/unit-tests/clar-decls.h" t/unit-tests/u-ctype.c t/unit-tests/u-dir.c
-t/unit-tests/u-example-decorate.c t/unit-tests/u-hash.c
-t/unit-tests/u-hashmap.c t/unit-tests/u-list-objects-filter-options.c
-t/unit-tests/u-mem-pool.c t/unit-tests/u-odb-inmemory.c
-t/unit-tests/u-oid-array.c t/unit-tests/u-oidmap.c =
-t/unit-tests/u-oidtree.c
-t/unit-tests/u-prio-queue.c t/unit-tests/u-reftable-basics.c
-t/unit-tests/u-reftable-block.c t/unit-tests/u-reftable-merged.c
-t/unit-tests/u-reftable-pq.c t/unit-tests/u-reftable-readwrite.c
-t/unit-tests/u-reftable-stack.c t/unit-tests/u-reftable-table.c
-t/unit-tests/u-reftable-tree.c t/unit-tests/u-strbuf.c
-t/unit-tests/u-strcmp-offset.c t/unit-tests/u-string-list.c
-t/unit-tests/u-strvec.c t/unit-tests/u-trailer.c
-t/unit-tests/u-urlmatch-normalization.c t/unit-tests/u-utf8-width.c
-/usr/coreutils/bin/bash t/unit-tests/generate-clar-suites.sh
-t/unit-tests/clar-decls.h t/unit-tests/clar.suite
-
-cc -c99 -o tools/precompiled.h.gch -c=A0=A0=A0=A0 -g -O2 =
--D_LARGEFILE64_SOURCE=3D1
--D_FILE_OFFSET_BITS=3D64 -Winline -I/usr/local-ssl3.5/include
--I/usr/coreutils/include -I/usr/tandem/xml/T0625L01_AAE/include=A0 -I.
--DGIT_HOST_CPU=3D"\"NSV\"" -DCURL_STATICLIB -I/usr/local/include
--DUSE_CURL_FOR_IMAP_SEND -DNO_D_TYPE_IN_DIRENT =
--DNO_ST_BLOCKS_IN_STRUCT_STAT
--DNO_NSEC -DNO_GETTEXT -DNO_SYS_SELECT_H -DNO_POLL_H -DNO_SYS_POLL_H
--DOLD_ICONV -DSHA1_DC -DSHA1DC_NO_STANDARD_INCLUDES
--DSHA1DC_INIT_SAFE_HASH_DEFAULT=3D0
--DSHA1DC_CUSTOM_INCLUDE_SHA1_C=3D"\"git-compat-util.h\""
--DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C=3D"\"git-compat-util.h\"" =
--DSHA256_BLK
--DNO_PTHREADS -DHAVE_LIBCHARSET_H -DHAVE_STRINGS_H -DHAVE_DEV_TTY
--DHAVE_OPENSSL_CSPRNG=A0 -DSA_RESTART=3D0 -DHAVE_STRING_H=3D1
--DFREAD_READS_DIRECTORIES -DNO_POLL -Icompat/poll -DNO_STRCASESTR
--DNO_STRLCPY -DNO_SETENV -DNO_MKDTEMP -DNO_UNSETENV -DNO_MMAP -DNO_PREAD
--DNO_WRITEV -DNO_INTPTR_T -DNO_HSTRERROR -DNO_MEMMEM -Icompat/regex
--DSHELL_PATH=3D'"/usr/coreutils/bin/bash"' tools/precompiled.h
-c99: error: Invalid input file extension"tools/precompiled.h".
-Makefile:2947: recipe for target 'tools/precompiled.h.gch' failed
-
-Help requested.
-
-Randall
-
---
-Brief whoami: NonStop&UNIX developer since approximately
-UNIX(421664400)
-NonStop(211288444200000000)
--- In real life, I talk too much.
-
-
-
+Thanks for the tip. I installed and tried b4 on this series, but it
+seems that it needs to track the earlier versions itself, and v1 to v5
+were sent without it. For v6 I am planning to add the range-diff
+against v5 using "git format-patch --range-diff". I will use b4 for new
+patches and new threads.
