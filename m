@@ -1,118 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111968;
-	b=oNKQUAtygMq2C4Q/I6U7rCCroj6LCqM98gsTL4aqy8wiBe8meUDxhZHbbCkGJ/zMbOWG
-	 dFJ+gkNWmXQQdP/iWy4OnQddmNy7BzHs6sj7zptfYrU/8wnXMDbk/DglfviPzUN/ek6YT
-	 deO9fp5yAF+282DppbSms+OyQZWZE7TYsFelljuz5vxw0OgSIWJ6bffoOI46UczrxmDMi
-	 Cn79uvAWt+00RRxLTkxr6KPpn6ko0mTUGghKrO0KTwZvFRVJyC3mi211oEVRXte5lY3fi
-	 Rv6ZdLOAE/vzhRIEUxUsDNcbO0EqZtcYY6vaJmuF68A04jl+Eds6Uokxxh8CYIdQxVg==
+	t=1796112048;
+	b=zPK5pOjs5SIhnfxMGYPnbAer4V8xAYQAi861+T/veAJAdpf9s3ri6Mw2etZZAfjiosmA
+	 2ScyEiIzxt6MygssL9Tnh1eRYY5pR9afPaqLztMAebPyCmuHW08l6/oXsZ5jjyK+u4Qt7
+	 of/1UNl8g2dDxdGQGkGXTHDFDzx9Vl3Lx6YJr31wXozqxNBzcgYg446S9Uf4uX4m4khKC
+	 tcYRAVUPo0qWeL/VeYRv94eg/xnBbrJx9KVgIaVpJg0yZ3ssFZWeC6nSbKf6jj8+PC4Ed
+	 jST6JMoej7KjrTsMV24kFhXBBHHEdgv4h6Cvm5MFjF2W8kzngKRPwbGMZDQ9Yw8NG7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111968;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MLEkOrwgAwPjkWh9kFpgmkCfOpZ8OAdaM9ES3DAqo/E=;
-	b=HkSw5SzF2otXa36gBTFTO2rl4lL5Ub4V2L25pn+QofclrIXI6LnnsxpvFV8vwEm2+doD
-	 KNWQj7kG/I9esAujnoqWe9J8+wBP4nIqgMGQo3/pOXvKg8oSxH2pa0Dsndg8IV1yDaRFp
-	 EPTN5jHl43R+clYnbbL5HPiQ7WNpTN/UpaYfS0M88R/qAPmCQvz9aXe2cPlb5v1T6ERcM
-	 NQF1V8K6Igp8e9yR3Z53YVRHFYJ2UYtQmmX84WxgLl7EjTUHMz8ZcIkxlC1B0xawT8snN
-	 4jaOdEanG5uTdNXtPQ0RVUljqYZ1cQm/SGNI6Tb/xgrz5tGWLDR2Iz9dEGD79lbc5nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112048;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8aAmW5RsLtF9ubD9rkZzE1Ro9i8cO9ZKeZchkX12ajg=;
+	b=FhPfEM1pVCkV8Clj65La0ePqpwlLEcpPndzcUgiZG86sA2ZfNjzHx+tLNqMESmGNBdJX
+	 na7pfN2iz7WLbgl+tcxA/z9bEhszeNYF4ykwc4WeRcFSpn3AwDGfJ5zPNIf2Z5ur0ECLM
+	 aDLuMqHgHN8AAn65uVJGjtInD4fPOGyZhhmB40Vo34boDYgZo8EueP1wPSNlx4Ra/44jx
+	 Kc8sUKWkp4X8sV6vR7oi5+cuTS6a8TYXRMy5Fep0UKi4sljnXfGeJ3ahpLHBT33pKmlJz
+	 SNNdgfGlD5z0mpLAcsTFFrCgUAgvA2kSJI+ZsgsZXEOToh36JnJr/bKKLmftVJsltuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=PFKRtfHZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Eo0tFDfG;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMvmUdsq;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910C6606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 07:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F1D606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 08:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F1D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=PFKRtfHZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Eo0tFDfG
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id A166C7A058F
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 02:59:26 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 02:59:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796111966; x=1796198366; bh=MLEkOrwgAw
-	PjkWh9kFpgmkCfOpZ8OAdaM9ES3DAqo/E=; b=PFKRtfHZEXDYV42wDEQG16ir0m
-	fyAjmrN0eq8HIW8ntS6aYEZQ95o0zJ01aTqEKM7PYm1AFeC6p99hFssuw7rGuwKK
-	khxAcx520b0q86iEK/1jFgaYBs830op3V6MpBkJWWEKHAelm0aBzaN+JI2DNBWBV
-	eVSc7275PKw5aNDRRQ0sfZHXtIpGVuHrujYaHceSOiAyi3/CCdglpGxUTQUTDJCr
-	CbmIGKDvwIfKJr9y+p/ldaDrB8nCMJxM83UiUFR4w63W+EQxya0t0/zhgsPzaaOi
-	Wj3qWkP5o6Nv4k723ffk7p/5ePEvmiZGvdNRlZNi/l3ahl/5fXdJvI7Npj9Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796111966; x=1796198366; bh=MLEkOrwgAwPjkWh9kFpgmkCfOpZ8OAdaM9E
-	S3DAqo/E=; b=Eo0tFDfG5FB5EAxlOuM+E478sVCaGV805sri1FuC2drnsjbL/gc
-	jfQ7aVfVbjkO+7sMTV6tMYdLfx3T7gquTQ06DjaicOEls/3Hp17BKNcBat+mV/YJ
-	OCAVJqrNEH2G/Sa3XORzZbfbt4vPwt0Uye0madylzbMmsZr6muJ5sscm4EnORlC0
-	/uArNfQzjieLTtX9dQbYVxscwf8RiI+BKJwvD7TmSWYtKYEHGhIy/cR6cToBZ4ES
-	Z/D5WMPB/xq7W91z2IRont9URHf0a8+RWVVgjtLBgw+Q6nRPBMVVnsTR1FDYWk6Z
-	9gU1kcr4ksbjkUGW2jBxija4geEJJ0LSRFA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796111966; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:a02ckw4ogxYCHBSmGlZMb/38uZ9ErbJ88XuP2zsRG4LWsqi
-	D7j3QRIHwllStOgyPuFdMSmOmHoUr5RksZPEPpILucrr2tVUCkdJHgnVYXDF0J5l
-	5rBis/vEKrBIZyf/qT0/8EFvhyRQ6VKtZy77n2eZzdtE3tkfAVvQFt9GWMRhdSlM
-	3AW1ZRSj4Y0uzSeZ8atoA2lA6n1wYTImD6fGYjZh1GqfEZwECgjpXRWe8+6jMOQb
-	AtAyBYy2kDW3tmE1BsiE2i/yjtaSWddxXYFftwp6Pryj0o9p+vVXfvtk6hnQIj9D
-	L+JOV8e+R4ybnucOcdVqlBIqQEtpwYZ70RBoWOw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:o13gDdTKK+aKA5yHQNrQqGdgnX57kGS1pWram02v7+I=:d0UcBpNJAzYVapIBLNuH6k1mAol2t8zGaHF2v8Zlimw=;
-X-ME-Sender: <xms:XX4OaymIfqaHdaZPfelRZ4UjQLvldCAv1j8Yh50SE2q9ZnNIY3tjMw>
-    <xme:XX4OaxTH0lfUTWqSMinqjlvA4hRqRCHxv6eAQ_z0W4zL1lNadSd9NFVlNTXODsugS
-    sgVvlReMQ0jpOR7hPhLPHaL16gK1Tx6-ziHSapUqil_SIam5r5hbDA>
-X-ME-Received: <xmr:XX4Oa-DDiNbBxFHFJBRQRsJKynCAfiFi3TrKvwS82eCxtydGn1lslV20osY0KM1dFRDAXA>
-X-ME-Proxy-Cause: dmFkZTEMtr6hyFh4oWHb2Wjah9TAOJ6YkVxMg+GmvD7H4GggT4Otch2gsS3e1Bf2LM43hn
-    +n+hrHP1IetbP6aMG4cQsQOUUZ6E0v7E1mYne1G9ApWa41OpYmb5uuRe0uUHr24u1hyK3M
-    uvW8656okG8SBRVaIGITzlST1zDfn62SfyUpMi1SfqPlS3Win0EKNcxWZ3yK2WbgG4KB31
-    vQJP9LA5N/c79oOG0m9Jjjweyl1XKmV/GiWMSJK+fQLBQ+kt0eKnTREdz47Di/0n55Lz1e
-    qbuNRfyNhQfBTGOc4xYxGwG19VpcvAMJT0XqIbaOco6+v1Qud89GwEiN2p67DcNbZ2Qtml
-    olhgkmk5CdSnur+a/aa2Ny8lbf2UCEqyATvhB9Zah0PsvaXVGTAF7p8WdCQEYZaghpVQlG
-    mUPrDLo9IbHoPvrNZSgWRUCF9CJtunh9cYdJ1840dXAs11MVnwdzfJouKP9YfZ8fOEhowp
-    XtneqRa7qY24tJDIqgqZFzPwupoGUatpUhUDSdF0zqLVGt0wRYMB0vxWQmIY3uQMJ9wyCK
-    EMRkmjljNavSfAPHy4dRG9xB1ltuWthwucGYnWJC5pWC6J49VJN/waRDgB93NWQzNNWTxz
-    XYlih24qXQEoYh8CnhqlAVz0zrJElywXivjgkGE9A8XMR9Pg4iGZiRwNMBxg
-X-ME-Proxy: <xmx:XX4OawQqgfMPwHpfJRfodUu90fBhw25OPl8JanpdoLyMbetMIP5_Ug>
-    <xmx:XX4Oa0r3z1csiGXx1lnc17HgROJ0HMtCQOBy-TxjHbEWWOsizVgMbw>
-    <xmx:XX4Oa6xHgmroV8XP91xDfjcATXEcoxefA6jYVprGAt8V3d1Z2EFB2g>
-    <xmx:XX4OaxIWQA6L-IhEODIT-ryMJNH7SfP4mRdYJqKDrMODv1XOEJSQfw>
-    <xmx:Xn4Oay9IJoJ1HANWPkuCfld0LiaWGFxB_uKwYqOmLW6EVMqG0qD55mWz>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 02:59:25 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id daafe282 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 07:59:23 +0000 (UTC)
-Date: Tue, 1 Dec 2026 08:59:19 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org, "brian m. carlson" <sandals@crustytoothpaste.net>
-Subject: Re: [PATCH] setup: use SHA-256 when experimental features are enabled
-Message-ID: <aw5-RGeiG-axDxX2@pks.im>
-References: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMvmUdsq
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2382bf051so5992500b3a.3
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 00:00:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796112047; x=1796716847; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8aAmW5RsLtF9ubD9rkZzE1Ro9i8cO9ZKeZchkX12ajg=;
+        b=aMvmUdsqq6rJzqwSassUSaoHS9qQKM9mrAOM0MybpTi4LUBRDhPRE3ZB9XW91oipIk
+         5FKitTzyf1yHAIRciCmSdmzt+13l5lOmPYQ5pD2G2NUSs/tCIWFrziRtGmcWfn//fnY+
+         Hgs3ug9LctKQsDngGLVSZJlU48SGDrD4I/1ZjoWxS1a6kAKJwBnuZPcBYACp2PhEsSb3
+         RUqc7TxJt1kNhF/9S7O3kfGjdxARH6plYTuRj98uyTvCnJ5iJAQ398TFGx9toneGhVW9
+         dCyl/OfZ441mKOJzbP367y1ZmhEUbmokDt7Lq43gmmiSRwXr87a9z5EdAZ8weceeah2h
+         a4sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796112047; x=1796716847;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8aAmW5RsLtF9ubD9rkZzE1Ro9i8cO9ZKeZchkX12ajg=;
+        b=HQ+nspYolAxEZj3lp8UdqKuaBWWgu9XGRAEzZfzNbLRBf+pxQsKO/MALgZjblRqIaL
+         RbVa/QEy82vCu0LJrBPNwPhx4l0kWmzlBhxzSV7wM+k7WPqg9+L8yMiezindZTrUkEMR
+         /KfjbcChjS7URKmAs53eHdXYuD5PDFAOg2HV9PTGvj5G7bGZAE1wmo5qG+dfPlrwE/s9
+         gRuczDNH3pt8XtKo3E1Ldl3VjnMY6SpVaexJ8wuC26fEpDjOyDaZBcaHjCskMuv4cLCB
+         kTHHTL/vmc0ImfZQYEIJWNAKNF58maryCKxxBVzYXmogINPwEnx/9HM8n8ragP40qpH8
+         ZKlg==
+X-Gm-Message-State: APuU4Z/vdD0Nng0f7S0+vac3r7EUBSBRo6hY2FkshyBy4okTjnI5tUS4
+	kmrMZWRRuAl9A36IwLeUEbzUl6qerMa7cBxmiNvnG9tLfWFgGYk7G/UJP9HYDt6Ve40=
+X-Gm-Gg: AZFdTZcEFRKRZRVkmxxq8l5A/jduX8ssbJBN1CQ3udreuN8B/FweReeDtGUiHnr2qZO
+	YcdxWMSZ9CGFZGo6AV1MKQikBTduaCE0x9K4+phg9vBZ7lYFFQ1ShivZknHHJYmceyO0YGoX8dC
+	1ZsmHh/mJuUqv0Swvk9qtSK7GSkYYnuHfVLpQtRg1EuE41QTS1UAQes1HD9dITsnsZzljlMH1xD
+	C29q86Gr5Jazr0d7A3CyJY4LiAR+3NU8i3anJGqomqLel7tywD8W9v6OMagHBFYZwxSyOXWin+b
+	5c0LXoIPHLrqF8SFRJfs2BLuHyLcuiVG433kRJYqyF6FNxhoWQG/8l5yt63nYntCa+dAUk+K+Zg
+	hLuubUOnv7Ox27SKwqMB8xT+BWUZZhWLtzJUpzANrj21sehfRxaki4Z0mBUOhQ/pmX1YJfy856L
+	1iqSuNyeaf9y/imkwqipfusjSqdwiXAJAMWaV28DGq+24qMHIexRzo1eOEZXZpqfAcgauYY07A5
+	EF4C9ZM1qrzUq46/GJ56UvKwW+oyh3D7wSrC5y716h9RQG63l14ukEbIcXWCLA2V9vuJM0ujiFZ
+	vYHwBgbdtionkNarcEmUKsQnI/iTVOhJizCGy6lmlkcSg8PrWNfvrepx+kbMUfSF1rhiK3CWKnI
+	+lTSsmrbna41CL1VwK3awdA==
+X-Received: by 2002:a05:6a00:3491:b0:899:53a9:1dd9 with SMTP id d2e1a72fcca58-8c87d519a66mr32414477b3a.57.1796112046583;
+        Tue, 01 Dec 2026 00:00:46 -0800 (PST)
+Received: from localhost.localdomain ([103.25.231.125])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873442863sm19585533b3a.43.2026.12.01.00.00.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 00:00:46 -0800 (PST)
+From: Aniket Gupta <aniketgupta3001@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Matt Hunter <m@lfurio.us>,
+	Mike Beaton <mjsbeaton@gmail.com>,
+	Phillip Wood <phillip.wood123@gmail.com>
+Subject: [PATCH v3] dir: ignore CRLF-empty and space-only lines in pattern files
+Date: Tue,  1 Dec 2026 13:30:40 +0530
+Message-ID: <20261201080040.47247-1-aniketgupta3001@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261129060057.74590-1-aniketgupta3001@gmail.com>
+References: <20261106182945.1316297-1-aniketgupta3001@gmail.com> <20261129060057.74590-1-aniketgupta3001@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,107 +99,78 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 07:47:09AM +0100, Toon Claes wrote:
-> In 793b14e1c8 (setup: use "reftable" format when experimental features
-> are enabled, 2025-07-04), git-init(1) learned to create new repositories
-> with the reftable backend when "feature.experimental" is enabled, so
-> that users can test the format that is planned to become the default in
-> Git 3.0. The SHA-256 object format is also planned to become the default
-> in Git 3.0, but "feature.experimental" does not affect the object
-> format, so new repositories still use SHA-1.
+add_patterns_from_buffer() skips an empty line which starts right at the
+'\n', before it strips the '\r' or any trailing spaces. A two byte
+"\r\n" line in a CRLF file, or a line that holds only spaces (with or
+without the '\r') is not empty at that point. Stripping the '\r' and
+calling trim_trailing_spaces() reduces it to an empty string, which is
+then passed to add_pattern().
 
-Huh, interesting, I thought that "feature.experimental" already did
-this!
+parse_path_pattern() turns that empty string into a 0 length pattern
+with PATTERN_FLAG_NODIR. The directory walk checks a directory before it
+appends the trailing slash. Thus, status and a plain add are not
+affected. A path argument that ends in a slash is a different scenario.
+For eg, with "git check-ignore foo/", the basename is empty and
+match_basename() matches the 0 length pattern and "check-ignore -v"
+names that line as the reason foo/ is ignored.
 
-> Teach "feature.experimental" to also make SHA-256 the default object
-> format for new repositories. As with the ref storage format, this
-> default can still be overridden by setting "init.defaultObjectFormat",
-> setting the GIT_DEFAULT_HASH environment variable, or passing
-> "--object-format=".
+Cone-mode sparse-checkout is affected as well. For such a line,
+add_pattern_to_hashsets() sees a pattern shorter than 2 characters,
+warns "unrecognized pattern: ''" and disables cone pattern matching.
 
-This makes a ton of sense. Now that we're moving closer to Git 3.0 we
-should make sure to give upcoming breaking changes more exposure.
+Skip calling add_pattern() when the trimmed line is empty. This follows
+gitignore(5) which says that trailing spaces are ignored unless quoted
+with backslash. A file name made of spaces can still be matched by
+quoting the spaces.
 
-> diff --git a/setup.c b/setup.c
-> index f9c03b6c47..d4c263d599 100644
-> --- a/setup.c
-> +++ b/setup.c
-> @@ -2850,13 +2850,16 @@ static int read_default_format_config(const char *key, const char *value,
->  	}
->  
->  	/*
-> -	 * Enable the reftable format when "features.experimental" is enabled.
-> -	 * "init.defaultRefStorageFormat" takes precedence over this setting.
-> +	 * Enable the reftable format and the SHA-256 object format when
-> +	 * "features.experimental" is enabled. "init.defaultRefStorageFormat"
-> +	 * and "init.defaultObjectFormat" take precedence over this setting.
->  	 */
->  	if (!strcmp(key, "feature.experimental") &&
-> -	    cfg->ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN &&
->  	    git_config_bool(key, value)) {
-> -		cfg->ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-> +		if (cfg->ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-> +			cfg->ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-> +		if (cfg->hash == GIT_HASH_UNKNOWN)
-> +			cfg->hash = GIT_HASH_SHA256;
+Reported-by: Mike Beaton <mjsbeaton@gmail.com>
+Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
+---
+Changes in v3:
 
-Looks straight-forward. And this function still knows to properly
-override the hash in case "init.defaultObjectFormat" was set. Good.
+ - Say "path argument" instead of "path" and drop "like before" in the
+   log message (Matt).
 
-> diff --git a/t/t0001-init.sh b/t/t0001-init.sh
-> index 9e57a06cea..da73ae7395 100755
-> --- a/t/t0001-init.sh
-> +++ b/t/t0001-init.sh
-> @@ -575,6 +575,40 @@ test_expect_success 'init warns about invalid init.defaultObjectFormat' '
->  	test_cmp expected actual
->  '
->  
-> +test_expect_success 'init with feature.experimental=true uses sha256' '
-> +	test_when_finished "rm -rf repo" &&
-> +	test_config_global feature.experimental true &&
-> +	(
-> +		sane_unset GIT_DEFAULT_HASH &&
-> +		git init repo
-> +	) &&
-> +	echo sha256 >expect &&
-> +	git -C repo rev-parse --show-object-format >actual &&
-> +	test_cmp expect actual
-> +'
-> +
-> +test_expect_success 'init.defaultObjectFormat overrides feature.experimental=true' '
-> +	test_when_finished "rm -rf repo" &&
-> +	test_config_global feature.experimental true &&
-> +	test_config_global init.defaultObjectFormat sha1 &&
-> +	(
-> +		sane_unset GIT_DEFAULT_HASH &&
-> +		git init repo
-> +	) &&
-> +	echo sha1 >expect &&
-> +	git -C repo rev-parse --show-object-format >actual &&
-> +	test_cmp expect actual
-> +'
-> +
-> +test_expect_success 'GIT_DEFAULT_HASH overrides feature.experimental=true' '
-> +	test_when_finished "rm -rf repo" &&
-> +	test_config_global feature.experimental true &&
-> +	GIT_DEFAULT_HASH=sha1 git init repo &&
-> +	echo sha1 >expect &&
-> +	git -C repo rev-parse --show-object-format >actual &&
-> +	test_cmp expect actual
-> +'
+ dir.c              | 3 ++-
+ t/t0008-ignores.sh | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-We could also verify that "--object-format=sha256" overrides
-"feature.experimental", but eventually it becomes excessive.
+diff --git a/dir.c b/dir.c
+index d896e7be4b..5a8a28afef 100644
+--- a/dir.c
++++ b/dir.c
+@@ -1249,7 +1249,8 @@ int add_patterns_from_buffer(char *buf, size_t size,
+ 			if (entry != buf + i && entry[0] != '#') {
+ 				buf[i - (i && buf[i-1] == '\r')] = 0;
+ 				trim_trailing_spaces(entry);
+-				add_pattern(entry, base, baselen, pl, lineno);
++				if (*entry)
++					add_pattern(entry, base, baselen, pl, lineno);
+ 			}
+ 			lineno++;
+ 			entry = buf + i + 1;
+diff --git a/t/t0008-ignores.sh b/t/t0008-ignores.sh
+index ed95faf327..9884f67650 100755
+--- a/t/t0008-ignores.sh
++++ b/t/t0008-ignores.sh
+@@ -875,6 +875,13 @@ EOF
+ 	test_must_be_empty err
+ '
+ 
++test_expect_success 'trailing-slash directory is not ignored by CRLF-empty or space-only lines' '
++	printf "\r\n   \n   \r\n" >empty-lines &&
++	test_expect_code 1 git -c core.excludesfile=empty-lines \
++		check-ignore dir/ >actual &&
++	test_must_be_empty actual
++'
++
+ test_expect_success !MINGW 'quoting allows trailing whitespace' '
+ 	rm -rf whitespace &&
+ 	mkdir whitespace &&
 
-Another thing we might want to test is whether git-clone(1) works as
-expected with "feature.experimental" set when cloning a SHA1 repo. But
-I'm somewhat sure that our test suite would probably catch such an issue
-if it didn't.
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+-- 
+2.54.0 (Apple Git-157)
 
-So overall this looks good to me, thanks!
-
-Patrick
