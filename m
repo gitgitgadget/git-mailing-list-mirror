@@ -1,123 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136886;
-	b=GWCEmyuH3wVnRsfj5FDzdjHagFJBz7iJaV+yzTHbT06HlNHpq8Uhd4h0ESDvavd6QQvH
-	 MfCykfqUDAHaBrB4gntu8iV2T+T8bkl7kwEg6Xy4ldGNBqES3wHc2RksLzNeaID3xzC5J
-	 HWo7MX7y3CgbcE1lmSY3XeuTlJp0YNECZ/+0TMrBlnGuew93JzDAlnAJmkgJpWRorA57F
-	 /6DacNwSPhrc5T/XUmiCzdcSRWSpWJ3dmfVit/7s6aJIvDk24Zyszg7l4pePylvVeW/Gv
-	 Ytlae3Spl2qZLUB4sgeS5LBqc6rT6YS1tUN/D63oY8SSeRmFGwdt1cmu9kx1VRpgv1g==
+	t=1796137080;
+	b=wooT7oCHI7WAEvtv3bySoiuKFoRmIGECygYU1g4avpW5qyx2EdA+4UrlXwNqU0BcQPNn
+	 X0GB1MjetBZtsTJI6Bdr69UKtQcSPpIGT61phWxksZBQTF+kVzAY56zMCbVo7EJ0Hjo/V
+	 xmykQWpYnZq0kBLm8/ZljQCS19Tirv7MNupoYnqOllMLgsW2/2V5yUEMd9/JWH6NcZ4wT
+	 Phm578lt0RsZQUniX63pP7PBNUZTz9TZCukAQJTHu/RC8MbxPQQJsriYCgoRQKTuieujx
+	 CXMCJXyo6kwY58JKXsFw4wf3cFrg7Yr1w5d1DGm5hws2cllIMioMbaCmJoMH/u0DVWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137080;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=T0Ad5mj6Tp4vxlBZnAUgIT4UKTzTwaLYsnlC+iIRCHc=;
-	b=ReqQUfKJHt7gqymmCrE4Jas9hYEdP/CSrAg5cx8wUwjOFSM4LNwE0PpV4D8u8mR6lcVd
-	 AZxsalb0GRhDGb53hylAVpax0YJNVIVFU67CJmOKTkcQknc0kAnRbJ9tO7eJgz3JACdAq
-	 RYZx8dogoR0PO9gd1BdvKkcLBJEXoWM+Vk9BmVJB5KQ5KPczt8nvY8h/iujVN/7evjuMQ
-	 cef3qew0SbiP5szoZQ6aCNwKnX39ywflYlLlIg33U8BKd5dfMkgdFwxOtHkZv4SzJkCj/
-	 9pTACzl4lbFwOFuJ4WSQ+IWypcVK7uJD9oOnf4pqkDNolV8UDpv4N65/f8wXL+1DGAA==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Fj8Kz6cmaizAuNgToVqNDaeMaY5oaZVjJDCyyyaAv/g=;
+	b=V7I8KcPvAw87UTz+RnJaIrlZJzMImirI0fqlcf32hXDdG76TzHnGp8odeV1ouCwukBAC
+	 JruiEInokF1JxpAaXrN+Ic3FTioFX5vbtkeoF5oslhB39g2fop6PC211DXefFd+oV2iko
+	 7HORi8gVOVp/O3ckwfzBF7sgfTYZaiQ9RHcrzuTK/ireLqg16hbclMeXrl4UP4uMGetK3
+	 GCsa2yHKWuDb9YLWC8nlFLKMH73QdS6RXtG4mf4lOfVwRAFFAGNhYiEr1RHCV0dVfFJTg
+	 3FPBFCaDNNA4mpF9hJU1CZ1plQmddXA5mK2DqDQl7GxelMlnWEoaew4bdSLp691rfYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=OrA4ueVe;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=VCKDw4xs;
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=AZis33lc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="H/sWuVKv";
 	arc=none smtp.remote-ip=202.12.124.157
 Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A0C606A320
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 14:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A0C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FF1606A32D
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 14:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2FF1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=OrA4ueVe;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=VCKDw4xs
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 1E9AD7A056A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 09:54:45 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=AZis33lc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=H/sWuVKv
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 37B877A055A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 09:57:59 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 09:54:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
+  by phl-compute-06.internal (MEProxy); Tue, 01 Dec 2026 09:57:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796136884; x=1796223284; bh=T0Ad5mj6Tp
-	4vxlBZnAUgIT4UKTzTwaLYsnlC+iIRCHc=; b=OrA4ueVeEeYsvLzKHx3mEXpYrL
-	Y6k6wMbPLWAGvWVKFIFi9ePFLit01Ntan5kaQQ1WVMQmMCsSVKL7ULqtUAHGFLQA
-	KjAmhtl353OEmjwd19FqpV6rTrsoBCME2MDoQh6Tt+UcyUTRAxCa0QsTwgGpQ+nr
-	jKNuHE+WVPBv51h54Ssk0npvBeWFK0d/vQrJgFgfb+LSmseyC8OpYuvYmCvTCkIe
-	ptDHqceXDOu4oBe+ZrSbI6LLEZ2SMeaimprG4WznyAw85fhCzttLxZ4MhrOha3Tp
-	KvlMblTwi8epdSDIhp1CWkbjQIcuOMHTYK+VfuskHv1ohDTwlo8hdAvMi6jg==
+	:subject:to:to; s=fm2; t=1796137078; x=1796223478; bh=Fj8Kz6cmai
+	zAuNgToVqNDaeMaY5oaZVjJDCyyyaAv/g=; b=AZis33lceqPbt7Pz5MNtN4Ii/d
+	e9grPxjEpEDAs9nj+H5NFD5Fm070uyc/xWJh3aNxbWi/m/AGu6CMgDvB9mUjdDGR
+	qb2omiMcAnidPllVCzRIFKbabnusLqEib1I0dD8GMNOZBqmdlxOx2e9zChrr5Q2g
+	z0fd9wTu2XYtRoA9Pl26FI0Q4HCNsm2BA8ktl2fHKcijQVY4DE40oNsZX1woM4Xk
+	cextoy1pLUSzcG4cRX6T+3sDbiXM3d14fxD6fPp0e5NbG1n3okgbu9d1fqCmTsbl
+	XTcyKm3awAyNk/L6WlDpVAPpW8xF5qgheSTl1/fNUJF0TcvjIANW6mWS90LA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796136884; x=1796223284; bh=T0Ad5mj6Tp4vxlBZnAUgIT4UKTzTwaLYsnl
-	C+iIRCHc=; b=VCKDw4xsBixLa/eM/iKeBB32f/XUa+NapSrMXkivuGQee0MHShy
-	JjUM8EppJYlwX1lK2Q0qKpR6WVCTqX6CsecXObuStRyZ4H4Nze4qPmsiG5chOqEB
-	rqOg63lOPFbsma7BF4J0Bs1wHme2b57tjWtI2y/NRzUGkSgcDIVLqazrHcaTk+KU
-	pvlR8tzUlfVWy2vg+nCtaZi/AznWA6HPuaiY7CSljLoR10WAHv4aw37663iJf4mB
-	idPd5wf46QhMQGJa4T5Ryf81E8G0xAd+liKU5lKCHBRhwjvPrHVBfgOKnIYfqa/b
-	uAapgfiXXAiVEdIz1vDBnHMfQHhswoz0M0g==
+	1796137078; x=1796223478; bh=Fj8Kz6cmaizAuNgToVqNDaeMaY5oaZVjJDC
+	yyyaAv/g=; b=H/sWuVKvQwR3+IiI83tWR/hLi/7IISaQQ2pebzTjh1/jM2cq0UD
+	jmnWBIK1dT16zPG+8ThgTxnUzKnXX7gvKmfCa7hdKCUPPVB/ylyhyFyMMkFystm3
+	P9NU8pHTQW9Tz8jmkSrVYbBzl5bOU4AvrIXDC/RoaDC5+kNLDlHpB6IP2NdowJo6
+	6vqv6m7XoOhE45JuR/eLMYaHH+agFq6+vS1mFSyaoO/OwSWGiW+Tbhqzuq6mm3i/
+	Pa95utdTThKF3hbwOhgj2doSmlGs4wCKx/X8SfNk/rHJC94jeMptYo5JLEJGOFHC
+	WyzOAOUhDcpAhAUKMXEme79IjqkASzXMG3w==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796136884; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:uEgN8hiB26uZDPI5AVtzSXFKzc1TfYnojtEaG9b6xQWup1T
-	Ltm8czQFRdkF2h4sMaXIqcNcwU4/ADmJDeStR+G0DHFp865L10N+6jZAiPcWr8y3
-	OmZwcPL6qJypyGPBbGakNJmVa9nenVAMe1OuNUe+v1SZY/c/jGlWd+30wjGRTwVy
-	SJv5tAK2/B8Uq3YHFXDHuGGFamnvr120jsRODjEsbEMS+XhYQqkhW+3nVisNXJXi
-	MWaN57zwIzlTWR/vDw3kgBuborVKr1MrszRVPB4/iUZIvcLIriUil4/FJ0n/GBRy
-	FCTk+utKxpqKA9v7Y5mEShxPEet8Zlkj86T80kQ==;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796137078; d=pobox.com;
+	mf=PHRtekBwb2JveC5jb20+; rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:GGlCzAnV3hBH+Ntkp8uoUWxiqM2GVusnAP7Jzz8ocvPKUsq
+	ejku/mvp/ZOqQYKy6D7p+VrOl6Xe8rmX6tla7qT+kObnCoXP8ER2FhA647Fg1gpB
+	C8qd6LOk+Wl+T2ht5HOUpH+OPQVZrg/qzXnC0bqv948zDCwJbgP9UzeVn6eqRrNF
+	blh6olM5Bn/pdo0dz8llb5wruJZ6HxnLJKhWQ9pkSGDjJ42gMrvgiD4Nogfzihq0
+	EvpPG3zd6/cqJGYQGGlQqvxI1UCX+IrtPR6H4nckeRiQv1UWCRRyzqPhNn/1brCg
+	g6yiWpVQrlDz/bGgqPuAKDaINZVmbQaD5JpR+Lg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:RmX7Y7dTEP+kJbfCvIaDhteCHD5e6dCzy0hsxvB0TzM=:JtbSkWEyjOP/Ye+kudxPHCLtQya06NE+jaOAESaZK9I=;
-X-ME-Sender: <xms:tN8Oa98FYUzC7R92GOzM3bNsxZn8fB9Xl9AzmO9R7RpyFTR-Ycd--A>
-    <xme:tN8Oa1Ybm3PT9ur21GqpXcQQ3DmeOm7RKf7GAxt9TV9uFwXV51G6kixrp4qQOKXd3
-    fKdXOnwUnrnJ1u3gO-2k2V9639IelMWHRZTgZv7WQFQ1XVyPCYkHWk>
-X-ME-Received: <xmr:tN8Oa01CpaPx1SVEoXynHTlsoNcMlKna9WuyCLUQshm6fV0dAV24VCHLNc5AkUuDbDGpMQ>
-X-ME-Proxy-Cause: dmFkZTGdL1Oq+dtGeXqZQ2pGoWfRgBz/aksIOjT+I4niOPSVGsQ0XE+OP8B86WiT9+O9AC
-    9GsYUsq8otaVoJA9/6UrfmychmUMiC99i6/TUea96PA6fRxhob+vqsRt0zNmmfKd57OCYi
-    jzXL/e6SGU8V1sQLdbwdI7k7rOpDztqZmm8lGp7Oo7/GjRLk7h4MnzN3oy8taBaGpQo9Wd
-    7Vbjl0Yv4Mq/9Jl9/dVG0aUPoMBXXPDzj6fKDssvhqA17iJ3/IkFNnd2kTvIvHeUBHgpDL
-    Dw9oUPhUApGm4a/4RPJUj8UF72AWRT7ivg9bSBsX4llVGM+CTmC2hi86umSSWEJsSKlEES
-    lsTsQ3AVlnnkPri8G1UjbRRUBffyzltHQWaGYmJKztdp2803yowt+lyHn1sC135XI60/4o
-    0kGYzN4ySikL4OlKVeGBnE0iP1FGM2yTCAsojr9gSqqDxD8N55SKr6RLo1lZrkoOUOtEZs
-    7wfWd00oiFezLGjXzixz/QK+GwvGsGZffLkOg47jSXp4BlYoRtLcfZ6jqrRiWdMZCaJM4w
-    HIOzIpnJtNBDlmloG3gmxbQQoeqdQR7Qkx/1ZSZ266LgozHlwvKaiB/vwL5wBo6oc3wviM
-    8Qo5S31G/G6mfKEX+IMTCRypMH7dSR9i2KY+++k5XAveM7hMi+jv775ioXrQ
-X-ME-Proxy: <xmx:tN8Oa4bY1-9CzClguio5AZ0FYiKPwE8SfXiOHer66ThdzoZDe1niBw>
-    <xmx:tN8Oa0JkbUFL2EDkUYVdq61Mj7qPKMHfFF8rWET_sBSQ5hUUYIqgew>
-    <xmx:tN8Oa_Ear1uAI0KdCJlpYfdwMYSeJZ3f6GFtPtumlec8VLXRLEo0QQ>
-    <xmx:tN8Oazt19z3Lqi5nWxAXeyc0NJ0I0NDjdk9yvXDevmsqsfQVecZ2lw>
-    <xmx:tN8Oa2qLMZWe9Y1_jDCEWy4NvyPNKtPiVyvW1KX16PbfKWxZhH8ti2XS>
-Feedback-ID: i197146af:Fastmail
+Message-Instance: m=1; h=sha256:RFn2GfyxfRAQnfWsGOKyrJDJS8Ul0MJNtaM1Vbpr144=:M1wATBVlIA1uxGyS+fNv6rK0D9IUIE0BQKZbM4aYKHk=;
+X-ME-Sender: <xms:duAOayoy2zfIQktib1eN7uZ8UAAWlE8S-3W7i0Palx15B6pZV62O8w>
+    <xme:duAOa2q3sTpagAWBOYL7O8-Zojmiv4CsF8B8J_rW196TzLKje0NwiwZRWuiL0t0YR
+    fPXtctIlH-pglgYCODw-VPbFi05NDtJBblmoFy7RjtvbSUBlCXrsAs>
+X-ME-Received: <xmr:duAOa01Kdd7flqeyFCFBb5HVjuicrmhoNyxqolm9-nVMyDsxFgOoWIR7-x7NWSXnfJHr_-28y5LJrw1QKaMNohkrqoNOYSLTjNGB5eexSc_RSefV0EkpCyM>
+X-ME-Proxy-Cause: dmFkZTESUYXy6EoiOtYDR1urv4Iaz5vOn41xvqUK/ra7q8VYhmXzHkLaJedb58ETg6xyn/
+    ksT12wp6E+HnznUktybvOPCCVaXk1l/xkCvwSnzm2vVNa69P75RLlB70U8Nsyi+UsKLOpF
+    0i53mFB0usMuhaSKdd4nfR8DpZ+6WaKi32q11CU6c+3BvHz9qwOR/y/xVoC0xM9apzskS7
+    bHpmCIlwgG9l3ECrzN4wIbaJcabgvFkOW68s79jBg2n9qwpSFlKxp6LZI1J6DWmxmXHz9O
+    fOLcWzFIefXCshINbMNMbQQYq+zVoZXiaoKcEWOWyQa92q1pwrCokpL93lD89cmrQX2bZL
+    diDy26cxbCs6VTljH6iY8uqZlWoXIHD12V5zICfkQwDR7NX2id8wplN2+4nvvDhea/y3q6
+    ANAwi4eyzXKD1hrjMVO0DGafdlW2X5gLbASoXMVnRjp/MoQ0y2cQ1nIrX4tdt0gO8xKcvd
+    PEQpRyUMfP17UsJDtzR1vlcSIsEpER8y+kA/z5yt7ELawi7kP2JiTddYGvIUspFXjE6jEP
+    CewHGDDxgdt1kZV7F4H9UoBG4FyjasymKT0rLVXTrz82XoO0vNSld82shWYWM8XZ7/U/pX
+    yp19YXIZv4+rC2ax86xVcggbN6yS+BcmNU88yGd1zEri5Of6mzlmhTz6vW7w
+X-ME-Proxy: <xmx:duAOa9AZiIXf562qKgHMYZ6AX8bcDTrwsjvdTirQCMTSWvU_FqtVsw>
+    <xmx:duAOa0dbqjdswbZUo3yV5nLlQcvQRbQQdPTFj9pdlA8XkG_Cfy0rmA>
+    <xmx:duAOa6iSlhbwmKhusIR4Y0Uz83QDjOaKOLrhVQGRrLjDN7q5dby4pg>
+    <xmx:duAOa0oUVKTOeXQIjKLMaAmqsPZoay_szYpc-b6T_nk098m_oCH1Zw>
+    <xmx:duAOa2CdloADUgeGLblv76_zBgQNyRApGn1frnoavMHJdWLFBR3ScWLd>
+Feedback-ID: ia13843cf:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 09:54:43 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 2431a0eb (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 14:54:40 +0000 (UTC)
-Date: Tue, 1 Dec 2026 15:54:37 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Aniket Gupta <aniketgupta3001@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	Matt Hunter <m@lfurio.us>, Mike Beaton <mjsbeaton@gmail.com>,
-	Phillip Wood <phillip.wood123@gmail.com>
-Subject: Re: [PATCH v3] dir: ignore CRLF-empty and space-only lines in
- pattern files
-Message-ID: <aw7frcoTfryxeIPX@pks.im>
-References: <20261106182945.1316297-1-aniketgupta3001@gmail.com>
- <20261129060057.74590-1-aniketgupta3001@gmail.com>
- <20261201080040.47247-1-aniketgupta3001@gmail.com>
+ 1 Dec 2026 09:57:58 -0500 (EST)
+Date: Tue, 1 Dec 2026 09:57:56 -0500
+From: Todd Zullinger <tmz@pobox.com>
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org
+Subject: Re: [ANNOUNCE] Git v2.98.0-rc0
+Message-ID: <20261201145756.whRVadoK@teonanacatl.net>
+References: <xmqqbj768c6x.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,74 +121,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201080040.47247-1-aniketgupta3001@gmail.com>
+In-Reply-To: <xmqqbj768c6x.fsf@gitster.g>
 
-On Tue, Dec 01, 2026 at 01:30:40PM +0530, Aniket Gupta wrote:
-> add_patterns_from_buffer() skips an empty line which starts right at the
-> '\n', before it strips the '\r' or any trailing spaces. A two byte
-> "\r\n" line in a CRLF file, or a line that holds only spaces (with or
-> without the '\r') is not empty at that point. Stripping the '\r' and
-> calling trim_trailing_spaces() reduces it to an empty string, which is
-> then passed to add_pattern().
-> 
-> parse_path_pattern() turns that empty string into a 0 length pattern
-> with PATTERN_FLAG_NODIR. The directory walk checks a directory before it
-> appends the trailing slash. Thus, status and a plain add are not
-> affected.
+Junio C Hamano wrote:
+> An early preview release Git v2.98.0-rc0 is now available for
+> testing at the usual places.
 
-Huh, affected by what? At this point I have no idea what the issue even
-is, the only thing I know is that we have an empty pattern now.
+I usually only mention when a release candidate has issues,
+but here's a report that 2.98.0-rc0 builds and passes all
+the tests (in what is still pretty close to the Fedora
+packaging) for all supported Fedora and RHEL/Rocky/Alma
+releases.
 
-> A path argument that ends in a slash is a different scenario.
-> For eg, with "git check-ignore foo/", the basename is empty and
-> match_basename() matches the 0 length pattern and "check-ignore -v"
-> names that line as the reason foo/ is ignored.
+    All tests successful.
+    Files=1064, Tests=34930, 40 wallclock secs ( 6.15 usr
+    1.52 sys + 353.69 cusr 507.47 csys = 868.83 CPU)
+    Result: PASS
 
-Okay. With git-check-ignore(1) we can append that slash ourselves, and
-thus it may trigger the bug. And this is in contrast to git-status(1)
-and git-add(1) seemingly, which never have that trailing slash.
+I also tested builds using WITH_BREAKING_CHANGES=1.
 
-Sorry for repeating all of that, but I'm trying to deciper this AI
-message and am having a hard time doing so.
+Mostly, this is similar to what we get from the CI jobs, but
+it does run a good many more tests than CI and adds several
+architectures which are not included in CI.  The builds on
+s390x have caught endianess issues a few times in the past.
 
-> Cone-mode sparse-checkout is affected as well. For such a line,
-> add_pattern_to_hashsets() sees a pattern shorter than 2 characters,
-> warns "unrecognized pattern: ''" and disables cone pattern matching.
+If anyone's *really* curious, here are the build logs (and
+packages).  I think these will stick around for a week or
+so.
 
-Okay. Is this a cosmetic issue, or is it something that results in wrong
-behaviour?
+Without WITH_BREAKING_CHANGES=1:
 
-> Skip calling add_pattern() when the trimmed line is empty. This follows
-> gitignore(5) which says that trailing spaces are ignored unless quoted
-> with backslash. A file name made of spaces can still be matched by
-> quoting the spaces.
+    F46: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863386
+    F45: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863387
+    F44: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863389
+    EL10: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863390
+    EL9: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863398
+    EL8: https://koji.fedoraproject.org/koji/taskinfo?taskID=152863402
 
-Okay. I think overall this depends a bit on how you're reading that
-manpage and how you interpret "A blank line". When reading it I wouldn't
-necessarily think that the "Trailing spaces are ignored" rule also
-applies to "A blank line", but I think it's a sensible interpretation
-regardless of that.
+With WITH_BREAKING_CHANGES=1:
 
-Would it make sense to maybe clarify the rule to say "A blank line or a
-line that consists of spaces, only, matches no files"?
+    F46: https://koji.fedoraproject.org/koji/taskinfo?taskID=152877531
+    F45: https://koji.fedoraproject.org/koji/taskinfo?taskID=152877536
+    F44: https://koji.fedoraproject.org/koji/taskinfo?taskID=152877539
+    EL10: https://koji.fedoraproject.org/koji/taskinfo?taskID=152877541
+    EL9: https://koji.fedoraproject.org/koji/taskinfo?taskID=152877543
+    EL8: https://koji.fedoraproject.org/koji/taskinfo?taskID=152878954
 
-> diff --git a/dir.c b/dir.c
-> index d896e7be4b..5a8a28afef 100644
-> --- a/dir.c
-> +++ b/dir.c
-> @@ -1249,7 +1249,8 @@ int add_patterns_from_buffer(char *buf, size_t size,
->  			if (entry != buf + i && entry[0] != '#') {
->  				buf[i - (i && buf[i-1] == '\r')] = 0;
->  				trim_trailing_spaces(entry);
-> -				add_pattern(entry, base, baselen, pl, lineno);
-> +				if (*entry)
-> +					add_pattern(entry, base, baselen, pl, lineno);
->  			}
->  			lineno++;
->  			entry = buf + i + 1;
-
-The change looks obviously good to me.
-
-Thanks!
-
-Patrick
+-- 
+Todd
