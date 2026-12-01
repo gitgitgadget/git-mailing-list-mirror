@@ -1,93 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149196;
-	b=zigDgZcEwKXP/LudaW8YUtkV4BIy6oWDJCU6ywtjP+9hnG+NW1R6fNjo9x8xGWAVqANb
-	 ZEJjiVBH63Vl4QK2Fw1nPa+ZtIBntYhlfUHelKTi696kWHrMeFmNtH+tNV6JE5AG5dUhT
-	 RBl/t8XSGtpOe5bG3gHq9CH2mC2hxeL1DY3rLzzzS6rMzS2KOpaJBbojAdh2pZAQbdkyJ
-	 y9TARcqpaUUkgcPwdCeVdp68YX9FlckownKBS5DjX7546GDpbhMTS9UoR5jHsiy8MLxDr
-	 Zz87jX4DQRK6eE2XYapL1eLLcTME+RQPuzZSjL0CHSSlVed9T0PIHUQwdIN/JNqqtig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149196;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=49B0XXLA7QDF0xlOPEF2q6/HfeqVQ3LeLEtRm5gnIik=;
-	b=UagYEgk75M1la2yfUrHf5xzMLnPQT9QPy2o1Zxq5em0xuBNkqEjQXM9SOy879jsG/meD
-	 wFujBFfa63v6lzs9sKjYA9BF7PdaW9mGCNEzAs79YPA3/JPl61nJ/c5cGBl76OhxhVu9Y
-	 nGJ3V9XUVzq2gkWw7DlEr7YZnQx7818T54dYbm8qbY1npqTihdTxr9vBmSFpN5u9eth9W
-	 sJ/n0Y7d9exHk9sCidFBf5El++PsLBmQvgVy8ltTR2BAKO9tpV9GXsv/K1vpn+6QdvZwZ
-	 KdVNRZx5sS83iBVaKkKjzmeHfeQUxyHi48lx8EMEjJiuUAGP5vYOdYf/gxW76bI2zjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796150716;
+	b=NVLKRqND/Nlkeu5Zfjtz0gKk3lG3BMlXNgf92bz9KdEYxbqsobwm//owh8zl3IVspRFK
+	 MOterIkq34kSQqkks6lMSbzEKeQzW6jHExyFkoP5My00u/ANkw3PqLmPNU5O4mWP8zuWH
+	 daml/dyL6mpM5hjEYZASmE2pqTryvK5wnOumlc3AHb4hx9zYH7pYPDp5RP8HryCuDBBQ3
+	 DqjsYPLcGkKMZAM/TcG/NFvC0EJYWZNdCd6n1lUDIsiGQDNv1Hi2lmMio/wyJ8pLAPd6k
+	 oWdi9anJYIVZWrjrCubGMeGaQpwpXWUuFDEhwWRtQmzlBhfNi8x0gMi6QIwDxw6Mh3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150716;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=BqKHNu8wTOGcwbddYrtWbV2cvYxVwMgyL+DbUony4U8=;
+	b=EVVerRFpPiYgl7oRSIiTwI6fvnwj7mkhtcdA+e8JQNcXUW7dLSWUgznwmsx6okE5Mim4
+	 In8fmImAZ78FgX010a3zZwjiRkh9WavvPm4bHCd5MEUVDIMTmmnIgrKFBtGra8LNgD0Sv
+	 eaZneAXvzKjkI1S00kejCiiIRT6NaTciM+oHptJM8mF52Z7Uqj2mhFxDxjcdP+N6bc5aY
+	 vG7k/wYdmTWheaCtI/Z8pTq+k7VVv1+e5UpaDvXJuqO4753EpkQgTIpPAdho+6gi7pXHs
+	 Hty3DHDvRFSUNPHGUi0L+9TvN/4EE4mMprS5/nxSc947HBYBalyPhQW21numaDZDlnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cervined.in;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xA1alQIW;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F46606A329
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 18:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F46606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282DB606A320
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 18:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282DB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cervined.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xA1alQIW
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8629fc8ad64so6450800a34.1
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 10:19:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796149195; x=1796753995; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=49B0XXLA7QDF0xlOPEF2q6/HfeqVQ3LeLEtRm5gnIik=;
-        b=xA1alQIWCwPVo++vvurf31iqRr5aNG4wNFSCinDzhZCjaziRtyG7O70cAFOjz5F3ux
-         c5pK4Ul+gAepQuFsnjH9NeU4+uSQw1RhTKoRr4rEHJeHSw+4ysXZv+ZZX7urFIETiG3H
-         buVgLUjuG5wZJ3VQQJsOkC4IdjRhn4Zkng+nnC6NYsmx4cGUxBhMfAGKg6du/5AB+Xqo
-         GD+Q2Bdd1CKQTihik6nHgk0ZjvkLv9S0pH1BpkUuKLPYjaG/Q61yG2CSq+4Zt3C1BmEQ
-         PAXo/pk3Kc9H0sNWp1ghX4gW0UVNkTmsEW265afzAFFM93MbY0EbShjHmZc6MCaME5NL
-         PvYg==
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso61257895e9.1
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 10:45:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796150714; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hSvgIvp1x8zQWH8Xm2crrPnAZ+nv2laugyQvQvaXcUXiWiJXwtHRkvELboU8s6ZJpO
+         ZZKI2ybqW4YVEjziyLdeIhnRngX48QMGaMtN8dG/9nefQpHI28twFGu3SGdWPpf9sy5A
+         S3+QTHNO38lFA3Ip/oyNXcNmKHyoCLznB8RuoE77f8X5DWAtthK5of+yVgnKprtmbi1b
+         cQGT/fdBgfLhsRmpyyrJ8rnW4yCciDR/VOVnN98ljnyW/BXUdb05Uq/pr5ruHviu8zsn
+         xUauOwQu7yMZhN50y+S9eMFZB3YO2zzTX9bCBC5IHCZfNMKc5r4o5rTJb6+4yp10PRIJ
+         l2kA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=BqKHNu8wTOGcwbddYrtWbV2cvYxVwMgyL+DbUony4U8=;
+        fh=4iJ0Iykm+PpiV7mfAoqnkCL9b+1tDEjvbbmHQfDLe0U=;
+        b=g6lACEkHQLhp0fCaMUJqIY3LQTqbU7OnfUqkjAWrna7elPKoOAXiTtmn1UWzcRkFZu
+         B/tVWthMM8m3cPfnmOd5tD+Uecu0u8zdxmu2FNAxguh+7nrq8sC00TGax35d2JOg48Lb
+         naQIZDE66ZistgBDiewCef7FPJGE77pm/0Q2aiWnMl5xfCqNHgaLXQIyNsbjuFSfW3AU
+         tv8qSmNRg6WkBKJm3e/h46crw2UXZ4HU/MtVgNoNSWaF58GibkKEdaoIbeSRJ5ZQ10YX
+         u9AuT29u6RkzfNxoBgVJfgqZO+tQNPIL65Gs58QsUx2VtMF3kVPnUy+g3CvHw+K0sPXR
+         DCKw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149195; x=1796753995;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=49B0XXLA7QDF0xlOPEF2q6/HfeqVQ3LeLEtRm5gnIik=;
-        b=FnqtQ8XAVkOLzMwZ+wTbFNmrmzFKxaS5L3Fo3f7RN7k05hHgZc1ZpNg+bmtPqYIvsF
-         E/Wfl5BOzhcANx1wUOUKm2m89ra2Q47HW1qIpsjANSmfjJFTk3JwAlyGWXSeeA5mK2US
-         X5W1MG23WdoMVHpLxFGbXXaREkRcuEpN9q1IA1AQlOq3skGvfCgv72/XxeeGnG276xca
-         4uHsq8B1VwzPEGjHRjfl5cn5iP7CCZV/yrPKqkc3Q6rLHZJN/Orl7YmrLcq+jHkT3wL6
-         qg5ethcEckqkLQJZ7VKpxRr28KR15qkpmc/W04qfQ1zVkQCzF15mfHMWd0S9z/2eMI3d
-         ayvg==
-X-Gm-Message-State: APuU4Z8OczOyJpfZABtsWWr1mFURo1y9lc0OKOElsKljygTyq8+TfMoW
-	MJa2Y58CV/Y8b0r4ZzSqER12PUADOZAJ41GNnv5bWb/nQIENeCqh/3s+NqgjBA==
-X-Gm-Gg: AZFdTZd1OWwoW/LrskIo0AZ3+4xHjG8pRLctkKlErCC+9Y2Fyh7U/ZLHL9qocDeiNuL
-	wExZzt8u0dkZ8oFs+VubfXeCXPsn0t0zxXh6icrZb+kE1KzDvWCXa8JKfiq3swTRmHlnH/atKpC
-	T4l7mHb52aafZyl2kZMUW45ibyT0dMQhE8w2zDMmxC3HgdnfdgN+QSOy4RtZW/vS0RIBBp8zn+b
-	8lTvhRxTDMJU4SHYmRY0dTUdvZ17bjfpu3GthUUS9n1lPYia8u2kyi1X0OM04WeD1KqJesKjhuG
-	05s323zduP5EMx1q1x5B+GlM4vTfzZ8cvvuIM2uRomjMd6YdtV8EuAh1dQCgUsgiH+2Unq6lJqu
-	r1NR41oqWLoGqZYyZdGKDfQ3xX6adOFukW8TqQlecmE4ULpFjTmekel5PzSAtx0jZsrLdsdEdBC
-	wsJt/POIctwlHjhCIv++wv0qVCwJkRMI32qEAuEIHD3hmm+am09F29TSKvNarYGiK9hoZLd0Frr
-	mo7Ebt9ynUISISrqi0Dhu5YUEMEOyjbk0LnIx9+Iy4OsyL1ibHy8CsWUnFAWkdkKH8Hsa0SpPt9
-	KMlfcHOpmScEqjttW4qOFFFf9EuLqLX98yoaDV4IYm4F3Mn0X1yLMlFlqF6SGPpKhUY7QbLfMbY
-	csHMaVcw4mBoL
-X-Received: by 2002:a05:6830:4123:b0:826:b77:adef with SMTP id 46e09a7af769-86315625055mr43577429a34.14.1796149195428;
-        Tue, 01 Dec 2026 10:19:55 -0800 (PST)
-Received: from jtobler--20250820-SHC54.localdomain ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863607d0f48sm16701271a34.7.2026.12.01.10.19.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:19:55 -0800 (PST)
-From: Justin Tobler <jltobler@gmail.com>
-To: git@vger.kernel.org
-Cc: ps@pks.im,
-	Justin Tobler <jltobler@gmail.com>
-Subject: [PATCH v2 5/5] builtin/multi-pack-index: de-globalize options handling
-Date: Tue,  1 Dec 2026 12:16:16 -0600
-Message-ID: <46a59a5daf5200f840832cbf25430a9a6cbfedad.1796147221.git.jltobler@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796147221.git.jltobler@gmail.com>
-References: <cover.1796147221.git.jltobler@gmail.com>
+        d=1e100.net; s=20260707; t=1796150714; x=1796755514;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BqKHNu8wTOGcwbddYrtWbV2cvYxVwMgyL+DbUony4U8=;
+        b=GjP/0OI1eZr3gUzdEJCAon/MDnrxWe7J2RQ4dIpU1UuSoD63r3ETjMuJZ5YfUnPQ4O
+         xZ7nhyfKou0H+VVEGbaoJLbs15UuSkZLg5AaClFfnN3meQXYyJNvBmo3F9cb1rniXc7O
+         o5LK+YT4nqcUvxCZFLxa2Y7Sosw8Dt85VMWwEEy0dUjdMIOMMzr7ZwyAHzOGY7AocD4Y
+         Ec5LT5r4IG6CVKT0yR1+A7wo2FO91aUfwpCbLKBoqUyGmWv8YWxLs4PiR0bPfej50BEx
+         23cpQsJfD0wau407li7rJN/upCopbj5YARtFB1oNgE/8UuwqMZODvLt4JrP/HFXvxA1l
+         uR3g==
+X-Gm-Message-State: APuU4Z8kCU6tskwAxkHDrWy6lH+sf8ULmUrVTY7UeAnNAXZR+DrzpWtM
+	tngCyMaWCS90tnAenoR03vC00DSMr5xUlwa8RoHnrZWc+A4X2kvoEJS8lLAi3rXnTvN6d3yXTRh
+	zz/c3lGckc18pgGQFUXY54niyJMVmAM0=
+X-Gm-Gg: AZFdTZcQrRPQ+pstdpKGPX9q5klvUZySGKuI+U7VL+zQqTCJHDUYFex/IWs8Gp+TvuO
+	4Unuv42ZWBsYZMxz+h1ePo7fT7qFKmQKqPs1LVDLcjkf0V7WJxirgjVfjFIBP/fYJ8GyDh6X3jw
+	5amWjWUtB/gZHtYXH5ZA7VbwSx4Am2XXQpNUa0aWTZFBw80fApTBxJHVwrO2aU75cpOajWuY6ue
+	Tvm5YsJ/yVt1WJG0/uea9U9tdqZrdkjVHBUR9jhH9J5Do9ZxeKGT777Q7laVDrcdmWrpm43q4Lp
+	HzQO1BMqIQXAavVPl7qh/kCuA3P7HIHPykBFDk7jcyXHDcEm0jBvmf0GGa2HsHohiUNPHjL/7lK
+	oBkLrEW1l4NqTB5rMi4ycrSB2qmWIEfZqXghP6dI0GJo0cZZWTKG6DTFVBWTKmcbdnx8vsoz0Tg
+	x+Hk84cfnhnoyHOAdJe/buAw+gDMRG2p7XWvS8pb5+xAohIMeeZvsbddY1khyFYpFT651g7QR9B
+	IBiJ9fLfRMVtBYS
+X-Received: by 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id
+ 5b1f17b1804b1-4bb88800013mr805197405e9.6.1796150714042; Tue, 01 Dec 2026
+ 10:45:14 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,217 +88,40 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <as4z1SskiPyrSKIa@vader> <833d94b8-f313-4717-8e48-48bd35a6ab4f@adamatec.com>
+In-Reply-To: <833d94b8-f313-4717-8e48-48bd35a6ab4f@adamatec.com>
+From: Erik Cervin Edin <erik@cervined.in>
+Date: Tue, 1 Dec 2026 19:44:37 +0100
+X-Gm-Features: Aa3M54p6mUA7ydS5YITAm6ocEVnCSHw2YcuzDiM979_BNtA4um3b9qmotUfbhM0
+Message-ID: <CA+JQ7M8pE-NrNWRfVB37dQjyWd8W4ZSbZTGRc3fRsYduRusuTA@mail.gmail.com>
+Subject: Re: fsmonitor (Linux): edits in subdirectories of a renamed directory
+ are missed
+To: Nicolas Riebesel <nicolas@adamatec.com>
+Cc: git@vger.kernel.org, Paul Tarjan <github@paulisageek.com>, 
+	Patrick Steinhardt <ps@pks.im>
+Content-Type: text/plain; charset="UTF-8"
 
-The options for git-multi-pack-index(1) are stored in a global variable
-even though each option is only needed by the subcommand that parses it.
-The config callback for the "write" and "compact" subcommands also
-accesses the options, but they can just as well be passed to it via the
-callback data.
+On 01/12/26 13:55, Nicolas Riebesel wrote:
+> Until this is fixed, setting core.fsmonitor=false in affected
+> repositories is the only workaround I am aware of; restarting the
+> daemon helps only until the next directory rename.
 
-Now that `cmd_multi_pack_index()` no longer parses any of these options
-itself, nothing requires them to be global anymore. Refactor each
-subcommand to track its options in a local variable and pass them to the
-config callback accordingly. With this change, no global state remains
-in "builtin/multi-pack-index.c".
+FWIW, I've found core.fsmonitor=false a sane default and only turn it on
+when it's needed.
 
-Signed-off-by: Justin Tobler <jltobler@gmail.com>
----
- builtin/multi-pack-index.c | 54 ++++++++++++++++++++------------------
- 1 file changed, 29 insertions(+), 25 deletions(-)
+git-update-index(1) specifies:
 
-diff --git a/builtin/multi-pack-index.c b/builtin/multi-pack-index.c
-index 7dfae23411bc..ac99fec7d3c5 100644
---- a/builtin/multi-pack-index.c
-+++ b/builtin/multi-pack-index.c
-@@ -62,7 +62,7 @@ static char const * const builtin_multi_pack_index_usage[] = {
- 	NULL
- };
- 
--static struct opts_multi_pack_index {
-+struct opts_multi_pack_index {
- 	const char *object_dir;
- 	const char *preferred_pack;
- 	const char *incremental_base;
-@@ -70,11 +70,11 @@ static struct opts_multi_pack_index {
- 	unsigned long batch_size;
- 	unsigned flags;
- 	int stdin_packs;
--} opts;
-+};
- 
--static struct odb_source_packed *handle_object_dir_option(struct repository *repo)
-+static struct odb_source_packed *handle_object_dir_option(struct repository *repo,
-+							  const char *object_dir)
- {
--	const char *object_dir = opts.object_dir;
- 	struct odb_files_dir *dir;
- 
- 	if (!object_dir)
-@@ -95,20 +95,22 @@ static struct odb_source_packed *handle_object_dir_option(struct repository *rep
- 
- static int git_multi_pack_index_write_config(const char *var, const char *value,
- 					     const struct config_context *ctx UNUSED,
--					     void *cb UNUSED)
-+					     void *cb_data)
- {
-+	struct opts_multi_pack_index *opts = cb_data;
-+
- 	if (!strcmp(var, "pack.writebitmaphashcache")) {
- 		if (git_config_bool(var, value))
--			opts.flags |= MIDX_WRITE_BITMAP_HASH_CACHE;
-+			opts->flags |= MIDX_WRITE_BITMAP_HASH_CACHE;
- 		else
--			opts.flags &= ~MIDX_WRITE_BITMAP_HASH_CACHE;
-+			opts->flags &= ~MIDX_WRITE_BITMAP_HASH_CACHE;
- 	}
- 
- 	if (!strcmp(var, "pack.writebitmaplookuptable")) {
- 		if (git_config_bool(var, value))
--			opts.flags |= MIDX_WRITE_BITMAP_LOOKUP_TABLE;
-+			opts->flags |= MIDX_WRITE_BITMAP_LOOKUP_TABLE;
- 		else
--			opts.flags &= ~MIDX_WRITE_BITMAP_LOOKUP_TABLE;
-+			opts->flags &= ~MIDX_WRITE_BITMAP_LOOKUP_TABLE;
- 	}
- 
- 	/*
-@@ -132,7 +134,8 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
- 				      const char *prefix,
- 				      struct repository *repo)
- {
--	static struct option options[] = {
-+	struct opts_multi_pack_index opts = { 0 };
-+	struct option options[] = {
- 		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
- 		OPT_STRING(0, "preferred-pack", &opts.preferred_pack,
- 			   N_("preferred-pack"),
-@@ -157,7 +160,7 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
- 
- 	opts.flags |= MIDX_WRITE_BITMAP_HASH_CACHE;
- 
--	repo_config(repo, git_multi_pack_index_write_config, NULL);
-+	repo_config(repo, git_multi_pack_index_write_config, &opts);
- 
- 	trace2_cmd_mode(argv[0]);
- 
-@@ -185,7 +188,7 @@ static int cmd_multi_pack_index_write(int argc, const char **argv,
- 				   options);
- 	}
- 
--	packed_source = handle_object_dir_option(repo);
-+	packed_source = handle_object_dir_option(repo, opts.object_dir);
- 
- 	if (opts.stdin_packs) {
- 		struct string_list packs = STRING_LIST_INIT_DUP;
-@@ -215,13 +218,14 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
- 					const char *prefix,
- 					struct repository *repo)
- {
-+	struct opts_multi_pack_index opts = { 0 };
- 	struct multi_pack_index *m, *cur;
- 	struct multi_pack_index *from_midx = NULL;
- 	struct multi_pack_index *to_midx = NULL;
- 	struct odb_source_packed *packed_source;
- 	int ret;
- 
--	static struct option options[] = {
-+	struct option options[] = {
- 		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
- 		OPT_STRING(0, "base", &opts.incremental_base, N_("checksum"),
- 			   N_("base MIDX for incremental writes")),
-@@ -235,7 +239,7 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
- 		OPT_END(),
- 	};
- 
--	repo_config(repo, git_multi_pack_index_write_config, NULL);
-+	repo_config(repo, git_multi_pack_index_write_config, &opts);
- 
- 	trace2_cmd_mode(argv[0]);
- 
-@@ -257,7 +261,7 @@ static int cmd_multi_pack_index_compact(int argc, const char **argv,
- 				   options);
- 	}
- 
--	packed_source = handle_object_dir_option(repo);
-+	packed_source = handle_object_dir_option(repo, opts.object_dir);
- 
- 	m = get_multi_pack_index(packed_source);
- 
-@@ -292,7 +296,8 @@ static int cmd_multi_pack_index_verify(int argc, const char **argv,
- 				       const char *prefix,
- 				       struct repository *repo)
- {
--	static struct option options[] = {
-+	struct opts_multi_pack_index opts = { 0 };
-+	struct option options[] = {
- 		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
- 		OPT_END(),
- 	};
-@@ -308,7 +313,7 @@ static int cmd_multi_pack_index_verify(int argc, const char **argv,
- 	if (argc)
- 		usage_with_options(builtin_multi_pack_index_verify_usage,
- 				   options);
--	packed_source = handle_object_dir_option(repo);
-+	packed_source = handle_object_dir_option(repo, opts.object_dir);
- 
- 	return verify_midx_file(packed_source, opts.flags);
- }
-@@ -317,7 +322,8 @@ static int cmd_multi_pack_index_expire(int argc, const char **argv,
- 				       const char *prefix,
- 				       struct repository *repo)
- {
--	static struct option options[] = {
-+	struct opts_multi_pack_index opts = { 0 };
-+	struct option options[] = {
- 		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
- 		OPT_END(),
- 	};
-@@ -333,7 +339,7 @@ static int cmd_multi_pack_index_expire(int argc, const char **argv,
- 	if (argc)
- 		usage_with_options(builtin_multi_pack_index_expire_usage,
- 				   options);
--	packed_source = handle_object_dir_option(repo);
-+	packed_source = handle_object_dir_option(repo, opts.object_dir);
- 
- 	return expire_midx_packs(packed_source, opts.flags);
- }
-@@ -342,7 +348,8 @@ static int cmd_multi_pack_index_repack(int argc, const char **argv,
- 				       const char *prefix,
- 				       struct repository *repo)
- {
--	static struct option options[] = {
-+	struct opts_multi_pack_index opts = { 0 };
-+	struct option options[] = {
- 		MULTI_PACK_INDEX_COMMON_OPTIONS(&opts),
- 		OPT_UNSIGNED(0, "batch-size", &opts.batch_size,
- 		  N_("during repack, collect pack-files of smaller size into a batch that is larger than this size")),
-@@ -361,7 +368,7 @@ static int cmd_multi_pack_index_repack(int argc, const char **argv,
- 	if (argc)
- 		usage_with_options(builtin_multi_pack_index_repack_usage,
- 				   options);
--	packed_source = handle_object_dir_option(repo);
-+	packed_source = handle_object_dir_option(repo, opts.object_dir);
- 
- 	return midx_repack(packed_source, (size_t)opts.batch_size, opts.flags);
- }
-@@ -371,7 +378,6 @@ int cmd_multi_pack_index(int argc,
- 			 const char *prefix,
- 			 struct repository *repo)
- {
--	int res;
- 	parse_opt_subcommand_fn *fn = NULL;
- 	struct option options[] = {
- 		OPT_SUBCOMMAND("repack", &fn, cmd_multi_pack_index_repack),
-@@ -389,7 +395,5 @@ int cmd_multi_pack_index(int argc,
- 	argc = parse_options(argc, argv, prefix, options,
- 			     builtin_multi_pack_index_usage, 0);
- 
--	res = fn(argc, argv, prefix, repo);
--
--	return res;
-+	return fn(argc, argv, prefix, repo);
- }
--- 
-2.56.0
+> FILE SYSTEM MONITOR
+>        This feature is intended to speed up git operations for repos
+>        that have large working directories.
 
+I suspect "large" varies by your OS. I can only guess that "large" here
+means large monolithic style repos, or things like the kernel.
+
+When the fsmonitor hook was introduced, Ben Peart wrote [1]:
+
+> Due to the overhead of calling out to Watchman, on very small repos
+> (<10K files) the overhead exceeds the savings.  Once repos hit 10K files
+> the savings kick in and for repos beyond that, the savings are dramatic.
+
+[1]: https://lore.kernel.org/git/20170915192043.4516-1-benpeart@microsoft.com/
