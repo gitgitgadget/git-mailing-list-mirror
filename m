@@ -1,111 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120752;
-	b=HHZcodCIBfasxgoMoyi40iIlAGdprl6FhT8KT/swx7frVb3mA03fqJWGYFTapxNg3Ff3
-	 jNhDUIJWQbYZHGEe4oHluFxEHtlMmJYVNoxGcwuIK7dCZ0wEy3Ay6FmeEKyOlCQfbkOiU
-	 FeQzjwR3TnW8fWJyjrWqR6hugG0Y0H3c1ordVGDtlR7fBAU49cdoVvi99DTLqgF/kDoGx
-	 3rtBdrWLBskmdgJlO/FsoUV7TZwmTCmaEIyW4hb1N7HxHwrlQNLyXNloyF0DPFB/3lHVl
-	 UnrpcUMGk+M0lbMjn55IdGMTKsYgmHJRxtoplR/FC6hRFxpJxViJtdqVeV38MrsDG6g==
+	t=1796122701;
+	b=k3DVCOzr/GLzdNWV0vg0yd+EAaaiEGNsuc2EtcjEhyAKdNlzoSL8uSFlFp1XbORjJTFZ
+	 5ixBIzfXxJ53QfJOZVyrO9Y1n+DvBObI23AYn1bdWbBhzqhhxzzx3tH+NmPB4WRpAH9f5
+	 lwwvt5e2ccd+ymsH9+J4ubjomIV6JcLlqICmrMrpiJNg7g09c7w7/kxnsdA52zTmGh/nP
+	 HYkdjudOlkd33OvDkj+TosQ98ZVrhCE+CN7AKE5287DoholBhJUbO/FS3RWA3eh6ebKca
+	 4QWEFBp6D+wKCe4q+O7PahpT8KYldFVnXr5JbVFtwyrdpvl/cQTIPaKx4TBphxn5x2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122701;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=U5JBUeHw/167b5S32y6vZ1En4Jzmh8KyR48k5g0FILY=;
-	b=SrRG/jB6BKETT9JyFZA5uzlnmHBWfjV1fgUSViJZ3kM6DC3A1kZpL2u8sPR3CkPJLBAV
-	 eM657Hy7/PJ77oblQ5ndNb//8UkHuY7Mhsu2kF7BibU51ROlANZqC5U4FxRJ3/wO7RqN9
-	 FuBJPj6zgiupYQl5pvcFSquoI876oL1jUoGkZuO803qvSIk5+s3Ch/DKvo2Xblbobpc+v
-	 VWc+fKEPhYVUQdpoNgauEibrjclLW48v6aowz7n1nlN/V8BN2gP05vdTS0lOO6aqrEWGF
-	 yuRF49R5cH4XYORYkyEIynI10r7Sc3TI39foFXuS6A/3aTkDVg38xkPdoEm+nj9vDzg==
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4TzSEr4rcEZ41iHyjnaov1NdM+klJqO6lDabz7KpPcI=;
+	b=b+o/m3KaMxJkVFKtcdKsdI6KxI58WcOLTRG0gmR+KZJqC6BnYR0fOAdFDiydWHTB6SWr
+	 OuZIoSWvofDL12ZCrkPBPecPLMCQ++dnv89erXKneCkIPskUHtc1jUjxxnBxre0cEnv4T
+	 8wGJgvt/B2ep8GBhEdaZ0PEyCrVjoHOHkw6iL6VxmY2uo3y12mULVTnKLXq51sgaR6cso
+	 3fOmtTGzZx5thvFdGYpvSFm1LuinT1CfJ90MLHm6/1i+dVZ4za9l6oNk+qeqC+fIN9CQ8
+	 623e3A9fDS51JM8C5dpvBz8bhrdXmXHxiAkEtSBE6LgvnsrPSBYqtohgwYsWq8p8ocA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=BZc+kzFL;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SoUy1QDP;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=hixhCRHh;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YwLnfoBS;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FE6606A31A
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FE6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9753606A325
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 10:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9753606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=BZc+kzFL;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SoUy1QDP
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id C963E14005A4
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 05:25:50 -0500 (EST)
-Received: from ams-imap-15 ([10.64.2.35])
-  by ams-compute-01.internal (MEProxy); Tue, 01 Dec 2026 05:25:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796120749;
-	 x=1796207149; bh=U5JBUeHw/167b5S32y6vZ1En4Jzmh8KyR48k5g0FILY=; b=
-	BZc+kzFLv3D/2qWS7kMd1+1Z684Rw9OEp9JosrGdm0yITZCp5+0tjU1Ry9IWA+6f
-	pLfpLnczgaG71B/m+kWXei7sNSfv8kDi6vTo16JMZPYYBnoEh7CFggY+xuo4m/eH
-	3sNHmLIcICPdm9P0XaJhUn/uwXgIRPULztansfnM/HmvPXVsMNM/DYWKG9AUO+ZW
-	cmR/CGNBm0WFRw7dq2m+sydvOdcWOo/taHcaAxcDmYoDFdH+e2K+g/2+VM35uh+q
-	j2PYsNZNnyITYOBEi/CAUCj7LARmHR1JjDCms9hcr/K+s2dX6evyQKMNvAfoMc9/
-	KJrSk9a9yLKXVJQb/gAiow==
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=hixhCRHh;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YwLnfoBS
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 36CEA7A056A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 05:58:20 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 05:58:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796122700; x=1796209100; bh=4TzSEr4rcE
+	Z41iHyjnaov1NdM+klJqO6lDabz7KpPcI=; b=hixhCRHhkIUBR1r3wCavkIWd8Y
+	y6fp8cQizdIpXvFtDZJbcuOYfNWrAOplHD/mflDmkSV1/cYvmgIVw6b0YXlgYQHz
+	iV8+6x6IWgQF9Okl2IRN0Fp+ONuSBckrkksQ6TOFL1ACxmTqCIMXwuSg/BzZAdHL
+	OIJIIVvVHrYWaT+LNfsgQXC/EnA8dkcRezofO2WoJTIgRl6o2+P8AOoghZDG9Tz0
+	MBd0z/c3NRyZ7zDszFCAqXRxW27PQ3OctzfXGwpwyS0lUrC2Y4ua+m3/42eb3jNe
+	me8UZ42OjgLmGQ7YLDVebz55rhmOenUl6AQJkbxOjJwPWYt/IiQSSe8egchA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796120749; x=
-	1796207149; bh=U5JBUeHw/167b5S32y6vZ1En4Jzmh8KyR48k5g0FILY=; b=S
-	oUy1QDPwgbWovQ8AokyOzpluKpqLcTJJVFZ9MeiANCpuirh1i0ErmSP3Sqal8cGJ
-	VaW7JJz0IIB7RzdtoMskleAHUGDg2IBk9o9n52lW1GCReMRRDb5XLr5nSBhBpdBy
-	S03sUDGXq3q0eHxQIicMo/w/Zfw6Q0zReNyHpvqqIW5fjX70hnmP2hzPWOO5MvKQ
-	BY0vnciqc4fBzx+GqOXK5D4pg8tikxJYGd4hcvLPt0xz0ZtyOtzYegA79zYlmMYx
-	lbI4s30VQJmaoPkEdQFbsuxOvnQMldKP+umDALu48VaaUiPHMoGi9AGkrq2wX5K/
-	UwfJwiwddEjljoM+H3yPQ==
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796122700; x=1796209100; bh=4TzSEr4rcEZ41iHyjnaov1NdM+klJqO6lDa
+	bz7KpPcI=; b=YwLnfoBSip4sP9Bb+36uAbSRGlSYxVAsGzhJanI+oGlTRQDyMz3
+	xyTiPxwxk1ZRGRDp62m0LAOxD6CRKm2Ewky+EhM05s7SdrBFplzZGUcpp3YDnmlN
+	vo/c54E6+PP4RMAcYztQbfGfJQCZtOCRm3KgY4/ORplnDlTuY+xCsmQmBFMhXlvS
+	MbRpV4b51QsszaIUYPz7rUzFopVQKyH3EQFY/+LOpwn9/Uy/TfBovdNKqt73+ho0
+	gc+qX+4oLVJN05I6PcoyOLny1bFGrebOBagl0a6zevnh8SQm5Pg32uxt3L10jshu
+	Ydb+qRfTHFys562oEFqaB/XO4mPWdSX7WkA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796120749; d=fastmail.com;
-	mf=PGtyaXN0b2ZmZXJoYXVnc2Jha2tAZmFzdG1haWwuY29tPg==;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796122700; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:YOSDSEZrdN7igB75p5QmvEYSvdE6iIk5rJS86rfqIa3cSS6
-	hQgNwSB0wkrlUKgjdfLCuUHTmgL076n3kHpUaCRpqxUsVJMxCyDRlSSnAh7HH2ZJ
-	buZCgbhIdh/iQOEMV+2I0TW2oBFQsgwNbLDgNMfFS8DRXujl9HiKmi1+HH3gyYOT
-	g44bo0r4dqrmbyBSRfKmqG5o9GyLKCn4IVvYaBU4KHtDehPdLJddaDBgWd+b58ZQ
-	cX+ryo9NG+3i6lMTXqkVvBpO+xfg0mjQUkx2iYrXNMRypJQDMFeNSvHaqjCW1rAi
-	RHaQWyx/FUWUSgyunarFXVsPD3hB22B+ixLCPLA==;
+	s=fm3:rsa-sha256:KCizepdgDU7G8tVIlXo7rST7AEqQEbUSdnX3G3bjrf/1GqA
+	yJGHTWPleyf7B9XhQtD847Lsr0lbwIpyX8GT5SBaHZSvyelCNgdKzdZCt3A7ucrJ
+	nZXbe/F9YuDIn/BC+ETw8vcxJgTTMgpHRt1A/m7u/waTm5pi1S0VRAcHE+4VW+Au
+	BurRXisjGjxF7bF71j1CuX053pOq0PV71RFKl7D5nuQOr5bjnCW8RLYcN+CVJDhP
+	N3hBCZ36lF+mUqM4an9RKENyt+Ow0XZ+nTM4Seycy1qivzJTnomWIxss1n/QfRjk
+	LBSPQxMbTSzz4HpQc4wZkfeT1e4EjP1Tb6wNZ7g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:rfbANLNY7Y4PQuG4Njj/J/+vJjnhhC6fxEsjKrjHIY4=:7f3vwpMqtzfhnTLYVC70JJgpB+IpOrbIejCokTIGKHk=;
-X-ME-Sender: <xms:q6AOa_i2xLQaCvw9MBcbAvs4wC1wjeuRS7K8vZhpcCu-ljkDU6bt9Co>
-    <xme:q6AOa22LU0zU9ltu2QwOtdt7ywXN0O_UMlTxubDJddVucLwqqAKkdCHSEMb3PBV30
-    pARxCyxcUzQXSt2CFZL-T22k8GUlrTW3WVBofQhajbhQqR5fNWwI8A>
-X-ME-Proxy-Cause: dmFkZTEXcTVg7ztk+hqmASoMHAvwO+0VqbNZltQE51+SVdD/JL883DQvE96G2IhZ3+Rg4Q
-    EqjJRiDFu0XrUopCPm2cQwZEn2LPT7m5sO5mREbkI+fS5NQrsk9z4GNjMM0f9rrh579Q3J
-    ltIBpUX+dNEm94NbIDRofwzxPktpb0F7Xlej9QlMUs3aF+CtmqgKo286iaguUW9b4ow/CN
-    ZrPSO0GzcZVWgzOgRifw2ZaWqFLUGQVsPcNYJ29zENA/guS9gG4r7CY3/VDOaZDI8IGxmV
-    9dsW61eFrg8UA51cVrQCQQodnh7AK5kGajIW6yrnBv+PhLQ+3yc5frNw+IBKUQw8INmJoi
-    peR9+aJuaXX9uOs9dzhbf9RhmD7NMimOS2lOyGEv7em/0DVyIjXvT+cTYBMhqfctll/lLJ
-    7Lvhp6kswWBNb4J4wERtfo/fM559ScOJWZgxADhCV8gZwzTGrEYur3edT6ongkxZ8ZrJOg
-    sOwxqsVcBjo9PbEf4SkpYCIztm8riPYs0pOohFZtSxtq28KIhR5491XXgJdVE6a7fZBXWd
-    lIaKezwLBC9Qu/DV0Bwi8wAYQlSvPmLmv5Fjsaq/OE2+yDx+sQyne82/0jVpIfKltjQccu
-    kBmp7NzDZptEb6aTq65KpgBu2P8+b0Xk0HL6wcsznjgVtH13pVQ5gaVKua1Q
-X-ME-Proxy: <xmx:rKAOa49qHPizipVARE1nVjAUY4ZSu2nsaKSz95typc0wYI2R46B9jw>
-    <xmx:rKAOa4dcdFKcc1kjHzbp5C528sgSmohe5ZcvRktACgU88-diBhb9uA>
-    <xmx:rKAOaxErgm-JGetYazvwaWUNFtnwXgb6CkjW8kBbtF2xGXDizr8nNw>
-    <xmx:rKAOa2cdW-n0t7L69SScDxCulQYI4h2Q1rjLqvZ_dYfNaSgBIRpqvg>
-    <xmx:raAOa2fsAfcXc8IfWnGJxdouODbg4iW3hOejq4tc9GKDmn68BUSdivmQ>
-Feedback-ID: i8b11424c:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B138422C009D; Tue,  1 Dec 2026 05:25:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:e2+cUzuaKfnT8lA1DFHyemK/yRJhaE2MZYcHa/5yZ3A=:GdQWsTkx76hhzZhVNSJwdr0KTfo49ztHtb5EutgIJZM=;
+X-ME-Sender: <xms:S6gOaz5Wpo7QOVpv8MDr7u-Uj0pEUlsCkE37a-AdUcdpH9h-GM0Mjw>
+    <xme:S6gOa-4LCkwPrIMt92B4lR6gtIHrM9kNnfp7ImcmGFauGRTGuTcf58M_U9TO1oYmd
+    wdolbJR7lblmmvBCMsE9zS3b6s5euN6eRvdt6nZck_z2bmC0vQJhZk>
+X-ME-Received: <xmr:S6gOa4Her_6Y9e9Y4C-O3AC9lGKDCvHUDOE0ytob7TxBaLyKMm1qIQfD33XQML-nInu0Dw>
+X-ME-Proxy-Cause: dmFkZTFbogIhWptYMh5yqra/ZFpaesHjvTXgVXlqeOD7Ddz74CnYTzRYB01EM7zIprv3nT
+    fkclU+WX1o4zNC7Txw2c2Y9ivQRj2CRZe8MoRLP6EiAGumZj/tS+Rwyos2w7lHEAWQn9kR
+    Yi1MV6X+v9lOzp+ecHgQl1SOJmd3Bwq5kosAL+M40uo8+blk2G2mv/WdoyYbfs6B12J4Wo
+    zgeZSbqn4qOCFQTHEdG1aw04PAp/P0/yf/sLaK8cAsLLuY1W97ZG+QZBhrS3SnmHnR5FSZ
+    6/01OXsaOv7ctAdVxIKnA9eaDgyRvgPPasqOBDzQLaet/mTrITc4b5419PAPdgXX6WKXkW
+    3DWHoQ13pcDHpAnH4NJEiv98hFPPvxbtCgtM1z+MyBaI4xDHgF27yZLWXrNBSBaVJ0+eoT
+    fRm112MBD60SQOSwrOp26iKqlpsbxwWX0Fpm+ChpYnDfoDNDLNy9MwtLi/ndfAlzOV4Z20
+    7b1R7ykQ8rwpxmtBVggX+UB1J+QFO0HTDTdXumwOHsS28rfgp/WYMEWJfPuAwwocE5mMVR
+    3zJH9MlLv5uozL+vGx9FkyMzx8A9iHSwlInH9fpvIfya5UG5+SRjnCebE0QIPrbG+QWTwc
+    SlbuNFdlHGQr9FYEKGNrQHXvwnDivRAZZK1GONCLxytDq/YxALD7jZCfsY0w
+X-ME-Proxy: <xmx:S6gOa_Trj5dHy0vdWeXqwIsBXBJCgImh1pNcZBW8HWz00BnORH6bBA>
+    <xmx:S6gOa5ss-9xzSEGNY4EFHMtgFncYmz39J7sEsjN_8HXB8EaVr3kt_Q>
+    <xmx:S6gOa2wrgedwfVAfuxT9HnkO2AFY5BysnBvicM-RrYrvSufHHG56aQ>
+    <xmx:S6gOa743JyoePmDJruEL-A6OZsm1Kgy1DmaF1-HNQAKLw-shQby38A>
+    <xmx:TKgOaxoFuAIOwlslLcn83ED9eCQP3gJVOuxV4zw2hyDTT9kuNp-oNAJ0>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 05:58:19 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 59e4357e (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 10:58:15 +0000 (UTC)
+Date: Tue, 1 Dec 2026 11:58:13 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Justin Tobler <jltobler@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH 1/5] builtin/multi-pack-index: resolve default object
+ directory lazily
+Message-ID: <aw6oO92LKQJM9TwS@pks.im>
+References: <cover.1796075503.git.jltobler@gmail.com>
+ <c381afb0da593080ae8fc96a6187b579da829658.1796075503.git.jltobler@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -115,37 +124,62 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ACf_4gHdHLcR
-Date: Tue, 01 Dec 2026 11:25:27 +0100
-From: "Kristoffer Haugsbakk" <kristofferhaugsbakk@fastmail.com>
-To: "Thomas Bachem" <gitgitgadget@gmail.com>, git@vger.kernel.org
-Cc: "Harald Nordgren" <haraldnordgren@gmail.com>
-Message-Id: <5079434a-d420-48bf-8b82-476f6c59fe2f@app.fastmail.com>
-In-Reply-To: <pull.2425.v11.git.git.1795611175.gitgitgadget@gmail.com>
-References: <pull.2425.git.git.1790667030497.gitgitgadget@gmail.com>
- <pull.2425.v11.git.git.1795611175.gitgitgadget@gmail.com>
-Subject: Re: [PATCH v11 0/5] branch: let --delete-merged find squash merged branches
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c381afb0da593080ae8fc96a6187b579da829658.1796075503.git.jltobler@gmail.com>
 
-On Wed, Nov 25, 2026, at 13:52, Harald Nordgren via GitGitGadget wrote:
-> Branches merged on GitHub with "Squash and merge" or "Rebase and merge" are
-> never deleted by git branch --delete-merged, because their tips are not
-> reachable from the upstream. This adds git branch --delete-integrated
-> <pattern>, which works like --delete-merged and also deletes such a branch
-> when some upstream commit contains all of its changes. It names that commit
-> in the output:
->
-> Deleted branch topic (was 1a2b3c4, landed as 9f8e7d6).
->
->
-> Changes in v11:
->
->  * --dry-run with an operation that does not delete branches now names that
->    operation in its error, for example --dry-run is not supported for branch
->    renaming. It used to say --dry-run can only be used when deleting
->    branches.
->  * The --dry-run documentation says that other operations do not support it.
->[snip]
+On Mon, Nov 30, 2026 at 03:54:57PM -0600, Justin Tobler wrote:
+> diff --git a/builtin/multi-pack-index.c b/builtin/multi-pack-index.c
+> index c48212290cf8..1a27d523c7ab 100644
+> --- a/builtin/multi-pack-index.c
+> +++ b/builtin/multi-pack-index.c
+> @@ -80,7 +80,7 @@ static int parse_object_dir(const struct option *opt, const char *arg,
+>  	char **value = opt->value;
+>  	free(*value);
+>  	if (unset)
+> -		*value = xstrdup(the_repository->objects->source->path);
+> +		*value = NULL;
+>  	else
+>  		*value = real_pathdup(arg, 1);
+>  	return 0;
 
-What did GGGadget do to the Cc list?
+Makes me wonder whether we could avoid allocating the value altogether
+and just assign the static string?
+
+> @@ -88,10 +88,16 @@ static int parse_object_dir(const struct option *opt, const char *arg,
+>  
+>  static struct odb_source_packed *handle_object_dir_option(struct repository *repo)
+>  {
+> -	struct odb_files_dir *dir = odb_source_files_find_dir(repo->objects, opts.object_dir);
+> +	const char *object_dir = opts.object_dir;
+> +	struct odb_files_dir *dir;
+> +
+> +	if (!object_dir)
+> +		object_dir = repo->objects->source->path;
+> +
+> +	dir = odb_source_files_find_dir(repo->objects, object_dir);
+>  	if (!dir)
+>  		die(_("object directory is not an alternate of the current repository: '%s'"),
+> -		    opts.object_dir);
+> +		    object_dir);
+>  	return dir->packed;
+>  }
+
+Okay, so instead of handling the default value in `parse_object_dir()`
+we set it up here. Makes sense.
+
+> @@ -424,11 +430,6 @@ int cmd_multi_pack_index(int argc,
+>  
+>  	repo_config(the_repository, git_default_config, NULL);
+>  
+> -	if (the_repository &&
+> -	    the_repository->objects &&
+> -	    the_repository->objects->source)
+> -		opts.object_dir = xstrdup(the_repository->objects->source->path);
+
+We previously handled the case where there is no repository, but we
+don't do that in `handle_object_dir_option()`. But this command does not
+run without a repository anyway, so that looks like a sensible change to
+me.
+
+Patrick
