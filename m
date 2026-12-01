@@ -1,123 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112937;
-	b=qEju88XnL9IpO71OP3lk3DSC7nNG3gyjSks0Gwcm5yPXZzKa1txv0eHhWBpmwHGzHhbX
-	 p9ZlTp5wmP7FtcwhTQeZw4UGY8vwXM734xGBuCs2aF9RAwvJsEjTwCmwdRQhwMwHnt10P
-	 Yi9SoLou5rUYCRANrhvJF0tLAHCIyu7zSHrFoy6EMczT6O1b1aZF8htHt3qDUdlksOfbj
-	 x/nOxQWx2Un+6lrO3Pl2N/zJbqXKcVX4x0gk4stELvvNNzPNtnGL2KSWCoZYPkV12ncK6
-	 BrhDbO+wL5joj2EQ74dJo476DeliJI47pJODZuMJd1jtLOyFpiM9P3OI+GB+6/x52nQ==
+	t=1796114872;
+	b=Z4QyqQ0CjceG+iqp75B4f6UPAeKiFZVcg8d6GoVP3n3Ojdfd070VoRLV1d57Z/Lb5sk6
+	 RsNfmT4tbdzb5KlMFBSvJgslo3ALB2TyJZv6CNFGeIIqNhToweyIHvSpRUXnmLY3ywt93
+	 yFKr7dWVBBL42PxgRAnLPN8JteFEv2LV8LJkcJPPh6MkVTcva0CJ521qejiTNEwpuH950
+	 PwzaubWhb37foZGO9dN6yGB8qywKSni5VlIZrT83DLRIu27P2VvHfLVYJhrRn5ofDetvW
+	 7BUgNuRBfxKjMuHTEJZ2ZMoUMwQlRPUyEZSb5wRoQ6B4Yx4+TeC2QuO8AxnAcFPf8gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112937;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3s1MHAtl7tOhHNVqjuVSandTqcP+Ft1enqVlq6hLcWg=;
-	b=iZuQtZSJy1cHDZpGjN7wyBr47S03BmuUGjAtepyVs4tvUoHvPcCHg9XpvwNA/DFGU/xn
-	 H8y4RQBLlZJWPn5srMJKYoxw9alRPhaiY+HMSSBHb0ifRBgpWdVycsvjd5mZx6UoWrD18
-	 2MESkCl03TqvXvzHGlbxUah6UPGcGAFFyUi3aYK2l6qQHJFhQHWFawp/rMwKVb1NlzwiF
-	 tSKcBOlbCRahUW9OjUkDWOZk2+P2H4Q34dVSwCmInCgtvTU8B/PQivUNQ0buXx4OWKXVI
-	 4RDI1h5Ux4OmCSIg4Bvcl8gINretYmDnFgA9fsDLrArFMse/kzQ1v+BJyR1VcAsC9sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UuEhFmJ3Gtl8Sf0ao/PAhx6Luox7aQsF8U/X+ZaWg7M=;
+	b=nDxnU+gWB1PBtQH6sBmyPbOIv+7+Yqq2T2EeYJsok9L/IAx5P4NSXI9vNrHGAfy4b/HS
+	 3QCpaW5d5AIYpe60TZ5hlvs1fE9yZTRQngMP7l+/m3u8fQRUJF1eM+1IhfKy3mNNSn7aG
+	 wxIb3ZMZRJAcrlC9JdYymD7Nt3CnXB2qCvdmZ6qoLZxCRNaE1RxyYq1n+mDA+8DKylz4d
+	 dge7JLtLog6ikf41V2k/EQfrF6IaATch5Ttfo8X5+WbNDGWN7+r/WnvmorfpKJYC4BPuS
+	 N2Ce5E3BDc9Br/l7DK3Kf2UFfPCl/2QbM+mShvMQKC3d4tCiaEAO76J4D9KQdYxmImw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=s6LuZsjq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=q0dtz3hW;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rk4k8ZwV;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEA7606A320
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 08:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEA7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAC5606A32A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 08:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BAC5606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=s6LuZsjq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=q0dtz3hW
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id E27BB7A0586
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 03:15:35 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 03:15:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796112935; x=1796199335; bh=3s1MHAtl7t
-	OhHNVqjuVSandTqcP+Ft1enqVlq6hLcWg=; b=s6LuZsjqVJxtpwXGEeR6/h0z2F
-	zNDGWMdzAdAhENqkGJNOYZNBavwxTL+vJS7FnkwqVPH32UXFOaPLIvxB/gUdK12D
-	HhEzPMAgQfeF1tkvDg9NtHl2gWROsfYop6y0cpyqYf4yH9yDSr+hrFhAD2y+XxCp
-	iolJtbSX6AnxXhdhFyuiMucyW4wojVIYNuggwtIbo4NVx5BVuyjCOr+8sUI9Zr0A
-	+U+hj4eYAimL8TiMoLJsWoPf9T92BZLeIl+CRLxi6mBp/iGQKRm10ZQX8lRd8QHY
-	AasrY0piUGTABcsy7DcYKUoKQaMA0JwXC898Cxls51zAidgdsbRRSma8ssnQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796112935; x=1796199335; bh=3s1MHAtl7tOhHNVqjuVSandTqcP+Ft1enqV
-	lq6hLcWg=; b=q0dtz3hWLVMYHZAW+38sSjDJIKBSXnHq7wdJGxxqAs6J1/F2hAh
-	C41veiyvvgr32ryQUVg+2cMZavm3Uqb/usZ5IOatkrqEh92z48wQK1xrkncLXXhU
-	6mXai2U6a3EwuJFX49eABDGrLC3yJPhTC4RhW80LtP+1Ca6ONc82cedd34LakHq2
-	Ej1wUiWglf1vJxMDy950gqMHrFC4RerKN/hTePOABIAax2m8Sw3T7l9qDUyE3gr5
-	ShZdoF3OvydH47Kgcnz4ybHn133FTm+6g+S0cuBvy2TWqyQVyrbavVCqTOSZzIe3
-	j4e4zjeaOyRk3OHHBrujvaq0D5PacU+Hutg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796112935; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:xJAauBWeAF0CyPFhN37RGLd/3gbxNjj+kWFNyz9EhSKhxt9
-	MTV5dVm2Pu7FXzY8M4gunkdBqfM7hK4vwLZRxMgvwWa+VzMhs1SSsQ55CLP+J4Wi
-	BFX+fgOgjUcJ44GS8El1yyLEy6hgxs7WRsCRGhpH4dYar7Ldobnn46vcKpeybyWu
-	pEgvoS1CUskNiDJMHl6V1wj5fwhRibY8J4tUL6UZr/neJYEclrZwAv0hBp8O0IAk
-	JG1qCX0usUG2zPvsI+bKGdsjovPt00LGAqFenBuY4FA1yk94qfp3actSRGBfizPO
-	PEEg8Da8fG5stWHMiWYZGwnMrKnBwgcg4kpnZXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oxDPGWmDqmd6ooMbxZwe4dk9EXWEjUjcCEitQ6hmRIE=:RfTVeIUM+fJmJpPdHmWy5I307RKbcpuWXGVo2jbm3is=;
-X-ME-Sender: <xms:J4IOa_6XWEHThOFvkz0CLvEUNmKQZTuaJ1noefBo2QhZiIEHEDdwNA>
-    <xme:J4IOa7zRm-g_A42xzlHzsrXD8gljELgyljnhTZfq1SH3vqTQ6Jotwo7SRQFQ6YEev
-    EfpLhdk2L-i9eEAnBvbhuZciHpl69TokCoR-Yoo1MfhMDo_GL6kOg>
-X-ME-Received: <xmr:J4IOa-zHKQ1_OHpZsizrhfEXhd2C_0xYGr2cr1lLXq4Tmdj3GfUtQU7tnhPrlelxs4Ffog>
-X-ME-Proxy-Cause: dmFkZTGHOpSnPhwSk9APDYF+xetTL6lPpIKqVRFDfxcgrhAW6nuH56xrpYcf5oImr/U1Vb
-    RcUp7VocPAHWIlv0LwV6+0H00OoX8RE1Cn4g68QMLH8vZki30gTcLSxq7FY3wRwdIsMeSe
-    94AfRLiPi418GMUcfCimJKEN/W5LFnUyiEtcLLpE5dr4hcGYbMF4xOLTXS7w7tyV4kG8ZN
-    MSb2r0wq5MJq+1nR0TQFpkJPR6rPTRJJfgUhU13WLgOyd6P7khUJBI13R39VkhDzw8szPb
-    sUqk4i6rfvHY5+sV5cRjlZ1qoDlJ2hKvxPrDa3oxgXdggWO5Q/wIsxm87KYM/thTcVvqVB
-    qDcKMWBv96gfQsDUKh0PmlbMxTd7a2m8rgAawQkAgTe/u6mTdu+KPavlOO6IhGTInmD0ca
-    IVMzn70NF8yRfI3lP2ErV8lb38DaWXApTmC0HFDqgkIB0h/x3ifZIJVzJ/Ip4KMsA4Tusw
-    BBaV/COIQZRaAWtkQQyM8laJ4bNLQGLWyD9SfZZUCFsjJQRckxSjJONeHq9+bFIiEg376x
-    clKLXLTCOkvZ47ZsSkZUC4HCmTLXWGgzzxms7w63zaBH6wQqL3sGkMMHIAekiyMC+8vPWJ
-    A5+3TU4QJQxI7g9KjVmTt+G9EiH1D/V1h//Mm70PA0+UEvTI5YavuzgU9yLw
-X-ME-Proxy: <xmx:J4IOa7xRmZ_chhomlDW-d5a223jL8vxuCvoSEqKaC_MHz_EViAcB3Q>
-    <xmx:J4IOawZyHEor4wu3DdctaNeN6tlUJeRgs4WSSkbsesSut1BfGgcnKA>
-    <xmx:J4IOa0VKEnLJWgyZa2WC6kDRtpGhnMz8xU9fRASbE6d7J6TZBbM8lQ>
-    <xmx:J4IOa2jlWKR8ZpXrHP-CJZxMylMl2iqbXJXAV5ojCIlG-5sH0oxMbw>
-    <xmx:J4IOa5n1vswqFuu_mrTPpu2Cm-sbGx62X9hYhCB1gP1OphxEMX_lJw_T>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 03:15:34 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 55df03b3 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 08:15:33 +0000 (UTC)
-Date: Tue, 1 Dec 2026 09:15:29 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Adrian Ratiu <adrian.ratiu@collabora.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	"brian m . carlson" <sandals@crustytoothpaste.net>
-Subject: Re: [PATCH v3 3/4] object-file-convert: match tree, parent and
- mergetag headers by key
-Message-ID: <aw6CIb_2kc_f2vAP@pks.im>
-References: <cover.1794932695.git.adrian.ratiu@collabora.com>
- <cover.1795455594.git.adrian.ratiu@collabora.com>
- <ed6dcdd93dde4294ad940e501b52f44b43d41be9.1795455594.git.adrian.ratiu@collabora.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rk4k8ZwV
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f03920c4a0so70127375ad.3
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 00:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796114871; x=1796719671; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UuEhFmJ3Gtl8Sf0ao/PAhx6Luox7aQsF8U/X+ZaWg7M=;
+        b=rk4k8ZwVGunEoJpPk4maT0LurSXMUbhwEgPe9p3U+6ntXc2KeTETSZbnuURcF28P4O
+         HWz512XTqC/BLKj1w9ta6jthZIpYQzavzH0T2EMuFgezl27SPLFHQGZ/LgLeObw+3oi3
+         hm66jcriO/Taxh17iBh7I4J6PAUSTr+dfxJK2taZImtL9KU9+xBvfhxWdATbDAYkSuED
+         E6zsltj1cgfrLblS+Ajw7H+xIxFRb3tcWH+KF6yYwJpDaZNKv1RgO/Oi+/mk28EUfitd
+         YA+zYLx0OQms8AsNsU/85Cry2veYhbaJj5kKJqMtDu2002Drg7YeGrTqqZKaKtIp8nb+
+         FekA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114871; x=1796719671;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UuEhFmJ3Gtl8Sf0ao/PAhx6Luox7aQsF8U/X+ZaWg7M=;
+        b=NHZsfhFZjBsXZoMrBFh4bJtPMKy2i0rB6BKShQGqnqVyDqkGMUNcnbzYSDCKhwnafS
+         5LFhAZ2YG+qpeMAvQ7HIF26Hb7XRiCHoO9+eDeRFpwwNZy2ZFJetrJ9FULCuNxGGnLGC
+         Wg3lll4uVmvZyOC9xludVmMY63Wl+0VSGgW8dWuLBQlnC40KdY7ooSCHvDkLez94PVsV
+         DdAvku+NGugpmN8uQJTh7zci6OkVwhB/SfgbXghwktWlOGudQiYI69VMuBzhUBGYSfMQ
+         QlM7K7NQ7uE7qI6PcPcP+lUYA/SDP7rpruayvP3bEv/4CBCkirj4Bwzzng1zQ5I3ObKQ
+         f/2g==
+X-Gm-Message-State: APuU4Z+wjLdruClOpxyAcGAgU3dbZmCSQeym1woKozJLKSkwrubuCKU1
+	JfIQeUP3oT8tEhWRDNbLANOyaBUa5rVOafMIwUT4SgarDvEK4Mq9G0ET9BgY6A==
+X-Gm-Gg: AZFdTZeeqJaqYP3XtKne14Bmd2Vw5s2I+OSjJq9JtvTAV7QwpZofc5bwrYnnJiwrj5W
+	2DKpd1JVIZI87T1aqQchaqAIl/q9M/pPaNhFeo/k34mCHHcKVBq/zFQ/qSUTJ6Hou9c9QAxu7o/
+	fThul7JgT0/DOBimDqlikSkLaSeiJGYmY3ts6AEqCzk+dH19fs395oAhG0Rwlvy62BYBN0zWE8n
+	ZkaLS0FuVLsqaOWXh+5aiRgsbPI/dHViWFmFuQSHT60h+/dwzRsKcDqESu32Kr/CU2VTxBMedvt
+	YbAQDhh5EWwSaBI12E/of9IgRkr5zz4dS6MDW0K96PtEPfC9hCTppQk3F3LNCEI1HbfGUP/eeRP
+	Bq+SsfjemvPSgqTnEEsBPBwsdAajF7y4EuBSbxB66W2SfMzp37bF5j0+MgcUvI2dwln9U3PSxX0
+	h+OlQeWuDa9rYE0MmJGxDMWDVkL9DF6nejejyrjP5qGarMI/gDwSK3hw8A/W/6m8Qm6b0M8R4xI
+	CW0y0OvfAxa8eU3LjjZvQ2qIYvmYvDy3YZ38ktjNgAyJfsLSIQ//CPufrqY8ADZJc/vuQk5O5l/
+	zVSal4K3khah3zt+ztRmHYRep8NqCfDTqnrQFVjjBrxhBcczQwHPKdTRoKMWznA=
+X-Received: by 2002:a17:903:98b:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f03f1b8105mr425399715ad.37.1796114871037;
+        Tue, 01 Dec 2026 00:47:51 -0800 (PST)
+Received: from [192.168.1.34] ([103.215.237.185])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f147a9esm177991915ad.72.2026.12.01.00.47.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:47:50 -0800 (PST)
+Message-ID: <17e17015-53a8-4887-9891-7a7f2f16ea6c@gmail.com>
+Date: Tue, 1 Dec 2026 14:17:48 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,38 +90,152 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ed6dcdd93dde4294ad940e501b52f44b43d41be9.1795455594.git.adrian.ratiu@collabora.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/2] test-lib: run EXPENSIVE tests one at a time
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Git mailing list <git@vger.kernel.org>,
+ Harald Nordgren <haraldnordgren@gmail.com>,
+ Junio C Hamano <gitster@pobox.com>
+References: <20261128-ks-ci-long-test-hang-fix-v4-0-f117badd2e13@gmail.com>
+ <20261128-ks-ci-long-test-hang-fix-v4-1-f117badd2e13@gmail.com>
+ <aw51wkqQQ8kgXkzI@pks.im>
+Content-Language: en-US
+From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+In-Reply-To: <aw51wkqQQ8kgXkzI@pks.im>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 03:43:24PM +0200, Adrian Ratiu wrote:
-> convert_commit_object() only enters the "tree ", "parent " and
-> "mergetag " cases when something follows the space.
+On 12/1/26 12:52, Patrick Steinhardt wrote:
+>> +
+>> +acquire_expensive_lock_ () {
+>> +	local owner waited= tmp="$expensive_lock_.$$" misses=0
+>> +	mkdir -p "$TEST_RESULTS_DIR" ||
+>> +	{ expensive_lock_unavailable_; return 0; }
+>> +	# The lock is a hard link to a file that already holds our PID, so
+>> +	# it never exists without its owner recorded in it. Remove any
+>> +	# $tmp left by a dead process with our PID first: it may still be
+>> +	# linked to that process's lock, which writing to it would empty.
+>> +	rm -f "$tmp"
 > 
-> A line like "parent \n" falls through to the final "else", which
-> rejects any line it does not know.
-> 
-> The next commit makes that "else" copy unknown lines unchanged. Then
-> "parent \n" would be copied into the compat object instead of being
-> rejected. Worse, a "mergetag " line whose tag starts on the next line
-> would be copied together with the unconverted object ID in that tag.
-> 
-> Use "<=" instead of "<", so that these lines enter their own case and
-> are rejected there.
-> 
-> An empty "tree " or "parent " fails the length check before
-> parse_oid_hex_algop() is reached. An empty "mergetag " leaves a tag
-> that doesn't start with "object ", which convert_tag_object() rejects.
-> 
-> This doesn't change behaviour: these lines are rejected as before,
-> only now with an error saying why, e.g. "bad parent in commit".
+> Nit: it is expected that in most cases this won't do anything, so in the
+> expected common case we'll see an error message. Do we want to silence
+> this?
+>
 
-This almost feels like we could've added some tests to verify the new
-behaviour. But on the other hand, I'm not sure it's worth it to verify
-that we have a slightly different error message now *shrug*
+I guess that was mostly done to keep things consistent as we pretty much 
+silence everything in this function. So, I tend to prefer keeping the 
+'-f' on this one too.
 
-On the other hand, the mergetag change sounds like a potential
-regression that could have been introduced by the next patch. So maybe
-we should at least add a test for that particular part?
+>> +	echo $$ >"$tmp" ||
+>> +	{ expensive_lock_unavailable_; return 0; }
+> 
+> Nit: It would have been nice to maybe have empty lines in this function
+> to make it easier to follow. Right now the reader is presented one huge
+> chunk, and they have to figure out by themselves what the logical blocks
+> are.
+> 
 
-Patrick
+Indeed. This is a good one. I've tried to improve things by throwing 
+newlines in places where it seemed logically better to place them.
+
+>> +	while ! ln "$tmp" "$expensive_lock_" 2>/dev/null
+>> +	do
+>> +		if ! test -f "$expensive_lock_"
+>> +		then
+>> +			# Nobody holds the lock, yet we cannot create it (no
+>> +			# hard links, disk full, ...). Retry in case it was
+>> +			# just released, then run anyway rather than wait
+>> +			# forever.
+>> +			misses=$((misses + 1))
+>> +			test $misses -lt 3 && continue
+>> +			expensive_lock_unavailable_
+>> +			return 0
+>> +		fi
+> 
+> I was first thinking that this would trigger after three retries
+> unconditionally, so essentially after three seconds. And that would have
+> been overly aggressive, as we should expect that expensive tests run
+> more than 3 seconds.
+> 
+> But this is only detecting the case where we fail to create the lock due
+> to whatever reason. So it's a rather uncommon case.
+> 
+
+Yep. We won't be retrying when the lock already exists. The comment 
+should've conveyed this. If you think we could improve it in someway, do 
+let me know.
+
+>> +		misses=0
+>> +		owner=$(cat "$expensive_lock_" 2>/dev/null)
+>> +		# A lock carrying our own PID was left by a dead holder whose
+>> +		# PID we were given again; we know we do not hold it.
+>> +		if test -n "$owner" &&
+>> +		   { test "$owner" = $$ || ! kill -0 "$owner" 2>/dev/null; }
+>> +		then
+>> +			# The holder was killed without releasing the lock.
+>> +			#
+>> +			# Another waiter may have taken it over since we
+>> +			# looked, so only remove it if it is still the same.
+>> +			if test "$(cat "$expensive_lock_" 2>/dev/null)" = "$owner"
+>> +			then
+>> +				rm -f "$expensive_lock_"
+>> +			fi
+> 
+> I feel like re-checking the lock owner is kind of pointless here. The
+> check doesn't fix the race, but it suggests it to the reader. And that
+> is overall fine, because the intent now is to fail in a way that we
+> prefer to run the test instead of blocking forever.
+> 
+> But it raises the question why we even bother to check again. To me it
+> only causes puzzlement.
+> 
+
+The re-check is present in order to prevent a specific race scenario 
+pointed out by Junio:
+
+>  * T1 holds $expensive_lock_, finishes its last EXPENSIVE test,
+>    calls release_expensive_lock_ (rm -rf "$expensive_lock_"), and
+>    exits.
+> 
+>  * Waiter T2 read owner=$(cat "$expensive_lock_/pid" 2>/dev/null)
+>    (obtaining T1's PID) just before T1 removed the directory.
+> 
+>  * Waiter T3 runs mkdir "$expensive_lock_", succeeds, writes T3's
+>    PID to pid, and begins its EXPENSIVE test.
+> 
+>  * T2 now checks test -n "$owner" && ! kill -0 "$owner" 2>/dev/null
+>    against T1's exited PID, finds that T1 is gone, runs rm -rf
+>    "$expensive_lock_", which deletes T3's active lock.  It loops,
+>    succeeds on mkdir "$expensive_lock_", and runs its EXPENSIVE test
+>    concurrently with T3.
+
+
+It talks about the variant that created directories but it applies for 
+the current linking variant also.
+
+If we could improve the comment above the relevant code in someway, do 
+let me know. It tries to convey it but I unfortunately couldn't get what 
+detail it is missing.
+
+>> @@ -1115,6 +1197,7 @@ test_run_ () {
+>>   		test_eval_ "$test_cleanup"
+>>   		teardown_malloc_check
+>>   	fi
+>> +	release_expensive_lock_
+> 
+> In the other block where we call this function we have this one:
+> 
+>> +	release_expensive_lock_
+>> +	test -z "$expensive_lock_" || rm -f "$expensive_lock_.$$"
+> 
+> And as far as I can see, `release_expensive_lock_` does not also prune
+> the PID-file. Do we have to do that here?
+> 
+
+We ideally reach this only after a normal flow of 
+acquire_expensive_lock_. We do have 'rm -r "$tmp"' at the end of it 
+which is intended to do exactly that. So, I think it is not necessary here.
+
+-- 
+Sivaraam
+
