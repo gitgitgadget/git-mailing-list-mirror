@@ -1,126 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.209.179.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131872;
-	b=hJsYUKmVpuAZ/DMxNdBfZ31rz3iP+R/bPf+BFb6443k1hmWjgNUKcUHaa/foW45LWmFz
-	 eIKmPmONsZfAC9nOiJl73BSwDH9KieTjtcuvAyTcjp1Xt17WnWJ9Ruh+6tTunDXM6w+wq
-	 2fWn9VCf9x0pb5SJnADfwoerLp6t42LeGyq9a8xnuucj2JP59xWflFrGVh2gClqUDuc12
-	 3G32e2cofQERj8Qg1ev7n8Lo107J9TK6jtqEgQSmAgujK69EhMqulv92ENJ3bKFsk2V3S
-	 kgTywBG07X9O0xs1FkfDBBY124ESUlJp5azdJpSsKEDn0pMMKkto4SjiXlAoLXbNO4w==
+	t=1796135501;
+	b=a2lgq1p7j7PVxxz85FrNDTe/KtFbJq4+xTv3e71yY4L6qFBoeTDsTltN2cZQMsD4T6un
+	 3uXU6TDrwWoNC0NFKjntyDVyFrzTstzH8OrveXnRjm7rigEzxRoDPooC8UHq0lQ/iYJdq
+	 jMfwOj2EYUnmYJ9o+PJ5Axk91FGXHsX4ZaujeoSO2ztlp/IlpY4aRSHyNyaOBqP15owow
+	 5jbujEMNJKvHF3nI+NulB7u1vDz/v9UQcgALUKffOVDgdy8Gis7YjJl3IV4pcanp8qv9S
+	 8tB+akcYD/0ucXKf5mVH22XyNZL9+DwNU+3aSFrBknWoAcObHvfbhMohraMPkiHwVhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131872;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=blILwL1CZ1VRiCVbPRbxZucXp7JmklACN0hUKsVKrPU=;
-	b=X2+eb7c4WmXXIO/R/3HuzXA0fQGRAHZsnDSKhQJxojNc7eMh5FLXhIJcG+QkomVb8/fE
-	 DkvZIkKrhrbt5ZrQyC40etJlx5qIri52uAs5Ym6w+p5KA+/uk/CwjVJ1OCnWlFCTJuN5s
-	 q6Jkg17d/a/6Dfcamj43l5bmcyFPIZxCvq7C4vxPCzVEb3yiMEkB6INWA6qJjT5Vtu1sa
-	 O16jSDA5FPV2Dq20ZudyqCXcvqtmR9qJ2teYszUeay1zE8yB3jEEAekC9PWD//6jpBzgC
-	 dIGjkiOfpZCn/8eu+UuYB0/LwcYtr0spXSCKrV6AfaA68DGI3eCfwhhqH2esTfnW4hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135501;
+	h=DMARC-Filter:X-Virus-Scanned:X-Amavis-Alert:Received:Reply-To:From:
+	 To:Subject:Date:Organization:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:Content-Language:Thread-Index:
+	 x-ms-exchange-organization-originalclientipaddress:
+	 x-ms-exchange-organization-originalserveripaddress:
+	 x-ms-exchange-organization-wascl-properties:X-Antivirus:
+	 X-Antivirus-Status;
+	bh=rM4QtjqB9h5T5nXfrg0IbYA/f/39eC9ZXIbHmbWjvaI=;
+	b=URscRAD/o2w8WMkPKSeJMW31DimkKqDdM9TwsQsPwDs+SUhqSD8NSyt665bpH4HV99NO
+	 jYTOsYK+0rXNrHGq24cC+OX5KsIJsAB6qqDwu09GDAl8SrfFNwu6BBfMNJLCKXIL/KxvC
+	 jJ3jStQpMiKVchbhCPPyQJOczcdRAoxrRByCQaLo78gJkZ/FpoIJ/xfIoiiwUrX8U6/nc
+	 sFPMRVF8LIPrPsKwFy2hAc/N7LRKHgOcPGlyhj0js+F22OOcobyzHomzHd2ckByCR/2Q5
+	 meUF2RsTJE3KhtaDjiACQD1rXwDYBH0P1hRDnYBalDMJd1A1vaV/am+4STLxs3R4OoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=chCv5zZV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=diEfMPNO;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	dmarc=pass header.from=nexbridge.com;
+	spf=pass smtp.mailfrom=nexbridge.com;
+	arc=none smtp.remote-ip=185.209.179.11
+Received: from secure.elehost.com (secure.elehost.com [185.209.179.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8B6606A325
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 13:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8B6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=chCv5zZV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=diEfMPNO
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 313A87A0561
-	for <git@vger.kernel.org>; Tue,  1 Dec 2026 08:31:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Tue, 01 Dec 2026 08:31:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796131870;
-	 x=1796218270; bh=blILwL1CZ1VRiCVbPRbxZucXp7JmklACN0hUKsVKrPU=; b=
-	chCv5zZVZJJ13LMozhjsxjdVkIn/Er3Zh6NTQym1Zebk6teDlb9gb5cZftUDCmpp
-	s0EpNXUxaT4kKFA+JQANunFXwIqO8M4AtlEDXX9wqin+C2dJPMRnn+shSxfG88QQ
-	EMK1wB4WIdsMjgqdXfJEO1pJ6HoxHFxgotmxzGmaDWO1fYpGgRUU6lCZ2SqwLV/4
-	bs0rmiRfskbUfIsNVw2+wu1zVlYSpFfkcZkJJirCg+LlbGVfNGAypyC5ertU6Pxq
-	SoT8P75+dypIQJxn+GJpSgPBNmsH7/t6i4rNHABhs6wtft105momnDr8ZvZUcrjp
-	XEMfg5+gyvttu9awmsFgbg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796131870; x=
-	1796218270; bh=blILwL1CZ1VRiCVbPRbxZucXp7JmklACN0hUKsVKrPU=; b=d
-	iEfMPNO/tuXLbRqElgGIGqyeeXzC17OH0WW3Dn3THF/92crPmzsXeDXB5JrxPUV1
-	rYLv9bMSWkV/LzCqK3Kz2lBmiSCG8Ifq5DjH2bYlhvr/nFllabrjU6ClcVqoijRc
-	P3NFxlo9BzEODGGjgD1iEWOReSCmHmRObPBsTwRagA5gLj3aE2YJay5Ix7V6ca36
-	s69nqrRQ9ubn1s5Q5Ok4OTegyKaGixaQkQeYicVY6++tZAvcPPuGaEEJxjQJrIUh
-	J6xZrlztBCY+TH8Yz1o7bOMKVolq9AEEwVF8/1yuXPv/DHpyy8XSTTR8b3o2lNrb
-	RUIZ1DHB4TzUs/Q0H1DYQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796131870; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:S4KnaymNEkdePc6xw+bXJ2QukpUlwhb15T0WdpdNZVlpZyY
-	wgTQXag9o06zTlfaDZ4NyTROVsxYhIg90L6RfV7gOMigMw38hC/Um0LwkK68wTnT
-	JeeQBNa1Qd1t0wxCqPHz2LYMHw3tllgbIAp/tK8aaSYVcY5r09oP0O9tITNU9Sds
-	erim2Rs27k3rSFfCkgl7Kkw4xATFOBQT9hDrT36/jmUEhOO2A30QiLLGICkTAcjx
-	S+IYuKC69JtA3BqWKaeNih8xD6bmu6j1QmkaEm9Gqg6C9Qd6nP/W8SZTwZR9ESED
-	QEUyECBBNP1jV/gUzHIT+E3LBYDV9ZRmhfs/gFw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:JHoiLIvakSCk//NLoPaKmxb93qyrDl4n4nZOe7shhSY=:vjeCA4Nt48CDTHUAIZNkJFpSmY09a+IBRGiUvBnhmQI=;
-X-ME-Sender: <xms:HswOa7eUn2GAMAvh79Y1FTWJXfgW9F9-B7gCD5uHSst0Q50cO-Da6Q>
-    <xme:HswOa4Gib9YjilIaDJcxG1iXQZxyjxzyunusOappG32_n6YEdMT3mpeMoef3VxKVA
-    _P-YnwK_RAOGlxIIFTW0iG5aVnzv2gQxyI1JImx9I1tkwN9cM23BBU>
-X-ME-Received: <xmr:HswOa82phukouDyQL9BFLXQ3llaSbEQEKQYYjxnqYh0MfQMdRJofyKDUvOllWSRios_Lrg>
-X-ME-Proxy-Cause: dmFkZTF9TPi9xMIP3L3dfj6b1mcqhfxM1pZ4AheXu6Txb2B94BaaxoNLBaXP8LIcxdhxex
-    BsdswrtpU7XbGrwV6KFibKj5+Wm4XydOO8XT32TZduMvs90uEQ8sQygJ1gFVwzLC0CwDjQ
-    KhcKz12adNe+vG+Ouecz9aPt07pZzous+8Gy4mZIxqu0OZklLIbptjyfA2TSF5HETDBI10
-    edPO5dqHy6sYsC92y4/jmZmMug7TN9hBXxTE9kjqXHKgx3nwXfrG3xM62Phabk8LP1MU8g
-    FhT1VPyA6wDSqBkOJpuuKkgcLd3YDHLstI0MGO5DFAW/WYiqAF90pKAGK7SieOriKifDhO
-    A1NvLjekmOhYP8mu1gNfAxrTZrtxw/dRXwxDGko/ndv9UA91AeahTAN+RcnvNASxXT1eNT
-    w5Laq0lDAKVqNMxbJ97eb9ONRw4KCNavrKTPmqyd3YuBo03CvBiS1YDqQRYwwqUDaqC6it
-    sjTE3ymZfVbviIS7s+UH/kTzsYemXyqKW9/52ZGKR2107rhSPX4d6bfmhQVSIw6aDl32Ow
-    CP1yzJPDQ5Ak/w8KkJIUsZMWqfIMUxDUbM5N18JUkL6JLuvjFSQlz6imBdG8k3h04Q+C8t
-    qvPUZIEDCq7GCJkOFGymunFBPFaTSk/jO3FKaRgs5pHpaVMxLV2b9fKovCvQ
-X-ME-Proxy: <xmx:HswOa4mkgT8WcY42ZW9-q1uCni6rRlTojjIZPoZ1aJh8tXofPY0Klg>
-    <xmx:HswOa0_hZzWYyZCAM3SNBZbE2X8uTj0y_3AZBzqDlYZBZ92ZWNzH7w>
-    <xmx:HswOa1pCeExLHicPFBv3wzpJyVcIfRkn_JZVCnjLnISoLWUo2l8iNg>
-    <xmx:HswOa1lkAihDsVWwId5MPXIeDrlAX5gfIbEXc4l-M-kfG0LytpwrLQ>
-    <xmx:HswOa3BLPVQdgjAfTfcOBGR_gam01JI3GUOI5hGJsq4WZG3vdW9RgBlz>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 08:31:09 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id cf422544 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 13:31:08 +0000 (UTC)
-Date: Tue, 1 Dec 2026 14:31:05 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Eric Sunshine <ericsunshine@gmail.com>
-Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
-	Bhushan Gaikwad via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org, Bhushan Gaikwad <bhushan@alfredscholar.com>
-Subject: Re: [PATCH] worktree: allow sharing root files with linked worktrees
-Message-ID: <aw7MGWp_O6cPhFty@pks.im>
-References: <pull.2245.git.1795717517830.gitgitgadget@gmail.com>
- <CALnO6CAX0hNzQ5t99wTwvbrruH5XCu3mbOAM6vdy4ZLMRHWdcg@mail.gmail.com>
- <CAPig+cSLCcMzQGZggOBDnwjveKBqKuhNr5c=HFbnbvox1Fm0oA@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6BD606A31A
+	for <git@vger.kernel.org>; Tue,  1 Dec 2026 14:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexbridge.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexbridge.com
+X-Virus-Scanned: Debian amavisd-new at secure.elehost.com
+X-Amavis-Alert: BAD HEADER SECTION, Header line longer than 998 characters:
+	x-ms-exchange-organization-wascl-properties: X-ORI[...]
+Received: from Mazikeen (pool-99-255-187-253.cpe.net.cable.rogers.com [99.255.187.253])
+	(authenticated bits=0)
+	by secure.elehost.com (8.15.2/8.15.2/Debian-22ubuntu3) with ESMTPSA id 6B1EVWbV2744705
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <git@vger.kernel.org>; Tue, 1 Dec 2026 14:31:32 GMT
+Reply-To: <rsbecker@nexbridge.com>
+From: <rsbecker@nexbridge.com>
+To: <git@vger.kernel.org>
+Subject: 2.98.0-rc0 Does not Build on NonStop x86
+Date: Tue, 1 Dec 2026 09:31:26 -0500
+Organization: Nexbridge Inc.
+Message-ID: <059301dd81a0$a9109690$fb31c3b0$@nexbridge.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -130,76 +58,77 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPig+cSLCcMzQGZggOBDnwjveKBqKuhNr5c=HFbnbvox1Fm0oA@mail.gmail.com>
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Content-Language: en-ca
+Thread-Index: Ad2BoBMib6cIbw/bTf6y9QPvud1rcw==
+x-ms-exchange-organization-originalclientipaddress: 2607:fea8:3f9b:a900:e964:d364:b694:b9ba
+x-ms-exchange-organization-originalserveripaddress: 2603:10b6:208:ab::32
+x-ms-exchange-organization-wascl-properties: X-ORIGINATING-IPV628655b51-e21e-4007-f0d4-05a24782cc192607:fea8:3f9b:a900:e964:d364:b694:b9bab6878c88-1dfb-4b97-a3a3-c89406dad6feX-TR28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TS28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-LG28655b51-e21e-4007-f0d4-05a24782cc19ENb6878c88-1dfb-4b97-a3a3-c89406dad6feX-MI28655b51-e21e-4007-f0d4-05a24782cc194c41b11e-50dc-4145-9eb4-83a18a80a164b6878c88-1dfb-4b97-a3a3-c89406dad6feX-LN28655b51-e21e-4007-f0d4-05a24782cc19randall_s_becker@hotmail.comb6878c88-1dfb-4b97-a3a3-c89406dad6feX-UC28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-GL28655b51-e21e-4007-f0d4-05a24782cc19USb6878c88-1dfb-4b97-a3a3-c89406dad6feX-PC28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TW28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-FC28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b9!
+ 7-a3a3-c89406dad6feX-CRD28655b51-e21e-4007-f0d4-05a24782
+	cc192006-11-04 19:21:35Zb6878c88-1dfb-4b97-a3a3-c89406dad6feX-RD28655b51-e21e-4007-f0d4-05a24782cc191970-01-01 00:00:00Zb6878c88-1dfb-4b97-a3a3-c89406dad6feX-WLSPTrainingID28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-PUID28655b51-e21e-4007-f0d4-05a24782cc19402562902766661b6878c88-1dfb-4b97-a3a3-c89406dad6feX-UT28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPO28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPB28655b51-e21e-4007-f0d4-05a24782cc194b6878c88-1dfb-4b97-a3a3-c89406dad6feX-IPS28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TC28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-TWPX10028655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-FCPX10028655b51-e21e-4007-f0d4-05a24782cc1910000b6878c88-1dfb-4b97-a3a3-c89406dad6feX-UWT28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-Originating-IP!
+ 28655b51-e21
+	e-4007-f0d4-05a24782cc192607:fea8:3f9b:a900:e964:d364:b694:b9bab6878c88-1dfb-4b97-a3a3-c89406dad6feX-Rcpt-Count28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feX-Message-Type28655b51-e21e-4007-f0d4-05a24782cc19HUB-EXOb6878c88-1dfb-4b97-a3a3-c89406dad6feX-WomsAsPrimary28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feGEOLOCALE28655b51-e21e-4007-f0d4-05a24782cc19USb6878c88-1dfb-4b97-a3a3-c89406dad6feREJECTSCL28655b51-e21e-4007-f0d4-05a24782cc197b6878c88-1dfb-4b97-a3a3-c89406dad6feREJECTPOLICY28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feISPROTOCOLCLIENT28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feV28655b51-e21e-4007-f0d4-05a24782cc192.1b6878c88-1dfb-4b97-a3a3-c89406dad6feWomsAction28655b51-e21e-4007-f0d4-05a24782cc19NoSpamb6878c88-1dfb-4b97-a3a3-c89406dad6feX-SendOnlyContactsCount28655b51-e21e-4007-f0d4-05a24782cc198b6878c88-1dfb-4b97-a3a3-c89406dad6feX-ContactsSentMsgCountSt!
+ dDev28655b51
+	-e21e-4007-f0d4-05a24782cc198009b6878c88-1dfb-4b97-a3a3-c89406dad6feX-ReadMsgCount28655b51-e21e-4007-f0d4-05a24782cc192620b6878c88-1dfb-4b97-a3a3-c89406dad6feUSERINFO28655b51-e21e-4007-f0d4-05a24782cc19256b6878c88-1dfb-4b97-a3a3-c89406dad6feApplyCD28655b51-e21e-4007-f0d4-05a24782cc191b6878c88-1dfb-4b97-a3a3-c89406dad6feWS28655b51-e21e-4007-f0d4-05a24782cc195b6878c88-1dfb-4b97-a3a3-c89406dad6feX-OlcToOlc28655b51-e21e-4007-f0d4-05a24782cc190b6878c88-1dfb-4b97-a3a3-c89406dad6feX-AddSL28655b51-e21e-4007-f0d4-05a24782cc19false
+X-Antivirus: Norton (VPS 261130-2, 11/30/2026), Outbound message
+X-Antivirus-Status: Clean
 
-On Tue, Dec 01, 2026 at 12:31:20AM -0500, Eric Sunshine wrote:
-> On Mon, Nov 30, 2026 at 11:08 AM D. Ben Knoble <ben.knoble@gmail.com> wrote:
-> > On Thu, Nov 26, 2026 at 1:25 PM Bhushan Gaikwad via GitGitGadget
-> > <gitgitgadget@gmail.com> wrote:
-> > > Ignored configuration files such as .env often need to remain identical
-> > > across linked worktrees. Today users must copy them manually or install a
-> > > post-checkout hook, which is easy to forget and can create divergent local
-> > > configuration.
-> > >
-> > > Add a multi-valued worktree.sharedFile setting. For each configured
-> > > root-level regular file, worktree add creates an absolute symbolic link
-> > > from the new worktree to the primary worktree before running the
-> > > post-checkout hook.
-> > >
-> > > Reject nested paths and source symlinks, avoid replacing checkout files,
-> > > and fail cleanly when symbolic links are unavailable.
-> >
-> > The limitations and design choices seem odd to me:
-> >
-> > • On what platforms do we not support symlinks? Wikipedia suggests
-> > Windows has equivalents, but our mingw compatibility layer says they
-> > are disabled unless MSYS contains winsymlinks:nativestrict, and of
-> > course I don't know what other platforms do to customize the build.
-> > • Why reject nested paths? A project at work has api/.env{,.example}
-> > which might benefit.
-> > • Why use absolute symlinks? I suppose that might be annoying when a
-> > directory might have a different absolute path on different machines
-> > (due to NFS or something)? Is it a security thing, something about
-> > relative symlinks becoming a nice target for some kind of exploit?
-> 
-> For what it's worth, these are the exact same questions/oddities which
-> came to my mind upon reading the commit message.
-> 
-> > I am somewhat negative on making Git do this automatically,
-> > personally, especially since the example ".env" is typically ignored
-> > (i.e., not managed by Git at all). But that's just my opinion, so if
-> > the design is fleshed out and others are positive, ok.
-> 
-> I am similarly negative on this proposal. While I understand that it
-> addresses a real need, I can't help but feel that it is too
-> specialized and narrowly focused. It feels quite out of place for the
-> otherwise generic worktree mechanism. I could imagine having a more
-> favorable reaction to a proposal for a more generally applicable
-> solution, however, a very general mechanism already exists in the form
-> of hooks. (And, yes, I am aware that the commit message mentions the
-> potential downside of employing a hook for this case.)
-> 
-> Bhushan's alternative proposal[*] of instead documenting a hook recipe
-> in git-worktree(1), on the other hand, seems reasonable. Adding a
-> sample hook to .git/hooks/ might be even better.
-> 
-> [*]: https://lore.kernel.org/git/010601a22ff63cd4-ad6646b6-c34d-414e-ad82-1338e97b7d96-000000@ap-northeast-1.amazonses.com/
+The built for 2.98.0-rc0 fails immediately on NonStop. This appears to =
+be a
+portability issue.
 
-Sorry for repeating what you're saying, but my immediate reaction was
-also that this is way too niche of a use case, and that adding a hook
-would be the better solution to this.
+/usr/coreutils/bin/bash t/unit-tests/generate-clar-decls.sh
+"t/unit-tests/clar-decls.h" t/unit-tests/u-ctype.c t/unit-tests/u-dir.c
+t/unit-tests/u-example-decorate.c t/unit-tests/u-hash.c
+t/unit-tests/u-hashmap.c t/unit-tests/u-list-objects-filter-options.c
+t/unit-tests/u-mem-pool.c t/unit-tests/u-odb-inmemory.c
+t/unit-tests/u-oid-array.c t/unit-tests/u-oidmap.c =
+t/unit-tests/u-oidtree.c
+t/unit-tests/u-prio-queue.c t/unit-tests/u-reftable-basics.c
+t/unit-tests/u-reftable-block.c t/unit-tests/u-reftable-merged.c
+t/unit-tests/u-reftable-pq.c t/unit-tests/u-reftable-readwrite.c
+t/unit-tests/u-reftable-stack.c t/unit-tests/u-reftable-table.c
+t/unit-tests/u-reftable-tree.c t/unit-tests/u-strbuf.c
+t/unit-tests/u-strcmp-offset.c t/unit-tests/u-string-list.c
+t/unit-tests/u-strvec.c t/unit-tests/u-trailer.c
+t/unit-tests/u-urlmatch-normalization.c t/unit-tests/u-utf8-width.c
+/usr/coreutils/bin/bash t/unit-tests/generate-clar-suites.sh
+t/unit-tests/clar-decls.h t/unit-tests/clar.suite
 
-But the other question is whether you really need a hook in order to
-achieve this. In other words, isn't it sufficient to have a small script
-that wraps git-worktree(1) to create the worktree and copy over the
-files? We typically only add hooks when there really is no other way to
-achieve something, e.g. when it happens in the middle of an operation
-performed by Git. But that's not really the case here, as it can be
-trivially achieved by such a small wrapper script.
+cc -c99 -o tools/precompiled.h.gch -c=A0=A0=A0=A0 -g -O2 =
+-D_LARGEFILE64_SOURCE=3D1
+-D_FILE_OFFSET_BITS=3D64 -Winline -I/usr/local-ssl3.5/include
+-I/usr/coreutils/include -I/usr/tandem/xml/T0625L01_AAE/include=A0 -I.
+-DGIT_HOST_CPU=3D"\"NSV\"" -DCURL_STATICLIB -I/usr/local/include
+-DUSE_CURL_FOR_IMAP_SEND -DNO_D_TYPE_IN_DIRENT =
+-DNO_ST_BLOCKS_IN_STRUCT_STAT
+-DNO_NSEC -DNO_GETTEXT -DNO_SYS_SELECT_H -DNO_POLL_H -DNO_SYS_POLL_H
+-DOLD_ICONV -DSHA1_DC -DSHA1DC_NO_STANDARD_INCLUDES
+-DSHA1DC_INIT_SAFE_HASH_DEFAULT=3D0
+-DSHA1DC_CUSTOM_INCLUDE_SHA1_C=3D"\"git-compat-util.h\""
+-DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C=3D"\"git-compat-util.h\"" =
+-DSHA256_BLK
+-DNO_PTHREADS -DHAVE_LIBCHARSET_H -DHAVE_STRINGS_H -DHAVE_DEV_TTY
+-DHAVE_OPENSSL_CSPRNG=A0 -DSA_RESTART=3D0 -DHAVE_STRING_H=3D1
+-DFREAD_READS_DIRECTORIES -DNO_POLL -Icompat/poll -DNO_STRCASESTR
+-DNO_STRLCPY -DNO_SETENV -DNO_MKDTEMP -DNO_UNSETENV -DNO_MMAP -DNO_PREAD
+-DNO_WRITEV -DNO_INTPTR_T -DNO_HSTRERROR -DNO_MEMMEM -Icompat/regex
+-DSHELL_PATH=3D'"/usr/coreutils/bin/bash"' tools/precompiled.h
+c99: error: Invalid input file extension"tools/precompiled.h".
+Makefile:2947: recipe for target 'tools/precompiled.h.gch' failed
 
-Thanks!
+Help requested.
 
-Patrick
+Randall
+
+--
+Brief whoami: NonStop&UNIX developer since approximately
+UNIX(421664400)
+NonStop(211288444200000000)
+-- In real life, I talk too much.
+
+
+
