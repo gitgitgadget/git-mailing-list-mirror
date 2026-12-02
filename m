@@ -1,107 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796175345;
-	b=a0ePQfIFeNSVqegMm2G8dhxfTNWgiKr1SpuU0Lc8OzMOM/VXgjXQUqx0T+3rkqhxFsdh
-	 WOAMLxgK7YcIwPJMTHBD1OfEk/MiC/Gq7xwtqmkYLT2tVSyKCEwRRCiQUNdzG79R0S0UV
-	 1fHtfdHIOB9nNvdgOmUz4H2cPmD6NuVP+9NiQD/yhjRbCuKFN8mgH7gBti2AfxxL6Tjjt
-	 DLSc7f78z6Pn59Ao1JYBWbUd7kpGdjpM/bXWZYwK0sLHLQHgLbmhqzGEz57A9hfutV5nn
-	 SnFur520lfD4YFraASmjRT6lfbVXzjKKiIHEtGshP5PJrDqOJxV7qkfGuiYHuBJI17Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175345;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796177949;
+	b=iptukMI6ghiHUceq6Ri161aW7rPeiPPRVeZOfCFO+ZhgN1ZeDSLt1wKw+RMQV+LZGQrE
+	 z0odTdlJ1DUGHxnGYzFIr6bONBZCs6DAlR712gJu37ixJM/8vfZ/gUVkWDBo4yelP72nW
+	 TX8n17Lcc4SatSyYby1jCXj6S1q/pCV5D6NtTqr8jF2Nl6SbsdbhiSarWxjuxjTa9TN8/
+	 bBOC3tUs0wX2cPR7sJo+bkxrK3V+xvpTaM75eHnZG3dzclUaK0JgBExP6B5pzd+IAxQ1K
+	 v9ONT9uLJnXBAv+c/WXbSzvPODrLvqw0g7pcpnQOJZYepiFVL9jJ1Pr+LBL0Ko+jqYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KNeoKOQL09sIfb7yDr97uUlBxhtdcxpQ138cLx2OwIw=;
-	b=Xj3eD4f23x37SbM9InPwg23JnNHh6F1wL3lTfGix5jTOmNbHQ7V9JU0xl155G/9aV3x3
-	 DH8jRmgPLZg7EzyxSrZ0/syTifr59+kpFo1ooYPOJZVdXmCf7WhrYhRS9kL0nXRIcThSc
-	 X4PYubW3qSMPHh4eot1oB6ltPXVtZm60sSkoxhF718+GH0W7DeejEfzmGnAechPdFUMx4
-	 k95tK4gsB8JsR61HPDohC7138Boi574IqQrq1ZqK+wwSvjYHl5f8MCIe/cLv7JgoctoX7
-	 cJi2xWwpxqsO41tNlX047QhZsfLr0rtUanGw4MpG3cj+8j85bnP97RjT8J35DtaIUxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kanamei.com;
-	spf=pass smtp.mailfrom=kanamei.com;
-	dkim=pass header.d=kanamei.com header.i=@kanamei.com header.a=rsa-sha256 header.s=google header.b=CZDZlQLp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jgG2u4gChhhR7JWpsk0yWVyZbD7qClUNgHmFi24j4wA=;
+	b=mT7sFKdBWPQmzm5/vEEQqlkreJ+3b/YE/H48ANHlSxEnOh0bhsgulLDg7GNJ32Z5/Ahe
+	 iSwdIGnry/yRul4O0CEFGbQIdlOMg6E6qz+hPbOPneAHTcihiEWIwKzVDKcXiMSX95kJx
+	 5hCgc1zyh4trVmo15WDCKWG2rAkMzJ8YPKb/4v7jbcpdyobjrU9k2Vfqfg1EtPQnFjE/M
+	 GineISRepwM0saslolv4Hp4h90mrBnZFQ0DHZLKoLc0M8JPJ/siOcSZ3u/jfBRQ92zJdi
+	 GawYWbvM3Y8dk/YKfh+ROqbV2mf1z6kP+WDsZmJnJ9qs4K7Go6NU7kwPaKqgEM5JRAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sle3CQrc;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16089606A31A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 01:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16089606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kanamei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kanamei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698AC606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 02:19:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kanamei.com header.i=@kanamei.com header.a=rsa-sha256 header.s=google header.b=CZDZlQLp
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so90501eec.1
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 17:35:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796175344; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rc+lqRWQ2+abojb7NSOd5CsM5A89pimSAR47/g9rsKTC0Qnm+pOpoB77QDWEWKhlTl
-         f30GmAJTsmvNXOjsfywfM4gFgfXmEn8yexOPD42Bldv6dNyaeb03TBCPMYy23oCKiaz0
-         ieCr6kciez/SW3suyagR9XYEau9a9sF4bSW7RQMluGdSbz9WHDFleabZiAvaphn38Ni7
-         O2gwzKN+2UUYDtADUEh5ATHozy64HngbuBxF14eUn/aBi6+zYFB/tdEqTyE9/EuFefgO
-         dxtFw5bXAJKpaYLaoe1G2jn4Pz/hABerINc+yv97BY7yqL3MajEx7gGZqS0sf7XWJEJP
-         ff1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=KNeoKOQL09sIfb7yDr97uUlBxhtdcxpQ138cLx2OwIw=;
-        fh=wCklcDyQjGjEq5wc9SWqAWKIRtf8u5tvLPVerVg68BU=;
-        b=cRQl/GHdb7c85XW9FRzLtUM4sd6bniyP9JdkK4GGvmuoleP1RicaZyfjLTWL/Q4nwj
-         PTaqms5oNA5d/mkP/7Tuz3PMTXY6wyfst9gkhfjsz32eJ343IzDOulT//mxnkrqZ/0I/
-         O24sApTkUT8lSheIxCqfXe/A4LwmAELn4JfvJU1mTbd0Ima3RqE2jxNcX/UbEeaGR6e8
-         bEhZ/etoZQiohVg9gwjDE5A+gmwUtGKNNmF3nVC2ujmtP3oGoYgu9e78seo8CCZUqdbH
-         MkCLgb0sCPpizt7FYnuuSfrenKHTUCHhzLuH8PU+a9qcu6OEUl36f4L1R/2AFElUtavX
-         lH2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sle3CQrc
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so128568515e9.2
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 18:19:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kanamei.com; s=google; t=1796175344; x=1796780144; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KNeoKOQL09sIfb7yDr97uUlBxhtdcxpQ138cLx2OwIw=;
-        b=CZDZlQLpepA5K+Twx7CYBYDbIGKZBqZTUj4xBbv0z1vkj9aAX80klYADRQkNKqmk3c
-         Y5tvktdUX4z+arXj7EYxKvitF5Jb6D60ukB1hwvLVm3ba2NRxPrHXT3+O1esw154uBfr
-         ImALvCUyLatiTaf84wBIpFXqQmdhTAjlNydbAP/9dEw5b3mvnycMWhHtnKdKBAYywDnC
-         GYRcf2ZXUAuQGhl7qAcKhQW79+Hp2Er14dvJmPCzrF6ja6Cco/nm/KKDaD/cA6M5wH3h
-         +H8OQVbywoYMXLP5nPUfu3nXiBiL/Qn2oTS4Nzj9YGxGh2XvF8iBuoDB2xlJEiWoDneP
-         shmA==
+        d=gmail.com; s=20260707; t=1796177948; x=1796782748; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jgG2u4gChhhR7JWpsk0yWVyZbD7qClUNgHmFi24j4wA=;
+        b=sle3CQrcukdujU88QAoOyYcWWiDJaJAnYXhppUNGn0sKFhp1LqDgbdes6sn1dQu1AM
+         ZX5iEKTD6dMvBtoRybIqxLunPMNJCf0qZSQwgR2AWiU43JV9je7VPtdkurV4WVFavTxb
+         Fx7N7x8om+TejxbQjg5f4ewc7ufCVdv2TvjavIGzCTVQZPDLkoroaWabkBwNMNCHZQSW
+         LVxZ6I5Ow6cvbvRSaBQLZxrO/bX4ZLuCcAChAhXFkPUW75KxayCIDhkSL4QtdQ3guIHv
+         67jXNTde6y4N17s6ADmA0F3qMnzkduNqusEk8L9aVZ/GjU9jId795c4lDNYRdqrIpKPB
+         HQ+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796175344; x=1796780144;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KNeoKOQL09sIfb7yDr97uUlBxhtdcxpQ138cLx2OwIw=;
-        b=SS3mRf6R35lVsc29tRYooqRadhLnYR/qtcZGPJkAomhCGjxNPPaHpOLXnvsi10odN/
-         7k8kUpo6VXamSyCO2yuMtITg0nPaX8AIVP66fEvBQZjMZBnjZA+SwUlhU/Kj2GpqPpMe
-         9lwA/B66gT3fjl8t6x3AOXi3o4NNYHuN1udtPfTZWjEYG+23W6uuSIpALl20nrlHoHj+
-         oqOlWfUp6Rbz4vzkeUR5isNllKaPmkEC0+bNGX2LCQ7ufTCPQ2Z/dGT4DFOhEIYoOXRk
-         y02J7G7MR2aNp1FjzvLWZb5mmbDIMfOpjQwBzhyDflvbU5mcUH3cFKn7PFWQP386Cjku
-         Vr3Q==
-X-Gm-Message-State: APuU4Z9ly4DTDkUpMVgGf3fNxUqUAYPN1/hidikaF+Yi5v1JEq05vp+P
-	OX5Afuj3oIDW9KszfOnxilt6KhQEL/0D6OY1HbOYm675B6wPHNcn2UDAmxZXLHnJJ5QcnS4L2B/
-	Bdi600zx6BxgkO4GWweMsOwd1HnsPq75wEtAfprkgPg==
-X-Gm-Gg: AZFdTZf/2ezHuHLmzx9qrOmt3LPOUZhdQb+ywk0ERNQzUNVHZ8/D8gc8gafPsL04bEH
-	O18ZhjFtHUuAT9YK1SYBOrFcm1prkej+12wiZ1yhil4g+djDirP8YzZoh5cBkEePXEn+9aoX59e
-	/DvdK4GgHFRbk2hGEjNTllLfUdwi4oJdlsZrHUWc9Y69caU1s67BfIvoFvx/T3jzqyg/HcMsRYy
-	9nvhmyhlCh1UDhFeR8N3ULKzUTYLr2VAZ4aaupbHqZCgfMi80hv/L3J4WWyrnLF6AG484n2nJQN
-	YiuPl9zpffORCTJR1QacRnXvEeKXCeI2pMeCuBg5Ap+Rddq91E9aRzFCfMfaFcxqnmrOf3izGbX
-	tlnKqUYXekyTj4MnSyqIlQjg0vojabSYABp0=
-X-Received: by 2002:a05:7301:550e:b0:387:24f5:3c48 with SMTP id
- 5a478bee46e88-38724f53cd7mr3170516eec.6.1796175343994; Tue, 01 Dec 2026
- 17:35:43 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 19:35:43 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 19:34:44 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 19:29:26 -0600
-In-Reply-To: <CANUHOw0iFxHC-sKmWbTFiTS0A_trgY=4OGpJ3Z8hTDEamTna-w@mail.gmail.com>
-References: <CANUHOw0B3xeCw9TDBDV1n5pkwRLBgYEBuY4ZuBmTpeVgDU09Pw@mail.gmail.com>
- <CALnO6CC6dnwsMCSauO=Ky=h2uSqX4_zQ0b+_FNXG=jWTNoTNNw@mail.gmail.com> <CANUHOw0iFxHC-sKmWbTFiTS0A_trgY=4OGpJ3Z8hTDEamTna-w@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796177948; x=1796782748;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jgG2u4gChhhR7JWpsk0yWVyZbD7qClUNgHmFi24j4wA=;
+        b=MpFvj4jKzE0D3BwVzTvyTjpY7cs7QEN6RDVyNf1IAPCVtNDYgYiytdRlTO8nVva6OF
+         3eEkUglCclx+KyP5iteHVVFL0miD6sSY5Ihgs8RCAc3EbEqd7w5weDJvSPC4K2LU0/WA
+         DFnZZeb8MGiVZ9hmIRHH/ToUP+PnXsm7xVdCb8ythQ63/ZeQWU8NNK5zPTyDE2pgsFC1
+         79tJspBUizgF+aws0DZ+RNM9Lc7TMMLJn8pULYy/Wog1zswPmETylcUCqQ3OiTYTKA4m
+         mhrJA7gx0AMSIOihncTuezbmu2jC2TFL+1cbAKFL39XRCWMmjzAVarK2Gt5nYuzuLFAH
+         7BDw==
+X-Gm-Message-State: APuU4Z+nYG2hRei1B/VxCiLE89hR7PpFzBz63JOFsDMXJC2gTqkYUFqJ
+	HZBfQfCNFUqMypA1PEnK0zttjpc7KYdyIKjteNHth9zL2zV3hx9q0bAXwCvkHHCrrG8=
+X-Gm-Gg: AZFdTZdOydNMa+WT72NHGtGoh4pNN7NyYGh5SbneaJDvfgr2Y1Y8tLpI9TEbvSpsDqp
+	pZ0MdbCKaFLlt9X6Crn5124FDqtvXm3Q54TJkkTsPbhYhMdQrGUhhyLpmRKrQ0iyqxoyF17hEyJ
+	4ZAp5uUUB91R3xrFU7GfGe5WujO7kTCrO1HmSeSfFsUZw02O+1IBBcs8axjwTstKfrsgtB7agI8
+	lh7N9NCXlbTI7hMB8Y63Prm/++yIjrzOWNRdB8iRepPrYfDOrBsHGVjVAw+duna8o/cQ50v8fKm
+	FuVLiyGFXh/BcDVSyPGx1axkkF3RtKm/w/NisBdxaw7BfOOn/Wm7RuLRHa0WX9X168gVCjk198g
+	Jlf7LrZS0YpshOfP17E9JTJ0S4U0Y7efD+NT4OdQeBPiuUxQCcyadQB/JnemmcwcciJmsC10G9d
+	nnowOPo75yUosL2zxu8xhalIqUplmbTrmZ96ph3YMxFWesWYIZoXmNAUUfQqK+97Ic5ugqrS4+l
+	Sxlnd8tCUjO9hbCmoLJchuNhDQgNSWzTwcICmaNFhcuCoqc/WG3qdguHSuUjht1qyCFsZOgoHts
+	HniNbCH4IuJqpeylTQYI0tawIKidMOZkE7G3tkqMY0a8hsTkB6EJmfW6VgO11hkIE4brCo4z5TD
+	ne2q2XN9llnqAk6UDcFcAh1G0rjzwEF0j5Vg=
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr815638485e9.22.1796177947587;
+        Tue, 01 Dec 2026 18:19:07 -0800 (PST)
+Received: from HP ([102.0.122.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm73896038f8f.10.2026.12.01.18.19.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:19:06 -0800 (PST)
+From: Tanga Joris <tangajoris@gmail.com>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	phillip.wood@dunelm.org.uk,
+	siddharthasthana31@gmail.com,
+	Tanga Joris <tangajoris@gmail.com>
+Subject: [PATCH] apply: reject a "diff --git" line at the end of the input
+Date: Wed,  2 Dec 2026 05:18:45 +0300
+Message-ID: <20261202021845.184685-1-tangajoris@gmail.com>
+X-Mailer: git-send-email 2.56.0.388.g09a996e1ff
+In-Reply-To: <CAKrRMNp3TZbejSgiJYo81=sgHK=xZzr2bu2jut4Mq5wZbrr+3w@mail.gmail.com>
+References: <CAKrRMNp3TZbejSgiJYo81=sgHK=xZzr2bu2jut4Mq5wZbrr+3w@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -111,15 +99,100 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?6YeN55Sw5LiA6IGW?= <kazumasa.shigeta@kanamei.com>
-Date: Tue, 1 Dec 2026 19:35:43 -0600
-X-Gm-Features: Aa3M54rxYGsaO4xKc5Svm9C5S4L7WJn_SEbgvYgai3yIRAwLTxl7WMg0hzazL-s
-Message-ID: <CANUHOw0mMHERbTKhU41687B3qrWJoF3drEP_K0ngqVQRJf6hPA@mail.gmail.com>
-Subject: Re: [RFC] stash: interaction between -u and -a
-To: ben.knoble@gmail.com
-Cc: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Sorry, I accidentally quoted the whole message.
+e0195c4e19 (apply: reject an empty "diff --git" header, 2026-11-25)
+reports a "diff --git" line without header lines as a corrupt patch.
+But find_header() stops looking when fewer than 6 bytes are left after
+the current line, and it does that before checking for "diff --git".
+So a "diff --git" line with fewer than 6 bytes after it, such as one
+at the end of the input, is still skipped, and the patches before it
+apply without an error.
 
-Kazumasa Shigeta
+Check for "diff --git" before that size check, so this line is no
+longer skipped. The size check stays in front of the "--- " and "+++ "
+check, which reads the next line. Only compare lines longer than 11
+bytes, so that memcmp() does not read past the end of a short last
+line.
+
+Reported-by: Junio C Hamano <gitster@pobox.com>
+Signed-off-by: Tanga Joris <tangajoris@gmail.com>
+---
+This applies on top of tj/apply-reject-corrupt-headers. Junio pointed
+out this case in his review of v4:
+https://lore.kernel.org/git/xmqqo6bc7red.fsf@gitster.g/
+
+ apply.c                    |  8 ++++----
+ t/t4133-apply-filenames.sh | 24 ++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/apply.c b/apply.c
+index 2a0220fde0..b65a59fafb 100644
+--- a/apply.c
++++ b/apply.c
+@@ -1655,14 +1655,11 @@ static int find_header(struct apply_state *state,
+ 			return -128;
+ 		}
+ 
+-		if (size < len + 6)
+-			break;
+-
+ 		/*
+ 		 * Git patch? It might not have a real patch, just a rename
+ 		 * or mode change, so we handle that specially
+ 		 */
+-		if (!memcmp("diff --git ", line, 11)) {
++		if (len > 11 && !memcmp("diff --git ", line, 11)) {
+ 			int linenr = state->linenr;
+ 			int git_hdr_len = parse_git_diff_header(&state->root,
+ 								state->patch_input_file,
+@@ -1680,6 +1677,9 @@ static int find_header(struct apply_state *state,
+ 			return offset;
+ 		}
+ 
++		if (size < len + 6)
++			break;
++
+ 		/* --- followed by +++ ? */
+ 		if (memcmp("--- ", line,  4) || memcmp("+++ ", line + len, 4))
+ 			continue;
+diff --git a/t/t4133-apply-filenames.sh b/t/t4133-apply-filenames.sh
+index 953749734b..43d67f2108 100755
+--- a/t/t4133-apply-filenames.sh
++++ b/t/t4133-apply-filenames.sh
+@@ -164,6 +164,30 @@ test_expect_success 'reject a "diff --git" line followed by another' '
+ 	test_cmp expect g
+ '
+ 
++test_expect_success 'reject a "diff --git" line at the end of the patch' '
++	test_when_finished "rm -f g" &&
++	echo 1 >g &&
++	cat >end_of_patch.diff <<-\EOF &&
++	diff --git a/g b/g
++	index d00491f..0cfbf08 100644
++	--- a/g
++	+++ b/g
++	@@ -1 +1 @@
++	-1
++	+2
++	diff --git a/x b/x
++	EOF
++	reject_empty_git_header end_of_patch.diff 8 &&
++	test_must_fail git apply end_of_patch.diff &&
++	echo 1 >expect &&
++	test_cmp expect g
++'
++
++test_expect_success 'reject a patch with only a "diff --git" line' '
++	echo "diff --git a/x b/x" >only_header.diff &&
++	reject_empty_git_header only_header.diff 1
++'
++
+ for old in /dev/null a/f
+ do
+ 	test_expect_success "reject \"--- $old\" before \"new file mode\"" '
+
+base-commit: 744a0c0bee0a62e05d7fe4c262340d114dd9ddfa
+-- 
+2.43.0
+
