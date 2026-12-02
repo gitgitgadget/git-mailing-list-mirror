@@ -1,91 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252104;
-	b=5KAPwKQRkAdd+vh7C1ICH0nseSyLvL0kKeN9QnrFqv28Fd0GqTHUNfsyruJff/AypSPF
-	 D3v1mYHQ108/0i1U3fF1U+QXJjS4fAnoKIFd9t7xpYwFg8lVFH+yNzjlSOE8qWZMwMcGs
-	 9NqtSQBu5YuUwvOveQywCh/ZT7bPxzn3LNHWXvpVarFBtHai6//Km7H+vVDiw28fhe09K
-	 kwiqgS7LfCKTDsjbHgDjg4Fm+GtCSM6yn9ff4MySBOi/rfkpzgvXBsyQWupMkQBUtg9b1
-	 78uM+p6Gzs7ksgE85VQtodmwPFAoXQzulkN2sdThWNBBoXjMwgdBmOiH2XcHDbqparQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252104;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796253988;
+	b=sIuSirunReM9go7ht9xChDFaV9jc3c/E8rwAt+9Y2i5fjjkRYW9qT7nJrS99XGQ8uo4v
+	 RjJTZw7p+6d8kBKGx1CFewjfVBHax4ZAhAXS6ShaETRBFarm5UDw2lFN2XeR2R7K7l9kD
+	 rjdjh4J4wDwiaQ3i1ZSaE2TE7EX2fhSYBeHcYxBuSLJSGe6CmAh08Zn9oXqZgtlzqv9h3
+	 xeDZHERooZgj6fHDhXipM06t5OGYZw5tBizNQFmsTFOLCG6k1LGsKkzbpcHpq7661GztM
+	 aUZ655jlHoW2W8Zlq7mYsfSebrcKDHpwkc2M3TFjypC78k582L5lrcxsppicRyEuNWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
-	b=GG1ng+bUxD2Qx4sNejSqiR5PrUm/kcfFs8UV9I85TT4/qM/v11Rg4sHcm+3a/0YeNhhS
-	 XmA2HkODGBupXwNTMCPYH+sXBu/SW3GFNJIdMcQ/KGNFs1TgF0OocCmD+2sMk17DhymPg
-	 eEu1p1KOOk9n9zaRj7uGcUO0jFwijJ7v2K4V4lc9yIhzuAVKmZNRmjSpeIqpNAH6dlSXC
-	 k2avcisSr+pvIZ2QbotRx0s54M0nxEJz7/pxXmdmqMJ943h7HdGnUHabVwZ2DuVPJ3f1G
-	 oj4z6yoezNzvqzuytF43PSNzFaHvIhLMI46YVlu1BTNmCAGor5WfQYa5V7rdQXbuJgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=D4J5CfLDBsZZ2+x9neaBu1GXYYMuQhpFvmAcbGklVt0=;
+	b=1YK22dmR0Vm3ec1CO/puT+/0dbn9pNauL3Ld+l/LjzudFSjZcTkNjRmN71WDNxJmzfw0
+	 xPRwhZjon/s6W7Y3vOSjQdTFkEgj9dAaij2K1JRqvtvuRm7XnSaMkLjptSZGxYm2Z8CO8
+	 /pyB7KA/VOhBKwDLD2harSDhOFknAFz+qnbp4unapFZjT6UtlmhIPSTzDCX5PLPvDBxUe
+	 hn/MOGBDijd3oa77rOPLlDWZzhrvjW4vcoPoTf8NVwg5r05YBOOx+9/Rc4bgGdeavCPsj
+	 DNDAwWI5w1tgVY55OBBv4SNCjFQIHnn5sySDWYpeySaDHX9vk2GdV0qNdkstLZ0bjVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBPqndt2;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJhnUIH9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5D1606A322
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 22:55:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5D1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18EA2606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 23:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18EA2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBPqndt2
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8253bc5a613so8706315a34.0
-        for <git@vger.kernel.org>; Wed, 02 Dec 2026 14:55:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJhnUIH9
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4d7034a99a9so8371451b6e.3
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 15:26:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796253987; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EpbTEGiTndAnFK+yjTkJGbiKpVNNBg9WnpXNX5Ymt+zyNlqf/Gd4HxwxZapaKQnGac
+         VQufSQZ2zilcUrwJvneY2bgxxhtoIbX9ialmMMCht+cOklHHqePRxQGbP0qFwaP8MD+/
+         4o8P36FyKxAdmrIh2K8LsfkYPvbGlqOg2cXMVLxVEOT2rTRSAaAwFXZgEv+WWwb4Wsa/
+         +roRrqNiS8lkzd1MJ5dqWL5oFk7xQGhTJU2ZBhD6rtDohMJo+iDHtyMSNNqed3hE/QJx
+         CAmiJaO4EmYvW1Gs1VfbPZXgtrQwpJyZBcA1SQz64mKPFgw2TPbpTAEIGZDZjki0vtiI
+         +3Wg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=D4J5CfLDBsZZ2+x9neaBu1GXYYMuQhpFvmAcbGklVt0=;
+        fh=DgWyiv3QoDqfpx6DH1zjfBpBPAnA6bMrtkbFCxHak+M=;
+        b=lLFH79OxHQE9nXmrP1MZH5+EyFnnvNud3xVOfMsZ16QelbybNfIYxC6BmLEww2zIj5
+         XtMRT6v1AGKYbNsZ/nMp+nfNDMwFoT42s2vMRw5jDTai8bm+cxxVKkXKXzrG12gbQNX9
+         LIT0kfCok7v64NlL2k5QKx7rBttsmiD/7YfkshVqdvv8QIAX/4/G9BtxT/p9RWYoKVp1
+         oIn/IPJbGvDGDvszzbxgfssyvTomi+EtEp/NAt/qeQjm0qgQSHHLp76cjC5q5ULOfLpY
+         2nZfdJ7AIHF/A4GlOWDRvioevgw/5Xq14aPRLBv/PhD8VjIG5PSa39t4T7Q//Z4rmdON
+         tWQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252102; x=1796856902; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
-        b=nBPqndt2yUkQOGCkFAd4Ha47EZWR3+bnnD7ChlL3Q1MyNRi+BZpQItCXz4HzUWjlEn
-         8t1jwi7bkGB7nz4wxPmp+OPBCVDVMYCa3pxvLFJT9Dv/gKoQy/Yr9+RYAKdQJApmSHux
-         /1DpmesfOz+E2cgmEmEUZ3q37d6+lq4JjioHl+C21bUuAyq1SQ4kMD8Ss77NWrnb/KBc
-         gh9p2/DNe3pMWrfw0cs70DsK9AXVpIQilWwENItjEtVxKA0rgaH768mkDszHzrP0rnj2
-         Sf/QFx1vCi5i7dAQnIB5GB3lUf6kE6VrdZSp41djXgQkxKeZWC8fpeIWJoE0Xtk19Xsx
-         CWtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252102; x=1796856902;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796253987; x=1796858787; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
-        b=rFCNmhOgFuuJUlFAZY3EtTUGI39Lk+F6sW9UbB8cALPDMrgIdA43mt5VJGb7GwfIjC
-         7R15obCs4ZN4UiJZTh6cVls4SZbnMNN/JM9pMXmioYE2BDqPhlSKlOGYEu3wVCkurSVm
-         /DH0WI9cdcqVx1AyLpacpRpGapZqib2aU0Yfv8L0VjQpiKbcj/gFdMfKuhFJ2UIQ/bFv
-         ACH35HPmHwGI4Ms4aeAbl95qhJcAABjQna9PMscVOjObQVh9ebGZg0LmnMBAhGvjhNZv
-         c6cL5WjvfQhDzZZy/xOfGcIOAGjmBm26wvl+sGY5mjTnpK5kJq2NcJzzNOn+aypf0bzU
-         N7fw==
-X-Gm-Message-State: APuU4Z+3OKIt8jIUsa1gou0TBxjfNpAihgt1NSdJlxpowUtiy0K46cFT
-	QpYtlVJLQVD9ixBzUvnHiur8zw4S+sCE+YqRjEAZHfr00RHe5ZGAMTUn
-X-Gm-Gg: AZFdTZcsgK9nbuInvIGOWR5Azyhqr3NtoyzaAcsPPDmOk7d5vxN4Qftg7gYmT5HScR3
-	5bTDhroEi3BIUdkvMOlPXT372zudKqsjua90slo6Cn22KndLYfzlrF0qWG1zWt0pB7C3ytlzBFt
-	EhQskkZ62SZ9zfxfZoMm3QK45G5PuktMM1An+dReq3/bzwf8gWTLUQA1B6XnTfbiTgeoaITpezl
-	ilAbujBlcZdM8zRbG0pAPz6dbunyG2IDDJULyd8CBy6zTDzZot7F5E2iPRRYDbs805eTS1KYITQ
-	0NlfblCWTEhFVHJafUBc19zRVG6ENBghpJgTtFH4QET9lDHIdpz0k5na3kmfAejax9nd8A7uQqe
-	cK5ChnQB/I2wVEZJFH3+tA/rf/iQjQl6NfCJbcDFEooI9CxCNjMJ/H3T+aP1Fg0GOsBGvk1GFZk
-	Tcvxke3Vp/OYRNkJELESmYy6RlZnCxQlQqQbaFwSalXS4JXKGuqRulzK6tXXq39aPXbJSWHk+nR
-	TKSJAlZ5upVJLL5M+nBKdMZS4waye+N8POkfrJxzKx91q19pcwzsUUvOqJ3GdBbiTFM2Kw45ZIB
-	An9gWS9jvSZ88g5Fm3UqybNTfPVnT9e3T0QrpBpZER9UhdR5KIrD
-X-Received: by 2002:a05:6820:162c:b0:71a:facc:5a3b with SMTP id 006d021491bc7-71b395992edmr38392112eaf.83.1796252102535;
-        Wed, 02 Dec 2026 14:55:02 -0800 (PST)
-Received: from localhost ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316822ad4sm29088725a34.3.2026.12.02.14.55.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:55:02 -0800 (PST)
-Date: Wed, 2 Dec 2026 16:54:59 -0600
-From: Justin Tobler <jltobler@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>
-Subject: Re: [PATCH v2 2/7] commit-graph: simplify linking commit graph chains
-Message-ID: <axCe8Vt9CvYN-rpU@denethor>
-References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
- <20261120-pks-odb-pluggable-commit-graphs-v2-2-31f2341a9932@pks.im>
+        bh=D4J5CfLDBsZZ2+x9neaBu1GXYYMuQhpFvmAcbGklVt0=;
+        b=VJhnUIH9C4+5MS0OcIGIeGnvB0K3ZEegQVPalTy0lq9CLQIOAlF91Xy0kp1RZEVpGN
+         i5ByeAKVijZgUzUf4Hl8tjmYCRpSZC9wWqpzv0LwsKrOYZ04fgho0Wx7JaykZ1NeQoHK
+         WDNly4Uq+XMML/Zg73Mi0GfQCh4m9AbovVe7GL36KJ7M2TE41gIn4q/lnsBfJPA1mlxm
+         G5uC3wiW6Hj5KTEHzjJ+Qpg+2O1FhHpmFsWL6bAsf38SEIZEXyuGiR9XBfspJo2BxRvv
+         Avk5iEY+njZpAqACkKEZVnyFnY/fK0iAZhhRhba/LMK8TZpwCk821+bhF5D9W/szM9YL
+         MvWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796253987; x=1796858787;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=D4J5CfLDBsZZ2+x9neaBu1GXYYMuQhpFvmAcbGklVt0=;
+        b=YF6aivHqZZFbY+yge0muieK2EOpZyzT6+S2Yi+0hInePQEoJd0XXrt+FWPeCsZa+fe
+         3DWElKsxSmoSno94LXGkOl6qRJ/VP+J26HZlaL64f7HRSPhh2I82N+mpfoiKNnpyaIBC
+         tPLZBXSQOtbqx4MXWppi82PwBsziIV9gkWDGqCW+t4nAwr6Gx3uO8cE78cXv9G/Anmn+
+         zGW3LrLiS/zvp5Pzxl0Qsgau5zbYFMIi432adTFiU/LZTGu1PYpN3XWNZl5IfiMP+uPr
+         gGhwRoLktDrgXGBYPWTOCbObb2gQsN92d/l5smFCMrAAL52lERme1+sd//c1yfy7V7br
+         h4Tw==
+X-Forwarded-Encrypted: i=1; AL+hErFVtYciKAWBHxp4nkvReiX7CH4SxK4W38kjgbMlM6PhIPArug7eFBNtK33YuGObMlbZVwk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+k/tfaRAeRyZZOKRyPg1X2hFCy/h+pTntPG01TlnZzeaJQQK8Q
+	hfpjpURpK4m+Jh4Y8lnJhVaJVKAfRBPHBJZ3PELz0ouM8yUWZ5S8qYF9/02jw56LQEYd7aT9dhV
+	cjwlpxUUKgBc7yyhGUr1K89okYRgaCoM=
+X-Gm-Gg: AZFdTZdjCKKPTk6v9/njvuFDoinQ8FyY1U2B5IK13/D0zxcKwu//YKfKtJP+NXOZDl4
+	4JreIKfpL4NFS+EdL39bzOwYjLk12fLexXlUvW8r3JmCoIdVr2aCCXRLBWqQ8q+DrYmAd4dxuGN
+	l2gQzt5W2qZTV8uvz/kS+aIux6ai8ZQnuozzdkM7TvZ1TnTx5rLfb+mgQRjWyZomWdOf+axCLEy
+	FCKRoEIrWD9UnVWFb92bpsqHSPxUJszDQLqV5IpQjH+obOlUx5vn0oKjx+MvIXxGdnp29k3PkD2
+	jy3oue0PnsppF2cdfQovwEg+CbcHQnWF9c03QoM8/cWfxgzZ7z+FAgKCBJD+Lt83GjJjuA5sMRS
+	MOl2yVpY0Z7bpNEw2G8gOcsGoNBPOC/uOONcqWsiJaz1qTz7PkvZ4ClCubuvOVF13cMxxkvJemz
+	/B13+wVRzN3xF4eQ9Rb+yYt/ZORXa8kdontve1/heSvU3AfNd9eeLgBw==
+X-Received: by 2002:a05:6808:c168:b0:4b9:e6ab:d07b with SMTP id
+ 5614622812f47-57a0a40a176mr43219893b6e.27.1796253987082; Wed, 02 Dec 2026
+ 15:26:27 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -95,90 +104,18 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-2-31f2341a9932@pks.im>
+References: <404de366-7e2f-4fe1-837c-03ad9302bba5@gmail.com> <CAOcE0wKbpUVz_2jF9g5vJKxEF7PcGPJJ+DvfMHOx=YKBZHOh_g@mail.gmail.com>
+In-Reply-To: <CAOcE0wKbpUVz_2jF9g5vJKxEF7PcGPJJ+DvfMHOx=YKBZHOh_g@mail.gmail.com>
+From: Tanga Joris <tangajoris@gmail.com>
+Date: Thu, 3 Dec 2026 02:25:49 +0300
+X-Gm-Features: Aa3M54p-AW-CxIScxCllnRvzpSDsFltC_fry2SgZUOBf9drZSlzZfjut3kU5yeo
+Message-ID: <CAKrRMNpaHfq5beDnjsyF8_EBq3Sb+B8+k2KaA0H2VY6RR8Z+jA@mail.gmail.com>
+Subject: Re: Outreachy project results announced
+To: Priestess <herroyalpriestess@gmail.com>
+Cc: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>, Git Community <git@vger.kernel.org>, 
+	Okhuomon Ajayi <okhuomonajayi54@gmail.com>, Christian Couder <christian.couder@gmail.com>, 
+	Siddharth Asthana <siddharthasthana31@gmail.com>, Usman Akinyemi <usmanakinyemi202@gmail.com>, 
+	Junio C Hamano <gitster@pobox.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 26/11/20 01:22PM, Patrick Steinhardt wrote:
-> When we load a commit graph chain we verify for every layer that the
-> hash of the base commit graph matches what the current tip has in its
-> base graphs chunk. To do so we pass both the chain itself as well as the
-> array of object IDs that we have read from the commit-graph chain file
-> to `add_graph_to_chain()`.
-> 
-> But the array of object IDs is redundant information: we have already
-> loaded and linked the base layers, and as part of that we have stored
-> their respective hashes in the structure itself. Consequently, we can
-> already derive the hashes by walking the chain of base layers.
-
-Makes sense. The base layer already knows about all the other dependent
-layers. There isn't really a reason to pass this information again.
-
-> Refactor the function to only take the new tip and base layers as input
-> and derive all the other information ad-hoc and make the function
-> public. This prepares for a subsequent commit, where we are about to
-> move the logic that creates commit graph chains into the object database
-> backend.
-
-Ok.
-
-> While at it, align on error semantics so that we return 0 on success, or
-> a negative error code otherwise.
-> 
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  commit-graph.c | 50 ++++++++++++++++++++++++++------------------------
->  commit-graph.h |  8 ++++++++
->  2 files changed, 34 insertions(+), 24 deletions(-)
-> 
-> diff --git a/commit-graph.c b/commit-graph.c
-> index 0c75939910d..9e5656992eb 100644
-> --- a/commit-graph.c
-> +++ b/commit-graph.c
-> @@ -575,44 +575,48 @@ static void validate_mixed_bloom_settings(struct commit_graph *g)
->  	}
->  }
->  
-> -static int add_graph_to_chain(struct commit_graph *g,
-> -			      struct commit_graph *chain,
-> -			      struct object_id *oids,
-> -			      int n)
-> +int commit_graph_link_base(struct commit_graph *g,
-> +			   struct commit_graph *base)
->  {
-> +	struct commit_graph *layer;
-> +	size_t n = 0;
-> +
-> +	for (layer = base; layer; layer = layer->base_graph)
-> +		n++;
-
-Here we figure out the number of base layers there are.
-
-> +
->  	if (n && !g->chunk_base_graphs) {
->  		warning(_("commit-graph has no base graphs chunk"));
-> -		return 0;
-> +		return -1;
->  	}
->  
->  	if (g->chunk_base_graphs_size / g->hash_algo->rawsz < n) {
->  		warning(_("commit-graph base graphs chunk is too small"));
-> -		return 0;
-> +		return -1;
->  	}
->  
-> -	while (n) {
-> +	for (layer = base; layer; layer = layer->base_graph) {
->  		n--;
-> -
-> -		if (!hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
-> +		if (!hasheq(layer->oid.hash,
-> +			    g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
->  			    g->hash_algo)) {
-
-We compare each of the base layers with the chunk base layers of the new
-layer. Looks good.
-
-The rest of this patch also looks good.
-
--Justin
+You're all welcome:) and thanks!
