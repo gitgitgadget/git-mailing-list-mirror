@@ -1,118 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201303;
-	b=F6drYErnEiaH8q0aDhginJ1KWRblHAFhsUx2266HoVuZQGdTBXvhGNY4h/Zi8mA5nk85
-	 OT7d5aVSoss8zAAH3XCP/uYUfIqr+4p62TouI6tC34DuC6PdYEeDz9j3KtQpipHZle35w
-	 djRjRQzPR0hnG9hcMBSCOQL+IpnjhYqjz+PvwTu+nVS6ZuEHAgo82neBUoQq49/3Ek5xE
-	 7vuRr5Q+rou1SVZGbYiN0i9dZGrWdCfk8wOBL396Xk855cXmB7FFZ1pj9ZAy75v+kaScX
-	 5g3lJNB4avFaz+1Q8y3U8sdUFrSJBR0gpAfIefN4RABBfY+lG8PQwKT9QgWDRq7qdHA==
+	t=1796202662;
+	b=sdRdfuYTiY5oTBXaODcrVS/3EjuxMkezfqyuHP2p1evpH7uGxC64OMdyyVXMKZuDt1ws
+	 FVAbhF/OpHXHSr5th3FIr2qV2AAclFf5ifOlXCNEFSbnYBLnqFjmPB6sHozAcnXX8etS4
+	 /0wy8nw0gN+X8PInhjDVJ0erTNCokn1OpukyHpRfTTul6OSvMdNnf9IgJoD3nLjNdCv07
+	 OPLdTSm4kNdqeV+xej6j/Uj2wDJEoJ+9AZRRWhSfXJ/weRzR7ltyvlezl7ARKj67vIYUP
+	 jJlAJFry+HaKuruJD6x6ehvSoLMQdUbOVeWEyz9TVUPviX4LH+iRefv9t2kNhNA4JHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202662;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer;
-	bh=wfr1wB9JJUH5kNUlPWgE+5tnQKXSXMsPIWkWCJpCtAg=;
-	b=YThkO3psEZeg1vXLYqEv+C53mtkLrxhfzBlXqtcslQ4E+Pv08Ds+kEUnLx0iO47176+t
-	 Q5BT2MgHX5gx+00iyoMGFC4ghUEOs15eo+/6RM8eMOXa+nu98ZP0LUn6wilz6eFfMRHJw
-	 P38dUJgTxYkn6DqSMR7rOk2o1RrwQuVqvlccrBI2A/IWzbBplt6jTVFoOMASbKDY37Kw7
-	 VKMJTgH3eIWacXoSXiT1ZiDngxHi1gtoR9APGgN6/4ZQ9ro9lbcFQIwgObZYC32h+mTny
-	 ouv3qyFUicSsYSrrdlWA0ODTyZebDp/1AayzQTtWQhbVWwPcTFE4FiV4pmtD21mDjFQ==
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IvZX6FSQVcfepVbdzNSmPqm/tFLBzCgTn2qsE6gOAPQ=;
+	b=FLJso3GQ/NkwgsyKxJ3eigRQ/RcOzZtfG/GLhCltGxDT/puEfvoqb6ISwyg5ZzBAanaU
+	 rasQjPS9FAd25WKcYYwt8Rt/EA4zA0IwygVzHx8TS7mpzd0Wpz+xqtcjsdJ+7cutfAVUe
+	 IFkUNd656358MhR3P7ZeVsZfGbyNGW9vYMhNdA/qR1BkoVZpAAX1yCbrUk9BiMu0curAK
+	 qD2kRZF/4bOpRe2AfRoEdiyyd1Z18knPxhLwlQDWgFcXl3f+C0lt5tbYazZ3WgPKxWQDp
+	 m3yMtm8EOW3l1N4MeKJFZiq9LJcDK8YV3rRPltkuf0BIxTLZl5048zdR+TY5mZ9vMOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=tmr12yjX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="jI/PnnV1";
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Gybqak3j;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=If5zmFfq;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49E1606A686
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 08:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49E1606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB8E606A329
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 09:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB8E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=tmr12yjX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=jI/PnnV1
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id F09A7EC04D4
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 03:48:16 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Gybqak3j;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=If5zmFfq
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 5CECE14001C7
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 04:11:01 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 03:48:16 -0500
+  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 04:11:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796201296;
-	 x=1796287696; bh=wfr1wB9JJUH5kNUlPWgE+5tnQKXSXMsPIWkWCJpCtAg=; b=
-	tmr12yjXiy+/XZyDKmghWBMjeAQSVmqpZaBQ1pJkSTRjOJpcOS+va+sM+CF7M4GC
-	Tblmtj4pMJoPfYYGAdSBE8c7gjVNxqnrbZq1nEsvCRoPC+jgaqotBPSBwvM1yeDE
-	KoXd5LcGmXtS7TxezQ9TqSfJhZovS5PgcDF7y67Gobf1PM68cO7CRogN/lcHt2aH
-	oV3uBdIz8UW/c80tYHFkqY6UygJYCJL9tKJoisJ9zlBHaK69fy+/atoUFNLghtr1
-	8YcvzlyolcgiU6ZA2CGOMFdsnmb1GeyaNgn3DC5QTByazySCoPN+XEMFFEcV4X36
-	943SbPLm59FbSuEqiB1+ig==
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796202661; x=1796289061; bh=IvZX6FSQVc
+	fepVbdzNSmPqm/tFLBzCgTn2qsE6gOAPQ=; b=Gybqak3jpBJG3JJkyeAojwVNC9
+	kO7i+t8M5P+dVxraGGDv7ex2oKdIX/aygdUBJMsaT9/bdNxj0xemyOtWJGbOdx/X
+	9K3M5V/vh1gQqCtPYB7EWIJesv3kgCFj0KOy1vphbwzc201lJ7rXkcu4NMhbnxQ1
+	G+JfONbNWo7QvqmYwhHBmSW/SXtwiUDGX3tQmDekBkFjDBDMvOExGTQee65tqImv
+	2f9CpWLTcZznLfN7X5Q9GYI/4iWrmpI6xemoYj+97qzZF/BWekQ8j5seIEpqUE6T
+	6pv3W57tPWioRtNsm5kyQGcbpdZgHZmj11DQnz0H8rr+ed+LDEpCuc0YwGxQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796201296; x=
-	1796287696; bh=wfr1wB9JJUH5kNUlPWgE+5tnQKXSXMsPIWkWCJpCtAg=; b=j
-	I/PnnV1ot3PkFRlbFbWclx5bp0RFNv5hURTek2lWZ3tA6/ntKROsgvm7kI6eU1zH
-	x5wjOZzNbLT34dtmtso7QfVh/m1BOcDLcYTACOwoxFiARaCxFzlRAPT219dilgwj
-	bNl6fEc/V3d+IMn4lSYIS/kMEgMNTr+KeW+I+D0XkurTvgvLxmmA2pI7m0+9Dsta
-	C5NZ/6E42z2jpjhn7yfpX1poRVqmGFrya1xzDsbOVxh7rb0cb8BDpf0YLv63vim1
-	wRzKg4Rdd8MCjnzuVRbgoK2vukMxg8Idt2SGoHVcS/qTxVBugYjH8ihRIPIg7eF8
-	vx7diNp/R52tQkRHUFUHg==
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796202661; x=1796289061; bh=IvZX6FSQVcfepVbdzNSmPqm/tFLBzCgTn2q
+	sE6gOAPQ=; b=If5zmFfqhtbnQzGEnQRljZJUwlhI1D9c33OsYEPRPDyvRSuu9yb
+	rQC6AvsmUXddlxifERbq1kBidgOECnklDoHvXjzpVXIaavVyWDvKEo7wh/+JDiNr
+	kq0qMYBEonuHeJXC3D7NWhXDOp1xiSVy3gfIbwStdjZB4GFkYuUr+rlEv5CEpJF0
+	75rBlbQc7MnRqVyCeELRRQwsddUkoSdHGjY0pUrllbJtT0ZS1L7ZDN5KgpNQwmXb
+	U/1P7y0VkkaTHSGPf43JFR+4aH6zEBW4If/EjGoj/9bU/zj0ABoGmd5CVPyLCDTI
+	bcmIZGQ782ogItNEMatVMjV/n3NTVK8LNdA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796201296; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796202661; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:g+3SVpO3yZiXX2t9e0dFViYBE8r9U2tCXwMNrDUd3p6zXjB
-	tYGudPrpplHNoIoUNE/ds1taoFTnN072h1p9EYYTPztBlz8BXSGfF41H1qVH8H5U
-	QCjHags8NJ8JMrW1PG4AgSfKlQYae2D7EwYkXhatW5EXNDIQLvHQ8qysGl5ThTc3
-	RoJTt1dJKAfxFiIF7W6S6OtyugQMc/PCS4n9HSkaKGebxJHW570nFrRIIKiSnJOp
-	Zv09tzUfTilF7iijNzGG16Q16QNs+5i0ZxA6IculecKG8hLa0aDqTPOEqY67lB4i
-	yguJ6ZpFX1LDFc6soqJ241DJUQi1E/n8Pa8/O6Q==;
+	s=fm3:rsa-sha256:symvkiGibOefeUtJVnmbBbrTvlVgNLmXSa1NT8XoC0qKfHf
+	PYzeiWCvQsJ4G0HsNYtz4x+RF5v49dG7beEDR/v3R5yHE8rsFSLMj+VUk4zKc5Ac
+	3YjVIl7W7u7DqxgA4m1YeHw2iaTDO2py9HxGuJj1SWLmNPcdg5YkhbpxexF2MXyj
+	pcwQ0AHiRTM75lVSNp6nlUsxVq250ZTfDoXNY5i0QavNFQ4b+YELFjH/TxwNNJdU
+	NlhUi0eXi2aJoBjNziNXUDqrH9m8rIIqz7i9U9pXO4jLlDBEGXE6+sDjoEgOOEjE
+	YxF/g2qAalsM6k6VLI3GIq4coAlPIBav46VzNxQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:P8ta+v7WLNpGTbX8WPG4c2BDnFVdT4iXyq5IRqMK2e4=:+zDc73zTVeOCjFt7uc8/2VjM2EK+4f6zGSMXf5guT/Y=;
-X-ME-Sender: <xms:UNsPa4nphm_TasWEwUykBsCgDMSEXFVNsVAdQ6oH4fkjOzZXvkyGbg>
-    <xme:UNsPa-1FvS2CLBka8do1TGwwRQCmwCx1ZuN2-GXKCyn3Y3UvBnN3zG9csT2c1vxzL
-    lD8kTQAqyzzGbJvqAx7dsdJwYivqPRIL7l7YKQMflhvCxHVCHSQ7g>
-X-ME-Received: <xmr:UNsPa7rBz_CVzrll3RxPpp-rzAXyjMW0HFOmbSayOK6sIOe3lld6yg>
-X-ME-Proxy-Cause: dmFkZTFEcq3CNduG2JUaG74F15r06kkJLMXCT4XvhgS9djmp7XVXoEKx2u35NNFQsPQUCI
-    SdiwcsKwxsD9riGsJ4Vy6Q/aHWzIQO1qcUHHrmLoZcqAzZoQIbjTkrcJZaaK4tYEpuR00b
-    me5HwuVavxVBUkal6F7WT2lUwcy/TDdhbJq9dzIxerxjC0xvqjqINnS4IuZRdIcWIjzZ7+
-    i3EaFXPb1Ewbso8vLNe09E3JDSURjsXGH7zjhFSS15OtlSCVVzMhsi67BJhUycrjDx5PyQ
-    IS/dF7FbPiE3FRFr04hnEA7pVo+iP0j0aINTpbnWo3aaZXvm2KJbvtp5z5EE8F23O7etNO
-    gy32TOlhYr8gGp9vEEBvfpcAzlIRH0R5GiIazs4RYoXgKQJn2hkgrGeUJaASlLAXW84LzS
-    /SVV0AFey/MStYPaaQp1sKmPhv2fVwa4vMLyT+Nkz/HS37t2MxVktz/kEm6faqTsAEfLvI
-    c0x3Id3P4uBW4YJdTWe+tlzg5bxLE7n2crDVpt76sX5eaPwm7RcPh0mZePFsXVT+PpKTiG
-    HqMeJFVAVS4a3+cHR+vav9M4MfjlDtLFIuqWtufWMivk+qxdeThrH7E28nU/9kNCPm/ytu
-    3S0wfoBGvHEIXBBHuk5F43r3393/gxfvaxoRv8y9/oLGT2TnoV3DFQjnWhzQ
-X-ME-Proxy: <xmx:UNsPazemGu1x9ANMw6Y17qLk6N5pIiQy5y0bNN4iAWneoUfEwNqDGg>
-    <xmx:UNsPayplo38pgGI4N3D0ob__h4He0DAx74PrQwcWu0UYEoVMn49pcw>
-    <xmx:UNsPa8EcxCL44AR0X_kSRfbfxA_XMHsP3QQqEz1RbG4ktCFXVxdtLw>
-    <xmx:UNsPa6u3LGdEYQwSrP1sunoh-xyoYB_Pvy9sMIrGM43cXWUcpPwG1A>
-    <xmx:UNsPa3KUFnoy5QDEQYSMX1Jxg_S9Ta5EUtoKtW2MbALGq-e49qEswTBW>
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZQogTkltQp5rIl/3RMFYR+z8oXzbHnpJTc6A5Fqb7Mo=:TwhHcn2mjJUkzNPtoT3N+jQ8RwCgs7RDTrJd7jGZmkc=;
+X-ME-Sender: <xms:peAPa_NAew4R7QCSHiRhBcX01ZvOGEug-FcacBsFJPdPw8Hqf5S2Bw>
+    <xme:peAPaxbxqjJ9xVCSZuPQead_-tX1hwFqL06SbDwTnCOz-KwQPkF7NI3hgKw-YosSe
+    _2qShYWGeNIajdnVPcQG_Q9-7ak-wN0RsEEqzyZokoGP6FFV9cewQ>
+X-ME-Received: <xmr:peAPa7pyKLBVdPtZlrag_CIWm-IY06eCkRe8Ep6uuW_TW_RjBom7Tw>
+X-ME-Proxy-Cause: dmFkZTGOrsi6j1hLNJvEyBdx2sM0mZXgj8pA/s7LH9RTWoPTn7KA3vMUv8uz4KVu5xfx1c
+    etHcFs3F3MtwlqLEt2k0PTMdWfl73VYGT1pz0ti0EMAizOHmdZX1aoBuqYVynIccB5kZh8
+    GEoXVgKWDH5kz134GfFdKaY4yKBJ7/4CjON5ughRFB9NzFGDmIrclCIoXKbmKneibBv6le
+    eirf3qodI/DGz4KcuYCCC/aNtE/BRc68gUsY99T3OgZYEglSoSAK+oSg/ewL5VEgoO0Z96
+    rV+Zm3Y3O7NYb23pmgN6iCc5GUWBUWHbhPvVUPjExAkk5P9+J3a9jshPgc4KBksjsG5vTP
+    g99CWBk6IQvzwwVDvspaJRFDJGFK2cX3OnRaIEJXU4KP28m+zsNuXcn81Fi8YZ2ddZ4FVu
+    VqffityRFzPMzsAvECUxugDdt0dM2Hx7yz9C0Vz9/LQB45nHkf8ig8KSj02+z7gxhSAa5t
+    my+oMCOsmkHg33lywk6Jcd8hq+2PbntPlIuvkeESeRHG6ge37MMZ8UNOi5L9zz0WVAyMcJ
+    GCmBcDARXKgj+z0t025z31R6AOPVbs0rCbkZ/B4LHLdY0u2xyX1c6JMfa+a/LXlKVGwUGL
+    t9qZaZGqelhO05lv6TqJyThYQpg1BTsEmPAqr1H+MumycS3XWcP5rNKLf7Qw
+X-ME-Proxy: <xmx:peAPa9Z4jlDYN6exR_0fZFj0OuwRYTuH7WK8DEaqF1LRoOjJu0pJVA>
+    <xmx:peAPa7Qy47DrwJ9CwB58J69DbfbN4_YVjQhiLncunMRvIhGTZEMFvw>
+    <xmx:peAPa87Py1CqEcCJLMXHilozReimdHGMe4R-8968SMDxv8iRu6-tFg>
+    <xmx:peAPa4yYNSdVikPsU7TwGqQnTsT9tcJWGWa1myMwMnjKO_Fp4a_h3w>
+    <xmx:peAPaxA-4GyLvLDnz2gpdOHziL0VYrMa-zhfmtBjSs3BIRoNMMaxQ9Nm>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 03:48:16 -0500 (EST)
+ 2 Dec 2026 04:11:00 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id eb33c7d2 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 08:48:14 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 1cdd7a04 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 2 Dec 2026 09:10:59 +0000 (UTC)
+Date: Wed, 2 Dec 2026 10:10:56 +0100
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 02 Dec 2026 09:48:05 +0100
-Subject: [PATCH v2] pack-objects: handle missing objects when excluding
- promisor objects
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Toon Claes <toon@iotcl.com>, git@vger.kernel.org
+Subject: Re: [PATCH 6/6] packfile: skip closing packs marked as do-not-close
+Message-ID: <aw_goIRqH1cvPsLF@pks.im>
+References: <20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im>
+ <20261120-pks-packfile-global-statistics-v1-6-19beb83b145f@pks.im>
+ <xmqqo6belyp1.fsf@gitster.g>
+ <874id3sjfj.fsf@dev.null.iotcl.com.invalid>
+ <xmqqzeuvicyb.fsf@gitster.g>
+ <aw_ZErPswHh2Trcf@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,190 +127,66 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-pks-pack-objects-repack-links-with-missing-objects-v2-1-23ad4a9a783e@pks.im>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/52Oyw6CMBBFf4V07Rja8Aiu/A/DgscURqQlHUQN4
- d8tNfoBLmZxMif33lUwOkIWp2gVDhdissaDOkSi6SvTIVDrWahYZdIf1AlMA8NUNQPY+orNzOA
- w4I2M/zxo7mEkZjLdz6irpGhRoz8pfPbkUNMz9F7KD/M9uHvZbvTEs3WvMGyRu/fdkP+5YZEgQ
- aexLuIslSpPzj7kSKMot217AyO31NkJAQAA
-X-Change-ID: 20261026-b4-pks-pack-objects-repack-links-with-missing-objects-ba49defedef1
-In-Reply-To: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
-References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
-To: git@vger.kernel.org
-Cc: Daniel Zoghalchali <daniel@latchkey.dev>, 
- "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>, 
- Junio C Hamano <gitster@pobox.com>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_ZErPswHh2Trcf@pks.im>
 
-In a partial clone Git tries to maintain two different sets of objects:
-promisor objects (which are those we have received from a promisor
-remote, and which may not be fully connected), and non-promisor objects
-(including any locally created objects). The goal is that promisor
-objects should never reference non-promisor objects as the "promisor"
-property is contagious, where a promisor implicitly means that any of
-its referenced objects are promisor objects, too.
+On Wed, Dec 02, 2026 at 09:38:45AM +0100, Patrick Steinhardt wrote:
+> On Thu, Nov 26, 2026 at 11:56:28AM -0800, Junio C Hamano wrote:
+> > Toon Claes <toon@iotcl.com> writes:
+> > 
+> > > Junio C Hamano <gitster@pobox.com> writes:
+> > >
+> > >> Patrick Steinhardt <ps@pks.im> writes:
+> > >>
+> > >>> When closing a packfile to maintain the maximum number of open packs we
+> > >>> completely ignore the `do_not_close` bit. That bit is only set by
+> > >>> git-fast-import(1), and as that command allocates its packs manually it
+> > >>> wouldn't add those packs to the list of all packfiles, and consequently
+> > >>> we won't ever try to close such a packfile via `close_one_pack()`. But
+> > >>> that feels like coincidence rather than proper design, and the result is
+> > >>> rather fragile.
+> > >>>
+> > >>> Skip over packfiles marked as do-not-close to reduce the fragility. This
+> > >>> should not result in a user-visible change in behaviour.
+> > >>
+> > >> Hmph.  If the only user of the bit does not care that this codepath does
+> > >> not honor the bit, perhaps a simpler alternative is to retire the bit
+> > >> that nobody else uses?  Or am I reading the above analysis incorrectly?
+> > >
+> > > Before this patch, there is one user of this bit: use_pack(). This
+> > > function might open the pack to mmap() it, and close afterward, unless
+> > > do_not_close is set.
+> > 
+> > Yes, use_pack() may pay attention to it.
+> > 
+> > But my point was that use_pack() may pay attention to the bit, but the
+> > bit is set only by a caller that does not do use_pack() at all and
+> > managed the packfiles itself, if I read the description correctly.
+> > 
+> > So isn't it an obvious and simpler alternative solution to remove the
+> > code from use_pack() to pay attention to this bit, remove the bit from
+> > the interface, and tell fast-import that the bit no longer exists?
+> 
+> I was kind of torn here myself. The question is whether this safeguard
+> buys us anything, and how important it is that we indeed keep it. I'm
+> mostly worried about a future refactoring that starts to reuse more of
+> the machinery of "packfile.c" and that thus starts to honor the bit.
+> 
+> I'm not sure how likely that is though. Overall, git-fast-import(1) is
+> quite a mess with regards to how it writes its data, and it's completely
+> incompatible with pluggable object databases because of that. We want to
+> fix that, but that's likely going to result in a large refactoring
+> anyway.
+> 
+> So... yeah, I dunno. I guess it's probably fine to just remove this bit
+> altogether?
 
-So when git-index-pack(1) indexes a packfile from a promisor remote, and
-that packfile has objects that refer to non-promisor objects, then it
-tries to reinstate that partition by executing `git pack-objects
---exclude-promisor-objects-best-effort`. That command packs local,
-non-promisor objects that become reachable from a promisor object into a
-new promisor pack. This best-effort mode tries to exclude promisor
-objects by using an `is_not_in_promisor_pack_obj()` callback for the
-rev-walk: for every object that we see, we check whether it's part of a
-promisor pack. And if it is, we exclude that object.
+I have spent some more time on this now, and the result is that we
+actually need this bit because we _do_ call `use_pack()` via
+`unpack_entry()`. So dropping it actually causes a bunch of test
+failures, which is good.
 
-But in a partial clone we may fail to find some of the objects during
-the object walk. The callback only stops us from walking into the
-parents of a commit that lives in a promisor pack, but the commit itself
-is still yielded, and `traverse_commit_list()` then queues its root
-tree. And in a repository that was cloned with a "tree:0" filter that
-tree does not exist, so `is_not_in_promisor_pack_obj()` fails to read it
-and Git would `BUG()`:
-
-    BUG: builtin/pack-objects.c:5088: should_include_obj should only be called on existing objects
-    error: pack-objects died of signal 6
-    fatal: could not finish pack-objects to repack local links
-    fatal: index-pack failed
-
-This bug can trigger in situations where we have e.g. a combination of
-shallow and partial clones, and that bug has existed ever since we
-introduced the logic in c08589efdc5 (index-pack: repack local links into
-promisor packs, 2024-11-01).
-
-But more recently, in d43b9acb05b (setup: unify setup of shallow file,
-2026-07-07) we have introduced another case where it can occur. With
-this change, Git now propagates the "--shallow-file" option to child
-processes via GIT_SHALLOW_FILE. But when unshallowing or deepening a
-repository we'd pass "--shallow-file=" to `git index-pack --promisor`,
-and thus we'd now also propagate that environment variable to `git
-pack-objects --exclude-promisor-objects-best-effort`. And as that asks
-it to ignore the shallow boundary we may eventually try to read beyond
-the shallow boundary and hit the missing tree of a promisor commit.
-
-While we could stop propagating the environment variable to the child
-process that would not help us to fix the first case. And besides, all
-other global Git options also propagate to child processes in the same
-way, so it feels wrong to behave differently here.
-
-Instead, we can simply observe the fact that a missing object cannot be
-a local non-promisor object by definition, and hence there is nothing
-for us to pack in that case. So instead of calling `BUG()`, we should
-rather just skip such objects. And coincidentally, that's also what
-`repack_local_links()` (which invokes git-pack-objects(1) with
-"--exclude-promisor-objects-best-effort") already does.
-
-While at it, also pass `OBJECT_INFO_SKIP_FETCH_OBJECT` to not backfill
-such missing objects. This flag is redundant in practice as we already
-set `repo->fetch_if_missing = 0` when excluding promisor objects, but it
-helps to clarify that we are indeed happy with missing objects.
-
-Reported-by: Daniel Zoghalchali <daniel@latchkey.dev>
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
-Hi,
-
-this patch fixes the issue reported in [1]. Thanks!
-
-Changes in v2:
-  - Clarify commit message.
-  - Add `OBJECT_INFO_SKIP_FETCH_OBJECT` while at it to be explicit.
-  - Link to v1: https://patch.msgid.link/20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im
+I'll adapt the commit message accordingly.
 
 Patrick
-
-[1]: <CAJwQ=KQynymg4CJOLkyebACYVQa+LhXB2UifniTASkLyArWejA@mail.gmail.com>
----
- builtin/pack-objects.c   |  6 ++++--
- t/t5616-partial-clone.sh | 55 ++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+), 2 deletions(-)
-
-diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
-index ca3a891dfbc..61f2d8a067c 100644
---- a/builtin/pack-objects.c
-+++ b/builtin/pack-objects.c
-@@ -5084,8 +5084,10 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
- 		.source_infop = &source_info,
- 	};
- 
--	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info, 0))
--		BUG("should_include_obj should only be called on existing objects");
-+	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
-+					  OBJECT_INFO_SKIP_FETCH_OBJECT))
-+		/* Missing; assume it is a promisor object */
-+		return 0;
- 	return source_info.source->type != ODB_SOURCE_PACKED || !source_info.u.packed.pack->pack_promisor;
- }
- 
-diff --git a/t/t5616-partial-clone.sh b/t/t5616-partial-clone.sh
-index 7cc6f58a31f..97a72e161ce 100755
---- a/t/t5616-partial-clone.sh
-+++ b/t/t5616-partial-clone.sh
-@@ -747,6 +747,61 @@ test_expect_success 'after fetching descendants of non-promisor commits, gc work
- 	git -C partial gc --prune=now
- '
- 
-+for opt in --unshallow --deepen=1
-+do
-+	test_expect_success "filtered fetch $opt of a moved ref repacks local links" '
-+		test_when_finished "rm -rf source target" &&
-+
-+		git init source &&
-+		test_commit_bulk -C source 4 &&
-+		git -C source config set uploadpack.allowFilter true &&
-+		git -C source config set uploadpack.allowAnySHA1InWant true &&
-+		COMMIT=$(git -C source rev-parse main~1) &&
-+
-+		git init target &&
-+		git -C target remote add origin "file://$(pwd)/source" &&
-+		git -C target fetch --no-tags --depth=1 origin "+$COMMIT:refs/remotes/origin/main" &&
-+
-+		# The fetched pack contains the new tip, whose parent is the
-+		# local non-promisor shallow tip, so index-pack repacks the
-+		# latter into a promisor pack. The pack-objects process doing
-+		# so inherits the shallow file passed to index-pack and thus
-+		# walks into the promisor commits below the former boundary,
-+		# whose trees do not exist.
-+		git -C target fetch --no-tags --filter=tree:0 "$opt" origin +refs/heads/main:refs/remotes/origin/main &&
-+		git -C target rev-parse --verify refs/remotes/origin/main >actual &&
-+		git -C source rev-parse --verify refs/heads/main >expect &&
-+		test_cmp expect actual &&
-+		git -C target fsck
-+	'
-+done
-+
-+test_expect_success 'repacking local links tolerates missing trees of promisor commits' '
-+	test_when_finished "rm -rf source target" &&
-+
-+	git init source &&
-+	test_commit_bulk -C source 4 &&
-+	git -C source config set uploadpack.allowFilter true &&
-+	git -C source config set uploadpack.allowAnySHA1InWant true &&
-+	COMMIT=$(git -C source rev-parse main~1) &&
-+
-+	# Fetch a single commit as a non-promisor object, then unshallow it
-+	# with a filter that omits trees. The commits below the former
-+	# shallow boundary are now promisor objects whose trees are missing.
-+	git init target &&
-+	git -C target remote add origin "file://$(pwd)/source" &&
-+	git -C target fetch --no-tags --depth=1 origin "+$COMMIT:refs/remotes/origin/main" &&
-+	git -C target fetch --no-tags --filter=tree:0 --unshallow origin "+$COMMIT:refs/remotes/origin/main" &&
-+	test_path_is_missing target/.git/shallow &&
-+
-+	# Fetching a descendant of the local non-promisor commit causes
-+	# index-pack to repack that commit into a promisor pack. The revision
-+	# walk must not die when it reaches the missing trees of the promisor
-+	# commits below it.
-+	git -C target fetch --no-tags --filter=tree:0 origin +refs/heads/main:refs/remotes/origin/main &&
-+	git -C target rev-parse --verify refs/remotes/origin/main &&
-+	git -C target fsck
-+'
- 
- . "$TEST_DIRECTORY"/lib-httpd.sh
- start_httpd
-
----
-base-commit: 7e34d8174dcda3435d1404c9a30bef46afe6c13e
-change-id: 20261026-b4-pks-pack-objects-repack-links-with-missing-objects-ba49defedef1
-
