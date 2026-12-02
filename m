@@ -1,121 +1,124 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247275;
-	b=4QGi81QtAdHsL+dn87F8Wo1NdG/qtqpFDJHrtVhWgrplfEmX+UFjhcnP0y0N1udIif8E
-	 4WfUxvE4NAAPVKwz4K53ThbX/Iif9Eg8CnqibzvUQunvTFYpcQ4h3Ijyp2dYAYnNOSzNh
-	 zRCy1mFx2KVVfCp2vSPL7FiAaMEFqSYd+bHD4iEWs2+j82PHCdjjfU9iQmayDKaCVQKIe
-	 fpontIPQT3B3ZaFgxeJNPuJ3bPDBNjnuj/tkWdorH9W8oXn3CyS+iC44N1SjStAVz3WHE
-	 eDsLjG2YbH8ZR5QDgKeNRPQaAOlzMu0k1LA8JU2zbyiqmp7LTbrJhNX0cL6meXoUcEQ==
+	t=1796247867;
+	b=SVKowG/7voLqnXH60Pp8ttx/TSRvc1nBeRxzY3ALbLifp4lfjwkXyXqXdWP9bn0rUH9Q
+	 HIdr/tDV9rR9JdxTtipP0t/sSLsvYTQxHqcZjhSE8xfni/H45RflVDKRUlr7YfRwLn7YC
+	 ZtoeD5hJm2BrDC5BAwto7pt8dpheeVTJk0j6mtwA4ZV6NAEDi5lqa6rbzstOQKVP/cCq+
+	 4otRapVXPQd3hA3beGFP5JiD66Ene8hIDPpmpBMIATJhtTC0xrggirvk3knsjaH/HZ8OR
+	 Mr9dheOc1puEhFepk0yfwy2vE4ygIRl3TQbe7PvPdhtL0Dg2Roco0mE82JRHt8mVsJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247867;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=PKJWLgG3VqzC/jouzamL33ZLJVX+yfjaqVQrTBKy8QY=;
-	b=XoYGVoDD/OAIokkcaHU/X/COCd/xemWXUNdZkn8u24guHiw1zWTV+wnEQMwnB7ky09eL
-	 CVvKHW6Jc9cLrt9A9iMEjodKFgDP23fcT0qx+bo8pYRLkMwDR0KQYM77ioP6JnuvhpU+Z
-	 oCtzFWie9y3KtXxE5mttoMrlfHU174nBafBrwMCplwOVaK9/tpg5m85Od+1skuS3ZJTQe
-	 OHmjwGfZJrG9GFlaxDzUQkMLhw4zHxWXipkSbFemXuOC7RGlNEXnfAsEs/vKRcaewbNjl
-	 oD2f+ewWmlk7Ontpzy9xuf6f37OkLAbVN2LrfMwC1HJj1go8uedzFyaeq+rVWjAIzdA==
+	bh=K3NyO/h/JQfNaGsLD+KvuQHno5TSosqZaJU/9dNpm44=;
+	b=0TIF9ji+4YCZLaaPVyh/Sxbsh77mremJnXXWAo4JI+/gNuMXYzRf+zvHJHMabBS5D+VE
+	 WBc451VZpyByzMkBV15ropDyFxQ2ad/4Nn22PgZvFAR8NRNQxzFYL1C1AyYNr0hrYouhc
+	 f1XlmhtLs6FuUf67tNrrnUP+SDz6JZXG7ZsUiVeK3Dsvzspwuk7AGiBb6D4jHKgiEFBGT
+	 x3w0uG0Pz/+q6yoBYmoEqpPoWiBdsIOfn8daQ4k33NeP/99jiN8+A85wwgJimkfJSarlt
+	 CVfz8mFu2m/hVWTt/ibgSsq3Nn3/cL2fBqeJu6zHwFfkWxG1sbmxjaJMKJpzfHUGQNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ORiwieYA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IW+jXDiq;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=IVnhfzvN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=K4bnABrJ;
 	arc=none smtp.remote-ip=202.12.124.145
 Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A904F606A32C
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 21:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A904F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8661E606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 21:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8661E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=ORiwieYA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IW+jXDiq
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id 13E0C1D0006D
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 16:34:34 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=IVnhfzvN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=K4bnABrJ
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id D3E8F1D0020C
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 16:44:26 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-11.internal (MEProxy); Wed, 02 Dec 2026 16:34:34 -0500
+  by phl-compute-03.internal (MEProxy); Wed, 02 Dec 2026 16:44:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796247273; x=1796333673; bh=PKJWLgG3Vq
-	zC/jouzamL33ZLJVX+yfjaqVQrTBKy8QY=; b=ORiwieYABRzKAQz0b8S5eCvxlq
-	JqKX3PQ62ng27bdzU45DIKsdDf0zfHq9C38M6VAPxTlLZoUJ65bmTW02/XKydNf5
-	z6le5j2AEkrB94BfocdvMaxP6N1iE4vmzAhG2zbeQOPT6EtdT1F2XGFqGeHfh/fW
-	pT39g1Voanz6MytkWsP9NQ48vv5AyCVwkC+0LP05moVg83RRMlko729YPdgY6bMt
-	ZdOJ6Z9ear/5VdobQt19ohkgRHNfzzt1vieqLnmA3fzLQ+Tu2Hg11GOh3A5DVKf8
-	Ybkff4ZywLnDP4udCa6O8FdnJCFRYiko9Pg5MXwSxTK7Uodxidaq2Y7+bG0w==
+	:subject:to:to; s=fm2; t=1796247866; x=1796334266; bh=K3NyO/h/JQ
+	fNaGsLD+KvuQHno5TSosqZaJU/9dNpm44=; b=IVnhfzvNTTNG0JqwInNApLytL1
+	/7L7jZCDfUq8VrTpaxH1I14uG7J9ZfSohc0ooSlWBrIZccYxLOd2T0IZjJD5go77
+	WRk+KXiE66M6PHtd4nYU4Waud0TGgj2PDrdYHUgFt3ER8+vMHnq21jtEwZu4U3jB
+	a5FQcCAVsO1pC2Ul9JVMYuDfw13qjy53occc3keDgewMz64Dv3lxy2wZf+vS63ac
+	YyhMNqUZx5U7bmSOYokNk/wmIenNnaMnTHr0YIC3Mpn4ts4fheARoEN9292o6bc7
+	kCLwJfdod0fJhQvT0WVPITFuc4kfH8JQl5eGF1GRVrMvQ0FtX1nb0/ik88Xw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796247273; x=1796333673; bh=PKJWLgG3VqzC/jouzamL33ZLJVX+yfjaqVQ
-	rTBKy8QY=; b=IW+jXDiqU1RgTYuKjAU4Ncrys+kumPtXeGH76s2hFSttyHTWqAl
-	O0T5XLJ80TcWAp4cdAhlAYFd9ejsueFwud00WZw6EsE61CYM4Ta7ssXu0YdS4uuD
-	5lt65HrqjT7MYAL8BN2iJJTof/0IC+cXQz5+20HKA5d+Ard5dXEnA+3y9vnU7+jF
-	ZjbjhWXDdYUGKcl8TXik60xk7CjlhlSOhKOi57W/hLSx8YOhjhPwRFA5cYH7rwUn
-	5eBhkzsEmXmvf8TKkNjEk+SkZruUIZHZMeYq49onx4E9NVISrbELtGn+gJVtzaXq
-	eNdM2zuoRGTBgXeLRawsyp7NAh5C7Kl9gdw==
+	1796247866; x=1796334266; bh=K3NyO/h/JQfNaGsLD+KvuQHno5TSosqZaJU
+	/9dNpm44=; b=K4bnABrJPiaj2DPQAKXoHrBSbXXjk8XyNrBCbE9bttPZ02TRAh+
+	mQOjta0oUDRbhpIvTbtb1o6qVz6P4LtPB8W7I9c7V4l9XC3eK8j+y8ygkNf/LBhQ
+	wiSg9kDNnVKbLXi0V3SMYg1oGimeH/3JWY7WUkNSYaR+arp2iLKEVTB/hVoABs9y
+	FCkNpz0tlSVNO9bTbffqyVaA167XfLCXFBKUVknK0eDovz3Hv/ntcIiD01wjKapr
+	PEUD2HjcON1aYWa8fcZbggSv0ORrFk1NzuXYsOmgtYD4M+ru6Bh+sg5dl8puR0WE
+	CbPbKXUsg9cJPZrdeHCRpPEYZx8EKiCrRig==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796247273; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796247866; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:XEZ4MxTXSlZjMA6VUMiyqmqwOB2YCK+8a0SLNQg5GZWY6eo
-	RhFp/67AAxWQchNOggZJhewldosW6zxHyRRX9uRjn2sr3Qyishux21SMKIc2bzOP
-	QY8vIk8m7DmV0n4z3Ky/rJX6DvnnBp03PpumLZzo/RadxQ878Of6qeUDpo0fF9Kr
-	mjeFdrmlkPoFALBP0tV7q7225ItODVWyFEt6s8U2j3x3vLs3NpFXKwIP44Vb8u8b
-	i2pmwPHhYhVoen75AjmLBU9eNpZgaAKk5xStzQTW8+zdcK3rSV0fxywaNkTSVW0i
-	XYywu4Oqzzrzo2Fu55fA2447m6Gu9PJuHUcndfg==;
+	s=fm2:rsa-sha256:I1z/5NSfkLDIYTLLhmivPnasW1pZ5+JQce7K7cvWZeHBWNo
+	QKUhRlMfYMO7i0iE+LpMpBke2L5aSraE2jZ2aKPhtUFsuGE4f5HAtyeRyqbGR5cu
+	PZX7KFCn67TXso1z9mI4dLHZoYq2lZ/p/xCxDD9q87qBFsfkFH1w1S7lJaOVGxV9
+	p7nVeH2bogxZCfHCRQXorVGtmnN8vll2+CMqz/8Mz7vjm5RCCT9TLfbkUK/LsYWU
+	9MazESf7AxhYIvH7APIcANO5nBmXYVW3CLolrzr7XK+fhuWR1p6CM3Ytx6jWBSE1
+	q76DBxtAVxgFnzqnXtH1aXifTMlXaQ1Xq7Q6Amg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:h+gqG6T28AvHmOuD9GBLx9Lu+pPp0PtzfiY6tSCPrOw=:OliYCin6ApJO2dQ//MTOXg1qxm2Z3KcJ1QtqhIwPzTs=;
-X-ME-Sender: <xms:6Y4Qa0wUom0H6JZI6wGFrKIA3yHAHFaClLeSEF5KlXrhGwVymNB2QA>
-    <xme:6Y4Qa_LSewUCUF06IXtOwBCMh0yTsDpizrdZZszQrTx7WaYA3kmWMFqcL1w5TAKOs
-    Hwcetf1IfSCxtmTprXNGzqkoC6wnDc1Df33kZWac_VCJSGLW4e2BGU>
-X-ME-Received: <xmr:6Y4Qa-rPaIseyRf3vjp3msp5i8e1lh7pYqV_ExnT-NMXlBt5HsqvzCAzH37uCsBUebUucRkecI93ejxorZTge21BlaouthdYxg>
-X-ME-Proxy-Cause: dmFkZTExBh1nNV/UxiBHyUkTpjCB2n7GAUXTErVvNvQUT6ME8iVhSF+Kemanb0c8vAcQ87
-    CQMVGNtTOYnv79aMY3HVNS+MwXOVlJH+KuKgZDIOrL9JpWWS9OJkmLNR6yFNmuPgUTe8Qu
-    Vd6MpiPW1piuureSvpdjW//7OCbnWHcco/qpHAfzwAX56cQEUl/ZGeXnYlB/jb1lsLY/PC
-    EWdz6RJII75lXXqrBfZjrlW+4glPniTMwT5G13ruldKaoRK/C+Q5u1artl8gPypELmJRvn
-    pwTZb2FOr5mZynQuynAIWmFFkuEmA5AyK+LHGu0scpNf17B8MjV/iCmMM55dsL2atC5iKt
-    XZIS7HUscdpe0dd+B/5+cbsaAzyehlLsB3A0n8I2oBPrRzGRRA50BTNoS/pFe5FcbZDcmA
-    bar46HcR2LMtqrPaxzQR4x3fXg/FawRMGWLx22LwkFcL4/vNi8cRRbdcUixAcATzTlJUQc
-    P0QcfS2XeASAerZ0SoqSZCYwv/F8lTkM1asoAvi1NQdI94k72v0OPLfVwhNwpFWlX8Y63s
-    LzLVnc0L4whVVZppveydOg4jl850uRoxhdUJGoKuLU+b9Nk9IvvgtjWZYQz/Z0hP0XqJN+
-    l/+mw8u+yetofEn0DdU3GLoXz5dvsWsDcvKyWMwRNjj5BTDh8HnEILjqfLKg
-X-ME-Proxy: <xmx:6Y4Qa-LsxaMwS6o6r5eMo5Clf-EDvQTpWeKbeKGnI7YEWBxJ3upuzQ>
-    <xmx:6Y4QazSlhh-MzRGWx3W1lblsoW7btNKo-iGBi8gqEZAy0JmR11YArw>
-    <xmx:6Y4Qa9torcx_AdnXxORyq__V_13WxLRzlpgBPKxpvqrHEfSNMLJoFA>
-    <xmx:6Y4Qa0avJ9zMTxLBrq_X6PJFeUS4SrQP1_n1S7ipcSCgH3GRFu1uOg>
-    <xmx:6Y4Qa5Z9lhrCi6U5J4O0BevOcIXhV16IFd99zyTTIm1Ji-z42WUPgL4m>
+Message-Instance: m=1; h=sha256:e75DUIY0gS94/U9IOfSl+bFZfUjGUeA8m7uVdOe1TsY=:ExBPjgQhKl9JP/q/HS8uhOe/VBorzpHQBJD45XMyAtg=;
+X-ME-Sender: <xms:OpEQa7Pa5hUFS4E_O4hPe9kXMqbQNGPiGucUVU9CaARDUqQoQx5kCw>
+    <xme:OpEQa1DrNCFLB5TrqjWTJ4DtMdHRyeRZQXSkA5AL9FaVbllXGjCzs0navxEGexbj2
+    3LyePctdQEaj9vv5WN9IQvTu2IMPV1eI8ml9Vfjh_woNoQA2Zeqag>
+X-ME-Received: <xmr:OpEQawfPPpAxFt1DWvV6HFxDslehh7Q9aHn7pg-BqkPzz4tRPLFnR82bd9KKJjDbrgQWOPy1HW8bJXzvM4U7M4fjjAMPxtfzkw>
+X-ME-Proxy-Cause: dmFkZTEJRD+UZAuZgxTatApqulT5bLAQgR3V9AAPkxxHPspUrp34iEZLubl68GJY6+m7zB
+    7fATmkB1KpyGF8ToUIFXPqnPjlPq+f70UO+YvOtIuPDMnF7OwE4lXGKOnCY+fWRefg/n+D
+    FikJXmADjrPZ7PVgHRB9fa3AesVZs25J+5sELtjqy+n9+xsMn5WKduH+uRfog1oe+Kn1KH
+    T7B4gyN9OxTxmXJOh6CGCRfu5uYc6Qd5WrTQGe+wP0IA/ltMbK7jRy6QNmBt4L+w+b1gQ7
+    7q2nfo8o3z31fzIF2S1wD3K86edCe6/u1JWMxdtIitdDeXiZjrdVuTwFN4nPkdiZqEqxKN
+    B4/nNpEMqXQhAmf54IJ3MUfxmWHD1dbNm7O29F6zI4AOEliNwTD564EXSMHPrYsKp2qPQ5
+    UpCyM+TcHcr9dbv4qgoWMgc7cTT3/lEQgQGp33W/1g+6t/K8QiOm8w+Fq4iO/clxTvJi13
+    okK3qwnDjW2wSUGGKFj+0AxqnTW5uG5/PVB/HHPHTMe+FpC/fZbjUDQ2MONc9B2mP6emkZ
+    DqM+f7dQwkwtds/dRXonv6qbBOWVPBblKV1AVnQ/Apakm7wFvIFZuRfvOjYpU85PyJdFDt
+    VUqT25MUiNQl3ydH3TCpLUwEnvQiPUEnKPkyp3IhGEWo9lptAl9ZOI5+QJFg
+X-ME-Proxy: <xmx:OpEQa8ONGzrv8nL9FBUinwQwpLto8a-rmuMPbefSP07HlXV4P-yBFw>
+    <xmx:OpEQa4IcG3HbueclSs3VS2gyeF5fb-bn1cvGiqVhhvYvC9Q1kqVZvA>
+    <xmx:OpEQa0Ltt2g9EA6OgnLcjVjlyGPnZN6tud2Ghako7u-ofCud7zecyw>
+    <xmx:OpEQa66hFE2mKAHfgXqhui2SEQ5J6T7Hc0jZtc0BfBiAzPhwqVB-Nw>
+    <xmx:OpEQa97vxhbT-DfIeBquJuoeBWy0bP7eL_S0fYLwyOSnPqVe3dQ8X2i9>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 16:34:32 -0500 (EST)
+ 2 Dec 2026 16:44:25 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,  Daniel Zoghalchali <daniel@latchkey.dev>,  "Mark
- C. Chu-Carroll" <markchucarroll@fastmail.com>
-Subject: Re: [PATCH v2] pack-objects: handle missing objects when excluding
- promisor objects
-In-Reply-To: <20261202-b4-pks-pack-objects-repack-links-with-missing-objects-v2-1-23ad4a9a783e@pks.im>
-	(Patrick Steinhardt's message of "Wed, 02 Dec 2026 09:48:05 +0100")
-References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
-	<20261202-b4-pks-pack-objects-repack-links-with-missing-objects-v2-1-23ad4a9a783e@pks.im>
-Date: Thu, 03 Dec 2026 06:34:31 +0900
-Message-ID: <xmqqtskvz7rs.fsf@gitster.g>
+To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Phillip Wood <phillip.wood123@gmail.com>,  "D. Ben
+ Knoble" <ben.knoble@gmail.com>,  Matt Hunter <m@lfurio.us>,  Kristoffer
+ Haugsbakk <kristofferhaugsbakk@fastmail.com>,  Harald Nordgren
+ <haraldnordgren@gmail.com>
+Subject: Re: [PATCH v17 0/7] fetch: avoid fetching every branch of a new
+ remote in a shallow repo
+In-Reply-To: <pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com> (Harald
+	Nordgren via GitGitGadget's message of "Mon, 30 Nov 2026 13:46:09
+	+0000")
+References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
+	<pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
+Date: Thu, 03 Dec 2026 06:44:24 +0900
+Message-ID: <xmqqo6b3z7bb.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -128,35 +131,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Patrick Steinhardt <ps@pks.im> writes:
+"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
-> index ca3a891dfbc..61f2d8a067c 100644
-> --- a/builtin/pack-objects.c
-> +++ b/builtin/pack-objects.c
-> @@ -5084,8 +5084,10 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
->  		.source_infop = &source_info,
->  	};
->  
-> -	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info, 0))
-> -		BUG("should_include_obj should only be called on existing objects");
-> +	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
-> +					  OBJECT_INFO_SKIP_FETCH_OBJECT))
-> +		/* Missing; assume it is a promisor object */
-> +		return 0;
+> Changes in v17:
+>
+>  * A refmap entry without a destination, such as --refmap=refs/heads/main or
+>    --refmap=refs/heads/main:, no longer makes the fetch follow tags. Such
+>    entries are skipped, and the test now covers them together with
+>    --refmap="".
+>  * --prefetch no longer drops an empty --refmap or an empty fetchRefmap, so
+>    git fetch --prefetch --refmap= <remote> stores nothing again.
+>  * A fetch for a remote without a refmap no longer copies its unmapped refs
+>    for nothing.
 
-This "Missing - assume it is a promisor object" somehow felt familiar
-in that I recall making a comment on it, and I think it applies equally
-here, but I do not see it in the list archive on this thread.
+A cover letter for v(N+1) is not a substitute for a discussion on
+review comments on vN.
 
-    Screatches head, goes looking ...
+By now, I think you have been here long enough to have heard the
+following.  It does apply to you as well as others.
 
-Ah, I found it.
+It is not considered good manners to send a new iteration before
+first finishing the discussion on the reviews you received on your
+previous iteration.  You respond to reviews, saying "I will fix this
+point", "I think this one is fine as-is because...", and so forth,
+wait for responses to your response, and eventually come to an
+agreement with those in the discussion, so both sides know what the
+next iteration should look like before you start working on it.
 
-  https://lore.kernel.org/git/xmqqzeuwwmt1.fsf@gitster.g/
+Only after finishing all of that do you prepare and send a new
+iteration.
 
-Are these duplicated efforts by any chance?  Can we squash them into a
-single series, taking the best from both?
+Thanks.
 
-Thanks.  I won't be reading any more until next week (still in
-vacation).
