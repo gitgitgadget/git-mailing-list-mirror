@@ -1,69 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.7.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251386;
-	b=xgVe9qHZY9EDx20fmFhftHRrrL2J7qeoNIPYMb54ReXqYZyK4UKbEEjw/PjkYDoh+ulr
-	 dbKzfVRQyxhSQl0mJuCgT4PPdIv01Q029qiGsyExpO3g0hJKAl/FMovKHBsNJZ8jHifp1
-	 7tDFSvr69UvLJAmqdgQT1dy2y8vuAJ/vzr8Z6ows0YKgl/138eERi0mLg6Nbxn9DMb8ss
-	 64bQ2UyGw0QkJ4fKzjoI+vELR5+8a6BdWqRF/rOI6RM9mypqmHdUhGtMkd9lICIRJ8n89
-	 D5Wl7t4rGjQGvBMzPOFu9vw4zkSXmRWsGU6zZzzEmahVce0vR4LqS805K4GZNiu0W4w==
+	t=1796252104;
+	b=5KAPwKQRkAdd+vh7C1ICH0nseSyLvL0kKeN9QnrFqv28Fd0GqTHUNfsyruJff/AypSPF
+	 D3v1mYHQ108/0i1U3fF1U+QXJjS4fAnoKIFd9t7xpYwFg8lVFH+yNzjlSOE8qWZMwMcGs
+	 9NqtSQBu5YuUwvOveQywCh/ZT7bPxzn3LNHWXvpVarFBtHai6//Km7H+vVDiw28fhe09K
+	 kwiqgS7LfCKTDsjbHgDjg4Fm+GtCSM6yn9ff4MySBOi/rfkpzgvXBsyQWupMkQBUtg9b1
+	 78uM+p6Gzs7ksgE85VQtodmwPFAoXQzulkN2sdThWNBBoXjMwgdBmOiH2XcHDbqparQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251386;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=Ex1t7D/ih09s/K5PvyAkj7fX3LbQ+vtnOWYcTsv69tw=;
-	b=Tc9j+NFPdVcVm8i3aca0pepa9oEqon+nJZ15aLEvnwFpFipdc9KipNtjPS1Pkf1o24Zs
-	 avq+PZmCOMQ5mmBXAL27mE2rfAKWem4A6iEBFchK7QavQIKfK/FKANzm+P1M24PRsUAtP
-	 iEqwaeL2kkiK0+yUHoUmv+ofFd0oqTBzN3n5HI5bwgoVzWovr8QOdIp5Fwpurm34e23rJ
-	 op5ToxcYQFwuwTIbNPpBKnfmBFv+eoLAWc2GlQYlUmzPr4gywWK9F9Lb0IZTfW6qwZW4z
-	 9ZdFKJ5bqaq2Aq6dzaYd/R3eNK28/mT82yG/7xrSFfqtQMl3g93rsvrzn+Avv8jvKZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
+	b=GG1ng+bUxD2Qx4sNejSqiR5PrUm/kcfFs8UV9I85TT4/qM/v11Rg4sHcm+3a/0YeNhhS
+	 XmA2HkODGBupXwNTMCPYH+sXBu/SW3GFNJIdMcQ/KGNFs1TgF0OocCmD+2sMk17DhymPg
+	 eEu1p1KOOk9n9zaRj7uGcUO0jFwijJ7v2K4V4lc9yIhzuAVKmZNRmjSpeIqpNAH6dlSXC
+	 k2avcisSr+pvIZ2QbotRx0s54M0nxEJz7/pxXmdmqMJ943h7HdGnUHabVwZ2DuVPJ3f1G
+	 oj4z6yoezNzvqzuytF43PSNzFaHvIhLMI46YVlu1BTNmCAGor5WfQYa5V7rdQXbuJgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crustytoothpaste.net;
-	spf=pass smtp.mailfrom=crustytoothpaste.net;
-	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=AvTbVp91;
-	arc=none smtp.remote-ip=172.105.7.114
-Received: from complex.crustytoothpaste.net (complex.crustytoothpaste.net [172.105.7.114])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBPqndt2;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D5E606A322
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 22:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5D1606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 22:55:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=AvTbVp91
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
-	s=default; t=1796251384;
-	bh=Wi2ge4KlE/zO/OAyM2Ef2mkz5/zFihnWNyqSat5Mt9s=;
-	h=Date:From:To:Cc:Subject:References:Content-Type:
-	 Content-Disposition:In-Reply-To:From:Reply-To:Subject:Date:To:CC:
-	 Resent-Date:Resent-From:Resent-To:Resent-Cc:In-Reply-To:References:
-	 Content-Type:Content-Disposition;
-	b=AvTbVp91QkA+cat+z7BREsoxWwcfX8MCCK1i23/VG3kHhqc+HoRINQtrIRwfiugUt
-	 w6bby/DYcT3lR9JJEGie8MV/UFgozYMGM4vxBH8+34Lj93HIqrJceUM66VoPuKiPx1
-	 GAZEtm1/ZFTrd17Jq9ZFHZatwYQedcrTbp7JK/EhUXYif3bVXqtGA7+Owv6e8g2ziV
-	 AI0tSMG6wDChwMWPT7Q1l6WAOO6HRaARths7zdAHkeN0PXY6mWzBNeQgTqeYxpmwaI
-	 sz5GISuu6N36YwKKiheduakmcmL6Wq9x2m5roo2shwOrMbCQahnJtVTqJb2CQ+tak1
-	 Rt9YB+bMfTVkMVAi2upqEm0cTvUISSXPSiE6jRy1JylGaiiJ36gz/ibWFgLw3spg5Z
-	 R2lm+arj7bbltOfmq3NnBXvQOLGv5pxgZDutFsd+5qYoJTlU+ooAa1kuQZheEMzur9
-	 1QzxPiLk1EarwZ4GWRGjFqOx/Sb1dd7wRZfC32xRz3DkdNXv/vL
-Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:1812:8cd:cccd:6e85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by complex.crustytoothpaste.net (Postfix) with ESMTPSA id B6BD2200AF;
-	Wed,  2 Dec 2026 22:43:04 +0000 (UTC)
-Date: Wed, 2 Dec 2026 22:43:03 +0000
-From: "brian m. carlson" <sandals@crustytoothpaste.net>
-To: Jessica Clarke <jrtc27@jrtc27.com>
-Cc: git@vger.kernel.org
-Subject: Re: Shallow clones: ctime shouldn't be used on FreeBSD with UFS +
- soft-updates
-Message-ID: <axCe9q1zRyMVMtO8@fruit.crustytoothpaste.net>
-Mail-Followup-To: "brian m. carlson" <sandals@crustytoothpaste.net>,
-	Jessica Clarke <jrtc27@jrtc27.com>, git@vger.kernel.org
-References: <41F956FA-64BC-4F68-8619-2E8B9889C26F@jrtc27.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBPqndt2
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8253bc5a613so8706315a34.0
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 14:55:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796252102; x=1796856902; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
+        b=nBPqndt2yUkQOGCkFAd4Ha47EZWR3+bnnD7ChlL3Q1MyNRi+BZpQItCXz4HzUWjlEn
+         8t1jwi7bkGB7nz4wxPmp+OPBCVDVMYCa3pxvLFJT9Dv/gKoQy/Yr9+RYAKdQJApmSHux
+         /1DpmesfOz+E2cgmEmEUZ3q37d6+lq4JjioHl+C21bUuAyq1SQ4kMD8Ss77NWrnb/KBc
+         gh9p2/DNe3pMWrfw0cs70DsK9AXVpIQilWwENItjEtVxKA0rgaH768mkDszHzrP0rnj2
+         Sf/QFx1vCi5i7dAQnIB5GB3lUf6kE6VrdZSp41djXgQkxKeZWC8fpeIWJoE0Xtk19Xsx
+         CWtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796252102; x=1796856902;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gBZTxUnjSfbk6FOzCjJgpJKrP0bmUbO9jccFeI4YIgQ=;
+        b=rFCNmhOgFuuJUlFAZY3EtTUGI39Lk+F6sW9UbB8cALPDMrgIdA43mt5VJGb7GwfIjC
+         7R15obCs4ZN4UiJZTh6cVls4SZbnMNN/JM9pMXmioYE2BDqPhlSKlOGYEu3wVCkurSVm
+         /DH0WI9cdcqVx1AyLpacpRpGapZqib2aU0Yfv8L0VjQpiKbcj/gFdMfKuhFJ2UIQ/bFv
+         ACH35HPmHwGI4Ms4aeAbl95qhJcAABjQna9PMscVOjObQVh9ebGZg0LmnMBAhGvjhNZv
+         c6cL5WjvfQhDzZZy/xOfGcIOAGjmBm26wvl+sGY5mjTnpK5kJq2NcJzzNOn+aypf0bzU
+         N7fw==
+X-Gm-Message-State: APuU4Z+3OKIt8jIUsa1gou0TBxjfNpAihgt1NSdJlxpowUtiy0K46cFT
+	QpYtlVJLQVD9ixBzUvnHiur8zw4S+sCE+YqRjEAZHfr00RHe5ZGAMTUn
+X-Gm-Gg: AZFdTZcsgK9nbuInvIGOWR5Azyhqr3NtoyzaAcsPPDmOk7d5vxN4Qftg7gYmT5HScR3
+	5bTDhroEi3BIUdkvMOlPXT372zudKqsjua90slo6Cn22KndLYfzlrF0qWG1zWt0pB7C3ytlzBFt
+	EhQskkZ62SZ9zfxfZoMm3QK45G5PuktMM1An+dReq3/bzwf8gWTLUQA1B6XnTfbiTgeoaITpezl
+	ilAbujBlcZdM8zRbG0pAPz6dbunyG2IDDJULyd8CBy6zTDzZot7F5E2iPRRYDbs805eTS1KYITQ
+	0NlfblCWTEhFVHJafUBc19zRVG6ENBghpJgTtFH4QET9lDHIdpz0k5na3kmfAejax9nd8A7uQqe
+	cK5ChnQB/I2wVEZJFH3+tA/rf/iQjQl6NfCJbcDFEooI9CxCNjMJ/H3T+aP1Fg0GOsBGvk1GFZk
+	Tcvxke3Vp/OYRNkJELESmYy6RlZnCxQlQqQbaFwSalXS4JXKGuqRulzK6tXXq39aPXbJSWHk+nR
+	TKSJAlZ5upVJLL5M+nBKdMZS4waye+N8POkfrJxzKx91q19pcwzsUUvOqJ3GdBbiTFM2Kw45ZIB
+	An9gWS9jvSZ88g5Fm3UqybNTfPVnT9e3T0QrpBpZER9UhdR5KIrD
+X-Received: by 2002:a05:6820:162c:b0:71a:facc:5a3b with SMTP id 006d021491bc7-71b395992edmr38392112eaf.83.1796252102535;
+        Wed, 02 Dec 2026 14:55:02 -0800 (PST)
+Received: from localhost ([136.51.44.64])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316822ad4sm29088725a34.3.2026.12.02.14.55.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:55:02 -0800 (PST)
+Date: Wed, 2 Dec 2026 16:54:59 -0600
+From: Justin Tobler <jltobler@gmail.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>
+Subject: Re: [PATCH v2 2/7] commit-graph: simplify linking commit graph chains
+Message-ID: <axCe8Vt9CvYN-rpU@denethor>
+References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
+ <20261120-pks-odb-pluggable-commit-graphs-v2-2-31f2341a9932@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -73,111 +95,90 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jUYUfA9RaYELblgA"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <41F956FA-64BC-4F68-8619-2E8B9889C26F@jrtc27.com>
-User-Agent: Mutt/2.4.1 (2026-07-04)
+In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-2-31f2341a9932@pks.im>
 
---jUYUfA9RaYELblgA
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 26/11/20 01:22PM, Patrick Steinhardt wrote:
+> When we load a commit graph chain we verify for every layer that the
+> hash of the base commit graph matches what the current tip has in its
+> base graphs chunk. To do so we pass both the chain itself as well as the
+> array of object IDs that we have read from the commit-graph chain file
+> to `add_graph_to_chain()`.
+> 
+> But the array of object IDs is redundant information: we have already
+> loaded and linked the base layers, and as part of that we have stored
+> their respective hashes in the structure itself. Consequently, we can
+> already derive the hashes by walking the chain of base layers.
 
-On 2026-12-02 at 18:10:33, Jessica Clarke wrote:
-> Hi,
-> Git uses ctime in various ways, but one of them is to check that the
-> shallow file has not changed since the last time it was read during a
-> shallow clone. In the case of the shallow file, it comes into being by
-> being renamed from shallow.lock, and is then immediately stat=E2=80=99ed =
-to
-> give the before value. However, FreeBSD=E2=80=99s UFS soft-updates
-> implementation has slightly surprising semantics for unlink (and
-> internally uses link + unlink to implement rename): it will update
-> ctime at the point of unlink (and thus rename), but will *also* later
-> update it once its asynchronous soft-updates work is finished (see [1]
-> that explains this latter update, and introduces the former). This
-> means that, if Git is keying off ctime to determine whether shallow has
-> changed, it can race with this soft-updates code and potentially sample
-> either side of it, seeing the value change solely due to internal
-> bookkeeping work in the filesystem.
+Makes sense. The base layer already knows about all the other dependent
+layers. There isn't really a reason to pass this information again.
 
-I'm not sure this is technically POSIX compliant.  rename(2) is
-documented to update ctime, so that's okay.  But it says this:
+> Refactor the function to only take the new tip and base layers as input
+> and derive all the other information ad-hoc and make the function
+> public. This prepares for a subsequent commit, where we are about to
+> move the logic that creates commit graph chains into the object database
+> backend.
 
-    An implementation may update timestamps that are marked for update
-    immediately, or it may update such timestamps periodically.
+Ok.
 
-However, it doesn't say you can update them twice for the same
-operation.  It would be allowed to update them _only_ at the soft-update
-point or only immediately, but I don't think twice is allowed.
+> While at it, align on error semantics so that we return 0 on success, or
+> a negative error code otherwise.
+> 
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  commit-graph.c | 50 ++++++++++++++++++++++++++------------------------
+>  commit-graph.h |  8 ++++++++
+>  2 files changed, 34 insertions(+), 24 deletions(-)
+> 
+> diff --git a/commit-graph.c b/commit-graph.c
+> index 0c75939910d..9e5656992eb 100644
+> --- a/commit-graph.c
+> +++ b/commit-graph.c
+> @@ -575,44 +575,48 @@ static void validate_mixed_bloom_settings(struct commit_graph *g)
+>  	}
+>  }
+>  
+> -static int add_graph_to_chain(struct commit_graph *g,
+> -			      struct commit_graph *chain,
+> -			      struct object_id *oids,
+> -			      int n)
+> +int commit_graph_link_base(struct commit_graph *g,
+> +			   struct commit_graph *base)
+>  {
+> +	struct commit_graph *layer;
+> +	size_t n = 0;
+> +
+> +	for (layer = base; layer; layer = layer->base_graph)
+> +		n++;
 
-We do try to accommodate systems that don't fully comply with POSIX, but
-it is likely that Git is not the only tool that could be negatively
-affected here.
+Here we figure out the number of base layers there are.
 
-> As a result, I see git submodule update --depth=3D1 some/path
-> sporadically fail on a FreeBSD 15.0-RELEASE-p11 (but as far as I know
-> not limited to this version) builder we have, with:
->=20
-> > fatal: shallow file has changed since we read it
->=20
-> I have set core.trustctime to false in the build user=E2=80=99s ~/.gitcon=
-fig as
-> a workaround. However, I imagine that other uses for ctime might be
-> tolerant of this behaviour, just leading to minor inefficiency, and so
-> having this default to false on FreeBSD might be a bit too broad a fix?
-> I don=E2=80=99t take a strong view on what the right fix is, but would
-> appreciate it if Git could by default on FreeBSD not use ctime to
-> determine whether the shallow file has changed.
+> +
+>  	if (n && !g->chunk_base_graphs) {
+>  		warning(_("commit-graph has no base graphs chunk"));
+> -		return 0;
+> +		return -1;
+>  	}
+>  
+>  	if (g->chunk_base_graphs_size / g->hash_algo->rawsz < n) {
+>  		warning(_("commit-graph base graphs chunk is too small"));
+> -		return 0;
+> +		return -1;
+>  	}
+>  
+> -	while (n) {
+> +	for (layer = base; layer; layer = layer->base_graph) {
+>  		n--;
+> -
+> -		if (!hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
+> +		if (!hasheq(layer->oid.hash,
+> +			    g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
+>  			    g->hash_algo)) {
 
-The function that's called is match_stat_data, so I'm pretty sure it
-applies to all stat data, including the index, so my guess is pretty
-much nothing is going to be tolerant of this behaviour without
-core.trustctime.  Functions updating the index will probably just
-re-read the data and be correct, if inefficient, so you may not have
-noticed anything odd in that regard.
+We compare each of the base layers with the chunk base layers of the new
+layer. Looks good.
 
-My suggestion would be that the FreeBSD Git packages set this in
-/etc/gitconfig if this is appropriate there.  I don't use FreeBSD except
-to test, so I can't really say what the appropriate setting there is.
-For instance, UFS without soft-updates might be fine, or ZFS might not
-have this problem, and those users might not want to incur the potential
-negative consequences in this case.  I think the FreeBSD packagers are
-best suited to make an appropriate decision and that's consistent with
-what other packagers do here[0].  They can also generate that
-configuration file on installation to set operations based on what file
-systems are in use in a way that would be hard for us to confidently and
-correctly do.
+The rest of this patch also looks good.
 
-I also don't believe we have OS-specific defaults for config options;
-usually those are global unless the platform is completely incapable of
-something (e.g., symlinks) and we can easily detect that fact at repo
-creation time, which I don't think we can do here in a generic way. (For
-instance, statfs(2) is notoriously unportable.) This config option
-exists, as do many others, to gracefully handle infelicities in system
-implementation, including poorly behaved file systems, so using it is
-the right solution here.
-
-[0] For instance, Apple and Homebrew ship
-`credential.helper=3Dosxkeychain` in the system config, and Git for
-Windows also sets a variety of config options suitable for that
-platform.
---=20
-brian m. carlson (they/them)
-Toronto, Ontario, CA
-Speaking for myself only
-
---jUYUfA9RaYELblgA
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-wr0EABYKAG8FgmsQnvYJEHwMSWKIh6KBRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
-LnNlcXVvaWEtcGdwLm9yZ5KUj4L/eXtXrzuRi4adWob1cVFYKcuzqCLJEuqnrUZF
-FiEECCzmip28ZfuD0cORfAxJYoiHooEAAII3AQCvU69dwE1YQZW2lzDIA0FY+tpu
-SSkkqmhRb7UV1isYNAEA6gMsfyr6P9qxq6K+6Oq31kRTJ+oaXGS3nt1MKw30BAQ=
-=DrDa
------END PGP SIGNATURE-----
-
---jUYUfA9RaYELblgA--
+-Justin
