@@ -1,117 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249823;
-	b=1PRXZ7J0Dwd1y5XVP2s2j3aYwbP/TYuMPIddYfIM/vJjCQsj0gryyYxn84IYqtb9EvLq
-	 odaqI0lKgjBqVZ2H8Z6m1cwfhIzcc0/J33EqgNus/uVI7vIkJF8keQdbp0eIQfGSSo5rO
-	 wrfAa6XrJvyBKaYLDaSGOw1L0CJrYEEhRh9laU5msPZaHLVjYLqJW8BI2SGiDJ0JKqxoW
-	 gBE8dW49WTvBOE3ZPnRVy34qCNaMXLsJikytqc9RPhMSxz7TzPYfo7yCLheE0ejwPJSeq
-	 YmpFjd0WLW9P4nsa+5pjDfQkGYgt4n1OxqNTlRr+/1m+3kVDUFDgeT675oQm929snuA==
+	t=1796249840;
+	b=TsMUrEt9nLty4BS5GYJ+JTolM9lwMDAuQjhpSrHNyKCf0atmWlC7V9tK+NmFYkYmeC79
+	 FARgai0DHJfuHdiKpWjRv6Wau2SzbnsP+MZTc4W8yIgnpij4ocW09Gwja+noPtghfppaY
+	 aJ6OMCHmM2RudfI65YhXAtmlWd/vP0ZsvGk5l/CEEUDofFnbma9EKoGU1slRVczwP41ql
+	 ijYczvnhvJoj/pe2c+xCwoo2kJIW8rKMdR3WfabzA2sSSf4kBufmXtATPH41JG/qaLfg5
+	 +IvlCaaMY1Wk8uu9iV3QgLjfwyLZ7w94orepotOFKQd3yAip/6PPO4mztUSnvudKxzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249840;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ISc5Yjz9ZsKhJdamNDg0bim1hzdI4ui+2xOFTiW56p8=;
-	b=In7eM7Lo7RJSXABQE3cZqrSmNEPscp5ngzCub0Sdkwj7f+DVVEFyAw1tF0hZ2mGDABaW
-	 XFXOW+KfcTFVrxnbe2u8P4uhqhVCp60MazBO+K5Xihoa7IsF8de0y4WchQ/28eiqVALUk
-	 TQHASEhKdvjZwFMYNzgma52YTkbiVKZ0Y6GtoH3hVkgTK/YvQSa2eR5wb3gbckmWzH61i
-	 WFFVu/dufuF+zicwN54n75WAFEmzz5oIsjpCx4gBkmAWpM0CwDYgkmiFWa6nQ9v2cu8YS
-	 aTnZVAw3Ka2jI16Ru8PdSrhjZIP8aq9pDdUONWJ3gtJux9Foq3r6CkAfFvqFDotuRxA==
+	bh=iF4b9q/oRL7DtgWtAheNjjow5xWQZNIHNlWH8eqF00o=;
+	b=UGMJMHkJXZNxybNnbO7kgpOXTYqEEEM5VrtyCjXnr7nPegqMENM5AKXSKdqJlM0qLOY9
+	 Lzi6scliwVNATVvkCz/EwhUp3HSy+8RSqTiAzbN58LK0bSVCEKYY/Q7iWPum/LCylTrWu
+	 NnRsqr7cgjF5PQ6QfQ7BHFRrC0/i39WA9syIhkOc08qdl6d7+NHceNbeYocnmLlvI3Z6A
+	 GFO2TfZ6qLD73kegUZGlyCmfizSxT3+z68ew4ZrRAlxTO11SC71XYJZyX4ytcm97Wpxjj
+	 urIo5tNOqGwzfuPqPSIG7jeeVpgOSSr/Jy6Af2Y/YrWvzVgMkum71eQbkRbVW6sP8+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.com;
 	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=ldYxBJYl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YjvGNgEB;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=WvrfChM2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Me0SQCDC;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2E2606A322
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 22:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2E2606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9360606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 22:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9360606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=ldYxBJYl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YjvGNgEB
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id BF2EB140011E
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 17:17:01 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Wed, 02 Dec 2026 17:17:01 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=WvrfChM2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Me0SQCDC
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1071DEC0101
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 17:17:19 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 17:17:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796249821;
-	 x=1796336221; bh=ISc5Yjz9ZsKhJdamNDg0bim1hzdI4ui+2xOFTiW56p8=; b=
-	ldYxBJYl2Ij5Kf71KtvQCg4JGDpOzb0f07XHX35Uq+gOKZwYjPpa72V8S1jrNp1+
-	FwKolhSgDwW9/AcRo+jilLkZFVTTZEK1EHVrHapi5xqY2nGJuOZKWj59er9yr86Y
-	+qcHOOTHe1txTQilIbYh7QFgyw5P2sm6BrTixhcaSNrIUI9dTvv2RRhJ8yvYrjGv
-	tEGU7Haj1fB4v5ghqaSnaoDaB4l7uBQqs8feHsaeD5OyNY+OmJCHhu05By7qW4LW
-	qESddFZzEniUEreyqfb2kwcuDKX9kSXINQdqBAkZBaYZRPl7N0YT56pVaesjOM+/
-	psZK5dkNZPjLQQDsZquTAw==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796249839;
+	 x=1796336239; bh=iF4b9q/oRL7DtgWtAheNjjow5xWQZNIHNlWH8eqF00o=; b=
+	WvrfChM2gXPWZx+KizMJfgN/NPmmt6FPVOC7Fi5JKi2oSXOHbPoOtgROiWLFGTpN
+	+h8H9A1HamLO/JAuAJPKHIxd2Chpf9ya0CEkFZyCNngrwCMWweJSDNLnNCMcaAII
+	wpZ39o08NmLQArVTNCMVTx+IL5x+wrHbvwidkV/gorJaqG4wbI9qmczrPbUAPsZ9
+	ue8qS2mGgxspG5K925HslhFZCrR2i8TpwqiSxYBH+sVdVaksUCsgo8Z8Z7DO7F26
+	vJgaCbVbdjc2rs31iWmQUS7xNEopgj9vtClfv00sBzuenkwRIAhgj+iKMRSWsdCD
+	azHhXOtU9XgOT4a7756c9g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796249821; x=
-	1796336221; bh=ISc5Yjz9ZsKhJdamNDg0bim1hzdI4ui+2xOFTiW56p8=; b=Y
-	jvGNgEBHNXCcuEITAg0ZuZr1Q3g2YyosNuCnvH+hWq9j19xalMCd49kFpO+zNmPY
-	0SjPPTK0oqoEYFNtGozurCmHK+U88v/SD/Ud7ptXhonizQc9vVl0undofK7gPI8k
-	jNuI6QKpfu+Jzg8guug9puI8kbd2WYR0vePUz7hNU3jt3sjNh3Wqw1RjrsZCwRY6
-	Tg7SWBYqaTPP51y4qoxCyCrSAxRgzDobFUQRGidoFKsa3XQl4Khcy6OA/9q1stgJ
-	uuFYRMAgKvXHxXgHCClPJ1JpWFgs16gV6TPc7siChYPry27MObzPHeMCWUHM0/mf
-	BZ8A8Jdy0tnNpsKwEQ99A==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796249839; x=
+	1796336239; bh=iF4b9q/oRL7DtgWtAheNjjow5xWQZNIHNlWH8eqF00o=; b=M
+	e0SQCDCsYtXEIIztpoAWvYTINQulbKVGj7I+yJ7+xvU+lagikaqhKVDW03Ejnzn/
+	2YlqJlc8sh90yQ63xWCa739Lr6vV9pBOqowVv0n5TG6110ngZDFBvgtrnegEFcPc
+	hYB3OpWQ+44jc8S8zQUTV0DAEvuIJm9uLquldn1cj3pocmN58ImiGYmslr7b6iMv
+	WF8UtoPiVWU+gVZ6SSy6BhkCJ64w2mxahOH0uPuAuJaAMwlWSwGjRIIxcMt4NaFP
+	Ys2j/sbZq6u8OBt+ymoBfsz+ch2fogq6uBx3YyBoODKPO1hf/2GI1hPUd1A/lfRz
+	+CT3FLA4iFcJaR7iqJ4+g==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796249821; d=fastmail.com;
+DKIM2-Signature: i=1; m=1; t=1796249839; d=fastmail.com;
 	mf=PGtyaXN0b2ZmZXJoYXVnc2Jha2tAZmFzdG1haWwuY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:jVeBuTM6iV6B6CMmwFEA8lN/AowoSY13VYCHgqdy94nhYTj
-	Ir2uJlYAFWhwenM1hzJlBocRvPiJ4IIYeFXlzaDR+Cw3sOjrnBVjy8GUbdt5CZmf
-	Sk86cfNwmCQIlE6jsLS1F0mnzB2FrlKQZMb/PG+xpPrAwOYv3k6+7Jvjh4N+U0wT
-	tNI+pXb/18Y7fu5FPhfHpR0BNauY4aBCL39BYcDcnosDzUPVlFQ+//Glxy/gJQPA
-	M95xZSP+/+/SBvhU5w5HIPMSe5nyyYDWJa2u8I/n0y4nNsR8cmo3f/AL0969Rfgy
-	x35tsjvWAefk1Tv90ytleyC4r9D4Afq7aI6kPXQ==;
+	s=fm3:rsa-sha256:asmtCUR897jj5aw7N7vc/1N+YB6NxTqEK0HnH7H5JmPLkH4
+	MolZVSxAsbphc+6Gu5tx0HQN0vGS0GeqzYDhqSLE6tAeBa2e/xG1t1AaOJkH2/dQ
+	l/WkpLsVXpHtv3c8JwfgdYV7d4V3dShr8IieOHYDA2pH0dwOEJuzV04Bl/vwOPYj
+	fbl3Mh+ZpYJMxVR5JTp+lYJoCBMxzszJsx1D/ZzDRJTkSPXK4EVsGb0BBoi79YAA
+	xZ46R2s1EapEEwMtQTMzEBZvQNeBUxuQgz/9oHIJVW9zLKzCOD3etIm+R3MdAERp
+	/jnUjfDWepdNF5+nLHdP1Rl/vjn/7EiWViFe2Zg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mwdYo5aiNdGNnktOv1yLIc7rCoE6JimEVprdrLqGhsw=:SnQ2WgVct7bk0mnxVWEcfjxxLbqEKpx9rqIIfHLEWmY=;
-X-ME-Sender: <xms:3ZgQayi67e0DdKfMbdL9ADLTpT7shlk_nSSRUzmeI1q0PbrgIdhE9aQ>
-    <xme:3ZgQa5DS6whOBvzSQJ_Wli24P8dTcQ7bfwuHiqE4KnCRBhTUc1-U5nr7ZXgcLjcFd
-    wxTB9gBxvagJRwraagHl1BYnh5dU-aDLcRLve7XFR4kNYVqLEvou3g>
-X-ME-Received: <xmr:3ZgQa3v9nty2U-DYkEyP1mrd0s8XRYdSYorSURCnhked9owdzNy6o2ZVF-daq22O1acHh-shttEM63o5yjb6hICOEmVQVxkFZM_4hIEw3T5p_Q38lWxKhSY>
-X-ME-Proxy-Cause: dmFkZTG27Ml/YuSbYnCd5JfQbPXRQsveRIRnRksGK3W/LMKAsg7tBv5xwlO8/KksamYNW/
-    iaaKP3oAF70H25kF13D9XP9asC4mTz66qiN2ekbjQni/1V5SKngH7OykbafzvIp2k1txrV
-    iU2Qlk79MVlt+UQ40uFaD+dCjKdzm8vWS7hBPA8UKTNOHj3RAEHslasbvU5RgbvhkgQLon
-    2fsSERldBhZsD1m3LtSz8q4M0mwlkdxCA2aPR53P7NphBgvwxbeWt1QfUWXhL5S8eJlG0z
-    0aeceOPhfOEXVtZ3+b7l6rUjx5k2E3z8PEH7ivaFghW5xw/Qlr2Sizzk3XlIm8tlPD6CWn
-    AxV58gGmwGn5WRI7gO0FNvjk54STPz4Ly4kEWfKKiHkg4YXTVpqRtOvVOXAyMQ36m72eb7
-    2ku3VBC0LMZvwIOrs82JntkD6vazIyby6J79hPetP3tlQ+uriRvFXaJPNkyV315oJMgxLM
-    SrYFJViH01631qAVPwiHXkv+pW0b3TfwwMGZCAutwnLYty9ZENefo7hV2XHIae8p7vN6gs
-    PWiRyy2+mYfmPgq44TQjVcDCYHiGswMOFjcYcKHaiGhMciFHpQq9uGAEHq4VzRADCcM9/H
-    KJuEmAEdLB0IvX4p4G4YC1ECL6H21b6ZDkT0cwrDMWNz/51JdU43faXbhsmw
-X-ME-Proxy: <xmx:3ZgQa2a4rEZXunguGayIWghTI4VfFZ7hkmZ8E0gu4rMmcAcoVxFTXg>
-    <xmx:3ZgQayWlBKE-qQ23MNC8awTBjJdcRk4YZhDCrqeWbH3PFtU3g7LWvA>
-    <xmx:3ZgQay56Da0TAPuAIwtk8QUWm6m7KXgSUyjFkBhsSK5Vu504VIid3Q>
-    <xmx:3ZgQa1gMfyxSk2TQqQRk1QjTSNBLHd9p56iV_Sxr1Noja3-6m2ZHhw>
-    <xmx:3ZgQa178sgS0go6LQHrFhI2tjEcizFAqVMD8PfSIWAUBRnqdlToRo8sf>
+Message-Instance: m=1; h=sha256:jLpqGTQqnqkHkJtB7Z97QHfcyJ8seyh1hsClkNpPOzU=:uCe4mk+XiIyRIkTThfAKWAIELNRlU80Cw5fVENtEoEE=;
+X-ME-Sender: <xms:7pgQa0YiuKC872p13PkJZ-yBMZr7iJLjOVdzb71Mp1csE4uld3ICCm4>
+    <xme:7pgQa1YbTQJmRf2XIZp5Z0pxB52CktcTLT1KMBkqwjHVyAueBgRbKmFPVJh4ibBFc
+    9GbFDVdHAg53GRozlO4nIT3lTWsWjqyWe5ExqWZDtaVWF5jAAGdaA>
+X-ME-Received: <xmr:7pgQa8nd9Dwi2s61_VncjLI6DZ1ad3FjQ6cF2VVZkKXqDY5AwHOU6kdH7qlJ09G-n7f4qhpR9bE1Ix5b3tOM5DOOLOF_LNQJ_eE6w3rARWJzT_tjvwRt5Vk>
+X-ME-Proxy-Cause: dmFkZTFXM3T0fZEi0btnMcYRutLPDn5SE7PUWmi3ng7TvIVlpexXbEBVqH6cvGesLHRLYv
+    Htmy2eB3hg5kotiy3t4WCPojDogrTzUH3oi0c+J5wmCL9kSn8WjggA8eL11gJOoSwUYu6S
+    ddYOHHjIbKrIkPmJEZmQCJgwPvmLC7bhheYLq/fB9H+GVTcRz5uqrTjFkJ2fab0VrL0EGH
+    KLSrqTDveKKxNltm6xbcad4f7ZGOfUPAECeA6jIYJMOp9W3Z3cdUQK/fQlkVHr53WC0SyR
+    KYEco6LHPqHiZCBs/FpWWEQ0Ye8iPoR7KpBu5VvW8S31/o6chHZn0ZJ5QeGQIMEXicI0NC
+    NKRFYhCYwN/iC7paKnlPzlRi2bHkGEW8bE8DwTtp96NmHczcZ9MDt7hNcJRnJW2dnOJxF9
+    icSd6KPeI2tv2B3Fxs8Aj1c2Eap7SV0bz1SqUFzpk/BgcDaxejikVG/PCUnESWtWDQTMZ5
+    UmGKT8WXcJc6swUPmZZpZqSFL4sIZ1vPRfwNwvlWlGfal+9SynsUCmWvX+xbgV2zapHyx3
+    oyzJL1b31iY0ZIeAKLnyfg7RibCZqsFSBzfyjr7lrBsle6hJ1P+TqvY75hPl+hlXOw2a34
+    f/KzVzK/Jjxl02NQPrBudTLI9mTJrEW7A4LQqXgEXCUBHIcaJ/PUP12RAftw
+X-ME-Proxy: <xmx:7pgQa5xNq96tLeQy0pijtt4wJzDdF602JuWBLlsHd31P-u5s56EO5w>
+    <xmx:75gQayOxQHQG2MHjH4R84sulzUT6bf5bKfxjEC30BgnWX2j6-_LSrA>
+    <xmx:75gQa1TJjOJ67qu0YJamQ2DwE0Fvkixe6t5NlN3yjD3CwdFC_fe1ug>
+    <xmx:75gQa4bj1z8VsHQcTX2FKvu4vsVCVeamjyVqySChQt9JXhHORPvRPQ>
+    <xmx:75gQa3zLmfxmM0tAgqe1dfrPLl9gWCKLecBgtw7LKua_YshhIy2GkAoO>
 Feedback-ID: i8b11424c:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 17:17:00 -0500 (EST)
+ 2 Dec 2026 17:17:18 -0500 (EST)
 From: kristofferhaugsbakk@fastmail.com
 To: git@vger.kernel.org
 Cc: Kristoffer Haugsbakk <code@khaugsbakk.name>
-Subject: [PATCH 09/12] diff-tree: flush each diff when --stdin
-Date: Wed,  2 Dec 2026 23:14:17 +0100
-Message-ID: <flush_diff_--stdin.df8@m5gid.xyz>
+Subject: [PATCH 10/12] doc: diff-tree: tell about --no-commit-id in Description
+Date: Wed,  2 Dec 2026 23:14:18 +0100
+Message-ID: <--no-commit-id.df9@m5gid.xyz>
 X-Mailer: git-send-email 2.56.1.5.g155936fbb2a
 In-Reply-To: <CV_diff-tree_NUL_termination.def@m5gid.xyz>
 References: <CV_diff-tree_NUL_termination.def@m5gid.xyz>
@@ -129,50 +129,30 @@ Content-Transfer-Encoding: 8bit
 
 From: Kristoffer Haugsbakk <code@khaugsbakk.name>
 
-'git diff-tree --stdin' handles both commits and diffs. The commit case
-is handled by log-tree.c:log_tree_commit. That method calls
-maybe_flush_or_die(...). That means that with e.g.:
-
-    git diff-tree --stdin --patch -Z
-
-We can feed a commit to the commit and read it back in a loop without
-riskig deadlocks.
-
-The diff case, on the other hand, calls log-tree.c:
-log_tree_diff_flush(...). That function does not call the
-IO flush function.[1]
-
-Let’s call the IO flush function so that we are guaranteed to read back
-a diff after each input immediately, just like with commits.
-
-† 1: The “flush” in the name is because it calls diff.c:diff_flush
+This doc has many options. 'git help --man diff-tree' tells us that
+it is 1346 lines long. In turn the dedicated options are not skimmable.
+This options is important if you for example just want regular diff
+output. So let’s mention it in the Description section as well.
 
 Signed-off-by: Kristoffer Haugsbakk <code@khaugsbakk.name>
 ---
- builtin/diff-tree.c | 3 +++
+ Documentation/git-diff-tree.adoc | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/builtin/diff-tree.c b/builtin/diff-tree.c
-index c7734f7be63..d516c496521 100644
---- a/builtin/diff-tree.c
-+++ b/builtin/diff-tree.c
-@@ -11,6 +11,7 @@
- #include "revision.h"
- #include "tmp-objdir.h"
- #include "tree.h"
-+#include "write-or-die.h"
+diff --git a/Documentation/git-diff-tree.adoc b/Documentation/git-diff-tree.adoc
+index f1e3134bdef..084be99e7cf 100644
+--- a/Documentation/git-diff-tree.adoc
++++ b/Documentation/git-diff-tree.adoc
+@@ -20,6 +20,9 @@ Compare the content and mode of blobs found via two tree objects.
+ If there is only one <tree-ish> given, the commit is compared with its parents
+ (see --stdin below).
  
- static struct rev_info log_tree_opt;
- 
-@@ -60,6 +61,8 @@ static int stdin_diff_trees(struct tree *tree1, const char *p)
- 		      "", &log_tree_opt.diffopt);
- 	log_tree_diff_flush(&log_tree_opt);
- 	log_tree_nul_terminate(&log_tree_opt);
-+	maybe_flush_or_die(log_tree_opt.diffopt.file, "stdout");
++This command outputs a line with the commit ID when applicable. Use
++`--no-commit-id` to suppress this behavior.
 +
- 	return 0;
- }
+ Note that 'git diff-tree' can use the tree encapsulated in a commit object.
  
+ OPTIONS
 -- 
 2.56.1.5.g155936fbb2a
 
