@@ -1,123 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202662;
-	b=sdRdfuYTiY5oTBXaODcrVS/3EjuxMkezfqyuHP2p1evpH7uGxC64OMdyyVXMKZuDt1ws
-	 FVAbhF/OpHXHSr5th3FIr2qV2AAclFf5ifOlXCNEFSbnYBLnqFjmPB6sHozAcnXX8etS4
-	 /0wy8nw0gN+X8PInhjDVJ0erTNCokn1OpukyHpRfTTul6OSvMdNnf9IgJoD3nLjNdCv07
-	 OPLdTSm4kNdqeV+xej6j/Uj2wDJEoJ+9AZRRWhSfXJ/weRzR7ltyvlezl7ARKj67vIYUP
-	 jJlAJFry+HaKuruJD6x6ehvSoLMQdUbOVeWEyz9TVUPviX4LH+iRefv9t2kNhNA4JHA==
+	t=1796209191;
+	b=lIptH+i03VDhDh8yVhZqLxFIVFuKizLvMl3Iy+CVR/5DdX1YQplgxb2ILNZSavsiu50W
+	 h0auRPqzzHGCVu0SWlBxRGq/hwHnLY0xCn71w/4EGRyE5PdYlJdN2lIj8ZsFboNXfop/n
+	 Q12smg2ZrbxE56ljeFHVngW4sPvzM3YZag69fkTocOiELWS3eFsXsrrp/PuHdUQ1Wxp2Z
+	 C0UyS26/WCHb43cyETDnJvCZQaBG7KtG0NPUl6IoMpo+/iY94GW1oCJaUsevyvZ66kxiF
+	 4V+K/0Y3+P0ny+QOCuagimnnPT5xclI7K7sPdp6XaTIGVcObhqfCjHVBn036vvQQzow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202662;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IvZX6FSQVcfepVbdzNSmPqm/tFLBzCgTn2qsE6gOAPQ=;
-	b=FLJso3GQ/NkwgsyKxJ3eigRQ/RcOzZtfG/GLhCltGxDT/puEfvoqb6ISwyg5ZzBAanaU
-	 rasQjPS9FAd25WKcYYwt8Rt/EA4zA0IwygVzHx8TS7mpzd0Wpz+xqtcjsdJ+7cutfAVUe
-	 IFkUNd656358MhR3P7ZeVsZfGbyNGW9vYMhNdA/qR1BkoVZpAAX1yCbrUk9BiMu0curAK
-	 qD2kRZF/4bOpRe2AfRoEdiyyd1Z18knPxhLwlQDWgFcXl3f+C0lt5tbYazZ3WgPKxWQDp
-	 m3yMtm8EOW3l1N4MeKJFZiq9LJcDK8YV3rRPltkuf0BIxTLZl5048zdR+TY5mZ9vMOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cXDNu86uitsojFriLbyosGZqcN1hUubHWvw+VFB35ak=;
+	b=wB9L3v6bbiJcKhQrtT33uWfCgj9eSJUlDJkG5BdoEs/Hfzp5aICvM4pBHkUqatOe+rFp
+	 a4v2sVFMdvci67kEpm/ZTXugK0ui3hiKkJS0C03Hpp8uds35pLKWeH4yWn/kZ58wXK46J
+	 ZlnBVBh4e70KzT5Lxig1ipkPdyaRv02UOn1ZDigxB/Ao6AUsyJucveyFmLS2HLS3kytn+
+	 qzYlKwetNuJ6bw2coWIqSrM2uZPAb7uxJOQ4ckagwheG2oQQi+KtA6cbSd0qaAHGW8WTc
+	 Zcoh78dT1GOo1AbVc0XgVEKUOe57jCSPJAjcjEMBHpcs+YWM47nFaSgOSYE/ie3ifyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Gybqak3j;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=If5zmFfq;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IT7vA3Yv;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB8E606A329
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 09:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB8E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA04606A31A
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 10:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA04606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Gybqak3j;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=If5zmFfq
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 5CECE14001C7
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 04:11:01 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 04:11:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796202661; x=1796289061; bh=IvZX6FSQVc
-	fepVbdzNSmPqm/tFLBzCgTn2qsE6gOAPQ=; b=Gybqak3jpBJG3JJkyeAojwVNC9
-	kO7i+t8M5P+dVxraGGDv7ex2oKdIX/aygdUBJMsaT9/bdNxj0xemyOtWJGbOdx/X
-	9K3M5V/vh1gQqCtPYB7EWIJesv3kgCFj0KOy1vphbwzc201lJ7rXkcu4NMhbnxQ1
-	G+JfONbNWo7QvqmYwhHBmSW/SXtwiUDGX3tQmDekBkFjDBDMvOExGTQee65tqImv
-	2f9CpWLTcZznLfN7X5Q9GYI/4iWrmpI6xemoYj+97qzZF/BWekQ8j5seIEpqUE6T
-	6pv3W57tPWioRtNsm5kyQGcbpdZgHZmj11DQnz0H8rr+ed+LDEpCuc0YwGxQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796202661; x=1796289061; bh=IvZX6FSQVcfepVbdzNSmPqm/tFLBzCgTn2q
-	sE6gOAPQ=; b=If5zmFfqhtbnQzGEnQRljZJUwlhI1D9c33OsYEPRPDyvRSuu9yb
-	rQC6AvsmUXddlxifERbq1kBidgOECnklDoHvXjzpVXIaavVyWDvKEo7wh/+JDiNr
-	kq0qMYBEonuHeJXC3D7NWhXDOp1xiSVy3gfIbwStdjZB4GFkYuUr+rlEv5CEpJF0
-	75rBlbQc7MnRqVyCeELRRQwsddUkoSdHGjY0pUrllbJtT0ZS1L7ZDN5KgpNQwmXb
-	U/1P7y0VkkaTHSGPf43JFR+4aH6zEBW4If/EjGoj/9bU/zj0ABoGmd5CVPyLCDTI
-	bcmIZGQ782ogItNEMatVMjV/n3NTVK8LNdA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796202661; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:symvkiGibOefeUtJVnmbBbrTvlVgNLmXSa1NT8XoC0qKfHf
-	PYzeiWCvQsJ4G0HsNYtz4x+RF5v49dG7beEDR/v3R5yHE8rsFSLMj+VUk4zKc5Ac
-	3YjVIl7W7u7DqxgA4m1YeHw2iaTDO2py9HxGuJj1SWLmNPcdg5YkhbpxexF2MXyj
-	pcwQ0AHiRTM75lVSNp6nlUsxVq250ZTfDoXNY5i0QavNFQ4b+YELFjH/TxwNNJdU
-	NlhUi0eXi2aJoBjNziNXUDqrH9m8rIIqz7i9U9pXO4jLlDBEGXE6+sDjoEgOOEjE
-	YxF/g2qAalsM6k6VLI3GIq4coAlPIBav46VzNxQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZQogTkltQp5rIl/3RMFYR+z8oXzbHnpJTc6A5Fqb7Mo=:TwhHcn2mjJUkzNPtoT3N+jQ8RwCgs7RDTrJd7jGZmkc=;
-X-ME-Sender: <xms:peAPa_NAew4R7QCSHiRhBcX01ZvOGEug-FcacBsFJPdPw8Hqf5S2Bw>
-    <xme:peAPaxbxqjJ9xVCSZuPQead_-tX1hwFqL06SbDwTnCOz-KwQPkF7NI3hgKw-YosSe
-    _2qShYWGeNIajdnVPcQG_Q9-7ak-wN0RsEEqzyZokoGP6FFV9cewQ>
-X-ME-Received: <xmr:peAPa7pyKLBVdPtZlrag_CIWm-IY06eCkRe8Ep6uuW_TW_RjBom7Tw>
-X-ME-Proxy-Cause: dmFkZTGOrsi6j1hLNJvEyBdx2sM0mZXgj8pA/s7LH9RTWoPTn7KA3vMUv8uz4KVu5xfx1c
-    etHcFs3F3MtwlqLEt2k0PTMdWfl73VYGT1pz0ti0EMAizOHmdZX1aoBuqYVynIccB5kZh8
-    GEoXVgKWDH5kz134GfFdKaY4yKBJ7/4CjON5ughRFB9NzFGDmIrclCIoXKbmKneibBv6le
-    eirf3qodI/DGz4KcuYCCC/aNtE/BRc68gUsY99T3OgZYEglSoSAK+oSg/ewL5VEgoO0Z96
-    rV+Zm3Y3O7NYb23pmgN6iCc5GUWBUWHbhPvVUPjExAkk5P9+J3a9jshPgc4KBksjsG5vTP
-    g99CWBk6IQvzwwVDvspaJRFDJGFK2cX3OnRaIEJXU4KP28m+zsNuXcn81Fi8YZ2ddZ4FVu
-    VqffityRFzPMzsAvECUxugDdt0dM2Hx7yz9C0Vz9/LQB45nHkf8ig8KSj02+z7gxhSAa5t
-    my+oMCOsmkHg33lywk6Jcd8hq+2PbntPlIuvkeESeRHG6ge37MMZ8UNOi5L9zz0WVAyMcJ
-    GCmBcDARXKgj+z0t025z31R6AOPVbs0rCbkZ/B4LHLdY0u2xyX1c6JMfa+a/LXlKVGwUGL
-    t9qZaZGqelhO05lv6TqJyThYQpg1BTsEmPAqr1H+MumycS3XWcP5rNKLf7Qw
-X-ME-Proxy: <xmx:peAPa9Z4jlDYN6exR_0fZFj0OuwRYTuH7WK8DEaqF1LRoOjJu0pJVA>
-    <xmx:peAPa7Qy47DrwJ9CwB58J69DbfbN4_YVjQhiLncunMRvIhGTZEMFvw>
-    <xmx:peAPa87Py1CqEcCJLMXHilozReimdHGMe4R-8968SMDxv8iRu6-tFg>
-    <xmx:peAPa4yYNSdVikPsU7TwGqQnTsT9tcJWGWa1myMwMnjKO_Fp4a_h3w>
-    <xmx:peAPaxA-4GyLvLDnz2gpdOHziL0VYrMa-zhfmtBjSs3BIRoNMMaxQ9Nm>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 04:11:00 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 1cdd7a04 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 09:10:59 +0000 (UTC)
-Date: Wed, 2 Dec 2026 10:10:56 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Toon Claes <toon@iotcl.com>, git@vger.kernel.org
-Subject: Re: [PATCH 6/6] packfile: skip closing packs marked as do-not-close
-Message-ID: <aw_goIRqH1cvPsLF@pks.im>
-References: <20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im>
- <20261120-pks-packfile-global-statistics-v1-6-19beb83b145f@pks.im>
- <xmqqo6belyp1.fsf@gitster.g>
- <874id3sjfj.fsf@dev.null.iotcl.com.invalid>
- <xmqqzeuvicyb.fsf@gitster.g>
- <aw_ZErPswHh2Trcf@pks.im>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IT7vA3Yv
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so11842169f8f.0
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 02:59:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796209189; x=1796813989; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cXDNu86uitsojFriLbyosGZqcN1hUubHWvw+VFB35ak=;
+        b=IT7vA3YvC1PlAAJOa0N4jAP4oClP6MDGmb6NxMycNBM3vv0w/tropMU/OnSvA1zpbp
+         WUwItw849kVV7xZ63oYMvCPu0JbrwNH3gnOpWCvROubNJImdrqrKXr2eZ+K6BEc7yAHr
+         h5Mi6gDmCVDJdOp8giWSN1mRuqad2QGYxJ026gtDunUIu+4hOLZOIeN+wqCIy7LSfVHZ
+         R4bWJNyD7LnKyN+0Rqm4pGBgjINg6F8cRQ4hu+fWLU8YvFLrWH+0CGHFJYiWhCRQMNnj
+         sAM25BQmAAWYsoMFZSLMXcrVNppxktp+ddbKU4albDBChOcR0XjyzkFKYg2XjaJAVXvI
+         9FOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209189; x=1796813989;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cXDNu86uitsojFriLbyosGZqcN1hUubHWvw+VFB35ak=;
+        b=0/sJey7k9GngnPw9Mq/iqAxu0qqED8OAi3uSv4rO63qaS5zKA45gqo9gZSeCnQpUjI
+         hjUXVe4eTktgMWwtoCBZs/NkDFrEe9+d6/7MPknIKkKtYWgtXgP/I4eiwsIarJpxgVXc
+         7SACQRH0in1SQjKdEpLotAQ6PofbqcX4BKAUdEG4vNNCYQRkJpeSBXwywcYmCcjvm7oP
+         NAUL8wcmA+2mw3Np6nxsgRSbCV1wOH/6aPbotU/fliGzfXCeBV2zWFb+r8wFgKYsYxmG
+         e0hOJAXKznFQgZe/Y1zGAeI4nzvGHJ3wkUqRDViUgVa7Ch52LdC6KDeH5I75Vh4nge0K
+         ckJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTBythkoAZDzthT5dMfpMGdM/MbFphgaT8d2fEULAWN0X6FDm8S4SCzHRM430mmw5APtg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z90XFQRDoERbyq3L6zZfQyYpwWzBxBxTD4oTe9j795KLhV8q5pU
+	uwB3BSQiDj8LHvAExR1IXbADgdWSr5l1cmu/Myf32iupEzRvKqd91Rwd
+X-Gm-Gg: AZFdTZfgEt8DZINT7x5IJ1woofcT3D8hwpBwLo+/TZ4hzY35q8sJ3DhhSRZ6OWkgw1c
+	Hiz/9bs35djMbm7ARLOcunza8TmXnnxRkbtA7P5+RXmSmVUemTQ5LkhoeqZZGQ0WT0vnPSdGz14
+	GVfL/iBqj8aaFIMM5XcCURjgVqC65lt9aqgkEyV2z6DA7+XpJKu+XnU81h58etnlZXkXCzn9I7h
+	lA+rgE18rSo83cbVfrAUW1/J51KLzh6y6DS1LKJZBUHWEBCmos+0EQSCZ3UE8BI/DOMcMB0cVCR
+	7MQhA3D/jDBegXO72yyB3G5lNX05A/7Gt5XeFqt17Uzia9V4j08zPyy+9v1a2isjF0gFYNkOyKQ
+	QpYjlzKs4P4aJiqgJF6MoclARI/PML3RgPNIspkvAesakcVPEwzT4KfmxXEPQ6OMMYxM+N7DJeI
+	LmZXufQGuJcvkxOW36BEWEhgOWKQ94KN8W6g6+SaOIX0Sf+JEVsgTvNfsazPEHuT9jR1KkKj9j7
+	Du5JRNlUa5KjuDWDdmOHeyZTs8GUMWEJdpaCjq1EAr73+ub6NozC16A5+VhJ/mfN2bx9QClowy3
+	sWta2N/JHCs26d7geJUbHSPh129K8HvG1VCtVW9yH4AX/8ahztESb6H35EvHCaBld5xCxh2ZR+Y
+	ac8krhQ==
+X-Received: by 2002:a5d:5888:0:b0:4a9:4dfa:c151 with SMTP id ffacd0b85a97d-4abb683b6c2mr71017440f8f.26.1796209188835;
+        Wed, 02 Dec 2026 02:59:48 -0800 (PST)
+Received: from ?IPV6:2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f? ([2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2e6dsm73724264f8f.6.2026.12.02.02.59.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:59:48 -0800 (PST)
+Message-ID: <e526719d-7442-4641-bd1e-10529108efd0@gmail.com>
+Date: Wed, 2 Dec 2026 10:59:47 +0000
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,66 +93,157 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_ZErPswHh2Trcf@pks.im>
+User-Agent: Mozilla Thunderbird
+Reply-To: phillip.wood@dunelm.org.uk
+Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other
+ worktrees
+To: Patrick Steinhardt <ps@pks.im>, phillip.wood@dunelm.org.uk
+Cc: Aniket Gupta <aniketgupta3001@gmail.com>, git@vger.kernel.org,
+ Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>,
+ Nikita Bobko <nikita@nbobko.com>
+References: <20261123103911.98860-1-aniketgupta3001@gmail.com>
+ <20261127173252.7794-1-aniketgupta3001@gmail.com> <aw7I-t56lb5S1Z49@pks.im>
+ <3d2e9653-87ce-48f4-a154-2b5a1a31a84c@gmail.com> <aw-5UoMbP0WOg25l@pks.im>
+Content-Language: en-US
+From: Phillip Wood <phillip.wood123@gmail.com>
+In-Reply-To: <aw-5UoMbP0WOg25l@pks.im>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 09:38:45AM +0100, Patrick Steinhardt wrote:
-> On Thu, Nov 26, 2026 at 11:56:28AM -0800, Junio C Hamano wrote:
-> > Toon Claes <toon@iotcl.com> writes:
-> > 
-> > > Junio C Hamano <gitster@pobox.com> writes:
-> > >
-> > >> Patrick Steinhardt <ps@pks.im> writes:
-> > >>
-> > >>> When closing a packfile to maintain the maximum number of open packs we
-> > >>> completely ignore the `do_not_close` bit. That bit is only set by
-> > >>> git-fast-import(1), and as that command allocates its packs manually it
-> > >>> wouldn't add those packs to the list of all packfiles, and consequently
-> > >>> we won't ever try to close such a packfile via `close_one_pack()`. But
-> > >>> that feels like coincidence rather than proper design, and the result is
-> > >>> rather fragile.
-> > >>>
-> > >>> Skip over packfiles marked as do-not-close to reduce the fragility. This
-> > >>> should not result in a user-visible change in behaviour.
-> > >>
-> > >> Hmph.  If the only user of the bit does not care that this codepath does
-> > >> not honor the bit, perhaps a simpler alternative is to retire the bit
-> > >> that nobody else uses?  Or am I reading the above analysis incorrectly?
-> > >
-> > > Before this patch, there is one user of this bit: use_pack(). This
-> > > function might open the pack to mmap() it, and close afterward, unless
-> > > do_not_close is set.
-> > 
-> > Yes, use_pack() may pay attention to it.
-> > 
-> > But my point was that use_pack() may pay attention to the bit, but the
-> > bit is set only by a caller that does not do use_pack() at all and
-> > managed the packfiles itself, if I read the description correctly.
-> > 
-> > So isn't it an obvious and simpler alternative solution to remove the
-> > code from use_pack() to pay attention to this bit, remove the bit from
-> > the interface, and tell fast-import that the bit no longer exists?
+On 02/12/2026 06:23, Patrick Steinhardt wrote:
+> On Tue, Dec 01, 2026 at 04:37:37PM +0000, Phillip Wood wrote:
+>> On 01/12/2026 13:18, Patrick Steinhardt wrote:
+>>>
+>>> I'm probably missing something, but the way we handle `head_target`
+>>> seems weird to me. It is getting resolved to whatever we have checked
+>>> out in the current worktree. But do we even care about whether the
+>>> currently checked out branch is used anywhere else?
+>>
+>> It's confusing if HEAD gets updated in one worktree because a branch was
+>> rewritten in a different worktree. That's why we have checks in "git rebase"
+>> to avoid rewriting branches that are checked out in other worktrees.
 > 
-> I was kind of torn here myself. The question is whether this safeguard
-> buys us anything, and how important it is that we indeed keep it. I'm
-> mostly worried about a future refactoring that starts to reuse more of
-> the machinery of "packfile.c" and that thus starts to honor the bit.
+> Yes, but we resolve `head_target` only for the current worktree, we
+> don't ever resolve it for any of the other worktrees. That's what's
+> confusing me. Each worktree has its own HEAD, so we'd need to verify
+> each of them separately, don't we? After all, rewriting history may
+> cause us to modify an arbitrary branch, and if such an arbitrary branch
+> is what HEAD points to in the other worktree then we suffer from the
+> same problem
+
+If a branch that we want to rewrite isn't checked out in the current 
+worktree then we call branch_checked_out() which tells us if it is in 
+use in another worktree. The reason we special case HEAD is the when a 
+branch is in use in more than one worktree there is guarantee which 
+worktree it will return, so it could return the current worktree and 
+we'd miss that it is checked out in another worktree as well.
+
+>>> What I would have expected us to do is that we take the list of pending
+>>> ref updates that we compute in `handle_reference_updates()` and verify
+>>> that none of those refs that we're updating is checked out or being
+>>> rebased/bisected. But as far as I can see, this check here comes before
+>>> we have even computed those ref updates in the first place.
+>>
+>> We need to do the check before rewriting so that a user running "git history
+>> reword" does not spend time editing the commit message, only for us to
+>> refuse to update any refs.
 > 
-> I'm not sure how likely that is though. Overall, git-fast-import(1) is
-> quite a mess with regards to how it writes its data, and it's completely
-> incompatible with pluggable object databases because of that. We want to
-> fix that, but that's likely going to result in a large refactoring
-> anyway.
+> The only point in time where we _need_ to check is when doing the actual
+> update, because this is where we may end up breaking the user's working
+> trees. But I agree that we _should_ also check before performing any
+> rewrites because that's simply a better UX.
 > 
-> So... yeah, I dunno. I guess it's probably fine to just remove this bit
-> altogether?
+>>> So we're verifying the pre-rewrite state, not the state after already
+>>> having performed the history rewrite where the ref updates are now
+>>> pending. And consequently, I think we don't reject some updates that may
+>>> happen in worktrees.
 
-I have spent some more time on this now, and the result is that we
-actually need this bit because we _do_ call `use_pack()` via
-`unpack_entry()`. So dropping it actually causes a bunch of test
-failures, which is good.
+In the current code, we do at least two revision walks (one to look for 
+merge commits and the other in replay_revisions(), the "squash" 
+subcommand walks the revs a few more times) with "--branches". There is 
+no guarantee that those revision walks will see the same set of commits 
+so that problem already exists. We'd be better to collect all the refs 
+that need to be updated and all the leaf commits in the first walk, and 
+then pass the leaf commits to replay_revisions() so that we know we're 
+replaying the same set of commits that we've just checked. We'd also 
+need replay_revisions() to give us a mapping of rewritten commits so we 
+can figure out the ref updates. Having a list of rewritten commits would 
+make it easy to support note copying as well.
 
-I'll adapt the commit message accordingly.
+>> Ideally we'd find all the branches that we want to rewrite, write those to
+>> "$GIT_DIR/history/ref-updates", then walk all the other worktrees checking
+>> which branch is checked out, being rebased etc. and read each worktree's
+>> "$GIT_DIR/history/ref-updates" to see if there is an active "git history"
+>> command rewriting the same branch. If a branch that we want to rewrite is
+>> being rewritten by a command running in another worktree we'd remove
+>> "$GIT_DIR/history/ref-updates" and error out. "git checkout", "git rebase"
+>> etc. would also check "$GIT_DIR/history/ref-updates" as well. By writing the
+>> list of refs we want to update before checking if any other worktree is
+>> updating them and removing the file after we've rewritten them, I think we
+>> avoid races where two commands started at the same time try and update the
+>> same branch. 
 
-Patrick
+Unfortunately it is not that simple [1]
+
+> I don't think we necessarily need to implement that all at once
+>> though, the checks added in this patch are a good first step.
+> 
+> We can fully avoid the race by doing the checks when the ref transaction
+> is prepared though, can't we? Well, with reftables at least its trivial.
+> With the files backend it's a bit of a different story though,
+> unfortunately.
+
+To prepare a ref transaction you need to know the new object id. If we 
+want to check we're not going to try and update the same ref as another 
+process before we rewrite the commits then we cannot prepare a 
+transaction. If we want to handle this entirely in the ref backend 
+(which I agree would be ideal) we'd need to be able to say "check this 
+ref points at this object and lock it. I'll tell you what to update it 
+to later" before we rewrite the commits and then "here are the new 
+values for those refs I asked to to lock, please update them now" after 
+we've rewritten the commits.
+
+Thanks
+
+Phillip
+
+[1] If we have a history that looks like
+
+	- A - B - C (topic)
+
+and run "git history drop A" and "git history reword B" at the same time 
+  we can have
+
+git history drop A			git history reword B
+
+collect ref updates
+					collect ref updates
+write $GIT_DIR/history/ref-updates
+check other worktrees
+rewrite commits
+update refs
+remove $GIT_DIR/history/ref-updates
+					write "$GIT_DIR/history/ref-
+					updates"
+					# At this point the refs we read
+					# have been updated but there
+					# are other rewrites in
+					# progress.
+					check other worktrees
+					rewrite commits
+					update refs
+					# This will either fail if we
+					# use the old value we read at
+					# the start, or overwrite the
+					# changes made by dropping A. We
+					# need to re-read the refs after
+					# checking the other worktrees
+					# to check they are unchanged,
+					# before rewriting the commits.
+
+Another thing to think about is what happens if we run
+
+	GIT_EDITOR="git branch feature B;:" git history reword A
+
+should "feature" be rewritten?
+
