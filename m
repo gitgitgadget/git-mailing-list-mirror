@@ -1,119 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247909;
-	b=KymgRe1o9FaEsxbVIQELoE9yXNN2qAZc7hW0DoSZZ08BwgQcYVVElVeourLqs/T24QZH
-	 TvjYOQao89WE266jbYF2oyLUD9GWp/XoraGrj77BrnUXmTIQL5TbdIRSMfX8j1YR34St9
-	 uHJBz+3iR3aNAsW9G55UhkvPUao3p8ay8bMVkzgUtpc8yyALHLjVWNs0J31m7hjuHhELs
-	 uJOm8vZiYQrfX4ZkaeOOTfz4FM7Ldc+wvcY3M34FsmxIn6LYTXEZsgsEyh13yZ04utkld
-	 oB5u4qWelGN/Rynvk7ab0rLYEaSKX18bcTkDJk5uDJRGaVNlQS+hTgDHg4nD76NeXSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247909;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=S1R0vKoqHTQxRTN1ajFXWXLO4KxVVRUHLUme+RfwnbQ=;
-	b=UjgVBjBcgV0hQOYXToeWw46P9OUs+4PviyoPPkLfOwhZUICQLbXpXWSxrjLlI3cyWVbJ
-	 bHl13fwINnUeqMIMCYR3sn89HXBBw+SQsCAMBmI7WxxJJHsDkhCMlQ/0S+gA6vkiQxNn4
-	 diemZGdrazzFS3K6eTc0XY/x7JcwxsPW+R/zV71PMwqSfD9Z3rFT3YZ1kMd0nIyOBYtLq
-	 rE1edBcJfKtuUnFAMBsmYMJa5tXbxxjGp5fQictTL8dIy44U+AOjpC816A0PsWSaAvX/6
-	 AoYCBuBsdA3WowntmDkE8oIu8x7vS6ljVD3LVbz8VErlVyZDvRgp/TngKt6dkL2F/wA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b="MXx/GF6O";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="pZbP/ZQQ";
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796248409;
+	b=FXfA6Hx4OhP+E7YFsJYgVOWMVP6oKWm+4YgplCJvVppu5hYgQKKPu0V1we8xzQEPigqf
+	 1OjpmIFUpQbYZDxb790n7/soBjCzPpKIZSSYqt0wGLhN9gegn08hoVKZDWg9xkEZ78uAV
+	 IPK/NW3ecKNlZri4jjPXXaru5+CqkTQDOVjjCC3ZFlOs9zXrwx1S1eRywfKmatXFpBTED
+	 coEN0uoVBrjaGukIFuo4pFYMrE7XZajKm330XJFtzw9ketpFGMDcVxn2xnD5V05KNCQyo
+	 Ubai4Ts4E6HqtfPLe4uCcYnIWau+I4xj4ywWPuWGy1RFjXGJNN3QnZe+Jkjv28Mkb6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Qk+SGiEpWZ2D1VdTAtViX+unNvqkKaIyWTANAdSeG7U=;
+	b=h27KSakgvvYkFxaEml20CIbDFQ+w0E08gv1XpSUBFFajeHGy6gUCqW/8yZd/BHJAEjEa
+	 45TRWLzNf8hHP9Rbo6urVD393VLSMk2lawyCiEGBDEETKGqksbBCy03biN8tkHQLlHNGG
+	 mrSKAL2fIlZN5dLaj6N9K29BmkpMos5y07TeT3B6/mx2/NR+fJsUQQP0J659e4EvCm3As
+	 bKB3Vca6PiVYQYlk1m+XCvIae1pvqtoBxUsZoYl/JMASXN5XsnqEd739RoAjhV3MB50XL
+	 lHz3R3QT450LEm1BL+PmwreG37F9XeG3qMBJ7cVpBmJfMtWeXC4vwb3qkzAShV1/81w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EqMe+/++";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D50B606A32F
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 21:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D50B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0F6606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 21:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=MXx/GF6O;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=pZbP/ZQQ
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 8FB571D0020C
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 16:45:08 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-03.internal (MEProxy); Wed, 02 Dec 2026 16:45:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796247908; x=1796334308; bh=S1R0vKoqHT
-	QxRTN1ajFXWXLO4KxVVRUHLUme+RfwnbQ=; b=MXx/GF6OG3WWiGWrIvnlwyxlT5
-	YhW/dlpmUwPYOOKVK2meQhZ8YQm1cWnW+sy5lptdd5qG01pgVpW/psD4YXFEzHo5
-	yukGcJqdis4HkYYc9GJ18iS9YP5g06oSnrMBDA5+KF8RnIN8TDz1LEvqxzVHXPj6
-	abSy1KKgJ69R4lQGg5VzhzC3y+ToD0xCbV3Wzmz9DDy5tc+7UUbuujflyWPHdiIM
-	PXqj01UyqLmDrYxEHNuDbbqP1r1uLMStS0rEPD9a91Ejkg67Zy5svWOkSashyokP
-	8JWxJtCI8IbhflI535338fQz4vD5nkFPPi/vxBAlF3Es53wlxU565sV0OQyg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796247908; x=1796334308; bh=S1R0vKoqHTQxRTN1ajFXWXLO4KxVVRUHLUm
-	e+RfwnbQ=; b=pZbP/ZQQnFHKiPFgSem1W1Xah0eP1nFRcDZJ3kQAh/d6tvSWU3b
-	Uz3W0O9T6d+AijS7Qtk7lsQz3dQYsP0zY55JMpiTz9JVOoojkuXL1MCpLRPPvbi0
-	Tz5ZUvFUXHG44RGxj355XDG3O0lODk9uzyAB6NhP9C/QQClw+B5UVHwR8/UAFyIl
-	K4mVUm0BKzhEczE19fAA5sEw+q9/YxvoKGRag2QZAinDwXVD8ZlA73b2Gj3Bbpdz
-	NV1lSzKFzFmZaCVCFPCZaA3VKZFekdRQT31ToZ0DP7BXiP3GopJE2DQ44h4wP6Sx
-	d2MLIUbsuVPRcmWgkN6KDDc/zL8Fxb69gXg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796247908; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:j4CZcNaHwV4u5hHo4WrtXKe9JjUZoV092Ii1KHjp0sPRm07
-	ClFQP24a3RdEuaEq+Tw+ugU1ZgGYkyZhuJ5Gunon4yNpe3zKs5cfxXCgYYsswezb
-	Auqut7Jp3k9Z5UZHGabZIuwvDCw7VF3eDlFBREGQAIzwG1wWnm5aoi6i/niCx62R
-	XQ/4TuPvdpxJGY1GKP+nH+CqPyOZBeEHqD6yK3JSCmqrkpoesQn1jTyUEiF8HvWC
-	UWIEAxieL7a1gC9XIquKt+XrSNHip9KXFvbi8OlxECoDPcK/WgZtlGFYnD0rOBZB
-	TlBNqg83WXv4QoiOlZ70V8jfluSihirJYU6kOgw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:RQrNqA5MdfUPSJrwvY/9bC7iwdFCRXTQVYInnRZfkyw=:x6SYsZGPMAV0pd+8sp2EDmjO3Y1SXDKNkEi08IhUxhU=;
-X-ME-Sender: <xms:ZJEQa8gIo50avWhP4A1WNwqD40_xvOhyvyr9EWXjjfyseWPwz7-G2A>
-    <xme:ZJEQa75T2ztKCVdcEWEcU0sm17WV_m767BsjhCbF1m1dzJMbPmABp9ulyS7Gj_Kjl
-    nYhrvkrnZeKlMbTyfndt8juHQkk90MGa-gOhmhXK64PHUtsxlWJRQ>
-X-ME-Received: <xmr:ZJEQa8bu2SM67mjwkShI10TAF5QfT0o49Oc1q4E17RbAGU8AH6pDkpFxo4cidk53KPmaFFoHbKE5ZpUvjZF3dDEajlpipIiY1w>
-X-ME-Proxy-Cause: dmFkZTF1yO1eaSGTuoP1WqKHeOWP6O/rlCKS3rRUYo+PNrbmsonvKeTa7d+hszN2LKnpBl
-    ZnuFUcsSwQxtIGVVDcg+V/OA3+2p7A4lY1ziq5agPq+iT3S0t/QpPK8C5YvgorBtTWPKtZ
-    zFSda7j5sELht5aK+lRb86Mdy2Zh8QOUuDZXlJGrDgHxzBGt6nwNlnQwDCl38fWiN/kna/
-    hm+WOb1B2UL1vHG91RwpyxuSRsNmAehWqRApFEpJQW4wPvpe1Denkc3di992i7Cc/FmKSH
-    72veOvllkgTrX8TaUqn3zS7viegMZpfsnnAqhkWgyEC20Ug9na1SkGxKDfLygcsfY8lrOu
-    huavevLFoMMBOfUxHskgCwWlS7L3K7NvwvQ+VZIU1SneOq/bikWHfE2TMlLhP1Fb4IlAGU
-    8CKkYYQF5GocJcG8oY1DtzJ93XUNJmhTQfAcevx1xJowDP7Z1mVwtJZ+IEE7ZoGnNMevho
-    fQVk3rDGk/KqoPw8e6p+fn2PRL3j6IQP00VZcdvcWHHx1shlOVQ/ogSUdIBuy1QFqtbpp1
-    SlzxpunF9BwdaT29hupoYy5ZZNEcBzcB3rFvi0zk4zplkJHUgLNasWg2ejfLWZ/ZRxv8yI
-    PYDj3mKCB0ZshOXmaD9EQWFCWD56biEklSzWzGbb9GKPrWgX1S6a2iQliE8A
-X-ME-Proxy: <xmx:ZJEQa464eWjcoMm6_CnWYO7Me5l0pvjEuBMhazTMwJEL8x-111XCnA>
-    <xmx:ZJEQa3DloFP8VkQiGwE5oQX9WnNbNTFloTELUu5hqWNTymXVSLrVjQ>
-    <xmx:ZJEQa2eq4NC4YkZPVYQczgtnLGS4hWC8i4U2lXpvcNF1PDzQzDkCDQ>
-    <xmx:ZJEQa-Jf7ofuLg30J64CflahepAooBBcD5bD24jbI_6v5Z0w7Xu2OA>
-    <xmx:ZJEQa0IYcWo6sri3tSy8UuaJIPZ-DQRYHtvSBfqeMqFWtxmWC5THp1Yv>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 16:45:07 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Wyatt Holden via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  stolee@gmail.com,  wyattj.holden@gmail.com
-Subject: Re: [PATCH 0/3] Make orphaned commit checks configurable
-In-Reply-To: <pull.2264.git.1794337920.gitgitgadget@gmail.com> (Wyatt Holden
-	via GitGitGadget's message of "Tue, 10 Nov 2026 19:11:57 +0000")
-References: <pull.2264.git.1794337920.gitgitgadget@gmail.com>
-Date: Thu, 03 Dec 2026 06:45:06 +0900
-Message-ID: <xmqqcxrjz7a5.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EqMe+/++
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-702dedeb70dso7838786eaf.1
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 13:53:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796248407; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R9/+CfDYsxi4L0IIsQbqjpRQWxC+3PNPf1+vvFlIVos/Ah6EnW091FvNSpuFxwivWZ
+         n7Y1B2lp9Ssf5tVhdUJ7vap0aS9YVgZzl3HTddpEGjJh6oL5G/HZKspJbGiP8ubFvP45
+         nwUqM+pmXpaF3s/0XN3t4fneJ9V2/RiaJUy4esafhNLrXtN/uBqy9D2kLsDP3aZrjnUy
+         QEsrjT8eES7+yPimcSIZRklFGFXjuuKnwXi1J0jRVFXYXyq4iOmJkp9XlW2yaX8gkjaD
+         k3iANie85wwfBQq682Ykkb70dkyoVrncemjVPC7Cq6usoIxrTbF8ZwlzSQSdreUxd9v4
+         k8aQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Qk+SGiEpWZ2D1VdTAtViX+unNvqkKaIyWTANAdSeG7U=;
+        fh=tJbo10YBDfXJfl6HsuXn4kwyWC0FAZokToz0LxBhLo4=;
+        b=HXFqt777a4YeJM9afkb5LfLsDdzydY/qP6P660t7H06p8mVcdizY55lwJ80F5ozkmb
+         IKwiIV5Xdsa5dM4BgTPpRvyCcQ5MhWwhN2PUTlYeSJSXMd7B6M2NuZPQSDfQ6Vrg31NX
+         z+EIxrGSaYwfBzzFMTo7i/RfEnde2e8XuR6M78B206SOpTgVl3HE+xcAoUhnBHPa/vqG
+         yKWFJn2nOp1YWbzaNupuf9br98s3hwQb9XKcLZLy1bWwt1+NRBtSdpMUDIZidbeMCTBs
+         +AhRJDpIEiVREYU5w7vat4WFkv7IXV8CnRRp5vJpl/cvJ3pdOlFsW3qMsxZw3sYUcZmh
+         gu+A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796248407; x=1796853207; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qk+SGiEpWZ2D1VdTAtViX+unNvqkKaIyWTANAdSeG7U=;
+        b=EqMe+/++7wJcBCiMJXzdM9Wq+wiKVIg9rHtOQOxzUmlsQU98n9itg0H60nLVwfPBOp
+         KzsOEXP9a+Ddje/TqgtvDqDL7r4rsgfE8N5nxYHomBaU0rncsBzW112uYmy6jlyBXl0k
+         Miu/yEY4t44n3b0Gi8dGQpCimM4xzQJAinlhVOSbQ40S2wITHXJ8qw5ZO9Ypo059qICg
+         OHD1Sr1mhByKLPJ4D6xaYTanglCt9bsv6q+D0hI1gmDwvKVwHRVL8JyIsByAtnJGUN89
+         9SA6jWIQkthNmjT6j6iB4HvSAN5GrQkqfGQWfD8fdKYceLySR0TtLRoUKe7Mu3gJ4gDV
+         hb3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796248407; x=1796853207;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qk+SGiEpWZ2D1VdTAtViX+unNvqkKaIyWTANAdSeG7U=;
+        b=Y3C1xoOoRtDydp77GbA8zT6S+uikx2vC4pXvzwVrZ+AgBMN2/3vXAgz1+Ekb+EsbWK
+         GMxJkjZulw7gpCbnQkYPFweVdQlyGL7hUCLAUgedXHVd1VM5U3rAex++Jwtoj3dpxUSn
+         sp13vormz3hMO4HxbagNBmcdBTHvEOOEyuSDv1L585upgOXcegZqdhZemWp6DQ+RUslc
+         dpWRV63JX2Bi7U2mj8ECQjfRwdPdTLTojuHu/IIYLyRTZH13eRUfw7JMGE+7PpeuqJsr
+         YbJYVhYcEW70TetGegwkrIOdMMO8BwBPC37inHIK0dfo7Cg4NATZ6r35nvYOBvGJSliZ
+         Dt2g==
+X-Gm-Message-State: APuU4Z9w00kSs17UuK/wI0Fn2k6+mpNiN1ucfyJFWm5T2LWwmhy103yJ
+	UiCA5mzkvRDkjYUVxKt0V96Aoxp4gbq17DDDEbB27dBHSpSukDnBw6zv8I7KuE+JnWVC39knlEL
+	nR82CCkVyJkm592d2YZchSk3hNDGb2+A=
+X-Gm-Gg: AZFdTZdYDaIKdOinlU25kuVw1SP0Pa7zMU3nQ6PLjLAdXmyTChe2Rg9RggMdDcyZF7w
+	t35fAYov9d7NMxkX6UClJFgqKVsM3vFVmta7UeFseAoyccIF3JMDVcb6jVj+U5ld2IwKyPlgnXD
+	k/af6kbcQhn31RefGaxWLD9GvZbWtOkSIoGFNfkM3jfMkiWl1ySxil1Jut/xtWDnbBXuq2sMeWO
+	5KgAGZZ7CgMbBC/9RH1WdlP0zRqEhBtQYllaFE083kdCq7OFOUjcbVi5iADodKiUEuIRBv4jyOr
+	J2XQqK8uTUprl3KdqseOXkBS4SaWhuwLt7ShFiJEQUBEyRvvBYpHIMi11sNVwWpsnwo1Nqcgi/e
+	8gGv+49LHTdTAk6qov7SEQa5hR1CtaIzWwO+w+Zr7SbNAEI/iI1/X0b96sTcdvvXySnAlXr4u7O
+	LA/VJ33em5JsolsbpQB1FN6JEp/qbR5wRQul1tX+qxL2VByG5nc4Rnrg==
+X-Received: by 2002:a05:6820:151a:b0:71b:8238:4e40 with SMTP id
+ 006d021491bc7-71b8238545emr21055757eaf.4.1796248407569; Wed, 02 Dec 2026
+ 13:53:27 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,22 +103,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <CAAQS9U+Ht3x=V3e1XJT9V120Tj5jCuCMTrxTnZyzTpsg-G9uBQ@mail.gmail.com>
+ <CAKrRMNpHHHHw3goFMwLKF2GRzQefcXJaXZcjY6yz_7QdbgJ_cA@mail.gmail.com> <CAAQS9U+76TGukWp+AMWN9CY_tU9kD_3Wzq9k7PzLnUqAd8SuhQ@mail.gmail.com>
+In-Reply-To: <CAAQS9U+76TGukWp+AMWN9CY_tU9kD_3Wzq9k7PzLnUqAd8SuhQ@mail.gmail.com>
+From: Tanga Joris <tangajoris@gmail.com>
+Date: Thu, 3 Dec 2026 00:52:51 +0300
+X-Gm-Features: Aa3M54o68rviXK53C_LLTpEyg2UGuirBjD7wuOKZCtZwZch3okqwg8IdOMo4qWM
+Message-ID: <CAKrRMNo2wMmoQY0Cy9q3DgwUuTTZEFBm2un2Ut-F1LFneBoRWw@mail.gmail.com>
+Subject: Re: User-initiated recovery for stale index.lock
+To: Steve <steves.sk@gmail.com>
+Cc: git@vger.kernel.org, quark.zju@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-"Wyatt Holden via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Hi Steve,
 
-> Hi there - my name's Wyatt Holden and I'm a Software Engineer at Microsoft
-> :) I've been working with Derrick Stolee over the past few weeks on
-> optimizing git in the Office mono-repo. We found some issues around slow
-> checkouts on mono-repos in an automated environment:
+On Wed, 25 Nov 2026 at 16:07, Steve <steves.sk@gmail.com> wrote:
+> Since core.lockfilePid already tracks the PID,
+> why couldn't a manual recovery command perform that check itself and
+> remove the lock when explicitly invoked by the user, along with
+> ensuring that we wait for some reasonable time? Removing the file by
+> hand doesn't allow users to apply any safety checks.
 
-The context for this topic unfortunately has already paged out of my
-brain, but going back to the list archive
+That's a fair point. A command could check things that removing the
+file by hand doesn't.
 
-  https://lore.kernel.org/git/pull.2264.git.1794337920.gitgitgadget@gmail.com/
+The problem is that the check can be wrong. If Git is killed while it
+holds the lock, both index.lock and index~pid.lock are left behind. If
+you then remove only index.lock, the next Git process can't write its
+own PID file, because the old one is still there. So the old PID
+stays.
 
-tells me that (1) the overall direction was understandable and
-agreeable, but (2) there were some unanswered questions to conclude the
-review cycle and move things forward.
+I tried running "git commit" with the old PID file still there, and
+left its editor open. Then "git add" in another terminal said:
 
+  Lock was held by process 99999, which is no longer running; the lock
+  file appears to be stale
 
+So a command that trusts this check would remove a lock that is still
+in use. It also means index~pid.lock has to be removed together with
+index.lock.
+
+Waiting wouldn't help much here. If the lock is stale, it stays there
+no matter how long we wait. And "git commit" keeps the lock for as
+long as its editor is open, so a lock that is still in use can also
+be there for minutes.
+
+Also, the PID file doesn't say which machine the process is on. So if
+the repository is shared over NFS, a process on another machine that
+holds the lock can look gone from here.
+
+Thanks,
+Tanga
