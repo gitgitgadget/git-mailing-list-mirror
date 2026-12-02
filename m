@@ -1,125 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196455;
-	b=NTTLOs42+Df24pIJek2GI2EyhxrK7+ReG0DjGRbKpTAxcr4XawDWRHLVOU6+9MDgI7Zc
-	 GFEDdzrR4hF+bJsLUa6IDCERsV2fKh4r0sXqimyUKj3o70pJSQY+fd8Su6nWxFA6YYOc1
-	 Xvg+h7by0HEwqBFkH3k/0zVDiFdAi+18N8YFOP45D592ffoooieetsCZaOVjAMuHp2kBo
-	 JKDp1QIcaID/YqOhtBvl6/IWgNV7qDj5WFyYzaDm98yjmyWwLdkau++oDIspYvLIS4KLS
-	 pQJwz9Wphqx3QqKfpCXcV4PDGtpt8JB0oKimkDSmZvTiuF4dNBSn0wrB5mNTkC+Gosg==
+	t=1796196536;
+	b=Ta8kL/cfps3VN3kvWZ8Kr/VeEZWgQzXDo6wwbGVQPO8bFWe+p4WqF5Ro6+VPVcz+YHnI
+	 LveQUiBY5EwgRxu75LcPGu916orAJHgIlkWSywQCxViCIOzFO7MvJbg2ahQD+sxTBssXY
+	 JV2knjjCEkgWZY9LtesySbyfA9xmB0vNOjJ9FRoVbwWQ87oK94Y8wUIXZLNbUaDqDGiqr
+	 MO2K6QfKSWogawd7Fykpw2N/o/jvXLo+jMtTc9K1skFCEnRsj1xPwBZnv0Z6GBulEKgZn
+	 1AVA+HEKHsqpFTHh8jPyO66cg7UFYXEPVJd+ZZnoWxEgKVc9HLzdoitRksY3tGWj/wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196455;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Kv1lDToMvoO8SOG5rZwC+NwhYnkrG6E4zMFReAoRSHA=;
-	b=Yrbf5IOw20A6yF2n7M2dUN76hZ7maiGhZp/qYon+nLAIu4q/XWHE/z690cK4gZApV87S
-	 fDK4bZ0nLFJVnMG6V9nQJKK/4f+I8GekgdwWA8BvIo8iki7sg8ZkFS3E3/UA8C5rFrF7N
-	 VeOlS+EdxXSPBsjZVotOBY8jErZAoJUdHqbSaSKDjiUcmDAwJeUtSRUcCKJY/OwIMSwNJ
-	 SauVdkhxKqd2Qcanp5tohFl6dBZ+YCEb1TdrLr/pOWxQ7wnEb+EKZCNSZ33DWhxCDGdbn
-	 BA6RR18J10OLhmNRa3gFB7hl8kAq53+P1pNJzaHPp5D5TXlSDhMaWbRTaBoPp4pCJJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OQc+DKYEv6AKIkJJN4ltiCWfVSW9zyln9XKjSwFUCKE=;
+	b=ypncz4Ds1mxhp1VzH8FvBCTvP50nAGXVX+4LQ/rNUTM/c9W9yRcXbD3St30k2a2lITtk
+	 3NVrk6TazrhhM5I1zUPdocq5v24jnXrFF74F4N0t4tFFg3qQOVU13U7BloohlxB+0Ad2K
+	 QY3BMNf47RjZOkvjFu0RZrpr02mj7Q2ZIeGYF7yFxK5AS0hy1iXhZhYTNqNj6TMBxhZIt
+	 JNH73hm9uxYvVL3rXapF/wrTM1PToM3x8/f9A4dmQ2ohGb6x/WAKgWSMympQzHgdPUcS7
+	 JLsxJrq5xO2riE9fnkpdtH+V+/gmCrpYJk63T86daj3N0lwg97gl8iBFTpAemdPtYkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=kWcx5jaj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QyJ68k5S;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=jaspermayone.com;
+	spf=pass smtp.mailfrom=singlefeather.com;
+	dkim=pass header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b="EBF/2HNs";
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D42B606A31A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D42B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EA1606A31A
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3EA1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaspermayone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=singlefeather.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=kWcx5jaj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QyJ68k5S
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 49C1FEC0553
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 02:27:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 02:27:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796196454; x=1796282854; bh=Kv1lDToMvo
-	O8SOG5rZwC+NwhYnkrG6E4zMFReAoRSHA=; b=kWcx5jaj1bSnwJyXVRvk6pyNa7
-	zRaZ9Ygv4Vg21bxOH7n0gxoJMiGfJLWjpMit0tMCtZWFvg8Q0V10lAEVA7v+MKfU
-	K2PDjeJx+sAwYrj3Jnt3+MQFom+GyiBDgzVqcesfyu/1RFyW/bZlp6YAwMdM0Fwh
-	ynT1xxPbqY/UFQJo0Pr8XJlicbKA6iqPAK92hr7VufzFBmRgoBpBseQIFam4eSFh
-	+/KLoKCB+BXVrUORwvZPp5eGtDy78/FSzWiueYVpaNIZveFr05mlOrNOe9sQzE8y
-	bIlzypASpbFxk+/upPU/gu+RpaeqhoeB+RjpdUjNC0fjd2rrbFgN5TRKErIg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796196454; x=1796282854; bh=Kv1lDToMvoO8SOG5rZwC+NwhYnkrG6E4zMF
-	ReAoRSHA=; b=QyJ68k5SjYybVkH85RhPE1NqQJFZEptU5PxLnHrX8FkFlWK7GKj
-	KYUfUpuFQLRj8VggeY//i5MW4yX+IVmJVENCnPrZbOkL3QHW7OYmf7cF6UWEJgzT
-	ln72OVdHing6qGfRk++t49pDPT9ewA56QM4bEuUK4CRAEpHB21w9e68jqpUAuVdb
-	w8PKoC4SGwBrvJ47P6jJw08kc9VZILnWaTbTolCEIR4iSrlmojkJPTA/TclUSdZm
-	QS4K2e9tcsxd37yvFFeC6/ABHjduaJdfIOCRZ3i0uyn4cla3uk+bYNIXsHACvE67
-	s5AlPMVI0SLx/tALh9//Tpc/KH3xbM2FWjw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796196454; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:kuz91Uok7Tcuah3PcHdaPaJXU43cOrnZcHPPPMiOAn29ZmE
-	TgdNkhJFzhNhkOyvF1ZRWBmOqkjHBoqgTP6v5IWSVzzwuxfRkl/InoUi32GPJGd9
-	aL9RNs4DWtwWjBTI3yeDsPHwlOaWEUAna0eIMLvKxajdwTxOp2Yz5x+LjgcGEZR4
-	lHZrPXjcwDYkrKEpEMSXzxYHRzRzyJhX8eboAA5ceyyAIMFJXsLf1X6ENVmZm01f
-	GTB8E1B58kfd8Lkr1laCOpGQuL7MNp2NQ+bMY6+ASNr3kc0t9R569xWygrkCt8T7
-	UKOrgBeJcxXK2+K81G3iWSog/TAr3WfNjFB+n/Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uJnMAgYoFCkiri0vERUxvsPRiIeMyBeEpzmSojvV0fw=:IzALnBcQ0wSjN159efLuqZtJyH5vqfh8RtxVeD1KGgk=;
-X-ME-Sender: <xms:ZsgPa4ePngF9e9q3F_aa4S_0V8WjwmHdw1c8YQ5dycoIHfIjkbBt7w>
-    <xme:ZsgPa8dquIanDs9LrCU6jWsBdXNAtpoDcgv-URKUhL3zY3Dc3S9W2imD5aq3EsQIc
-    5OmrnkARNxxBRX4Ye47vkfFXDGOV3UaEn0jSymp2c5KAwHU2fczlA>
-X-ME-Received: <xmr:ZsgPa7wcLPlC5woIvS1IuXhAMZsNk5mjtPEHLuoaGJImdfRFxoPXUQ>
-X-ME-Proxy-Cause: dmFkZTFiF0Qsd9Qj/Dcd/hVxS38iGpYQlxvguWq9EeQSknU177G0+oj9yP6EUXVCSpmPjG
-    5HTm6dp9NeolD9jbPRnMpAlCbUeZPr6YzjZs6Mu0z5vO/4Vaf9YtGas4zNypPHS/DiR+my
-    fCQCaf0A+sILujMJypB6zMfLvscGjEzvxRXFl6sCtRS90Fa7J9WTZ15TzxrOdEN+V6g7Uu
-    /B/+k6vZZ2fCv+KVByUPKruiprNKN/iZdkQRixBnfNkEuaWI/QDximrCWdEWU95eSc2p6z
-    FKThFwBZtGmYAV0oizin7UsGZN6+8Ty8YVwzeiUlNhSfSkaTDG7Ixdl0Jn7EMYhMmHYHD2
-    Wm5weK/iO21U4naPaAEovu64IGHgIEcBtlWIKBCIQFT1UOYXXg7vXwr8tlOaDuKkRpFmqj
-    UYhEqecrsuIXzHFrIZmHSIDSj7QwuNB0fLUddM8Jjt9NQnLUM0kznEM48Ho6gyb42Xcf5O
-    PwEU37DSWVyeuIWL1ECOhvx92uxJqlT+W+ITA7hyRO1qoL4FU4a4ah9B09DOvZpz3y6qtR
-    wupwNwMsrdoM1NGp0anfB5JCVIP9ldmcwACZcRWWGeY/oNLppulcnbtZZ4/Fce3A+bNuyg
-    MaZo/KCuwQ7br38IPsCsWmsUfVcX/HEtABc37iHUQa26wBG0aEQvfbtRbFSA
-X-ME-Proxy: <xmx:ZsgPaz-SmM0KkFyKbpJ3liCoJpp1BRk-8ge70fMnaXPQINx7GVFvUg>
-    <xmx:ZsgPazizI1narLnMuqbz7aIncj0Rw6bcAYahnBCmfZI8u4sOj4XN-w>
-    <xmx:ZsgPa6H-JCEKcB6Gn7EyYJrLncGHyF2JIGXsqWXUUXwwyRg4qX3Jcw>
-    <xmx:ZsgPay9syycix1SjH291gOrfWVAsU_J16dSgyNQ_0nw3y-Pf-l_EHw>
-    <xmx:ZsgPaxIJPyYV8BRyqKMJZMDw6F7xGhtT0I6f5xGfF26HrvoKBBBQA8cY>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 02:27:32 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 07a65d0c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 07:27:30 +0000 (UTC)
-Date: Wed, 2 Dec 2026 08:27:27 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Kristofer Karlsson <krka@spotify.com>
-Cc: Kristofer Karlsson via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org, Elia Pinto <gitter.spiros@gmail.com>,
-	Elijah Newren <newren@gmail.com>,
-	Johannes Schindelin <johannes.schindelin@gmx.de>,
-	Harald Nordgren <haraldnordgren@gmail.com>
-Subject: Re: [PATCH] tree-walk: reject tree entries whose name length
- overflows an int
-Message-ID: <aw_IX7W85LvULa-z@pks.im>
-References: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
- <aw7jpRvNW53QBXtF@pks.im>
- <CAL71e4NovJixz3k3yjDyShGtmgLeL5J7Kog0E=a1C=u-CuWr9A@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b=EBF/2HNs
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9495e8ae239so1378548085a.2
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 23:28:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jaspermayone.com; s=google; t=1796196535; x=1796801335; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OQc+DKYEv6AKIkJJN4ltiCWfVSW9zyln9XKjSwFUCKE=;
+        b=EBF/2HNssd5+3JPfKBKCjXIfHI6tSQE9Wj1JtmSY9oYDrVi1QjV/AgL2lkcJqNkoER
+         K+M6UZhfUWlCgzR0vqs5Yfs5rKSOayWy3vLz3tvoPs1lxr4B4iXM/qL094Cb8Dpxrswp
+         ioA1kbSthXUPfMvzp3lfr0NOBatfwBjPmm5zbpVSNg3DPpDlui+cXlV+UnvxPqM4JA1K
+         D+DzlfpsFSBjNHMjB/XPFGgG4QgybBTX8tvvX/BPJpHpnY5WH1PcmCdK4A3AicNHAPP0
+         7+a6PUMUpzszt9iHK5uSDbZ/vYPj4IvohlQ0xnPvTCe//RDlNsJjdn3jPZ2qES+C4Vo4
+         pSdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796196535; x=1796801335;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OQc+DKYEv6AKIkJJN4ltiCWfVSW9zyln9XKjSwFUCKE=;
+        b=BbCnOZJaZt0euO8sKrSvTsROPrlJ1E+coghLpBGr+YkgbG7DJglU+JRgZirz8+BEM9
+         xkOMyqJgRd0EkAoG8WoaBYocnnow/AgNM3tdKmB89kEe0+jDKWEEgYq3KnaG1FdCXE8S
+         zbaRd7xJStj8FxD2I0TjEn7tP4LHpM4x+CnbTWx3NEgGPwrkB6d/Sw2kp3MLRg791ELl
+         a6eTA27c0htOgj3sKq421J/kZ/ZzjAbNy+fpKpHoZSjhvQ/7jdFStK3T2Q6Y/argPb/6
+         Ab0at3OM8LKHIdbUw8HF4cEV0AKe/zClPnrKdpylvamDIIolCsSTlWX5sOWi0EOlOooJ
+         Vtag==
+X-Gm-Message-State: APuU4Z+uxwyBtsRabEIWLQ+dXAE76mIcNi3D50SWgc1ddkb1YaIHhwiA
+	qlBxdgctxb4CilRZatS9xB79NaBDGUGqoRdE1mruw4Dx3jJmGFfHDdxZLuU3ZFKz+HwPnqkSj+B
+	0l/pJ+NYOV8wgsdM306q+cC2nfXdOAIXNWYf0fciHQ6/xJzsnR8twCjm9Pv++wo3ZIRqGYHf8Lw
+	9w4i3I7kICAxXAZiowhcBY5rBLYeLhXr9bWb5FbntQzkuBntRl96ENVOmc3N8cSct2UjZ5A1WXk
+	rewuG4cIn7Knw71Jy9tutkqoRHhihltzRQUN8X6m8TJPg==
+X-Gm-Gg: AZFdTZeES1HEFHwLf4DHA4+mXRlxF6rgcYaxDDzq6kM+3FeyswnKov/2M0kwY4vCztH
+	bnLO3H2pDv7jaULJeiFQih7COMhEFP/NEZPFoUIMsvjPlAQRG2DOCYWSgK4AnxFs1oQeisgEq2e
+	s5IuahSCoyNEXTrZYcWACXTQybJX+Lo+2PKoTOlblIdIDnpHlNO/VxF1LSfr2ugHc+f4GfJ+7pW
+	jbxWVCaTsfIu32mJOnaD+ZF9DUy+GJaK0mEpbyTaU8n3JVXThSqYqMrYVLg/YkBCeig1Pv0/P1S
+	igShuinsOSRA567BuM2/YE+GAt0wVmjISPYNj9+xC7Bp1fTWwFtCR0mqsm5mfOWgvINM62dpAwI
+	V5q0y5R5KgGu3B9Zf3Is7ASXTx9glcYkerH0jUiaU6l8cYffL0defY7ppJS2ekOU8jtEX+4WHkj
+	QhsY6T8n1kfiyeGdf50kHR503hB3dpDLLENaCttKfdBjVuunkm9VSMJfd4Ogzyp3l4T3Tuhc6bz
+	VS1yHtazLoaQwIU2jCVTupeaCehIVAiGdCz4/kIHMekflo/RA0lD6xx28S+TtGfmCGctTHlNSrL
+	D9Mgx1VJPTI4kSuLu27b73ie0wsVZh77q4m66xJerBh7jwzG7spPeXcpV0DpLYh/jiwjkBJu7Cu
+	oKhucMXFnCO0KSuECjsAsBQOmQJxJD3n0+HLSR7zk6SvHMRkvVWiGHODNjoE+qPX0xSbKPVstd5
+	0ogwx8MERbqP1lCTBJKVcBItEZ6w2KMn47l3lCp01rHGj8umo0g3j1AiEoYsXva5spzUK6AVus+
+	1Yy3z5xzm9MGF5lTBvKXKRREz7lHVdCR8ihVM9txGpsgBkP
+X-Received: by 2002:a05:620a:3185:b0:93e:94a4:a97d with SMTP id af79cd13be357-949ba683204mr7247245585a.0.1796196534904;
+        Tue, 01 Dec 2026 23:28:54 -0800 (PST)
+Received: from remus.wildebeest-stargazer.ts.net ([69.43.65.112])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb35005dsm3021240685a.11.2026.12.01.23.28.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:28:54 -0800 (PST)
+From: Jasper Mayone <me@jaspermayone.com>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	phillip.wood123@gmail.com,
+	sunshine@sunshineco.com,
+	kristofferhaugsbakk@fastmail.com,
+	ben.knoble@gmail.com,
+	haraldnordgren@gmail.com,
+	Jasper Mayone <me@jaspermayone.com>
+Subject: [PATCH v6 0/3] worktree: treat a branch being rebased or bisected as checked out
+Date: Wed,  2 Dec 2026 02:28:47 -0500
+Message-ID: <20261202072850.1555-1-me@jaspermayone.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261111152811.99986-1-me@jaspermayone.com>
+References: <20261111152811.99986-1-me@jaspermayone.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,55 +107,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAL71e4NovJixz3k3yjDyShGtmgLeL5J7Kog0E=a1C=u-CuWr9A@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 04:58:56PM +0100, Kristofer Karlsson wrote:
-> On Tue, 1 Dec 2026 at 16:11, Patrick Steinhardt <ps@pks.im> wrote:
-> > On Mon, Nov 30, 2026 at 02:42:52PM +0000, Kristofer Karlsson via GitGitGadget wrote:
-> > > From: Kristofer Karlsson <krka@spotify.com>
-> > We can then still adapt `struct name_entry::len` at a later point in
-> > time.
-> >
-> > Ideally, we'd also have documentation around this somewhere to spell out
-> > that tree entries may at most be INT32_MAX.
-> 
-> I am not sure it is worth it.  The filesystem limits of paths
-> and/or names are much lower than 2^31 anyway so this limit
-> is unlikely to hit (or even impossible?) for any real users.
+While a worktree is rebasing or bisecting a branch, its HEAD is
+detached. "git worktree add" and "git branch -d" already treat the
+branch as checked out there, but "git worktree remove" deletes such a
+worktree when its files are clean, and %(worktreepath) and "git
+branch" do not show which worktree has the branch.
 
-True, but it's still possible to generate such tree entries regardless
-of that, for example via git-mktree(1) or git-hash-object(1). You
-wouldn't ever be able to check those out, but no matter which limit we
-pick there will always be some platforms that won't be able to do that.
+Patch 1 makes "git worktree remove" refuse a worktree in the middle of
+an operation unless --force is given. Patch 2 documents how to read
+%(worktreepath) safely. Patch 3 makes %(worktreepath) name the
+worktree that is rebasing or bisecting a branch.
 
-> I also could not really find any suitable document to put it
-> in, and I think the other limits that are documented are ones
-> that are more practically reachable.  One exception may be
-> index.maxPathLen in config/index.adoc, which mentions the same
-> limit, but that is documented because it is a config option
-> and thus needs to say which values are accepted, so it is
-> not fully comparable.
+Changes since v5 [1]:
 
-I think the best place to add that to would be gitdatamodel(7). We
-already document the object formats in there, so it might be a natural
-place to add this limitation. E.g.:
+ * Patches 4 and 5 (%(currentworktree) and the "git branch" marker
+   change) are dropped, as discussed with Junio [2]. Phillip agreed
+   with keeping only these three [3].
 
-diff --git a/Documentation/gitdatamodel.adoc b/Documentation/gitdatamodel.adoc
-index 056b866f254..53927622987 100644
---- a/Documentation/gitdatamodel.adoc
-+++ b/Documentation/gitdatamodel.adoc
-@@ -85,7 +85,7 @@ tree::
-     It can contain files or other trees (which are subdirectories).
-     It lists, for each item in the tree:
- +
--1. The *filename*, for example `hello.py`
-+1. The *filename*, for example `hello.py`, which may not be longer than XYZ bytes
- 2. The *file type*, which must be one of these five types:
-   - *regular file*
-   - *executable file*
+ * Patches 1 to 3 are unchanged.
 
-Thanks!
+[1] https://lore.kernel.org/git/20261111152811.99986-1-me@jaspermayone.com/
+[2] https://lore.kernel.org/git/20261116161553.56756-1-me@jaspermayone.com/
+[3] https://lore.kernel.org/git/5f7111ef-f6de-41ab-9a94-50eca30176f9@gmail.com/
 
-Patrick
+Jasper Mayone (3):
+  worktree remove: refuse a worktree in the middle of an operation
+  doc: for-each-ref: say how to read %(worktreepath) safely
+  ref-filter: name the worktree of a branch being rebased or bisected
+
+ Documentation/git-branch.adoc       |  6 +-
+ Documentation/git-for-each-ref.adoc | 12 +++-
+ Documentation/git-worktree.adoc     | 17 ++++--
+ branch.c                            | 10 +++
+ branch.h                            |  9 +++
+ builtin/worktree.c                  | 37 +++++++++++-
+ ref-filter.c                        | 74 +----------------------
+ t/t2403-worktree-move.sh            | 94 +++++++++++++++++++++++++++++
+ t/t3203-branch-output.sh            | 29 +++++++++
+ t/t6302-for-each-ref-filter.sh      | 76 +++++++++++++++++++++++
+ 10 files changed, 283 insertions(+), 81 deletions(-)
+
+Range-diff against v5:
+1:  69668bf9b1 = 1:  69668bf9b1 worktree remove: refuse a worktree in the middle of an operation
+2:  35035d30e2 = 2:  35035d30e2 doc: for-each-ref: say how to read %(worktreepath) safely
+3:  4484dfff22 = 3:  4484dfff22 ref-filter: name the worktree of a branch being rebased or bisected
+
+base-commit: b9e5cff1803ab24582201ef059516eb16014b9d9
+-- 
+2.56.0
+
