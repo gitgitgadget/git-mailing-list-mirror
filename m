@@ -1,121 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200737;
-	b=Yw22SBOXuo8RGnds3JvLXsm37sYhPkFr8x5wPktH5XZ6JUl6hUxKUTAVwlJyV8sUjCxl
-	 3w3U1aX73Fvp67nTEc3UGlfx3Rp1wlIXZgONHJl6MtoZyoVqE7oCCrmtJd5XCLv0CXVeg
-	 Q94W6iKbsEDPPAG870TRdwVjshiUd6dpOTObEUXuvvoe5kZ/Ec8fRwaZVGaaWnIcWgdgL
-	 XwvIGwJFqCK2Y04tyY7yjEnIKbWgYQ9KS5X4IXoHg+dffeqkC98gv/r8RSg3iyIU84jlw
-	 hsliy2wOTd4MvxQ+GvM8Oq/+COAV7uIkp2GuzLtUvQ3b9YqQdGwhJTDdYR10fkj258A==
+	t=1796201163;
+	b=0SCANwsO08EBwJ28YdZpgT3hMbQFNx6aOWFWrVumam/ij1Nq20Af+2SOF+17zVxVPkU8
+	 riluvBvmyiq4J30OaoKAjdVEvmXedwJ9j8j7g/O3EZAH3Q1SfQKKDqlEsLu8vQyI3da5+
+	 4UcdRvWzrRcj2fMH1Cb2QeWkMjbQceNOtMgkgaekVRzOXRTey3oMydw1KZPDpSaRCypwu
+	 AKbmNrHJLYKiZSS3ITeJdiQ4OyJZd+gsnHLcAjtTxvnQD2yN8cCdT/w0oKLDfeld7tmMQ
+	 1rbGvEypDFAovu1X+qBvvcedmRdX0Hg3N8+nyfXnDgkxGkzsOwOwJ2Bjx4oFSUY6h1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201163;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dlWASBobepUY9pVFM2ZlW2gFWQrcwzcmIhBkx37j+WU=;
-	b=Ii1bITrxDeokJCcungGnZjQzTyx5CSpNreiS91icA8S4FD4DupU3No+wb2uCcOB0tAL+
-	 /xMRAlJvQnOFTSzA8MYHDkTFmTvOWyExR2Wj7nhydKDoKl41OgvPwu9HeH+uxHr1oxjJl
-	 qgCaOtCFtV7uxFCS3nM/t9GCtv2HugfrgB6GbjQYBW8YLJShbiyFuosO8+Iw1BSHn5y4i
-	 epN3iqCWUNsCcj2umdDQF5MPTw2HDmyJLh54l02GIXXRLLS/KkPHru72NBe+xbWVlsRBd
-	 JiSMdykkMOxNvw+ilAMv58XPrH0acQhwJvP2T6SpyplGGf9LpLspGRt5y2zzkwlbyPg==
+	 Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer;
+	bh=HSrC+Jxeqb5QM27DjsyLYL4TcTGEbXpunot1qR3a5MA=;
+	b=JnRwM2IIAiCV5CtSzZfqkXycvppdqJ9ft+uv7j/Uh4FDxiKMCwq0YY6caXJQAi8nunpE
+	 xXdSk6o/NjngrOK2uzWLJIZrJ/5jpEQgAVkfRC0cofvBfQBugKMiEXT/O1hGGpndUEiLJ
+	 SKqaPkb80rj8hL8CPFlrWiCJlplktMVrN/hQ7FglZpihFoVaQL12flLpaUOu1ygBdVpqa
+	 lNPOgJZTf/z4fRmThTO07OuxS27gV6To2dZY3U0qHDRmN3pw0s2OOC/db8XtZajj8GSqv
+	 A1Fp2FrDbPnXf6UQXtz8QBKnCbajlDGVXqALezxyw1LV91sxbKwHJqI6tttor9856jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=oACsf1JI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iDH+wZCj;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=UFFIdwPN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=PRHuWIWa;
 	arc=none smtp.remote-ip=103.168.172.147
 Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40919606A32A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 08:38:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40919606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5E9606A68C
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 08:46:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B5E9606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=oACsf1JI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iDH+wZCj
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 77D00EC054A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 03:38:56 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 03:38:56 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=UFFIdwPN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=PRHuWIWa
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 72870EC04AE
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 03:46:00 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Wed, 02 Dec 2026 03:46:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796200736; x=1796287136; bh=dlWASBobep
-	UY9pVFM2ZlW2gFWQrcwzcmIhBkx37j+WU=; b=oACsf1JIyqzpiw2mvmK0jd0H6E
-	fLXX3gf3VtmanJdOaCxdJ43fJpfKfoqiD1PngCIWhWYD0KN6bWx5NMs3o5xXCwog
-	L1zjacRtRM4Hznj9glxdpR3LaJXlpmHcn7zHYNfU0HhiQLRwYlUHY8CgAuLP6geP
-	Nb50thnHGB8Y1ZtAC5UdHPTWYOHfd8Hy8spVfxxZuClWT2yPWyJ0Vx0bb7Y1Y212
-	FCyV1ffuQa9sbsW/32ik0NhrrCkiTASIocUTqLWWJZ9jtYaxfUiiSFD1Hcd4D8yQ
-	fiA7bZ08ukOMrpF4ShthlAIXzzc2Co0Ml8pOis1U2mGuT898dlUrnQ1hdyvA==
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796201160;
+	 x=1796287560; bh=HSrC+Jxeqb5QM27DjsyLYL4TcTGEbXpunot1qR3a5MA=; b=
+	UFFIdwPNOIir+Ytqwcs31zBFJjIEaxfrVdeRKtMo1pspgT1n2MWems2x+Sd+41LW
+	A+UlU9n1DxQDOoHOlfQxavUyAh8rSTYluOUJprnNVqmoMIbZmLjE6IwASIxihlTE
+	e3bWrhh/bMCrzRZbGC9Uim97sG04z8+03t1iWokiZMi8r/2fGchLaoeAEs7YaNul
+	Tu3GE34C29LvEb1gWdq4PwXLauQkAW+Qra1xv6GbhNhp2Y41ogYNy+RHOd2WIdFR
+	GvksBmuk2dmEO/GPwwQIeEAE4PJ64Y7QWJGJRkvhy1sqMB2T5xi4I4WC1+hab+Qf
+	FrMoMdIErfNLybVsaYG4UQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796200736; x=1796287136; bh=dlWASBobepUY9pVFM2ZlW2gFWQrcwzcmIhB
-	kx37j+WU=; b=iDH+wZCjqjpxihZizjd1J6ULwAtu3oMzO9sFADstH5dE8S8sXR6
-	e7xqUNbsu53kx1WP5m0wCLYD4Osxh9oQj+dUJ8z+GN6bFSv2HRAx2K6C/rV3xuK8
-	z0URDQ8rxQKa1/W1qaMBdQYGHC8QGloPZUDBZQDhIQDJbTPtb1Hs3WGfKd/NGQCf
-	snoPmwrSaWfVp/m9zv/eEYmFOYhkgRa/0rM8i/MD43LBvqSDurQnKT2wFAzrsteO
-	aLO1CXwd00tmar599aNpFCkgRZ+zBEDjKKYa2oegUF4U6wD+yipv0UNmYJfTwqKm
-	z92fjTo6woa2ipXE3s6XC6VJ0KMCNHqp4yw==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796201160; x=
+	1796287560; bh=HSrC+Jxeqb5QM27DjsyLYL4TcTGEbXpunot1qR3a5MA=; b=P
+	RHuWIWajkBgpWpAaMnsTvew5znQ//7nFKfVuUAK4+d66ygoOhS0wWaXXIKfVOwmn
+	2j1AZw5RWIVtWl5NjrceHDG9zTrIL/9Ig5Ta63fu+jgCayg+imONPM5TVLucM8XC
+	/SS99jHMdoEbHVXCrwrQ1pZmCG0YAKdgf3eJViiqy1sPu7HzAzM86ZW9Gm4LEnnM
+	okK5VWN3lSDGCjROEdWtYSwndODIkcT19ewoHVdUYWupxP+OfoZmmSsBlyY/Wg8b
+	SiCwUZVACyA92W9T3eKYVyu8k/w6VCKIK3cnuDeQh7/rH8GNzS1VQ51jN3iKJs0b
+	Uh4fShekDsY+wnV7DOjCA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796200736; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796201160; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:KcCHP1xpXJ5GXzi9wPsku90An0utxgZN2KwcUH++4y1Ti8T
-	Dj394FLvSDMmXPjDwfR/f4rKqVcNsrUJwZP88ue4ze1vLs5ilmRL3suHVp0+gDCh
-	/BBtfwZT6THZOTj1TItLQ8DhovoQUBbGXpsuTPa3wcG3nWovj2a1Bn/yfC+rcAFS
-	v9itOPjIm3n8u21iGQnetwLIm18a0mHdkfncMQ7MySJIdY5G2AOtm3MpT2lAVNYn
-	RILxaw7MeBUwoSFXlCmKdBTlcxklJ1U5Fu1j+r0/eQ15XcmhQneH7F/zXbHou6GI
-	4Wb5LPuZdXUwZwUamxTN9qNbGOPquWiEmhECq8g==;
+	s=fm3:rsa-sha256:B4pFrX6+L70pnrLZViC43L6i4KP/VS3/Y5LA+++RsDLfNpA
+	SCjaCcBPiWHSXgy66B3JeSgu+W3S9L1ylXXi3ug3qnZwilsaSqQ3wgySJmkoBmnp
+	zwhN7fufhbkU514nqJ6GYsCjrQecwTFhfSQ0RRjxkrmKgNxc35XXvcsRgC1R31eQ
+	I3jNAn0169zTEUKSaElptZg4S9HqTybELuRkLpet/qnRlNfDQlRZPy3EWviVnEyf
+	wkMjjZ0ZlLkHPtLokYYnh5Ob7+YGCEcmwtdA+lttoz135qiqKuDKRbRkdtFb7erL
+	3p19NNfNz5cfvR276REU+aQHC0jNSf+7iadUGhg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mJdOgX4HYv42bC0nKCsbI1cxkPr7FaF+EmCucvDzsic=:vOZAs97267C4t8RDVZSj6liwEkfHU36NT60iQpydvVo=;
-X-ME-Sender: <xms:INkPa50czyabdgTHPse9wY09uOwbN3_-GE-BByZvmYyYTvgImSByyQ>
-    <xme:INkPa2HcM_laDpeiOFqPGmZKasYppzm-2JH2PoS1PGMnazFFmO8KGWzLzsWPpLjXg
-    6vMgYYelaRRo2IH9ra-KN1sepF_mdu59n7lZwj3R2a2z0T0fRjHMXE>
-X-ME-Received: <xmr:INkPa3jxyC5di2Lted-jCptV7TFBI2XvJLjGkOjB8HVKBgQ7qfFhqQ>
-X-ME-Proxy-Cause: dmFkZTE5cSEesoexBvSHXA7vPMcvBP83F4WFoDjFFpSsiDwBxB1K7ya5ofrGJG39HFztiv
-    7NyPVK0C/36E+taMo9Y/D18C5LqeNRt8ZIexBM88BOBDR6/Ybb/QJQ1Ji8zHZlL9YugglU
-    hFF/XVdCHLZYOIx46e72iHfRFavVt3woMG5yWfmWlUY1fUxA1aqvQvpRmsF+mcqUHNkD4P
-    86UEd1mtBjUpSV7OY0ok7hgg259veMyULWkveJQAxgeNCCuUe3rmUaf0sHe1x6s7yEuD1X
-    1nWHuqVclt6QjI0hhzp0gCadcpmBymxfTPm3Ar0JrEXsXAJ5EM8dJjrvW4Xk8ebGJkh/AJ
-    pKAR1qSuiYwv++aw2G91ROmaBcp/G96nzb8PdJLIUR+xRinGGuVedbv85JP3vZKjf+7XvV
-    dad0eiYd1jFLSUJfbwciOpESRwumqUmA670tGiYHkBDrGyF8WGvg4bF3gvkz0+d3rAqZsf
-    +/zKnDXT8B3h/mrFyHgYoyRLYGwm8xj2bE72Gp7sH7lwXytvn4q3jsUMGxAtgxF49nzOAJ
-    npT+v9ZhAA/VC6qHwpLD+0ie1ZdqtnfjPBRIqVeAk4+Riv4Qs3QiBh9cVwxemAnGGzcvls
-    ZbSzuXM40hVfHMkLmmIAinSgPRTT2XYHo4zrVowklCgLYsCnswHiA4Dkq47Q
-X-ME-Proxy: <xmx:INkPax_p-kY6g0F3Mfm81Ext61cGIThslEu1JXlHNITsISXw4JQ_vQ>
-    <xmx:INkPa-qZoVrpp6Dc1cyZl4NOk91vUV3XBHbyXJPkTT4Rr3e0uq8cuA>
-    <xmx:INkPaw-wZjQYrFPw0l2KOLk709IOg7MemJwK_mec0_Jds93T8ThABA>
-    <xmx:INkPayUjT724HWGtCHlyfGGl-rOj4uHjTKkXJx3YI3_T_HntRXSHig>
-    <xmx:INkPa1O9R8Ln022X7i8wwlcaczhg1vf4YxbLOEkD0TFIQ5Q4PMgVIOuD>
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:OFcLCknQumGWbko90zUcIHMKqKV8NC3ki/LP++aspDw=:zeY5Gle2gAiwvFQTnyFkUKoJ50ox/3gG/gXigXeV8rc=;
+X-ME-Sender: <xms:yNoPaz-DpRnd8bOEmH_KDrTWJb2Z0KUFkdlmUQQd9JZH9f5lw2nGBw>
+    <xme:yNoPa3JzSfFMU_5r3j0Nwtqhk7oyQzPzscn53NfXOXYeTaPGQnn1-MXgbO2VlJhb-
+    KSTvm51yM8yfAl15VMj1Vl1ldnXh6GqUc4aht3GZYiRrDBeAPMXRXg>
+X-ME-Received: <xmr:yNoPa-ablDcozsrVbBbIelk6YBYQ5k1tEAmPG7lqhHsdWFOoxRUVUQ>
+X-ME-Proxy-Cause: dmFkZTGbH2JUNTvz96u59N+DZPM5cjFWwYwQCLLgfcmohSUHgLjba7dmFxGuIbdweqkfFX
+    CcSRLH/Vr2q+I5RFr8Ozpu63UUBMuivhlrdI6wIvsj7oN/zIQBCS1A0QGe8ElH3zRgY2aB
+    +ZvAZius3kc5iJnyvecMrJmodPI9YQbkjdoKeFf8iNQbdSFWHlZQmHp7KWdQgwpK2H0rpE
+    P2d/bgU4+Gc905cZSC7oWNBiimvJ0hFBcQyvekm/84KkuHGwq0eEiDpQfTwQ/vMcKGPCLq
+    ZzqXTtJ+Qle4+WY5iVmSuIpeGMZrth30uEVKxbc+soS5O57Ea+CQwRNHhTTxAXEinufBgq
+    RHK/2e/n9I5DpUKI7rahmklFMJRjbWP4zKKGiLIc3Poy9XN4sK7AYsqlV8tXISjAp00PWY
+    HVeG5TEJDc1zT/KbYCreOtms56pJl75NaA95JFUcUtJLaU+00D56tmGNTjk7RDVxDESTob
+    DVyrItvLR4zEKH/tLFfNYbElOdwGpMY9TaQZBCTwgVde6sEGtg1zyuaPnS1bhtzcCByoE5
+    WfN9r5XGZOaZEbpog6Tnizc0HUH+Q3YsJqAJDatPJdQy4jreJd61B6AIZUjruG/Lyruzle
+    bUVMo3Yev889+bx6bALqkMw8/piLiC0na4mBdSeZ+6mUkTrKNgFWt9M38uNQ
+X-ME-Proxy: <xmx:yNoPa5KIKUPivnhYCvTI1nJeIofqUxOw0BGwe1Tg0aTV6kD4uCDpNQ>
+    <xmx:yNoPa8DNW9ZG7lHZXaALRVE-H4Wh6zHm-WXNM8fnca_XObI_eMxn1A>
+    <xmx:yNoPa-qbgvczH4pfpe6IuZ1oMag1UnCBSiod47NnZa3aGE9QerDpGw>
+    <xmx:yNoPa3ioO9AFN0RTihvplMsPd4H34_ThRPIjKs-mlq_ErR2BOT0gjA>
+    <xmx:yNoPa6zvj4kGWYaex1SeL-4VKztOM-B--6EZxxHcq6MLq_23GQS5C4x3>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 03:38:55 -0500 (EST)
+ 2 Dec 2026 03:45:59 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 2e798395 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 08:38:55 +0000 (UTC)
-Date: Wed, 2 Dec 2026 09:38:52 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 51212a68 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 2 Dec 2026 08:45:57 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH 1/6] builtin/fast-import: stop reporting packfile
- statistics
-Message-ID: <aw_ZHAGNIYDbsrMt@pks.im>
-References: <20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im>
- <20261120-pks-packfile-global-statistics-v1-1-19beb83b145f@pks.im>
- <xmqqse0qnenp.fsf@gitster.g>
+Subject: [PATCH v2 0/4] Improve performance of reflog expiration
+Date: Wed, 02 Dec 2026 09:45:47 +0100
+Message-Id: <20261202-pks-reflog-expire-performance-v2-0-17b2d6dd4867@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,64 +122,109 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xmqqse0qnenp.fsf@gitster.g>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dkynhAZceQ/DouAAo0KbFhsM4
+ e4WvIDLl7y8/1cRyDMFcclW4SlyYDslUKdMtIOZegK+JxZKKo2IJbhnAE/dy/ZAi2NP4Mh31o9
+ maglIFthUeVdJNCI1XFJ5Ofq3+sfh3TyonffobgwcZus/x4GIu/fvVkSQgLKplM4LrU15Tf6ZR
+ 1Fv2/YFNhgDytkAAAA=
+X-Change-ID: 20261118-pks-reflog-expire-performance-e051b93f901a
+In-Reply-To: <20261118-pks-reflog-expire-performance-v1-0-10b9263566a8@pks.im>
+References: <20261118-pks-reflog-expire-performance-v1-0-10b9263566a8@pks.im>
+To: git@vger.kernel.org
+Cc: Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>
+X-Mailer: b4 0.15.2
 
-On Tue, Nov 24, 2026 at 12:43:54PM -0800, Junio C Hamano wrote:
-> Patrick Steinhardt <ps@pks.im> writes:
-[snip]
-> > One of these reported implementation details is our packfile statistics.
-> > These include information on the system's page size, the number of packs
-> > that were opened, the number of calls to mmap(3) and how many pack
-> > windows were created. Reporting that kind of information, and that even
-> > by default, is just completely uncalled for. This information may be
-> > useful to a developer, but a user really shouldn't have to care about
-> > any of this.
-> 
-> Looking at pack_report() below, it does not actually report the number
-> of packs opened.  It prints getpagesize(), core.packedGitWindowSize,
-> core.packedGitLimit, pack_used_ctr (the window-switch counter bumped in
-> use_pack()), pack_mmap_calls, current and peak pack_open_windows, and
-> current and peak pack_mapped.
-> 
-> Nevertheless, I would agree with you that these are targetted more
-> towards Git developers and not end-users.
+Hi,
 
-Ah, agreed. Will fix.
+I recently noticed that a bunch of commands started hanging for almost a
+second after they're essentially done already. As it turns out, this was
+caused by auto-maintenance, which was blocking in the foreground for
+~800ms.
 
-> > diff --git a/builtin/fast-import.c b/builtin/fast-import.c
-> > index ab5d2a23448..14e75149415 100644
-> > --- a/builtin/fast-import.c
-> > +++ b/builtin/fast-import.c
-> > @@ -4153,7 +4153,7 @@ static int option_parse_early_allow_unsafe(const struct option *option,
-> >  int cmd_fast_import(int argc,
-> >  		    const char **argv,
-> >  		    const char *prefix,
-> > -		    struct repository *repo)
-> > +		    struct repository *repo UNUSED)
-> >  {
-> >  	struct fast_import_state state;
-> >  
-> > @@ -4346,8 +4346,6 @@ int cmd_fast_import(int argc,
-> >  		fprintf(stderr, "       pools:    %10lu KiB\n", (unsigned long)((tree_entry_allocd + fi_mem_pool.pool_alloc) /1024));
-> >  		fprintf(stderr, "     objects:    %10" PRIuMAX " KiB\n", (alloc_count*sizeof(struct object_entry))/1024);
-> >  		fprintf(stderr, "---------------------------------------------------------------------\n");
-> > -		pack_report(repo);
-> > -		fprintf(stderr, "---------------------------------------------------------------------\n");
-> >  		fprintf(stderr, "\n");
-> >  	}
-> 
-> And we no longer call pack_report(), which was the only user of "repo"
-> in the function, so "repo" goes back to UNUSED as well.  Sounds good.
-> 
-> However, cmd_fast_import() has in its fast_import_option[] array
-> 
->     OPT_BOOL_F(0, "stats", &show_stats,
->         N_("display some basic statistics (objects, packfiles and memory)"),
-> 
-> which still talks about packfiles.
+The root cause of this is that the auto-condition of "reflog-expire"
+doesn't properly evaluate reachability of reflog entries, so it instead
+considered every single reflog entry to point to an unreachable commit.
+Hence, all entries were evaluated against "gc.reflogExpireUnreachable"
+instead of "gc.reflogExpire", and thus the auto-condition significantly
+overcounts the number of entries that we'd prune. So every single run of
+git-maintenance(1) ultimately ended up spawning `git reflog expire`.
 
-Good catch, fixed now.
+This is fixed by the third patch in this series. But I was a bit
+surprised that a no-op `git reflog expire` took this long, so the first
+two patches optimize the reftable backend to be more efficient, too.
+In my copy of "git.git":
+
+  Benchmark 1: git maintenance run --auto (commit = master) (10 runs)
+                  mean     ±       σ          min     …     max
+    Wall Time    853.2 ms  ±    99.9 ms     570.9 ms  …   901.9 ms
+    Memory       117.5 MiB ±     0.3 MiB    117.2 MiB …   118.2 MiB
+
+  Benchmark 2: git maintenance run --auto (commit = reftable-optimizations) (10 runs)
+                  mean     ±       σ          min     …     max
+    Wall Time    392.3 ms  ±     2.3 ms     388.0 ms  …   396.6 ms           -54.0%  (2.2x faster)
+    Memory       117.2 MiB ±     0.2 MiB    116.8 MiB …   117.4 MiB           -0.2%
+
+  Benchmark 3: git maintenance run --auto (commit = auto-condition-optimizations) (10 runs)
+                  mean     ±       σ          min     …     max
+    Wall Time     18.6 ms  ±     1.1 ms      17.4 ms  …    20.9 ms           -97.8%  (45.8x faster)
+    Memory        81.2 MiB ±     0.1 MiB     80.9 MiB …    81.4 MiB          -30.9%  (1.4x less)
+
+So yeah, it's a bit more efficient now. :)
+
+Changes in v2:
+  - Consistently use `GIT_MAX_RAWSZ` to copy around the old hash.
+  - Document that our dry-run write is not a correctness issue.
+  - Link to v1: https://patch.msgid.link/20261118-pks-reflog-expire-performance-v1-0-10b9263566a8@pks.im
+
+Thanks!
 
 Patrick
+
+---
+Patrick Steinhardt (4):
+      refs/reftable: don't write new table on dry-run expire
+      refs/reftable: don't write new table when expire is a no-op
+      builtin/maintenance: only consider `gc.reflogExpire` for "--auto"
+      Documentation/config: fix typo in "maintenance.reflog-expire.auto"
+
+ Documentation/config/maintenance.adoc |  2 +-
+ builtin/gc.c                          | 33 +++++++++++++++++++++------------
+ refs/reftable-backend.c               | 20 ++++++++++++++++----
+ t/t0610-reftable-basics.sh            | 30 ++++++++++++++++++++++++++++++
+ 4 files changed, 68 insertions(+), 17 deletions(-)
+
+Range-diff versus v1:
+
+1:  1b1cf36b9c5 ! 1:  39bff1bfe99 refs/reftable: don't write new table on dry-run expire
+    @@ Commit message
+     
+         But even though the expectation is that the on-disk state won't change,
+         the reftable backend still ends up writing a new reftable to disk that
+    -    contains the changes. This is of course rather pointless, as we would
+    -    have already printed the entries that we're about to prune at that point
+    -    in time.
+    +    contains the changes. That table won't get committed of course, and we
+    +    unlink it again via `reftable_addition_destroy()`. But it is of course
+    +    rather pointless to write the data to disk only to unlink it again.
+     
+         Skip writing the data, which provides a small speedup:
+     
+2:  f55ad0fb05a ! 2:  bb9d601edd2 refs/reftable: don't write new table when expire is a no-op
+    @@ refs/reftable-backend.c: static int reftable_be_reflog_expire(struct ref_store *
+      		} else {
+     -			if ((flags & EXPIRE_REFLOGS_REWRITE) && last_hash)
+     +			if ((flags & EXPIRE_REFLOGS_REWRITE) && last_hash &&
+    -+			    memcmp(dest->value.update.old_hash, last_hash,
+    -+				   ref_store->repo->hash_algo->rawsz)) {
+    ++			    memcmp(dest->value.update.old_hash, last_hash, GIT_MAX_RAWSZ)) {
+      				memcpy(dest->value.update.old_hash, last_hash, GIT_MAX_RAWSZ);
+     +				has_changes = true;
+     +			}
+3:  0f7364044ed = 3:  034f2e540af builtin/maintenance: only consider `gc.reflogExpire` for "--auto"
+4:  60bc823f16e = 4:  300657125b5 Documentation/config: fix typo in "maintenance.reflog-expire.auto"
+
+---
+base-commit: e1ec09b23c8e0deb21a0b95ac5996422277395d4
+change-id: 20261118-pks-reflog-expire-performance-e051b93f901a
+
