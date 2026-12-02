@@ -1,126 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210460;
-	b=QvspKTeiYIOtN4QiJ+AujEbDhatrtlF5RLJZnJp2hhh8KtYUkBt31vhldFpIU+DnOnuA
-	 UqgV99YoASyF0MUbSUkX2fmpz6soUo7jWpWc4sYXqloToEvijOu6FqXekhir8QihlwkZ7
-	 dpATZhMbsGhH4H3Pz0+R4o4gHkZSCT3rkLfQ1fJ1056XYrSax6PUx00Aj4DOK0f4MGGYo
-	 sbztYT3XQFXo6cMlcKTJtMBiKXW8ETrvGC0jlaA9QJHEEEl8caQT1l1BxEOuHNmeBQyMX
-	 aS1xWH4hlAkCAlyDeULZ1pwbZM7R/RQBAuy1IDygYnlHbe+sna5r13ijwqUOC8UEkdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210460;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pfsyaqqu6g3+wgrOsirQhODrENjZDFz2bZHktJ8zoVQ=;
-	b=bMCGwFeRIqXddNcOX7BkCPLw+q0vXw1cGY/TncrQmFk+s9mvrHCbSQb5OMIS+aivncNr
-	 emMdiPSeLm6ssfDNzLT/aw4UGCAyGiWwjq2WIKI5KP0AD9hgq7JpwOgD8p6g+Y86sUzjd
-	 oKX7mzglVC8MIH/xWp3ICgLOnzwAPyMbTCLSxMDrcIYcgTaLoISx6t1IrbzqWg9aSqAHH
-	 IELjXk6y3sZ1IrDT9C4fP/3ULwRKxK9ThccZDtqAHt5ZzeG6VJlkmiRCmCm+4wms4C1Ge
-	 70g0L0WRRR2vHxj+W+D2UJ0DEDvKUnlayyqIO8wYa1zdDbxPpyiWSoMA9WILR4PbBWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Khikzt0m;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=M4xuI7WH;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796210850;
+	b=X3M+1+EigckdG/WWcs23XDeU2ZVpw8Ua6YKXBf3CicitjS0KmM/+QP4yi/XIsl332jbl
+	 3+4swwfvv5wFkHlywlLjHD/1Ykge+HUsnqGXYNKgT8oW8cnHzJehlWQSKEJ2lXk6Xe18t
+	 Zw1DMsR0heKGkKy3jXRTCHSe44dJMuEPit3jBM5XZl3QLt4pOTZ9fKNO57jRWB8b3UDno
+	 t9YDsawwiqAz4nzKHNC98katpZsS0DS+ur2VMGyq29UqII8wEwps0/Cqcod+RaLlTXvcM
+	 441+W4HIO/GXTbaiqxUm1E0/ZoDxZqXPeyrJchOOeen9X1BZP/ZKuFBGb79TjbBcpIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210850;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gu0V8d2hjxufrItcaSbUbDvbREPonA55l/Ow15GYbQc=;
+	b=UFkUvhpRQsqi3Ou7jIUstBRW3EniZSxkcGXvOuGT5VjWdpDhAHskxILYY3R7lu2GzNSF
+	 dDsUxO4G5nRa5Osfsp4TdOXCmTJbPh9qwNeoH81E1V+PLvfYFTZgiGnZ3Ujtq4T16ByAK
+	 8mlPc8F+S+/j0BXnxGQIO1nM3oLLoWfkznOCSmYeZ5/GdeocoHXl4wCqSWFplmMdCMl+O
+	 K2rSH8XVohqzqg405jAzoVY1rT36wLhqWBwLHE8bwoI5eKZn9G67f6SfMngmCbvW/jfwR
+	 CAfVlM1TG4nIvVKrbArYJBnRRn5c1Mmn5Ejd1da84Z/CQCRiMl6vOoCcmmYXVI0meLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XfN44CQC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C1B606A6B3
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 11:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C1B606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1839606A327
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 11:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1839606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=Khikzt0m;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=M4xuI7WH
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 31A5F1400143
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 06:20:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 06:20:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796210459; x=1796296859; bh=Pfsyaqqu6g
-	3+wgrOsirQhODrENjZDFz2bZHktJ8zoVQ=; b=Khikzt0mDE8ORYhXKaM8HwGZVG
-	3LWB0qj5ZnR9WOWohgsQ23QpF3juAzeb6pY6vHOEK6vBn5hisjF9Kw3LixHUnMWh
-	LkwkEwXKt3DetnGD3vxv9Q2q90mhTmLcVprZIvfIlaHhMM81H+Cdj8p7EJEUJf9T
-	qOAeh5rDt1iAPqRQILg9+YLg6vC1cTimcmBWhu47FheROU7BhdLjeavNEeRw0umV
-	bko5ccl+lOzWm5LlInaxvuCbpMFgYBQQNczcKzTHyNqc/QfJQMso/rgBm0EW/1gd
-	rHXOf98d9T9BZGweOoccoh4m2PwdshKUAo/5eXeu/bCYMWz1hxwGBuSdjusw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796210459; x=1796296859; bh=Pfsyaqqu6g3+wgrOsirQhODrENjZDFz2bZH
-	ktJ8zoVQ=; b=M4xuI7WHY0o+mvZTFxsR7phv7MF1sDw07YYS9eFNmXXdcZjCukA
-	HND2GnMKuT930wXkDT0h/OuQaRUgXyigWKVn2dwZi//k264cXO5BXQ4vnQCfY4pg
-	k5EJcwT8wzYQTdD3zOpaRSJdKYRQn+hfirQNaVpfejR+tCTQG2/fSjIpnTen5O/e
-	qBFHhw6veQM6S39Jss2oG0Ad9GqE7e2JrfaC3rmT0/hSHC481jXoUUy379KtJT+b
-	g29JBIAw/hRxLnq+71DELUKQQhOXZz9dtQfEsZ2BzBmiD61pQo+ggl2ZYHIlo2zt
-	vi/XHKK+O5Uw2+P0q1w5noBRkCHpTevj65g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796210459; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:XREGS+1mk6vSRyGY83PzwpOYr7ZhAHj0yPYn3p1bLVgwn+l
-	fV7yHmMIWeOAklTckWxYclopxvx1Gdsg3Me76osA6/H5wDRiLNf4vU5ViP0ZwN06
-	46UjPoHZmuE7hLAeNVs8oKf/KqwW5ZyNMbHw5QFexrr1BQijZLWXFANT68sLGT0B
-	v6JwWfLh6awgE1uvqCTQN2YNWp3/ZKqKZqdvBv0hCeJODkczWtCmDtjXqdShjQyn
-	y3q7hlEFkn9XhKMxkDED7mcLJRozHkqdMwiqSASWxLE2u4MCgdM5tY6OOtAyDjpq
-	P3ZxJE0cY55t9DtnHoLWFaMn5gJ4TlbNZ6CxMWg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:DeFPu/PSF2k/It5TSYgTSsI6U14JY8TzlxklFhC1qLs=:/Su2zP0zrSoeYF5jXvM3tae5b6PF6SFELwo08zHot4I=;
-X-ME-Sender: <xms:Gv8Pa8ueQyk-tR-RPjaYaXhLyYula0rYAGBYuDVnEXdJimL4NnzrOg>
-    <xme:Gv8PayxuhqO2S7hXRtZxBEwvEcdwLXgWM2WAKw3BY0O26MdshQV3MEf1NPrznm98X
-    l6j_WK6MrAivlIg-O2nq_pVS5EqGiTUlE6OEYIGE18bkJUjbFz14gI>
-X-ME-Received: <xmr:Gv8Pa_A_PoYGTaFkmsm0-LJ6eIqbxqLgIxqrzP3rNNndSwkdEpEaXg>
-X-ME-Proxy-Cause: dmFkZTEWjHR2Pf0sigiU4baOdfbwAgcE0cqBjFGqSa5zbNGMSKH2/mPq8a13HtrJpjyKwz
-    XP5O2TWF7a1JO6qVxd5G/1vZdlS6zVzb4aEqClnVy6JguHDJ+KNIV6q7fgx0BogXhOCihL
-    7T1SLlr0RnU7RstLZ5Of5SqZpp4dTQ98/5qev1uShDzvOxUKatEQ23iwhRQ2LV5rF8EriA
-    3zIP7mBfzmqmE8Lgj83XZuMqHV0I7vbotkT/IjZ2nkEm7S1C0C8R9558BVwg3k49Ui3Zhv
-    tCr3qVfEA5pTPn5wqw1dmmdfV+cI8CFho/8+MrsMXVYP7gXaC89weUVQ+EMJTh3XOXKnqw
-    fVmWldfmpEnXUVYmnbcyvCNX0u1zbJWM8Yn8nfrKlzVCVJ+FL0QjjFstNrpGTefcePBdh0
-    1cM6osrq32S+0Uj0aE45YWKQM6Is30UUWPrCIx6j/B/9LSVOJXJ2fHB/QfshApGb1pljYH
-    pFHEbpO5ZI9wWQqtN8HrBtZ9u7hi6zq8nhX27GuJbjm0sQZBm4NvUyRNWVPG56blEUhXCa
-    qhFKtm2o7TYwjhrGJzt8C3zWmQfbO1D5v65BhTV90zm6oBEtmXih5g9n9cvQWXs9smWCpK
-    Fyo0/u8GAMbL1ZjPM8GBo4YfsyNrv0H4/DISKnPFyVQpRJZbSBHKNoVbEFSA
-X-ME-Proxy: <xmx:Gv8Pawf4YrbIZI9eZg2E7Tm4eNEL9A95CV8Q2nLkPxRxUR7GjCIUyA>
-    <xmx:Gv8Pa5lbdlmUror_lzs_DHBhrwoPx22Axyk1jX0v7Ibf0AcN7qGRDQ>
-    <xmx:Gv8Pa3F6iotFJUgHyBwh5_bAOi7bZXD90xeF6We7sVg4K2uiJ3AlnQ>
-    <xmx:Gv8Pax6EZ51l0lZbRqh4HY31xrpyJa04mUrv1hdMSbxOlnCsmmVHZg>
-    <xmx:G_8Pa4mz2rzBFZ_rEpVACp99wOJQbUH-_ppSTGtwu4UsJYQjrNwQNtP1>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 06:20:56 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id f5dc1515 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 11:20:55 +0000 (UTC)
-Date: Wed, 2 Dec 2026 12:20:52 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: phillip.wood@dunelm.org.uk
-Cc: Aniket Gupta <aniketgupta3001@gmail.com>, git@vger.kernel.org,
-	Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>,
-	Nikita Bobko <nikita@nbobko.com>
-Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other
- worktrees
-Message-ID: <aw__FFq_lbwE9iTB@pks.im>
-References: <20261123103911.98860-1-aniketgupta3001@gmail.com>
- <20261127173252.7794-1-aniketgupta3001@gmail.com>
- <aw7I-t56lb5S1Z49@pks.im>
- <3d2e9653-87ce-48f4-a154-2b5a1a31a84c@gmail.com>
- <aw-5UoMbP0WOg25l@pks.im>
- <e526719d-7442-4641-bd1e-10529108efd0@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XfN44CQC
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9213f004a14so166833626d6.3
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 03:27:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796210849; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Oe6ETYqNKxUtiNMmc0Gk4N+7cdHV1OK4xb8fz9Hz9IxE/Eu3EPKP4dRBwn5w76CHCB
+         3jAJgH6j7yk53l6WRFCAoFFTqpmicEDD7Y+oRWEOO6B2EvjodaROaj/zUqql8thv8/Y3
+         nnxsrNNiLwkdJXagEN5OeiqTYoNuWg/Ne6kR8fYWQVSEqCmJ4T23/5JT/AKR/DuBYfAh
+         01D8dwEK0uGAYjft15yG67k6fpYmy20ObbBmJr9B500XpTL7EQ6xrBJX4+WxOyxA8pZ/
+         +RUMrtsvrZrTS3N0Ev2aivMXipf75spIUVwlvbhiRnzp81dDpQnCz0cZCqqoAxWZEMs2
+         eA3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gu0V8d2hjxufrItcaSbUbDvbREPonA55l/Ow15GYbQc=;
+        fh=+te1B2YgmgWwsFbFl4g4ik+fScnlcKrk+VjiB4eUyiE=;
+        b=lJHtFsUUXsvmw38TXEorE+HrYpSVzsD3ll1yQP8C9lR1BwWcltWpwVYP0qwMc1OTi9
+         /2NfhOA7UCIpEsCNoGL7zk0P2/g7yAmxqK5194HVfGCGFQV/bzwGVo59vdu+rR94vw0O
+         FCi31JMc0PB5u+tOsw7zsvIlHuW64v417LnbTCHkY5ZfExziRql5L0hNlM0xy46LsrVu
+         Iii8he+ozIroS8RxGX7ub5O/dRIDKD/UUT4OKWZmgoMR2BLHubcrLWoIkDf+I1CsbpT2
+         HNUgoyJ7/Ru5N8kH08zf0Aw6nCGwx3Vi62KWplrrUqcvCu9BUnxsFgS/hsj9tVp2E4FW
+         LAYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796210849; x=1796815649; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gu0V8d2hjxufrItcaSbUbDvbREPonA55l/Ow15GYbQc=;
+        b=XfN44CQC+cJf18GQ+/3c1msJUHKh47p1BAhRpddJNCbOP7wosNuoFa4byoMjOkOakH
+         KpHISOq5I+L6+HWadnT6H//9TGbwlkwS4KdFh/j5k4XN6Mtk+g+22WoY3Evz+UoQYeR/
+         EDHUt7xOnc2IKDhrCUiiP1ZlH5lpqzH4aYNSl9GqAOMHQpWhlhdIMacdke6H1pfddcTf
+         2YGk6v9XrMS2Pg2Q5FGJ/LrZlqk5T8b5xv2s86kMhEbySiiHn56QeNCPdTVmrOuX51BF
+         Py2IT6BuOT+kiN+0m+Kty8K1Ue9Y92NEc1NuOhDM8kZPrdMh/Aifja9HzG03DV5/TLYo
+         kf6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796210849; x=1796815649;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gu0V8d2hjxufrItcaSbUbDvbREPonA55l/Ow15GYbQc=;
+        b=WWOmgkfre/Jz7Tf1HygIQ9zltD5G291CQY6VHxJsXMlVC2HgVgLw3LEYv+1Xhe9h7/
+         bXGYibXlj/zq/1QDwxrmCo+mazU/QDcXGxICvXpX4eWXIfboiS6t7MHS6u4Mge96OcRU
+         yrpFQpxYCYxTKN0Ef3LbnOdESa+ZU+xmu/Qpp5lm8J6YLem8q7kEGOp3YqBhSeaMw+Sl
+         CQV8gIzEU/KUrqZkBJTmqrdQQ7p9ITSPHaczvxVC2oILrGTNuCdKxO4MDM37nflbENKy
+         EBCYJbgTxML+qNI9WpQbzHYtFtYPe0RgNeEOxkMXNIGF1qzhUBBiMDlGFuZoJ6NAi3yo
+         /0GQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIxiH+KxojVG6j2X4as650hGpcIb/oGjquubSl8QD7tWtfJgNRLDxPmhiz+bnxMKmbeAo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cnIyHqbHaktqXX1ozb+YY1U30tFmJWHrHAgiPZmACl3/ihkxt
+	ajYI0hjw3Hnr8kJ5rKyfJhtb+UD4MYrCqpEJ3o4+9L8ISSvotq9C9KWGog6vg6WDOR4yPqTDUrU
+	w+KFnsa6Qg89g+XdSbrTxv85pg9DDq/NKOzbb
+X-Gm-Gg: AZFdTZffkAia04K310dpcGW86mT640Mcuvwr757bAGkHig2WqoQzCDPfyTkG7h0YVl9
+	fzu4Yn1/lKDxKgbFgNG1eFJF5t6TBbiM7eBW2IU9KxvC6sCMyieB4tu1oZxiMTmsfwUxSc+6yAd
+	IKpWqrbrNplGUPtcvzcRbpK/7AZvTXhrKMBkbpeSm/h4bGb6kiV3ft0kBWNqpS1RDM70Co8uPtB
+	FAJ2Gy+BC1z/NPkCpgUuFUu3P+rmyZRZif8wQtewmtw47uWK/ZZ0GygAm/Wz5pxdrmX4OdeXLH7
+	Pkd1z0NiaIwCD9SvdZo9PPqvzXGGWfPThbdGVqW+HcMemzcfqry4h7NiUNwk5ZRuMBBP3bPDt9l
+	thNCfdXVFSIzuHI4OrtIwn6dmR5f7HqeJFzpKrdXS/mX83japMLbDxfHQ69ta/oIF1rqPrOplmD
+	/jWVvFE34j+GWEZ6k5NwaTkKKScA==
+X-Received: by 2002:a05:6214:1d01:b0:91e:a3a7:eabe with SMTP id
+ 6a1803df08f44-92134a7754dmr780888376d6.31.1796210848983; Wed, 02 Dec 2026
+ 03:27:28 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -130,52 +105,126 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e526719d-7442-4641-bd1e-10529108efd0@gmail.com>
+References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+ <pull.2306.v3.git.1795903557.gitgitgadget@gmail.com> <3e2c1612988ea1bc74b94a2cfc17e24dfd41ca3e.1795903557.git.gitgitgadget@gmail.com>
+ <xmqqjylwnikn.fsf@gitster.g>
+In-Reply-To: <xmqqjylwnikn.fsf@gitster.g>
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Date: Wed, 2 Dec 2026 20:27:16 +0900
+X-Gm-Features: Aa3M54rlZ0oyeKGbqzpIZI_XYKQk8WmcqFyhCDjO2X0Y-UPyn4a55295K3F_cYw
+Message-ID: <CAF5D8-sbr7WmDxou7iNQ_D3CaO7-63JH71dUCSE3UpFkn12xYA@mail.gmail.com>
+Subject: Re: [PATCH v3 4/4] submodule init: copy submodule.<name>.gitdir to config.worktree
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 10:59:47AM +0000, Phillip Wood wrote:
-> On 02/12/2026 06:23, Patrick Steinhardt wrote:
-> > > I don't think we necessarily need to implement that all at once
-> > > though, the checks added in this patch are a good first step.
-> > 
-> > We can fully avoid the race by doing the checks when the ref transaction
-> > is prepared though, can't we? Well, with reftables at least its trivial.
-> > With the files backend it's a bit of a different story though,
-> > unfortunately.
-> 
-> To prepare a ref transaction you need to know the new object id. If we want
-> to check we're not going to try and update the same ref as another process
-> before we rewrite the commits then we cannot prepare a transaction. If we
-> want to handle this entirely in the ref backend (which I agree would be
-> ideal) we'd need to be able to say "check this ref points at this object and
-> lock it. I'll tell you what to update it to later" before we rewrite the
-> commits and then "here are the new values for those refs I asked to to lock,
-> please update them now" after we've rewritten the commits.
+On Sun, Nov 29, 2026 at 5:32=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
+>
+> "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com> writes:
+>
+> > +static bool submodule_git_dir_matches_current_worktree(const char *git=
+dir)
+> > +{
+> > +     struct strbuf tmp =3D STRBUF_INIT;
+> > +     struct strbuf submodule =3D STRBUF_INIT;
+> > +     char *super;
+> > +     bool matches;
+> > +
+> > +     if (is_absolute_path(gitdir))
+> > +             strbuf_addstr(&submodule, gitdir);
+> > +     else if (!repo_worktree_path_append(the_repository, &submodule,
+> > +                                         "%s", gitdir))
+> > +             return false;
+> > +
+> > +     if (strbuf_normalize_path(&submodule)) {
+> > +             strbuf_release(&submodule);
+> > +             return false;
+> > +     }
+> > +
+> > +     super =3D real_pathdup(repo_get_git_dir(the_repository), 1);
+> > +     matches =3D starts_with(relative_path(submodule.buf, super, &tmp)=
+,
+> > +                           "modules/");
+>
+> Isn't there still a symlink asymmetry here?
+>
+> While 'super' now resolves symlinks via real_pathdup(), 'submodule' only
+> goes through strbuf_normalize_path(), which performs purely lexical
+> normalization without calling lstat() or readlink().
+>
+> Suppose a repository 'repo' has a symlink 'repo-link' pointing to it,
+> and an older Git (before [PATCH 2/4]) wrote an absolute path through the
+> symlink into the repository config, such as
+> "/path/to/repo-link/.git/modules/sub1_custom" (or a value containing a
+> symlinked parent directory like /tmp or /var).
+>
+> When the user later enables extensions.worktreeConfig and runs "git
+> submodule init" in 'repo':
+>
+> 1. strbuf_normalize_path() leaves the symlink component in 'submodule.buf=
+'
+>    unresolved, so it stays "/path/to/repo-link/.git/modules/sub1_custom".
+>
+> 2. real_pathdup() resolves 'super' to "/path/to/repo/.git".
+>
+> 3. relative_path() compares the two strings byte-by-byte, diverges at
+>    'repo-link' vs 'repo', and returns "../../repo-link/.git/modules/sub1_=
+custom"
+>    instead of "modules/sub1_custom".
+>
+> 4. submodule_git_dir_matches_current_worktree() then returns false,
+>    emitting the mismatch warning and overwriting the custom setting in
+>    config.worktree with ".git/modules/sub1".
+>
+> The new test in t7425 uses "pwd -P", which may hide this case.
+>
+> Using strbuf_realpath_forgiving(&submodule, submodule.buf, 0) instead of
+> (or before) strbuf_normalize_path(&submodule) keeps both sides
+> canonicalized even when the final submodule gitdir directory does not
+> exist yet, avoids collapsing "<symlink>/.." lexically before resolving
+> the symlink, and lets invalid paths return false cleanly.
 
-True, and we know the new object IDs after we have called
-`compute_pending_ref_updates()`.
+I understand that an issue remains if a path containing a symlink is
+already stored in `submodule.<name>.gitdir`. I will add a test and
+replace `strbuf_normalize_path(&submodule)` with
+`strbuf_realpath_forgiving(&submodule, submodule.buf, 0)`.
+It can convert submodule to an absolute path even if the submodule's
+gitdir and its parent directory ("modules") have not created yet.
 
-I think ultimately, the discussion boils down to different ways to
-perform the validation:
+> > +static const char submodule_mismatch_warning[] =3D N_(
+> > +"config '%s' exists but was not copied to the worktree config because =
+"
+> > +"it does not point to a gitdir for the current worktree. If you want "
+> > +"to keep using this setting, copy it to the worktree config."
+> > +);
+>
+> The sentence "If you want to..." feels a bit odd, doesn't it?  "git
+> submodule init" just wrote a fallback setting into config.worktree and
+> sharing another worktree's gitdir is usually not what you want to do.
+> Saying "If you want to use this setting here, set it in the worktree
+> config.' or dropping that sentence altogether may make the message less
+> confusing.  I dunno.
 
-  - The proposed version does pre-flight checks, only, and does not
-    verify whether the eventual updates that are actually queued match
-    our expectations.
+I was assuming a case where the user has specified a custom path,
+rather than another worktree's submodule. However, the final sentence would
+be nonsensical if the value is for another worktree's submodule, and
+it is unnecessary
+even when a custom path is specified. I will remove that final sentence.
 
-  - In my version, we'd perform cheap pre-flight checks that aren't as
-    thorough, but then perform proper validation at the time of
-    committing the ref updates.
+> > ...
+> > +                     if (!matches ||
+> > +                         validate_submodule_git_dir(tmp, submodule_nam=
+e)) {
+> > +                             if (!matches)
+> > +                                     warning(submodule_mismatch_warnin=
+g, key);
+>
+> You'd need _() around submodule_mismatch_warning don't you?
 
-I think the second version is superior because we validate what we
-actually end up writing to the ref store, while still retaining most of
-the pre-flight checks. It can thus be done in a (depending on the ref
-backend) race-free way and is more thorough overall. I worry that we're
-second-guessing what we're about to rewrite, and that introduces a bunch
-of complexity that we could probably avoid if we instead were to verify
-the ref updates themselves, while at the same time being less thorough.
+Yes. I'll put _().
 
-But maybe I shouldn't let perfect be the enemy of good, because right
-now we don't have any checks at all.
-
-Patrick
+Thanks,
+--=20
+Yoichi NAKAYAMA
