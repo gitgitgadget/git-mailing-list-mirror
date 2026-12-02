@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194987;
-	b=PRt6Lok7May0vI7PIJwxHgCFkgHm3Vx4+97TSFS1Q0gUkRvDO1uqtoEAIMY/SDzKT8va
-	 SXMh3uouKZOAZJeiPQJ1WklKvwy8FEoqTqHa36HlcbmG5wmbI0T2JqmM43uerWckRSjOv
-	 ws4Iacjo9dlF2q+CPxM9Na3EjG2Y2l+FXvc8PqBlJMzC+e7/6jEN2p5or6lUyadqzP0TX
-	 parQgB3c1BWvrAeSVOOxUuCWddW7v8lEP++L6K00XGgitScO5D/zVE86AlEcpGBJn07DE
-	 Pyz3DfNp9LIGsC+uq1d7T7CXbmValjc3iOAH7fHvP5kKQI1UUC3bBe81AX/STM91UPA==
+	t=1796195642;
+	b=ujGM1a4gScuzzaCZ/O6NJVtwEmgzVwCZNhJr6Pal7VFV9eqNsWN4dhWQn3TAGQ7tX+7O
+	 HXpxN4mP8zcHX8rfOQs1SV8luNOsMPDxMGcqmGyzICCrBS1NFA0iTWc0WO0OxAdHrvxJC
+	 kana8Yph8SSmYsRdyDDPTI1PeyV6ZGnsKFyeAHg2nv74G2vf7RAbmq8MURHs1gmG4g0b6
+	 fJ0vhAHK6q/tUfXIhSbX+t73rdkVg9Kw4HOiB0aNeePYyix+zJyWv8aHu3kquz82+NKdU
+	 iPJMQ9CSAfN2qCBxcvZGZRVR7MXlEiZuYsxVhcOUfQsOXm/Gao9qdqwQ2vpwU9SJg4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194987;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=RlG2suHh4ydUboPsuWAzjqHysra8wUMsWzIBpdI425Y=;
-	b=mmDXXkqlifJOlojeS3bVOtd6EovfPvd6CMr9ska1UWhQyeec+3rgXuzNtbEMFc1pd2wp
-	 9kIgwuXj4dP+fWCAgFp9SmGKi8i5R8PudYY4XyTDgw+5AVsIMCYSR1O/hL/6PrgsWxxt+
-	 24u/D8Bxu6gNUoiTORdraWtgHIS3w1UsNUV+1NKxwRqqVojYttb8itzl30W7FW4PCN7os
-	 I62FE/ZXiDbHL8y/GHv8CkCsZYW1CFflXUpGzDuSAQm836IWlDt7/Pl594/CkayIhmzon
-	 1VgDh91qvCrCy4JHkY8HuyUuCeOo9zu4WC0THA6rsQKqjH2UF2dPetAFlhBsP1jDblw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195642;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
+	b=CSzg5sJpuDIEfFIyH/rlZpl1mcejme5MolUrxJjqj5yZwVQ+agYAadL/JVDyCE+GO3Nx
+	 Ys7f41Uysdx8rL3lmwBOJexfFHRO/6q0MWDgnT1zEXNdJ6TECnXHOz43VE4Blen7DdNp6
+	 LtIybNt9Ts/YK3U5m6UJdPw2lbXE731qlgtpbluppur/Dy+c4kZz4mN0Jy/RqwxeC6Dkj
+	 nnVbZx1IWAPRpXK57NeRJy9NLYvXM8H7x19qwVumvkWp7QFQhBvX5EDSF5nRULmd7UQf/
+	 GW+Yz48a86thoY4bCZp4u8nqgLxU+1DA/rUk4E1nNFht9dVwWbspIprEJ2cWWOhlszQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iotcl.com;
-	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=nUafei99;
-	arc=none smtp.remote-ip=91.218.175.97
-Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ow5XFMmT;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3A0606A31A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA3A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BF0606A336
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BF0606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=nUafei99
-X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xAi41A7hOZOTyY1OvUcNvdhDPXWLeQjFw2A6wG0jiJk=;
- c=simple/simple; d=iotcl.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796194983; v=1; x=1796799783;
- b=nUafei99uH/Fv2m92+5akd8zCR5HurMHYvMAPcCFBy8fyjugdtBqT2PvsedH1++Dpu8o+4os
- wiG+JIgnt/qr+hcCSoqrZ7lS6g0x0ToGWIzq+KPht1uc7ZvIf2yyA9mKboo50KXQBmApsFFjJfM
- lEcyF+B+TywuStdBXcOiGXOY=
-X-Envelope-To: git@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id edabfddc0df8f41f;
-	Wed, 02 Dec 2026 07:03:03 +0000
-X-Mizu-Trace-ID: edabfddc0df8f41f
-X-Migadu-Flow: FLOW_OUT
-From: Toon Claes <toon@iotcl.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org, "brian m. carlson" <sandals@crustytoothpaste.net>
-Subject: Re: [PATCH] setup: use SHA-256 when experimental features are enabled
-In-Reply-To: <aw5-RGeiG-axDxX2@pks.im>
-References: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
- <aw5-RGeiG-axDxX2@pks.im>
-Date: Wed, 02 Dec 2026 08:02:56 +0100
-Message-ID: <87ld68qi5b.fsf@dev.null.iotcl.com.invalid>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ow5XFMmT
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so129935535e9.3
+        for <git@vger.kernel.org>; Tue, 01 Dec 2026 23:14:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796195640; x=1796800440; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
+        b=ow5XFMmT4bTgGegb1Bin8zkFtRbTIKmKN992wwsaoHn/lpXYL07PffzIha4j62mF7t
+         NLfIBFVqCG5tjKcW1D+KV25FpbSWvRK/QnrjIApvJZ/gkN1UJcGzpZdSSW1qAjKlevva
+         1hyksjz5ciingTEhKJdOWJppbDT3/HTq0weNe9RinXhkTYb9HRWZ8+YnWv3gVwDvNX1z
+         wIAj7lNmDbcohGRnGzrODiq8co3xgwjHXj2PKXBzlamXzYZRExN+fEYfoFyH4sQC22sG
+         K/NB1zwS6/hSp0/TduMq5yNuRCWfVeZK+oY4CPUZz15AQDfwE82gIRFA1PDf9jd1H71d
+         hLyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796195640; x=1796800440;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
+        b=2WOoJlFKaa9WLYrgNoa4eyu4mhbzkxbJHSw3mqAhHKOYGLTJ+J6edbaKGJXQdh0vXU
+         fNPMQlA7UKnGEOEWpM5wAiRq++PsFAGJHnlGvh6i6b0VstJAASqUrZ6T0CigKQNFpt6w
+         qiSzesLjDEsi6TGbilFMjGGK0xwDRtAcWWlQuJ89bWFXeW82it7gs2Knxl8jO9yDFhP3
+         gkzubijUCS9enHSfX9zLoISPyU7x/ObqsSJ7cjIfES70q4cWV8aJpTv87W6AzkvzP2ZB
+         ziEhD3J3Iq9do4fRVpS6EPHmoTx7+sPvKfxhYy4ZpSYuSKhyPLC7Q9ge0Rv8Bbrcgkdy
+         oDUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBUIaIRG2ZY3LIdoDsz7PXvHrFIxBfUmq8pwvhAvIHro8mq/iTl3SbjA+2jkHoTP3uuzo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RfdGJqdUXIysp29qCiLPQ0lJquo8HoCtm0Y+Mj1qV8Jh1LKZJ
+	xYS3d6fECsPYXjfA+JuYg+uWfqWVBpkNUjDS9j72PtJkNKSUrIGoqFvoKI29yw==
+X-Gm-Gg: AZFdTZeEGhDEF+BlXIR5PgQDDMBiTrn/gw+wijdoy/j2GIfr3KooFg+IK1tqpLpI6Aw
+	r8OcfmkN8KjsGfOV2EQ4fMIT0tDTl0iJTbR83WVFAVyPGQsmkwJRkKktKjdnPeQKQ67JkXFfreE
+	tBEIiumMWH8SupmiEs/nOQ5SqiUpm1DDZ6o42/yRpaHOMNtz9mEfWjHiDPMRiSSUFawAFHD3bEa
+	l7rncmBm9bCvxelV72k+CPsk2a+61wfCyMebsokOQkNffbdtBPfE6pWq7R3zt+CucGZjebl9wAN
+	NgHsiKPLjrMbFhGsdR7v/LqdUx1FL46RB07tJ25xuFhgCtCz0xT1VWxGb3s091ImBLiNorOly2N
+	Wdk5Y13DPq28O/V1SBiWaxgxiTxbvy8+CkhJScZdxwlvxsUxs5GfCOddTxoLk8xUoD3kl6NQIPP
+	xTlf/9Plv4tMK25WYl5c48EMeXlNDBLnl+X+rkyksYTLkABw8C2fkW4+hDYBPIf4UUDz9S05WjW
+	4fYJqoiZdmOdh2wTHwgSa6V1ht4rK7HKJOIaMVXWzEHzACyrNl+SMWhqWOanzp0ugghDTgay00F
+	UUqvATMCMhZURoMjNXfvAZ/knM7eorGuc4cVZWvBhodm/p1xlGbjP72JZw==
+X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr936480275e9.12.1796195640202;
+        Tue, 01 Dec 2026 23:14:00 -0800 (PST)
+Received: from localhost (92-249-246-77.pool.digikabel.hu. [92.249.246.77])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1428210945e9.0.2026.12.01.23.13.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:13:59 -0800 (PST)
+Date: Wed, 2 Dec 2026 08:13:58 +0100
+From: SZEDER =?utf-8?B?R8OhYm9y?= <szeder.dev@gmail.com>
+To: Todd Zullinger <tmz@pobox.com>
+Cc: rsbecker@nexbridge.com, git@vger.kernel.org
+Subject: Re: 2.98.0-rc0 Does not Build on NonStop x86
+Message-ID: <aw/FNtqSOYmW36qr@szeder.dev>
+References: <059301dd81a0$a9109690$fb31c3b0$@nexbridge.com>
+ <20261201230524.W1hmljSP@teonanacatl.net>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -64,114 +97,78 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201230524.W1hmljSP@teonanacatl.net>
 
-Patrick Steinhardt <ps@pks.im> writes:
+On Tue, Dec 01, 2026 at 06:05:24PM -0500, Todd Zullinger wrote:
+> rsbecker@nexbridge.com wrote:
+> > The built for 2.98.0-rc0 fails immediately on NonStop. This appears to be a
+> > portability issue.
+> > 
+> > /usr/coreutils/bin/bash t/unit-tests/generate-clar-decls.sh
+> > "t/unit-tests/clar-decls.h" t/unit-tests/u-ctype.c t/unit-tests/u-dir.c
+> > t/unit-tests/u-example-decorate.c t/unit-tests/u-hash.c
+> > t/unit-tests/u-hashmap.c t/unit-tests/u-list-objects-filter-options.c
+> > t/unit-tests/u-mem-pool.c t/unit-tests/u-odb-inmemory.c
+> > t/unit-tests/u-oid-array.c t/unit-tests/u-oidmap.c t/unit-tests/u-oidtree.c
+> > t/unit-tests/u-prio-queue.c t/unit-tests/u-reftable-basics.c
+> > t/unit-tests/u-reftable-block.c t/unit-tests/u-reftable-merged.c
+> > t/unit-tests/u-reftable-pq.c t/unit-tests/u-reftable-readwrite.c
+> > t/unit-tests/u-reftable-stack.c t/unit-tests/u-reftable-table.c
+> > t/unit-tests/u-reftable-tree.c t/unit-tests/u-strbuf.c
+> > t/unit-tests/u-strcmp-offset.c t/unit-tests/u-string-list.c
+> > t/unit-tests/u-strvec.c t/unit-tests/u-trailer.c
+> > t/unit-tests/u-urlmatch-normalization.c t/unit-tests/u-utf8-width.c
+> > /usr/coreutils/bin/bash t/unit-tests/generate-clar-suites.sh
+> > t/unit-tests/clar-decls.h t/unit-tests/clar.suite
+> > 
+> > cc -c99 -o tools/precompiled.h.gch -c     -g -O2 -D_LARGEFILE64_SOURCE=1
+> > -D_FILE_OFFSET_BITS=64 -Winline -I/usr/local-ssl3.5/include
+> > -I/usr/coreutils/include -I/usr/tandem/xml/T0625L01_AAE/include  -I.
+> > -DGIT_HOST_CPU="\"NSV\"" -DCURL_STATICLIB -I/usr/local/include
+> > -DUSE_CURL_FOR_IMAP_SEND -DNO_D_TYPE_IN_DIRENT -DNO_ST_BLOCKS_IN_STRUCT_STAT
+> > -DNO_NSEC -DNO_GETTEXT -DNO_SYS_SELECT_H -DNO_POLL_H -DNO_SYS_POLL_H
+> > -DOLD_ICONV -DSHA1_DC -DSHA1DC_NO_STANDARD_INCLUDES
+> > -DSHA1DC_INIT_SAFE_HASH_DEFAULT=0
+> > -DSHA1DC_CUSTOM_INCLUDE_SHA1_C="\"git-compat-util.h\""
+> > -DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C="\"git-compat-util.h\"" -DSHA256_BLK
+> > -DNO_PTHREADS -DHAVE_LIBCHARSET_H -DHAVE_STRINGS_H -DHAVE_DEV_TTY
+> > -DHAVE_OPENSSL_CSPRNG  -DSA_RESTART=0 -DHAVE_STRING_H=1
+> > -DFREAD_READS_DIRECTORIES -DNO_POLL -Icompat/poll -DNO_STRCASESTR
+> > -DNO_STRLCPY -DNO_SETENV -DNO_MKDTEMP -DNO_UNSETENV -DNO_MMAP -DNO_PREAD
+> > -DNO_WRITEV -DNO_INTPTR_T -DNO_HSTRERROR -DNO_MEMMEM -Icompat/regex
+> > -DSHELL_PATH='"/usr/coreutils/bin/bash"' tools/precompiled.h
+> > c99: error: Invalid input file extension"tools/precompiled.h".
+> > Makefile:2947: recipe for target 'tools/precompiled.h.gch' failed
+> 
+> This seems like it may be the potential issue mentioned in 8d3a673147
+> (Makefile: precompile "git-compat-util.h", 2026-09-15):
+> 
+>     Use the ".gch" suffix for the precompiled header file, because
+>     that's the only suffix GCC looks for when searching for a
+>     precompiled header.  Clang apparently looks for both ".pch" and
+>     ".gch" suffixes.  If we ever encounter a compiler which only
+>     supports a different precompiled header suffix, then we might make
+>     the suffix configurable via a Makefile knob; but until then it
+>     remains hard-coded for the sake of simplicity.
+> 
+> I don't know anything about this, but some light checks in
+> the git logs for 2.98.0 pointed there and it looks like a
+> good place to start. :)
+> 
+> You might be able to confirm this by changing the suffix
+> from .gch to .pch (or something else if your compiler has a
+> different preference).
 
-> On Tue, Dec 01, 2026 at 07:47:09AM +0100, Toon Claes wrote:
->> In 793b14e1c8 (setup: use "reftable" format when experimental features
->> are enabled, 2025-07-04), git-init(1) learned to create new repositories
->> with the reftable backend when "feature.experimental" is enabled, so
->> that users can test the format that is planned to become the default in
->> Git 3.0. The SHA-256 object format is also planned to become the default
->> in Git 3.0, but "feature.experimental" does not affect the object
->> format, so new repositories still use SHA-1.
->
-> Huh, interesting, I thought that "feature.experimental" already did
-> this!
+But .gch/.pch is the extension of the output of that command, and the
+error message complains about the extension of the input file...  So
+whatever compiler it is, it seems to complain about the .h suffix of
+our precompiled.h?!  Weird.
 
-Well yes, I was surprised as well.
+> Alternately, you could define NO_PRECOMPILED_HEADER to skip
+> this optimization.
 
->> Teach "feature.experimental" to also make SHA-256 the default object
->> format for new repositories. As with the ref storage format, this
->> default can still be overridden by setting "init.defaultObjectFormat",
->> setting the GIT_DEFAULT_HASH environment variable, or passing
->> "--object-format=".
->
-> This makes a ton of sense. Now that we're moving closer to Git 3.0 we
-> should make sure to give upcoming breaking changes more exposure.
->
->> diff --git a/setup.c b/setup.c
->> index f9c03b6c47..d4c263d599 100644
->> --- a/setup.c
->> +++ b/setup.c
->> @@ -2850,13 +2850,16 @@ static int read_default_format_config(const char *key, const char *value,
->>  	}
->>  
->>  	/*
->> -	 * Enable the reftable format when "features.experimental" is enabled.
->> -	 * "init.defaultRefStorageFormat" takes precedence over this setting.
->> +	 * Enable the reftable format and the SHA-256 object format when
->> +	 * "features.experimental" is enabled. "init.defaultRefStorageFormat"
->> +	 * and "init.defaultObjectFormat" take precedence over this setting.
->>  	 */
->>  	if (!strcmp(key, "feature.experimental") &&
->> -	    cfg->ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN &&
->>  	    git_config_bool(key, value)) {
->> -		cfg->ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
->> +		if (cfg->ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
->> +			cfg->ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
->> +		if (cfg->hash == GIT_HASH_UNKNOWN)
->> +			cfg->hash = GIT_HASH_SHA256;
->
-> Looks straight-forward. And this function still knows to properly
-> override the hash in case "init.defaultObjectFormat" was set. Good.
->
->> diff --git a/t/t0001-init.sh b/t/t0001-init.sh
->> index 9e57a06cea..da73ae7395 100755
->> --- a/t/t0001-init.sh
->> +++ b/t/t0001-init.sh
->> @@ -575,6 +575,40 @@ test_expect_success 'init warns about invalid init.defaultObjectFormat' '
->>  	test_cmp expected actual
->>  '
->>  
->> +test_expect_success 'init with feature.experimental=true uses sha256' '
->> +	test_when_finished "rm -rf repo" &&
->> +	test_config_global feature.experimental true &&
->> +	(
->> +		sane_unset GIT_DEFAULT_HASH &&
->> +		git init repo
->> +	) &&
->> +	echo sha256 >expect &&
->> +	git -C repo rev-parse --show-object-format >actual &&
->> +	test_cmp expect actual
->> +'
->> +
->> +test_expect_success 'init.defaultObjectFormat overrides feature.experimental=true' '
->> +	test_when_finished "rm -rf repo" &&
->> +	test_config_global feature.experimental true &&
->> +	test_config_global init.defaultObjectFormat sha1 &&
->> +	(
->> +		sane_unset GIT_DEFAULT_HASH &&
->> +		git init repo
->> +	) &&
->> +	echo sha1 >expect &&
->> +	git -C repo rev-parse --show-object-format >actual &&
->> +	test_cmp expect actual
->> +'
->> +
->> +test_expect_success 'GIT_DEFAULT_HASH overrides feature.experimental=true' '
->> +	test_when_finished "rm -rf repo" &&
->> +	test_config_global feature.experimental true &&
->> +	GIT_DEFAULT_HASH=sha1 git init repo &&
->> +	echo sha1 >expect &&
->> +	git -C repo rev-parse --show-object-format >actual &&
->> +	test_cmp expect actual
->> +'
->
-> We could also verify that "--object-format=sha256" overrides
-> "feature.experimental", but eventually it becomes excessive.
+Yeah, I think that should work.
 
-I'm not convinced there is any value in adding such test.
-
-> Another thing we might want to test is whether git-clone(1) works as
-> expected with "feature.experimental" set when cloning a SHA1 repo. But
-> I'm somewhat sure that our test suite would probably catch such an issue
-> if it didn't.
-
-Euhm, that's actually not a bad idea, because test-lib.sh sets
-GIT_DEFAULT_HASH, so I'm not sure such test case already exists.
-
--- 
-Laters,
-Toon
