@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231733;
-	b=FDiRt0yGFi8yV+utCD78sPTFUp+zsnUFXgzDd8kWQKL8P0O/dXLb1tZsWBOLKFniHLli
-	 PHuB8OL0DkvyNC2msei3cvKORySpbD+Jx8pHD3Bs3EnJ4QfOLm3e4UyW2A4/YUPRq2zZU
-	 uuF/TRJe5L0MGcdy5iXG//HOre1HdQ37uj2KPMhG7f9he4D+CytOC1pfC+cMuFYqSYia3
-	 QpNNMSrdDPNsWwUlmqgsiPZ3Pn5tAdtENvhDZQ0FH22dFq1KIIZJE0xI2xp6RSWv0AiBo
-	 P0xbOUfUABdaNWRTn7cUtGhBajmwAl5M+YqKnzH39JrbMVVEHGcSHeIsju2XVAGMHeg==
+	t=1796235046;
+	b=RfeZWsp2eQhzjc9palxB2yu/PzQxxj33iE0e3jphIg9+nZRliHFu3FRbqWPI2YZhYaks
+	 97R7c+Ub5Gnx472WDmNaru2GdXPSumqr5fAWBKurcSGNE5A3PDekKs5OKA2j5MLw39ZM7
+	 C6W4pUgzaAlJhDwwStDyuRSxVGswEBbeOMZzg0apIrn5KiiI4QZ9UQ98xD0dXLHo+9QIU
+	 IEVG5m6AhXMpdrrLhIwtA8r9ujgU9ZdgmOU1JoUef1ADmdGLu7RHTwx8FlyT93oJRtm0L
+	 APr6GzVDpddQiO6FlOEpcD/3tP2LGfF544NK+Peqpzh766Qt2qoSyyltM5F4OJOpr7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TZWpJfAIM/GyQ3eNF7V5Np3/3JXGQ2vgkZ85Ybg81SY=;
-	b=haoI0H8xZzrBI/4HU1BOxDEuXMdUVkNqKh/239xTvK8c9VEf2vKJ7BQTRtC0t8FFmMDn
-	 m/ngiGJo8pEer6QFmazSuCcVByoxRiWtthNJKX4q5sJ37tZjZO6KR1ce8Ea6zYiW3Au/m
-	 rrYs6X2kOfokwLcdOhffIOczNA3acpjJPwQO52GdWZRtQH/vOD/wiG9y3aspBCtIwjqBC
-	 ZImelNNk/nutSgy9dLFTp5Sho65avOPTk2jdoY7+LSlB0U35MHVYAQ6PpwbhltSo3aaY6
-	 V7uGUnu1XYapDEtXDionfNhkwVS0SbNqzcHTtYsm7xVUB3KLiTthcwCNu1vQAKJb96Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:To:
+	 X-Mailer;
+	bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
+	b=O/2ylivtKBfpAHl/jA/tSgSJz4VeZAhzpMiji9/U0/dNFIPN7KJOpfD8b+N2BgZXaAFj
+	 NxSjRLdpX4DCM2I1z80gv1A8qfHkYc24ZZKKkuvv15Qo6NaimxgK+RwoP6RhGc+hhGs4H
+	 Y5Lw/eed9K2BoeTGrY7Na/29AY8mcTLfat9AVIbq+lrS2oY6x+NeKsy2Fb/+/iMHdfZNF
+	 VAoh/tZHOArRX+8zfALYxwiEZ9ri6Oa/s3VFRN7SN8yrD9WE1Uv8I4SHmY8fOXVOd0YCn
+	 Y5R440e98blpBFqlsV+fGhR5IE7dr12ruUly4jKGvHWzg6lO/Efpfnd8Lwsgrd+/E5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntPpDosN;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dmarc=pass header.from=jrtc27.com;
+	spf=pass smtp.mailfrom=jrtc27.com;
+	dkim=pass header.d=jrtc27.com header.i=@jrtc27.com header.a=rsa-sha256 header.s=gmail.jrtc27.user header.b=Ut7HLBBa;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E30606A31A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 17:15:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FC4606A322
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 18:10:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FC4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jrtc27.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jrtc27.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntPpDosN
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso7168997a91.3
-        for <git@vger.kernel.org>; Wed, 02 Dec 2026 09:15:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jrtc27.com header.i=@jrtc27.com header.a=rsa-sha256 header.s=gmail.jrtc27.user header.b=Ut7HLBBa
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490d59c3edaso73469f8f.1
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 10:10:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796231733; x=1796836533; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TZWpJfAIM/GyQ3eNF7V5Np3/3JXGQ2vgkZ85Ybg81SY=;
-        b=ntPpDosNmzfUOetawDprfHD/pTF4+5FAOehYkIAQDukmlN8i9z+fyAMffETGJlx96e
-         ZvThE74lSEofcmydhDfcx55nHsgYTnXeEudFgQMWaGmMbun2fOco3dEFyHpJrF4ZIhnH
-         qbk4BA81Hmod44GdM6CDH28VgUTRBhJ4zPzIOmsPG6FyfxnCH77PkxlIjO1QeXH7ylRm
-         nop1pqmpb2CFY15zsI39sNSRB/b9yG16dnE8jDmcsXg5MURZTm3OthTEGalkLPwHgiaa
-         DWVUX/kFh+0q6PLSBCN/zwFIH+2Z5KdWH02QS2McsSI6DUk4gvVoEhbqKgyKrjXs8BmQ
-         4bUA==
+        d=jrtc27.com; s=gmail.jrtc27.user; t=1796235045; x=1796839845; darn=vger.kernel.org;
+        h=to:date:message-id:subject:mime-version:content-transfer-encoding
+         :content-type:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
+        b=Ut7HLBBaPPAzp9TcV3ZTHMVtlwITfKqZEHDh3ulKbIYkK+sP85fH0OeftMT6RZGbXB
+         361I4xzLkQYSJ3/zchRjz2mx0J4qXbXT+CqNxpCf7Bd8Ov6HtT1PKg/SazZw+jqg0+YO
+         +9ZXzrfErr5ksYBn4rtZNrJXa6wT1jzOTL1xDpH1R7uHEUTbl5ZgLqLpyZRa9Re+z8/D
+         xJSr7JyPlWUrBiLh1A+Tl8UGWJK44N8Q1AAmwemUm4mDvuOGaK/QqYeO+qCWylQocnQG
+         C6oP/g/aPpTfmbtcFjrbrBCQlpDjxcIs6Zoe1X3Jyq9tcWOJoR2tnEKuHkMYXHB9/koS
+         GPDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796231733; x=1796836533;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TZWpJfAIM/GyQ3eNF7V5Np3/3JXGQ2vgkZ85Ybg81SY=;
-        b=nZA6NSegQC4m8V9uUC++eLvl9qjSetQj+lV08byGXLqpZkHdkeu0yUxHUe3NI9Ef05
-         Lrh4d8o2ZbNP5qSUbmPL1mEKUCSw57uuY+EMKo09BzvbQMuBpb5JtdYcoDdAMu/PKGJn
-         nqmgZX5TGcKLUnm8wa1TcjpZ0penbQBkL71O/gjfqqvnQj9D+bnPW/APNISb5JKO4XOa
-         cZ9JJqnENbQHfc/kgEBxXLSD/uN1O5pQYibABlZUDUwxJpP6dEShFINzMKZo+5Q3cxx+
-         4ucnMZQqNeYZh39JEoPn4LIYjgjG9jg1qnfIyn8x+RoqmCAbjliyqtG/zKaEGViOxv/v
-         WvUQ==
-X-Gm-Message-State: APuU4Z+alezUKhflGmrZDiZvdiJ+IT0S3ltJbhxu5NnHZxwFnOk4f3LF
-	2bjL1v9FoYolOU9gCL9oIpdVmPrxNX/fY7awhDQZJ169aO9sTkogjyuWj9I+jQ==
-X-Gm-Gg: AZFdTZc2WrC9NwU2SbTE486Su7L3y0+mAV/9twiRv1xsCPeD8NU59GXOqrfnImE1sgH
-	5jQSoYcvXSRojPg0Eb0XJlDCmwvzwROPEtSnaWSfKAdSDUeo5JLmOmAwhftoOY2nijdd0mmaq7w
-	tolSmzcUYK+OHhzQCFxwCU041xrDVvNDp2tYhfNQTFc09CiCngKe/uB0mfMiBvl6HwZknCu22j4
-	yyPjadp2NQmlJA/o6ktvSKBFREsTxAUHbXIMVYzo2mFjVW3PO239U28UhE41WRaB60TuteMPO5Z
-	s0atytIrsPamgULiuMLs5PWkhtpuVLrbnPQc3R12Rk3t+qCCtLxs3lVpWemzacLNDTEyuMStxHZ
-	n46KnM3nS9a/MeiwONp3xvq9Gs0+qZfSj9hSTS5QmeoxzW7mNtPYrayrACvkGXT+yTv+Z+vUZ8h
-	hVJVR6aieHlPOVsvtVASRJvV3zySn2ai/uxjwRvG6fYPIOSfIXvn9v4gsKEprcp+dPQvmzfPdCn
-	XdO3N1sygJi87K2IaPLbNLb5g70g96EQG9NB37dEk1aMW0bYKubFN1Ld88K3QKDF0xqhG9Pki/8
-	tILC+Nx2X8zn6lIbYKXj/disvfX9
-X-Received: by 2002:a17:90b:2f8c:b0:39e:4c81:6c5f with SMTP id 98e67ed59e1d1-3b41c92c175mr38757723a91.26.1796231732697;
-        Wed, 02 Dec 2026 09:15:32 -0800 (PST)
-Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm9970a91.14.2026.12.02.09.15.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:15:32 -0800 (PST)
-From: Abhishek Agarwal <agab0323@gmail.com>
-To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Jacob Keller <jacob.keller@gmail.com>,
-	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: [PATCH 2/2] fetch: reject a negative --jobs
-Date: Wed,  2 Dec 2026 22:43:28 +0530
-Message-ID: <20261202171328.805150-3-agab0323@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202171328.805150-1-agab0323@gmail.com>
-References: <20261202171328.805150-1-agab0323@gmail.com>
+        d=1e100.net; s=20260707; t=1796235045; x=1796839845;
+        h=to:date:message-id:subject:mime-version:content-transfer-encoding
+         :content-type:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
+        b=wJCni31qMKNdMzESfxJKd0blCJe05HYVZfqqIXv/+6WCcSpHZPMw3zO2Cn9EAc1Pim
+         HM7p6WwfiS0BqIa9NFDWLeOGrxx0/14JzC2iGICeTvn5ziRvzOjH+ERnxUMAvehgrQjD
+         AseUUOqOpOXsEx+UtOzHRhmgB6T4Ool2D/drBr5cMqIVP56290NvE7xEWUSj3dJ8ZFmf
+         VkLZt39Di12fOlOKCcJuc1bQJ6DorhZU4VFaG4JI8vx/EdhOnnAjA7AMTpIDrV3BgyB7
+         I8ZXOfsCtTVY0XdBMx8pGy4JB/Cbw7+5+wJLBkSgAkCN83fLlAvlIX9DKSZYJi90oyi7
+         IKPw==
+X-Gm-Message-State: APuU4Z/FMzfEwBZ+WhBZnLXLTPsDg2dRBykmnYoeWgPI5oGS5fpH87Ds
+	mop+xePcbpJe73zQjJ/baHJ0z3jNfOPccpIcmQJQ3uElH7g8gCXUnqSaQhZ+ZA75WPW3TsqgNbY
+	R+Dd/
+X-Gm-Gg: AZFdTZchVVlTIj+mYw6L7F6nGqnpX9+LIHJ9dPSRQiwNeRphdOhINpf5UXC7HMIjJzP
+	yuZwD6a6ROB7W7uccw9pXcOJdqx83cysxmvwjSSRd3Nq3M4MN9jBOGmiLquZIUSgPz74Hwf9LKF
+	yMgxQDwQN4UKFDTBXrdJMpGirgd/CDoGA7amyKAECgMIxkzdkuVx8vm2eHaVi+KS+hOcFaAqQm0
+	GnNXB4/JbGsJAj7XFkd3xEzHNXxG1YYnCHluV7CvEvhJwO8D1RELku40is6oAivUl9fzbqUYDDc
+	VhFvY9CmHLnB6HtL+yr0Nf1EpRJrKnrpZq25LFvfQa1hNPDPpfyIVi0wtUKxB22S5IOpSaeb/tq
+	KKKVX+xkphdn0hl6m63AGfEu2j8JYU4XG6N8YcamSH9N8bDJfekdZsiQ5IHlIKEWku5REdPQb6K
+	qfXLbZZXTTWaOXeiMMnNXDjBwZM1AAtmdrBXUz6I57pgFnhOOb6sL44fR/Mc5gA/lcrL+HO7XQb
+	5ybcJHoFawCYmvD1u3SZPPScnk0sC0858z2ZAu+2FvwfYmzscRCcMaSlOGoUXGrjiHFceT7pGVf
+	lPmr3nctF9sAGCrZwflO/JTpZxVCfR3vn1FoZPZ1QWW2ZP6SCe/z9g==
+X-Received: by 2002:a05:6000:40ce:b0:488:8347:a110 with SMTP id ffacd0b85a97d-4abafd02fa0mr85985115f8f.7.1796235044520;
+        Wed, 02 Dec 2026 10:10:44 -0800 (PST)
+Received: from smtpclient.apple ([2a00:23c8:f542:6401:a92e:b92a:179:48d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm877763f8f.59.2026.12.02.10.10.43
+        for <git@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 02 Dec 2026 10:10:43 -0800 (PST)
+From: Jessica Clarke <jrtc27@jrtc27.com>
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,83 +91,74 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Shallow clones: ctime shouldn't be used on FreeBSD with UFS +
+ soft-updates
+Message-Id: <41F956FA-64BC-4F68-8619-2E8B9889C26F@jrtc27.com>
+Date: Wed, 2 Dec 2026 18:10:33 +0000
+To: git@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-"git fetch" starts max_jobs at -1 to mean that "--jobs" was not given,
-and both places that use it, fetching from several remotes and
-fetching submodules, replace any negative value with "fetch.parallel"
-or "submodule.fetchJobs", or with one job when neither is set. So
-"--jobs=-1", "--jobs=-5" and the like are accepted without a word,
-even though both of those configuration variables reject a negative
-value. "git pull" passes "--jobs" on to "git fetch" and behaves the
-same way.
+Hi,
+Git uses ctime in various ways, but one of them is to check that the
+shallow file has not changed since the last time it was read during a
+shallow clone. In the case of the shallow file, it comes into being by
+being renamed from shallow.lock, and is then immediately stat=E2=80=99ed =
+to
+give the before value. However, FreeBSD=E2=80=99s UFS soft-updates
+implementation has slightly surprising semantics for unlink (and
+internally uses link + unlink to implement rename): it will update
+ctime at the point of unlink (and thus rename), but will *also* later
+update it once its asynchronous soft-updates work is finished (see [1]
+that explains this latter update, and introduces the former). This
+means that, if Git is keying off ctime to determine whether shallow has
+changed, it can race with this soft-updates code and potentially sample
+either side of it, seeing the value change solely due to internal
+bookkeeping work in the filesystem.
 
-Parse the option with the same callback the previous commit added to
-"git clone", so that a negative value is rejected while the command
-line is parsed. "--no-jobs" still means the same as "--jobs=0".
+As a result, I see git submodule update --depth=3D1 some/path
+sporadically fail on a FreeBSD 15.0-RELEASE-p11 (but as far as I know
+not limited to this version) builder we have, with:
 
-Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
----
- builtin/fetch.c           | 18 ++++++++++++++++--
- t/t5514-fetch-multiple.sh |  8 ++++++++
- 2 files changed, 24 insertions(+), 2 deletions(-)
+> fatal: shallow file has changed since we read it
 
-diff --git a/builtin/fetch.c b/builtin/fetch.c
-index 533fdfe7d8..12140f6a87 100644
---- a/builtin/fetch.c
-+++ b/builtin/fetch.c
-@@ -207,6 +207,19 @@ static int parse_refmap_arg(const struct option *opt, const char *arg, int unset
- 	return 0;
- }
- 
-+static int parse_jobs_cb(const struct option *opt, const char *arg, int unset)
-+{
-+	int *jobs = opt->value;
-+
-+	if (unset)
-+		*jobs = 0;
-+	else if (!git_parse_int(arg, jobs))
-+		return error(_("invalid value for '%s': '%s'"), "--jobs", arg);
-+	else if (*jobs < 0)
-+		return error(_("'%s' cannot be negative"), "--jobs");
-+	return 0;
-+}
-+
- static void unlock_pack(unsigned int flags)
- {
- 	if (gtransport)
-@@ -2555,8 +2568,9 @@ int cmd_fetch(int argc,
- 			    N_("fetch all tags and associated objects"), TAGS_SET),
- 		OPT_SET_INT('n', NULL, &tags,
- 			    N_("do not fetch all tags (--no-tags)"), TAGS_UNSET),
--		OPT_INTEGER('j', "jobs", &max_jobs,
--			    N_("number of submodules fetched in parallel")),
-+		OPT_CALLBACK('j', "jobs", &max_jobs, N_("n"),
-+			     N_("number of submodules fetched in parallel"),
-+			     parse_jobs_cb),
- 		OPT_BOOL(0, "prefetch", &prefetch,
- 			 N_("modify the refspec to place all refs within refs/prefetch/")),
- 		OPT_BOOL('p', "prune", &prune,
-diff --git a/t/t5514-fetch-multiple.sh b/t/t5514-fetch-multiple.sh
-index 5d79472c39..85c2da185c 100755
---- a/t/t5514-fetch-multiple.sh
-+++ b/t/t5514-fetch-multiple.sh
-@@ -227,6 +227,14 @@ test_expect_success 'git fetch --multiple --jobs=0 picks a default' '
- 	 git fetch --multiple --jobs=0)
- '
- 
-+test_expect_success 'git fetch rejects a negative --jobs' '
-+	for jobs in -1 -2
-+	do
-+		test_must_fail git -C test fetch --multiple --jobs=$jobs 2>err &&
-+		test_grep "${SQ}--jobs${SQ} cannot be negative" err || return 1
-+	done
-+'
-+
- create_fetch_all_expect () {
- 	cat >expect <<-\EOF
- 	  one/HEAD -> one/main
--- 
-2.56.0
+I have set core.trustctime to false in the build user=E2=80=99s =
+~/.gitconfig as
+a workaround. However, I imagine that other uses for ctime might be
+tolerant of this behaviour, just leading to minor inefficiency, and so
+having this default to false on FreeBSD might be a bit too broad a fix?
+I don=E2=80=99t take a strong view on what the right fix is, but would
+appreciate it if Git could by default on FreeBSD not use ctime to
+determine whether the shallow file has changed.
+
+I doubt it matters, but this is with Git 2.56.0, for what it=E2=80=99s =
+worth.
+
+Also, here=E2=80=99s an illustration this behaviour (whole script is set =
+-x):
+
+> $ ./ctime-after-mv
+> + rm -fv foo bar
+> bar
+> + touch foo
+> + stat -f %Fc foo
+> 1796226770.687840000
+> + sleep 2
+> + stat -f %Fc foo
+> 1796226770.687840000
+> + sleep 2
+> + mv foo bar
+> + stat -f %Fc bar
+> 1796226774.694149000
+> + sleep 2
+> + stat -f %Fc bar
+> 1796226775.523101000
+
+
+Thanks,
+Jessica
+
+[1] =
+https://cgit.freebsd.org/src/commit/?id=3D1a75045196a26c2dd00a03a3d6d231dd=
+5b422a9b
 
