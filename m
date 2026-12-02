@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235046;
-	b=RfeZWsp2eQhzjc9palxB2yu/PzQxxj33iE0e3jphIg9+nZRliHFu3FRbqWPI2YZhYaks
-	 97R7c+Ub5Gnx472WDmNaru2GdXPSumqr5fAWBKurcSGNE5A3PDekKs5OKA2j5MLw39ZM7
-	 C6W4pUgzaAlJhDwwStDyuRSxVGswEBbeOMZzg0apIrn5KiiI4QZ9UQ98xD0dXLHo+9QIU
-	 IEVG5m6AhXMpdrrLhIwtA8r9ujgU9ZdgmOU1JoUef1ADmdGLu7RHTwx8FlyT93oJRtm0L
-	 APr6GzVDpddQiO6FlOEpcD/3tP2LGfF544NK+Peqpzh766Qt2qoSyyltM5F4OJOpr7w==
+	t=1796236372;
+	b=q8Q+KKDOFsoF3gxzG9WteYy36rTGHD5YJM9q7ml9Kn5kw/vOOYEOxYKT8npm7FoysfGV
+	 +Tg22IBqwlUCQPISbZVZV3zobbfP5axh6xdaULopcihOxB5LaRONM+UV1qEKLOKBTsUOy
+	 Vuau+ItlVkX3p6zqZT9A3JwgSCP8gImKKzbB7U8wMpFmsfdBfjmac7MPI6T6d2KkV0HmN
+	 JljnbuohUnL05LDr6cd1wnAtRbB7Mz0S97aoYFwP+iUePi3C9fdYP7YZ5GAFjtHTedrIL
+	 SbxZOOiZZfdkTTOvCF3DRzmpN0/1Ag3Ou6PCVswAEN0HdmlXfl2ztSt4czGbeDdwTpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236372;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:To:
-	 X-Mailer;
-	bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
-	b=O/2ylivtKBfpAHl/jA/tSgSJz4VeZAhzpMiji9/U0/dNFIPN7KJOpfD8b+N2BgZXaAFj
-	 NxSjRLdpX4DCM2I1z80gv1A8qfHkYc24ZZKKkuvv15Qo6NaimxgK+RwoP6RhGc+hhGs4H
-	 Y5Lw/eed9K2BoeTGrY7Na/29AY8mcTLfat9AVIbq+lrS2oY6x+NeKsy2Fb/+/iMHdfZNF
-	 VAoh/tZHOArRX+8zfALYxwiEZ9ri6Oa/s3VFRN7SN8yrD9WE1Uv8I4SHmY8fOXVOd0YCn
-	 Y5R440e98blpBFqlsV+fGhR5IE7dr12ruUly4jKGvHWzg6lO/Efpfnd8Lwsgrd+/E5A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Date:
+	 Message-ID:MIME-Version:Reply-To;
+	bh=a3U5tuZS4i6fQ88Vsli0H63ca6EL0K+ArMmE8Hrr8ME=;
+	b=2ShKkKxUgvl5F3JB3dZOVRMU58Q+ML+swglTQoh9344mjwhFyuLa/BwGp5lS5pu5TGUD
+	 Im2mS4iPkoablbTKSFkmGNL5Az/4yRzWpNJhdgpgrsaNnBgJbyLvqauuflfx3/iBuY9uQ
+	 CSrpz8QOXttB0AyeGEYuNE0wG87cX03aJPCdt+cqkz3ACuGilEb0v8oxqzUDnnULlk0x2
+	 YfBpE7JnyvfmHHH8MOsG3ThitVVe9VwB+F68kwzYtUfZbTByI0ExXU3+yQBn9J7tJZyYs
+	 mrupRwj2C6IzhdzAJIKz2JV0DmU79g2gTmg3wRd9X9gO5OHEIIpG0HgyLJIewQM6F+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jrtc27.com;
-	spf=pass smtp.mailfrom=jrtc27.com;
-	dkim=pass header.d=jrtc27.com header.i=@jrtc27.com header.a=rsa-sha256 header.s=gmail.jrtc27.user header.b=Ut7HLBBa;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b0J/QL+J";
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FC4606A322
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 18:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FC4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jrtc27.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jrtc27.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6BF606A33F
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 18:32:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC6BF606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jrtc27.com header.i=@jrtc27.com header.a=rsa-sha256 header.s=gmail.jrtc27.user header.b=Ut7HLBBa
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490d59c3edaso73469f8f.1
-        for <git@vger.kernel.org>; Wed, 02 Dec 2026 10:10:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0J/QL+J
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so15207102eec.1
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 10:32:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jrtc27.com; s=gmail.jrtc27.user; t=1796235045; x=1796839845; darn=vger.kernel.org;
-        h=to:date:message-id:subject:mime-version:content-transfer-encoding
-         :content-type:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
-        b=Ut7HLBBaPPAzp9TcV3ZTHMVtlwITfKqZEHDh3ulKbIYkK+sP85fH0OeftMT6RZGbXB
-         361I4xzLkQYSJ3/zchRjz2mx0J4qXbXT+CqNxpCf7Bd8Ov6HtT1PKg/SazZw+jqg0+YO
-         +9ZXzrfErr5ksYBn4rtZNrJXa6wT1jzOTL1xDpH1R7uHEUTbl5ZgLqLpyZRa9Re+z8/D
-         xJSr7JyPlWUrBiLh1A+Tl8UGWJK44N8Q1AAmwemUm4mDvuOGaK/QqYeO+qCWylQocnQG
-         C6oP/g/aPpTfmbtcFjrbrBCQlpDjxcIs6Zoe1X3Jyq9tcWOJoR2tnEKuHkMYXHB9/koS
-         GPDw==
+        d=gmail.com; s=20260707; t=1796236371; x=1796841171; darn=vger.kernel.org;
+        h=reply-to:mime-version:message-id:date:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=a3U5tuZS4i6fQ88Vsli0H63ca6EL0K+ArMmE8Hrr8ME=;
+        b=b0J/QL+Jm6Tzdys7N4cVFSnEuvwhsZZ4nQju/0T+Py8azoXF1Cx/UePBVGtCAS0ZGm
+         DXDCn240Vlfkg7+kroexwvXms78OKkARlVwtt1LxlEagp82yWS48DjJYIU7/adFhh4CR
+         C+E/p4kVFJ8cJobkU3SxgL5V1OiTWAbUjnTKIdehW2xZmmVguGIHMvDMA05dBGHEongI
+         iE5ic8lbaDOCy2yg+lgbmL0EQ+5q6BBNhmlt2bVAJbeom4TNc+YTCEU4lyUb7S6Mxzlp
+         5c7pLIsrWc9xzMDnBKBy5Mn2x78gAVnG+OlHqvH8Jnpul2jROR5G7WPW5cfeU+OWjwjM
+         gPQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235045; x=1796839845;
-        h=to:date:message-id:subject:mime-version:content-transfer-encoding
-         :content-type:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ti2AXMTTj3J+U99GN5w1wmg/6vtVC6Bhwli0M1MEIhg=;
-        b=wJCni31qMKNdMzESfxJKd0blCJe05HYVZfqqIXv/+6WCcSpHZPMw3zO2Cn9EAc1Pim
-         HM7p6WwfiS0BqIa9NFDWLeOGrxx0/14JzC2iGICeTvn5ziRvzOjH+ERnxUMAvehgrQjD
-         AseUUOqOpOXsEx+UtOzHRhmgB6T4Ool2D/drBr5cMqIVP56290NvE7xEWUSj3dJ8ZFmf
-         VkLZt39Di12fOlOKCcJuc1bQJ6DorhZU4VFaG4JI8vx/EdhOnnAjA7AMTpIDrV3BgyB7
-         I8ZXOfsCtTVY0XdBMx8pGy4JB/Cbw7+5+wJLBkSgAkCN83fLlAvlIX9DKSZYJi90oyi7
-         IKPw==
-X-Gm-Message-State: APuU4Z/FMzfEwBZ+WhBZnLXLTPsDg2dRBykmnYoeWgPI5oGS5fpH87Ds
-	mop+xePcbpJe73zQjJ/baHJ0z3jNfOPccpIcmQJQ3uElH7g8gCXUnqSaQhZ+ZA75WPW3TsqgNbY
-	R+Dd/
-X-Gm-Gg: AZFdTZchVVlTIj+mYw6L7F6nGqnpX9+LIHJ9dPSRQiwNeRphdOhINpf5UXC7HMIjJzP
-	yuZwD6a6ROB7W7uccw9pXcOJdqx83cysxmvwjSSRd3Nq3M4MN9jBOGmiLquZIUSgPz74Hwf9LKF
-	yMgxQDwQN4UKFDTBXrdJMpGirgd/CDoGA7amyKAECgMIxkzdkuVx8vm2eHaVi+KS+hOcFaAqQm0
-	GnNXB4/JbGsJAj7XFkd3xEzHNXxG1YYnCHluV7CvEvhJwO8D1RELku40is6oAivUl9fzbqUYDDc
-	VhFvY9CmHLnB6HtL+yr0Nf1EpRJrKnrpZq25LFvfQa1hNPDPpfyIVi0wtUKxB22S5IOpSaeb/tq
-	KKKVX+xkphdn0hl6m63AGfEu2j8JYU4XG6N8YcamSH9N8bDJfekdZsiQ5IHlIKEWku5REdPQb6K
-	qfXLbZZXTTWaOXeiMMnNXDjBwZM1AAtmdrBXUz6I57pgFnhOOb6sL44fR/Mc5gA/lcrL+HO7XQb
-	5ybcJHoFawCYmvD1u3SZPPScnk0sC0858z2ZAu+2FvwfYmzscRCcMaSlOGoUXGrjiHFceT7pGVf
-	lPmr3nctF9sAGCrZwflO/JTpZxVCfR3vn1FoZPZ1QWW2ZP6SCe/z9g==
-X-Received: by 2002:a05:6000:40ce:b0:488:8347:a110 with SMTP id ffacd0b85a97d-4abafd02fa0mr85985115f8f.7.1796235044520;
-        Wed, 02 Dec 2026 10:10:44 -0800 (PST)
-Received: from smtpclient.apple ([2a00:23c8:f542:6401:a92e:b92a:179:48d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm877763f8f.59.2026.12.02.10.10.43
+        d=1e100.net; s=20260707; t=1796236371; x=1796841171;
+        h=reply-to:mime-version:message-id:date:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a3U5tuZS4i6fQ88Vsli0H63ca6EL0K+ArMmE8Hrr8ME=;
+        b=n7th/h+/erKS16ZQzz1Wlu6eAvGViQ7OgrTc1zlq2Pzrx8LZO+fKWv6VEPcUreD0Y9
+         NiZNyQA0qiEkFYJpTCPF9w5/bGrdzjL63u67I8zNrkKPlvEQrx0uLQHUgU6tn3lxP7Bd
+         kt/xqBzPx9IjSHdXlZ4kCPcny1w03/Loig6/hyy0GpqpSwcGf3m0+IXOm7aUXjPmMnsb
+         +nF3Gr7M23SpaksyTNF6NlCRShT5hvMcU13Qx/iLtfB6x9Fvhu/Vsu/g6wWrhHJsU39E
+         NL+porF/o3irOAmofEFNWshqKpo+CKAaRfqbn5pI2VFFMKOwtJRodlYLnLeZkZ0hcrQK
+         SRpg==
+X-Gm-Message-State: APuU4Z9WfA6suqya9UCV24aD3c0lV5QWvHiA93TKFf9x4dA9fVH1gUDn
+	dfCdrIoZanvUNDoR1WSdPHNG+rbGPTR2JKPasKGGScAqg72/b3FoxgI5FsFSECf119o=
+X-Gm-Gg: AZFdTZeDC2XbZ502HQdPLEcyrUfc4Z7EnhYgVaOihqWuJGRrrsIy1u0zkrYgQ8bgEbX
+	tBKHOi0MPxl1DwGDCvuN9adv+p1NTcpsIqmr77XgHzVn5xvDnkxdwrShts/QiNJ+DkWbVtN51z8
+	0eKE3mev81DiglS/ezvn/2cxpTGNeFZAwKiSwdr+l3IvkDQiQGhHkifZnIgSH4o9/UzSvZJMUBj
+	6jzpof3yIXs+CnWBCnRvnfg9G6HeuA1KKrhloHMrTCNlILsUw0qfJaBhtf1SJr4ky2LIu332TR/
+	wK43Oi250+0LLkd+ohjl33ujso8/oQhAdscMUOQClLFYZRMrlPtXn9/LRQyG5J0W3FDQ1DcF9NT
+	mx+c0foAMAJCKpiP+dX5oKY4vUXLmpOs6k0pnHnAPeNjfWZXrBBy8+oIZEOxuPcvr2LEW5ZIEb5
+	wnGUYdCVgwgC9Kxd2NBCP5K6A+BjcKNWsdZGtxJjT2Ue9lM3+HJGfv8yMxLsT3dXYQZpOG+M2A5
+	4NSO8VWbvHBiVIOqJxOC/D92Outh1PpDr5JjUOAcewVNPt7BlPTja8a/8/nb1o0BVYOT+xcKbNT
+	4AW9smIp4h1pbMApzkG3/4DdHtrYkVRdYU5An/lTVuojeWsO+LFgnstd
+X-Received: by 2002:a05:7300:f797:b0:386:95e7:848c with SMTP id 5a478bee46e88-38695e79009mr36885619eec.7.1796236370567;
+        Wed, 02 Dec 2026 10:32:50 -0800 (PST)
+Received: from [192.168.68.104] ([183.87.162.139])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm138476833eec.5.2026.12.02.10.32.48
         for <git@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 10:10:43 -0800 (PST)
-From: Jessica Clarke <jrtc27@jrtc27.com>
-Content-Type: text/plain;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:32:50 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,74 +88,49 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Shallow clones: ctime shouldn't be used on FreeBSD with UFS +
- soft-updates
-Message-Id: <41F956FA-64BC-4F68-8619-2E8B9889C26F@jrtc27.com>
-Date: Wed, 2 Dec 2026 18:10:33 +0000
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Subject: =?utf-8?q?Mumbai_OEM_inquiry=3A_Kumkumadi_=26_1=25_Bakuchiol_Serums_=28India_+_UK_Export=29?=
+From: Shahid Ahmed | KesarGlow <sales.kesarglow@gmail.com>
 To: git@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Date: Thu, 03 Dec 2026 00:02:48 +0530
+Message-ID: <179623636820.46236.12930389338556524344@gmail.com>
+MIME-Version: 1.0
+Reply-To: hello@kesarglow.com
 
-Hi,
-Git uses ctime in various ways, but one of them is to check that the
-shallow file has not changed since the last time it was read during a
-shallow clone. In the case of the shallow file, it comes into being by
-being renamed from shallow.lock, and is then immediately stat=E2=80=99ed =
-to
-give the before value. However, FreeBSD=E2=80=99s UFS soft-updates
-implementation has slightly surprising semantics for unlink (and
-internally uses link + unlink to implement rename): it will update
-ctime at the point of unlink (and thus rename), but will *also* later
-update it once its asynchronous soft-updates work is finished (see [1]
-that explains this latter update, and introduces the former). This
-means that, if Git is keying off ctime to determine whether shallow has
-changed, it can race with this soft-updates code and potentially sample
-either side of it, seeing the value change solely due to internal
-bookkeeping work in the filesystem.
-
-As a result, I see git submodule update --depth=3D1 some/path
-sporadically fail on a FreeBSD 15.0-RELEASE-p11 (but as far as I know
-not limited to this version) builder we have, with:
-
-> fatal: shallow file has changed since we read it
-
-I have set core.trustctime to false in the build user=E2=80=99s =
-~/.gitconfig as
-a workaround. However, I imagine that other uses for ctime might be
-tolerant of this behaviour, just leading to minor inefficiency, and so
-having this default to false on FreeBSD might be a bit too broad a fix?
-I don=E2=80=99t take a strong view on what the right fix is, but would
-appreciate it if Git could by default on FreeBSD not use ctime to
-determine whether the shallow file has changed.
-
-I doubt it matters, but this is with Git 2.56.0, for what it=E2=80=99s =
-worth.
-
-Also, here=E2=80=99s an illustration this behaviour (whole script is set =
--x):
-
-> $ ./ctime-after-mv
-> + rm -fv foo bar
-> bar
-> + touch foo
-> + stat -f %Fc foo
-> 1796226770.687840000
-> + sleep 2
-> + stat -f %Fc foo
-> 1796226770.687840000
-> + sleep 2
-> + mv foo bar
-> + stat -f %Fc bar
-> 1796226774.694149000
-> + sleep 2
-> + stat -f %Fc bar
-> 1796226775.523101000
-
-
-Thanks,
-Jessica
-
-[1] =
-https://cgit.freebsd.org/src/commit/?id=3D1a75045196a26c2dd00a03a3d6d231dd=
-5b422a9b
-
+SGVsbG8gZ2l0Zm9yd2luZG93cy5vcmdodHRwczovL2dpdGZvcndpbmRvd3Mub3JnIOKAuiBwYWNr
+YWdlLW1hbmFnZW1lbnQuaHRtbCB0ZWFtLAoKSSdtIFNoYWhpZCBmcm9tIEtlc2FyR2xvdyAoTWFo
+aW0sIE11bWJhaSkuIFdlIGFyZSBmaW5hbGl6aW5nIGEgbG9uZy10ZXJtIGNvc21ldGljIG1hbnVm
+YWN0dXJpbmcgcGFydG5lciBpbiB0aGUgTXVtYmFpLCBOYXZpIE11bWJhaSwgVGhhbmUsIG9yIFZh
+c2FpLVBhbGdoYXIgYmVsdCBmb3IgYnVsayB3aG9sZXNhbGUgJiBwcml2YXRlIGxhYmVsaW5nIChm
+b3IgYm90aCBJbmRpYSBhbmQgVUsgZXhwb3J0KSBvZiB0d28gMzAgbWwgZmFjaWFsIHNlcnVtczoK
+CjEuIEt1bWt1bWFkaSBUYWlsYW0gRmFjaWFsIFNlcnVtIOKAlCBhdXRoZW50aWMgdG9wLWdyYWRl
+IEthc2htaXJpIFNhZmZyb24gKElTTyAzNjMyIC8gcHVyZSBzdHJhbmRzLCB6ZXJvIHN5bnRoZXRp
+YyBjb2xvdXIgb3IgYXJ0aWZpY2lhbCBzYWZmcm9uIGVzc2VuY2UpIGluIGNsZWFuIGJvdGFuaWNh
+bCBjYXJyaWVyIG9pbHMuCjIuIDElIEJha3VjaGlvbCBQbGFudC1SZXRpbm9sIFNlcnVtIOKAlCB0
+cnVlIHB1cmlmaWVkIEJha3VjaGlvbCAoQ0FTIDEwMzA5LTM3LTIsIHBzb3JhbGVuLWZyZWUsIGdl
+bnRsZSAmIHByZWduYW5jeS1zYWZlKS4KClBsZWFzZSBzaGFyZSB0aGVzZSBleGFjdCBkZXRhaWxz
+IG9uIGVtYWlsIHNvIHdlIGNhbiBzaG9ydGxpc3QgcXVpY2tseToKMS4gRm9ybXVsYXRpb24gJiBG
+dWxsIERpc2Nsb3N1cmU6IERvIHlvdSBjdXJyZW50bHkgbWFudWZhY3R1cmUgYm90aCB3aXRoIHB1
+cmUgS2FzaG1pcmkgU2FmZnJvbiAmIHB1cmlmaWVkIDElIEJha3VjaGlvbD8gQ2FuIHlvdSBwcm92
+aWRlIHRoZSBjb21wbGV0ZSBJTkNJICsgQ0FTICsgZXhhY3QgJSBicmVha2Rvd24gdW5kZXIgTkRB
+IChtYW5kYXRvcnkgZm9yIG91ciBVSyBTYWZldHkgQXNzZXNzb3IgLyBDUFNSKT8KMi4gVGVzdGVy
+IEtpdCAmIFZpc2l0OiBTYW1wbGUvdGVzdGVyIGtpdCBjaGFyZ2VzIChhbmQgd2hldGhlciByZWZ1
+bmRhYmxlIGFnYWluc3Qgb3VyIGZpcnN0IFBPKSwgcGx1cyBhdmFpbGFiaWxpdHkgZm9yIG1lIHRv
+IHZpc2l0IHlvdXIgTXVtYmFpIC8gTmF2aSBNdW1iYWkgLyBUaGFuZSBvZmZpY2Ugb3IgcGxhbnQg
+aW4gcGVyc29uIHRvIGluc3BlY3QgcXVhbGl0eS4KMy4gQ29tcGxldGUgQ2VydGlmaWNhdGVzICYg
+VUsgRXhwb3J0IERvY3M6IFBsZWFzZSBsaXN0IHlvdXIgdmFsaWQgY2VydGlmaWNhdGlvbnMgJiBy
+ZXBvcnRzIOKAlCBGREEgQ29zbWV0aWMgLyBBWVVTSCBMaWNlbnNlLCBJU08gMjI3MTYgLyBHTVAs
+IENPQSwgTVNEUywgSGVhdnktTWV0YWwgJiBNaWNyb2JpYWwgVGVzdCBSZXBvcnRzLCAzLU1vbnRo
+IFN0YWJpbGl0eSBEYXRhLCBJRlJBIEFsbGVyZ2VuIENlcnRpZmljYXRlLCBGcmVlIFNhbGUgQ2Vy
+dGlmaWNhdGUgKEZTQyksIGFuZCBzdXBwb3J0IGZvciBVSyBQSUYgLyBDUFNSIC8gVUsgUlAgY29t
+cGxpYW5jZS4KNC4gTGFiZWxpbmcsIFBhY2thZ2luZyAmIEZ1bGwgVW5pdCBFY29ub21pY3MgKDMw
+IG1sKTogRG8geW91IGhhbmRsZSBsYWJlbCBkZXNpZ24vcHJpbnRpbmcgYW5kIGFtYmVyIGdsYXNz
+IGRyb3BwZXIgYm90dGxlICsgbW9ub2NhcnRvbiBzb3VyY2luZz8gUGxlYXNlIHNoYXJlIE1PUSAo
+dHJpYWwgYmF0Y2ggdnMuIHNjYWxlLXVwKSwgZnVsbCBwZXItdW5pdCBjb3N0aW5nIChidWxrIHNl
+cnVtICsgYm90dGxlL2Ryb3BwZXIgKyBsYWJlbCArIG91dGVyIGJveCArIGxhYm9yIHZzLiBsb29z
+ZSBidWxrIGtnIHJhdGUpLCBHU1QgYmlsbGluZywgc2hlbGYgbGlmZSwgYW5kIHByb2R1Y3Rpb24g
+bGVhZCB0aW1lLgoKT25jZSBhbGlnbmVkLCBJIHdpbGwgc2hhcmUgb3VyIGV4YWN0IGJ1bGsgdm9s
+dW1lIGZvcmVjYXN0IGFuZCBLZXNhckdsb3cgYnJhbmRpbmcgc3BlY3MuCgpCZXN0IHJlZ2FyZHMs
+ClNoYWhpZCBBaG1lZCB8IEtlc2FyR2xvdyAoTWFoaW0sIE11bWJhaSkKRW1haWw6IGhlbGxvQGtl
+c2FyZ2xvdy5jb20KUGhvbmUgLyBXaGF0c0FwcDogKzkxIDg0NTEwMzQ4NDY=
