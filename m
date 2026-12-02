@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244378;
-	b=GKZyBjwXT6CQkNPCuuHJOJd5EX8FsDEykpcGfoA23/cKrlSFgGc7T/bl19DKDsb9/q5H
-	 zL0BO2QCzj8IHK5jw927xPM7csjPxP2foPiHyDyLarl6jGFcDlFuC5zQehC8zXVdh1KHZ
-	 EUUHZrGH8+JkXrRuFlu2+jN7A8j+UX638kNfYeuwGdaQLV8gjSSQkzSt081FvepI67XL/
-	 4LCBZkuPrnzhxTjDJGYZ+p0VkyoGCeouVUgxcaCA/J+8f0aYcnPD8Sbr9f8tZm1NDi3Wt
-	 8jNrHzYmTg1cOuF74CCx0zQ3Zf47c4C85TRuVUEFa0bwFl3tSuxxE2YxYDNOjRAUNlA==
+	t=1796244381;
+	b=sDLZpSb0f1Ei656+lHmuK5aaLn3mG0eYNfv1T84QuzkoSIAJt3MyJqxSdtTOQWV+1ld9
+	 0aVHY21pA3582d4LjLI0ItYr594RBtjsrndbzv+A2j6t05DzwqfCvU3lDlVGIs+5zCAJG
+	 NchYqKgTvHla5snu+Qaa//cYjM62mbfOgCHeHfU9t7ONfOxjZE+kLkpJ9HPi51qpnVXAD
+	 4JhOUMTUuxIixv4mNFhoF+j8HsN7ejBLk5bblEQk4vsKRWeeC2EoAqqsWdNfzAM5PNU2t
+	 VOycivyvwrhTKkLE8vtW7ow84SFL0DBX0moaTiI66dtaiL6jHV5rioHrbDMQ6pIAeAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5DgKhwBPDWROhzraz3bQdmuHOxm4smHapXu9daHc+lQ=;
-	b=kQ1u6D2Zl1es7c3GQjR3V0UAHEu0oYW+XOMJnDUqvsvWXYp/zCzhkdxN90GY2Zf2LCZH
-	 L8Tj4n0kAIypFO25qBBqA0VgVTNrIkhK/TO5NlM3JtQYPRz4g/hvu8kEPAaorDke5GEDP
-	 ll3uX0zI6BVjJYfimqzwxLLpOhCIcpEQ5kLz3lsvd712O64qRF2/EEFwOGptpiOwob7VQ
-	 qtltfBqr9faU+sPDdRCDgEJXhQSjf76LeY9P2ifO19hd/RElKumqkVrQEgV5lRvreRj3G
-	 24uM+pBZJEb3VI4evlRIk+Jl4T5Oq8D9bLKKv+0WKY9gOjki4umlBnaM92PdQIwP0bA==
+	bh=uL3hkZoND+sXWMMe1nbA2pvpSGU/ObvvjhiBJdMJoXs=;
+	b=PGZjVTIO16RekuelMAS/2Q4f7bvtDk1Jg7q3GgB60NFeajwfIennPRUeBPiI8b6tXdRP
+	 Urta36zvTcLYAmXGOjnd+0znQHfgyKEZQ0lUUUOuBmZg3jJMvufamlCOM+IA5LRfCxNd1
+	 xiVkD/6xuV+QOfVZAEWzS7iNd3dnUJP9H8a11+EtLQ7dpsuoxkjh8Iz8HVIcfXGYOpBX4
+	 LJBIzBCFkUc0+I8DX6fhIAAVbwFL7u5vYJHNtuMdrMRlKyVWfjWZVdkDR8ymk9ctOQCpW
+	 QZfeLrlhRUfqyY1UmV1LM5u440b6Gv6Fu66ZET1r8APkjTsYSZ9bursFmkvv3OOP1+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPSA4D0u;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jindh4df;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE555606A322
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 20:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE555606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A60606A32C
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 20:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A60606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPSA4D0u
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385d8a00598so23404737eec.1
-        for <git@vger.kernel.org>; Wed, 02 Dec 2026 12:46:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jindh4df
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so3101106eec.1
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 12:46:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796244377; x=1796849177; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796244380; x=1796849180; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5DgKhwBPDWROhzraz3bQdmuHOxm4smHapXu9daHc+lQ=;
-        b=XPSA4D0uJFAf2l0OBFaVwxtsvTy2vYW2e/WioN0odDk/KbYIs8jMmXYN8y204JIOcy
-         +ZYrKEXUu/QhjZDZ12LZXwSJU93iH+0XeZiBw2JKxbvbSH1pAM9o8qetdFzn39AV+Z/r
-         23w8v1EXESykkLhSrVoyntGDuzrqkzw0n/79y4lpKX5bHwcdnvBC525jXxabRThAQPSJ
-         6rnqOQqWI261rmQBbrSDDaxia1YBMJZqzoEBOeOGjTHvrroXkMvd0PnibLSOdtyq6NKC
-         cRs+upNegzekMRVhSL3yJBU2JjhM4+Qmgmt9g1eXDivQZ0c20oB4R+2ifeVeMuV/ClNm
-         MRrw==
+        bh=uL3hkZoND+sXWMMe1nbA2pvpSGU/ObvvjhiBJdMJoXs=;
+        b=jindh4dfKNeERY2epiFNCH0qx+bZ1BebPlmJxOFvZxCSmYxI2LeXBVXQiXT9uXIpMh
+         luMGh6bfrOuOTQreB8zNFwByPL0hDfHjZxiFWSw8sJICbwIuzhsS3T5XBkYU5B+mCcnr
+         C4pDNcxv+WQ9FGoVhy5IJY7LQzHvIYjhyganXo+UH/VH0/YBa/Kssqsjnl40OhWQuFE7
+         3qYL4vu+SZT7gGDU3t4eJOK4+jKG1AZKCMkmI0WEbbfqN8ZIALSyA+RsX9UoFsRBlgzV
+         E9kyRLVZqnfoxz2SCG/0F/73FMmeR8rh30g/DkuZuH5e7T3E3jHrIIOPpVa6TqkY8wyT
+         9ujw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244377; x=1796849177;
+        d=1e100.net; s=20260707; t=1796244380; x=1796849180;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5DgKhwBPDWROhzraz3bQdmuHOxm4smHapXu9daHc+lQ=;
-        b=d47gYH75r+Ysuw1A2ivBfLTr4NZcDi+59T5zgbOSECprQN4oERC+79/c0U6UmxEDiw
-         scd1frtxdGtMUa4jngMI1r/f5HKsJFvxGJ/Xme+AhPrAOo+rPyT5lAYKHoOLCBiM5AIW
-         Xm7KpnBn6yL20WYI20qCjqo3/dXmmdUpOl1dBl9+KPRJEnRWBZ0tujg16SIzcv61Iea9
-         ByoIcZZCJ2i+e8fzw4QER4im8bG/6MMJ/iAZhRvLuZ0U9hLufFPH8GltAWBbmFMYIIyF
-         xfobsmmmRbBddOu1Tck7XAKRnGvknNCjIEcZ1fZjc50EQKGT8FY0oE3MxpPcpEiDivd+
-         ka0Q==
-X-Gm-Message-State: APuU4Z94XsksBf0GMO/ShapAbhE3DB51hhgdmuYsTTPzbhAjasfab7ff
-	UvBJ91KbyunHiIahqyYlZmwJiMl0nEOvnbH7LrJaYEXlRIWrGkvfXKeH4RsSEvvF
-X-Gm-Gg: AZFdTZcgwWLRU36KqfeV9mUW8Y5LnGWKB7RcEhm+u5Q7NPYR69gHJTZKoJZ5qa0L2EM
-	MtlR4xZfKgX27yIVxuVkF4Jpz9nZxGIENOuWQ4CxoBUUgA8KiwChKgqoHknnb7mSvLcAqdM1zMD
-	tQsMoUDtYZfAu2MJAZa0bkqxgK0YK0epNucY0ypwQC/VWOjOlnvXxj3Z10VXimnk+MGxQQ0lgXD
-	HvHVt31q4Iqa0H3QKu49bHAD/5cC73xXNJ4yNGJT2XauUIVxYy8PaONn0xkSDd8YNkKVSgYVOO2
-	oi3L9F+QrZvGI9ROOAnUVDao+CzbmauT6VPGTe0ZiZ0N+CBi0tk6f9nKXGzuihkjrmmbIvfy60d
-	zu6cYGmRkotDn/Wtgg4vh/buPZGJVLpLv+uC5tVA2RDogX/8fadCxmCo9R+/RIgEc9wYFeImavA
-	7u7kf38ahCTE2e8w5f53N1ea9Ln7I9C0R0+RYcOT9yFKYNLnV1yx1F9rJ0nDhNw8taXK30vhgDg
-	XhKgrzGwXQaQNXSx6Q7MrXPhwQJz8SYIXXmo0V4zto+i9WSlrxn0Tm9chj3uFq/n8ocIMlo39/Z
-	SesHnQkR5eyxMJirQcwamWN/TVKFqitEz8bdkBNX6bSp9+N6CSlLgP4qgvJMMKbjwTQY5woewoJ
-	d0NFwVGHKTI1AbKyRKs6uhXPirOxBDvZD+/PLwg==
-X-Received: by 2002:a05:693c:890a:b0:386:a93c:a637 with SMTP id 5a478bee46e88-386a93cad9bmr29357380eec.34.1796244377051;
-        Wed, 02 Dec 2026 12:46:17 -0800 (PST)
+        bh=uL3hkZoND+sXWMMe1nbA2pvpSGU/ObvvjhiBJdMJoXs=;
+        b=vZ0yPkJyutDr0I09kRjRHvq5qOm/8lCMCrcEBXg9jTw7uBIwsjO/rb+6WrkL9k5Pto
+         TQFtH+RBY0S92NTvj8qffZuj+Gn8Fk6gx0j7zA/aIBuXOFv2HNI1a+ahslG0wagrrwhc
+         B4NXS9JTb8wnQEsuRuuT8cCJShwhgh5dWY2UcJkpBVOEtFb60aIvC7HnLwnl1DIJ5E/e
+         ELahDr6VcTe4lQnC2IZ1sVGuYb3plpufmPLb1apbEWfPZTClM3iyIOLOPUBTQKH9mxHN
+         TrLKttss6/ucFCI8/C8m2oKU2aFmCg/c67eLs3BuhzdFi8s8VnCYLpiGD3pYy7pLsW4+
+         h4Aw==
+X-Gm-Message-State: APuU4Z+nUgcAYNKFoqh5KHa0qJXviKhnLJ4hnisTaXiO8kXGG8eslaJQ
+	PUnc235tWhoc6rP/D0OAycEYWUq8kSVD+30XLzoEihv0Uh4VoFSuQyyOUDbDFMr9
+X-Gm-Gg: AZFdTZeedz97embbodI0kq3KOBuPNWutsQZSt9fSgku81dk9v5TZUx99QbKXaOMzzfk
+	AubWlMeAWxefQwduuRYgMWYCV9uKgz3AVDDg2vpKxndILZNEwS/JOJq7GdrXML/zAmFWK4HWDzU
+	+Q8vbcSnbxtcrOc+S8oOWuxEKAhQxzcP9dKgaN50LHUL9zzuurZUXhU+8esbbjSUE98lesvOjKI
+	3zFuHnMcf8Jxl7yjlk8G/t0MLWZ7u1lmcOckckKtXyfB8IYA1FboJpOuQ2Hb0GaUx6JdLKtE8IA
+	cf49p1+78QTVryt9tdSm5Wb0swqPm97+fLldR/bPbfLiQTeIchzSjLX6AvmRm0OnOhPh2EC/hIa
+	Y/6BoiEOeeMnkPAB6jysd0PQewK0AgANUXpyQwIOJ4KL0PPpHVkEw8pAUOKkkpsq+94N7t52x+5
+	ENsGQSPnh7zdor4UDDcQu7Djkw3/3BFt581EKuh5oBV9+zitf4/XeOWQJ4X1hOaC+n0qRhmQw2B
+	m3zRUSR9YrFpIsgka0m+Uql2HFX/mx3tGd+ZzhR+701ypf7rr7AsVdP3sNoGNZ1mzzfz3N3RjlK
+	fEjg7S2S1OXs2i0YPNFxbvKqSlI6tIpqg8ZPi54Mz0hrquv2h64h2VhnZ8OEKDYbO4n9x8T6SlQ
+	QiFbjfQ1W+qnJ9ZsX
+X-Received: by 2002:a05:693c:61cc:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-38698bfddfemr40047717eec.26.1796244379646;
+        Wed, 02 Dec 2026 12:46:19 -0800 (PST)
 Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm47188152eec.27.2026.12.02.12.46.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm47188152eec.27.2026.12.02.12.46.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 12:46:16 -0800 (PST)
+        Wed, 02 Dec 2026 12:46:19 -0800 (PST)
 From: Aniket Gupta <aniketgupta3001@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
 	Derrick Stolee <stolee@gmail.com>,
 	Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v6 1/3] remote: add relative_url_gently()
-Date: Thu,  3 Dec 2026 02:16:06 +0530
-Message-ID: <20261202204608.97770-2-aniketgupta3001@gmail.com>
+Subject: [PATCH v6 2/3] remote: name the original URL when relative_url() fails
+Date: Thu,  3 Dec 2026 02:16:07 +0530
+Message-ID: <20261202204608.97770-3-aniketgupta3001@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202204608.97770-1-aniketgupta3001@gmail.com>
 References: <20261105152842.566318-1-aniketgupta3001@gmail.com> <20261126115803.30015-1-aniketgupta3001@gmail.com>
@@ -101,112 +101,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-relative_url() calls die() when there are more "../" components in the
-URL than the base URL can absorb. A caller that would rather carry on
-has no way to do so.
+When relative_url() cannot resolve a URL, its error message does not
+name the URL it was given but what is left of it after some "../"
+components have already been stripped off. With a base URL of "./a/b"
+and too many "../", it says:
 
-Add relative_url_gently(), which returns NULL and adds the reason to a
-strbuf instead of dying. relative_url() is now a thin wrapper around
-it that continues to die, so existing callers behave the same.
+    cannot strip one component off url '.'
+
+which does not help a user to tell what is wrong with the URL.
+
+Name the URL that was passed in instead.
 
 Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
 ---
- remote.c | 34 ++++++++++++++++++++++++++++------
- remote.h |  8 ++++++++
- 2 files changed, 36 insertions(+), 6 deletions(-)
+ remote.c              | 2 +-
+ t/t0060-path-utils.sh | 9 +++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/remote.c b/remote.c
-index 2b7d26b844..3bca10364e 100644
+index 3bca10364e..25e607abf2 100644
 --- a/remote.c
 +++ b/remote.c
-@@ -3108,7 +3108,8 @@ void remote_state_clear(struct remote_state *remote_state)
- }
+@@ -3183,7 +3183,7 @@ char *relative_url_gently(const char *remote_url, const char *url,
+ 			if (chopped < 0) {
+ 				strbuf_addf(err,
+ 					    _("cannot strip one component off url '%s'"),
+-					    remoteurl);
++					    remote_url);
+ 				free(remoteurl);
+ 				strbuf_release(&sb);
+ 				return NULL;
+diff --git a/t/t0060-path-utils.sh b/t/t0060-path-utils.sh
+index 56faf5fe73..0d16b2c884 100755
+--- a/t/t0060-path-utils.sh
++++ b/t/t0060-path-utils.sh
+@@ -394,6 +394,15 @@ test_submodule_relative_url "../" "$(pwd)/addtest" "../repo" "$(pwd)/repo"
+ test_submodule_relative_url "../" "foo/bar" "../submodule" "../foo/submodule"
+ test_submodule_relative_url "../" "foo" "../submodule" "../submodule"
  
- /*
-- * Returns 1 if it was the last chop before ':'.
-+ * Returns 1 if it was the last chop before ':', or -1 if there is
-+ * nothing left to chop.
-  */
- static int chop_last_dir(char **remoteurl, int is_relative)
- {
-@@ -3125,16 +3126,15 @@ static int chop_last_dir(char **remoteurl, int is_relative)
- 	}
- 
- 	if (is_relative || !strcmp(".", *remoteurl))
--		die(_("cannot strip one component off url '%s'"),
--			*remoteurl);
-+		return -1;
- 
- 	free(*remoteurl);
- 	*remoteurl = xstrdup(".");
- 	return 0;
- }
- 
--char *relative_url(const char *remote_url, const char *url,
--		   const char *up_path)
-+char *relative_url_gently(const char *remote_url, const char *url,
-+			  const char *up_path, struct strbuf *err)
- {
- 	int is_relative = 0;
- 	int colonsep = 0;
-@@ -3176,8 +3176,19 @@ char *relative_url(const char *remote_url, const char *url,
- 	 */
- 	while (*url) {
- 		if (starts_with_dot_dot_slash_native(url)) {
-+			int chopped;
++test_expect_success 'relative_url() names the URL it was given when it fails' '
++	cat >expect <<-\EOF &&
++	fatal: cannot strip one component off url '\''https://host.example/a'\''
++	EOF
++	test_must_fail test-tool submodule resolve-relative-url "" \
++		"https://host.example/a" ../../../../../../x 2>actual &&
++	test_cmp expect actual
++'
 +
- 			url += 3;
--			colonsep |= chop_last_dir(&remoteurl, is_relative);
-+			chopped = chop_last_dir(&remoteurl, is_relative);
-+			if (chopped < 0) {
-+				strbuf_addf(err,
-+					    _("cannot strip one component off url '%s'"),
-+					    remoteurl);
-+				free(remoteurl);
-+				strbuf_release(&sb);
-+				return NULL;
-+			}
-+			colonsep |= chopped;
- 		} else if (starts_with_dot_slash_native(url))
- 			url += 2;
- 		else
-@@ -3205,6 +3216,17 @@ char *relative_url(const char *remote_url, const char *url,
- 	return strbuf_detach(&sb, NULL);
- }
- 
-+char *relative_url(const char *remote_url, const char *url,
-+		   const char *up_path)
-+{
-+	struct strbuf err = STRBUF_INIT;
-+	char *out = relative_url_gently(remote_url, url, up_path, &err);
-+
-+	if (!out)
-+		die("%s", err.buf);
-+	return out;
-+}
-+
- int valid_remote_name(const char *name)
- {
- 	int result;
-diff --git a/remote.h b/remote.h
-index cca02033b9..940474fa71 100644
---- a/remote.h
-+++ b/remote.h
-@@ -478,6 +478,14 @@ void apply_push_cas(struct push_cas_option *, struct remote *, struct ref *);
- char *relative_url(const char *remote_url, const char *url,
- 		   const char *up_path);
- 
-+/*
-+ * Like relative_url(), but if `url` cannot be resolved against
-+ * `remote_url`, return NULL and add the reason to `err` instead of
-+ * dying. `err` must not be NULL.
-+ */
-+char *relative_url_gently(const char *remote_url, const char *url,
-+			  const char *up_path, struct strbuf *err);
-+
- int valid_remote_name(const char *name);
- 
- #endif
+ test_submodule_relative_url "(null)" "../foo/bar" "../sub/a/b/c" "../foo/sub/a/b/c"
+ test_submodule_relative_url "(null)" "../foo/bar" "../sub/a/b/c/" "../foo/sub/a/b/c"
+ test_submodule_relative_url "(null)" "../foo/bar/" "../sub/a/b/c" "../foo/sub/a/b/c"
 -- 
 2.54.0 (Apple Git-157)
 
