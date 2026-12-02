@@ -1,93 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195642;
-	b=ujGM1a4gScuzzaCZ/O6NJVtwEmgzVwCZNhJr6Pal7VFV9eqNsWN4dhWQn3TAGQ7tX+7O
-	 HXpxN4mP8zcHX8rfOQs1SV8luNOsMPDxMGcqmGyzICCrBS1NFA0iTWc0WO0OxAdHrvxJC
-	 kana8Yph8SSmYsRdyDDPTI1PeyV6ZGnsKFyeAHg2nv74G2vf7RAbmq8MURHs1gmG4g0b6
-	 fJ0vhAHK6q/tUfXIhSbX+t73rdkVg9Kw4HOiB0aNeePYyix+zJyWv8aHu3kquz82+NKdU
-	 iPJMQ9CSAfN2qCBxcvZGZRVR7MXlEiZuYsxVhcOUfQsOXm/Gao9qdqwQ2vpwU9SJg4Q==
+	t=1796196455;
+	b=NTTLOs42+Df24pIJek2GI2EyhxrK7+ReG0DjGRbKpTAxcr4XawDWRHLVOU6+9MDgI7Zc
+	 GFEDdzrR4hF+bJsLUa6IDCERsV2fKh4r0sXqimyUKj3o70pJSQY+fd8Su6nWxFA6YYOc1
+	 Xvg+h7by0HEwqBFkH3k/0zVDiFdAi+18N8YFOP45D592ffoooieetsCZaOVjAMuHp2kBo
+	 JKDp1QIcaID/YqOhtBvl6/IWgNV7qDj5WFyYzaDm98yjmyWwLdkau++oDIspYvLIS4KLS
+	 pQJwz9Wphqx3QqKfpCXcV4PDGtpt8JB0oKimkDSmZvTiuF4dNBSn0wrB5mNTkC+Gosg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
-	b=CSzg5sJpuDIEfFIyH/rlZpl1mcejme5MolUrxJjqj5yZwVQ+agYAadL/JVDyCE+GO3Nx
-	 Ys7f41Uysdx8rL3lmwBOJexfFHRO/6q0MWDgnT1zEXNdJ6TECnXHOz43VE4Blen7DdNp6
-	 LtIybNt9Ts/YK3U5m6UJdPw2lbXE731qlgtpbluppur/Dy+c4kZz4mN0Jy/RqwxeC6Dkj
-	 nnVbZx1IWAPRpXK57NeRJy9NLYvXM8H7x19qwVumvkWp7QFQhBvX5EDSF5nRULmd7UQf/
-	 GW+Yz48a86thoY4bCZp4u8nqgLxU+1DA/rUk4E1nNFht9dVwWbspIprEJ2cWWOhlszQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196455;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Kv1lDToMvoO8SOG5rZwC+NwhYnkrG6E4zMFReAoRSHA=;
+	b=Yrbf5IOw20A6yF2n7M2dUN76hZ7maiGhZp/qYon+nLAIu4q/XWHE/z690cK4gZApV87S
+	 fDK4bZ0nLFJVnMG6V9nQJKK/4f+I8GekgdwWA8BvIo8iki7sg8ZkFS3E3/UA8C5rFrF7N
+	 VeOlS+EdxXSPBsjZVotOBY8jErZAoJUdHqbSaSKDjiUcmDAwJeUtSRUcCKJY/OwIMSwNJ
+	 SauVdkhxKqd2Qcanp5tohFl6dBZ+YCEb1TdrLr/pOWxQ7wnEb+EKZCNSZ33DWhxCDGdbn
+	 BA6RR18J10OLhmNRa3gFB7hl8kAq53+P1pNJzaHPp5D5TXlSDhMaWbRTaBoPp4pCJJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ow5XFMmT;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=kWcx5jaj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QyJ68k5S;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BF0606A336
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BF0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D42B606A31A
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 07:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D42B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ow5XFMmT
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so129935535e9.3
-        for <git@vger.kernel.org>; Tue, 01 Dec 2026 23:14:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195640; x=1796800440; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
-        b=ow5XFMmT4bTgGegb1Bin8zkFtRbTIKmKN992wwsaoHn/lpXYL07PffzIha4j62mF7t
-         NLfIBFVqCG5tjKcW1D+KV25FpbSWvRK/QnrjIApvJZ/gkN1UJcGzpZdSSW1qAjKlevva
-         1hyksjz5ciingTEhKJdOWJppbDT3/HTq0weNe9RinXhkTYb9HRWZ8+YnWv3gVwDvNX1z
-         wIAj7lNmDbcohGRnGzrODiq8co3xgwjHXj2PKXBzlamXzYZRExN+fEYfoFyH4sQC22sG
-         K/NB1zwS6/hSp0/TduMq5yNuRCWfVeZK+oY4CPUZz15AQDfwE82gIRFA1PDf9jd1H71d
-         hLyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195640; x=1796800440;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qaHbgPuNhVDqgK+ERuhwup2XxF04iCoz+peowhnJDjA=;
-        b=2WOoJlFKaa9WLYrgNoa4eyu4mhbzkxbJHSw3mqAhHKOYGLTJ+J6edbaKGJXQdh0vXU
-         fNPMQlA7UKnGEOEWpM5wAiRq++PsFAGJHnlGvh6i6b0VstJAASqUrZ6T0CigKQNFpt6w
-         qiSzesLjDEsi6TGbilFMjGGK0xwDRtAcWWlQuJ89bWFXeW82it7gs2Knxl8jO9yDFhP3
-         gkzubijUCS9enHSfX9zLoISPyU7x/ObqsSJ7cjIfES70q4cWV8aJpTv87W6AzkvzP2ZB
-         ziEhD3J3Iq9do4fRVpS6EPHmoTx7+sPvKfxhYy4ZpSYuSKhyPLC7Q9ge0Rv8Bbrcgkdy
-         oDUQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBUIaIRG2ZY3LIdoDsz7PXvHrFIxBfUmq8pwvhAvIHro8mq/iTl3SbjA+2jkHoTP3uuzo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RfdGJqdUXIysp29qCiLPQ0lJquo8HoCtm0Y+Mj1qV8Jh1LKZJ
-	xYS3d6fECsPYXjfA+JuYg+uWfqWVBpkNUjDS9j72PtJkNKSUrIGoqFvoKI29yw==
-X-Gm-Gg: AZFdTZeEGhDEF+BlXIR5PgQDDMBiTrn/gw+wijdoy/j2GIfr3KooFg+IK1tqpLpI6Aw
-	r8OcfmkN8KjsGfOV2EQ4fMIT0tDTl0iJTbR83WVFAVyPGQsmkwJRkKktKjdnPeQKQ67JkXFfreE
-	tBEIiumMWH8SupmiEs/nOQ5SqiUpm1DDZ6o42/yRpaHOMNtz9mEfWjHiDPMRiSSUFawAFHD3bEa
-	l7rncmBm9bCvxelV72k+CPsk2a+61wfCyMebsokOQkNffbdtBPfE6pWq7R3zt+CucGZjebl9wAN
-	NgHsiKPLjrMbFhGsdR7v/LqdUx1FL46RB07tJ25xuFhgCtCz0xT1VWxGb3s091ImBLiNorOly2N
-	Wdk5Y13DPq28O/V1SBiWaxgxiTxbvy8+CkhJScZdxwlvxsUxs5GfCOddTxoLk8xUoD3kl6NQIPP
-	xTlf/9Plv4tMK25WYl5c48EMeXlNDBLnl+X+rkyksYTLkABw8C2fkW4+hDYBPIf4UUDz9S05WjW
-	4fYJqoiZdmOdh2wTHwgSa6V1ht4rK7HKJOIaMVXWzEHzACyrNl+SMWhqWOanzp0ugghDTgay00F
-	UUqvATMCMhZURoMjNXfvAZ/knM7eorGuc4cVZWvBhodm/p1xlGbjP72JZw==
-X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr936480275e9.12.1796195640202;
-        Tue, 01 Dec 2026 23:14:00 -0800 (PST)
-Received: from localhost (92-249-246-77.pool.digikabel.hu. [92.249.246.77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1428210945e9.0.2026.12.01.23.13.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:13:59 -0800 (PST)
-Date: Wed, 2 Dec 2026 08:13:58 +0100
-From: SZEDER =?utf-8?B?R8OhYm9y?= <szeder.dev@gmail.com>
-To: Todd Zullinger <tmz@pobox.com>
-Cc: rsbecker@nexbridge.com, git@vger.kernel.org
-Subject: Re: 2.98.0-rc0 Does not Build on NonStop x86
-Message-ID: <aw/FNtqSOYmW36qr@szeder.dev>
-References: <059301dd81a0$a9109690$fb31c3b0$@nexbridge.com>
- <20261201230524.W1hmljSP@teonanacatl.net>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=kWcx5jaj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QyJ68k5S
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 49C1FEC0553
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 02:27:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 02:27:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796196454; x=1796282854; bh=Kv1lDToMvo
+	O8SOG5rZwC+NwhYnkrG6E4zMFReAoRSHA=; b=kWcx5jaj1bSnwJyXVRvk6pyNa7
+	zRaZ9Ygv4Vg21bxOH7n0gxoJMiGfJLWjpMit0tMCtZWFvg8Q0V10lAEVA7v+MKfU
+	K2PDjeJx+sAwYrj3Jnt3+MQFom+GyiBDgzVqcesfyu/1RFyW/bZlp6YAwMdM0Fwh
+	ynT1xxPbqY/UFQJo0Pr8XJlicbKA6iqPAK92hr7VufzFBmRgoBpBseQIFam4eSFh
+	+/KLoKCB+BXVrUORwvZPp5eGtDy78/FSzWiueYVpaNIZveFr05mlOrNOe9sQzE8y
+	bIlzypASpbFxk+/upPU/gu+RpaeqhoeB+RjpdUjNC0fjd2rrbFgN5TRKErIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796196454; x=1796282854; bh=Kv1lDToMvoO8SOG5rZwC+NwhYnkrG6E4zMF
+	ReAoRSHA=; b=QyJ68k5SjYybVkH85RhPE1NqQJFZEptU5PxLnHrX8FkFlWK7GKj
+	KYUfUpuFQLRj8VggeY//i5MW4yX+IVmJVENCnPrZbOkL3QHW7OYmf7cF6UWEJgzT
+	ln72OVdHing6qGfRk++t49pDPT9ewA56QM4bEuUK4CRAEpHB21w9e68jqpUAuVdb
+	w8PKoC4SGwBrvJ47P6jJw08kc9VZILnWaTbTolCEIR4iSrlmojkJPTA/TclUSdZm
+	QS4K2e9tcsxd37yvFFeC6/ABHjduaJdfIOCRZ3i0uyn4cla3uk+bYNIXsHACvE67
+	s5AlPMVI0SLx/tALh9//Tpc/KH3xbM2FWjw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796196454; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:kuz91Uok7Tcuah3PcHdaPaJXU43cOrnZcHPPPMiOAn29ZmE
+	TgdNkhJFzhNhkOyvF1ZRWBmOqkjHBoqgTP6v5IWSVzzwuxfRkl/InoUi32GPJGd9
+	aL9RNs4DWtwWjBTI3yeDsPHwlOaWEUAna0eIMLvKxajdwTxOp2Yz5x+LjgcGEZR4
+	lHZrPXjcwDYkrKEpEMSXzxYHRzRzyJhX8eboAA5ceyyAIMFJXsLf1X6ENVmZm01f
+	GTB8E1B58kfd8Lkr1laCOpGQuL7MNp2NQ+bMY6+ASNr3kc0t9R569xWygrkCt8T7
+	UKOrgBeJcxXK2+K81G3iWSog/TAr3WfNjFB+n/Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uJnMAgYoFCkiri0vERUxvsPRiIeMyBeEpzmSojvV0fw=:IzALnBcQ0wSjN159efLuqZtJyH5vqfh8RtxVeD1KGgk=;
+X-ME-Sender: <xms:ZsgPa4ePngF9e9q3F_aa4S_0V8WjwmHdw1c8YQ5dycoIHfIjkbBt7w>
+    <xme:ZsgPa8dquIanDs9LrCU6jWsBdXNAtpoDcgv-URKUhL3zY3Dc3S9W2imD5aq3EsQIc
+    5OmrnkARNxxBRX4Ye47vkfFXDGOV3UaEn0jSymp2c5KAwHU2fczlA>
+X-ME-Received: <xmr:ZsgPa7wcLPlC5woIvS1IuXhAMZsNk5mjtPEHLuoaGJImdfRFxoPXUQ>
+X-ME-Proxy-Cause: dmFkZTFiF0Qsd9Qj/Dcd/hVxS38iGpYQlxvguWq9EeQSknU177G0+oj9yP6EUXVCSpmPjG
+    5HTm6dp9NeolD9jbPRnMpAlCbUeZPr6YzjZs6Mu0z5vO/4Vaf9YtGas4zNypPHS/DiR+my
+    fCQCaf0A+sILujMJypB6zMfLvscGjEzvxRXFl6sCtRS90Fa7J9WTZ15TzxrOdEN+V6g7Uu
+    /B/+k6vZZ2fCv+KVByUPKruiprNKN/iZdkQRixBnfNkEuaWI/QDximrCWdEWU95eSc2p6z
+    FKThFwBZtGmYAV0oizin7UsGZN6+8Ty8YVwzeiUlNhSfSkaTDG7Ixdl0Jn7EMYhMmHYHD2
+    Wm5weK/iO21U4naPaAEovu64IGHgIEcBtlWIKBCIQFT1UOYXXg7vXwr8tlOaDuKkRpFmqj
+    UYhEqecrsuIXzHFrIZmHSIDSj7QwuNB0fLUddM8Jjt9NQnLUM0kznEM48Ho6gyb42Xcf5O
+    PwEU37DSWVyeuIWL1ECOhvx92uxJqlT+W+ITA7hyRO1qoL4FU4a4ah9B09DOvZpz3y6qtR
+    wupwNwMsrdoM1NGp0anfB5JCVIP9ldmcwACZcRWWGeY/oNLppulcnbtZZ4/Fce3A+bNuyg
+    MaZo/KCuwQ7br38IPsCsWmsUfVcX/HEtABc37iHUQa26wBG0aEQvfbtRbFSA
+X-ME-Proxy: <xmx:ZsgPaz-SmM0KkFyKbpJ3liCoJpp1BRk-8ge70fMnaXPQINx7GVFvUg>
+    <xmx:ZsgPazizI1narLnMuqbz7aIncj0Rw6bcAYahnBCmfZI8u4sOj4XN-w>
+    <xmx:ZsgPa6H-JCEKcB6Gn7EyYJrLncGHyF2JIGXsqWXUUXwwyRg4qX3Jcw>
+    <xmx:ZsgPay9syycix1SjH291gOrfWVAsU_J16dSgyNQ_0nw3y-Pf-l_EHw>
+    <xmx:ZsgPaxIJPyYV8BRyqKMJZMDw6F7xGhtT0I6f5xGfF26HrvoKBBBQA8cY>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 02:27:32 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 07a65d0c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 2 Dec 2026 07:27:30 +0000 (UTC)
+Date: Wed, 2 Dec 2026 08:27:27 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Kristofer Karlsson <krka@spotify.com>
+Cc: Kristofer Karlsson via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org, Elia Pinto <gitter.spiros@gmail.com>,
+	Elijah Newren <newren@gmail.com>,
+	Johannes Schindelin <johannes.schindelin@gmx.de>,
+	Harald Nordgren <haraldnordgren@gmail.com>
+Subject: Re: [PATCH] tree-walk: reject tree entries whose name length
+ overflows an int
+Message-ID: <aw_IX7W85LvULa-z@pks.im>
+References: <pull.2342.git.1796049772272.gitgitgadget@gmail.com>
+ <aw7jpRvNW53QBXtF@pks.im>
+ <CAL71e4NovJixz3k3yjDyShGtmgLeL5J7Kog0E=a1C=u-CuWr9A@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,78 +129,55 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201230524.W1hmljSP@teonanacatl.net>
+In-Reply-To: <CAL71e4NovJixz3k3yjDyShGtmgLeL5J7Kog0E=a1C=u-CuWr9A@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 06:05:24PM -0500, Todd Zullinger wrote:
-> rsbecker@nexbridge.com wrote:
-> > The built for 2.98.0-rc0 fails immediately on NonStop. This appears to be a
-> > portability issue.
-> > 
-> > /usr/coreutils/bin/bash t/unit-tests/generate-clar-decls.sh
-> > "t/unit-tests/clar-decls.h" t/unit-tests/u-ctype.c t/unit-tests/u-dir.c
-> > t/unit-tests/u-example-decorate.c t/unit-tests/u-hash.c
-> > t/unit-tests/u-hashmap.c t/unit-tests/u-list-objects-filter-options.c
-> > t/unit-tests/u-mem-pool.c t/unit-tests/u-odb-inmemory.c
-> > t/unit-tests/u-oid-array.c t/unit-tests/u-oidmap.c t/unit-tests/u-oidtree.c
-> > t/unit-tests/u-prio-queue.c t/unit-tests/u-reftable-basics.c
-> > t/unit-tests/u-reftable-block.c t/unit-tests/u-reftable-merged.c
-> > t/unit-tests/u-reftable-pq.c t/unit-tests/u-reftable-readwrite.c
-> > t/unit-tests/u-reftable-stack.c t/unit-tests/u-reftable-table.c
-> > t/unit-tests/u-reftable-tree.c t/unit-tests/u-strbuf.c
-> > t/unit-tests/u-strcmp-offset.c t/unit-tests/u-string-list.c
-> > t/unit-tests/u-strvec.c t/unit-tests/u-trailer.c
-> > t/unit-tests/u-urlmatch-normalization.c t/unit-tests/u-utf8-width.c
-> > /usr/coreutils/bin/bash t/unit-tests/generate-clar-suites.sh
-> > t/unit-tests/clar-decls.h t/unit-tests/clar.suite
-> > 
-> > cc -c99 -o tools/precompiled.h.gch -c     -g -O2 -D_LARGEFILE64_SOURCE=1
-> > -D_FILE_OFFSET_BITS=64 -Winline -I/usr/local-ssl3.5/include
-> > -I/usr/coreutils/include -I/usr/tandem/xml/T0625L01_AAE/include  -I.
-> > -DGIT_HOST_CPU="\"NSV\"" -DCURL_STATICLIB -I/usr/local/include
-> > -DUSE_CURL_FOR_IMAP_SEND -DNO_D_TYPE_IN_DIRENT -DNO_ST_BLOCKS_IN_STRUCT_STAT
-> > -DNO_NSEC -DNO_GETTEXT -DNO_SYS_SELECT_H -DNO_POLL_H -DNO_SYS_POLL_H
-> > -DOLD_ICONV -DSHA1_DC -DSHA1DC_NO_STANDARD_INCLUDES
-> > -DSHA1DC_INIT_SAFE_HASH_DEFAULT=0
-> > -DSHA1DC_CUSTOM_INCLUDE_SHA1_C="\"git-compat-util.h\""
-> > -DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C="\"git-compat-util.h\"" -DSHA256_BLK
-> > -DNO_PTHREADS -DHAVE_LIBCHARSET_H -DHAVE_STRINGS_H -DHAVE_DEV_TTY
-> > -DHAVE_OPENSSL_CSPRNG  -DSA_RESTART=0 -DHAVE_STRING_H=1
-> > -DFREAD_READS_DIRECTORIES -DNO_POLL -Icompat/poll -DNO_STRCASESTR
-> > -DNO_STRLCPY -DNO_SETENV -DNO_MKDTEMP -DNO_UNSETENV -DNO_MMAP -DNO_PREAD
-> > -DNO_WRITEV -DNO_INTPTR_T -DNO_HSTRERROR -DNO_MEMMEM -Icompat/regex
-> > -DSHELL_PATH='"/usr/coreutils/bin/bash"' tools/precompiled.h
-> > c99: error: Invalid input file extension"tools/precompiled.h".
-> > Makefile:2947: recipe for target 'tools/precompiled.h.gch' failed
+On Tue, Dec 01, 2026 at 04:58:56PM +0100, Kristofer Karlsson wrote:
+> On Tue, 1 Dec 2026 at 16:11, Patrick Steinhardt <ps@pks.im> wrote:
+> > On Mon, Nov 30, 2026 at 02:42:52PM +0000, Kristofer Karlsson via GitGitGadget wrote:
+> > > From: Kristofer Karlsson <krka@spotify.com>
+> > We can then still adapt `struct name_entry::len` at a later point in
+> > time.
+> >
+> > Ideally, we'd also have documentation around this somewhere to spell out
+> > that tree entries may at most be INT32_MAX.
 > 
-> This seems like it may be the potential issue mentioned in 8d3a673147
-> (Makefile: precompile "git-compat-util.h", 2026-09-15):
-> 
->     Use the ".gch" suffix for the precompiled header file, because
->     that's the only suffix GCC looks for when searching for a
->     precompiled header.  Clang apparently looks for both ".pch" and
->     ".gch" suffixes.  If we ever encounter a compiler which only
->     supports a different precompiled header suffix, then we might make
->     the suffix configurable via a Makefile knob; but until then it
->     remains hard-coded for the sake of simplicity.
-> 
-> I don't know anything about this, but some light checks in
-> the git logs for 2.98.0 pointed there and it looks like a
-> good place to start. :)
-> 
-> You might be able to confirm this by changing the suffix
-> from .gch to .pch (or something else if your compiler has a
-> different preference).
+> I am not sure it is worth it.  The filesystem limits of paths
+> and/or names are much lower than 2^31 anyway so this limit
+> is unlikely to hit (or even impossible?) for any real users.
 
-But .gch/.pch is the extension of the output of that command, and the
-error message complains about the extension of the input file...  So
-whatever compiler it is, it seems to complain about the .h suffix of
-our precompiled.h?!  Weird.
+True, but it's still possible to generate such tree entries regardless
+of that, for example via git-mktree(1) or git-hash-object(1). You
+wouldn't ever be able to check those out, but no matter which limit we
+pick there will always be some platforms that won't be able to do that.
 
-> Alternately, you could define NO_PRECOMPILED_HEADER to skip
-> this optimization.
+> I also could not really find any suitable document to put it
+> in, and I think the other limits that are documented are ones
+> that are more practically reachable.  One exception may be
+> index.maxPathLen in config/index.adoc, which mentions the same
+> limit, but that is documented because it is a config option
+> and thus needs to say which values are accepted, so it is
+> not fully comparable.
 
-Yeah, I think that should work.
+I think the best place to add that to would be gitdatamodel(7). We
+already document the object formats in there, so it might be a natural
+place to add this limitation. E.g.:
 
+diff --git a/Documentation/gitdatamodel.adoc b/Documentation/gitdatamodel.adoc
+index 056b866f254..53927622987 100644
+--- a/Documentation/gitdatamodel.adoc
++++ b/Documentation/gitdatamodel.adoc
+@@ -85,7 +85,7 @@ tree::
+     It can contain files or other trees (which are subdirectories).
+     It lists, for each item in the tree:
+ +
+-1. The *filename*, for example `hello.py`
++1. The *filename*, for example `hello.py`, which may not be longer than XYZ bytes
+ 2. The *file type*, which must be one of these five types:
+   - *regular file*
+   - *executable file*
+
+Thanks!
+
+Patrick
