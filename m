@@ -1,117 +1,117 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217612;
-	b=AMWYzis7VpJ/V/ZT8/5YOPvtqis6ai4ys1SvBEW+BqoFET/+3QfLio7m0+qtiP4IIMn+
-	 sBu+NMCgO9k/Xnq/My6K8cLxvYZbtbKhN10IOdqWVGwD5LbPADSuA7sLFkEe9zo8mq4lO
-	 GWzMQkZcq3qipmaUjxviiNgaPErmMbm3o4kCFdq0SbVv9NN6roMtM4O86UoXTW5FSYqx9
-	 JiCi1G5dsKwxP5+I7nv44eqlVvzrzJ3ANMjKamjwfGSsVj8nHW8n7Ux1Xz1A4BjK0+RXq
-	 Cw/Vm1JIJqDSN/YGgVUblSs7Vx80IfjhUvAyhXIEHrnsyPkMajlEXrSmG8WT2s9hi7Q==
+	t=1796217615;
+	b=xymKOpmjQAYBxSXIrktFaWPapDphb35HB/zccISfL88du2jJy23f3wxXyh3CIvYPinkx
+	 +vA+Sj025zBFYfehOveDQbtomXbuDVyuCMOOYIuO/0Wf/JfoZvqH8nGF/dc5u/1ql7s81
+	 YMI99AGD39lydjpjJAP8XzX1vk3SdqK6JbYiHkqV+vjCaTIAVVjYT/pFJH7VpRYTkkwB/
+	 dua7ZL8kH2EzJc/oZVLVpnvMzQVvezbc00GHObo9ywlZS99G54hveauuTRY4X7/920AYw
+	 UTnKuJDBG3qSrhwdNgf7SaaNVVo4eJqwzTCvEUWtaVn4glyN9s74vFGh2Rygy4bIxtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217615;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=odxRryFXzIWPXgboC64TvAbY1XYiSS33gflo1mBPWXQ=;
-	b=gZQtC5suy8dL6tNlCb+3ucp1+xYAznltMryEBi4ofNnX/6E1LPX1ZZNgmWNBcHAmWa5y
-	 4IuvZXFc4WOi6cu/g+NSETBGKFW9DeS9ebKEvSfLnIxDxif26SA38VxXxEBl4YiK3b51Q
-	 jlW4/NM7Manl+0EMfv5d24TQlhGpxeXuofWOYzAZI3B/k03VWri9d4K/FmOxdigYasNK8
-	 rGA1OgTIDBkgMzb000ks/9GIOwMJzbq2dnJPsfaYSXqdykl3Owv+y9Eer4apZ+8HhRRoF
-	 4CWra60n49ylUtx+B1RGR/gGBA3ycZyJZc3qqCBAWFH1o66PFLdRWIEdesRoQc9mQ5g==
+	bh=bEzt6RjCMDXsWe4FUOUCaEeS+CKFQ2saqEiyfo6szf4=;
+	b=ZlKovBjQECzRxydyU7DvkdjQRYkrnQIVrYHKvVG1+3wkQTF+bcL/jbekYEiNSkwwt+xI
+	 B2T9hQ9cli5wuptiRymp6vY5PpzHQxN/0xC/4MfYlr2txpvj5+QsBYvuywwyeXFF08ZFK
+	 RJpmOQME0XxIudnMVLyhMLyJe/JfPW1SYKolnjxZKzcWIRq0FuWZbXIXfgBS0K5eepAXi
+	 6KByM4yIsc3iGc5oD+aLRCiFyuO77uUdRQ+GglG7k9eotbo22vu9tFzzm8fXQ4EoxZvun
+	 V5AATtJMJ20q1IZVTKBJXbk3y2pMIba7xK9zOPfN+yZv3K+g9KoglGXY7T5fW4doMEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=XOQugfQz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=pQbBU0XK;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=ho+SIu+I;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kMCbcF5B;
 	arc=none smtp.remote-ip=202.12.124.153
 Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25882606A31A
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 13:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25882606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEE2606A31A
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 13:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEE2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=XOQugfQz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=pQbBU0XK
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 70F0A7A017C
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 08:20:11 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=ho+SIu+I;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kMCbcF5B
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 3E95D7A0197
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 08:20:14 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 08:20:11 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:20:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796217610;
-	 x=1796304010; bh=odxRryFXzIWPXgboC64TvAbY1XYiSS33gflo1mBPWXQ=; b=
-	XOQugfQz7UPBKdoaJhYyXxq3MtsA5QtidlS9Eor1GiW6QQQbXJHjWAk4BffOEiyH
-	7LaytiS4bcDSf4b88zGIQ6rK+szyWuP15Q4G5WWQ55Cm9hNFTcPwwwoStApMnudJ
-	TZ2AuQceb6JyFAJpMim0HFhoJHmFj3ni+ta0l0ThYqVapMXzmmkgSp8fc5OzBEgm
-	LKV87Smrgvw96R5Ak7+AQX2c2QYOpDfrpuQ13cc2ig/DzTtjssHnO1CeS//Q+Pse
-	hgPsIQTl330sUjbS+hfavIaWPAa0JdiahP3ZCmR8pjPIx7gdPbjpXAX/Y5v1neC4
-	N7SDyF6saAx8ClwOJN9N9A==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796217613;
+	 x=1796304013; bh=bEzt6RjCMDXsWe4FUOUCaEeS+CKFQ2saqEiyfo6szf4=; b=
+	ho+SIu+IFvtL2C6vgIC8Xu1g7kqARdx0oG1aImF/2RHPjciGS9vpl3MNPk7SSL5p
+	m4bXETA0oGgm+8Fo5N7E5I+KM7SUpUgVtWFEz7PpVj1aInVyrI5IS8D1J08ct9zK
+	5JsWupPU7LuR1cQmhMu22jm9qDkkr7lR3A7asTb73mG0+VdvbNG1FuYnQ4LoivdE
+	koCKPDyt6rEDjw1UnepEl/Jl03P7Q5k0+RoDHQpGwrNV9k2gbF49m0uCdHUWHIOF
+	2jP2QwvBjVBAHonCUajT9YyzI6381HCuBd8MGcS+1OsLOYJvTIgDy6zLtetj/3X4
+	4SS96o3Qe9Pg7Setf5HHQA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796217610; x=
-	1796304010; bh=odxRryFXzIWPXgboC64TvAbY1XYiSS33gflo1mBPWXQ=; b=p
-	QbBU0XK4P7FrSV90YOp3XR9dXAJjyaPZWs3Kray2jkTr/tFr+863O8YfSLF+r2hL
-	SdR/LLm4gy4rOMlSECFWPaQXOi8BCF3T+UkGeAvF7dg8m4F3YM6cf1tjb8G6HdKh
-	ltITZ+IH2nk9HQbbCJkn6pd5l5xxiBegoGevxPEtJaGwM9H3aLV1mnIidvo6b/x1
-	0hKG+hVXYV58AOkGIMSk2FpL7WLevd/MNbGHtOxX3aQ1gZUfnPY82o1DCVhrD4tB
-	cxy6+ByIIsz2xzO48Yp+2hWQRCcoKfWfBQhVIbDWJjK1fW/CEuu000N785yYtwi8
-	1qWbx8dXHWoXiu+sRk7zg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796217613; x=
+	1796304013; bh=bEzt6RjCMDXsWe4FUOUCaEeS+CKFQ2saqEiyfo6szf4=; b=k
+	MCbcF5BXt5M06oodG+dWXml1Z+AU63rGxd5MvrZR9jJvUjaT0Otjmz1CJYHlDYPp
+	cmZ36+nCgkRlrzD+CHjRYUzmLOiTbYCjgrOWaz5Z1+QE95fUtJKZ4vT1uSMWEhnb
+	uvWiEYO9jlbIkEDll/gNA1aFrnUi0qMtGWTVJ9+EcgJDjfJ+8UVHhDW/5PXRZYtf
+	56lgQ9k7798hAGr++9DeWx/cqKfR7QJN+9v78WKXbx3tNihYHMyx4thuw2ibqkLb
+	czRGTZ4sx5DLPtzGJmMpmBnG2w8Xx/6hYQuTp66c+KGOt17yosqsHqLw6AEEURkK
+	6VNNgaRoQvpVmOflduiBA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796217610; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796217613; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:GzUMbxVuk65LXg7wrXq3ns6DN8su3u5f1lf9GdT8Rp5TGyO
-	Hr9hy5lesjpLWuflNYYf0GJAQSZqh7n0dY2PBzaN13TNHphxZoeWIHn+9EZZMWYY
-	UCfbICQu6GLDMQHGx4r+uhfPnlcEQDZDgxI3IhPjyb1K88zvYDpNhtWtCeyS61Q7
-	Om1iKBolffXfUldBRrrUljTkyfAw7EiMWjT/nVP5s+2ZM2SCkbiODMrPPvw2tNLr
-	caQw0H+vyss4q1/OO+kY5smHfHu/ubKxMM+nPxGwuInrEeIGJGEQsUBdeRzzhV1d
-	pnueEfMu9Kqiw9/LE7kU0ivclxhsRiJsmKgbBUg==;
+	s=fm3:rsa-sha256:plik5JCfD0tuLCQh4qtBJ7G4mv4eXx+utKcJxBdYOBEwZYm
+	gl5j8GBz0YFNBMNmQUE2r5sZYvIToTzVWdkxvfBfzOxKWHb0+D7aAvgXXgsjtSwq
+	6Sm8wrHWR+8Tj3kF2pH/o3+x53VH845cWsbzQTzKgKseTdMpTmrs2uDx7/dRSiEi
+	6GxioACvx/nCXIdjn8zP6NiFtZ6JFfe7Fyb+HJHwJXMRKnPAzgqRByww9dgqn34R
+	3xUYhmJAxy3b1g9SQvcgmkTDdL8P09JiOD5ElimIMP18Xd/IUwk0CMD0FMbEDIsk
+	UcERrCOaUjTIL4Nfnd+FhhbCa+bQdh07ShKlLGg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jh+N/pO5VQEL3jYXeMOhqUZcwgKLf10DLHxQyOeQNUs=:3vtPSZeDlitmXKbs2doys0ou2uqGITQyQeYn4JvWMn0=;
-X-ME-Sender: <xms:ChsQay-C28IKYnUx5AFmLzZEs4G0O8vIhl2Fhe5OU4VUe65ncsVM8w>
-    <xme:ChsQa5to71ZUs3iIlHaz5zfLHLIjnM5O_-2rmSSu7eaRxE5cizxiiuvgxpcBTRsyz
-    I2yWN1zP2PRzeAjmg0kTe4SbF8u9TblctR-fpbN0eWHG_drTQ1If2s>
-X-ME-Received: <xmr:ChsQa9DZuGKuIXkg1U71tzN4KBTA_72pnkhxdQDOeAH7ErjK9kULWg>
-X-ME-Proxy-Cause: dmFkZTFk20EDMwO+LWyt9wB117u8+IEPMcbwz4V5yjPKZkfNbDONfz5BIjSuj2VIBN/9Cm
-    Hilvjf1NHjriqObwsUSFv2KYEhYeC1y6hJt4dd0IE0wuioHqJh2oCTxWn8J8ZINHvBJEla
-    nxI/TLirJ/6+V5C/LoDlCzo4QPFoWVrvrpw5uhavk+88gMQeBpU6sHQI9AznT2rpjgGpZJ
-    iiIoamdItW+edgMxak22BIX8Bn8iYz/iEL1ldeIwL/GIbS/a9NsKIIZySF2VpgSBJ7lOKR
-    ADYWtk7UNe6b133YzzkHEik+xLOUS3Q1w9lcfcK/19DJpRtOt6P7F7mYwNvSzqWPZOzhYG
-    /UKzXbBkQAMXDaobzVpdXpzYiqtki+g6EiMkaOdtIMgz/rc/qj28MBsfYgGmDEeTv46fX5
-    JB0Yx4ycKpqPF7jM/lSAwFE5MOokcSaaN1Xi1Cr8PfdzXrVDCtjibBl2HthFU2wZJeDrqi
-    GZk2fDKcnTQMNiQZSvkk32ltc+PBLQlIpB00MfZbaLKM4htKB7ztmxhUMYK69y97urcmnm
-    9QfvsewSayh7qXEM60sygzfNkIJIle/vlGKGF+WeQvpct7GqJL0rb0kxtGfKZeGbgns2WS
-    z9j1n1u1XIfsNagaWfZBD9Y+k6k4ykTY0vBayBaN8VkFiY3X5OyGaEuWYrRA
-X-ME-Proxy: <xmx:ChsQa5WrRSHlTAoyw4BUQGOXjkyMLNLVyX0Yg4Xxhi3ebCjg3IBSLQ>
-    <xmx:ChsQazAib9OBO4UcDkwwIM9BRgcabk2EmUjE5qjPjbCmBBW0eIGYzA>
-    <xmx:ChsQa0_83lGyO0iJC65QrDCE0kHmW81HfsG3A2ZMzSrLzHVltwx8_g>
-    <xmx:ChsQayF7X9W2OP3CDRVMCkoRnLEAqdtCzCUhFsw8-iISVr7XuFI_TQ>
-    <xmx:ChsQa_QnJ59s6RH9MO_1AaF4rIluXsp-KSvP5PShy-su8Vkex7bPqSys>
+Message-Instance: m=1; h=sha256:JSR34KFS9sB+RgT9wroiV2lCWwSoC5kSl5VZcumyuB4=:AGpVijgEgeCvr4zFZUuFHw29+JVG78+5wQ648F67wWA=;
+X-ME-Sender: <xms:DRsQa1zUrMMY343dDxc353pOlT2qe73GFK9hivTg1glc5tKf9S3xPw>
+    <xme:DRsQa8TTX4dhFgR7EarJrMVRV7N8PAL-9T5QwuzGAXsnEsUM5orncCWMC85YF9_gs
+    zxW2MtjxlJICoAtT8yMfPvmeXwTbxRTLKRjiTkueTVf4quY9mNTciQ>
+X-ME-Received: <xmr:DRsQa0VQqVpQL7IOihHZOl61_UEEzLzL1nh154bxDRdgM6J9vUpKHw>
+X-ME-Proxy-Cause: dmFkZTFy7M/aUzdhLbkDMSvHLhqL8t5R4dZ/foLNfLaJLpy7c61gD+TGdXJimNDlCXAm0F
+    6O1ifuUdgVIynEXu+thmQImcfMzjZLgoupIXa21JSzgABgPhwbgkoekjWtAisp+NJIgxc8
+    MgbcQWklTCz1EAdEV4Gj8VDK7m+gByffIPasAsR4akfKlt6fFz1MQuZ2qpWvjUUxgXl3PL
+    lXp9Mj56LwvKwZME1+StlyGOdEhkAg5bVWkY7f+Y/HOimtJDVIgkHOdrLvZECg5y+p4LOB
+    V1lnuX/wgrmOswQ1xFPNyT2cKNckpZdo1QpkTxBsryWFvs+VBjpp1HHzOopt/v6q0X+Qko
+    7gkM8YOOZfr1zFYxLNbnGxTeMDsCiGMTkGGqlZTKKgXrTe0ZpFOnn9/+zDfYceXFMtFnNW
+    2PHAo3cttUsdCdND2vI01uFYY8xcu626+bn86m57tRIEh0iB750U0Gp0Mrs67x+9CLs6Wp
+    f8N8OraDaz2mmRScwn5aBARccRRLAfPhAWjAoCuSsxBlxxHdaTORLnsuSqQcwk823hpXDe
+    R2hMXsCoiDoI/m2OOwu4+u8RjHHagompBuji5lqmDbXUlltHEn5VBuJVKhbwCTfIw/+Qi3
+    wbULKL7H3gljMGkt0Vn75ZiLCQBWsu15EmMbEfJJsxZo4iKPtr89vJ9oDllQ
+X-ME-Proxy: <xmx:DRsQa2Y58WZG2bdbo89gfBsAGjMt-7TnYe85-HqFo2WnMjbc1E5c-Q>
+    <xmx:DRsQay1KkJl1daabtymg5JiyinoZnmzx5E-29fwpTvdsZuvOgSglCg>
+    <xmx:DRsQawhRJrsNalzg1zrBPhJaboHLY_vtBLGHL6oBUI2wUIO092pGMg>
+    <xmx:DRsQa-bDaEc6nH8IkxkzTemMDAoRSNabuR25seEzKfXR5rVdgULoqQ>
+    <xmx:DRsQa7GrKDTtauiggUhNzZlb_5LqSvzOv_TKGjshEHK-FPhPn5ujpuBz>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 08:20:09 -0500 (EST)
+ 2 Dec 2026 08:20:12 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id c5a9ef6b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 13:20:09 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 026f3c20 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 2 Dec 2026 13:20:11 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 02 Dec 2026 14:19:40 +0100
-Subject: [PATCH v2 5/7] packfile: introduce function to free a packfile
+Date: Wed, 02 Dec 2026 14:19:41 +0100
+Subject: [PATCH v2 6/7] packfile: maintain process-wide limits globally
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,7 +123,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-pks-packfile-global-statistics-v2-5-bb8be4aa552d@pks.im>
+Message-Id: <20261202-pks-packfile-global-statistics-v2-6-bb8be4aa552d@pks.im>
 References: <20261202-pks-packfile-global-statistics-v2-0-bb8be4aa552d@pks.im>
 In-Reply-To: <20261202-pks-packfile-global-statistics-v2-0-bb8be4aa552d@pks.im>
 To: git@vger.kernel.org
@@ -131,201 +131,130 @@ Cc: Junio C Hamano <gitster@pobox.com>, Toon Claes <toon@iotcl.com>,
  "brian m. carlson" <sandals@crustytoothpaste.net>
 X-Mailer: b4 0.15.2
 
-We have a bunch of callsites that want to free a packfile, which
-requires them to first close it followed by a call to free(3p). This
-feels rather leaky as an abstraction.
+Our packfile subsystem has two limits that are supposed to apply
+globally across all open packfiles:
 
-Introduce `packfile_free()` to handle this properly. This function will
-also be extended in a subsequent patch to maintain a list of all packs.
+  - `pack_max_fds` is the maximum number of open file descriptors for
+    packfiles. When we exceed that limit, we close least-recently-used
+    packs until we're below it again.
+
+  - "core.packedGitLimit" is the maximum number of packfile bytes that
+    may be mapped into memory. When we exceed that limit, we close the
+    least-recently-used windows into our packfiles.
+
+Those limits are supposed to be process-wide, so even across multiple
+repositories. But our current implementation will only consider
+packfiles from a given repository or object database, which may not even
+have any packfiles open when the logic kicks in. Furthermore, the logic
+assumes that we're using the "files" backend and thus unconditionally
+downcasts the object database's backend to it.
+
+Introduce a global list of all packfiles. This list is completely
+independent of the owning repository or object database, and it is
+agnostic of the actual object database backend that's in use. Use it to
+maintain the above two limits.
+
+While at it, rename the functions that close the least-recently-used
+window and packfile to better indicate what they do.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- builtin/index-pack.c | 10 +---------
- commit-graph.c       |  6 ++----
- connected.c          |  5 +----
- http-walker.c        |  6 ++----
- http.c               |  2 +-
- midx-write.c         |  8 ++------
- odb/source-packed.c  |  2 +-
- packfile.c           | 12 ++++++++++--
- packfile.h           |  1 +
- 9 files changed, 21 insertions(+), 31 deletions(-)
+ packfile.c | 29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/builtin/index-pack.c b/builtin/index-pack.c
-index 71048a5a8af..663375fbb36 100644
---- a/builtin/index-pack.c
-+++ b/builtin/index-pack.c
-@@ -1755,15 +1755,7 @@ static void read_idx_option(struct pack_idx_option *opts, const char *pack_name)
- 	if (opts->version == 2)
- 		read_v2_anomalous_offsets(p, opts);
- 
--	/*
--	 * Get rid of the idx file as we do not need it anymore.
--	 * NEEDSWORK: extract this bit from free_pack_by_name() in
--	 * object-file.c, perhaps?  It shouldn't matter very much as we
--	 * know we haven't installed this pack (hence we never have
--	 * read anything from it).
--	 */
--	packfile_close_index(p);
--	free(p);
-+	packfile_free(p);
- }
- 
- static void show_pack_info(int stat_only)
-diff --git a/commit-graph.c b/commit-graph.c
-index c3b04e8c1f4..03df5fb7c1f 100644
---- a/commit-graph.c
-+++ b/commit-graph.c
-@@ -1958,14 +1958,12 @@ static int fill_oids_from_packs(struct write_commit_graph_context *ctx,
- 		}
- 		if (packfile_open_index(p)) {
- 			ret = error(_("error opening index for %s"), pack_indexes->items[i].string);
--			packfile_close(p);
--			free(p);
-+			packfile_free(p);
- 			goto cleanup;
- 		}
- 		for_each_object_in_pack(p, add_packed_commits, ctx,
- 					ODB_FOR_EACH_OBJECT_PACK_ORDER);
--		packfile_close(p);
--		free(p);
-+		packfile_free(p);
- 	}
- 
- cleanup:
-diff --git a/connected.c b/connected.c
-index fbacff734b6..b42c1ab453c 100644
---- a/connected.c
-+++ b/connected.c
-@@ -238,9 +238,6 @@ int check_connected(struct repository *repo,
- 		err = error_errno(_("failed to close rev-list's stdin"));
- 
- 	sigchain_pop(SIGPIPE);
--	if (new_pack) {
--		packfile_close(new_pack);
--		free(new_pack);
--	}
-+	packfile_free(new_pack);
- 	return finish_command(&rev_list) || err;
- }
-diff --git a/http-walker.c b/http-walker.c
-index de43d9cf673..616a5fd234d 100644
---- a/http-walker.c
-+++ b/http-walker.c
-@@ -587,10 +587,8 @@ static void cleanup(struct walker *walker)
- 
- 			alt_next = alt->next;
- 
--			for (e = alt->packs.head; e; e = e->next) {
--				packfile_close(e->pack);
--				free(e->pack);
--			}
-+			for (e = alt->packs.head; e; e = e->next)
-+				packfile_free(e->pack);
- 			packfile_list_clear(&alt->packs);
- 
- 			free(alt->base);
-diff --git a/http.c b/http.c
-index e86bebdffb2..d518683e15e 100644
---- a/http.c
-+++ b/http.c
-@@ -2661,7 +2661,7 @@ static int fetch_and_setup_pack_index(struct packfile_list *packs,
- 	packfile_close_index(new_pack);
- 	free(tmp_idx);
- 	if (ret) {
--		free(new_pack);
-+		packfile_free(new_pack);
- 		return -1;
- 	}
- 
-diff --git a/midx-write.c b/midx-write.c
-index d5be4e40843..715d50e4d6b 100644
---- a/midx-write.c
-+++ b/midx-write.c
-@@ -182,8 +182,7 @@ static void add_pack_to_midx(const char *full_path, size_t full_path_len,
- 		if (packfile_open_index(p)) {
- 			warning(_("failed to open pack-index '%s'"),
- 				full_path);
--			packfile_close(p);
--			free(p);
-+			packfile_free(p);
- 			return;
- 		}
- 
-@@ -1827,10 +1826,7 @@ static int write_midx_internal(struct write_midx_opts *opts)
- 
- cleanup:
- 	for (size_t i = 0; i < ctx.nr; i++) {
--		if (ctx.info[i].p) {
--			packfile_close(ctx.info[i].p);
--			free(ctx.info[i].p);
--		}
-+		packfile_free(ctx.info[i].p);
- 		free(ctx.info[i].pack_name);
- 	}
- 
-diff --git a/odb/source-packed.c b/odb/source-packed.c
-index 87e2dcdf52e..866b4e890b6 100644
---- a/odb/source-packed.c
-+++ b/odb/source-packed.c
-@@ -862,7 +862,7 @@ static void odb_source_packed_free(struct odb_source *source)
- 
- 	odb_source_close(source);
- 	for (struct packfile_list_entry *e = packed->packs.head; e; e = e->next)
--		free(e->pack);
-+		packfile_free(e->pack);
- 	packfile_list_clear(&packed->packs);
- 
- 	strmap_clear(&packed->packs_by_path, 0);
 diff --git a/packfile.c b/packfile.c
-index accfd230670..142dc448551 100644
+index 142dc448551..5b1358182c1 100644
 --- a/packfile.c
 +++ b/packfile.c
-@@ -217,7 +217,7 @@ struct packed_git *parse_pack_index(struct repository *r, unsigned char *sha1,
- 	free(path);
- 	hashcpy(p->hash, sha1, p->repo->hash_algo);
- 	if (check_packed_git_idx(idx_path, p)) {
--		free(p);
-+		packfile_free(p);
- 		return NULL;
- 	}
+@@ -35,6 +35,7 @@ char *odb_pack_name(struct repository *r, struct strbuf *buf,
+ 	return buf->buf;
+ }
  
-@@ -737,7 +737,7 @@ struct packed_git *packfile_from_idx(struct repository *r, const char *path,
- 
- 	xsnprintf(p->pack_name + path_len, alloc - path_len, ".pack");
- 	if (stat(p->pack_name, &st) || !S_ISREG(st.st_mode)) {
--		free(p);
-+		packfile_free(p);
- 		return NULL;
- 	}
- 
-@@ -757,6 +757,14 @@ struct packed_git *packfile_from_idx(struct repository *r, const char *path,
++static struct packfile_list all_packfiles;
+ static unsigned int pack_used_ctr;
+ static unsigned int pack_open_fds;
+ static unsigned int pack_max_fds;
+@@ -195,6 +196,7 @@ static struct packed_git *packfile_new(struct repository *r, int extra)
+ 	memset(p, 0, sizeof(*p));
+ 	p->pack_fd = -1;
+ 	p->repo = r;
++	packfile_list_append(&all_packfiles, p, 1);
  	return p;
  }
  
-+void packfile_free(struct packed_git *p)
-+{
-+	if (!p)
-+		return;
-+	packfile_close(p);
-+	free(p);
-+}
-+
- void packfile_store_add_pack(struct odb_source_packed *store,
- 			     struct packed_git *pack)
+@@ -243,17 +245,14 @@ static void scan_windows(struct packed_git *p,
+ 	}
+ }
+ 
+-static int unuse_one_window(struct object_database *odb)
++static int unuse_lru_window(void)
  {
-diff --git a/packfile.h b/packfile.h
-index 95e91e48864..c6bf26aefd0 100644
---- a/packfile.h
-+++ b/packfile.h
-@@ -221,6 +221,7 @@ uint32_t get_pack_fanout(struct packed_git *p, uint32_t value);
+-	struct odb_source_files *files = odb_source_files_downcast(odb->source);
+ 	struct packfile_list_entry *e;
+ 	struct packed_git *lru_p = NULL;
+ 	struct pack_window *lru_w = NULL, *lru_l = NULL;
  
- struct packed_git *packfile_from_idx(struct repository *r, const char *path,
- 				     size_t path_len, int local);
-+void packfile_free(struct packed_git *p);
+-	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next) {
+-		for (e = dir->packed->packs.head; e; e = e->next)
+-			scan_windows(e->pack, &lru_p, &lru_w, &lru_l);
+-	}
++	for (e = all_packfiles.head; e; e = e->next)
++		scan_windows(e->pack, &lru_p, &lru_w, &lru_l);
  
- /*
-  * mmap the index file for the specified packfile (if it is not
+ 	if (lru_p) {
+ 		munmap(lru_w->base, lru_w->len);
+@@ -407,20 +406,17 @@ static void find_lru_pack(struct packed_git *p, struct packed_git **lru_p, struc
+ 	*accept_windows_inuse = has_windows_inuse;
+ }
+ 
+-static int close_one_pack(struct repository *r)
++static int close_lru_pack(void)
+ {
+-	struct odb_source_files *files = odb_source_files_downcast(r->objects->source);
+ 	struct packfile_list_entry *e;
+ 	struct packed_git *lru_p = NULL;
+ 	struct pack_window *mru_w = NULL;
+ 	int accept_windows_inuse = 1;
+ 
+-	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next) {
+-		for (e = dir->packed->packs.head; e; e = e->next) {
+-			if (e->pack->pack_fd == -1)
+-				continue;
+-			find_lru_pack(e->pack, &lru_p, &mru_w, &accept_windows_inuse);
+-		}
++	for (e = all_packfiles.head; e; e = e->next) {
++		if (e->pack->pack_fd == -1)
++			continue;
++		find_lru_pack(e->pack, &lru_p, &mru_w, &accept_windows_inuse);
+ 	}
+ 
+ 	if (lru_p)
+@@ -505,7 +501,7 @@ static int packfile_open_pack(struct packed_git *p)
+ 			pack_max_fds = 1;
+ 	}
+ 
+-	while (pack_max_fds <= pack_open_fds && close_one_pack(p->repo))
++	while (pack_max_fds <= pack_open_fds && close_lru_pack())
+ 		; /* nothing */
+ 
+ 	p->pack_fd = git_open(p->pack_name);
+@@ -654,7 +650,7 @@ unsigned char *use_pack(struct packed_git *p,
+ 			pack_mapped += win->len;
+ 
+ 			while (settings->packed_git_limit < pack_mapped &&
+-			       unuse_one_window(p->repo->objects))
++			       unuse_lru_window())
+ 				; /* nothing */
+ 			win->base = xmmap_gently(NULL, win->len,
+ 				PROT_READ, MAP_PRIVATE,
+@@ -761,6 +757,7 @@ void packfile_free(struct packed_git *p)
+ {
+ 	if (!p)
+ 		return;
++	packfile_list_remove(&all_packfiles, p);
+ 	packfile_close(p);
+ 	free(p);
+ }
 
 -- 
 2.98.0.rc0.245.g55e557da3a.dirty
