@@ -1,53 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.209.179.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231175;
-	b=2wtgF6mXkeWAw6BwWnOR2AeJD5vrJWj921y4TzAlfpVgSTKPHM+dwnVoD3V9T399pdVY
-	 TOrc2jY2RUAbJkgV8WwgahmmywCPOSjc2feE4Y4jQUF27dMlNeKN668EUCmNwia0qZIwF
-	 M1L8YXuH5RMbtQrIjdB3Cmw+psxgXird8GZeOIxwUKO9bKVIGvUnYMRTgtlgDDqP9SLCD
-	 Y++uBWMJVxMLDT/Z6IVkAabLvWxdftGK+SQeA8r6/gxgi1nI0moymrcaRzgh+3pi2mz16
-	 ky7z7yy2dCC2H1m2JnpJKqBAhE8UfsJHKZcoINAGHFBpfjmwCC1ofv+BfgNFLs/QS7w==
+	t=1796231720;
+	b=ABgryLMylma7tDhgKpMBEtO5JpB4KynmZV0TxvHBDXO7N9JrG1vCdTN/H08LnufOW56Q
+	 P9UXNYb87xerRCK4ZFZeIN5p/KECuFm9hdVpB+l/Pmk6x2+21iRa1neWuRAXPHGTWu0fF
+	 JS5n5HTL268fHCDvOL3S8KrqZVFgltZU1DN5rTx+gypHwBXSREMsOXZi1yIjXA5dRgtlz
+	 maw3eoJP2iZe7K6Y+hIlGx/FlmdU1HUvWI6nd5oFPeIn524bgL5Q1HZB0X6Cf56+tIxOD
+	 U8B9W96fmHzUNdCQ3+qG8qSp62cLRusP/4V/Wdio41/p44wpvjvcOiPzaAas1IbHh2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231175;
-	h=DMARC-Filter:X-Virus-Scanned:Received:Reply-To:From:To:Cc:References:
-	 In-Reply-To:Subject:Date:Organization:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:Content-Language:
-	 Thread-Index:X-Antivirus:X-Antivirus-Status;
-	bh=z3tYyXXlZ/hKio2n5TXPA7pELoZA9oznI0PfRBqme+w=;
-	b=op+WiADfAjpNyCWLLxeHcelTy0Xw4Z1gCDWiSG4U/ZqS9Etrop1AZWW5J7jDHiS+QQeX
-	 lCB3w1BPSkIgacQ/OxsY5DmIb46MTiY9SOh8xOtX4Aa0pqX3ikT8G8FPh5MSchp4ocenv
-	 5K/SzFKi+l0tmsbVE4/03j1n+6kapZMgkB9voHfQQ5PtrRRHgzqhSCPmKsDlLmz9zuhdo
-	 Yri4ToThzUO7VttUodAP+d9Ggx66d8xmM4CjHEI8MXDpppf9EUloMi7jXA3E93jtlaowP
-	 Cb+O0FsNTGIZTXAdPf2zcMC+kkrESWYQeWN/uzl75Vs/BvbvckPycMhCVnwJ+lyOo0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2qIJTHQtWy7omBnXUSEj1uQG7L6rQuRImw0OtGp5/cU=;
+	b=mb+1xTr4wfC0EK1jjr7Tnhpk4TkopYu8MOdPVGdRKPmR/RIr7414eAthk27/zMOSdJ4B
+	 sP6Ws6zCWB6zNamH6Vs2v9M9DRXeKLvhT9NMyVmETbwkDnHtvD8te1uRlB9kcs5WFRz7F
+	 g5eza+UMgP1dxrApLjBCFyMEY23hrfZf466AeiO0ADUqwepACgAmANHtma1NHT5ipVbMw
+	 S7hxsffshuqxlt8+Y+NhXWciaaBJbVnR+0VvD9qQUPXeAHby8UylrEy6/mSQomw666TTY
+	 4XW7HommeQRcUVex0n7HNM2mzaS8MRuYRVSPghFu0s86a5Tc79NlADleBQcNEYd/ODg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexbridge.com;
-	spf=pass smtp.mailfrom=nexbridge.com;
-	arc=none smtp.remote-ip=185.209.179.11
-Received: from secure.elehost.com (secure.elehost.com [185.209.179.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zlo1dn/V";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114BA606A33B
-	for <git@vger.kernel.org>; Wed,  2 Dec 2026 17:06:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 114BA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexbridge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexbridge.com
-X-Virus-Scanned: Debian amavisd-new at secure.elehost.com
-Received: from Mazikeen (pool-99-255-187-253.cpe.net.cable.rogers.com [99.255.187.253])
-	(authenticated bits=0)
-	by secure.elehost.com (8.15.2/8.15.2/Debian-22ubuntu3) with ESMTPSA id 6B2H64343040869
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 2 Dec 2026 17:06:04 GMT
-Reply-To: <rsbecker@nexbridge.com>
-From: <rsbecker@nexbridge.com>
-To: "'Todd Zullinger'" <tmz@pobox.com>
-Cc: <git@vger.kernel.org>,
-        "=?iso-8859-1?Q?'SZEDER_G=E1bor'?=" <szeder.dev@gmail.com>
-References: <059301dd81a0$a9109690$fb31c3b0$@nexbridge.com> <20261201230524.W1hmljSP@teonanacatl.net>
-In-Reply-To: <20261201230524.W1hmljSP@teonanacatl.net>
-Subject: RE: 2.98.0-rc0 Does not Build on NonStop x86
-Date: Wed, 2 Dec 2026 12:05:58 -0500
-Organization: Nexbridge Inc.
-Message-ID: <061201dd827f$69f934a0$3deb9de0$@nexbridge.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DFD606A329
+	for <git@vger.kernel.org>; Wed,  2 Dec 2026 17:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DFD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zlo1dn/V
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so2286708a91.0
+        for <git@vger.kernel.org>; Wed, 02 Dec 2026 09:15:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796231719; x=1796836519; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2qIJTHQtWy7omBnXUSEj1uQG7L6rQuRImw0OtGp5/cU=;
+        b=Zlo1dn/VKwsqPslhGEza6V4gSPj25EOzNGuFed/e+tbEZFNUXy2AOAAQZOjUnzpbcd
+         zYdO9PZetaPV7nwNsiKpZS1OV+d7gNFfWrEgTo45rRk6Ewy8QxBXHVk4zbDlGKLeJ7AU
+         phPKrEudjiDW/+gpRefjQUrZT8jB1CGoX4V/8mGm7jQfzu/t27UTCM5BLpWGdkKaZdrU
+         FHaY73ZePpsLl727ls9XI/k5WcE01q2REHfqCk28HyudPE2hyvApN6B5szurWk6jHGKp
+         YsMP/uLcZUnucRCBRckmJckaE9IOGIo8MdXAPkbajXStthWAprgVg9wlNTaDi0blYhBx
+         +HCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796231719; x=1796836519;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2qIJTHQtWy7omBnXUSEj1uQG7L6rQuRImw0OtGp5/cU=;
+        b=mHHv0xRhhAe78M1DG+SwSjlQOFyoLZ07tq20DLOxP94Sx2f253r09oy1Ys+ddpLmVP
+         6RAmjfRy/jCxSF71pGTtEiDa2YW/pFfBkjs9gDIOtfIU1UgS2youF+hWFYdexMlbjz7n
+         EIvnU+bdz4gEWDAVytrZhGS7zF1Ju+BoxP14guVlY4nu7C1j50EROk8OIUABUasGcSet
+         rdKTgKBZS3bxbD0dVM/gYH/r7GS7KaKUJXKvFy7KqW5q3xs6WKjESk8C6Epzyz1Jmg15
+         QmFjKvvJrwbDXh/kCM9v3AgxS4nuAmGjdlp8QXHvhNFG3AwE/lBO/zUpAoV9jsbkOEYl
+         LCnw==
+X-Gm-Message-State: APuU4Z+69CNKUnfmf/fO67TaOI3iPnPEa4zdk+j84G1ZgXwPw3Mypiue
+	Okjuzehft5QzEHeu6Hyg6oMUDbZaPDojSdw/27wTlmmrtbthRl07drG5DVvock7gc74=
+X-Gm-Gg: AZFdTZfMwRV0AJ3KNJG8Mth8pexTHk4SCWFMqskIpAF53xNQsJX0A+EN4SiXsR4+m/I
+	1eXJUdHbG9xRSNQnNZsUYMSKjFWKI+odEgcIDaMgMYyE8SQbKueCCwbzyIGAVeaNZ5+knELz9N+
+	YaeEpsIRvvhKwP5UOhuffvD6uKz0gxXBnjjKQ0+bxl9rhCvXx65ES2jh8aoL2EF0B5LBxQ/+DnV
+	q/w30h47uPpA6V3eJ95jFfP6dchPjlk9gT0EZUAAKpN3WcGvRDLUpFL4T7LHQxSeI81ueQBh62J
+	XtcOj2z3ck4jnS/fWXeOWaeXA8mC+MgEByR/hcm1p5mzKBJJIRgGBuF504fcW3lEm37JHU/Cmlg
+	YGw8oOnxkBfrjxW+DQg81LRzJkcD8QuhUxDdSm1LV56KVlP+zvPnA/XPVsmDr9fbUi7vucH9xbq
+	vrIeKeXa+8rTznNMJsmIP62AS8m3kj/Y0m+KlKXrBg75bszYEAIVdmyZkvakzucnJURPnL3T2Kt
+	Y+x1eRvEc8kWzk6m83Q8RR1lfF/Y04TGqk9KnHsfD4wKoPg0WcprBsJsK/n8WYi4XKVnrO2IIOd
+	Ij3E+u8T6Lh0mX/HoPMIN+HNGPFFfyLfNRC7KnjyPrkg+iHr+A==
+X-Received: by 2002:a17:90b:3d50:b0:3b4:d312:8fb4 with SMTP id 98e67ed59e1d1-3b4d31292ebmr31143971a91.43.1796231719159;
+        Wed, 02 Dec 2026 09:15:19 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm9970a91.14.2026.12.02.09.15.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:15:18 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Jacob Keller <jacob.keller@gmail.com>,
+	Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: [PATCH 0/2] clone, fetch: reject a negative --jobs
+Date: Wed,  2 Dec 2026 22:43:26 +0530
+Message-ID: <20261202171328.805150-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -57,59 +94,48 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Content-Language: en-ca
-Thread-Index: AQKbl86wu8Tf/41+uKIjQ0CxEB7wdQG4YLvEtcALvpA=
-X-Antivirus: Norton (VPS 261202-4, 12/2/2026), Outbound message
-X-Antivirus-Status: Clean
+Content-Transfer-Encoding: 8bit
 
->-----Original Message-----
->From: Todd Zullinger <tmz@pobox.com>
->Sent: December 1, 2026 6:05 PM
->To: rsbecker@nexbridge.com
->Cc: git@vger.kernel.org; SZEDER G=E1bor <szeder.dev@gmail.com>
->Subject: Re: 2.98.0-rc0 Does not Build on NonStop x86
->
->rsbecker@nexbridge.com wrote:
->> The built for 2.98.0-rc0 fails immediately on NonStop. This appears =
-to
->> be a portability issue.
->>
->> cc -c99 -o tools/precompiled.h.gch -c=A0=A0=A0=A0 -g -O2
-<snip>
->> tools/precompiled.h
->> c99: error: Invalid input file extension"tools/precompiled.h".
->> Makefile:2947: recipe for target 'tools/precompiled.h.gch' failed
->
->This seems like it may be the potential issue mentioned in 8d3a673147
->(Makefile: precompile "git-compat-util.h", 2026-09-15):
->
->    Use the ".gch" suffix for the precompiled header file, because
->    that's the only suffix GCC looks for when searching for a
->    precompiled header.  Clang apparently looks for both ".pch" and
->    ".gch" suffixes.  If we ever encounter a compiler which only
->    supports a different precompiled header suffix, then we might make
->    the suffix configurable via a Makefile knob; but until then it
->    remains hard-coded for the sake of simplicity.
->
->I don't know anything about this, but some light checks in the git logs =
-for
-2.98.0
->pointed there and it looks like a good place to start. :)
->
->You might be able to confirm this by changing the suffix from .gch to =
-.pch
-(or
->something else if your compiler has a different preference).
->
->Alternately, you could define NO_PRECOMPILED_HEADER to skip this
-optimization.
+In the review of aa/submodule-update-jobs [1], Junio pointed out that
+"git clone --recurse-submodules --jobs=-1" is ignored without a word,
+because clone uses -1 to mean "not given" and does not pass it on,
+while "--jobs=-2" is passed on and only rejected by "submodule update"
+after the clone is done. He wondered if "fetch" has a similar issue.
+It does: "git fetch" and "git pull" treat any negative "--jobs" as if
+the option was not given.
 
-Because we have no precompiled header support or gcc, using
-NO_PRECOMPILED_HEADER=3DNope works fine. Thank you!
+These two patches make both commands reject a negative value while
+the command line is parsed, with the same message "submodule update"
+now gives. The series is built on top of aa/submodule-update-jobs,
+because the first patch adds its test next to the tests from that
+topic.
 
-Randall
+Two things I was not sure about:
+
+ - Both patches add the same small callback. I kept a copy in each
+   command so that the two stay independent, but I can move it to
+   parse-options-cb.c if that is preferred.
+
+ - "git hook run -j-1" uses -1 to mean "all CPUs" (495b7d54dc). I did
+   not do that here, because the configuration variables clone and
+   fetch fall back to (submodule.fetchJobs and fetch.parallel) reject
+   negative values and use 0 for "all CPUs", and so does "submodule
+   update --jobs" after the topic above.
+
+[1] https://lore.kernel.org/git/xmqqtsl4zlyl.fsf@gitster.g/
+
+Abhishek Agarwal (2):
+  clone: reject a negative --jobs before cloning
+  fetch: reject a negative --jobs
+
+ builtin/clone.c             | 18 ++++++++++++++++--
+ builtin/fetch.c             | 18 ++++++++++++++++--
+ t/t5514-fetch-multiple.sh   |  8 ++++++++
+ t/t7406-submodule-update.sh | 10 ++++++++++
+ 4 files changed, 50 insertions(+), 4 deletions(-)
+
+
+base-commit: 5d6ad3960bf5d6e577b706d8c642429b504b065d
+-- 
+2.56.0
 
