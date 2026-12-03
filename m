@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305805;
-	b=q/oVoQXlooJyZZ7J7XtoWF0DDjUXUqeTnhWHK3nMYtV1J+STizdBNeOCKBIF+7h0wSgM
-	 nKfLjb+2rgBqI4CY30yOX7rZdnHqUNjvifMPV2IPdH6Bo4IYNYjkPF7RVJIP0I+idevfq
-	 UURi/y87SuaKbPtTmwMNsYVwoHNZrWeM97SVOXszYun01LYALEQ5IDhGrUIqgtruUrg2J
-	 kTqblrG3douV61IK96qzLXpRt1xgquERreIht/vujzQobtAz/w0Q7XV3ICnk6gWTc7W0x
-	 j0IehDP9Q1eQo900K7HPeDjGGk6ROhAY3K6r51GLiUO8XSzJ6auTwhWvkw5QZOt0d5A==
+	t=1796307744;
+	b=SlO6zpPZz4N99cZkKp68qx23+xKB2JwMRft4YCNbkuM4sy6Bs3gLKpmZ5Ut8Wif+4VCS
+	 QemKW5NCmctHWQ2uwCLx7chVX6P5KZ2HUpSoUXaixTesQA1daepnf0XxTMcX+5dsX9E1q
+	 9+qUwgZRR0wUvygm48nGwEaoQ03xJBTlWuQDh1MiK+6tnTF9vMrUd5y8j2ptDSSZyNSiq
+	 376QGiQDek0jE9TSY2LaCKfLEtdxUJsENX+8pGkLCDwHTQTQvUsQSDd6lpy7l5cSRpGSV
+	 5yhnDoozSFnRXC4MmcV5GBlUhfDnkAwZiHzdoXDssp9FBqyT6eDpH9Rfv7qE5X0KQzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fmre77JVgTZTfxyrSlZY6cSifdCK0yJNXxLDM+XwL0Y=;
-	b=t5XMTn5B1LeIgLMvrJLPWRz8lBmXiXxMha/70MYDR43TY9y44JPYlV4upzimXCMPTUwU
-	 TAPzkDT0koSjEAXgK+F0mF2aHPjN3h4yL/B/NFd1y+AKsPcYSuiu3CNd39OBkIXaYZrxH
-	 AhG1yFASz7QadSvpZhJ7WWG3HX43BGlg5iMRVo0JN0i7w/eWdkWJeThIuC4hk3t+LdAzI
-	 3TeR2V0SMo8dF+lz7P35pUkNwWnHHDtlgSmi3ofJSjs1Oa1nIODXnGu9UFB/YA9ayGEaZ
-	 AMRla4nQHT1h5dlOHP0mrk/JUK/ZxE4F5225qDRQqZDfBpgBH4tON2pezcbEcYgnVlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307744;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=t2dG6Hk6xKy6IcK0OwinqsBluHlySbiBLHYF2YJibE0=;
+	b=rIz8lwPm+ifUj3zx9hp7HLj89pl/tldkRx3176xyBSZA0MFEGu9Q2QEg/S817ug4HlvL
+	 ZbKljGVaaHAURSqTxUppuI0Hii5eyu1m5IlDJLANFh0ndRsQturradg45zNMwKHR5hEFe
+	 K17S3gKb0L//sQuF/Ni8OrD+mTRCp6pky5j7C262ytqW3yjK6WWanSI6O/hIcLTz9IPvp
+	 hyBBcrDDcBGlkVvtUdDZHLqqKWIHStfWc6Qb/XophtXSvyvBsaZ/ft+RfLZxPTflUMHJl
+	 31wpx86rcMRxfx/UUniE9aTesWryLBNWmFWW3bW/6LRoZgs3kmKbBp+BLhcYUTrWeow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pgxEWyaJ;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dmarc=pass header.from=iotcl.com;
+	spf=fail smtp.mailfrom=iotcl.com;
+	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=1wBcZqhB;
+	arc=none smtp.remote-ip=95.215.58.235
+Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE454606A322
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 13:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE454606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806E4606A322
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 14:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806E4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pgxEWyaJ
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so7258866b3a.2
-        for <git@vger.kernel.org>; Thu, 03 Dec 2026 05:50:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305804; x=1796910604; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fmre77JVgTZTfxyrSlZY6cSifdCK0yJNXxLDM+XwL0Y=;
-        b=pgxEWyaJRyTMeuUZPTEP54EasacJJrfUeWMjGQ26tP83qawTn3ft21LMzTVdg6whRT
-         NBaCCznUzwtYZO0GTAB/e6cVei9euhg/aZOTt9PhUdQAaWpSz5WOzBWtX6kQhLqqYTCu
-         m4oMo2oQXy5IN2cxjVxbg/HLYYGi43zeXQyl3zT3+R043occbt4U/3/eSpR0brIC4y2G
-         oXQy49jrPs6y0yT5ezWx98H0etri4oUy8AFwAKBR2sHtnGxvAk+B/iui3A6Kl0YNVccS
-         d6cH+nMmy/VRHeSo6XRK5eRIgkhkApMhSRjSl9i9paq6qmpj6nppsszfQCxntmlOXXt+
-         dLZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305804; x=1796910604;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fmre77JVgTZTfxyrSlZY6cSifdCK0yJNXxLDM+XwL0Y=;
-        b=lhiFdjBqrttOUzzMxchZ6HFDN7WfQALgWcedSn5kfAO/GWsSgYnHGZwBDPPnPvjNKW
-         eMMhadrwxTVsqaiPD4d35EzbYzNyNzd5Ua0B8R5hgL0sYzwT2fN4/Xn/soi7fMq/Wc53
-         AJN0NUyUpSfN5Ll9O92Wn8rOJwXVAY/dqdl0NeyY8D7nv22PyiUe+kigHyiMx8U6VtvT
-         F0TMdyednlKaAq53REmgUUlQpI7o9Y6iNR1Jvqmk4K0rGracTyx/r0xzcUeZTd0AgKyl
-         v52id7i6AxZU/CqeYyIEhbLigFqBL9kL/pc3LG8t4vIMJVNLoGEJiNKKLVyRXDW/el6Y
-         mGCA==
-X-Forwarded-Encrypted: i=1; AL+hErFqW8FKOFHaIkzjOYdvtLQ63q8qibV5/Guh2SGYosB6qm6FfEvHmAAeD942y2Rencw/tGI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z975bXoM1Gap42LOI2R2/39yrfeNBDlEfF5/pVnwgKXrVri1S8W
-	VjsIsShbyA5vO5CvbtPvfopFEVttsi/q2bZlNTk+grUkGFeEOJR9KPSV
-X-Gm-Gg: AZFdTZeujU6QXiIxW7UvJOQQ7QpWyprXcJrGoYtG96RZlRFCgpp1/bXUH9tO4xUhTav
-	ffcmsW17z6R7KycHW9lmbLVZiJ6mqSlkObZztJME53MEgzhLfEU7EGKbCJMpx4GoO9cvNI53R01
-	B//ZDyJk3S+9gi3BTutnDKNr6rlTLTpTLFCmYtINj4JWPBaFMXBdYWS4bSGQu12h/QclwPJrDQW
-	7NDoMK/6TrgSq+yEJ3EA9cirMR4IQlAUZWTVsn//bLEYsm3SydKyyykWE7Pi8TOic+cv4k18F96
-	28//F6IptRY8CR44925PbTMiHo+jskq6igv0bFwlWaVhJnmemcCqJru1cnWRLWPnSR0XKhQMbzw
-	rJqpz0Kby7s6K8U32DxUlb4IIqFGwIR8XN0pmWv1aJxnzuvlBubKOZ4ahOg5AVZa22sR/6I0Egl
-	Hqx/v/b4xaT+dXATP3NXpRABWe1J5608JcWf0LOLoJsHNIiqFizjSXgfs4rv9K1PI0Yq9ndPqJm
-	35rEC8hEixU5uMk1EtrdDupUAlT0QtB3yx+GeRgygm6BP/V5ML38zAr3mwocNOLIONlegDD+0EN
-	+LJ56/KQcVmTc6Oh1//XqGqniy8vTYFyKR3UW1EppR1oHSBSFQUXvymuNcBz19Ma
-X-Received: by 2002:a05:6a00:1c97:b0:8b5:7fc8:866f with SMTP id d2e1a72fcca58-8c87d32b004mr40353511b3a.44.1796305803949;
-        Thu, 03 Dec 2026 05:50:03 -0800 (PST)
-Received: from [192.168.1.34] ([103.215.237.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c263sm23816492b3a.11.2026.12.03.05.50.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:50:03 -0800 (PST)
-Message-ID: <bc5ead96-32dd-49c4-abe2-dca48119e807@gmail.com>
-Date: Thu, 3 Dec 2026 19:20:00 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=1wBcZqhB
+X-Envelope-To: git@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fj4MfqkRJ9rZj6QQ09AJzXyAT5xWq5i3u7DAtfkN1mQ=;
+ c=simple/simple; d=iotcl.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307740; v=1; x=1796912540;
+ b=1wBcZqhBCy3NP2cXAQ3LLfBxVX6cSwTnkuvanlI8WGY53Thd+81HbuFW5JY5Lz+o8mYfaImE
+ OrWlMUGpaWSx8qqNawryIL+tlHCepEIGmfcqWFAeUGfMzgZ/W4/1Ver8RKmP7aoYsjXgq3zWfKE
+ QO1qPw7QuIj1HUF27WZY4tRM=
+X-Envelope-To: git@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id b812c24ae066c41b;
+	Thu, 03 Dec 2026 14:22:20 +0000
+X-Mizu-Trace-ID: b812c24ae066c41b
+X-Migadu-Flow: FLOW_OUT
+From: Toon Claes <toon@iotcl.com>
+To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>
+Subject: Re: [PATCH v2 3/4] builtin/maintenance: only consider
+ `gc.reflogExpire` for "--auto"
+In-Reply-To: <20261202-pks-reflog-expire-performance-v2-3-17b2d6dd4867@pks.im>
+References: <20261202-pks-reflog-expire-performance-v2-0-17b2d6dd4867@pks.im>
+ <20261202-pks-reflog-expire-performance-v2-3-17b2d6dd4867@pks.im>
+Date: Thu, 03 Dec 2026 15:22:13 +0100
+Message-ID: <87ik1aqwa2.fsf@dev.null.iotcl.com.invalid>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,32 +65,60 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 6/7] commit-graph: introduce common exit for
- `write_commit_graph_file()`
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
-References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
- <20261120-pks-odb-pluggable-commit-graphs-v2-6-31f2341a9932@pks.im>
-Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-6-31f2341a9932@pks.im>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 11/20/26 17:52, Patrick Steinhardt wrote:
-> In the next commit we're going to refactor `write_commit_graph_file()`.
-> As part of that refactoring we'll perform a couple more allocations in
-> this function that need to be cleaned up on exit.
-> 
-> Prepare for this by introducing a common exit path now already, as that
-> will make the diff a tiny bit easier to read.
-> 
+Patrick Steinhardt <ps@pks.im> writes:
 
-The change itself looks neat. I just wonder if it would be worth 
-mentioning in the commit message that we also rollback the lockfile more 
-promptly in case of an error. Not a blocker per se.
+> The "reflog-expire" maintenance task is responsible for expiring reflog
+> entries that are older than either "gc.reflogExpire" for entries that
+> are still reachable, or "gc.reflogExpireUnreachable" for those that are
+> not reachable.
+>
+> When executed with "--auto", the condition that we use to trigger this
+> task verifies whether the number of reflog entries that we would prune
+> is larger than "maintenance.reflog-expire.auto". This is evaluated by
+> walking the "HEAD" reflog, where we then check every entry by calling
+> `should_expire_reflog_ent()`. That function will then check whether the
+> reflog entry refers to a commit that is reachable or not, and depending
+> on the outcome compares against either "gc.reflogExpire", or against
+> both "gc.reflogExpire" and "gc.reflogExpireUnreachable".
+>
+> To decide reachability the caller has to call `reflog_expiry_prepare()`,
+> which amongst other things also performs a reachability walk for a given
+> refname. But we don't do that in the "reflog-expire" maintenance task,
+> and hence every single reflog entry will be considered unreachable and
+> thus we'd consider many reachable entries prunable even though they
+> won't be pruned. So we overcount the number of prunable entries quite a
+> bit and will thus trigger `git reflog expire` even though it won't do
+> anything.
+>
+> Now we could easiliy fix that by calling `reflog_expiry_prepare()`. But
+
+s/easiliy/easily/ 
+
+> in the case of auto-maintenance it has the big downside that we now have
+> to perform a reachability walk in the foreground, and that may be quite
+> expensive. The whole point of those auto-conditions is to use heuristics
+> that are fast to evaluate though so that the time we have to block is
+> reduced as much as possible.
+>
+> Instead, adapt the heuristic to only evaluate reflog entries against
+> "gc.reflogExpire". This of course means that we're now undercounting the
+> number of prunable entries. But as part of background maintenance that
+> feels like a reasonable tradeoff, and a user that really wants to prune
+> unreachable reflog entries can either execute git-maintenance(1) without
+> "--auto", or they can run `git reflog expire` directly.
+
+So this commit doesn't include any test changes. Simply put that's because
+`test_commit` writes really old commits, so they are older than both
+"gc.reflogExpire" and "gc.reflogExpireUnreachable".
+
+Now we could add a test that sets "gc.reflogExpire=never" and
+"gc.reflogExpireUnreachable=now" and test the overcounting, but I don't
+insist on that because that's not really the point of this change.
+
+I'm happy to accept this series as-is.
 
 -- 
-Sivaraam
-
+Laters,
+Toon
