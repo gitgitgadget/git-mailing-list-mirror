@@ -1,122 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289185;
-	b=sFkyU6kyoRXcs0lnp4sIjxvdk9R9gaPBztCPovm8MzE7Fc0ojiiMBNV3Ig2dI7EdYZNn
-	 Vj7fZGNvQa935+ecnApmj+3dSHW3mO2rqDTmPaX3jtIKjTwcW78ehJhjQK1s6RvMvsAol
-	 opj+P/CUVMh2nGPmmNmJcGJuYNIMVToDrL6MjckFsJkh03AEdVUp1ixXyPyk1pZHWSGoX
-	 /iNiEen1J4tgA0C8YOCvl//lA0jISbzQNxGo7AG6SpB91w0wmwR2ZcLCYRgoRQU6y8o9k
-	 ccV6N3T9FrAQkk8S55+Njit2aP5UpR08PBJtj0LJ9nElMKb5GtQIdcpTCEb1FhdbLTg==
+	t=1796289227;
+	b=lg3oZKUU5aHrSA5fSu0kC77l3dxZ+K4zm+SMJDQFtRVGG30cMdBMVq8Zj9nqqVRdKH6G
+	 w2sDs9jkhg4BTK2VXsDApCHqyhNhRwiDxqBiMQiKfl9BS4ynm38fLK9ZqyMAnYbEzvGy7
+	 +QHcf3ZxABAnZTNr9Q4EddMlTcnzeG032dnqh3z83VvGVWApuajv32hd24wgtU+t81wOu
+	 oG7udgPKY6S7BiVpa8ItAjGqxjcE6YiCXEDR9Pj8YZfscmd3jGbdktke/ammcxdLozk1w
+	 rAP3ryOfIc6NPo3iaVBTUQdFqx3eZBUARTA4jV9Mrh80o/d5wK+3hrWaGDlo1LmD44A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289185;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WDf21YbLT5iobAQ71na4iEmZ0X+7XostCxOhbWvfE3A=;
-	b=DTmkst0QVrSYjjZ8bT7HrqH7aaqNOaomt308B1By8PNyursOiX++WCd+yT3YAhhdg76i
-	 PLZDOwc5U8R/LBRj2ry/KsrElBPG7BNEeHis7iFI7LLAugGdlQjQ/c44QFA1yWCvJSg96
-	 8d9Dpe2u6z1i93B81zx/Q5iG/Drwqq8HhKi+7H1jUAe81Uf9U81QC0fl4XS9WZMEsXBfv
-	 yn+EF5RKxgoVLBtIGyga6eyy4DMoji1o0QivSXDrkLWhz5D/kZXCIld1MsSF/IRXyeaKv
-	 ThCrFi0LCbP4bjaC0qHo9UTA1XPC7P6eoG/LSRZwonotm8EnKbRc3DTMUj9i29Uf5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ORlF1bSPaMxJOJiShRMtrcxmW5eb3mR+mU1UzDZC8Xg=;
+	b=j2kKMvc2i4k2hfRD+zVC0MiuL9QBK5Cv9rIgkIyfK0E40LtjcJIxcQJ+fzrsqb0FI6o6
+	 d7dQ0GxnOUeFOFmqWiFwSl+OjtiiyGoM5xApWGl4HhTTTn8iv6gtwaRZGMvZAxTv+sDiR
+	 oTu47BzR/VUKNiD6AUCenvz+HmPRLasuAOuO0jCZq3lSJtvMmX/V+71XkCEQ7JY7xbVP7
+	 A4Y09lRFcCKY+oMxc3JP4zNeF462XewxQOHavfMl47MHcyiHJNCk1my0Lmek4fgJhq4LM
+	 Dc7SnUe7/g6BH9b95A98t8MuYqCdtbSp+VNuBMjyjlYjVq43vZFUSZowuJk92vd/THA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=wwzb8Hka;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4ftmNFWg;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02vLTN8X;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CE8606A32C
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 09:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98CE8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866B9606A33E
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 09:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 866B9606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm3 header.b=wwzb8Hka;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4ftmNFWg
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id EB4897A01B7
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 04:13:03 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Thu, 03 Dec 2026 04:13:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796289183; x=1796375583; bh=WDf21YbLT5
-	iobAQ71na4iEmZ0X+7XostCxOhbWvfE3A=; b=wwzb8HkamRM+iRBOV2POH+yh7t
-	a/PK8W9wJ4jjHuvHssVCJVIJV1pZy2cowKV5ncXdq5BW2ncmMqORUpqxQzsWrVQf
-	lSxeC145zuroI/98TC5q5U9quLABDh8id/Mhn62WzccAV5Ty/yaWfg9aHF/AEbaC
-	BZC9P5nHl9Eg4eWsW61pKEHUSQ/lpUHNnrHYJboaPVg6EseZsBEFkuR0yNnQMg0E
-	H/OcZHqVQUPZhNmz0HzA1synWYVVhZdD0CLF7pzajosKThgGIKwVluZnrEZA3eHH
-	KltJvKc8D72xhy6fivlleoxVga8CT/aZ6jFE3W2vVo4GXRh8MO1VetYA20tA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796289183; x=1796375583; bh=WDf21YbLT5iobAQ71na4iEmZ0X+7XostCxO
-	hbWvfE3A=; b=4ftmNFWg91J/RNlQuhxAc7LtGLtdTpruwot2TQlwpIQHKFMKTRz
-	kJwZZI4zSUcgLdbmpJvRttPePHVMPLcXrZoTXbZatehPbnCYLElenKYTn5O/3OZq
-	iLWLfgcRBjxLcA6iTGyGn6JH6eYdXpKr7Z9p1oU1C09uQy0gYaxifiY4afgssu74
-	zkZDUMLcbXZXDA/fYB16GPVtGj1EgyG4dcppfKQkglLX4WTSxn2/uBb1E0qdw+qe
-	mTVTdVx8FQSAd/eidMu4ImvI+ZqIFDeiO6+9ZaJSgPEPaf7GM6zd9GHjB3rrRRc6
-	O12DhCbVZwlyXFCXmTKT8g4mgJD1wu4O79Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796289183; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:lMoeLlzTJMAbNj93IkskUcMvQQVZatnNjJRazK36X7fNJqf
-	h5icw6yQaerNrqZ5dj1Aus2LOY9kXoDp4Ry7QsCObB0bWlLu5oPnPB1mFX1eREe2
-	SKG6bBJI59qupJwYS4Dx6rbh1S2S5+CId8wbnklDyfBzmiADhPjUkv9RzfXHjyZk
-	HVjYmaN1r2+11T7iJoZbNmJ7fv2//oMcxNBUx4kiStOpqBBefkOr2gJuCn95Ogy0
-	d3W3MDXXZzRokZB4oW4eAlSiET50jFymRuwByDwmwI7dUIfpdOICJzeykJvOeVnS
-	SXUgb6KmPwH+z7GeIhZlmOzwQrlCAqNGDMgOp9A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uImNH4Ejxv43zSpxfB2eJtIyrBcwafu8iPvCDmq99ww=:vQtxix8wBVDsrjaMTbfoxJR6toYQAWkt3IGeukjtW40=;
-X-ME-Sender: <xms:nzIRa8JCUqvOy_KtYhnotYf26IF_XXQr_MJTd3MAA0Mr3hkr3VbMtg>
-    <xme:nzIRazmwqlLmbJezgw0vAxkTmKZAFZvi0t-Ap8Q_dJPe6w_1uqk00kh5Q9H-6bpx4
-    qxOKrndn_VFVGZ1BVM1Pwkg5uhWGux4ghcP8HG1EtNJSzpEdKCgAIs>
-X-ME-Received: <xmr:nzIRa6FGCqTiCYb0ITJuvrWAoe6QfZR6B3xbS9eTSrNeO6GYxgi7aA>
-X-ME-Proxy-Cause: dmFkZTGIclzxEPYUO9jrnOi3jReDmWiCPo/mGC4ALNDAbe1CQyLfZLFyUlKm4S+85NnBuf
-    oXkz6X+SXU0RpOGgNfR+WVYRgosEqYG8ETHOEyhnis/4pfkq948tEuUDLZZ1XqJ11BRUWP
-    /PK4Zm4OXozVTTLMe4jpCDfUcEzBB6H7LNTzI6ZIGEVBVYIJOZ+05caHFVibMos/JRJcuq
-    l/VPE7xy0W2xDKUniSgB+La5OUwIEupmlh2CHVYlRVYCbQ9gvB/HbUqByreAASkLVqbweP
-    Ct5q6xGgz9fNpeVsM0q9CB4FUY04DmqRDubyzWlZHdmGc2lWmRMxrNqCPoUwnFACLD13jO
-    7sLWg6FqWCjrLmb8RodRh8SCdfNajYIeT2h+hDxaeSulKBcVHPa+03lJQq38hykA4cJPoO
-    bq19V3Rt8UQQkU+0ji/ZWGMjPJQyhN9IJeyPChi28xk3HU9N6C7EbOYG2Pd8x7SfoZaIIX
-    kDnkZ9lf4x2Hw277sPX5aKvLYMy0WO3iRKMbzJ+crt0EfSpvdbndOwlnPVDxji1SPNhA3u
-    iqFnV6IBPenWBKwM5O4+iX1Gz9InYLTMHXikCh35jNzOJBYWZfgJI/HIcVuy7phEAmtLi5
-    zDfbtY/SKfytKsvzMCLzr6eRe8YMLDSmT7w++UEbQwszh0vP4SVhWnUP0V6A
-X-ME-Proxy: <xmx:nzIRazE8C7ep6mV2IvKaR-dyNT4whAtuEcws7_561iz3RRqVMMIuow>
-    <xmx:nzIRa3Miam1idwEZ6OJP5YiB3NJ6pwxWCjfZZB3Z3pjssEDq6wu8cA>
-    <xmx:nzIRayF-uXffQ51Q3Fno6qB0KE5gZ5-Kv_GfESH2zj2S0pKqntuhQg>
-    <xmx:nzIRa-Nji_PF9yOTW6jxU1DIInscQMz5iACG0_tqFt_80fR71l5QlA>
-    <xmx:nzIRa7l7KH3yxw_2JC4eekUqBzj2y8BDFPHjFsJBbafbd7pGnqo-vZ2U>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 04:13:02 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id e7da74ee (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 3 Dec 2026 09:12:59 +0000 (UTC)
-Date: Thu, 3 Dec 2026 10:12:56 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Justin Tobler <jltobler@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>
-Subject: Re: [PATCH v2 1/7] commit-graph: verify all trailer hashes against
- the chain file
-Message-ID: <axEymH5yfz3cysYz@pks.im>
-References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
- <20261120-pks-odb-pluggable-commit-graphs-v2-1-31f2341a9932@pks.im>
- <axCNrruYPAUVlUpC@denethor>
- <axEay2CYz6zboLz0@pks.im>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02vLTN8X
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so7023825b3a.0
+        for <git@vger.kernel.org>; Thu, 03 Dec 2026 01:13:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796289226; x=1796894026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ORlF1bSPaMxJOJiShRMtrcxmW5eb3mR+mU1UzDZC8Xg=;
+        b=02vLTN8XXCSXYLXOjgCaZf40FfEeNPz2mPVp7UPfC/5FXgDjsRzEVGFg57iRW9on29
+         yNu4/V37dshVIcu58rJa+oSXI1JwVSI0y7HxEetrSzwU4IcQrujHLI1WqgqOu4WYthe0
+         Xj1PL67f8x9krPM0A5kM2zJNs2cJFBFCFQ0tUWlNW6L//WiFQwhEaJ5p1FlKcdq77BYg
+         6ItNpRpp+FN/FZqx1MvbLt2+k8vViVrGPywzJ58Gol+PbkzgYUBMG3kZRIxioPfRPblp
+         3qJj91Htoido+BCiI+AQ4zo6Ft8p1SSHkhoiwPadgyJvxFCYu+YYrzuE+mym85YL6aX1
+         OxSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289226; x=1796894026;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORlF1bSPaMxJOJiShRMtrcxmW5eb3mR+mU1UzDZC8Xg=;
+        b=xegB1YwdCOeEjLJT47UXrC+gHlC6+fpO1uPA9S25TbfpIzuFzzXY1GAdCrkUCCTVHB
+         d229+F9GNPTou6PnCWcVSFga/bm2XN/CbC7CNzl7y/yCs8hsHCJbv3Js0kMe4Wxfpk2c
+         MPL7499f9n0FVoMW5rRqkF5V9hiYVXwCm9ZjN0b7ZzT18UrgnvYID61TIfpor0BZZ2aU
+         uCemeLkURauzs4nkWtP9mfrbKkujZgcPtw+o60iOZtFsi+RZFZ9FMARKU+SMq4Ftm3PJ
+         qSP0UmNfzXJeH5pI84B90pMDAkqHZm0BVQTNCTGRzxRBMl4pA8MXunkOAdt72NkHY9U2
+         W9sw==
+X-Forwarded-Encrypted: i=1; AL+hErFnrImyMtywtcUSPy1dKkLPmrYoPqnfDZmDq267kqOJw14kr+i/iJ69p+QoLjcC2LnArGY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SpkMwzLzOhv0xnnZGuF2h80u8JLqbcP8M4+Fnk6aM17F1MZU8
+	/6Wqf5ZlCp4/vPlqL94g0Bw0HeyBvZDCmSceTJsB3ghDQpovrs9FhhOR
+X-Gm-Gg: AZFdTZeGv58a3Ke/yQSEWKnFMzDi7dOu1poqAysU+EpRslFQZ0fiI4vlj++y3NQOq5x
+	8VxpqzfigX5anFouZHJYCqcoLJHhx0cIuCQkDwXP0ALt1ccLVfIPld7zmEKSoe5y8V68jxTfgnD
+	pPXMTEbvmSOdBaONmOBuyHiz9UIZp165S9BZy+VlhTT9O1p5dHpfulAhCsswkHb4IIy1nYCwcw1
+	0aYO9j4LR8JxUuLKq/ZVQCXxHo8qyeyjWrq+e0IRvKD7pr5UfhzhDdyoLRXMP4SJQg4z9aKXBSJ
+	fIeag3uvWLExIth1KsMzrSiqPRVEwkQx2G5z6DvmN0lJ0xNc4sgvF8irfsejosKQNN3xHH+knSy
+	XVa4TmEaH6Yf/KOD9Z1l7Grq1SoHQvrGIyKIdNQ/YiZ+XbmTfspBUXnrxqrfzKEHa6YVCWirXTr
+	uALTqy18DQoJl31syJwMEp7kT3+odiHc4iwRTgCnFyf+xbZFYecKaAFs6lfX0/2HKTmW7Gy/sBj
+	ohd3TXbGiYt4CwZYuWrnuWNYKm6MmVhFlhQkPPb+0bKzINkFracTUukSrR10NCPMwsAMX4u+uLk
+	fICI60PXIO6yfR94zK1ddIrMtOcWUkbekhjuzPlFxxHGmWerpTyZwoMTBNHizmU=
+X-Received: by 2002:a05:6a00:4b03:b0:89e:3ff1:920d with SMTP id d2e1a72fcca58-8c87d01fba2mr42274092b3a.45.1796289225478;
+        Thu, 03 Dec 2026 01:13:45 -0800 (PST)
+Received: from [192.168.1.34] ([103.215.237.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm23277219b3a.3.2026.12.03.01.13.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:13:45 -0800 (PST)
+Message-ID: <7da217b2-f359-4336-8a8a-faf67c4f298f@gmail.com>
+Date: Thu, 3 Dec 2026 14:43:42 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,64 +92,157 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axEay2CYz6zboLz0@pks.im>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/7] commit-graph: verify all trailer hashes against
+ the chain file
+To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>
+References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
+ <20261120-pks-odb-pluggable-commit-graphs-v2-1-31f2341a9932@pks.im>
+Content-Language: en-US
+From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-1-31f2341a9932@pks.im>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 08:31:26AM +0100, Patrick Steinhardt wrote:
-> On Wed, Dec 02, 2026 at 04:29:11PM -0600, Justin Tobler wrote:
-> > On 26/11/20 01:22PM, Patrick Steinhardt wrote:
-> > > @@ -341,6 +342,32 @@ test_expect_success 'warn on base graph chunk incorrect' '
-> > >  	)
-> > >  '
-> > >  
-> > > +test_expect_success 'tip layer trailer must match chain file' '
-> > > +	git clone --no-hardlinks . tip-trailer &&
-> > > +	(
-> > > +		cd tip-trailer &&
-> > > +		test_line_count = 2 $graphdir/commit-graph-chain &&
-> > > +		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
-> > > +		corrupt_trailer "$tip_file" &&
-> > > +		git -c core.commitGraph=false log >expect &&
-> > > +		git -c core.commitGraph=true log >actual 2>err &&
-> > > +		test_cmp expect actual &&
-> > > +		test_grep "commit-graph chain does not match" err
-> > > +	)
-> > > +'
-> > 
-> > With this test we corrupt the trailer of the tip layer and check that is
-> > was indeed validated. Previously it would have been ignored. The base
-> > layer should still be loaded and used though, but we don't really check
-> > explicitly which layers were kept. Not sure it there is a good way to do
-> > that anyway though.
+On 11/20/26 17:52, Patrick Steinhardt wrote:
 > 
-> Not that I'd know of, at least. `test-tool read-graph` gives us some
-> info, but it doesn't give us the ability to figure out which layers have
-> been loaded. Now we could of course extend it to give us that info, but
-> I'm not sure that's worth it for a single test.
+> The fact that we perform the validation when linking means that the
+> check of trailer hashes is delayed: we only verify the hash of layer N
+> when linking layer N+1 onto it. That of course doesn't make sense, as we
+> will then happily use a layer with a mismatching hash while dropping all
+> layers built on top of that. What we should do though is to cut the
+> commit graph chain at the first mismatching layer.
 > 
-> Hmm. That being said, the test-tool works somewhat funny in that it
-> seems to only give information about the uppermost layer. So we can
-> assert that initially it covers less commits, and then when we corrupt
-> the uppermost layer it covers more commits because it uses the base
-> layer now.
+> Furthermore, this also means that we never verify the trailer hash of
+> the topmost layer: there is nothing to link onto that layer, and hence
+> we never verify it.
 > 
-> I'll adapt the test a bit.
+> Fix this by verifying each layer directly after loading it.
+>
 
-Oh, well, I couldn't resist, so I've now gone the full route and have
-extended the test-tool. Funny enough, extending the infra actually lets
-me deduplicate some test logic, and so overall we actually remove more
-code than we add even though we now have more capabilities:
+Nit: "verify ... trailer hashes" made me think at first that we now
+validate the checksum of each layer on load. On some investigation, I 
+understand that we don't do that to keep the commit graph load 
+performant. I wonder if we could phrase that explicitly as follows to 
+make it less ambiguous:
 
-  t/helper/test-read-graph.c         |  9 +++++++++
-  t/lib-commit-graph.sh              | 62 ++++++++++++++++++++++++++++++++++++++------------------
-  t/t4216-log-bloom.sh               | 15 ++------------
-  t/t5318-commit-graph.sh            | 34 +++++++++++++++----------------
-  t/t5324-split-commit-graph.sh      | 69 ++++++++++-----------------------------------------------------
-  t/t5328-commit-graph-64bit-time.sh | 10 ++++-----
-  6 files changed, 87 insertions(+), 112 deletions(-)
+   Fix this by checking each layer's trailer against the chain file.
 
-So it's a win-win, except that it's going to be two more patches to
-review. But that's your problem :P
+> 
+> diff --git a/commit-graph.c b/commit-graph.c
+> index da65cd3deb9..0c75939910d 100644
+> --- a/commit-graph.c
+> +++ b/commit-graph.c
+> @@ -580,8 +580,6 @@ static int add_graph_to_chain(struct commit_graph *g,
+>   			      struct object_id *oids,
+>   			      int n)
+>   {
+> -	struct commit_graph *cur_g = chain;
+> -
+>   	if (n && !g->chunk_base_graphs) {
+>   		warning(_("commit-graph has no base graphs chunk"));
+>   		return 0;
+> @@ -595,15 +593,11 @@ static int add_graph_to_chain(struct commit_graph *g,
+>   	while (n) {
+>   		n--;
+>   
+> -		if (!cur_g ||
+> -		    !oideq(&oids[n], &cur_g->oid) ||
+> -		    !hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
+> +		if (!hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
+>   			    g->hash_algo)) {
+>   			warning(_("commit-graph chain does not match"));
+>   			return 0;
+>   		}
+> -
+> -		cur_g = cur_g->base_graph;
+>   	}
+>   
+>   	if (chain) {
+> @@ -682,13 +676,19 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
+>   			free(graph_name);
+>   
+>   			if (g) {
+> -				if (add_graph_to_chain(g, graph_chain, oids, i)) {
+> +				/*
+> +				 * Verify that the loaded commit graph's
+> +				 * trailer matches the chain file.
+> +				 */
+> +				if (!oideq(&g->oid, &oids[i])) {
+> +					warning(_("commit-graph chain does not match"));
+> +				} else if (add_graph_to_chain(g, graph_chain, oids, i)) {
+>   					graph_chain = g;
+>   					valid = 1;
+> -				} else {
+> -					commit_graph_free(g);
+>   				}
+>   
+> +				if (!valid)
+> +					commit_graph_free(g);
+>   				break;
+>   			}
+>   		}
 
-Patrick
+The change itself looks fine to me.
+
+> diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
+> index bf7ba0e5580..aea89f42fa1 100755
+> --- a/t/t5324-split-commit-graph.sh
+> +++ b/t/t5324-split-commit-graph.sh
+> @@ -16,9 +16,6 @@ test_expect_success 'setup repo' '
+>   	infodir="$objdir/info" &&
+>   	graphdir="$infodir/commit-graphs" &&
+>   	test_oid_cache <<-EOM
+> -	shallow sha1:2132
+> -	shallow sha256:2436
+> -
+>   	base sha1:1408
+>   	base sha256:1528
+>   
+> @@ -275,13 +272,17 @@ corrupt_file() {
+>   	printf "$data" | dd of="$file" bs=1 seek="$pos" conv=notrunc
+>   }
+>   
+> -test_expect_success 'verify hashes along chain, even in shallow' '
+> +corrupt_trailer() {
+> +	corrupt_file "$1" $(($(test_file_size "$1") - 7)) "corrupt"
+> +}
+> +
+> +test_expect_success PERL_TEST_HELPERS 'verify hashes along chain, even in shallow' '
+
+Nit: Given the change from testing the base commit rather than the tip 
+commit with 'verify --shallow', can name this 'verify --shallow detects 
+corrupt tip layer' ?
+
+>   	git clone --no-hardlinks . verify &&
+>   	(
+>   		cd verify &&
+>   		git commit-graph verify &&
+> -		base_file=$graphdir/graph-$(head -n 1 $graphdir/commit-graph-chain).graph &&
+> -		corrupt_file "$base_file" $(test_oid shallow) "\01" &&
+> +		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
+> +		corrupt_chunk_file "$tip_file" OIDL 0 ff &&
+>   		test_must_fail git commit-graph verify --shallow 2>test_err &&
+>   		grep -v "^+" test_err >err &&
+>   		test_grep "incorrect checksum" err
+
+Also, the corruption in base layer would still fail in '--shallow' even 
+after this change. So, is it worth having a test to verify that? 
+Something like:
+
+   test_expect_success 'verify --shallow notices broken chain below tip' '
+           git clone --no-hardlinks . verify-broken-base &&
+           (
+                   cd verify-broken-base &&
+                   base_file=$graphdir/graph-$(head -n 1 
+$graphdir/commit-graph-chain).graph &&
+                   corrupt_trailer "$base_file" &&
+                   test_must_fail git commit-graph verify --shallow 2>err &&
+                   test_grep "commit-graph chain does not match" err
+           )
+   '
+
+-- 
+Sivaraam
+
