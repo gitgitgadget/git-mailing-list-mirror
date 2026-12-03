@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305105;
-	b=vcjSBNHqRgd69X9fIUHOnOQdOFSIUGZXqTIZTbYUO9YWIDzzkFZwDNBqLiUl1IWaFzV1
-	 Hx5ZrMqz8cv6uXpY2K8wBprX8kwS4AXwM/Mk/AEntgQZXzrZko9cfUMXhZGZm/glQC7Rx
-	 mx5BS6idOoFIXQw/K7whW6MYjUTvIYPlmJV9p6HyalhyPmYRJDpUdOILwu5DOkVjsRvyF
-	 fZMWEEV5XL0RMmt72pV0cLpn5YCffZZ0XgDTmG/+se1aeSs9xVc2Wv1oodSr5TZemSmB5
-	 qOzT/rWgUxAyOb8HjTw8XNORTvqF1vebSrkyh+U86GC1vOXlv7nXNx3GdHbUMuMDVRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305105;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796305278;
+	b=nDwTcBPsBm3fUaoBbBAcQ3nnuZhlAiS+Plvn1pIpCrcqw/G4sZKdWhchbGEU82SX2S5I
+	 DWjpPVNrmoruUxfAuouk4ylVeK2jHkBEIY43ZpeHvVspLRZm5SA0BRaoZ7wPBvuhnxy4z
+	 HLH45ojU1spsgqLa0Uo5367SIjaJOCavI53o1lstlD6Vsp5mT7OIcqf8fkZvhsTOLdX3P
+	 wTpn87tS6zhIpuehm6lIdeNPe5ZgKOUx5dRJsO6QQwPjAhUmj9eAMg6e38AmWJZTQCheL
+	 uBbloxMDX8tXeji0u7/O82qWuTacGOjdulte/F/FhmG0FMjR3v4cGTqhE8dXW9tlN/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H8GKBuXvIFJH/OgoS1akZt0kffQzR9y9nIKZM/ekhhI=;
-	b=JkdZknHhVtTnWT6vPlQXQELmoQplYqqwluU8NQOlLGi/tWwlHXJ/Bv7gVwoS2g7fcuQN
-	 RuPYjsuyZShtwNvAIZGdKVQjYWWlumb9Jm1JTxzwT+1Oed81GSpu2Kb+zj5p5koSDc5pk
-	 8MbjdIBbq1a2dYDAw+xkyB7s6KtDGfKgylsxWJuTosm6J4IxWqgM2pAnuDQ5x7iLzrRud
-	 LDkfm7rL+rP6OtQIRLubKKLylkAeDooifWImyQSGWK72+DqjvTa5QKUn9xBhQc6LI0rn1
-	 n8+JzwdASY9jNCHzhUBTgb6+dxwV9dsZoBoYyvvtOuR1QpeUqgr51WyJVoy1e2XjuTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=JwJcxGzqwymrMwAnrMOFyYgDod5NS28S8gcG6vh458Q=;
+	b=3dU4tXUGlMez1MLL2OzzajTyGEuGf5sBkPOCKgEm8cHKrN4EIKFxKpnnHUCktqMIy0Uw
+	 jJtaHeVi+YyOlP7h93gws6pvAZrkCStJZKARPeHnhEPPvb5555A9EKPh+9rba5/nc3QEJ
+	 XTKruzSpYPWCA124aYGONcqnnnc9AvuyeOc5oacsmMgnE5Z2aLBRi1ZDuaMt8mpoHnmzH
+	 yIa/yY/Q2eG/opQrrD/ghT+jX5SZ/DVRItkwLJ3i7+XT8qJ1wCuG5IdjIJRLm54PRQrNg
+	 QYv9Tcuf3DA3Tb4gdph5p38eF2PoCsVI5ybieem2vjymM4BtHDEJD1M7J9tjv0O0M+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dh7UlAkO;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9iv0aOj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC510606A32D
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 13:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC510606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A99E606A322
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 13:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A99E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dh7UlAkO
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so627868b3a.1
-        for <git@vger.kernel.org>; Thu, 03 Dec 2026 05:38:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9iv0aOj
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-46556b9e02cso739453fac.1
+        for <git@vger.kernel.org>; Thu, 03 Dec 2026 05:41:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796305277; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SVBBpGDaIUYJl19Y8Xphs8u10T3UcbS8ksrYrWCuHU9gdlSWpwCxdl1MVDh28fxNM6
+         U91NIQZkA1CPaVcZfcYOWM58MeaLmSEWAjG5B8iME/YUmTK/AFP+xmTTJJ2xIgs2Gjpn
+         zrfvrw2PuV0nwmwN69Kmh66lqOMqC7gjympYdr0kTpPozfQdPKullTnOJi+M09L1DKBD
+         Rc9P9yjvYXNbeb8hQJHu85mP87wKr3+hrfJNqsNzGYu/TFOaf2rQ+W0ACPreSHaIk1Fc
+         i3DfSr/f/dU+Z+bbTQNkyg2HTJ06IB7ReO5o/bLKXd+nYQ3qRvr//LTGS2tlBdUcP5WU
+         Pg/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=JwJcxGzqwymrMwAnrMOFyYgDod5NS28S8gcG6vh458Q=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=NdFXLkfwWBqCPfbU3WkbruWJAF+cDQFnMyKGf+K9B3y41P53yUGXpdm0PAOGTZIvPu
+         aPiR6mTXsi1ejDhm3E3NnjdxYYcksZSBAcqtesP6r5HavKekKNKWc1EODU8dDYvq8KKb
+         r0MN/aLa4trRX+E8JYQ6d7XYrf49QzgrxUzCOSW/6oFr4jMhJJ8MByS14ftQ8vgNCnyj
+         IdKg8GjfFkjT7GzQ/vEgiMkvL43xvy1Gvtdo1yabU7UXDWwaZPBBsuj0+6B+EL5glSBQ
+         hqW4K2g9AyGeIZDGBltAn9Xq5QpnuTC+zfWR9sOC5enm/Idn+kKwcfj9GxT0AY7yrPeC
+         IiVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305104; x=1796909904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H8GKBuXvIFJH/OgoS1akZt0kffQzR9y9nIKZM/ekhhI=;
-        b=Dh7UlAkOarpQBflQ7SSlb8/H8x2wpryG1ZKi9VuW9TFZrRJ5kFCM3W1TQqgDjVeQZC
-         eK/lGL5ewdfEbjl9WaQzl9U+C6AS4AlORz8lt27xMEkXV0pHgIu3ErXJBEZwnz2xvEt0
-         xBuqsmYqh6LzsVCJm/ogvKU6OEmQBUimRq/RwLjxVV5RSNNQUcoZGnMZa/O06fshd6jk
-         QMrFsMlhFeOnWj7PyGAPDM4tykOYTnc5269Dpwgcek+pnU992lkxv3LMzs3n2HQUnE6u
-         yU1lWTqudzc9X67GAR6FeXCTYM4rRw8xw+e4Lmc82830jQ+yLX1ZoDz9e5h3lvzDXL3q
-         NXEw==
+        d=gmail.com; s=20260707; t=1796305277; x=1796910077; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JwJcxGzqwymrMwAnrMOFyYgDod5NS28S8gcG6vh458Q=;
+        b=r9iv0aOjJn3MoOZ6o1kw1xtHy/8V6wndznbQD/Y2LDHqBLRXY/0QBWKDzJMe4PN070
+         1qrz16oBR3kypF0RrotRwr1TE/rT/WU62qXHaTEabW8dj+U84BbxXuLrJssZB+Ak6Wnb
+         UbcOfBo6OywoOZ3ddZiHOsTdyGcp1hpdwl4IdMZZFppLSweiX+bjCYVW1UMRUTQQQjkl
+         40nenOSvJWGj6NUD/cKmSwBzx8kTluQv8NNStIQHfYPxgZdRdxLdj51jBmU69MKpCt7W
+         wJxoJfO2LYTPTJzz3sR4uK/PvRN8bWqbodnFAtSZz3jP7OtIbdilfaDTeIxufyZkm8h1
+         gVuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305104; x=1796909904;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H8GKBuXvIFJH/OgoS1akZt0kffQzR9y9nIKZM/ekhhI=;
-        b=JcnQWjbn9pezR5+KB8cxKLExk+BYEBCfrvahrAPzwTt00qGePqdqfEHeT5io0vU6aR
-         fPtlDfOM1Zk5Ebbe7h26zIceMG6T59PPEf1dL/dhqMGAPYd03nSCb0cUtWuECbISsgr1
-         HbqmZWvWuyURcx6hr6b+vJe0piMyzLFCF2viOvm8CQ9Ed+58sE3SqqmA9+uR/fclFJx4
-         HFPAj0PHPAyorGjNuRMc8uU+H8FE2F/KGwQDosKAhfnKDfdh05R8eb7zHzaweMTukosa
-         JPy8WD3eEqxLltXtHEjWcj9MSdw9lHevUlos9CkF0/3jsw2CaKg/aMpUcBn5KaLptAIP
-         jewQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXJNrZYPKhHuc6/Ch6xSs+xlUY6HwDejd+2GXVYbU55Fs019xteRjgovSTWYj4WxPKbUQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rlj5pL/v5Yc5cSWqRp1GYsEhRWGS0tTnFh5UVln1GxEB3+Hut
-	/oeA9xQliFsBU1ToxZONTt7barszaqqxzagAr5ggSHA3Mv13clhjGwQL0pyk7w==
-X-Gm-Gg: AZFdTZdZETLIXUZPh8vZ0DBCQfpoA8MRUqYYMRph3I6YNHI7Kfgt8yI1RpN7hZfDa7u
-	C54dTU9kCX99FFyIWZEXuvigipsivcwzYiQ0ST9o3L+BG+JLckBBve6jnkhaeMt8e+Pi3oVhlw/
-	FFBLCA/ilohmzagupgT1pDW+G/kl8Suh9cuFGwUJc54MvoTCOUYg1vuLGtSvtFntFd56omINFK0
-	I9bnqD4t5uxGbOc2RaD4Os/RQsbQw4dmoc320OY6a+abrtkY/8frsL8eFmFhcQfWNTXSZFHkdsO
-	iUykLGFdcGEBqo5fiOmT7409j4oKtqKDLVyqh7hV3M8cbOduUIYV2Rbci3Atk3HCIaPjlY0D6od
-	Xlh9xVhpXJTEw/1vJU1DCe3Jhz2Z9xaUAG2eGOoK70wzsKUn/7xNd7FJ+943NbOtOS351Qa2S+f
-	5thWIeq03wEJbuLtda9CZz+xNniircVgGDAGcvdPihRrIeQVSRotUdmbE6w55cZOmcB+MdLyNSr
-	xZ7Ls6FxWgIZmuB2LwEeoci6ZljSa52yaYKswMTgqeCiQjixCpldpa4Bms9fRgfaysx66dH6C/v
-	WReng0sOlB42gDRmK7TF+84gXeovBw+T8GezF60mxg==
-X-Received: by 2002:a05:6a00:3e16:b0:89f:526f:d6cf with SMTP id d2e1a72fcca58-8dcce0745c0mr1425519b3a.42.1796305103805;
-        Thu, 03 Dec 2026 05:38:23 -0800 (PST)
-Received: from [192.168.1.34] ([103.215.237.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c89dsm23427775b3a.13.2026.12.03.05.38.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:38:23 -0800 (PST)
-Message-ID: <bac5e592-a060-40be-907c-384f79d46e7f@gmail.com>
-Date: Thu, 3 Dec 2026 19:08:20 +0530
+        d=1e100.net; s=20260707; t=1796305277; x=1796910077;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JwJcxGzqwymrMwAnrMOFyYgDod5NS28S8gcG6vh458Q=;
+        b=YsG8QSsqJdU9WZZ89NVphhXD16sEbfTzgyGePBE+Sy/yiilrpyslRZE12fGyhjSE8N
+         NWrY3acRcU8b7HWFTTt1DkluSU62f4K8QbDnEgUAHBR0gXm9QkqaXMkKRU5/XEZZlzaY
+         mSui/X5WdO4DSAIKyCq2kfO1O+/6npvlJaUIUk8V78oZSnanK3woXAu/l3IibH2WR47s
+         V8U+VJldOQXx49DxP3Nm+Cix+TIzRuCQbLdFs49OI28AsoFSv+zch8KDtLyX2axxPmDi
+         7a11leSWVOn95pojgPS5OR9GFx2p3vcOOXUt8lGM/2XDhMNERRsXqtM92G86INoAmwHw
+         4YSA==
+X-Gm-Message-State: APuU4Z9kUyES+z6uYdzOBJf9e74bhCwjvjzNyKoiurfUAYnUkdN07EMv
+	f0KGvlElcI6oidWnpx983mLvsflacNClWUJ0KcECEeSYCEdobjH0M9GGxZPs5WfCujv9ovVEheI
+	zhTx52KCuLOfIc7bM6PVZ+ffYeuSTuvxXvA==
+X-Gm-Gg: AZFdTZdW02s+AC4KZWLL8FtjKefOyaKXDQPG0nTjpQqVl3jsDSmnvmZlV0sQ+THJ3fw
+	mUVojRgWMcmQsKEK6hIveSIiPBEXfyqjQ2l03dQJUNZINPHxQ/iq0PD6dJ4zzlI3AjB6xAqSrWu
+	n05u4JdjOcrVwHjQelpGQnwUpM0XNV8H1HPQxU5JXDgOnzPFDn0QGtqhi5SbULnRJdyTmFB6V6o
+	zPuLn+8aq6XcmMi5A15OmB/po84+fB7whqE4PFtQBcawBwmduHkfLTANw8YQ19bdSo82wJskGyC
+	OB9s2X8OHJkmq6appwSeUmI9FVZi2wLoZoPQcWsHODrz/EZP70Tatx//jVv1BSTTp8ZvsMs/Nr8
+	3gQgzPEg0PD8Zf+siIRdHfdVFCh5ANAVPGzlWUM0xL+6sVM6lSI/TdmEV82CfBmKR2Kc=
+X-Received: by 2002:a05:6870:c2af:b0:4a7:232c:2b67 with SMTP id
+ 586e51a60fabf-4e0e0df16c6mr1528129fac.22.1796305277374; Thu, 03 Dec 2026
+ 05:41:17 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 3 Dec 2026 05:41:16 -0800
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,120 +101,58 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/7] commit-graph: decide mergeable and chainable
- layers by depth
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
-References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
- <20261120-pks-odb-pluggable-commit-graphs-v2-5-31f2341a9932@pks.im>
-Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-5-31f2341a9932@pks.im>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+Date: Thu, 3 Dec 2026 05:41:16 -0800
+X-Gm-Features: Aa3M54qed_OOsUznbPKiN5qMH7LqCIp7ft-RTHwkr4tyn38CEmDCbD4vxqLYfi8
+Message-ID: <CAFsHQ-bMu=9X=j7m3rDm6y6Ax4hxN4vYV2eUoh1F9Lx5HebpVA@mail.gmail.com>
+Subject: [PATCH] ls-files: clarify what --error-unmatch matches
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/20/26 17:52, Patrick Steinhardt wrote:
-> When writing a split commit graph, `split_graph_merge_strategy()`
-> decides which layers of the existing chain get merged into the new
-> layer and which layer the new one builds upon. This is decided on two
-> simple rules:
-> 
->    - A layer may be merged in case it is part of the same local object
->      directory.
-> 
->    - A layer may be added to the chain in case it is either a split
->      commit graph layer, regardless of whether it is local or not. Or in
->      case it is local, we may also add it to our chain in case it is a
->      non-split commit graph, in which case we convert it to a split one.
->
+The manual and short help describe --error-unmatch as a check for
+index membership. With --others, an untracked file satisfies the
+check. With --modified, a tracked file with no unstaged changes
+causes the command to exit with status 1.
 
-I found this hard to interpret too as Justin mentions elsewhere. Could 
-we rephrase it as follows?
+Describe the check in terms of the paths selected by the other
+options. Both cases are covered by t3005 and t3010.
 
-   - A layer may be merged into the new layer only if it is local,
-     that is, it lives in the object directory we are writing to.
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ Documentation/git-ls-files.adoc | 5 +++--
+ builtin/ls-files.c              | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-   - A layer may be kept as a base of the new layer if it is a split
-     commit-graph layer, whether it is local or comes from an
-     alternate. A non-split commit-graph may also be kept, but only if
-     it is local, because we have to convert it into a split layer
-     first.
+diff --git a/Documentation/git-ls-files.adoc b/Documentation/git-ls-files.adoc
+index 14ebad8b71..87b3b7f5e3 100644
+--- a/Documentation/git-ls-files.adoc
++++ b/Documentation/git-ls-files.adoc
+@@ -129,8 +129,9 @@ OPTIONS
+ 	in each directory, and the user's global exclusion file.
 
-> diff --git a/commit-graph.c b/commit-graph.c
-> index e48d8fc0a78..ff2a5cbcbac 100644
-> --- a/commit-graph.c
-> +++ b/commit-graph.c
-> @@ -1157,6 +1157,8 @@ struct write_commit_graph_context {
->   	uint64_t progress_cnt;
->   
->   	char *base_graph_name;
-> +	size_t mergeable_layers;
-> +	size_t chainable_layers;
+ --error-unmatch::
+-	If any <file> does not appear in the index, treat this as an
+-	error (return 1).
++	If any <file> argument matches no path selected by the other
++	options, report an error and exit with status 1. For example,
++	`--others` checks for matches among untracked files.
 
-These are counts from the top of the existing chain, which isn't
-obvious from the names alone. A short comment would help, for example:
+ --with-tree=<tree-ish>::
+ 	When using --error-unmatch to expand the user supplied
+diff --git a/builtin/ls-files.c b/builtin/ls-files.c
+index b044520f9e..af403b3f5e 100644
+--- a/builtin/ls-files.c
++++ b/builtin/ls-files.c
+@@ -651,7 +651,7 @@ int cmd_ls_files(int argc,
+ 		OPT_BOOL(0, "recurse-submodules", &recurse_submodules,
+ 			N_("recurse through submodules")),
+ 		OPT_BOOL(0, "error-unmatch", &error_unmatch,
+-			N_("if any <file> is not in the index, treat this as an error")),
++			N_("report an error if any pathspec matches no selected path")),
+ 		OPT_STRING(0, "with-tree", &with_tree, N_("tree-ish"),
+ 			N_("pretend that paths removed since <tree-ish> are still present")),
+ 		OPT__ABBREV(&abbrev),
 
-         /*
-          * Number of topmost layers of the existing chain that may be
-          * merged into the new layer, and that the new layer may be
-          * built on top of, respectively.
-          */
-
->   
-> +	/*
-> +	 * We only consider merging layers that belong to our own object
-> +	 * directory. Furthermore, we can only chain on top of either:
-> +	 *
-> +	 *   - A split commit graph layer, regardless of whether or not it is
-> +	 *     local.
-> +	 *
-> +	 *   - A local non-split commit graph, in which case we'll convert that
-> +	 *     layer into a split commit graph layer.
-> +	 */
-> +	for (struct commit_graph *layer = g; layer; layer = layer->base_graph) {
-
-We call split_graph_merge_strategy only when COMMIT_GRAPH_WRITE_SPLIT is 
-set. So, shall we wrap this for loop such that it runs only when that 
-flag is set?
-
-> +		char *path = get_commit_graph_filename(layer->dir);
-> +		bool is_split = !!strcmp(layer->filename, path);
-> +		bool is_local = !strcmp(layer->dir, ctx.dir);
-> +
-> +		free(path);
-> +
-> +		if (!is_local && !is_split)
-> +			break;
-> +		if (!is_local)
-> +			mergeable = false;
-
-It took me a moment to see why `mergeable` latches to false instead
-of being recomputed for each layer. I think it's because we can only
-ever merge the topmost layers: the new layer replaces the layers it
-merges and sits on top of the rest, so once one layer can't be merged,
-nothing below it can be either. The old loop got this by breaking out
-at the first non-local layer.
-
-Could the comment say so? Something like:
-
-         /*
-          * We can only merge a run of layers from the top of the chain,
-          * so merging stops at the first layer that is not in our own
-          * object directory. [...]
-          */
-
-> +
-> +		if (mergeable)
-> +			ctx.mergeable_layers++;
-> +		ctx.chainable_layers++;
-> +	}
-> +
->   	if (opts->flags & COMMIT_GRAPH_WRITE_BLOOM_FILTERS)
->   		ctx.changed_paths = 1;
->   	if (!(opts->flags & COMMIT_GRAPH_NO_WRITE_BLOOM_FILTERS)) {
-> 
-
+base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
 -- 
-Sivaraam
-
+2.53.0
