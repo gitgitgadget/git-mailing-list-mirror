@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294247;
-	b=BPxxEUkm6hyIn9uQRUw+8OkywBhuEbC28Twnn4Bs1o/Ldje2/ton02TYK6PmpcS7NJsI
-	 byO5VVhkfhRPSH2W1jhrXQW8vtkbLtxoIGrczVer8HBUsR698XiimzEmwxaJDHnbKgalG
-	 majKqnVnEw2ahE+0LqKWkYu6cCwGkxF65YJUQwYOhqzXde526hmINhj7Dd99ePW4mEJi9
-	 2Niz0VB1KwLXYHf86fgndi5Xp0y9YGTosWk680m1pyV3rvAE/GnPYC/VDPwJP6/VzmASU
-	 DZw9EXzasBrQmay8CHi9xEjXHFO09iEuT62OS7aiTmrU4kW0+w+WGtABFxB7/CYtQyQ==
+	t=1796295674;
+	b=U6ZeAHvhEXtb0rpq6vBtAMp1e+kALX/h90b2/8gqSDTVK3uUygrl+PqZcsJLCxwI9kzK
+	 X/m2urux3XCQKsaQutPleFz57DmT4QjHdt6qSSNVtkQEwLAqIrsph7VcDlIxjPV8XHE9Q
+	 6IxdQ7QJKtCPaOqE8qeBYGeVxFwqqyBG74dVW5ZH8yRsD4Zv3Yeg9crzVsP2f0F9M9FaN
+	 lK9LReOQaaKTB/IkvjrI21MbhxnYH9esRSKbLBVU+f2woQDJaDMgKuZSHRzpM0b6eP4PE
+	 pIKncIGaTe5mfcXwPTPkXJD6RsGrKNRSMwUrN37uAZCXJ58I86OHnEbn4qz0Lq2I/Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9Gj1PGfsBnuBn8piXNk27qcftPKeSJ9Nc5nItYDvSIg=;
-	b=AJcdtfBO2VBirxBPuBg8CTWhsJQDWCGQGej0IkyFEwvfaPINMVLuLLzGRcQNkmG2ITzv
-	 mvL/7kWxrISTYMKwyldhe5+feYKUrgrLFTMr7RlMaf0raDDMuUlSghYSGkeU8tY20fzHO
-	 4pFDWa41tJ1fFzNugX6pulaGWYylVtrrZOOQu1vCpynN796nYhO9NuDcF4nQhOcPWrSAo
-	 JHKjV/OqIVftbyxCvsvoSuC8Rx509JRAmo6RYmby2Ldna9nv47ACXRA9cBpnxA0uboPaD
-	 VYlveSTTRnJcqFehxiKvrtDJoLlVPlskYsRaIIHZXwawwqc5Pj0xrbGZBE864tnnBiw==
+	bh=J+mhEjVEN+sACbnHZCYm9xrEN35CylG44v2Es+tlxNo=;
+	b=1DZhS+i3B2r3GdnjBn8jpQn+wKS1/jxAXvfWxfnNDkCrbSjSeSUo+EXdocwfhLssLIfO
+	 sJvGqEaTPAwlCIeGV0gK/E9FlPz2Hz2nTXxh9SbR4Sk9hUY1ixzQV3J/5ZQpFOjCMjBPS
+	 o8/CNLZSSwRdPoYil9rQNtP6ud2WmO/MLxds4S9N2i+c5z+91XQpl5Dr8hxjpTF7eAZr/
+	 rjoZJ4k9Gbb7T3KB5TYaRXoHWn6nnLCB/oMBm2mkDqMLqzitIAJyDxmd+as8X5f942kcf
+	 C7sCcJAJgH/r20h0+aV3ps87DfmUDnaJl8XoCaX4F9UgX+oi/XtDAI4NpjNOql3YxDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TCTYifTV;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tf8QJMSl;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D552C606A334
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 10:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D552C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04782606A322
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 11:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04782606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TCTYifTV
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so530799b3a.1
-        for <git@vger.kernel.org>; Thu, 03 Dec 2026 02:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tf8QJMSl
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso7320153a12.0
+        for <git@vger.kernel.org>; Thu, 03 Dec 2026 03:01:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294246; x=1796899046; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796295673; x=1796900473; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9Gj1PGfsBnuBn8piXNk27qcftPKeSJ9Nc5nItYDvSIg=;
-        b=TCTYifTVp/1npKDpOCC17ofG9t1vZ5WxE0qd+V0nf3rmV8BBLDyilzljWGWvRYQNpm
-         jxtIXPk80ibQeJBV4bqP4zCatFMdkzLdvB4VwDCTjpRGcYAInO3kBsOHAESj4P5KmbBp
-         5GZoFLm/t5pzYprpLywNH5xenoI1/bSzbTeJit5m9sEuF0PxnKZkHxfvXeEt1s1Ekhda
-         8bWlRXVWM3uSTvL9fHIf0CxRi0ypq/qqCv2ol/ZJ9AWhhQUTesruxFA/iAokex/FqJPC
-         0RH2SkU3v9Vs8zGEnnIjUKharrmhoEinGNc3+onDs86Zsb3jhQqtIqhiN4p64bVLSO2b
-         mv1A==
+        bh=J+mhEjVEN+sACbnHZCYm9xrEN35CylG44v2Es+tlxNo=;
+        b=tf8QJMSlvxDM0avxEEUGs8t9t1cR7/MZM+Jw5ShTHYvIco1tk26VufayKI6OXmnmhD
+         TNiIWxNfT1KgPaBsht2aQEGY4YTyhQ4sm0J1TKUICq685RT8fIdQ8B8Sav+c4tV9TlFN
+         S/KdQzz38GJWXNapeNFUSfrJJi0FQEN6Ofxv5iFi1fAqRJJGKhL3PcEEHann0K9cUqHY
+         3907stXyVpPRj4c1zxQMz3TbLDSnd8E2RLPjwFYQdXMUsKVX5ABw983+tSgFZFrUKFEU
+         l2vVBYHotHSlzkWzSdF8Op7b5MBxImseUtOs4PMLEQnL1TsFfnySmvlgexjFPU9VB+qW
+         Dtsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294246; x=1796899046;
+        d=1e100.net; s=20260707; t=1796295673; x=1796900473;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9Gj1PGfsBnuBn8piXNk27qcftPKeSJ9Nc5nItYDvSIg=;
-        b=t2R2q0JNWsD6sGPKOdoBKVr8nfqofJ3guLwJwfgqswhtlEftXXZKtTSiMGZ9Ce6kIT
-         Ozl1gxhBZg9jfWXTv2xpis99uAM//tF0d67dXeEV3Mb0FgPSlIkr08JmimQZktKC+V+/
-         ow5mCU+zS+v1jJuZ2OJfFsTEUlM1YyeGv1OwEPY5M0f8y1+DjBwW4hvqXBm39eUqvmWj
-         KJINv427NOpwLiOKCln3ndDafKmmx14MDwMYt2WQh4Jd+kyIr1SElwSsfuHydVbrJu6z
-         Oij8Q5uDOBfwl8ZWOp2FiLXSPljIwWu02KtNbnBRQeN0eCvFnfsk+eW8ygyJ2T8byii5
-         nLTw==
-X-Forwarded-Encrypted: i=1; AL+hErGxc8vJPjH2PwF6Ptk/eepxLeyCSw1Ke8cRon3tgYHOR/+c76dyhvV7zP8yOtuIVc+jf4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FnZPHFdeerG3Z937HFGY6oUeRt/Ygm3PDOILvqsguRPH8gRuN
-	jKDOx96P7Q9I6KjeHTzS/vGzv4iMWI1GbiiJnCyoLiJNJ+7FSUsT65qY
-X-Gm-Gg: AZFdTZeb4NThlh3hEHRYJocbaa/7Lp5KUSlKhqrF0+TXt4W/F5MFoht9phwYRxtJ7GX
-	mD7dSkKf0Zu+E+/+CTAHjLAe6Wxs1HDzKYyDva1BsQZ3/SerUDQRG1ePK/c/XKyZdyew2Fe6wep
-	qmeg/1oM8v38ANUgcAiRMt7UCRw6tWouwhM5OMUQ8lPJrdk/yG0jExHY8LEIIX2afRHxoLgj5jK
-	41cM0WlDCZZSJjVvr2bsc6SMTuQMOaNocECl/dw92cFo9pPx4GPhysFTHwxn2/DG6FpP/CCMARx
-	Y3ZpmNXWyCgonobpHR3pdrDv5cu71tcQqna/8pu8Z0E1QUuG4f80QGH6o8y1otYliez+Ygo+/eI
-	qxpW+KCE7W2tI/y+96UNkbgPf4Gs85Hnszi6wYJBXTPUD/1feFYdIrzKy2DMVz5pbPJ4wY9HPsi
-	J66a7aG/EPbBaRIzROqon5DyIbjQvXSehMP9ZqMzno1RSJMZm1+KPglab8NBi5BP0rue3JQ8mWv
-	4kqm9Udl13dOQlesl5IA0zBlHlymbxuQ6nl3kSn3v+uC0xNA6K3kbkY7V8mMiKEP8uSCRDaNSOm
-	zvNfNmgL+z4SRnJWFE6tFIvgqLOPS5g8kL4tYQP6Sw==
-X-Received: by 2002:a05:6a00:4398:b0:881:e266:c3d8 with SMTP id d2e1a72fcca58-8dccd99d1f6mr1222420b3a.35.1796294245876;
-        Thu, 03 Dec 2026 02:37:25 -0800 (PST)
+        bh=J+mhEjVEN+sACbnHZCYm9xrEN35CylG44v2Es+tlxNo=;
+        b=y7QZx3SYy7RJ0JAp47YC1UTxq4sZuI9iYZzvJlGVmAQifY5JBBtrJbLEAwCe7JDMup
+         83LqBMsigU9uMANW+8uyyNu7PcbwFYsZ8hYajwyOidVBRx+uu5ecbzptYOoeyorCuFD9
+         iE23b5EyhcBXkzrrxo4mVJYaqNmoZK79rVUH9f+EXfGmwtiDy+9wnVCQ6MYhHOcjliBK
+         Sz2CcM+bQ1eI/GxdirundHKc6qVYhkYjL+j4RHmNgPfuKQn9F6nii7heG5RfdU042PnT
+         HM+3iVa/T8XsT16U/5ceHesfhNsmEnK6IY4n1pFZsl+LLXjJKtu+mc9aW+UzoTsqh4f5
+         DN0A==
+X-Forwarded-Encrypted: i=1; AL+hErFcKP9fXoATLeWM3jC0XooIx2Ljg73MGryJFuTl4LvghCf+Tk2rqouimBfWdXyVEtpYPrQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Oia8kkfvuwMHAyAG/rDDbD2Kq1cVZf12hrY+7R27ZZbF1rQf2
+	tHUqsuCvT6/pvAGTsUxK2bYVwTcAuQj+IrwDNWqgk+yylxeAYlNv2mS19ktR/Q==
+X-Gm-Gg: AZFdTZchXbCknSqMLAvyIWl8gehzkS3iWXvc3QZWX2c7VdD6SFttU+RjiEIQF3McJux
+	i/plMuSAU9vSt/Qvf+yzK/jkkqRTWBSF3vMsmRFMSMHjVsP/UiCwzsVH9Jmz1edeVmRYAhZ7G7D
+	OqqpfQFXaXbwjEflb5waYqenBcxR9S+e+RURnJKXutaQ3NovKxwgexDXr+vOhcyQ+NVXMQglEph
+	W7cXcIKXW3XeVDFUl7xZR6lMcc9VGfIcz+lSVOpAFFN5QaiO/M22Cpzl8+zaL1ojB6BUztqc85Q
+	ARlBO4lShwBYQzvBV+rKt/OZ4hr6eX8qHnaKIlRVSbM4CPxdHSmzeDT7hFNGQLDPekYB4I+WCl5
+	RElQHcLS9Nk+uiyC7vQBTwmMQ62Md3uWaz0WxtpK0J/MCW/3xEvt6rIq4ypGYww3KJ6/pz9ejK/
+	IIw9dxuJO0ANSJcwVFVFBfV+U5zlQneXLkFf9ekitTycVCGlMw26Yxi79v7QnTrP2/7z7vQba8z
+	Iq8jVNC47GSjA1NbWCwm3PGM/4ir/Rcxn2TJWe49dOKauSL1zBSrY5Cfn8AD7/KEQG2WmANSjAG
+	GmoImpClljnOXqv/JuK5QO2H41z4jmyadSWFB4GJjw==
+X-Received: by 2002:a05:6300:8095:b0:3e1:3858:1dd0 with SMTP id adf61e73a8af0-4014c2538cdmr41527622637.42.1796295673242;
+        Thu, 03 Dec 2026 03:01:13 -0800 (PST)
 Received: from [192.168.1.34] ([103.215.237.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm23481792b3a.56.2026.12.03.02.37.24
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm14995369a12.20.2026.12.03.03.01.11
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:37:25 -0800 (PST)
-Message-ID: <b2fbb878-0bd9-4bfe-b337-8fb9bc4edb0d@gmail.com>
-Date: Thu, 3 Dec 2026 16:07:22 +0530
+        Thu, 03 Dec 2026 03:01:12 -0800 (PST)
+Message-ID: <faa1ad05-b19f-4876-85a1-4060abbad13f@gmail.com>
+Date: Thu, 3 Dec 2026 16:31:10 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,89 +93,82 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/7] commit-graph: simplify reading a single commit
- graph
+Subject: Re: [PATCH v2 4/7] commit-graph: expose function to validate a commit
+ graph chain
 To: Patrick Steinhardt <ps@pks.im>
 Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
 References: <20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im>
- <20261120-pks-odb-pluggable-commit-graphs-v2-3-31f2341a9932@pks.im>
+ <20261120-pks-odb-pluggable-commit-graphs-v2-4-31f2341a9932@pks.im>
 Content-Language: en-US
 From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-3-31f2341a9932@pks.im>
+In-Reply-To: <20261120-pks-odb-pluggable-commit-graphs-v2-4-31f2341a9932@pks.im>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 11/20/26 17:52, Patrick Steinhardt wrote:
-> diff --git a/builtin/commit-graph.c b/builtin/commit-graph.c
-> index 8194a528406..2a5a75dc22f 100644
-> --- a/builtin/commit-graph.c
-> +++ b/builtin/commit-graph.c
-> @@ -111,7 +111,7 @@ static int cmd_commit_graph_verify(int argc,
->   	if (opened == OPENED_NONE)
->   		return 0;
->   	else if (opened == OPENED_GRAPH)
-> -		graph = load_commit_graph_one_fd_st(repo, dir->abspath, fd, &st);
-> +		graph = commit_graph_read(repo, fd, &st);
-
-After this change the dir is no longer set for this path. That should be 
-fine since it is not used here or in commit_graph_verify. It may or may 
-be worth mentioning in the commit message.
-
->   	else
->   		graph = load_commit_graph_chain_fd_st(repo->objects, fd, &st,
->   						      &incomplete_chain);
 > diff --git a/commit-graph.c b/commit-graph.c
-> index 9e5656992eb..08a151af29a 100644
-> @@ -508,9 +505,11 @@ static struct commit_graph *load_commit_graph_one(struct repository *repo,
->   	if (!open_ok)
->   		return NULL;
->   
-> -	g = load_commit_graph_one_fd_st(repo, dir, fd, &st);
-> -	if (g)
-> +	g = commit_graph_read(repo, fd, &st);
-> +	if (g) {
-> +		g->dir = absolute_pathdup(dir);
-
-Nothing reads g->dir between the place where it was set before and here 
-for load_commit_graph_one. So, this looks good here.
-
->   		g->filename = absolute_pathdup(graph_file);
-> +	}
->   
->   	return g;
+> index 08a151af29a..e48d8fc0a78 100644
+> --- a/commit-graph.c
+> +++ b/commit-graph.c
+> @@ -574,6 +574,12 @@ static void validate_mixed_bloom_settings(struct commit_graph *g)
+>   	}
 >   }
-> diff --git a/commit-graph.h b/commit-graph.h
-> index f0e7cc93461..8660c7fe698 100644
+>   
+> +void commit_graph_validate_chain(struct commit_graph *g)
+> +{
+> +	validate_mixed_generation_chain(g);
+> +	validate_mixed_bloom_settings(g);
+> +}
+> +
+>   int commit_graph_link_base(struct commit_graph *g,
+>   			   struct commit_graph *base)
+>   {
+> @@ -701,8 +707,7 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
+>   		}
+>   	}
+>   
+> -	validate_mixed_generation_chain(graph_chain);
+> -	validate_mixed_bloom_settings(graph_chain);
+> +	commit_graph_validate_chain(graph_chain);
+>   
+>   	fclose(fp);
+>   	strbuf_release(&line);
+>
+
+The change itself is straight-forward and neat.
+
+  diff --git a/commit-graph.h b/commit-graph.h
+> index 8660c7fe698..dc4f6194c72 100644
 > --- a/commit-graph.h
 > +++ b/commit-graph.h
-> @@ -117,14 +117,12 @@ struct commit_graph {
->   };
->   
->   /*
-> - * Load commit graphs from the given object directory `dir`. The directory may
-> - * be given as a relative path; it is canonicalized internally so that graphs
-> - * loaded from the same directory compare equal regardless of how the caller
-> - * spelled the path.
-
-Do we need to capture the canonicalization note somewhere else now so 
-that we don't lose it?
-
-> + * Read a single commit graph layer from the given file descriptor. The file
-> + * descriptor will be closed regardless of whether loading succeeds. Returns
-> + * NULL on error.
+> @@ -134,6 +134,13 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
 >    */
+>   int commit_graph_link_base(struct commit_graph *g,
+>   			   struct commit_graph *base);
+> +
+> +/*
+> + * Validate the chain of commit graph layers to ensure that all layers are
+> + * compatible with one another. This may disable generation data and Bloom
+> + * filters in case they aren't.
+> + */
 
-Also, is it worth mentioning that this would leave dir and filename unset?
+I just wonder if we could make potentially rephrase this comment as 
+follows to make it more useful?
 
-> -struct commit_graph *load_commit_graph_one_fd_st(struct repository *repo,
-> -						 const char *dir,
-> -						 int fd, struct stat *st);
-> +struct commit_graph *commit_graph_read(struct repository *repo,
-> +				       int fd, struct stat *st);
->   struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
->   						   int fd, struct stat *st,
->   						   int *incomplete_chain);
-> 
+   /*
+    * Reconcile the settings of a linked commit-graph chain, where `g` is
+    * its tip layer. Must be called after all layers have been linked.
+    *
+    * If any layer lacks generation data, generation data is disabled for
+    * all layers. Bloom filters are compared against the settings of the
+    * top-most layer that has them; lower layers with incompatible
+    * settings have their filters dropped, with a warning.
+    */
+
+> +void commit_graph_validate_chain(struct commit_graph *g);
+
+In the same spirit, I wonder if commit_graph_reconcile_chain might be a 
+better name for this one?
 
 -- 
 Sivaraam
