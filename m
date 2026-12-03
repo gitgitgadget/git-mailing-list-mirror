@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295896;
-	b=xOAYLb80rnecxPolQqyOoCyCfVb6l4sOJ5A3kQvf7A/BKZ5Xe8x3OFiKJBTSqXp65prX
-	 XwGzuy+GbXdPxxsyyh1seRzkb4d7Tk6M5O3lN+hwn0BxDET5IjH9YLa8rmT+RZmYnSPp4
-	 z4ZDMO7QLKIZN6yJrk/J3U5r5H1OXsYBSd8SkwiFJsbARz5GIWsQppAyLWNigCTQR7dCU
-	 SaCJhzEf6i3Weh0xiLNAzNwAx0UVI3Pyd7Ot7Tiyj5DO8pPm2aXEXbWOXspXZLcQ1xZXU
-	 Ww14+742+AAck8c9tPg2EGLurem0xx42XOoDucCSf3boJKrkqc9O8rF8WXLcQvBG9RQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295896;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796297693;
+	b=pRDjtZzRlOJ+x7zOg1tTGUPdbyaqQjgKHM2JMUcLzdxcG5EEz9OwTdGLoDNMYYL/sW+d
+	 n+Pal7qJ9eiifMW8uTGE0V/9X1n765FMWGsOiuaVaZYezezBd3SgcadYcv1J/ohYufmP5
+	 JMzIg0dJOljP5Ft0kH1gT5p4yr/XEdgq3uWqA8ymq+iysTmXccIar9VMgpE/qfjy5TKrk
+	 6P8mWvGZ60Uq8GxngVSQVXE3QevF57hJ5b7N0sP3kzUA1DzoTc3gYKYdxkQ7XbyKi59iX
+	 5lALybwA2Mz81Lvmz1Db9RSYW0WvQfkn5x+r0y3Te3YA2OosuJrsqeKS8LtTZ04G4sA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fJ89kopkY8D+LtpVdzhr+Z26Cs5fEV+vsf3n4B933k4=;
-	b=Y1gsWAYT5vULjZ+MeUnxkuYLbZeoP2aaJu6d01YGfJRLMZGpVqmUS4CjW2T1BUBNPoYL
-	 4u0X08Uk8ZlamGE28fq0GjUCkTwWJBS+1t9idoQjv0HATSPcKW2fD3EQ4lRPRckVF2anZ
-	 RGtHPGZ0A4NSdchZ6GI21aMbnim0FjdvWuCl9xeID/Sv9EZ/nNkOd6yXnxSIVsUy8LGpD
-	 9yLcZXqzL53OCg3+AuVKgYeDIGi3r+SDpdM1rm3pKwGsx1LrvlkZCYArsOlOa+hO5V5So
-	 QjVwbQmqdNHp5lRCNtpE3RktFGtbs1AhMYoPZL501isa8vdQNAEmU45OmCQYG9FOIuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=JfUc97vIhb/sNgesl/EWBcJHEoC1s8tWzwDyKD2NBKA=;
+	b=c+xFdANkY/BNI1Ls3XKbqvp8o6B4yDkjFmRy68wuX3K2GDRK2hQ2B9NtL9v7G3R5c3BR
+	 V/rvjK1EluKbyU0K4FZPEctzd9N5YoplGYOT4I14++a5X7Q3ROFFM26D8Tjh3qO2XZOsh
+	 Ljuxj42G3pkxLTp1siGGxc131JUd53v3J0fjqwkJgWc1E2mEGgwpyKqXRWEWSPjqRhN+E
+	 HnvauFtD30B18mDS35TblK7uu3jbAAXnKUm+/+yg6K9VTJND0BDDu18EZ15r+kQdzR84o
+	 6p1xldLey/gyziPPEHiZMRd9Qps3HqDh0zF1CzUJPsPlDEAo+arwT0Ek9soh0bwGA4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxJYiV4d;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDuVCh5h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163FA606A32C
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 11:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163FA606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97055606A322
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 11:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97055606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxJYiV4d
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2273451f8f.1
-        for <git@vger.kernel.org>; Thu, 03 Dec 2026 03:04:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDuVCh5h
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71b30ed75a1so8159448eaf.0
+        for <git@vger.kernel.org>; Thu, 03 Dec 2026 03:34:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796297691; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SGIrqeB/tLgioNXC2gAwFcn1VEYVgpMpMAd5URQNd9vLmRCIJWehMF1aOkl7K5Yvr/
+         hhpObAjabltnfbcl7gJlN/iLtwOEgFZ6yN0q2CHmD6owrn5LInTcOTe7aBJTB7od3LVX
+         /UWKm+Y4ulXO9Az1wddCAnS3lMNSHp/sqxpb84wfnSrXqaNTqzjfJgg1ZjrZKqeh19+A
+         HXs5PT07RlBp0M/G4Wl+agupew9/Gi9Zh/LYSidZ3+TsTOrFyNsurAkPZIGoUGeEX5lS
+         uVQjf6VVAnujuSRW+t6PeHEZb1fCdFk14HiaEsz/6bMgPwgvt9d+y/MLqEH40pGLBmts
+         fzQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JfUc97vIhb/sNgesl/EWBcJHEoC1s8tWzwDyKD2NBKA=;
+        fh=ghvhJdhpuV5XBwoVpiT9k/+amUO3UTL86O4CjssfpuY=;
+        b=Elib7y7K7R6D9QpjbYnO785LrFQu5Mil7eYbwvpt1DPDAi5xjy0sasN/JLvDgooIlE
+         h7FWbN+xjcmFFAuDSsJaBZ/vuD5Gw0B9e9LG/6fEbaxjiZF+pIopjJOsNI/6zlX7jNNP
+         kBVOHLmOF3NLPRSEiuwtcXRLxbzSU2fJ9ASIZ5z7zO5lcFGguaatWmdUkk0+gzdMyN3z
+         xMx6OR0EHLaJncWkiZfH2sQVom7qMmpoNUjfwPjHkDWCdAN2fsSAKaOs29Gcpqy3oOME
+         jS+1k+ChpfQMM3He464jRijOglKnIa+GslEC9fTS6tegvEE5lWsmV+KUtbXteF8EKL1C
+         XpbA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796295894; x=1796900694; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fJ89kopkY8D+LtpVdzhr+Z26Cs5fEV+vsf3n4B933k4=;
-        b=gxJYiV4dFf28hhIDltPClFhMO5aN3zHliJapwQKZrREeMgWmQJxkneiBkzjyQnv/2j
-         dbuQg1geZxpkMkvz/a0zZABrmmNu1XvPWJxjANE9e4GE1KM3lSV3b/iEUMoIGoiefL0f
-         FNDgoB/2KLrxy/mT6UZtAB0Pjd88QwjmTeVhZU/2F9Jw0p4oLHV5/CsIz01rYH8S99JX
-         CZ7zDyNQTYW4PIk/9Lbbpex7ndR7pPSvb36ewlbrhNOM/Xd9aN4qIuVdsMi9IR+0ZEqG
-         3XqSw4080tpMziJToKVMAT9v46TANBL5SN/aooWYdDMpQe6pmUow/l5UavnL1P8h/ZZT
-         opmg==
+        d=gmail.com; s=20260707; t=1796297691; x=1796902491; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JfUc97vIhb/sNgesl/EWBcJHEoC1s8tWzwDyKD2NBKA=;
+        b=YDuVCh5hbiO3JWlZyk+dPaR0pM0Zf5jXxM+f8pRyo3Z+KeJDIuRWjm8kP2GMa6KRvp
+         uwfpoOJVTStinkQ18907IyRATbWoZcMGLyydlXgDHkYLUobvZcPOMzdsjfBmCfPZBiLh
+         czP44p1AOa9BrI4p5GLFlU2wEDBu92uHCiMcUVfFuGzhT6DDgXiQIdl2XgtitXl6WUqH
+         i4RzYbDLzlI12mJUcnHEmuce2OwUaS2vr4hfQ1ZwHO1cAhusgEIsSXCu3z7/pfYETru1
+         H/PDrY9LzhbKZhrtJOoce8QGeayRxIJtRtferr1SyxZX6DXhD0/xWqBihpt6zQAleTJZ
+         jG8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295894; x=1796900694;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796297691; x=1796902491;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=fJ89kopkY8D+LtpVdzhr+Z26Cs5fEV+vsf3n4B933k4=;
-        b=MXfReo1TnQ5GY/tFtmpnZ+gU53vUuqORGtpDztFYLjNnjc12vMN+ly8SMNCQtuyBYl
-         uFGmSoAcvoleG9rPrVr69EMrwgMPcPSr8zq1qSx56DP4vp43jjt1WXiJeDuBLklX30lq
-         C9C7Ia5WQcut5AN0Ro4Fv04ktkv3VRDRajcm5goVMd8tQosqU8+SUgd9j1FrmwVrreuG
-         fAAyBDYVzIVgpkMzTj20+NYVfFxS+yDUTd3A8MXzcZNEOv1XLPGQ6euk1eWm+ks+RzE+
-         J6T7JZ4sjPzQQxEqIi8YDZANhk92UgNiDku2swpoS/ts65VMsSPsxLl3QWr4xliRYqb8
-         f8hg==
-X-Forwarded-Encrypted: i=1; AL+hErGGVavxB/dOpDf1YFvVOCaolJDBSfcx6c3S99aS0wCyC0CQo2d5KWhUhAAEjTL+awdFP78=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xhHkYcqRu89qlMVZ9i+XKno7LvW54uxGvaEB4YI8zj99TdwCF
-	wUWOLxF6LFejqlAsKUp2zVmQcucxXTAkyXmojOJLcNCvpPMttTqQKzFP
-X-Gm-Gg: AZFdTZcdeMfz0/rPvzgLmSO5M5F5BgtN31iBudMbrFcBt6bqNv9dQGOWxlJ6zcy5pa0
-	A2E3QqIGl5EZkTAb0WPxjiHpkgdXOd6VZqJDYKDFV+sTQdPioRwsLj2/wJUJMTvm5F7+aAPatKr
-	a3CDbf+ulkxE2N36g5nPj/UnAgFN3OqP3DFr2BZxz+XGla8P4Qo/IWyl+UYQU2LkJXhLeXMHHBL
-	nDXYia/VymVUhQLn+BZdiBfR+gxKjTVYSONSpjavNzOyWhyFSbt5daHUwsYLYEYs0rx2fjEBGIs
-	D0hIrJQNKlIw9SoV8l/uItY2YSKWjOgINkVvjo5F7iSY+PXVhnyWT0kaoJOigoVoIBrW018n2ZQ
-	/oQDluIQCrk47xfl+xITkR2+emu90P4LOIp/Q6ZjGBCw3VuXlhYKlh/jBQYSDN9I4H8FvcjElnt
-	KRgFQEyvPcKt+qBZbHzk3ZdpixcaAkGytA0UzYhDaHy+OWPXT/Rb50Jxk1azS0zj35yf4/UZV3v
-	eDwNFkfgSppDJ64Hf4ncdiMpzf4+AB99j/QGpVpz/HnaHWFEHFf9oa4KSNal9q7dztD0a3NGmHQ
-	6E+WlWSUZ/MJc/8n5u9H5SqeBG/hX9azQHpx8NRksxKmkbEqZ82WIncliy774YgXOJ2SeZeXAqU
-	+vmSayQ==
-X-Received: by 2002:a05:6000:2913:b0:4a8:7115:fa08 with SMTP id ffacd0b85a97d-4abb0f3c202mr87619955f8f.13.1796295894287;
-        Thu, 03 Dec 2026 03:04:54 -0800 (PST)
-Received: from ?IPV6:2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f? ([2a0a:ef40:724:6601:f3ff:aebc:61f8:d91f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad6403fdbbsm70476447f8f.15.2026.12.03.03.04.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 03:04:53 -0800 (PST)
-Message-ID: <0db82cc0-9048-4970-b780-73156710ee5a@gmail.com>
-Date: Thu, 3 Dec 2026 11:04:51 +0000
+        bh=JfUc97vIhb/sNgesl/EWBcJHEoC1s8tWzwDyKD2NBKA=;
+        b=TOl/lRDJ+UnctHpcKnFE04JlZJ/Y/mqbR0mcx5CCb3YZIld4YZJGvBGjICnrqbLlQF
+         WVUPNe96PcE2fTnnAd4VMy9jF4umABuejOJA8FHRBCpF4OvLh4bQtIOyS6d7vo6uZFFX
+         yKD2mC2TPUA0N60LpuFmtA8i3IPrPXVmRKBOtt34Z4SF+GxV1ZnlV0VZd4Gex+G7PSDP
+         r7POzWnIxAI3mSJXBURK7s0p+p8fbPefYtpn3qS9v8TUjBI6EjjqjP1e2FeCiAakIh+3
+         GRfb6SbWSyAqRTR/wDOOSBR71XGX5hxtRc/iVGhyUWPAFCk1EAmYg6We2cULLIuyXEYC
+         BK+A==
+X-Gm-Message-State: APuU4Z+rXf8M9xI1FQ94S5IFFWJNk0hj46GxEYAs0AU6/7UDzw2isW03
+	/DVnbWv14CSGC6LiaVc4YsFyfduoXRKbh3NHPCZL4dYbRlijluABuVHxuG+qiBOSM3QAOubWmkl
+	02N5lRACaFUBMJK9oqpUyU+W7kxtsj50=
+X-Gm-Gg: AZFdTZeKh6JMYh1zk+h+2+m3lovyuD1EN5rT6XAP1ufh2nKHTHfEyr9NXkG6IhrC25N
+	SkH59Xk53F4EJmKElfFyuZuf1tlf9/VpCD5783wFlfd0EWBlNwO5Z94jZieyDQc35HDiy9ILKVV
+	14QskkUfJh40QVFF4JvnA3+K8dx9enZNPMAzdOBhrc8JHRe43udVIRf15eajmaU3UBVnMdauiW+
+	H3zxRO1aErJ+W7ZBLitRDfBxBnSVmgyujC4G8sFVEs0Eeybv+dq8w1g+L20ybmiqV73hvNWsJNJ
+	nfcGMA9XEWRrIZmqWwPZhne08U6An21SwezWNRzcJjti4ulq8/GEg49FIscOMDtZ3R7FNjrieOq
+	4hzfUQuFLWtAu6mtgBvkPv7qMzcaBcQsYfVJH6ibcxjFr1yvQSRc3/Lp9zJTLqbXBmKlE3yFwv8
+	lLz+aN1bafsQsbzyTLN4PHXSJrdDLY5C3czTXq34fu0PFFI9gJgSXMXA==
+X-Received: by 2002:a05:6820:2402:b0:713:e404:a96c with SMTP id
+ 006d021491bc7-71b39484c9fmr29467451eaf.43.1796297691596; Thu, 03 Dec 2026
+ 03:34:51 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,130 +103,49 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: phillip.wood@dunelm.org.uk
-Subject: Re: [PATCH v2] Makefile: let ccache cache objects built with the
- precompiled header
-To: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
- git@vger.kernel.org
-Cc: Ben Knoble <ben.knoble@gmail.com>, Patrick Steinhardt <ps@pks.im>,
- Harald Nordgren <haraldnordgren@gmail.com>
-References: <pull.2464.git.git.1793104847288.gitgitgadget@gmail.com>
- <pull.2464.v2.git.git.1793262816420.gitgitgadget@gmail.com>
-Content-Language: en-US
-From: Phillip Wood <phillip.wood123@gmail.com>
-In-Reply-To: <pull.2464.v2.git.git.1793262816420.gitgitgadget@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <CAAQS9U+Ht3x=V3e1XJT9V120Tj5jCuCMTrxTnZyzTpsg-G9uBQ@mail.gmail.com>
+ <CAKrRMNpHHHHw3goFMwLKF2GRzQefcXJaXZcjY6yz_7QdbgJ_cA@mail.gmail.com>
+ <CAAQS9U+76TGukWp+AMWN9CY_tU9kD_3Wzq9k7PzLnUqAd8SuhQ@mail.gmail.com>
+ <CAKrRMNo2wMmoQY0Cy9q3DgwUuTTZEFBm2un2Ut-F1LFneBoRWw@mail.gmail.com> <CAAQS9ULv+87_x3AjWkKyucvr=3UDbW28tuStu2ncYnjTGQVmOw@mail.gmail.com>
+In-Reply-To: <CAAQS9ULv+87_x3AjWkKyucvr=3UDbW28tuStu2ncYnjTGQVmOw@mail.gmail.com>
+From: Tanga Joris <tangajoris@gmail.com>
+Date: Thu, 3 Dec 2026 14:34:15 +0300
+X-Gm-Features: Aa3M54ojmP-_tl77m8DgwO4AMzOg-7JWnIJrevstTObrSEZQV7jDID5ptXQ9kEU
+Message-ID: <CAKrRMNoFAjLei3+rDPT4TDEYu+bhHdSsFUtn95OdfkCmb9=ywA@mail.gmail.com>
+Subject: Re: User-initiated recovery for stale index.lock
+To: Steve <steves.sk@gmail.com>
+Cc: Git Community <git@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Harald
+Hi Steve,
 
-On 29/10/2026 08:33, Harald Nordgren via GitGitGadget wrote:
-> From: Harald Nordgren <haraldnordgren@gmail.com>
-> 
-> Since 8d3a673147 (Makefile: precompile "git-compat-util.h",
-> 2026-09-15), rebuilding Git with ccache is almost as slow as building
-> it without. ccache refuses to cache a compilation that uses a
-> precompiled header unless its "pch_defines" and "time_macros"
-> sloppiness is enabled, so it runs the compiler for nearly every object
-> file, even after a "make clean" in a tree it has already built.
+On Thu, 3 Dec 2026 at 02:28, Steve <steves.sk@gmail.com> wrote:
+> That only happens when the lock is removed by hand. The command would
+> remove both files, after a short wait for a command that has just
+> taken the lock but not yet written its PID file.
 
-While I use ccache, I've always just used the builtin defaults, so I was 
-hoping someone with more experience would review this but that hasn't 
-happened. What you've written agrees with the ccache man page. One thing 
-I don't quite understand is that the manual also says "without proper 
-setup, ccache falls back to the non-precompiled header (if available)." 
-yet we're seeing it rebuild everything instead.
+The old PID file can already be there before anyone runs the command.
+Before Git 2.54, Git's own error message told users to remove index.lock
+by hand. Once someone does that, every Git process that takes the lock
+runs without its own PID file, and the short wait isn't helpful, because that
+process never writes one.
 
-> Both settings are safe for our build. The precompiled header is only
-> pulled in with "-include" ahead of the source file, so no "#define" in
-> a source file can come before it, and none of our sources use
-> __DATE__, __TIME__ or __TIMESTAMP__.
-> 
-> Enable them whenever we build with the precompiled header.
-> On my machine, "make clean && make -j8" with a warm cache goes from
-> about 100 seconds to under 30.
+The command could catch this by checking if the PID file is older
+than index.lock, since Git writes the PID file right after it takes
+the lock.
 
-I tested this patch with gcc and see the same. The cache is also used 
-when switching to a different branch and back again.
+> Could it store the hostname, like gc.pid does?
 
-> With Clang, switching to a branch that changes one of the headers the
-> precompiled header includes and back again still misses the cache,
-> because Clang records the modification times of those headers in the
-> precompiled header.
+I think it could, and it's not a new idea. Torsten asked for the
+hostname when the PID file was first sent [1], and the file was kept
+as "pid <value>" so that more fields could be added later [2].
 
-That's a pain, the ccache manual mentions using -fno-pch-timestamp - 
-should we be adding that as well?
+gc.pid already does this. It stores the hostname next to the PID, and
+if the gc is running on another machine, it doesn't check the PID and
+treats it as still running.
 
-Thanks for working on this
+[1] https://lore.kernel.org/git/20251203194809.GA13919@tb-raspi4/
+[2] https://lore.kernel.org/git/pull.2011.v2.git.1765997966593.gitgitgadget@gmail.com/
 
-Phillip
-
-> Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
-> ---
->      Makefile: let ccache cache objects built with the precompiled header
->      
->      With ccache, building after switching between two feature branches gets
->      about 6 times faster. The first build of each branch gets about 25%
->      slower while ccache fills its cache.
->      
->      Changes in v2:
->      
->       * Move the CCACHE_SLOPPINESS export from the precompiled header targets
->         into the ifndef NO_PRECOMPILED_HEADER block.
-> 
-> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2464%2FHaraldNordgren%2Fmakefile-ccache-pch-v2
-> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2464/HaraldNordgren/makefile-ccache-pch-v2
-> Pull-Request: https://github.com/git/git/pull/2464
-> 
-> Range-diff vs v1:
-> 
->   1:  1984b13246 ! 1:  e61cca8cca Makefile: let ccache cache objects built with the precompiled header
->       @@ Commit message
->            a source file can come before it, and none of our sources use
->            __DATE__, __TIME__ or __TIMESTAMP__.
->        
->       -    Enable them for the precompiled header and the objects built with it.
->       +    Enable them whenever we build with the precompiled header.
->            On my machine, "make clean && make -j8" with a warm cache goes from
->            about 100 seconds to under 30.
->        
->       @@ Commit message
->            Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
->        
->         ## Makefile ##
->       -@@ Makefile: $(PRECOMPILED_HEADER_GCH): %.gch: % GIT-CFLAGS $(missing_dep_dirs) $(missing_com
->       - $(PRECOMPILED_HEADER_USERS): %.o: %.c $(PRECOMPILED_HEADER_GCH) GIT-CFLAGS $(missing_dep_dirs) $(missing_compdb_dir)
->       - 	$(QUIET_CC)$(CC) -o $*.o -c -include $(PRECOMPILED_HEADER) -Winvalid-pch $(dep_args) $(compdb_args) $(ALL_CFLAGS) $(EXTRA_CPPFLAGS) $<
->       +@@ Makefile: PRECOMPILED_HEADER_GCH := $(addsuffix .gch,$(PRECOMPILED_HEADER))
->         
->       -+$(PRECOMPILED_HEADER_GCH) $(PRECOMPILED_HEADER_USERS): export CCACHE_SLOPPINESS += pch_defines,time_macros
->       -+
->       - $(filter-out $(PRECOMPILED_HEADER_USERS),$(OBJECTS)): %.o: %.c GIT-CFLAGS $(missing_dep_dirs) $(missing_compdb_dir)
->       - 	$(QUIET_CC)$(CC) -o $*.o -c $(dep_args) $(compdb_args) $(ALL_CFLAGS) $(EXTRA_CPPFLAGS) $<
->       + ifndef NO_PRECOMPILED_HEADER
->       + PRECOMPILED_HEADER_USERS := $(filter-out $(COMPAT_OBJS) $(REFTABLE_OBJS) $(patsubst %.c,%.o,$(THIRD_PARTY_SOURCES)),$(OBJECTS))
->       ++export CCACHE_SLOPPINESS += pch_defines,time_macros
->       + endif
->         
->       + dep_files := $(foreach f,$(OBJECTS) $(PRECOMPILED_HEADER_GCH),$(dir $f).depend/$(notdir $f).d)
-> 
-> 
->   Makefile | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/Makefile b/Makefile
-> index a96be506b5..80653bb22c 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -2903,6 +2903,7 @@ PRECOMPILED_HEADER_GCH := $(addsuffix .gch,$(PRECOMPILED_HEADER))
->   
->   ifndef NO_PRECOMPILED_HEADER
->   PRECOMPILED_HEADER_USERS := $(filter-out $(COMPAT_OBJS) $(REFTABLE_OBJS) $(patsubst %.c,%.o,$(THIRD_PARTY_SOURCES)),$(OBJECTS))
-> +export CCACHE_SLOPPINESS += pch_defines,time_macros
->   endif
->   
->   dep_files := $(foreach f,$(OBJECTS) $(PRECOMPILED_HEADER_GCH),$(dir $f).depend/$(notdir $f).d)
-> 
-> base-commit: 37b3475fb530c14109211faca33716a173db61ed
-
+Thanks,
+Tanga
