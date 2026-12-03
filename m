@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321407;
-	b=FMFV2svAXhdMz1QE+OXAKs3HVEpTN0dYvieiLWs45vs5yXYkSaGXmXrqMRNhGZj+751N
-	 mH3nee4VPiwMJLxVwX81CyMr5fVT30P5fXYxoyZTWtWjtbBjAHrdLYOgCrCw8JrzmbwCt
-	 UeTs6ie/RRrLiuJmfSprmNacbN0tBBcoxigNq6drKfFZMKJyphH+QEmwRyDggUAKrnAlt
-	 gNtA2B4YsaULwuC6YIsQ4M2aHAIvuW+zthhdW1Hyz1DqOoy28IMh9sciu6l6+WEHYozk6
-	 wGh9GxDs+PbpOuEf3i9wRdnR4lAClNLh6xCXjhOsRpdY7oisABfvfV+Vh18b3yQqSng==
+	t=1796324426;
+	b=4ttXBgOwNjDQ904EDE3V8cYBR6wq369yPmmAu0yOo4EI9gnksZVZh0uHsyfhvSCJTsq6
+	 cfg6C9RyrodqKTgrUytBEIsjFiE2rLLUyZUBbAfiviAYXYqwb+7XFrni7rzUV3cMjacqd
+	 hG8wj2mzoh9ustPWmB/PUgBiFK6OICHIakY5hkSQzSVoUR3KID0VUfIEER1NYtP4FAtNL
+	 M6+QILBUJs8nFiETQAapdYjFf45sUdeGRlwCfEQTjl1dvb6a8rtvy1LRqXj51zq1CvVpz
+	 mbP/btSQMwcU05X9g75Ul3qpe39+YWV/u8fs4TaC+YNIPQpDYwy1oUFU5LeYmSbR7eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer;
-	bh=6SPQGbBGZtM4nAyW0jftg+ZUswr8MEhZLky1lOJPLoU=;
-	b=I7ctUlukDc3a3xZsTZbllmXX9Nk+LBYAgwW5g+5GUJzYQIZW840wl+9ALpNwiAjuPkgt
-	 2/xyV+V+F0Sg8Trg3y3oh3OnE0J09XNcyJNU6uKfY2vQAQfSWq3Zt+efwFDa3XWBwOL98
-	 XqhX1lph+RTpfjoJ6lN8tvQ0+CkwSIe8WOVJzhDgU4Vkqn955btzCNkF0P9ugmTbgS2i2
-	 02f6deSohPQX4Q5ywZlUOI6vlg84/Kh3gxCcndQpGblcS2i2pyxaBqJhknL0lf6uALIHt
-	 kyXan8/Ieh0uAHtHj3Chsxi9aUhfGpqxU1juH3CSWHMtUsuq/cq1y8KGhGRk9+mBwxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324426;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Date:From:To:Subject:MIME-Version:
+	 Content-Type:Message-ID:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=y7ex2p+OWP9dq1rRbjHTtzv+S3FUlPhdn/g2oFmWmxY=;
+	b=ix7cwKkYFYwYCZb6QIysHRFa9noeXA3rrHO7dFX887u/zCTGhkwg5vx/p2g9fYLX4v4m
+	 fC2e1UH4KCe/d6JVsI99A75oz2doIzLYUAwCPU8FV09SEMCH49l9ddKKa0HtiuqobN/eH
+	 Y4YduSWiRxtA5AJfkEWy+2+hmcJRE6ACeHAZ6THNlC4qIuadeX2G1g7Pe/WczgN/vDRwH
+	 5hQfwTbxCB14pLAPZaVJM3aRI4NtigjTxfkGJI1ApSK9fMJcFXDbl6fD3qGlH2jpc+wdv
+	 WBlXK1eb1hSWlDIrZirjPhqz/3iu7hVUsWLhHdPJjifro+FKccMqy8zZp4Iajeq0LAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5t6IYQd;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=rHXXGmXW;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16BF606A322
-	for <git@vger.kernel.org>; Thu,  3 Dec 2026 18:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16BF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB0960A2614
+	for <git@vger.kernel.org>; Thu,  3 Dec 2026 19:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB0960A2614
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5t6IYQd
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b595601695so519907b3.3
-        for <git@vger.kernel.org>; Thu, 03 Dec 2026 10:10:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321406; x=1796926206; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6SPQGbBGZtM4nAyW0jftg+ZUswr8MEhZLky1lOJPLoU=;
-        b=I5t6IYQd3wMJqhZDmYr4xnfXkBLd34lL2U3g2QmtS4yn+s3SPPDMj7O7TLwieELUn7
-         h1HwXPQDlobBYsoSEFd8h/Vj/4RixS5BIKAt36WnOSRER7Ucg3mQcbleeQBCq6hHrV4J
-         CA9OP0AjCm8YdS41CGl6dg4CLqd/o0zqmJ4rR91KSjV0AL4qnKZ12PTO0Cn2X+VMAGF8
-         gEbxY5prQ6hUKVnpZMB0BOXsu3m7hKUMLbilWItRcftB/Cn4pqU5iHnjBtWMqflNN106
-         25GCyi0d5AH8MTuxI1jO3sRegEoWXpHa3NaAQd93NXtYaZD9zlY/WiM8YbEgOE56m74Q
-         1wbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321406; x=1796926206;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6SPQGbBGZtM4nAyW0jftg+ZUswr8MEhZLky1lOJPLoU=;
-        b=tFkqrwIMTJQPs7vYkSw0Fa10d4n0xG8CgO8dlYdq0KnOaX4imXlclvn2TSICT2qwfn
-         Q/QQ223UkTcpUay+hrbDUDpsgiw3PlijzAXQhCq9FH6oEwKocHuFLNHAC6tnotQHlTnJ
-         X0CMZ7x/KRts1Itv92LxZUswy4c0ru+LQiPXuA0zSL1T9BKonySeFBBaUFiPR2ng4Ww2
-         G+Lq+gU4Bhn7xeTs8ba2Dg63Yga/AfEqc2E/3DHuY4J6omPPMN+Fb+nuvOh4TzG/850/
-         f6d6TFc1UwmZCqPwEEp3DsRIeuWarZIwnVh8vLUfezipy5QIqz59d0ICQLe8ZNvvR3Q/
-         RW9A==
-X-Gm-Message-State: APuU4Z9tOaribeuvUumSnTpvKq0/rzq8+QjS4trEp2tGdMeUlj9wKO4C
-	DK0dfER1EHTMgRtMvkSh9LiP59+iYjax+dQZ21AappGSo/1LCga0IZV9Zm0TzQ==
-X-Gm-Gg: AZFdTZdsJ1isNM5jGbQYQO30efOflJ6wy6fv3A/bMtR86Ye3sUu/dTtWXSALbunHKT1
-	6daG7C2QoQD4ovrURUDlr3gpdZNlP/7hdxMKz89nOgKcvWODMUqNZ8NEAAuOkeG4Rzvwpg63wfX
-	C78acp13BdDVUmuUzU9JABY+/vDStrS80tA/YlRowp1t+JPHlTwwOXMcjEwF782WAElPVkUkqBU
-	fE6o/EWVS/bufGuneQAPIwzDfi1647adrjqJqahQqTcvXEUUZE0Anjktz4uzwWIQzDhkONiqpgD
-	lMb4uI9YrBY0irbrhm7GdEJ/RuHy1let2UnGObytA6VsjFVsOLfCIBvS1JLDYiK3csGS5C5kHj2
-	/1P65zoH8gOa0ZvHBld4rPtyTDUMrxSQlxcXFJ7Az/vqESiZ/Jhv3TuIQ3vRrdwQsOz7VynimTp
-	yh0ljoi9rtOy6QDjwrMkpO1KZa+bOW22NxkPdQMPxL3aAQMwrDtdr2L6QMeAEFcT7+xOCVb7NJa
-	uT5rU6Zs9sIdILmAPRBesjyfR0w65w7sGGlDBExX11die5ACLEQBKjR78GU8AEHWWUHXT/jfjie
-	zutKSxp8o8uPrC36jIy523ALehM9myL37nTBaO94ZqTkj/edlC0Yppvqgpaaw6EjFWwhPMi0IRR
-	OHXxT0qMKGVidDps4FOu38CODCQpnWILzK4UEQPlOPH9Oj2tRE22wsafTUUvdQck3Bo9wNoWApv
-	xA
-X-Received: by 2002:a05:690c:4985:b0:8b3:3854:c28b with SMTP id 00721157ae682-8b520435d1bmr152594067b3.22.1796321405575;
-        Thu, 03 Dec 2026 10:10:05 -0800 (PST)
-Received: from smtpclient.apple ([2605:a601:9d46:600:e1de:3960:1c2c:fe32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52030df7bsm179287407b3.31.2026.12.03.10.10.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:10:05 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Ben Knoble <ben.knoble@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=rHXXGmXW
+DKIM2-Signature:  i=1; m=1; t=1796324423;
+ mf=PGpvaGFubmVzLnNjaGluZGVsaW5AZ214LmRlPg==;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:ovobE23LnaZHayUt7fZ0s8BY+z0z
+   cChP7iuje5PHSS+mvwpeXovTpkXKIjleGTm1n8jBUB6LhfjUd10AiXmRZdxl7V61xgI6YsOtpCE
+   2K/5cZQJqxiKnNhCH125kaphzf4LJvbJymEL6v1/GbicCy5J00g+HiOCZj8dVvUBUf+TXB3+TdC
+   1Mp/ue5vKWUQIbqtOklCdhY8w2fUMy6ErxtA4M8rJ7G1ksdajie286elQQ0BDNPls1UPAypJc6n
+   NIl3fwFfUgzqnYUoBx78z9Tt9pe+O7E94esjgtZ+wTDHSO9cEVxr9QWQYksNbv0I8mWRW/t/CiJ
+   vy1t8YU07YLMfw==;
+Message-Instance:  m=1;
+ h=sha256:
+   MLzGwnVzGq1mT9yXSKk/p8zndpflDyDD92yX5cI6r9c=:
+   hVa+6ILHcykQ8xn4nFN0bbowezZz3IBu83q9OLsx5q4=,
+  sha512:
+   8C/9ISwfmtuQ1cSoJzW2n5Scj2SklekzKpQ5hG7KN9uO99zHabtfBtGn5sGPL0FBNpQ/Ijdv+hKHh7qDvobu9Q==:
+   7R0tw+JBZKh6Mwy7+Lpu9lyy+x856T0TApr+cvI9Dxi+jGZd24OU3zwWhOoDEz5smPpWioe0RNxRB70WAtmGjQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796324423; x=1796929223;
+	i=johannes.schindelin@gmx.de;
+	bh=y7ex2p+OWP9dq1rRbjHTtzv+S3FUlPhdn/g2oFmWmxY=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:MIME-Version:Content-Type:
+	 Message-ID:cc:content-transfer-encoding:content-type:date:from:
+	 message-id:mime-version:reply-to:subject:to;
+	b=rHXXGmXWlk4LizpWxKA7KMi5EuWfRuMwCaY3MpC+jlndj+i1d/FcYCartvx31uV4
+	 C1Zg7h9D1azhzDYP1y6LxAmzcXQnUN0FeetUzpO9fQTr3Ms2xj17Zyx8HJI9zTrX9
+	 WQpiUaTcj4nROuOH9WDIT7m11fQCMmSdJM3mRceRSZaQvDSr1g8vdL2wXikKTjuYO
+	 5benthF9nycb7X1xEVAdfiGKt6A3OlagisTNfKpN6YvY1iL5voRZFU37BtW9RfvDB
+	 tMf4cyTq4A2keuaP56MXOEWWya3IDpqYVk6fsQ3G8dHHZXmK8d6p8PzsyxxNN/MY4
+	 bdqbov/A3Lvi/85wEw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1McpJq-1y8o2X0xEo-00eKse; Thu, 03
+ Dec 2026 20:00:23 +0100
+Date: Thu, 3 Dec 2026 20:00:22 +0100 (CET)
+From: Johannes Schindelin <johannes.schindelin@gmx.de>
+To: git@vger.kernel.org, git-packagers@googlegroups.com
+Subject: [ANNOUNCE] Git for Windows 2.98.0-rc0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,389 +79,154 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH] unpack-trees: reject missing submodules early
-Date: Thu, 3 Dec 2026 13:09:54 -0500
-Message-Id: <55AEA29E-70CF-4452-82B0-1B5238450DD8@gmail.com>
-References: <20261203093210.3341204-1-zibuyu423@gmail.com>
-Cc: git@vger.kernel.org, newren@gmail.com, adrian.ratiu@collabora.com,
- zibuyu <zibuyu423@gmail.com>
-In-Reply-To: <20261203093210.3341204-1-zibuyu423@gmail.com>
-To: zibuyu <zibuyu423@gmail.com>
-X-Mailer: iPhone Mail (23D8133)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Message-ID: <1MBlxM-1xlFGt1C4C-00GWzS@mail.gmx.net>
+X-Provags-ID: V03:K1:ImRh7Y+Z22iQImDIwYdFQDwTQs3LsHo+V5NCmcMMGSMTc3Hkykm
+ WG/mOlEvwrVDOMMa1jRGqNNRb1zBNNi+TCVB/4N9/RrAttEezWLq0tYJXkCkzXqLZru34rx
+ xGliVZBZGHrDAscqu4APp7RI2x90f6B2VYrkum4fIPV9EVLof7FZMh8Q/Twe9uZ1AxRzAeB
+ QwnsrPanw619XS+RPqs/g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:pwogtj6D/m4=;7aqOyJIB6aU+YWVNBVO/9SKJbtL
+ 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
+ ZP8=
 
-Hi zibuyu,
+Dear Git users,
 
-> Le 3 d=C3=A9c. 2026 =C3=A0 04:34, zibuyu <zibuyu423@gmail.com> a =C3=A9cri=
-t :
->=20
-> =EF=BB=BFA recursive clone can lack a submodule that was removed before th=
-e
-> cloned tip. Checking out an older commit with --recurse-submodules
-> then writes its .gitmodules file before discovering that the submodule
-> repository is missing. HEAD still points to the original commit, but
-> the failed checkout leaves changes in the worktree.
->=20
-> Check that each active gitlink scheduled for checkout has a local
-> repository before unpacking files. Use the incoming .gitmodules
-> mapping when it will replace the current one. Keep the old mapping
-> available for removing submodules from the previous checkout.
->=20
-> Tell the user how to check out the commit without recursion and then
-> initialize its submodules. Exercise both gitdir layouts and a clone
-> whose active pathspec excludes the missing submodules.
+I hereby announce that Git for Windows 2.98.0-rc0 is available from:
 
-I can=E2=80=99t comment on the cache lookip implementation,=20
-but the idea and tests look solid.
+    https://github.com/git-for-windows/git/releases/tag/v2.98.0-rc0.windows.1
 
-It took me a few reads to unpack the opening sentence of the log message,
-so I wonder if it=E2=80=99s worth expanding that?
+Changes since Git for Windows v2.56.1(2) (November 30th 2026)
 
-=C2=AB When recursively cloning a repository with commits that remove a
-submodule, checking out an older commit where that submodule
-should be present fails [with the weird result=E2=80=A6] =C2=BB
+New Features
 
-?
+  * Comes with Git v2.98.0-rc0.
+  * Git for Windows? launchers, including cmd\git.exe and bin ash.exe,
+    now start faster.
+  * Git Bash and the other MSYS2 programs that come with Git for
+    Windows can now run inside Windows AppContainer sandboxes, such as
+    the process containers of Microsoft's MXC (previously, they would
+    not even start).
 
-> Signed-off-by: zibuyu <zibuyu423@gmail.com>
+Bug Fixes
 
-See Documentation/SubmittingPatches[[real-name]].
+  * When Git for Windows marks loose objects as needed ("freshen") to
+    prevent garbage collection from deleting them, they are now no
+    longer marked as writable by mistake.
 
-I=E2=80=99m not judging the adequacy of this name, just anticipating questio=
-ns.
+Git-2.98.0-rc0-64-bit.exe | cc193fb0dfe9b8e5ca178ab8b83e362913e8fc097bf00b1ef379de0de3bb0308
+Git-2.98.0-rc0-arm64.exe | 72206c28a53809bb5ba54461a1a2e59688b42be8baf9d38f138f663b60bace39
+PortableGit-2.98.0-rc0-64-bit.7z.exe | fc8b99722345eb6919713b455cd9054776f173f58c1304775f50936bb119cd99
+PortableGit-2.98.0-rc0-arm64.7z.exe | 9322a267d121d855433e1031a5194afcf327f77cadf53a8faf85ccd5b9e80971
+MinGit-2.98.0-rc0-64-bit.zip | f69d51dde9ab0362cdef12d683a9137401c1bbd25c6f088d527423413bdb8f1f
+MinGit-2.98.0-rc0-arm64.zip | c8f61e860ffe3465db464dae5f453a1ae863a4e9df71920d50499c03b475282c
+MinGit-2.98.0-rc0-32-bit.zip | 8fd79702470b065a88a88dfc1f3280a46b77e94b4d64399f53987b140e172682
+MinGit-2.98.0-rc0-busybox-64-bit.zip | e5235c220d053315f5d171ac3e827a8b9bf1eb329f7d0169de42d0fb9e1275ec
+MinGit-2.98.0-rc0-busybox-arm64.zip | 9d5e1a787317ca7141a853eb817117b0e7effbe4b23135773ef2d9f83c4a1e31
+MinGit-2.98.0-rc0-busybox-32-bit.zip | f1b79407a890c389890aa9191c49513cdcb9c08c52b5a39e9408bde7750ac918
+Git-2.98.0-rc0-64-bit.tar.bz2 | 135661f0c96a622a25c598fc18b678422525d1908ecedd690eabafeaf18c1192
+Git-2.98.0-rc0-arm64.tar.bz2 | e5e38cb5e091bde8ecceeaafc170f71281d40d4597576c4b44485880f6cda194
 
-> ---
-> Documentation/git-checkout.adoc |  5 +++
-> submodule-config.c              | 49 ++++++++++++++++++++++++++
-> submodule-config.h              |  3 ++
-> submodule.c                     | 61 +++++++++++++++++++++++++--------
-> submodule.h                     |  2 ++
-> t/t2013-checkout-submodule.sh   | 30 ++++++++++++++++
-> unpack-trees.c                  |  4 +++
-> 7 files changed, 140 insertions(+), 14 deletions(-)
->=20
-> diff --git a/Documentation/git-checkout.adoc b/Documentation/git-checkout.=
-adoc
-> index a8b3b8c2e2..56bd69db0a 100644
-> --- a/Documentation/git-checkout.adoc
-> +++ b/Documentation/git-checkout.adoc
-> @@ -308,6 +308,11 @@ include::diff-context-options.adoc[]
->    is used, submodules working trees will not be updated.
->    Just like linkgit:git-submodule[1], this will detach `HEAD` of the
->    submodule.
-> ++
-> +When switching to a commit that adds an active submodule, checkout needs
-> +the submodule's repository to be available locally. If it is missing,
-> +retry with `--no-recurse-submodules`, then run
-> +`git submodule update --init --recursive` to populate the submodules.
->=20
-> `--overlay`::
-> `--no-overlay`::
-> diff --git a/submodule-config.c b/submodule-config.c
-> index 37c3be377b..a61899b5b7 100644
-> --- a/submodule-config.c
-> +++ b/submodule-config.c
-> @@ -15,6 +15,7 @@
-> #include "odb.h"
-> #include "odb/source.h"
-> #include "parse-options.h"
-> +#include "read-cache.h"
-> #include "thread-utils.h"
-> #include "tree-walk.h"
-> #include "url.h"
-> @@ -878,6 +879,54 @@ const struct submodule *submodule_from_path(struct re=
-pository *r,
->    return config_from(r, r->submodule_cache, treeish_name, path, lookup_pa=
-th);
-> }
->=20
-> +int verify_submodules_available(struct index_state *istate)
-> +{
-> +    struct repository *repo =3D istate->repo;
-> +    struct submodule_cache cache =3D { 0 };
-> +    const struct object_id *gitmodules_oid =3D NULL;
-> +    const struct object_id *worktree =3D null_oid(repo->hash_algo);
-> +    int pos =3D index_name_pos(istate, GITMODULES_FILE, strlen(GITMODULES=
-_FILE));
-> +    int ret =3D 0;
-> +
-> +    if (pos >=3D 0 && (istate->cache[pos]->ce_flags & CE_UPDATE))
-> +        gitmodules_oid =3D &istate->cache[pos]->oid;
-> +
-> +    for (unsigned int i =3D 0; i < istate->cache_nr; i++) {
-> +        const struct cache_entry *ce =3D istate->cache[i];
-> +        const struct submodule *sub;
-> +
-> +        if (!(ce->ce_flags & CE_UPDATE) || !S_ISGITLINK(ce->ce_mode))
-> +            continue;
-> +        /*
-> +         * Read the incoming mapping without replacing the mapping
-> +         * that check_updates() still needs to remove old submodules.
-> +         */
-> +        if (gitmodules_oid && !cache.initialized) {
-> +            struct parse_config_parameter data =3D {
-> +                .cache =3D &cache,
-> +                .gitmodules_oid =3D worktree,
-> +                .overwrite =3D 1,
-> +            };
-> +            submodule_cache_init(&cache);
-> +            ret =3D git_config_from_blob_oid(parse_config, GITMODULES_FIL=
-E,
-> +                               repo, gitmodules_oid, &data,
-> +                               CONFIG_SCOPE_SUBMODULE);
-> +            if (ret < 0)
-> +                break;
-> +        }
-> +        if (gitmodules_oid)
-> +            sub =3D cache_lookup_path(&cache, worktree, ce->name);
-> +        else
-> +            sub =3D submodule_from_path(repo, worktree, ce->name);
-> +        if (sub && check_submodule_available(repo, sub)) {
-> +            ret =3D -1;
-> +            break;
-> +        }
-> +    }
-> +    submodule_cache_clear(&cache);
-> +    return ret;
-> +}
-> +
-> /**
->  * Used internally by submodules_of_tree(). Recurses into 'treeish_name'
->  * and appends submodule entries to 'out'. The submodule_cache expects
-> diff --git a/submodule-config.h b/submodule-config.h
-> index 755570d5d1..5351c7b4f3 100644
-> --- a/submodule-config.h
-> +++ b/submodule-config.h
-> @@ -75,6 +75,9 @@ const struct submodule *submodule_from_path(struct repos=
-itory *r,
->                        const struct object_id *commit_or_tree,
->                        const char *path);
->=20
-> +/* Check active gitlinks before writing any pending worktree updates. */
-> +int verify_submodules_available(struct index_state *istate);
-> +
-> /**
->  * Use these to free the internally cached values.
->  */
-> diff --git a/submodule.c b/submodule.c
-> index 6fcb606f7e..c1e4758544 100644
-> --- a/submodule.c
-> +++ b/submodule.c
-> @@ -236,17 +236,13 @@ int option_parse_recurse_submodules_worktree_updater=
-(const struct option *opt,
->  * ie, the config looks like: "[submodule] active\n".
->  * Since that is an invalid pathspec, we should inform the user.
->  */
-> -int is_tree_submodule_active(struct repository *repo,
-> -                 const struct object_id *treeish_name,
-> -                 const char *path)
-> +static int is_submodule_active_config(struct repository *repo,
-> +                      const struct submodule *module)
-> {
->    int ret =3D 0;
->    char *key =3D NULL;
->    char *value =3D NULL;
->    const struct string_list *sl;
-> -    const struct submodule *module;
-> -
-> -    module =3D submodule_from_path(repo, treeish_name, path);
->=20
->    /* early return if there isn't a path->module mapping */
->    if (!module)
-> @@ -271,7 +267,8 @@ int is_tree_submodule_active(struct repository *repo,
->        }
->=20
->        parse_pathspec(&ps, 0, 0, NULL, args.v);
-> -        ret =3D match_pathspec(repo->index, &ps, path, strlen(path), 0, N=
-ULL, 1);
-> +        ret =3D match_pathspec(repo->index, &ps, module->path, strlen(mod=
-ule->path),
-> +                     0, NULL, 1);
->=20
->        strvec_clear(&args);
->        clear_pathspec(&ps);
-> @@ -287,6 +284,14 @@ int is_tree_submodule_active(struct repository *repo,=
-
->    return ret;
-> }
->=20
-> +int is_tree_submodule_active(struct repository *repo,
-> +                 const struct object_id *treeish_name,
-> +                 const char *path)
-> +{
-> +    return is_submodule_active_config(repo,
-> +                      submodule_from_path(repo, treeish_name, path));
-> +}
-> +
-> int is_submodule_active(struct repository *repo, const char *path)
-> {
->    return is_tree_submodule_active(repo, null_oid(the_hash_algo), path);
-> @@ -2734,8 +2739,8 @@ int submodule_to_gitdir(struct repository *repo,
->    return ret;
-> }
->=20
-> -void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
-> -                  const char *submodule_name)
-> +static int submodule_name_to_gitdir_gently(struct strbuf *buf, struct rep=
-ository *r,
-> +                       const char *submodule_name)
-> {
->    if (!r->repository_format_submodule_path_cfg) {
->        /*
-> @@ -2754,11 +2759,7 @@ void submodule_name_to_gitdir(struct strbuf *buf, s=
-truct repository *r,
->        FREE_AND_NULL(key);
->=20
->        if (ret)
-> -            die(_("the 'submodule.%s.gitdir' config does not exist for mo=
-dule '%s'. "
-> -                  "Please ensure it is set, for example by running someth=
-ing like: "
-> -                  "'git config submodule.%s.gitdir .git/modules/%s'. For d=
-etails "
-> -                  "see the extensions.submodulePathConfig documentation."=
-),
-> -                submodule_name, submodule_name, submodule_name, submodule=
-_name);
-> +            return -1;
->=20
->        strbuf_addstr(buf, gitdir);
->    }
-> @@ -2770,4 +2771,36 @@ void submodule_name_to_gitdir(struct strbuf *buf, s=
-truct repository *r,
->        die(_("refusing to create/use '%s' in another submodule's "
->              " git dir."), buf->buf);
->    }
-> +    return 0;
-> +}
-> +
-> +void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
-> +                  const char *submodule_name)
-> +{
-> +    if (submodule_name_to_gitdir_gently(buf, r, submodule_name))
-> +        die(_("the 'submodule.%s.gitdir' config does not exist for module=
- '%s'. "
-> +              "Please ensure it is set, for example by running something l=
-ike: "
-> +              "'git config submodule.%s.gitdir .git/modules/%s'. For deta=
-ils "
-> +              "see the extensions.submodulePathConfig documentation."),
-> +            submodule_name, submodule_name, submodule_name, submodule_nam=
-e);
-> +}
-> +
-> +int check_submodule_available(struct repository *repo, const struct submo=
-dule *sub)
-> +{
-> +    struct strbuf gitdir =3D STRBUF_INIT;
-> +    int err, ret =3D 0;
-> +
-> +    if (!is_submodule_active_config(repo, sub) ||
-> +        is_submodule_populated_gently(sub->path, &err))
-> +        return 0;
-> +
-> +    if (submodule_name_to_gitdir_gently(&gitdir, repo, sub->name) ||
-> +        !is_git_directory(gitdir.buf)) {
-> +        ret =3D error(_("submodule '%s' is not available locally"), sub->=
-path);
-> +        advise_if_enabled(ADVICE_SUBMODULES_NOT_UPDATED,
-> +                  _("Retry without recursing into submodules, then run\n"=
-
-> +                    "'git submodule update --init --recursive'."));
-> +    }
-> +    strbuf_release(&gitdir);
-> +    return ret;
-> }
-> diff --git a/submodule.h b/submodule.h
-> index b10e16e6c0..ae04a8b1db 100644
-> --- a/submodule.h
-> +++ b/submodule.h
-> @@ -12,6 +12,7 @@ struct remote;
-> struct repository;
-> struct string_list;
-> struct strbuf;
-> +struct submodule;
->=20
-> enum submodule_recurse_mode {
->    RECURSE_SUBMODULES_ONLY =3D -5,
-> @@ -69,6 +70,7 @@ int is_submodule_active(struct repository *repo, const c=
-har *path);
->  * Otherwise the return error code is the same as of resolve_gitdir_gently=
-.
->  */
-> int is_submodule_populated_gently(const char *path, int *return_error_code=
-);
-> +int check_submodule_available(struct repository *repo, const struct submo=
-dule *sub);
-> void die_in_unpopulated_submodule(struct index_state *istate,
->                  const char *prefix);
-> void die_path_inside_submodule(struct index_state *istate,
-> diff --git a/t/t2013-checkout-submodule.sh b/t/t2013-checkout-submodule.sh=
-
-> index b2bdd1fcb4..4fdf2a6306 100755
-> --- a/t/t2013-checkout-submodule.sh
-> +++ b/t/t2013-checkout-submodule.sh
-> @@ -63,6 +63,36 @@ test_expect_success '"checkout <submodule>" honors subm=
-odule.*.ignore from .git/
->    test_must_be_empty actual
-> '
->=20
-> +for path_config in false true
-> +do
-> +    test_expect_success "recursive checkout of a missing submodule (submo=
-dulePathConfig=3D$path_config)" '
-> +        prolog &&
-> +        git clone -c extensions.submodulePathConfig=3D$path_config \
-> +            --recurse-submodules -b remove_sub1 submodule_update_repo fre=
-sh-$path_config &&
-> +        (
-> +            cd fresh-$path_config &&
-> +            test_must_fail git checkout --recurse-submodules origin/add_s=
-ub1 2>../err &&
-> +            test_cmp_rev HEAD origin/remove_sub1 &&
-> +            git status --porcelain >../status &&
-> +            test_must_be_empty ../status &&
-> +            test_path_is_missing sub1 &&
-> +            test_grep "sub1.*not available locally" ../err &&
-> +            test_grep "git submodule update --init --recursive" ../err &&=
-
-> +            git checkout --no-recurse-submodules origin/add_sub1 &&
-> +            git submodule update --init --recursive &&
-> +            test_submodule_content sub1 HEAD
-> +        )
-> +    '
-> +done
-> +
-> +test_expect_success 'recursive checkout skips missing submodules outside t=
-he active pathspec' '
-> +    prolog &&
-> +    git clone --recurse-submodules=3Dother -b remove_sub1 submodule_updat=
-e_repo selective &&
-> +    git -C selective checkout --recurse-submodules origin/add_sub1 &&
-> +    test_dir_is_empty selective/sub1 &&
-> +    test_dir_is_empty selective/uninitialized_sub
-> +'
-> +
-> KNOWN_FAILURE_DIRECTORY_SUBMODULE_CONFLICTS=3D1
-> test_submodule_switch_recursing_with_args "checkout"
->=20
-> diff --git a/unpack-trees.c b/unpack-trees.c
-> index 1802809ad3..e42a8983ad 100644
-> --- a/unpack-trees.c
-> +++ b/unpack-trees.c
-> @@ -2075,6 +2075,10 @@ int unpack_trees(unsigned len, struct tree_desc *t,=
- struct unpack_trees_options
->        }
->    }
->=20
-> +    if (o->update && should_update_submodules() &&
-> +        verify_submodules_available(&o->internal.result))
-> +        goto return_failed;
-> +
->    ret =3D check_updates(o, &o->internal.result) ? (-2) : 0;
->    if (o->dst_index) {
->        move_index_extensions(&o->internal.result, o->src_index);
-> --
-> 2.56.1
->=20
->=20
+Ciao,
+Johannes
