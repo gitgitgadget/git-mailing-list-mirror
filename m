@@ -1,98 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391537;
-	b=p1mky2EzSNwsWlpe1uFxGD6aEFZI9csxWx8+jRrIymDmi7VPBlm0LXoXKFJtNWtVu3xt
-	 3RsdiyRcFWEq8ADpxP61F1KK9Y11PXSCKtE9ETa5neuju0eMyxQP0n+dsJWVQdNYS/L6e
-	 wiAlmk4+8mP/MCW9fzD+SzAX6fJX7pKuwTRDTBs+0EW8vBEDWswx9iBKKCo7wOSMHLqWs
-	 O2N25Jij2v9PRxIfT3XdvA/7EuaZ34oNgmEiGGom+7oA5VeGEP1oMfsLpt1UpNzv+7Z63
-	 bUB3PUCxJGTqpk96atZsPg0oQqwqXGNu9Ja+vjv6l4xSNybcClBmRB7rPrptMLqlg2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391537;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=f/h2URguVY4tAGlW5tyctZNYvp4FG0F6hB3hDS/Jcds=;
-	b=Ec+BBm2f+hDH6QdqKc8g1ehYu/MBmdoH2iG96vPtKbPjghdeDxMvCdiS+BkzBwZG+rOW
-	 nIsam0EEgpSX4l7imBctNodlyR7Mm7m3ZU7cin3m+6ZfcnIpWWe9r4C7NDb3zd7Nbr/ag
-	 jUbVmGArOwThZgjA4g9AsWmtZDNDK7qvtrr+n+ZeabcRwjDWz6csomJ8Tc5dFbGBqQ0ci
-	 L7VfzgLuAn98n1oL5VABohQl16Encj+MsJZgy115KWSR4YTl7D3vKCz0mGjGNtYwL4XRG
-	 4sNoieaJJFIwS0PsOESV+Hbl30G9W7PdI1XaSLLUow8bRqkDNiw9CaA3uXO17ibei7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BI3M36wZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393215;
+	b=a4D2zeEej2cnU2zexWUrUoOsnAACqhzIdPqjGffoEqx2p6BHqnfJo9R2YEzsD1jRkoS2
+	 zlT2VRFFpApbSv/4HWVG6g9C0llU7zjQWbsxMWwmUMcpMU/YP1AgEQnfur9mGqvEnX/fp
+	 Hly0SQfzX9F5a/wQqbrnI2gJ0I/fMytZtBkDVidmkz7meeknFNtgOZSz7yy9hpr33raW7
+	 urwqg4cUV0JiAjS/XG+EPUV5Wlc7kduE5lZrdE3lav56RKmQCU5wAHLXi1/KXCIcOml7L
+	 6lGlRNf9Nal0Yp+w93NPSPOyX/mBfT+F8SrMxjvKEU7Sx4+CgHRMCwiV7xna9q5cWzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393215;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x1SOESYe1XkK1c01FXPk5c5tQxTEamx7S1cql3xuX0E=;
+	b=S+W5Msi+P3KuQsgI4GTWqZOeCtsD80PSrKMVJB8fvyaa5LsHc3jBuzNzTCZTWC5Dt+Jh
+	 BYZPpo4DsZgTrUpIP9pm48KnGZF5ddNzKQoxDK9lRE/F7SuDR+yyU1Y1RdmoLuYI+ClwD
+	 Q08ucCVV5nSsGxjIlPOwMUMFgoWhpI2y5XgNppjmd+W87r2/KPjUGwbHwOn7JEmAPP1ze
+	 smtQjF3U5mDPOZrO3sbzs0v1vjWg0Y0bJHmg8gRVUtUE+Ws+LECds+nNvqB571GIBuQXS
+	 POyYQBs9kc8c5rSh1mz+b5PYAz5odjUKz9L7w8Jkgb69kVrCR1n5IoH83YuaNyISHNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=a7WGr2sk;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="E5/NhtEu";
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8E4606A32C
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 13:38:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E8E4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46178606A322
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 14:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46178606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BI3M36wZ
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86210f31496so623466a34.2
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 05:38:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796391536; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CMl75qxvq3M0hPFYT3XCFZbnZj8jDruibpnNAuHE2WqXcKfHSaDoSCSmMZGmApunJu
-         731R5lGpejI2ToG1eVRc1gNpCLrUEmKLoSMrsnpL0ssVjpojbbFSUify99PXsdvWXC09
-         8IYzoE5gV86TJvlzm0Yz1KE2pDGumd64A8tuIz1sHtOJU+uemQzDJ4acmCErSVDufD0D
-         fYBo1Fpxp+DBvJMXi2z7Y5XrOmqrw2iH82MDh1v7GvZWaSIH6/B2J8PDwhenmIclWf7a
-         Au2dWMoauFzLEgGRxJPUnMAtwrVzWNVleWc8oiz0zgQQp/owpR5JGWHYsTjpKnzjAnnd
-         zJAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=f/h2URguVY4tAGlW5tyctZNYvp4FG0F6hB3hDS/Jcds=;
-        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
-        b=HF1CzjY96ZP+aZpnwMBS6k688sH6crKKYPcjDfKuFfTQh+3igjPtEUaPd1j+l1cxow
-         2xNxXX4wCn5IiNUEf5F21+n1uKNotdVIbvWt3uJZgbfD7tgISN+5atx27lsqkUk/7vvF
-         w2NIOlu42K8FuwJI7TZIU4h+Tcp30J49HMsES2+vxL+b2ySOEbomOS/mdUJsSDnIGzyC
-         iWF/gy9qKyQrx8cPyigMG6oQ3tZtbK4HngqwhUwUl2PfdH+c2g2dLLbp/aYNdppaP4lX
-         eePXFvt4Aoif4/IUlQkfCm+0yjiqqCHxyOi6xS8dbf9phH7TMoKG7RGdX3h0M0BeGD62
-         lrVg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796391536; x=1796996336; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=f/h2URguVY4tAGlW5tyctZNYvp4FG0F6hB3hDS/Jcds=;
-        b=BI3M36wZ24z8g52968/wsdKK/ZZ6ooJ3xkIVr7nJlMKkRhUPve1vNHdUesnbjs18JQ
-         CZJub2sewkDJDGzduKPL6s8ywCiffA4Hl+Ysafzi1Zi04EYVItU1knkBrEdP6FSA7vf+
-         QJ2zNvC3/EdQVsehNOvdq9/0ZNveCJQvfL3vgqOYfnS8svj1LKQ34iH9TZ51zpyUIWGn
-         ChtXCHWOFXom5xBromo5D51eL/2v/CEykSfbzBPDpEWGXe3UlEA2VSbHKWjmG7GjW86z
-         bg0eeaBrYYHLiiqWBBqStg9pAt22NkkGma5UcX0YlTnZRQnQjdOxfGuh5hKDfxTA5fzj
-         sOTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796391536; x=1796996336;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f/h2URguVY4tAGlW5tyctZNYvp4FG0F6hB3hDS/Jcds=;
-        b=hX5JSZi3CnCVl35O/SzoMPIYN4njj2EiZKk3wIA/AlNwO+T+Dnaeb0mCqUQW4kuiW5
-         ag9i8g5lQdMo29nV3X4C3gJ32lRiaDcAHKpTGmEMiNHOBNQeMTp8mOmdGeteLDKS1CzN
-         oS1zvUsuQ4Tu7Zp6bUNxjStJH/UQRYlMc7mj1SrJadFOy1Do7MG0SBaXJeFpUiZRWzGl
-         tC9ihqyZeUcPhkAeMn+Fph2UOoDnzpkFxi0ZMKTXsDk3K9OjEkrIsSNiAsThYMB3oEbx
-         L66fXAIlGzQt1UsH5OcLGnSYXnLmUUDkLeeL5xh652ODUrz4ww6f2v20R1B/AcFZz9hW
-         MyWA==
-X-Gm-Message-State: APuU4Z/lYoBR2+T6IB8aaF4ufRU9yZfBw5M8aBar/cwos0Rayu3ExTF9
-	Zaq5KhbuDXGtXydSd9X3UM9/OYpN/nzsA73aBnhYUJtR+a2y17PB2N6/F9DBI3GcVnxYtj6QCdj
-	bXekM1AcaZ8GnBqhRpBKm3mu4K94REmzH9cKr
-X-Gm-Gg: AZFdTZeY77y20XIayJxol8cAR1yZY2Tle8xAxx8oSXOdbBL9r+tJ9wlfDGjnVvGKJOa
-	j37fDZ4c/68CJf8KA65eZvxXIoMLpi/CZCIk0AOcLwDseUHBilHa6+RZOlFXORw0ZVl6zKkhTC4
-	nIDZqXQN6u1FLCg43JHSV/97ng5jYLNgD3tNiOeGJfrA8jtQWqnLQl7bkf827nDd3U4ArlcNVGf
-	GwKCtnFRCISDnXm5lKt4xN10V1Zb42it24x3076udGCqr5ifh+DIF5nWaldkHoDdnL3uTdC2+8/
-	zKdVX6mViOnWKRYhn+EuyE/SfJfmLek1xeBoaJYg+FlXJS3ksAHFhrZbZGAcKyf+5EnY7WW77ip
-	NktikJ8c2QOWZW1+7J2qCE8NYrwi/df+/Oy1MIjsSiovHYHsfz78XFM5WwY3xfKfsW1nKnupTOl
-	mwtBpacG5ud9t7ag==
-X-Received: by 2002:a05:6830:6688:b0:81f:b957:abba with SMTP id
- 46e09a7af769-863f89d084cmr2001565a34.23.1796391535658; Fri, 04 Dec 2026
- 05:38:55 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 05:38:55 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=a7WGr2sk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E5/NhtEu
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 40F94EC036A
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 09:06:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Fri, 04 Dec 2026 09:06:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796393213; x=1796479613; bh=x1SOESYe1X
+	kK1c01FXPk5c5tQxTEamx7S1cql3xuX0E=; b=a7WGr2skeJdkyfAlbk6iqlz1/X
+	7NJLTSRngRlCSKfTDTQOTIzHcSGy/1nRAG5M7AChS6BHGD59v1FEJwC9OX4ikM60
+	T4IarDF2l75lwRGkl8wYT34NKy3BDcbpxsEhLWREEkASanOOt4BwRez1sObkLfHN
+	PsTtNoyhs+zuKBaYi6BkSyhPa9VmK9dSYf0wRyWKRLFDMUPSfhm7ZnGXeU294E1l
+	ZXC3aVjH/64N/OWHZueZ/5QMm/pMDzjJVyQMUmD4cfLkwsgspyp8BI/dG7B1WuHA
+	/mLL77zjJd1OQv0RwGGtOewO+niQVR4KOMKHt9q95cq+qXpEcNehQrspoFeg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796393213; x=1796479613; bh=x1SOESYe1XkK1c01FXPk5c5tQxTEamx7S1c
+	ql3xuX0E=; b=E5/NhtEuyQ5dPBUKVYq1eD0ZGKCa1tgfDQfuORLib+2GFkzLhsM
+	yPsMd3Gm2nGTAOQNxybKhMMSlse7w84xjZHz/zbmvGRoJXHMy81c2zchvkB6hylo
+	TK8jZW4fn7OG7mSDuCxKYOEEF0Pz3RcxjjLRSodxRIlqjiXRmDIR5We0HsrIrHqt
+	4kstFII+hYlK66grdzA1FfpePoYRwDeO34n8NW9cQ+THd+l/c3xxXrcNW0vlujgX
+	m2ahoUTmkqBbsDGyD+yz/wCl90qyxt/pvGXEJgwOsHgrrebOP/nNH3cY06ziK+LW
+	Q5ZQhs/tR8V9awi/yMsqJYn76Tij4gVRgpw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796393213; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:UteXLHvMyXJJbhE46kEzPwEkmPvnW6a9GCuqyLCLvnQrxtw
+	+//7uKpMBisNL4FIAMKaeDXBnCl1pFzKH/JdqvKDZlW2Idect8gJS7dXj43UsIWv
+	rodxs4H9fmFGQptiuSfFAlHkqXrAb5j5OPVEVVf2/ibXv2FtrHUN/7V9S0I172Oa
+	4bqWGz+MdTnMgZFJLo48ya2ATc2WKALfU/X1UPYJoEO7tV/sonTHZyVHBQJRo5mz
+	zyJSu4manjsHZq3yQCBo8PiMWe8UBS0XSrrSBQp6A9m5JG2xkM6mW4y4HJ8ex50f
+	T2QGEwByAArjs4uhUuYAxFxFVWpK+eYYp3xKANg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:sPT31wWfBwdeIlZqwvolyv3V08ElgXfxxd/WAhl9d5I=:nOULam0X+i49eUTzqALTxboMAruNZBSW5CfaWl4LiEs=;
+X-ME-Sender: <xms:_MgSa4k-gt6rpvvDGNW0aoQkAmGpErpY_spZBz2ugz4Q2cnaUCSMzg>
+    <xme:_MgSa_StwedFBkXFiz82iwKLAA6Zh7JCzJl-Db1YpYQ10N4tPh_UOmsn5FYu5f6Po
+    rQCalx1EWw-L-TJoDjQ7RNOMFbLZjWNUik20ZAjpvyrRxEJ0-RZLb4>
+X-ME-Received: <xmr:_MgSa0BRLtkQ32E2lhP4-djVkP912ZUYjjY6wJ2zpcBMlY1Ngkp7evqpIEEgGiu4ylTqdA>
+X-ME-Proxy-Cause: dmFkZTFfpYkFggpD8X/yth6uUwRIpojZ3Es7TQBLDUc75DU0nSF5ROktoPdI6AUIPB47cE
+    gdDDOwXqSquCNA6FQzCPv4VXxSYFD9E/ksS+8wUJbtPAZo9gwC3pdUKXsumwuQq4ceNAsb
+    tUoLkDYs51em1CZzgQvbz8Aegg8dipoQMjSazW+xFyqmyla268utnMG4wr2JbvL73WVSh/
+    02eSAw97VwEc9v07BNPoKsvdLdtHrdFG7RfHGZdwMuVYlsM6xWfa/32wFC4m1lbd+M0Cbs
+    gfXY5pPZe83BPzwyRcTrQx8bVLKZVrKSU029jGp0cf0ySXQhBfqyMJnSADUGxXPvcOXAEJ
+    YDfRCNKHmua/rbCeB3oDIOTHBvAK2Dig96ME3MFhEanFE/13k5Fef97p9ir2Zi269U2H6l
+    AQrPbqFXmNbCpG7flNiDQtuObvbOZ32uYqz+FDUaPHhVJEg581U8yIh7JBIihZ+GixwhDi
+    Rw27wmM4G6FshnguGig31x8B50imhLtxy9Yn9vsLwR59NDvc6HuwPDAHeLaS/+M5p3Dq95
+    DEw12l9Mo6AUuBlY5DYKjHyXZdQQM8YBneG+cPgm9epKzyqW+oQdUh/0hpzHpThdmxJmMM
+    Pw2U06sPvgGNSA0mO6/BsY9pp2uDvPSarOhJ2Oo+F1b286OBnulirl+8YY7w
+X-ME-Proxy: <xmx:_MgSa-SbgmWRWRJnu7Q-Sah_B896JVVrhOpqTXaWkAnv4wPB6xky1w>
+    <xmx:_MgSa6qzPGmiGAnW4-DZ3bJZ1Vv-gZCMp6jEK3fZZYDku88GLu_byg>
+    <xmx:_MgSa4y8jG9JSHBjikJ1jlPUpryOA2w1b0KuNQlm0e9iQjJyOQhN4w>
+    <xmx:_MgSa3IZNZfKxcfuMQmIi6gkVYEekTcjhWcJY3SuOr4xw-PuHBC6yw>
+    <xmx:_cgSaw9oduUrYL7hS9zeNeP5iuAvHCITjSBUixcttZf2eu7dgJ--bRV2>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 09:06:51 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 11ce4637 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Fri, 4 Dec 2026 14:06:49 +0000 (UTC)
+Date: Fri, 4 Dec 2026 15:06:46 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Toon Claes <toon@iotcl.com>
+Cc: git@vger.kernel.org, "brian m. carlson" <sandals@crustytoothpaste.net>
+Subject: Re: [PATCH v2] setup: use SHA-256 when experimental features are
+ enabled
+Message-ID: <axLI9iGAQMBToMld@pks.im>
+References: <20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com>
+ <20261203-toon-init-experimental-sha256-v2-1-7b9490fbd397@iotcl.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,97 +124,53 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Fri, 4 Dec 2026 05:38:55 -0800
-X-Gm-Features: Aa3M54pxstF9y5D4_-Y8ovPDi33LZA7UN4pQnz7XtIAHwuH9fG5CSjo6GnBIxQA
-Message-ID: <CAFsHQ-aM9X1nABZMn2RqN+Ae-iCvHG5z7J1jqtJrPuokmbNTZQ@mail.gmail.com>
-Subject: [PATCH] rev-parse: accept a separate pattern for --glob
-To: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-toon-init-experimental-sha256-v2-1-7b9490fbd397@iotcl.com>
 
-With a branch named topic/one, "git rev-parse --glob=heads/topic"
-prints its object ID. Passing "heads/topic" as a separate argument
-instead makes rev-parse echo "--glob" and try to resolve "heads/topic"
-on its own. rev-list already accepts both forms.
+On Thu, Dec 03, 2026 at 05:11:02PM +0100, Toon Claes wrote:
+> diff --git a/t/t0001-init.sh b/t/t0001-init.sh
+> index 58271c8fac..38f92a3b7c 100755
+> --- a/t/t0001-init.sh
+> +++ b/t/t0001-init.sh
+> @@ -586,6 +586,72 @@ test_expect_success 'init warns about invalid init.defaultObjectFormat' '
+[snip]
+> +test_expect_success 're-init with feature.experimental=true keeps sha1' '
+> +	test_when_finished "rm -rf repo" &&
+> +	git init --object-format=sha1 repo &&
+> +	test_commit -C repo initial &&
+> +	test_config_global feature.experimental true &&
+> +	(
+> +		sane_unset GIT_DEFAULT_HASH &&
+> +		git init repo
+> +	) &&
+> +	echo sha1 >expect &&
+> +	git -C repo rev-parse --show-object-format >actual &&
+> +	test_cmp expect actual &&
+> +	git -C repo fsck
+> +'
+> +
+> +test_expect_success 'clone of sha1 repository with feature.experimental=true' '
+> +	test_when_finished "rm -rf src dst" &&
+> +	git init --object-format=sha1 src &&
+> +	test_commit -C src initial &&
+> +	test_config_global feature.experimental true &&
+> +	(
+> +		sane_unset GIT_DEFAULT_HASH &&
+> +		git clone --no-local src dst
+> +	) &&
+> +	echo sha1 >expect &&
+> +	git -C dst rev-parse --show-object-format >actual &&
+> +	test_cmp expect actual &&
+> +	git -C src rev-parse HEAD >expect &&
+> +	git -C dst rev-parse HEAD >actual &&
+> +	test_cmp expect actual
+> +'
 
-Consume the next argument as the pattern, even if it looks like an
-option. As in rev-list, a bare "--" still separates revisions from
-paths, so report a missing pattern if it immediately follows --glob.
+Okay, these are the two new tests. We now verify that reinitialization
+works as expected and doesn't just change the object format, and we do
+the same for cloning a repository. Good.
 
-Turn the two corresponding known failures in t6018 into expected
-successes and exercise the missing-pattern diagnostic.
+Overall I'm happy with this version, thanks!
 
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
----
- Documentation/git-rev-parse.adoc |  1 +
- builtin/rev-parse.c              |  7 ++++++-
- t/t6018-rev-list-glob.sh         | 11 +++++++++--
- 3 files changed, 16 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/git-rev-parse.adoc b/Documentation/git-rev-parse.adoc
-index 9103d54d53..1181ce3b08 100644
---- a/Documentation/git-rev-parse.adoc
-+++ b/Documentation/git-rev-parse.adoc
-@@ -201,6 +201,7 @@ shown.  If the pattern does not contain a globbing
-character (`?`,
- `*`, or `[`), it is turned into a prefix match by appending `/*`.
-
- --glob=<pattern>::
-+--glob <pattern>::
- 	Show all refs matching the shell glob pattern `pattern`. If
- 	the pattern does not start with `refs/`, this is automatically
- 	prepended.  If the pattern does not contain a globbing
-diff --git a/builtin/rev-parse.c b/builtin/rev-parse.c
-index 25a1e05714..56cc49c0f3 100644
---- a/builtin/rev-parse.c
-+++ b/builtin/rev-parse.c
-@@ -969,7 +969,12 @@ int cmd_rev_parse(int argc,
- 				handle_ref_opt(arg, "refs/tags/");
- 				continue;
- 			}
--			if (skip_prefix(arg, "--glob=", &arg)) {
-+			if (opt_with_value(arg, "--glob", &arg)) {
-+				if (!arg) {
-+					arg = argv[++i];
-+					if (!arg || !strcmp(arg, "--"))
-+						die(_("--glob requires an argument"));
-+				}
- 				handle_ref_opt(arg, NULL);
- 				continue;
- 			}
-diff --git a/t/t6018-rev-list-glob.sh b/t/t6018-rev-list-glob.sh
-index bb55c7e3c3..e9022554e2 100755
---- a/t/t6018-rev-list-glob.sh
-+++ b/t/t6018-rev-list-glob.sh
-@@ -78,18 +78,25 @@ test_expect_success 'rev-parse --glob=heads/subspace' '
-
- '
-
--test_expect_failure 'rev-parse accepts --glob as detached option' '
-+test_expect_success 'rev-parse accepts --glob as detached option' '
-
- 	compare rev-parse "subspace/one subspace/two" "--glob heads/subspace"
-
- '
-
--test_expect_failure 'rev-parse is not confused by option-like glob' '
-+test_expect_success 'rev-parse is not confused by option-like glob' '
-
- 	compare rev-parse "main" "--glob --symbolic main"
-
- '
-
-+test_expect_success 'rev-parse --glob requires a pattern' '
-+	test_must_fail git rev-parse --glob 2>err &&
-+	test_grep "glob requires an argument" err &&
-+	test_must_fail git rev-parse --glob -- foo 2>err &&
-+	test_grep "glob requires an argument" err
-+'
-+
- test_expect_success 'rev-parse --branches=subspace/*' '
-
- 	compare rev-parse "subspace/one subspace/two" "--branches=subspace/*"
-
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
--- 
-2.53.0
+Patrick
