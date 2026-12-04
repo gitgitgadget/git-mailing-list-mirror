@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796400385;
-	b=OB0M0+Ihw4REnos8lJ8PkxKACmBsnE+5V1B0S5f04VpVuuzo+oGsDIWeVo/MehXl0fkR
-	 1XdnJeGf0XNOIOT8PVnVmsN5ZUKKCYxrgWXx1M2XNir44AQLdguyW1NZ0vxduNtcFkGz7
-	 xAaEKDgjysAJCGYIIYCuW2ctfitD2FBvUg5KInzIL58LI7r/jz76u4cUXHAibsz/Ydad/
-	 PkV6BupkShJQz/9iZewj0U1Win6bUEuDKMumvKg0eemSMKnwnwsqDfm2JXNr5HqvjgJHU
-	 5IaaTE2odBrZaamrf7OPLIAnFxDwKqttr39FbfuDTZITslbUokBPDlL69tv5pZXrHOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=h6T2DZZtKOygcTuo0njJX9PQyQKc/SQKIUKQ58YPxOU=;
-	b=k4tOv+p8DI1C2RcQyZ03YMczfKKPCPQus+dq7p4/ah9BS0uNIwyK59fb8YexmsQ4rXD+
-	 kLJPxJfk157qVVrq7m1uctU4g57UP9wJhTdTU/TvoWm3LN+9pdRNsBfP6vXghmkI6Wh00
-	 +P3v+QENUGaCy4t3bExwj98fM8ocIai1cmC8KvjI+MU5UMfoneRA63AHKaS8y6YJIg3SC
-	 QC5S7Dgnk0oXPn2m3DgrTK5Kzf/dXkdyCA4Bck3Z7OXwZxsojOk5npsIsvPllFZWr/mRg
-	 26cXAh2+qnWskC8aDaJsgU1XwufPCrx9qVLKXP/2Cqvqi/m3WHVwa75GqkhDLaCUhTg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAziJ2g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.70.13.233
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796406467;
+	b=m1v/Q7VS82GHRSGfV1ZTD1wxtjdEwJA13KJq8ptuLS5+nFreyQ2h+rEjVfSoX8nEmIJ0
+	 qyZfN5b9Fzxhf0VVkqEXJ73GEX1eHctQJ6onS+4vIfmd2AVGgDmpeOXhIGFcxJ1iVwVRy
+	 +9qCPR6DHMzhZhtjl5QdjBvj5Yd4RNILADF/Cq+dGCrQrYJpRBTf/zfpOyG+QX6TZZDgi
+	 QuliC7w5t/CX8UoSGJ00UwRmI6FAapxgGeY4sAkmWHsM7u8ggL+FpXa8rSRjRt+WbUGlT
+	 j6aOiWDwt6JSrkxusUNcrFKhDwZYLAKfp25AzwccBcuBXGcqdOloa6z/XFhxbHGCVYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406467;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-XM-SPF:X-XM-AID:X-Spam-Checker-Version:X-Spam-Level:X-Spam-Status:
+	 X-Spam-Report:X-Spam-DCC:X-Spam-Combo:X-Spam-Relay-Country:
+	 X-Spam-Timing:Subject:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=At6hzvLmrHbJ/LSGLy9cSwPkbjSz3YxYDvb7uHeDu1M=;
+	b=sTZ20m1j5rg+vKEjaOqqo6kaYg6BSeitpE0fbcZD86bmt4NHRLBhsFil4vth9CIosT1d
+	 wClUxQZ7js1NHTWGv2ajGOhNMUklyIhMu9SyX11n/NnOk+xYhcsjXybCtcJkEuoDqFsCc
+	 KyzDOVr4prOZzDS9N+xz1/mUMRKw19raDKpJqUQ+FH4weyxcKx86WPq5GMwzKNpbzat76
+	 bAVgSNSO/u9DK73l0D0Nno4LhVruvJfcqM+hn7ylh1zLMV20YlL3FA/9vaPm6zKGGzw/k
+	 zTseqoZ42hif5rIz9UnlUsdXaoQnGVpAQ26F5ffmMmYm1oZX7YvM3DWjyB+7F8JHI2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xmission.com;
+	spf=pass smtp.mailfrom=xmission.com;
+	dkim=pass header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=rhCUOAZV;
+	arc=none smtp.remote-ip=166.70.13.233
+Received: from out03.mta.xmission.com (out03.mta.xmission.com [166.70.13.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673E2606A322
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 16:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673E2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0130E606A322
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 17:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0130E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xmission.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xmission.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAziJ2g
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0458cc9easo11974585ad.3
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 08:06:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796400384; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BisEhQKrCvDzdcEBOgttbGqDbrAN9KsAePWfVvfFVuNZmOogSz3qCiyepebyTjV6s3
-         2V/jZgp54GoyQHTpiB97okj3mq8b5sG0+wrR83x1plyua1way6phD6Kw8yuXmXc+yzns
-         MLB1CARS81UClOSD9tHCUE0m99NmDi+OL76qKtdqysi5VfZBeBsCccoMjW9vEH3wq0pF
-         EOUmSinNEoZT4AOrk/7A8C6arAA3CqS4ujWiTILYShApG8/YAaWsZp/KwHTVqQJskg+f
-         RMWLk4azAq149eGJSz/WbqLuyH8RvcMTcx102k/LLHp5t+WZXIEtadflQQFGEbBBrfTO
-         H6OQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=h6T2DZZtKOygcTuo0njJX9PQyQKc/SQKIUKQ58YPxOU=;
-        fh=RJFhw5x3n0bhzWNJF8sjHK33mZpQ+vkblQ4QxqYiDFc=;
-        b=CsqE+q1fSAGkkKIjZ3hQ2O/A6g645vtdfpLiFwabTzgiXncT9yeIVVN4I8meczRJ01
-         jCg3z1+xiavsJjZM3htHxwBDBe1HquvbQwWhcTpm+IccVnKCKZ7MX+kFG42IeabxAH4u
-         BHDjv+Xyq5zYAtSwLds8nqy3ekWj+wWW3ZURZE/P3xRtsEd3wfV9M5GkGF7cXgvDKbAI
-         A0bKLxA/CLZnEvdmcIZ6Vq3exRqFCnQaFKo8Y45cJjp3yijflFPhKi7258lrZldlx8AB
-         OCNn6vw1KEiJXIfe2CkGpgine9G37PCxhRPok2S8lQ4QWWZXpWJx/rz31o7ScT1/HOLr
-         vOOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400384; x=1797005184; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h6T2DZZtKOygcTuo0njJX9PQyQKc/SQKIUKQ58YPxOU=;
-        b=boAziJ2gfblWlEtU4jYsbNo5qKuIxNFckuhw8zuHYi6QFT0NHJxpd0D+TOHC8l3U/5
-         YHzDiubNjfLLlWSUb2C0ED4OaL93araP0mQtDAtaCeXsSevYToTpMY/6nQbXHbyzlbJM
-         WmRncnqhqNM42jlItaUXKb86Udq9x74kYz3rYSxhW+ho7lGQ21ymF4rBjqksERLMkCzi
-         sGqT8gwSN8TzZk99yHYr3p+xf9/GJdjaXWIVYuX2MbHe+74sW9wDCb1PrTxv/IWfld/B
-         1ABILJQ+PFfz+hTIEOoWJJ6cTlNwZBEl2mxFkYovKK4sRLUxkrGLh0BabjLOCr6WfGYW
-         81uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400384; x=1797005184;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h6T2DZZtKOygcTuo0njJX9PQyQKc/SQKIUKQ58YPxOU=;
-        b=XQPo7JQ/PtjNBpkDLuLv5R7BmyfWgz/BOzS3RqY5+7wTokQY5uxHJvy3vrgGeAYG+6
-         48GlzO4XTpsNmeopPW93r6OlZXHy6yY8X/KeHI5NUo+3+wfYZg2FQBvfaH0wHC/6Dojc
-         uV79a9egPsFcSrUSp/TejmO5PEQrGQyfvmxUGidC5SRWjb3JukiHBVIIjlJIoI+G7Z7y
-         digJl9Oxg1TtcWV5m8jLy8hwedXQXWyz/oUgnDD+8iRMZgKr72qGRoUMfz5uqP5RJ7u9
-         V14U1bGUrPLED82cmmhPNsVCHbIyPm6/zf4AX/kkXddUt4z84nDVF2BilNkhtPSVvlKO
-         ndng==
-X-Gm-Message-State: AB4q+uFZ685RhamfzTZqyLaDt9zIKt6ISQ4YPmWwMrW+i6o4eS8Oufc1
-	RIXh80KxJxvzCY00+l/BMfjmte5wgXtoeFeRH0sIFoZ34XlKtDh1x072SHwNwbhn6l72rDVaO5T
-	T/FlZG8MZ6kWC61HkWdAiE4nByTkB4xs=
-X-Gm-Gg: AZFdTZcLBCUa7eO85el43vCpeGBTU/0tVlA7Ol9BGZXWXcypqccGfnpTz/36AFQCILM
-	Mu60vJVcLOfDoOuPLtUglnRqzQNtdMgVqKqbCl5NC7G9dMY1U2Mh8lCwkN3D4IfwMFxUwjQkWs9
-	7U2xOj4u+Q8c3a5dFOJ3k63c/1xonL7cT4wg4LHxoQlz0XDaZEEw7rO6Ftlj0K4QBqrjZ7mipTw
-	q6mYw/JmiW/xNZOHg8lL6i6nvUIYXEt9Jae3TUt54f9ba9KqRmpEioXibpBd9+PWHUtfWLYe3lh
-	qU/lcmHnSkUzL8MQoaCqgc7TOI0bfdW5TR7+icIfyedwAJX+fkUD1dbA/NYUJywQQJJysYNQxuQ
-	2AJ200PwBu9SGL/AXw8pu637NZ74F2sLQoM88BVzDe/+yVoNIug1vil4pGlIEjyN4CP+GFyA/w/
-	cLcOC0oBGT0EuSbfIulHKHieOS/11dGux+9h5Dw0dRykPXemHNEA/bR7r05a0HIGYZHSDSI+WFN
-	KBHf/NE2jw4XQ==
-X-Received: by 2002:a17:902:f54b:b0:2f1:8e40:72bd with SMTP id
- d9443c01a7336-2f1ba227a9amr26401685ad.53.1796400384352; Fri, 04 Dec 2026
- 08:06:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=rhCUOAZV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=simple/simple; d=xmission.com;
+	 s=xmission; h=Subject:Content-Type:MIME-Version:Message-ID:Date:References:
+	In-Reply-To:Cc:To:From:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Br+RPLM5bkfTWCk96pljBDToIxJHTlzg9rBVVTZHqag=; b=rhCUOAZVhn+nZ/cJkL2f6zUGnc
+	ZY7yKb/I2gsrzo08/3Db5+I98bL12oRabNqgwEBLWJ3oo/mQCiAhi7SauDOqQC6isdskMmlx0zXRi
+	0e/4zHAaBHI2JgcixtN/8toi6+YIYCTRQ7nqr49cg1VN8/GiV3zebUpCdVjJ9ivZMbxs=;
+Received: from in01.mta.xmission.com ([166.70.13.51]:49576)
+	by out03.mta.xmission.com with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <ebiederm@xmission.com>)
+	id 1xZXNj-00F9Ac-I4; Fri, 04 Dec 2026 10:47:39 -0700
+Received: from ip72-198-196-98.om.om.cox.net ([72.198.196.98]:58486 helo=email.froward.int.ebiederm.org.xmission.com)
+	by in01.mta.xmission.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <ebiederm@xmission.com>)
+	id 1xZXNi-00FQL6-O7; Fri, 04 Dec 2026 10:47:39 -0700
+From: "Eric W. Biederman" <ebiederm@xmission.com>
+To: Adrian Ratiu <adrian.ratiu@collabora.com>
+Cc: git@vger.kernel.org,  Junio C Hamano <gitster@pobox.com>,  Patrick
+ Steinhardt <ps@pks.im>,  "brian m . carlson"
+ <sandals@crustytoothpaste.net>
+In-Reply-To: <366b8c310dcf1f03046cae422e7ac5c0eb618c9d.1795455594.git.adrian.ratiu@collabora.com>
+	(Adrian Ratiu's message of "Mon, 30 Nov 2026 15:43:25 +0200")
+References: <cover.1794932695.git.adrian.ratiu@collabora.com>
+	<cover.1795455594.git.adrian.ratiu@collabora.com>
+	<366b8c310dcf1f03046cae422e7ac5c0eb618c9d.1795455594.git.adrian.ratiu@collabora.com>
+Date: Fri, 04 Dec 2026 11:47:34 -0600
+Message-ID: <8733sddjk9.fsf@email.froward.int.ebiederm.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,282 +77,78 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Fri, 4 Dec 2026 11:06:12 -0500
-X-Gm-Features: Aa3M54q6I0K4Sq0XCNGyqt_8WZW3cRxwIr6CvltiraGj679cryYma-oEYoied50
-Message-ID: <CALnO6CCv6vUGnPYjtW0N_i4E9dCewmBDy59cred7kzdfb=Nu9w@mail.gmail.com>
-Subject: Re: [PATCH] history: squash a branch whose base has moved on
-To: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Phillip Wood <phillip.wood123@gmail.com>, 
-	Patrick Steinhardt <ps@pks.im>, Harald Nordgren <haraldnordgren@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-XM-SPF: eid=1xZXNi-00FQL6-O7;;;mid=<8733sddjk9.fsf@email.froward.int.ebiederm.org>;;;hst=in01.mta.xmission.com;;;ip=72.198.196.98;;;frm=ebiederm@xmission.com;;;spfnum=0;;;sPf=pass
+X-XM-AID: U2FsdGVkX1+bu3jMT8YZC9AmDP2X5mTfQyWKZ6VKarc=
+X-Spam-Level: 
+X-Spam-Report: 
+	* -1.0 ALL_TRUSTED Passed through trusted hosts only via SMTP
+	*  0.1 BAYES_50 BODY: Bayes spam probability is 40 to 60%
+	*      [score: 0.4979]
+	*  0.7 XMSubLong Long Subject
+	*  0.0 T_TM2_M_HEADER_IN_MSG BODY: No description available.
+	* -0.0 DCC_CHECK_NEGATIVE Not listed in DCC
+	*      [sa07 1397; Body=1 Fuz1=1 Fuz2=1]
+	*  0.0 T_TooManySym_01 4+ unique symbols in subject
+X-Spam-DCC: XMission; sa07 1397; Body=1 Fuz1=1 Fuz2=1 
+X-Spam-Combo: ;Adrian Ratiu <adrian.ratiu@collabora.com>
+X-Spam-Relay-Country: 
+X-Spam-Timing: total 329 ms - load_scoreonly_sql: 0.05 (0.0%),
+	signal_user_changed: 11 (3.3%), b_tie_ro: 10 (2.9%), parse: 0.70
+	(0.2%), extract_message_metadata: 2.5 (0.8%), get_uri_detail_list:
+	0.85 (0.3%), tests_pri_-2000: 2.7 (0.8%), tests_pri_-1000: 1.85 (0.6%),
+	 tests_pri_-950: 0.94 (0.3%), tests_pri_-900: 0.73 (0.2%),
+	tests_pri_-90: 70 (21.2%), check_bayes: 69 (20.9%), b_tokenize: 4.4
+	(1.4%), b_tok_get_all: 7 (2.1%), b_comp_prob: 2.4 (0.7%),
+	b_tok_touch_all: 51 (15.4%), b_finish: 1.09 (0.3%), tests_pri_0: 219
+	(66.8%), check_dkim_signature: 0.60 (0.2%), check_dkim_adsp: 3.7
+	(1.1%), poll_dns_idle: 0.91 (0.3%), tests_pri_10: 2.1 (0.6%),
+	tests_pri_500: 10 (3.1%), rewrite_mail: 0.00 (0.0%)
+Subject: Re: [PATCH v3 4/4] object-file-convert: copy unknown commit headers
+ unchanged
+X-SA-Exim-Connect-IP: 166.70.13.51
+X-SA-Exim-Rcpt-To: sandals@crustytoothpaste.net, ps@pks.im, gitster@pobox.com, git@vger.kernel.org, adrian.ratiu@collabora.com
+X-SA-Exim-Mail-From: ebiederm@xmission.com
+X-SA-Exim-Scanned: No (on out03.mta.xmission.com); SAEximRunCond expanded to false
 
-Hi Harald,
 
-On Fri, Dec 4, 2026 at 4:51=E2=80=AFAM Harald Nordgren via GitGitGadget
-<gitgitgadget@gmail.com> wrote:
->
-> From: Harald Nordgren <haraldnordgren@gmail.com>
->
-> "git history squash origin/main..HEAD" fails with "the revision range
-> is empty" once a fetch has brought new commits into origin/main, even
-> though "git rev-list origin/main..HEAD" still lists the commits on the
-> branch. The squash only goes through when the range is spelled as
-> "$(git merge-base origin/main HEAD)..HEAD".
->
-> The range is walked with --ancestry-path, which keeps only the
-> descendants of <base> so that a side branch that forked before <base>
-> and was merged later is left out. Commits on a branch that forked from
-> an ancestor of <base> are not its descendants, so none of them are
-> kept.
+I don't understand what the problem is with the behavior that was
+deliberately added in commit 08a45903cb32 ("object-file-convert: convert
+commits that embed signed tags").
 
-Ok, this part makes sense: with --ancestry-path and the report I gave,
-we'd get an empty range (since "origin..D" selects C and D, but
-ancestry-path removes them as non-ancestors/non-descendants of
-origin). I don't know that I understand why we use --ancestry-path,
-though (see below) the <base>..<tip> special-casing might have
-something to do with it? I see Patrick suggested that in the original
-discussion to avoid commits not descended from <base>, which leads
-directly to the feedback I gave, I suppose.
+Fundamentally if a header holds a object id the code needs to know about
+the header or the commit can not be converted.  Ignoring that
+possibility will result in inconsistent and improper conversions that
+affect the structure of the git tree.
 
-> Treat <base> as the commit where <tip> forked from it, so that both
-> spellings squash the same commits.
+When git isn't converting commits it doesn't matter so I also don't
+see a problem with the two code paths being different, as the difference
+is in their fundamental responsibilities.
 
-This part I'm not following so much: are you saying that, given
-"origin..HEAD" (for example), we should resolve that to the merge-base
-version instead? I suppose that makes sense from an implementation
-perspective, perhaps.
+My sense is that deliberately failing is better than generating a
+garbage commit.  I think that should definitely be the default.
 
-> A <base> that is an ancestor of
-> <tip> is its own fork point and such a range is squashed as before.
-
-Right, we shouldn't break the existing code.
-
-I'll admit I'm not terribly familiar with the revision walk machinery,
-but this all feels like quite a lot of mechanism for a (somewhat)
-simple policy. To me, "git history squash" should take a revision
-range (=3D set of commits) and:
-
-=E2=80=A2 check that the set of commits is connected, has one "bottom
-[ancestor] commit", and one [descendant] tip; and
-=E2=80=A2 collapse the set down to one commit, applying on the bottom's par=
-ent.
-
-Just going by the docs, I see some nods in this direction, although I
-find it a bit strange in retrospect that the docs use terms "above"
-and "below" (which I don't think we often use elsewhere when
-describing commit topology---none of the occurrences in git-log(1) are
-about commit ordering that I can see).
-
-I can see how the current behavior is implied by
-
-> The  range  is  given in the usual <base>..<tip> form, where <base> is
-> the commit just below the oldest commit to squash.
-
-but that really does exclude the reported case, and doesn't match with
-how I think of the set of commits referred to by <base>..<tip> in
-general. In fact, we accept commands like
-
-     git history squash ^origin HEAD
-
-too, so I don't see why the docs or implementation seem to want to
-give special weight to <base>.
-
-I'd be happy to learn what I'm missing! Maybe our implementation is
-pretty close to the bullets I described above already, in which case
-with the bugfix + some doc changes we're in better shape. But right
-now it seems like we're doing a lot of work to treat <base> specially,
-when I think we should either
-
-=E2=80=A2 Let folks use (some parts of) the revision range machinery to
-specify the set of commits however they want, and let Git figure out
-the what the bottom + parent of new commit is, or
-=E2=80=A2 Make the interface more explicit, like "git history squash <base>
-<tip>" or something.
-
-I think the former is more convenient, personally.
-
->
-> Reported-by: D. Ben Knoble <ben.knoble@gmail.com>
-> Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
-> ---
->     history: squash a branch whose base has moved on
->
->     Fix git history squash origin/main..HEAD failing with "the revision
->     range is empty" after a fetch has moved origin/main past the commit t=
-he
->     branch forked from.
->
->     Reported in
->     https://lore.kernel.org/git/CALnO6CCOyVX_Setv4fy3sUnccQn889dHhUa=3DNy=
-oOLyXbe768XA@mail.gmail.com/
->
-> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-251=
-5%2FHaraldNordgren%2Fhistory-squash-diverged-base-v1
-> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2515/H=
-araldNordgren/history-squash-diverged-base-v1
-> Pull-Request: https://github.com/git/git/pull/2515
->
->  Documentation/git-history.adoc |  5 +++-
->  builtin/history.c              | 50 +++++++++++++++++++++++++++++++---
->  t/t3455-history-squash.sh      | 26 ++++++++++++++++++
->  3 files changed, 76 insertions(+), 5 deletions(-)
->
-> diff --git a/Documentation/git-history.adoc b/Documentation/git-history.a=
-doc
-> index 1fcc30150a..291920d61b 100644
-> --- a/Documentation/git-history.adoc
-> +++ b/Documentation/git-history.adoc
-> @@ -128,7 +128,10 @@ The range is given in the usual `<base>..<tip>` form=
-, where _<base>_ is
->  the commit just below the oldest commit to squash. For example, `git
->  history squash HEAD~3..HEAD` folds the three most recent commits into
->  one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
-> -while leaving the two newest commits in place. Several revisions may be
-> +while leaving the two newest commits in place. _<base>_ may also be a
-> +branch that has gained commits since _<tip>_ forked from it, so `git
-> +history squash origin/main..HEAD` folds the commits made since the fork
-> +even after a fetch has updated `origin/main`. Several revisions may be
->  given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
->  already on `topic`. Rev-list options may also be given, but any that wou=
-ld
->  change how the range is walked are overridden with a warning.
-
-In other words, I think we should try to simplify this paragraph and
-the implementation (if possible): it shouldn't be necessary to explain
-that a range r1..r2 works to select the commits on r2 but not r1 ;)
-
-> diff --git a/builtin/history.c b/builtin/history.c
-> index 43ba76f5a1..c848526368 100644
-> --- a/builtin/history.c
-> +++ b/builtin/history.c
-> @@ -1318,10 +1318,42 @@ static int build_squash_message(struct repository=
- *repo,
->                                 const struct strbuf *todo_buf,
->                                 struct strbuf *out);
->
-> +/*
-> + * The walk keeps only the descendants of its bottom commits, and <base>=
- has
-> + * none in the range when the tip forked from one of its ancestors. Also=
- walk
-> + * from the merge bases of <base> and each tip so that such a range is n=
-ot
-> + * empty.
-> + */
-> +static int add_merge_base_bottoms(struct repository *repo,
-> +                                 struct rev_info *revs,
-> +                                 struct commit *base)
-> +{
-> +       for (size_t i =3D 0; i < revs->cmdline.nr; i++) {
-> +               struct rev_cmdline_entry *arg =3D &revs->cmdline.rev[i];
-> +               struct commit_list *merge_bases =3D NULL;
-> +               struct commit *tip;
-> +
-> +               if (arg->flags & UNINTERESTING)
-> +                       continue;
-> +               tip =3D lookup_commit_reference_gently(repo, &arg->item->=
-oid, 1);
-> +               if (!tip)
-> +                       continue;
-> +               if (repo_get_merge_bases(repo, base, tip, &merge_bases) <=
- 0)
-> +                       return -1;
-> +               for (struct commit_list *p =3D merge_bases; p; p =3D p->n=
-ext)
-> +                       commit_list_insert(p->item,
-> +                                          &revs->ancestry_path_bottoms);
-> +               commit_list_free(merge_bases);
-> +       }
-> +       return 0;
-> +}
-> +
->  static int setup_squash_revisions(struct repository *repo,
->                                   int argc, const char **argv,
->                                   struct rev_info *revs)
->  {
-> +       bool has_base =3D false;
-> +
->         repo_init_revisions(repo, revs, NULL);
->         revs->reverse =3D 1;
->         revs->topo_order =3D 1;
-> @@ -1357,11 +1389,21 @@ static int setup_squash_revisions(struct reposito=
-ry *repo,
->          * something, as in "<base>..<tip>". A revision range with no suc=
-h
->          * bottom commit cannot be squashed.
->          */
-> -       for (size_t i =3D 0; i < revs->cmdline.nr; i++)
-> -               if (revs->cmdline.rev[i].flags & BOTTOM)
-> -                       return 0;
-> +       for (size_t i =3D 0; i < revs->cmdline.nr; i++) {
-> +               struct rev_cmdline_entry *arg =3D &revs->cmdline.rev[i];
-> +               struct commit *base;
->
-> -       return error(_("not a '<base>..<tip>' revision range"));
-> +               if (!(arg->flags & BOTTOM))
-> +                       continue;
-> +               has_base =3D true;
-> +               base =3D lookup_commit_reference_gently(repo, &arg->item-=
->oid, 1);
-> +               if (base && add_merge_base_bottoms(repo, revs, base) < 0)
-> +                       return -1;
-> +       }
-> +       if (!has_base)
-> +               return error(_("not a '<base>..<tip>' revision range"));
-> +
-> +       return 0;
->  }
->
->  /*
-> diff --git a/t/t3455-history-squash.sh b/t/t3455-history-squash.sh
-> index 237afdfa26..643d005984 100755
-> --- a/t/t3455-history-squash.sh
-> +++ b/t/t3455-history-squash.sh
-> @@ -264,6 +264,32 @@ test_expect_success 'squashes when the base is the r=
-oot commit' '
->         test "$tip_tree" =3D "$(git rev-parse HEAD^{tree})"
->  '
->
-> +test_expect_success 'squashes onto the fork point when the base has move=
-d on' '
-> +       test_when_finished "rm -rf upstream downstream" &&
-> +       git init upstream &&
-> +       (
-> +               cd upstream &&
-> +               test_commit base
-> +       ) &&
-> +       git clone --single-branch upstream downstream &&
-> +       (
-> +               cd upstream &&
-> +               test_commit upstream-moved
-> +       ) &&
-> +       (
-> +               cd downstream &&
-> +               test_commit one &&
-> +               test_commit two &&
-> +               git fetch &&
-> +               git history squash --no-edit origin..HEAD &&
-> +               check_log_subjects HEAD <<-\EOF &&
-> +               one
-> +               base
-> +               EOF
-> +               test_cmp_rev two^{tree} HEAD^{tree}
-> +       )
-> +'
-> +
->  test_expect_success 'squashing a mix of fixups' '
->         git reset --hard three &&
->         echo fix >file &&
->
-> base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
-> --
-> gitgitgadget
+Fundamentally the code must be updated whenever someone adds a new
+header that adds additional object ids.
 
 
 
---=20
-D. Ben Knoble
+For me the question is how does the code reasonably detect new headers
+with object ids and fail those while allowing the other non-problematic
+cases to work.
+
+The paths I see are whitelisting all headers.  Or having something that
+scans the unknown like and causes the conversion to fail if it includes
+anything that looks like an object id.
+
+
+
+It might make sense to add a warning in the ordinary commit case about
+headers that we don't know how to commit.
+
+
+How do we prevent creating a corrupt git archive?  If there are such
+headers the converted archive will be corrupt when the non-converted
+archive is fine.
+
+Eric
