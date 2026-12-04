@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413751;
-	b=WX5jm+4Q5pGHssOaqSuv22DEQTeDtZdZx14VsKygjM9x36E2ZzVAaRZcNvbi5YKL4WKC
-	 WZuA2VbKqI+AixlxDZGnElqS/55SVbqCtzA8F7zNRIFj6DDRigx3uDbQ52Oxi6WNBT6Je
-	 x0CiSqwr2vEMWkw2ktqOhG+BYBinB4pu4thrSlbsK2rLTDrpAyIus2d0tCuAgU+mOH2FE
-	 fqLqldCWh1XsfcroYy+nG/NKe+L3+n2AErtU3ui7dBTBpUpGHE+YN8yKGqF32o0Apg9v8
-	 LIilmTkIha+C3znOhK5yQUXPajWXMW9zYm8x6Y26zEDKl2ESqgYpVAYRPG32KkP5v1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
-	b=uqrry+3L5f5dLXNCJs0l8RTZeUWSFNGb0pqmfw1UD4iuVGpq7fGi33omZ76Vm+Z/PCDq
-	 7yDt4aq6O7FcWrXDkNcguCvXc+NtFDDZUMHYsTb+MXrT6LSJsjy+6i5NMcPBYbVUIxTEu
-	 Z/eWJ3nkUHRexw5p/i2dc95+VKWNpkDhN/L+beC0QbGEDQG36He9ByT03VkreyA1fOjXD
-	 XrlEQNMNDpwpWMJCtdTTROqf7oZnXeB/E73hMKjoznBaTB1k7Jwct6EEI5jjgkfijUXL9
-	 qwkRlMrvDHZrZxgFHWZtNw7XOm3dYkWqNIBUbDbVWCQHPx1hAlQI5jKVbRxtPiVfcCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n5klOds2;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796419547;
+	b=CFINFP1S1Za8eUZ7oGPfarh+MP2jXnUHlZ6wKprWwHXwPg0NvlTxZJajiqDAZFj9a7FH
+	 fTtIGXL/N9S185IqdgrIDxfYhqYcSLM27W2pXocHe1sm/ufVHqlgorFHi5R6MbRK+7yie
+	 BFkuhlL68lebezF08w94SkOdN64KnTlHfQVCf7d+dILKCa/6T6HOUDxhqxrNLMOKqqrUF
+	 eIHetM0LvsF/O0nRSYw4zlqnKnStuJpzM1NcU85LYk/0pKVvOpExPk1YG0yGNCWr4EGbo
+	 MyZWI0gG0CxKTRq1o/Du+vS0tD649pcgc9tk9aWXYRk4MzpVjj/u1uOs8lpOr3b987A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419547;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=1B5DlsGQJBiBtjRlDw6A8+EiW0cSARAJhF54Kd04h9o=;
+	b=EPdeKZeLCGyN7uPHNgAqLsZDm7wO4H4vxURUmULkfIpNScu+8kuYIKIBvcnHOL2mdz+b
+	 0uvRroMKM5jU2seWkzzX1jJQpH2y+TLx2IvBzdbVCsHChBz/ekwtTWIK8WMwduuRiUxM8
+	 lNkBlox75K0OtPxlZ3IGxvgvFgB/YCKhSRB0ST4vMsuztesgO/VUsAoLuZN+JgH/+BCUx
+	 84RLoWORKnAkc9Rfr8X51ur+lzWQIH5DAs+l/RJED2LeHGOFgttr1tWLOLua4j0elgPte
+	 qrTtJYg2ojNekBiHYVIVCFr7xTPUAozemXukqhQqlD4jYiiZIy7Y7fsQuDifWl2sieg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="Mng4XL/x";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CED606A68F
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 19:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CED606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E080606A322
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 21:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E080606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n5klOds2
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so1606893c88.0
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 11:49:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796413750; x=1797018550; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
-        b=n5klOds2jXpQ2fGLI1r7feVM73n4mVKI+1s8j7nNn9BK3EwLdRqyqr38Pvu3gDEKuA
-         mpOVHg6Dalxkr0YkFECoUJMMrWGmzyRhAPncB2Lqm2H6SWiQawFYTDeeh10uFmMjMUTy
-         VDtJT8cPMkrX37YwPsEMYqqUeJPUSoSik8GI3JbPpyZFhjEYgLeepoU/uHQKEsZWpzea
-         MVhD4c0G6Rdl+mG0rL1WHe/iD462R8/+9Q81HRnabr1ka5GyfzYVdMXxRJIYtSNacjQG
-         Y7dE9V07Z1uRjYTDRVd6lTaBw8mHgAznd20rpFKO56yFCKYEsB06D6h1ss4QmSGy0svO
-         oXjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413750; x=1797018550;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
-        b=0DZTuK/6eV1xZoPkaij4JgdqFlXmLwaaqzWbTPCfQLXshOKgEkHSYhCv1dJY6cZ5Ch
-         oENPAOeKbjG5uJqou60bQuiRIPfSg5GkIDT+xPPfwVosihJp5PgMMsXns9A0Pge9T2Ap
-         eVVkteTqjRa5MpEWot/dWMsPd+Q6yMV1D5E9o/JZbz9UCsWaKr1buxrV/BTGHjRDuZk5
-         aMKjBr/S65gCmkWSVCzsgDi6PuAD8bbdhlQ3H3LPhmbTTNX6gwsGeFdBA6dWowmLIL53
-         GAu/GY/a26vnHyLAQYSK6b1FC7GtK501Hn+YesgLj29mfpOfQIYTZAaHIJaZRpb3jOtw
-         a+YQ==
-X-Gm-Message-State: APuU4Z+UQ/i2i4YmuWbzdydKvSGahWuvNdVEi3I1ur5E1ZE+pLcGwaZ5
-	4FboQLv1bqWDgAW/Yt2joGgHcghYYvNKN/sAsoROKE+VVGzBVXleE9J6V1Xokw==
-X-Gm-Gg: AZFdTZdMsRyXTKdngKVbdswHvCTBycwIX7BMBUWsZh76wdH91TftR0wIVqsGVD+rvgi
-	xPTFrR1hJRvuynEcNOaYQ3BVghmtmL0NHFC6SgAp1V1oLgK/SC49CfKv4vWigB6998iglMpSZjz
-	QL0nm75zdYVSkca1p+gzhzLs+h3asVZptmsnr5mTv0L4I1Zh+e7ixFjg1oyFXnQAWZCalojjI2P
-	jLH8cnl090rpJmMAYGFm/deriP0y6Luf0B5sDYmUF5Ovh58wyZXJbvb7A33NM0VlLKK+mkmP761
-	UiFHt/GQ3ts2HAzmM18n0+rcHLHpCijx487RhSPjaN9BgPVssDZVuSSXGYWQIDoeH30mI3eeYSS
-	7SgBIOZF2uTQPK7CSkkVGuweAMc3W3yBFiGa7Of4s3avqSJQZEm3mSGFotutLw/pi6dVXCKPKPs
-	IDTIyLH7iVNCEowMBLkGyWCZVJ9a4bYAAl5FVavfTmVzZq2GXSoQMlh96YoNhn2hmR44oJ4bUwK
-	tW1P6IdJbx98AJmXknVmcs1Mohw3wjEd6QOJeW1QE1j2cTIeBrM855lWVUZariuXDFvyAmC1Ns+
-	d+2yMUR3EIkwAUZtZNFyZtFAzsPmyeQInoV5HqkhpzZUsOBKx3IiKmxIcMWLxuw7/IcRJ3LfXDP
-	koDWVymd32FUwQc2LxWWgCA0=
-X-Received: by 2002:a05:701a:c9d0:10b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b5d7114b22mr2472479c88.36.1796413749579;
-        Fri, 04 Dec 2026 11:49:09 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:c100:ab8f:a453:914a:6bd1:2a12])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm9375119c88.1.2026.12.04.11.49.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 11:49:09 -0800 (PST)
-From: Aman Ganapathy <amanganapathy@gmail.com>
-To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-	Neeraj Singh <nksingh85@gmail.com>
-Subject: [PATCH] commit: sync the index when committing with -a or pathspecs
-Date: Fri,  4 Dec 2026 11:49:07 -0800
-Message-Id: <20261204194907.48107-1-amanganapathy@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Mng4XL/x
+ARC-Seal: i=1; a=rsa-sha256; t=1796419532; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Vbax9elqxKt+mCObAb9FIm/LsP26A53b6jgeF5fEJSOEal7N2yM/HA2L7Pm5kWKP4aFMvaOsUM9kgeVRPivGOj7r1UQsm4ZVLVd51KE4g55J4368xEc9WOxIZfuAlu3gX8YBe4tJw13EfJV1vqpjpoxPYM3hgTWIj5XD0kxURTg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796419532; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1B5DlsGQJBiBtjRlDw6A8+EiW0cSARAJhF54Kd04h9o=; 
+	b=QB8XVbRbVjCuLzpjRa7wkbtufxKwSJSqeG2eRMGwh05lvyCX9TmfHyNwpIz6zUOOv03F9lq6XJk1VAzShyzKL7NMrIAIOnXmT9vtmcHbpu98z8kYB+0AJMeGYDpnC5n03d0PmYTWfhPAICuOYPdeO7KJk2I13X/WbDG62WvLC+M=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=adrian.ratiu@collabora.com;
+	dmarc=pass header.from=<adrian.ratiu@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Mng4XL/xgNrLw3AEolwBPyznvE7eOSfwINhKjKg4IA8H09o1m3qCf8Tu+TRcFWA/9PbnMd6VRyj6WYocStVNlhZMHWdV+1Z9Q3EIyGgk56n+0de9AEgYTMd68LWcOFLU/uhPqOYEJIWeYt9vs+JFYkyZw/GB98g3Fim/aMqN5C0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=1B5DlsGQJBiBtjRlDw6A8+EiW0cSARAJhF54Kd04h9o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796419530589385.9268919448273;
+	Fri, 4 Dec 2026 13:25:30 -0800 (PST)
+From: Adrian Ratiu <adrian.ratiu@collabora.com>
+To: "Eric W. Biederman" <ebiederm@xmission.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, Patrick
+ Steinhardt <ps@pks.im>, "brian m . carlson" <sandals@crustytoothpaste.net>
+Subject: Re: [PATCH v3 4/4] object-file-convert: copy unknown commit headers
+ unchanged
+In-Reply-To: <8733sddjk9.fsf@email.froward.int.ebiederm.org>
+References: <cover.1794932695.git.adrian.ratiu@collabora.com>
+ <cover.1795455594.git.adrian.ratiu@collabora.com>
+ <366b8c310dcf1f03046cae422e7ac5c0eb618c9d.1795455594.git.adrian.ratiu@collabora.com>
+ <8733sddjk9.fsf@email.froward.int.ebiederm.org>
+Date: Fri, 04 Dec 2026 23:25:25 +0200
+Message-ID: <874icsg2m2.fsf@collabora.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,171 +68,182 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-When core.fsync includes "index", the expected result is that changes
-to the index end up synced to disk. Normally, this means that when
-files are staged or committed, "index.lock" is written, synced, and
-then renamed to "index". Implementation wise, do_write_index() only
-syncs it when the caller of write_locked_index() passes COMMIT_LOCK.
-That flag tells it to rename the lock into place, and ba95e96d4c
-(core.fsync: new option to harden the index, 2022-03-10) also uses it
-to tell the repository's index apart from temporary ones created for a
-single pass that don't need to be synced to disk.
+Hi Eric,
 
-"git commit -a", "git commit <paths>" and the interactive modes write
-the repository's index without COMMIT_LOCK, because the lock is only
-committed once the commit has been created. So the index is never
-synced, even though "git add" followed by "git commit" syncs it.
+Really appreciate your review, thanks!
 
-On XFS, a crash shortly after "git commit -a" can leave ".git/index"
-empty, and every command that reads it fails with "index file smaller
-than expected". With "git commit <paths>", changes that were staged for
-other paths are lost along with it.
+On Fri, 04 Dec 2026, "Eric W. Biederman" <ebiederm@xmission.com> wrote:
+> I don't understand what the problem is with the behavior that was
+> deliberately added in commit 08a45903cb32 ("object-file-convert: convert
+> commits that embed signed tags").
 
-Add a SYNC_LOCK flag that syncs the lock the way COMMIT_LOCK does, but
-without committing it, and use it where commit writes the repository's
-index.
+Taking a step back, I'll try to keep this as short & sweet as I can. :)
 
-Signed-off-by: Aman Ganapathy <amanganapathy@gmail.com>
----
-I ran into this while testing crashes with core.fsync=all. Here's a
-small repro (needs root and xfsprogs):
+Jujutsu can use a Git repo as its backend and starting with jj v0.30, it
+records its own change ID in every commit it writes by default, as an
+extra header after "committer":
 
-    truncate -s 300M /tmp/disk.img && mkfs.xfs -q /tmp/disk.img
-    mount -o loop /tmp/disk.img /mnt && cd /mnt
-    git init -q repo && cd repo
-    git config core.fsync all
-    echo one >f && git add f && git commit -q -m one && sync
-    echo two >>f && git commit -q -a -m two
-    git status >/dev/null
-    xfs_io -x -c shutdown /mnt
-    cd / && umount /mnt && mount -o loop /tmp/disk.img /mnt
-    git -C /mnt/repo status   # "index file smaller than expected"
+    change-id <32 characters from jj's k-z alphabet>
 
-I added the "git status" because crashing right after the commit wasn't
-enough, the old index survived. Some later command has to sync
-something, and "git status" is what you'd usually run next. With
-"git add" and a plain "git commit" instead of "commit -a", the index
-survives. ext4 doesn't show this, I think because of auto_da_alloc.
+(jj's change ID is not an object ID and doesn't refer to anything in the
+object store, it's just a random 16-byte value written in reverse hex,
+that stays the same when jj rewrites a commit.)
 
-I added a flag instead of reopening the lock in builtin/commit.c, since
-write_locked_index() already closes it. Happy to change that if there's
-a better way.
+While testing sha1-sha256 interop between Git, Gitoxide and jj, I found
+that none of these commits can be converted in a repository with
+extensions.compatObjectFormat enabled:
 
- builtin/commit.c                      | 11 +++++++----
- read-cache-ll.h                       |  4 ++++
- read-cache.c                          |  2 +-
- t/t7501-commit-basic-functionality.sh | 20 ++++++++++++++++++++
- 4 files changed, 32 insertions(+), 5 deletions(-)
+1. git fetch of a jj commit fails: "Failed to convert object from sha256
+   to sha1" and "unpack-objects failed". So does git hash-object -w.
 
-diff --git a/builtin/commit.c b/builtin/commit.c
-index 36e47e18ed..5a89f96880 100644
---- a/builtin/commit.c
-+++ b/builtin/commit.c
-@@ -399,7 +399,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
- 
- 		refresh_cache_or_die(refresh_flags);
- 
--		if (write_locked_index(the_repository->index, &index_lock, 0))
-+		if (write_locked_index(the_repository->index, &index_lock,
-+				       SYNC_LOCK))
- 			die(_("unable to create temporary index"));
- 
- 		old_repo_index_file = the_repository->index_file;
-@@ -424,7 +425,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
- 		if (cache_tree_update(the_repository->index, WRITE_TREE_SILENT) == 0) {
- 			if (reopen_lock_file(&index_lock) < 0)
- 				die(_("unable to write index file"));
--			if (write_locked_index(the_repository->index, &index_lock, 0))
-+			if (write_locked_index(the_repository->index,
-+					       &index_lock, SYNC_LOCK))
- 				die(_("unable to update temporary index"));
- 		} else
- 			warning(_("Failed to update main cache tree"));
-@@ -462,7 +464,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
- 
- 		refresh_cache_or_die(refresh_flags);
- 		cache_tree_update(the_repository->index, WRITE_TREE_SILENT);
--		if (write_locked_index(the_repository->index, &index_lock, 0))
-+		if (write_locked_index(the_repository->index, &index_lock,
-+				       SYNC_LOCK))
- 			die(_("unable to write new index file"));
- 		commit_style = COMMIT_NORMAL;
- 		ret = get_lock_file_path(&index_lock);
-@@ -535,7 +538,7 @@ static const char *prepare_index(const char **argv, const char *prefix,
- 	add_remove_files(&partial);
- 	refresh_index(the_repository->index, REFRESH_QUIET, NULL, NULL, NULL);
- 	cache_tree_update(the_repository->index, WRITE_TREE_SILENT);
--	if (write_locked_index(the_repository->index, &index_lock, 0))
-+	if (write_locked_index(the_repository->index, &index_lock, SYNC_LOCK))
- 		die(_("unable to write new index file"));
- 
- 	path = repo_git_path(the_repository, "next-index-%"PRIuMAX,
-diff --git a/read-cache-ll.h b/read-cache-ll.h
-index 182fe0a08c..b5257b4a01 100644
---- a/read-cache-ll.h
-+++ b/read-cache-ll.h
-@@ -286,6 +286,7 @@ int is_index_unborn(struct index_state *);
- /* For use with `write_locked_index()`. */
- #define COMMIT_LOCK		(1 << 0)
- #define SKIP_IF_UNCHANGED	(1 << 1)
-+#define SYNC_LOCK		(1 << 2)
- 
- /*
-  * Write the index while holding an already-taken lock. Close the lock,
-@@ -305,6 +306,9 @@ int is_index_unborn(struct index_state *);
-  *
-  * If `SKIP_IF_UNCHANGED` is given and the index is unchanged, nothing
-  * is written (and the lock is rolled back if `COMMIT_LOCK` is given).
-+ *
-+ * The lock is synced to disk according to core.fsync if `COMMIT_LOCK`
-+ * or `SYNC_LOCK` is given.
-  */
- int write_locked_index(struct index_state *, struct lock_file *lock, unsigned flags);
- 
-diff --git a/read-cache.c b/read-cache.c
-index 595497d14c..cabf9c54d9 100644
---- a/read-cache.c
-+++ b/read-cache.c
-@@ -3160,7 +3160,7 @@ static int do_write_index(struct index_state *istate, struct tempfile *tempfile,
- 	}
- 
- 	csum_fsync_flag = 0;
--	if (!alternate_index_output && (flags & COMMIT_LOCK))
-+	if (!alternate_index_output && (flags & (COMMIT_LOCK | SYNC_LOCK)))
- 		csum_fsync_flag = CSUM_FSYNC;
- 
- 	finalize_hashfile(f, istate->oid.hash, FSYNC_COMPONENT_INDEX,
-diff --git a/t/t7501-commit-basic-functionality.sh b/t/t7501-commit-basic-functionality.sh
-index d0af38df20..8c6977c6b7 100755
---- a/t/t7501-commit-basic-functionality.sh
-+++ b/t/t7501-commit-basic-functionality.sh
-@@ -786,4 +786,24 @@ test_expect_success '--dry-run --short' '
- 	git commit --dry-run --short
- '
- 
-+test_expect_success 'commit -a syncs the index' '
-+	test_when_finished "rm -f trace2.txt" &&
-+	echo sync >>file &&
-+	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-+	GIT_TEST_FSYNC=true \
-+		git -c core.fsync=index -c core.fsyncMethod=fsync \
-+		commit -a -m sync &&
-+	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
-+'
-+
-+test_expect_success 'commit with pathspec syncs the index' '
-+	test_when_finished "rm -f trace2.txt" &&
-+	echo sync >>file &&
-+	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-+	GIT_TEST_FSYNC=true \
-+		git -c core.fsync=index -c core.fsyncMethod=fsync \
-+		commit -m sync file &&
-+	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
-+'
-+
- test_done
--- 
-2.39.5 (Apple Git-154)
+2. git commit --amend on such a commit succeeds: commit_tree_extended()
+   converts the extra headers with convert_commit_extra_headers(),
+   which copies unknown headers. It records a compat ID for the new
+   commit, but reading that compat ID back fails with the same error.
 
+Basically one path rejects the header and the other accepts it. :)
+The repo ends up with compat IDs that Git itself can't read.
+
+Here is an example reproducer with jj v0.47.1 and git 2.56.1:
+
+    # A SHA-256 repo with SHA-1 compat IDs
+    git init -q --object-format=sha256 compat
+    git -C compat config extensions.compatObjectFormat sha1
+    git -C compat commit -q --allow-empty -m base
+
+    # A jj commit on top of it, in a clone without compat
+    git clone -q compat plain
+    (cd plain && jj git init --colocate && jj commit -m 'made by jj')
+    git -C plain cat-file commit HEAD | grep change-id
+    # change-id xlzosozsspsklvyrmyztsvykqvkpuyky
+
+    # 1. Pulling it fails
+    git -C compat pull -q ../plain HEAD
+    # fatal: Failed to convert object from sha256 to sha1
+    # fatal: unpack-objects failed
+
+    # 2. index-pack converts nothing, so this pull works. The amend
+    #    then records a compat ID that can't be read back.
+    git -C compat -c fetch.unpackLimit=1 pull -q ../plain HEAD
+    git -C compat commit -q --amend --allow-empty -m amended
+    c=$(git -C compat rev-parse --output-object-format=sha1 HEAD)
+    git -C compat cat-file -p $c
+    # fatal: Failed to convert object from sha256 to sha1
+
+With this series the above works without errors.
+
+> Fundamentally if a header holds a object id the code needs to know about
+> the header or the commit can not be converted.  Ignoring that
+> possibility will result in inconsistent and improper conversions that
+> affect the structure of the git tree.
+
+I agree and jj also has such a header: for a commit with unresolved
+conflicts (yes, committing conflicts is a jj feature :)), it records the
+IDs of the conflicting trees:
+
+    jj:trees <tree ID> <tree ID> <tree ID>
+
+Copied unconverted, these IDs are wrong in the compat commit.
+
+Git's own graph isn't affected, though. In either format, Git only
+reads object IDs from the tree, parent and mergetag headers. What breaks
+is the meaning the other tool gave to the header.
+
+> When git isn't converting commits it doesn't matter so I also don't
+> see a problem with the two code paths being different, as the difference
+> is in their fundamental responsibilities.
+
+In a compat repo, creating a commit also converts it: git commit writes
+the sha256 commit, builds its sha1 version and records that ID. It
+builds the sha1 headers with convert_commit_extra_headers() which copies
+unknown headers.
+
+So both code paths do the same job: produce the sha1 version of a
+commit. When they disagree, git commit records a compat ID that
+convert_commit_object() then refuses to produce.
+
+I tried a commit with an "x-related <sha256 commit ID>" header:
+
+1. git hash-object -w refuses it.
+
+2. git commit --amend accepts it, copies the ID unconverted, and
+   records a compat ID that then can't be read back.
+
+So git commit already produces the commit you're worried about. If we
+fail on such headers, both paths have to fail, see my proposal below.
+
+> My sense is that deliberately failing is better than generating a
+> garbage commit.  I think that should definitely be the default.
+
+I agree that failing is better than writing garbage, but today Git does
+both: git commit records a compat ID for such a commit, and
+convert_commit_object() then refuses to produce the commit behind it.
+
+You're right, though, that this patch lets more commands accept such a
+commit silently (fetch, hash-object, reading by compat ID), where today
+they fail loudly.
+
+> Fundamentally the code must be updated whenever someone adds a new
+> header that adds additional object ids.
+>
+> For me the question is how does the code reasonably detect new headers
+> with object ids and fail those while allowing the other non-problematic
+> cases to work.
+>
+> The paths I see are whitelisting all headers.  Or having something that
+> scans the unknown like and causes the conversion to fail if it includes
+> anything that looks like an object id.
+
+A whitelist would make Git decide which tools may add headers, which
+Patrick argued against in v1 [1]. He was also skeptical of recognizing
+IDs automatically, but that was about converting them, here we'd only
+refuse them.
+
+I don't have a strong opinion on this and am willing to follow any
+guidance/consensus. A scan would be a good solution for me personally,
+since in jj the change IDs use letters k-z and never look like hex
+object IDs, while commits with conflicts would continue to be refused.
+
+So in v4 I could keep failing on unknown headers, but only on those that
+look like they hold an object ID, and copy the rest. Both
+convert_commit_object() and convert_commit_extra_headers() would use the
+same check, so the two paths can't disagree again.
+
+Would that work for you? I'm open to other suggestions.
+
+> It might make sense to add a warning in the ordinary commit case about
+> headers that we don't know how to commit.
+
+With the check above, the ordinary commit case would fail on headers
+that look like they hold an object ID, instead of warning.
+
+Warning about all other unknown headers would fire on every jj commit
+that git rewrites (e.g. git commit --amend), so I'd rather copy those
+silently.
+
+If you'd prefer only a warning for the first kind, the read path would
+have to accept the same commits too or we're back to compat IDs that
+can't be read.
+
+> How do we prevent creating a corrupt git archive?  If there are such
+> headers the converted archive will be corrupt when the non-converted
+> archive is fine.
+
+For the headers Git knows, the converted graph is complete and fsck is
+happy. Unknown headers that hold full object IDs would be refused by the
+check above instead of being copied. Abbreviated or otherwise encoded
+IDs would still get through so the check can't prevent every case.
+
+To fully prevent it, Git needs to know which headers hold object
+IDs. Patrick suggested a well-known header prefix for them,
+e.g. "x-obj-foo <oid>" [1], which would also let Git convert them.
+
+I think that's the correct long-term fix, but it's outside the scope for
+this series.
+
+[1] https://lore.kernel.org/git/avqypRLPLZZFNqRs@pks.im/
+
+Thanks again,
+Adrian
