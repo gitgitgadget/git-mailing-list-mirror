@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411615;
-	b=Pvad7lk4qqfcHQQxlJeLFQKmydByDt+SpTBFTX4Xz44e2HVbD6tW5FW5xJnZnzsXRKDQ
-	 LYhev/pezpzrZNo63m0nmTxFM7Bh2DRgp+iE6cTSQZ43L9UYB8GvyJCoqpHN1THaVJhHw
-	 Qc52lRZiOliaveJLvifzc8AufbUFtFpeZv3tmOi9MkOrnJ8NJ8gEhLnBP1QVgv0CGBV74
-	 rgYYO3N7tPxjrr5lwaCO03iRuwQdlxd994wznVB0nMXuVNYxoMR88NqcCpMWuidqQOFkO
-	 CMUBs+oa6rkC5KRUS64yL2QoSLrJJAEPhjWCvKSycDwhdNUnlC2QjpDpVNoFP5ZN1HA==
+	t=1796413751;
+	b=WX5jm+4Q5pGHssOaqSuv22DEQTeDtZdZx14VsKygjM9x36E2ZzVAaRZcNvbi5YKL4WKC
+	 WZuA2VbKqI+AixlxDZGnElqS/55SVbqCtzA8F7zNRIFj6DDRigx3uDbQ52Oxi6WNBT6Je
+	 x0CiSqwr2vEMWkw2ktqOhG+BYBinB4pu4thrSlbsK2rLTDrpAyIus2d0tCuAgU+mOH2FE
+	 fqLqldCWh1XsfcroYy+nG/NKe+L3+n2AErtU3ui7dBTBpUpGHE+YN8yKGqF32o0Apg9v8
+	 LIilmTkIha+C3znOhK5yQUXPajWXMW9zYm8x6Y26zEDKl2ESqgYpVAYRPG32KkP5v1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7Wb6hf/kwtkLYwR9eU6Gp2k/rYCcygJqgsTYyLGQgH0=;
-	b=o3qIr02WPGDyy/NH/baYSxrRAxQqe2vvEdDF3iVdW+bVpgYlFFjNjigC5GLD2ZstvMyI
-	 m9PIEZ/5Z+6tqwI8MI3f5RUZUlINrAgffCazonMLQCGyXaL4OBA1la3PSe6zNeKDBFWE1
-	 91DAs1F1/Dx+BWRRMtSqfEEfgrtfeitRGRXqLOh3iHDDjJmAQGcbyOyJmEEYRr6MH5eeh
-	 s0KAkq+9i1dDFaWtMifLHoKKqyJlrjuHBCgtVAGFBlB29PDWvZjtt+cVPtdlYSEMHtyI8
-	 kg2AWMVBYc0VLzcasjYC74jVi1X+4NDwPNjAnVmvhdxYTCqqa4EYRssUTrMWF32aapw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
+	b=uqrry+3L5f5dLXNCJs0l8RTZeUWSFNGb0pqmfw1UD4iuVGpq7fGi33omZ76Vm+Z/PCDq
+	 7yDt4aq6O7FcWrXDkNcguCvXc+NtFDDZUMHYsTb+MXrT6LSJsjy+6i5NMcPBYbVUIxTEu
+	 Z/eWJ3nkUHRexw5p/i2dc95+VKWNpkDhN/L+beC0QbGEDQG36He9ByT03VkreyA1fOjXD
+	 XrlEQNMNDpwpWMJCtdTTROqf7oZnXeB/E73hMKjoznBaTB1k7Jwct6EEI5jjgkfijUXL9
+	 qwkRlMrvDHZrZxgFHWZtNw7XOm3dYkWqNIBUbDbVWCQHPx1hAlQI5jKVbRxtPiVfcCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZV2J9S+;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n5klOds2;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BBA606A322
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 19:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08BBA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CED606A68F
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 19:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CED606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZV2J9S+
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so11188135e9.2
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 11:13:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n5klOds2
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so1606893c88.0
+        for <git@vger.kernel.org>; Fri, 04 Dec 2026 11:49:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411613; x=1797016413; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7Wb6hf/kwtkLYwR9eU6Gp2k/rYCcygJqgsTYyLGQgH0=;
-        b=HZV2J9S+DRfHH6DqpbkAG49A7VKFr2SHaGVUHFlorc1paZylsEahcx0BBDx6n2ADlY
-         9Gx4N1gn2Rxmk+HXQ8DVYSFgMpkD9HpISLp25Kps6dEAw2y6fQrK1YeBzhp8DaSpfBcg
-         5AVY9H9oYWu0Lww+61fk9bSyawVGHULzcAzvX+52xASqLx0WE31LhIgC3OwptFGs5KTk
-         rpoYfjaIYk1WqceJ9nWIM4Ea/Z7qP2iz76jEcTtnkExioG9BWo78luJKOsUUnC5+OI2G
-         LG71YNQkVDZoPNaw1e1Uo+jcpVIshd2syj5G9odPxQrvEcoDXiaHI9x21petanQkJQLG
-         CYeg==
+        d=gmail.com; s=20260707; t=1796413750; x=1797018550; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
+        b=n5klOds2jXpQ2fGLI1r7feVM73n4mVKI+1s8j7nNn9BK3EwLdRqyqr38Pvu3gDEKuA
+         mpOVHg6Dalxkr0YkFECoUJMMrWGmzyRhAPncB2Lqm2H6SWiQawFYTDeeh10uFmMjMUTy
+         VDtJT8cPMkrX37YwPsEMYqqUeJPUSoSik8GI3JbPpyZFhjEYgLeepoU/uHQKEsZWpzea
+         MVhD4c0G6Rdl+mG0rL1WHe/iD462R8/+9Q81HRnabr1ka5GyfzYVdMXxRJIYtSNacjQG
+         Y7dE9V07Z1uRjYTDRVd6lTaBw8mHgAznd20rpFKO56yFCKYEsB06D6h1ss4QmSGy0svO
+         oXjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411613; x=1797016413;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796413750; x=1797018550;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7Wb6hf/kwtkLYwR9eU6Gp2k/rYCcygJqgsTYyLGQgH0=;
-        b=aSO1qK6DcTeRyx3esW5wkqwt0+hentZHtyIKqegyW7geZ31UhmEnYhFXWizYccuQEC
-         FhYVshDbXHMLBh9SbM/5MxE/pyFrk1x5TGRUygEq/lrScee32/ym8MgZC499MzS4iPa0
-         0xcZQGw9y2vLFa2lPAvTgTfajPTwWIWtdxks9+3MpDlHiPs4t0Y6zDp8h/F+70thXW/K
-         hKAF8ph+y5ZYIG7WGvuzoaSuMdDpVPC5Trn9zLRZ+cZ8JGwwqoxOpDcu0taVvlhtD0Ry
-         ZP0IxoWQUo8dhHQGvzUQXMdzsFzUUjhIrQAAl3shD1S8Zm2KvqgcvWIoM50/mgWhMI5M
-         3FXA==
-X-Gm-Message-State: APuU4Z/Dkh4DjpH4rWRyPLcoqmWOwxdHlhasG0vLQy/TkCr8VwCM6L2J
-	goYHNN8WHCsDJ2mQ/pAtSXZ1hJWf/SjfoYrBzkErWc2/n/liwWgAf+v0n3Ahfw==
-X-Gm-Gg: AZFdTZfGvLQQHEnwbgCAxarXmGVC09szjGY4BwthRHqSwBH8Hq//yC/bRzj0u0m5+Nm
-	rI9/dD/LgHYxTnwemWMlJneD5XYARmax1zt4bFYlNL+GfSSLrodPv4QML1MMnoumNOVHTptnB/Y
-	LUmjYU3jCdNGPKY6ozqwhakoUMd1xtsGsYtaqUedGpXCOYMpmtKfmD3nJKTHYH9sblCzXMDH42y
-	8hL2QiwHMMwvGu7H2NJRa4Hqy2l8rba7Y8FMHVGupkAaHPQfpgbeDl+7BLie0K8UGV74qmOkQmh
-	V7Tyqv+codYCXe2mpw63VPAsEE+WPOEdlTctXI71NxatU+IPKeq+HdKamvoTJYtiUpVvO/vc0/z
-	Wqc1IeMUb5o3A1I4rcANRqStR/vwtIjsEiolGl1hfCoymQyjpO3ypcfHnGlTy36z6G5KDkpf3f3
-	dYxsg71DKp10MmbkeA5lISU+gcHNy9piywJGb5cbCrGil0US3c0i9EUoKGWhaayp7IRqbOJUIK4
-	5cO7XLjLOrzfh5Tk31zYWFoBGAFSTtXmuA4Ir4gTzl2Ev5ME8HcJE4Av2GdT3wv9PZy3EMByakQ
-	jh7fg1H4bf8gghoS0TaQ05JUY03m62q5QgS+FB5jm44oDqA6Df0SOqPFeVBx9UBGEPhYx1npfmi
-	ivPQvbZnoCcAg21Ozx7tmJAYdFsxwZlyX+cmk8MifNA1OZjYkYt1ww9J7WgJY1nGh+ztTOj8ErE
-	jWGusYxTAKZeo/KiSxcsao0wByFQHs7q/OML/qX/M7xQxWlT2HPae+Y7VquyAXbBVpTyDZjzL1U
-	+fBW89Rc7Eyq+/p0DPz0THpmPg6wRLaP1GfnLT9
-X-Received: by 2002:a05:600c:3144:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bbeb84ccdbmr58430145e9.8.1796411613237;
-        Fri, 04 Dec 2026 11:13:33 -0800 (PST)
-Received: from [192.168.0.214] (watf-14-b2-v4wan-167243-cust699.vm45.cable.virginm.net. [86.19.74.188])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7166258f8f.10.2026.12.04.11.13.32
-        for <git@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 11:13:32 -0800 (PST)
-Message-ID: <a5d5d7be-9143-4161-8715-31bfe2a442e2@gmail.com>
-Date: Fri, 4 Dec 2026 19:13:32 +0000
+        bh=ijff54Y3hcT9hx65w9yV21NLI+zzQVob3BKP/W4HNd0=;
+        b=0DZTuK/6eV1xZoPkaij4JgdqFlXmLwaaqzWbTPCfQLXshOKgEkHSYhCv1dJY6cZ5Ch
+         oENPAOeKbjG5uJqou60bQuiRIPfSg5GkIDT+xPPfwVosihJp5PgMMsXns9A0Pge9T2Ap
+         eVVkteTqjRa5MpEWot/dWMsPd+Q6yMV1D5E9o/JZbz9UCsWaKr1buxrV/BTGHjRDuZk5
+         aMKjBr/S65gCmkWSVCzsgDi6PuAD8bbdhlQ3H3LPhmbTTNX6gwsGeFdBA6dWowmLIL53
+         GAu/GY/a26vnHyLAQYSK6b1FC7GtK501Hn+YesgLj29mfpOfQIYTZAaHIJaZRpb3jOtw
+         a+YQ==
+X-Gm-Message-State: APuU4Z+UQ/i2i4YmuWbzdydKvSGahWuvNdVEi3I1ur5E1ZE+pLcGwaZ5
+	4FboQLv1bqWDgAW/Yt2joGgHcghYYvNKN/sAsoROKE+VVGzBVXleE9J6V1Xokw==
+X-Gm-Gg: AZFdTZdMsRyXTKdngKVbdswHvCTBycwIX7BMBUWsZh76wdH91TftR0wIVqsGVD+rvgi
+	xPTFrR1hJRvuynEcNOaYQ3BVghmtmL0NHFC6SgAp1V1oLgK/SC49CfKv4vWigB6998iglMpSZjz
+	QL0nm75zdYVSkca1p+gzhzLs+h3asVZptmsnr5mTv0L4I1Zh+e7ixFjg1oyFXnQAWZCalojjI2P
+	jLH8cnl090rpJmMAYGFm/deriP0y6Luf0B5sDYmUF5Ovh58wyZXJbvb7A33NM0VlLKK+mkmP761
+	UiFHt/GQ3ts2HAzmM18n0+rcHLHpCijx487RhSPjaN9BgPVssDZVuSSXGYWQIDoeH30mI3eeYSS
+	7SgBIOZF2uTQPK7CSkkVGuweAMc3W3yBFiGa7Of4s3avqSJQZEm3mSGFotutLw/pi6dVXCKPKPs
+	IDTIyLH7iVNCEowMBLkGyWCZVJ9a4bYAAl5FVavfTmVzZq2GXSoQMlh96YoNhn2hmR44oJ4bUwK
+	tW1P6IdJbx98AJmXknVmcs1Mohw3wjEd6QOJeW1QE1j2cTIeBrM855lWVUZariuXDFvyAmC1Ns+
+	d+2yMUR3EIkwAUZtZNFyZtFAzsPmyeQInoV5HqkhpzZUsOBKx3IiKmxIcMWLxuw7/IcRJ3LfXDP
+	koDWVymd32FUwQc2LxWWgCA0=
+X-Received: by 2002:a05:701a:c9d0:10b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b5d7114b22mr2472479c88.36.1796413749579;
+        Fri, 04 Dec 2026 11:49:09 -0800 (PST)
+Received: from localhost.localdomain ([2601:645:c100:ab8f:a453:914a:6bd1:2a12])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm9375119c88.1.2026.12.04.11.49.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 11:49:09 -0800 (PST)
+From: Aman Ganapathy <amanganapathy@gmail.com>
+To: git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+	Neeraj Singh <nksingh85@gmail.com>
+Subject: [PATCH] commit: sync the index when committing with -a or pathspecs
+Date: Fri,  4 Dec 2026 11:49:07 -0800
+Message-Id: <20261204194907.48107-1-amanganapathy@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,46 +93,171 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: My summary of the Git Contributors' Summit 2026, was Re: Git v3.0
- timeline, was Re: What's cooking in git.git (Sep 2026, #08)
-To: git@vger.kernel.org
-References: <xmqqwlsei1pv.fsf@gitster.g>
- <76ac51df-cef8-c6a9-2610-8c21f03c6999@gmx.de> <xmqq4ifhgzvx.fsf@gitster.g>
- <5cc325c6-579e-4fed-7071-a3ff98d51ccb@gmx.de>
- <BEEE94B1-EEFB-48CA-8B45-EEDB10FE244F@gmail.com> <xmqqfqy4b7oq.fsf@gitster.g>
- <xmqqjymkqx9i.fsf@gitster.g> <6572a59d-e2d2-4930-bc32-add248529d48@gmail.com>
- <xmqqld70pg6f.fsf@gitster.g>
-Content-Language: en-US
-From: Daniele Sassoli <danielesassoli@gmail.com>
-In-Reply-To: <xmqqld70pg6f.fsf@gitster.g>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+When core.fsync includes "index", the expected result is that changes
+to the index end up synced to disk. Normally, this means that when
+files are staged or committed, "index.lock" is written, synced, and
+then renamed to "index". Implementation wise, do_write_index() only
+syncs it when the caller of write_locked_index() passes COMMIT_LOCK.
+That flag tells it to rename the lock into place, and ba95e96d4c
+(core.fsync: new option to harden the index, 2022-03-10) also uses it
+to tell the repository's index apart from temporary ones created for a
+single pass that don't need to be synced to disk.
 
-On 10/11/2026 20:47, Junio C Hamano wrote:
-> Daniele Sassoli <danielesassoli@gmail.com> writes:
->
->>>> You forgot to mention that the talk is scheduled for Tuesday,
->>>> November 10th.
->>> And then we no longer see that talk on the Schedule page anymore.
->>> Sigh...
->> Yes, unfortunately the speaker's had a last minute family emergency and
->> couldn't make it
->> to the conference nor present remotely.
->> It's unfortunate that this happened, but we'll try to have this
->> presented at other follow-up
->> events very soon.
-> Oh, very sorry to hear that.  Please convey my sympathy to the
-> presenter.  And thanks for relaying the news.
+"git commit -a", "git commit <paths>" and the interactive modes write
+the repository's index without COMMIT_LOCK, because the lock is only
+committed once the commit has been created. So the index is never
+synced, even though "git add" followed by "git commit" syncs it.
 
-Thanks Junio.
+On XFS, a crash shortly after "git commit -a" can leave ".git/index"
+empty, and every command that reads it fails with "index file smaller
+than expected". With "git commit <paths>", changes that were staged for
+other paths are lost along with it.
 
-Just as an update on this, Xing will now present his sha-256 work 
-remotely at the next GerritMeets.
-You can follow live at [1], events details at [2]. We'll upload the 
-recording to [1] after the talks too.
+Add a SYNC_LOCK flag that syncs the lock the way COMMIT_LOCK does, but
+without committing it, and use it where commit writes the repository's
+index.
 
-[1] https://www.youtube.com/gerritforgetv
-[2] https://tinyurl.com/gerritmeets-dec26-registration
+Signed-off-by: Aman Ganapathy <amanganapathy@gmail.com>
+---
+I ran into this while testing crashes with core.fsync=all. Here's a
+small repro (needs root and xfsprogs):
+
+    truncate -s 300M /tmp/disk.img && mkfs.xfs -q /tmp/disk.img
+    mount -o loop /tmp/disk.img /mnt && cd /mnt
+    git init -q repo && cd repo
+    git config core.fsync all
+    echo one >f && git add f && git commit -q -m one && sync
+    echo two >>f && git commit -q -a -m two
+    git status >/dev/null
+    xfs_io -x -c shutdown /mnt
+    cd / && umount /mnt && mount -o loop /tmp/disk.img /mnt
+    git -C /mnt/repo status   # "index file smaller than expected"
+
+I added the "git status" because crashing right after the commit wasn't
+enough, the old index survived. Some later command has to sync
+something, and "git status" is what you'd usually run next. With
+"git add" and a plain "git commit" instead of "commit -a", the index
+survives. ext4 doesn't show this, I think because of auto_da_alloc.
+
+I added a flag instead of reopening the lock in builtin/commit.c, since
+write_locked_index() already closes it. Happy to change that if there's
+a better way.
+
+ builtin/commit.c                      | 11 +++++++----
+ read-cache-ll.h                       |  4 ++++
+ read-cache.c                          |  2 +-
+ t/t7501-commit-basic-functionality.sh | 20 ++++++++++++++++++++
+ 4 files changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/builtin/commit.c b/builtin/commit.c
+index 36e47e18ed..5a89f96880 100644
+--- a/builtin/commit.c
++++ b/builtin/commit.c
+@@ -399,7 +399,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
+ 
+ 		refresh_cache_or_die(refresh_flags);
+ 
+-		if (write_locked_index(the_repository->index, &index_lock, 0))
++		if (write_locked_index(the_repository->index, &index_lock,
++				       SYNC_LOCK))
+ 			die(_("unable to create temporary index"));
+ 
+ 		old_repo_index_file = the_repository->index_file;
+@@ -424,7 +425,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
+ 		if (cache_tree_update(the_repository->index, WRITE_TREE_SILENT) == 0) {
+ 			if (reopen_lock_file(&index_lock) < 0)
+ 				die(_("unable to write index file"));
+-			if (write_locked_index(the_repository->index, &index_lock, 0))
++			if (write_locked_index(the_repository->index,
++					       &index_lock, SYNC_LOCK))
+ 				die(_("unable to update temporary index"));
+ 		} else
+ 			warning(_("Failed to update main cache tree"));
+@@ -462,7 +464,8 @@ static const char *prepare_index(const char **argv, const char *prefix,
+ 
+ 		refresh_cache_or_die(refresh_flags);
+ 		cache_tree_update(the_repository->index, WRITE_TREE_SILENT);
+-		if (write_locked_index(the_repository->index, &index_lock, 0))
++		if (write_locked_index(the_repository->index, &index_lock,
++				       SYNC_LOCK))
+ 			die(_("unable to write new index file"));
+ 		commit_style = COMMIT_NORMAL;
+ 		ret = get_lock_file_path(&index_lock);
+@@ -535,7 +538,7 @@ static const char *prepare_index(const char **argv, const char *prefix,
+ 	add_remove_files(&partial);
+ 	refresh_index(the_repository->index, REFRESH_QUIET, NULL, NULL, NULL);
+ 	cache_tree_update(the_repository->index, WRITE_TREE_SILENT);
+-	if (write_locked_index(the_repository->index, &index_lock, 0))
++	if (write_locked_index(the_repository->index, &index_lock, SYNC_LOCK))
+ 		die(_("unable to write new index file"));
+ 
+ 	path = repo_git_path(the_repository, "next-index-%"PRIuMAX,
+diff --git a/read-cache-ll.h b/read-cache-ll.h
+index 182fe0a08c..b5257b4a01 100644
+--- a/read-cache-ll.h
++++ b/read-cache-ll.h
+@@ -286,6 +286,7 @@ int is_index_unborn(struct index_state *);
+ /* For use with `write_locked_index()`. */
+ #define COMMIT_LOCK		(1 << 0)
+ #define SKIP_IF_UNCHANGED	(1 << 1)
++#define SYNC_LOCK		(1 << 2)
+ 
+ /*
+  * Write the index while holding an already-taken lock. Close the lock,
+@@ -305,6 +306,9 @@ int is_index_unborn(struct index_state *);
+  *
+  * If `SKIP_IF_UNCHANGED` is given and the index is unchanged, nothing
+  * is written (and the lock is rolled back if `COMMIT_LOCK` is given).
++ *
++ * The lock is synced to disk according to core.fsync if `COMMIT_LOCK`
++ * or `SYNC_LOCK` is given.
+  */
+ int write_locked_index(struct index_state *, struct lock_file *lock, unsigned flags);
+ 
+diff --git a/read-cache.c b/read-cache.c
+index 595497d14c..cabf9c54d9 100644
+--- a/read-cache.c
++++ b/read-cache.c
+@@ -3160,7 +3160,7 @@ static int do_write_index(struct index_state *istate, struct tempfile *tempfile,
+ 	}
+ 
+ 	csum_fsync_flag = 0;
+-	if (!alternate_index_output && (flags & COMMIT_LOCK))
++	if (!alternate_index_output && (flags & (COMMIT_LOCK | SYNC_LOCK)))
+ 		csum_fsync_flag = CSUM_FSYNC;
+ 
+ 	finalize_hashfile(f, istate->oid.hash, FSYNC_COMPONENT_INDEX,
+diff --git a/t/t7501-commit-basic-functionality.sh b/t/t7501-commit-basic-functionality.sh
+index d0af38df20..8c6977c6b7 100755
+--- a/t/t7501-commit-basic-functionality.sh
++++ b/t/t7501-commit-basic-functionality.sh
+@@ -786,4 +786,24 @@ test_expect_success '--dry-run --short' '
+ 	git commit --dry-run --short
+ '
+ 
++test_expect_success 'commit -a syncs the index' '
++	test_when_finished "rm -f trace2.txt" &&
++	echo sync >>file &&
++	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
++	GIT_TEST_FSYNC=true \
++		git -c core.fsync=index -c core.fsyncMethod=fsync \
++		commit -a -m sync &&
++	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
++'
++
++test_expect_success 'commit with pathspec syncs the index' '
++	test_when_finished "rm -f trace2.txt" &&
++	echo sync >>file &&
++	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
++	GIT_TEST_FSYNC=true \
++		git -c core.fsync=index -c core.fsyncMethod=fsync \
++		commit -m sync file &&
++	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
++'
++
+ test_done
+-- 
+2.39.5 (Apple Git-154)
 
