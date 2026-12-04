@@ -1,118 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399483;
-	b=e0W0X/gxZ5uzMXw/lPdc+EjpVQootfgL3le43yMOpQqJI0l7QguXKQiNnh9WqqByjHVG
-	 83VdcyoRXtmWWjpPb7/RN7/4GT6cnZMJd4KhrwLo8/e/T6Y+UWG5ns4+Yu1EVZpyZPRri
-	 67HKzzo5LYL2z7igL/EZnEiNiqEN0u42HpU+IlpOSnrbuTr/WhTymnokUHFg5kYYPlkhh
-	 2OQ4ivy5a1566DmTLfsH9PEtro58JOx7Wz8TwMWcbgpdZA/a7DT7E0ZKsP5rNYfA8Flr8
-	 Y3Ot3FLNznBfzlNXjXQZdKkK696MbVXKiT/0BmmCc6N3BcprZg+UjmLWWXRB9O48ykA==
+	t=1796399486;
+	b=BuQqKzGJMMj9RrQ0u6FYLDz915h9c/YJyaelO7dIkoZnVr3dd5UCOO03Y5OxGEt2Ezw5
+	 cR1ayFpHDWy6QZ+Z+sYSxBb20n2YW/F3zUaAZca/vIAVlgDgOTUAnW/2jAjYPfCjLY3KB
+	 LYZndmBxju+vq1CJ24AkGkmhKJ9iiLhlF9fLh+e+IEarRoo+aHz6cA5NvcwQ673h32iDH
+	 V1sGrzP2//tTp7B1wo5M8e/OWotF9o6ZK1AU2IHQbQ7sGPi1CfU0zG/FOBcw++f97PuYP
+	 ksM7bsnLR+GaXgNnKl3UmY0cEUjWZ6EBYkedABh8YE2mInO5WiYv3J5eyqR5q3Q6oyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399486;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=r97m47LmYoKnY9By9agqvjjHzwzFxis7XcQBGc/KRqU=;
-	b=f+W1JxXFASMs7CwK69Q3P0xv/ystsIeD3maWo+9SRsO8t6Fk63CM9/0CKnQNjqDbJgVr
-	 dAhuzXflMdxoq3lj5cRbwhJaxlkPhOTc07fpXhdWRMbKFq7O3cGwKS7VaHowu+by4LLPt
-	 XdteiPo6dDLtrNrArnZQQUid5XhWa9IkRuohlY9pcLHvtQ87a3qGXi9XJWseM76MgVpVG
-	 nG9vWS6bR9ZAeE8FcfqBJhTMsTt5IvOYk7NCU67yV3+sd4ba6QWLmDXjp+WUpC1Fz7CaE
-	 PjnbSkYDbXUtOurwrIbbwlIvgvfVPc2BUX8rD5AyZFQ5bdmuFzAN3VOJOpvy2rAwEbg==
+	bh=kGjkIa7GN8dMxA2kE2NlIh+RaF4ixspo8otFi0RPq9U=;
+	b=cDRnmha+rB1zOHgH6wrtAgO2aYzypR7GElskcK3a7jpE36GLmaCJiJZhd2VhGvPn8cgx
+	 nS/IL5TogkYyO3cSCq1v2qP0kJkrjCIDmIcz8DNbo3tlGg+C1Upb0JGxp4Nw3ekZjtyiS
+	 tZx3L21qW7YTHXzFV9fkpQUC1kOnIXrQKaYQb0YXxIHWHqGhsyl/A6lzu3D+cy0CdH+Af
+	 hhLSI53j9XTjQP9Ya6E3U15tjeVK9vh3CWi4Bz90HXaYVyKKbIfBzQg3dKX39986B/byJ
+	 buumGqjX4P+BsYat+Wux6Q9ZMH2BUbi5WV119ftQ6BaivcRWbPObv8KmIA1kK9SX70A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=fPwAX2nv;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TcTPFbOX;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="K/BrNrYU";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqTALWDw;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDEB606A32C
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 15:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDEB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72632606A32C
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 15:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72632606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=fPwAX2nv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TcTPFbOX
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 03CBF1400152
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 10:51:22 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=K/BrNrYU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqTALWDw
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id A8DD8EC2B16
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 10:51:24 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:51:22 -0500
+  by phl-compute-03.internal (MEProxy); Fri, 04 Dec 2026 10:51:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796399481;
-	 x=1796485881; bh=r97m47LmYoKnY9By9agqvjjHzwzFxis7XcQBGc/KRqU=; b=
-	fPwAX2nvpGSLianazNtgIJg1YVJbf1riAju3vDntmW/vNiCUO3oSayMuTS1wRWzX
-	uSSlGVQF027P2EDqPTypqwcsEIm8XF9e/4L8s07SP2fUhzxiaVl+bGiHgZ8J5r33
-	hnh6kSHa3y6f/dXukDTokA3A5jPqwiDqvwOx30Xv8EEsvbt/I8P5btBYBQAGjCQn
-	IDEz75ruHAiamXfN97Fz/AdHO4B47pZru34TNA34fiwPFmxsXwT1MOsK3eihnQfv
-	oiNQgSOGnPZngNIwTl8GnJZ95ZujSW/jTRU5kIW7vbql+SVTdFl/skJYU2tGFX2l
-	tXl8z/n9BzdrYyAyP6Ej3w==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796399484;
+	 x=1796485884; bh=kGjkIa7GN8dMxA2kE2NlIh+RaF4ixspo8otFi0RPq9U=; b=
+	K/BrNrYUzIhmyVhdbBiSvI1oy9Pb1HGhqhFDq730LMDshYFPdPgod8oLaTzI/MsP
+	J5GXE08Fferkvq9vS2rrs9OSvBUT1Qv7/ES6qL+lOC2yHDmA26qjYit6MGzM1xUW
+	b0sjB7s/9lACs5YKrCfre8yha/Eyt3sUzNZ4SMNcJPz1Qeyv5EJNSGncwO0E2th3
+	HZp5snTNQ8B8g2cVkbztV3szAdowJUrwMGKkuxQTszaA2+lRGzZ125PuMJME2PKG
+	kX2GBD0lfGGQB0YWIAOF+CDA9rfFSwralBugXVah/kGC526ZbrMEBezyVZpNYcYY
+	dPT1rBry0PBzDrfVDcmiMg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796399481; x=
-	1796485881; bh=r97m47LmYoKnY9By9agqvjjHzwzFxis7XcQBGc/KRqU=; b=T
-	cTPFbOXS1CqxIaYxwlH8RU3liegjNufRu5U4+avV3jsdS6qo6GA18+4vB9QSNtTG
-	qPXiPODtISO0dAtGur9oT5OOUIf7iSLvl6XAoUdzNv6aZDQ/l6a8a3MlIq/Hx9n9
-	/z3IHfKCldxeo24PvImP6U8ZLfKET6bMhFn0IeAAhDneGnHeltcwXBwDYgw6+XUS
-	3XEJNb2SAXb+AVHmPfX1gDTYgLUhdfOKz3tOGfpL5v8Y2of64ZG4AvizDpeyMyfw
-	eSLr+J4lmNZWMrKXjyK3YUh+F1P9WLU7gfxYFO1TKp6oQtZ/ANiQJF4ddXWZnqp0
-	itO1zr08XBHb2iimst3/Q==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796399484; x=
+	1796485884; bh=kGjkIa7GN8dMxA2kE2NlIh+RaF4ixspo8otFi0RPq9U=; b=q
+	qTALWDwpkgzsurGOx94HR9+SD7rAWyOnMqJFukoG018qokgCNYOmA2GIyu6Hfo/R
+	fglmZ4gTJQEGyYhXQeWVaB5S1ijX4GqbLPzSiXm1Rcg4n9RjNGwdhlV1volX5YlG
+	Z5BLlhQoVGx/eBnvdNkZ+z99V0DTc+VEB0rqG5jviuYLeilMwV699eCy4CuSiMyB
+	4IvHlsBizv+haWp7Yit2lCEpQUk1+9ICwGDstdwKsBffeJ0S3WMv2308jvaQ/0Cl
+	QdRpxUNNfelC6XjMYIsE7bDDjzELf7N6GTEfA+WBI0uxc1FoarPX87mdI6mex+Y+
+	vzop4YDmKTaCMVT4SUISQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796399481; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796399484; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:DlxxABSV+acv5Bo/IG0EY7Ti1pe/C6hCgcjvJvpWnk5eYUk
-	BIuKNtfG0p/2hpmL49n7BSjXJHKs5J5sftxDnPxsKLMshWw/ynm5mPKd7LTqu7F2
-	NWqPG89XltvnFM1KETCK7Enw7pJvW3lpwkctbVEt9q2sG9SmBZ8lV7t52h/0zocd
-	R3aVmxRdKG50tisrM1szTQp0PGbtpKSMPlwBTv8wh8PxDoAFGdHp/oQwy7qDex8u
-	2lQhU2HG2oJQlKS07GQ9l56/jNP/RaJ5GHSxbsLrN0Hr0RfPsViliYz+/CsriTSL
-	F3GbJeg0aCOpPLEqZasINhJuM1B70mZCwrdLUpw==;
+	s=fm1:rsa-sha256:fMHtqroXJ3yJt9aolJHUWzmN+rhLBVxgc29oGWVPECJKwo1
+	EyoSSoe1HKrmc7dBCuSNNpuSSDigWUzwx06swW7wEmvmiA+SuFPHUkXzGCErSPSx
+	rd7s3qaT6MDSC11DYoH1oxpzrD90P1fOZtNQnfu6P3DJhra0cbNq8pzOXsztko0j
+	smwatbTT//Jui3jZdeWCDvyBCjNabC/RzBf2nnMS06THaS3CtLfutEx5nRpDHD6u
+	J1FWyNRsQ4lE3DTccgImitqv02ZWoITdwOYEiEfrB36wjr4uX1JTldjEF030RqGG
+	sFDZwUwc0OkHaMADWZwNYaItP0IlwUxcaNDQTdg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:fBSg5lE7s2qhwDQSNnJMoHmUNfnei5g8lXH+aNTpwBo=:h1TF5Al/lLEevuaD/NLOWhDHZLtvjV8MsTnlszNBpJY=;
-X-ME-Sender: <xms:eeESa7rZLJ4WMYgYe4qB3swiuBvaE2IZY6FIXlea9n1Pi5-XNVmxxg>
-    <xme:eeESa8nkzU5PyYjjz3jMKIoeeLT0iG-RyIOuJnYWFpWqfbBcRha9uXtZ74jdXZr9g
-    AKFNbl8MF_HMM4cpRnoWB3lxiLGPFN4wxMpmDAvAg0n2LOReDd15Ko>
-X-ME-Received: <xmr:eeESa91qpTw52kJ4xD2x5-HiKnaKzZTb3veP0qULeOIbXznZ4FFkxDmZefm9NYmILylSog>
-X-ME-Proxy-Cause: dmFkZTGbgwO97OFZss+ItW9joxMs6k9UW3t7TUlqDGXTENznLbZxAD0j+o95fYKp3qMMoH
-    na9sAZqzscZjALm1ba1vZjM3jeuYiTTZrg012Vm/ZSTbpZ5NeQ9B55oOjUw4LqJn7Zdweb
-    SfUrqTf4krgF4Z5OM5HgJVjgXTLZyFS3vb9SflSGBV2JghUuIFIzsmZf2Hjqb8MU5eK3C5
-    FXlN742EUdIAlcf/+/A+Qa/flKkGbyjpIuLh/i2OphhNn2ZcslIuFTZO6SL9vu2gJKjqCJ
-    hYF+GFotnKadifC7j8CG4rE8kt3wQERxVk54z+i89Soslf57T4qm2OIdOPlPdXqFt5RAp3
-    eW7VVGoeR0i8jC6cXLRzRym+WQITug5B9cVLYTK0GCmDlbMDKAePVjWmV990RvqdGuJVB7
-    EgpW0JZJGpLlLfUNn+7+yZj6VHQN0+gHknWYpC5uuGPA8IgL789gAK7f2F/Wik9L7PCxex
-    nZLHB9lx+mF7d9KfMd02w6l0pNhIM6UtXUaszAc477bc9DGs4C4xRXF/xYZedS3Mc/1nus
-    L2UK1XnzqVna4HKJSqB6LrewEuVEhCJI7r6Ftsw2ZM+6dyksyyw3ef+SWRKwVux22r3Le3
-    X3L6Z6ryR6BvA7xG5WGIU2yEPgQeL+GhtUwsuazJ5RC6g2aVWdP1i76uqyhw
-X-ME-Proxy: <xmx:eeESa0CPogIJt7TVbXUTL8T_uaHekZlBgmHC0piMCWXAAsahKxtsjg>
-    <xmx:eeESa6xzD1z8NVA1EmW41s5Cvfmn-9tZuiRSsMSmS4KbDgxWAR5osQ>
-    <xmx:eeESaym1u6At2bP3ICAIDawta6W4DeQcVG3goIsKN8hRAkDtvOW0JQ>
-    <xmx:eeESa_EBerOQKh-G7dgalmRuo7cB4jGzsDeNFrcnZRYtoN7iewFaog>
-    <xmx:eeESa7IuWTsZ-q15tO_x4nOccq6brvN6RmPbLu2icGDgLCahx4UwT2Td>
+Message-Instance: m=1; h=sha256:RcZEH2VImNAfvJthv+aPx1KzHybYU31vEEY5AzZrbf4=:tVkGiXuvNjL8HhOKRHIKXQqYrFCztRJVHIG0IIA6HtA=;
+X-ME-Sender: <xms:fOESaxJV6feNAvU8pUnQD3YSPY-Svx3VZHJfVBhvM3TrVYs9skPaZQ>
+    <xme:fOESa0F5_987Qyu3wanwrq_x5pZY8ACkVUNq1aRl18rzrOhXS0tYBhKUXfYJZXNn5
+    4Pjf4KB_ILQx1qYq9h4kYdqbuGPf4SmHwPMmOFTxisXeyEBF53wTcA>
+X-ME-Received: <xmr:fOESa_VxxYi3pJoPA8jztWFAFDMWPS2XwmIRhjVR8QliVgeqQQ7iH4wEyUqmRh1QZyteTg>
+X-ME-Proxy-Cause: dmFkZTFoXauDEVcOMWQqHHd+wx64fNYkUGi36v7891BhZ4inwFEr/bCyjMMIzo661nl+Ie
+    Lv8lY+h6cYIKTOglU/puFpHWvcTJvrXuqRSzgufftr6ONtByV054Qk06W7br86Vz7E+SJF
+    aQxr6n4DwPc6f5CFu8ATF6lVuGkG1XW1oSjzMf9zD6JTq6I03a26SbPmqmxi1DO9mLsckC
+    tGiSlxPKsPuShS+Wxg2f/zutL4KujbksTCHEq1GVEaqXYm55HbPeJhL78CgxoltCUNGI3F
+    TwEvfkJOducjitMpD0oqYW2HUqI/alZkpYxaL2DgVu0WX+6wk62tQz3ilHbGg1cKZstuLb
+    WYap6ymkQ4+5Shcd7nqKk5LsVsCKK+W+rahs8On300TN9PMxOlS9H0+UcqrwZcQdFyIlpu
+    10uT1FjuA4pKrIYEvEsDDXKM9oOERINYCK/jALJ5fHNWU3T7ZJDonRLqBbVbmKN3rNHXvt
+    VjqtBBuE+99SJEwKlWf7+uWhN+sluz3hAn1wdEjKCX68qyyjJgar9t17WLah3miTcKb629
+    LyzAoNd/zZgaD2mCE1VLPVLoQaXnIAGedjPbYtyu3hb5dhObBDYz8Qosxyu7lpaikoR8OT
+    5C4lPnde6Ra57ZYd3RKrPox7JFXlYFBWjlaYd5lk8FLYumUqRpaOmse4+MAA
+X-ME-Proxy: <xmx:fOESa3gkxYwGQ-ElJk0WE12Mu0CQAYaMpmSKZy_uMN3ziDoqWrWgBA>
+    <xmx:fOESa4RMeV5y3rPYCnHTYkWPFY6cS7yFZqDKWBQ2EsUen-mjqE91Ew>
+    <xmx:fOESayEZv_etdXZvDGuTaSYTtXVYk78K-XVTpMT6GCJGlX_4QKQ7PA>
+    <xmx:fOESa4liXATdPKCyqC2GS6XUC7Yo4NjKSmCNWwR5Q0wADCXXPbbdKg>
+    <xmx:fOESa-qBqzAKZTR1A1F2WaoQz7wvi7SjhViALW_DYHMpADEzkETWz8oN>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <git@vger.kernel.org>; Fri, 4 Dec 2026 10:51:21 -0500 (EST)
+ <git@vger.kernel.org>; Fri, 4 Dec 2026 10:51:24 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id afc23e74 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
+	by mail (OpenSMTPD) with ESMTPSA id 9d0046da (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
 	for <git@vger.kernel.org>;
-	Fri, 4 Dec 2026 15:51:20 +0000 (UTC)
+	Fri, 4 Dec 2026 15:51:23 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Fri, 04 Dec 2026 16:51:06 +0100
-Subject: [PATCH 3/8] odb: add ability to pack individual objects
+Date: Fri, 04 Dec 2026 16:51:07 +0100
+Subject: [PATCH 4/8] builtin/objects: introduce command to pack objects
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,96 +124,639 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-pks-objects-builtin-v1-3-155ec19bdbae@pks.im>
+Message-Id: <20261204-pks-objects-builtin-v1-4-155ec19bdbae@pks.im>
 References: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
 In-Reply-To: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
 To: git@vger.kernel.org
 Cc: 
 X-Mailer: b4 0.15.2
 
-The function `odb_generate_pack()` is the backend-agnostic way to
-generate a packfile. As all of its current users want to perform a graph
-walk given with haves and wants as the boundaries it does not yet have a
-way to pack only those objects that have been explicitly named.
+Regardless of whether or not an object database backend uses packfiles
+itself on the storage layer, it still needs to have the ability to pack
+objects because we use those on the transport layer.
 
-Introduce a new `NO_WALK` flag to plug this gap and implement it for the
-"files" backend. This flag will be used in a subsequent commit.
+Our current solution towards generating such packfiles is the old and
+venerable git-pack-objects(1) command. Unfortunately, that command has a
+ton of options that are highly specific to the "files" backend. This is
+mostly because git-pack-objects(1) is also used for git-repack(1), so it
+has options to write cruft packs, honor kept packs, only include loose
+objects, explode unreachable objects into loose objects and other stuff.
+But none of those options matter at all for the transport layer, they
+only exist so that we can perform maintenance for the "files" backend.
 
-While at it, drop the unneeded empty line that we used to pass to
-git-pack-objects(1) after "--not".
+Now we could of course try to partition options in git-pack-objects(1)
+into those that work with generic backends and those that don't. The
+result would thus be that we simply error out in case we see an option
+that is not supported. But it wouldn't exactly result in a nice user
+experience when roughly half of the options don't work at all in a
+specific repository.
+
+Instead, implement a new `git objects pack` subcommand. In contrast to
+git-pack-objects(1), it only supports generic options that are relevant
+to the transport layer. Other than that the command works mostly the
+same: the user feeds a list of objects and boundaries via stdin, and we
+then generate a pack containing all of the interesting objects while
+excluding the uninteresting ones.
+
+The only other major difference is that instead of recognizing "--not"
+to toggle between interesting and uninteresting objects, we accept a "^"
+prefix that marks any given object as uninteresting. The input is thus
+stateless, which is overall easier to reason about.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- odb.h              |  6 ++++++
- odb/source-files.c | 24 +++++++++++++++++++-----
- 2 files changed, 25 insertions(+), 5 deletions(-)
+ Documentation/git-objects.adoc |  79 ++++++++++++-
+ builtin/objects.c              | 189 +++++++++++++++++++++++++++++-
+ t/meson.build                  |   1 +
+ t/t5380-objects-pack.sh        | 254 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 513 insertions(+), 10 deletions(-)
 
-diff --git a/odb.h b/odb.h
-index 72d322b3b2f..06ff7b8d3d0 100644
---- a/odb.h
-+++ b/odb.h
-@@ -672,6 +672,12 @@ enum odb_generate_pack_flags {
+diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
+index 23422b5bd24..32569627055 100644
+--- a/Documentation/git-objects.adoc
++++ b/Documentation/git-objects.adoc
+@@ -5,11 +5,12 @@ NAME
+ ----
+ git-objects - Low-level access to objects
  
- 	/* Do not use bitmap indices when computing reachability. */
- 	ODB_GENERATE_PACK_DISABLE_BITMAPS = (1 << 5),
+-
+ SYNOPSIS
+ --------
+ [synopsis]
+-git objects
++git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
++		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
++		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
+ 
+ DESCRIPTION
+ -----------
+@@ -19,12 +20,82 @@ This command provides low-level access to objects.
+ COMMANDS
+ --------
+ 
+-No commands are supported yet.
++`pack`::
++	Generate a packfile from the object database and write it to the
++	standard output stream. The boundary of the object graph that shall be
++	packed is read from the standard input stream, terminated by
++	end-of-file. Each line must be one of the following:
+++
++--
++`<rev>`;;
++	A revision that denotes a tip of the object graph. Objects reachable
++	from any of the tips will be part of the generated packfile.
++`^<rev>`;;
++	A revision that denotes an edge of the object graph. Objects reachable
++	from any of these revisions are expected to already be available to
++	whoever consumes the pack and will thus not be packed.
++--
+++
++With `--no-walk`, each line instead names a single object that shall be packed.
++It is not valid to specify any edges in this case.
+ 
+ OPTIONS
+ -------
+ 
+-No options are supported yet.
++The following options are understood by the `pack` subcommand:
 +
-+	/*
-+	 * Do not perform an object walk and instead treat the wants as the
-+	 * exact set of objects that shall be packed.
-+	 */
-+	ODB_GENERATE_PACK_NO_WALK = (1 << 6),
- };
++`--progress[=(none|standard|verbose)]`::
++	Specify how progress is reported on the standard error stream. With
++	`none`, no progress is reported at all. With `standard`, progress is
++	reported while computing the packfile, but not while writing it. With
++	`verbose`, progress is also reported while writing the packfile. If
++	the option is given without a value, `standard` is implied. Defaults
++	to `standard`.
++
++`--include-tag`::
++	Include unasked-for annotated tags if the object they reference was
++	included in the resulting packfile. This can be useful to send new tags
++	to native Git clients.
++
++`--shallow`::
++	Optimize a pack that will be provided to a client with a shallow
++	repository. This option, combined with --thin, can result in a smaller
++	pack at the cost of speed.
++
++`--shallow-boundary=<rev>`::
++	Denotes the shallow boundary that shall be used when computing object
++	reachability. When given, any shallow information of the repository
++	itself is ignored in favor of these objects. Can be given multiple
++	times. Pass `--no-shallow-boundary` to reset the list of boundaries.
++
++`--thin`::
++	Create a "thin" pack by omitting the common objects between a sender
++	and a receiver in order to reduce network transfer.
+++
++Note: A thin pack violates the packed archive format by omitting required
++objects and is thus unusable by Git without making it self-contained. Use `git
++index-pack --fix-thin` (see linkgit:git-index-pack[1]) to restore the
++self-contained property.
++
++`--delta-base-offset`::
++	A packed archive can express the base object of a delta as either an
++	object name or as an offset in the stream, but ancient versions of Git
++	don't understand the latter. By default, 'git objects pack' only uses
++	the former format for better compatibility. This option allows the
++	command to use the latter format for compactness. Depending on the
++	average delta chain length, this option typically shrinks the resulting
++	packfile by 3-5 per-cent.
++
++`--filter=<filter-spec>`::
++	Omits certain objects (usually blobs) from the resulting packfile. See
++	linkgit:git-rev-list[1] for valid `<filter-spec>` forms.
++
++`--walk`::
++`--no-walk`::
++	Whether to perform an object walk. With `--walk`, all objects reachable
++	from the given revisions are packed. Otherwise, the generated packfile
++	contains exactly those objects that the given revisions resolve to.
++	Defaults to `--walk`.
  
- /*
-diff --git a/odb/source-files.c b/odb/source-files.c
-index 8b1df3e559f..d0947a08e10 100644
---- a/odb/source-files.c
-+++ b/odb/source-files.c
-@@ -1124,6 +1124,18 @@ static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
- 	struct child_process *cp;
- 	FILE *in;
- 
-+	if (opts->flags & ODB_GENERATE_PACK_NO_WALK) {
-+		if (opts->flags & (ODB_GENERATE_PACK_THIN | ODB_GENERATE_PACK_SHALLOW))
-+			return error(_("cannot generate thin or shallow packs "
-+				       "without an object walk"));
-+		if (opts->haves.nr || opts->shallows.nr)
-+			return error(_("cannot limit the packed objects "
-+				       "without an object walk"));
-+		if (opts->filter_spec)
-+			return error(_("cannot filter objects "
-+				       "without an object walk"));
+ GIT
+ ---
+diff --git a/builtin/objects.c b/builtin/objects.c
+index 2af0f65dacc..fc2a9759da6 100644
+--- a/builtin/objects.c
++++ b/builtin/objects.c
+@@ -1,22 +1,199 @@
+ #include "builtin.h"
++#include "environment.h"
++#include "gettext.h"
++#include "hex.h"
++#include "list-objects-filter-options.h"
++#include "object-name.h"
++#include "odb.h"
++#include "oid-array.h"
+ #include "parse-options.h"
++#include "replace-object.h"
++#include "strbuf.h"
++
++#define OBJECTS_PACK_USAGE \
++	N_("git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]\n" \
++	   "                 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]\n" \
++	   "                 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>")
++
++static void read_pack_boundaries(struct repository *repo,
++				 struct odb_generate_pack_options *opts)
++{
++	struct repo_config_values *cfg = repo_config_values(repo);
++	struct strbuf line = STRBUF_INIT;
++	int save_warning;
++
++	save_warning = cfg->warn_on_object_refname_ambiguity;
++	cfg->warn_on_object_refname_ambiguity = 0;
++
++	while (strbuf_getline(&line, stdin) != EOF) {
++		struct oid_array *array;
++		struct object_id oid;
++		const char *p;
++
++		if (skip_prefix(line.buf, "^", &p)) {
++			if (opts->flags & ODB_GENERATE_PACK_NO_WALK)
++				die(_("cannot exclude revision '%s' with '%s'"),
++				    line.buf, "--no-walk");
++			array = &opts->haves;
++		} else {
++			array = &opts->wants;
++			p = line.buf;
++		}
++
++		if (repo_get_oid(repo, p, &oid))
++			die(_("bad revision '%s'"), line.buf);
++		oid_array_append(array, &oid);
 +	}
 +
- 	CALLOC_ARRAY(generator, 1);
- 	child_process_init(&generator->cp);
- 	cp = &generator->cp;
-@@ -1151,7 +1163,8 @@ static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
- 		strvec_push(&cp->args, "");
- 	}
- 	strvec_push(&cp->args, "pack-objects");
--	strvec_push(&cp->args, "--revs");
-+	if (!(opts->flags & ODB_GENERATE_PACK_NO_WALK))
-+		strvec_push(&cp->args, "--revs");
- 	strvec_push(&cp->args, "--stdout");
- 	if (opts->flags & ODB_GENERATE_PACK_THIN)
- 		strvec_push(&cp->args, "--thin");
-@@ -1205,10 +1218,11 @@ static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
- 		fprintf(in, "--shallow %s\n", oid_to_hex(&opts->shallows.oid[i]));
- 	for (size_t i = 0; i < opts->wants.nr; i++)
- 		fprintf(in, "%s\n", oid_to_hex(&opts->wants.oid[i]));
--	fprintf(in, "--not\n");
--	for (size_t i = 0; i < opts->haves.nr; i++)
--		fprintf(in, "%s\n", oid_to_hex(&opts->haves.oid[i]));
--	fprintf(in, "\n");
-+	if (opts->haves.nr) {
-+		fprintf(in, "--not\n");
-+		for (size_t i = 0; i < opts->haves.nr; i++)
-+			fprintf(in, "%s\n", oid_to_hex(&opts->haves.oid[i]));
++	cfg->warn_on_object_refname_ambiguity = save_warning;
++	strbuf_release(&line);
++}
++
++struct cmd_objects_pack_data {
++	struct repository *repo;
++	struct odb_generate_pack_options *opts;
++};
++
++static int parse_progress_option(const struct option *opt, const char *value, int unset)
++{
++	struct cmd_objects_pack_data *data = opt->value;
++
++	if (unset)
++		data->opts->progress = ODB_GENERATE_PACK_PROGRESS_NONE;
++	else if (!value)
++		data->opts->progress = ODB_GENERATE_PACK_PROGRESS_STANDARD;
++	else if (!strcmp(value, "none"))
++		data->opts->progress = ODB_GENERATE_PACK_PROGRESS_NONE;
++	else if (!strcmp(value, "standard"))
++		data->opts->progress = ODB_GENERATE_PACK_PROGRESS_STANDARD;
++	else if (!strcmp(value, "verbose"))
++		data->opts->progress = ODB_GENERATE_PACK_PROGRESS_VERBOSE;
++	else
++		return error(_("invalid value for '%s': '%s'"), "--progress", value);
++
++	return 0;
++}
++
++static int parse_shallow_boundary(const struct option *opt, const char *value, int unset)
++{
++	struct cmd_objects_pack_data *data = opt->value;
++
++	if (unset) {
++		oid_array_clear(&data->opts->shallows);
++	} else {
++		struct object_id oid;
++		const char *end;
++
++		if (parse_oid_hex_algop(value, &oid, &end, data->repo->hash_algo) || *end)
++			return error(_("not an object name: '%s'"), value);
++		oid_array_append(&data->opts->shallows, &oid);
 +	}
- 	fflush(in);
- 	if (ferror(in)) {
- 		error(_("error writing to pack-objects"));
++
++	return 0;
++}
++
++static int cmd_objects_pack(int argc,
++			    const char **argv,
++			    const char *prefix,
++			    struct repository *repo)
++{
++	const char * const objects_pack_usage[] = {
++		OBJECTS_PACK_USAGE,
++		NULL,
++	};
++	struct odb_generate_pack_options pack_opts = {
++		.wants = OID_ARRAY_INIT,
++		.haves = OID_ARRAY_INIT,
++		.shallows = OID_ARRAY_INIT,
++		.progress = ODB_GENERATE_PACK_PROGRESS_STANDARD,
++	};
++	struct list_objects_filter_options filter_options = LIST_OBJECTS_FILTER_INIT;
++	struct cmd_objects_pack_data data = {
++		.repo = repo,
++		.opts = &pack_opts,
++	};
++	struct option opts[] = {
++		OPT_CALLBACK_F(0, "progress", &data, N_("verbosity"),
++			       N_("whether progress should be reported"),
++			       PARSE_OPT_OPTARG, parse_progress_option),
++		OPT_BIT(0, "include-tag", &pack_opts.flags,
++			N_("include tag objects that refer to objects to be packed"),
++			ODB_GENERATE_PACK_INCLUDE_TAG),
++		OPT_BIT(0, "shallow", &pack_opts.flags,
++			N_("create packs suitable for shallow fetches"), ODB_GENERATE_PACK_SHALLOW),
++		OPT_CALLBACK(0, "shallow-boundary", &data, N_("rev"),
++			     N_("cut off history of the pack at the given shallow boundaries"),
++			     parse_shallow_boundary),
++		OPT_BIT(0, "thin", &pack_opts.flags,
++			N_("create thin packs"), ODB_GENERATE_PACK_THIN),
++		OPT_BIT(0, "delta-base-offset", &pack_opts.flags,
++			N_("use OFS_DELTA objects"), ODB_GENERATE_PACK_OFS_DELTA),
++		OPT_PARSE_LIST_OBJECTS_FILTER(&filter_options),
++		OPT_BIT(0, "no-walk", &pack_opts.flags,
++			N_("do not include objects reachable from specified objects"),
++			ODB_GENERATE_PACK_NO_WALK),
++		OPT_END(),
++	};
++	struct odb_pack_generator *generator = NULL;
++	int ret;
++
++	argc = parse_options(argc, argv, prefix, opts, objects_pack_usage, 0);
++	if (argc)
++		usage(_("command does not accept positional parameters"));
++
++	if (pack_opts.flags & ODB_GENERATE_PACK_NO_WALK) {
++		die_for_incompatible_opt2(1, "--no-walk",
++					  pack_opts.flags & ODB_GENERATE_PACK_THIN,
++					  "--thin");
++		die_for_incompatible_opt2(1, "--no-walk",
++					  pack_opts.flags & ODB_GENERATE_PACK_SHALLOW,
++					  "--shallow");
++		die_for_incompatible_opt2(1, "--no-walk",
++					  pack_opts.shallows.nr,
++					  "--shallow-boundary");
++		die_for_incompatible_opt2(1, "--no-walk",
++					  filter_options.choice,
++					  "--filter");
++	}
++
++	if (filter_options.choice)
++		pack_opts.filter_spec = expand_list_objects_filter_spec(&filter_options);
++
++	disable_replace_refs();
++
++	read_pack_boundaries(repo, &pack_opts);
++
++	ret = odb_generate_pack(repo->objects, &generator, &pack_opts);
++	if (ret < 0)
++		goto out;
++
++	ret = odb_pack_generator_finish(generator);
++	if (ret < 0)
++		goto out;
++
++	ret = 0;
++
++out:
++	odb_generate_pack_options_release(&pack_opts);
++	list_objects_filter_release(&filter_options);
++	return ret;
++}
+ 
+ int cmd_objects(int argc,
+ 		const char **argv,
+ 		const char *prefix,
+-		struct repository *repo UNUSED)
++		struct repository *repo)
+ {
+ 	const char * const objects_usage[] = {
+-		N_("git objects"),
++		OBJECTS_PACK_USAGE,
+ 		NULL,
+ 	};
++	parse_opt_subcommand_fn *fn = NULL;
+ 	struct option opts[] = {
++		OPT_SUBCOMMAND("pack", &fn, cmd_objects_pack),
+ 		OPT_END(),
+ 	};
+ 
+ 	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
+-	if (argc)
+-		usage(_("too many arguments"));
+-
+-	return 0;
++	return fn(argc, argv, prefix, repo);
+ }
+diff --git a/t/meson.build b/t/meson.build
+index 1cf1d95f70b..7e270f8457c 100644
+--- a/t/meson.build
++++ b/t/meson.build
+@@ -647,6 +647,7 @@ integration_tests = [
+   't5334-incremental-multi-pack-index.sh',
+   't5335-compact-multi-pack-index.sh',
+   't5351-unpack-large-objects.sh',
++  't5380-objects-pack.sh',
+   't5400-send-pack.sh',
+   't5401-update-hooks.sh',
+   't5402-post-merge-hook.sh',
+diff --git a/t/t5380-objects-pack.sh b/t/t5380-objects-pack.sh
+new file mode 100755
+index 00000000000..ae43ae57c23
+--- /dev/null
++++ b/t/t5380-objects-pack.sh
+@@ -0,0 +1,254 @@
++#!/bin/sh
++
++test_description='git objects pack'
++
++. ./test-lib.sh
++
++packed_objects () {
++	git show-index <"$1" >tmp-object-list &&
++	cut -d' ' -f2 tmp-object-list | sort &&
++	rm tmp-object-list
++}
++
++test_expect_success 'setup' '
++	test_commit A &&
++	test_commit B &&
++	test_commit C &&
++	git tag -m annotated annotated HEAD
++'
++
++test_expect_success 'unknown option on stdin causes an error' '
++	test_must_fail git objects pack >/dev/null 2>err <<-\EOF &&
++	--frotz
++	EOF
++	test_grep "bad revision .--frotz." err
++'
++
++test_expect_success 'invalid revision causes an error' '
++	test_must_fail git objects pack >/dev/null 2>err <<-\EOF &&
++	does-not-exist
++	EOF
++	test_grep "bad revision .does-not-exist." err
++'
++
++test_expect_success 'invalid shallow object ID causes an error' '
++	test_must_fail git objects pack --shallow-boundary=garbage >/dev/null 2>err </dev/null &&
++	test_grep "not an object name: .garbage." err
++'
++
++test_expect_success 'pack with wants' '
++	git rev-list --objects --no-object-names HEAD >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack >wants.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack wants.pack &&
++	packed_objects wants.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'pack with haves' '
++	git rev-list --objects --no-object-names HEAD ^HEAD~2 >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack >haves.pack <<-\EOF &&
++	HEAD
++	^HEAD~2
++	EOF
++	git index-pack haves.pack &&
++	packed_objects haves.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'revisions are accepted in multiple formats' '
++	git rev-list --objects --no-object-names HEAD ^HEAD~2 >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack >formats.pack <<-EOF &&
++	$(git symbolic-ref HEAD)
++	^$(git rev-parse HEAD~2)
++	EOF
++	git index-pack formats.pack &&
++	packed_objects formats.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'shallow boundary limits the object walk' '
++	tree=$(git rev-parse "HEAD^{tree}") &&
++	{
++		git rev-parse HEAD &&
++		git rev-list --objects --no-object-names "$tree"
++	} | sort >expect &&
++
++	git objects pack --shallow --shallow-boundary=$(git rev-parse HEAD) >shallow.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack shallow.pack &&
++	packed_objects shallow.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'thin packs can be generated' '
++	git objects pack --thin >thin.pack <<-\EOF &&
++	HEAD
++	^HEAD~1
++	EOF
++	git index-pack --fix-thin --stdin <thin.pack
++'
++
++test_expect_success '--include-tag packs annotated tags' '
++	{
++		git rev-parse annotated &&
++		git rev-list --objects --no-object-names HEAD
++	} | sort >expect &&
++
++	git objects pack --include-tag >tag.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack tag.pack &&
++	packed_objects tag.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--filter=blob:none omits blobs' '
++	git rev-list --objects --no-object-names --filter=blob:none HEAD >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack --filter=blob:none >filter.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack filter.pack &&
++	packed_objects filter.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--filter with abbreviated blob limit is expanded' '
++	test_seq 1 400 >large.file &&
++	git add large.file &&
++	git commit -m "large file" &&
++
++	git rev-list --objects --no-object-names --filter=blob:limit=1k HEAD >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack --filter=blob:limit=1k >limit.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack limit.pack &&
++	packed_objects limit.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-filter cancels a previously-given filter' '
++	git rev-list --objects --no-object-names HEAD >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack --filter=blob:none --no-filter >nofilter.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack nofilter.pack &&
++	packed_objects nofilter.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'invalid filter spec causes an error' '
++	test_must_fail git objects pack --filter=frotz >/dev/null 2>err </dev/null &&
++	test_grep "invalid filter-spec .frotz." err
++'
++
++test_expect_success 'progress can be disabled' '
++	git objects pack >/dev/null 2>err <<-\EOF &&
++	HEAD
++	EOF
++	test_grep "Enumerating objects" err &&
++
++	git objects pack --progress=none >/dev/null 2>err <<-\EOF &&
++	HEAD
++	EOF
++	test_must_be_empty err
++'
++
++test_expect_success '--no-walk packs only the given commit' '
++	git rev-parse HEAD >expect &&
++
++	git objects pack --no-walk >no-walk-commit.pack <<-\EOF &&
++	HEAD
++	EOF
++	git index-pack no-walk-commit.pack &&
++	packed_objects no-walk-commit.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-walk does not peel annotated tags' '
++	git rev-parse annotated >expect &&
++
++	git objects pack --no-walk >no-walk-tag.pack <<-\EOF &&
++	annotated
++	EOF
++	git index-pack no-walk-tag.pack &&
++	packed_objects no-walk-tag.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-walk packs multiple objects' '
++	git rev-parse HEAD HEAD~ "HEAD^{tree}" HEAD:A.t >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack --no-walk >no-walk-multiple.pack <<-EOF &&
++	HEAD
++	$(git rev-parse HEAD~)
++	HEAD^{tree}
++	HEAD:A.t
++	EOF
++	git index-pack no-walk-multiple.pack &&
++	packed_objects no-walk-multiple.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-walk with duplicate objects' '
++	git rev-parse HEAD >expect &&
++
++	git objects pack --no-walk >no-walk-duplicate.pack <<-EOF &&
++	HEAD
++	$(git symbolic-ref HEAD)
++	EOF
++	git index-pack no-walk-duplicate.pack &&
++	packed_objects no-walk-duplicate.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-walk with empty input generates an empty pack' '
++	git objects pack --no-walk >no-walk-empty.pack </dev/null &&
++	git index-pack no-walk-empty.pack &&
++	packed_objects no-walk-empty.idx >actual &&
++	test_must_be_empty actual
++'
++
++test_expect_success '--no-walk with --include-tag' '
++	git rev-parse annotated C >expect.raw &&
++	sort <expect.raw >expect &&
++
++	git objects pack --no-walk --include-tag >no-walk-include-tag.pack <<-EOF &&
++	C
++	EOF
++	git index-pack no-walk-include-tag.pack &&
++	packed_objects no-walk-include-tag.idx >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success '--no-walk rejects excluded revisions' '
++	test_must_fail git objects pack --no-walk >/dev/null 2>err <<-EOF &&
++	HEAD
++	^HEAD~
++	EOF
++	test_grep "cannot exclude revision" err
++'
++
++test_expect_success '--no-walk with missing object fails' '
++	test_must_fail git objects pack --no-walk >/dev/null 2>err <<-EOF &&
++	$(test_oid deadbeef)
++	EOF
++	test_grep "unable to read $(test_oid deadbeef)" err
++'
++
++test_done
 
 -- 
 2.98.0.rc0.245.g55e557da3a.dirty
