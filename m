@@ -1,90 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395041;
-	b=F7mDLQpzrucvlrb/WT0S3NeEVkJNoABr+/N51LMIFwfcfx3qVe65pA90tyte+fBOtLUj
-	 scexwgTwSSGEAwRtQQBl+zWrWXUxMKD4xh5UvcCdPo3cwDds6EoU+6eZ04cJTSu9gvkMZ
-	 PUeyIupBnFS8nhHh17vo8dS4cC2mzXlUDV29c4eFYH6fb4UC68BaBy6lGvG4r/2mhS5ks
-	 2GBPtE14pBjF1XEHLWPXihtACb3NVgrakjQBH9WLIRplhpbVaQ18LDXoX8kOOcMVBglTJ
-	 SiKSwZcacFxh8UVef1d5WPfQ/tOKPJpDahX2wn4dC//XwBDGRZ5W0izRGpNOMDV2qVA==
+	t=1796395185;
+	b=ILgbiu3tfLlEklj+BOxUzB6ptanWmvdrKTdQBLJlApj88HQxasIwA8654lg73ubBEowg
+	 A1q8Z6t5smas3olb3waYDs5dFsJWgOrVSNHTEZzOwt5T/keK2BuaVSMom3VN8TlgMcyDO
+	 +UbwbeZuajLVgz+BsNMwnHRSZL3Lka0gUKQxhwV1xm1LIIzdWN5Tx87+IOyIlp8zsuxSf
+	 qk63Y9LXCBviHrUeJkRJXXi/DEENTXvqfJEQTsNZp7r94/vhqTc4F6mZyza3uWmfJzD/B
+	 j5VvkjjBN5w1I58oJ8MX4jyCmVse6ujbrfZdtPo8MPE0g6i+gfwfpP+ZWjrwA6L4Inw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=Xc/3B6hpmQPjs93CheQUn6GYhs+zIlkKrQ916R4jOp4=;
-	b=rzvuaNL5JCBrs0FGlHf92MIkc2D3tCxNnwt6zOuxaNJPtRFjQtAXk4bLIDgfma+NGLtR
-	 koHls3kkiHwF9mRlLHL4gqkEpIRPjq34cxHpc+EITZw7+eaLkEfIdzJY6MjzfSVSPsGGf
-	 UE1/pE/o8mMb7H1nrrtbxVYzGLWWE80ddUSpvphr4CktHXn/JOwS7YhECFyUyoYXlHQGp
-	 W3XB8fI4lRX0VN/MudomzXeDl5wGeFpV0jnnqbIAuuz9dg7mPTCmtLQlJPnewooTi29qg
-	 kOWyo7kl5Vo6Q/6JbZAKySKI446kvJsVqk5Fbnkm+sNHxOalCqkXCrpUQDJw+jDKqsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395185;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DcYsa7CxI+go+5wWYGULP1XvAFn0HnF3VE+7Cm8EuwQ=;
+	b=CZuHuApfVfNfjmUEt6l1sDYMTFRow9N5wM3n3InaHVzFC/9uJYepeSUTRql/L0mIJnK6
+	 SRDsFaNvml8QZu0Z/bgG4CUXAUlO4X+jYApQ9gWvqr3zeXqrikWCQ1NdCbIpgKpO2bjLf
+	 v1KabnJH/yqNwbUSqNEwau1yuRDZJljt2EA968JU3XFWjlBTeT+4b2uuyLb4NK2UjuPwb
+	 RQh9wpH4eyD7RoyKU8XxAMmXCuKNVIu24HsLUrNTliaD9mKqHikDCEdOChURAVXV27mp/
+	 z7biUhVvKJednFoXQrxMff4H+MnwweK/MUrd2suBfdveqwAG0i/ow/njX1xjTehP6qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pj0ZhKEU;
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=nCjUYsJT;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l66pf33G;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FC0606A32C
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 14:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FC0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8805F606A322
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 14:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8805F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pj0ZhKEU
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso8345931fa.1
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 06:37:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796395039; x=1796999839; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Xc/3B6hpmQPjs93CheQUn6GYhs+zIlkKrQ916R4jOp4=;
-        b=pj0ZhKEUOgM3PeDwosMqC6I2+J7MpdCRhsBBBYOA9lzgTtuZI3IIeO/KSqw4Cg2q+S
-         kbuef5I3K/atB96dhY7QTaWbfeQEQk2vReLnjZbiQTGG5BWN5OcsmOYGzlxXSSEEr0H1
-         gOT8n44xaC3Z1iYQzihFhUH2xa/fRQeSLLDF6nP1be8pruJKHBS8dm2pVkrHB5r2Zdor
-         twp/LBnL6+fnZuXwZDg6pZz3zf4TXiYWlNO9FUoNI0/JcUtjtvjFCiT87oDmVDKv1G0K
-         SPmSojH0tvUMsh8quFyntjc0ejY/+HTJHmBaqd7VLdFpsDAmFH6jh88EUQxRCs3ZuRXc
-         /lPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796395039; x=1796999839;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Xc/3B6hpmQPjs93CheQUn6GYhs+zIlkKrQ916R4jOp4=;
-        b=OBKgQbnvzVFrkmJQH9aVdtaHbfcGOk85ZzVWoFal6xibZpoeBq83//Xb9FPJoe/0N/
-         rGn53bstsHS39+BCoC2QDiFGTfCJ7xmiNcpSzE/wBgrT68kY7w3q6OcguZ1MJ14jEuAc
-         VnW991UTAobBF6EHElcWDtszVfyH8B4pY8BwhgZ0VZCAan4tLPmOSbRxEdE+RL9nL2wc
-         XescpJm2t0zar8LpomYwNpwQe4RI5GDFHXvJfF78TGn1E+1X9zgEaMCcNyUXYtKDShiw
-         ic5s2CG3rRbzGWPWU/YjCYKvn7NGLlMwcltVYUOU+6Ger8ZIVWLQuxXRvw73S+IBa7Q4
-         8VIw==
-X-Gm-Message-State: APuU4Z+wc8lH8ju0bOdx504dtjyLaclDS6zZeJ23/fXpe9GRsKrJwufT
-	5OrZggGpuRqyyJsYbJ6Q46r48bYFbZQB80aAvQ8zBcWtzLJenMgHvI6p+FrZgQ==
-X-Gm-Gg: AZFdTZe3WAYHOi42Ymh4U7Dq2ohbz/Hv/XxjarPZFzBhKNXqXOqV6MvPUg+g6U39/oi
-	f0k8VkTZHDsjZ1Sqx7Aw9SRpNohXRro4Fc4ZUSGuCgDyy8cdErD5v/5Nh5TgTAWRYA5NgpL/GCI
-	0mrUHFg6JI8IKAa7a0rM+xpiJKeAATkSFrIo5D3Te8F4XwIYm8cNipPvC2H+VVWAni2A+YDRPZI
-	/ncbQDGyiGHmJikWgPOB75epT/wXUKRF8PuQISUJe+rNdJCJXmYcMtmrYUWz9TettQFOahFLIqA
-	W+NpUtvLHqmosE9/VBEMOUMey1GcBIQqG4R5Kq50D1sKDF3I1V80hf3nqr+m/J6E3FAObluy65j
-	Hm1BfovP71q6u+mKHCePUB1KCicit/GTtTwsXdiDveymzaYo+6slvdkCVS9Znt2hosns3F4Dxcq
-	hk01LTPsvolnzADB+APflcCwF+QkyGCMYLjrP8in6StiV79iZ8ZisE2Glk+wa4N8mzbZFyWMj0M
-	QJTWLtUkh+AnnhWnMu0azkltNVcOR3NlZS08nRRc8VJxQHHeMiYzf4tgKh6B030qroLq8i5OWk5
-	p2XuMfMJqeqm4MqRqGkKZ6kq0lf2EPgJm4JmAomk/0PUjVKlkGgE
-X-Received: by 2002:a05:651c:a333:b0:3ab:3d02:d03d with SMTP id 38308e7fff4ca-3b004477165mr5746441fa.13.1796395038899;
-        Fri, 04 Dec 2026 06:37:18 -0800 (PST)
-Received: from [127.0.0.1] ([20.102.47.89])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00829cfecsm4085771fa.2.2026.12.04.06.37.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:37:18 -0800 (PST)
-Message-Id: <pull.2348.git.1796395037799.gitgitgadget@gmail.com>
-From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 04 Dec 2026 14:37:17 +0000
-Subject: [PATCH] cache-tree: do not start an ODB transaction for repair-only
- updates
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=nCjUYsJT;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l66pf33G
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id A67B1EC02E9
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 09:39:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Fri, 04 Dec 2026 09:39:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796395183; x=1796481583; bh=DcYsa7CxI+
+	go+5wWYGULP1XvAFn0HnF3VE+7Cm8EuwQ=; b=nCjUYsJTYsNGnkR3IC5wJpZY4l
+	azObD7EI/ewW08murhLDIoZUke/+QztR8MgHQcoUI5dgIISxopuBYRpIcwCq2Phz
+	3dj9pMfUanKs19DHKKhArtJrpF6OFJUurUjw0g7wXKzVGDOQw1+mHHfSH/1owHeY
+	BfkwpkVQhJuxOF59GVW4mjAmFEeKlhchIBtr/Z4nUtD0DnQudmunIrLZl2HZAToP
+	Web68kNl0er/mj1O4m3Ztu8Cca8CszKd+BRGbNl/yNlhoaOrQvNfbffZgmHkJU/z
+	12tgeC4A/XlwdG/TI6MKSY9lN284xrB8t6pOSIGThSzYEXqUViSjoeGo0ccg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796395183; x=1796481583; bh=DcYsa7CxI+go+5wWYGULP1XvAFn0HnF3VE+
+	7Cm8EuwQ=; b=l66pf33G0RLI2vodCKAv2MIEvy0P+aivHh+vCdDXKkfLxLDw3vO
+	kvAH5dCZFK/jSAbXy1fa2fyWPA1si0zJmajiyalilhUiDGcvFSBY2d6DXMh7s7P0
+	oobfwxFN95tGMEJKnCp+DR3bW8NXTS3pz3k1tNA8CaJcERhh55CBmfGKDN7IWBgT
+	VxfKV9VC0HloDPcSLKx4B6eDyL9b9HK4LpP21JGjL0j2c7QutWcvIz+3Ur0dB3DO
+	JCecdxTPomLW13qER4TiHKVgUXh2IHpJpG2WDcw/UnK6O5T2hM8ZaRaxIOO5G84/
+	GfdD0EBJm7c82gjKgTqFZDMkomydqcarUEw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796395183; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:WicGGL0QxXJdiMjqjOGwy4i461Tl8ZF6phXMZl/5/x5Rm8j
+	rsJYvxny3LiNccCQAxLRB8dVDOZg55EOzK2plP+ceOo9RWvrbI+DnBxNUspafNBO
+	n4/MT9q76YlMNjmwxUHauqHLWuU6h3LxrLMarBSiDH6AjsWeShXbizeUiXiPHFeI
+	rO363uEzcVu/X8rqjbRiNFzMICvx7qyvRzwd17bs12nc7k1dqvSdWe+zJufOZ3tG
+	OIoeldhAF9W2MCIb9TZCKSeLhJoepI4C2pL/aVzUO1Gm5OfUjjGK//fInz4RPnn+
+	nPx9h2VBLUzM+ujSdNwee1+5uuY0qY1EDUJOISg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:m3THL5EFFfnTZkuHxIi6W9TqJBSevfWrEvJTTC6PZzU=:yMXUhxlDvvecElbcreSYzhnxFJv8ahwMVQhbZbtljSk=;
+X-ME-Sender: <xms:r9ASa7W6dFtIzdXfIbbXD2djzutIQT3RyAQS0NyNSpI2B-8LI6YPtw>
+    <xme:r9ASa7AUIJe1CiA1k0G7A5VBGB6YvP4QyKW_9_9jPPpkaNKBb58qoucLZLUeMWFcS
+    eTheQ4wH7D_5vBRJ7IZ9_GCg09nH1cB4I1VKojilLwv-uG-cX1EskI>
+X-ME-Received: <xmr:r9ASa0z3_BHwvn1d02LouDXcgMstLdC7EM3SI812F5lAM2lBYhxYYv_odOAgMCjI-9xqEQ>
+X-ME-Proxy-Cause: dmFkZTFsQ3n7t1LZ9PbtTCfyFpjkq4YTYZFaQsOos8dUKKw6fhGmuWUqZ6nteHgELPwZrd
+    Mewe17ZQms5FygawtG8+Bd77eRYbI0eazKFyFKO29uZ+X7Vqi0Ul922kC4aDPniaP6Me/t
+    OsBqmU670P/l80niQARbIXnACwDqyhQt7np1NLLgmECvdyuh7fdD0/9O3nm3vU77rW/nt3
+    xR3dlq0TEeOk6witAe7eDkKhXk5RFLx12Ci58EfWUUL1U4j8EOrdt2QSEBE+cekbWVzhnr
+    tF0RvQ/++G74hhWjCQ6CFfDaRrcXqHfQvh3OykfiFvlmpd1voCqeBC1zlnCzfNjah5lVb6
+    nJQyVtSk0ICo7h5h8KmVlMQWNjMIsxH/uMcvW+Mtzr/c8sYuUqkSICwQKzNEpNn7w9xXVk
+    e9nneX1o5yDwvl4HnjXrcqLA+8jFciLRJrckEAfX8UUSSjoCVRxhCQsZkxqQUf2gRow3y0
+    GS9PY7udtmFqsdtyWGcLJGQF95YyBKVIq8KSCpVzwYKN4s30OeGY68t2KSpOwWC2ouBzJl
+    l8pnPjzFmWJwKaWrHp8bSjCFXFSGhpm2gE04uUilKma8Pk1Che275ulHHHXTXuk64cOpC4
+    ByicI7f4pnTIGY8aJM35XON6N1Ydmxe9VAYDk8tVvGw/6q7T3vjthxHuLJTQ
+X-ME-Proxy: <xmx:r9ASawAXvrm5TCKpRo1pvPghODeKLmdGwYiqDUXqAMKvjSuBGpoiCQ>
+    <xmx:r9ASa5ZG-3yRf40dGqG4jXHRkuuGZtZKSNlsZbUbDII8NZEVRSb3-g>
+    <xmx:r9ASawhTQSm70yde9zk49gNSyYO6jhLjaMAbWtzq4V5cLrVvak8ztw>
+    <xmx:r9ASaz6UnCpbrGZBgzUnhHNrf3C2HI8_lJ6vCPBk9ZkjQmccenw49A>
+    <xmx:r9ASa_e3zXT7qiYMLa0iGaJCYOZ5GILtCNwi-huPhZfzJWCeibKLQMKe>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 09:39:42 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 1a85ddbf (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Fri, 4 Dec 2026 14:39:41 +0000 (UTC)
+Date: Fri, 4 Dec 2026 15:39:38 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Scherzer via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Daniel Scherzer <daniel.e.scherzer@gmail.com>
+Subject: Re: [PATCH] reftable: document first ref block start for version 2
+ headers
+Message-ID: <axLQqkSn0BE19bWq@pks.im>
+References: <pull.2507.git.git.1795482172751.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,88 +123,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <pull.2507.git.git.1795482172751.gitgitgadget@gmail.com>
 
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
+On Tue, Nov 24, 2026 at 01:02:52AM +0000, Daniel Scherzer via GitGitGadget wrote:
+> From: Daniel Scherzer <daniel.e.scherzer@gmail.com>
+> 
+> The existing documentation assumed that headers were always 24 bytes, which
+> is no longer the case following the introduction of version 2 headers,
+> which are 28 bytes. Update the "First ref block" section of the reftable
+> documentation to indicate that the offset for the start of the first ref
+> block depends on the version of the file header.
 
-Since e928a32355dc (object-file: create ODB transaction temporary
-directory eagerly), every ODB transaction in the "files" backend
-immediately creates `<objects>/tmp_objdir-transaction-XXXXXX/pack`.
+Yeah, indeed.
 
-The `cache_tree_update()` function begins such a transaction whenever
-none is in flight, even with `WRITE_TREE_REPAIR`. A repair never writes
-objects, though: it only hashes tree buffers and checks whether those
-objects already exist. Because `unpack_trees()` and `git checkout` both
-request repair-only updates, a checkout can now create and then remove a
-temporary object directory for nothing.
+> diff --git a/Documentation/technical/reftable.adoc b/Documentation/technical/reftable.adoc
+> index dd0b37c4e3..b277c4afe2 100644
+> --- a/Documentation/technical/reftable.adoc
+> +++ b/Documentation/technical/reftable.adoc
+> @@ -256,11 +256,12 @@ First ref block
+>  ^^^^^^^^^^^^^^^
+>  
+>  The first ref block shares the same block as the file header, and is 24
+> -bytes smaller than all other blocks in the file. The first block
+> -immediately begins after the file header, at position 24.
+> +bytes smaller than all other blocks in the file for version 1 headers, and
+> +28 bytes smaller than all other blocks in the file for version 2 headers.
+> +The first block immediately begins after the file header, at position 24 or 28.
+>  
+>  If the first block is a log block (a log-only file), its block header
+> -begins immediately at position 24.
+> +begins immediately at position 24 or 28.
 
-On Windows without `core.longPaths=true` (which only exists only in Git
-for Windows so far, anyway), that is not just wasteful. The `mkdir()`
-refuses paths of 248 characters or more on that platform.
+Yup. We already document the two different header versions a couple
+lines before this hunk. For those wondering: the additional four bytes
+are used for the hash ID, which is "sha1" or "s256", respectively.
 
-As a consequence, Git for Windows' `t7429-submodule-long-path.sh`
-started failing when Git for Windows was rebased onto v2.98.0-rc0. The
-object directory of the nested submodule is 214 characters long.
-Appending `/tmp_objdir-transaction-XXXXXX/pack` goes over the limit, and
-the checkout fails:
+In any case, the changes look good to me, thanks!
 
-  error: unable to create temporary object directory in
-    .../objects: Filename too long
-  fatal: failed to start object transaction
-
-Since that operation does not need to write any new objects, skip the
-transaction when repairing, and keep the transaction for updates that
-write trees. Obviously, the latter would still fail, but we do not test
-for that in Git's test suite, and addressing that is a longer story
-(involving upstreaming the `core.longPaths` support from Git for
-Windows, something we'll need to do _some_ day, but not during the `-rc`
-phase of v2.98.0).
-
-Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
----
-    cache-tree: do not start an ODB transaction for repair-only updates
-    
-    I needed this (in addition to many other fixes) to get Git for Windows
-    v2.98.0-rc0 out the door.
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2348%2Fdscho%2Fcache-tree-vs-odb-transactions-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2348/dscho/cache-tree-vs-odb-transactions-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2348
-
- cache-tree.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/cache-tree.c b/cache-tree.c
-index 671d4165bf..3c86144cd1 100644
---- a/cache-tree.c
-+++ b/cache-tree.c
-@@ -525,7 +525,8 @@ static int update_one(struct repository *repo,
- 
- int cache_tree_update(struct index_state *istate, int flags)
- {
--	int inflight = !!istate->repo->objects->transaction;
-+	int start_transaction = !istate->repo->objects->transaction &&
-+		!(flags & WRITE_TREE_REPAIR);
- 	struct odb_transaction *transaction;
- 	int skip, i;
- 
-@@ -542,11 +543,11 @@ int cache_tree_update(struct index_state *istate, int flags)
- 
- 	trace_performance_enter();
- 	trace2_region_enter("cache_tree", "update", istate->repo);
--	if (!inflight)
-+	if (start_transaction)
- 		odb_transaction_begin_or_die(istate->repo->objects, &transaction, 0);
- 	i = update_one(istate->repo, istate->cache_tree, istate->cache, istate->cache_nr,
- 		       "", 0, &skip, flags);
--	if (!inflight)
-+	if (start_transaction)
- 		odb_transaction_commit_and_finalize_or_die(transaction);
- 	trace2_region_leave("cache_tree", "update", istate->repo);
- 	trace_performance_leave("cache_tree_update");
-
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
--- 
-gitgitgadget
+Patrick
