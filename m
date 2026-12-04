@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389095;
-	b=eImvW1ES46k34z6R+JsfZNkio/lc8V5msWWDotab/QUbk8QhFJJWO7lR1RWkUgwyOUNX
-	 Yf1V0CymRuq3LCXh/t5S9rcx5b2xryD7tj/3ilFU5oADK9ivQK4R774mNrDVwOJujPKqd
-	 V7IcwZgvn81X1tE7mBFeannZ2y5frAZJdoH9LucDNymCRglfbsoSy+nutYF9geieD7Tcq
-	 35QJibvzY52wiXXcf6Ndj1l9QgX3qGHnKfPGgfRtr/mapA4FM9/ADAv2Q6iM5vTaWtaNG
-	 58bYskvz9M2ysiL6Yz+AufC4EQ0lOARN3uNqV8aEr2B5jxDjDSVidwMefDNOvvl1ShA==
+	t=1796389096;
+	b=v0OwHi7sTgXuEitXwFP3cH15dPsSAuhY7KN9uHsf9C8gTbeQlx2o5tMlLmw4100C4CBI
+	 Xfq+tDtJ5e/Q9KKcZaPfD8k1B+h5l49YOLGKr8NzxiktsKC+l1d3lcnVFPgESws6soMI+
+	 AbNJbXkT+l2H2FsRJgEGBRA8HLhJ0TOUnx9INh5TY6Sdb7CUOPAi6JE/6rNHRE+Cfeely
+	 eJubJWkWK3K/2GVCksBHDAC3OOjD9HJTeDhNvvVUNiAhDpCw/gMZTqfKPby7mL5ccQk4h
+	 AlMIY3q/NDfg0K9bA71U4fyzotPfidgZHOO6205qQF1QOfxfA6dRcIoP+d54EUK9NUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=bkbEghDu3gpm8U3Rzz8kUaw2lYqcE9/mTiXsF7lyzBY=;
-	b=J1oYLNUgsL4mOW4dcUfOdsG10+sbyD+xvHJuBQdWP0aAs0sT0q7V38JyQ5kn2Jqk7J9y
-	 NHUPNOZr6IxgswNMvxvELxeL4yFK6Afi5CO4C/QgEgH0ZP5n9OfYWBDVrMMK3jAyJlWhE
-	 oL/jSKp/okJ+gHI2sdIwcJN7vy8wLmprVBlVOqqUsxSgFRI1fn5xDz48ur8dQvtBAolhv
-	 J2j7quAHH2C+Xbk6k5lyj/NvrsMXaH/uoQGEmQfBiYbwbN4oSI2RZoL8xz1MVST2U/VLe
-	 YGsHnoHmLYT4lq7Imuz3uvftTlpKJ4cKO3mvo6wel1+Q9LLqTkDDOZNaiCqEZ3+9EYg==
+	bh=Oa+J//Dv+4Dzdu/avxmTCwmzD3lGICP/yQrhSH28DTM=;
+	b=irgB0qsPg1Jz4B8rvQ4Ovk5sNvpbxKJiGd2wK2rwr3a2QwvOHNgV0frcyyhLQ/gWE2iY
+	 tVufb4O8F24riIXE1JUgGKzoHjVb7GHw/vtg41eomStpqPdct4m6n7XmBmV2K1u6dK8Al
+	 cHjhCrhctKbytqmAhPm1UxCLhBRcnS+gDNlctSo4RHpzKbE0GxJ2PC2fjUe6q2v4sSUW6
+	 AI744HIoDU3857q/QDJbEAqo1V4EGra52aklauxUQmHspDU9HmSJTZvoPTcwHOfNsJWQj
+	 Q5YOhzlNKQLgTxNcWhhtbvVRT5ZcSxtVUbKPSlBomLkNQeThjNlIoWUL3WQFAzzDkLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iq1fUi7I;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqGLwduM;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04985606A339
-	for <git@vger.kernel.org>; Fri,  4 Dec 2026 12:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04985606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DA4606A684
+	for <git@vger.kernel.org>; Fri,  4 Dec 2026 12:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DA4606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iq1fUi7I
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a070781f63so475472b3a.1
-        for <git@vger.kernel.org>; Fri, 04 Dec 2026 04:58:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqGLwduM
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso447226a91.0
+        for <git@vger.kernel.org>; Fri, 04 Dec 2026 04:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796389094; x=1796993894; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796389095; x=1796993895; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=bkbEghDu3gpm8U3Rzz8kUaw2lYqcE9/mTiXsF7lyzBY=;
-        b=Iq1fUi7IURK+iwbayB5CFvGzW2tYBQPSY8WCMzGH8R8YIEYN/7ckrFBOE81fBRmy4b
-         UKt47/P/toEC3j8zOBszLRIaRIXSoGaEQwcfoZ/cvLi3nNAflobxh7bglXpDeOSRbSTz
-         NHcG/DWnCOHJKCIBzGztJkTy0atT4nkJvtKsk9s7Xi0RSjhhavgQZOwsEniZ7YwkGcqP
-         p3y+hhCbQFgl1PqG6D07nHXgRWaY+I2tTwoZ6Bd+rYKVqYF7RzXkWQlyX9dbT16Urhue
-         g1oW1Riqy4Ae6isvKT3XYMyQN0FZAcm1blhyN/af+ajkOj+Xz/V8B8YAA9gkQsNxBjVZ
-         Xi9w==
+        bh=Oa+J//Dv+4Dzdu/avxmTCwmzD3lGICP/yQrhSH28DTM=;
+        b=oqGLwduMS7GcDsqiFOxtD3FYFR377OEW2vxY2bT+BW3ZoN0lls/7bg4wU01nR6xCbA
+         jMWLwb3TODlAOT7pZ6OOZ4UbvehYctOcLiCd8jkJCV9KUTz4sO+4+waqv8IeCimSz9/8
+         fPsuvouqgmPUCaH6atwN8b1MPk8NlrmRod5es2NBFmhbRB+xIwWRAy2hUL+SBDcI4n3A
+         sD5f36yHIBHex9yKrbL3aElck9HO05KafQ7Jw6VS56qnf7h4rz6RQNwzw3nCcWaxRUEk
+         iSMsH3saRGH6SITVY9mKSABPxblhU4OsNAQnyyFUUUqaFbEzVfqtwqX8lCcytnQci3uS
+         9q2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796389094; x=1796993894;
+        d=1e100.net; s=20260707; t=1796389095; x=1796993895;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bkbEghDu3gpm8U3Rzz8kUaw2lYqcE9/mTiXsF7lyzBY=;
-        b=F6dh3UwxwtMJejsImf7eixoLkdtmz6yOVDcdqptxT5319Ry4uoC3FuQN44eW2NfNV6
-         bkMzHrDKz8W2E4B6qDTUpEp87gmIGY5MrYVIB4KJGH2a2hbCat5vziJbBBXx+tVLg7hV
-         V2iRTOGV+NUVkqi2jlqFEff9YdtbW4PVcZ/SjXz7La7aEI3/Bo8SOmQgI+Y5IkDviozv
-         9xEJALPyO2hNaYHo4+Tl7BOx8Rh7Iwp8V2vkLeqMb5vP5eRPBDs/V7Dt42t3hGlPoRDW
-         M6Qyl1gSXMLK05x3J9QWUXoW1emCUg4pWA6NceOmQRdYBTiZIHuGUlGprUc3jRg5Np/k
-         wH7w==
-X-Gm-Message-State: APuU4Z9CkPqhIfApG6qCRmdKqElFOzYhTFrHkc4CrIRo8GXXFcpx/xvg
-	Fz3xRP1C26I5DYHqe8P0w6Lt75FCT7GGFyfXe7+R3l61ANJ+A8BGs9xFmOiXAQ==
-X-Gm-Gg: AZFdTZc7P61stns8nLu9OZ7pKDm+DECRP2fno/V8iW0wrVR+AkknIKkajP9SiAVcpQj
-	VdDIslLSTKmF/rHEiqKEaqyki2kJpaOi29+aVAkkWSxm7ci66tSq+5pfsH8vFjlmOjwRJb0P6vB
-	9nX7vjw6eglw3aihx2OCN5B8JyLpvjg57c3WRFjS2CksN1RHvDU+6M95pbHtPZY1jHGnjJmwv7u
-	YdehYUYayBNi8XbdfIkG0DIvQUXsrC4YKo6ChqjR7SQdcOVOsjAbntjf2JgnSv7KvYcIqlqfft/
-	j5E2LmFMYATZvVCcOQSxqn7yJjinoWNlekjFEH5XhD28rj+qNmyutxpuKfBM2dAI5kRV38tuUYe
-	hzQ5leY+kLtdx+VtmurXgQkm+eY8y6eODfU4B4RT5V4lUhbZ0h0wExcoocqs8bgGF3iAo0BFnE+
-	t8qyEDZd/7dYpnRuFeDjD8qukSpomFZUrzK1Tf5LSX+ZnJl22Y0yaAHNaqSn64RgqEBLzwKJHQ5
-	EX+t9AWz147liFY9n0mzvXTsE/GmFvK9Ee7U7JjGX2RWZW1bOwQzAtpTXhO+hFhlc5UtkmnXTRu
-	xVniC6Q87VFRs7O13LV2Oo9KSA9TuxY6Bw==
-X-Received: by 2002:a05:6a00:9519:b0:891:6aeb:84fc with SMTP id d2e1a72fcca58-8de2d12f91emr1669549b3a.22.1796389094239;
-        Fri, 04 Dec 2026 04:58:14 -0800 (PST)
+        bh=Oa+J//Dv+4Dzdu/avxmTCwmzD3lGICP/yQrhSH28DTM=;
+        b=Lrf8k4PbureDd+x30Bzz8kc8lCK63I9Jk+zOzuatTRByO9uSez96HU3pbKz2ng0QtZ
+         /U6npV7FTR9lyOJkPImkRdS2ve7P4z6hjix0rVDgyEhHVVDCseG0HHfHdKMGWkw1LuY7
+         XpunrEfM++z3kWO8e0uyrSs5HVaMcUHwISPte4uGjZLDWF4Q+CjYrUXOpMWOvY9wRdax
+         xos6R60bwpKc30r7cUJ5PaIyC/i9+OMK4IFjLCr6yQclUnCf9cKRsz8iQFyA4jso4rNE
+         3IFZ/jINjghVUynL9lXu+GEGTgdJMsukEsERxZDi9iDaqtrsWcHNOkCYkYZIhh2p6DF7
+         5sIg==
+X-Gm-Message-State: AB4q+uEui0fdijNIM6FQhsC9DVjaD7sHIOITrlJxXRfD9ySzsCuqzbTH
+	4CwdaJg5LFli7Qqjd0+/SgcCsBc0b/kIHVkg3wqj/QTK4Ja+3qj4Cg8aVjkeYg==
+X-Gm-Gg: AZFdTZfxTp6qsQyl0zfjMOIGe1sHFA6fpWZbXFzKcVbK1aM00uFiHTiX52AnfQRNUXG
+	s5GpcxCdpQNpq7hroksRwBjQhkSubkVsEYNIbpvK1btbRO4sFWnIWdWbGcOjWWkhdRMvR/vk+la
+	CPQc48FVaN4Rdu+6c0eTaFEsiGeXWAO3rA/ZanbtRbapQvMDsEdisEAxALMT9I5IVZQSQXKGA8S
+	Roni5rEEV57TD8hUJF8ugWOvPsSwqmEBDWWpQUqbs8sOekOsVZNrDC89xzRs1RkOOYwgDqlx6Mx
+	+leQjZlPpgNYzDIhW+7RL16StV3nH00L6jOALJfYotqyT1kkeYFhRpTZvSNYbWGMWC/liBka8Lh
+	JZCi4YaDiTDwJKcliiDbMOrj5Q/pPIzSHDxHMCcV0gaVQ40Kmi6MynCC5wpZHklRIGuhwGiK0BS
+	7aOA0KALtYeHBkfFSsyT4r5kPsnnu6vm/Ts/HMLFJ8aT1UUNhDFZvhh3PCg8CClWQWyjUl8Yguu
+	LflmayBoJK6lkTcGg/IjpzugxrJJ+Tm5J6fcwH2AHcTtZLiK0SMbzPHI4XGIdNiiLK0ogK2dq2/
+	TOyIGSaRZZckiQKAfTLGl0GX3UrnyALE
+X-Received: by 2002:a17:90b:1dc1:b0:3a8:545a:9e87 with SMTP id 98e67ed59e1d1-3b5e061bf17mr1657228a91.15.1796389095288;
+        Fri, 04 Dec 2026 04:58:15 -0800 (PST)
 Received: from [127.0.0.1] ([4.149.246.120])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf13csm1476225b3a.28.2026.12.04.04.58.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm3935438a91.1.2026.12.04.04.58.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:58:13 -0800 (PST)
-Message-Id: <123289e0f91c01ef56abb6064646db5fbbe8b44e.1796389090.git.gitgitgadget@gmail.com>
+        Fri, 04 Dec 2026 04:58:14 -0800 (PST)
+Message-Id: <69aed73e2301ea590fff4aa4cbefa4f4d64b1d86.1796389090.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2509.v6.git.git.1796389090.gitgitgadget@gmail.com>
 References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
 	<pull.2509.v6.git.git.1796389090.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 04 Dec 2026 12:58:08 +0000
-Subject: [PATCH v6 2/4] status: warn about submodule URL mismatches
+Date: Fri, 04 Dec 2026 12:58:09 +0000
+Subject: [PATCH v6 3/4] status: preserve customized submodule remotes
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -104,129 +104,117 @@ Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
 
 From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-When a user changes a URL in .gitmodules, the cached URL in
-.git/config can remain stale. Compare the URL declared in
-.gitmodules with the cached superproject URL, then compare both
-against the submodule's selected remote URL. Warn only when the
-submodule remote matches neither URL, since that indicates syncing
-will not overwrite a local customization.
-
-Emit the warning on standard error for long, short, and porcelain
-status formats. Respect pathspecs and suppress the warning when
-submodules are ignored.
+Users may point a populated submodule remote at a fork. Since git
+submodule sync would overwrite custom or multi-URL remotes, suppress
+the advice unless the configured remote matches the old or declared URL.
 
 Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
 ---
- builtin/commit.c |  1 +
- wt-status.c      | 54 ++++++++++++++++++++++++++++++++++++++++++++++++
- wt-status.h      |  1 +
- 3 files changed, 56 insertions(+)
+ wt-status.c | 84 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 83 insertions(+), 1 deletion(-)
 
-diff --git a/builtin/commit.c b/builtin/commit.c
-index 36e47e18ed..577b097aa0 100644
---- a/builtin/commit.c
-+++ b/builtin/commit.c
-@@ -1636,6 +1636,7 @@ struct repository *repo UNUSED)
- 
- 	s.ignore_submodule_arg = ignore_submodule_arg;
- 	s.status_format = status_format;
-+	s.check_submodule_urls = 1;
- 	s.verbose = verbose;
- 	if (no_renames != -1)
- 		s.detect_rename = !no_renames;
 diff --git a/wt-status.c b/wt-status.c
-index 238bb48643..bbd0e082dc 100644
+index bbd0e082dc..69c05735ec 100644
 --- a/wt-status.c
 +++ b/wt-status.c
-@@ -3,6 +3,8 @@
- 
- #include "git-compat-util.h"
- #include "advice.h"
-+#include "abspath.h"
-+#include "config.h"
- #include "wt-status.h"
- #include "object.h"
- #include "dir.h"
-@@ -23,6 +25,8 @@
- #include "remote.h"
- #include "refs.h"
- #include "submodule.h"
-+#include "url.h"
-+#include "submodule-config.h"
- #include "column.h"
- #include "read-cache.h"
- #include "setup.h"
-@@ -2692,8 +2696,58 @@ static void wt_porcelain_v2_print(struct wt_status *s)
+@@ -2696,6 +2696,85 @@ static void wt_porcelain_v2_print(struct wt_status *s)
  	}
  }
  
-+static void wt_status_check_submodule_urls(struct wt_status *s)
++static int submodule_has_custom_remote_url(struct repository *repo,
++					  const char *path,
++					  const char *declared_url,
++					  const char *cached_url)
 +{
-+	int i;
++	struct repository subrepo = { 0 };
++	const struct string_list *remote_urls = NULL;
++	const char *remote;
++	const char *remote_url;
++	char *key, *up_path, *config_remote_url, *gitmodules_remote_url;
++	char *declared_super_url;
++	char *worktree_path;
++	int error_code, populated, ret = 0;
 +
-+	if (s->ignore_submodule_arg &&
-+	    !strcmp(s->ignore_submodule_arg, "all"))
-+		return;
++	worktree_path = repo_worktree_path(repo, "%s", path);
++	if (!worktree_path)
++		return 0;
++	populated = is_submodule_populated_gently(worktree_path, &error_code);
++	free(worktree_path);
++	if (!populated)
++		return 0;
 +
-+	if (is_gitmodules_unmerged(s->repo->index))
-+		return;
-+
-+	/*
-+	 * Sparse-index directories containing gitlinks are not collapsed, so
-+	 * every gitlink remains visible in this cache iteration.
-+	 */
-+	for (i = 0; i < s->repo->index->cache_nr; i++) {
-+		struct cache_entry *ce = s->repo->index->cache[i];
-+		const struct submodule *sub;
-+		const char *config_url;
-+		char *key, *gitmodules_url;
-+
-+		if (ce_stage(ce) || !S_ISGITLINK(ce->ce_mode) ||
-+		    !ce_path_match(s->repo->index, ce, &s->pathspec, NULL))
-+			continue;
-+
-+		sub = submodule_from_path(s->repo, null_oid(s->repo->hash_algo),
-+					  ce->name);
-+		if (!sub || !sub->url || !is_submodule_active(s->repo, ce->name))
-+			continue;
-+
-+		key = xstrfmt("submodule.%s.url", sub->name);
-+		if (repo_config_get_value(s->repo, key, &config_url) || !config_url) {
-+			free(key);
-+			continue;
-+		}
-+		free(key);
-+
-+		gitmodules_url = resolve_submodule_url(s->repo, sub->url, NULL, 1);
-+		if (strcmp(config_url, gitmodules_url))
-+			warning(_("submodule '%s' has a different URL in .git/config "
-+				  "than in .gitmodules\n"
-+				  "  run 'git submodule sync' to update it"), ce->name);
-+
-+		free(gitmodules_url);
++	if (repo_submodule_init(&subrepo, repo, path,
++				null_oid(repo->hash_algo)) < 0) {
++		repo_clear(&subrepo);
++		return 0;
 +	}
++
++	declared_super_url = resolve_submodule_url(repo, declared_url, NULL, 1);
++	remote = repo_remote_from_url(&subrepo, declared_super_url);
++	if (!remote)
++		remote = repo_default_remote(&subrepo);
++	free(declared_super_url);
++
++	key = xstrfmt("remote.%s.url", remote);
++	if (!repo_config_get_string_multi(&subrepo, key, &remote_urls) &&
++	    remote_urls->nr == 1 &&
++	    (remote_url = remote_urls->items[0].string)) {
++		up_path = get_submodule_up_path(path);
++		/*
++		 * sync_submodule() stores a relative URL in the superproject's
++		 * config without the submodule path prefix, but adds that prefix
++		 * when storing the URL in the submodule's remote configuration.
++		 */
++		if (url_is_local_not_ssh(cached_url) &&
++		    !is_absolute_path(cached_url)) {
++			struct strbuf sb = STRBUF_INIT;
++
++			strbuf_addstr(&sb, up_path);
++			strbuf_addstr(&sb, cached_url);
++			config_remote_url = strbuf_detach(&sb, NULL);
++		} else {
++			config_remote_url = xstrdup(cached_url);
++		}
++		gitmodules_remote_url = resolve_submodule_url(repo, declared_url,
++							      up_path, 1);
++		/*
++		 * The submodule's remote URL may be a local fork. If it matches
++		 * neither the old cached URL nor the new .gitmodules URL, leave it
++		 * alone; syncing would overwrite that customization.
++		 */
++		ret = strcmp(remote_url, config_remote_url) != 0 &&
++			strcmp(remote_url, gitmodules_remote_url) != 0;
++		free(gitmodules_remote_url);
++		free(config_remote_url);
++		free(up_path);
++	} else {
++		/*
++		 * Multiple URLs are a local customization; sync would replace
++		 * them all with a single URL.
++		 */
++		ret = remote_urls && remote_urls->nr > 1;
++	}
++	free(key);
++	repo_clear(&subrepo);
++
++	return ret;
 +}
 +
- void wt_status_print(struct wt_status *s)
+ static void wt_status_check_submodule_urls(struct wt_status *s)
  {
-+	if (s->check_submodule_urls)
-+		wt_status_check_submodule_urls(s);
-+
- 	trace2_data_intmax("status", s->repo, "count/changed", s->change.nr);
- 	trace2_data_intmax("status", s->repo, "count/untracked",
- 			   s->untracked.nr);
-diff --git a/wt-status.h b/wt-status.h
-index e9fe32e98c..45eeb8b558 100644
---- a/wt-status.h
-+++ b/wt-status.h
-@@ -123,6 +123,7 @@ struct wt_status {
- 	unsigned colopts;
- 	int null_termination;
- 	int commit_template;
-+	int check_submodule_urls;
- 	int show_branch;
- 	int show_stash;
- 	int hints;
+ 	int i;
+@@ -2734,7 +2813,10 @@ static void wt_status_check_submodule_urls(struct wt_status *s)
+ 		free(key);
+ 
+ 		gitmodules_url = resolve_submodule_url(s->repo, sub->url, NULL, 1);
+-		if (strcmp(config_url, gitmodules_url))
++		if (strcmp(config_url, gitmodules_url) &&
++		    !submodule_has_custom_remote_url(s->repo, ce->name,
++						     sub->url,
++						     config_url))
+ 			warning(_("submodule '%s' has a different URL in .git/config "
+ 				  "than in .gitmodules\n"
+ 				  "  run 'git submodule sync' to update it"), ce->name);
 -- 
 gitgitgadget
 
