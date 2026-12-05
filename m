@@ -1,94 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796504035;
-	b=bR0nzhgG0lTozTWj4iNoflbBDHzhBl+AYstE29wpl7sF9+htUC/QOHr184HoJZoQw+5r
-	 p8480RSs+MOuEVA1+ENy+J846jetupQFnHEITpxEQ6+qkmW8RtW0YTsepNN/PLs8CuBYu
-	 hzrHs7AsXz92gor54pbkj5gyMQK4svKdlu/ZqeFMdJ2eITtGeu2pLXI/OobWD58doDKw4
-	 3Fs3j9/NtkeqDH3MfbMhyWR7Ea+PDUKVOHbyMmL70g7c4KAUG9mHiLNnfhS/ad2GJNSkL
-	 GTkaDYWtnuO2jVgquXWX943cCfRLjmHj2gj7Mtze6sQo9KZFVQkthbL0VjXPvA08OvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796504035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
-	b=YTTjkcyWc0ppEHlgplsOJYgC6yrF3WGskQCMn4ghF8pYexPD3srV8iHbtFKaIINwWv4t
-	 yIvj21THauJPha5jWvPs3cuiu01GlguF+Ufzjqtn2SDaGyqf1CB9ERTeTkdtY+BFmtEN6
-	 FTEKxelc2y7J9x78GUXb8RFLkCsyhC05uPlTApS5IQUGVFwMxHgyZAp6rZhdda1JozwaR
-	 JBCFKUcAyzuvVlFjnduVylEl9n15k2AjtixWY4BoogDYfDw77N8yn9o14Uy45nFHdksrf
-	 VUpdgR6X2Y/Be8pqGdTnChyUq+PQ6LM72sDZ5oThaIBS7ugsqSmw3KSRTpbX5fP1arg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAkd64TR;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796513913;
+	b=dX/XrYUCqOSa1UImGcT0MxCZCo1eu/CjplcS2zz8F6vDgLmeDI4tX9KN9VWHSK1GYJ68
+	 pG0dthiCAMhTvi05uVl5WAhKXnWam9DWZl+r14TOKhTeLBq+Uekl6C/bS0TBToqUH1r93
+	 i5nPWvml47GEx7lFezMMavv5WD/wt11UpXTCYzlthAHnE2kJ7wlKmRlSpz7m7Iou2fY98
+	 zzKsn1z+4Hv4vZBSZcdsXPSWPDdXc3riLwwHCKekJXJmoz5k9oeElnbktDAvLxWDlxx7y
+	 cSn1qWtSRFvcRC7wvpocJTgVIlGTsh4nnXIZozLY+kTPVLRSLwdKuXxPL/erb3K3m4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513913;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FhAr4KWOoA4UzH7ri9xa7KG8qRbVO3SB9Bj20NEVgAQ=;
+	b=2/14UIrCl67RyRbUucDrp+GBNoNNBtuOTa+HIP54/hT1ahPv59n3Xb1B2z4mU48ELoRB
+	 kMSHlCBh9LBvaUB1E8GHgt6TMxTSf4GKOJ8Ie2OhFkf3LjDRf+phfGoMLCl2gUNDb8eMB
+	 jxtdWq7yjE3aOx91KR1WgFJgCnhGgxj46Fi0uyGFNRrgq/6gCHX0Nk+5DcAcAd4eW2xio
+	 MfDf0LaTyVzSnF4mD27bj0SX+aPULG6T2I6r9CNm2ify3tFOWXUs5i4HdUdTZxu7NqrDy
+	 3Fpz/PMqM5QybBMwWBftV0gf3OGY4ja0sL6OiPUBi7W5dZisorTbxbBLVvXPTGb7l7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=IHfkV6DU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.68
+Received: from GVZP280CU018.outbound.protection.outlook.com (mail-swedencentralazolkn19011068.outbound.protection.outlook.com [52.103.35.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379F7606A31F
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 20:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D283A606A31F
+	for <git@vger.kernel.org>; Sat,  5 Dec 2026 23:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D283A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAkd64TR
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d60183f9so2573849c88.1
-        for <git@vger.kernel.org>; Sat, 05 Dec 2026 12:53:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796504034; x=1797108834; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
-        b=yAkd64TRe00X7U40FmJ41gcbZl13oBsLlRqYmr2NH/ZH0T2dnSgRT+vCYgOEumGXS2
-         Usad8PuZIZvf4eimAIJywQdzeQtwQ+w28huh/AjjOHFL+n0zceXHpxXN7y/o7RJHlxAv
-         33+x+jk007Nunq8BKO4CZoM9zyiu5BvAff0xuJ/HJVdhtvE8YPQMxkLZ/pPDU3fFA9zY
-         xv6QpVzudkXbkomn5xMdQ9XHJzEHf1ENBjQbb0+4PVPB6ERd5qqrX4i1pH0p8ell5UgF
-         J6lMH9d3s1Pve24ONsjyN45wV0LZW591CpYSlLe92NBlE+3+DO8Lim5aWRaIUMf5O4mH
-         jHpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796504034; x=1797108834;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
-        b=MSKPd0hJ4+LpkLnYz9V/j2FnW0639KsJrHmBE513yIIE+Cyg8oBB/Bnmf+ljDm6piv
-         ocBd1fChmXYvbLMsrMaH7i5Y67KZAqNr0EGPrMVIvZQk3g9UZaq/8lDMwA02TynkVeAh
-         JoMS+QvpK3QAMIeKTg/lLR+cXrQWD9Ofstk1AKXl3EIbhUzk++uYZTRcJM8cmgHZC8Cv
-         SyeCJ10so+jhtGoeBcve9to/y0ujAT7iZ6dt0jbNtZzs1Ewm6KtMC/cTKTcjgzw0RaYw
-         UbvZ/wSrZ+MtbQvSyfEkX2eoNKa1q262h5YDGKMw6nmrmXVHePIovGlE8lJ4aY7olVzM
-         ELdg==
-X-Gm-Message-State: AB4q+uFNjTvWwMfvJRV2k4QNr2uiBfWwMzzPkoMHp4Ns4JzF8PwNIHGW
-	IFe4ttKNLxZyYVaOM7ffrmh2xA6lzK5zoYvZZBmSHiOfhhhL/G7D++9INY+KgAJm
-X-Gm-Gg: AZFdTZdIsgixVZvzeUNnKNzPmqaVSIdYUhkykuDVRhr58AqOqXTxuOR0kyTgbyl7fVt
-	G7nvsYWFOlTOTDQNZLfl5j/JFQSFncWzahDWqlb3bFSZReEUW4/BlwZp1ehEGtZVIoKoM8vrTKG
-	WZj45EWfQTb4cgiNHLbvfA6q1VwKxoUlVRAfKbN/3x+g1jMiyVnbXyk0DzAPFbxLPccA5nBJx7Z
-	OlaWsLW1yOUUm3XlOu/oJepqW3T0lTjl9+7K2CH7G+kaOAxJgMOzMhKOTM79lW43vZ+zMdfPiq/
-	w9GkSV6pvat+CqhUbmsoN/zj11nfFVHahJvkETKTB6uOOZKq65OX8QMAiR1bbNMJQbJgfuw3vyg
-	Zd5M8Gw4ghlF8mcFePFTzOcmXAjnARtwlPIPdDIdCc4I5NfMiBUUXQFz4uE862NMxSYC0ifuW70
-	Q7tvzSB/1dSuqz/Iy1WRTxFrBWK1633J4o953tMLL+Zcdfc8okxSKQ5s4ByeJ2la4JCeMhvfeVw
-	/nvgdvEHdsNUxkGb1AqvdXZzcjm0fNVvUDAgEsq8CdPTyKnC8/zOUGbH9Br06lhAIc2ih2GNGe4
-	f53lmPBeGDrqz2pfQMWVrt68ew2ceb9NphbML+6BJBGmFkhwHQ==
-X-Received: by 2002:a05:7300:a506:b0:385:bc4e:dbbf with SMTP id 5a478bee46e88-38752169f20mr6275354eec.37.1796504034233;
-        Sat, 05 Dec 2026 12:53:54 -0800 (PST)
-Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm25440377eec.11.2026.12.05.12.53.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 12:53:53 -0800 (PST)
-From: Abhishek Agarwal <agab0323@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,
-	Junio C Hamano <gitster@pobox.com>,
-	Jacob Keller <jacob.keller@gmail.com>,
-	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
-Date: Sun,  6 Dec 2026 02:22:18 +0530
-Message-ID: <20261205205218.46612-1-agab0323@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <axE8s0A8snwyvyX9@pks.im>
-References: <20261202171328.805150-1-agab0323@gmail.com> <20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=IHfkV6DU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pC8C0awSa5DGC82jIodcBgCHgxxhDunebtbSNs/HLhUsYUW3lZDmpi5/LzSzIi5I0DEu6zXb7grEcYqfd9SyiM83oTx34qpFWn9B679tJTjRb4N6lcvVI5W5zaXVY2HlT3zp9BpTvsOKoXAJ/wctZ2JMqZxxWoiKFzndrrR1slK8LPmU0A7bVabx43fwZg/+bWW2oHB8Smwpo4kvC4a765tdozaxwVW+WZTtoT5iqAYFnTCxpdkzdwMqLt73AvitzzbiYm3C2qAtIABBFYrBcPCEMZyKRU6QpIXm/BfnFFeT5QEwsB1B98iB4bVfzkZGGLy1MMnZnF0/elj2J61g4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FhAr4KWOoA4UzH7ri9xa7KG8qRbVO3SB9Bj20NEVgAQ=;
+ b=eMweC3ng2Ux6XCk6p+GZWuZLWaEIpEp4lNg+I9IfbIH94LYBVED6AbWQDdcNPA7y75wWNJ8CGsWEWonyM/jb9yUCpI52Uoymtmpv2DWMlxnDScZ3G52KSFvYtDfSBNBHpd8V3fUN36Eo/AmxJIe0eypNZ3Z1CdTFkM+I+uqATk2eY1fGhb0xnxwGqth8DqdmOPtcihe4pxSDcNLcb5BXZwckmUyi7eEIjS/xhffXVOxBj0apRVdxSFwxtjssrJCZxpRAtspv5id9yuagDOpTzE9xZBYv4U7Q4QutNYpBqdsqDdDyqXoAfyOzuTSy0JgFWbOKC0hjXCHvg5WODjeCaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FhAr4KWOoA4UzH7ri9xa7KG8qRbVO3SB9Bj20NEVgAQ=;
+ b=IHfkV6DUR52ApWMQcGPJXiqvpSmIDRDoo5OqgnCpwpJVv38sNW6pT3WL33cdBEG6jss/Lxtg2RmM0krqQhbglN1iYrMHXd8PI+XPM2tzhBi7za9QDHaaHKgks0NyicPnWT+JGbgw88Z2xbKT7cK33qhOW2W99LM+ieNQrWxjN7frm+ErzJODfFgHrM7sUFW9qTvL9RF2Syv9Kb2DOduaTleM1Al8grkSNiTd9GFbdERGFnXV5DyQQ7Dcua2lf0uy3mBNXtRhzyeIFMSWf9wtaAJle3nXWn7JUkp0NPIQmfJ+0q68ql5zvRd2e/4g7z8ntobTYecp4sQMLAysaFn59A==
+Received: from GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:18b::15)
+ by GV3P280MB0794.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:f0::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sat, 5 Dec
+ 2026 23:38:30 +0000
+Received: from GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::3a04:b7bd:3331:4f05]) by GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::3a04:b7bd:3331:4f05%3]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 23:38:30 +0000
+Message-ID:
+ <GVZP280MB117888E6E482D2BC9104E98ED8492@GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM>
+Date: Sun, 6 Dec 2026 00:38:28 +0100
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: git@vger.kernel.org
+From: Juri Berlanda <juriberlanda@hotmail.com>
+Subject: [BUG] git-shell custom command symlink behaves differently with Git
+ 2.53 than it does with 2.43.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: VIUP296CA0161.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:800:35d::14) To GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:18b::15)
+X-Microsoft-Original-Message-ID:
+ <b63f68d2-bc99-4ec9-b8aa-8c10dded40bd@hotmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,50 +94,206 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: GVZP280MB1178:EE_|GV3P280MB0794:EE_
+X-MS-Office365-Filtering-Correlation-Id: b1ff8142-c4bb-48bc-14b4-08df5328ddf7
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|20031999006|19110799012|8060799015|39105399006|25010399006|4140399003|10092599007|24021099003|55001999006|15080799012|5072599009|23021999003|6090799003|37011999003|25031999004|24071999003|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?MTM2OGQvc3Q3WWo3QmRmRXEzeXdZNDcvVlRsTmkwZmVyenlmTmFLeURPWGJz?=
+ =?utf-8?B?RFUwSjA5SjBucXVTeXRZamlUUzJvdG4zYVY2WkZTTmhEeG9tVkdkS2lzWXhP?=
+ =?utf-8?B?Y3RvK3lCVzRyK3JuOGF0STBYWE44RDY3K0ZtU2RsQXZ0OVQ1OVRWbnhoYld5?=
+ =?utf-8?B?cEkyaWd6UjZVTkZKTWFNRDR1S3lhYW5FVFBTYmdPblhMcVM5OTRqRFRDUWNz?=
+ =?utf-8?B?UE5QZVNqQjdEYmp6RUh4ckEyM1NpMndYZzhTdVYwdk8xVStjSmlJMkdaMHFx?=
+ =?utf-8?B?cVNvYnN1bGNVWWdNZlFqSjFwSEJHd2piNWJDUVRqYlk1YXV0eHZ4YW54eEY3?=
+ =?utf-8?B?aGlxQm9OZ0tEZEV1aGE0K3Zqc1BzQm0vVTRXNmIrKzFLbHpDTDhLaXFYNHJ5?=
+ =?utf-8?B?dlVCSjhBYWNCdHJBU0FvL25Fb2pZc3ZUd3dNcmFoVE50MUNPSStnbWN2NzhT?=
+ =?utf-8?B?czhsN21uQUpPaTl6eDAxK0h6K3BLQnZ0NXo3NmxMME1OdGxrSUFOYWxqRk9Q?=
+ =?utf-8?B?cGJyVFN1ZnBLQWdyZkRqanFRYVpJYlJZNnJVRTVZL240MUg5aG4waFo1NlZp?=
+ =?utf-8?B?SUN3K0pYYnFiRGM1bzVIVVhib0tjQVFmR0t1SFlLa1Zwd2U5NURBV3pxS2x5?=
+ =?utf-8?B?NnF3azNLVDZPSDhxQnNsb1VHSDdPTWpnbzVlcHpZMVovcmFOcER2aExFSmE5?=
+ =?utf-8?B?Y3dCYVNNbzJiQzlSdURCK0p6VXZuT21YVkRvZlNJKzdLenhUdnJmekRCa0tw?=
+ =?utf-8?B?OTlRcG5rUmV4Qk1zYVhTanpWWmpJMUZlekFpQ0xubG9uU3pEcmtRamdyLzdl?=
+ =?utf-8?B?THJNSGdDNmhvZWFQWjd0OFFnSmhiTzBReWRnVlFzdTFzMG4zN2Z2YUUyZGJv?=
+ =?utf-8?B?aFZKTWd0SzIxSExQVVVaT2oreFZoYkFiSElLRVVsT29VYnRhY3VuRC9ycHJ6?=
+ =?utf-8?B?a21PRlFyOTZCM09nQnpvODZZdjQxNjNhRVM3YndEbU9vVmllVnlFMWc4Tm9Q?=
+ =?utf-8?B?Mm9EYnJQNFdLUXErWUlrQ3IzYmNSa24vbFQrbjVzbTlGTmwyakZuYWJVNFQx?=
+ =?utf-8?B?R1dUalJqVzVIU1VrMVFaYjA5bWFjS3VnUXpUcG1XN3hSS2h1MVovZGQzdVZv?=
+ =?utf-8?B?SUJaY2pSbVd6TWZBbVh1cTBpRERBdmpna1p3ZXcwYytBQVJzS2NUSWFYZ0ow?=
+ =?utf-8?B?OS9YVXV1R0szTHdxRCs4OGRpVU0zMnB5Vld0aUhuOXdjRk04NjR2YTJ0akM4?=
+ =?utf-8?B?YjFkTWdneSsyS3krRWNhYmtJTlF2ay82SGdrZ2F6YlBzclkxWmgxT0RMSG12?=
+ =?utf-8?B?NE9hblJ6REVBbGhmcllFbVhMKytuUHdMUk5OV1kybFNYQ3ZGemlFTnhEdW5Y?=
+ =?utf-8?B?NFFrYWkrc3FyVTBVUnZtVVRUalZtSDhrZE9uaE5ueTZjbWpGVFFqd0JWbkg4?=
+ =?utf-8?B?T2tta3pTVDV3RHNXTkNTSVYycXowWGhCVzlUYk00SU1MUExmRHpDVXhzaXpx?=
+ =?utf-8?B?dWc2U1l3MWpsUE5XY01oa1ByM1o4UWxubStLZGNDNFNuVWVQczlmNjkwVDRG?=
+ =?utf-8?Q?m69yYeL1Chn6w9XAXIZ364l7E=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WFVTUk81MWxCeEpuQzlzdVVRL3p0TE12ODd5d2dQaXN2UDZYb2NNLyt3SGJK?=
+ =?utf-8?B?THIxcXQ4N25VcjAxL3RyVDduZG5VSEN0YUpjWERQSktLai9MVTlGQ2dROU4z?=
+ =?utf-8?B?OURzUEhxMWdVa0lQdzRROC9DNkdGRXBoWXRadmxVNWtrTytNMW5qald1Y1lF?=
+ =?utf-8?B?MG5rVzRjOXZaR0RFK2VXNHIrT0w3Q1MrS090TXE5cEIzZmhuTVFsVXVIbnNl?=
+ =?utf-8?B?YS9raVl5WlFZWEJnK1hiMUFKaHdpWFZJWU1YNm11eGl0czNseXZlUGMweERu?=
+ =?utf-8?B?S2QweGlrRGZBb0xndlZBeFVyaDhib2xBOUlyY2s0eDUyanU3ZUtpQmxRYXhi?=
+ =?utf-8?B?TXptc3NMY1hlREJaUUhQdmswZElOeTRNRU5FMzlCTEJ1WFo2ZWtOZmhHc0Ju?=
+ =?utf-8?B?ZXdUUExyTGJENTd1YkpJQjJ1Rm1RR1RiMnBZaGllMUIvQ0EzUmZKSkNHY3B0?=
+ =?utf-8?B?blUwMUIyRUdKbGFJTFMrUmdnL0NhMk85bWloSy9kWmFHWFZxZ2ZmNjZObmFm?=
+ =?utf-8?B?UHlBZ0NQcXQzU20zcGFjV0RDTnNTZHViM3RJM1A1QUhSZ2x1eDhEZERZbjFQ?=
+ =?utf-8?B?VTR6Z1BPWE1vYnAxTmVsYk9JSHN4b2xhSE9DeXo1aEhyUXlDUlE2cWFsUCtC?=
+ =?utf-8?B?di8xcGtaakhiU1l5VWtqRmJBNXRLdDRsRGdDMnJONG15VzZ5Y2I2ZVpmMk1v?=
+ =?utf-8?B?QTd0WEJJcDRzalFMWW02VzY2azh3elFLYU9vNDBvNTNKYm5XUm9rMm8vTHNY?=
+ =?utf-8?B?djBJYU9zam5mR3Azd3hFMXk5YnFKZmhqdjJJMU9WbjBsL3FWNGFzZXIra3hq?=
+ =?utf-8?B?elYybWx4SjJqd0h4eGN5V0E1ZnVoV0dZWS8rN0piM2pvekMzeUtIbGs1eThM?=
+ =?utf-8?B?d1lqZ2lzb3ZRYm1SQ0dVdmV0MzVBODFEaDFEeUwvT1hFKzJ3djhpajIwdlRv?=
+ =?utf-8?B?ZHlSZ3JhUmFld0tGNGViQzBaazhxUHVvOXFZZ2lDdFJ5OHcwVW1pTnpIYU1J?=
+ =?utf-8?B?WkdpdTkxWldYWlAyN3czUElnRWhZWUM3UGhiMG1kT3VtMU54OGsvUmJFQ1p6?=
+ =?utf-8?B?L1ZrUFl5d3VRZEhlVkQ1VUZXN0h1VTFtS1JjM3NvZG90NGl0R2dvZTdjVEVy?=
+ =?utf-8?B?cDJHK0F3OFpkOVJ3RllyOERDSmtybVkxTVJyOEVOeUYzQll5ME9nL0ZJRU1N?=
+ =?utf-8?B?WThGSGdibHI5MDRESzdYMnBNazZqN09nSHBVckdyK09ORS9EVUJmMEp5bVh5?=
+ =?utf-8?B?TFlDMnh2dWg0WmtGSlJ0SkxoTkFDdHIwbFo5VGZzdGJvNVJJWExYTDhTWUdj?=
+ =?utf-8?B?QnVQL21TVjE1MldobHNXaktieXdhUFZNMmRuM1hzd1JuT2J0cjBRTDQxZXp4?=
+ =?utf-8?B?c1hDclpCYkZGOElQTzE5OE84aGgxeGt1TDV5K2hvTVc1cVB1djA1YTZGeUxK?=
+ =?utf-8?B?SGMrNzVDY0lwalVUU0JJVUpVdFdkaTdsYnJ4MTJ2V2xOTzdQck1EbWMwQkZ5?=
+ =?utf-8?B?dUZob0hyMy9PcnArOENuWEEvUWlFSm1WSkZmNUJJOXVXVkxkT3d5bE1UUUVV?=
+ =?utf-8?B?YVEwbjBIb245Q2lOd3pycTd3NjZWcU04Z3UrN2xnc0pibjFZRGFWaUFPVWJJ?=
+ =?utf-8?B?TUFQRzAyWW9LUW5QbVczcmx2Ukw0SGsrSjdEeHIzN3VtQUhySUxqVFllZ0FR?=
+ =?utf-8?B?MUc1dE16K0ErWVhVd3pIdEkwZy9ST3NYT3h4V2s2elF0TnZnUTd5N0Y1ZG5C?=
+ =?utf-8?B?OUhWOENFREU0OUdBbTBzekhmNmo2RmlMQ2JQRE1yZ1krTXpwbkwyNDNoZFN2?=
+ =?utf-8?B?aUdXdHNUekhZaFlOWlNlWHE0SGhiZUpGTm1MYkM1VWhsUHc1bzJBaEtRaGFV?=
+ =?utf-8?Q?kyRz8zVAwoBRB?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-10872.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: b1ff8142-c4bb-48bc-14b4-08df5328ddf7
+X-MS-Exchange-CrossTenant-AuthSource: GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 23:38:30.0453
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV3P280MB0794
 
-On Thu, Dec 03, 2026 at 10:56:03AM +0100, Patrick Steinhardt wrote:
-> Does this really warrant `OPT_CALLBACK()`? Can't we use `OPT_UNSIGNED()`
-> instead?
->
-> Well, the answer is "not trivially" because of the sentinel value, which
-> is "-1". But we could convert `max_jobs` to an unsigned value and use a
-> sentinel value of `UINT_MAX`. I don't think anyone would ever configure
-> a maximum job count of multiple billions of jobs, so that might be an
-> alternative that requires less plumbing overall.
->
-> The status quo isn't all that bad either, though, so I'll leave it up to
-> you to decide whether you want to take this suggestion.
+Hello,
 
-Thanks for the review.
+I seem to have encountered a regression in git-shell when executing 
+custom commands through symbolic links in ~/git-shell-commands.
 
-I tried it. The catch is that the value still ends up in an int:
-fetch hands it to fetch_multiple() and fetch_submodules(), and clone
-passes it on to "submodule update", whose --jobs is still
-OPT_INTEGER(). So a value above INT_MAX gets past OPT_UNSIGNED() and
-goes wrong later:
+Environment
 
- - "git fetch --jobs=3000000000" turns negative in max_children and is
-   silently replaced by fetch.parallel again. If I compare max_jobs
-   with UINT_MAX instead, it dies with "data too large to fit into
-   virtual memory space".
+Working installation:
 
- - "git clone --recurse-submodules --jobs=3000000000" clones the
-   superproject first and is only rejected by "submodule update"
-   afterwards.
+Ubuntu 24.04
+Git 2.43.0 (1:2.43.0-1ubuntu7.5)
+Gitea 1.28.4 (version output: 28.4.0)
+git-shell configured as the login shell for the git user.
 
-A range check after parse_options() in both commands fixes that, and
-the result is still a bit smaller than the callback. But it adds a
-message for the range check, and since OPT_UNSIGNED() sets
-PARSE_OPT_NONEG, "--no-jobs" (which OPT_INTEGER() parses as 0) would
-stop working unless I spell the option out by hand.
+Failing installation:
 
-The callback accepts the same values as before, except negative ones,
-and gives the same message as "submodule update --jobs", so I would
-prefer to keep it. If you or Junio prefer the unsigned version, I am
-happy to send a v2.
+Ubuntu 26.04
+Git 2.53.0 (1:2.53.0-1ubuntu1.2)
+Same Gitea binary (identical SHA-256 checksum)
+Same user and directory layout.
 
-The same goes for 2/2.
+Setup
 
-Thanks,
-Abhishek
+The git user's home directory contains:
+
+/home/git/
+├── git-shell-commands/
+│   └── gitea -> /home/git/gitea/gitea
+└── gitea/
+     └── gitea
+
+
+The symlink points to an executable, statically linked Gitea binary.
+
+The relevant authorized_keys entry is:
+
+command="gitea --config=/home/git/gitea/custom/conf/app.ini serv 
+key-20",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty,no-user-rc,restrict 
+ssh-ed25519 ...
+
+
+This configuration works on Ubuntu 24.04 with Git 2.43.0, but fails on 
+Ubuntu 26.04 with Git 2.53.0. Git operations such as git fetch fail with:
+
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+
+Reproduction
+
+With the symlink in ~/git-shell-commands:
+
+sudo -u git -H /usr/bin/git-shell -c 'gitea --version'
+
+
+Results:
+
+Git 2.43.0: succeeds and prints the Gitea version.
+Git 2.53.0: exits with status 1 and prints nothing.
+
+Executing the symlink directly works on both installations:
+
+sudo -u git /home/git/git-shell-commands/gitea --version
+
+
+Also, executing a different binary through a symlink works with Git 2.53:
+
+ln -s /usr/bin/true /home/git/git-shell-commands/test-link
+sudo -u git -H /usr/bin/git-shell -c 'test-link'
+
+
+This exits successfully.
+
+Replacing the Gitea symlink with a shell wrapper fixes the problem:
+
+#!/bin/sh
+exec /home/git/gitea/gitea "$@"
+
+
+Relevant strace output
+
+On Ubuntu 24.04 / Git 2.43.0:
+
+execve("/usr/bin/git-shell",
+        ["/usr/bin/git-shell", "-c", "gitea --version"], ...) = 0
+
+execve("git-shell-commands/gitea",
+        ["git-shell-commands/gitea", "--version"], ...) = 0
+
+
+Gitea starts successfully and prints its version.
+
+On Ubuntu 26.04 / Git 2.53.0:
+
+execve("/usr/bin/git-shell",
+        ["/usr/bin/git-shell", "-c", "gitea --version"], ...) = 0
+
+execve("git-shell-commands/gitea",
+        ["gitea", "--version"], ...) = 0
+
+
+The executable path is identical, but argv[0] differs.
+
+In the newer version, the executable is successfully started, but the 
+process exits with status 1 without printing anything.
+
+The Gitea binaries have identical SHA-256 checksums on both 
+installations and are statically linked.
+
+Question
+
+Is the changed argv[0] behaviour intentional, and could this explain the 
+incompatibility with Gitea?
+
+I am not sure whether this is a regression in git-shell, an intentional 
+change in argument handling, or an interaction with how Gitea handles 
+its invocation name.
+
+I would appreciate any insights.
+
+Best regards
