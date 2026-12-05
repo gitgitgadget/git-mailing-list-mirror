@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796488348;
-	b=q4KDuVc0Ab+eNCxLqjX7qodmV/9K2B1eHGHF4ucelE5LE6MxYcOX8Yjewai3Q8IG4JUL
-	 8x8V0utVYH0l5Uxo2YRdBTRqHgnnOWZc2QQM9Bt5DelmUCb1hCtMkCnQbqQBoXxieSue6
-	 zNXw/VnhnNScVw2m2ZxyVWlt+WMi5WaYHJzphUByjaswRq52IzYRRrysxz8PTh6IT3w1n
-	 NCa0zZhRkeUgSW47yo1QzpawvKq6OWsd21bLTILrTvzmNVZ/zXFpUx/c81EvGRkbqyK+5
-	 VD6AQBrUQJjW5IfVc7dZpO9UK+wKDr6zS9uIR44cUWypJGJ+9Axe2we4nqTEZX9J1Dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488348;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796504035;
+	b=bR0nzhgG0lTozTWj4iNoflbBDHzhBl+AYstE29wpl7sF9+htUC/QOHr184HoJZoQw+5r
+	 p8480RSs+MOuEVA1+ENy+J846jetupQFnHEITpxEQ6+qkmW8RtW0YTsepNN/PLs8CuBYu
+	 hzrHs7AsXz92gor54pbkj5gyMQK4svKdlu/ZqeFMdJ2eITtGeu2pLXI/OobWD58doDKw4
+	 3Fs3j9/NtkeqDH3MfbMhyWR7Ea+PDUKVOHbyMmL70g7c4KAUG9mHiLNnfhS/ad2GJNSkL
+	 GTkaDYWtnuO2jVgquXWX943cCfRLjmHj2gj7Mtze6sQo9KZFVQkthbL0VjXPvA08OvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796504035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7s2P7B+o2FbeY9tG8XbhJE0oEaSdVCz2Q6bIXtw1Ypc=;
-	b=ePsZw6WyzkEGImw+Ekm84B79wQQ6FTZ5f1dq9hXFJE0UrIPsx4oO1E+Noxml03rUCbN1
-	 FstuwpTgcpaF6EEy1NEJQermV4bBNdupYUl+21AOpJiyN6s4o5sEcj912x5E/hD4aqg7R
-	 xMNm692c8EEJ93rsUgGXk2Egkfr27eG3T2q8MsBsboO9b4GgCsQjYWATaN8pNZNGktvX4
-	 6bMffsiZ3MPRA2wAq9HvGy3f2aaapQAOT7BuvYX9n2rFY4OmdImiHGopkPVMWgA1SIOWh
-	 4paFzk9gdc7Row0UrCiPpNIciPED4ybwA8weMmG5CNPRSwrSfqIG2HcDKYb9JeqSZCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
+	b=YTTjkcyWc0ppEHlgplsOJYgC6yrF3WGskQCMn4ghF8pYexPD3srV8iHbtFKaIINwWv4t
+	 yIvj21THauJPha5jWvPs3cuiu01GlguF+Ufzjqtn2SDaGyqf1CB9ERTeTkdtY+BFmtEN6
+	 FTEKxelc2y7J9x78GUXb8RFLkCsyhC05uPlTApS5IQUGVFwMxHgyZAp6rZhdda1JozwaR
+	 JBCFKUcAyzuvVlFjnduVylEl9n15k2AjtixWY4BoogDYfDw77N8yn9o14Uy45nFHdksrf
+	 VUpdgR6X2Y/Be8pqGdTnChyUq+PQ6LM72sDZ5oThaIBS7ugsqSmw3KSRTpbX5fP1arg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXml7Z+H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAkd64TR;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDA4606A31F
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 16:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DDA4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379F7606A31F
+	for <git@vger.kernel.org>; Sat,  5 Dec 2026 20:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379F7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXml7Z+H
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so2522726a12.1
-        for <git@vger.kernel.org>; Sat, 05 Dec 2026 08:32:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796488347; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kucLoevaBRt4u/p+esKylE6rXe0+K/9Tu82IrGW/TA0XRA27GXXqIHdzJiyqqtu7dU
-         nVWvZN1y24g9E80dCvQ/3/R7t1B4AuudsjnAGuAIkYZ7t8PLLG8at3MbPI6Mvc/uxuxz
-         N0tv7kN6ylB/PHGrXSZShZx4bkXQ5YMChO+ap8X4drUskMiPOZH/3W+8YJghWowG3bt6
-         kCLEuXcRqouAlMf65FqOSG/IbqmGaaXrfrOuYKp7O7vfW0zuLcB03e2XQ64P0neJdyv3
-         yYfN2Hjmrz3r4eHI1pMsdjsgn65T5FW4Iu8sRcbwBfbWB0JqDs1krlNEhjPBSMCs5lZC
-         qtTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :references:in-reply-to:mime-version:dkim-signature;
-        bh=7s2P7B+o2FbeY9tG8XbhJE0oEaSdVCz2Q6bIXtw1Ypc=;
-        fh=EvyV4gJdX9o6vaLZIfrRhyv820y7J+ob9OE9xpRyVwU=;
-        b=pwh707c7qJM3MtrhnkFqAnwRpF6mFP16+ZHJMdNYy5DQeRUklk7cwiBfM38Fxeuzm+
-         aGfuIivzNmtJlEFjsnk64JQG9hI7rXpfdYbbdFPlbxhW2/iEnY/QOe1ZvwF1yYja1nbV
-         2+2JxGvSY7RlAo8/pQ2oQC5TwFa3Q6GuCO96cnND1Ug8FiflcBQsAJ4jRlrdunHiPo3C
-         T3wEwADGDmWJLxy2xTBZP0YFzxoTmFI6PXd7rSzXGQKDLhLuXITf9hmLbeUl1jt51a5P
-         rSkysDLx/fARVTEYx0PvY5VqnBbwpqZ60c8P4xw1WW3Gw9zPcgDo+M7Q0NfYa+SHnZaP
-         tn2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAkd64TR
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d60183f9so2573849c88.1
+        for <git@vger.kernel.org>; Sat, 05 Dec 2026 12:53:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796488347; x=1797093147; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7s2P7B+o2FbeY9tG8XbhJE0oEaSdVCz2Q6bIXtw1Ypc=;
-        b=hXml7Z+HP990RryN80PfUDXRDCnmqlUZA1J1q5c1rSI88sJR2vZxbLjXzykbqOS7HN
-         W7tbu1aTD/6VVxcoIAtVGvPAAtNJB6/3E1x8owCbCm2LSGPVgHeQ2LMfW8R5wB5m7kye
-         AeUdz1hq0a7HRwkdYQPb5uUq0YlGQO5X03+oqUASX+yVMDXa4MpCWwocthVE40i3Mjzp
-         PxrpW42xBGJ6wsx5SfzycHDBhT4XgQ/j+H7rgiFyDFPztjmq0h5DC5epOlCMthC293O3
-         8HlIGn6PebItaIJKpUWRCz1UGAsoHpKtzmvTb6p7w3+vpS9QL5AXormzaJJ/v/3Gdk/F
-         trsQ==
+        d=gmail.com; s=20260707; t=1796504034; x=1797108834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
+        b=yAkd64TRe00X7U40FmJ41gcbZl13oBsLlRqYmr2NH/ZH0T2dnSgRT+vCYgOEumGXS2
+         Usad8PuZIZvf4eimAIJywQdzeQtwQ+w28huh/AjjOHFL+n0zceXHpxXN7y/o7RJHlxAv
+         33+x+jk007Nunq8BKO4CZoM9zyiu5BvAff0xuJ/HJVdhtvE8YPQMxkLZ/pPDU3fFA9zY
+         xv6QpVzudkXbkomn5xMdQ9XHJzEHf1ENBjQbb0+4PVPB6ERd5qqrX4i1pH0p8ell5UgF
+         J6lMH9d3s1Pve24ONsjyN45wV0LZW591CpYSlLe92NBlE+3+DO8Lim5aWRaIUMf5O4mH
+         jHpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796488347; x=1797093147;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7s2P7B+o2FbeY9tG8XbhJE0oEaSdVCz2Q6bIXtw1Ypc=;
-        b=CNGBDm8gkQ7lN5ZXN27RC1DdMdAasMX34jG7S6YVOl9P3JNL/C2OwnxGEu2AMpPjHv
-         nUo3JcSEOvFEZkivj81y/XEssdGDDFpxGSMYdeUMh8mNghjQh5cYn3TTXlGY/IUDET4z
-         uLGQgE/9/DvsFpbstrSVLjudwD3wHd3bOmMSf8mhih3ktIOpNdGN1IopK3Ysq8b9H5wX
-         4sYOBOGaORwhNrjR+tA8pmK8FZARZcDx9plPRA/DAdMg5m322vUyyRqqpwvuPUW4cXk8
-         UgweoJ/0wT9LA4YOJCiOT4ocnd7vkdeBrsZNY/UmC4WQab0ySzv7HFP3YFDwwBLsY840
-         TIaQ==
-X-Gm-Message-State: AB4q+uGC7Uib1cm9E2D5ajLq2NRPDBpFe/A9HkjKB97WMzFfLohkGRXC
-	OyrIy0ryATCzd4XUNDzV6Ph7VlaErhLrpGsPiIoSChn6+rYvvVBKNuDg3ErFY+Bdhn8eiHB5fTu
-	NYKNXyaRSx21obryN5rUievE6tU+krN4=
-X-Gm-Gg: AZFdTZcRvusaLt9BsoRdJxDUKiaiN0ZmVfLpir4uhAS4zM+quwdS9vhhXLUbBim2IBA
-	zDsaqOgRyjQ+zBAPUal/qrw1k4n7qvHIarbQ6v5WpKD6TLEgdRrKjauKPCl+0eae6RbR8Fgzpow
-	JRLmP4XULtwFXkh5UorAvOPp9GFYXuRyi4wfmKbP/IjmB9cRt7Rv2KbFMNqSFzUSO2AuUjNMYuV
-	SL5pDaZOvNgtg17qPsZTMnrPM6jod93wOq5pbVjhKRwaOyKsUGB+ZFst0CUe7adNzboD41ztv9a
-	eCOIZJHYw0UcCmeATkUgD/WyOiEYoj8Oxevnb2oazYz/jXU353iKe0Fwho9nMShCOn+zO3vOuyX
-	/Fm4WzG+/EAUwpILFet2C9uJQ3ioG76jrdambw3ykS3EMLieexY0NFwG8T5gxDPrwzKbAOg==
-X-Received: by 2002:a05:6402:4509:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6bcc16435c2mr3225558a12.15.1796488346482; Sat, 05 Dec 2026
- 08:32:26 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 5 Dec 2026 08:32:25 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 5 Dec 2026 08:32:18 -0800
+        d=1e100.net; s=20260707; t=1796504034; x=1797108834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eAZe6eO3NkGb1pO+ufpQEO7xmrlBY4Kdm+d6x6PQGi0=;
+        b=MSKPd0hJ4+LpkLnYz9V/j2FnW0639KsJrHmBE513yIIE+Cyg8oBB/Bnmf+ljDm6piv
+         ocBd1fChmXYvbLMsrMaH7i5Y67KZAqNr0EGPrMVIvZQk3g9UZaq/8lDMwA02TynkVeAh
+         JoMS+QvpK3QAMIeKTg/lLR+cXrQWD9Ofstk1AKXl3EIbhUzk++uYZTRcJM8cmgHZC8Cv
+         SyeCJ10so+jhtGoeBcve9to/y0ujAT7iZ6dt0jbNtZzs1Ewm6KtMC/cTKTcjgzw0RaYw
+         UbvZ/wSrZ+MtbQvSyfEkX2eoNKa1q262h5YDGKMw6nmrmXVHePIovGlE8lJ4aY7olVzM
+         ELdg==
+X-Gm-Message-State: AB4q+uFNjTvWwMfvJRV2k4QNr2uiBfWwMzzPkoMHp4Ns4JzF8PwNIHGW
+	IFe4ttKNLxZyYVaOM7ffrmh2xA6lzK5zoYvZZBmSHiOfhhhL/G7D++9INY+KgAJm
+X-Gm-Gg: AZFdTZdIsgixVZvzeUNnKNzPmqaVSIdYUhkykuDVRhr58AqOqXTxuOR0kyTgbyl7fVt
+	G7nvsYWFOlTOTDQNZLfl5j/JFQSFncWzahDWqlb3bFSZReEUW4/BlwZp1ehEGtZVIoKoM8vrTKG
+	WZj45EWfQTb4cgiNHLbvfA6q1VwKxoUlVRAfKbN/3x+g1jMiyVnbXyk0DzAPFbxLPccA5nBJx7Z
+	OlaWsLW1yOUUm3XlOu/oJepqW3T0lTjl9+7K2CH7G+kaOAxJgMOzMhKOTM79lW43vZ+zMdfPiq/
+	w9GkSV6pvat+CqhUbmsoN/zj11nfFVHahJvkETKTB6uOOZKq65OX8QMAiR1bbNMJQbJgfuw3vyg
+	Zd5M8Gw4ghlF8mcFePFTzOcmXAjnARtwlPIPdDIdCc4I5NfMiBUUXQFz4uE862NMxSYC0ifuW70
+	Q7tvzSB/1dSuqz/Iy1WRTxFrBWK1633J4o953tMLL+Zcdfc8okxSKQ5s4ByeJ2la4JCeMhvfeVw
+	/nvgdvEHdsNUxkGb1AqvdXZzcjm0fNVvUDAgEsq8CdPTyKnC8/zOUGbH9Br06lhAIc2ih2GNGe4
+	f53lmPBeGDrqz2pfQMWVrt68ew2ceb9NphbML+6BJBGmFkhwHQ==
+X-Received: by 2002:a05:7300:a506:b0:385:bc4e:dbbf with SMTP id 5a478bee46e88-38752169f20mr6275354eec.37.1796504034233;
+        Sat, 05 Dec 2026 12:53:54 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm25440377eec.11.2026.12.05.12.53.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 12:53:53 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org,
+	Junio C Hamano <gitster@pobox.com>,
+	Jacob Keller <jacob.keller@gmail.com>,
+	Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
+Date: Sun,  6 Dec 2026 02:22:18 +0530
+Message-ID: <20261205205218.46612-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <axE8s0A8snwyvyX9@pks.im>
+References: <20261202171328.805150-1-agab0323@gmail.com> <20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -107,43 +98,50 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Sat, 5 Dec 2026 08:32:12 -0800
-In-Reply-To: <CALnO6CA_wRpOBW=fq9SHA0h2uzdJOcYWiUN7qYesuJTUOnLqMQ@mail.gmail.com>
-References: <pull.2349.git.1796455144.gitgitgadget@gmail.com>
- <66bb3de1d1caf138cf04d23bb8e6dcc9238af4a8.1796455144.git.gitgitgadget@gmail.com>
- <CALnO6CA_wRpOBW=fq9SHA0h2uzdJOcYWiUN7qYesuJTUOnLqMQ@mail.gmail.com>
-From: Adam <admr0805@gmail.com>
-Date: Sat, 5 Dec 2026 08:32:25 -0800
-X-Gm-Features: Aa3M54qojUs34_wZSA5Kd97IfO3_6PCUQyisU_H7wVb1-ABRblsyP3-iJKGbpYg
-Message-ID: <CAFsvVTVk+w4dbqjfPymgRzwR18n60XUDD08ZieLwCr6R+fuD2A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] rm: add --staged and --worktree
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
-	Elijah Newren <newren@gmail.com>, =?UTF-8?B?Tmd1eeG7hW4gVGjDoWkgTmfhu41jIER1eQ==?= <pclouds@gmail.com>, 
-	adam torres encarnacion via GitGitGadget <gitgitgadget@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 10:15 AM D. Ben Knoble <ben.knoble@gmail.com> wrote:
-> Mental note: "command runs --option" is not really how our docs talk
-> about a command line, is it?
-
-=F0=9F=91=8D
-
-> Hm. Do we really want to lose this limitation? It is more consistent
-> to not reject "git rm -W" without "-S", and I suppose we don't risk
-> losing data.
+On Thu, Dec 03, 2026 at 10:56:03AM +0100, Patrick Steinhardt wrote:
+> Does this really warrant `OPT_CALLBACK()`? Can't we use `OPT_UNSIGNED()`
+> instead?
 >
-> I'm just wondering why this existed in the first place---the docs
-> blame points to 25dc720077 (Clarify and fix English in "git-rm"
-> documentation, 2008-04-16), but that doesn't really explain where the
-> limitation came from.
+> Well, the answer is "not trivially" because of the sentinel value, which
+> is "-1". But we could convert `max_jobs` to an unsigned value and use a
+> sentinel value of `UINT_MAX`. I don't think anyone would ever configure
+> a maximum job count of multiple billions of jobs, so that might be an
+> alternative that requires less plumbing overall.
+>
+> The status quo isn't all that bad either, though, so I'll leave it up to
+> you to decide whether you want to take this suggestion.
 
-It seems that the original git rm just wasn't designed that way. Most
-of the core features were decided in 9f95069beb (git-rm: update to
-saner semantics, 2006-12-25) by Junio, and this version of git rm
-didn't have a use for -W. But now there's git restore, and adding the
-flag gives us the benefit of consistency
+Thanks for the review.
 
-Adam
+I tried it. The catch is that the value still ends up in an int:
+fetch hands it to fetch_multiple() and fetch_submodules(), and clone
+passes it on to "submodule update", whose --jobs is still
+OPT_INTEGER(). So a value above INT_MAX gets past OPT_UNSIGNED() and
+goes wrong later:
+
+ - "git fetch --jobs=3000000000" turns negative in max_children and is
+   silently replaced by fetch.parallel again. If I compare max_jobs
+   with UINT_MAX instead, it dies with "data too large to fit into
+   virtual memory space".
+
+ - "git clone --recurse-submodules --jobs=3000000000" clones the
+   superproject first and is only rejected by "submodule update"
+   afterwards.
+
+A range check after parse_options() in both commands fixes that, and
+the result is still a bit smaller than the callback. But it adds a
+message for the range check, and since OPT_UNSIGNED() sets
+PARSE_OPT_NONEG, "--no-jobs" (which OPT_INTEGER() parses as 0) would
+stop working unless I spell the option out by hand.
+
+The callback accepts the same values as before, except negative ones,
+and gives the same message as "submodule update --jobs", so I would
+prefer to keep it. If you or Junio prefer the unsigned version, I am
+happy to send a v2.
+
+The same goes for 2/2.
+
+Thanks,
+Abhishek
