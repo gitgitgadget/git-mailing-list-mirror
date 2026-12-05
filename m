@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483227;
-	b=ujLXUegSfRLaaCKetoX24+yr4TtPk5yeA8Jt/MDJ+ocY/t+4INVLO1k258EZDn3hBu3b
-	 KTbRp4jn9t89gKwGGMpgum9Z/8Wo+f35H9O1tXN4tMwLdlqV1S/I2A3srWHp5M7Z2m05F
-	 er53bYlm7l8+xUiEF3Nj0k/j7cK3aJvpO+q8Hki1D5znB+ExJ++y2l+XJ8cmaEudQINv5
-	 EKQ9vW6I0HGV9KElobiPD+uBCALG4pEk9tpwnNWYSvCvjUL1y1+lho7fgkz+AfJuSkNxf
-	 coTGwcelep4MPSK8gX3+5FkDGZUbeWa+nylXXfHFM2RmWj0EyvSWPOMBA54q119OVHg==
+	t=1796483230;
+	b=U2api8ezdT6TVFQZWKsmi5w9Q3ufuG+lNgFtUXxNflO5RPGi0ilHAKzADhfiaQWZ1+Fn
+	 9qumU1l7a3IJ0DbpHdelaXrx07HGnyeOgpKCLpY0rFThX91JrK4tlxK76wMLiQQqcI1P4
+	 X7OVw0ctnkXEmCxXBdNqneq/qyW+bdAfCj14R5vWGCoXhJVLeu84HzxKG/bk56+C1YCbu
+	 WxUZGJJ/ekK6/Q68ofmLm55xvNxFB2v0w2O8vgxx09Yq+j1CCewNXwyYbOfo2PZSxM2Tb
+	 OStX7Wq1yBQhF1Om+CNL+LX3hKRZVMYxBirerD63lvIVBePq0l9kKKel10RKGxKd2Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=emaxCUdOtZANk4pHnpN0rM7ULpOpkKabewHFVTOeRl8=;
-	b=EcV6Y1C8OabPRm0dHDbSmFQwknrXRB+g+dDstjy+boO3WWk84cEjkcucyJw8AYb6TBRG
-	 K1V6BI1A8XZnxXTODu2vfmmFxnxlY7Gkocx/xG4PPVRhDynRpJiZZh2Nk95SuCBh6Q+tN
-	 Z7MKb8KDVW034laSBw4Q4mcnjYi7Yn8nIDdLSg0Rp7dbvjVC5og0fxSGlnwAO2plcbbGt
-	 w5NHEjPEQYPoJYvqoGQCwFl9ZFC7vUNXcNXjJcwAOtczo+RhPECv3RLm7Y/2FYnUAVC+5
-	 x+Td3sUOWlq3Ry0UNBassHxkGWvcFywEus0MMWe6agur9eiPSU1qLPsahwzXr0Yn3qw==
+	bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
+	b=VhwUzAA4hIB5dDHrgVj+22MSEaZpdwmowY2kyiM2HSWt0H1QEPEN2XJeBKkTAzf0vTt5
+	 eCxpxKf2h1jqzYVMxcpcO6VwLDeVXpLEWhxVv4gxcOnOYhjcVW9j+qVfJfzYtTH06f3K7
+	 4fmUCcyIRUDbAAMltT2mSGi7KKU5MxXS5GwyGC4GQFcWIpyU1klvG4UsHmX5VAGWk1Bhd
+	 3/LhaAKRgVKFUzabBajUDHbSGZRDbH7F2Mjk7Vsy/35RupgWr+z3d06aGSbRmEHDVLT35
+	 QOb69gZHHcDPUyMBIeq5xagVtikEGAfuRDs8Pd+RkG686GjI9Yenwpbm3eoHGte1plA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzAmmshj;
-	arc=none smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXkbVIYH;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4561E606A33A
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 15:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4561E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D7B606A322
+	for <git@vger.kernel.org>; Sat,  5 Dec 2026 15:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D7B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzAmmshj
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4b563403c7eso440146fac.1
-        for <git@vger.kernel.org>; Sat, 05 Dec 2026 07:07:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXkbVIYH
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-844a8bf7e25so1173949a34.1
+        for <git@vger.kernel.org>; Sat, 05 Dec 2026 07:07:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796483226; x=1797088026; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796483229; x=1797088029; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=emaxCUdOtZANk4pHnpN0rM7ULpOpkKabewHFVTOeRl8=;
-        b=kzAmmshjBbZguU4NjakDB66/woTOv4beNGdqQgVgnTaztAXG9Gsb9eJRfqIUnfi+x2
-         jrEADww+ZX0xoSV6vj2I3MO8y7ble1NsO5Gf16t/iEEzwiNNeqjNr59geBtqctb+F4Ls
-         8dlMN0MgpyKV1QYMTJ9FPFQq3599T+MbbotJ9bLr6eaZZ/baM9Nygbsj+pNYUdDYduDK
-         9cMxV5lcIj2EqLuzcyje8KImmP5/SptDTTOrpZMq0hYwkTcZx9SqOZlcdpnSpH3BA+AD
-         VBFXDFd+SRzZfzxSh+R6qPsAZkxBnMvQ01iTs8omdgbufoaohNfcJSYg0tEaWxqBGuwC
-         8pMw==
+        bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
+        b=fXkbVIYHrYEA04LujYeSqVBbSRJuRL7sQkxebQCTGTT9VCzez9vsr0WH1ykeuyfS17
+         Ii9bD+MMVqfPUVp6xyuPDv52uP117CsnXpjG4QLKUW2kW2L8y9z7jPZIdzr3/Q+cGoFl
+         1qzDn9xoFrIclB4VMx5LfbTQnRJLT0HwZHcr7tdooIGgWuX5933HBmEXqDVILTpgEKVB
+         wv4anMCNPxXvfGa9+qoY8w4TWg6mU0aJIV3yQJ2Ib/tBZ5D/+mNTPrf1iyXkmV/BH+Pd
+         TkMI3E0q2K8mq3Rlt3uATniGkn2hTuQbM31pH/di3F8Uw5nsUlf2CWTXZwPxKnnXOzOh
+         6ihA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483226; x=1797088026;
+        d=1e100.net; s=20260707; t=1796483229; x=1797088029;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=emaxCUdOtZANk4pHnpN0rM7ULpOpkKabewHFVTOeRl8=;
-        b=vPJRBTzJHYhWeyUebldOznOn1ntTuTAaVaTMP2MY/lkhLy8lFwVZv9bHza2zUA+7bQ
-         hKkzTOidwIuYxZpkdqLxT+zrC8LmvfmHxNeGdGtEPH6pH1+IUFNxbDqePR0NczUYKfKR
-         eaBckqa0368Mbv0oeJl4qJpEuWjWyhRu0nYa9dnNdO1k8h0+psk3Sl2mlfPWrVMIiZWP
-         Povl7PJ1MPF4nbormWa2SJ12oCmMI1IDC6+uvkYaXcalB03HF6rqDIRKTlythk4wKVp2
-         2NKhIPvu4CZ1ieP7cBcjsK/2dK9q5ugjT2jrX0W6HrGlKauOYIC6DpAaJAistkZwe4ue
-         3o2Q==
-X-Gm-Message-State: APuU4Z8JqFNJCNmWnCrg9y2FdHxb2Lbem3Z4k3JjVHMkcZ/0Paq5EhOw
-	jE5ZxIFFCcA3zmCko29kcnPUE4ooD1KpT202/vdvO/3UgemtBoqbqd6SH6M89tij
-X-Gm-Gg: AZFdTZee58HGnWv8qw7iE5tSt61b2FAW1RXbDTGNb70ray0hY23Rh0umWQJZ2QlLg9D
-	U/K4z6Bb/eDtG6Ec84Wpoto+DhWrI1FMg9XTkRWu+LyurdgiNaLyaQ03QQQ2RCSq4Naqm30Qkpy
-	p6oG52E1CNxFnuzb2eieslntwMljM/VqHb3cdXqhebHOm3Z6p/D06iZGLvzNcGtnUAYxqE0PzS6
-	pOWVhkkVLWxPjlbQU41ooCYzO39yRqScFye0lMt+BDVRU23reF3JrFLVLqQ41Z2KWRTgH20U5yI
-	g4/ZaQgxUNnrYeYKfNWZ2pIRyeUUWnwNzrzOoDp5wKCMPHRZFQa+LNZ8pTurwUzYCVAUkjff03m
-	Jb/Ks9mdsV1X4JpERo3eBrDo42wCB+rC8u9Q3XxUx84A5SJKd5C6NqLZnU/ABX4JOd6JpJqFaj9
-	9g2y5rbXC6yBQAv0QyK9kKs7pY8t2C+xFPtVlRFmBeZdglBkiFSj5SJF299A2EEvz2qy+hGxZsP
-	MGcHysrRvjjZmwt5Xb/eBPmqLM4pze6mbU5bS49og37L2vHepSLKIi8O9hTyp6nbHACfCpGSHGv
-	rN9XlPCxeSi7C6HXkiyo5LPs/SI99D889A==
-X-Received: by 2002:a05:6870:24b:b0:490:35f6:2b8e with SMTP id 586e51a60fabf-4e3d5a418f4mr4783444fac.13.1796483226000;
-        Sat, 05 Dec 2026 07:07:06 -0800 (PST)
+        bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
+        b=Bjv8SrAcXT9AMfggPwImDQj+t5odD0WJW8Gan6gkfYcztMW6DzYjCDvPOWSfZDIBFo
+         5/yhEl/XiWyfO42NE9i0kga/fdYEfG4Asqd2cCFVPFIXhiw4bl+i9/toAuduLymsFaNA
+         UrAYanfM9GGGavKppwVTArH6olT5+5F016mnWwev5+elE73iqiQuug1uyhihEH09k+nV
+         GbtbwZppnoxHCgJVjzZv/8Rhzk8dai6pIzQs1sg4pBH2cFznOw1i/3m874BEV1YXpFLr
+         LgYtf4qJphgzDc0PTI4YkvDEhkzhwHEAW25b/lhy3RRTZYSgQVIa8+Xb2DKvfYen2QD/
+         N/Pw==
+X-Gm-Message-State: APuU4Z+rq2fdEkaWIrZQC/D3mDHLiEFxxbE9BFwQUWgGF6yXQK9MI9U5
+	t5Qion7FJdcl1eXlfNS6W2BW/DAMrUpWhl2PF+KFjydxtWvlfo440bl6Vta4EooI19M=
+X-Gm-Gg: AZFdTZdlhoK8Et4nzrWGQu5rlS4GowSvH6akzoh2D+L3BNcaqoj6gop3gf233G5MZmL
+	Mlig2BAb0DHcKOqafhEwom/7Rlc+GIMMtbxCCakiEbGrkLINdQ5vEZLS9YtTKtCWfJIDQfIg0/b
+	nKKmH0HGTmDE3mVK8mot1dpRj8Fm+b42VAdpXPSJvOJGLIQvAYiGaDhZCkEoV+fp/lgpTYZX5Lb
+	tqN0mF02oTbDnMI3M7rAQ2MIlh2OoTN45hjld5zLjih4lxRSX+nyzBh+bj2YzX8s0KCV1LAXukY
+	D3APH4xb9eRmw6t2bW1ZyqXiUSZY1ZugBj5u6/N37g3+FfpaBzpk8rzPW29iacwzqW3eHpZ0ZS8
+	ruj7rAffzJYcV5hgedV4sGfODKvCINGDE1GwIivRoqicafcGokcO7eW63YMAaIMld37wkmNqjYC
+	W5WJJZYLPRTmzC6bXyJ2fFX/Ecu6jFlJVztscRXD49lzMQxJi+Gv2BSDu9NZEGJc8bPTYdZRVNh
+	SPWTAWcXVooHDkqv2/incxUiMEMTq30hajS21KKWPwj2+6Jn2G70ef8h6qQ+XaS37BdCM1+OV4n
+	dExvD1ezLcQhkOLD7uGsEqvFDgCac5PqCg==
+X-Received: by 2002:a05:6830:924:b0:862:af57:78e with SMTP id 46e09a7af769-863f89ab67amr7418862a34.6.1796483228684;
+        Sat, 05 Dec 2026 07:07:08 -0800 (PST)
 Received: from [127.0.0.1] ([52.165.103.180])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bea3f11csm3802571fac.4.2026.12.05.07.07.04
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm5336939a34.0.2026.12.05.07.07.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:07:04 -0800 (PST)
-Message-Id: <8d85d97fe1db783ededfa8f94bcad7f9bb9700ae.1796483214.git.gitgitgadget@gmail.com>
+        Sat, 05 Dec 2026 07:07:07 -0800 (PST)
+Message-Id: <9025fec315309a1b3e19799ecc58ef716ee114c0.1796483214.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2253.v5.git.1796483214.gitgitgadget@gmail.com>
 References: <pull.2253.git.1791958171.gitgitgadget@gmail.com>
 	<pull.2253.v5.git.1796483214.gitgitgadget@gmail.com>
 From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 05 Dec 2026 15:06:53 +0000
-Subject: [PATCH v5 4/5] wrapper: add read_in_full_or_error()
+Date: Sat, 05 Dec 2026 15:06:54 +0000
+Subject: [PATCH v5 5/5] date: avoid overflow in approxidate relative-time
+ multiplication
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -108,343 +109,133 @@ Cc: Phillip Wood <phillip.wood123@gmail.com>,
 
 From: Johannes Schindelin <johannes.schindelin@gmx.de>
 
-Callers of the `read_in_full()` function want to read all requested
-bytes, or get an error. However, limiting the return value type to
-`ssize_t` is insufficient, as file sizes can easily exceed that type's
-range.
+Parsing relative dates can overflow `int` when multiplying a value by a
+unit length, before converting the result to `time_t`. Signed overflow
+is undefined behavior, therefore checking the converted value is too
+late.
 
-For those callers that do not require the return value to report the
-number of read bytes, add a new function, `read_in_full_or_error()`,
-that returns a negative value to indicate failure and 0 for success.
-
-Callers that do need to know that byte count can still call
-`read_in_full()`, but will now abort to signal a programming error when
-the requested byte count exceeds what `ssize_t` can represent.
-
-Note that one of the callers that _did_ look at the byte count is
-`should_prune_worktree()`, but since all it did was to write an error
-message about a short read, I also converted it to call
-`read_in_full_or_error()`. The result is a bit simpler.
+Reject quantities above `INT_MAX` before narrowing to `int` on all
+platforms. The inputs are non-negative, meaning that checking unsigned
+arithmetic is sufficient. The product must also fit the native `time_t`
+range. Report arithmetic or conversion failures as parse errors rather
+than saturating the offset.
 
 Pointed out by Coverity.
 
+Even though Coverity did not point it out (but Junio Hamano did), the
+weekday calculation suffers equally unguarded arithmetic. Let's guard
+against overflows in that logic, too.
+
 Helped-by: Phillip Wood <phillip.wood@dunelm.org.uk>
 Helped-by: Junio C Hamano <gitster@pobox.com>
-Assisted-by: GPT-6.1 and GPT-6 Luna
+Assisted-by: Claude Opus 4.6 and GPT-6.1
 Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
 ---
- builtin/blame.c          |  2 +-
- combine-diff.c           |  6 +----
- dir.c                    |  2 +-
- grep.c                   |  2 +-
- refs/packed-backend.c    |  4 +--
- strbuf.c                 | 10 ++++---
- t/unit-tests/u-wrapper.c | 57 ++++++++++++++++++++++++++++++++++++++++
- worktree.c               | 10 ++-----
- wrapper.c                | 49 +++++++++++++++++++++++++++-------
- wrapper.h                |  7 +++++
- 10 files changed, 117 insertions(+), 32 deletions(-)
+ date.c          | 33 ++++++++++++++++++++++++++-------
+ t/t0006-date.sh | 13 +++++++++++++
+ 2 files changed, 39 insertions(+), 7 deletions(-)
 
-diff --git a/builtin/blame.c b/builtin/blame.c
-index 1e753a0b60..ddc49d8d30 100644
---- a/builtin/blame.c
-+++ b/builtin/blame.c
-@@ -1006,7 +1006,7 @@ static void parse_default_ignore_revs_file(struct blame_scoreboard *sb,
- 	}
- 	size = xsize_t(st.st_size);
- 	buf = xmalloc(size);
--	if (read_in_full(fd, buf, size) == (ssize_t)size)
-+	if (!read_in_full_or_error(fd, buf, size))
- 		oidset_parse_buffer_carefully(&sb->ignore_list, buf, size,
- 					      sb->repo->hash_algo,
- 					      peel_to_commit_oid, sb);
-diff --git a/combine-diff.c b/combine-diff.c
-index 717d537688..49202c6581 100644
---- a/combine-diff.c
-+++ b/combine-diff.c
-@@ -1073,7 +1073,6 @@ static void show_patch_diff(struct combine_diff_path *elem, int num_parent,
- 			free_filespec(df);
- 		} else if (0 <= (fd = open(elem->path, O_RDONLY))) {
- 			size_t len = xsize_t(st.st_size);
--			ssize_t done;
- 			int is_file, i;
+diff --git a/date.c b/date.c
+index c50f45d310..7d7675059b 100644
+--- a/date.c
++++ b/date.c
+@@ -1307,7 +1307,14 @@ static const char *approxidate_alpha(const char *date, struct tm *tm, struct tm
+ 	while (tl->type) {
+ 		size_t len = strlen(tl->type);
+ 		if (match_string(date, tl->type) >= len-1) {
+-			update_tm(tm, now, tl->length * *num);
++			uintmax_t length = tl->length, n = *num, seconds;
++
++			if (unsigned_mult_overflows(length, n))
++				return NULL;
++			seconds = length * n;
++			if (date_overflows(seconds))
++				return NULL;
++			update_tm(tm, now, (time_t)seconds);
+ 			*num = 0;
+ 			*touched = 1;
+ 			return end;
+@@ -1318,15 +1325,20 @@ static const char *approxidate_alpha(const char *date, struct tm *tm, struct tm
+ 	for (i = 0; i < 7; i++) {
+ 		int match = match_string(date, weekday_names[i]);
+ 		if (match >= 3) {
++			const int max_days = INT_MAX / (24 * 60 * 60);
++			/* `*num` is guaranteed to be positive here */
+ 			int diff, n = *num -1;
+ 			*num = 0;
  
- 			elem->mode = canon_mode(st.st_mode);
-@@ -1089,11 +1088,8 @@ static void show_patch_diff(struct combine_diff_path *elem, int num_parent,
- 			result_size = len;
- 			result = xmallocz(len);
+ 			diff = tm->tm_wday - i;
+ 			if (diff <= 0)
+ 				n++;
++
++			if (n > (max_days - diff) / 7)
++				return NULL;
+ 			diff += 7*n;
  
--			done = read_in_full(fd, result, len);
--			if (done < 0)
-+			if (read_in_full_or_error(fd, result, len) < 0)
- 				die_errno("read error '%s'", elem->path);
--			else if (done < len)
--				die("early EOF '%s'", elem->path);
- 
- 			/* If not a fake symlink, apply filters, e.g. autocrlf */
- 			if (is_file) {
-diff --git a/dir.c b/dir.c
-index ac246ced1d..1c9599c2bb 100644
---- a/dir.c
-+++ b/dir.c
-@@ -1190,7 +1190,7 @@ static int add_patterns(const char *fname, const char *base, int baselen,
- 			return 0;
+-			update_tm(tm, now, diff * 24 * 60 * 60);
++			update_tm(tm, now, (time_t)(diff * 24 * 60 * 60));
+ 			*touched = 1;
+ 			return end;
  		}
- 		buf = xmallocz(size);
--		if (read_in_full(fd, buf, size) != size) {
-+		if (read_in_full_or_error(fd, buf, size) < 0) {
- 			free(buf);
- 			close(fd);
- 			return -1;
-diff --git a/grep.c b/grep.c
-index 1d75d31421..c1c33fc140 100644
---- a/grep.c
-+++ b/grep.c
-@@ -1964,7 +1964,7 @@ static int grep_source_load_file(struct grep_source *gs)
- 	if (i < 0)
- 		goto err_ret;
- 	data = xmallocz(size);
--	if (st.st_size != read_in_full(i, data, size)) {
-+	if (read_in_full_or_error(i, data, size) < 0) {
- 		error_errno(_("'%s': short read"), filename);
- 		close(i);
- 		free(data);
-diff --git a/refs/packed-backend.c b/refs/packed-backend.c
-index 53511f2d91..ff7ef84109 100644
---- a/refs/packed-backend.c
-+++ b/refs/packed-backend.c
-@@ -543,7 +543,6 @@ static int refname_contains_nul(struct strbuf *refname)
- 
- static int allocate_snapshot_buffer(struct snapshot *snapshot, int fd, struct stat *st)
- {
--	ssize_t bytes_read;
- 	size_t size;
- 
- 	size = xsize_t(st->st_size);
-@@ -552,8 +551,7 @@ static int allocate_snapshot_buffer(struct snapshot *snapshot, int fd, struct st
- 
- 	if (mmap_strategy == MMAP_NONE || size <= SMALL_FILE_SIZE) {
- 		snapshot->buf = xmalloc(size);
--		bytes_read = read_in_full(fd, snapshot->buf, size);
--		if (bytes_read < 0 || bytes_read != size)
-+		if (read_in_full_or_error(fd, snapshot->buf, size) < 0)
- 			die_errno("couldn't read %s", snapshot->refs->path);
- 		snapshot->mmapped = 0;
- 	} else {
-diff --git a/strbuf.c b/strbuf.c
-index c3baa47b3f..55825d20e8 100644
---- a/strbuf.c
-+++ b/strbuf.c
-@@ -537,8 +537,12 @@ ssize_t strbuf_read(struct strbuf *sb, int fd, size_t hint)
- 
- 	strbuf_grow(sb, hint ? hint : 8192);
- 	for (;;) {
--		ssize_t want = sb->alloc - sb->len - 1;
--		ssize_t got = read_in_full(fd, sb->buf + sb->len, want);
-+		size_t want = sb->alloc - sb->len - 1;
-+		ssize_t got;
-+
-+		if ((uintmax_t)want > maximum_signed_value_of_type(ssize_t))
-+			want = maximum_signed_value_of_type(ssize_t);
-+		got = read_in_full(fd, sb->buf + sb->len, want);
- 
- 		if (got < 0) {
- 			if (oldalloc == 0)
-@@ -548,7 +552,7 @@ ssize_t strbuf_read(struct strbuf *sb, int fd, size_t hint)
- 			return -1;
- 		}
- 		sb->len += got;
--		if (got < want)
-+		if ((size_t)got < want)
- 			break;
- 		strbuf_grow(sb, 8192);
- 	}
-diff --git a/t/unit-tests/u-wrapper.c b/t/unit-tests/u-wrapper.c
-index 713ac0df92..28adfbdf8e 100644
---- a/t/unit-tests/u-wrapper.c
-+++ b/t/unit-tests/u-wrapper.c
-@@ -40,3 +40,60 @@ void test_wrapper__write_in_full_error(void)
- 	cl_assert_equal_i(write_in_full(-1, data, 1), -1);
- 	cl_assert_equal_i(errno, EBADF);
- }
-+
-+void test_wrapper__read_in_full_or_error(void)
-+{
-+	int fd = get_tempfile_fd(file);
-+
-+	cl_assert_equal_i(write_in_full(fd, data, sizeof(data)), 0);
-+	cl_assert(lseek(fd, 0, SEEK_SET) == 0);
-+	cl_assert_equal_i(read_in_full_or_error(fd, actual, sizeof(actual)), 0);
-+	cl_assert(!memcmp(data, actual, sizeof(data)));
-+}
-+
-+void test_wrapper__read_in_full_or_error_empty(void)
-+{
-+	cl_assert_equal_i(read_in_full_or_error(-1, NULL, 0), 0);
-+}
-+
-+void test_wrapper__read_in_full_or_error_short(void)
-+{
-+	int fd = get_tempfile_fd(file);
-+
-+	cl_assert_equal_i(write_in_full(fd, "abc", 3), 0);
-+	cl_assert(lseek(fd, 0, SEEK_SET) == 0);
-+	errno = 0;
-+	cl_assert_equal_i(read_in_full_or_error(fd, actual, sizeof(actual)),
-+			  -1);
-+	cl_assert_equal_i(errno, EIO);
-+	cl_assert(!memcmp(actual, "abc", 3));
-+}
-+
-+void test_wrapper__read_in_full_or_error_bad_fd(void)
-+{
-+	errno = 0;
-+	cl_assert_equal_i(read_in_full_or_error(-1, actual, 1), -1);
-+	cl_assert_equal_i(errno, EBADF);
-+}
-+
-+void test_wrapper__read_in_full_short(void)
-+{
-+	int fd = get_tempfile_fd(file);
-+
-+	cl_assert_equal_i(write_in_full(fd, "abc", 3), 0);
-+	cl_assert(lseek(fd, 0, SEEK_SET) == 0);
-+	cl_assert_equal_i(read_in_full(fd, actual, sizeof(actual)), 3);
-+	cl_assert(!memcmp(actual, "abc", 3));
-+}
-+
-+void test_wrapper__read_in_full_empty(void)
-+{
-+	cl_assert_equal_i(read_in_full(-1, NULL, 0), 0);
-+}
-+
-+void test_wrapper__read_in_full_error(void)
-+{
-+	errno = 0;
-+	cl_assert_equal_i(read_in_full(-1, actual, 1), -1);
-+	cl_assert_equal_i(errno, EBADF);
-+}
-diff --git a/worktree.c b/worktree.c
-index 8cb8637b18..62b866c1a1 100644
---- a/worktree.c
-+++ b/worktree.c
-@@ -949,7 +949,7 @@ int should_prune_worktree(struct repository *repo,
- 	int rc = 0;
- 	int fd;
- 	size_t len;
--	ssize_t read_result;
-+	int read_result;
- 
- 	*wtpath = NULL;
- 
-@@ -982,19 +982,13 @@ int should_prune_worktree(struct repository *repo,
- 	len = xsize_t(st.st_size);
- 	path = xmallocz(len);
- 
--	read_result = read_in_full(fd, path, len);
-+	read_result = read_in_full_or_error(fd, path, len);
- 	close(fd);
- 	if (read_result < 0) {
- 		strbuf_addf(reason, _("unable to read gitdir file (%s)"),
- 			    strerror(errno));
- 		rc = 1;
- 		goto done;
--	} else if (read_result != len) {
--		strbuf_addf(reason,
--			    _("short read (expected %"PRIuMAX" bytes, read %"PRIuMAX")"),
--			    (uintmax_t)len, (uintmax_t)read_result);
--		rc = 1;
--		goto done;
- 	}
- 	while (len && (path[len - 1] == '\n' || path[len - 1] == '\r'))
- 		len--;
-diff --git a/wrapper.c b/wrapper.c
-index 87e1b4bfd2..a03ad79144 100644
---- a/wrapper.c
-+++ b/wrapper.c
-@@ -283,23 +283,52 @@ ssize_t xpread(int fd, void *buf, size_t len, off_t offset)
- 	}
- }
- 
--ssize_t read_in_full(int fd, void *buf, size_t count)
-+/*
-+ * Read until count bytes have been read or EOF. On success, store the number
-+ * read in out. Return false on an I/O error, with errno set.
-+ */
-+static bool read_in_full_1(int fd, void *buf, size_t count, size_t *out)
- {
- 	char *p = buf;
--	ssize_t total = 0;
-+	size_t remaining = count;
- 
--	while (count > 0) {
--		ssize_t loaded = xread(fd, p, count);
-+	while (remaining) {
-+		ssize_t loaded = xread(fd, p, remaining);
- 		if (loaded < 0)
--			return -1;
--		if (loaded == 0)
--			return total;
--		count -= loaded;
-+			return false;
-+		if (!loaded)
-+			break;
-+		remaining -= loaded;
- 		p += loaded;
--		total += loaded;
+@@ -1377,8 +1389,11 @@ static const char *approxidate_digit(const char *date, struct tm *tm, int *num,
  	}
  
--	return total;
-+	*out = count - remaining;
-+	return true;
-+}
-+
-+int read_in_full_or_error(int fd, void *buf, size_t count)
-+{
-+	size_t total;
-+
-+	if (!read_in_full_1(fd, buf, count, &total))
-+		return -1;
-+	if (total != count) {
-+		errno = EIO;
-+		return -1;
+ 	/* Accept zero-padding only for small numbers ("Dec 02", never "Dec 0002") */
+-	if (date[0] != '0' || end - date <= 2)
++	if (date[0] != '0' || end - date <= 2) {
++		if (number > INT_MAX)
++			return NULL;
+ 		*num = number;
 +	}
-+	return 0;
-+}
-+
-+ssize_t read_in_full(int fd, void *buf, size_t count)
-+{
-+	size_t total;
-+
-+	if ((uintmax_t)count > maximum_signed_value_of_type(ssize_t))
-+		BUG("read_in_full() cannot return %"PRIuMAX" bytes",
-+		    (uintmax_t)count);
-+	if (!read_in_full_1(fd, buf, count, &total))
-+		return -1;
-+	return (ssize_t)total;
+ 	return end;
  }
  
- int write_in_full(int fd, const void *buf, size_t count)
-diff --git a/wrapper.h b/wrapper.h
-index 726c5c2f6b..47d441e6c9 100644
---- a/wrapper.h
-+++ b/wrapper.h
-@@ -44,8 +44,15 @@ char *git_mkdtemp(char *pattern);
- int git_mkstemps_mode(char *pattern, int suffix_len, int mode);
- int git_mkstemp_mode(char *pattern, int mode);
+@@ -1404,14 +1419,18 @@ static timestamp_t approxidate_str(const char *date,
+ 		if (!c)
+ 			break;
+ 		date++;
+-		if (isdigit(c)) {
++		if (isalpha(c))
++			date = approxidate_alpha(date-1, &tm, &now,
++						 &number, &touched);
++		else if (isdigit(c)) {
+ 			pending_number(&tm, &number);
+ 			date = approxidate_digit(date-1, &tm, &number, time_sec);
+ 			touched = 1;
+-			continue;
+ 		}
+-		if (isalpha(c))
+-			date = approxidate_alpha(date-1, &tm, &now, &number, &touched);
++		if (!date) {
++			*error_ret = 1;
++			return 0;
++		}
+ 	}
+ 	pending_number(&tm, &number);
+ 	if (!touched)
+diff --git a/t/t0006-date.sh b/t/t0006-date.sh
+index 6e63130ea2..2a33aaa327 100755
+--- a/t/t0006-date.sh
++++ b/t/t0006-date.sh
+@@ -211,6 +211,19 @@ check_approxidate 3.weeks.ago '2009-08-09 19:20:00'
+ check_approxidate 3.months.ago '2009-05-30 19:20:00'
+ check_approxidate 2.years.3.months.ago '2007-05-30 19:20:00'
  
-+/*
-+ * Return the number of bytes read, possibly short at EOF, or -1 on error.
-+ * The requested count must be representable in ssize_t.
-+ */
- ssize_t read_in_full(int fd, void *buf, size_t count);
- 
-+/* Return 0 on a complete read, or -1 with errno set (EIO on premature EOF). */
-+int read_in_full_or_error(int fd, void *buf, size_t count);
++test_expect_success HAVE_64BIT_TIME 'parse a large number of weeks' '
++	echo "Jan 1 2099 4000 weeks ago -> 1651778400" >expect &&
++	test-tool date timestamp "Jan 1 2099 4000 weeks ago" >actual &&
++	test_cmp expect actual
++'
 +
- /* Return 0 on a complete write, or -1 with errno set on failure. */
- int write_in_full(int fd, const void *buf, size_t count);
- 
++test_expect_success TIME_IS_64BIT 'reject a quantity that does not fit in int' '
++	git reflog expire --dry-run --all --expire="1 day 1 second ago" &&
++	test_must_fail git reflog expire --dry-run --all \
++		--expire="1 day 18446744073709551615 seconds ago" 2>err &&
++	test_grep "invalid timestamp" err
++'
++
+ check_approxidate '6am yesterday' '2009-08-29 06:00:00'
+ check_approxidate '6pm yesterday' '2009-08-29 18:00:00'
+ check_approxidate '3:00' '2009-08-30 03:00:00'
 -- 
 gitgitgadget
-
