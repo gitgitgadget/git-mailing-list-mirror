@@ -1,124 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449643;
-	b=qUKmZjZRkXtJ5DuzIAOXm3742/GvxmE6Ew2muoabk0zfvCYv3krh90rgdhZ4BZJ8ldfZ
-	 ysoTnN0URd8Mwsp3HNuxf80cKgyulMfdV+FA0pJMMEr3V9d4u/6bDqhPDz3GC2AnX49YD
-	 VlDMAh6H5O3/HftGx/znIUTFib2HAjI+sUc93ICt4cgcCNzTQnNz+eGyodWPjQSgcR6Bl
-	 klDNI0ReiCbbjURb9e8f64TwPkK/TJfqrFXTbdWSIJzVwmaCZkaSNTg4iaDSi0bdeXu5S
-	 X/85cYFDXTBV/osUHSiU2J/yqB7cpKxaWjaqKoH7T+wiByjHXnxwQ4TIVQO06m+sGyw==
+	t=1796455147;
+	b=GxiFUJCTu0wDQJ/tPjsqXb7HaI7iJR4jbO36XUpWV5MvuwvyyBr8tN0XbJh2T8SeQNML
+	 Zl6Ao2AelE+ih2PAmfep0r21maxpet975QvjBpSjXBZcMYJbJMD4UQ0xqT8E7NlE0yMHb
+	 RRNIVMNmJWjbhIlbxw9xWZqjWrQWbOvd409gQqMvlFWXNclbvtZ2BJo0jDUcPtA33LO3N
+	 2MgUQ4WEO0Mz+DLr+PerZ51VgSNXlDekb9wmGamPDmasJooXuW9a3HOirO5kH0oXkbGHa
+	 yY14aHzBZUmEnQTyLQuh3kImfYZSVOMekFM1PWzQcMUp4HcVyY+M743RKpdFgz39Vhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449643;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=6kreqIe8FpECVbNF3Tbf86FoX6Jm18EiQYBKE+js3ZY=;
-	b=wLFma2nKR13OW+4pbVc71xH29/k34+i8N8xxoYzxGH9VAlNWmXazinzw0CBsBlZNxodS
-	 q9YyXGKpGd6LmfWMWkKOGGhzUPjDdwWeKW9PiX3b/amEEnPGlGAWCa3UYJYPAKDFiEX0U
-	 kDhVzAWPBg2AhE4mc47XylbzT2uHmqQ9D72Fwyp6SZ+YsQMaPAl1H0/J0M2qyoStqzIPt
-	 NsK2yQcCKOAXBPJglpseksJrREm0/OrXYD2wFB22/5s1ej2nIwaKqaGqQhD/1JJofiplE
-	 KUxYF5Inz85RwPUQNtgUw8acxDqsOdwW1hVdxfl88lg7XUiXZj5Zg3OgIWZGtqcdMhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=gGtilyoGQ5TUm7J10VzMurcFoMiCzd1ePlBgxwSPY0U=;
+	b=byLLAZPf2CvCwRYjtukYtTvN0SaxpRPmi9CLeG65F+rsMZCx5B+x9TQYfgv/BKjHVGr0
+	 pMDTVdngaVNKyGLBZWNMuxH5fY9RnEy/nYx/Nqcy+r8uLVREPACnYN7kbMUkTNdZL3h/M
+	 6U2Tp7+EjqDYGh/LPV7NeQhiDHlo/9INyehuZyoPIhcW98ZOEj84jU+UkoVbGRS8RB5Yb
+	 76w1lT28iq0lJ49HOWgAgVr8decpdCKcfSVMU49BO3Fa4CXxctDk708uYnUQJeEIImyMn
+	 +SGKYMdLQIZ8pc5t+aTt9HfQB26KUmnqEL1f+NPi/xi0LuvSoge/9TCmoxqtcf/XB9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=qQTlSxsh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gytD8xBu;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2H1tfvO;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64676606A322
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 05:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64676606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB802606A32F
+	for <git@vger.kernel.org>; Sat,  5 Dec 2026 07:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB802606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=qQTlSxsh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gytD8xBu
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 5A55BEC0323
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 00:47:22 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Sat, 05 Dec 2026 00:47:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796449642; x=1796536042; bh=6kreqIe8Fp
-	ECVbNF3Tbf86FoX6Jm18EiQYBKE+js3ZY=; b=qQTlSxshzv6HGI21K7UaeNEoCv
-	ySnBZ7swKmGStflkokYvRLnqKmKuqednuBsQFeX09ylNDrvLwPvOjzTfiD6XlDHp
-	f5Df9hCYIKuErqCpdf9rKDa4QKVUh9Q2OL+clfsuf9Shx6LvhLRIaJUc4ue7cNAB
-	d74hKdPYp1strDlZ7rdOcIN7sT8x5fwc0Bq3iSJMmIaefFT1T+i/KAKF1m1fpRPn
-	7gROBxV+ECMaF8Iw8/C5aA55fwrTITzeBBvr2nmHseH+aeLohju8PsB7iVM1luuG
-	zNPc+wwlkwo6SZontIx1xnC06gRStR/95HF/BV99d0D5jSTzOO1/jiclICdA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796449642; x=1796536042; bh=6kreqIe8FpECVbNF3Tbf86FoX6Jm18EiQYB
-	KE+js3ZY=; b=gytD8xBukR2kuabC0LTw1/fBkbccdeXYXaMlYETAGirr+dXgTzr
-	rLscdvieN8i0dgcJ1OFW3XZb/phHwPcSZMmjX/F10U47+28JiIZ56MsTQfVJUpLX
-	eajz1XSNC9qpDJB0yxvMWMJOrYrcjDsZ46Nhkh//XqHSDeYrs/DG3ysKFEjmx1qI
-	KsZaUz/bWCfbl6ELh4vcE19YNuEAW3fz2PgA8tLRAjovaSP0mYcMoiyi5L42WA28
-	Pzn2etByvYlZZ8/yfJz1KOkniMzUjn4D2QZzjQOGEH5tkbWyaHW2MlRx20XPpBWn
-	X8x6rsusgb6JkfNbM69HYEMUbayFc/qH9jA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796449642; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:KI6qNAPkXZ9DqFNamHwpgvUewIa4sIggcMFGFbBbajvcnYL
-	eVAjIlXWmw2mgWjImUvf9A7KidX3/Af799BlUCcDhx09jXkzhmcWUkn6A6wuIHuK
-	hW24ms5mqylXPUFAwK86T24Rp+LEOgkOQb0bzsEslVgSpJg3i6Vbhs6hlDsRlGd+
-	Tak6XcOoxrD5X+on/HPnB3nDFZ1r1eY5sUB/dKVPljAtxqKXAUVLAyrFfvGLiB2x
-	Hpu83mwhp3tpG1CyaxvrGvxgJc5bOunygpCWYypQsw2B2vobqeWqqH75XDpLZiPO
-	F/bSP9lIFRSzLJ4R7vxbbHWJr2jbkDDSuuRi4eA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:iDisI50E6iFkbRah0IBqa/bX5PUtjgY7kRGoIcHK4yw=:ktpi52ljJ15KQVcvnLP3IKTu8qnFnX9jMtWByUT0Jsg=;
-X-ME-Sender: <xms:aqUTa3Y1xMAC_5kGYH_Vcb4ue32uhrb-KXN9-2v1GffEmAH6cp1lKw>
-    <xme:aqUTa9SthxMeY66Jya7w0gaJ6NVEPw941DgkamHplHkW9mqpqS5SLfPuLuqFjqPwz
-    IEws_EqD2aK05g3ijDM7VpJ5nwR_mK4XruF8XNMtU7XOLaOAeA58Q>
-X-ME-Received: <xmr:aqUTayQOdPGtixOg87XytxEgzxhCzyHrvOrWJK4NUKlIFH8sYXjiH36zYnWr8XtqqyvYsgdy1awvqr18suQSVYtpw6-BXSpN-Q>
-X-ME-Proxy-Cause: dmFkZTGIIHnjbAUuLPzSETPpW1B16U4qQUWOL7UnSv5D5RwJr5S/zFs69Tg4NjnoUBxIpJ
-    dFcuxUk9etiMRZ6bthttKS9mkqncSprqNQShHpxnBiWh+UxVoEt4qZI89n/zU2RTU6zSTx
-    UBQECKJgPbOF8NeK5ozmOhWFLnnjF4JYz/j4O6vaHLY5ca9+jvprtjqlwAQh1I2brB5PKg
-    8rNBP3zI7nVtK0v6uQiBmxkZxHKiV8P7vzHCzljcUak+oa30j5MeBjg1wiMR8Mk5j6CWj9
-    JC7ijll7Qk6X8VPngqw1kX8bJwAyz7UqPrEY4hHuDbLAB2IB+qsa5zC5fY+Pi3HlmTaqb4
-    ptC4GhKZKdYdbogrgM8FLF3cXpHX3Q2UdZwTrjWgQXF2gO2Igc1LEwgSXndLggE41/GnO0
-    uxL5uy5mIE+MTxe7/gfVKzyuXVVpxaC2jwvzyk4IWR3kc4Msfx6qWmiTn4DLStJDJbovdz
-    G4Pb9ekayS8uhwXVIQWQFw1rgfGiZeNKTBQ/ennhy0JQkwdjDPpf+Fzqust0sh3+eiZ1Wt
-    gkQV9zleisSyyfXX3KYJKYP6sfWb84DsejhiJo1d4ptel5+Xu983lQMXyX+eillqaHGSuZ
-    k4nuA5rjsD3yn1m4mI6Z8SP0asOJLj0i1oD6PAVShBvsPjzm4Tv3x1w5dxYA
-X-ME-Proxy: <xmx:aqUTa5SH79nx8gWmm4StTSxFzHp37P0alXORtLjw_STF4KZEw6QjHg>
-    <xmx:aqUTa_5uUYg235EKNcdpKmMNjeE2IdhlUJOnuPuQ72n81N5RfoDnFw>
-    <xmx:aqUTa93PiM4CIPkE8y6vbKCgInSuaT44-mB-7xuJcTgmyCEhQL1sng>
-    <xmx:aqUTayBX9nZSxNIx1ODdX3US3QR4ZtJNu9z84bL3gqE41-EZo3ovPQ>
-    <xmx:aqUTawOjgf9DLsqRcvMAc2VKKTZ2wy-YvsLMkriJrkeaTpOM4evleNc4>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 5 Dec 2026 00:47:21 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Xing Xin" <bupt_xingxin@163.com>
-Cc: "blanet via GitGitGadget" <gitgitgadget@gmail.com>,
-  git@vger.kernel.org,  "Xing Xin" <xingxin.xx@bytedance.com>
-Subject: Re: [PATCH v2] read-cache: hash the shared index even with
- index.skipHash
-In-Reply-To: <47be148e.6b3d.1a22b6cb367.Coremail.bupt_xingxin@163.com> (Xing
-	Xin's message of "Mon, 30 Nov 2026 15:47:53 +0800 (CST)")
-References: <pull.2337.git.1795701443098.gitgitgadget@gmail.com>
-	<pull.2337.v2.git.1795858039529.gitgitgadget@gmail.com>
-	<xmqq7bhwvdle.fsf@gitster.g>
-	<47be148e.6b3d.1a22b6cb367.Coremail.bupt_xingxin@163.com>
-Date: Sat, 05 Dec 2026 14:47:20 +0900
-Message-ID: <xmqq1p7wnus7.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2H1tfvO
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9213f004a14so26107896d6.3
+        for <git@vger.kernel.org>; Fri, 04 Dec 2026 23:19:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796455146; x=1797059946; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gGtilyoGQ5TUm7J10VzMurcFoMiCzd1ePlBgxwSPY0U=;
+        b=Q2H1tfvOqeG3BND734/LNBOtdrCzwKtnhxXv1F1YeNbvfoOomt14YYxfIofcpw4tPp
+         FDZPAG/WEU2KMhNYrZGwvvPako9wPv5ib1VAqNOj4Xp5hHOQOcj76j3HXKSMR9K6qgPb
+         AezG9+a00wmpQUY5P9ssXXFeQhXkcQE3epWOIS6+JQf9olQe/8ZmquukVTE7yjA0IBNZ
+         4QKhIE+B7WPh4OT89tnesObZX4qpwOATs44Udn/iBbf+4PWEYkvhkWroAfnAIeLpseeg
+         l6kerBr7TDdzf3Y5Wf56VGly+2HEDBZNUrcW8gF/9zeKT1+BTjj6zFs4NvDJBkqx5nd8
+         2lng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796455146; x=1797059946;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gGtilyoGQ5TUm7J10VzMurcFoMiCzd1ePlBgxwSPY0U=;
+        b=JSJpMH1K3Qztw5UAznKNmsVNzVsEASF4Kc+SzlNUJmfjIQcyH/aphUmdmbvmmfBooH
+         fCpSfopImShKYd4IunafYcH8ce0PpDjKhkuqq6XzO2OrM83RuEi4DkrShuKzYaD57Eq/
+         qkv4TbtIiNsjwW3HDJ3XJnMmp7ULt5V4K8/BVdix75+N8StdHdljEIit1q4KXKRcXZ07
+         JC9VLiu50dBs6Ab69TyYwxVSALJ+iLWVn+899hZEmE6Ge6tHmTJcq1j87wdTrxySyw7W
+         3GpQZMMJvZaKqSSlOhR6l/4J/eNaOPYlFTAf2DpweCYv+aRDxtM2FGy66xbCHpl2bhXS
+         GNmA==
+X-Gm-Message-State: AB4q+uH0qD+iwRfwZuMn9yJMJbibVsYBR7lnMS9+YBXhmSV/Fy5+bFhe
+	Y2hbVFvutC5ZOmps5xHi9750/Ag2uDYgzHc80BFmNEeUUSOMtL4UKWKPa67UQg==
+X-Gm-Gg: AZFdTZdSp+62dHRd1WOZb5hcTiJnYWmR6k169Ilo29M2Farh8h3TMZvY8n/F9E5I1Hc
+	tw1u4WIsXZRn9PYi7zrDy1csQPruo5dMUbyasLQq2nnb4u+3omFzWGREI6hbr11XwkmSYfPRFrZ
+	kgYwYbwC4qKHWl4M3IdZY3qEdKivv0WLrIZTiW6+6obnFpe1fKAPk00VMoCIlXLto6TA966CqPg
+	sD//3Y7YksSujSaKPWPs33rtkN4yEiiuLxYs0YQ8ieKXJ1Kp88LibHBpGSllAePu8HzrmFilTD6
+	PM3aauN07SmDSgUH4v1AOfn68E8F2mHNs6NWktT854fwMVcBKVbZ43h0vKbgXz/VHldIpOlWZgo
+	Vs3DVnKyZNFew7gLvO1eam0u7iyCUcERF/NpNW6wZfItk66hWa20JNesvpYuzuRvRSbE81vSl2d
+	JNHKoJipuG4Uvt6h4h16kOOY1XmYGRR7fSCg0vXQIHoxzm3uZUiNvNxxgnuXYNPiFMgUatZaoPw
+	BSMc1eAiUDz0jiiTzTmoPHbCZiFABPk6g3r1iD1MTB5DWExLjXAKDgdlEBlYKLLbdqrUPkN0p3P
+	7WQPq4Sr8jYn1FJRyeCn7042SAeH358p
+X-Received: by 2002:a05:6214:dcf:b0:921:366c:7b33 with SMTP id 6a1803df08f44-921e244ef6bmr70725886d6.19.1796455145789;
+        Fri, 04 Dec 2026 23:19:05 -0800 (PST)
+Received: from [127.0.0.1] ([20.81.230.132])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e0593e0dsm41521956d6.29.2026.12.04.23.19.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 23:19:05 -0800 (PST)
+Message-Id: <pull.2349.git.1796455144.gitgitgadget@gmail.com>
+From: "Adam T  via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sat, 05 Dec 2026 07:19:02 +0000
+Subject: [PATCH 0/2] rm: revisiting --staged and --worktree
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,34 +93,60 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+    Elijah Newren <newren@gmail.com>,
+    =?UTF-8?Q?Nguy=E1=BB=85n_Th=C3=A1i_Ng=E1=BB=8Dc?= Duy <pclouds@gmail.com>,
+    Adam T  <admr0805@gmail.com>
 
-"Xing Xin" <bupt_xingxin@163.com> writes:
+RFC: I'd like feedback on some design choices below.
 
->> It is also worth checking how concurrent-update detection behaves when
->> both features are active.  Suppose a repository has both core.splitIndex
->> and index.skipHash enabled, and "git status" reads the split index and
->> later calls repo_verify_index() before writing back.
->> ...
-> Yes. read_index_from() reads .git/index into the index_state itself,
-> where do_read_index() records its null trailer in istate->oid and its
-> stat data in istate->file_stat, and reads the shared index into the
-> separate istate->split_index->base. Nothing touches ...
-> ...
->> Likewise, "git fsck" runs read_index_from() with verify_index_checksum
->> set, so verify_hdr() accepts the null trailer on .git/index while
->> verifying the real hash on the shared index file.
->
-> Right. do_read_index() calls verify_hdr() for both files, and with
-> this patch the shared index always has a real trailer, so "git fsck"
-> verifies it: flipping a byte in an entry of the shared index makes it
-> fail with "bad index file sha1 signature". The split index, like any
-> index written with index.skipHash, has no checksum to verify.
+rm uses --cached while some (newer) commands like restore use --staged. In
+[1], a discussion raised this confusion, advocating for an alias. Junio
+objected, saying it adds nothing unless rm gets a working-tree-only target.
+This series introduces a working-tree-only target for rm and aims to restart
+conversations about a wider push to --staged in user-facing commands (see
+question #2 below). It also makes --cached an alias for --staged & preserves
+existing default behaviors.
 
-Thanks.  Recording some of these things, perhaps in a bit more condensed
-form, in the commit log message should help future readers of 'git log'
-when they want to find out what thought process brought us to the final
-state of the code, I think.
+Open questions:
 
-I am still mostly offline, but will be back next week, so please take
-your time sending in a (hopefully final) reroll.
+ 1. How to handle git rm --worktree attempts? There are three approaches:
+    (1) remove the working tree & keep .gitmodules; (2) remove the working
+    tree & remove the .gitmodules entry; (3) refuse the request. (1) could
+    work but it duplicates git submodule deinit, (2) modifies the index,
+    which is probably wrong for a flag that aims to be "worktree-only." I
+    chose (3) and added a hint to use git submodule deinit instead since
+    that's the more explicit command.
+
+ 2. In [2], Duy stated:
+    
+    >  * The patch 'rm --staged' is dropped. It could come back. But if it
+    >    does, it should be in a series where commands that take
+    >    --cached/--index will now take both --staged/--worktree. Those are
+    >    'rm', 'apply', 'check-attr', 'grep', 'diff' and maybe 'ls-files'.
+    
+    While this series only introduces the feature for rm, I generally agree
+    with this. It makes --worktree and --staged the standard, which reduces
+    the friction you'd expect while using Git. I have the bandwidth to pick
+    them up, but I wanted to draw some feedback before attempting it.
+
+[1] https://lore.kernel.org/git/xmqq4l73ztxf.fsf@gitster-ct.c.googlers.com/
+[2] https://lore.kernel.org/git/20190425094600.15673-1-pclouds@gmail.com/
+
+adam torres encarnacion (2):
+  rm: add --staged and --worktree
+  rm: relax --worktree-only restrictions
+
+ Documentation/git-rm.adoc | 41 ++++++++++++--------
+ builtin/rm.c              | 71 ++++++++++++++++++++++++-----------
+ t/t3600-rm.sh             | 79 +++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 150 insertions(+), 41 deletions(-)
+
+
+base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2349%2F0xABAN%2Frm-staged-worktree-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2349/0xABAN/rm-staged-worktree-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2349
+-- 
+gitgitgadget
