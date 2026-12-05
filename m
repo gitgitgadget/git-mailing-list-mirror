@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483230;
-	b=U2api8ezdT6TVFQZWKsmi5w9Q3ufuG+lNgFtUXxNflO5RPGi0ilHAKzADhfiaQWZ1+Fn
-	 9qumU1l7a3IJ0DbpHdelaXrx07HGnyeOgpKCLpY0rFThX91JrK4tlxK76wMLiQQqcI1P4
-	 X7OVw0ctnkXEmCxXBdNqneq/qyW+bdAfCj14R5vWGCoXhJVLeu84HzxKG/bk56+C1YCbu
-	 WxUZGJJ/ekK6/Q68ofmLm55xvNxFB2v0w2O8vgxx09Yq+j1CCewNXwyYbOfo2PZSxM2Tb
-	 OStX7Wq1yBQhF1Om+CNL+LX3hKRZVMYxBirerD63lvIVBePq0l9kKKel10RKGxKd2Aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483230;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796483737;
+	b=oYpJ2o+U68HND3qgvKDRQE3S0iA1hJVRALNjHirfVQ3IIR+l9dLyEJzLLjpV31Nl9Hj1
+	 qZEFPKJibtNFew01MOIxicIHrl4ZHVi3DRGMuUuXTSzwanAaDc27/oK7tFaUQV1HG0eAi
+	 mVwF2K1qLy2WpK6qA6zOeZqoF2BoNFwhrwPofhW54k1s3bUgfwA8bjH7hMY5LrvqRbEGP
+	 mh6r33ed1Mv8gWe++lrXb4NbkVlJLp5Bb43L0SOGDfKtR7I48JP+KaLT/2sz8EJub+/9R
+	 /3V+mLTVYcf0SmgR5kgaU9BM/7SOAkM5QOAfHhACfQwv1skjUtakwRszj9MnDLXMT1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
-	b=VhwUzAA4hIB5dDHrgVj+22MSEaZpdwmowY2kyiM2HSWt0H1QEPEN2XJeBKkTAzf0vTt5
-	 eCxpxKf2h1jqzYVMxcpcO6VwLDeVXpLEWhxVv4gxcOnOYhjcVW9j+qVfJfzYtTH06f3K7
-	 4fmUCcyIRUDbAAMltT2mSGi7KKU5MxXS5GwyGC4GQFcWIpyU1klvG4UsHmX5VAGWk1Bhd
-	 3/LhaAKRgVKFUzabBajUDHbSGZRDbH7F2Mjk7Vsy/35RupgWr+z3d06aGSbRmEHDVLT35
-	 QOb69gZHHcDPUyMBIeq5xagVtikEGAfuRDs8Pd+RkG686GjI9Yenwpbm3eoHGte1plA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uefePMlobCgDh2cUS6oeLZ4pHV6VlATqNoaIhA5arWg=;
+	b=rTSEMeLu88tS2RwEhiSHpaP+xInDJw2deUKB7bDo8JEuY2R3gfxjr2xTOgjO+9jQwHHJ
+	 QygxoriFEhfKD2RmJ/qnC/hfDx4zuepyfIeT3sJ5PmyT/jZSN7IFwIAjztVxGbYMDMb9s
+	 BBUVbvAuhiiFM3Oiat88QCpl4y3UIZS1O0QNQVN9N7LMDELs2dqaV7Sjdd6dRFeOPBWTa
+	 +Elenc011Qmje1sXnL6+wNmYQVxRRW5WbCDe3HZV/uwmCpQp33f4PeG8+wMG6yGwcjhhG
+	 RSxeYCo56E7ba7cqEmDQPXUEa2xxiumJ+4Fofqab4T0ArXg+UtNXmJVrvffCtgdH+mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXkbVIYH;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PpaAgJ4p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D7B606A322
-	for <git@vger.kernel.org>; Sat,  5 Dec 2026 15:07:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D7B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F48606A322
+	for <git@vger.kernel.org>; Sat,  5 Dec 2026 15:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F48606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXkbVIYH
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-844a8bf7e25so1173949a34.1
-        for <git@vger.kernel.org>; Sat, 05 Dec 2026 07:07:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PpaAgJ4p
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cddac941ed1so843162a12.2
+        for <git@vger.kernel.org>; Sat, 05 Dec 2026 07:15:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796483737; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G1Hylp/JM8vTRa+8mumUh9wioaju6StIcDxPpRw4dQjImuG+rZ7udgay2fwIvZQwA7
+         vUDUaoh01LVrp+xoxpCVIJf+liekdkMq7Rv85MbuQ53e/joYduvCaR3IXg3m3u3v+Vw8
+         0mmuy/zRRLbKluN/dY/7y27sf6D6y4WbMH6ztXYxk1IdfFZh0cM1kW2fwmloK+k8C3sF
+         3WD/Phz5rllWdzb5uFi9axMrAveCkaPx1nR4kXcoLC15nSN3eJEfEqUnunOe/TNfqCvB
+         hz0fPHW0vPCPBvGJ2DcUNZ3JNsMPEYWSgRjPsuQzJ7LxAbBH82FgsxqoND7OBuR1eMLT
+         Haww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uefePMlobCgDh2cUS6oeLZ4pHV6VlATqNoaIhA5arWg=;
+        fh=fj9YZPKUCNF/ODwLcCAkNWYqocYH1Bd2XnzDBZmcyn0=;
+        b=c8ucn3f4UkKN9bXHi2GUFI53GvMNn94lZOm0l3aWG6QBeNdnurH6GB5jshIsjT8AlL
+         I84XO21O440YD+b3iOwTP1T2eIsueGnoOX6pc+wvz2c4hwhfs1yJxnc7BhqOj3+NK9g8
+         G3X3ItjsLvbr6SzMN/028E/43RayY0dFz4uZRiekH6r5IiY5R1ko4+VNJCbKfIXRlez7
+         x20eQd3Uop/wej9na+DoZNKElb3gw657KWFPybnpBwDULRj6wqreZIoMVIHpzLrPnMYK
+         LwpfLnNlUM9mo3RCGxFz+vTiaA129dRpITLY7/at2xK8zXPfUO7lO6F+m+ZUOnS4Gh7F
+         uj1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796483229; x=1797088029; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
-        b=fXkbVIYHrYEA04LujYeSqVBbSRJuRL7sQkxebQCTGTT9VCzez9vsr0WH1ykeuyfS17
-         Ii9bD+MMVqfPUVp6xyuPDv52uP117CsnXpjG4QLKUW2kW2L8y9z7jPZIdzr3/Q+cGoFl
-         1qzDn9xoFrIclB4VMx5LfbTQnRJLT0HwZHcr7tdooIGgWuX5933HBmEXqDVILTpgEKVB
-         wv4anMCNPxXvfGa9+qoY8w4TWg6mU0aJIV3yQJ2Ib/tBZ5D/+mNTPrf1iyXkmV/BH+Pd
-         TkMI3E0q2K8mq3Rlt3uATniGkn2hTuQbM31pH/di3F8Uw5nsUlf2CWTXZwPxKnnXOzOh
-         6ihA==
+        d=gmail.com; s=20260707; t=1796483737; x=1797088537; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uefePMlobCgDh2cUS6oeLZ4pHV6VlATqNoaIhA5arWg=;
+        b=PpaAgJ4pjQ9fdO5vj4XCXNVGX6u4vlDs1MerK8jmaN67lr0kIDWLQ8zcHp672fLPww
+         kLBF8/C319oE15rAd0wpHATAgHAQlZPmZ3v+gmyIEArqv2yHT70Y47GJqfD5bdB3kAnv
+         8dszNTcHBmfStsWYm+bS6K7oNwsjVJIkhexFEu5rhpzQeivgATvU3n2xYvLxdR0QGASI
+         mnD0ynTi7m1fi9EolEtgCDSJcUdBnCZME3cXyclAU8xtxTBenrizxkuZpDJYkmTo+xNX
+         xFfmrn6tGUdmxREY2pWr9SjP/0T0JS4gKMCRVg+o8F95eH70qhZVY1FNYwdpAgNp4O01
+         jylQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483229; x=1797088029;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796483737; x=1797088537;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0aB+Dg3nrWyK7oaA0kcdbp7AVdQI35UdgIEB8vaM08A=;
-        b=Bjv8SrAcXT9AMfggPwImDQj+t5odD0WJW8Gan6gkfYcztMW6DzYjCDvPOWSfZDIBFo
-         5/yhEl/XiWyfO42NE9i0kga/fdYEfG4Asqd2cCFVPFIXhiw4bl+i9/toAuduLymsFaNA
-         UrAYanfM9GGGavKppwVTArH6olT5+5F016mnWwev5+elE73iqiQuug1uyhihEH09k+nV
-         GbtbwZppnoxHCgJVjzZv/8Rhzk8dai6pIzQs1sg4pBH2cFznOw1i/3m874BEV1YXpFLr
-         LgYtf4qJphgzDc0PTI4YkvDEhkzhwHEAW25b/lhy3RRTZYSgQVIa8+Xb2DKvfYen2QD/
-         N/Pw==
-X-Gm-Message-State: APuU4Z+rq2fdEkaWIrZQC/D3mDHLiEFxxbE9BFwQUWgGF6yXQK9MI9U5
-	t5Qion7FJdcl1eXlfNS6W2BW/DAMrUpWhl2PF+KFjydxtWvlfo440bl6Vta4EooI19M=
-X-Gm-Gg: AZFdTZdlhoK8Et4nzrWGQu5rlS4GowSvH6akzoh2D+L3BNcaqoj6gop3gf233G5MZmL
-	Mlig2BAb0DHcKOqafhEwom/7Rlc+GIMMtbxCCakiEbGrkLINdQ5vEZLS9YtTKtCWfJIDQfIg0/b
-	nKKmH0HGTmDE3mVK8mot1dpRj8Fm+b42VAdpXPSJvOJGLIQvAYiGaDhZCkEoV+fp/lgpTYZX5Lb
-	tqN0mF02oTbDnMI3M7rAQ2MIlh2OoTN45hjld5zLjih4lxRSX+nyzBh+bj2YzX8s0KCV1LAXukY
-	D3APH4xb9eRmw6t2bW1ZyqXiUSZY1ZugBj5u6/N37g3+FfpaBzpk8rzPW29iacwzqW3eHpZ0ZS8
-	ruj7rAffzJYcV5hgedV4sGfODKvCINGDE1GwIivRoqicafcGokcO7eW63YMAaIMld37wkmNqjYC
-	W5WJJZYLPRTmzC6bXyJ2fFX/Ecu6jFlJVztscRXD49lzMQxJi+Gv2BSDu9NZEGJc8bPTYdZRVNh
-	SPWTAWcXVooHDkqv2/incxUiMEMTq30hajS21KKWPwj2+6Jn2G70ef8h6qQ+XaS37BdCM1+OV4n
-	dExvD1ezLcQhkOLD7uGsEqvFDgCac5PqCg==
-X-Received: by 2002:a05:6830:924:b0:862:af57:78e with SMTP id 46e09a7af769-863f89ab67amr7418862a34.6.1796483228684;
-        Sat, 05 Dec 2026 07:07:08 -0800 (PST)
-Received: from [127.0.0.1] ([52.165.103.180])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm5336939a34.0.2026.12.05.07.07.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:07:07 -0800 (PST)
-Message-Id: <9025fec315309a1b3e19799ecc58ef716ee114c0.1796483214.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2253.v5.git.1796483214.gitgitgadget@gmail.com>
-References: <pull.2253.git.1791958171.gitgitgadget@gmail.com>
-	<pull.2253.v5.git.1796483214.gitgitgadget@gmail.com>
-From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 05 Dec 2026 15:06:54 +0000
-Subject: [PATCH v5 5/5] date: avoid overflow in approxidate relative-time
- multiplication
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        bh=uefePMlobCgDh2cUS6oeLZ4pHV6VlATqNoaIhA5arWg=;
+        b=orQYcuiv+u96WP+k+QpSneqFIFsNnMFrihgvb+ZCX6CW+v3y6FSmWt5AaniTu/HvBb
+         APTOm9+vHv0krugxMdogSFUhrqmvDUjI1J9M3dmLy2xEkAeoomB4DODKwbz5l+hI5rhD
+         iMPdnCTJzJsRWxXo0ukZCb+1s+Toi9N35LoMKQyYNFnDrdCFIkaA3VvR6UyK3GMIj3yq
+         9HUvsjfJN+ReEB3RgyqW69bx58oR5Eks1fmCPUMfwC+fkyWQyuKgA877NA/ZdD8kDBLJ
+         m4O/W4ntiMsRyxdVl6LNotS/WWRKwN7sFuajJk2+Lq5NvUGIQGdKqYfRu6QUtsGmBIa4
+         Z+iA==
+X-Gm-Message-State: AB4q+uHz4/reyr8FztKn8ix2egFaXndR53k1Qhl+bYVtqRHm+ed1RSKq
+	EaLSvqw0B6tWYLC7Vh2yeRPRJlc7vGC8MBgp5NQskhR1NwMQx/wIxt5IM9G5M484cyOWZEfPGUV
+	SS5LHS69Gpr7Ge1Zk5XIDUtXqHAOvnagD/w==
+X-Gm-Gg: AZFdTZeopsAgxyrL92SqCnhmJNtiuKUvMc/EHf88bapHw0WT28kwTzVXKxUFL8hH0kD
+	JUqamicwzrRb7vNJqJwMWuoYfrm40YZLq3aXSuhG8TPwu/IMgGs1FGBWxWLvzL/LDmv+TXZwbOz
+	64IePT1ZkPjo/DC7bVPPBL3Ji0TdvYXAGUW3bxDW08naNNTuW+SRup06ZNfjfEpCMQhMtqkJYO9
+	1nqCCPkbbpuqptydFXQbwSaqB7KNFVu6pRrX3ZIcxE4Nym8NeYld/6psCCXGwd+Ks3OUQfkuPi5
+	fZhuMUFAKuvcn+d/sUlUBO8ynykOvN2BLblXaqqrg0RgvPjbA/7dajxbhfanpAJwBo8zy7DyUpL
+	LenXEBXgPA68oZaaOdBOunmBS7483HFwjUt6uCy7DQ+ziMY+SILjnsVGOHnJyyPNtCzVaaKSbMA
+	p6TLtTvUt2SHBC20V0PUu1b+YYptUTUi2NY42UlfN+Y2NCCHQkk3363hLgA7dm8aZ0
+X-Received: by 2002:a17:90b:1e42:b0:3b0:ad59:7199 with SMTP id
+ 98e67ed59e1d1-3b5e06538b0mr4878476a91.32.1796483736692; Sat, 05 Dec 2026
+ 07:15:36 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,144 +104,111 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Phillip Wood <phillip.wood123@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Harald Nordgren <haraldnordgren@gmail.com>,
-    Simon Richter <Simon.Richter@hogyros.de>,
-    Aniket Gupta <aniketgupta3001@gmail.com>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>
+References: <pull.2349.git.1796455144.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2349.git.1796455144.gitgitgadget@gmail.com>
+From: "D. Ben Knoble" <ben.knoble@gmail.com>
+Date: Sat, 5 Dec 2026 10:15:25 -0500
+X-Gm-Features: Aa3M54ruHpMrlPHW2As_R3rjthGqVEehqLx66qJjoHn2aZuBZuQxdyOuGkCHjZ0
+Message-ID: <CALnO6CBiRa4JWCf1mox3qTjPJhUQb4FepdLhATMA0SPz4GsgmQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] rm: revisiting --staged and --worktree
+To: Adam T via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
+	Elijah Newren <newren@gmail.com>, =?UTF-8?B?Tmd1eeG7hW4gVGjDoWkgTmfhu41jIER1eQ==?= <pclouds@gmail.com>, 
+	Adam T <admr0805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
+On Sat, Dec 5, 2026 at 2:19=E2=80=AFAM Adam T via GitGitGadget
+<gitgitgadget@gmail.com> wrote:
+>
+> RFC: I'd like feedback on some design choices below.
+>
+> rm uses --cached while some (newer) commands like restore use --staged. I=
+n
+> [1], a discussion raised this confusion, advocating for an alias. Junio
+> objected, saying it adds nothing unless rm gets a working-tree-only targe=
+t.
+> This series introduces a working-tree-only target for rm and aims to rest=
+art
+> conversations about a wider push to --staged in user-facing commands (see
+> question #2 below). It also makes --cached an alias for --staged & preser=
+ves
+> existing default behaviors.
 
-Parsing relative dates can overflow `int` when multiplying a value by a
-unit length, before converting the result to `time_t`. Signed overflow
-is undefined behavior, therefore checking the converted value is too
-late.
+"git rm --worktree" is likely to sound like "git worktree remove"---we
+probably want a different name? The concepts are similar, but very
+distinct I think. And yet: restore already uses --worktree, so I guess
+we're going to go that route.
 
-Reject quantities above `INT_MAX` before narrowing to `int` on all
-platforms. The inputs are non-negative, meaning that checking unsigned
-arithmetic is sufficient. The product must also fit the native `time_t`
-range. Report arithmetic or conversion failures as parse errors rather
-than saturating the offset.
+I'll enjoy the consistency, and I don't know what *other* name we
+could have used :shrug:
 
-Pointed out by Coverity.
+> Open questions:
+>
+>  1. How to handle git rm --worktree attempts? There are three approaches:
 
-Even though Coverity did not point it out (but Junio Hamano did), the
-weekday calculation suffers equally unguarded arithmetic. Let's guard
-against overflows in that logic, too.
+(This must mean "git rm --worktree <submodule> attempts" based on
+[1/2]; better to be clear.)
 
-Helped-by: Phillip Wood <phillip.wood@dunelm.org.uk>
-Helped-by: Junio C Hamano <gitster@pobox.com>
-Assisted-by: Claude Opus 4.6 and GPT-6.1
-Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
----
- date.c          | 33 ++++++++++++++++++++++++++-------
- t/t0006-date.sh | 13 +++++++++++++
- 2 files changed, 39 insertions(+), 7 deletions(-)
+>     (1) remove the working tree & keep .gitmodules; (2) remove the workin=
+g
+>     tree & remove the .gitmodules entry; (3) refuse the request. (1) coul=
+d
+>     work but it duplicates git submodule deinit, (2) modifies the index,
+>     which is probably wrong for a flag that aims to be "worktree-only." I
+>     chose (3) and added a hint to use git submodule deinit instead since
+>     that's the more explicit command.
 
-diff --git a/date.c b/date.c
-index c50f45d310..7d7675059b 100644
---- a/date.c
-+++ b/date.c
-@@ -1307,7 +1307,14 @@ static const char *approxidate_alpha(const char *date, struct tm *tm, struct tm
- 	while (tl->type) {
- 		size_t len = strlen(tl->type);
- 		if (match_string(date, tl->type) >= len-1) {
--			update_tm(tm, now, tl->length * *num);
-+			uintmax_t length = tl->length, n = *num, seconds;
-+
-+			if (unsigned_mult_overflows(length, n))
-+				return NULL;
-+			seconds = length * n;
-+			if (date_overflows(seconds))
-+				return NULL;
-+			update_tm(tm, now, (time_t)seconds);
- 			*num = 0;
- 			*touched = 1;
- 			return end;
-@@ -1318,15 +1325,20 @@ static const char *approxidate_alpha(const char *date, struct tm *tm, struct tm
- 	for (i = 0; i < 7; i++) {
- 		int match = match_string(date, weekday_names[i]);
- 		if (match >= 3) {
-+			const int max_days = INT_MAX / (24 * 60 * 60);
-+			/* `*num` is guaranteed to be positive here */
- 			int diff, n = *num -1;
- 			*num = 0;
- 
- 			diff = tm->tm_wday - i;
- 			if (diff <= 0)
- 				n++;
-+
-+			if (n > (max_days - diff) / 7)
-+				return NULL;
- 			diff += 7*n;
- 
--			update_tm(tm, now, diff * 24 * 60 * 60);
-+			update_tm(tm, now, (time_t)(diff * 24 * 60 * 60));
- 			*touched = 1;
- 			return end;
- 		}
-@@ -1377,8 +1389,11 @@ static const char *approxidate_digit(const char *date, struct tm *tm, int *num,
- 	}
- 
- 	/* Accept zero-padding only for small numbers ("Dec 02", never "Dec 0002") */
--	if (date[0] != '0' || end - date <= 2)
-+	if (date[0] != '0' || end - date <= 2) {
-+		if (number > INT_MAX)
-+			return NULL;
- 		*num = number;
-+	}
- 	return end;
- }
- 
-@@ -1404,14 +1419,18 @@ static timestamp_t approxidate_str(const char *date,
- 		if (!c)
- 			break;
- 		date++;
--		if (isdigit(c)) {
-+		if (isalpha(c))
-+			date = approxidate_alpha(date-1, &tm, &now,
-+						 &number, &touched);
-+		else if (isdigit(c)) {
- 			pending_number(&tm, &number);
- 			date = approxidate_digit(date-1, &tm, &number, time_sec);
- 			touched = 1;
--			continue;
- 		}
--		if (isalpha(c))
--			date = approxidate_alpha(date-1, &tm, &now, &number, &touched);
-+		if (!date) {
-+			*error_ret = 1;
-+			return 0;
-+		}
- 	}
- 	pending_number(&tm, &number);
- 	if (!touched)
-diff --git a/t/t0006-date.sh b/t/t0006-date.sh
-index 6e63130ea2..2a33aaa327 100755
---- a/t/t0006-date.sh
-+++ b/t/t0006-date.sh
-@@ -211,6 +211,19 @@ check_approxidate 3.weeks.ago '2009-08-09 19:20:00'
- check_approxidate 3.months.ago '2009-05-30 19:20:00'
- check_approxidate 2.years.3.months.ago '2007-05-30 19:20:00'
- 
-+test_expect_success HAVE_64BIT_TIME 'parse a large number of weeks' '
-+	echo "Jan 1 2099 4000 weeks ago -> 1651778400" >expect &&
-+	test-tool date timestamp "Jan 1 2099 4000 weeks ago" >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success TIME_IS_64BIT 'reject a quantity that does not fit in int' '
-+	git reflog expire --dry-run --all --expire="1 day 1 second ago" &&
-+	test_must_fail git reflog expire --dry-run --all \
-+		--expire="1 day 18446744073709551615 seconds ago" 2>err &&
-+	test_grep "invalid timestamp" err
-+'
-+
- check_approxidate '6am yesterday' '2009-08-29 06:00:00'
- check_approxidate '6pm yesterday' '2009-08-29 18:00:00'
- check_approxidate '3:00' '2009-08-30 03:00:00'
--- 
-gitgitgadget
+(3) sounds right to me; it's convenient that git-mv, git-rm work on
+submodules, but sometimes I wonder if it's too much magic ;)
+
+>  2. In [2], Duy stated:
+>
+>     >  * The patch 'rm --staged' is dropped. It could come back. But if i=
+t
+>     >    does, it should be in a series where commands that take
+>     >    --cached/--index will now take both --staged/--worktree. Those a=
+re
+>     >    'rm', 'apply', 'check-attr', 'grep', 'diff' and maybe 'ls-files'=
+.
+>
+>     While this series only introduces the feature for rm, I generally agr=
+ee
+>     with this. It makes --worktree and --staged the standard, which reduc=
+es
+>     the friction you'd expect while using Git. I have the bandwidth to pi=
+ck
+>     them up, but I wanted to draw some feedback before attempting it.
+>
+> [1] https://lore.kernel.org/git/xmqq4l73ztxf.fsf@gitster-ct.c.googlers.co=
+m/
+> [2] https://lore.kernel.org/git/20190425094600.15673-1-pclouds@gmail.com/
+>
+> adam torres encarnacion (2):
+>   rm: add --staged and --worktree
+>   rm: relax --worktree-only restrictions
+
+Small comment on [2/2]: "--worktree-only" in the subject looks like an
+option which doesn't exist, even though it's really a hyphenated
+"--worktree" and "only". Maybe "relax worktree-only restrictions"
+avoids that confusion?
+
+>  Documentation/git-rm.adoc | 41 ++++++++++++--------
+>  builtin/rm.c              | 71 ++++++++++++++++++++++++-----------
+>  t/t3600-rm.sh             | 79 +++++++++++++++++++++++++++++++++++++--
+>  3 files changed, 150 insertions(+), 41 deletions(-)
+>
+>
+> base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
+> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2349%2F=
+0xABAN%2Frm-staged-worktree-v1
+> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2349/0xABA=
+N/rm-staged-worktree-v1
+> Pull-Request: https://github.com/gitgitgadget/git/pull/2349
+> --
+> gitgitgadget
+>
+
+
+--=20
+D. Ben Knoble
