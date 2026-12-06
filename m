@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594415;
-	b=tJBa7dY8Ku/ue8bHIAPkVGMHhvUTbGFo0/s5rEtY3peB2gto6/oQin8MmyRWgTnMFy6r
-	 AD1nmIN87SjXB2MPXjFh8eq88cdy6koD3r7H41rMZipao07bTGp04F6LlSKSQBHAGYD7c
-	 mViKoDRmZVjK+hO+U0zWPDMKZ5efsZ+b7z67k99/NzteT1ygu0hXn1LMVaksrI3R8lnc3
-	 /BUNdJtpH3Pl2cEd/8yS6AVX5J07ysefvY2vRv8idTzrsTsiUDk6jfjdoLcA1DDNzDVGN
-	 xgmv8PLyJAABT1YEK4a9MsUmjczybHAd0SAhMYIQYv2x99pY9e+3nyZxB0rpFev7x8Q==
+	t=1796594416;
+	b=kqzYpLfbGYg4Cnob93egL45E4bErFUE4Uyg3JL/arQBJhI+kSOUdJmADzTMhs7yZIpFr
+	 2T6x7+bufYKuVY3AXW2XHPcKLWFLB46fm7GhT/sw3aXtdxdfbidy1iVKC1hNauGyC7YOR
+	 GKMSpkVGma2p5VclnNKDV6t35RNhbknMDi++LNvVc5KpPD37i8+mfL480Pxm4+zwxoxy6
+	 jmpDIqugzzK5C7Dqhv1aIxpFYrWOTdGPmqDnlZgnKzbMTxq9HG6MePlgazFGPY0xw937P
+	 fHIlNM/AlcJDs+buZ26Jgfxu2BCxb6yqey7QS3sXcOWj+9jbnhg8Q7AtFctU0GWXl2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
-	b=phtRh6BSvL9ciid3T8CszVMrqDCEz1IjfSOjjlj1vRoPWXmDaVh6Qmh7mJ2y3dmBOYKI
-	 S0QG9uZ6BdXxqZFL1HP/O8egvWubg0/3RvRsM/EihOJWYQZXACpMkr94ZAYri0SfFMEq8
-	 zAtk7z64dk9+OJsFLIoFvfyi9l3aw0swYCsSe8uHYGd6cuw9tOE9/khvTBmn0uvd2VzIi
-	 JCSdDkDNTdsgNF/z6Y1X0pbDpHkzv2tqf8RWXz4nT7tARUTVtzQg2LR2+AK82dVyp1o3s
-	 aa5Q9Lnn880pGfz32M7TsxsMWhSE5QesRBLuhTaEo3vjFIq905J7hpkFlI9bxNNJPJQ==
+	bh=NnTde1OYlbt5Rck9PAQS5KiWaQlvV0FJK0Qswqq3EIw=;
+	b=DqJA6aMK0r4rgdu8/6k/dT3WUS94OxTIW10z3d0MosruBdb69nTFDn79djLMVvnUa0i9
+	 AVNMdgDGndJguBlipUXXx0KmoioA+tLyXSih+faVZHMi3w479KOQzdjfnP1NOwp3eSpUZ
+	 PmTnYRcgoMeb6uw1QkBMasmW/jnFbxSBKk5nAF1LFjLTbLofalPSCPaXYeab/C5PqMlbF
+	 GYjabIeq8yNA2lFPxJaYN1rfaia26Aq7DXwr+EBvjZfEZX4qb9BUkLtNZuEBIhsv9aUYF
+	 SvVMVrJdK9tjRQ0JtbrMGskz0Tvn1TxtAfUfT/LNT1wnNhyA5wu/YCd62sVdoJwVAmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=cervined.in;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fI1Stqzd;
-	arc=none smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wYXf0s8o;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC84606A31F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 22:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC84606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AD1606A330
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 22:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AD1606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cervined.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fI1Stqzd
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so385972e87.2
-        for <git@vger.kernel.org>; Sun, 06 Dec 2026 14:00:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wYXf0s8o
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b008db1662so22172761fa.1
+        for <git@vger.kernel.org>; Sun, 06 Dec 2026 14:00:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796594413; x=1797199213; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796594415; x=1797199215; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
-        b=fI1Stqzd5UB+GAQdYUk851wUCnzV+vBJIKg8wavF1/G7U+4KrQLuv/u0snOYhXhbyl
-         rRp03EYhQarb0lUEHRGK/XT9Z0j09c8CcLcmMJ6MthgHTlcFgdFgPRhXd4OoaqGtbP+B
-         DNYFSMN9bsJ8idcfv3CXU3KQwhbPORi5mgP2XFKqmzlILVoVa9BCqwatO2c+6pS5fcjU
-         17vOYCjk5NkPyFcjKePhL07etaBj+YWV/Ql76B5c1k/i+chbVC+HlZnuTJLlmBvSQlph
-         Vd7H8QhYggQqyxOPV6gEVMPM5s1er7BN06QFORS8IkzYLhhiuAjoCHHRV53VZ3Guxysa
-         md0A==
+        bh=NnTde1OYlbt5Rck9PAQS5KiWaQlvV0FJK0Qswqq3EIw=;
+        b=wYXf0s8oGUBNn1Ss/pTbPf2neWS9Ortlwgd6CrNiDvzABwugFgh2Xvva0I0ySnEgne
+         phGvnnQvU5AdKPiAUeX0h4/mt85UERrkj+XstPsWIKJybirr97v8z4DOKxgH/0yTW0Yf
+         3fD+YSoRPG9wCJ5qyht2o7npk4fbHsMfxygKYvasj60F64Pn+W8BQOuT4f0uSzhz1CT6
+         duyWr8z4Nb//gNCPhdkGXCi43tHk6RmFyrMyyLRIxMzPL1onrk2k3iZC7FWQsdCEQXv0
+         KKLL8MBB13kyf0pO59yLMDuSveGBY2JUqq9z8R8RApLXRE9pFsi4CzFdi0d7KffDapPA
+         OCfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796594413; x=1797199213;
+        d=1e100.net; s=20260707; t=1796594415; x=1797199215;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
-        b=1atzc+bvizGzjRogMKLEAQaFAJhzq14ZB5wg5Uy1MGOYvel+hlbEObViGIjzZFM3Aa
-         WnanRSPV9/V0a6vj2E2DNca9l8VGWCy+QpXSwWjAIaEsTLsHyVqgx58rxIPKOu0WWTqX
-         IPsDnm93qvKLnT55kc81zj7AMX8z+jtPnbO6317QNXwy/qL/+gG+ATnvHCSA0IvJchzm
-         fwpuVu5Hk4rSTj4PPZp8Xks3BlwsdKxir+q4JuVnDJaXBOdmtM/uwnGIn0eOsDnXqZIz
-         AqnxqL67rRkt94Jg+LaRjS8N65+HKFtHfmmHvJfpYgHYK+0w191LN67/JK1Og1h8FhAP
-         la8Q==
-X-Gm-Message-State: AB4q+uEgioT8Lcx57lVL1IBxQAP8nxNI+ENnmUjBwe7MNbxhP1T9S2yr
-	0xOt9KYRI+dl9Q7xTiu6JxlQtzW1O+hmqsuhRt8uwNoIkDlzhWMsCs4S1CcKWg==
-X-Gm-Gg: AZFdTZevdKBOJcOPqWL2x3aLeQ1hA9cJneIDYFIXn4wJw4nbxXjPJVYpBkUq9YotGdc
-	1XkK8t6iOOkxl9bDybohKgh6+GQVa95rgPYYvjvshtP+lejO1obs+yGT02rfTXr26LafDxwHDFl
-	g5JNxMfbMlr3kPheq1X0fC+27XYyIrQTeE3319mRCiQWj1tuH1g5iyttlR3IAVzZOUc7nAL9F08
-	gC5EvugyR5vhWu3k4igfutZ7u9nMLJ7l1+0WLfnsTPMKND7Dq9N5WUfhtctdUKiqsp/KNLyXh3W
-	WJqn430P2SBVpkt5DGMlU7T0wUZiqh4gOsxrNZiHRnMc5JYNNlwZL9TJLByxaBe4aVNgSkUzN9S
-	hCkt84fKzGncn7oHjMS99Ef/umxEn3Bli2Ys4N1lfxwPz9OTT9NP8H1hFcvqaaTpR0peOXcFpgA
-	KLc5f1jcE3gv71VIEk3KhVCQMtq74YxOdSe9983ixwcOiHdn8lQc5wEHHoCUL912RldEaCwHl3T
-	MLxVxdDbX/mWDNMOd/dOZQUULMQnU0IVtYrdb5clBMRUnmyao0inLVgU01zr54EN+ePdlKYvVjU
-	D1ri+AGL1trfDWNyOhoq6UcnDTAtpEL6TLlZSYTSgWTMzhs1/nxty/mpNKdDX2i+Ldy76KZg5ei
-	UNdmJbJKFf+pBt4C7uu57NGAoXlfhUI3dSKVGBJ7qLWyRVQ==
-X-Received: by 2002:a05:6512:12d1:b0:5c1:528e:1a9c with SMTP id 2adb3069b0e04-5c3861b9881mr1946407e87.52.1796594413106;
-        Sun, 06 Dec 2026 14:00:13 -0800 (PST)
+        bh=NnTde1OYlbt5Rck9PAQS5KiWaQlvV0FJK0Qswqq3EIw=;
+        b=QVuZyFC1hECXMocO1mEqcodHIckAmdL5qJEZr+uE1BWFmdy0Yqh0ngtkyJtMxyUwsz
+         IQPOg9SfJvYxzGlVhyYd4Q7KCIAg4KeYO/dvorOPEDsq73xwyh7wMb32kKh376gjzwIT
+         YAQQjNYoR8FldOXwPIpFA5zEQZClgz/xohN36yDyuJsuL/prjMkSC6U56OlnT2qwBjEo
+         DdLrDiyR3bDPTzcf3Y/sGdKTHhLK4yaT3I13aZIX10grclGc2zl6gq2hrTIfsKMZbMye
+         gRDAfBoW9LT3QN6AGuhtSFqv0eT9c4iruli1/bmTUFfs3zRwjeKcPO+ByHb0WvNayEhI
+         HnHQ==
+X-Gm-Message-State: AB4q+uHprimSf7ynlGaFnfF+cicwg7ixzardcux4fkm5SJ6kXGUbX0ST
+	BcRNCOAGcfrm+0teHlNqV1Tg1RJZsdnVFenDCFtYLiG+K+rJ2W8jMCl2Evgefg==
+X-Gm-Gg: AZFdTZdHMjDxm/w6A1YABKKtsffygTG7RC/941CAayvoVdFp/dTsNEj0O8dBo1QHRYQ
+	Ih6n8NFB7HmYWFIQoifTZ7d73/aJ97y/Te9ljD74crifK6wLF0ztXN8/Ved83tigSGhK5LB0PS0
+	Z1MVGVKpDaX+1fcIzcrQlBXHZRwUg8053KK1zxIXKczuyEuyK6lynfd4SylCpC4P8XXoUpsQR2a
+	34z4Q+GoyxBfsu0PWvki0X2/TNLWoINpbj6rHTkYiRIuG0rLKbQqF4gZSoMMbJvGccRwgakRHTE
+	cZgIOAJBZ/+WMuGxiiLw/95cBU1DlFxGgFG8vap+LYep3xeFvQXNKa9VCig7nmoM03dX/QdNoZw
+	ViDIZDg2gOFR03tzJDX/InyQqKTcN4YUSx4wDeGvn0kNfl0rCDMlyY0JNu5HNzPqE+E9IkGTaQ8
+	aloDElSA0O6GY12lsy3HpiBl7a57w9aZPUS2zc8fyAfu4G0KW/8+kZ8pd7D5R8OixvLltKYQvD9
+	bSQy3I2vH6fWJNdxgQnx5HvLqz1eqAylL5Hf1Tf8RqZOzUpglW1ObnQSbGuzxANG+CImH8ruukm
+	TRueLsilF445LwzbgzObhgF/4DYyZh6qUl7IjQx9YdfeHOwg9kX4btYZf+p1cFIfQKhn3HPAKSE
+	jNEg2gORqgR+gRgY7oVO+RaYuIOVE6L5roKgHm5GJDfnYIekZEC2Ftg/el/7F8IC9Gtk=
+X-Received: by 2002:a05:651c:a14c:b0:3a9:dba6:ae7d with SMTP id 38308e7fff4ca-3aff0e7a6b1mr26700201fa.15.1796594414397;
+        Sun, 06 Dec 2026 14:00:14 -0800 (PST)
 Received: from localhost ([2001:2043:be0a:d700:bd32:e7e3:cfbd:5b51])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a4e24bsm2553466e87.20.2026.12.06.14.00.12
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b003770104sm32475061fa.9.2026.12.06.14.00.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:00:12 -0800 (PST)
+        Sun, 06 Dec 2026 14:00:13 -0800 (PST)
 Sender: Erik <erik88@gmail.com>
 From: Erik Cervin-Edin <erik@cervined.in>
 To: git@vger.kernel.org
 Cc: gitster@pobox.com,
 	phillip.wood123@gmail.com,
 	Erik Cervin-Edin <erik@cervined.in>
-Subject: [PATCH v6 0/3] commit: allow -m/-F/-c/-C for all --fixup variants
-Date: Sun,  6 Dec 2026 22:59:42 +0100
-Message-ID: <cover.1796594372.git.erik@cervined.in>
+Subject: [PATCH v6 1/3] commit: write the --fixup subject the way --squash does
+Date: Sun,  6 Dec 2026 22:59:43 +0100
+Message-ID: <c509c6f12f80dd12bf19dc6ae29b90ba93dd98f0.1796594372.git.erik@cervined.in>
 X-Mailer: git-send-email 2.56.1.978.gcc9bcf3eaa
-In-Reply-To: <cover.1795867565.git.erik@cervined.in>
-References: <cover.1795867565.git.erik@cervined.in>
+In-Reply-To: <cover.1796594372.git.erik@cervined.in>
+References: <cover.1796594372.git.erik@cervined.in>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,125 +102,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changes since v5:
+In prepare_to_commit(), the source of the message is chosen by an
+if/else-if chain, one arm per option.  Originally [1], when using
+--fixup you couldn't specify a message source, but then [2] taught
+commit how to combine --fixup with -m.  Since then, the -m arm is
+skipped for fixup commits and instead the fixup arm writes the
+"fixup!" or "amend!" subject, appending any -m messages to a "fixup!".
 
-  * 2/3: drop the setup of the now-unused "log" file in the 'invalid
-    message options when using --fixup' test.
+Unlike --fixup, --squash has supported all message source options since
+it was introduced [3].  It writes its "squash!" subject first and then
+lets the chain write the rest of the message.
 
-  * 3/3: add a comment explaining why plain --fixup turns the editor
-    off only when -c is not given.
+Two commits that follow teach commit --fixup how to take messages like
+--squash.  In preparation for that, refactor prepare_to_commit() to
+write the --fixup subject in a block before the chain, as --squash does.
+Since the two options are mutually exclusive, put each subject block in
+its own branch of an if/else-if.
 
-  * 3/3: test --fixup -c, which also checks that the editor opens,
-    instead of --fixup -C.  That plain --fixup keeps the editor closed
-    is already covered by an existing test.
+The fixup arm is left with the one message source that takes no
+command-line option: an amend, which supplies the message by opening
+an editor prefilled with the fixup target's message.
 
-Background
-----------
+The -m arm now runs before the fixup arm, so the error for -m with an
+amend would never be reached there.  Raise it in the subject block.
 
-Today only -m works with plain --fixup, and neither -m nor -F works
-with --fixup=amend: or --fixup=reword:, which makes those modes
-awkward to drive non-interactively.
+While moving the subject code, rename its "commit" variable to "c" to
+match the --squash block.
 
-  * 1/3 is a preparatory refactor that writes the --fixup subject before
-    choosing the message source, like --squash does.
+1. d71b8ba7c9 (commit: --fixup option for use with rebase --autosquash,
+   2010-11-02)
 
-  * 2/3 lets -m and -F supply the message for all --fixup variants.
+2. 30884c9afc (commit: add support for --fixup <commit> -m"<extra
+   message>", 2017-12-22)
 
-  * 3/3 does the same for -c/-C, so that all four message sources behave
-    consistently across the plain, amend, and reword forms.
+3. 89ac1223c0 (commit: --squash option for use with rebase --autosquash,
+   2010-11-02)
 
-As in v3 to v5, -c/-C go through prepare_amend_commit(), so if
-the source commit is itself an "amend!" commit, its subject line is
-dropped and only the body is copied.  This is what a no-source
---fixup=amend:<commit> already does.  The helper only knows about
-"amend!" and not "fixup!" or "squash!"; that is pre-existing and I have
-left it alone here.
+Signed-off-by: Erik Cervin-Edin <erik@cervined.in>
+---
+ builtin/commit.c | 51 +++++++++++++++++++++---------------------------
+ 1 file changed, 22 insertions(+), 29 deletions(-)
 
-The earlier rounds are described in the v2 [1], v3 [2], v4 [3] and
-v5 [4] cover letters.
-
-[1] https://lore.kernel.org/git/cover.1779792311.git.erik@cervined.in/
-[2] https://lore.kernel.org/git/cover.1790082176.git.erik@cervined.in/
-[3] https://lore.kernel.org/git/cover.1795562078.git.erik@cervined.in/
-[4] https://lore.kernel.org/git/cover.1795867565.git.erik@cervined.in/
-
-Erik Cervin-Edin (3):
-  commit: write the --fixup subject the way --squash does
-  commit: allow -m/-F for all --fixup variants
-  commit: allow -c/-C for all --fixup variants
-
- Documentation/git-commit.adoc             |  22 ++--
- builtin/commit.c                          |  68 ++++++-------
- t/t7500-commit-template-squash-signoff.sh | 117 ++++++++++++++++++----
- 3 files changed, 146 insertions(+), 61 deletions(-)
-
-Range-diff against v5:
-1:  ebae1fbe05 = 1:  c509c6f12f commit: write the --fixup subject the way --squash does
-2:  051b659965 ! 2:  70100e5c42 commit: allow -m/-F for all --fixup variants
-    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success '--fixup=reword:
-      '
-      
-      test_expect_success 'commit --squash works with -F' '
-    -@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'invalid message options when using --fixup' '
-    +@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --squash works with editor' '
-    + 
-    + test_expect_success 'invalid message options when using --fixup' '
-    + 	echo changes >>foo &&
-    +-	echo "message" >log &&
-      	git add foo &&
-      	test_must_fail git commit --fixup HEAD~1 --squash HEAD~2 &&
-      	test_must_fail git commit --fixup HEAD~1 -C HEAD~2 &&
-3:  9ab3665cfc ! 3:  63ea058280 commit: allow -c/-C for all --fixup variants
-    @@ Commit message
-         entirely, as -C and -c are already rejected together by the check that
-         groups them with -m and -F.
-     
-    -    Helped-by: Junio C Hamano <gitster@pobox.com>
-    +    Helped-by: Phillip Wood <phillip.wood123@gmail.com>
-         Signed-off-by: Erik Cervin-Edin <erik@cervined.in>
-     
-      ## Documentation/git-commit.adoc ##
-    @@ builtin/commit.c: static int parse_and_validate_options(int argc, const char *ar
-      			fixup_commit = fixup_message;
-      			fixup_prefix = "fixup";
-     -			use_editor = 0;
-    ++			/*
-    ++			 * The fixup! message needs no edit, except with -c,
-    ++			 * which explicitly asks to edit it.
-    ++			 */
-     +			if (!edit_message)
-     +				use_editor = 0;
-      		}
-    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --fixup w
-      	EOF
-      '
-      
-    -+test_expect_success 'commit --fixup works with -C' '
-    ++test_expect_success 'commit --fixup works with -c' '
-     +	commit_for_rebase_autosquash_setup &&
-    -+	GIT_EDITOR=false git commit --fixup HEAD~ -C HEAD &&
-    ++	GIT_EDITOR="echo edited >>" git commit --fixup HEAD~ -c HEAD &&
-     +	test_commit_message HEAD <<-EOF
-     +	fixup! $(git log -1 --format=%s HEAD~2)
-     +
-     +	$(get_commit_msg HEAD~)
-    ++
-    ++	edited
-     +	EOF
-     +'
-     +
-    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --fixup w
-      test_expect_success 'commit --fixup=reword: works with -F' '
-      	commit_for_rebase_autosquash_setup &&
-      	echo "message from file" >msgfile &&
-    -@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'invalid message options when using --fixup' '
-    +@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --squash works with editor' '
-    + test_expect_success 'invalid message options when using --fixup' '
-      	echo changes >>foo &&
-    - 	echo "message" >log &&
-      	git add foo &&
-     -	test_must_fail git commit --fixup HEAD~1 --squash HEAD~2 &&
-     -	test_must_fail git commit --fixup HEAD~1 -C HEAD~2 &&
+diff --git a/builtin/commit.c b/builtin/commit.c
+index 36e47e18ed..698823d4fa 100644
+--- a/builtin/commit.c
++++ b/builtin/commit.c
+@@ -781,7 +781,21 @@ static int prepare_to_commit(const char *index_file, const char *prefix,
+ 					  "pre-commit", NULL))
+ 		return 0;
+ 
+-	if (squash_message) {
++	if (fixup_message) {
++		struct pretty_print_context ctx = {0};
++		struct commit *c;
++		char *fmt;
++		c = lookup_commit_reference_by_name(fixup_commit);
++		if (!c)
++			die(_("could not lookup commit '%s'"), fixup_commit);
++		ctx.output_encoding = get_commit_output_encoding();
++		fmt = xstrfmt("%s! %%s\n\n", fixup_prefix);
++		repo_format_commit_message(the_repository, c, fmt, &sb,
++					   &ctx);
++		free(fmt);
++		if (have_option_m && !strcmp(fixup_prefix, "amend"))
++			die(_("options '%s' and '%s:%s' cannot be used together"), "-m", "--fixup", fixup_message);
++	} else if (squash_message) {
+ 		/*
+ 		 * Insert the proper subject line before other commit
+ 		 * message options add their content.
+@@ -801,7 +815,7 @@ static int prepare_to_commit(const char *index_file, const char *prefix,
+ 		}
+ 	}
+ 
+-	if (have_option_m && !fixup_message) {
++	if (have_option_m) {
+ 		strbuf_addbuf(&sb, &message);
+ 		hook_arg1 = "message";
+ 	} else if (logfile && !strcmp(logfile, "-")) {
+@@ -823,35 +837,14 @@ static int prepare_to_commit(const char *index_file, const char *prefix,
+ 		hook_arg1 = "commit";
+ 		hook_arg2 = use_message;
+ 	} else if (fixup_message) {
+-		struct pretty_print_context ctx = {0};
+-		struct commit *commit;
+-		char *fmt;
+-		commit = lookup_commit_reference_by_name(fixup_commit);
+-		if (!commit)
+-			die(_("could not lookup commit '%s'"), fixup_commit);
+-		ctx.output_encoding = get_commit_output_encoding();
+-		fmt = xstrfmt("%s! %%s\n\n", fixup_prefix);
+-		repo_format_commit_message(the_repository, commit, fmt, &sb,
+-					   &ctx);
+-		free(fmt);
+ 		hook_arg1 = "message";
+-
+-		/*
+-		 * Only `-m` commit message option is checked here, as
+-		 * it supports `--fixup` to append the commit message.
+-		 *
+-		 * The other commit message options `-c`/`-C`/`-F` are
+-		 * incompatible with all the forms of `--fixup` and
+-		 * have already errored out while parsing the `git commit`
+-		 * options.
+-		 */
+-		if (have_option_m && !strcmp(fixup_prefix, "fixup"))
+-			strbuf_addbuf(&sb, &message);
+-
+ 		if (!strcmp(fixup_prefix, "amend")) {
+-			if (have_option_m)
+-				die(_("options '%s' and '%s:%s' cannot be used together"), "-m", "--fixup", fixup_message);
+-			prepare_amend_commit(commit, &sb, &ctx);
++			struct pretty_print_context ctx = {0};
++			struct commit *c = lookup_commit_reference_by_name(fixup_commit);
++			if (!c)
++				die(_("could not lookup commit '%s'"), fixup_commit);
++			ctx.output_encoding = get_commit_output_encoding();
++			prepare_amend_commit(c, &sb, &ctx);
+ 		}
+ 	} else if (!stat(git_path_merge_msg(the_repository), &statbuf)) {
+ 		size_t merge_msg_start;
 -- 
 2.56.1.978.gcc9bcf3eaa
 
