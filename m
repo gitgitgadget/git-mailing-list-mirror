@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588796;
-	b=mnZxXlxhu8R1LNU5aA9jxB/dSvXwY8qGtokSVV/5r1gbYlTrdSpvVDUxtcpHKxbD25y5
-	 hPs7oB8vbB35LsVfy9pmjBXHwGziH9TycTKB9nXiSt+G3w285VGjgXVW9VANsObUvTS/7
-	 tMFLw+eKHQYmw5jkqPMT/WYKREvwftEd5WCRBd7G45mUDCiimV1KdaCDj6RuuR8+cR2Ng
-	 PIWDhN6sppHiXZbAVqr4rHRw4/WE2KasjKDYaN1bzuJHJdMAlLD14daOPrGDXGd9hQOA2
-	 LNg/Elykd9MmiIG3n5z+NtIk4Hus0uBY5dHFlWXip8B/7imSNhnMkVTNeZ4pU6+MH9w==
+	t=1796588798;
+	b=O4HrzOrMEOQOcMIa+NYz7LpK3ednpbET+Zul/zZJnr6t0ZTDysazO8OTYv2KTzdKfSAb
+	 qNMu6up1/H2yKGNElzn1E80TWH5wfTdxuUt+8AcU5yd3w1/lzW8fbRtkB3ih+Ko7wAHGf
+	 An3YID5fte43vxuXuwbvcl8U8JBxp1/u/lJ9IWPpecfQdQMn5SH8U0spVrvoPi/vSuBaM
+	 6v5gYz3gHNsfWIFRuO1bsvwxIUpfD/quJ1Wr7dwKsIdP3EdG3SpfUCD4qzMgnhYXRHntE
+	 tX8zPNzAT2c6Ci4XMW5/npWaf/hY+fkJQGiA9s4hy/nduRwooXpXmj31m1mnnem8pOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588798;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=4r6ExWLSR5bRj7rlOtYBebd8YYDxsWhCPDHhiDheh8c=;
-	b=1J1L2DfDV8vt1wLJ1caYh7lBEZDesvyTI0uhcMPbAnpRn1KH092drLV8S7FCHewLTJiB
-	 R1FqxxPlkvCgWBxj9AHcsi7B8Hbv/jAQrOomWyL0vSeJqRBz9XrfCevwSMEuuZDpTM8KP
-	 tW+GHng5nvxZ7QRbigtfIui1+siV1SS9l2+Mo4A7mSW7BMEWKFqmXLpFmQOQ4t9mQk68h
-	 Kpw2szPTAv4+8FalWMaYP2lSSQLVIHzcliqB4YmvTePTQi8UzVYWrkt3xjEIaxPEzy1ze
-	 oBu7ZomvDLEajtIDWpYhN58Gne/6ZJjkdlobR5vng+W7wBlvBtSLNKOmw4uwWjqdXzg==
+	bh=ix6dtCMMTgvKarOzeP3qQ+35tEeU1mAd59X3Y71qI0A=;
+	b=pKDEakMJXPQiu7IXG/gF5wdlnuKa6WACDo/+FUloiy0hJSw8YM7Wok7hsrondsXuZPVN
+	 C2Ix2eY1HBXlkBWMC/ISigy+4OnRHzQnjsAXleRpCLwcpjYJkhnZyxik7zWjCVWLj8/ek
+	 W/m8zhpaPO96lYzxHNiplBZcvimmQ6ckvqD6Sj2XKO7AziMKfEFdNY6Hh3UQGnWGi/MCS
+	 uQvlrINWzBK53cwqzWiIQ59Ga992GfpkxHouDlTm1wdHx7U6jV1JGkOFOUJX3LQh0kW+e
+	 Bna57opfwBDp9+1uSpwkkSXUhi4XWK5eksCvql95lyKK6gp+0LnCn5MSBSdrh6Ezwng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ir1HQvrc;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="a6g4D/w0";
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73196606A31F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 20:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73196606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1237B606A31F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 20:26:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1237B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ir1HQvrc
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94960131b30so244082685a.0
-        for <git@vger.kernel.org>; Sun, 06 Dec 2026 12:26:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a6g4D/w0
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-91e7af9a67fso19196456d6.2
+        for <git@vger.kernel.org>; Sun, 06 Dec 2026 12:26:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796588794; x=1797193594; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796588797; x=1797193597; darn=vger.kernel.org;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=4r6ExWLSR5bRj7rlOtYBebd8YYDxsWhCPDHhiDheh8c=;
-        b=ir1HQvrcAPJCIuWBypQskTzPOi9DMYktk38A/9vFfC1Dtz06GYz7RoqDsL70Xe3LKW
-         NEkYoEHUTuHxrP0KnFTE8Rfmg8GzLFBHvvUBeh01mskOPRA3S2Pf4Ff+d6KOT3ycL89r
-         NzcXhvUxPP44gSqTg71Yhrh+LR3BBh0Qz1sTdj8Rc6a5TcoIT6KMLVawIZuTWl6rZID1
-         vrMKcaPO1/cQclrbxDLVRp9UwLK9i6wSH+Ugzz8uy/+F2urpPbOd+uD7gvUKafTVdfkO
-         vTkhkOKrUoNXHI5CH+Q+7E6d+XGMulsRcU6Dbc0yyOoSMQnFTM6vCiD9TzKFwiqj+w/g
-         43Kw==
+        bh=ix6dtCMMTgvKarOzeP3qQ+35tEeU1mAd59X3Y71qI0A=;
+        b=a6g4D/w0QoN4qsgkpwIYQ5D/a9ZYMXQ1nnHEmUWqAqzixuWtorO1VFXvjZW7fMzYNc
+         CAr4SC2rBdOD1nWQ2OWNGc2a4yjSJe5XhLdvMdHLqmGUYuk0q7O4u6L93ztG3kw+RBGw
+         ES3JEPyKfH2AX6IrnTBs24fyZLQ6p1i5HFUDnrguB953Uqu8m8D88dI+JRAWHhYp0C2K
+         VSQC7uVyOOQ78Wk2m3l4hwXIpLUf6h+tQbewgsIZy9p0u5N67l0Z7LuWdEUctKN9kCyt
+         GfjqiXaVuNK1Un5brlEBEKyteW0jc5MxfbP/sdxO89nrMPLXaEwgCH3CR9SONMY1IsKo
+         3y+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796588794; x=1797193594;
+        d=1e100.net; s=20260707; t=1796588797; x=1797193597;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4r6ExWLSR5bRj7rlOtYBebd8YYDxsWhCPDHhiDheh8c=;
-        b=DRJ0m+yiyOHzWdZqH+hzvlkSoeHJocHpFIaGjDOXQlF5EE93B3z+1wrREoNILK4twN
-         mI9oT/j8y8H2pPC4/yDj4L6UTgyAvLy/TNaogUz1VW+55kcbmSWgP4+I82c2BXa6IF7h
-         3V81Rsv0bOV3+a1XCXjRfRcDGi8F2j8bu8eVHI5SorBggImw6Ojk7dp4gHvIgUXr/Yx5
-         7Jsbc1SbmNwbKABwBYMMeVuw7Y/xZwGtKoIv40ZaNpEGzRmCYq7igtkVyJjdhHeW8Fse
-         1Femn1VlHHM0opZwvpR5ZV8zMyjZ0QPYeXGqcu67xEF8pnhRXQ26l5lBrPd87ZWUfqOq
-         dCPQ==
-X-Gm-Message-State: APuU4Z+dzMcO2ZF1hTap+WAWp4409fGIwvpDKv9xI2GGu3SwDUvgPBop
-	S0NU2InP9/Vx+gykjpwUgkX36QdYxqdy5C8Q+RW1awvqCqcvwZShes3QlIfLYw==
-X-Gm-Gg: AZFdTZfsO0cnZ3OKl/zj34QFRH0WP6DRxko4KsPn4eV7YQoqSluCyPHfXFBdlpZqww4
-	Mp9/eOq7QlSbbZsg53hfGaDRtMfhWXpqmctbJ5MkP3E1NsdL7EtMzeGYvUZlzgwJsQS+tc51wOd
-	rjeRTF6mfdh5RVYrtO5YCeD8Yg4Lob0bRLISVPzTdGUqUvp5nKyUL8eLVTzmlg4KAfPy2Jm3RqO
-	CG4FcWdhaEx18EtMsoswczQP7QGBp82dkoUu2NaUG5LwSfaCNG60+jEUSF2RQsBXGxLZax2veto
-	X1mrZCOe3IdhfZ8AACEh6OrdGxt15rdtDgZoXRc7V2WtCiuN/9EttcTvcb4jKJss+cs5AYizUdM
-	cq0KqbPolkSKked1OZVRH/8SQy4/35lqSoPTFvW+1r53FaUm8aUkfE1Bz7J82P1BonVEFr6CxSn
-	/zjVkrREBxKscV8YErhTlqHN+v6ZPlo/nePOv2QBW8CUNOaWPpLKL0cInOnkvji32WsWoISVHCB
-	p+CYlRUJ/9BTDZ/g6f134l9wt92WZHSqO1XnG5K6Ya+k7zKXbnHGYFW7Kw4yjUF6w0Zzise+nZd
-	IeSjuuZ9YYGqkWDvU/DIxFJzLsHxQM0=
-X-Received: by 2002:a05:620a:19a8:b0:93e:c12c:f128 with SMTP id af79cd13be357-94a82f34c97mr1251532785a.67.1796588793880;
-        Sun, 06 Dec 2026 12:26:33 -0800 (PST)
+        bh=ix6dtCMMTgvKarOzeP3qQ+35tEeU1mAd59X3Y71qI0A=;
+        b=mP7RpWekP41yplmra0o3diOj7V9aXzGugHiMg5oMkBh4y6+CZ4Jv8/NCO+f98nflAV
+         hUk0txbwpvO8by2P/cNAoxcUHOZ5CFo0sP7mpP1wK0eWfFiF9bXNy93MSJZVM+KOjtDa
+         P/mbVc+HpTrFg+6a8Hz9Y7WheFQF5v5bIz4BGTVHl/3z2RUNnsDI9ZvpvlgIkmnLpY6T
+         zHxtwXJ/7YW+67N3lUOEoRZz8hA10JfKpgsMjQgxr4cuPJGnKNFfIzyO14Z6ivzeQnFF
+         Zc7Wlk8ttWki+e9O6ioqabJQ2yeFDUIJvh9z8HFRL9mRYM3GzvNxLGFu8CSvK9spPAEK
+         O23w==
+X-Gm-Message-State: AB4q+uHwb1hTzbe4e+HqiIVOetFAReoyst4GntHH+PVf1eTC5al5+Mo6
+	sCS+MfblU7ef4tvJtuNrBeDIS8gtjKE0hHwYlcB/P6bnvu7KmDurNGhYo7zZng==
+X-Gm-Gg: AZFdTZeOUVWERUuU9ha3JJ8aBhX5iHa8TnawGE1isOnteGVQvF+ArniyYpysJxCNJjU
+	b/noVUkVJzgNYIOg/LI96Xc8rlGvma9dJwBonQwgGjh6us4IiZ8s1S/B4t0pA3aRY28PfvC5liY
+	LDrWPHU+XWAupGvJzVWS8nm8nHTOj/uahkg1dLV47CP9VVI9LYxinAV4nXxV4zRQ+fScX9LTyV1
+	fxgdiuBI5lZjJ/GQD2bK/+PCaQjLjVePtwK41V9Ufc1PBO2PytkSANQlcSot/kgAoyukHLb0EFs
+	D0J/C24nyV8h/BStmNhRv1hsT4JJ/VuWPCOy5PITCyVJXgMl3ISlShfjNszWiDY3EREzRYg9R6q
+	jQzD5o6o9hHatqwIrQqjurCl60ZUXj5V/cqKJT6ohKfmIygIHa3tDnzbfqkD7Ej7bOmaBYRHOtb
+	7zYAElFXu4l+SQxw1ONztZCpdh3UfPZN6hwVoTCOGzAjHjOPY4LUsDj1K40u5fx9wC7x9cfuL4c
+	+mCVT+ICrCgg2fwd2Ms+jej6ogLTSJmuz/oqyP8FSHoi/jCMnL3H0QBFqDH/G9qquqMBr0wR0Jx
+	NvAB+OKkzfQaSPynJVgAJn8/Q5XdvDc=
+X-Received: by 2002:a05:6214:3014:b0:921:3766:8307 with SMTP id 6a1803df08f44-921e244e2b6mr123471116d6.10.1796588796471;
+        Sun, 06 Dec 2026 12:26:36 -0800 (PST)
 Received: from [127.0.0.1] ([20.65.86.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f04c7sm754910685a.31.2026.12.06.12.26.32
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057e490sm74986876d6.20.2026.12.06.12.26.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:26:33 -0800 (PST)
-Message-Id: <pull.2324.v2.git.1796588791.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2324.git.1795556940.gitgitgadget@gmail.com>
+        Sun, 06 Dec 2026 12:26:36 -0800 (PST)
+Message-Id: <2f22dd541ab0f79391370cfe0e272e171c087c3b.1796588791.git.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2324.v2.git.1796588791.gitgitgadget@gmail.com>
 References: <pull.2324.git.1795556940.gitgitgadget@gmail.com>
-From: "=?UTF-8?Q?Jean-No=C3=ABl?= Avila via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sun, 06 Dec 2026 20:26:27 +0000
-Subject: [PATCH v2 0/4] doc: convert git-svn, git-fast-{import,export} to synopsis
+	<pull.2324.v2.git.1796588791.gitgitgadget@gmail.com>
+From: "=?UTF-8?q?Jean-No=C3=ABl=20Avila?= via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sun, 06 Dec 2026 20:26:29 +0000
+Subject: [PATCH v2 2/4] doc: git-svn: move existing configuration options in
+ config/svn.adoc
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,502 +99,361 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Fcc: Sent
 To: git@vger.kernel.org
-Cc: =?UTF-8?Q?Jean-No=C3=ABl?= Avila <jn.avila@free.fr>
+Cc: =?UTF-8?Q?Jean-No=C3=ABl?= Avila <jn.avila@free.fr>,
+    =?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>
 
-This series converts some more manpages to synopsis style.
+From: =?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>
 
-It also moves the config described in git-svn page to a dedicated file also
-included in git-config.
+The configuration options of git-svn are not treated like the
+configuration options of other commands: they are not listed in
+config.adoc and they are not documented in a dedicated file.
 
-Change from v1:
+Create Documentation/config/svn.adoc, include it from config.adoc, and
+move the descriptions of the svn.* and svn-remote.<name>.* options
+there, expanding the ones that were only mentioned with a "config key:"
+line in git-svn.adoc so that they are fully described in
+git-config(1).  git-svn.adoc now includes config/svn.adoc from its
+CONFIGURATION section instead of carrying its own copy.
 
- * address comments and uniformize use of where they appear.
- * better explain config move for git-svn
- * Fix typos and misses
+This is not yet an attempt to document every configuration variable
+read by git-svn.perl and perl/Git/SVN.pm; options such as svn.repack,
+svn.localtime and svn-remote.<name>.url remain undocumented for now.
 
-Jean-Noël Avila (4):
-  doc: apply synopsis style conversion with git-svn
-  doc: git-svn: move existing configuration options in config/svn.adoc
-  doc: convert git-fast-import.adoc to synopsis style
-  doc: convert git-fast-export.adoc to synopsis style
-
- Documentation/config.adoc            |    2 +
- Documentation/config/fastimport.adoc |    2 +-
- Documentation/config/svn.adoc        |  177 +++++
- Documentation/git-fast-export.adoc   |  203 +++---
- Documentation/git-fast-import.adoc   |  409 +++++------
- Documentation/git-svn.adoc           | 1002 ++++++++++++--------------
- 6 files changed, 949 insertions(+), 846 deletions(-)
+Signed-off-by: Jean-Noël Avila <jn.avila@free.fr>
+---
+ Documentation/config.adoc     |   2 +
+ Documentation/config/svn.adoc | 177 ++++++++++++++++++++++++++++++++++
+ Documentation/git-svn.adoc    | 113 +++-------------------
+ 3 files changed, 192 insertions(+), 100 deletions(-)
  create mode 100644 Documentation/config/svn.adoc
 
-
-base-commit: f7de81456940dd6f3274e461149bba12965de609
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2324%2Fjnavila%2Fsynopsis-style-svn-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2324/jnavila/synopsis-style-svn-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2324
-
-Range-diff vs v1:
-
- 1:  7d5ab0faa0 ! 1:  55175c4b15 doc: apply synopsis style conversion with git-svn
-     @@ Documentation/git-svn.adoc: Examples:
-       
-      -'rebase'::
-      -	This fetches revisions from the SVN parent of the current HEAD
-     +-	and rebases the current (uncommitted to SVN) work against it.
-      +`rebase`::
-      +	Fetch revisions from the SVN parent of the current HEAD
-     - 	and rebases the current (uncommitted to SVN) work against it.
-     ++	and rebase the current (uncommitted to SVN) work against it.
-       +
-      -This works similarly to `svn update` or 'git pull' except that
-      -it preserves linear history with 'git rebase' instead of
-     @@ Documentation/git-svn.adoc: When an optional Git branch name (or a Git commit ob
-       	reused if a user is later given access to an alternate transport
-       	method (e.g. `svn+ssh://` or `https://`) for commit.
-       +
-     --[verse]
-     -+[synopsis]
-     - config key: svn-remote.<name>.commiturl
-     - config key: svn.commiturl (overwrites all svn-remote.<name>.commiturl options)
-     + [verse]
-     +-config key: svn-remote.<name>.commiturl
-     +-config key: svn.commiturl (overwrites all svn-remote.<name>.commiturl options)
-     ++config key: `svn-remote.<name>.commiturl`
-     ++config key: `svn.commiturl` (overwrites all `svn-remote.<name>.commiturl` options)
-       +
-     + Note that the SVN URL of the commiturl config key includes the SVN branch.
-     + If you rather want to set the commit URL for an entire SVN repository use
-      @@ Documentation/git-svn.adoc: svn-remote.<name>.pushurl instead.
-       Using this option for any other purpose (don't ask) is very strongly
-       discouraged.
-     @@ Documentation/git-svn.adoc: svn-remote.<name>.pushurl instead.
-       	(e.g. `--mergeinfo="/branches/foo:1-10"`). All svn server versions can
-       	store this information (as a property), and svn clients starting from
-      @@ Documentation/git-svn.adoc: discouraged.
-     - 	branches, use a single space character between the branches
-       	(`--mergeinfo="/branches/foo:1-10 /branches/bar:3,5-6,8"`)
-       +
-     --[verse]
-     -+[synopsis]
-     - config key: svn.pushmergeinfo
-     + [verse]
-     +-config key: svn.pushmergeinfo
-     ++config key: `svn.pushmergeinfo`
-       +
-       This option will cause git-svn to attempt to automatically populate the
-      -svn:mergeinfo property in the SVN repository when possible. Currently, this can
-     @@ Documentation/git-svn.adoc: discouraged.
-      -	Take the commit message from the given file. This option
-      +`-F <filename>`;;
-      +`--file=<filename>`;;
-     -+	Take the commit message from the file `<filename>`. This option
-     ++	Take the commit message from the file _<filename>_. This option
-       	disables the `--edit` option.
-       
-      -'info'::
-     @@ Documentation/git-svn.adoc: be incomplete in the first place.  Then:
-      -This allows revision ranges for partial/cauterized history
-      -to be supported.  $NUMBER, $NUMBER1:$NUMBER2 (numeric ranges),
-      -$NUMBER:HEAD, and BASE:$NUMBER are all supported.
-     -+`<rev-num>`, `<ref-num-1>:<rev-num-2>` (numeric ranges),
-     ++`<rev-num>`, `<rev-num-1>:<rev-num-2>` (numeric ranges),
-      +`<rev-num>:HEAD`, and `BASE:<rev-num>` are all supported.
-       +
-       This can allow you to make partial mirrors when running fetch;
-     @@ Documentation/git-svn.adoc: be incomplete in the first place.  Then:
-       +
-       [verse]
-      -config key: svn.authorsfile
-     -+config key: `svn.authorsfile`
-     - 
-     +-
-      ---authors-prog=<filename>::
-      -	If this option is specified, for each SVN committer name that
-      -	does not exist in the authors file, the given file is executed
-      -	with the committer name as the first argument.  The program is
-      -	expected to return a single line of the form "Name <email>" or
-     +-	"Name <>", which will be treated as if included in the authors
-     ++config key: `svn.authorsfile`
-     ++
-      +`--authors-prog=<program>`::
-     -+	Execute `<program>` for each SVN committer name that
-     ++	Execute _<program>_ for each SVN committer name that
-      +	does not exist in the authors file, with the committer name as the
-      +	first argument.  The program is
-     -+	expected to return a single line of the form "Name _<email>_" or
-     - 	"Name <>", which will be treated as if included in the authors
-     ++	expected to return a single line of the form "`<name> <<email>>`" or
-     ++	"`<name> <>`", which will be treated as if included in the authors
-       	file.
-       +
-      -Due to historical reasons a relative 'filename' is first searched
-      -relative to the current directory for 'init' and 'clone' and relative
-      -to the root of the working tree for 'fetch'. If 'filename' is
-      -not found, it is searched like any other command in '$PATH'.
-     -+Due to historical reasons a relative `filename` is first searched
-     ++Due to historical reasons _<program>_ is first searched
-      +relative to the current directory for `init` and `clone` and relative
-     -+to the root of the working tree for `fetch`. If `filename` is
-     ++to the root of the working tree for `fetch`. If _<program>_ is
-      +not found, it is searched like any other command in `$PATH`.
-       +
-       [verse]
- 2:  b6063c41e5 ! 2:  2f22dd541a doc: git-svn: add missing config options to the documentation
-     @@ Metadata
-      Author: Jean-Noël Avila <jn.avila@free.fr>
-      
-       ## Commit message ##
-     -    doc: git-svn: add missing config options to the documentation
-     +    doc: git-svn: move existing configuration options in config/svn.adoc
-      
-     -    The configuration options of git-svn are not treated like the other
-     -    configuration options in the documentation. They are not listed in the
-     -    config.adoc file and they are not documented in a dedicated file.
-     +    The configuration options of git-svn are not treated like the
-     +    configuration options of other commands: they are not listed in
-     +    config.adoc and they are not documented in a dedicated file.
-     +
-     +    Create Documentation/config/svn.adoc, include it from config.adoc, and
-     +    move the descriptions of the svn.* and svn-remote.<name>.* options
-     +    there, expanding the ones that were only mentioned with a "config key:"
-     +    line in git-svn.adoc so that they are fully described in
-     +    git-config(1).  git-svn.adoc now includes config/svn.adoc from its
-     +    CONFIGURATION section instead of carrying its own copy.
-     +
-     +    This is not yet an attempt to document every configuration variable
-     +    read by git-svn.perl and perl/Git/SVN.pm; options such as svn.repack,
-     +    svn.localtime and svn-remote.<name>.url remain undocumented for now.
-      
-          Signed-off-by: Jean-Noël Avila <jn.avila@free.fr>
-      
-     @@ Documentation/config/svn.adoc (new)
-      +`svn.authorsProg`::
-      +	Specify a program to execute for each SVN committer name not found in
-      +	the authors file.  The committer name is passed as the first argument;
-     -+	the program must return a single line of the form `Name <email>` or
-     -+	`Name <>`, which is treated as if it were an entry in the authors file.
-     ++	the program must return a single line of the form "`<name> <<email>>`" or
-     ++	"`<name> <>`", which is treated as if it were an entry in the authors
-     ++	file.
-      ++
-     -+Due to historical reasons a relative filename is first searched relative
-     ++Due to historical reasons a relative _<program>_ is first searched relative
-      +to the current directory for `init` and `clone` and relative to the root
-     -+of the working tree for `fetch`. If the filename is not found, it is
-     ++of the working tree for `fetch`. If _<program>_ is not found, it is
-      +searched like any other command in `$PATH`.
-      +
-      +`svn.edit`::
-     @@ Documentation/config/svn.adoc (new)
-      +	`commit-diff` commands.
-      +
-      +`svn.findcopiesharder`::
-     ++	Boolean.  Pass `--find-copies-harder` directly to
-     ++	linkgit:git-diff-tree[1].  Used with the `dcommit`, `set-tree` and
-     ++	`commit-diff` commands.
-     ++
-      +`svn.l`::
-     -+	Pass `--find-copies-harder` and `-l<num>` directly to
-     ++	Integer.  Pass `-l<num>` directly to
-      +	linkgit:git-diff-tree[1].  Used with the `dcommit`, `set-tree` and
-      +	`commit-diff` commands.
-      +
-     @@ Documentation/config/svn.adoc (new)
-      +If an SVN revision has a property, `svm:headrev`, it is likely
-      +that the revision was created by SVN::Mirror (also used by SVK).
-      +The property contains a repository UUID and a revision.  We want
-     -+to make it look like we are mirroring the original URL, so
-     -+introduce a helper function that returns the original identity
-     -+URL and UUID, and use it when generating metadata in commit
-     -+messages.
-     ++to make it look like we are mirroring the original URL.
-      +
-      +`svn.useSvnsyncProps`::
-      +`svn-remote.<name>.useSvnsyncprops`::
-     @@ Documentation/config/svn.adoc (new)
-      +	via either `useSvmProps` or `useSvnsyncProps`.
-      
-       ## Documentation/git-svn.adoc ##
-     -@@ Documentation/git-svn.adoc: config key: `svn.followparent`
-     - CONFIG FILE-ONLY OPTIONS
-     - ------------------------
-     +@@ Documentation/git-svn.adoc: ADVANCED OPTIONS
-     + [verse]
-     + config key: `svn.followparent`
-       
-     +-CONFIG FILE-ONLY OPTIONS
-     +-------------------------
-     +-
-      -`svn.noMetadata`::
-      -`svn-remote.<name>.noMetadata`::
-      -	Remove the `git-svn-id:` lines at the end of every commit.
-     @@ Documentation/git-svn.adoc: config key: `svn.followparent`
-      -	empty directories will only be created if the `git svn mkdirs`
-      -	command is run explicitly.  If unset, `git svn` assumes this
-      -	option to be "true".
-     -+include::config/svn.adoc[]
-     +-
-     +-Since the `noMetadata`, `rewriteRoot`, `rewriteUUID`, `useSvnsyncProps` and `useSvmProps`
-     +-options all affect the metadata generated and used by `git svn`; they
-     +-*must* be set in the configuration file before any history is imported
-     +-and these settings should never be changed once they are set.
-     +-
-     +-Additionally, only one of these options can be used per svn-remote
-     +-section because they affect the `git-svn-id:` metadata line, except
-     +-for `rewriteRoot` and `rewriteUUID` which can be used together.
-     +-
-     +-
-     + BASIC EXAMPLES
-     + --------------
-       
-     - Since the `noMetadata`, `rewriteRoot`, `rewriteUUID`, `useSvnsyncProps` and `useSvmProps`
-     - options all affect the metadata generated and used by `git svn`; they
-     +@@ Documentation/git-svn.adoc: with different name spaces.  For example:
-     + CONFIGURATION
-     + -------------
-     + 
-     ++include::includes/cmd-config-section-all.adoc[]
-     ++
-     ++include::config/svn.adoc[]
-     ++
-     ++Since the `noMetadata`, `rewriteRoot`, `rewriteUUID`, `useSvnsyncProps` and `useSvmProps`
-     ++options all affect the metadata generated and used by `git svn`; they
-     ++*must* be set in the configuration file before any history is imported
-     ++and these settings should never be changed once they are set.
-     ++
-     ++Additionally, only one of these options can be used per svn-remote
-     ++section because they affect the `git-svn-id:` metadata line, except
-     ++for `rewriteRoot` and `rewriteUUID` which can be used together.
-     ++
-     + `git svn` stores [svn-remote] configuration information in the
-     + repository `$GIT_DIR/config` file.  It is similar the core Git
-     + [remote] sections except `fetch` keys do not accept glob
- 3:  a50bc32d0b ! 3:  2fb5b7eb26 doc: convert git-fast-import.adoc to synopsis style
-     @@ Documentation/git-fast-import.adoc: Options for Frontends
-       
-      ---import-marks-if-exists=<file>::
-      -	Like --import-marks but instead of erroring out, silently
-     +-	skips the file if it does not exist.
-      +`--import-marks-if-exists=<file>`::
-      +	Load marks like `--import-marks` but, instead of erroring out, silently
-     - 	skips the file if it does not exist.
-     ++	skip the file if it does not exist.
-       
-      ---relative-marks::
-      ---no-relative-marks::
-     @@ Documentation/git-fast-import.adoc: Date Formats
-      +	It is also fast-import's default format, if `--date-format` was
-       	not specified.
-       +
-     - The time of the event is specified by `<time>` as the number of
-     -@@ Documentation/git-fast-import.adoc: written as an ASCII decimal integer.
-     +-The time of the event is specified by `<time>` as the number of
-     ++The time of the event is specified by _<time>_ as the number of
-     + seconds since the UNIX epoch (midnight, Jan 1, 1970, UTC) and is
-     + written as an ASCII decimal integer.
-       +
-     - The local offset is specified by `<offutc>` as a positive or negative
-     +-The local offset is specified by `<offutc>` as a positive or negative
-     ++The local offset is specified by _<offutc>_ as a positive or negative
-       offset from UTC.  For example EST (which is 5 hours behind UTC)
-      -would be expressed in `<tz>` by ``-0500'' while UTC is ``+0000''.
-     -+would be expressed in `<tz>` by `-0500` while UTC is `+0000`.
-     - The local offset does not affect `<time>`; it is used only as an
-     +-The local offset does not affect `<time>`; it is used only as an
-     ++would be expressed in _<tz>_ by `-0500` while UTC is `+0000`.
-     ++The local offset does not affect _<time>_; it is used only as an
-       advisement to help formatting routines display the timestamp.
-       +
-       If the local offset is not available in the source material, use
-     @@ Documentation/git-fast-import.adoc: and some sanity checks on the numeric values
-       received from email.
-       +
-       Some malformed strings may be accepted as valid dates.  In some of
-     +@@ Documentation/git-fast-import.adoc: ambiguity in parsing.
-     + 
-     + `now`::
-     + 	Always use the current time and time zone.  The literal
-     +-	`now` must always be supplied for `<when>`.
-     ++	`now` must always be supplied for _<when>_.
-     + +
-     + This is a toy format.  The current time and time zone of this system
-     + is always copied into the identity string at the time it is being
-      @@ Documentation/git-fast-import.adoc: time zone.
-       This particular format is supplied as it's short to implement and
-       may be useful to a process that wants to create a new commit
-     @@ Documentation/git-fast-import.adoc: the fields in `author`, as they are identica
-       their syntax.
-       
-       `gpgsig`
-     +@@ Documentation/git-fast-import.adoc: or other cryptographic signature that signs the commit data.
-     + 
-     + The `gpgsig` command takes two arguments:
-     + 
-     +-* `<git-hash-algo>` specifies which Git object format this signature
-     ++* _<git-hash-algo>_ specifies which Git object format this signature
-     +   applies to, either `sha1` or `sha256`. This allows to know which
-     +   representation of the commit was signed (the SHA-1 or the SHA-256
-     +   version) which helps with both signature verification and
-     +   interoperability between repos with different hash functions.
-     + 
-     +-* `<signature-format>` specifies the type of signature, such as
-     ++* _<signature-format>_ specifies the type of signature, such as
-     +   `openpgp`, `x509`, `ssh`, or `unknown`. This is a convenience for
-     +   tools that process the stream, so they don't have to parse the ASCII
-     +   armor to identify the signature type.
-      @@ Documentation/git-fast-import.adoc: as the current commit on that branch is automatically assumed to
-       be the first ancestor of the new commit.
-       
-     @@ Documentation/git-fast-import.adoc: as the current commit on that branch is auto
-       
-       * The name of an existing branch already in fast-import's internal branch
-         table.  If fast-import doesn't know the name, it's treated as a SHA-1
-     +   expression.
-     + 
-     +-* A mark reference, `:<idnum>`, where `<idnum>` is the mark number.
-     ++* A mark reference, `:<idnum>`, where _<idnum>_ is the mark number.
-     + +
-     + The reason fast-import uses `:` to denote a mark reference is this character
-     + is not legal in a Git branch name.  The leading `:` makes it easy
-      @@ Documentation/git-fast-import.adoc: Marks must be declared (via `mark`) before they can be used.
-       * A complete 40 byte or abbreviated commit SHA-1 in hex.
-       
-     @@ Documentation/git-fast-import.adoc: Inline data format::
-       expressions also accepted by `from` (see above).
-       
-       `mark`
-     -@@ Documentation/git-fast-import.adoc: where `<object-identifier>` is any string not containing LF.
-     +@@ Documentation/git-fast-import.adoc: command the `mark` command appears within.  This can be `commit`,
-     + 	'mark' SP ':' <idnum> LF
-     + ....
-     + 
-     +-where `<idnum>` is the number assigned by the frontend to this mark.
-     +-The value of `<idnum>` is expressed as an ASCII decimal integer.
-     ++where _<idnum>_ is the number assigned by the frontend to this mark.
-     ++The value of _<idnum>_ is expressed as an ASCII decimal integer.
-     + The value 0 is reserved and cannot be used as
-     + a mark.  Only values greater than or equal to 1 may be used as marks.
-     + 
-     + New marks are created automatically.  Existing marks can be moved
-     +-to another object simply by reusing the same `<idnum>` in another
-     ++to another object simply by reusing the same _<idnum>_ in another
-     + `mark` command.
-     + 
-     + `original-oid`
-     +@@ Documentation/git-fast-import.adoc: may have uses for this information
-     + 	'original-oid' SP <object-identifier> LF
-     + ....
-     + 
-     +-where `<object-identifier>` is any string not containing LF.
-     ++where _<object-identifier>_ is any string not containing LF.
-     + 
-     + `tag`
-     + ~~~~~
-       Creates an annotated tag referring to a specific commit.  To create
-       lightweight (non-annotated) tags see the `reset` command below.
-       
-     @@ Documentation/git-fast-import.adoc: Exact byte count format::
-      -where `<count>` is the exact number of bytes appearing within
-      -`<raw>`.  The value of `<count>` is expressed as an ASCII decimal
-      -integer.  The `LF` on either side of `<raw>` is not
-     +-included in `<count>` and will not be included in the imported data.
-      +where _<count>_ is the exact number of bytes appearing within
-      +_<raw>_.  The value of _<count>_ is expressed as an ASCII decimal
-     -+integer.  The `LF` on either side of _<raw>_ is not
-     - included in `<count>` and will not be included in the imported data.
-     ++integer.  The _LF_ on either side of _<raw>_ is not
-     ++included in _<count>_ and will not be included in the imported data.
-       +
-      -The `LF` after `<raw>` is optional (it used to be required) but
-      +The `LF` after _<raw>_ is optional (it used to be required) but
-     @@ Documentation/git-fast-import.adoc: it does not.
-      -import-marks-if-exists::
-      -	Like --import-marks except in two respects: first, only one
-      -	"feature import-marks" or "feature import-marks-if-exists"
-     +-	command is allowed per stream; second, an --import-marks=
-     +-	or --import-marks-if-exists command-line option overrides
-     +-	any of these "feature" commands in the stream; third,
-     +-	"feature import-marks-if-exists" like a corresponding
-      +
-      +`import-marks`::
-      +`import-marks-if-exists`::
-      +	Use the corresponding marks option with two differences: first, only one
-     -+  `feature import-marks` or `feature import-marks-if-exists`
-     - 	command is allowed per stream; second, an --import-marks=
-     --	or --import-marks-if-exists command-line option overrides
-     --	any of these "feature" commands in the stream; third,
-     --	"feature import-marks-if-exists" like a corresponding
-     -+  or the `--import-marks-if-exists` command-line option overrides
-     -+  any of these `feature` commands in the stream; third,
-     -+  `feature import-marks-if-exists` like a corresponding
-     ++	`feature import-marks` or `feature import-marks-if-exists`
-     ++	command is allowed per stream; second, an `--import-marks=`
-     ++	or the `--import-marks-if-exists` command-line option overrides
-     ++	any of these `feature` commands in the stream; third,
-     ++	`feature import-marks-if-exists` like a corresponding
-       	command-line option silently skips a nonexistent file.
-       
-      -get-mark::
- 4:  814dfdddf6 ! 4:  c28c7b9f27 doc: convert git-fast-export.adoc to synopsis style
-     @@ Documentation/git-fast-export.adoc: linkgit:git-rev-list[1]).
-      -	In addition to labelling blobs and commits with mark ids, also
-      -	label tags.  This is useful in conjunction with
-      +`--mark-tags`::
-     -+	Label tags  with mark ids in addition of blobs and commits.
-     ++	Label tags with mark ids in addition to blobs and commits.
-      +	This is useful in conjunction with
-       	`--export-marks` and `--import-marks`, and is also useful (and
-       	necessary) for exporting of nested tags.  It does not hurt
-     @@ Documentation/git-fast-export.adoc: by keeping the marks the same across runs.
-      +	and will make `master~4` no longer have `master~5` as
-      +	a parent (though both the old `master~4` and new
-      +	`master~4` will have all the same files). Note that the resulting stream
-     -+	can only be used by a repository which 	  already contains the necessary parent
-     ++	can only be used by a repository which already contains the necessary parent
-       	commits.
-       
-      ---show-original-ids::
-     @@ Documentation/git-fast-export.adoc: by keeping the marks the same across runs.
-       	which refer to older commits, or for stripping blobs by id).
-       
-      ---reencode=(yes|no|abort)::
-     -+`--reencode=(yes|no|abort)`::
-     - 	Specify how to handle `encoding` header in commit objects.  When
-     +-	Specify how to handle `encoding` header in commit objects.  When
-      -	asking to 'abort' (which is the default), this program will die
-      -	when encountering such a commit object.  With 'yes', the commit
-      -	message will be re-encoded into UTF-8.  With 'no', the original
-      -	encoding will be preserved.
-     -+	asking to one of the following values:
-     ++`--reencode=(yes|no|abort)`::
-     ++	Specify how to handle `encoding` header in commit objects. Possible
-     ++	values are:
-      ++
-      +`abort`;; Die when encountering a commit object with an `encoding` header.
-      +This is the default.
-     @@ Documentation/git-fast-export.adoc: by keeping the marks the same across runs.
-       	be specified.
-       
-      -[<git-rev-list-args>...]::
-     +-	A list of arguments, acceptable to 'git rev-parse' and
-     +-	'git rev-list', that specifies the specific objects and references
-      +`<git-rev-list-args>...`::
-     - 	A list of arguments, acceptable to 'git rev-parse' and
-     - 	'git rev-list', that specifies the specific objects and references
-     ++	A list of arguments, acceptable to `git rev-parse` and
-     ++	`git rev-list`, that specifies the specific objects and references
-       	to export.  For example, `master~10..master` causes the
-     -@@ Documentation/git-fast-export.adoc: by keeping the marks the same across runs.
-     + 	current master reference to be exported along with all objects
-     + 	added since its 10th ancestor commit and (unless the
-     +-	--reference-excluded-parents option is specified) all files
-     +-	common to master{tilde}9 and master{tilde}10.
-     ++	`--reference-excluded-parents` option is specified) all files
-     ++	common to `master~9` and `master~10`.
-     + 
-       EXAMPLES
-       --------
-       
-
+diff --git a/Documentation/config.adoc b/Documentation/config.adoc
+index aa6360e230..c853578cac 100644
+--- a/Documentation/config.adoc
++++ b/Documentation/config.adoc
+@@ -610,6 +610,8 @@ include::config/status.adoc[]
+ 
+ include::config/submodule.adoc[]
+ 
++include::config/svn.adoc[]
++
+ include::config/tag.adoc[]
+ 
+ include::config/tar.adoc[]
+diff --git a/Documentation/config/svn.adoc b/Documentation/config/svn.adoc
+new file mode 100644
+index 0000000000..5a9a976752
+--- /dev/null
++++ b/Documentation/config/svn.adoc
+@@ -0,0 +1,177 @@
++`svn.addAuthorFrom`::
++	Append a `From:` line based on the Git commit's author string when
++	committing to SVN from Git (as part of `set-tree` or `dcommit`
++	operations), if the existing log message doesn't already have a `From:`
++	or `Signed-off-by` trailer.  Using this together with `svn.useLogAuthor`
++	will retrieve a valid author string for all commits.
++
++`svn.authorsfile`::
++	Specify the path to the authors file used to map SVN committer names to
++	Git author identities.  The file uses the same syntax as `git cvsimport`,
++	with an optional empty email address written as `<>`.  If set and `git svn`
++	encounters an SVN committer name not present in the file, the operation
++	is aborted until the entry is added.
++
++`svn.authorsProg`::
++	Specify a program to execute for each SVN committer name not found in
++	the authors file.  The committer name is passed as the first argument;
++	the program must return a single line of the form "`<name> <<email>>`" or
++	"`<name> <>`", which is treated as if it were an entry in the authors
++	file.
+++
++Due to historical reasons a relative _<program>_ is first searched relative
++to the current directory for `init` and `clone` and relative to the root
++of the working tree for `fetch`. If _<program>_ is not found, it is
++searched like any other command in `$PATH`.
++
++`svn.edit`::
++	Open an editor for the commit message before committing to SVN.
++	This is off by default for commit objects and forced on when
++	committing tree objects.  Used with the `dcommit`, `set-tree` and
++	`commit-diff` commands.
++
++`svn.findcopiesharder`::
++	Boolean.  Pass `--find-copies-harder` directly to
++	linkgit:git-diff-tree[1].  Used with the `dcommit`, `set-tree` and
++	`commit-diff` commands.
++
++`svn.l`::
++	Integer.  Pass `-l<num>` directly to
++	linkgit:git-diff-tree[1].  Used with the `dcommit`, `set-tree` and
++	`commit-diff` commands.
++
++`svn.followparent`::
++	Track the copy history of each tracked branch to determine a suitable
++	parent for the first Git commit on the branch.  This is especially
++	helpful when tracking a directory that has been moved around within the
++	repository.  Disabling this feature may speed up cloning.
++	Enabled by default; set to `false` to disable.
++
++`svn.noMetadata`::
++`svn-remote.<name>.noMetadata`::
++	Remove the `git-svn-id:` lines at the end of every commit.
+++
++This option can only be used for one-shot imports as `git svn`
++will not be able to fetch again without metadata. Additionally,
++if you lose your `$GIT_DIR/svn/**/.rev_map.*` files, `git svn` will not
++be able to rebuild them.
+++
++The `git svn log` command will not work on repositories using
++this, either.  Using this conflicts with the `useSvmProps`
++option for (hopefully) obvious reasons.
+++
++This option is NOT recommended as it makes it difficult to track down
++old references to SVN revision numbers in existing documentation, bug
++reports, and archives.  If you plan to eventually migrate from SVN to
++Git and are certain about dropping SVN history, consider
++https://github.com/newren/git-filter-repo[git-filter-repo] instead.
++filter-repo also allows reformatting of metadata for ease-of-reading
++and rewriting authorship info for non-"svn.authorsFile" users.
++
++`svn.pushmergeinfo`::
++	Cause `git svn` to attempt to automatically populate the
++	`svn:mergeinfo` property in the SVN repository when possible.
++	Currently this can only be done when dcommitting non-fast-forward
++	merges where all parents but the first have already been pushed into SVN.
++
++`svn.rmdir`::
++	Remove directories from the SVN tree when they contain no files.
++	SVN can version empty directories; they are not removed by default
++	when all files are deleted.  Since Git cannot track empty directories,
++	enabling this flag makes commits to SVN behave more like Git.
++	Used with the `dcommit`, `set-tree` and `commit-diff` commands.
++
++`svn.useLogAuthor`::
++	Use the first `From:` line or `Signed-off-by` trailer found in the
++	log message as the author string when retrieving SVN commits into Git
++	(as part of `fetch`, `rebase`, or `dcommit` operations).
++
++`svn.useSvmProps`::
++`svn-remote.<name>.useSvmProps`::
++	Re-map repository URLs and UUIDs from mirrors created using SVN::Mirror
++	(or svk) for metadata.
+++
++If an SVN revision has a property, `svm:headrev`, it is likely
++that the revision was created by SVN::Mirror (also used by SVK).
++The property contains a repository UUID and a revision.  We want
++to make it look like we are mirroring the original URL.
++
++`svn.useSvnsyncProps`::
++`svn-remote.<name>.useSvnsyncprops`::
++	Re-map repository URLs and UUIDs for users of the `svnsync`(1) command
++	distributed with SVN 1.4.x and later, similar to the `useSvmProps` option.
++
++`svn.brokenSymlinkWorkaround`::
++	Disable potentially expensive checks to workaround broken symlinks checked
++	into SVN by broken clients.  Set this option to `false` if you track a
++	SVN repository with many empty blobs that are not symlinks.  This option
++	may be changed while `git svn` is running and take effect on the next
++	revision fetched.  If unset, `git svn` assumes this option to be `true`.
++
++`svn.pathnameencoding`::
++	Recode pathnames to a given encoding.
++	It can be used by Windows users and by those who work in non-UTF-8
++	locales to avoid corrupted file names with non-ASCII characters.
++	Valid encodings are the ones supported by Perl's Encode module.
++
++`svn-remote.<name>.automkdirs`::
++	Recreate empty directories that are in the Subversion repository.
++	Normally, the `git svn clone` and `git svn rebase` commands attempt to
++	do this automatically.  If this option is set to `false`, then empty
++	directories will only be created if the `git svn mkdirs` command is run
++	explicitly.  If unset, `git svn` assumes this option to be `true`.
++
++`svn-remote.<name>.commiturl`::
++`svn.commiturl`::
++	Specify the URL to use when committing to SVN (the full path).
++	`svn.commiturl` overrides the value for all `svn-remote.<name>.commiturl`
++	entries.  This allows repositories created with one transport method
++	(e.g. `svn://` or `http://` for anonymous read) to commit via an alternate
++	transport (e.g. `svn+ssh://` or `https://`).
+++
++Note that the SVN URL of `commiturl` includes the SVN branch.  To set the
++commit URL for an entire SVN repository use `svn-remote.<name>.pushurl` instead.
+++
++Using this option for any other purpose (don't ask) is very strongly discouraged.
++
++`svn-remote.<name>.ignore-paths`::
++	Specify a Perl regular expression to skip matching paths when
++	checking out from SVN.  The pattern is applied on every `fetch`,
++	including automatic fetches triggered by `clone`, `dcommit`,
++	`rebase`, etc.  If both this key and the `--ignore-paths` command-line
++	option are given, both regular expressions are applied.
++
++`svn-remote.<name>.ignore-refs`::
++	Specify a Perl regular expression to ignore matching branch or tag refs
++	when fetching.  A negative look-ahead assertion such as
++	`^refs/remotes/origin/(?!tags/wanted-tag|wanted-branch).*$`
++	can be used to allow only certain refs.  If both this key and the
++	`--ignore-refs` command-line option are given, both regular expressions
++	are applied.
++
++`svn-remote.<name>.include-paths`::
++	Specify a Perl regular expression so that only matching paths are
++	included when checking out from SVN.  The pattern is applied on every
++	`fetch`, including automatic fetches triggered by `clone`, `dcommit`,
++	`rebase`, etc.  `svn-remote.<name>.ignore-paths` takes precedence over
++	this key.
++
++`svn-remote.<name>.pushurl`::
++	Provide an alternate read/write transport for the SVN repository,
++	similar to Git's `remote.<name>.pushurl`.  This key is designed
++	to be used in cases where `url` points to an SVN repository
++	via a read-only transport. It is assumed that both keys point to the same
++	repository. Unlike `commiturl`, `pushurl` is a base path. If
++	either `commiturl` or `pushurl` could be used, `commiturl`
++	takes precedence.
++
++`svn-remote.<name>.rewriteRoot`::
++	Create repositories from alternate URLs.  For example, an administrator
++	could run `git svn` on the server locally (accessing via `file://`) but
++	wish to distribute the repository with a public `http://` or `svn://` URL
++	in the metadata so users of it will see the public URL.
++
++`svn-remote.<name>.rewriteUUID`::
++	Remap the UUID manually, similar to the `useSvmProps` option.
++	This may be useful in situations where the original UUID is not available
++	via either `useSvmProps` or `useSvnsyncProps`.
+diff --git a/Documentation/git-svn.adoc b/Documentation/git-svn.adoc
+index 2c9e234c2a..6857d12d9c 100644
+--- a/Documentation/git-svn.adoc
++++ b/Documentation/git-svn.adoc
+@@ -753,106 +753,6 @@ ADVANCED OPTIONS
+ [verse]
+ config key: `svn.followparent`
+ 
+-CONFIG FILE-ONLY OPTIONS
+-------------------------
+-
+-`svn.noMetadata`::
+-`svn-remote.<name>.noMetadata`::
+-	Remove the `git-svn-id:` lines at the end of every commit.
+-+
+-This option can only be used for one-shot imports as `git svn`
+-will not be able to fetch again without metadata. Additionally,
+-if you lose your `$GIT_DIR/svn/\**/.rev_map.*` files, `git svn` will not
+-be able to rebuild them.
+-+
+-The `git svn log` command will not work on repositories using
+-this, either.  Using this conflicts with the `useSvmProps`
+-option for (hopefully) obvious reasons.
+-+
+-This option is NOT recommended as it makes it difficult to track down
+-old references to SVN revision numbers in existing documentation, bug
+-reports, and archives.  If you plan to eventually migrate from SVN to
+-Git and are certain about dropping SVN history, consider
+-https://github.com/newren/git-filter-repo[git-filter-repo] instead.
+-filter-repo also allows reformatting of metadata for ease-of-reading
+-and rewriting authorship info for non-"svn.authorsFile" users.
+-
+-`svn.useSvmProps`::
+-`svn-remote.<name>.useSvmProps`::
+-	Re-map repository URLs and UUIDs from
+-	mirrors created using SVN::Mirror (or svk) for metadata.
+-+
+-If an SVN revision has a property, `svm:headrev`, it is likely
+-that the revision was created by SVN::Mirror (also used by SVK).
+-The property contains a repository UUID and a revision.  We want
+-to make it look like we are mirroring the original URL, so
+-introduce a helper function that returns the original identity
+-URL and UUID, and use it when generating metadata in commit
+-messages.
+-
+-`svn.useSvnsyncProps`::
+-`svn-remote.<name>.useSvnsyncprops`::
+-	Re-map repository URLs and UUIDs for users
+-	of the `svnsync`(1) command distributed with SVN 1.4.x and
+-	later, similar to the useSvmProps option.
+-
+-`svn-remote.<name>.rewriteRoot`::
+-	Create repositories from alternate
+-	URLs.  For example, an administrator could run `git svn` on the
+-	server locally (accessing via `file://`) but wish to distribute
+-	the repository with a public `http://` or `svn://` URL in the
+-	metadata so users of it will see the public URL.
+-
+-`svn-remote.<name>.rewriteUUID`::
+-	Remap the UUID manually, similar to the useSvmProps option.
+-	This may be useful in situations
+-	where the original UUID is not available via either useSvmProps
+-	or useSvnsyncProps.
+-
+-`svn-remote.<name>.pushurl`::
+-
+-	Provide an alternate read/write transport for the SVN repository,
+-	similar to Git's `remote.<name>.pushurl`.  This key is designed
+-	to be used in cases where `url` points to an SVN repository
+-	via a read-only transport. It is assumed that both keys point to the same
+-	repository. Unlike `commiturl`, `pushurl` is a base path. If
+-	either `commiturl` or `pushurl` could be used, `commiturl`
+-	takes precedence.
+-
+-`svn.brokenSymlinkWorkaround`::
+-	Disable potentially expensive checks to workaround
+-	broken symlinks checked into SVN by broken clients.  Set this
+-	option to "false" if you track a SVN repository with many
+-	empty blobs that are not symlinks.  This option may be changed
+-	while `git svn` is running and take effect on the next
+-	revision fetched.  If unset, `git svn` assumes this option to
+-	be "true".
+-
+-`svn.pathnameencoding`::
+-	Recode pathnames to a given encoding.
+-	It can be used by windows users and by those who work in non-utf8
+-	locales to avoid corrupted file names with non-ASCII characters.
+-	Valid encodings are the ones supported by Perl's Encode module.
+-
+-`svn-remote.<name>.automkdirs`::
+-	Recreate empty directories that are in the
+-	Subversion repository.  Normally, the `git svn clone` and
+-	`git svn rebase` commands
+-	attempt to do this automatically.  If this option is set to "false", then
+-	empty directories will only be created if the `git svn mkdirs`
+-	command is run explicitly.  If unset, `git svn` assumes this
+-	option to be "true".
+-
+-Since the `noMetadata`, `rewriteRoot`, `rewriteUUID`, `useSvnsyncProps` and `useSvmProps`
+-options all affect the metadata generated and used by `git svn`; they
+-*must* be set in the configuration file before any history is imported
+-and these settings should never be changed once they are set.
+-
+-Additionally, only one of these options can be used per svn-remote
+-section because they affect the `git-svn-id:` metadata line, except
+-for `rewriteRoot` and `rewriteUUID` which can be used together.
+-
+-
+ BASIC EXAMPLES
+ --------------
+ 
+@@ -1069,6 +969,19 @@ with different name spaces.  For example:
+ CONFIGURATION
+ -------------
+ 
++include::includes/cmd-config-section-all.adoc[]
++
++include::config/svn.adoc[]
++
++Since the `noMetadata`, `rewriteRoot`, `rewriteUUID`, `useSvnsyncProps` and `useSvmProps`
++options all affect the metadata generated and used by `git svn`; they
++*must* be set in the configuration file before any history is imported
++and these settings should never be changed once they are set.
++
++Additionally, only one of these options can be used per svn-remote
++section because they affect the `git-svn-id:` metadata line, except
++for `rewriteRoot` and `rewriteUUID` which can be used together.
++
+ `git svn` stores [svn-remote] configuration information in the
+ repository `$GIT_DIR/config` file.  It is similar the core Git
+ [remote] sections except `fetch` keys do not accept glob
 -- 
 gitgitgadget
+
