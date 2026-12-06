@@ -1,119 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598333;
-	b=y68eHmCgxNos8IGklGt0wLh9vMH6An78KDhk8xhAV468R5MX6SOdfo3bHHve74aObkro
-	 hg/VS7irRweTPgvLZ95NkT7W3dJzA/IAEFGNXfw4xWfwrFik1bMQYhtJyc2BdEQBz+gJ+
-	 yKw5wl/MejzXtFwz1+8LxOpEToe78Ob+cuiEQuDuFah4gL5PTvJrt+R1hep3aDa0+P060
-	 +iv3NgOQIP007/IYXrPVukt0AA5suHsYqk1Yku/pZO9vKuMtkH3G2nXwTF/tFG/BIxs8C
-	 Swn+KrzOwhBnHR6ZiTfpgRZsRcsoresjyHqmVJfHC2DPtVXI+c+U5wEWihcDe1cjeAA==
+	t=1796598335;
+	b=wg4twDKWnq5jt+AXOVrfuLTzEtRGIQ4KJFcXgKp8xPpAXxjYPXGF4m0e5YhaoIEV8JJM
+	 TMsSlq7YqscqF+Pc0LCLE0xu8FVYnS2PXW1idpFnOUO8KFxXs4gcmh0tYfwbT+MZTgdet
+	 NrtvcbKQn3h5hgp/iKjt6UWeKIbp6kCCusYokf4AG7FuiNVgM+XjAAuGekIWozMvp5FyP
+	 0RgB8hoDmbUOCxQscVc1ub7Tj4cMjOe4Ld0/HMlH9Swonh9t+UTTok62QVbyE8vFyc1+1
+	 J5gm9g6D0Lf+R4xAx7jdA6EHT1WfdWHgASKsK1SAoehGcokZTWXTiPULEXuP3AftysQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598335;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=DVHbU5E6pOhlPkkQpnIGfm7RswaU5xDtbI1VxZ3E1pQ=;
-	b=4aGWRlfxSUZYcm7rcZlEDZ6rf+bmaU6+6mtJdvahgrzbET43t0rKj0dvhNQKTtnhx+bl
-	 NO7ccQgwUKP85JO4csmt3f0YaYYBKxt3J9ABDh+HTLFjTGjZ3uarMdO3zRcx6strMhBGO
-	 xBnqJHAhJwMIKrJGlQIhPGn2NGnRykDAUv0hEsgGZ8TOOVfMzShqwmut1Jpp6kfn2w/FE
-	 G1S5URtStOeQifOBmdoO19N7BFeblb9xt2CElmKF9oFZLPnYRQXcee4ynFKLDskmufP1F
-	 ocu91BiitpTGluFKcWE+vCB0+0bTNL0XLMIn1QV5GaMKuYkJKf3BOSgiArHPL5pnRtg==
+	bh=/yBwIiKPzXxLoL67RRNXtJRF7GoywtuNnoHS2px6JUc=;
+	b=yb3iBw0TuP8A7joRznASBHmlPCMrHFnhIbNsUx1PO28z75kuhuQeLRP4iaa5PWxPxJwF
+	 USe3fv20WOPHtkjfYEVOJxy94hZfcfwbpdCdCX4fg/a99XSYR1yogCdt+RCUTY7FxwZUr
+	 FOfiZS4KxnjlyQFhxL4620XMYvwdW7yEZzfTMCqSB3M81tDyWXCZA2SOMg2RJgTvcJpmU
+	 Lr/nzCdd1J7SbwsBiYXF76NSGpZLWxxDzvpBjvtmbbroUmUF6HVBh5LDCcAg3y0AKuHac
+	 Yadtkon49j5kFB3zhKGO5+kB2Iq4UgYlqyHmTB2JAEPWOuXQnadlJxwrJUMuDP6E/3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UZTJESJK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="ws+HhO4/";
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Fk6t2gMA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kAOpuXHe;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC9B606A683
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC9B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B326606BF5B
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B326606BF5B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UZTJESJK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ws+HhO4/
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id D32E014000E9
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:05:31 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-07.internal (MEProxy); Sun, 06 Dec 2026 18:05:31 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Fk6t2gMA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kAOpuXHe
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 7F0A0EC0311
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:05:33 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 18:05:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796598331; x=1796684731; bh=DVHbU5E6pO
-	hlPkkQpnIGfm7RswaU5xDtbI1VxZ3E1pQ=; b=UZTJESJKTFVsGdKrhgrNTd6nGP
-	leQr6Ciq8RL6KDtCnimlINw6w3ToAmQfOFuE0eO/qD+qg8zdvqobw1eafCi4V5LO
-	FwQuY2CIcynvsVmA7f6F79ObaYDRyfYR3lqjkJVB3UUYB2ny9G7UcqIGtTc/326V
-	4p4T5gj9OxMtD6QWg9C8b4m9UTfkE9uVz+Agvh9bVxtXVI/TeDzVZUcJdC+8Sc9T
-	GVSceGHT6k9Vkv9HmQsdjEFP3JwCm6FkPvYG2dXHYiS3CjkOrCvHaliue2tbQBYa
-	jdro/kEsKLs3t6SXa58JScsLV4hirbOFWx1mQXvfInFYNsSvZ8yV8ELR7tAQ==
+	:subject:to:to; s=fm3; t=1796598333; x=1796684733; bh=/yBwIiKPzX
+	xLoL67RRNXtJRF7GoywtuNnoHS2px6JUc=; b=Fk6t2gMAiz5jCGzBfpZrZS1Pbz
+	mZeNfrvFYgeM8P86AGzkRaAZ0IGvVl40yzdnz7rIpvBpuKiOkaXFZULb9va2kghK
+	TLS7XFM+fYshb6/gXXnCEy0j782RO2LC47iq39OOOZvl/Vqk1GD/QCSW4Vn/vkeU
+	YeI25UAmwZ3tIbMPWkDHfrQmLaQJjcUzYw69Z1VPsLI3lVxir4HePTEill8WIj5l
+	4bqThimOx0QEjFcUMm1WstJRGbYLyZWeYsvrSVil+aBuu4KWPPUF8r2GSnEK2Vhn
+	BJ/EF3ZXy4P+71BeosPvRwz+Y33A+hODAzJHvaPd0auK8cBF2CkurI4K0GdA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796598331; x=1796684731; bh=DVHbU5E6pOhlPkkQpnIGfm7RswaU5xDtbI1
-	VxZ3E1pQ=; b=ws+HhO4/FNqXmupPWBU0RiEDQbASZ3Khd0gnNUD/Cc78lqyftq9
-	BNO2gihPvId2QDxHBLlzXHUd5ExOwFNwSgFX1JXBfhhHhQp+aUDwwq50NqFqvQCp
-	Ky8KZXyGJNJJdHVFGd4O9Q5vRqe4Xu9inRgNSVJKaCKNtKW7+lrSe+kORDMw5Ow9
-	AL/5WrE3LVHVkMNX1DED/k1XLtXwZAAqLG9a5AZZP9sT5UoBDi4rP1gvG6ufdylg
-	fxYniVcDPm+fosxb0qOaNI+hytIwoPDHpc6e23VCZwSijVWNebitzUr+/5N2LPDQ
-	o4fNrFhXr2K+E2m4GZWGx1Gj65yKRcLDmvA==
+	1796598333; x=1796684733; bh=/yBwIiKPzXxLoL67RRNXtJRF7GoywtuNnoH
+	S2px6JUc=; b=kAOpuXHewS8Vcbex4BlBgbJTxasa1lf1ExBDhDHK7mgPC+h94rD
+	xVA49+2WfEAOx+5SKAK1kPf/+YbC5JJpsvRT0E9hozTTJ+DJ1BZtg39c5dngP6zc
+	dDuWMZ/LqScyhldGzq+TKaDdr9ZDEQs0B8gc8kfc/kyOvcD/W49D973Pi46ouvPN
+	+sNgNgjB3fUgTu7c70zbeYr7I12j/7NW62o65Ip2rSepawzXAOTcKbFzUIg+pBrv
+	YTQH32rhuGtDOt5JIqSjhHzn20NjCnFiQUuZzjqvIUA0LWV07s6ukVqDff+c65UV
+	e1lKshBDR/abOknIk6J9YJYrci6O12boJjA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796598331; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796598333; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ZQ+0BAfCPeVA1F9PAJzE1aKzsk66SCXweG6Ncyb3IwXhGNH
-	aEoG3wxsnHPV6+FPaO6Hvef4V7Gn5rsH4oyKtXPBa3lYVtV6gObjZ5bqITQz3BFE
-	1jFTyfF9dVk1Kq23Zq84DNYU8Dzd0ZGn0zBVy40ma+s/pj1HvR76FKRPE+Ze/S+5
-	MptgZx/Qq0gDlP9N+JHxTJuhRSptsnpq4echeBkPfyfkBgc9NXQ8cAnRZBShVp0s
-	hwYFOBdOG4Nrx0ujYPaXBKG+/eT8xzYpTaM+AbBMXk38TP65Mgw4hHNtiNIe4tPR
-	pEKjVr8jtyU3JIcwa0IvRy5lagbrLGL2nFBMaEw==;
+	s=fm3:rsa-sha256:U9gG25ywnBcqQDJUyu75dcAHj22Sb12KKCAGRJQhPK9E4SU
+	nSZYzTiRTvGt7/2yMb4a74skXT5NzQoNXlz4xiMQzDDzPFgUsF5LlNa8lgRsO3ve
+	oa3oUzc6UM1d8Y5kvWLC7P/bxe2mKfS/ZRTIItdNDe1HrE8BOiCNqS0kNoPe/8jD
+	YYW4jhMRnbx4PeJTqDVgqU7dcCHj1xRVPnl73YhUTLVUyHac+tr05kHnGz3Kg8Nm
+	hT8nVBGP50hTJRHiBo6Vv2PBs/84xneKCiGjEcGc1ScweTaUFP5YEB0Rg6Itw5AS
+	g5VPRj++oYRwcVNkRcj7rJgFSEMunCSSJn9XBQA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:0PpwgBd8sQB6dYn4t3X8iZWGMAYLHorGjHouectql60=:v+p58keaoEHU2w8pQRNuTFgLxIuxQCd9anZvdUF19C4=;
-X-ME-Sender: <xms:O-oVawkBzXM5oaoj2qCIX1JhZ83vI0PqcQkypsW6x1WmYYHBBRajag>
-    <xme:O-oVazjI9DaNtJ4uJAYaXtl9r7KoNfLuieLfYCGb3lAVb2IeTXOrvcdZf87HKkkXY
-    nJO11WVsHHvcPT8ZTeZFt5mtzChuHZMNe-ygGhh7wDyOM7h40hdluY>
-X-ME-Received: <xmr:O-oVa4fqfr4u__FIYf1EX1uWt9NTHQcdZZ9EtJXOXP9VKlYmGUoIVRk1nGVxpAs_uY03KxVq_z4iWqPuoHrPV-H4I2Tb_sPMLkxH>
-X-ME-Proxy-Cause: dmFkZTGj/LqbjboOh6ln9USdp4bf5TsK4GFCZKSPqQQR0DgmzmnK/yCzwYC4axQxOc80ni
-    ggsmKH5wRE4Fmw8Lu4p5GgMMWM+Qg+NROhbOEtAsaGWnvlIq/vTtE5By8wCVrIOeStjZVT
-    X1LdzjLhuvqw1J0F8g2r4dSxZsu64jKUOcEH3cLOHpZp1483zsPZpXPGDkVpqvRt1U5OIL
-    3Hj3D0Huh48zIwwjWrGN0YoaOynnI9xjCgEROQwnZRhOonAXmPim7UWipwb/Jw7TwOeeY8
-    5OqsNOqMe4nfltloByn5jeEll9yrCwE7HqIUwriXEayqkie2uTn5/MigCFWdmJRKVfYooS
-    on0o+iFGdcq434qRay08ca95v4CFc/CrIZmjx/w4dllDpwStYwiAlOP0KU1iL8je0jMdTR
-    LYVmz1PmGnEJjjHE9CaXDgLrQK1qKz/7I4gxLNx/yJ7n2hqKC4l+oWNhJKLm+9uFmvcqGx
-    CHKDeq5rHuNpB8fqQI4Z+ukRIATG02E3KwZMj1+459pENPaxyHpgzWB39OO0ZeOrkRWoTA
-    M3WYM9lVemCEn+ubo+7/xMVJoT3Z+dRMT6FxrbOFaTKvUDxfIsmQhQzTltaJ/oC/2duyhQ
-    8ZTb1xjLdEhGocQtPQ+GH8Fu5/6HXr9TYQ5rs86P6bT9o6qGcPecCm6IPMNg
-X-ME-Proxy: <xmx:O-oVaziVIE3B0fGin-Sr4O2dX_R7c6_AKubo4cv8CANIH0i6OV8j2A>
-    <xmx:O-oVawyoBaOiMPwzqMDcZVgszw2D25Rv_GJPtN_EvSwbfWg5pKkjnw>
-    <xmx:O-oVa_Nzo2BrHOGHj-By8GaqaWsXxH731DTlrFAzXEGTI_sZ4Nuz_w>
-    <xmx:O-oVaxUn0asMf7oSGfjNj_YX3KrvPsAb8vedA0B2mKgqsN8xn4md_Q>
-    <xmx:O-oVa8xhyyn4-h2BP1GBybnTQoUuVgf5NFrRhQDaz_GA71ZueamY7mSW>
+Message-Instance: m=1; h=sha256:nvyeO6Yssdas+ph8E6V+PENx/jJSI0RS2JSd9MlOyw0=:gEhF4bW/ASE8WLTo5tLQzX/2TNOXt/0zRMzmJIfPoXk=;
+X-ME-Sender: <xms:PeoVa4JIlgg7cRibrvBdqlYx8-60cSwWFqIQKzz1jsBrRJvxeiE_mQ>
+    <xme:PeoVa_CRJlw-05obr14LWGXuQw-FJb7bwvPEp6xHlAHCuqMiTdDu8aPoU4nt3XlVP
+    jbpQDieAYa47tYIHo_7u2qqx-vlX2DFUlPxs0SM6owMRccysb7y3is>
+X-ME-Received: <xmr:PeoVaxBW3C9XsOluztL7srF0XluRzh5uodARXf8Bg9zgLJKy51heSwdvEsiW36MNJ2neBbRJb7nRMtnc2F4M_G3952QAbeQrpGjo>
+X-ME-Proxy-Cause: dmFkZTGDwc3PRR0yoT4KaYEegAdHuiIvLMQvg9qiEios9Kq9/wuDr3p3hKaXPRuQ9cdlv7
+    EsjaYUKKWri/XfXe2Mdy6rOpMRkZd0SUzu/fT0oo0ym207m4tpkwwaVTpqrgadchL1jGPB
+    Qa6IvQz1DgVsXVVLTopD5kPpqa1EJRoRi+bFy0cRUhiFByp2WxCTAuoK1YerxYeSrWj/xs
+    5VDgNvZOfe7ynPa+JjmFtacljTkq+U2p0eyGiLrFEWuyJM2XWbb3ae9XpjUANS1ihuX7l9
+    p951gptKJyfGhRMB2fe27UTTI23G60a92pNVf9Z99HbrtW/uORnj0fNt4ShONz/PmIJ3UW
+    z4iKJOlvfZIDlrJ+j22CNja1mkdNoGfoi1moAc/jNh+skCNdviT4Y+TSjKgms5FNvG1p3o
+    Ijpkzt7qOqB7jTykBWcNG3D+F3j3OFgyC17J+GcW/gEblI8TwvFGUNbfDFJn0MN8StotuF
+    U8wRgEbKDxpY7oXPyQakZWy6ofo/O0XXcTb2B8cnzQzTHZDcAeH/1eocb01vMeh0td4RYP
+    Z41b6I9T5XpB5mJmO9q0wLmcwKYTHMqsHY02CDRp0xJHZwKM0cBCnCns90zIHB3Oe6s3yI
+    3blYqfWzlx4lg4AWxBcCZ8QoMaJnbMACeOQwzB6GYDedmYVLw/Yzw4bN7Kdw
+X-ME-Proxy: <xmx:PeoVaxAvhBL0Z_9LTvvD5tk8KPUwWx_dLs_NIGbly5Pq35nXrWiRCA>
+    <xmx:PeoVa8omZhyMjQoQPXDZylQm5-JaTJH73TYu4RHt34g1GVj9XefKMw>
+    <xmx:PeoVa7lZjNCgjb2taPnjG9tdjrzxQGgQhO-N7esdlm4mDisXOrO1QA>
+    <xmx:PeoVa8yxI1_58aDmkC10-449a-LnK8R_p3sr14PzMahpxeSHvSVREA>
+    <xmx:PeoVa0QF_tHq25QBv7imAHJ_tzghjrVLMIbaJThVEpklWUYbtmPG4XJl>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 18:05:31 -0500 (EST)
+ 6 Dec 2026 18:05:32 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Elvis Pranskevichus via B4 Relay <devnull+el.prans.net@kernel.org>
-Cc: git@vger.kernel.org,  Jeff King <peff@peff.net>,  Elijah Newren
- <newren@gmail.com>,  Elvis Pranskevichus <el@prans.net>
-Subject: Re: [PATCH] diff: honor --no-optional-locks when refreshing the index
-In-Reply-To: <20261203-diff-optional-locks-v1-1-ca3fa3f08175@prans.net> (Elvis
-	Pranskevichus via's message of "Thu, 03 Dec 2026 11:32:57 -0800")
-References: <20261203-diff-optional-locks-v1-1-ca3fa3f08175@prans.net>
-Date: Mon, 07 Dec 2026 08:05:30 +0900
-Message-ID: <xmqqmrqif1s5.fsf@gitster.g>
+To: Aman Ganapathy <amanganapathy@gmail.com>
+Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Karthik Nayak
+ <karthik.188@gmail.com>
+Subject: Re: [PATCH] refs/files: sync symbolic refs to disk
+In-Reply-To: <20261204183132.82882-1-amanganapathy@gmail.com> (Aman
+	Ganapathy's message of "Fri, 4 Dec 2026 10:31:32 -0800")
+References: <20261204183132.82882-1-amanganapathy@gmail.com>
+Date: Mon, 07 Dec 2026 08:05:32 +0900
+Message-ID: <xmqqik16f1s3.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -126,89 +126,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Elvis Pranskevichus via B4 Relay <devnull+el.prans.net@kernel.org>
-writes:
+Aman Ganapathy <amanganapathy@gmail.com> writes:
 
-> From: Elvis Pranskevichus <el@prans.net>
+> With core.fsync=reference, write_ref_to_lockfile() syncs a loose ref to
+> disk before it is renamed into place. Symbolic refs like HEAD are
+> written by create_symref_lock() instead, which never syncs them.
+> gitglossary(7) describes a symbolic ref as a kind of ref, so a user who
+> sets core.fsync=reference would expect them to be synced as well.
 >
-> When "git diff" compares the work tree with the index and finds paths
-> whose stat information changed but whose contents did not, it takes the
-> index lock and writes the refreshed stat information back.  27344d6a6c
-> (git: add --no-optional-locks option, 2017-09-27) taught "git status" to
-> skip this opportunistic write, so that tools running in the background
-> do not hold index.lock while the user runs a command, but "git diff"
-> still takes the lock and ignores --no-optional-locks.  Fix this.
+> On XFS, a crash shortly after "git checkout" or "git clone" with
+> core.fsync=all can leave ".git/HEAD" empty. Git then no longer
+> recognizes the repository and every command fails with "fatal: not a
+> git repository", which is misleading since only HEAD is broken.
 
-My knee-jerk reaction was "Whoa, isn't this solving a good problem at
-the wrong layer?  Surely diff would not be the only command that might
-benefit from being able to decline the opportunistic lock", but of
-course this simply builds on top of the work by Peff quite a while ago
-that solved it at the right layer (i.e., a new command line argument for
-the "git" potty, and not as a command line argument for an individual
-subcommand).
+The motivation and user-visible failure mode are both clear.  When a
+crash leaves .git/HEAD empty, validate_headref() in setup.c sees neither
+a "ref:" prefix nor a valid object ID, so is_git_directory() rejects the
+repository outright.
 
-> diff --git a/Documentation/config/diff.adoc b/Documentation/config/diff.adoc
-> index 1135a62a0a..9a8fae2f3b 100644
-> --- a/Documentation/config/diff.adoc
-> +++ b/Documentation/config/diff.adoc
-> @@ -6,7 +6,8 @@
->  	contents in the work tree match the contents in the
->  	index.  This option defaults to `true`.  Note that this
->  	affects only `git diff` Porcelain, and not lower level
-> -	`diff` commands such as `git diff-files`.
-> +	`diff` commands such as `git diff-files`.  The refresh is an
-> +	optional operation, so `--no-optional-locks` skips it.
+> diff --git a/refs/files-backend.c b/refs/files-backend.c
+> index 1bdb16c0e7..394c85d9ad 100644
+> --- a/refs/files-backend.c
+> +++ b/refs/files-backend.c
+> @@ -2204,7 +2204,9 @@ static int create_symref_lock(struct ref_lock *lock, const char *target,
+>  		return -1;
+>  	}
 >  
->  `diff.dirstat`::
->  ifdef::git-diff[]
+> -	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0) {
+> +	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0 ||
+> +	    fflush(get_lock_file_fp(&lock->lk)) ||
+> +	    fsync_component(FSYNC_COMPONENT_REFERENCE, get_lock_file_fd(&lock->lk)) < 0) {
+>  		strbuf_addf(err, "unable to write to %s: %s",
+>  			     get_lock_file_path(&lock->lk), strerror(errno));
+>  		return -1;
 
-Looking at 27344d6a6c (git: add --no-optional-locks option, 2017-09-27)
-you cited, we notice that it did not add such a comment to the
-documentation for any of the individual subcommands.  I do like the idea
-of describing it by adding words to the "git" documentation (below), but
-I am not sure we need to add anything to the "git diff" documentation.
+Because create_symref_lock() opens a stdio stream with
+fdopen_lock_file() and writes via fprintf(), flushing that stream with
+fflush() before calling fsync_component() on the underlying file
+descriptor is necessary so buffered bytes reach disk before the rename,
+matching write_with_updates() in refs/packed-backend.c.
 
-> diff --git a/Documentation/git.adoc b/Documentation/git.adoc
-> index 1aa0608bae..82ceb8771a 100644
-> --- a/Documentation/git.adoc
-> +++ b/Documentation/git.adoc
-> @@ -1042,8 +1042,8 @@ be in the future).
->  `GIT_OPTIONAL_LOCKS`::
->  	If this Boolean environment variable is set to false, Git will complete any requested operation without
->  	performing any optional sub-operations that require taking a lock.
-> -	For example, this will prevent `git status` from refreshing the
-> -	index as a side effect. This is useful for processes running in
-> +	For example, this will prevent `git status` and `git diff` from
-> +	refreshing the index as a side effect. This is useful for processes running in
->  	the background which do not want to cause lock contention with
->  	other operations on the repository.  Defaults to `1`.
+Checking all symref write paths in refs/files-backend.c confirms this
+covers every textual symref update.  create_symref_lock() is called from
+lock_ref_for_update(), which handles normal symref transactions as well
+as initial transactions via loose_transaction in
+files_transaction_finish_initial().  files_copy_or_rename_ref() rejects
+symrefs, and create_ref_symlink() creates a symlink(2) directly when the
+deprecated core.preferSymlinkRefs option is enabled.
 
-The description of --no-optional-locks is deliberately left sketchy and
-is designed to redirect readers to this section, so adding 'git diff' to
-'git status' that is already mentioned here should be very much in line
-with the spirit of the original commit that added the opt-out mechanism.
+The lifecycle and error paths also look sound.  On success,
+lock_ref_for_update() calls close_ref_gently() right after
+create_symref_lock(), and files_transaction_finish() later commits the
+lockfile with commit_ref().  On failure in fprintf(), fflush(), or
+fsync_component(), git_fsync() records its trace2 counter before calling
+fsync(2) or fcntl(2), so errno stays intact for strerror(errno).
+Returning -1 makes lock_ref_for_update() return
+REF_TRANSACTION_ERROR_GENERIC, and files_transaction_cleanup() calls
+unlock_ref() to close and remove the lockfile.
 
-I can see you tried to keep the changes to the existing lines as small
-as possible, but ended up with an overly long line.  Perhaps
-distributing the words on these two lines across three without affecting
-the subsequent lines would still achieve your goal without introducing a
-line much longer than the recommended ~70-column limit?
+Capturing "FILE *fp = fdopen_lock_file(...)"  would avoid repeating
+get_lock_file_fp(&lock->lk) and trim the fsync_component() line a bit.
 
-> diff --git a/t/meson.build b/t/meson.build
-> index 1cf1d95f70..88ba38b027 100644
-> --- a/t/meson.build
-> +++ b/t/meson.build
-> @@ -527,6 +527,7 @@ integration_tests = [
->    't4072-diff-max-depth.sh',
->    't4073-diff-stat-name-width.sh',
->    't4074-diff-shifted-matched-group.sh',
-> +  't4075-diff-optional-locks.sh',
->    't4100-apply-stat.sh',
->    't4101-apply-nonl.sh',
->    't4102-apply-rename.sh',
+Totally outside the scope of this patch, but the fsync_component() call
+in write_ref_to_lockfile() that matches what we see above looks awkward.
+Perhaps we may want to fix both at the same time?  Here we can save by
+having a local 'FILE *fp' variable on lock->lk and over there we can use
+the variable 'fd' that we already know holds the result of
+get_lock_file_fd(&lock->lk).
 
-Test numbers are a limited resource, so I'd rather not use a new one
-just to house two additional tests.  It seems that the original one
-added to an existing test file.  Can we do the same?
-
-Thanks.
+Other than that, looking good.
