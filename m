@@ -1,120 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598335;
-	b=wg4twDKWnq5jt+AXOVrfuLTzEtRGIQ4KJFcXgKp8xPpAXxjYPXGF4m0e5YhaoIEV8JJM
-	 TMsSlq7YqscqF+Pc0LCLE0xu8FVYnS2PXW1idpFnOUO8KFxXs4gcmh0tYfwbT+MZTgdet
-	 NrtvcbKQn3h5hgp/iKjt6UWeKIbp6kCCusYokf4AG7FuiNVgM+XjAAuGekIWozMvp5FyP
-	 0RgB8hoDmbUOCxQscVc1ub7Tj4cMjOe4Ld0/HMlH9Swonh9t+UTTok62QVbyE8vFyc1+1
-	 J5gm9g6D0Lf+R4xAx7jdA6EHT1WfdWHgASKsK1SAoehGcokZTWXTiPULEXuP3AftysQ==
+	t=1796598336;
+	b=xCXMX6gS+h7rILVPa5y5rXNp1ZDpDPF4UkXQfC2TxPC6j/M1bBhPBSrYpqgHfPk0RGF8
+	 qlx/96IVIMlLutJ4dkyjzU/6j+AO6Qe3mG9SS48F2bcI1hBGmOOnR5eI+buc8v4x0guQs
+	 NJIcZfC69nV54YievyM///tF/QhmzaLV0KTyCKXVFimgMSS2hdqj6vKRdYw1pw1aObMxl
+	 ZhBavAqW16M7btHUxtbu9dBOMbKBfHdUyH7vhGaEgpzIPro21ZVVuBHSHCy4o2rzGaRgn
+	 bWHYUAuwTN1aXT2BcQA2WI69Xte3n8bquuYbu8XO9PFVT/YRe4yatWkAcVIA1CYYQOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598336;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=/yBwIiKPzXxLoL67RRNXtJRF7GoywtuNnoHS2px6JUc=;
-	b=yb3iBw0TuP8A7joRznASBHmlPCMrHFnhIbNsUx1PO28z75kuhuQeLRP4iaa5PWxPxJwF
-	 USe3fv20WOPHtkjfYEVOJxy94hZfcfwbpdCdCX4fg/a99XSYR1yogCdt+RCUTY7FxwZUr
-	 FOfiZS4KxnjlyQFhxL4620XMYvwdW7yEZzfTMCqSB3M81tDyWXCZA2SOMg2RJgTvcJpmU
-	 Lr/nzCdd1J7SbwsBiYXF76NSGpZLWxxDzvpBjvtmbbroUmUF6HVBh5LDCcAg3y0AKuHac
-	 Yadtkon49j5kFB3zhKGO5+kB2Iq4UgYlqyHmTB2JAEPWOuXQnadlJxwrJUMuDP6E/3Q==
+	 Received:From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=8g2KqfLaBnvUw1ghGlP3PE24TPR30LWpJVRI0TRE8vg=;
+	b=Qlmss59kC7344DaCAJzgKGbIhRkNfyA0ysUh4YK3sCsu9pttlGac0JnAemOUJu3FepsP
+	 VnySE+SYSjK0ox847i6olHBHezmA9NbJwgJoBe6tFo9HA0pcGxAGbkV9/5M4z+qBjAYup
+	 jqnK3+Kl8LBs0u0i49HGFNkSN10LfZ/O/Z6q8+UP+u7TbfbtFOLWNCfcH/euKB60Qztjm
+	 SZDUbU2dDIuvU2yXERZRxqaWQRETE1HHi055B8ac2qCGMWHLmBnoUal6Yn310mWYWSqhv
+	 uTqZPa+i1fdDDQMFDQD/sXBzlGezixX5p1i48Tt4Pxe8A6Y1nMNLTvIjuIMGiLFtZUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Fk6t2gMA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kAOpuXHe;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=P2cglUu4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EIqWp31N;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B326606BF5B
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:05:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B326606BF5B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC91606BF5F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC91606BF5F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Fk6t2gMA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kAOpuXHe
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=P2cglUu4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EIqWp31N
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 7F0A0EC0311
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:05:33 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 18:05:33 -0500
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 35BF114000E9
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:05:35 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 18:05:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796598333; x=1796684733; bh=/yBwIiKPzX
-	xLoL67RRNXtJRF7GoywtuNnoHS2px6JUc=; b=Fk6t2gMAiz5jCGzBfpZrZS1Pbz
-	mZeNfrvFYgeM8P86AGzkRaAZ0IGvVl40yzdnz7rIpvBpuKiOkaXFZULb9va2kghK
-	TLS7XFM+fYshb6/gXXnCEy0j782RO2LC47iq39OOOZvl/Vqk1GD/QCSW4Vn/vkeU
-	YeI25UAmwZ3tIbMPWkDHfrQmLaQJjcUzYw69Z1VPsLI3lVxir4HePTEill8WIj5l
-	4bqThimOx0QEjFcUMm1WstJRGbYLyZWeYsvrSVil+aBuu4KWPPUF8r2GSnEK2Vhn
-	BJ/EF3ZXy4P+71BeosPvRwz+Y33A+hODAzJHvaPd0auK8cBF2CkurI4K0GdA==
+	:subject:to:to; s=fm3; t=1796598335; x=1796684735; bh=8g2KqfLaBn
+	vUw1ghGlP3PE24TPR30LWpJVRI0TRE8vg=; b=P2cglUu4YOloEu2+LALAaKjO0B
+	gsA1++8wOOf6wYkjBXp+iOlWNzmJcVK94ZShaZRoO7F3ed0BdZrhF2aVQMxhYuUu
+	B8zutadFhk4/Jv96uRNgeIXdjICGvAmkKmycNoTVjmIhE24neALcL8oNHl9KGeJl
+	QgBoaMrUcPH2uYYw0QKFel2XGLWGPvcBhxaJYVLcA7aeAxJcKVwSXrFZORcajOkN
+	VF/O+CyKoK8ySM7EheNQQ/bvB84y04rl06SI0qR2kF+9ML4yvpksmAoRCfgp4opX
+	KCdvpxVhKDq9SWI1U78dd81Ckq+F8rWGu/ZH7Cc88FJ+eCEZLY1oiN4wdC8Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796598333; x=1796684733; bh=/yBwIiKPzXxLoL67RRNXtJRF7GoywtuNnoH
-	S2px6JUc=; b=kAOpuXHewS8Vcbex4BlBgbJTxasa1lf1ExBDhDHK7mgPC+h94rD
-	xVA49+2WfEAOx+5SKAK1kPf/+YbC5JJpsvRT0E9hozTTJ+DJ1BZtg39c5dngP6zc
-	dDuWMZ/LqScyhldGzq+TKaDdr9ZDEQs0B8gc8kfc/kyOvcD/W49D973Pi46ouvPN
-	+sNgNgjB3fUgTu7c70zbeYr7I12j/7NW62o65Ip2rSepawzXAOTcKbFzUIg+pBrv
-	YTQH32rhuGtDOt5JIqSjhHzn20NjCnFiQUuZzjqvIUA0LWV07s6ukVqDff+c65UV
-	e1lKshBDR/abOknIk6J9YJYrci6O12boJjA==
+	1796598335; x=1796684735; bh=8g2KqfLaBnvUw1ghGlP3PE24TPR30LWpJVR
+	I0TRE8vg=; b=EIqWp31NNWTlOR4mS33xkcgWbO5giVb1ptkNos8oHOZxO2W+24a
+	K7ocvpz0Ex+FEauCcJi8izVBLTSjrLBAnHlWzhikV+EJXVZ8q+QhyZyItgUjDxW+
+	aSjiO3DhNOWenSomXncmVCiMAEASXoGKRXGUQne+zCpDD/UqEr6upcqqHkXrvJpf
+	Fk7fbziKS58qrx7Mfc9i0arShTMVyGfHm5LCNmO0EFlY9QMBYhL/edmlPuoS6B5I
+	tDhLxDg1k3vD6DmoALP+kM4sWf+lWfqUpruv4f3ZMTNTN7r1yHOHN/EtasT39/V6
+	RKRGm8POPo9eMocHJWG14hq8e3lFflFQ0NQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796598333; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796598335; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:U9gG25ywnBcqQDJUyu75dcAHj22Sb12KKCAGRJQhPK9E4SU
-	nSZYzTiRTvGt7/2yMb4a74skXT5NzQoNXlz4xiMQzDDzPFgUsF5LlNa8lgRsO3ve
-	oa3oUzc6UM1d8Y5kvWLC7P/bxe2mKfS/ZRTIItdNDe1HrE8BOiCNqS0kNoPe/8jD
-	YYW4jhMRnbx4PeJTqDVgqU7dcCHj1xRVPnl73YhUTLVUyHac+tr05kHnGz3Kg8Nm
-	hT8nVBGP50hTJRHiBo6Vv2PBs/84xneKCiGjEcGc1ScweTaUFP5YEB0Rg6Itw5AS
-	g5VPRj++oYRwcVNkRcj7rJgFSEMunCSSJn9XBQA==;
+	s=fm3:rsa-sha256:J71ShFVLlk3slf40ec6VZqCAUh6nlE6il0eHXWZHKp3QbL8
+	nbFvZ/R9v9gOUVWD45Lp6NxxN8pCm+G/LSBGh0UPQXniu5K6pwAAJDMgPXGiohGs
+	bdSDaeVyYyg7L8z7wJiVCuO/5w6x+c2y15+kqy2sKi+9OuJm1+7eLMoUPp8fc1ZZ
+	32BMir+8BK7+vqtnODBzCboDpdgR1KjRjDNPJc7IzKQadmRhqOb2EO6XK6mB3dqs
+	toWw3om67bIuDFRVxerPkcN6CmqcMHvJhCOCp5J1LQ4WuclfFk97XlJwQbfxBWy2
+	q88HSfspGUO0NuDFHOb/SltruEailxVGRdxQlWA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:nvyeO6Yssdas+ph8E6V+PENx/jJSI0RS2JSd9MlOyw0=:gEhF4bW/ASE8WLTo5tLQzX/2TNOXt/0zRMzmJIfPoXk=;
-X-ME-Sender: <xms:PeoVa4JIlgg7cRibrvBdqlYx8-60cSwWFqIQKzz1jsBrRJvxeiE_mQ>
-    <xme:PeoVa_CRJlw-05obr14LWGXuQw-FJb7bwvPEp6xHlAHCuqMiTdDu8aPoU4nt3XlVP
-    jbpQDieAYa47tYIHo_7u2qqx-vlX2DFUlPxs0SM6owMRccysb7y3is>
-X-ME-Received: <xmr:PeoVaxBW3C9XsOluztL7srF0XluRzh5uodARXf8Bg9zgLJKy51heSwdvEsiW36MNJ2neBbRJb7nRMtnc2F4M_G3952QAbeQrpGjo>
-X-ME-Proxy-Cause: dmFkZTGDwc3PRR0yoT4KaYEegAdHuiIvLMQvg9qiEios9Kq9/wuDr3p3hKaXPRuQ9cdlv7
-    EsjaYUKKWri/XfXe2Mdy6rOpMRkZd0SUzu/fT0oo0ym207m4tpkwwaVTpqrgadchL1jGPB
-    Qa6IvQz1DgVsXVVLTopD5kPpqa1EJRoRi+bFy0cRUhiFByp2WxCTAuoK1YerxYeSrWj/xs
-    5VDgNvZOfe7ynPa+JjmFtacljTkq+U2p0eyGiLrFEWuyJM2XWbb3ae9XpjUANS1ihuX7l9
-    p951gptKJyfGhRMB2fe27UTTI23G60a92pNVf9Z99HbrtW/uORnj0fNt4ShONz/PmIJ3UW
-    z4iKJOlvfZIDlrJ+j22CNja1mkdNoGfoi1moAc/jNh+skCNdviT4Y+TSjKgms5FNvG1p3o
-    Ijpkzt7qOqB7jTykBWcNG3D+F3j3OFgyC17J+GcW/gEblI8TwvFGUNbfDFJn0MN8StotuF
-    U8wRgEbKDxpY7oXPyQakZWy6ofo/O0XXcTb2B8cnzQzTHZDcAeH/1eocb01vMeh0td4RYP
-    Z41b6I9T5XpB5mJmO9q0wLmcwKYTHMqsHY02CDRp0xJHZwKM0cBCnCns90zIHB3Oe6s3yI
-    3blYqfWzlx4lg4AWxBcCZ8QoMaJnbMACeOQwzB6GYDedmYVLw/Yzw4bN7Kdw
-X-ME-Proxy: <xmx:PeoVaxAvhBL0Z_9LTvvD5tk8KPUwWx_dLs_NIGbly5Pq35nXrWiRCA>
-    <xmx:PeoVa8omZhyMjQoQPXDZylQm5-JaTJH73TYu4RHt34g1GVj9XefKMw>
-    <xmx:PeoVa7lZjNCgjb2taPnjG9tdjrzxQGgQhO-N7esdlm4mDisXOrO1QA>
-    <xmx:PeoVa8yxI1_58aDmkC10-449a-LnK8R_p3sr14PzMahpxeSHvSVREA>
-    <xmx:PeoVa0QF_tHq25QBv7imAHJ_tzghjrVLMIbaJThVEpklWUYbtmPG4XJl>
+Message-Instance: m=1; h=sha256:sb+50p0LVAZNuFLz/y/tG2tp7VOZ0ospAMUdd/j0Jj8=:aftAeJKULwRaSAvQ5O02ALnb3l+VO8/997gU+sgyyq4=;
+X-ME-Sender: <xms:P-oVa0URUfEdyd3ov_4L0HlMZy2wkgGvDHpHyj0VpeDvQ2LZmyjdfQ>
+    <xme:P-oVa8SZFU7tlHOW458cdExcv2k-woqggVmCMdLzDUj4sXCb15jvgtsCecFmypT8Y
+    sIbjn0PkbPgp0lWyTGx_KSyGi3uz-p9BW85cs2Jxl4SE6nVmo6IdUM>
+X-ME-Received: <xmr:P-oVayPry6jgFnVVXLngmjFNSFLp2-n0frHINsTfQrRJRFFWJOVvdjUJbpq_lJvC78Vx0NMiJPhLWIRCRTcursQ9FBNYL3ySbM7d>
+X-ME-Proxy-Cause: dmFkZTF5xbVtvDcjpyzD4xfwSxWxMzRGUymRi3BqBOfltNipVX7XjMYOejVGz58ktXLRWH
+    qEvW0ZYPGrLt/+PcrId+6TB0MLcb9B3K4yT3kK+5Si/huMIzI04x7AcFYCJhxMRqDKAN2n
+    Rad7tbPKAI0rfUWOjMFBvi31tU9llXcby6Lw9/5mAyhrWXmIltPkD8l+Ys2iiND6Znm1G3
+    UjKaH7TYkesHuzJOz/B5fOnB0eRwP8iKL25A1koPgl2TJnbCR6cvnLUKjBGRzkUxYmitFB
+    ijsOE57PhnsmROIwrK1iM5PUZptx8rmfvxYe/LHmcbzUTwQrHvVE8NVom6m+lwAfCoeXs3
+    CIiveXMVf4uC7SIeyxRM9Hf6lm/DLqZ9fgzrSKAvP9Y+HJSbhffcbGIrRrNUxJN/YBKAf2
+    ZxpE/TdAH0lzLjfVY2XN+x0bfpWp0+bkWjL2vnSSHB2YOnGWXj5qxoVuyAJ+8+bhUH6yis
+    ElrUB5EQ6r0NFo53LpIVbrwESbVDiSMwys052ST3cjxI5ZufLuerQa2jAKg9JxsC2+t5Mp
+    ZLGGCJ7shkB5EaEbFx+qJonwO7jjwXMZ14gz5P9fWzFpj9YsqJY64LX8BDgrdDk3lbksR+
+    ZUE8fBBq85EzfhBerNWoKB1lylp+JCRqREmNMmTEJpyUA6H9J1ayenRp8NlA
+X-ME-Proxy: <xmx:P-oVa6T_RRbeXWIph3NtfRnYuzo4sGa36aBsF63HtNgtJFh4UsILow>
+    <xmx:P-oVawgAIakxM9QHKPLdEEwA9aYt8Gw7uwCzeNZVMO4FZjbzcS5siQ>
+    <xmx:P-oVaz9SpC_FCLw2D_Y8mJpApRiQcnS-NmsoBB6VM4mkwZoA4CAoCA>
+    <xmx:P-oVa3EV-Gzu5Ow7xFuHmLJ62gGgAMc-0neIiU5sGQbVH81aihg2EA>
+    <xmx:P-oVaxyhrSPLz4wWw6YKgqGou765i3RUKyBG50COCrCuBJnmW5Upawt3>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 18:05:32 -0500 (EST)
+ 6 Dec 2026 18:05:34 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Aman Ganapathy <amanganapathy@gmail.com>
-Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Karthik Nayak
- <karthik.188@gmail.com>
-Subject: Re: [PATCH] refs/files: sync symbolic refs to disk
-In-Reply-To: <20261204183132.82882-1-amanganapathy@gmail.com> (Aman
-	Ganapathy's message of "Fri, 4 Dec 2026 10:31:32 -0800")
-References: <20261204183132.82882-1-amanganapathy@gmail.com>
-Date: Mon, 07 Dec 2026 08:05:32 +0900
-Message-ID: <xmqqik16f1s3.fsf@gitster.g>
+To: "Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Eric Sunshine <sunshine@sunshineco.com>,  Patrick
+ Steinhardt <ps@pks.im>,  Maik Riechert <letmaik@outlook.com>
+Subject: Re: [PATCH v2] worktree add: skip HEAD reads for destination checks
+In-Reply-To: <pull.2339.v2.git.1795930874388.gitgitgadget@gmail.com> (Maik
+	Riechert via GitGitGadget's message of "Sun, 29 Nov 2026 05:41:14
+	+0000")
+References: <pull.2339.git.1795907202117.gitgitgadget@gmail.com>
+	<pull.2339.v2.git.1795930874388.gitgitgadget@gmail.com>
 User-Agent: Gnus/5.13 (Gnus v5.13)
+Date: Mon, 07 Dec 2026 08:05:33 +0900
+Message-ID: <xmqqecbuf1s2.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,72 +128,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Aman Ganapathy <amanganapathy@gmail.com> writes:
+"Maik Riechert via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> With core.fsync=reference, write_ref_to_lockfile() syncs a loose ref to
-> disk before it is renamed into place. Symbolic refs like HEAD are
-> written by create_symref_lock() instead, which never syncs them.
-> gitglossary(7) describes a symbolic ref as a kind of ref, so a user who
-> sets core.fsync=reference would expect them to be synced as well.
+> From: Maik Riechert <letmaik@outlook.com>
 >
-> On XFS, a crash shortly after "git checkout" or "git clone" with
-> core.fsync=all can leave ".git/HEAD" empty. Git then no longer
-> recognizes the repository and every command fails with "fatal: not a
-> git repository", which is misleading since only HEAD is broken.
+> add_worktree() calls get_worktrees() to check whether the destination
+> matches a registered worktree. This also resolves HEAD for the
+> enumerated worktrees, although check_candidate_path() only needs their
+> paths, IDs and lock state.
+>
+> Use get_worktrees_without_reading_head() for the destination check to
+> avoid these unnecessary lookups.
+>
+> Measured with 'git worktree add --detach --no-checkout' on a repository
+> with 200 existing linked worktrees (median of seven runs per version,
+> warm caches):
+>
+>               before     after
+> files         11.13 ms    6.77 ms
+> reftable      18.86 ms    7.60 ms
 
-The motivation and user-visible failure mode are both clear.  When a
-crash leaves .git/HEAD empty, validate_headref() in setup.c sees neither
-a "ref:" prefix nor a valid object ID, so is_git_directory() rejects the
-repository outright.
-
-> diff --git a/refs/files-backend.c b/refs/files-backend.c
-> index 1bdb16c0e7..394c85d9ad 100644
-> --- a/refs/files-backend.c
-> +++ b/refs/files-backend.c
-> @@ -2204,7 +2204,9 @@ static int create_symref_lock(struct ref_lock *lock, const char *target,
->  		return -1;
->  	}
->  
-> -	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0) {
-> +	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0 ||
-> +	    fflush(get_lock_file_fp(&lock->lk)) ||
-> +	    fsync_component(FSYNC_COMPONENT_REFERENCE, get_lock_file_fd(&lock->lk)) < 0) {
->  		strbuf_addf(err, "unable to write to %s: %s",
->  			     get_lock_file_path(&lock->lk), strerror(errno));
->  		return -1;
-
-Because create_symref_lock() opens a stdio stream with
-fdopen_lock_file() and writes via fprintf(), flushing that stream with
-fflush() before calling fsync_component() on the underlying file
-descriptor is necessary so buffered bytes reach disk before the rename,
-matching write_with_updates() in refs/packed-backend.c.
-
-Checking all symref write paths in refs/files-backend.c confirms this
-covers every textual symref update.  create_symref_lock() is called from
-lock_ref_for_update(), which handles normal symref transactions as well
-as initial transactions via loose_transaction in
-files_transaction_finish_initial().  files_copy_or_rename_ref() rejects
-symrefs, and create_ref_symlink() creates a symlink(2) directly when the
-deprecated core.preferSymlinkRefs option is enabled.
-
-The lifecycle and error paths also look sound.  On success,
-lock_ref_for_update() calls close_ref_gently() right after
-create_symref_lock(), and files_transaction_finish() later commits the
-lockfile with commit_ref().  On failure in fprintf(), fflush(), or
-fsync_component(), git_fsync() records its trace2 counter before calling
-fsync(2) or fcntl(2), so errno stays intact for strerror(errno).
-Returning -1 makes lock_ref_for_update() return
-REF_TRANSACTION_ERROR_GENERIC, and files_transaction_cleanup() calls
-unlock_ref() to close and remove the lockfile.
-
-Capturing "FILE *fp = fdopen_lock_file(...)"  would avoid repeating
-get_lock_file_fp(&lock->lk) and trim the fsync_component() line a bit.
-
-Totally outside the scope of this patch, but the fsync_component() call
-in write_ref_to_lockfile() that matches what we see above looks awkward.
-Perhaps we may want to fix both at the same time?  Here we can save by
-having a local 'FILE *fp' variable on lock->lk and over there we can use
-the variable 'fd' that we already know holds the result of
-get_lock_file_fd(&lock->lk).
-
-Other than that, looking good.
+Queued.  Thanks.
