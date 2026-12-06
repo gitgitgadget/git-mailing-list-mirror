@@ -1,119 +1,121 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598226;
-	b=PYtg1uHx+Z4u5MjjCwTfc/9tDZbxt9gwd8pQpVKCcz41KsRVidhTW23WPBXby6LAXttH
-	 TERpBxwBbPbxLlDAiHeVY5SDfIB+WZKzt1hJgtHf4e5mjfzP84W6dBowXPZffO+NPn1Nt
-	 6tYud4yrz6koQPXGqPduEr3F6I4pSV+x1HYU3G552+dKjuEXPJC8RwPOUK8+1Hvds5bUp
-	 eD+fBRto2ACw4dhyFUPInl6xix+YjqwHu3vwxNXlkt2bxsdhf/WJvMLJ6bPqMLaBLj+4C
-	 hnb50F35Q7yP6aMdPKKj85zvOQazLkDLjyvyKBFBgwKxCn3D7lJfI4D6bPcEwC47P6A==
+	t=1796598253;
+	b=Ns+swIICglwpb+DEcWwMc6G1vWl7+6rOovYsPXds7d7UPCp+wAMPAehnUydLLMC07HHM
+	 wQ4kAU0XV0r2BCvwB517GDIBASCkRfMeUnVDelTLXQRMAQsViJy4q3R6RNy9S+Zc9QQAj
+	 mOpEVsWVfQli+zLasEXa/3uZuCfJuYkKqCtZ9J6jQkweFvUzrj3ho77hIQB757abSJuPn
+	 3pvbCCvLyBqx00ifZiQclyQNDBdT7XQblv0LRlbAw50OSYOATg43Z4yewwG6o8gQ/lBRO
+	 /rzMyX1ctAOE1MAiYOaPZpHvlHoSIz9DbS1Ksf4/u9fuilTDb9hFXiGEalO828jBZdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598253;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=ex7mgkSehOkiFGgqPuX8zMhuNTqJ5r7YRCOx0/rcTwQ=;
-	b=Aq4I6ckdxWqST3pgSbPONgLuRrHiAkjQBVwDGNcGtT07x9J3MLtF83VzMl7bj0yS0EDi
-	 wTwvVIf+lykBK77i+N/b++OwvCAaiok3Aga0vE8+d5OLnuLVCsJ7m7c0L5F2E8C0RrGoP
-	 T6IG6/kngqgDCfaTV6PiqYTsVDdxWp1YZvbxqZf09xGeNZHAMtbIlRX+yuWsJF6IdOWTr
-	 yR47vz79jnZUjyRdNvwPKlZwUneB/Y9e448cUkcTybF5/165QGJHTDqCfnNPXdOOuNIO2
-	 Wy9aKf3YjNfvF7UX/6V4joM+NLfY+iMR5fML7cDTxIRbz+qsngq7TA1jzKMz//HZi6g==
+	bh=neta2MaNVnwlulx467Fe/yTfivm/CLLugRf2fw+hoiI=;
+	b=v9W4AjSH2rkDNTqks79p5G1en0elHRbbd4EMrKCx1oCibhHvC1wx5pOiSrf1JS0cVTLY
+	 F3y7GpC30bbPCEZ60KtLnAIF96ygMuCZhcPpqjUy0nTI/qIKEH2J3GgLod2Fn/EakrE3W
+	 0X2DBzWvt39F8C5RcKxp7eGr8MUkoeoUQPY26myTVGeYY5Sdo5YdY1P/mBMLs5FwrVWlE
+	 //24lqk2Hel4O/C6K3ngr+VZIG9tVoEeRohn4aWqNe3Xo5Jery9mq3jTSijWAqiLV61nj
+	 MPy/LZ9AERcoYO+H8QrUrSA0kIfkIFemLziRq4Rix2hwF1Jv1vKW2Ug0ADVWFbtq8Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L8QRrG1F;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="Ylxb/am/";
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=jk1I1Aev;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YvtWupgq;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CF6606A32F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CF6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0631D606A31F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 23:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0631D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L8QRrG1F;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ylxb/am/
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id D798CEC036E
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:03:44 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=jk1I1Aev;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YvtWupgq
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5E02CEC036E
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 18:04:12 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-01.internal (MEProxy); Sun, 06 Dec 2026 18:03:44 -0500
+  by phl-compute-07.internal (MEProxy); Sun, 06 Dec 2026 18:04:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796598224; x=1796684624; bh=ex7mgkSehO
-	kiFGgqPuX8zMhuNTqJ5r7YRCOx0/rcTwQ=; b=L8QRrG1FXHV6fthnUqphvZ+Wgi
-	nkwvH7VZrB/0MUVW1rXAetMyhV1UVQSLOasoMmeQc3nprsmNrqJ7b4NGJZl2TWlf
-	1hGxsOuWkyWioFzpG6GzF/xzkGYVGmK9wwo3rkKl+DCCcnlJ70f6zo65sq/SBtRf
-	F9amqrDRY3BMao6VqVDo3xtS07w19qFMMhv+c/KELvUbIliLNS3PmocBDHNt5krH
-	yb+wXBJ8SAuVtT7Uop/qD6QU02hyfg+XwaFE7Vz4gE6TcvN7Lb5hrWilOKQF8Mh9
-	6Q/1XBoivDHORSykD9uONGyPzb4fJ5h61N3NFnQ2V/CdzwCCLDFgW55puLNg==
+	:subject:to:to; s=fm3; t=1796598252; x=1796684652; bh=neta2MaNVn
+	wlulx467Fe/yTfivm/CLLugRf2fw+hoiI=; b=jk1I1AevYjPcDgMcYoCXO0oGkp
+	AlkVCwyp3H5AzLz+/KOLbjVKW11+BuJdHv3/AYoVNk64CAR9HvTVzWhACZB/jNSV
+	ZJYfJM5dq26EGV8/H3SNJVhV9fL6HJlaImOTw1y5ioi5+cj2PX5dfaYNmay4v9ic
+	cJ4b7SFY9ireLRecD3CZNXX6HuakNltvFRCWNpIPwK1e1WS88U2X5j2wmH644PHp
+	RzqkWYFNcjUtYP4iOPKsGWKs6ycfHp2p/u+RCcZ+m1jnQq0CbOowist/mOZVzVIO
+	PcvMKvMRu9EBLIGYRQAg555iZELu+E7GHKEzeR8yiSW/SueflFiwkFHnzt8A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796598224; x=1796684624; bh=ex7mgkSehOkiFGgqPuX8zMhuNTqJ5r7YRCO
-	x0/rcTwQ=; b=Ylxb/am/MFDb337V4QW8pFAHzSOvO7om+sArEio6lA1gN3/lWAe
-	XOHl/uF3A3JDXSWXqL18jtB+98vTfuWEI42sI1iLMkzoOoCzGOpgW8TdqyFPcVvS
-	o4m4fIRiwaXcf4DDi0dZK9WLp5YVwwZRFGnST/toVc9UWr2sWuIjwxQYR2dxk32D
-	TFNC78d1r1K4YuZf0IdwbN6KZgu/+Yb3quEZ4xUFUcgxaG0gu4cj39kjnLdIDkoM
-	PWFfU/+MdhQOmt1/k0YbgczLqUAAEntDdhfRDkwo9KBBKBD1jpc1oDYsKyNEFjk4
-	SIBOd+6j/PwWI0dH83FD/wCcV6cfpWYFSVg==
+	1796598252; x=1796684652; bh=neta2MaNVnwlulx467Fe/yTfivm/CLLugRf
+	2fw+hoiI=; b=YvtWupgqossumg7fqPkO1WiD2FHH9QEwTHyTxje1N2YTsoMxt1D
+	O5zWpLGRyYN59JrQfrppkMRdb5OX/dxIL8muQQICSQdKuexAARydciShQ3TuVFaM
+	sVxXMO06COpHdNyLeX+XSa8CDY+jn7BDXYdpn0Teg2Ut5AwSEOu7N0jZSBp9Cvkw
+	DQ+6ufahNIAKmhUgk9hNUL1DHQZ0mf4KAQWfeOdatbkuFyQmkDjqOJMOS/LMLPOD
+	tT2OZTuuvArYnVkPgz81USlvCjWo0ZDYT40GrDcmDkk/2AHbjbK7DMZfRoVN8dke
+	mdvEQTdJwcG0WTFy9PZLBuigXOF9FGqoxgw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796598224; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796598252; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Wvd6m+gOvLXl3ioSXJ1SWZ6VH+fOpQsHIm2odYUFKCoCDyX
-	9v4ce729VvMLJG7piUdft4CjUzX1Zp5EGk+4aPa06N8r+bOqBsJzCfZZBl/UScqF
-	Ecd84/R5Tti3aJWd+1vMrVtriHTVbvuxNRoP6WVIOv06d3r3Hon8iE9pvmVfgi2n
-	bDC/LgBy6eGzv3nAPM+R2WJx/oX0pBuGILyWZtmqFAcSwPpRM4di4d/MdFiR5uIW
-	mG1VB9d5Fm5xob+H0G2Eu2GWt/VzyZTsMoeHOfav1ST0R6VgNZqTlVkxwVBHivGm
-	nO0YrNggc1KFoBs4SQorbsrFRgK56Hy1M8xz6tg==;
+	s=fm3:rsa-sha256:e12xQ1O8kJ+PxCFtzbJZ9dQRkufP7b8hCth3Eo0mLcXb3+a
+	lPig3PmTzq06L9rYjReCIEcP7xX4mE8OSTX5vJzk3yYDwZmeF6yGg0ihp7kdnj6l
+	q3kPyepB/p5mnHcrwBFMij7Xt3R4EZMkWwZr5FbFB7fwKdPpyY95nb+MCma5DUPQ
+	GQ6W6Fsb+Br2P3nGr9auz/woSGjRsISAreI0QGflj8mMe9Y1BVf8d5C4e/uuDiqA
+	rph9oeEnnnFrNealfNMqCEDc+M7f0xtHVrncThlf10i47rryiUXVPhBZjApvl+qP
+	K8LMzw7+Nkqy1YfvYKZ8EZxgliod5euBqLa49PQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:o8sm1npe9bFTNFIMGYL7CQBUuFzlqEcXiVjI66Zt1fY=:3hSaHJJhM9FCY773RR61cuyhoJvsB6YsLCwKkar57U0=;
-X-ME-Sender: <xms:0OkVawe7f86ToWbWtl3aVev3UqGRTcXQ0Xh3ZVNqoq-i1QV_Klh3Rw>
-    <xme:0OkVa5rjsNwvoBi8zhRS9h2zZS3NIeOa8CKw9CdK_7uJcLLX5pqZ1-d0zP-3K6zYa
-    AM8dbA6r5rYP2bOciCo-wfKzkE0xzf3vBEOZ1oNZrPKX14pxlox>
-X-ME-Received: <xmr:0OkVa-5MQ3Yd4jpSOUnQ3Mtkf_yjTModyjfA_zGrEKFWhwQvCc26tPXgh3JajAkWfQMuo16VK138xAqyu_zd3XWrl-sZfQPgNnno>
-X-ME-Proxy-Cause: dmFkZTFKAfFoGyz5zuz1ldTvUdsu4pjzVTpnglGggTaGl7CbEEpB0SrXZApKSznI4BCScC
-    M3E3qE0rB+DYjqtD87+vrqJI77rUQGtnjYMGO8QFVX6BvRc3VGT9pNQxV9J7DJk9sVDGJu
-    stv1f3mGC3mHKTMOLuYDwLbw8ya+75tIND8znLG0CeacKB+Bhr1vUBzfvhDvePmi0h+RGh
-    cyh3VUqEYKjsMYV50RiwvjhwOkzu3s0aYYpV1xCJTkN7C1aO9rd9rwc6Csx7o9vUQj9zIK
-    bsQ5eBrMN9FYyh6pITpo5avynHPOTXhLG6PID+OECSpo487xoFgLP07lEwbjw73G3vRJdB
-    OQL1QwBGXhnWpfiomoyAu+suq5wNox6Nd3f2+Y/bhEQ92lNAx5jOJKmKG2uB8dLSxrB7Ny
-    8lnXOxOPGUczd3MOcmgAzSF6phZ5MSSs+t16ztpf48ASIAPLXT5VB61kjc3WXZ9nTMLJ7c
-    6XtyGq2lGg+xaizq7t/D7Fsw/lqjGhOElcJlqmNmOu4tC+bh/dzB8AQdzbMS1GKc2x6uLy
-    kAmTulpvQfVQmbCQcaUGnVVyfOAGlMz8g9ajmy7VEAlQSNDIcANe7UV4HwvKMkwzOtf1Wc
-    DgXpcOQRBJc4Y8YgqDdTP/vO8P0mycy9EIyJjXETbY8cLG/PAxCBBZQLoDWA
-X-ME-Proxy: <xmx:0OkVa_oY-AnYiBAO0pEcXtf_7FiLN2N6IgLbh1QsphtkMDGklDZBcg>
-    <xmx:0OkVawi67GEM2dYZQ7hr0woe7343EREiU8UxBimCOWsspDbSu6JrJg>
-    <xmx:0OkVa5Lm39piSP5uEdZCbX8GKcANOpWsAwsevhA6qi4qXslVO1j1SA>
-    <xmx:0OkVawBi5_Kn8P1X66UTzDytPwtTXSYpwbU0POcLoNQ07H9u6Tr7sQ>
-    <xmx:0OkVa1TbmZx3erMd1Ktrdag3bFLAsCjf6Gwxu1jvVvJ_DSulU-fVB4gZ>
+Message-Instance: m=1; h=sha256:fv66+P5OeTCiPxbvqkmCYtyaz5PsX1L4MVU5wHDWaFc=:BUbbPpd/q5L6/Uiabz09mkepB1URcCIyig9ndJLnzvI=;
+X-ME-Sender: <xms:7OkVazGF3ho-7qs5HKMjvDfcNZk1a_lpLg_L6FcmoOpbH84DxzCjnw>
+    <xme:7OkVa0D9BZuoBn1JMfD5hPAwd8v7jwiyDbiobPnUsl7jhC0TcVgDxA2T09kSl_h3g
+    4qVSKsGTqBQNiuBbPlpXZmm9Zz6SENsZEBJaWU4WFRN8siTSKkGS-8>
+X-ME-Received: <xmr:7OkVa--u16Ib1vAwCrM2qie2DGbZ7D1FVN-uKjbn8t3MvlKxz7Y5JD119i4AN9V8d9hq5ZjJh21grU1cJM9kQJhnuNuzQjP-YnRD>
+X-ME-Proxy-Cause: dmFkZTEYe/bqfATCHAi6brAE0quOBLKADfyOdZUMI68lxi+zPscfSixmk18S55P+gxI4T0
+    bLGogK+NMlG+00B4W5S+KSxDm3TCk0EbIfpgIozV10bk2K3yt4QEmpvHj15+93FVBjJFXL
+    h8J1dVVnlNWXTP4WWurbDCZAxxL3SnrtFB1JLjfhK0yqlGhaTgelswmF4UxZ92ooNqyd/8
+    C6o8Ob+pnmgOFGV/tHoXRswd4jQqa3Q0dmix8XZZ0AXsEdOGngcbLWjweUT+kVtwiiZj15
+    9zQEzqlSY6v92yWJVUC98X9dZ2os5BrAuDd/nZyPRgNkprMHY9/4Tc4LBnj0ebtkcwOqZQ
+    OUGi2LYGdo3uB0Ds0/+APDVxr6s9UI97Aw7ty7AtI4VCSaOj08OGsTgtYHd2AvCiovBGNU
+    JwjpEzoPgHccXEchQbLiM8z7puwLM5N11QJ3QYTb2Yga1L1fWAPGIl/qbidoh4ugLdABui
+    rm+Z/+/jrYglRkrqYd+Lwkbek1wu/vbfDup/xNZ/dMKhnW+aRW0MknJUaNN08BYI+lDnwj
+    PfaZCCUVhvZtPC0kiVjstzJuAtieH0TG4d5E3gIo09Uk3fthWaYm2chSZt/OH0eIquFHCa
+    RwEnZMCdMY9BnUU9n1DNUyj44MG/EgSMROoN6gBhq3tEpl7amWINX9kp0ZVg
+X-ME-Proxy: <xmx:7OkVa4ClQYcjHgCzYbQG593ZNiNFPMoCSBJzQLpn3Tg1cw24hhBGhw>
+    <xmx:7OkVa7RGGoqv2P1EoGWZv0Wzmtfv4GrxmzeBfcIdaUj_sEo0OiWVTw>
+    <xmx:7OkVa3vx1T1JoU_vvs_pDFSNVHkwv6SR3G57JJEJfsJR-juT7cYrQQ>
+    <xmx:7OkVa_3JeOCYlbmu3XE9MToz0zi9lck923eGRisa18RhauJUAW8_5w>
+    <xmx:7OkVa_C0T_3ebJz_-Ocqqd6TG4impUOJufEuyZ3tm-CL02habB1qrm9B>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 18:03:43 -0500 (EST)
+ 6 Dec 2026 18:04:11 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org
-Subject: Re: What's cooking in git.git (Nov 2026, #11)
-In-Reply-To: <87fqwdql93.fsf@dev.null.iotcl.com.invalid> (Toon Claes's message
-	of "Fri, 04 Dec 2026 13:32:40 +0100")
-References: <xmqqfqwjcly1.fsf@gitster.g>
-	<87fqwdql93.fsf@dev.null.iotcl.com.invalid>
-Date: Mon, 07 Dec 2026 08:03:42 +0900
-Message-ID: <xmqqld62ggfl.fsf@gitster.g>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Abhishek Agarwal <agab0323@gmail.com>,  git@vger.kernel.org,  Jacob
+ Keller <jacob.keller@gmail.com>,  Adrian Ratiu
+ <adrian.ratiu@collabora.com>
+Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
+In-Reply-To: <axE8s0A8snwyvyX9@pks.im> (Patrick Steinhardt's message of "Thu,
+	3 Dec 2026 10:56:03 +0100")
+References: <20261202171328.805150-1-agab0323@gmail.com>
+	<20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im>
+Date: Mon, 07 Dec 2026 08:04:10 +0900
+Message-ID: <xmqq8q22gget.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -126,28 +128,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Toon Claes <toon@iotcl.com> writes:
+Patrick Steinhardt <ps@pks.im> writes:
 
-> Junio C Hamano <gitster@pobox.com> writes:
+> On Wed, Dec 02, 2026 at 10:43:27PM +0530, Abhishek Agarwal wrote:
+>> diff --git a/builtin/clone.c b/builtin/clone.c
+>> index ac40250d25..f9ecbede1b 100644
+>> --- a/builtin/clone.c
+>> +++ b/builtin/clone.c
+>> @@ -94,6 +94,19 @@ static int recurse_submodules_cb(const struct option *opt,
+>>  	return 0;
+>>  }
+>>  
+>> +static int parse_jobs_cb(const struct option *opt, const char *arg, int unset)
+>> +{
+>> +	int *jobs = opt->value;
+>> +
+>> +	if (unset)
+>> +		*jobs = 0;
+>> +	else if (!git_parse_int(arg, jobs))
+>> +		return error(_("invalid value for '%s': '%s'"), "--jobs", arg);
+>> +	else if (*jobs < 0)
+>> +		return error(_("'%s' cannot be negative"), "--jobs");
+>> +	return 0;
+>> +}
+>> +
+>>  static const char *get_repo_path_1(struct strbuf *path, int *is_bundle)
+>>  {
+>>  	static const char *suffix[] = { "/.git", "", ".git/.git", ".git" };
+>> @@ -949,8 +962,9 @@ int cmd_clone(int argc,
+>>  			.defval = (intptr_t)".",
+>>  		},
+>>  		OPT_ALIAS(0, "recursive", "recurse-submodules"),
+>> -		OPT_INTEGER('j', "jobs", &max_jobs,
+>> -			    N_("number of submodules cloned in parallel")),
+>> +		OPT_CALLBACK('j', "jobs", &max_jobs, N_("n"),
+>> +			     N_("number of submodules cloned in parallel"),
+>> +			     parse_jobs_cb),
 >
->> * bc/setup-default-hash-algo (2026-11-24) 1 commit
->>  - setup: fix hash algorithm detection
->>
->>  The hash algorithm detection logic in repository_format_configure()
->>  has been restructured to correctly apply the default hash for new
->>  repositories, preventing re-initialization from inadvertently
->>  modifying the hash format of existing repositories.
->>
->>  Needs review.
->>  cf. <av7GuJC5gMVsTaQL@pks.im>
->>  cf. <xmqqmrr0gu1e.fsf@gitster.g>
->>  source: <20261124225952.1616547-1-sandals@crustytoothpaste.net>
+> Does this really warrant `OPT_CALLBACK()`? Can't we use `OPT_UNSIGNED()`
+> instead?
 >
-> Because I was working in this area related to `feature.experimental`, I
-> had a closer look at this. v5 looks good to me. And it seems Patrick
-> acked v5 as well [1].
+> Well, the answer is "not trivially" because of the sentinel value, which
+> is "-1". But we could convert `max_jobs` to an unsigned value and use a
+> sentinel value of `UINT_MAX`. I don't think anyone would ever configure
+> a maximum job count of multiple billions of jobs, so that might be an
+> alternative that requires less plumbing overall.
 >
-> [1]: https://lore.kernel.org/git/aw6A4bX0pnxA654h@pks.im/
+> The status quo isn't all that bad either, though, so I'll leave it up to
+> you to decide whether you want to take this suggestion.
 
-Thanks.  Let me mark it for 2.98.
+In the longer run, I imagine that we will have more parallelizable
+subcommands parallelized, requiring a way to control '--jobs' in many
+subcommands.  One approach to do so might be to have '--jobs' as an
+option to the 'git' potty and advertise it as a way to control the
+maximum number of parallel tasks (not necessarily threads, but may not
+always be processes, either).  A command that is not parallelized may
+simply ignore it without breaking that advertisement.
+
+Or if we were to add '--jobs' to individual commands, then we can teach
+the parse-options API a new OPT_JOBS() that lets you set an unsigned
+integer and also use '--no-jobs' to negate (i.e.  set *jobs=0).
+
+So you do not necessarily have to duplicate parse_jobs_cb() in 'clone'
+and 'fetch' like this series does.  I am not sure if we are ready to do
+"git --jobs=X cmd", but with parse-options approach, parse-options-cb.c
+can house the callback, I think.
+
+
+
 
