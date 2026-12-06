@@ -1,95 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796542425;
-	b=1BUSdoQLlUSyRWOFKIkP/gCeeDF3wWSa5yrEGh+8ZvDZqfWwR+2Ghx+HYybhHUdPPMhM
-	 GHfBO4ToZ/axkpAr89GsxPy3UFjSSvTDdZNqa50G8M04DWorI6mICyPY+DhfZz4FM4YpH
-	 VD8xGL7rEOrT7W4xkT0cAauE2TEJSpSjzqEafLvskt3a0A5yVxcxDyS94kt0V1+g2Kt0N
-	 FpX1mjdlak1IunCEBR6GvsI/s7TC6irRfr4wuq4unkfUhBXjEgncs9zMfxx0lXldomaZt
-	 DdJC8/eZkz+kT5yPuW9+ULzNk6TqBNcngXYG5Wlri/6wC4K850qxCGrEHvzrV3zeM4w==
+	t=1796546837;
+	b=dqcn38AenZJrlfbBT5MF5pZcIjHRD/+b1sJnvWzTN0J0hr9/XcQ3S/1H0TN4/3wL1ISC
+	 tK7RizQ0W4kWkqAkF4Nx/mSgPfQLVvw7jonAUGuhHOue+/M5yutDa7npkbaWRyY7GoHTP
+	 Zm1nsvWCWJjM6nCuxoD4M2KwID1AN5qvImaGx/CRxb/qLKYYud7JyLXjF2vXeIJLVxuiL
+	 AwIeeWw8/+WRnKEeCDlqelGltVEAgM2O6omN0vYaSJSgMCBs8diPknTs65LA2Qzknwj4S
+	 2JQK497ixugJcmczd0fwBWD+Dz3f/bJbzjBho2eFj8MnjKzDbM0NV1vGc7dIJDk9QHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542425;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5SzGq3R+pLVUJUcRw+DpyCBZC/uwj8d84oS/hcPFA18=;
-	b=n8o6WtuRLpz3IlneBsfsNDQIAnznLqbqBl4fxudOTVqIv/r+c5smArujvbcYox3Mvc6v
-	 eVr9dagmPRMuLi21nm2JXulVoA9HHW6sPkvUiLdz8g25AsBmsUdm2KHu6eD4xAVJ+LBPZ
-	 HqTr+2AYB0CfLxkDsLfiAqJApNtAXYK7UUPfSGig0V02ielbGeAi+X4c6x7SGyWUeeA2c
-	 dJO1Pt66WDVb061g09HCZyzgAC/rvPgZJ7ddY17CPRGUx0HwIMLpLjj+pmqeqmuBQ7Rr9
-	 tm2NCnU87VOt7akwIW3vmCCO5tfgYEZodXCvz4BAsIXuytUvYGqipASrGwCIzEbrKCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546837;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=erTQvaYn+aKNbIGyfo2EN5eK9gkR/VvWomiR5+vDbyM=;
+	b=gDG7pAFt5SezXExf4Wj9WfRftJzpOB5IYaQANEuMDUu58XmrIS00qUHYdrPl/H9LsUlv
+	 tDYAqP8NYujkU7Upy18tE2xHnvZDQvggUi9BQQrOJo9X1TrvlMlQ/WEp8y7RN6/Sla55h
+	 z1VO3qUbcXR4Jku3v2hgxf6Mp2bIXipw1ZN26ciGkxHbNbtz4pNKtcnzPn9Wg4238Oslu
+	 Tu2680qc8udA6JtRGUkoyHP7P2PV0kB1JSzkfgh/73ELu1CXzq6GbCRs+5dLJVP2xLDxi
+	 y7JsvkMgjVS6nJpKxEygr9L0NkIyyBudMxc90qyfikMIcSV3lRnQFjXLsbWUzCIVjrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfzYR5hN;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=s2BBLhJt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uyDA27GY;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18DD606A31F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 07:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18DD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80961606A31F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 08:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80961606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfzYR5hN
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so5831589eec.1
-        for <git@vger.kernel.org>; Sat, 05 Dec 2026 23:33:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796542424; x=1797147224; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5SzGq3R+pLVUJUcRw+DpyCBZC/uwj8d84oS/hcPFA18=;
-        b=KfzYR5hNaxlYOZvLMulu/uxveeWd6sQUD/xJKVxRcnk0eW7kxObnYEM6kxfuYSmgiz
-         Y6VQLNlnUFwmMRIhaNWCUaTJ7mEGPpMcg+3n9YmDTPoVEwl7BS9Ie0SB+cOM+83uRaeG
-         hwQMYzP6481UC+sPogvKdFXYBPZpTP4KJFJ4F68OGBjCGlcIiDig5zpFlt2B49CsLOx1
-         KiVEs/Y1dyxq/QKYEXiJtgB4TGYBiCYoBsNjTsK+MHqCUuR1QzU+uEV4YupmMHrl7+p5
-         44TZTcdmIJoTMKEifYLvWpaexcIqdOVs3niy9FAlPa+sGHpS5YQ+P/EDPZYH90GiAy8O
-         NbbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796542424; x=1797147224;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5SzGq3R+pLVUJUcRw+DpyCBZC/uwj8d84oS/hcPFA18=;
-        b=j8r6Twevk83unoQ+OeRe78Zzp3C9la9wHaomcbTYY8hOLyxCdELP1SwXLzAf7waC9h
-         PZEnhIQGNtV1JgVGkYxfT62OkPPsjtXLngnoxq6YmbEier0vlSdiCiPlVyvMFHILhXp/
-         S9wUj4T56CIY+l5z3HGEhIX/gn8MLYDqFZ3RbG6UcAmkJtmx2wWt4C1zFczTGz5T6mhz
-         Rzamitd9VgGZkbFtKnfB6j78NGcuI905nDqmwK30orINpzvttC2WYytzG+4KEkb9zhCJ
-         vHg/v/NiHNN/NK8Jdtvb+waNVQzCwzh3MH60KoH39G9Ta3tdRvFKumev+sz46xsRhFAN
-         edSQ==
-X-Gm-Message-State: AB4q+uEk/7F0MNDRRqpvmH1FItZIdT0UGCIv9tZW5icrtUxoYrSgGS/f
-	aG/WEOBhQtpENdJRBdCdqAXHTcXvKMPGAybjWeGL7n27BcIi1XtfqBjzu5ChCrJUUj0=
-X-Gm-Gg: AZFdTZejgFD9ILQxy703K7Y+PmBGRJFnzMI74QfBRHi1Edhwh1pPsAaLyfH2uuD+2w0
-	Hoj0iIyI8UayE6aknxH7KT/2kerUisWRVQjS5q28mnHScb0a++y16wQHBqjsXyZFDJ2lkQJ0q2V
-	EA+fl5QCM8Qu63JLdxEkll0ld1PJYtjvIA0nQvN8dXsrDxptCHbaC7JLQHmcyK+EyKzFSPZdo6b
-	gYPpZZ0GG1iZlfsThgE7F3m6EJMYxUZDveIj1cT1jjjVhHltKymrweqF1DLcNcGzzfF4TadoTiu
-	ahnFs9RnS5h9KBSL03eC4jKieJDR/eL9F17V8JwAJIT9qdf55NsWrWzJPWuxTYz6HWnuxeWwBXX
-	3p9FBDWQq3vg4jORQjsiTWouvEIKqI2mMYk6PLVEdr5ixXcNIx+cn+6PNo/wzf5qDu68lsB2sWb
-	t9oq8HGAuzkJmcAog7c4NVDnBMIwxXEv4L5ItSjJvNrQkM5Nd0Xk/z7VWxps4/Q24OlnC740ANW
-	a+EKSk+yOP/KQtdym4AkCzq1929r7lNjwd1H6l5chbs7sYKrKmQGDjCdpGVo8NH+07hc5W93IUR
-	R4paWocRAXJdKgJelphLlF24qahqMb8GP/NOGVJiql5Ybdu7ah9DeW9nVqaN7Iji5Z+fVnlhJFL
-	vE0aYeai2sBpEdtbpXSfNzikh7LClYXx/xdKIAmPV6w==
-X-Received: by 2002:a05:7301:10c7:b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-387521691dcmr9713671eec.10.1796542423810;
-        Sat, 05 Dec 2026 23:33:43 -0800 (PST)
-Received: from zibuyu-fedora ([154.16.183.72])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm26156021eec.6.2026.12.05.23.33.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:33:43 -0800 (PST)
-From: Ruilin Mao <zibuyu423@gmail.com>
-To: git@vger.kernel.org
-Cc: Ruilin Mao <zibuyu423@gmail.com>,
-	ben.knoble@gmail.com,
-	newren@gmail.com,
-	adrian.ratiu@collabora.com
-Subject: [PATCH v2] unpack-trees: reject missing submodules early
-Date: Sun,  6 Dec 2026 15:33:10 +0800
-Message-ID: <20261206073310.579266-1-zibuyu423@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203093210.3341204-1-zibuyu423@gmail.com>
-References: <20261203093210.3341204-1-zibuyu423@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=s2BBLhJt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uyDA27GY
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 9B29B14000F3
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 03:47:15 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 03:47:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796546835; x=1796633235; bh=erTQvaYn+a
+	KNbIGyfo2EN5eK9gkR/VvWomiR5+vDbyM=; b=s2BBLhJt9Cq9O7Z9tiqCNsjnmW
+	AnEHF/Vyz/+2T9mrJ7ePpfd+aghv9LfGDRTWAYgC3lttxIaRuVV1ZslJ1WL4FyGM
+	1sUjZFaT6P9L8c4pZLNiOn9OXrFrO3PVVCU4Uk+aHJULVt5QwYTSB3lHvRF93+qQ
+	BtXlv4tHnUYCUhJbj/o1edHHeKhLQi2iuj9HjAk9dOjPyQ94xr/0hYw4IgBCmoEv
+	ug3quNWI6s1np65t09Q17r0b8+giOVW22VH2rRAEDi59R4eLn/aoRPtWdmVqaCVF
+	gUYpM+EpWShHuYwg7RW2UCZ6bH3hcyTXuvFirhk55W/N22plh/aOGB48TxSA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796546835; x=1796633235; bh=erTQvaYn+aKNbIGyfo2EN5eK9gkR/VvWomi
+	R5+vDbyM=; b=uyDA27GYYS/RbNTleqa33AjFJN5dwF51EBarRX6Q1UsqNdSbnnc
+	eJLvHjegkctaKMrxMerRxhh4F7A0QaBMuSTH4imtlpqliK92DBC1nCHgMxth1oa9
+	HSGuCzYAcuRiSjXh5hW7HLb4fy5kC3LHvWW7zjzbWNuBYRAOTMMaE5KxTNWBj3LM
+	VRtaN0NshSvjisBzvmNNBPun/a7dOdT6grblksgPryhL0G+LIkkn+rJYwtC1pWlI
+	JSm4ZZDoRi1C7847SWhaqf0pTQEZ4DHl/NnqZnBgaPJIlbyikLygQKnnkYManaS1
+	4o2MCcO3Lv4KhAHA/8jWKmqcqM5emqpMdTw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796546835; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:HrYFz1xKvOkUHoBdR/vNFNRruGHVBv7YdTZ4+pTFSs5K3Rv
+	CfYxYVw+mScKzOwplewKhdiRB1WliH9pTylknR0wCfVsLc7mdvkEGprgFsOTHFWH
+	DiCRMohcF+g12P8geWe2a8XaHCWMksnIAWIP3ppIYQ4h3lswbzvAWeM62Ew3U3nm
+	tOkIoo2GjDmM43PGhSQ13VStdZ+78TSA1TxCilnW1ggxsv51rAg/SzDVg0eF1ACo
+	SZhjTme2LuQNwLxLneTyHY/hTJETG8O5nlLulf6TmPIrCsGAGnfprC8XN35Vg1Pr
+	o4c+hr5UUqrw30cIBiSjRFZUQFMnRUqdaTroyeg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:gGrcklTYlZrzQ83t7nmVUvPYpAy4xesqU1hjxAsrduA=:imVgBWRBgccc4q/SbFs7IjxISCr2WKbyHf0sY9A+nXs=;
+X-ME-Sender: <xms:EyEVa8Q6enxp9KnLQbp1k3Y0iWWdPNAguDTCTuDIv0Q4JD1r-4p9Og>
+    <xme:EyEVawzetVgpnJ_WMO55Hpbw0mrS-wDw6HQezaZkUiQkPe0EBbDyrUzrVtAnEaTm_
+    hPdbH9CjBYcJsW1fAZOBUgmmA_9zE5WPnmBDnroahibHhCSLjEBbQ>
+X-ME-Received: <xmr:EyEVa-1g6LNFGLwegAcMOVQEfOmKtcSAogTQ2aH7qr-PwAD59BwVfgq2o55wjR3VTWa_1OgJvXeSJ0F0K3t8DkCKqxPOpnCOrg>
+X-ME-Proxy-Cause: dmFkZTExm7Zr7ohBgoHAyRsfVBT7Mkgc1aDWSnryNIGFPJ2daCLQ2mN/QS8OID2K5P4dkg
+    k+0j8uaM3J+HXdKAW8ok51SaFHzcZg+tfu78fHIcnpWsUFhAtAQdDIS8i6YYtk3qZKKH0P
+    3BcAbkxX8nGovH1Ng/4qhql34D9we7RALDlUG3hXazcAUQccRPtMAx/z86+aT8SJL09FE6
+    SnySLqbagxfheQWesreWjgbs0NTpk4/iwLsrUK0qo5Jr00NEKtNPjOZc7SMLlMfXMxOM+H
+    RqHWFrlucgil1NeUjLZfLOR4IB5k6XJDlonznA/GAlbarLKwYydG//YZNw0mfzLdp7UFVo
+    kIUiSv3Jm6Xfzox/sulb55wl2bgYuhERpa5me7QEOdN9aiIep6fFQytPxWEPOeZEWx9tt4
+    q8xGwH9gH5v/DwMBx7mthUaeMMBlWdbkRBGUZ3ezH/iYBE04NTUzPs5qzhJva1PuQb9ftG
+    rIMocGCwEDlDj2jZLrnnJrbrvUShZhmKejhCla7CkhA4FjkgEtgzQt4V+WLVwkb0koigth
+    Wup9JKCgZTkOF2AmcA6NNPnGnJDHc0pktc73GUbe88T++Tq7reiUxY+FAQL0+TM6G32FPv
+    GH1h4aoU+QbcDBj3jp2CC06qUals0DRROJ4bIaAHPuVOzguPmmt6HGGPbs1g
+X-ME-Proxy: <xmx:EyEVa-5Aoho1SwmwvjA19Sk-zQHm5CQv2ThOdCiOvmTu2NhbmK4dPQ>
+    <xmx:EyEVaxWvFAoJ8fA2L5T9Lote3Ero2zPphN74Gu9bInKHeqYEn2j0Vw>
+    <xmx:EyEVa9C3DczpWHVc80xCf16ChIfqEX_t6i86hpsyuCfuWoUBz5y44g>
+    <xmx:EyEVaw43p5A44bSch0Kan009YJNgc23Vjkq6ECWKza-6jBIXYQWdqQ>
+    <xmx:EyEVa0PPGynFkiGLwGdbbanU_I7F6VEIcFvQArbQSLw_Ai6vTP8VPcIg>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 03:47:15 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Johannes Schindelin <johannes.schindelin@gmx.de>
+Subject: Re: [PATCH] cache-tree: do not start an ODB transaction for
+ repair-only updates
+In-Reply-To: <pull.2348.git.1796395037799.gitgitgadget@gmail.com> (Johannes
+	Schindelin via GitGitGadget's message of "Fri, 04 Dec 2026 14:37:17
+	+0000")
+References: <pull.2348.git.1796395037799.gitgitgadget@gmail.com>
+Date: Sun, 06 Dec 2026 17:47:13 +0900
+Message-ID: <xmqqo6ayssmm.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,312 +125,113 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-A project removes a submodule. A user who then clones the project with
---recurse-submodules does not get that submodule's repository.
+"Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-Checking out an older commit with --recurse-submodules writes its
-.gitmodules file before discovering that the repository is missing.
-Checkout fails with HEAD unchanged and a modified working tree.
+> From: Johannes Schindelin <johannes.schindelin@gmx.de>
+>
+> Since e928a32355dc (object-file: create ODB transaction temporary
+> directory eagerly), every ODB transaction in the "files" backend
+> immediately creates `<objects>/tmp_objdir-transaction-XXXXXX/pack`.
+>
+> The `cache_tree_update()` function begins such a transaction whenever
+> none is in flight, even with `WRITE_TREE_REPAIR`. A repair never writes
+> objects, though: it only hashes tree buffers and checks whether those
+> objects already exist. Because `unpack_trees()` and `git checkout` both
+> request repair-only updates, a checkout can now create and then remove a
+> temporary object directory for nothing.
+>
+> On Windows without `core.longPaths=true` (which only exists only in Git
+> for Windows so far, anyway), that is not just wasteful. The `mkdir()`
+> refuses paths of 248 characters or more on that platform.
 
-Check that each active submodule scheduled for checkout is available
-before updating the working tree. Use the incoming .gitmodules mapping
-when checkout replaces it, and tell the user how to retry.
+Doubled "only" makes it sound truly exclusive ;-)
 
-Signed-off-by: Ruilin Mao <zibuyu423@gmail.com>
----
-v2: Clarify the commit message and update the author name. Diff unchanged.
+> diff --git a/cache-tree.c b/cache-tree.c
+> index 671d4165bf..3c86144cd1 100644
+> --- a/cache-tree.c
+> +++ b/cache-tree.c
+> @@ -525,7 +525,8 @@ static int update_one(struct repository *repo,
+>  
+>  int cache_tree_update(struct index_state *istate, int flags)
+>  {
+> -	int inflight = !!istate->repo->objects->transaction;
+> +	int start_transaction = !istate->repo->objects->transaction &&
+> +		!(flags & WRITE_TREE_REPAIR);
+>  	struct odb_transaction *transaction;
+>  	int skip, i;
 
- Documentation/git-checkout.adoc |  5 +++
- submodule-config.c              | 49 ++++++++++++++++++++++++++
- submodule-config.h              |  3 ++
- submodule.c                     | 61 +++++++++++++++++++++++++--------
- submodule.h                     |  2 ++
- t/t2013-checkout-submodule.sh   | 30 ++++++++++++++++
- unpack-trees.c                  |  4 +++
- 7 files changed, 140 insertions(+), 14 deletions(-)
+Previously cache_tree_update() checked only whether a transaction was
+already in flight in istate->repo->objects->transaction, so a repair
+update from unpack_trees() or builtin/checkout.c still started a fresh
+ODB transaction.  Since e928a32355dc (object-file: create ODB
+transaction temporary directory eagerly, 2026-11-18), starting that
+transaction immediately creates tmp_objdir-transaction-XXXXXX/pack via
+tmp_objdir_create().
 
-diff --git a/Documentation/git-checkout.adoc b/Documentation/git-checkout.adoc
-index a8b3b8c2e2..56bd69db0a 100644
---- a/Documentation/git-checkout.adoc
-+++ b/Documentation/git-checkout.adoc
-@@ -308,6 +308,11 @@ include::diff-context-options.adoc[]
- 	is used, submodules working trees will not be updated.
- 	Just like linkgit:git-submodule[1], this will detach `HEAD` of the
- 	submodule.
-++
-+When switching to a commit that adds an active submodule, checkout needs
-+the submodule's repository to be available locally. If it is missing,
-+retry with `--no-recurse-submodules`, then run
-+`git submodule update --init --recursive` to populate the submodules.
- 
- `--overlay`::
- `--no-overlay`::
-diff --git a/submodule-config.c b/submodule-config.c
-index 37c3be377b..a61899b5b7 100644
---- a/submodule-config.c
-+++ b/submodule-config.c
-@@ -15,6 +15,7 @@
- #include "odb.h"
- #include "odb/source.h"
- #include "parse-options.h"
-+#include "read-cache.h"
- #include "thread-utils.h"
- #include "tree-walk.h"
- #include "url.h"
-@@ -878,6 +879,54 @@ const struct submodule *submodule_from_path(struct repository *r,
- 	return config_from(r, r->submodule_cache, treeish_name, path, lookup_path);
- }
- 
-+int verify_submodules_available(struct index_state *istate)
-+{
-+	struct repository *repo = istate->repo;
-+	struct submodule_cache cache = { 0 };
-+	const struct object_id *gitmodules_oid = NULL;
-+	const struct object_id *worktree = null_oid(repo->hash_algo);
-+	int pos = index_name_pos(istate, GITMODULES_FILE, strlen(GITMODULES_FILE));
-+	int ret = 0;
-+
-+	if (pos >= 0 && (istate->cache[pos]->ce_flags & CE_UPDATE))
-+		gitmodules_oid = &istate->cache[pos]->oid;
-+
-+	for (unsigned int i = 0; i < istate->cache_nr; i++) {
-+		const struct cache_entry *ce = istate->cache[i];
-+		const struct submodule *sub;
-+
-+		if (!(ce->ce_flags & CE_UPDATE) || !S_ISGITLINK(ce->ce_mode))
-+			continue;
-+		/*
-+		 * Read the incoming mapping without replacing the mapping
-+		 * that check_updates() still needs to remove old submodules.
-+		 */
-+		if (gitmodules_oid && !cache.initialized) {
-+			struct parse_config_parameter data = {
-+				.cache = &cache,
-+				.gitmodules_oid = worktree,
-+				.overwrite = 1,
-+			};
-+			submodule_cache_init(&cache);
-+			ret = git_config_from_blob_oid(parse_config, GITMODULES_FILE,
-+						       repo, gitmodules_oid, &data,
-+						       CONFIG_SCOPE_SUBMODULE);
-+			if (ret < 0)
-+				break;
-+		}
-+		if (gitmodules_oid)
-+			sub = cache_lookup_path(&cache, worktree, ce->name);
-+		else
-+			sub = submodule_from_path(repo, worktree, ce->name);
-+		if (sub && check_submodule_available(repo, sub)) {
-+			ret = -1;
-+			break;
-+		}
-+	}
-+	submodule_cache_clear(&cache);
-+	return ret;
-+}
-+
- /**
-  * Used internally by submodules_of_tree(). Recurses into 'treeish_name'
-  * and appends submodule entries to 'out'. The submodule_cache expects
-diff --git a/submodule-config.h b/submodule-config.h
-index 755570d5d1..5351c7b4f3 100644
---- a/submodule-config.h
-+++ b/submodule-config.h
-@@ -75,6 +75,9 @@ const struct submodule *submodule_from_path(struct repository *r,
- 					    const struct object_id *commit_or_tree,
- 					    const char *path);
- 
-+/* Check active gitlinks before writing any pending worktree updates. */
-+int verify_submodules_available(struct index_state *istate);
-+
- /**
-  * Use these to free the internally cached values.
-  */
-diff --git a/submodule.c b/submodule.c
-index 6fcb606f7e..c1e4758544 100644
---- a/submodule.c
-+++ b/submodule.c
-@@ -236,17 +236,13 @@ int option_parse_recurse_submodules_worktree_updater(const struct option *opt,
-  * ie, the config looks like: "[submodule] active\n".
-  * Since that is an invalid pathspec, we should inform the user.
-  */
--int is_tree_submodule_active(struct repository *repo,
--			     const struct object_id *treeish_name,
--			     const char *path)
-+static int is_submodule_active_config(struct repository *repo,
-+				      const struct submodule *module)
- {
- 	int ret = 0;
- 	char *key = NULL;
- 	char *value = NULL;
- 	const struct string_list *sl;
--	const struct submodule *module;
--
--	module = submodule_from_path(repo, treeish_name, path);
- 
- 	/* early return if there isn't a path->module mapping */
- 	if (!module)
-@@ -271,7 +267,8 @@ int is_tree_submodule_active(struct repository *repo,
- 		}
- 
- 		parse_pathspec(&ps, 0, 0, NULL, args.v);
--		ret = match_pathspec(repo->index, &ps, path, strlen(path), 0, NULL, 1);
-+		ret = match_pathspec(repo->index, &ps, module->path, strlen(module->path),
-+				     0, NULL, 1);
- 
- 		strvec_clear(&args);
- 		clear_pathspec(&ps);
-@@ -287,6 +284,14 @@ int is_tree_submodule_active(struct repository *repo,
- 	return ret;
- }
- 
-+int is_tree_submodule_active(struct repository *repo,
-+			     const struct object_id *treeish_name,
-+			     const char *path)
-+{
-+	return is_submodule_active_config(repo,
-+					  submodule_from_path(repo, treeish_name, path));
-+}
-+
- int is_submodule_active(struct repository *repo, const char *path)
- {
- 	return is_tree_submodule_active(repo, null_oid(the_hash_algo), path);
-@@ -2734,8 +2739,8 @@ int submodule_to_gitdir(struct repository *repo,
- 	return ret;
- }
- 
--void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
--			      const char *submodule_name)
-+static int submodule_name_to_gitdir_gently(struct strbuf *buf, struct repository *r,
-+					   const char *submodule_name)
- {
- 	if (!r->repository_format_submodule_path_cfg) {
- 		/*
-@@ -2754,11 +2759,7 @@ void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
- 		FREE_AND_NULL(key);
- 
- 		if (ret)
--			die(_("the 'submodule.%s.gitdir' config does not exist for module '%s'. "
--			      "Please ensure it is set, for example by running something like: "
--			      "'git config submodule.%s.gitdir .git/modules/%s'. For details "
--			      "see the extensions.submodulePathConfig documentation."),
--			    submodule_name, submodule_name, submodule_name, submodule_name);
-+			return -1;
- 
- 		strbuf_addstr(buf, gitdir);
- 	}
-@@ -2770,4 +2771,36 @@ void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
- 		die(_("refusing to create/use '%s' in another submodule's "
- 		      " git dir."), buf->buf);
- 	}
-+	return 0;
-+}
-+
-+void submodule_name_to_gitdir(struct strbuf *buf, struct repository *r,
-+			      const char *submodule_name)
-+{
-+	if (submodule_name_to_gitdir_gently(buf, r, submodule_name))
-+		die(_("the 'submodule.%s.gitdir' config does not exist for module '%s'. "
-+		      "Please ensure it is set, for example by running something like: "
-+		      "'git config submodule.%s.gitdir .git/modules/%s'. For details "
-+		      "see the extensions.submodulePathConfig documentation."),
-+		    submodule_name, submodule_name, submodule_name, submodule_name);
-+}
-+
-+int check_submodule_available(struct repository *repo, const struct submodule *sub)
-+{
-+	struct strbuf gitdir = STRBUF_INIT;
-+	int err, ret = 0;
-+
-+	if (!is_submodule_active_config(repo, sub) ||
-+	    is_submodule_populated_gently(sub->path, &err))
-+		return 0;
-+
-+	if (submodule_name_to_gitdir_gently(&gitdir, repo, sub->name) ||
-+	    !is_git_directory(gitdir.buf)) {
-+		ret = error(_("submodule '%s' is not available locally"), sub->path);
-+		advise_if_enabled(ADVICE_SUBMODULES_NOT_UPDATED,
-+				  _("Retry without recursing into submodules, then run\n"
-+				    "'git submodule update --init --recursive'."));
-+	}
-+	strbuf_release(&gitdir);
-+	return ret;
- }
-diff --git a/submodule.h b/submodule.h
-index b10e16e6c0..ae04a8b1db 100644
---- a/submodule.h
-+++ b/submodule.h
-@@ -12,6 +12,7 @@ struct remote;
- struct repository;
- struct string_list;
- struct strbuf;
-+struct submodule;
- 
- enum submodule_recurse_mode {
- 	RECURSE_SUBMODULES_ONLY = -5,
-@@ -69,6 +70,7 @@ int is_submodule_active(struct repository *repo, const char *path);
-  * Otherwise the return error code is the same as of resolve_gitdir_gently.
-  */
- int is_submodule_populated_gently(const char *path, int *return_error_code);
-+int check_submodule_available(struct repository *repo, const struct submodule *sub);
- void die_in_unpopulated_submodule(struct index_state *istate,
- 				  const char *prefix);
- void die_path_inside_submodule(struct index_state *istate,
-diff --git a/t/t2013-checkout-submodule.sh b/t/t2013-checkout-submodule.sh
-index b2bdd1fcb4..4fdf2a6306 100755
---- a/t/t2013-checkout-submodule.sh
-+++ b/t/t2013-checkout-submodule.sh
-@@ -63,6 +63,36 @@ test_expect_success '"checkout <submodule>" honors submodule.*.ignore from .git/
- 	test_must_be_empty actual
- '
- 
-+for path_config in false true
-+do
-+	test_expect_success "recursive checkout of a missing submodule (submodulePathConfig=$path_config)" '
-+		prolog &&
-+		git clone -c extensions.submodulePathConfig=$path_config \
-+			--recurse-submodules -b remove_sub1 submodule_update_repo fresh-$path_config &&
-+		(
-+			cd fresh-$path_config &&
-+			test_must_fail git checkout --recurse-submodules origin/add_sub1 2>../err &&
-+			test_cmp_rev HEAD origin/remove_sub1 &&
-+			git status --porcelain >../status &&
-+			test_must_be_empty ../status &&
-+			test_path_is_missing sub1 &&
-+			test_grep "sub1.*not available locally" ../err &&
-+			test_grep "git submodule update --init --recursive" ../err &&
-+			git checkout --no-recurse-submodules origin/add_sub1 &&
-+			git submodule update --init --recursive &&
-+			test_submodule_content sub1 HEAD
-+		)
-+	'
-+done
-+
-+test_expect_success 'recursive checkout skips missing submodules outside the active pathspec' '
-+	prolog &&
-+	git clone --recurse-submodules=other -b remove_sub1 submodule_update_repo selective &&
-+	git -C selective checkout --recurse-submodules origin/add_sub1 &&
-+	test_dir_is_empty selective/sub1 &&
-+	test_dir_is_empty selective/uninitialized_sub
-+'
-+
- KNOWN_FAILURE_DIRECTORY_SUBMODULE_CONFLICTS=1
- test_submodule_switch_recursing_with_args "checkout"
- 
-diff --git a/unpack-trees.c b/unpack-trees.c
-index 1802809ad3..e42a8983ad 100644
---- a/unpack-trees.c
-+++ b/unpack-trees.c
-@@ -2075,6 +2075,10 @@ int unpack_trees(unsigned len, struct tree_desc *t, struct unpack_trees_options
- 		}
- 	}
- 
-+	if (o->update && should_update_submodules() &&
-+	    verify_submodules_available(&o->internal.result))
-+		goto return_failed;
-+
- 	ret = check_updates(o, &o->internal.result) ? (-2) : 0;
- 	if (o->dst_index) {
- 		move_index_extensions(&o->internal.result, o->src_index);
+Checking !(flags & WRITE_TREE_REPAIR) here skips the transaction for
+repair-only calls while keeping the existing inflight guard intact.
+
+If a caller already has an active transaction in
+istate->repo->objects->transaction, start_transaction stays 0, so we
+neither attempt a nested transaction nor commit the caller's
+transaction.  In update_one(), the write path at the end looks like
+
+    if (repair) {
+            struct object_id oid;
+            hash_object_file(repo->hash_algo, buffer.buf, buffer.len,
+                             OBJ_TREE, &oid);
+            if (odb_has_object(repo->objects, &oid,
+                               ODB_HAS_OBJECT_RECHECK_PACKED))
+                    oidcpy(&it->oid, &oid);
+            else
+                    to_invalidate = 1;
+    } else if (dryrun) {
+            hash_object_file(repo->hash_algo, buffer.buf, buffer.len,
+                             OBJ_TREE, &it->oid);
+    } else if (odb_write_object_ext(...)) {
+
+With repair set, update_one() only hashes tree buffers and checks
+whether those objects already exist, never calling
+odb_write_object_ext().  So skipping the transaction is safe.
+
+One small observation from that same branch in update_one().  The
+dryrun case (WRITE_TREE_DRY_RUN, used by test-tool dump-cache-tree)
+likewise only hashes the tree buffer and never writes to the ODB.
+Excluding !(flags & (WRITE_TREE_REPAIR | WRITE_TREE_DRY_RUN)) would
+cover both non-writing modes, though that is optional and not worth a
+reroll on its own, I think.
+
+> @@ -542,11 +543,11 @@ int cache_tree_update(struct index_state *istate, int flags)
+>  
+>  	trace_performance_enter();
+>  	trace2_region_enter("cache_tree", "update", istate->repo);
+> -	if (!inflight)
+> +	if (start_transaction)
+>  		odb_transaction_begin_or_die(istate->repo->objects, &transaction, 0);
+>  	i = update_one(istate->repo, istate->cache_tree, istate->cache, istate->cache_nr,
+>  		       "", 0, &skip, flags);
+> -	if (!inflight)
+> +	if (start_transaction)
+>  		odb_transaction_commit_and_finalize_or_die(transaction);
+>  	trace2_region_leave("cache_tree", "update", istate->repo);
+>  	trace_performance_leave("cache_tree_update");
+
+Because start_transaction is a local variable that update_one() cannot
+modify, odb_transaction_begin_or_die() and
+odb_transaction_commit_and_finalize_or_die() stay strictly paired.
+
+As a minor optional suggestion for testing in upstream Git, even
+though t7429-submodule-long-path.sh is specific to Git for Windows,
+t/t0004-unwritable.sh could verify under POSIXPERM,SANITY that a
+repair-only update (such as "test-tool cache-tree --empty update" or
+"git checkout" with a scrapped cache-tree) succeeds when .git/objects is
+read-only.
+
+Overall the fix is clean and well-scoped for the v2.98.0.
+
+Let's fast-track it and get it in -rc1.
+
+Thanks.
+
