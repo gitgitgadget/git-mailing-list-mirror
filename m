@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590284;
-	b=hTKBFK8oMPAXH9qPdraM+MTzw0VY3XUIGBYZ6aDEel44yC8Bm84GXWQVEmMJT2Ndfww2
-	 BMhXvDYJYdQs6bp7NscRutcBdS+VagTaK29LuTa9K64eJcBNWBuyE7hBiEvvBtYH+rQ/v
-	 s7YWYbE0MCu6qb9GbAmrHc+2Q53sKV30c0DKEpttA3ufQFiUMmVd8R87JMdNeNd+ayKqH
-	 B7kJlAmxiRAvbtxvbDbzMQQG+ow01RQhGLAMMhxEzZapL6pmpjdPAkqoODiBJ5bM7z8Pu
-	 b+lCCfuFHqF5ew7FXIsQPRe1kqyYnhPMC6erEHaB4XljC9oWUMShCW2RONB/ii2eASQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590284;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796590502;
+	b=OHMmuuZdLqhG438Atvkm5j2StWsPUcgT+PXxIN+ytSGYNORZAWQ+fMLZ8gtEJxzbsG1J
+	 QR8RJ/kSC2vcefatyjo8j/6Y9A7q51GhKAV5BEVEa2VT90z1mS+kp9B58F5d7msS+ATYg
+	 rro907cTB+YJ57pSEVpbB1plMfbmWepownGhJ1TA89ZAX8EXvx5I+OiWmNc2Jw06rv9lK
+	 K+g3+2UjgRno07uCAuwMxTHPNckRBBzffFxN3yGVv+D2s2/2miSNRXQOKSNI6K9CnlYj6
+	 A0yB8OG5sqOqx+0wjGoZ1qmPnVsu2UTHgohptoK5wVKFHvfpig5DAcwdjWr5+5k4CNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xJcwwvB2Mk4kKbFJD6BCWRMF5/jHpjuGktNpnF+eWCM=;
-	b=pMXzhzX03y5+HvOdqafNnBDGIryUdMCwvXLCg3J6mD/Og2g8h3ZHoW7Lp3ZAPZvoXUI1
-	 0/xODFIsIvd1v8W6qhxGd7pTFWA60AN0J/B+htJkCkzzQjKNi3R8tHUIsul6RXmn8QfOP
-	 nueh7hhBerRXznn1zFaeiokXUZgU4xgAlWc+5i7lR0gHdZ1C7kf411oh3eghQFbRKPKwP
-	 GpuGRl7OO9X7Rg5ZQy+di8bu1j53x5AqwENaa04nCUKehokhMMfg26Oyj4Gi+5tEtsRNC
-	 1SSZXEIThhIn8GxN+1Xo+CMMe43RyYkMRdAqbOwnPJdUwcYpI/YZQ8iPgZQPKQ6iEpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ECINWjFLhvK5mIhWl94mO2vFmWeRg7eyG0xQ+sC3Ykc=;
+	b=rUNO2P7L0sHRC9SwbmKNwlYBDDrP9KFYrjlx4lcNx18hEvboC36aiRI4R3eBZgsh/IY7
+	 A5SL9SULwFmysLnK7wz4cVKCx1I+U2O0c1/BMPInT3wakyQnjjXDybGFb+oMkwS9PKWkG
+	 r2UOxNaCLx626gtFSa533SEsXjE8DOd12TrIz2bx/p0phGHOMLL+JdlqkoFI17Vbnx7Gs
+	 v+A0aAoCqW3YkAfiBvMA76ee3sLR5e6NZjxfVxokXYVxHOczOlbcjOwD43gwIgJsI9trk
+	 eaxUh5XZA7zZqI/PULXshW5NqCxFiaFUwdG78hC7yJtBm9WiD31RzsLjau1NykvHAmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfwA6w9h;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OuyPCioi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05627606A31F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 20:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05627606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53846606A31F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 20:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53846606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfwA6w9h
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38190551625so3315275eec.1
-        for <git@vger.kernel.org>; Sun, 06 Dec 2026 12:51:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OuyPCioi
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5552e47aaaso57147866b.0
+        for <git@vger.kernel.org>; Sun, 06 Dec 2026 12:55:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796590501; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aQfKR7E03rnfhB+sT/xpHJZp9gIQSxJlUTXuBf0Psuliv65PC0MkugS3BtTUbLEPIo
+         5ur8HR1ENI+JjMrfsDkb2nP8luCAQgbYspYF5EkcySL7l+LszMmpktLEVTl0bO1WN4JB
+         gIXeS7BlBsrj8p2JaXHMulDpD1YXapVNQMlBozofYMPIzbuDb33zv+eT9b3YkpMsd+Jl
+         jasEiBPZ1EQwYzDhFox7i6uhWDrmDAhx6LeqDT2wnQJXadEoTc9/qAaBXLzvHFs/ZLdz
+         OaQmO4sCY7uLTaYuGvwfgTJxxq7mq/0Iujkt7tz5FQt5rFHUHXpUXSdquH7ECoF7eAlA
+         EtcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ECINWjFLhvK5mIhWl94mO2vFmWeRg7eyG0xQ+sC3Ykc=;
+        fh=htHKPe2cClinQ9DZFp19R6C8bFW6B4+uAtCISCCCzYQ=;
+        b=iEJSzWKL3dENTKnY7Ug+wnzG9USjXseHCpa44mkrRVBjrZ0cy13BDNJ6lL11ogdDP2
+         HK3odsH8ChworB3Zx+CNw6qgbydYoMjX4GniHP8BIypv07o3ZpGZacl+eWs6hSQp7Lm/
+         d5vlHIvP5cY9NVdZjkbqR1/D+C0GQgfrF7bXGMc8wEZxO4yX/6cnA6YIARsBWghn6u8Q
+         3bMky1bcnZzF2Ew+9Ir4YixmGKiGI7gfo5wTzmsw2kA/T5ULxAN9VvqOzv4h8KHP3Zwt
+         i47SXgacVFedUM5YEPHvA2oalz7EdatGJT9sp3DqC16vDC+kKggKYkoSOEjsBbXrXT3f
+         BUKA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796590283; x=1797195083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xJcwwvB2Mk4kKbFJD6BCWRMF5/jHpjuGktNpnF+eWCM=;
-        b=mfwA6w9hVdPz4IVvhtWXTbuaa1K+Zt2dWCQjaAeEQapWxGrBBc5p+fFjyXFkHhn24C
-         Z6rekPiVbEUWzGEPgqfSwrjWcGnxag4RymwWLC4EIIm7kJ8cnT6OFwI7VlbbDmnAh5yR
-         9ef2Om5VrhxdwgB8lRezvgbQJvTOy29hrTvyUGayB/4jhLoKY/K/o0StrrwRfS7+Ls8e
-         2VFYBbdGviREPbMkoc2aTN8IE2P4EAYDRcy3Mv2PrZyzgW9PcGQv4udagXz7dpfXey59
-         FNqJGLQtcglcIhvcgXZh2aSVu9jb5xRlA37go0xOYr625gCzfxlFpo1hzX3CbKK9HKck
-         bC6g==
+        d=gmail.com; s=20260707; t=1796590501; x=1797195301; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ECINWjFLhvK5mIhWl94mO2vFmWeRg7eyG0xQ+sC3Ykc=;
+        b=OuyPCioibfDZA5qlGqUIomRKO3t3peOWcwa9tBFveY/URKJSV76lm44t0PXN9qoS68
+         QBacOSNURt44tzNFb2vawQJh6DOcz896Ua/XbFPPfL/uLFtzV5B/lz9+5/TlJBlAFyRo
+         GfkjLLewYhMdsIQ0fyC2j2swghj0y+TPhFfPudiK6tzilNu3Q849P+DpB0tUUkXlKUec
+         CjfSTWKAZ6v/ayNFWqH4UHYnS51LtkZGD8N/tpFmjGGzMWjzhTABDoAzbvNMW4NERbjq
+         /Q03vjMGEOj2BO/ZdlBCN0GN5hDBlR0hk6hMD+mFCDvM/tF8m7XztRAafuLswdIzcfUm
+         yK4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590283; x=1797195083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xJcwwvB2Mk4kKbFJD6BCWRMF5/jHpjuGktNpnF+eWCM=;
-        b=wpuYCO4yaBF88aA4NAMpIR3FxcSpXhE3xxgntVLCxZDAOi409n00iAIsnaxV2fH1dv
-         19ih/AVWa3BGYa1JFomsQF0DCSrZkhr9d2whX1TkGt07mHEjwWE5QCG/C182UKOUP0xO
-         JdiluutCuWzzJrSss6GpTYodgbJy0kje5PfvzBfqHsnr83m4v05R4aSY1ZGQMBv2VKRH
-         HNY5pUA1HwpT2UJWekI4gDqGov/LNWrbZQh84lFPGlyflEXvWa4JIVeL2UqzMixZIiJ2
-         e957hXBmfYfNnSp76nNweGeNzutKSBl8rVUxZGwObhlWgC3+0eRBCe+ktzWjAwIt/cfY
-         x72g==
-X-Forwarded-Encrypted: i=1; AL+hErErAo+MyGFozy1rxU9Ul/l4jtUHlZdVkeDXhB6vXgbNPceevYjVEg/WWKqROav5hdNjy9o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLDa1CutVMQaKmoDtuHsHEVFEaCdEFfx6AAla6tmDbDWJIHjjp
-	cUbvQzbTUFxffPec9IDmM4RN9NhXSriPr0N9Z9NMwhQtrQtWKNMbDaqmabNz1Q==
-X-Gm-Gg: AZFdTZdGtEJsPn98DzpoMIFhuXy3FTn4yhm4jUHk8J9/2z3PlDPV2jh+BZcBl/NHkic
-	CI9u+czueQyBAJ+lXkCH93/GS+ycKwgxcPTzTOt9GIAzOsCDhq2a3McudOoRwsrO8uWBRaja+AL
-	7yRC/bgNUjbUel4CLymG9/E89xJ8MDRIzO+wJAUnQQLTClrEyospdj9X6xn+zVjoeGjV4YtalKn
-	FGg/GRzRiBOZpatn8JD4vvzVP0yPCSUviaMVmMpNMxzSpBVN8s1+I38RcmurBjs1QQx9jucIbQv
-	kl66BDIg4FM5/z0ik5EChwZshocgPz3h2gEuVl4sjvm5fGIGJlh8vTEX0g37k6Ys8kJ6/ElTy/1
-	f8a7PR1vzWxJMuYmSMEMLCqanTcO9o7iSsOrV1OIYYlHhIORBzGwvoqhJAWsGmIHIR2v1tYxhXh
-	ixEe9r7rEr7Whf2TsiWDyrc0Wzn8EY4UWM4lb6bi8edNIeNg/1tJPzQqo+3nPcUpGWJ/3p7ivY/
-	UCgryAmM8CBB1oyM+S6Zt5es9+Uy914vRRfkuHR6XWdWAaMdxnNxuiWyh+VE6JZm17FKTqlqNK/
-	lPmwDW/UmdOOozHRqnQ7/Zq/MVHWlHWyjsVSQg8bvdzQ0WKbt8wBo/Yhnw5EdPovtOn5nFaGx6R
-	pmSqNKvQcWFS9wp0w6akt1g==
-X-Received: by 2002:a05:7300:66c7:b0:386:a16d:1bce with SMTP id 5a478bee46e88-3875220f8ebmr8290948eec.36.1796590282907;
-        Sun, 06 Dec 2026 12:51:22 -0800 (PST)
-Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm32493601eec.6.2026.12.06.12.51.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 12:51:22 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: phillip.wood@dunelm.org.uk,
-	Toon Claes <toon@iotcl.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Nikita Bobko <nikita@nbobko.com>,
-	git@vger.kernel.org
-Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other worktrees
-Date: Mon,  7 Dec 2026 02:21:15 +0530
-Message-ID: <20261206205115.72822-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <aw__FFq_lbwE9iTB@pks.im>
-References: <20261123103911.98860-1-aniketgupta3001@gmail.com> <20261127173252.7794-1-aniketgupta3001@gmail.com> <aw7I-t56lb5S1Z49@pks.im> <3d2e9653-87ce-48f4-a154-2b5a1a31a84c@gmail.com> <aw-5UoMbP0WOg25l@pks.im> <e526719d-7442-4641-bd1e-10529108efd0@gmail.com> <aw__FFq_lbwE9iTB@pks.im>
+        d=1e100.net; s=20260707; t=1796590501; x=1797195301;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ECINWjFLhvK5mIhWl94mO2vFmWeRg7eyG0xQ+sC3Ykc=;
+        b=XZ4AgCNjMpI48NlzyumawXtJT5WIEk0meCiGB0zeu2tSAxrk9U/UQHaeN3OzIO4gZw
+         Az3ZDnYb2rSTXIeSIow1z1GKdNrduCPio4kyLuLvNP6PmHJnaTpELgn9d9g53718gL2p
+         EN1je3FCk0Kof2EjnIZXlHgekEYiYEE0+456ES4PrlYA1dLvYefVUZ68jTHbR7hgFca5
+         nhtP21jD0sscyeRe72u87+Q3vzmf+TevEYXPbU6iOT43cE4h6eFGJ2cI4MjaLcOxbFvc
+         ADjk0WtqWLDz8ydr+p61IIPzVinGZMKU0uin4HgeBwDU1zSWKzuAbbiJHFqMxnAC255T
+         fDjA==
+X-Forwarded-Encrypted: i=1; AL+hErHI5iJ2X5PV/Rkck+/39dMhTNKy/G38L5F4BIhFSEY38JhRxgkjLl5QhZGEMAwfDxZ7NMk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z887EShvKocYPpN68MNW43OdOubtHkWnaUvEh41fR06rnJsxFaR
+	asKiDLNd1fvSCnogvEcDkEF8IZ+cQkBONbOHlvmFfQLbPuMz9qTYvW1flWeEdHGso8KzFToU3yf
+	85QyZUPIq5jIAlB567n8UYNeCy0PFEAc=
+X-Gm-Gg: AZFdTZdPJYVLe21D+/IVgmxu0sYTa83VxpWFoGEjEUSOAE+G00FnLBDYy3Kd6g8CIkT
+	r2asRoCZfc84QHcJHdVRj1Nm6IBRoy0Y7/sJK+wjR9vC2w6DPXK0OUlf0+FzTHnan5/kT7mDnjB
+	69GuGQBI5XwmRKIZGlaWcm+3YMvHJHJILJZI649PsL4EuH5ChW6/NfTwqvazDbszXf1jd6QlrJu
+	7QmJM1baO5ctDBnKnMrMlvsyKYXmAz5EdGQbYY54NELPGLSWDbIo2jVtbt0w7SKeGXkbY8gI1v1
+	/9ZlFtIi5s1HvrYaE0X+gxWE0RmYPyaey+iYNcH0Gd/SHkjs3Y9GlSQT6HWVgzfMwH0JMVegjiR
+	NvGqVJuu5BvwCkXAeFuAg0PRi6ou6ngJW0wzD
+X-Received: by 2002:a17:907:9693:b0:c55:4c0c:b500 with SMTP id
+ a640c23a62f3a-c554c0cb843mr130147366b.9.1796590500556; Sun, 06 Dec 2026
+ 12:55:00 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,32 +103,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <pull.2464.git.git.1793104847288.gitgitgadget@gmail.com>
+ <pull.2464.v3.git.git.1796373904432.gitgitgadget@gmail.com> <e965b5bd-fedd-45fe-9262-aeae8a911884@gmail.com>
+In-Reply-To: <e965b5bd-fedd-45fe-9262-aeae8a911884@gmail.com>
+From: Harald Nordgren <haraldnordgren@gmail.com>
+Date: Sun, 6 Dec 2026 21:54:23 +0100
+X-Gm-Features: Aa3M54rJ_6VXioLoRHbfkBbfhjsEgtu974FgnynmsIifS-3YwXDhdUZ6G7tJz5I
+Message-ID: <CAHwyqnWSCj-=BJbKfqXFBMwRXe+DNokOkQA32d-YO-c6UCQVFQ@mail.gmail.com>
+Subject: Re: [PATCH v3] Makefile: let ccache cache objects built with the
+ precompiled header
+To: phillip.wood@dunelm.org.uk
+Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Ben Knoble <ben.knoble@gmail.com>, Patrick Steinhardt <ps@pks.im>
+Content-Type: text/plain; charset="UTF-8"
 
-> I think the second version is superior because we validate what we
-> actually end up writing to the ref store, while still retaining most of
-> the pre-flight checks. It can thus be done in a (depending on the ref
-> backend) race-free way and is more thorough overall.
+> > --- a/Makefile
+> > +++ b/Makefile
+> > @@ -2903,6 +2903,13 @@ PRECOMPILED_HEADER_GCH := $(addsuffix .gch,$(PRECOMPILED_HEADER))
+> >
+> >   ifndef NO_PRECOMPILED_HEADER
+> >   PRECOMPILED_HEADER_USERS := $(filter-out $(COMPAT_OBJS) $(REFTABLE_OBJS) $(patsubst %.c,%.o,$(THIRD_PARTY_SOURCES)),$(OBJECTS))
+> > +export CCACHE_SLOPPINESS += pch_defines,time_macros
+> > +no_pch_timestamp_check = $(shell $(CC) -Xclang -fno-pch-timestamp \
+> > +     -c -x c /dev/null -o /dev/null 2>&1; \
+> > +     echo $$?)
+>
+> This check forks a process each time "make" is run even when the
+> compiler isn't clang. It would be nice to avoid that. Do we know which
+> versions of clang support this option? If so we could check the version
+> against COMPILER_FEATURES as we do to choose which flags to add in
+> config.mak.dev. We only populate COMPILER_FEATURES when DEVELOPER=1, but
+> I think most people who would benefit from -fno-pch-timestamp should be
+> using the extra warnings anyway.
 
-With the current patch, the refs we check and the refs that we write
-come from the same list that gets loaded before the editor opens.
-However, when I created, moved or deleted branches from the editor, a
-new branch gets left alone, and moving a branch that is being rewritten
-made the ref update fail with "cannot lock ref ... but expected ...",
-with nothing changed. That means that the only thing I found that can
-change after the early check is which worktree uses a branch.
+Good point. v4 drops the probe and sets the flag in config.mak.dev, so
+only DEVELOPER builds get it.
 
-I dont think that the ref transaction can see that, also not with
-reftable. I held a prepared transaction on a branch with "git update-ref
---stdin" (start, prepare, wait) on both backends, and "git checkout" of
-that branch still worked in another worktree. After the transaction was
-committed, that worktree started showing the change as staged files.
+I believe the option was added in Clang 3.9. It will check for clang9,
+the same check we already have for -Wcomma. Apple's clang reports its
+own version numbers, and its 9.0 is the first one based on LLVM 4, so
+clang9 is new enough for both.
 
-This doesnt happen only with the editor. With "git history drop -S" and
-a slow signing program, a worktree that I added meanwhile ended up the
-same way.
+> > +ifeq ($(no_pch_timestamp_check),0)
+> > +PRECOMPILED_HEADER_CFLAGS = -Xclang -fno-pch-timestamp
+>
+> I was confused by -Xclang but it is needed because -fno-pch-timestamp
+> has to be passed to the clang compiler rather than the clang frontend.
 
-I think that an early check alone leaves a window as long as the editor
-or the signing program takes. This is better than no check at all, so I
-would keep this patch as it is. Maybe a check right before the write
-could come later on top? What do you think?
+Ok.
+
+
+Harald
