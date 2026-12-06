@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562249;
-	b=KE0x2zUOaLGxTfhKbBa6qh+/9z+Oejf1ONx9kdaXsHCJLoQXCLLr2WKua/+ShHx7AMBq
-	 wVwpAhhuG9bhuIBtgNOSCLhqz2GvPJ3mvR+33tktYdkhPFNfII/5O/T89tzkwNRiLx0jl
-	 yp/txIdzf9H2Qnab1mad5t1zlTf+zd9nFkBg8+N/EjvY0DEL5zXDRlgkQHSflwE5JGIpH
-	 xlFgO6KHO85QP7mPFx0/rf7GSTRd0CZ6RttxyZewHfU3l4dmm2J7jxEvMZuYYnD/k5+91
-	 vlKJcyebq0GR4V4g55NObweUNKZm4esIs9iE2LUJCE6lbJdGBCkpuKSGwi7k18Cq+6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562249;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796562576;
+	b=0lLy+yUz8Sf5Wapmx7A+9FMnaDr3zqtj6n37FsRH4AqCtIiZ38AitHC/h6JTv/+rwjcj
+	 cfZE4s3/9TSYJeeNpPoJs/yn3jO6B+5bjbtZpHs4aIGJ+KIoDbDThJ7Uj8Q0eizi2Svlx
+	 IzQPaW5SBpKp38wlyTkbRjbrPrxEUVkfTiT5nviw0XnIeHAzZOS3iBotoeZAbcAeSNgp3
+	 sdkQNT7xZAWv/FRSH0HinzXAZbJ8LMtm3rEvPEDZ0VByVqXyCiPpuOThCuB1kAxWZ2MvC
+	 WxK06og0s18aUTU8GN2UMdGfXXXWjVeN44PB8r0rwaDhXb4I8GNF84/6jYDKDqIbdNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796562576;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=T5qiZ/JTV45Jsg9N4QnQwaa4c6H3kYxIFX2sEJq+/RY=;
-	b=iVBe8UEsA6w7SzKL9fXi5uTRl3XxWWVqua0aH0oWGtQC6LhdWNp1qthmSn0knta0Ps67
-	 khbfeWNh9rcNJ/HVlBpHuhEvcD11hVYNdCf0kqfk1BnIF7wZRyNbqBW9Ue44wxiNolsQ/
-	 /eBqpw5zOzeqPYYPZcvp9o0RtD3if+oNzA9TP6EC1PXPEuFjF9BjWwHYOBL9mRv+jOGhF
-	 x58T/uaspkOGBEEZo5Bz8rp62hnEwrwqs8EPke6o9EcCNDAnj5POlLdgjjlC1oaLbJ4K0
-	 e6fUuTduAWC6WLd2Cz19oAo1ZGUMd59tCaps/upzFqe4MYMpjv+QZo5AowBTJO6E7mQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=bAicytzgFOyk/DNh4wlq0+IGkTv2p5y0UKXcqBJfLzg=;
+	b=PqwF/p3uDxDSnDTQMGeP6eicLQ1Cb3euyzDYI24ySTVqDKDMApWaUbKR20T3zi0x0jzP
+	 pOHMJdDBYKofwSUBAt4K6LHr12uBFx8JZSqwr3LnPHHm5OrowLoIjaAJEUhzxsKEbh0Df
+	 2SlnlJynWFx+N/5GysObR7iKNoEY7ubTJVsc0A5anON9CwKM3Ak8Nx5vMlnVKYvrikwXH
+	 7F9jHDDc3oh2NzcY5cWAmOYO+pY6bCyJEnCcZ7iZ3V+AoqnwX+P/qEAwBbvJyhxv9+/3e
+	 kCLcG3HnIb6qfhF/KAm191ilbuPt2XiDWxErjTeXgdtLtGio+Ntn8wTtQC4R925TypQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAkMEp77;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Crz7y6nO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11962606A32F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 13:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11962606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F82606A33D
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 13:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F82606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAkMEp77
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-18818daa3e7so2307327c88.0
-        for <git@vger.kernel.org>; Sun, 06 Dec 2026 05:04:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Crz7y6nO
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3127881a12.3
+        for <git@vger.kernel.org>; Sun, 06 Dec 2026 05:09:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796562575; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f0m64u+c+BotDQ0q7vE7FPArb/oF/qE6u4/nEROec13VqLm7soZnkOy/uf70BceVA4
+         fIXOHYb5h9AhlaFbpsaOi2VI/6hJ/eWPucmDiABSBLcqdMSkBcwekx/M02HZlZlPyY5F
+         HP2T8HuWXgE0d8xD5eS13aELecyglxmvanJZ7Vgg3zly4FZ205nJxvM6ps4CgccBMWbN
+         RQcbLi+uiKaKcUEt58EowGaAK4lcgicg9HvUInbYL8smJ9IiVLGlTJSGyKFPn6hJiiHU
+         IUMZWxQfoZRLbpWwqVs7WUiFmaQM/6ptjCuTquFFGLj4RLGtuxkUwtZyfJlvJQJo/BWz
+         q4Xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=bAicytzgFOyk/DNh4wlq0+IGkTv2p5y0UKXcqBJfLzg=;
+        fh=hkycQwF4AqqBhnLUJigZ0KdRedS1udRtlpzwEUyGavQ=;
+        b=mz+87S6aVPP9tB8TwUzC/5jsaB1nSt8EeJUH3M8kF323EOkst1jeNMAinh6dYZ03r5
+         yWjvlwjC5uZDZ/1SeQ3OqGkYokxOByXq6RBd14D5I3OCC0Nck1eCY0qTe6q0114jivGi
+         eE8oyV0Kl78cSxIKXZe8w8pNkEO5YDdwGR9s7FWe1z4qVG4UWtaOYucnquT5tDLljuDs
+         MUg97KJ31zEzOisgTQ+zUEoYStWS1J/Fq/FMpqjhakIjuEHFOBQCBPxROlVuRbqzDfta
+         6qJP07umYMg5cKa3lNdJfyhE8WD/hpUEK6eIZb4cjyaRh0N3mziTcFbbWJiRcFMGaKOa
+         KAHw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796562248; x=1797167048; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T5qiZ/JTV45Jsg9N4QnQwaa4c6H3kYxIFX2sEJq+/RY=;
-        b=EAkMEp77VMqPLIjVRCur+D5Bfg1/K4VK7rFvQRPsZB/lHThColbF+MbeBSigRZdMn5
-         Mhax6CmzfcRUawYkKvG5xZ5hZOtOrS7aSNVEUwZcrG9v6a4CHeX3qvI25YHjrlX15Atm
-         Y2Yf7Y9RurAzGBt7ivKmc4CgfWqi7I0SqyG7AptYF8mu/h13kaVnLMPcsyZlrCAU4mLJ
-         fLde5HOYfP1Xo5tKdMxPqUHg0ocO8rfcTND1Fo0Z4en6wPrIBuY3OmwmJ1KEg6Df9PX2
-         4AuLSrWDmgNhTFCWN/wuJj14qok8TvoHBFiZoK1DEs/a6dDnPiBowjRgtct0k4SbXhDB
-         HI0g==
+        d=gmail.com; s=20260707; t=1796562575; x=1797167375; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bAicytzgFOyk/DNh4wlq0+IGkTv2p5y0UKXcqBJfLzg=;
+        b=Crz7y6nOHdrNPN7Fy5qOq+61ymmgmfu9LXf09eXHqFAhFTQoVHbg4wlmA9X8kcIcI2
+         q4epfS10mxSLjDH3QRS5Mnfi3FhikUBMAQzcVk7Wh+/btSF5eUUButve5XfiNWYivOiM
+         qtrf75nPk0Z4EBHUZWTtmeLnyQBqFspB+kCTRe+aI61a4GZ8RK1svmk5RlPbF25n9XLp
+         AvDBnsJbkuzTqYR1Enx5yjOmXc/zhthQMqJ894cVByamq0a7455Fl7Ug789gYwXa9QRb
+         I0bSNMeQ8olqlD3XQ+HpohW+7jHJduYVDLi0mVhW9rB02ZXKSiA1ry4C4inHeDTg7Eip
+         NzaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796562248; x=1797167048;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T5qiZ/JTV45Jsg9N4QnQwaa4c6H3kYxIFX2sEJq+/RY=;
-        b=g85fB7QYWiSDJXAUfgts9u4NVKzylvPFud/VsElSWYEvkiT3OfmxNr5O5c+6die2Op
-         /DnaURi6H+oaqh3dDftAxX9hCLuQp5bMMbogtkzHU22UZyHlbPRoTJ6LIG607W3rYzlc
-         H2aVapzSH5LZB2kIcryiUdtGiAyQ3I0DeqHDnAnlFFjWPmMOCCBgCI8E/uCu7ZkkJlLS
-         q57dsV8CMOFoKbvWvDeeMbgb4snbPeTEmCA6mlNkX854+Lci7DzhTxXvrWWgQQG3qgBu
-         PV9uRl0d9c2sBR/Z0lzulMTMjx9ZaY2zXVKETqMGUravN18NOGArKEaZlvP1CYNJZj/i
-         79vA==
-X-Gm-Message-State: APuU4Z8UgcmVxclwgatbU5bUqwVsHog2HLWwKjp9PA2Of8p/xJlmAt+e
-	ivaoBoi99E2vRMwSysroz31dIc1Vb/vQD8BRhl1RWiIYigkOajH6xCWla81/ozPAFzU=
-X-Gm-Gg: AZFdTZc2S3IVS6jYlz4WUSpA7A9njkNcZ343r/wnIEOYDsGSUQ/IS48QuZrOiZIwjHx
-	8Hyzs64hdUvBtmYdp0DHeukx3TM5AVf1TX9P/ULByhkPWbSYDs8na3EhmITdIG4sOgjq/QJWHBd
-	YgwKapiqdU3KtPCsxvEtiHSYPy+Frf6F+KD/6HG0lhllg6s22WW74xnrADtdD3+L2gzeKXUsmGj
-	+KEv/eMKQ34DbQI4vb+FLfTvXAxzqHJGWxLSBKzM0d5gzC42IXFc2RRAEdL4Fm+PIHaGxRM5kZC
-	DkgbMwtQUv4OKZbcchjxQz8x7hqbY27ojkYXWOmG+Qfw+oTprTueazff1i6XORooXf4jOXZRIMp
-	pAl01FFj7tbRSWDhM2b3gRX+1PMj26XPe5/azajc7f75eOOsjoZwM7toMCadPM9BImHTj0paRjX
-	SZi5YLqy2CqparniB83tTMrlcj5JLKwMFFEja477WEzx1Bb5eQ0Btq6jMfSl+Wh1QeoeR3wKSYv
-	JOUK4zNeFOmTl9xrtDZ4lgauDfGqTHB+BSiG8kXgWgZhCPQJWHt2u4frOXJWssbcDQucUA1IkkS
-	bu4HCcIJtnhHBO8XuZdQnUDkCqBF
-X-Received: by 2002:a05:701b:4205:10b0:1b5:a8b5:37e with SMTP id a92af1059eb24-1b5d70ee5a9mr6779403c88.11.1796562247522;
-        Sun, 06 Dec 2026 05:04:07 -0800 (PST)
-Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm23790620c88.12.2026.12.06.05.04.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:04:07 -0800 (PST)
-From: Abhishek Agarwal <agab0323@gmail.com>
-To: git@vger.kernel.org
-Cc: Dirk Gouders <dirk@gouders.net>,
-	Paul Tarjan <github@paulisageek.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Eric DeCosta <edecosta@mathworks.com>,
-	Marziyeh Esipreh <marziyeh.esipreh@gmail.com>
-Subject: Re: [BUG] T7527 fails with 2/70 tests
-Date: Sun,  6 Dec 2026 18:33:27 +0530
-Message-ID: <20261206130327.501973-1-agab0323@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <ghse0sldeo.fsf@gouders.net>
-References: <gh1p8cmwxf.fsf@gouders.net> <ghwlq4lgth.fsf@gouders.net> <ghse0sldeo.fsf@gouders.net>
+        d=1e100.net; s=20260707; t=1796562575; x=1797167375;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bAicytzgFOyk/DNh4wlq0+IGkTv2p5y0UKXcqBJfLzg=;
+        b=uUqauWnewOgGnxrb1YFm8nZQo/C2DfMtRE2Vg9cJm3oGZlri8Wi2OJIOqUlTFqztgL
+         lsr3FLxqGrtVYTekqAMCrhXIVjD+tNZoX05X8KvAHznyQXzh2S4MxHUvIJw6oReJd5/J
+         2i3o0Rq3VAhYKANOJdY2CbAXwcDFd5iNNYVPkqooNegaNjrr9HbT0uo5qTSb+QjtANCV
+         SP0hsvFDYjlL9i5Im0di5cQEcsW+J9kM6iEb60NaP+FkKOQUA0zOLbVfv+4vXOFWHC/G
+         LDNARL6m8Dup3lVn3J0nKctdUtRu0oA5LyXaZ39kXh8cqfIRmcRMI/gGiNbjNJG5CnUk
+         Amjw==
+X-Gm-Message-State: AB4q+uFI82rH01io7GaJTmNtGGMM1iUqa40AcVWAnUvu2d669hrJHoi1
+	YKlFWGAql7aJZ9Wv7rgyNDHdEAs7jc+NTzPR4JHxmoygLMa6OGKQIu6Z199f9C+SHgLRmOvAbG8
+	bBGKfOxLsS5pX6SGcro5w2xOrX424RFs=
+X-Gm-Gg: AZFdTZeMokmLMHca6fYGkkZQLkT2EPZ0dDlgmtPGkzj99akg6f4GBc9IJMct6UAD94L
+	di20T/WhBunjox1Mwk6Rp/9vDC8YYn799Pa03aT73Km/PZqPuudWt3BjlDWgs1WrJ0GATmCi1Rr
+	iY23q3MkTeBdm3ukht00mue5sgMxVRdtnyHPkp0EbgM/ykslbshdMQ+GsUum6zlhD3Lj/gnJdzK
+	uZHu3qTmIdMCjI0r4cjn0FBxdZLFJmTeCp5653jOh+9ETHjHHXWo61FBTpTsbUHTpY+x5GJqcWU
+	/O4RqHirnY9THLZETKwRlB34Godb6J4Aeaq/z8l8z/PQOpFqTG4lqOkJPQ6nYaNl+/1Ro2l0slm
+	8DJjE8fOoAI5UWmTyUxzH1VD3DLhP5RiziMzK6K7E9tj0znChVFqn7UcsCMRk5HrS4pv/NA==
+X-Received: by 2002:a05:6402:2744:b0:6bb:a807:c915 with SMTP id
+ 4fb4d7f45d1cf-6bcc0c58943mr4343267a12.9.1796562574356; Sun, 06 Dec 2026
+ 05:09:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 05:09:33 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 07:09:27 -0600
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,29 +106,96 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sun, 6 Dec 2026 05:09:15 -0800
+In-Reply-To: <xmqqecbvi6rv.fsf@gitster.g>
+References: <pull.2349.git.1796455144.gitgitgadget@gmail.com> <xmqqecbvi6rv.fsf@gitster.g>
+From: Adam <admr0805@gmail.com>
+Date: Sun, 6 Dec 2026 05:09:33 -0800
+X-Gm-Features: Aa3M54rR4-w79lsep2zFfbJfZ8F-H89zRCZ_ufzGavvWns-un0N8W1OSP8ddSzk
+Message-ID: <CAFsvVTVZ4BukOkQ-i+6KiFqL0K+snDjAFx32tD3tndpZ9UtyzA@mail.gmail.com>
+Subject: Re: [PATCH 0/2] rm: revisiting --staged and --worktree
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org, Elijah Newren <newren@gmail.com>, 
+	=?UTF-8?B?Tmd1eeG7hW4gVGjDoWkgTmfhu41jIER1eQ==?= <pclouds@gmail.com>, 
+	"D. Ben Knoble" <ben.knoble@gmail.com>, Adam T via GitGitGadget <gitgitgadget@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Dirk,
+On Sun, Dec 6, 2026 at 9:37 AM Junio C Hamano <gitster@pobox.com> wrote:
+> Also, please be careful when mentioning "worktree" and "working tree",
+> as they are two distinct concepts.  In this case, it is also doubtful
+> that 'git rm --working-tree-only' is needed, since it is unclear what it
+> does differently from regular 'rm'.
 
-I hit the same two failures (43 and 56) and the same BUG() while
-running the test suite on v2.98.0-rc0, and only found your report
-after I had sent a fix. Sorry for missing it.
+I did mean "working tree" in this (my apologies), though I'd probably
+keep --worktree to follow the git restore precedent.
 
-The listener keeps a second map from path back to watch, and
-remove_watch() looked up that entry by path alone. After some renames
-two watches can share a path for a moment, so remove_watch() could
-take away the entry of the other watch and leave its own behind. The
-next rename of that path then finds the entry of a watch that is
-already gone, and that is the BUG(). As you saw, the tests only notice
-it because the crash leaves a core file in the worktree.
+And, though similar, git rm -W does not behave like plain rm. It
+includes the guard that the file must be tracked before it can be
+deleted (as well as a few other niceties with -f and -r) which
+justifies its inclusion in my opinion.
 
-Patch 1/3 of this series is the fix for the BUG():
+> I am not sure what "friction" this reduces; adding more option names for
+> the same thing may only add confusion.  As described in the gitcli
+> manual, '--cached' is about affecting only the index, and 'rm --cached'
+> is exactly that.
 
-  https://lore.kernel.org/git/20261206070045.12607-1-agab0323@gmail.com/
+The friction I argue here is about two things: (1) category theory and
+(2) consistency.
 
-With the series applied, t7527 passes here. If you get a chance to try
-it on your machine, I'd like to know whether it passes there too. If
-there is a v2, I'll add your Reported-by to 1/3.
+(1) Category theory says things are "nice" when they compose: if git
+foo A and git foo B both work, git foo A B should do both. git restore
+works like this; the user is empowered to give -W, -S, or both. The
+combinations will just work. git rm presently doesn't behave like this;
+in the same terms, the user can basically either give -W and -S (a.k.a
+default git rm), or just -S (--cached). git rm not only breaks category
+theory, but also, it's not consistent (2) with git restore even though
+it has every capability for it, given that both commands *can* touch
+the same three targets.
 
-Thanks,
-Abhishek
+> We should not deprecate '--cached' or '--index'.  They are short and
+> easy to type, and users' fingers have been trained to use them for over
+> 20 years.
+
+I think it's worth clarifying that these changes aren't designed to
+break muscle memory. Here's the new vs. old table:
+
+  git rm -W:               the only new behavior
+  git rm -S:               same as git rm --cached
+  git rm / git rm -W -S:   same as git rm
+
+--cached keeps working, it just aliases --staged. We can do the
+inverse, but I chose this for parity with git restore.
+
+Like [1], I believe that if git rm gains this feature set, other
+commands like git apply & git grep should learn to do the same.
+Whether the docs would eventually lead with -W/-S is a separate
+question I'd leave open.
+
+The goal was to restart a conversation on this topic, since it seemed
+(to me) like the discussion was unfinished.
+
+> However, I have no fundamental objection to introducing
+> '--index-only' as an alias for 'rm --cached'.
+> [...]
+> While 'rm --cached' tells you
+> that it affects the index, '--index-only' improves on it by making it
+> clear that the index is the _only_ thing it touches.
+>
+> Note that 'rm --staged' does not improve over 'rm --cached' on that
+> front.
+
+I don't necessarily object to --index-only, and I'm happy to work on
+it. However, I do wonder if an --index and --index-only flag would be
+confusing for learners.
+
+Appending "-only" makes sense under the current git rm, but does
+nothing to fix (1) or (2) and would break if git rm were composable
+(the changes I'm suggesting). One could hypothetically give git rm
+--worktree-only --staged-only, which is strange.
+
+Thanks for the review and the patch!
+
+[1] https://lore.kernel.org/git/20190425094600.15673-1-pclouds@gmail.com/
+
+Adam
