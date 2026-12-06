@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590978;
-	b=WYkgauZZV+akNukAD8joWv9kKzzppH00CyJrLJufCVtt4zGboWuKiR5WuLSvtmJSLRPy
-	 EwDjLisy1UUNLWAWjHNROrs1XV5BatLt3q5m0gJ5XEn1TijwomuBIaZecNTgpiQ6abbH6
-	 WWMtSJVMI3hkg8myUS99G+c5TaUmFgxeZIZGDDWwVh5QMVHfeceb4EjweTIbblZLCOasw
-	 bU+W8hGVFL4OFYdse8SHOLgow3AB2q/Yl7apClc9DWaRme743fy2d46OGzut/EYYwlgz9
-	 tBcAZKGzK6a+yUrzAzFB9CbGYsWVoEi/Bs+XHT8jtGyqIspQTltiIGJgTtc78dVx5KQ==
+	t=1796594415;
+	b=tJBa7dY8Ku/ue8bHIAPkVGMHhvUTbGFo0/s5rEtY3peB2gto6/oQin8MmyRWgTnMFy6r
+	 AD1nmIN87SjXB2MPXjFh8eq88cdy6koD3r7H41rMZipao07bTGp04F6LlSKSQBHAGYD7c
+	 mViKoDRmZVjK+hO+U0zWPDMKZ5efsZ+b7z67k99/NzteT1ygu0hXn1LMVaksrI3R8lnc3
+	 /BUNdJtpH3Pl2cEd/8yS6AVX5J07ysefvY2vRv8idTzrsTsiUDk6jfjdoLcA1DDNzDVGN
+	 xgmv8PLyJAABT1YEK4a9MsUmjczybHAd0SAhMYIQYv2x99pY9e+3nyZxB0rpFev7x8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MAdbB68UPOnc7rApIZ2iWnB0dgGn+Dcvwa9zcMIDNVQ=;
-	b=JFhcU3bJpOX9R5p4P/oyg409WkHoNvoDk0ZuRtB4tZqLXcc6SCfPObUzICF8s1jbIIGB
-	 qcF9G/Aa0RXc3FOHyWGiQ1RZS3YVGaZ8PjrAL/CwPabmVvMos9OSuvMVU+RzCYG4Ut9IW
-	 ptzLaaiU5q3G0SMO7iZOiWD5GBW0EICtskAqN78/fGHmsRaRNyEGhHkktUeifYUYd5dYT
-	 /nxGDi7P5wiNU6S2+TF1lSme3NXIBQb4uKtSaDU5HyHGizWNTdKR6HG2TyFCno+3D3YHv
-	 JtN3Q/VFGcArzy/sWBV9Km+uzso8ZXkwkWWqnBGt9iRxy3iFRChYFiVlLq5S5DGT4vw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
+	b=phtRh6BSvL9ciid3T8CszVMrqDCEz1IjfSOjjlj1vRoPWXmDaVh6Qmh7mJ2y3dmBOYKI
+	 S0QG9uZ6BdXxqZFL1HP/O8egvWubg0/3RvRsM/EihOJWYQZXACpMkr94ZAYri0SfFMEq8
+	 zAtk7z64dk9+OJsFLIoFvfyi9l3aw0swYCsSe8uHYGd6cuw9tOE9/khvTBmn0uvd2VzIi
+	 JCSdDkDNTdsgNF/z6Y1X0pbDpHkzv2tqf8RWXz4nT7tARUTVtzQg2LR2+AK82dVyp1o3s
+	 aa5Q9Lnn880pGfz32M7TsxsMWhSE5QesRBLuhTaEo3vjFIq905J7hpkFlI9bxNNJPJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=cervined.in;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OsddYZA/";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fI1Stqzd;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD146606A31F
-	for <git@vger.kernel.org>; Sun,  6 Dec 2026 21:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD146606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC84606A31F
+	for <git@vger.kernel.org>; Sun,  6 Dec 2026 22:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cervined.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OsddYZA/
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso4470669eec.0
-        for <git@vger.kernel.org>; Sun, 06 Dec 2026 13:02:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fI1Stqzd
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so385972e87.2
+        for <git@vger.kernel.org>; Sun, 06 Dec 2026 14:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796590977; x=1797195777; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796594413; x=1797199213; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MAdbB68UPOnc7rApIZ2iWnB0dgGn+Dcvwa9zcMIDNVQ=;
-        b=OsddYZA/Yn2PI5bHtx5vJZvgV7zA6IZEszg/I3FZYkA6Z8TEFzeLC5m02m5ms+xFrZ
-         Qc++g8WlNQUGHLFWgblLmJ1itxRPJoTWNFxYpFaWUqAMXY1wQpOoGO/hiQyVsoS+q2vV
-         snr3VG00HdU1o8WPym0qIG8QNAmg743VlICjGy+QFoVRPgsZZQgQjD26a3hTadtuEkcD
-         gRxf5PEFRB9/MlHN3IgKvDMP9mjb57Mpmmbyj5J8/wy1clWJZ0/EGyLSGUxZmK8/lYkf
-         +MIPGS5vLsXioCQTzbC40Pxawj1QGEOOiCZBTsJWKZ9jlvHKYK+yQCLpy0bH0YIKxQp7
-         O7FQ==
+        bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
+        b=fI1Stqzd5UB+GAQdYUk851wUCnzV+vBJIKg8wavF1/G7U+4KrQLuv/u0snOYhXhbyl
+         rRp03EYhQarb0lUEHRGK/XT9Z0j09c8CcLcmMJ6MthgHTlcFgdFgPRhXd4OoaqGtbP+B
+         DNYFSMN9bsJ8idcfv3CXU3KQwhbPORi5mgP2XFKqmzlILVoVa9BCqwatO2c+6pS5fcjU
+         17vOYCjk5NkPyFcjKePhL07etaBj+YWV/Ql76B5c1k/i+chbVC+HlZnuTJLlmBvSQlph
+         Vd7H8QhYggQqyxOPV6gEVMPM5s1er7BN06QFORS8IkzYLhhiuAjoCHHRV53VZ3Guxysa
+         md0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590977; x=1797195777;
+        d=1e100.net; s=20260707; t=1796594413; x=1797199213;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MAdbB68UPOnc7rApIZ2iWnB0dgGn+Dcvwa9zcMIDNVQ=;
-        b=gU+W9jLS/aH2mAd4cnALHkWQZL6SOesh30lJeROnr5s7HlVH6hIgiCuzDff4zgukMS
-         Ye1PtOIrjjB4bS3kTK/lbEIr+EVd1HQXYRDZR0rSHtV0UpP71kCRWseyckybzKllZf3f
-         sTYnu+SLhGKnztDgAfMXWwVh3ozN0J3I8PMEaYHrxzpkmTcLestP3Uymj+YisrTCrwSd
-         EBbFvBcVo5AQkvMC+nmGAx0psvBRlQ1IYtyYR1bFci+oNCA2iqP0P1kBa3bdCBtSu+Wr
-         dnka5v6xL/+TA/WmtEud8TJv0LdY7D7mWu+XXUY7syNiidxitzF1JJ2E+twWLSOwmabI
-         wBMg==
-X-Forwarded-Encrypted: i=1; AL+hErEG1Uzj5J8CHvZHc2rRUTkHzdHCgSpdzlbRNJQTj1xo0BILVBLXxfXWTury1hQQbVjuksU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEP85WkIUYDTgH1PBA5Mt7Q38/NqtRSG/1JhWM+chEoIsth16e7
-	NNv/KoSKl2u2fRJgwRqKFHTosqIwMf0UBXQsgiC+amw+f1n5LxZODOKt
-X-Gm-Gg: AZFdTZfaQcWTJIDfS1/LhWf1Bk2SuCTnLMXkfmv8xAvP47ZUzTgfCucTxWoUKVF1EOk
-	fhEZHeD3/Vx2tfO6rXuxi4VW+Y9tvu0gX6pog5e4RH5ImxCfKUo5zLQedCw3S6Jeej9foPdD/+Q
-	MTz3aEbatrUNsBY77zl6SSHfNiv7seyr2cRX0VLriB2D9qOpkiNFB89HI81P1dJdNAqaGE/ANzI
-	PxUK2V9b9Mbq/TYBS8AFGuXLmwTCbPI4PzcVl4vHrWz1HiW6SL7SXZSzpSmUN52Y6vuP6O+UNVP
-	A1GMDb49a0onTwCdaEqM06P75qabuR5SsdNV5s1u2njx/Ay7QMj4C/aHiX7xfZlzkKe8nmNd8FF
-	+1Ky9RXuayjRAMIIJgRy8MOx6PpAPCO0YFQ+W2n9aBeboI4mzw8GC1jmMph0SOAhmUuwtMX0Ylz
-	zKqZZx1to/Duz23U3nd4IMjH8DxC77efRctytPi5OVhLmAsdF3lWuLcMGcMT6aV7tZrK3AqpLEg
-	8j7+wqtHxDWKKCU7icGkdXmiJEPPCbWsMw1XhEUXC6hkqui+NS2vV9nNxxegSwMPyK3ogRhxtlj
-	6YLM8HQ1QGT7pEdoeEJOyUiiPsCDqXO462JAzltchatpY25Z6mZmXnuK6dgAyK8MZjmlOnmzYPQ
-	UJF1YBXpHu1DY7lp2aPnwaw==
-X-Received: by 2002:a05:7300:dd04:b0:385:cf42:9b98 with SMTP id 5a478bee46e88-387521f7d9cmr9014952eec.34.1796590976857;
-        Sun, 06 Dec 2026 13:02:56 -0800 (PST)
-Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm40052208eec.21.2026.12.06.13.02.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 13:02:56 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: Phillip Wood <phillip.wood@dunelm.org.uk>
-Cc: Patrick Steinhardt <ps@pks.im>,
-	Toon Claes <toon@iotcl.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Nikita Bobko <nikita@nbobko.com>,
-	git@vger.kernel.org
-Subject: Re: [PATCH v2] history: refuse to rewrite branches used by other worktrees
-Date: Mon,  7 Dec 2026 02:32:50 +0530
-Message-ID: <20261206210250.75879-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <e526719d-7442-4641-bd1e-10529108efd0@gmail.com>
-References: <20261123103911.98860-1-aniketgupta3001@gmail.com> <20261127173252.7794-1-aniketgupta3001@gmail.com> <aw7I-t56lb5S1Z49@pks.im> <3d2e9653-87ce-48f4-a154-2b5a1a31a84c@gmail.com> <aw-5UoMbP0WOg25l@pks.im> <e526719d-7442-4641-bd1e-10529108efd0@gmail.com>
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TkEg4pkI0/2PQlL/evlQM45ZXxdhgS1xOmLIMBeL11A=;
+        b=1atzc+bvizGzjRogMKLEAQaFAJhzq14ZB5wg5Uy1MGOYvel+hlbEObViGIjzZFM3Aa
+         WnanRSPV9/V0a6vj2E2DNca9l8VGWCy+QpXSwWjAIaEsTLsHyVqgx58rxIPKOu0WWTqX
+         IPsDnm93qvKLnT55kc81zj7AMX8z+jtPnbO6317QNXwy/qL/+gG+ATnvHCSA0IvJchzm
+         fwpuVu5Hk4rSTj4PPZp8Xks3BlwsdKxir+q4JuVnDJaXBOdmtM/uwnGIn0eOsDnXqZIz
+         AqnxqL67rRkt94Jg+LaRjS8N65+HKFtHfmmHvJfpYgHYK+0w191LN67/JK1Og1h8FhAP
+         la8Q==
+X-Gm-Message-State: AB4q+uEgioT8Lcx57lVL1IBxQAP8nxNI+ENnmUjBwe7MNbxhP1T9S2yr
+	0xOt9KYRI+dl9Q7xTiu6JxlQtzW1O+hmqsuhRt8uwNoIkDlzhWMsCs4S1CcKWg==
+X-Gm-Gg: AZFdTZevdKBOJcOPqWL2x3aLeQ1hA9cJneIDYFIXn4wJw4nbxXjPJVYpBkUq9YotGdc
+	1XkK8t6iOOkxl9bDybohKgh6+GQVa95rgPYYvjvshtP+lejO1obs+yGT02rfTXr26LafDxwHDFl
+	g5JNxMfbMlr3kPheq1X0fC+27XYyIrQTeE3319mRCiQWj1tuH1g5iyttlR3IAVzZOUc7nAL9F08
+	gC5EvugyR5vhWu3k4igfutZ7u9nMLJ7l1+0WLfnsTPMKND7Dq9N5WUfhtctdUKiqsp/KNLyXh3W
+	WJqn430P2SBVpkt5DGMlU7T0wUZiqh4gOsxrNZiHRnMc5JYNNlwZL9TJLByxaBe4aVNgSkUzN9S
+	hCkt84fKzGncn7oHjMS99Ef/umxEn3Bli2Ys4N1lfxwPz9OTT9NP8H1hFcvqaaTpR0peOXcFpgA
+	KLc5f1jcE3gv71VIEk3KhVCQMtq74YxOdSe9983ixwcOiHdn8lQc5wEHHoCUL912RldEaCwHl3T
+	MLxVxdDbX/mWDNMOd/dOZQUULMQnU0IVtYrdb5clBMRUnmyao0inLVgU01zr54EN+ePdlKYvVjU
+	D1ri+AGL1trfDWNyOhoq6UcnDTAtpEL6TLlZSYTSgWTMzhs1/nxty/mpNKdDX2i+Ldy76KZg5ei
+	UNdmJbJKFf+pBt4C7uu57NGAoXlfhUI3dSKVGBJ7qLWyRVQ==
+X-Received: by 2002:a05:6512:12d1:b0:5c1:528e:1a9c with SMTP id 2adb3069b0e04-5c3861b9881mr1946407e87.52.1796594413106;
+        Sun, 06 Dec 2026 14:00:13 -0800 (PST)
+Received: from localhost ([2001:2043:be0a:d700:bd32:e7e3:cfbd:5b51])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a4e24bsm2553466e87.20.2026.12.06.14.00.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 14:00:12 -0800 (PST)
+Sender: Erik <erik88@gmail.com>
+From: Erik Cervin-Edin <erik@cervined.in>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	phillip.wood123@gmail.com,
+	Erik Cervin-Edin <erik@cervined.in>
+Subject: [PATCH v6 0/3] commit: allow -m/-F/-c/-C for all --fixup variants
+Date: Sun,  6 Dec 2026 22:59:42 +0100
+Message-ID: <cover.1796594372.git.erik@cervined.in>
+X-Mailer: git-send-email 2.56.1.978.gcc9bcf3eaa
+In-Reply-To: <cover.1795867565.git.erik@cervined.in>
+References: <cover.1795867565.git.erik@cervined.in>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,29 +102,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Another thing to think about is what happens if we run
->
-> 	GIT_EDITOR="git branch feature B;:" git history reword A
->
-> should "feature" be rewritten?
+Changes since v5:
 
-I think not. During testing, "feature" stays on the old commits, with
-the files and the reftable backend because the refs to rewrite are
-loaded before the editor opens.
+  * 2/3: drop the setup of the now-unused "log" file in the 'invalid
+    message options when using --fixup' test.
 
-> git history drop A			git history reword B
+  * 3/3: add a comment explaining why plain --fixup turns the editor
+    off only when -c is not given.
 
-Upon checking this, the second command fails with "cannot lock ref ...
-but expected ...", the result of the first one stays. Nothing is
-overwritten as the ref update carries the old value.
+  * 3/3: test --fixup -c, which also checks that the editor opens,
+    instead of --fixup -C.  That plain --fixup keeps the editor closed
+    is already covered by an existing test.
 
-> "git checkout", "git rebase" etc. would also check
-> "$GIT_DIR/history/ref-updates" as well.
+Background
+----------
 
-The "rebase-merge/update-refs" file is already read by branch.c for the
-other worktrees, and "git branch -f" and "git branch -D" refuse because
-of it. "git checkout", "git switch" and "git worktree add" still accept
-a branch that another worktree's "rebase --update-refs" is going to
-update meaning those would have to look at such a file too. As far as I
-can see, that is what a full fix needs. Since it is a bigger change,
-maybe we could keep it for a separate series?
+Today only -m works with plain --fixup, and neither -m nor -F works
+with --fixup=amend: or --fixup=reword:, which makes those modes
+awkward to drive non-interactively.
+
+  * 1/3 is a preparatory refactor that writes the --fixup subject before
+    choosing the message source, like --squash does.
+
+  * 2/3 lets -m and -F supply the message for all --fixup variants.
+
+  * 3/3 does the same for -c/-C, so that all four message sources behave
+    consistently across the plain, amend, and reword forms.
+
+As in v3 to v5, -c/-C go through prepare_amend_commit(), so if
+the source commit is itself an "amend!" commit, its subject line is
+dropped and only the body is copied.  This is what a no-source
+--fixup=amend:<commit> already does.  The helper only knows about
+"amend!" and not "fixup!" or "squash!"; that is pre-existing and I have
+left it alone here.
+
+The earlier rounds are described in the v2 [1], v3 [2], v4 [3] and
+v5 [4] cover letters.
+
+[1] https://lore.kernel.org/git/cover.1779792311.git.erik@cervined.in/
+[2] https://lore.kernel.org/git/cover.1790082176.git.erik@cervined.in/
+[3] https://lore.kernel.org/git/cover.1795562078.git.erik@cervined.in/
+[4] https://lore.kernel.org/git/cover.1795867565.git.erik@cervined.in/
+
+Erik Cervin-Edin (3):
+  commit: write the --fixup subject the way --squash does
+  commit: allow -m/-F for all --fixup variants
+  commit: allow -c/-C for all --fixup variants
+
+ Documentation/git-commit.adoc             |  22 ++--
+ builtin/commit.c                          |  68 ++++++-------
+ t/t7500-commit-template-squash-signoff.sh | 117 ++++++++++++++++++----
+ 3 files changed, 146 insertions(+), 61 deletions(-)
+
+Range-diff against v5:
+1:  ebae1fbe05 = 1:  c509c6f12f commit: write the --fixup subject the way --squash does
+2:  051b659965 ! 2:  70100e5c42 commit: allow -m/-F for all --fixup variants
+    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success '--fixup=reword:
+      '
+      
+      test_expect_success 'commit --squash works with -F' '
+    -@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'invalid message options when using --fixup' '
+    +@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --squash works with editor' '
+    + 
+    + test_expect_success 'invalid message options when using --fixup' '
+    + 	echo changes >>foo &&
+    +-	echo "message" >log &&
+      	git add foo &&
+      	test_must_fail git commit --fixup HEAD~1 --squash HEAD~2 &&
+      	test_must_fail git commit --fixup HEAD~1 -C HEAD~2 &&
+3:  9ab3665cfc ! 3:  63ea058280 commit: allow -c/-C for all --fixup variants
+    @@ Commit message
+         entirely, as -C and -c are already rejected together by the check that
+         groups them with -m and -F.
+     
+    -    Helped-by: Junio C Hamano <gitster@pobox.com>
+    +    Helped-by: Phillip Wood <phillip.wood123@gmail.com>
+         Signed-off-by: Erik Cervin-Edin <erik@cervined.in>
+     
+      ## Documentation/git-commit.adoc ##
+    @@ builtin/commit.c: static int parse_and_validate_options(int argc, const char *ar
+      			fixup_commit = fixup_message;
+      			fixup_prefix = "fixup";
+     -			use_editor = 0;
+    ++			/*
+    ++			 * The fixup! message needs no edit, except with -c,
+    ++			 * which explicitly asks to edit it.
+    ++			 */
+     +			if (!edit_message)
+     +				use_editor = 0;
+      		}
+    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --fixup w
+      	EOF
+      '
+      
+    -+test_expect_success 'commit --fixup works with -C' '
+    ++test_expect_success 'commit --fixup works with -c' '
+     +	commit_for_rebase_autosquash_setup &&
+    -+	GIT_EDITOR=false git commit --fixup HEAD~ -C HEAD &&
+    ++	GIT_EDITOR="echo edited >>" git commit --fixup HEAD~ -c HEAD &&
+     +	test_commit_message HEAD <<-EOF
+     +	fixup! $(git log -1 --format=%s HEAD~2)
+     +
+     +	$(get_commit_msg HEAD~)
+    ++
+    ++	edited
+     +	EOF
+     +'
+     +
+    @@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --fixup w
+      test_expect_success 'commit --fixup=reword: works with -F' '
+      	commit_for_rebase_autosquash_setup &&
+      	echo "message from file" >msgfile &&
+    -@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'invalid message options when using --fixup' '
+    +@@ t/t7500-commit-template-squash-signoff.sh: test_expect_success 'commit --squash works with editor' '
+    + test_expect_success 'invalid message options when using --fixup' '
+      	echo changes >>foo &&
+    - 	echo "message" >log &&
+      	git add foo &&
+     -	test_must_fail git commit --fixup HEAD~1 --squash HEAD~2 &&
+     -	test_must_fail git commit --fixup HEAD~1 -C HEAD~2 &&
+-- 
+2.56.1.978.gcc9bcf3eaa
+
