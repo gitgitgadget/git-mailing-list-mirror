@@ -1,89 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650976;
-	b=CKghrCL8emGw8YgxpupJrRB/xqy4o0yHBcYChvjHJxUrD/tXUZVrmJWbHujkq0m6dQYJ
-	 lgyJyaRFi/cUzdkejH97uKBdxqmuE6JWxCBIJ5I6Ffxo688RC0ov799t2iNTbF9RkXCdd
-	 W6TSYBcrKDPaxoZUKIGIMdwWX7pIAHMJR3hcf5Fk8vAlepKbESfqSaf/62PlGcnVcyn2a
-	 7IVmvJBSbtbeuN7ej0Ktb1oWJehcghi27nb9ZjGkw+LGA3A9hfcSL1PbFQwEGuD6XAuc6
-	 cEWLSf8TQG4bu2m6Ff+QnY4vP3K/W5FgGLWcg+z8QcpCC8JueOn//Jj8ZAKvdspZkKw==
+	t=1796652224;
+	b=jVPVLKr10IeFoPh1SIAs3tf/GBq08tkXhBl28iodtZmKLEVfAVUvJHAGxjCC/wytwpcu
+	 UbMEhq4rAyqdPJAkoDhtFdLD8vhPlfhsq/Nl1IhZmuds2zay2e6g8Z9RaldXiq8uwWMKb
+	 asj34NhmGYSOZjI+nUPLzRFkWeTpRjU33G1s6Yt91RXT2SMFx/tjQxARKVvQRWgLIySGD
+	 fDtPEIc2QhkWtq/KoYexXJV4GkjaJEHwkhjf5eTNkZHe8cAiyYgUP9uBBcwSbj34EswrJ
+	 KDKL8+qk+HQB1XtEXpQ2ZB0Wr6lJRZY4f8c5vSHVIUM0s3Od8tc14laCdJOMSvKVjBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650976;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=PX+6iKx3vNwSg66H3EFpi+hXS9BCw0s8GCupfWPeLM4=;
-	b=cK1I9z8j3iMOSiHv4TQH0vcjcVAZsAmjs1Xjdg1w2uihoPAqyYzl4dF5NUgK5CikU2pr
-	 8Xol6QHFnomasHz6hK9LnRfLblXSW+BysR72c69th2JXay8xgpd8JH+0DT+69Zv1Rx/3Y
-	 OF6SfPMa+pbWN3YEKP2Gu8HJFDWRylfPLvZf7UTA7NEyItpknsDpy2T4mvgwcFDQnwt4T
-	 tP7G+GfFD1ZpQPgtOSSswsIkPjQVMNJLxUtjL1B/uXyN2kvUwZNrbVyDirJnmDF01MyDf
-	 34BB8xfVsxVA+l1bR/BOhiWfesWmOHwYPopQjtgwbWDVUAqoNJt36L7+prF3xaUhI3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652224;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=yegatLbkooEnWmPNvXkf11f6TEpPJfbRnvRWTA6O1zo=;
+	b=ghLSRpvL163Q0/WsKtO7TF2IK+ixWMGbTRAGbwmcJuB//MO/gqXbaOF5zHETBwVruzN4
+	 GkstdyGogjC82n4AbnuGdGHaBA9tZ3Qt1d61KjEMKswrxbmAe6vLnQJSgyG6DOffjz5gB
+	 bb8kBaY37/gILkvtWUMnLKDx34fzLG8ig37xk7mf7kX7NGjd5EGLpp7UnZkaBw2S+Isn7
+	 bvw9i2ky35T7t4ZKwxiFcFwKSgtRiiCA2JXJ8sKReJOhRh65Zr+BROEYxqAZAB5twN3xW
+	 BQ6tNlRQ6a0g4WwPlCzXpS0rsM8N0MoNaCR+n5ZAr1Jf8elOJ7V7DnPHc2Vd4HcIHWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAOQbRs3;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=F3s0R2bt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XKoRD2Df;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5C3606A696
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 13:42:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5C3606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F665606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 14:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F665606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAOQbRs3
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71ae5389c00so2038651eaf.2
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 05:42:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796650972; x=1797255772; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PX+6iKx3vNwSg66H3EFpi+hXS9BCw0s8GCupfWPeLM4=;
-        b=LAOQbRs30FoZmdZv4C9OZuoN+dnsJExUMMO33Sl2jwiRgvOvKmtYSr73513/vTInbP
-         1UhmWmtIfMC5BT7BT7GtX8PHnjK/BLyyVxhrDKWHk9uHABx7L53LmEf7C/EKkHQjSGJ1
-         kIBnqRCq7kMpOHD1sd23gK9UGWRn3EF/dtqXgrkEuZwnI9V5OloJD5f8mZZFsuPaAJvl
-         wId0JExjBNkRDR9K9GGVEDJkmtJphDUlsBSc9k6Q67JMi/SWYCHgKGNgHhBIb9M7kKMT
-         7TE//ekzYRnd0CIeb7+XIcKsTJ3CNE510F1ggRXKF4TveqGy0Trph+GaStkWzYbTcYwh
-         TxDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650972; x=1797255772;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PX+6iKx3vNwSg66H3EFpi+hXS9BCw0s8GCupfWPeLM4=;
-        b=g+aoYQgl+TBp5LPBbCzEUGJeP2tTfIV7x9X/w7SQ3kcjGfTdn5P1R/2CUkzxKY5SpX
-         8nUM6/XTzRbbp+SVjh5j9x5zdt2kLvpfp3nbArY2CgS14Frt4x60sWMIIyV5hJCj6FDD
-         o1bqQICuXvcoWnBTQ57uHR6v9LIRDg7aUc8ehchgT/z7QoX6d1bwQL+/I26j/CB6Z0UT
-         0AAQJKKm/oYT/nAtFqLw9by1dPcRIpiPBmBtXFJ1fbERkDpGyXSi+3LuI3aMz/M53saM
-         iFdeszItXXDtFfwirs0CDaX7qev6zb3sNo6aqsQhvdVCd6YHKZBTBGx3B+InmTzqPotR
-         mziA==
-X-Gm-Message-State: APuU4Z9sjVnm21LLege9uf65ANKQylJkC6Gd48v1NXNc1m3fxBh89qbx
-	qMT1HD57DI2mIR4H+3ypxXCsCkrPXgy0gcQsMPM1+f4csURN5TA+jOQJ+c+Ezg==
-X-Gm-Gg: AZFdTZeZfUYt88KwnUqOlWpGiPS9Cwo9ZEuQzO7wVu7l2eZwl2reeiNKSKPWjD01JvZ
-	LrQ0X1DZftgmk1gqfbdx8nJWrRpoBFeM4Vh93lYByoRtFoTsL2oacz3UzRNNpi2pUWwieq6B1rM
-	k41AsWdOD8rrMacPxzRCuHk0qd7X8qs86tEwr9nJodpJJ+20wbmFb/uwxMzFZ0stUmJGyI5SkN7
-	Bt3K9DSH36mAsvhCcsYNvODxy33izj+UcEgQ8l6wugB0/G6s0cWmNBSX0mA/CCcMHwZF5OBQJib
-	cvSJsMHUwV6VJ/7s4uLJY7Siy80NRHnGbvgzkFNFSncEv0oJwpderv3SGLjD0EBZoMpyR86QCcX
-	O2xn7hE7aDG/JZqXnkOjSw/C1V0jK3DX4HMBYcq+/8BB4ZvEUoTTH3wfODMcBHzciPAyb9dG62q
-	KUzxbTx5lp699Lcs6XFgN3sioRlxITncI1Si/pqiR3QPM1YF98SUJ6pUN72ROA1qCeW1Oba4B9/
-	t3DiY7dcThkjw0bYtVFFsixV76qe8wrhoIxJzH1zsyUzMo+4HI8d74ESrAJlzLBunT3c0i9o7A/
-	mG3ziwAUTWqVF/qALBXlZxMTnehRaa8=
-X-Received: by 2002:a05:6820:5044:b0:71a:fb0f:810c with SMTP id 006d021491bc7-71bf21ad7cdmr6487458eaf.63.1796650972358;
-        Mon, 07 Dec 2026 05:42:52 -0800 (PST)
-Received: from [127.0.0.1] ([40.124.152.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beef0644asm9562073eaf.1.2026.12.07.05.42.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:42:51 -0800 (PST)
-Message-Id: <pull.2351.git.1796650971270.gitgitgadget@gmail.com>
-From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 07 Dec 2026 13:42:51 +0000
-Subject: [PATCH] GIT-VERSION-GEN: document that we're in the v2.98 cycle now
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=F3s0R2bt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XKoRD2Df
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 4E95CEC0300
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 09:03:43 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 09:03:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796652223;
+	 x=1796738623; bh=yegatLbkooEnWmPNvXkf11f6TEpPJfbRnvRWTA6O1zo=; b=
+	F3s0R2btC4dHTa6vK7gbcZaUaHXdVhpZ2EbO6N7Qn0vRe2aIwKfoNjYywWznSbYe
+	1p5Ha0n/HMiR9y6KZZA4kxnmTl2SyOwBI55ZlbENMMJ7ErRTyba7lFdjcbcPFxaK
+	upwhlCooIlUgu3tMoiHBvp7cUPWLaWD6Pfd8zj3WvUnAZi6zDt3uF9DkwkKpLZov
+	heTQPpL6C0u7GmLBrKbfCneLIciyNkwR2NOb15DHc61lGlaVComBg3/c+pEazLyh
+	qGzoimKbDtPXBsXGU9JQB5ZBFfbYh+mtpioewlA++lXm/PquNkYsoX2pC/LoDAbV
+	FuABI0orLjEVhwIzYzW+xA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796652223; x=
+	1796738623; bh=yegatLbkooEnWmPNvXkf11f6TEpPJfbRnvRWTA6O1zo=; b=X
+	KoRD2DfBjeOCf9l0CibqfuosPA7nQx8b9VaEHSCvH8/zdBRlH94CO1dkMWYdnMMj
+	E8MHYf0NjQXEEvOy9sebCTow5uJL3asDi3gQ+TUMvwiNzTp2ucXvNfJdVxnGdRsT
+	CszBs2FxDQceqf+JOInJf4wEPiA9+ysalDZSum4Geo2GLo/nrQO1lPy+NztTG+Om
+	eLZqPaYhIDcXMfRPkwc+FAkD2khS2FBlu3ypvu7aMviD2xjD2w1RTCt6bHvpFll1
+	og9x9z1vKvU3EdLehW6LJ/QmTWPto6rcpCMY8l0aWfY+IjYbMqTyKfctEochLJSB
+	ch8/PfJHIxc0Qy486b4rg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796652223; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:hezarf3e51L99aOrHBqsSqQBwT8d9yLaZTbItg3ZCJ8RkT0
+	iD2lCWQXdWC6E1aw2DUjOwcCNcYZWz4qw1TUJzu5fBS34hBmKdzZ0fmd/zXnss1x
+	bwduq6+yNa6B1vBu2NPPlAcrbsrEBByI5IiSdcmWRc9uOdB3Eu5s/21WrM+malDc
+	7OTCU72wtcer1ccDVzuftzb8CpYEoxmXafS87MHNjcOCQxYsm+nRkIv01ZVtGY48
+	z5R9gdTvLHHsnr4ypYDv3EvMrPneyJdtEfdsCCZ+jF1CXa3pPAsNpFb9N1GMjbjb
+	ANslnBUkoNm2XVP/qVMP+fT0j11SsWZ2p03rhPw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:pkOqvP+bU+ooF3G3Tb9WbknCtQzZ3Z92mxFOaaXM9KU=:DtZFRVfsttL45rXnP6IJPWsW2MtJNU4KFDJUXAA1gsY=;
+X-ME-Sender: <xms:v7wWa1EU3bK7QKLrEOvj3qSxlUnGhWydTk3K0AgE_yy0sD3ddkPuoA>
+    <xme:v7wWaxxk4HJjpIrVwyqiPJJDRPkGjjlg0HYcyY-Jqc_qhzcL6Vp5E8IpcWoHfg1WQ
+    xDY2FriyzuZ031jU0ohkZapIkdQtbRuecbec7v355hoa5wZUFD7HsM>
+X-ME-Received: <xmr:v7wWa0jQyUnplMXUgTuB9aNdTXF9-ad-W8cuPDKB50g-CBdDW7W2gg>
+X-ME-Proxy-Cause: dmFkZTFmmlN3l+vBbY1NSYX5JxbxUTtmupEEcvpRib289lAuCutuzwiC8rjR4nbexn1DbW
+    IZa5ReJjKe1x6Hy/QQDryGDfrJw/xJYC6yE0p+1v3K4AfNlWYXhFMePs7LHXYHApFGyUGv
+    Aqcb3ZXZryX7XXut+YtBugitG00gsGVQEs4cIa6aTFSImoCBOTgZDhz3BQK6taBATR9FPB
+    6VM7g9Ffljc3CoDBUJfv9EExy2JZAjUlSmfdp4Xn1wiSTkVLD/Skivhp6GQdbBD+Qb65FA
+    f8/m6TnrNfor01u63k1ARzAs7NjlBXJTGAnScGQ2X0QU+5CTExA3arOi7+xRlvmax6PyER
+    gC3VUBstCeJS8EJy1iZssmJWae35NHPMyF3VOUG9uJlo0XlsV4/adlnN5LVB+jMmat+XyE
+    UhuIgI9tU2D88zD8aYydcV0GswIfBL0943ifDxwgfrPfGiNW/vPoGlOIw1cmvXTh+ERnji
+    JTdy2B3UyIAj5gLxEX4YijP7i3pS4La2TMoneodzVn6zQMLBMTDNDndT331h/cESuOIwCX
+    j13sWww8OSRRkgPkGcJzyYj00hvArEw7I6SgxQxc2w8N59ZeiaWYkO3gpsRS21kE7DNT5j
+    /zTrq0JESLHGuIpg7POljNBCe9/xL3lsRE9Np+RusSAtwDByN57SpJ/YkqHw
+X-ME-Proxy: <xmx:v7wWa0ziOBftLlcM_hPD9NW0hlRND4bUOi5_YB4cACqnxXL1N22pPA>
+    <xmx:v7wWa_Id-u4hskYeWClJHRqtQPRwZlncgX5tZh8PGKQIAIdoQHlHOA>
+    <xmx:v7wWazStD_k2dUx_kzNUsZgbmw1-c1XC9JXLAguiQrRZFkqcQvyeYw>
+    <xmx:v7wWa_qADFOKnphX4tEeT0KQ9kROql1iBHFWElKbFKc1kqjBexM1CA>
+    <xmx:v7wWayMeQFlp_PxvhrTEkhvY8lVbuyps0vlBuMGQB9tJnDSlpEI6Ewni>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 09:03:42 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 357d5cf0 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 7 Dec 2026 14:03:40 +0000 (UTC)
+Date: Mon, 7 Dec 2026 15:03:34 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
+Cc: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org
+Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
+Message-ID: <axa8tpQuG4HCM8lJ@pks.im>
+References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
+ <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
+ <axafjZuL5afOfrhv@pks.im>
+ <CAPT+ZcrHu1ja+mCcOXEYW+biCHO4BO=Pd0Or1E1p-HGqMPZDtA@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,43 +130,24 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPT+ZcrHu1ja+mCcOXEYW+biCHO4BO=Pd0Or1E1p-HGqMPZDtA@mail.gmail.com>
 
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
+On Mon, Dec 07, 2026 at 02:40:54PM +0100, Onur Gündüz wrote:
+> > If there is a language barrier, maybe try writing the message in
+> > your native tongue ...
+> 
+> I find the tone of the feedback unnecessarily personal. I would
+> appreciate constructive feedback focused on the patch instead of
+> speculating about a language barrier.
 
-I just noticed that some VFS for Git validation failed because
-v2.98.0-rc0 did not set `DEF_VER` to `v2.98.0-rc0` but kept it at
-`v2.56.GIT`. There is but a single revision where it should be set to
-`-rc0`, of course, yet the "major" version number should still be
-incremented (by 32, in this instance), to reflect the current version
-cycle.
+A language barrier is something that most contributors have, because to
+many folks English is not the native language, including myself. So it
+is not intended to be personal, it's simply a matter of fact that many
+folks use AI to help them with the translation. Hence I pointed that out
+specifically as one of the cases where it _does_ make sense to use AI to
+help with writing them.
 
-Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
----
-    GIT-VERSION-GEN: document that we're in the v2.98 cycle now
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2351%2Fdscho%2Fbump-version-number-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2351/dscho/bump-version-number-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2351
-
- GIT-VERSION-GEN | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/GIT-VERSION-GEN b/GIT-VERSION-GEN
-index 5ade9ce07a..c45c37b87c 100755
---- a/GIT-VERSION-GEN
-+++ b/GIT-VERSION-GEN
-@@ -1,6 +1,6 @@
- #!/bin/sh
- 
--DEF_VER=v2.56.GIT
-+DEF_VER=v2.98.GIT
- 
- LF='
- '
-
-base-commit: d33fd98df5ded28b9e01411e3a272517291825da
--- 
-gitgitgadget
+Patrick
