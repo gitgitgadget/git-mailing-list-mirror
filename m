@@ -1,119 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626759;
-	b=IuQThZaZWBY0ltg3/uWNwTf4exjBhowSDDi0q1yen7HQjpfLp9kihkYqFb72oX3OHFhf
-	 Q27HXPDB4HaXJ7QsY4adnz/o5V4/9kCtoiOLEUTPzVhyFGlfXoN2oVtB/TUOe2pNi0e8m
-	 bgsaIL/IQsfu1knwXY9NaHqtvZYrGafhkizJ4xHWnQwdDVfZBjaoC5BUnzUydXRWEhN+P
-	 gif0v2BIi5HOw3jMlIn+hxtet5/VIvjmMbMtptS9rFVqhCV3Ni0mA0jc9kyeGvOzwl2SW
-	 toxCLDoXk/AzYRZBAf42LkSdqBQrEBVWlaKqMfc1HRQYmDYjGWsOcDTNULilBx+P19w==
+	t=1796627306;
+	b=yapmUQkfahS88pU7CmofUorg4QnL/XK+HFOKrvd6taypD3oSr+OI06tqKtfn2f/3fLcZ
+	 tL+gTCKD4ufmkFo/e2qyM7JZwGPMI8BFuBeY2eEYi4cooql6lJkz8nOEsw0lS7Jop5eYV
+	 7Y1vs6VdeEcOfmXruweBb4Hnq7wpLSv9mqoHk3ZtMQQhkxUlDyfJ6KCFg4tO9DeUykQXM
+	 1wk7MrAehSWqVdDoqYvJKs1exs0qnwyqEWUUr+4KivU7bvtORP0/07+PcqFZv6lUlXEF/
+	 d1Me1cTfXx1lM6ZmCtf1aLxC8nGAIEA0y3ax2dbr3DvLB3xmtZ8zOtd3tolLlX2Y+Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627306;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dkGL8hjhgN4y4vkmRcvQJsxnvdLgXSVRJ9sxc24Izu0=;
-	b=tHztWlf90CpTAt5Wz5zQH7dpoNi7BrEfTqu014KeCEnQy/S52XtAWgj+CFvl0Gk9nJQG
-	 0SKylKFHmSTWHHo6wsohhAHsqJHw6ccWswODKdXrwZFh8ZDsKPGDTaTOqHWpG7flSUFmY
-	 9qTdHvmxcskc4TMPvART5IuHjgDPDn2vGgO5qHxgnHwLqRN7kTPx/CW1Z1v4nS1f0cXAS
-	 UdOYkwpLK1oRoUfy64SgbQyia5jO9ewn+Qawj/XXEqBttwTYCtd2FGxlmCIfw4NQmmwDZ
-	 59ZSvtxSAVgAwGSY4nM9pInExitkjvKXYKoNP1d0xeQC5zZ6u2CJCFHsWcbHEoGH5eQ==
+	bh=2iPRg8qduBX1SbCcoudqz1F5i72wOnLQDG5h3jFdNC8=;
+	b=V1bEhuwHXUIAKnWN3AEsYK7IzenWoVMGRz3FIrlTdwdpqzAVvRd74P0BOSRQph7QnxrP
+	 Tjcg1IoVcaLCUvT6HsJspUmG2+foXKUUNF6ClQkrtBpMli2NDXfmPqNQcXRKjtZBOS6Re
+	 wTx/aH1onaS0kTDhsSwz3H6DCWH413X5jx/YB1802JVuP3L73q3kCEfbyU+GnEhLGV+57
+	 40OFRQckllxj+sr+lJVRoi7jn5ndtODoOhOJMnynqHgmf8Py9eRfwlRy/16H4PEpRWCll
+	 YH5VTknLbU448oJ0TMTl8Mpk6jpN5Z/ofPXO9ACy6yfe1BwbDj+gUGGiJXofUiVdk6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jQnYQIGK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=db5zbLm2;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=SnEHDBhC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="ONzaAE/T";
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225CD606A321
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 06:59:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 225CD606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D76F606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 07:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D76F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jQnYQIGK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=db5zbLm2
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=SnEHDBhC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ONzaAE/T
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 35BF11D000DC
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 01:59:18 -0500 (EST)
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C519A7A00DC
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 02:08:24 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 01:59:18 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 02:08:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796626758; x=1796713158; bh=dkGL8hjhgN
-	4y4vkmRcvQJsxnvdLgXSVRJ9sxc24Izu0=; b=jQnYQIGK/46leYjQ4dQKNS/cTH
-	yRDjfC234cJA83WPMhTfMHxFT7VcWikEDEONo1cKliCBSKewuwupR2RfvGomC7DZ
-	/fHRKBo+e2lfuAhz08b5ll8d3vPId0ORiv24YOJ1X19zBuksNsGIJp4bCEAnLdOE
-	ron+7CtGbD8szQMZqE726xa67oA9bIbUQCO2k83M1AUrpMVUnbAB4vlyr3QvKYB9
-	PJp8+Z6lnT6YPXR12Umeq594qPQl++mbXVvLVL7AI7A+e8L73gvtyTt/YI6GeHmt
-	r1SFyjsbkW2mI8XIYHmyRLDaG7lrkA2La+xcBy26TGts7IZ3zRXqBOZh7PkQ==
+	:subject:to:to; s=fm1; t=1796627304; x=1796713704; bh=2iPRg8qduB
+	X1SbCcoudqz1F5i72wOnLQDG5h3jFdNC8=; b=SnEHDBhC4jyFslJvX2xdJsknj9
+	cLGrfYfNhTS7r8L7y63UvB2ghJU9J6g3Gmz7zDAM19Q8UCsDe9AXYKdWJ7aVkPfs
+	q5HQ/aTZ5bYqb5nW6spid7sX4MO4+Kbfpq+9KwsV92HnAnSWRUcyhnv1gcaFdiaD
+	BsYvNHMmXqUXLspG/DvZbR8xKic3BKwfF5C44Ge5vvh5SkNr9KBwwB68TyDVLYOK
+	9sZDhps6NbQbsNmzWiXjVBZV3N3OIa3n1GY2vKE9Ts+mClyztNGJahAC5xKxGoS0
+	3tgLpW+/meT9XVZVuT0jNwqTO9yEF8ac0hgIXn180q9hm9cB6K2hKGSBUcNw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796626758; x=1796713158; bh=dkGL8hjhgN4y4vkmRcvQJsxnvdLgXSVRJ9s
-	xc24Izu0=; b=db5zbLm2DA5dLu3aIL/QvrdiB15gYzsvzTOJIwAF0m1HCY54oan
-	RQHXKt+THtz4c+jA8Wg20XU6HCTjxX7/DP3wTBvMoPR5YqNX58YVhZcMNOPvbt1M
-	Zk30fE7Xl1w3Ch9ZvUst/1OqltV93jHQR5/ubvX5dGzywEWO6UgjfCsuO1pUH8qa
-	lvsV+K2HYPK48jYwbdFtPuSkXF60JKB/C7OYYskQTDFdX/7rl+pwXNHyEYRTx821
-	0nb8Roz/IAl7wNqdCxqxMG/y5798C/aXXFE4yqy7uO2m5/RbkbEQpHUM8GD+/58t
-	h/v2RAmzilI3aSGomSkGigPTRMpMSl2ZZmg==
+	1796627304; x=1796713704; bh=2iPRg8qduBX1SbCcoudqz1F5i72wOnLQDG5
+	h3jFdNC8=; b=ONzaAE/T+49c8ulxsSzlSTfZ4w8PbY4QcB+aLdRwMfu36gkTzqJ
+	kSjJpEP6Z9PIgvp+RnR5rGcKxRLZV6Ssu/pNGCx9DMLwRbxpNK7CgyXea4xiGtfO
+	X1ngHTnIBE4vxeEJPRDRTwgrU19fhw4Y7i/oxvb4O9ZqlUwm9NzDCDhqI6SlvNv0
+	9TNN6js3/DTo20EaW+5CKf0vnRukUZ2XxH7u6XQWAC3SvlaG7KPeSB7sGTCG/tqg
+	yGOJkdwjTEApjfTItM25F7uJQeyN5T6khjO1ZrUHpkl0Z8wRGvObtQ4oO0E0YvqN
+	LRjiURLMVaRghYSxGpa7GZsYWa01+Es2E8Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796626758; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796627304; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:C+wFbXpeox/9GtguVdW2kGJ8O6H3sH5PqJO7Cok8/Ud1y7L
-	43U9be2OUQqq+dZG74Uky+xx3JNovESaVvGYdYUesiBN3sb836Se776HgK8rePb/
-	ChkQoLMo4/p6V7QALFLZuwRU85g1FMiP2vLaiB5vZSRECf7RZN8+GjNdrppXAijv
-	Qggqh8mB1xlGH6xENWDmjcFNgtdTEdqQxJ7yyKZ0S9uzfQrhlG4UmWTiAQQLww9/
-	HfSAMEXJK+q8X3cR0jEg+JZdQhF+ZJwlP2MGDbsTMl5MvFWJCacn/kGn07xC8bbz
-	3Rx2kx2fxk9zNh6fyJKY3JtZJIiq0iTS9q+3s9Q==;
+	s=fm1:rsa-sha256:Ev1VCP4RWSsGgVuOKw8DsRBW6ifV7E1fqOons0dIz1nBQMl
+	FtOHOaZWURvVuYLcyW4OPrIe5w/nEV/ixWt6QVaW6rynzdhBsEuKLZvYSdpcyLY2
+	qYoUzjCf4uxyGuNEpDAt0vl+x3xeI+g3WOP7BkILwCBHDjc/ms5949o7mqqDULv3
+	KgH5xZ0eJnjRCZnS7+v8F4dMnaHmW6Mi/ruKQEirDgS4VnbHpeTjAopMzzY7L/ni
+	gM6Azj8ytcuMAg9jX1LHMdtCNj9ASxEZ2NLHyFluI6hXcXdF5ras/N3qlC4sbFGe
+	sl2PJa6ozxiRR4gPiHbZk6qX5CUoGOp+HORekJA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:s2nnswc7cStCoT6vTOwUWbmGOZSomM7D/rp3iBmoPgY=:QDTLw+3XolQHZaVFC4FQEnMg6PjwkXjSH5Ad8rW3Tos=;
-X-ME-Sender: <xms:RVkWa7DXHgIyiFae4VuUC94BanZOmTXlEUzgIg5pMuphaotsObUarg>
-    <xme:RVkWa4_t-8RCH6yZcsT_dAEX5-PJK9BYOyubKn3wFSKCmxR9o9HErf4-FLiMnC3Fm
-    K12Fq5AzYZdhokFRwtrnwm-lJOVKAAXP_cllOBFSXCmiZNXLvK0t9U>
-X-ME-Received: <xmr:RVkWaz-oBG38RlPX5rfgKg0-7drN5yPSAGBmHp9xXV7up-TqRq1tFnJ1VcW1osOmXIE_iSA>
-X-ME-Proxy-Cause: dmFkZTEuG4YFWk+y2PKpfBMOhMWR1ftgW57Pzj3KSERuVwGx2JPnlsLOd9wVmrojDgljBY
-    baC4KAjdhKjb30Q4EjAjwq/Kd7wmtHvhJhe/1fkgT5yeA3NpwSdfON8pmdK0Fw0WOvBFot
-    4qEOU6zcGgLqayNNQBM/fZDGvsdqfgYhbB8a4u8gPZtyHGSEkVQ8Z/4FnfMkkYUkJ3bjE0
-    L8d9+8S7PS4/LJ6y+wJW324JfxWiHxVfVZW5JDXhWheSU2fgCuZCIz0v7SA3aYxrTgsrws
-    mBlTabWZ753quRfcoTehKpuzwQFbeJhM2JCD1tZFm0ppXGJkj8/vp42AO4vSZAxbc+V2KD
-    6PKOFM3pxoENivJBm9WfHRBt/JBGyZVDfptfEcp+Nba8BHpbdYMOAHSenKCUpMq8sQG3ZQ
-    SLPqWW4N9uKuWeRmNwNIcOYkRkVhz7GCE0v5dFFBfHgRtfiJ1qHfRaPHPC+mi0LMfMcK08
-    25E1e8nPh/FRCM4dMVVkTxE3YY8Yh5qUCM1gbrpCk6EGx+lTrvmjqsf8kulrEwWwIa6IKU
-    DZKYd+7HQolfWQlRcIBt42+rSvrXUF/fNk8jQmsGQcxaOtoL/V+WR3caBsi4Uy52OKKghr
-    gpC6aBf05ezVbAuF3KYlCqf7FHpvNBgrV4lJ/tll/5njALL5IjudhmlH3hcw
-X-ME-Proxy: <xmx:RlkWa3fAAj9QjiwzOB27URn91kM9eb8JIGNe13YLXsDm4EkS1uH18A>
-    <xmx:RlkWa0FYLFeLqFMmNxwLPyux7WPiiqn1uroWEtIXcla4i_iXV69Rug>
-    <xmx:RlkWa9d6qbnABGpApfOEgmFQE-jorffMMoKHB4w00sBZAeqjrtTbWw>
-    <xmx:RlkWa2GBjW9wzkUrF1QzU3JMhmXyE0xsh764_oqFJWKW_igv9UxCWg>
-    <xmx:RlkWa8bGa4ld7Jtos692NQ_K-RP0E-a-n-mGzktSrnqf89h2-acpb-G_>
+Message-Instance: m=1; h=sha256:FrZKNpj4NFCTlUxXnSpDosMaz0nav0D8xhy+8Wz00z4=:G/XUIZM1Dn+dos/aOpSJogXPO58f9syTPxtjet9+CG0=;
+X-ME-Sender: <xms:aFsWa5wZgbCoLpUvhbEjSYpPFjyDE_P_KJHBTNOVMuWTxlyGs32QZg>
+    <xme:aFsWawsHnLlrXT5Xee4k9aLDq38FVvs5wuL4C3RutMLg23dbR4S2d7RfBuAHl7ZCB
+    gmr7LRMd0rqGnrSLPikz4Q8ll3_phTwQbomiW6AwdPVFnS_1ewfV70>
+X-ME-Received: <xmr:aFsWawvqZHKwnP61p4bU9rxeyXbAwzF4h_3zE-ZftGbF8YnVcXC3YtTE5pjoCzmBXo3gTxg>
+X-ME-Proxy-Cause: dmFkZTGRz8amJOX/+J+XaW4n9hzy5Shf6kM2cNzJkvUlMlQmEsOMdrKCUt5Xl8/ITc6pAc
+    YNva7tZc6MRI3d91O97/bwVNXUO8diZFYTTePCQQQLAzNUdfGQZs6o9+0D958g9SZBldu1
+    xohxsWKAu6zfHcPAjZiamNROw8xaLJmLvJHdbl3Af/6EfYCgY20c14q6CuP5maE72aDY10
+    SFzSosN/Pddrk8KO9Lmoyfm+Pawrnla1U5WKeFOhvipl+Mpx0EY+JoLxZKliwA5e7FE4Sj
+    1MKUz2KagbdpHKULR35E4NeWd6owupHUPg2fbDE7r2B+dYj9Pf/rnDVfDRzS59QbAntpSN
+    NPIvNRWNlJv8iSAlQUKPeILAtaBUWaBpf/+DBqgPYTKpGC8BE3KZNiW6RAaQFIctUEdyHX
+    gsnsubpH4f6PCRZfA30RERBQ8xlvTnYF+9IKQH/N6p7M0Ew9uOrMz+MnWJQIL/oTacBnR/
+    Ta/VZ0Z+lUTxzI+NbZHRB/XfOQg+BgVEf1iPRire9aj6GVicSoBswcL0rDI7cW/kqMKNvP
+    hb4OT5/qvS7D+19iDqd3NmVCxCOYkhgOefgPIHKB1Kc2mgBH9t8kp2KlWucftDaWSK+Drs
+    owakErNgRhyblTqdJe4+RiHglCWmqDbNRMllcyf+MTu/v80nJ4X0gIC2SPeA
+X-ME-Proxy: <xmx:aFsWa1MMLJTlTBwNWT7i28Bpy-7fw6WMmfyo_KsboW71kYK71Kz5qQ>
+    <xmx:aFsWa-1MuWo_CjQBDmkweBOE5G8-F9kjKfbOuF4SQM807tqbyiCdwQ>
+    <xmx:aFsWaxMwEGczV_W2B8Y6KYXbliPVsUEiCGVWAIIO6hzpg67q15TG3w>
+    <xmx:aFsWa-2TbKY4gu4ygmLcdFNozjeNnOyPWADW3RhaF1G9i3OGDDg_sA>
+    <xmx:aFsWa8N6Yn_bLhpcORh5ttndKjpI8f4ySI8aVEvsXEp_q4dtB69Qq5qV>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 01:59:17 -0500 (EST)
+ 7 Dec 2026 02:08:23 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 018f5a48 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 7 Dec 2026 06:59:15 +0000 (UTC)
-Date: Mon, 7 Dec 2026 07:59:11 +0100
+	by mail (OpenSMTPD) with ESMTPSA id fb500d50 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 7 Dec 2026 07:08:22 +0000 (UTC)
+Date: Mon, 7 Dec 2026 08:08:18 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Aman Ganapathy <amanganapathy@gmail.com>
-Cc: git@vger.kernel.org, John Cai <johncai86@gmail.com>
-Subject: Re: [PATCH] reftable/writer: fsync table after writing its footer
-Message-ID: <axZZP8SYw2bzX0tw@pks.im>
-References: <axJjW4vzZnafA_z-@pks.im>
- <20261204182535.76118-1-amanganapathy@gmail.com>
+Cc: git@vger.kernel.org, Karthik Nayak <karthik.188@gmail.com>
+Subject: Re: [PATCH] refs/files: sync symbolic refs to disk
+Message-ID: <axZbYrwAgX807aSy@pks.im>
+References: <20261204183132.82882-1-amanganapathy@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,63 +124,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204182535.76118-1-amanganapathy@gmail.com>
+In-Reply-To: <20261204183132.82882-1-amanganapathy@gmail.com>
 
-On Fri, Dec 04, 2026 at 10:25:35AM -0800, Aman Ganapathy wrote:
-> On Fri, Dec 04, 2026 at 07:53:15AM +0100, Patrick Steinhardt wrote:
-> > This failure mode is quite surprising. I would have expected that we die
-> > with a lot of noise and refuse to do anything in case the reftable stack
-> > is corrupt. Did you by any chance also investigate why that's the case?
+On Fri, Dec 04, 2026 at 10:31:32AM -0800, Aman Ganapathy wrote:
+> With core.fsync=reference, write_ref_to_lockfile() syncs a loose ref to
+> disk before it is renamed into place. Symbolic refs like HEAD are
+> written by create_symref_lock() instead, which never syncs them.
+> gitglossary(7) describes a symbolic ref as a kind of ref, so a user who
+> sets core.fsync=reference would expect them to be synced as well.
 > 
-> I hadn't yet, so I traced a path through the code now. As I see it, the
-> stack fails to load in reftable_be_init(), which saves the error in
-> refs->err and doesn't print anything. Every ref read after that fails,
-> but the error gets lost on the way up.
+> On XFS, a crash shortly after "git checkout" or "git clone" with
+> core.fsync=all can leave ".git/HEAD" empty. Git then no longer
+> recognizes the repository and every command fails with "fatal: not a
+> git repository", which is misleading since only HEAD is broken.
 
-Okay. I was afraid that we lost the error altogether in the reftable
-backend, which would have been bad.
+Well, I've been lamenting about the fact that our repository discovery
+is somewhat broken for a while by now :) So I agree, this is ugly, but
+certainly outside the scope of this fix.
 
-> If you look up a single ref, refs_resolve_ref_unsafe() just returns NULL,
-> which is the same as when the ref doesn't exist. So "git rev-parse HEAD"
-> says "unknown revision", like in an empty repo.
-> 
-> If you list refs, the error does come back, but for-each-ref and gc don't
-> check it. So for-each-ref prints nothing, and gc thinks nothing is
-> reachable and prunes everything.
+> diff --git a/refs/files-backend.c b/refs/files-backend.c
+> index 1bdb16c0e7..394c85d9ad 100644
+> --- a/refs/files-backend.c
+> +++ b/refs/files-backend.c
+> @@ -2204,7 +2204,9 @@ static int create_symref_lock(struct ref_lock *lock, const char *target,
+>  		return -1;
+>  	}
+>  
+> -	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0) {
+> +	if (fprintf(get_lock_file_fp(&lock->lk), "ref: %s\n", target) < 0 ||
+> +	    fflush(get_lock_file_fp(&lock->lk)) ||
+> +	    fsync_component(FSYNC_COMPONENT_REFERENCE, get_lock_file_fd(&lock->lk)) < 0) {
+>  		strbuf_addf(err, "unable to write to %s: %s",
+>  			     get_lock_file_path(&lock->lk), strerror(errno));
+>  		return -1;
 
-Yeah, I noticed that pattern several times in the past already. It's
-bad, but especially in git-gc(1) this has a potentially disastrous
-outcome -- it's completely unacceptable that we ignore errors like this
-in operations that potentially destroy our user's data.
+Yeah, makes sense. We call `close_ref_gently()`, but that function only
+closes the lockfile without syncing it to disk.
 
-> You can see it by cutting the footer off the newest table:
-> 
->     git init -q --ref-format=reftable repo && cd repo
->     git commit -q --allow-empty -m one
->     t=.git/reftable/$(tail -1 .git/reftable/tables.list)
->     truncate -s -68 "$t"
->     git rev-parse HEAD     # "unknown revision"
->     git for-each-ref       # prints nothing, exits 0
-> 
-> With the files backend, a truncated packed-refs dies right away with
-> "unterminated line in .git/packed-refs", so I'd expect the same here.
-> Should reftable_be_init() just die when the stack is corrupt, or is there
-> a reason the error is kept for later? Happy to send a patch for it if
-> need be!
+> diff --git a/t/t0600-reffiles-backend.sh b/t/t0600-reffiles-backend.sh
+> index 26385aab7d..1aceb19bfb 100755
+> --- a/t/t0600-reffiles-backend.sh
+> +++ b/t/t0600-reffiles-backend.sh
+> @@ -580,4 +580,33 @@ test_expect_success 'deleting root and packed refs in one transaction requires p
+>  	)
+>  '
+>  
+> +check_fsync_events () {
+> +	local trace="$1" &&
+> +	shift &&
+> +
+> +	cat >expect &&
+> +	sed -n \
+> +		-e '/^{"event":"counter",.*"category":"fsync",/ {
+> +			s/.*"category":"fsync",//;
+> +			s/}$//;
+> +			p;
+> +		}' \
+> +		<"$trace" >actual &&
+> +	test_cmp expect actual
+> +}
 
-I don't think we should die in the backend. But we should definitely fix
-callsites to do proper error checking. It probably doesn't make sense to
-fix all of them in a single go, but it makes sense to fix the most
-egregious callsites.
-
-And as far as I can see, the worst one is `revision.c:handle_refs()`. It
-takes a callback that can return an error, but the function itself just
-ignores it. We should definitely fix this logic and bubble up errors to
-the caller. Same for `add_reflogs_to_pending()`.
-
-Let me know whether you'd like to work on this. If not, I may send a
-patch myself.
-
-Thanks!
+This function is quite ugly, even though it's directly copied from
+t0610. I wonder whether we can use `test_trace2_data ()` instead?
 
 Patrick
