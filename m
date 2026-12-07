@@ -1,100 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657147;
-	b=gS1SejUmIFyqA2YB6PZ2Aa0Z2q7Ye0jvPztfpr6cvrHl51WuwISDQsqPsinepKUivuJI
-	 Td3nsMLdXI/eYC2sdDFg1oYymKq/5LjVJxESHEvKDgbDeNBg6AFA4tB6y/XdkxBsjSSom
-	 kDXJ0/F5I0o297+YdtPiKpURvYlQ5Sp6/tnbg4HNWHnhWm6o82L+Yiq7ZLKqR1yQKKwpL
-	 QmLcF2+28HdOc49qE0JvKJIIzshC7lYNwhjW5wL9TotVpAuxuTd1X7LuHVi4PHVOoPqCN
-	 mc0FuKRdoLDGPtrplEBeoftMYy4r3DcIui2RLZtY1lqw4IgttCo74dgCBodjldwqhgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jTZbfJLNC1lCOeVqvToXXk2wlh3e/LHVg8l8S6kE6qg=;
-	b=lgUvWYMkB6wPN1FfrtnZJ7CMwjSYtm4jbsoTCT+OqzhbiDMHPS2nlMrSq3O8N3cBzETc
-	 XuWTYDTLX4Bc/fcWYARudAEi/JaAVnbNJfhV7ecF6s4LU5NztZ/SDrO12HqBkKGauB8Ic
-	 BRcTeeHerko9yT2oQ7fTssoDHHSNje28AAD629PydBDmeipvsAJ4ndP1oIV0+Ecor2QWn
-	 i6vUuSgxahPlxlEnQ8yYEifTNbOagzECQFysiCqxKw5a5tD3S4hpAJzpA1dtNnDtJ1ejF
-	 ziUPn6IfNRiZlh6kz61Ye6fozUaKgUmtg8D72ZGFUPihOk6/C17JkGJJUJlOk0XVHww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJE6a51T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657971;
+	b=I+9rS0KtVKJ+0e+2G7f5iIvNGS3Lg0b5264GfgTMGSxy7Khly0Vslf8zNMddDU6O4y6m
+	 RaNOMLKJ6gmENOM9HMh7tzvTuChiT3eWNMpdZY+V9PNjUjYYGwIyMnTyUETieECcciz8v
+	 96rfmpcWbZiopfI04W16y9RU3ti/Lhm3lpAXaPakLy9nrermervXK2eDfhci3uHaun8yM
+	 qQtj3QSORxiJKI5hHGve/camykLBDhGZovJ+MpGIsaBDnKVt5hCXrNpKcY/hd5XhtWRAq
+	 9gXNqKijXc/c6Z3N2qxUdXMujWDlz0mImOM8n/UmSQ5VoXDeMR8eZezZtK445Xfd70g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657971;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=YCFbs0g8SJOoyEObbiUsirTcFDs8G5+cfAF5Ps8p5ps=;
+	b=hubBjygJ3lMaDvK4qKuVqVjt5yLrvs+ueY6tfg8+wCaQHB17ZcbOrL0R0Ov/ttv93nZG
+	 i2SL4/u0YO8eB7T+sFpEaG+e76AcwachmRb7GANOCKj43DsTbbt07ZWPkU3a6YMnhH+V6
+	 JarpF1evcIs3MPtTGmTc0IUza6ZJEy/yn4hhxPWZQnqkaO2o5jgCZa86nPrIg/eS58y35
+	 lBNa5W2EnKgn7/PeX8NgVe609KrGyvxulEP7Im4sVtFeUlezbCr8malooT9PPVRPBNByt
+	 vg/MdQAskkKEGjkJ6pI+Fe3eWRzZcOWMtXiZVzexbeJM9vj5nQA096XK1KpeHu/aruA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="BQcS1P/V";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nydf8H4+;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03896606A336
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03896606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C062606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C062606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJE6a51T
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921e1922e92so35609776d6.3
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 07:25:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657143; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TVW7o5yqs4SOzZx3b8yPSreNGekEIbqU5twmUgJMJmCuVAKHf/D46h7w21pBd00ZiB
-         siqzQ/dhZHthxiasGF5TKhlg0uk7rDzY403o64TCoYqZjbQIudEErPgvNmzrugSfUHNo
-         F194mBS919lZ/2WqVv5cVVYhObby4ltWl6ggEdoKr0+my4NSe4cQxQmWk9e19RP1ahAj
-         6ffQp65/CLpMwGRR+2i8XF4+umMUlg7XLSqZlawrBMXXltLI8ztcFjjcbAet5PNR1MBr
-         Cy5eotZnxLatkyKdzEDY1jEenotOIvkmW5QTGNzq7ajLrCBmyR9okTOcfLq6s4rpCMNB
-         MK1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jTZbfJLNC1lCOeVqvToXXk2wlh3e/LHVg8l8S6kE6qg=;
-        fh=aMRqGdV0phLugIQdjhKQ9iPRDD9cpZw/VsPADsULVKc=;
-        b=dZaQcQTM1D0X7IUkUaQPqmKf58g8PU75ZoApyC4625Twh12CaoJ4Du2FRUBStJEXbb
-         3PwUi9m+ePdP7t+VNHepmtiTrLLVSH7W44M5FaUeo+yerlyItn9c0acVwJY4yqYQzqeg
-         N+KFapfs9M7dmNcqpSJFvCHRJwqe6ZTU6eiM56AxzFXxolVHXvkiQnvXWyOxZXApnuGp
-         Xwz8fquYsUBRt0aY3edap8BXfqZ1RjUL6goYcWGobkZmmGy+NY6mf0KK4Ic1owvheAjz
-         5GJAjFjHeKs77zYAK/y0WgancleiL+coK1/cRrl7jjidzGjkmkFS85UsLW7BRYiLB63u
-         Wfvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657143; x=1797261943; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jTZbfJLNC1lCOeVqvToXXk2wlh3e/LHVg8l8S6kE6qg=;
-        b=TJE6a51TAU2+TIRUSuaJLN2AO2SLKlYpbFWKPvvHsYJQNU7G2bhC1fCwxnRodWaLJ7
-         kGGAprhCnNPWFkuBM7/4yjkiIgZ5cH0Bc5BcwYYqeHt5vgQlcwiSpdYlJnVwTdr2HG/H
-         asI9nZBnAbAEbOOpwvRyqkOjpWRivZBSvC86PfatSyjwUs5GJXrEqP5uQkB6sGrWQ7Jt
-         zcMLBYjjS5fh+PxJp61Xa86VFO+B93JZyyWtTGE9JhlOv7JaJSvYAsmAnAKYpSkPRoZS
-         VozI3juJ6e9L4UE67XKVu8y+KaduKHn9y2OrMV0enwnnLARfc3KGtcO5CzW94og/K1Xs
-         VLGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657143; x=1797261943;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jTZbfJLNC1lCOeVqvToXXk2wlh3e/LHVg8l8S6kE6qg=;
-        b=dEmURzLGsYdagWtoOVZ6glAbjk+FBkizPbwWyCeiMe8ZbAyybLh1S6U4h34V3UIbgA
-         y1Xt7pxVQdbUE5Np9OJRu0wMorPDBnG50FGFOHdajUYnKD4lQ1AOF2wZrVfqT2Z9UX8Q
-         h8cKWbqt/+QtobQIoauxNurPywavSTCvXZ1DlNFjg0lt09dtNjjebRQYq+FUWQ3TvRyY
-         Yv+i8u47qhVAhorsVT4Ypy5bMSxyCMseobcm7diQ3tgmW0rRn3VKeS0ZYRC3g0zmwQ2a
-         a/8+FzHoGAijOKurDDK1xUr38mf4w+0Iy7k5ZKcYkdFwjv8JU0LSR6irWEWvLvn1q6EV
-         AmSg==
-X-Forwarded-Encrypted: i=1; AL+hErHpnDq1TbgnfEoDuEdkA8H7fdEbi1FPkTTblV4YWnQwumrNVsEuUloOe5G7yD26a8rVzMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpzg9cWfWIUO0TcTSyBf894Tq6jW5vH+9B6vePW//9pc9sthsN
-	z1QjwO2HUBV8XKbUmhuGx6y/LD9xUcvTj0BtDGfxGRFZuNJZUOsG7mVb3OsSxQmpAUaMNGH4TQ7
-	Xuv2Jj9XIkE50+tb/LvKUH2KC1ExXYXE=
-X-Gm-Gg: AZFdTZdGfapucccl2nR833i4UMNrj8zwxCzO+ymcBYj7wFxFNnuYFhzW9oY1vm8C+0Q
-	f6Vly8wxKLqmX+H8Ze06LDthpTYD0MCXTbLiiLlQSjsNdieYzzIHPv+odX4e82Od662KgqYx/48
-	RjSFAZzszDR1eC8GUJ6vgl3y86SeZqGUn9eFMNwnxSz5onDN7VmFfPLbzvNx1cKhZ1l3VdSalIa
-	/uwXtqNNvbbj2Wr3erLtRWJpYIeQvRgCLX3kAXtFsddCRSuQf7p5BcCpcxtsuijUHH7n36P/kQw
-	eHLXiKudPol0E21xnfDuBHXXfFzI11sNKx1IKNC/+SS5ZeoiA3oH7BvNMppg7Kg4Wsqoqo97iY8
-	VGnUfX3nzbbJ4NsJOjfsJOBEog5gajv562dfI5ynIV8fDR/sPU980SUNUfCSkSZCgAb7w7w==
-X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id
- 6a1803df08f44-921e269d0e2mr164874166d6.24.1796657142569; Mon, 07 Dec 2026
- 07:25:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=BQcS1P/V;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nydf8H4+
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 6EB1CEC0408
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:39:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:39:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796657970;
+	 x=1796744370; bh=YCFbs0g8SJOoyEObbiUsirTcFDs8G5+cfAF5Ps8p5ps=; b=
+	BQcS1P/V9ivpqI8p8v9j4BGTrpIjFksVWDAk6dduuufemyla9JymDZ5PZWcDSqhy
+	IyFg8aZEJc2w46vml0WHz+q7QteFdgASVyJWv1VIVpYZ+4bTh5J56Ccw3Uqmb9Mi
+	qoVNZ1RJHDRxOKBEYWDpw/22uH0u2THCs8vJ7KgQORh7biQ8nOgvkb4yp6dgC5Rr
+	uHJTrhexu1cvMSqvsRUEFKdygRVb1k2R6Q0hrNs8l28Ivc345a/Dx6XATzxJ0ho9
+	tPv4SOXJmRRKGLNnbK1ljM4LAIFNbfXh58YLbIueklqF+su2KCCTK5adm8EXteNo
+	rdYBeWt6oyHdlYsGCJk6Gw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796657970; x=
+	1796744370; bh=YCFbs0g8SJOoyEObbiUsirTcFDs8G5+cfAF5Ps8p5ps=; b=N
+	ydf8H4+iKXO9vF5woBSnNw6qyQBlq3yD+R2nrJD33mXYZZt7gtITIcYKT5+1QjR2
+	4+fy+/xgcRJxFVQYIQI9pBjY3KtD6P+w5qtTqCZ85D7vKaigjXiuhS5sfoPgmygY
+	wLkM/amYVK2NV2dNBss8AymmyvHT1CZKBVJ2cGU+G0dltl7nUIbGYRig2ggXOQ2y
+	70xFGkrcAPrkJT80b9F/50wWV7JdXGfsQJJ+axKWF2DXMJ3pch05H4DJhXs1EvHV
+	IxdZqv/f+Ru5U9g79bfrjfkwKcATpMfJ64tmphTO3NuHq7nzHjZOu65P2aPBoi4H
+	kA+7xG31EU386zWi/GTCg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796657970; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:rK4t6ms+Xpm9XiQNViht5JgFGrdyLD7l+bt7lRTyTdTXL58
+	z+fDUqvQyOPZUsuobaEnTs86soBfyTMVxCZkqbxZgwIBUMvMxFmfNahGt+qeDnms
+	Tbrhcj2M7f2fK/DIkDV3G+BfH2BQOBUmyG0LIW9Ass79nRXCun027GlTre54n4hS
+	TXXOM2ACBEPc9LJuEXw/fRb3DG58OG+SIcCzL+n3/khe9T/ODpQHhccqevI3xFiw
+	rOBMTcjA8ixv1Wd0Ixc0P+RqLmHBQH7+tIa2JHlBQgglbImo5Bckj5N+BlWhouoc
+	7y0zPegAmeEpCvdEvQyUgFM3dqs9rnZOt9snRJg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jDcUrUFyALqib7QE5aYq0uHpPTAFNQmJBDpr0e09KWM=:PYCFQ5I7E23tFwg55iDfS9Kqjlwtn4ywPc4EkytZRho=;
+X-ME-Sender: <xms:MtMWa0yqc11D8o-9XKrV58fJ2A1WDWDsbmCTtuT04AO5-BaJUSEgyA>
+    <xme:MtMWa_vBIU0qlAiu2v0UXsLNt77GNnQh2CoMt728sSBLjVYsJQoEAnexjiG_aqine
+    XNpsd0K4V7Td8hyCrW7kcmz9Dy6yNvUVQt-9qeJX7W8Msgro7lueTQ2>
+X-ME-Received: <xmr:MtMWazsiid2MFRaePvjQmq2fMpf3pjMJztOcp_0ESTHJ4J0L2KJiOw>
+X-ME-Proxy-Cause: dmFkZTF62+w7/yOvS99IwHGEVQMPPD3lLeiBR5HJf5BCxkJ/pPStHYw9wLC36quFKRuC21
+    /JQuseEKV7NyztxBUcUmDdgqMwAKTNviriJtdmAFCFlxcjHGS0hefSVN8RQjh6s87SIdSs
+    8T5mxFbOh6eKcpOzZc97QDbe6Ke9Zg6u6s2bxi1SBnvdZG2nGQlLUSHR8o//snBp9sjXgM
+    R6VD03U3ua5+Ey/SICwfNP3qfXl+UvXoaer3mdIYtFyDoOJs/Os9t95p2s8Oh2Lk6Zyet0
+    UQRzRzUJhJDr1vpL9JN+H4rbvC2AF4/+u5k4iVsIjrIvmsADE64TxxgrXo3JgyoRE2M3tm
+    G7hpTyZwN3Y2/m2UVbVyjwHls/qNsgoIAr/XXlKbUN1rTonJ/NTIV4sxO/3iLPnNBMY+oD
+    WIJG4Y5O+t9yUs46sN7OLGNK6Rt6KPhHUxMb7SBZ/mo8mcaZrVmoNrvloXaZO6uYbN+kci
+    CSRe4h0a7vRaVq4cFLeKyrgMDnMnFEJxa+E+qv0r59QMO3hNSy7M86KR7X7lF3zHjN+G42
+    7gDlsM3AFxuo5mNNTjclfw2XopNqa6zwkcTTxVSkYwYIrnjHdQFXtYoPJVD2VYum87E7/w
+    ds72DW1t0twFMrJJEDJjf2PjrXNK4PcvHDopuohg7aGLUqe91YtzscDu8//Q
+X-ME-Proxy: <xmx:MtMWa8MYUyn6lRx4B8AFeRuk-qmkZYR_u6vjXkQ5W8zUaYEnzjCh9w>
+    <xmx:MtMWa504xphEC2UUejICHx9veMw0bCCgvSooOQTzO4kp6XW4Xph3sA>
+    <xmx:MtMWawOqkIR3iHsd2Sboghya2uTOW8IpXLJDCPkz00-IK_6L_iOSKw>
+    <xmx:MtMWax0f7iyukEWCJVhOko-DMf8uiwXAyNgW8C8AQf5QpdbX8VvcjA>
+    <xmx:MtMWa_IBVG5Aq1_8hBcM4K2sf2ve5f6_HSZH7rOpCvkSeb-ngmYMY5dO>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 10:39:29 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 17325264 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 7 Dec 2026 15:39:26 +0000 (UTC)
+Date: Mon, 7 Dec 2026 16:39:22 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
+Cc: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org
+Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
+Message-ID: <axbTKo8ZLYA80rtD@pks.im>
+References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
+ <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
+ <axafjZuL5afOfrhv@pks.im>
+ <CAPT+ZcrHu1ja+mCcOXEYW+biCHO4BO=Pd0Or1E1p-HGqMPZDtA@mail.gmail.com>
+ <axa8tpQuG4HCM8lJ@pks.im>
+ <CAPT+Zcp-OW5Hpdz7iUKX85Cy=cRDoFvMurR5B8nNT_aGtZBfJQ@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,120 +132,30 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
- <pull.2306.v4.git.1796245612.gitgitgadget@gmail.com> <f5d3f717488009846965f5e759bc40115e15053b.1796245612.git.gitgitgadget@gmail.com>
- <xmqqecbt7go1.fsf@gitster.g>
-In-Reply-To: <xmqqecbt7go1.fsf@gitster.g>
-From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
-Date: Tue, 8 Dec 2026 00:25:31 +0900
-X-Gm-Features: Aa3M54pt0nvH0i1z8FoEOTl61dnUlTLWQf5pWsCcsEuo3Di7bSLzEV3pDh8QZGY
-Message-ID: <CAF5D8-ukjOWPbXiT3GM-D23n-6hbG1C9e3h2EHysomST1a_Yog@mail.gmail.com>
-Subject: Re: [PATCH v4 3/4] submodule: store settings in worktree config when enabled
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPT+Zcp-OW5Hpdz7iUKX85Cy=cRDoFvMurR5B8nNT_aGtZBfJQ@mail.gmail.com>
 
-On Mon, Dec 7, 2026 at 3:23=E2=80=AFPM Junio C Hamano <gitster@pobox.com> w=
-rote:
->
-> "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com> writes:
->
-> > diff --git a/Documentation/config/submodule.adoc b/Documentation/config=
-/submodule.adoc
-> > index 4c424017b4..6931888b71 100644
-> > --- a/Documentation/config/submodule.adoc
-> > +++ b/Documentation/config/submodule.adoc
-> > @@ -6,6 +6,9 @@ submodule.<name>.url::
-> >       set, the presence of this variable is used as a fallback to indic=
-ate
-> >       whether the submodule is of interest to git commands.
-> >       See linkgit:git-submodule[1] and linkgit:gitmodules[5] for detail=
-s.
-> > +     When `extensions.worktreeConfig` is enabled, 'git submodule init'=
- and
-> > +     'git submodule sync' store this setting in each worktree's config=
-.
-> > +     See linkgit:git-config[1] for details.
->
-> 'git submodule add' also stores this in config.worktree because
-> configure_added_submodule() uses repo_config_set_worktree_gently().
-> There may be other variables that are sent to config.worktree by 'git
-> submodule add' that this patch has missed, but I wasn't being
-> particularly careful.
+On Mon, Dec 07, 2026 at 04:24:37PM +0100, Onur Gündüz wrote:
+> > So it is not intended to be personal ...
+> 
+> Thanks for clarifying, and thanks again for your help. It's of course
+> completely understandable to ask contributors to write clearer commit
+> messages. My concern was with the tone rather than the suggestion
+> itself. I've updated both the commit message and the comment, and I'm
+> happy to address any remaining concerns.
 
-I'll add 'git submodule add' to the existing description too.
+Sorry if it came across as harsh.
 
-  submodule.<name>.url::
-          The URL for a submodule. This variable is copied from the .gitmod=
-ules
-          file to the git config via 'git submodule init'. 'git submodule a=
-dd'
-          also sets this variable in the git config. The user can change th=
-e
-          configured URL before obtaining the submodule via 'git submodule
-          update'. If neither submodule.<name>.active nor submodule.active =
-are
-          set, the presence of this variable is used as a fallback to indic=
-ate
-          whether the submodule is of interest to git commands.
-          See linkgit:git-submodule[1] and linkgit:gitmodules[5] for detail=
-s.
-          When `extensions.worktreeConfig` is enabled, 'git submodule add',
-          'git submodule init' and 'git submodule sync' store this setting =
-in
-          the current worktree's config (`config.worktree`). See
-          linkgit:git-config[1] for details.
+All the AI generated stuff on the mailing list is burning me out, and
+there is no hope that this will get better anytime soon. Rather the
+opposite, it feels like it gets worse every week. So I feel forced to
+push back more, but that of course does not mean that it's okay to get
+personal or anything like that.
 
-> One minor edge case to note.  When submodule.<name>.url lives in the
-> shared repository config, running "git submodule deinit" a second time
-> in a worktree still matches that shared entry in "git config
-> --get-regexp", so it strips the section from config.worktree, prints
-> the "unregistered" message again, and re-writes active =3D false.  That
-> is harmless, just slightly noisier than without worktreeConfig.
+The other option I have is to simply just ignore any patches that feel
+AI generated to not get frustrated. But I feel like that then pushes the
+burden onto Junio, which isn't great, either.
 
-I think this is acceptable. We intentionally leave existing entries in the
-shared repository config untouched. If extensions.worktreeConfig is
-enabled from the beginning, these entries are not stored in the repository
-config, so this case should not occur.
-
-> > @@ -386,6 +389,26 @@ static void copy_filtered_worktree_config(const ch=
-ar *worktree_git_dir)
-> >                       error(_("failed to unset '%s' in '%s'"),
-> >                               "core.worktree", to_file);
-> >
-> > +             /* unset "submodule.*.gitdir" */
-> > +             for (i =3D 0; i < cs.list.nr; i++) {
-> > +                     const char *var =3D cs.list.items[i].e->key;
-> > +                     const char *subsection, *key;
-> > +                     size_t subsection_len;
-> > +
-> > +                     if (!parse_config_key(var, "submodule",
-> > +                                           &subsection, &subsection_le=
-n, &key) &&
-> > +                         subsection && !strcmp(key, "gitdir"))
-> > +                             string_list_insert(&keys, var);
-> > +             }
-> > +             for_each_string_list_item(item, &keys) {
-> > +                     if (repo_config_set_multivar_in_file_gently(
-> > +                             the_repository, to_file, item->string,
-> > +                             NULL, NULL, NULL, CONFIG_FLAGS_MULTI_REPL=
-ACE))
-> > +                             error(_("failed to unset '%s' in '%s'"),
-> > +                                   item->string, to_file);
-> > +             }
-> > +             string_list_clear(&keys, 0);
->
-> In copy_filtered_worktree_config(), string_list_insert() deduplicates
-> repeated keys and CONFIG_FLAGS_MULTI_REPLACE removes all occurrences in
-> the copied config.worktree.  Minor style nit, 'i' could be unsigned int
-> (matching '.nr' of cs.list), though this file defines
-> DISABLE_SIGN_COMPARE_WARNINGS.
-
-I'll change it to
-  unsigned int i;
-because the type of configset_list::nr is unsigned int.
-
-Thanks,
---=20
-Yoichi NAKAYAMA
+Patrick
