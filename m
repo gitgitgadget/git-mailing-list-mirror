@@ -1,122 +1,126 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685738;
-	b=I3cPHVjKi4wlv2YWviAQjnfDcHTQqP4Q+tSvUYPEB4mPhBfqSsW+wyjuxX5T+ZOhgcwv
-	 ZaEMrobewtdB9kq1IFGXzksZSlS/PgWJJ78UT5tcrftJRf2DNKocARH22SYztEjGqNjpn
-	 /eBPyZa50nPEvHo4NpKiUTT+tXtJa+ZX+vyXPF8fB+wlAuTukg0t0T7BN/C0bnu5G811r
-	 GT3EXdbObHQkKmQcQKQIeAakCi1wzUlmtuasN6gHzAzsTMmwlDAJ957aSF1NDqTuajCAN
-	 N3++VzhmoUr50+drTFREJbKmNIVL/B//fFkrP43MOEq7QJtezNbN8QS5f+uNUXTRcQw==
+	t=1796686973;
+	b=BSOyniZ4PFP+3mxRV2CRAhDFBSx9gSgsYuGyx3WcuJp736p9DDpgCVwdUqtt++QbYGMh
+	 iFQnAYJQ+S2RfJlVCTo1MsSjWLbYoNDpIODITgwyFPULRs+l7s6YrL0M9gV6Ze0AOExi0
+	 skl5rEookOEotnT4q7/lUbzt/RJoD0CQTzYiObn3EZCBllpVhweUg++tUvwvSfH5CQJeu
+	 e6v7LNTVt067WpgovNjq6/lgF5WxrdR+2d+3jPYQitsvhpvTNy1q0KpXDc39oi39gWtbC
+	 Eosk1JbsCcdqVTwPSqpXy3+SphR7S3/SjbNrArASP+40wwdUeoXBxSY+gddJxwFHAQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686973;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=cyWSHwBsiFRWbDEksZdubBShDmYkX1dyA0lcmouhRso=;
-	b=hvr5sixp8Bnho1eV00oFc3Os31VEXnpj7ujSjvKQGzZ78TjkYqGe6WCzY1kFe8k63szF
-	 DjPKDgeIX9ncUeyyCXU5ZTrss7c1CfmHZQiyrVmAhrm4nOBRBzbYfjyLGoK7OX1kZsWeq
-	 m0kisW9toHEQ6vGdsFpn7TOXyBz3dlbOYvXEHtkTqxITmUaj7mDEvWzsZREwqtqeXSzrl
-	 db9UKK3qBdzOfauu8H6RK4sR9t34exS0z0b9wqYLusl6Y8vPv2l36cSrw4C9emnc2T4I4
-	 OHK3+z9yG0vhx42BeaAr0pADOtSPp7BK5VGd7x++ZWSaYhg7IXJVg82ufLz35OikVBQ==
+	bh=jGzNTeLDpylHuReQjjNJnbgJ5DuQWFwRZaSU0BcA7tY=;
+	b=fzfonJ8b/j1CV+wMiaMebLCkYEDS6i/VO2c7d50FNci3byDeCgBmIgWuzW8GyA/oIT5x
+	 YVRrEJ1XE8xjBfjyCq+NUK13rBxvTzXctFXlWYYlnSBE4BJ/08NaKWCLy/ZOzBcDXieDo
+	 rihwHyYtGmvSGQlfhB9hHefGVsM4y5KW2fJqTz2diWet8+Z4UHlnwniWmXa5FI+qVW2xD
+	 RK8QPefKwWcSCzC68mqMly6/G3eCmmiUcZMYd7Iu7wrgPg7mBbQDVx7rnfKWHGKjehV4a
+	 zQ6jzVCEtyJZoOy2VsuZVGbfGVuzaVLQOON7l1WEDwwQURkWyAeC8SHmatTmIcuUCUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=py0TNer3;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=baKOojFR;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FH0PLvxM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JjujeDF7;
 	arc=none smtp.remote-ip=103.168.172.155
 Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED684606A32D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 23:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED684606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F20606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 23:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F20606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=py0TNer3;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=baKOojFR
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 2CD8D1400076
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:22:17 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FH0PLvxM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JjujeDF7
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id D20961400057
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:42:51 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 18:22:17 -0500
+  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 18:42:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796685737; x=1796772137; bh=cyWSHwBsiF
-	RWbDEksZdubBShDmYkX1dyA0lcmouhRso=; b=py0TNer3dXUfQ4UhZhCPrSza4D
-	2KHC61NQ12xlMKxVZGw4n/T6wU0F64DodlvjnFoVXN66Do3ZbcBYqrjgh+e3sGzx
-	iIk0AtCQ4RcgoxzwyoJp4NbK4P2SI680GFtpZkIMwwehIcWr74n3iWrqYNnLMCKE
-	HPudufs0O2y1cd8FtZPZXo+qNup00FjslE5nMjIrt2Ky70B/LfOdkbojV3eOl3IP
-	8lApNe2VEdukhJ36zGvffzn39xemBPgh2FDH9tQ4+gg4t2O6RN4SwpB99104UvVE
-	RozHe63H0svEvtDLQDSFv+8Mnt71unwU9Cs5aFs+/QLXA/5wVXigTM/KotSw==
+	:subject:to:to; s=fm3; t=1796686971; x=1796773371; bh=jGzNTeLDpy
+	lHuReQjjNJnbgJ5DuQWFwRZaSU0BcA7tY=; b=FH0PLvxMLGMqksPAqxdcu0PyS8
+	CECOO7N5GH3HJ79CTXczTsKydDWM5pAfex3qtwhZ3z292xSJrRWk8AQw8ygny7N8
+	w+IxVw768KM1zuYGO9iKEHBvUlu5kQKcgBQN73YWOBh2wtpi9CyVoZoeF8qVC6xF
+	dGlSKIrgqRVY5ASEhAowhCba05OH+lgkYQUrRQtsP/H1RQRp6NsQXRS0JcSPeRey
+	NeXjwp7GGTBfxpPtR8VykEw71vyXEH/MfLDl5kFOLNazWbvoBf9+0I98KTrakXT1
+	r2tySgqfZu4bY3AgBcLl67n50rGNZAGPd1HscEi8gBmJ7yLloW0+QbIxRrXA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796685737; x=1796772137; bh=cyWSHwBsiFRWbDEksZdubBShDmYkX1dyA0l
-	cmouhRso=; b=baKOojFRj80sEBuYmo1Du0fkCHkjx7IRruddRfYH38/twnIsgWx
-	nXUWsQ3a2sbKfVhmWvvIAqZ9XK/FfyhSew95YuCstYBO+cLp1I4FUUNGj5SRk+1q
-	7VY4XzhY9qDmX/bJ6IAJR3UMSDpqJ0Dnjyoeno35e5IIW3WkkwUpplZ3KH/qqsi8
-	Fl1jZS4+PFRfr/X7CoikL5p9y9lbklu30NOdsh8iUzjs+aLpKNo/Jpa+Skitu12N
-	vL+naBr5MgPp/Nb1IxKvdLMr4MAy456Xi6lm+ExRqpAo2pIHb3A+MnwsSJbCggNa
-	kgSh8LTxvQQgkWsxF6ayl/yKKqurwuSu0rQ==
+	1796686971; x=1796773371; bh=jGzNTeLDpylHuReQjjNJnbgJ5DuQWFwRZaS
+	U0BcA7tY=; b=JjujeDF76nQxSfpZUCx4URhjMD/l4427bG2zHaDastkQUl+JFMb
+	3g5GlCQsfBbAvLY7eQ40F8vWlGJyCHB1H9JMdwOC4DOqLdoU//vIZJo7B77wGTfW
+	/6UGeMl1HU3Xa8m2YraAOiOOQ9H/TiQKH0ZAScJPBdelNY/XI/w6yGnnpJqWAl3p
+	IOqWxMz1JjyjA81PLWjBCws1ePi2TEbSs3nLEq78Z2e5gG2+EURTmXEsbhY4sH/C
+	xk62IPgpb2D3lumVg489ihQj5DeSt16vz/WFSXXN2c+FrkfFgau33XFM9svY64ld
+	p477Mwhuxp5vIGf7Mw1JvaRSWY5N4V9TurQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796685737; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796686971; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:cURhy3hEdkXDQy1PeVk5ssLPe0N6NEJOIss2NT9wNPKzSCN
-	ZMJxX1pksNxBwheRBTp+31GPgld9vC2EEE/fq7g3oCKrSvYXU6zAIEfuOM/jhe+R
-	IDhvkeWYGw/XM7iP/r6KELB0762G+Aibg5aKGkSYWb4t5ffsIitUZIfQ5d3l9idr
-	BclmjyUXxtYtvIbnt2m3vJRkz4iuzuEiiw2f9Hbj4ODiEde997tXD6Gz+3NMKYHp
-	VVSlhTzs5hhCGK9WwcHNQQJHsSLkLCzwxDbHT6+/9uLJUO0HHSvIvWF++5rsvCKK
-	ETTG0fdrIpPABCSVmvcruSLGeUZNq1IMWb1dLoQ==;
+	s=fm3:rsa-sha256:Hy1zOvsGl/jzrdqWh8H8RXxyMu2cEE1AH630L+xqF65EGiE
+	LEDEpeA+1p2kPza2a2sFqhgEi5PTyBzrMyamdwR+bNx4uw+krVzAGCgcVHFdFO2S
+	v7g3vD5pQYCz+ELlsNXtu1LFo5s6nLH1P621ub6HAoHvDn2MlzxIvRj2YYhrGg9e
+	aekOf6zSpNs/CsjcDTsVG+ozIbrqPHhMHm0OSsOhG4ns4Qu2wozBrTvn1ujPqcY0
+	ddrIK26I6mL8wIUQEzk0UhgwdUGiL39+wVivir1LCO4GbFpqKdGRZ7s/XktIR/0l
+	NRHtIjGsABAG63xRyxLule9JDKO3IPGL13xBylQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:cfsvbWDX83cvjTRfjAdmF4MMelTwZEuZ0ZAkiybyBws=:Jwg54+sJWiySG45MfGgH0PeO2uWzxwcylMtWbLrDOdk=;
-X-ME-Sender: <xms:qD8XaylM7HlRn26X0DiQ6-mN0px9bPqSnfB3fjTjxZJDEmlGXELZOw>
-    <xme:qD8Xa9iERvFYjfph3uUVrOip9Pda8l470opowK02i8P-y8cmM5QHm5w825hpurqAy
-    qR79kt1N5FSttQ9kAiFw88u57HTSR4Zb90aYyDgVbT_lsfg1L84gg4>
-X-ME-Received: <xmr:qD8Xa6f6QyY4UTl5Eg--iRyegR-iQZYvPjOqlhDIw8zxuhpx2O_u2hTA4v_d1B4nNpRb2hDdtdk2jzmuxNI-FkvhIuscz6G6PuDK>
-X-ME-Proxy-Cause: dmFkZTGs7a9uk+AcWt97kvwVAZhkq1JKgh8VIpfCzfg2wmaxVmIar4TrFjefyUqKHMNiuW
-    9C1xIfkMedhyV0dXgTrpT7Y4rItPyQZWxWtFFF+ZQgKF4qJKxamos7tXErXnNInHL28Y9f
-    m0RL9+RPtZ72d1fA9A72o5klEXxK/iyOEN5tUr+zx83L9fGYj8LAszLiayQTrmp1NXjv9n
-    re/SG1MB1tZSWV1S57ap2cS0wepBDQFFzyHr3kvw9zpsIqoxyAAXae271JeXUIQoxR3CTx
-    dws8Fe/u2PG8I6k91LGqG0VX175Ukn12Ta83VJRsra/3508+Rn0itIuJygQNPxOnvlJeJn
-    BXBxH3JBElgdSqMyfHqXIhW0fkOtD+9Cctir5ZhBM1Ya5XzJTwOtMAd1Bnn4ZypxfP8dnw
-    1cJUWeMGmAsVeU7L+DmdfjH6s19kPNbRwlus0ntX9Wiccxva/r5F6Quz3mskB3aDDJuZz0
-    CDDkE+24MBblhMMZVk+MCBU84eGL7pIayIpoOb7DWiE4Zhb3krHedewFZx+ju3wLFynYh4
-    Tg7sk6GEZUGYcrxg4mEKvqGaVoIMgpYuf7pxCqkcPgWJ65Vh4wPeSIQjM9kiCFUw2ZKnzH
-    XaHsCx47IJkIfZ75DTu5vr4cokgW9iA/jNTsaLJHxyaQ+F+btMo6Kh9r3jlA
-X-ME-Proxy: <xmx:qD8Xa9gyBSYMS6vFkXpHoGlDwSCDajv4RBtb4SPpt8S_unmlPJrodA>
-    <xmx:qT8XayyFenGx0pYV-xX3evvJ03pn2ScUdmkB0V9PnbJZgvhsMmbVDA>
-    <xmx:qT8Xa5NakOCn-LU5V4vrXeIIFwUi6BAykJ1voplWHEts1CkoQs5gMg>
-    <xmx:qT8XazUZY1YHaZfXSYXQXj8rtWCfIVG-UxYMOJ4hXnP-9tnXTYwXqw>
-    <xmx:qT8Xayj406sZVu3Q86wQisY4CYt-GHHna8bq_avFzBLXFI-Od-novOno>
+Message-Instance: m=1; h=sha256:YvJVEhsHnHB0TgjnyTrjB4460TTueGfKchBs8MSYnrE=:I9tWl+p06OuiLG+jsiNB7TOl671lOtiy1QMM6f/bdBw=;
+X-ME-Sender: <xms:e0QXa-_SeIe8Aor7FMGp_peQzQraQ6UBPzj8N0pZ7ZpPhFq5VNKrJw>
+    <xme:e0QXa1lwdQ2QFFYhfsJCPGDLDuYL6OvYOFoyh9lRb1OOEtlvnENcZiboIB-fZIbd3
+    6GSEe3mfTMQGEMbOt7bBmJwG49eoQYOg5-m3PTEo1mcQhY7d1v6Lj4>
+X-ME-Received: <xmr:e0QXa8VeD6GeGSKtxCtpPvIMmvzmgIR9qRyZLEBLWFojMH3zZdivaWiz_zUgGVlaSlrT0Pm1KWY9DXYp2M1sjFa0IM7DnZY1789n>
+X-ME-Proxy-Cause: dmFkZTGxjL9kXp1IyPTKgqaLYKcZXJfx0RgsirNqVv2q8CyGA+QRgbpuhB8fZjZK96xiOx
+    gteYxhkM+409qjAAKb2KG+j+CsLxuhzv6SdyUJzpBRqqneDNzE2Ma+t4vwIr48UfG9ORbl
+    qtIz1kM7xeuCSjzw2Bb88M5UxVDH3/Kv7rCMeJ+hkkgO9y7KbX+WnxvuXN7J8cR1T0+F8S
+    z7bejk6bXVVYVIkE97caHc/Yh7X943zt8VdBlQ3phbO8ZzEA9nPvwyqPNrrvFvSSb/3wRC
+    VLSSbRt4ZSBZ0yO1nNlVINIZb+zC6PVA1RBpe04PQnUcGWmjFcLt2HLpLVBlc/QwksClO/
+    fEWjTjpkS+oybt+XAUzktGsIA1M/86SgLvL8utBTF85q4e+UKpNjeQXiC4OoPI42PYOp1t
+    ZeWAvNgcaB+x4ezssAsFdTtIrrXo9Sgikw5PMmTqH7GP+ZimAllTl70ElmwKIkgFZAuthb
+    VFz4+nOTE3RUUkWK5qaEfG7QEf0sZtuxfSIF9KQqbDo5haod7SiyzjXbkyCqwWx68OpjHa
+    BD25MEiwAA+vBtbvOfK2547At6PrFJnsfD3d2dikU7xmAWcWKwsGpPaxCCnxWkqXuHfQaZ
+    dFsauj24UEiu+HLExKI9w3bBSv/STnV/sSDpd8CrzssV49iSEpThcibLpefw
+X-ME-Proxy: <xmx:e0QXayGC7RuDrNttNUkeMqJxsEq4tM0hvuWRqjsua078NJYGbKurBA>
+    <xmx:e0QXawfLixC_GYnvQjA03l3j4DOw-NVddTKb6wutGiUQJk_RbEa2Yw>
+    <xmx:e0QXa7IVXuQf3QE4z9N_dJIFQPLnqblN3F72mXE-D1hgpQncNA_Sxw>
+    <xmx:e0QXa9Fw3nW4ruGpNcJYgf-Gh8TdlpQYiy3wmWkBxGPiPwRmmMoShA>
+    <xmx:e0QXa5V3dn2_OT0D651yrlAmbihnHbk4AbZPUpvSijx-t1udm7FlWWwK>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:22:16 -0500 (EST)
+ 7 Dec 2026 18:42:50 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Abhishek Agarwal <agab0323@gmail.com>
-Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Jacob Keller
- <jacob.keller@gmail.com>,  Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
-In-Reply-To: <20261207154909.23346-1-agab0323@gmail.com> (Abhishek Agarwal's
-	message of "Mon, 7 Dec 2026 21:19:09 +0530")
-References: <20261202171328.805150-1-agab0323@gmail.com>
-	<20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im>
-	<xmqq8q22gget.fsf@gitster.g>
-	<20261207154909.23346-1-agab0323@gmail.com>
-Date: Tue, 08 Dec 2026 08:22:15 +0900
-Message-ID: <xmqqpkvc1xso.fsf@gitster.g>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>,  Onur
+ =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget
+ <gitgitgadget@gmail.com>,  git@vger.kernel.org
+Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
+In-Reply-To: <axboVt8jK6aDNoNE@pks.im> (Patrick Steinhardt's message of "Mon,
+	7 Dec 2026 18:09:42 +0100")
+References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
+	<pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
+	<axafjZuL5afOfrhv@pks.im>
+	<CAPT+ZcrHu1ja+mCcOXEYW+biCHO4BO=Pd0Or1E1p-HGqMPZDtA@mail.gmail.com>
+	<axa8tpQuG4HCM8lJ@pks.im> <xmqqfqw92m11.fsf@gitster.g>
+	<CAPT+ZcpBzaph-PjNPR3gYe0e261B1i-gZHcspinKeFVVpF8Qag@mail.gmail.com>
+	<axboVt8jK6aDNoNE@pks.im>
+Date: Tue, 08 Dec 2026 08:42:49 +0900
+Message-ID: <xmqqfqw81wue.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -129,38 +133,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Abhishek Agarwal <agab0323@gmail.com> writes:
+Patrick Steinhardt <ps@pks.im> writes:
 
-> So I was thinking of OPT_JOBS() storing into an int: the callback
-> accepts 0 up to INT_MAX, rejects negative values, and "--no-jobs" sets
-> it to 0. Then clone and fetch can keep -1 as "not given", and
-> "submodule update --jobs", which still uses OPT_INTEGER() with a check
-> after parsing, could use it as well.
->
-> Would that be OK, or would you prefer an unsigned int with UINT_MAX as
-> "not given", as Patrick suggested?
+> I have mixed feelings about introducing an AGENTS.md file. On the one
+> hand I would hope that it indeed helps us, as it can ask the agent to
+> review our contributing guidelines and threat model, which might help to
+> improve to reduce the noise and improve the quality. On the other hand
+> though it may feel like we're encouraging the use of AI, which I think
+> doesn't quite align with the project's stance, and it may invite _more_
+> people to contribute using an agent.
 
-Unless we have a strong desire to be able to specify more than INT_MAX
-but fewer than UINT_MAX jobs (and the purist in me would take the uint
-approach in a brand new codebase exactly for that reason), there
-wouldn't be practical differences between the two approaches, would
-there?
+The above matches my feeling more or less, except that I would change
+"contribute using an agent" with something like "throw more crap at us"
+;-).
 
-In a specialized environment, there might be use cases where being able
-to say "use 200 jobs" matters, and if we are on an 8-bit system where
-our int/uint count up to 127 and 254 in the positive direction, the
-distinction may make a practical difference.  On a 16-bit system, "use
-60000 jobs" cannot be expressed with "store it in int, -1 is sentinel"
-but can with "count in uint, UINT_MAX is sentinel", and that might still
-be (remotely) practical.
+> The file you linked to feels quite sensible as a potential starting
+> point though, as it certainly doesn't encourage the irresponsible use of
+> AI and rather expects the user to invest their own time. And that would
+> certainly be a good result, if you ask me.
 
-But on a 32-bit or larger system, we probably do not care if we can or
-cannot tell the system to use 3 billion jobs.  If many code paths in the
-current system use int to store the specified number of jobs to be used,
-they all have to be converted if we choose the uint version for a wider
-range.  How many of them are we talking about?  If the answer is "not
-too many", and if you are interested in the challenge, then the uint
-approach may be worth taking and I wouldn't object, but if not, then I
-think "count in int, negative is 'unspecified', but the parser rejects
-negative input (there is an explicit way to say 'use the default' and it
-does not have to be '--jobs=-1')" would be sufficient.
+Interesting.
+
+  https://github.com/ml-explore/mlx/blob/HEAD/AGENTS.md
+
+The agent is forbidden from inventing its own solution without explicit
+guidance from the user, from writing any non-code material, and from
+assembling the final product the user is expected by the community to
+produce.  It is not even clear what is allowed there ;-).
