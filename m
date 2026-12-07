@@ -1,122 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624009;
-	b=z7tc3HQdIH6znLZKqCBADFKc7eMlIU9ZDurPclDRxvjzDk/qNhdXV2BUoHbSKZuEaoy3
-	 Y1xl40NXufwPpqPF11cDA0RunCA9or8yerlUdPRhv74BYIWR4WfB0SQTOJwZAP2G2jie7
-	 fIUIdscLcbEP52V/AZZICmpj58wZ1BuldgBqDXO8hI4tuigk1gIhEzUARtRLjuEQAHP+w
-	 rnmNrxD68UPNuXiQorRatktbuuXJm2nCvAHRqF+hYLAFn12Kb7Wwxratlbk0NRfnfj/bN
-	 waFw61KeBg13WeQZnyHgwFa/Oj6Higl8ltx2V2bAEHSdRvjBptFBAUH48iTb2QGUrWA==
+	t=1796624609;
+	b=qb3/LLKaIUDm4+EXSiXRV/ofeiyPgbe9qnjn/X8oHhN73WS9WGCPWS097CbcvI1J94L0
+	 9iDZe/OTwJsjlXi9hZQZngDAtVdX2w7XR0NOx+4QoFquQXvoM34P+OpELGrD/IJBD4Yl4
+	 u1OYcrATuillGfBw0YQ0m6W0FBPKhI51lT+8fwI7s99k4f0Xr7wUma7lT67y4Mq7+vkYU
+	 FYL0/uHTi+upgib1vL8VN64xcSS9bmbE6UwU00WOgJd/yIjfYx+XVd5DsxGrmCfHsV6So
+	 gkF7ZmU8mDQ7qwnlxBpLnvix3HGmqzHoVouRsxVJHKp0X8qzvBI+0kxA1fUtSVNgxsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624609;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=6KY+yV3nBMRe/i+KQJmGawDi7SnGyROPCm87WKkE9so=;
-	b=Uaxkylm5GA9E4S68boZjbpJ42LwpGViQivH1f77MWVYX99U7ce9IdieJOI1HnnqlCFU2
-	 3oNxjRY80vGWBNhVIM8GfkjEAEg5vmXfiure0MSNInj8dzMg5MP3LtnG0eERiPHlOOj5U
-	 PhlSuQxkXJoX+iiPZwtqm2wigCKlfag9KYEAb2UAJHaVy5vQgbFL6jIt1W8lOgwRhfOgV
-	 5GRRFKAGicxSNuu0Vzdyc3+3af8R77YpGGQe18wisbDz5rKcnQvMXJkT9qQYO+RJ218GJ
-	 jNE5sZgil1zKkDhn4jNzsOOPbxPwXJeKdv67xBi3l1YDjueEaYF3E1Lel0QdtR75Uhg==
+	bh=7aMsidRj0Q+p6toU1H1MNCCYnGTDvv7npX+EcQVOYAo=;
+	b=Cf4A0irtPiYp1otKrW0aIxkt57ynRXu6aZUVbGh5w+2sx46vVauo8wXokxMkY/Rw6T4w
+	 wg3TICKPIwapHAfio0xI6Udb5ig80oB1hiiZiFhv7alBKDlQmkgfdc4skokVql/QoGpK5
+	 GlONqXts2OKQkYYQ8DLiIrmw3SwGx3A9JDbzE3c4aPDGy4vOmqrkCUX989k4uMyO3uTs0
+	 K/KcWXmVfvp6ZzaDirzOwKRRW8vurYNyv0NsoqKK6EHCtl52jYq9paM58GxvM86a56MnA
+	 pZmgg7xUuew0sFfesatmDnjNLaPi7eSU6UOjd6pxec5slCg1v4jiDnSM74FoOAb1W3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=jSFybZFh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VCqCtXIC;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ALgH5N9D;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rhwA093W;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E00606A31D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 06:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E00606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D40A606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 06:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D40A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=jSFybZFh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VCqCtXIC
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6784714000DE
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 01:13:28 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 01:13:28 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ALgH5N9D;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rhwA093W
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 91A8EEC01CB
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 01:23:28 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 01:23:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796624008; x=1796710408; bh=6KY+yV3nBM
-	Re/i+KQJmGawDi7SnGyROPCm87WKkE9so=; b=jSFybZFhhul02XRJ4CYj298xJx
-	D2Or0KjL6BUsuEM0QEriqxeQUDs+0ImnVbXWG6VGPyHu27SmbwmXy0J+eRLDSv2r
-	YTvqmrymeQc0PVWAx/Ku5Qz1Dfl0SGMcalt62ryca1Dpnd2xBPdsdq1o3TxJ9hwP
-	pZp1FvC8jHBhHSNb6XS7J5r77fh6er3LckW7oEAvPSaQFa6jCLju0Yi3C5HYIR/s
-	Q5ugZV7ZMuEmFAA300Hi8DJmwX8xaz3nzLCgbA+tCoznqRoCTcBxmHZ/Bx6is/mO
-	ocnUNc+5C6B/3OXCi8p2EGREEDOTrejMe00gAehZAe9T6T5cWOLNzorW0Alw==
+	:subject:to:to; s=fm3; t=1796624608; x=1796711008; bh=7aMsidRj0Q
+	+p6toU1H1MNCCYnGTDvv7npX+EcQVOYAo=; b=ALgH5N9DYaqnk6Zo3u/kmXRg/N
+	8joU32DbpKVBFZ1MJYFmvvkBqoqxxplfKxwVda15nnDGlAprHCEZBspXY1lPeirK
+	NHvaCmcN79wGDP+LOXNKZEaMakatRIBXVqG6PVh6sKYlNVdXZhccWZNM83NY7Rhn
+	fPs9uxRICmcgF7PcFYZB5zPoxC1Hz7GSrgw6zlaupF43fZfJgBpUbJSndx88Pq2E
+	QhHz14rWcT4nEeq06VOlMp19w7W2ep49UT6nK2QCof+54Mh2VnBK7a3ZRWGaSLnb
+	eT6lIAUybLQy5z+PyeIBlihys0+WuMyf7i68DJNXkKqjnhvOFvfWaU+q+oRg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796624008; x=1796710408; bh=6KY+yV3nBMRe/i+KQJmGawDi7SnGyROPCm8
-	7WKkE9so=; b=VCqCtXIC89hiYTnvUN+fT9A0TpYOvXcFcYfANj5/avEyLYQyhNB
-	7RCH4JYKeld12iZIqBHqnmQZ5SGbtsfXdMjJV9R83ZLrviU9tSjTj9UjkvlCdxXq
-	77zVMm852dUDtkYGHTFuVrWS1D11lOpUjPM0iDLQZNN2nyRK3I7cZbu8lo5/CjYR
-	7ZDcTxH8hb36dUmXqdKjRkXcvKRUvHKHarw+B/pgUeanZ9lM9P7nbPBtgrlqOOea
-	oqHap568/m67/uYVtfAtaJJkuRg+dw1tgXgmqPwWihqVBCvS1Jiel6uth/0tJboJ
-	YMBvsfn6Wor29wTsthoLtegCzTj42FqiUjA==
+	1796624608; x=1796711008; bh=7aMsidRj0Q+p6toU1H1MNCCYnGTDvv7npX+
+	EcQVOYAo=; b=rhwA093WAw6oajl0ybGH6tNUcgulrlN6T+d4b5ILRHhJZ+9UozR
+	190i7dOtMVY71I+2mr7eZ6W3sHdLva+WUeWkb5fvo/ON+fhD25Aw/EllMwOgL5Ex
+	F4LC6RClicLjY3oDMwlHhwD0rpRkc5cqjdxFI1QqiuSX5F7P8MkjjjMkns0UIRIf
+	su7gon3N/ZhzXmrw4EIhkDN8O4kZDvsc6Qs0KQJxCexc9na4FnCCfZHzzQhKtOaJ
+	gBmxXgrJWzKamqZOsfoHu2TPcYWCOSQ9s0o++qgtY/ExymkNhjykexloufsujPHU
+	2XHvXonDWEPNdZz5+sq4KZjDgTiotuug5BA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796624008; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796624608; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:kADuw6JpckUf+SZbWm7sYtGEfkRZO5lhW6rjdSkTg/jEAZm
-	bWky4F/7Qq0cplipHXvTd0AxukyHxMyDP4LMYQiOOEuZMj5zvFGvStGpgbsuQH8U
-	oYaiYXs1oqFqDeaoznwhO+/NKm2/1Xd7IwbdHM4QWtmIBD76851NQbfS+FtieJGL
-	UDb54gAX5Qno3+gCRHw9xTuVjHJ5PFmNw1MNAZB5ucI3/1/EL/3xMNhiZE7arYDY
-	x4Ri9u4BQjpLZ66UdNmljvWoPI+x4OyYLrIsfDet0mVOSAOj8JNEiyU8MMv+j811
-	c7crZGBKY5oLN1yZjsJZVM9G9mN5mpMgdYv1JhA==;
+	s=fm3:rsa-sha256:MHqsb7KTV/HDNVo6cp9JClochMaA/MJfy/lrHg6ZmfSKqGk
+	oTIvjzZ24nthgH1orfToRDlIOyIQr6JatEXR6g1Pn6GD55DKm99w7lbz4BAJ4uVA
+	c+O4d4poyV/aLUnxPzLLEF63JU2FQEoIOitd29NUHv9TEkPBUHeonyS/ACtpDKXr
+	XFE2dTtDXpjrxg0rHIANTETHTque1h/IbzKRqpy8pMP4uw9X1E1HaWD9mIZyaLk9
+	fUM8yhlJlyo0apICSnh2+eVDcmFgjYFlG9pdRpLvOia3viF++22oHut5JtlIY6PD
+	+SoODYdjPOGRBX4FSgVZ+N2QQYbTywFF9ZJIUoQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:diHRntSyPSMXDCpYifd4HNOKvNQlseGWq4UKsPXzAYE=:kgInwgVQAe7yRB0RKXaXqzEkG/f//j/rG9MUY73HGEk=;
-X-ME-Sender: <xms:iE4WaywIjW-HrS5555aCvySZaG3CO-CaJ1kR2tiFL5XWBt6UgIQXoQ>
-    <xme:iE4Wa1TDIkjvpqCZ3f8YSp00LNqIuml9VMtv8WOxQu0Oda4XjHaZYTQaG6FA_jCwE
-    zQ9UNwS6cWnjLfSDviDNbiR3DIspgR9m1pbmsopqAfRi5hnLpazWc0>
-X-ME-Received: <xmr:iE4Wa5WwpEn1RgzWGyQ9aXxsokS5diRugSdm2-K3S7jljjO_kJXjiV9Vpt-Bnx0rHPHWJ28ywnweEbJh3zhFdtua6O1BwRGLkPVB>
-X-ME-Proxy-Cause: dmFkZTFG+MUcd1bxX8p+j02F1POLcD/+TSmwWJpiMJZMalINWSEnZDrl/VDW5UuOEU4goo
-    19wSRxtumA7bnwIe+Lc3kfVnXNV+BiHVjBui60L/kkdunrzmjg1rNcM5PizuzpDfODwoLh
-    wXhubwDVGF9cBNtgiNpUdaafAqQM3HCni0kT13tovDl9/1GNXUMOGn88zB1yam9DFD/maY
-    DeKuOp2+mV1RBV4KZgfjKo4dkUJEcx1h3RAMy5oRLFJ5tbEcQxtug+6d1vmFD3LLlQQqyp
-    pZcu4WkG5HH09sh4vezsx6dj/s8CncKhW8r9Gft3v3e3IS+A7bwBrELpLh7ke2/o8hQXEJ
-    fjvJo9nt43UqC1jxKTxHN3BKjaaBPwVbzF+pRIXP2i53PtiaIwE7kz046SZN/8f1rFWYd2
-    LYnGPSNdinst0EbLsP43Wq3kSHUxBOYPfE0ZU3Sj0LUgLMnVp18OR1bPsPYkedCPNmxu3U
-    7E6TzRD9KcxVbr5pZEwc9a8zWGuVVs5wUrl7PrqeT3QdNMJELbcWKVcmaIaiSkBoTJjOLh
-    P+G3EDrnrxCZI+V2pga1ly9Z9jzVSznNiunZeTeAGjdlvuEqGNHp2DFUCO3abO73UyiVKQ
-    QSfuHtbRjQigLQrIHYdlk2jIAvarqliV3MHctFdN9R2qi2LTcqenUlvcFtMA
-X-ME-Proxy: <xmx:iE4Wa3YbQSrE9upvCvUiuR7TFg2UgUk_KsKhMuDfbpSHXOuqvrUPcA>
-    <xmx:iE4Wa_3qbc7hf_5MjsBGwrOOmKhSb-N5ZyUoBmgSAvLDtAjjmcDLmA>
-    <xmx:iE4Wa5ipvvuM4toTHtUSlOgu49ee2UgwecqXx4DoI_D8dW5WFtOyKQ>
-    <xmx:iE4WazbZlyzENEVZ2D3BW508BSrx3zFThNCye-3jJDjKt6maRDiSig>
-    <xmx:iE4Waw2DHUcGL4BTa6PI-sV1fTRUMx5WYP1vLgjX5_lKc7ahKTFLbhsy>
+Message-Instance: m=1; h=sha256:bsLmWc+oUI3MwwBM8rfbxftTm+PBeSDFhD9hUSuUWuk=:A5A0cbARHPQkczX44iu1j2hK5VOo4DuK0qdRR8Y0lqc=;
+X-ME-Sender: <xms:4FAWa53zUy4tN-HqBK8VTGq0AopDdwuBkV-jC0KObSCH2cX1YvnxTw>
+    <xme:4FAWa3GIiERx4Dp5sXiD-58_71qfIcNqVtj_CEsDiv5uMRr4WT1eWXDMBIeiQ8tU6
+    LGiGa8ZNX6v0RUJ5eFL0Z8jqDq3dLDx_EvPD9IfU3T0wBbSpb5w1w>
+X-ME-Received: <xmr:4FAWa-6rzQwarqX71EgfFEvfm9VxvuB4kyoQbLrB-KZtJXD7tHhipkr1lDdGoMkAi89ldR4adkkbiaSYDSRUDN0KzHiTaCnxe_iI>
+X-ME-Proxy-Cause: dmFkZTEhUKFZGVR/hBWTyVtE6F96IAKMiH805RjaSoaG2pIcfpKjswYg4hAgw9q8lpOG4j
+    jRS0thRilDaWtymJBeVx1lYVFGC46ig58TVlgsoMgALlH5CUraAKEu0aLa7kfapno84SwV
+    ratv6v7eNRZYoAcc/6dCENnoC/zgnih5cs4gGwihJl9bZIQhySr900uAeZZFnKY1WAh08f
+    eLq4WlO27mTqVfUtFm3sC4v78NYbi/+R/0dxULtxFnIekczHrH9S/q2SdoTUKJn9Qz7v5I
+    SunQUlyGAHJD6zfhAQnA+EBtPThIqRoWhNII+UOLRXWq1GWKlySUsqNw1fiQcHKBIfV9rk
+    PQvd414j2pDOg3h67yE1MnnxldIb89UwLhKRVqclczCwZxZ1Z8G51Nw5WeFs3A2EZO19JQ
+    R+7UGwflw4KdZ/fQYeWA5QKOTic52Csqz9+oOILpuhkSleEqbLTdigtakR7+vAPFLvO/dT
+    O/qIk/ekwB7gnydaFE/vAneVtcs2hzoACTbTiMkaUEr/haNFeDwjFOxqlGJz3Y3yzJ6L+A
+    Wx6eU0v1pYHTaCZSbojE830PiuTEOyULo3bo/wmMToBrkPHSmWfFebxF/Nhjrh1OBNtoKE
+    HiSFTdd7X0zBBqGlgBBFvQJl5J7TfclGOo1cN0Igmi7Dj5K9n6z8SXcG9mpw
+X-ME-Proxy: <xmx:4FAWa1sWkvh1IjZL_5SISzKeLAdqP5drOc8V5uxcw9yy3H4-huid9Q>
+    <xmx:4FAWa358bklyCpgKsSBY0wJTyKCp4dKRZgG-zTCTowcXjY6tPQ71aA>
+    <xmx:4FAWa4WDot67soQFYQa5sC-sZdf9l9P-Abfr5U-0X5Rx8Ufw4KSkmA>
+    <xmx:4FAWax-R4umLtX_naW92Mf4Ae7FGKwEAxlGT3QkagUQnCDWIUqIdKg>
+    <xmx:4FAWa6bHFxS_zAWk0aobBmc-1PyoCK-T8-PPwKb2b2-BZVRMHY5M7CW0>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 01:13:27 -0500 (EST)
+ 7 Dec 2026 01:23:28 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org,  Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
-Subject: Re: [PATCH v4 2/4] submodule init: resolve symlinks in
- submodule.<name>.gitdir
-In-Reply-To: <594eefeceb153141b84585b7a0aa318631fa6dba.1796245612.git.gitgitgadget@gmail.com>
+Subject: Re: [PATCH v4 3/4] submodule: store settings in worktree config
+ when enabled
+In-Reply-To: <f5d3f717488009846965f5e759bc40115e15053b.1796245612.git.gitgitgadget@gmail.com>
 	(Yoichi NAKAYAMA via GitGitGadget's message of "Wed, 02 Dec 2026
-	21:06:50 +0000")
+	21:06:51 +0000")
 References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
 	<pull.2306.v4.git.1796245612.gitgitgadget@gmail.com>
-	<594eefeceb153141b84585b7a0aa318631fa6dba.1796245612.git.gitgitgadget@gmail.com>
-Date: Mon, 07 Dec 2026 15:13:26 +0900
-Message-ID: <xmqqik157h4p.fsf@gitster.g>
+	<f5d3f717488009846965f5e759bc40115e15053b.1796245612.git.gitgitgadget@gmail.com>
+Date: Mon, 07 Dec 2026 15:23:26 +0900
+Message-ID: <xmqqecbt7go1.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,68 +131,100 @@ Content-Type: text/plain
 
 "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
->
-> When GIT_DIR is specified with a path containing symbolic links,
-> 'git submodule init' generates a non-canonical path for
-> `submodule.<name>.gitdir`. Use strbuf_realpath_forgiving to
-> resolve the symlinks.
+> diff --git a/Documentation/config/submodule.adoc b/Documentation/config/submodule.adoc
+> index 4c424017b4..6931888b71 100644
+> --- a/Documentation/config/submodule.adoc
+> +++ b/Documentation/config/submodule.adoc
+> @@ -6,6 +6,9 @@ submodule.<name>.url::
+>  	set, the presence of this variable is used as a fallback to indicate
+>  	whether the submodule is of interest to git commands.
+>  	See linkgit:git-submodule[1] and linkgit:gitmodules[5] for details.
+> +	When `extensions.worktreeConfig` is enabled, 'git submodule init' and
+> +	'git submodule sync' store this setting in each worktree's config.
+> +	See linkgit:git-config[1] for details.
 
-So does 'git submodule add' and this patch fixes that subcommand the
-same way (which is what the new test checks).  I do not know retitling
-the patch to "submodule init/add: ..." would be helpful.
+'git submodule add' also stores this in config.worktree because
+configure_added_submodule() uses repo_config_set_worktree_gently().
+There may be other variables that are sent to config.worktree by 'git
+submodule add' that this patch has missed, but I wasn't being
+particularly careful.
 
-> Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
-> ---
->  builtin/submodule--helper.c                | 15 +++++++--------
->  t/t7425-submodule-gitdir-path-extension.sh | 14 ++++++++++++--
->  2 files changed, 19 insertions(+), 10 deletions(-)
->
-> diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-> index c20540497b..9faa532854 100644
-> --- a/builtin/submodule--helper.c
-> +++ b/builtin/submodule--helper.c
-> @@ -509,20 +509,18 @@ static int validate_and_set_submodule_gitdir(struct strbuf *gitdir_path,
-> ...  
-> -	raw_modules_dir = worktree_git_path(wt, "modules/");
-> -	modules_dir = xstrdup(is_absolute_path(raw_modules_dir) ?
-> -			      relative_path(raw_modules_dir, wt->path, &tmp) :
-> -			      raw_modules_dir);
-> -	strbuf_release(&tmp);
-> +	strbuf_realpath_forgiving(&raw_modules_dir, worktree_git_path(wt, "modules"), 1);
-
-Overlong line?  Perhaps wrap at ',' before worktree_git_path() call?
-
-> +	strbuf_addch(&raw_modules_dir, '/');
-> +	modules_dir = relative_path(raw_modules_dir.buf, wt->path, &tmp);
-
-Resolving symlinks with strbuf_realpath_forgiving() handles the case
-where the modules directory does not exist yet, and unconditionally
-calling relative_path() also cleans up relative GIT_DIR paths.
-
-On the other side of relative_path(), repo_set_worktree() already
-canonicalizes repo->worktree with real_pathdup(), so wt->path has
-symlinks resolved in normal and linked worktrees.
-
-Because relative_path() may return a pointer into raw_modules_dir.buf,
-into tmp.buf, or to "./", keeping both strbufs alive until cleanup is
-safe and avoids an extra xstrdup().
-
-> @@ -74,7 +74,17 @@ test_expect_success 'gitdir config path is relative for both absolute and relati
->  		git submodule add ../new-sub sub-rel &&
->  		git config submodule.sub-rel.gitdir >actual &&
->  		echo ".git/modules/sub-rel" >expect &&
-> -		test_cmp expect actual
-> +		test_cmp expect actual &&
+> @@ -1671,17 +1666,31 @@ static void deinit_submodule(const char *path, const char *prefix,
+>  
+>  	/* remove the .git/config entries (unless the user already did it) */
+>  	if (!capture_command(&cp_config, &sb_config, 0) && sb_config.len) {
+> +		char *file = the_repository->repository_format_worktree_config ?
+> +		  repo_git_path(the_repository, "config.worktree") :
+> +		  repo_git_path(the_repository, "config");
+>  		char *sub_key = xstrfmt("submodule.%s", sub->name);
+>  
+>  		/*
+>  		 * remove the whole section so we have a clean state when
+>  		 * the user later decides to init this submodule again
+>  		 */
+> -		repo_config_rename_section_in_file(the_repository, NULL, sub_key, NULL);
+> +		repo_config_rename_section_in_file(the_repository, file, sub_key, NULL);
+>  		if (!(flags & OPT_QUIET))
+>  			printf(_("Submodule '%s' (%s) unregistered for path '%s'\n"),
+>  				 sub->name, sub->url, displaypath);
+> +		free(file);
+>  		free(sub_key);
 > +
-> +		# Test with GIT_DIR containing symlink
-> +		if test_have_prereq SYMLINKS
-> +		then
-> +			ln -s relative-cfg-path-test ../relative-cfg-path-test-link &&
-> +			GIT_DIR=../relative-cfg-path-test-link/.git git submodule add ../new-sub sub-sym &&
-> +			git config submodule.sub-sym.gitdir >actual &&
-> +			echo ".git/modules/sub-sym" >expect &&
-> +			test_cmp expect actual
-> +		fi
->  	)
->  '
+> +		if (the_repository->repository_format_worktree_config) {
+> +			char *key = xstrfmt("submodule.%s.active", sub->name);
+> +
+> +			repo_config_clear(the_repository);
+> +			if (is_submodule_active(the_repository, path))
+> +				repo_config_set_worktree_gently(the_repository,
+> +								key, "false");
+> +			free(key);
+> +		}
+>  	}
+
+Calling repo_config_clear() here is needed because
+repo_config_rename_section_in_file() does not invalidate the cached
+repository config set, while is_submodule_active() reads from it.
+
+Passing path rather than sub->name fixes the name != path bug from v2.
+
+One minor edge case to note.  When submodule.<name>.url lives in the
+shared repository config, running "git submodule deinit" a second time
+in a worktree still matches that shared entry in "git config
+--get-regexp", so it strips the section from config.worktree, prints
+the "unregistered" message again, and re-writes active = false.  That
+is harmless, just slightly noisier than without worktreeConfig.
+
+> @@ -386,6 +389,26 @@ static void copy_filtered_worktree_config(const char *worktree_git_dir)
+>  			error(_("failed to unset '%s' in '%s'"),
+>  				"core.worktree", to_file);
+>  
+> +		/* unset "submodule.*.gitdir" */
+> +		for (i = 0; i < cs.list.nr; i++) {
+> +			const char *var = cs.list.items[i].e->key;
+> +			const char *subsection, *key;
+> +			size_t subsection_len;
+> +
+> +			if (!parse_config_key(var, "submodule",
+> +					      &subsection, &subsection_len, &key) &&
+> +			    subsection && !strcmp(key, "gitdir"))
+> +				string_list_insert(&keys, var);
+> +		}
+> +		for_each_string_list_item(item, &keys) {
+> +			if (repo_config_set_multivar_in_file_gently(
+> +				the_repository, to_file, item->string,
+> +				NULL, NULL, NULL, CONFIG_FLAGS_MULTI_REPLACE))
+> +				error(_("failed to unset '%s' in '%s'"),
+> +				      item->string, to_file);
+> +		}
+> +		string_list_clear(&keys, 0);
+
+In copy_filtered_worktree_config(), string_list_insert() deduplicates
+repeated keys and CONFIG_FLAGS_MULTI_REPLACE removes all occurrences in
+the copied config.worktree.  Minor style nit, 'i' could be unsigned int
+(matching '.nr' of cs.list), though this file defines
+DISABLE_SIGN_COMPARE_WARNINGS.
+
+The new tests in t2405 and t7425 cover the new behavior well, including
+name != path and filtering on "git worktree add".
+
+Looking good.
