@@ -1,77 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633367;
-	b=qQtI8EhqFR85c9jc7x/i1lSMxdYOgLuN1vbIm1QJWaM03J5CCpo4X9lAYElS1oIuoLHs
-	 M5tiB7xlnDWzSNkPR7ACPV04JxreE1zlIupXUdgwIoZut1gzrHNb9HkZ8GNQi3HjTKiAD
-	 DMH2QyuqSAcdKI3va1VaSLAGqaH7Z5XMfxY6d7tFrU8g4spuw2OZbBee/XLQdqk08R+T9
-	 aY9H3S4uuTf3DEY+4sknA7LTMkTH6OJhTy3nnsw2ooV2GsLmRTKY3ncezlnwXW5PTwYpN
-	 UAk0CaIplcU3Z+BmGJ1vufQSftpv9fvo/jpqg7cnYskEU8OPnsIcdlniLIvHnmHfIHw==
+	t=1796636010;
+	b=xAz6472k5TILwK6DxICZkSEVWVEGfMm5nxz9IQHEBq5O93Hlcs5+eyPqK6J9CIPeG0bB
+	 C80+9AVpmXAK9tU5ENCCCuRZcK9meKRu/R/93OPAliBlb6MDBgPPMt+4PX/N7KAhTcTrl
+	 WPgvLAQXmyUpUuClRpiJL3yBOljdcpeazBEGGAXD2pzNiSuOi4irkA63b5g9m7P3krkyh
+	 OnRjEKjefamHKpzigc9oRcleH0SC6o1C43ZIerGI6kvLn1VOOUHCvoU4ckWvk3kUevwpJ
+	 0Oc3JuNCcvhUrpYFroastrp5htwejq1U4zP7l/1r7JH0NrDb7b6UARRpgg/SHiWkbKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633367;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=tojQVg3RFne5tIOImZU4E0zOjhvBMNEyPnDHoWw7ytQ=;
-	b=uxieEuFYQfvgRty5opqNSxx5Me69LWjMiYtiZqhF6YtcWf4Y5vrRF2S4uXLbr2yUJCd3
-	 e5Z4AYjHR/1eub3X9sgJwJRxVKGhh35y3f7cpgrbmGGy9PQ8ziPiz9ywyIbZpDwRafEMs
-	 zXTfQzCql9ODNLTYuURoKivR0fqK5BD2u4lYO6qTMq1KOVxyhvpsy7DLOJj7ErpW1oAkd
-	 ITh6OcRRW43eD6luPmK+hlam/JMdbGi83AYVL6kMQ8vkVnrCfxrgQxIUO5AtfU61xMrfk
-	 9LCELZiilIcVZPK2aRJ20rdcnyCAcevy9AiB0NBl26LCIZezMFiZvIWRhfHmVSQ+Jeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636010;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=2B6sYp63XVtuzPUtc2IrUhMpIMgQH+bcMD0eUfyye/I=;
+	b=isP9sWjzI2sPfFzR/ed4A4IERlTVEbQtXE343cn1P/SnWyQfFGMfXlioHlZKDA+YMe8y
+	 5naNV4bZsQhDtdjXJhQuSFGafAivj4CvDTrg+5zzCl9nMDBWCJEZkKkEpP/exFoVqoXGB
+	 NR8DT35esQwn/W8STTtQNBBIfWHLEHZFqjY0TYo1UicYc1VpvKuKt5KS2+F8T3G9Qcyc2
+	 l9GAsf1+qTZmLtFSFC8pyYbA+NwarptY8pTRJN5+KRlKi53e99ps1VcQSFhpksV+5ACk2
+	 79GTfj5pCnJf8fKqXNmOhVtLCofQIU1w2GSpSjUbopqJ1yzDsMkKSibelgzarlOxGTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=adamatec.com;
-	spf=pass smtp.mailfrom=adamatec.com;
-	dkim=pass header.d=adamatec.com header.i=nicolas@adamatec.com header.a=rsa-sha256 header.s=s1-ionos header.b=cQRm7WPP;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QJa3+XS6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=13dJiUS2;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D0C606A31D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 08:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D0C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adamatec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adamatec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E493606A686
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 09:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E493606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=adamatec.com header.i=nicolas@adamatec.com header.a=rsa-sha256 header.s=s1-ionos header.b=cQRm7WPP
-DKIM2-Signature:  i=1; m=1; t=1796633359;
- mf=PG5pY29sYXNAYWRhbWF0ZWMuY29tPg==;
- rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
- d=adamatec.com;
- s=s1-ionos:rsa-sha256:NWnDhyA3Qg1h0EouNspnf0KIU7rT
-   HBvJQkNV1u6SFs77I8xoiikpxzRyHioGcK24HMutvkN1+6EwvKiMiGxfcBcj1WRhpiRFphPt1CT
-   hVhus70M8h9oC5At6oSaTy1IMteZr7+ZFZbM013lCy2n5nYwoYx6o/dly9px532Ba8xTgcpP7lb
-   P5gq2Ye3poMxSVGcOkPZcg7xZrl0qpJvOeyc8JLoJ69aLWKWcLLQ7heRCZgrqfcYLJDQm/jcLHS
-   w3DnCpBw5Yj2DrfWaBhJwZv5TUwM928Ip/xbFv+uf8WzXi3kP6Z70diDamKQqEpPOMjNC7VJJkh
-   o3GYwZqRxQ1u6g==;
-Message-Instance:  m=1;
- h=sha256:
-   DIs6H0tp0u5xGLTJiZMW3NvS0BWzbjjm9Zq1B9oqIc4=:
-   tojQVg3RFne5tIOImZU4E0zOjhvBMNEyPnDHoWw7ytQ=,
-  sha512:
-   VMmDKoRJ9WZtJ5YrVsPpN1MB3zrXwCZfO/GvtOTlCNQTrUgY4BqMrXBMHzCpnNtXWRQw9zjXWBN+FjOy/Tgd1g==:
-   x2A40YLhizbloN7GIRmg0X3UUCCwjVua2agywJGbTsrES6iqzx5Elt3HhI+ZsHbDoLU5bBvGaoNRLScfAPaj6A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=adamatec.com;
-	s=s1-ionos; t=1796633356; x=1797238156; i=nicolas@adamatec.com;
-	bh=tojQVg3RFne5tIOImZU4E0zOjhvBMNEyPnDHoWw7ytQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=cQRm7WPPP2jrpqzJoOMxAnxs8JaT4lmB8sSipvpHRlfJ0dPjQSqH+10oR7uK/U2M
-	 gODd4oWExj1tFV/jY8i3re5DOYviEG6+7xiCpc0izJSJTBEe7AFhYj0BdVIUpuXfi
-	 J1wkbWkojVaw1X6ZutHT8dtuwrQ6Q50jpg/PixRbhO/w3Y49kiZQlRYGY0k/5Fv8L
-	 0tXA6euQi0h3MseKzKhpsqOBhFsgygoi4yoZGNmSEeEDlCoavaPBoD6KgMXdQ3ouj
-	 CATAsXFCQ97OvRL44pvuitNGpM1aKEt59gUvkiccexxRRFwB7yTuRyv0jtBWIKl3D
-	 jg3UTYJnWl1lKvInUA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1N62mG-1yXudA2epE-00vXsF; Mon, 07
- Dec 2026 09:49:16 +0100
-Message-ID: <e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com>
-Date: Mon, 7 Dec 2026 09:49:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QJa3+XS6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=13dJiUS2
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id A8C6EEC0386
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 04:33:28 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 04:33:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796636008; x=1796722408; bh=2B6sYp63XV
+	tuzPUtc2IrUhMpIMgQH+bcMD0eUfyye/I=; b=QJa3+XS6LkypVIdNiFJrCTDgqg
+	+poHqQkviFOP49LyaPLjXyrlLUtcGTXSLepx58yWvNm3aPtHr0Cms/shnq05QlmP
+	SmToBC7PgehCqIyTOddA1qDqc0CU+ZabnkD4uTfVbmrw0T+/dJPE9kGVbTp0ZyC4
+	fQD30NDbX4HOYLQAjRnYkQ4bXW4yq8mzDcLCMOulv/vj1FfIgYyG9UIG6b2eXz6N
+	K2CG5UdsQBicroThKMOPDYTJ2KfBMOntqBOgpWOvM6Eqnlg2CDsZvXBH73Eytjfk
+	np6iYTBwrOnUw/ELsO+PtRNeZQAn00Zs1Ub2h3lnjxUojHKbytJ9peRDBO/Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796636008; x=1796722408; bh=2B6sYp63XVtuzPUtc2IrUhMpIMgQH+bcMD0
+	eUfyye/I=; b=13dJiUS2XWK7I5qFptr3dDPRMQKCqePOkr2JNloqabNPvvPc0fq
+	n9QbZsZADemp+DlOaCEwguE3/Vevl5W9YsSpwq7NApMI5Ngt821BAnPeKFlotFOl
+	ZaBwXNsmHlYUcPqcd0gbC4IpaZ0GEgA5nErfrVXJI1qcQ+gNin9bgl/5zEqkM2wu
+	/rTnsSfSEA/6KB864ZaQ3XxPeYKjuL6f8WSv6jBSjpfx8f7QWfrtgE91Shi6RKGG
+	pA1I7F1gmyqkSoU00rV5QmiuC+A4b0KjmVtp6P+JhBmuPoWHrVnxxfk7CB+PvMr5
+	AZR33fXgn9EL3VCX9Wjydq4KaoOAxlPdPBw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796636008; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:mOW3kOy7d3r/dyHMd7Mp/Dd2I8JRiEoIPikaa4XLYopdEUG
+	Yblac+E/1R8yYuKW6wG2RRatHpNek/yCG+psh7nSmv2TUYMBPD5wuC3mRExskzjM
+	gGfUxN0toSwJcxn0ildsDt/S1ijRQNwVNYjoiTBsLmEJJKudNRoN2yzK7Iq7/KYA
+	/V/OMMyToGRJBH3qU4sUds9MYvhIs3A+9nRyhVWgHvJgIkYeZAi41fv2VkNsGUL9
+	TI0FhkghW0MAGVfjzrYumKMX0rSVnzKnwbkBOVpcNhFUn/NejtZlpXD3UGXRULuT
+	RcwEZES+C6FZPQEmtqkNA8CA22ftiUP6dZsBfOA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:Hbji4LvEXmy+0Bo1DO+2EOv6sWVJQv6Q3WVY2n/T2II=:MDZMLt3x7ysNajyK9FSYmFmNqYbMYfaxsrk0g2WCjEE=;
+X-ME-Sender: <xms:aH0Wa6fpIpGml0xGpIcVeGf1AIV1kVVeN7l_KU0hp9CgPFX3QLHvuw>
+    <xme:aH0Wa7p9jxPyTvHzUa9oUAf3mWO7dk2Pj7na6ELjFu1tqc1wCEiCNb1fFYhG6ahfR
+    1lxJsYQ6SpUUy0MjucMVpbxUwi9GgSEqncEKo_LjGr9tJKy0EOSAT8>
+X-ME-Received: <xmr:aH0Wa46sA6fLmUZsq8hUMEiLp3gJmpwC12JIksU7FTKMbDcMS2IN4w6k1SWmh6KddtRKmCq5D7h3ZqO1QHRoBkg1jqb3r8Qu-Lzh>
+X-ME-Proxy-Cause: dmFkZTEtJ1ZYS7CNnzhYCnZmBUMntb4VetVuzlt1UC6mrFYLjlxaVmUjL16/4AuDK3HZ/0
+    7ceiga0riYMLHMY8hS7t8lIa9IWEQLJCwRDmoxh20K3vsZsi4fGljKLxOsMVIGDVVrjpSd
+    y0jPv7NxLDZKTMXPTll+dFj/qnbWH6pGI1qqh2rKL2Bp8CrQglm+MbI4Z2VSY/TQs10Xue
+    SirNSR6Hl7lri+4TwmHH+st9563hUsGOlOqx1E/c6xQx8mF8mRYXpItLHzipJtlouQYb7A
+    SwuZbQcGoeOcgqYCsiyiStXnlSxiT+DM6sCAYWROMHHEclnLYtXndI3ghzJxQpHZsZkPZ+
+    Do24D6X9r50VJEoIC8VLYjFjfe5IL01/KRbJJhBrTfkVVNdhJzIH1Z72H/hL1q9bGy7fTR
+    C+hnf6gWI1Gqs+kUD0vb336dDC/mi2nWqRHdrcKKnhuZUZttMwdd9ubi2TRSsfomXKh6la
+    VviIB+CDk2eCLMs3yDCYdsPqbI28qXeTPttjq67WeHNNzzaN1AnZQ5CnU47cpIh4aVoYD8
+    nqxVrgHyBUn0PJcm1c9PziZ11mptaNh0wtsPl1mlp4bQx5o3FcyIfv4iNVhlujtPdZvsEX
+    JcWGc0V33ky/zO2aXk8H7f0Xdx8deVBw+/0Q3zAaMTDMP2uUMJ4NFTaIUsxA
+X-ME-Proxy: <xmx:aH0WaxqQSomP89zfpB7DRJ6p0PoTY6tkNvRhhioz7EyIqtfZkob3oQ>
+    <xmx:aH0Wa6gykED6Lc4R2k042_ZbbeEZD_51v_KSiQLStYwyQWbUPlxjhg>
+    <xmx:aH0Wa7ICWnh6Z0wmxIg-C2JIWNqmV0r68p9c3dfg4NfUgZIeUXerGw>
+    <xmx:aH0Wa6AbqmKvlApMgwq_t4LETTORKl5ochWftpTbVcTyzr6oLmyeLg>
+    <xmx:aH0Wa3rU496C6TEgs3xDJM9vFnWCMMuahEj6R35zEYupjEB8lJ6yWOrC>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 04:33:28 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Omri Sarig <omri.sarig13@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH v3] doc: update-index: update options and section
+ formatting
+In-Reply-To: <20261129184021.73255-1-omri.sarig13@gmail.com> (Omri Sarig's
+	message of "Sun, 29 Nov 2026 19:40:21 +0100")
+References: <20261122152538.107580-1-omri.sarig13@gmail.com>
+	<20261129184021.73255-1-omri.sarig13@gmail.com>
+Date: Mon, 07 Dec 2026 18:33:26 +0900
+Message-ID: <xmqqcxrd5tax.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -81,136 +125,105 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] fsmonitor: fix rename handling in the Linux listener
-To: Abhishek Agarwal <agab0323@gmail.com>, git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>, Patrick Steinhardt <ps@pks.im>,
- Paul Tarjan <github@paulisageek.com>, Erik Cervin-Edin <erik@cervined.in>,
- John Mellor <johnme@google.com>
-References: <20261206070045.12607-1-agab0323@gmail.com>
-Content-Language: en-US
-From: Nicolas Riebesel <nicolas@adamatec.com>
-In-Reply-To: <20261206070045.12607-1-agab0323@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:+By62M8OMnU33XwVxIZgJjAWyEpENPbqG9ik3x+wUn2fdmilyGD
- j3WvNa6uDP+ORQJQNFKkzyRTLNbo+ka4AjSnsDzET4NjgFCAihovxQXx8F5ENYcxIRDoAWs
- 5TKng6Pb1lDnRppz7ziw9WE8xtRYmkiMN5X3M8R9ts9bdHSGqiURyL4QXrFAON+gHa/MUx1
- ZJks7/QuCpgur3l7CEXiQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:uIQmWX18GOI=;xAxw/uBgeTmoxKyzeqhr+CTIfNX
- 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
+Content-Type: text/plain
 
-Hi Abhishek,
+Omri Sarig <omri.sarig13@gmail.com> writes:
 
-On Sun, 6 Dec 2026 12:30:42 +0530, Abhishek Agarwal wrote:
- > The Linux fsmonitor listener loses track of directories in three ways.
+> Changes in V3:
+> - The original patch was a small commit, targeting 4 missing formatting for
+>   options. As per the review comments from Junio, V3 is quite bigger -
+>   updating the formatting of the whole document, instead of only these few
+>   options.
 
-Thanks for picking this up. I tested the series on top of 566b6997dd
-(Git 2.98-rc0) on NixOS, x86_64, Linux 6.18:
+Great to see that this iteration aims to be more complete.
 
- =C2=A0- t7527 passes completely with the series applied (74 tests). With
- =C2=A0 =C2=A0the new t7527 but without the fixes, exactly the four new te=
-sts
- =C2=A0 =C2=A0fail, and the other 70 pass in both cases.
+>   The work done in this patch is based on similar work done on other
+>   documentation pages, mainly:
+>   1. For the general formatting: 9a99ef2da (doc: convert git-format-patch
+>      synopsis and options to new style, 2026-07-23) - as was recommended by
+>      Junio.
 
- =C2=A0- My reproduction from the earlier thread, and a larger case closer
- =C2=A0 =C2=A0to what bit me in practice (renaming a directory with severa=
-l
- =C2=A0 =C2=A0levels of subdirectories, editing files at each level, then
- =C2=A0 =C2=A0renaming a subdirectory inside it again), now give the same
- =C2=A0 =C2=A0"git status" output as with core.fsmonitor=3Dfalse. Without =
-the
- =C2=A0 =C2=A0series, every edit below the renamed directory was missing.
+Cut-and-paste error?  Meant to refer to e9a99ef2da, probably.  Below
+the three-dash line, this is harmless but you may want to correct if
+you need to reroll.
 
-Two comments, neither of which affects the results above:
+> - As part of this change, I've noticed that the "assume unchanged" and
+>   "skip-worktree" references across the whole document were inconsistent -
+>   sometimes they were in quotes, while other times not, sometimes they were
+>   hyphened, while other times had spaces between them.
+>
+>   I've updated them to use the form that seemed to be the most used for each,
+>   though, now they are not consistent with each other.
+>   I also kept them with regular quotes (and not single quotes or backticks).
+>   I'm not sure if this is the correct format for them. Let me know what is the
+>   right thing here, I'll be happy to change accordingly.
 
-1. In 3/3, a failure to add the watch is only traced:
+Using regular double quotes here is the right choice, I think.  In
+our AsciiDoc setup, single quotes render as emphasis (italics), and
+backticks are reserved for literal tokens such as commands, options,
+paths, and configuration keys.  Keeping "assume unchanged" with a
+space and "skip-worktree" hyphenated matches the existing usage in
+this page and in git-ls-files(1), so it reads naturally.
 
- >> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (add_watch(path, data))
- >> + trace_printf_key(&trace_fsmonitor,
- >> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0"failed to =
-add watch for=20
-'%s'", path);
+>  Documentation/git-update-index.adoc | 240 ++++++++++++++--------------
+>  1 file changed, 123 insertions(+), 117 deletions(-)
+>
+> diff --git a/Documentation/git-update-index.adoc b/Documentation/git-update-index.adoc
+> ...
+> +[[USING_ASSUME_ANCHANGED_BIT]]
+>  USING ``ASSUME UNCHANGED'' BIT
+>  ------------------------------
 
- =C2=A0 =C2=A0This follows the existing code for the matched-cookie branch=
-, but
- =C2=A0 =C2=A0if the watch cannot be added (e.g. when the watch limit is r=
-eached),
- =C2=A0 =C2=A0changes in that directory are silently missed again. The han=
-dler
- =C2=A0 =C2=A0for newly created directories sets SHUTDOWN_ERROR instead, s=
-o the
- =C2=A0 =C2=A0client falls back to a full scan. Would it make sense to do =
-the
- =C2=A0 =C2=A0same in both branches of rename_dir()?
+The anchor identifier is misspelled.  The referring site has the
+same misspelling and they cancel out, but since there is no strong
+reason to avoid saying [[USING_ASSUME_UNCHANGED_BIT]], perhaps
+fix all of them?
 
-2. Pending renames still identify their watch by path: add_dir_rename()
- =C2=A0 =C2=A0stores re->dir, and rename_dir() looks it up in revwatches w=
-ith
- =C2=A0 =C2=A0NULL keydata. With two watches under one path (the situation=
- from
- =C2=A0 =C2=A01/3), that lookup can find either one, and if a subdirectory=
- with
- =C2=A0 =C2=A0a pending rename gets its path updated by update_watch_path(=
-) in
- =C2=A0 =C2=A0between, the lookup by the old path fails. I have not hit ei=
-ther
- =C2=A0 =C2=A0case, so this is only a suggestion for hardening: storing th=
-e watch
- =C2=A0 =C2=A0descriptor in the rename entry (it is known in add_dir_renam=
-e())
- =C2=A0 =C2=A0would make the lookup in rename_dir() unambiguous.
+The title of the next section (skip-worktree bit) is spelled without
+any quoting, which probably is better than the above ``quoted'' style
+that is from older AsciiDoc mark-up practice.
 
-Two smaller things: the new test in 2/3 could use
-check_fsmonitor_status from 1/3, which would also notice a daemon that
-died, and update_watch_path() could mention in a comment that calling
-inotify_add_watch() without IN_MASK_CREATE replaces the event mask,
-which is harmless here because it is the same WATCH_MASK.
+>  Many operations in Git depend on your filesystem to have an
+> -efficient `lstat(2)` implementation, so that `st_mtime`
+> +efficient `lstat`(2) implementation, so that `st_mtime`
+>  information for working tree files can be cheaply checked to see
+>  if the file contents have changed from the version recorded in
+>  the index file.  Unfortunately, some filesystems have
+> -inefficient `lstat(2)`.  If your filesystem is one of them, you
+> +inefficient `lstat`(2).  If your filesystem is one of them, you
+>  can set "assume unchanged" bit to paths you have not changed to
+>  cause Git not to do this check.  Note that setting this bit on a
+>  path does not mean Git will check the contents of the file to
 
-Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
+After the above paragraph, there are a few command references inside
+single quotes.
 
-Thanks,
-Nicolas
+    The command looks at `core.ignorestat` configuration variable.  When
+    this is true, paths updated with `git update-index paths...` and
+    paths updated with other Git commands that update both index and
+    working tree (e.g. 'git apply --index', 'git checkout-index -u',
+    and 'git read-tree -u') are automatically marked as "assume
+    unchanged".  Note that "assume unchanged" bit is *not* set if
+    `git update-index --refresh` finds the working tree file matches
+    the index (use `git update-index --really-refresh` if you want
+    to mark them as "assume unchanged").
 
+The first `git update-index paths...` is fine, but three commands
+after "e.g.," starting "git apply --index" still use single-quotes.
+
+>  sparse checkouts (setup by `git sparse-checkout` or by configuring
+> -core.sparseCheckout to true), if a file is marked as skip-worktree in
+> +`core.sparseCheckout` to true), if a file is marked as "skip-worktree" in
+
+Minor consistency nit.  Later in UNTRACKED CACHE, boolean
+configuration values are backtick-quoted, and in CONFIGURATION
+below, the literal false is converted to backticks, so "true" here
+could use backticks as well.
+
+>  The command looks at `core.ignorestat` configuration variable.  See
+> -'Using "assume unchanged" bit' section above.
+> +<<USING_ASSUME_ANCHANGED_BIT,Using "assume unchanged" bit>> section above.
+
+"ANCHNAGED" -> "UNCHANGED" to match the earlier suggestion.
+
+Thanks.
