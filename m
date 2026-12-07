@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.234
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639787;
-	b=lbdJy/6SUK1GEbIxE90EUTI2qYnYHNwWuK7Pocpkt7GQIrPmjMslSuJgcCZLrzcy9/B9
-	 Di1tEMtzHZkCF4d6WUaqbZ3y/2WXQcqUeOb6DkdytOgVFK2XMRETibeFqHtKpclNE+yQq
-	 A9YM2LMjZbGphUZLg0w2GzLqfQgx+K27BI9DrB2wzU+o/m/KUiUe151Srz0HBCEmhY6pX
-	 HUAcWZNeI7Ebsso2Niyy8csyb/4TbA44asTfYvJJEhaMXOmFuhqKy9/uMz40dMmUliHHX
-	 vc43gwxTLj6P5MefuTgEqaCG6IfBSJ0FOvOeu2vJflav+QxYi2gO9K2AFoudmzeK1bQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639787;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=wp9Qe3WKvRN76uE+mGRcr0PVEOlnM+nctIX+GMY5Fzc=;
-	b=h7thczx2OaFlivwDl5lvQN2cOB0KXtE2NQgpLUKO2xOVtDSNR+aAtFKd4WShKszBlU22
-	 kWhRSxXxmrEDhuVKbqhR8QtCTBe2t8jkTlazkjf1/hSLmG8lif0e/G/NR+eXBZECZFWbW
-	 bpu77xD1fCd9SqrlVpqJQqCChwXaYarPBwNby3O4z6VXJsEtY1b/+PAHe6rc/9oe6KDOM
-	 zZ/RXTMlor7SQktbIQ1he18sY2IztCvUkRWR7chr2sAuJ0GVQT4dBGBz02pVzcnH5+UOH
-	 0Sb0q1BbFDRWf57PG1rlhoa4zB0FnL0I9mFBEhHgC5I82uowBpi15s4ccBnGldkP1VQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iotcl.com;
-	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=QGGpboW+;
-	arc=none smtp.remote-ip=91.218.175.234
-Received: from mta0.migadu.com (out-234.mta0.migadu.com [91.218.175.234])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796639888;
+	b=lOtKN2Fi5ExcQ+HM0YSKnBD4kMdSX00CmBpTJjd9vynXl1cQLOBwrrBHMpUEhI/BlYmb
+	 WMOen6monMOtpnsW5HrrC3P64ZINM++daQiVCbsR7waTmlv3aha8HTBnQ8Uxtwt5J+uqh
+	 nvWE8K17VEw6GvvOU0oLfC5D8IraYD5gNTN39c+Y5n/6elPuTKrrOWa6O9KszrwF3yiL5
+	 tBpi2BYUtzdcNuGF8R5Yd2jcxJzTliBWAanBkR5S7m+0y9Fp1jYKIMS9TA9cprN3fnBAk
+	 Px8Mga/IZKBGDS3SJG9hNTirq7PjwibLzmnk28roW1rlbg5sXOA/CqWSg2MBsDn/sSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639888;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MrB2bMlo3Y29C4Hl9HT6bvwORkMkIxrfpzqAZGWitXY=;
+	b=R5iiq/fVrgkm56+ig+bECRLhIW5+BpeozvKWP6OmPnpRXYZ5vOxkNwp/iJTCn5qSoy3w
+	 +thU4DGDU85dOnowNI0Tvy/aq4WcqLptbA7iqeg/t0IngEaFCXfrDP/3a0OzTWXcjKtJM
+	 gEK98EnQasFdWIT9sEPL6Rcc9sXdNTG8+pArLxTakA5eXW8ExQHpCabwd6Z7aHEBNl7OY
+	 kk6zFxblVWqHO/CBv/0J2nNu1WhuQzfQGfVVTs+qsycpTX2JuA4f3L77Wfqza7Ant12pc
+	 xQcyW8AhF3TAadCKWVwCAT8v9WPp3uHOCDRcbXb0oqdlyGsi7omYL0OUBhW4uoZz7mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAfXUN1G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89CD606A337
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89CD606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA84606A335
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA84606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=QGGpboW+
-X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nPt4xHr5pS/0BnqJOMrjjdtdlzUT790R1H3Cal9HTmA=;
- c=simple/simple; d=iotcl.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796639785; v=1; x=1797244585;
- b=QGGpboW++R8MaHwYMHD1CRMU4KxuDVeOVpZQAj9OgFmD3eyQKZoLXqx0GPdGk4xypWGjoA6e
- xlzQbtRkBYVS4jLY1MzsaePGLxAP1Cm9ZZFrZqtP8cLN31Oy9PTf1ZGgLuYZcBAtUEVfXiEG5PM
- c/fRpCmFxXa04lWlMXsjxoJ4=
-X-Envelope-To: git@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id a82c8fc367f8633c;
-	Mon, 07 Dec 2026 10:36:24 +0000
-X-Mizu-Trace-ID: a82c8fc367f8633c
-X-Migadu-Flow: FLOW_OUT
-From: Toon Claes <toon@iotcl.com>
-Date: Mon, 07 Dec 2026 11:35:56 +0100
-Subject: [PATCH v3 2/2] setup: use SHA-256 when experimental features are
- enabled
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAfXUN1G
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso2149508a12.1
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 02:38:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796639887; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hCYdu0zFI3LUIXDQWOT9WWUe07FCl7nrQIL6CzJAe4IihBQY8AUiyQS4akxfhYNhIW
+         vpozLMj2t6goUbHF+toSrxW/S7EKMTnkOiJa5EVpKkR6fFToFTjGg+45nsLr0rtynfWI
+         MxBCCROlJHZQtgQt5cZavbjIDfNRhOyCSt7sLx+Scb29PrcYu1cs0d3k1s0RndOTbkUY
+         B+cRY+XavaT93Lp5w6EXYnwABZRJZy+CPwnJUlHjb4+yepgzBAG9Z7C6IeisgU4SMVQr
+         /LRnX2eEhCENaYfEaPvEF6yPE7O4hKd0ouQUP8hGAh9UgL5Tl5fIA1EyfpnWsa2SML/G
+         rEEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MrB2bMlo3Y29C4Hl9HT6bvwORkMkIxrfpzqAZGWitXY=;
+        fh=6NXsaiVRhisD/tO4G5Z22A/rwgRQzGLQPSyHWOf7/Yo=;
+        b=DCFXAd1ZKX5QPNiA/W1EAA9QxVJGQujunbK7sLiHfBDqUlXhsyzUj8OqiGzV6I7/yb
+         bm8ZVLaDQoXfA6z0ZDgxVzRQ4T8UAljg2vYsjwtG8DtFen28lpJJrvBtSAO6QgpcHwxa
+         xJ/hD3bstfD7aEVUj7+gELmunAcR5729/7YaVpoSHnRnWvw7EL9tKRKT8H7vj3069D+W
+         uIe2FKXQ4JvUJJhwNg+0iTXdpXmona0J/eELz+51zBPdOv5T2VhOFe7zL7TKL1cHwMJq
+         edc9MMd+9iUcNnIRhKodQsDmBPTJy1qLfyyAns3PZochi64s1oTPUO9B+xD9ZTy3lxq7
+         /dhQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796639887; x=1797244687; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MrB2bMlo3Y29C4Hl9HT6bvwORkMkIxrfpzqAZGWitXY=;
+        b=lAfXUN1GI3dhTwIAgPWbnzedKYba942LZGPdB+xZc8MUc083hZCzWH7VmXtfua7XwL
+         zVcOK6HOCpAu/ftk6D2lWXc2yDDIOa8dSLkzPK1/NkYsCxLlXq6+IaaaagL7ioLM0JjD
+         Yk1ufA8ohN6hxa07rLzcxptj89UDcCBpltZ75qMWT6gKE6bZAutofk0iNUlClmfK/WbJ
+         HxP7Bt6zAMq81fabYvjttqGxc4g0R0NsXqgRDgll3pA0V6AhyeQZmlM/QDXzrZuovogp
+         36sB1M72KV92rBLrEIejsXaxsn3Iy6iJTLgH6v+HrUGT7o7oltRlfSk7usGx02odENGQ
+         fZiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796639887; x=1797244687;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MrB2bMlo3Y29C4Hl9HT6bvwORkMkIxrfpzqAZGWitXY=;
+        b=Dg/CSNY0Imns80QN/6S8lpuDynGra7tie2vjkpC6acgP+t+RKvXVLX/bMN0MX8BP3l
+         PfVVtftL6dks+7ZSYXwf7/Q3ETVtdp/XOsaz0oQA8ABpqy0PmlktANTeLDbuHL2UG5KJ
+         IwgYwohzJYOmZmtZKVHR/WXghWi+LGYdI43N1c26FITjpDJqzvr830XsGTFWnLdTVW/p
+         /OEHpd2CcfYz3Z8VSSSSGLdafgIGRmbYrfdx4J9gOzLN+ZCfQCtUzwlGrRIGkfxiFFUq
+         szt/GSRayfm+E5Z1a/AODBBzvqsFRd7tZiYrXUwjab0zM+QzJ6QxstBxOA90b9Uw78NC
+         MeyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiZ7u6UbWWoshJalBDWYKqEYcF6bNYUjtv5Lp06X8noKuxT683HP/R9NPhMgnTmq4o1RY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nGSPP9xaWZi65DT2zBE376i/5cOfMumOl2Bf3y06GLk3s6Zk6
+	A1WCHrvGg7LbqD+QKLdx7X4bx3XMei+rr9KE/hDa6g99Nfb6S/VI2pIA5TTZeDuCAiNiq154Ss5
+	5lfKNbc18VY6SYmyumdzWAglROmYHAbc=
+X-Gm-Gg: AZFdTZcAUc3KOjkjkQ+64ANT75q01pAvU4+nhzZr6XcPUhigcUXc8//e9W3uGnaIwIx
+	DfOjyRbxzgGsUW3AjdWsklFsdnAen1OZBuiVmTFD7HIsAm94O2Mi+2YGbSVFRH3YUrs2UcWXiI2
+	cg0TcURj63ZHN8jHKR7OTpl0qGDU7RrGdzeAvSUZv0+0TfSQqS/PXSyl1jfekzLBO0m3qcJzkUy
+	dZR+w9PsZuMrAnHFmeGrB90kfpnlw5anxIfAkZ8lDa2fq5AJRjFsr9vwaNnOEOIYAbn/Kvs0Wab
+	fxdFUvxT/hFs8xDPHJhvoIfn3ZV/3kZT7bisPNiKU4tBz2Yj1KujlYE/tEliNwUyOLm7xYkwLWB
+	L1Rz2csspWBVmgFS3F9grgiioY3zKyh2JxAcV32Bei4Sk0TDksoNd53gyMkuA3YXULdETORY=
+X-Received: by 2002:a05:6a20:c919:b0:3fa:b233:6e09 with SMTP id
+ adf61e73a8af0-413f92b05e1mr9255359637.13.1796639887203; Mon, 07 Dec 2026
+ 02:38:07 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -60,194 +104,192 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-toon-init-experimental-sha256-v3-2-7be0a386bf91@iotcl.com>
-References: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
-In-Reply-To: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
-To: git@vger.kernel.org
-Cc: "brian m. carlson" <sandals@crustytoothpaste.net>, 
- Patrick Steinhardt <ps@pks.im>, Toon Claes <toon@iotcl.com>
-X-Mailer: b4 0.17-dev-63365
+References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com> <aw7qu97ncV5Gifmh@pks.im>
+In-Reply-To: <aw7qu97ncV5Gifmh@pks.im>
+From: =?UTF-8?B?T251ciBHw7xuZMO8eg==?= <ogunduz@gmail.com>
+Date: Mon, 7 Dec 2026 11:37:56 +0100
+X-Gm-Features: Aa3M54o2satcTVQGRhmCMp4Y4R6uZmDO4BTNOSs9Es6iHXD5hOifnRX9xOLqwSw
+Message-ID: <CAPT+ZcozA6FNTY8BOYtX28TRROZreOe=1Ai4uy6yvf=_8XLf=w@mail.gmail.com>
+Subject: Re: [PATCH] blame: free the suspects slab at scoreboard teardown
+To: Patrick Steinhardt <ps@pks.im>
+Cc: =?UTF-8?Q?Onur_G=C3=BCnd=C3=BCz_via_GitGitGadget?= <gitgitgadget@gmail.com>, 
+	git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In 793b14e1c8 (setup: use "reftable" format when experimental features
-are enabled, 2025-07-04), git-init(1) learned to create new repositories
-with the reftable backend when "feature.experimental" is enabled, so
-that users can test the format that is planned to become the default in
-Git 3.0. The SHA-256 object format is also planned to become the default
-in Git 3.0, but "feature.experimental" does not affect the object
-format, so new repositories still use SHA-1.
+Thanks for the review, Patrick!
 
-Teach "feature.experimental" to also make SHA-256 the default object
-format for new repositories. As with the ref storage format, this
-default can still be overridden by setting "init.defaultObjectFormat",
-setting the GIT_DEFAULT_HASH environment variable, or passing
-"--object-format=".
+Indeed, the current caller sets up only one scoreboard per invocation,
+so this is primarily a lifecycle issue for potential future callers.
 
-Existing repositories must keep their object format. This change
-builds on "setup: fix hash algorithm detection", which makes sure
-re-running git-init(1) in an existing repository does not pick up the
-configured default hash. Without that fix, enabling
-"feature.experimental" and re-initializing a SHA-1 repository writes
-"extensions.objectFormat = sha256" to its config, after which the
-repository is broken:
+I agree that moving the suspects slab into the scoreboard would be
+cleaner. I've kept the smaller, symmetric cleanup for now and updated
+the comment to make the handling of global state explicit.
 
-    $ git init --object-format=sha1 repo
-    $ git -C repo commit --allow-empty -m initial
-    $ git config set --global feature.experimental true
-    $ git init repo
-    $ git -C repo log
-    fatal: your current branch appears to be broken
+The origins previously remained reachable through the global suspects
+slab because the final blame entries' references were not released.
+The slab itself does not hold a counted reference.
 
-Add a test for this case. Also add a test that cloning a SHA-1
-repository with "feature.experimental" enabled results in a SHA-1
-clone. The test suite exports GIT_DEFAULT_HASH, which takes precedence
-over the config, so no existing clone test covers this. And add a test
-that a later "feature.experimental=false" overrides an earlier "true"
-for the hash as well.
+I couldn't find an existing plumbing command that exercises this
+lifecycle multiple times in one process, so I've dropped the dedicated
+test helper and regression test as suggested.
 
-Signed-off-by: Toon Claes <toon@iotcl.com>
----
- Documentation/config/feature.adoc |  6 +++
- setup.c                           | 14 ++++---
- t/t0001-init.sh                   | 78 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 93 insertions(+), 5 deletions(-)
+Thanks,
+Onur
 
-diff --git a/Documentation/config/feature.adoc b/Documentation/config/feature.adoc
-index e258770591..57e24724b4 100644
---- a/Documentation/config/feature.adoc
-+++ b/Documentation/config/feature.adoc
-@@ -30,6 +30,12 @@ the reftable format for storing references. This new format solves issues with
- case-insensitive filesystems, compresses better and performs significantly
- better with many use cases. Refer to Documentation/technical/reftable.adoc for
- more information on this new storage format.
-++
-+* `init.defaultObjectFormat=sha256` causes newly initialized repositories to use
-+the SHA-256 object format. SHA-256 is planned to become the default hash
-+algorithm in Git 3.0. Note that repositories using SHA-256 cannot interoperate
-+with SHA-1 repositories, so some forges and third-party tools may not support
-+them yet.
- 
- feature.manyFiles::
- 	Enable config options that optimize for repos with many files in the
-diff --git a/setup.c b/setup.c
-index 1e33ffcc00..2e9a498fce 100644
---- a/setup.c
-+++ b/setup.c
-@@ -2885,14 +2885,18 @@ static void repository_format_configure(struct repository_format *repo_fmt,
- 	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
- 
- 	/*
--	 * Enable the reftable format when "feature.experimental" is enabled.
--	 * "init.defaultRefStorageFormat" takes precedence over this setting.
-+	 * Enable the reftable format and the SHA-256 object format when
-+	 * "feature.experimental" is enabled. "init.defaultRefStorageFormat"
-+	 * and "init.defaultObjectFormat" take precedence over this setting.
- 	 * This is only applied after all config has been read, so that the
- 	 * last value of "feature.experimental" wins.
- 	 */
--	if (cfg.experimental &&
--	    cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
--		cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-+	if (cfg.experimental) {
-+		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-+			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-+		if (cfg.hash == GIT_HASH_UNKNOWN)
-+			cfg.hash = GIT_HASH_SHA256;
-+	}
- 
- 	/*
- 	 * If the user specified a hash algorithm on the command line, then use
-diff --git a/t/t0001-init.sh b/t/t0001-init.sh
-index 53374059db..1185c12ba2 100755
---- a/t/t0001-init.sh
-+++ b/t/t0001-init.sh
-@@ -586,6 +586,84 @@ test_expect_success 'init warns about invalid init.defaultObjectFormat' '
- 	test_cmp expected actual
- '
- 
-+test_expect_success 'init with feature.experimental=true uses sha256' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha256 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'init.defaultObjectFormat overrides feature.experimental=true' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	test_config_global init.defaultObjectFormat sha1 &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'GIT_DEFAULT_HASH overrides feature.experimental=true' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	GIT_DEFAULT_HASH=sha1 git init repo &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'feature.experimental=false overrides earlier feature.experimental=true for hash' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git -c feature.experimental=false init repo
-+	) &&
-+	echo "$GIT_TEST_BUILTIN_HASH" >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 're-init with feature.experimental=true keeps sha1' '
-+	test_when_finished "rm -rf repo" &&
-+	git init --object-format=sha1 repo &&
-+	test_commit -C repo initial &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual &&
-+	git -C repo fsck
-+'
-+
-+test_expect_success 'clone of sha1 repository with feature.experimental=true' '
-+	test_when_finished "rm -rf src dst" &&
-+	git init --object-format=sha1 src &&
-+	test_commit -C src initial &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git clone --no-local src dst
-+	) &&
-+	echo sha1 >expect &&
-+	git -C dst rev-parse --show-object-format >actual &&
-+	test_cmp expect actual &&
-+	git -C src rev-parse HEAD >expect &&
-+	git -C dst rev-parse HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
- test_expect_success '--object-format overrides GIT_DEFAULT_HASH' '
- 	test_when_finished "rm -rf repo" &&
- 	GIT_DEFAULT_HASH=sha1 git init --object-format=sha256 repo &&
+On Tue, Dec 1, 2026 at 4:41=E2=80=AFPM Patrick Steinhardt <ps@pks.im> wrote=
+:
+>
+> On Thu, Nov 26, 2026 at 03:37:10AM +0000, Onur G=C3=BCnd=C3=BCz via GitGi=
+tGadget wrote:
+> > From: =3D?UTF-8?q?Onur=3D20G=3DC3=3DBCnd=3DC3=3DBCz?=3D <ogunduz@gmail.=
+com>
+> >
+> > setup_scoreboard() initializes the file-static suspects slab each
+> > time it runs, but cleanup_scoreboard() doesn't free the slab. A
+> > second setup overwrites the pointer to the previous slab and leaks
+> > its allocations.
+> >
+> > Clear the slab during cleanup. Each final blame entry holds a
+> > reference to its origin, so release those references first:
+> > blame_origin_decref() uses the slab to unlink an origin when its
+> > reference count reaches zero.
+> >
+> > Add a regression test that sets up and cleans up two scoreboards
+> > in one process. Without the fix, LeakSanitizer reports a leaked
+> > slab; with the fix the test passes for both files and reftable.
+>
+> So this is a theoretical concern that cannot happen in practice because
+> we never blame multiple times? Doesn't mean it's not worth fixing of
+> course, also to help potential future users of this interface.
+>
+> > diff --git a/blame.c b/blame.c
+> > index 126e232416..61e1a45650 100644
+> > --- a/blame.c
+> > +++ b/blame.c
+> > @@ -2935,6 +2935,7 @@ void setup_blame_bloom_data(struct blame_scoreboa=
+rd *sb)
+> >
+> >  void cleanup_scoreboard(struct blame_scoreboard *sb)
+> >  {
+> > +     clear_blame_suspects(&blame_suspects);
+> >       free(sb->lineno);
+> >       free(sb->final_buf);
+> >       clear_prio_queue(&sb->commits);
+>
+> It's of course quite ugly that we clean up global state in a function
+> that pretends to act on a passed-in parameter. So ideally, we'd make
+> the blame suspects a member of the scoreboard so that we can fix its
+> lifecycle.
+>
+> But that may be a bigger change, and seeing the symmetry between
+> `setup_scoreboard()` and `cleanup_scoreboard` makes me feel a bit more
+> generous towards the change.
+>
+> > diff --git a/blame.h b/blame.h
+> > index 3b34be0e5c..75a910bb67 100644
+> > --- a/blame.h
+> > +++ b/blame.h
+> > @@ -180,6 +180,7 @@ void init_scoreboard(struct blame_scoreboard *sb);
+> >  void setup_scoreboard(struct blame_scoreboard *sb,
+> >                     struct blame_origin **orig);
+> >  void setup_blame_bloom_data(struct blame_scoreboard *sb);
+> > +/* Release all entry and caller references to origins before clearing =
+the slab. */
+> >  void cleanup_scoreboard(struct blame_scoreboard *sb);
+>
+> I don't think this comment adds much. It might have made sense if it
+> explicitly mentioned that we also release global state, but it doesn't.
+>
+> > diff --git a/builtin/blame.c b/builtin/blame.c
+> > index 48d5251c6d..332795d18f 100644
+> > --- a/builtin/blame.c
+> > +++ b/builtin/blame.c
+> > @@ -1323,6 +1323,7 @@ parse_done:
+> >  cleanup:
+> >       for (ent =3D sb.ent; ent; ) {
+> >               struct blame_entry *e =3D ent->next;
+> > +             blame_origin_decref(ent->suspect);
+> >               free(ent);
+> >               ent =3D e;
+> >       }
+>
+> And I guess that these were previously held alive by the global blame
+> suspects?
+>
+> > diff --git a/t/helper/test-repository.c b/t/helper/test-repository.c
+> > index 9ba94cdffa..245253efbd 100644
+> > --- a/t/helper/test-repository.c
+> > +++ b/t/helper/test-repository.c
+> > @@ -65,11 +67,41 @@ static void test_get_commit_tree_in_graph(const cha=
+r *gitdir,
+> >       repo_clear(&r);
+> >  }
+> >
+> > +static void test_blame_scoreboard(const char *path)
+> > +{
+> > +     struct repository *repo =3D the_repository;
+> > +
+> > +     setup_git_directory(repo);
+> > +     /* A second setup exposes leaks left by the first scoreboard. */
+> > +     for (int i =3D 0; i < 2; i++) {
+> > +             const char *args[] =3D { "blame", "HEAD", NULL };
+> > +             struct blame_scoreboard sb;
+> > +             struct blame_origin *origin;
+> > +             struct rev_info revs;
+> > +
+> > +             repo_init_revisions(repo, &revs, NULL);
+> > +             setup_revisions(ARRAY_SIZE(args) - 1, args, &revs, NULL);
+> > +             init_scoreboard(&sb);
+> > +             sb.repo =3D repo;
+> > +             sb.revs =3D &revs;
+> > +             sb.path =3D path;
+> > +             setup_scoreboard(&sb, &origin);
+> > +             blame_origin_decref(origin);
+> > +             cleanup_scoreboard(&sb);
+> > +             release_revisions(&revs);
+> > +     }
+> > +     repo_clear(repo);
+> > +}
+> > +
+> >  int cmd__repository(int argc, const char **argv)
+> >  {
+> >       if (argc < 2)
+> >               die("must have at least 2 arguments");
+> > -     if (!strcmp(argv[1], "parse_commit_in_graph")) {
+> > +     if (!strcmp(argv[1], "blame-scoreboard")) {
+> > +             if (argc !=3D 3)
+> > +                     die("usage: test-tool repository blame-scoreboard=
+ <path>");
+> > +             test_blame_scoreboard(argv[2]);
+> > +     } else if (!strcmp(argv[1], "parse_commit_in_graph")) {
+> >               struct object_id oid;
+> >               if (argc < 5)
+> >                       die("not enough arguments");
+>
+> Instead of adding another helper, can this maybe be turned into a proper
+> unit test?
+>
+> Hmm, it does require some test setup. But now that we have an in-memory
+> object database I wonder whether we can abuse that for our tests and
+> create a repository that sits purely in memory. It would of course also
+> require an in-memory refdb, but that's probably not all that hard to do.
+>
+> In any case, if we had that, then writing unit tests for specific
+> repository functionality that doesn't require a worktree may become more
+> feasible.
+>
+> That being said, it feels a bit like a stretch for this particular
+> commit, as that likely requires a bunch of work. But I feel like the
+> boilerplate added here just to exercise a memory leak is way too
+> excessive. So ultimately, if we cannot trigger this via normal plumbing
+> commands, I'd lean towards not having tests at all.
+>
+> Thanks!
+>
+> Patrick
 
--- 
-2.56.1.915.g69d5ec7298
 
+
+--=20
+Onur G=C3=BCnd=C3=BCz
