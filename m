@@ -1,92 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672438;
-	b=0y08s+HUltEZdUuyh2LNCGxIugb4ATIlj9I/d3asxBfDkY7eqmmEImjxy/U8Fitw8S3m
-	 S6OTo0FzqvMkVrOfuQrpif0SBsaIkL2xaJ8vN7uxgGDpmBGAJfyr66oXCrQfR2VSskRCJ
-	 HvIYbhmc6S/9mc5FWEKjLOudba4H/JYWQzd+Pj2O1GcNWkf4bGve7rz67OTzc7AbBYJwv
-	 uG8/oo/LeAkB6pIGjcpUinmYGFO14WL3CyPPHz0vhb9PSc+G7t5Zzo3PPDitsWVymrUxA
-	 H60F7fltUPydrK/yu2aEl5I6w53m2XxZqR3WEBETSTSNpShw/PdXCkNfDl/17SiWo4Q==
+	t=1796673370;
+	b=Weo5OywHKwklcyv3a7mCiJz7hsHIuUnqBw1QNNNhVrG92Ztdr+E+nV+lfOZ7yHpSf3/1
+	 dzBPt1DWlbcCOAIPHNyNEMqG6P6w+nLCw0REGHyoOjjRkdXJbCjuFQrt3JAV3bs6omtOU
+	 TgwKqO7hXjnrmeTD+c7c7bxynGXoV7glw7L+bSN7Xv4ziURPUu5fOnd2fzrAyGP/fbbb4
+	 sPVDnpIvB5wBq5euNfqtZmAE2gsjZTqgvnN6GHDpcMh2jBiAzD/9zrZJHiPoLOc06zvUG
+	 Z1ZV+TuHib/KlD4ma37H21ixgk5dpJY524IuJxBPPEhPlAPF0bIGQXDzYGYxiYf3BZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=M6JJY93qc8TayBTA4Qz4asI7gsHL+L2xSpUa9OHI2QU=;
-	b=b+Xhrnj+GQbR0aOK3xmKyUvIyrJEQeRcWUoKIcU1X+3YJg3gTqnYbNjn1rIDi/K2+8+s
-	 Ly5o9tVxys3GBSqVae4ZTx8TOoEPVUB+qWX8/O2erTC3NFWjWyX9wEN8U/9cOVevjAv1K
-	 6k8cP+QQAoWdIKZ8ia3vuO+Wi10iZqpVBpky+8yQOgwbG4x7iNAvS2COBBdrC7qrb9h6t
-	 XiH5V2fWos3uQqe91YiCmzE3W/LpyEw+X6VK+sgo2dotHM2AX3+3NMnz+yUqThtb3tNmb
-	 mfojCxFnjVc2kujRid3p55cdIyBXovKgmYa5fiNe4zGM46D0KeebtAfmwaDQLEdnTYQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NMhRwQI+K685rFfDcxs/RhDzsKyptgDEGbOIDa2z7yw=;
+	b=U+JSWLPAhpR6UoCfjZGKgoKWQg5M7CROaJB72B3dhgVPv1viM9lVPwiWlP4YHI7dIDuX
+	 ET5cZaxaWugJABdhcFZeZ8PapgwVmfvkkAcp2B9FLeSxg3t7TmXP9jWQmTJItPwV8rpeO
+	 vPIKire2DbRCfRq9vijqyKdUI+SXlTNTlE21ltlfsvs6TRi75kW7n7GVlTki36UeUxivk
+	 C3xM1bIHOc8P4ygvaJ8KxR7YHJIZE0II0xbICcxn49+vw9xsInk1ss4T/p6o1AxDeT3nf
+	 7uKX7FRYuPwVv2wwwrCgEEVzp8PFALx5ZIemH7CHCM2iFc2chOatmVWyjk5pdPLPxhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5ztZ4rt;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x09Nbm6H;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28379606A33C
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 19:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28379606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8651E606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 19:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8651E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5ztZ4rt
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-57148b8ec14so1538203b6e.3
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 11:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x09Nbm6H
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c521de65d01so23529466b.1
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 11:56:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672437; x=1797277237; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=M6JJY93qc8TayBTA4Qz4asI7gsHL+L2xSpUa9OHI2QU=;
-        b=E5ztZ4rtnxhIdFIK6WiweqCrxvhlJrlqRZ8lnyXqNK/wX7LjjjX2mPrCKQUKDAYvUN
-         s8vpGSlYa+kWWoSnxZbScu/dnd5t4lWdVBlh972FcJ942ZH64Le/fDw3JyqooqSfhEUw
-         uXWgX1pu4phlzRMEYgmytaHs1FbHfhfItAhNNIXF50tV9LuH31RMOpAYGr2yfqkiUB/D
-         92hWzkDF5Er4gR7O8R3pr2FB3jYBZXl1ITYoZB9+/K9zF2g5ED23T93t5zMhUSzUnMU6
-         ewJUd6KxK9F/naUkHDh4PDRPNYEcvMuxZH9T4IKxwVbxRd4AVcP3Yu3rIKe+uoh4uJ17
-         R7Uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672437; x=1797277237;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796673369; x=1797278169; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M6JJY93qc8TayBTA4Qz4asI7gsHL+L2xSpUa9OHI2QU=;
-        b=Ijase90beI+aDifSKewcNnt6Tkk41Q72diKmwc34NAAMEsrWZsUjCHWwV2PLZBBpvT
-         vhVg+g96jds9bDMSCdgWGiwlddRetDQdFZmnN29RHM9Hw7GHQ89g2xh0ro0GGrnOWAcu
-         hH9RsyVjSRsuq3FJd5aAqLM278EllbRWYRyd/D6fVXojjB9ihnbByywBLqmEing9FnTQ
-         VlerUz4A7P+H/FGM2v72QPSsWiyfUasW33YbQo00D7LebjIikbKDMPzR08HWjphiJYyc
-         2tR3p4OWHM4B3r8GvBhh8LhiyoGu+tRosd1IqC/ukncSGUJWfG3x22UU8TsH6gSQckJ4
-         5V2Q==
-X-Gm-Message-State: AB4q+uF2KfjQmkJEuJLdVLEAh+LqNDxblQGZKMdKBkbTIkpw7yYGJjJ4
-	1Judr8ZSr+alfVmmToU/mSUxlVhKSrRi+4Ql4NsrTQLpSiTML7bg0wzGYZsyZw==
-X-Gm-Gg: AZFdTZc2fbdASRzY4mybGLAEkz3JZXsq6OWHXuMMxWugyRQKlrJXuJ6M4MJFm0qrSjf
-	JU1xaYUoBkp5AYj+VGCVKziR3gY7/0Jz2XsKqRIhk4SDNIC8qwD6gaJ0w9Pb+Co4p2bHjd7Kuyx
-	2KWqsCqIAdiFgMFoZQPo81wBimkkOAtbHQnvGejxDD48l0vJemI91hVyKgL1rH/JTmqItI3v22L
-	bGqlLCQw2rWzTKm+i8n9JDpL62QWk2d3EC3Z15Rk6BSuqZuF0B7E3VfNDujChuMeZhpNnL73ZzC
-	6vBM7BMYJ7Zjm1tOWTb1jtVjz4AL8S3pWTrjxGy8jx/eRw8UV2tuqBen4/v5qQ/361LbU1wimYy
-	41UnjWuA+CNgckwig2bB/mCwbNEjK+g2bmL6NAFLu/GKz9jUROX8Q0fN/k5uZEd3BFfIMVOs7QW
-	S7NnnObppD/hJNZxf4soOcYHc3aUOsAzNM87U0I7DZLGTiG8RdAm7aaaeo9XWg9kAqAFCzI5I9e
-	xhnEIjO0S9+gUQe0XxlJ1qDUVTBlX+E7T04PjG9o4yovsrOpM+O+AMzDbuxqAEDrEK1uB6HIdG5
-	D6ELiXq8bPk5iBJd9+IKB61GsWLoEuE=
-X-Received: by 2002:a05:6808:190b:b0:572:c276:47c1 with SMTP id 5614622812f47-57f208d893dmr9452253b6e.62.1796672437006;
-        Mon, 07 Dec 2026 11:40:37 -0800 (PST)
-Received: from [127.0.0.1] ([20.98.23.169])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65febbsm7894076b6e.6.2026.12.07.11.40.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:40:35 -0800 (PST)
-Message-Id: <2e603c9441768699b3664a2d2ffb58086ab504f7.1796672422.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
-References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
-From: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 07 Dec 2026 19:40:22 +0000
-Subject: [PATCH 7/7] repack: support --filter=blob:none with --drop-filtered
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        bh=NMhRwQI+K685rFfDcxs/RhDzsKyptgDEGbOIDa2z7yw=;
+        b=x09Nbm6HKdqwBoVOtEiffcIebA0b8ydOyPe201493idkSRzZiebTi8shAABiMWJVVw
+         VnvQJ5nyZN1xBUNEOOvALEne9d0nc92W0jzkXthtU9sykWXJpBMj8tj5q2DHJn0g4Dlc
+         MefXnfST7pit13bkcz3cO5tPqwWfmUxRcqhD0u37zJ1MmD4Dsx0t1yWSGIuGu7E/mr3K
+         ItaLxKe0lTNfFBLDTJjCG/MLu9loqKTC7dvqM9mvVK/gteXxx5BKN7zvrLOnwXgYgZnD
+         9eSwsQ6mhInSuNSlGPeizG57zMCw0maL1ts0kxWHy2n2kSOOse3yngym6wgY6rQZFsG/
+         E49A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796673369; x=1797278169;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NMhRwQI+K685rFfDcxs/RhDzsKyptgDEGbOIDa2z7yw=;
+        b=fL2h8zHMtFxcAu7UblmYksvK+0jhI6m+tE51US+ePr1niC+vke1KiEOpX+yMEea+5q
+         Uil7B/r9+XVGj3mTiOEcdvNWGwadu3WJbIHJcA/0JggZOW3ui876RqXqqE+BSbmoQQ2x
+         giFHNGD+Yo8t0usElUe5WeuhQ5H/uX7DR2wI9enCBYO6UoT4Yks5MlAp/VcS9bMoXuda
+         hyvbKHdV/44P9FsPiEIAZ/Oqll6kGOJHpFuxpgYHCRKk+Oamyxaieg8KqGdGWyi13wgN
+         8PV+uEt5/rm/K352oeyWmSCALnRSlpVLiBqidfba3LZCeBWyV7C30G94wPVwYqWJ8xVd
+         z6wA==
+X-Gm-Message-State: APuU4Z9IE0noCVBwaiYorXLCrt+jx0yIj+2RFNVlkU00wwD7eHPgW1gm
+	OLHiEqAxCfiRz8O3grUROiQ4wpJq08OeFJn2GnEsz07AyJj28FtjtAOb
+X-Gm-Gg: AZFdTZcOYiuhb2R9CC3mBHAMXVmAVJjW1kXRA3qTmUNxxuLubQJNxXIEEXTss1O4Kdt
+	mY1QPbqDvhmrFL8gbFonMsnxaVOBRc2fFN9bUE4TYwniOTE0szH6T+yL7yRsWj/ntS4P13UzAGm
+	KGfXrh1l+3Nj9IN07S04wvCfX2lMlI3qer9RL1gbzO7GOqcdOrLwo+Ob0PgaAQ+sIs0yoMe94gD
+	//TyJmzxE7z4cWmsljGWmkiQ/w1HtJDNoG0PP3Ivp5vW9+bfHmYtRKP1Pp+6d1bH5MJ31busgkN
+	421U4LMAqfrzls1wxU1IGAjuW1+irNaJoLKmkIUh3KpK4l4XM2TclAXY08ZpcWlh74CosVqZbck
+	De9+e1ULRDRFO0V8F+WMSCeuZgHBEQSgW58d9tRsQSJoftmXKuR63S6GOE8Bqgl5cOutFH9j5iZ
+	gL4FXJj16Qd6c4aQP+PLXnOLSu1OfCffRSi4i7KCA9U2Dw/g2VjK2LXxj4ILi656WDMUDukpadk
+	7qiTK1xa7alvJS1l2HBKGYgfIHvgt924p5rF8GQuGpTWIscQmAtSYXwlB+cxtfC9NOb1ZLy0/Kp
+	ldaDpUheozSCKS6vwIZJdr7s3wNpv3yW
+X-Received: by 2002:a17:907:3e26:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c52624d20c8mr769542566b.18.1796673368573;
+        Mon, 07 Dec 2026 11:56:08 -0800 (PST)
+Received: from [192.168.0.172] ([217.71.1.73])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5571d1a463sm30177066b.24.2026.12.07.11.56.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 11:56:08 -0800 (PST)
+Message-ID: <9e1a24e3-44c4-4c1e-bdd6-2b9a0f1ebe8c@gmail.com>
+Date: Mon, 7 Dec 2026 20:56:07 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,223 +90,133 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Siddharth Shrimali <r.siddharth.shrimali@gmail.com>,
-    Christian Couder <christian.couder@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Taylor Blau <ttaylorr@openai.com>,
-    Ravi Mistry <rmistry@google.com>,
-    Ravi Mistry <rmistry@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] doc: update-index: update options and section
+ formatting
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org
+References: <20261122152538.107580-1-omri.sarig13@gmail.com>
+ <20261129184021.73255-1-omri.sarig13@gmail.com> <xmqqcxrd5tax.fsf@gitster.g>
+Content-Language: en-US
+From: Omri Sarig <omri.sarig13@gmail.com>
+In-Reply-To: <xmqqcxrd5tax.fsf@gitster.g>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Ravi Mistry <rmistry@google.com>
 
-Since 1e746b00aa (builtin/repack: add --drop-filtered and --dry-run
-options, 2026-08-14), "git repack --drop-filtered" only accepts
---filter=blob:limit=<n>, even though --filter=blob:none is the most
-common partial-clone filter. Combined with preserving HEAD and worktree
-blobs, --filter=blob:none lets partial clones evict all historical
-promisor blobs regardless of size while keeping checked-out and locally
-created blobs intact.
 
-Allow --filter=blob:none alongside --filter=blob:limit=<n>. When using
---filter=blob:none, every promisor blob is a drop candidate, so insert
-matching blobs directly into the drop set during the pack-order scan
-instead of building an intermediate set and filtering it again. Keep
---filter=blob:limit=<n> on list_objects_filter__filter_oidset() rather
-than requesting sizes during pack iteration, which would resolve delta
-sizes for non-blob objects too and duplicate filter logic outside
-list-objects-filter.c.
+On 07/12/2026 10.33, Junio C Hamano wrote:
+> Omri Sarig <omri.sarig13@gmail.com> writes:
+>
+>> Changes in V3:
+>> - The original patch was a small commit, targeting 4 missing formatting for
+>>    options. As per the review comments from Junio, V3 is quite bigger -
+>>    updating the formatting of the whole document, instead of only these few
+>>    options.
+> Great to see that this iteration aims to be more complete.
+>
+>>    The work done in this patch is based on similar work done on other
+>>    documentation pages, mainly:
+>>    1. For the general formatting: 9a99ef2da (doc: convert git-format-patch
+>>       synopsis and options to new style, 2026-07-23) - as was recommended by
+>>       Junio.
+> Cut-and-paste error?  Meant to refer to e9a99ef2da, probably.  Below
+> the three-dash line, this is harmless but you may want to correct if
+> you need to reroll.
 
-Signed-off-by: Ravi Mistry <rmistry@google.com>
----
- Documentation/git-repack.adoc   |  8 ++--
- builtin/repack.c                | 11 +++--
- repack-filtered.c               | 25 ++++++-----
- t/t7706-repack-drop-filtered.sh | 73 +++++++++++++++++++++++++++++++++
- 4 files changed, 99 insertions(+), 18 deletions(-)
+You're right - I'll update this in the reroll.
 
-diff --git a/Documentation/git-repack.adoc b/Documentation/git-repack.adoc
-index 6f3b0d1a0a..84b82d61be 100644
---- a/Documentation/git-repack.adoc
-+++ b/Documentation/git-repack.adoc
-@@ -192,10 +192,10 @@ depth is 4095.
- 	on demand when they are next needed. Reachable locally created
- 	non-promisor objects are preserved.
- +
--Only large blobs are supported for now, so `--filter=blob:limit=<n>`
--is currently the only accepted filter. Because dropped objects must be
--recoverable, this option requires a promisor remote to be configured
--and refuses to run otherwise.
-+Only `--filter=blob:none` and `--filter=blob:limit=<n>` are supported
-+for now. Because dropped objects must be recoverable, this option
-+requires a promisor remote to be configured and refuses to run
-+otherwise.
- +
- This option requires `-a`, and implies `-d`: the objects are dropped by
- rebuilding the promisor pack without them and then removing the now
-diff --git a/builtin/repack.c b/builtin/repack.c
-index e24cf2e770..2db60e47e7 100644
---- a/builtin/repack.c
-+++ b/builtin/repack.c
-@@ -317,11 +317,14 @@ int cmd_repack(int argc,
- 			die(_("--drop-filtered requires -a"));
- 
- 		/*
--		 * Only blob:limit=<n> is supported for now. Reject other
--		 * filter choices early, before walking the object database.
-+		 * Only blob:none and blob:limit=<n> are supported for now.
-+		 * Reject other filter choices early, before walking the object
-+		 * database.
- 		 */
--		if (po_args.filter_options.choice != LOFC_BLOB_LIMIT)
--			die(_("--drop-filtered only supports --filter=blob:limit=<n> for now"));
-+		if (po_args.filter_options.choice != LOFC_BLOB_LIMIT &&
-+		    po_args.filter_options.choice != LOFC_BLOB_NONE)
-+			die(_("--drop-filtered only supports --filter=blob:none "
-+			      "and --filter=blob:limit=<n> for now"));
- 
- 		/*
- 		 * Without a promisor remote there is nowhere to re-fetch the
-diff --git a/repack-filtered.c b/repack-filtered.c
-index d798cf9563..f17b33584c 100644
---- a/repack-filtered.c
-+++ b/repack-filtered.c
-@@ -92,6 +92,7 @@ int enumerate_promisor_blobs(struct repository *repo,
- 		.typep = &type,
- 	};
- 	struct oidset all_promisor_blobs = OIDSET_INIT;
-+	struct oidset *target;
- 	enum odb_for_each_object_flags flags =
- 		ODB_FOR_EACH_OBJECT_PROMISOR_ONLY |
- 		ODB_FOR_EACH_OBJECT_PACK_ORDER |
-@@ -105,8 +106,8 @@ int enumerate_promisor_blobs(struct repository *repo,
- 
- 	/*
- 	 * The caller (cmd_repack) is responsible for validating that a
--	 * blob:limit filter and a promisor remote are present before
--	 * calling this function.
-+	 * supported filter (blob:none or blob:limit=<n>) and a promisor
-+	 * remote are present before calling this function.
- 	 *
- 	 * Walk only promisor objects in pack order, requesting object type
- 	 * directly from each pack entry to avoid per-object type lookups
-@@ -121,9 +122,11 @@ int enumerate_promisor_blobs(struct repository *repo,
- 	 * contains promisor blobs. Direct enumeration via
- 	 * ODB_FOR_EACH_OBJECT_PROMISOR_ONLY is the correct approach.
- 	 */
-+	target = (filter->choice == LOFC_BLOB_NONE)
-+		? to_drop : &all_promisor_blobs;
-+
- 	ret = odb_for_each_object(repo->objects, &req,
--				  collect_promisor_blob, &all_promisor_blobs,
--				  flags);
-+				  collect_promisor_blob, target, flags);
- 	if (ret) {
- 		if (ret < 0)
- 			ret = error(_("failed to enumerate promisor objects"));
-@@ -131,13 +134,15 @@ int enumerate_promisor_blobs(struct repository *repo,
- 	}
- 
- 	/*
--	 * Apply the filter to find which blobs exceed the threshold.
--	 * The caller owns to_drop and is responsible for clearing it.
-+	 * For blob:none, every promisor blob is a drop candidate and was
-+	 * inserted directly into to_drop above. For blob:limit=<n>, apply the
-+	 * size filter to find which blobs exceed the threshold. The caller
-+	 * owns to_drop and is responsible for clearing it.
- 	 */
--	ret = list_objects_filter__filter_oidset(repo,
--		filter,
--		&all_promisor_blobs,
--		to_drop);
-+	if (filter->choice != LOFC_BLOB_NONE)
-+		ret = list_objects_filter__filter_oidset(repo, filter,
-+							 &all_promisor_blobs,
-+							 to_drop);
- 
- cleanup:
- 	oidset_clear(&all_promisor_blobs);
-diff --git a/t/t7706-repack-drop-filtered.sh b/t/t7706-repack-drop-filtered.sh
-index 3f1136f06e..aa10a4768d 100755
---- a/t/t7706-repack-drop-filtered.sh
-+++ b/t/t7706-repack-drop-filtered.sh
-@@ -848,4 +848,77 @@ test_expect_success '--drop-filtered fails with exit code 1 on corrupt promisor
- 	test_grep "failed to enumerate promisor objects" err
- '
- 
-+test_expect_success '--drop-filtered rejects unsupported filter specs' '
-+	test_must_fail git -C plain.git repack --drop-filtered \
-+		--filter=tree:0 --dry-run -a 2>err &&
-+	test_grep "only supports --filter=blob:none and --filter=blob:limit=<n>" err
-+'
-+
-+test_expect_success '--drop-filtered --filter=blob:none drops historical blobs and allows lazy re-fetch' '
-+	test_when_finished "rm -rf srv partial" &&
-+	test_create_repo srv &&
-+	git -C srv config uploadpack.allowfilter true &&
-+	git -C srv config uploadpack.allowanysha1inwant true &&
-+
-+	echo "old small content" >srv/file-small.txt &&
-+	test-tool genrandom old-big 4096 >srv/file-big.bin &&
-+	git -C srv add file-small.txt file-big.bin &&
-+	git -C srv commit -m "first" &&
-+	OLD_SMALL=$(git -C srv rev-parse HEAD:file-small.txt) &&
-+	OLD_BIG=$(git -C srv rev-parse HEAD:file-big.bin) &&
-+	OLD_COMMIT=$(git -C srv rev-parse HEAD) &&
-+
-+	echo "new small content" >srv/file-small.txt &&
-+	test-tool genrandom new-big 4096 >srv/file-big.bin &&
-+	git -C srv add file-small.txt file-big.bin &&
-+	git -C srv commit -m "second" &&
-+	NEW_SMALL=$(git -C srv rev-parse HEAD:file-small.txt) &&
-+	NEW_BIG=$(git -C srv rev-parse HEAD:file-big.bin) &&
-+
-+	git clone --filter=blob:none "file://$(pwd)/srv" partial &&
-+
-+	# Hydrate historical blobs into local promisor packs.
-+	git -C partial checkout HEAD~1 &&
-+	git -C partial checkout - &&
-+
-+	# Add a locally committed packed blob, then remove it from HEAD/index
-+	# so it is reachable only via HEAD~1 (not --indexed-objects).
-+	test-tool genrandom local-only 2048 >partial/local.bin &&
-+	git -C partial add local.bin &&
-+	git -C partial commit -m "local commit" &&
-+	LOCAL_BLOB=$(git -C partial rev-parse HEAD:local.bin) &&
-+	git -C partial rm local.bin &&
-+	git -C partial commit -m "remove local blob" &&
-+	git -C partial repack -a -d &&
-+
-+	git -C partial repack --drop-filtered --filter=blob:none \
-+		--dry-run -a >out &&
-+	test_grep "$OLD_SMALL" out &&
-+	test_grep "$OLD_BIG" out &&
-+	test_grep ! "$NEW_SMALL" out &&
-+	test_grep ! "$NEW_BIG" out &&
-+	test_grep ! "$LOCAL_BLOB" out &&
-+	test_grep ! "$OLD_COMMIT" out &&
-+
-+	git -C partial repack --drop-filtered --filter=blob:none -a &&
-+
-+	git -C partial cat-file --batch-all-objects --batch-check="%(objectname)" >present &&
-+	test_grep ! "$OLD_SMALL" present &&
-+	test_grep ! "$OLD_BIG" present &&
-+	test_grep "$NEW_SMALL" present &&
-+	test_grep "$NEW_BIG" present &&
-+	test_grep "$LOCAL_BLOB" present &&
-+	test_grep "$OLD_COMMIT" present &&
-+	git -C partial fsck &&
-+
-+	# Dropped promisor blobs are lazily re-fetched cleanly on demand.
-+	git -C partial cat-file -p "$OLD_COMMIT:file-small.txt" >refetched &&
-+	echo "old small content" >expect &&
-+	test_cmp expect refetched &&
-+	git -C partial cat-file -p "$OLD_COMMIT:file-big.bin" >refetched-big &&
-+	test-tool genrandom old-big 4096 >expect-big &&
-+	test_cmp expect-big refetched-big &&
-+	git -C partial fsck
-+'
-+
- test_done
--- 
-gitgitgadget
+>
+>> - As part of this change, I've noticed that the "assume unchanged" and
+>>    "skip-worktree" references across the whole document were inconsistent -
+>>    sometimes they were in quotes, while other times not, sometimes they were
+>>    hyphened, while other times had spaces between them.
+>>
+>>    I've updated them to use the form that seemed to be the most used for each,
+>>    though, now they are not consistent with each other.
+>>    I also kept them with regular quotes (and not single quotes or backticks).
+>>    I'm not sure if this is the correct format for them. Let me know what is the
+>>    right thing here, I'll be happy to change accordingly.
+> Using regular double quotes here is the right choice, I think.  In
+> our AsciiDoc setup, single quotes render as emphasis (italics), and
+> backticks are reserved for literal tokens such as commands, options,
+> paths, and configuration keys.  Keeping "assume unchanged" with a
+> space and "skip-worktree" hyphenated matches the existing usage in
+> this page and in git-ls-files(1), so it reads naturally.
+
+Makes good sense, thank you for explaining it to me.
+
+>>   Documentation/git-update-index.adoc | 240 ++++++++++++++--------------
+>>   1 file changed, 123 insertions(+), 117 deletions(-)
+>>
+>> diff --git a/Documentation/git-update-index.adoc b/Documentation/git-update-index.adoc
+>> ...
+>> +[[USING_ASSUME_ANCHANGED_BIT]]
+>>   USING ``ASSUME UNCHANGED'' BIT
+>>   ------------------------------
+> The anchor identifier is misspelled.  The referring site has the
+> same misspelling and they cancel out, but since there is no strong
+> reason to avoid saying [[USING_ASSUME_UNCHANGED_BIT]], perhaps
+> fix all of them?
+
+Sorry, will fix.
+(I've made sure that the anchor is working, but didn't validate that I spelled 
+it correctly...)
+
+>
+> The title of the next section (skip-worktree bit) is spelled without
+> any quoting, which probably is better than the above ``quoted'' style
+> that is from older AsciiDoc mark-up practice.
+
+Will do!
+
+>
+>>   Many operations in Git depend on your filesystem to have an
+>> -efficient `lstat(2)` implementation, so that `st_mtime`
+>> +efficient `lstat`(2) implementation, so that `st_mtime`
+>>   information for working tree files can be cheaply checked to see
+>>   if the file contents have changed from the version recorded in
+>>   the index file.  Unfortunately, some filesystems have
+>> -inefficient `lstat(2)`.  If your filesystem is one of them, you
+>> +inefficient `lstat`(2).  If your filesystem is one of them, you
+>>   can set "assume unchanged" bit to paths you have not changed to
+>>   cause Git not to do this check.  Note that setting this bit on a
+>>   path does not mean Git will check the contents of the file to
+> After the above paragraph, there are a few command references inside
+> single quotes.
+>
+>      The command looks at `core.ignorestat` configuration variable.  When
+>      this is true, paths updated with `git update-index paths...` and
+>      paths updated with other Git commands that update both index and
+>      working tree (e.g. 'git apply --index', 'git checkout-index -u',
+>      and 'git read-tree -u') are automatically marked as "assume
+>      unchanged".  Note that "assume unchanged" bit is *not* set if
+>      `git update-index --refresh` finds the working tree file matches
+>      the index (use `git update-index --really-refresh` if you want
+>      to mark them as "assume unchanged").
+>
+> The first `git update-index paths...` is fine, but three commands
+> after "e.g.," starting "git apply --index" still use single-quotes.
+
+I've tried to catch them all, but I guess it's natural that I missed some.
+Thanks for pointing these out, I'll update this paragraph.
+
+>
+>>   sparse checkouts (setup by `git sparse-checkout` or by configuring
+>> -core.sparseCheckout to true), if a file is marked as skip-worktree in
+>> +`core.sparseCheckout` to true), if a file is marked as "skip-worktree" in
+> Minor consistency nit.  Later in UNTRACKED CACHE, boolean
+> configuration values are backtick-quoted, and in CONFIGURATION
+> below, the literal false is converted to backticks, so "true" here
+> could use backticks as well.
+
+Makes sense, will do!
+
+>>   The command looks at `core.ignorestat` configuration variable.  See
+>> -'Using "assume unchanged" bit' section above.
+>> +<<USING_ASSUME_ANCHANGED_BIT,Using "assume unchanged" bit>> section above.
+> "ANCHNAGED" -> "UNCHANGED" to match the earlier suggestion.
+>
+> Thanks.
+
+Thank you for the review!
