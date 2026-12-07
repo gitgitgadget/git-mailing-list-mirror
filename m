@@ -1,123 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658125;
-	b=jIXN1y6Ozi/tTcQxzvPwvcyml3Ms0jOTusfPnlu+Pvx/pt1awXGQtcLFAf2OfCsSAgC5
-	 7TjnGv7fGI46nPUUF8NFgAUAwzIjs57bsUrgicT4b3HnD2VyQ90jFAt79PPSCpFcw2r95
-	 D1wnvaakP5xZK+/AqPwo1fr6gPc1ytwWO/+kttO5hyrmE63kSWWkpQpHp/N27jqufFJlr
-	 qJWAySfUIlVJRrlvArVvW+09mAT2y7D4vJJD+DdMenQg5jnhEed3xBcCm5jJJ3yKVho/A
-	 9RHr/3FNf7c84GOw9TY+lQ7h55lUmkx2rdjB1VNcQ4svJwi6LDh2in3gTWcVTHM7WlA==
+	t=1796658481;
+	b=pCGi8r4vs9aSayTPHXckJSYBh9pJ+X/cFhE12+oWZJ2q0CBdGE4/dvATSWfj6fY5qvuU
+	 5g+os41BGXUGn3GRLj2kz9V+CngBgmCi7tcZAvVZQdMjKLVyM/CDaczlma5rQcewbEJFu
+	 qo6yuCXmRlB2cf4H8/RVJtDmv+9wI7+VsLDwy8MZYyjm2p12ojZY53/XfD3IXauX5OD2Z
+	 +ayucGG6dwdjCWPndx3cmDdVLu/x6UhFZhHDDAUVxtwZJ6T14aNASNqs4wbvmNbPk4FXF
+	 O11f9i/jvaxOUxSlQ8NUGj4sljpvan4RA2kzXp56mXuEgZOzeo+KcunFBI28M5LTvbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658125;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VA04qu8WlprlTgRHV0bJUeNFm03LPt3zpHxwXj+09zM=;
-	b=vLM9kk2dD1O4z2jPx5Ngf6QlS5+wECYIuv3cQcsDbwJVPlsY7HYVC454G9c5w8jsb6VD
-	 pQF169+MPRLFLdKIDqTHC/fa/5CgYCv8M7RepJ6KdBAn3o4BWEpdx6+tza8D3n8wyiiqR
-	 YSRmx2Sv7CS+g0mmFcTNE2ihHZzlWKlwhvXGwfn2KxH/r6L1FEYZ5lETcuAbyKcD39upi
-	 7/LObx1Mf+gQRTK1gvb4isGC6SrIcd6EjxY/MDzGo3EAA+3PVBoEul/lSoEq5lG6wk1Ot
-	 VuX2yuESPk/ijd4EG/gztgn913w0UIrqPuEPagw70WCZ66TkR/Z9hP9I0X/rS7IfisQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658481;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
+	b=uR64vL+7lljEVN/X4uTimAMKbDCSTHmK8ZM9es+KgLG80HVo9nH8SwBu57vSvP45YdUH
+	 ACyojONM5Nc+/3cB2dGJDeD/knpEyzZ+TvcFmggfBRAGIwOiOv+qBn63jmN8mOKChVKRZ
+	 4UuJBl15g56l2KcqvLS+SiL0xiLWxiwnA8TIPLXu43FUF6/ngoeMLm+exZkrYd6ld+hR8
+	 hKLjWSoxtHVXKSKUZ5XcHPA57ohGjvY9rrRMFoff+J+vhPD7/LQCUjy8d1Q1/HJntyQSv
+	 DAKTjPYF05Oq6JZz+LwxRBo4n+UdmnYoUnZvZDzcV7XJDsOvS44/iqztsjkZSwynMhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="HA/UoeQ8";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="ZVj/YsJG";
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vrzOo9L/";
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB61606A31F
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB61606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF82606A338
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF82606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=HA/UoeQ8;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZVj/YsJG
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E6C6014000C4
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:42:03 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Mon, 07 Dec 2026 10:42:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796658123; x=1796744523; bh=VA04qu8Wlp
-	rlTgRHV0bJUeNFm03LPt3zpHxwXj+09zM=; b=HA/UoeQ8pZflgoSLdF07kRRwMW
-	x7jldNkA2rC6XbTcPgSljoFdL4qqkwRBk7rBL0DB5BrMGbnNgSB01xW36akm6GM3
-	eRxsTrvNx0n/1HixUIPKRQyvwVdcJBNDY9Iq9wZ7cBrGQryGRSG+x0yd00u+Oqac
-	KboLDYzSfgXEgGXofnHQCt4OcHAi+VSWx/tM6fVy6bblrRlaMHxT+D1GQCJ/eLmY
-	T0hkAyfeADnkrV7sZeZk2kAbccTbA70tNWu+AXKGCNY30QLCTL3wvJtlLkkIxlmb
-	kV4d8CsYpR6AF8FgQWTTmG3vvBonudI9vmalJjV5F/0UghuEyCUfd6Ntp1gg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796658123; x=1796744523; bh=VA04qu8WlprlTgRHV0bJUeNFm03LPt3zpHx
-	wXj+09zM=; b=ZVj/YsJGQpUsfcNmBdpIH0iaK7DMBjEQ5yDW0CiJyZMznz9wr/B
-	wBci8WVYQd7SxaXVE84Pn3ceZi7FJf4vjFQZrxchoqDevd53ASkwEkaaLUvNhPSi
-	Y4h/GC0DIZlU+NIZ3JlWvk8PDCxBZyyo+6OxFyKhbkB7RQtWyIxeWRO6cIHP7MJr
-	5PoCEmkog9KaiB/TqIduXhbzbG8nVk712YX/TFNdpyTPHivr4mf/ECQig2yznh+J
-	+PdbSJHGSn/mrzUiLWjDdrV4fPbqhbvznNfObJB5HQbms1YF8fztk2gV2toNKVYs
-	VP5mxlduZmN1j7JD2g0ml3qWM6oncHqTpTQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796658123; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:OmKo9uFMlHNaVf6+ysJbH8dGIOXg8XPci07PQJ3AP1Zk6SZ
-	MEcipJXyw26r0cShG7T+4emfbEztFl7tmVfdd2yg8eg8zH5hIAnVq3ra6qcsD+w+
-	C46yc24xdccB1sytGFtfap+g1li+72fXy+tSmg013lSR/7DYx6wk62GjFb7Q0pOV
-	cKWfAvJhWvMo9T3HoPOTkBvZ7hm4GQkCA/QYbFRHKwgfRR3NbA0LDq1Fh+cX843t
-	Np8p6KIAK/a1FLspYwWztUdJOYbvDWLC+yUaH4oCCQQtNHhLI0N2YfafYvHWi9We
-	GM8HblMXtmVvTsNTeUpDacPnoqjQBLrvqB01tNw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UYxFkPJbNH/zEAptqw4CNHJBlkqwuyXVnWslKwip9f0=:0OM9nwwAAoEvpUUx+DtSETf6jgrZNwR6vUNpHrA9SXY=;
-X-ME-Sender: <xms:y9MWazByUNZe50vE3DtCTUOvJa_M4xX-w1vDaTCDEs6789smXzEYFQ>
-    <xme:y9MWawh_Rs5c9IlYxiRpnazbL0G0M51z3OssIDD55FoG1R3mcF6Vq9QcY4ri2qfIw
-    VXJzNDanjjtsiXZHtmxenj7SI_UW8WBQVZCR-KotBEVsv9lcVh->
-X-ME-Received: <xmr:y9MWazlUb6OYJIFKpfIPfoRmcQKsNBSaoh6MfweqnElVP2JN8xH1NQ>
-X-ME-Proxy-Cause: dmFkZTG4rkvIkaGrxOiVt6naoaOpvbJluWLmIiTiuta48qm62Fx+M46e9gdJbPGBbbFRsg
-    Y1REYzew0JpdYJ+PAJdnCoN6e9+nf/XK+pjcDVjMCBItLgZChMz8HsJR8lNtCUQcijwhL2
-    iwj7QYPiYaOxMdxYd0iYMApIIkDQBpTQ4C+rnTjLAWKyjuLINs9nBGeTWKSfffhCjNr8yO
-    7qHiVEXqdYSc8D4Z6eWAOmx5XpgMZd64Gv3gG+pbOr8IwAVvc7ublrhjUa25E6RzgyjUkg
-    jA68fIUAQCaIdMMfTY7Rkzg3hYmuIkTAG/tntjrFImhvCalnq9ryDLyilZPKcwGzRFLne3
-    tv+mwXHEDwRKly1axi9U5oGL1G6zT0ZsQ8Dijs5dwSAJ71ewrC5hx3FzHwuGS2ZO+1UzyB
-    zewNtmeRul8DArznVmQiTD0vG9egwlUf0s8ws/0vsCVGj2rOygL0B0h3oWLZbGXrJtrsC1
-    y/iJtnQJFR6+SflYB4rYAexeeEKcTm/051wjWFUBKDztOHp4rqfQ/bn77EMJX24Z1P8j0g
-    aB9p00+d7MlIQXH+2ETxHBTyx9FtPK83AUlPRPDSrFpcVfD2jAlNWxYtSjwjW5UO9F2thz
-    8qCxoD8sloPCD/1lUkqCzAHztILYMal9KgpPUkvEA192F7ZjTkGrqyKFtm7A
-X-ME-Proxy: <xmx:y9MWa0ogvoedVpIMQZxDTQgksLj-cp4HuNvWZf3moS8vR2zA9tm4gQ>
-    <xmx:y9MWa0FxbzoxQ_1H4PvMr8RdOSyGdbQ1MMBoXG0SBW1U9PR0YdvAkQ>
-    <xmx:y9MWa4zstRXC-2xU_DxruAvrgRABIBrSj5hj7qVVxvY7hDDwF2RGow>
-    <xmx:y9MWaxqT9rE9VpdpeSairzkBJv6HU90Zv92fol58nw-FahThbmCieg>
-    <xmx:y9MWa7GbFxlE9-y3UvTvLITd0XhvNn1quJvaMwmGUBOVTPABvL7PeMdH>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 10:42:02 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id a0df4e47 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 7 Dec 2026 15:42:00 +0000 (UTC)
-Date: Mon, 7 Dec 2026 16:41:56 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org,
-	Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
-Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
-Message-ID: <axbTxFcoO-fRKmyj@pks.im>
-References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
- <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
- <axafjZuL5afOfrhv@pks.im>
- <xmqqmrqh41tg.fsf@gitster.g>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vrzOo9L/
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so4553818c88.0
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 07:48:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796658480; x=1797263280; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
+        b=vrzOo9L/a8s1sARqZaHEckMk6+TshxPnji8PrI9YvWBt/P5vQ6vBL0RLFP154q57nA
+         XPjd2VB41LMFtqwSA1NpQvbWtUlLV+e0DybXT+rtngmOw6jKZjMI+CcjU63Z4XCVxiV4
+         dKGcuwaB9fTm73kOqfZ9iy2nwxGI+Xt/KgGlNC26RkjtpOR7AESQPR5LEhK6IVWtxooa
+         bEY35aFXhsEBHr4UGugDYDoW3DPC3JxayP56B8njzb7/oyPKQxy9Lk+9PpFjL5ZMrfVA
+         mPv7VCktm5+UWpnEfZUWskfmLfVLctHbmStMCSycbzBAPnKbFwfRHrDrP5Nc14Ejuiv3
+         yRLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658480; x=1797263280;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
+        b=KnUQTDiVVdyco/QnZZocPywSw54Of/ZNEySB+0CzY9Wf+unrP60G6cTnlEKXSNrHos
+         VZ6yPbtYb7U0FHTiQpy3P4rd8VRKBNBKGbK8J4h/VvuhIQVpjVeWSTfzD5ooe9vJmoBr
+         PNJ45tEoSyjvvUoYuj2FyNBK8Cif1NzwpkVmQxHBfMdn22yST8Bm7xsZj4LXHEIVJmDT
+         Uq6IbbqfEB0c4W/8EWrLJnXEPBDwVnRIx24+3N7G8+SLBk1EUwjWiNMNjO1XbXPX9kFh
+         HFg6Gf/Hr5KKCUdBAC++E7gp7vVDNwmjS5MPoFAsM1izdmsHB+a3U3wu+OOvsR/deeQa
+         UnWw==
+X-Gm-Message-State: AB4q+uFxSlI/WP6dgZ6qLK6GScKg5bj0RRtzBERNu5KDVAfVS4kUGF3p
+	AAJHeqN6ibX5do0Y6uJ0zjeWITJgEHM85+kCGA6HHc+VttpOG99ikW25cBTz76Am
+X-Gm-Gg: AZFdTZe2k8mmUQ9yHhLzgmMuxj9XeqcRI4+YZaVnYCZo1Lb3ENiZL0pqf23pyj3Ef7L
+	xaIXMIw+cJdsNOJyduv7YVyNmLm5d/JYbMSFvBEa/yXhv1+dyeP6wp5uF23QMi8EeTxSALWWqiF
+	aVEMnOfFB+34AX30YXL81jO97qAtkzW1xSYJgkwVXeo0yJ1QxAxUx4EGI1E1Y6ek84IyYhlDYhI
+	xSwIyBsnCqUthLRzbe+vudQ/qhy2s9NqOUM6R3LsNmQIGp88nKuCox8VlCAtSzzHMqYRDVn/JSb
+	zioHxko3asYAztSzkpeFWisIfEiPh5hfKzc8L1J6yLxWd9n5knw7BgPi8FdZNtBpFTPJyyUWBJz
+	TzRV2rZLNmLWXLWfHJpFuoSr7pKJ8+09N+zvEHqNfvt4rtbQFGDL8VOy/n6FhgDn59c8KTyHW3U
+	Ob3uPgPAZjqhYGJFR567qd85kQS9OHgv1ZtNSeEh5BY4XyJqdG8ZPwLw16WUUU0pAWnkIk60mlj
+	SqMIm5x+EXPmZkUXXuVOBMeWk/V4gy8nfi4682dMJTgR/Ljh2bn/lH3l9Qb+6Qk/hnucfmMMoWR
+	Q4uKjuHiUM5bajxpqPA2FC107ny2iA==
+X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr11522916eec.17.1796658479515;
+        Mon, 07 Dec 2026 07:47:59 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm45301331eec.22.2026.12.07.07.47.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:47:59 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: git@vger.kernel.org
+Cc: Nicolas Riebesel <nicolas@adamatec.com>,
+	Junio C Hamano <gitster@pobox.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Paul Tarjan <github@paulisageek.com>,
+	Erik Cervin-Edin <erik@cervined.in>,
+	John Mellor <johnme@google.com>
+Subject: Re: [PATCH 0/3] fsmonitor: fix rename handling in the Linux listener
+Date: Mon,  7 Dec 2026 21:17:27 +0530
+Message-ID: <20261207154727.22386-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com>
+References: <20261206070045.12607-1-agab0323@gmail.com> <e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,29 +100,59 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xmqqmrqh41tg.fsf@gitster.g>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:12:27PM +0900, Junio C Hamano wrote:
-> Patrick Steinhardt <ps@pks.im> writes:
-> 
-> > This reads very much AI generated to me. It certainly has that feeling
-> > of my soul being sucked out while reading it, where you're sitting there
-> > completely empty and you simply cannot comprehend what you're reading.
-> > There are words that read like they should make sense, but somehow they
-> > just don't. *sigh*
-> 
-> Indeed sigh.  I am not sure if this particular one is so, but there are
-> too many messages that smell like one.  Why is this list so full of them
-> these days, I have to wonder?
+Hi Nicolas,
 
-AI has gotten better, and that has made it easy to contribute seemingly
-well-working patches to Git now. And I guess AI has figured out how to
-send mails or something like that?
+On Mon, Dec 07 2026, Nicolas Riebesel wrote:
+> Thanks for picking this up. I tested the series on top of 566b6997dd
+> (Git 2.98-rc0) on NixOS, x86_64, Linux 6.18:
 
-In any case, I feel like the load this generates is highly unsustainable
-right now. And I'm not optimistic in this getting better anytime soon,
-unless we start to change our stance on such patches.
+Thank you for testing it this carefully, and on a different setup than
+mine. I'm glad the larger case that bit you in practice works now too.
 
-Patrick
+> 1. In 3/3, a failure to add the watch is only traced:
+[...]
+>    This follows the existing code for the matched-cookie branch, but
+>    if the watch cannot be added (e.g. when the watch limit is reached),
+>    changes in that directory are silently missed again. The handler
+>    for newly created directories sets SHUTDOWN_ERROR instead, so the
+>    client falls back to a full scan. Would it make sense to do the
+>    same in both branches of rename_dir()?
+
+Yes, I think it would. I followed the matched-cookie branch there and
+did not think about the failure case. It is also inconsistent today:
+register_inotify(), which runs right after rename_dir(), only adds
+watches for the subdirectories, and a failure there already sets
+SHUTDOWN_ERROR, while a failure for the renamed directory itself is
+only traced. In v2 I'll let rename_dir() return the error, so that both
+branches end in SHUTDOWN_ERROR like a new directory does.
+
+> 2. Pending renames still identify their watch by path: add_dir_rename()
+>    stores re->dir, and rename_dir() looks it up in revwatches with
+>    NULL keydata.
+[...]
+>    storing the watch
+>    descriptor in the rename entry (it is known in add_dir_rename())
+>    would make the lookup in rename_dir() unambiguous.
+
+Good point. In 1/3 I only fixed the lookup in remove_watch() and left
+this one alone. I'll try storing the wd in the rename entry for v2, as
+a separate patch.
+
+> Two smaller things: the new test in 2/3 could use
+> check_fsmonitor_status from 1/3, which would also notice a daemon that
+> died, and update_watch_path() could mention in a comment that calling
+> inotify_add_watch() without IN_MASK_CREATE replaces the event mask,
+> which is harmless here because it is the same WATCH_MASK.
+
+Agreed on both. I'll use check_fsmonitor_status in the tests of 2/3 and
+3/3, and add the comment.
+
+> Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
+
+Thanks, I'll add it. I'll wait a bit for other comments before sending
+v2.
+
+Thanks,
+Abhishek
