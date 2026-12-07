@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672427;
-	b=cAdVVsLp2UctiHiioPstxY/kykbBpdqJWOO7XZxnQuCaQWZknzh5s28+WVT9kDm0m9NR
-	 MijQLGJF1wMqjihZ7SlIImOioiDO7vwhaP4wpWpDox5VkehX0ECcx10bfezFa3FfoF5bu
-	 yjIdPrh3YbexS53Wu6RL2HmiDQu+X+KFnUMH/NFVrAeSYF7pqzLrK14Eq1iWDD9UmKH95
-	 p6Z3cHWMZwtapORQSNOkrPJUj8dGVHQiSNiYQifZjEOHqPGB2JOvczfiOkEtgM/mfMM1K
-	 V/dVOiYrbhDBV/cgxmL7GvkP657l8OUwmnhRs6dcd1SVqddADm5YK7Pu4btTlkzLZnA==
+	t=1796672429;
+	b=Zs3WDMlvwiBl9iseqvVYVk6ILmX9xb1Dh5OkRNZeL03wsRen0oP6p0t8JC39QcIwD+qE
+	 nZjAPPeJt+tqvRciaJ0/MSMC6Wfgj8056tSfP/imXBQnJfq7ssYshsPdFPdgZZ08pIo0M
+	 zi09wbbISH58jiafp5ri8iRed9+N3UjYEGvmO4Z/OSybVErSPHDzZmV6fhZeX58p8MuAO
+	 LCZmzwkRxX67Wo5ZjQWc8yWbk1knoGK7yg1wIziRhkPmzz4l7cHmZZsj86huIDgdf3hxm
+	 R9fNfDDhzai8mhGN3OpgARWMBgyzBFWCsgPY/vvukagSJlFMcMLEEkGEDXqLp4vFN7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=0aTLTRYSi88+tX5eJGBWMiU2tNGI1qgZMDSbmHRK5Hg=;
-	b=AvIuJNqNorgxqRVoY07T/3PX3XjF/mbfDW6iXs3nFzMVzEF00vm2i8K/GIwST3Kc4AhO
-	 KHIFDJz1lyrztRSc8GIhJA557CrtR+t20jEBqfQGHQKuuFaK8KYT987QhQTDYopC82T6y
-	 BGrZELZVLohMPy7pHKU0PT5T96XPAZkq1UYl5qOM45tEVDaBEmlHZAMznAXJP7xeMijbM
-	 7aM584+pn9mtF9d8S57pu7xuaS6p9zqgH6x/xvyMbltUd4CZ5sNfUDwWSuXD4luC7X4Zj
-	 gyZ3Cd8Op+ASViGep4Buti+IyB/fLxlKvJjcknur/SjvrnRZChSwc99SfR4bcJd8ngA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=TKTUTEwHE6wmHgwobuyCwPz/NRY1tgcTiyGrIH68xZA=;
+	b=t3XidlXe3ER6xmviSfPAWsh2ejf5OwSyutU4aAroGkPLBCaioxtitImQ7BQV8sCcwmcN
+	 1oezyHMa4QowFWWmfqugvXj9zhXlth0AfGyuB5RVL2ByNy1cQq9R6IOsgwLe9klKkY9v8
+	 22TSMjBL7ahUsJO400ivIgjsVDLzWcbKoEGaFztdemzNX/PLiZwjpydQ7Hi9bMCDSMD9/
+	 5fMnzsV92hrg8uCYGWNsf7yZPG6x2rCliKCujdcuC/aZ/6TR6Cae9lgDrvpqj/iGkYlQg
+	 PI0pHxPr6kuFtVt+Hth7QQu7h7XRCDk+f/xXAKg/mc+zOFVwL41onzTuE/mTq8KVS6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOlc4MOM;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WnO+sFg5;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDDD606A31C
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 19:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDDD606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23058606A33B
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 19:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23058606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOlc4MOM
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57ed36fe5eeso1696802b6e.3
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 11:40:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WnO+sFg5
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-70b875f6f13so3234794eaf.0
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 11:40:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672426; x=1797277226; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796672428; x=1797277228; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0aTLTRYSi88+tX5eJGBWMiU2tNGI1qgZMDSbmHRK5Hg=;
-        b=OOlc4MOMey/nURSUH260IapvCeGmBERYMYFlV8ZSw32JGGB0ZXAvKqG08tK1VWtqnp
-         88rVczNEZmEBhms0CyntBlowshpD7dWI8aWtQuWNOh+TmavasgD/EbwSjCl3/IVcdnP5
-         nMpEAVZdOqmMSwTWSCX7v7DqoXvK6/VoPuADIjUfZCdVx64j73MgVnB6Njuwb/1Hjvpu
-         d/c1tXaNK4A++oIIs4Zl0vzjBhcQJ341p1FGwvrYFBiw9VvEPBMEf8h5cINHOQiecMlw
-         f/l477U5W+NApWF87yenbQPWRLBi4JKrCvjajvSl2nU1IZL7ES0Toz3TUrSWGTjyDDOM
-         RHJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672426; x=1797277226;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=0aTLTRYSi88+tX5eJGBWMiU2tNGI1qgZMDSbmHRK5Hg=;
-        b=RvugphA+tHJET2herud3M5cBjsNhd2WAbPPu5lciJXKTeAeY+nXzIhc8tIcJgqozEO
-         wbFx29qcp7eIyxkaqUBUTktv8NH1zmK5wD/nk2488pK9DzxnUO3Ka+5Vt7ZzeTZLe7SX
-         JgTZCeWTIZVbHBleFUFq7PSIhl0cCiEZCsTl7qcCczu07gTvh8AUpbDw+jleHsI4I/Ld
-         vhwPGF8JjsWCcR/83H3xCpOl/ip+td2T+RS6rO6zOaATRCjhNvfz9a8XLVi06yVozdFD
-         WgeB8h+5nvz6iwsSULD0sQardZ97RLUzOfZfh60QokLsllS7g/jvnhIeCGtlLKC7gzvF
-         Azdg==
-X-Gm-Message-State: APuU4Z9bZKcqdDaLDx7XNvMcAEThPe96jLgXQrrspmwts9asuixH3xOB
-	IaaecYwt3RI5ned/mLg9ktMzXHuuTneGAcQfUj++Yky9Cw3LoJEOlMFRxAIw6Q==
-X-Gm-Gg: AZFdTZeNpqvNBgGOizKDhYHV4Os0/UsedNA3m+W3YOYztxiCQ+YH+QyK9GTJieLQ01V
-	cDOMigHaRBOK2emYPubnDJJY+6rrU82jKjnW7CyVyZVrKMvC725Ou4gD2/lkODW0hdLHO57tFJw
-	XZptQ8aQrH09SviRZXxStLN4iqFblx4yFlYxc0uKi5e0bd91wKH9n/wGU2X2CayBSLEqXWYESik
-	42FTRcueHGl1N8ibWeO/kIOwwykgLEU9mlsWHIlvhCIByIHi2YXomDHYdftv1ZoW2a4CfCSlntt
-	NFcWnSOkmEBtQh6e2EOeA+QIJGYeyh+GqVNUQrr5M4KKX0ZU9XYQrXVXUzooXFUdr4Ror9lpMmk
-	4aIgPcJAQR14UMW8Oqv64okmFvqH6wjJ85KD7yndUfppianmzGRh3zC0hVhTF/+OVheFwP0IxbG
-	xzhb5fK8/1QgovdFc9MaPiJYVasrWw0qkwkDvjuMAYbautljQv36IOekKlvnGLL2LHDc+bLA/xF
-	sYRFY6WT3lYn6ifT4fGB3H1Ar9VcrBmaMBv1gwjHslR4096F3f7a/IgKYdnqLFezZPV5lIrMTj2
-	Y27zVT43YjqGvm9iLQTan/+uJdzCEbU=
-X-Received: by 2002:a05:6808:1394:b0:574:524d:f242 with SMTP id 5614622812f47-57f207d3c5amr11324391b6e.26.1796672426139;
-        Mon, 07 Dec 2026 11:40:26 -0800 (PST)
+        bh=TKTUTEwHE6wmHgwobuyCwPz/NRY1tgcTiyGrIH68xZA=;
+        b=WnO+sFg512acdsSbi2XMLEV43GXw7mhKhB1ulhW+LXzstAS6Yklvr7YesoSPPwl3YO
+         tqWHorDi2tQA5HepQj2oQvCijh9AJO134D3mpEYPYoy60RkAeQTZwViL+xhXMqNKYyWK
+         PbyduJpl7slUnUd3ygoa7Lx05hNBILn5V2OXNkNMyeb9bT1btxV3ds3xcPbKJtlihiD0
+         QnqOjt76soEVTP14oHtrkCYGxASNOpAIRfUYgO+UD7nejbIYkzPBcfnUi26yKowJVDq2
+         ko0jzp38En6RIT4Z7tUwXYqQVsybr4nPsFcr5cIA0Ww6vSPtIes30O9KtVQCt+gS0D1K
+         bGdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672428; x=1797277228;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TKTUTEwHE6wmHgwobuyCwPz/NRY1tgcTiyGrIH68xZA=;
+        b=mruAcpDhSiWMtxKoToRmRZ6HMj6XNuaV5WCK1/tRJAeaim87hFDxpmoL6RyhBI1bbY
+         2V/4qzuwg8btTsd8Ym4WenATqlIZr54UZNOr8QLKOawz8OPnIedPbjBhahI0oNjJhH2C
+         1Kgizehek39awmJsGkhikN9KEE5U93SkwS//Q2VoBuUMqwlQlDqtxA55l0hRJa0nTIkB
+         3drdRSsxUjFlMPTUK5fsDoV07bOhvP/MsxujzO2/HOlotmZSVDr8gb+9b08E7N9NDoqP
+         RWTIRvgSiDjTJyxYXu+UYPXbdYx6v/ZqUJ19YQDk6uP+0drvx0l6WmNBMXEBRfS/Mp6i
+         WfVw==
+X-Gm-Message-State: APuU4Z99Jc/GOt3uMsDwDOf2ZHbEoi50qSwV63ht+xZLBTcm0eRRGzLd
+	JE6OwSxzYzOiFBqSM4wfOvqpEIU/is4Mz4Or2WUL62ZVQgZubBOIR1lqcqUgKg==
+X-Gm-Gg: AZFdTZdfsaAO7OgCLH4FuTDm5DArMK/6y6gQuGDbc9ycIqJXZ65V5yi3belvIVXRp5g
+	lUBrHm+NZap259RTEOmbZb4iWS95jOUPYTWheOMQ0WQD02hHFaCgMn0oSXxfVKgxJzosK4GQilF
+	CsFLSPvQGmJM/iK/B4C+05dYb7cBDra0LFDzmxDbngOEaFTI9lq3dJJgDRUYhqOGrD6OueKP8zF
+	WfUqgJrOlJ4Acg+jc6pkcyzFfK+0LrFg1z9sEL+2tx8DMCkYSlF3OuxhM4NnZpyOtmZ5HG4OE08
+	uE3cUm7VRnj1l7zt/hMd0pb13FK5xWkFF7jxhDMfoy9J1eYxCOQ9F6/nz86rMSIWvyP3Wnbou+s
+	C/Ks72KyjZiMzQQlhg/Ega27FEx/Nt5HfiA/WqTS7rcBKfM5HM8bJIrnkPMIcjaUJk8DbwJA0RH
+	qBjwtRjFYWFMRPnJiun6Jg+Yy1szeVABkyIUYS86+xSw9Cb0kZUiFM/CZbWEJzjk4GPmesUtOTM
+	Lwybyg3LtJNRbgwvEuuelS6bUw8DjF3AaMfSzSwKU94/g2pD45sLvfjFEXQDxMlwvXhVnQFLqMY
+	0N3Ffon9vLlaHqRHKt/dehnttZvKZV4=
+X-Received: by 2002:a05:6820:1384:b0:71b:80a3:1041 with SMTP id 006d021491bc7-71bf1ac3234mr10004317eaf.5.1796672427873;
+        Mon, 07 Dec 2026 11:40:27 -0800 (PST)
 Received: from [127.0.0.1] ([20.98.23.169])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65fed6sm8050714b6e.4.2026.12.07.11.40.23
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bfdb1747sm8615284fac.7.2026.12.07.11.40.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:40:24 -0800 (PST)
-Message-Id: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
+        Mon, 07 Dec 2026 11:40:27 -0800 (PST)
+Message-Id: <817654ef5948f8f42fe2e4e7259c59a6887ee29f.1796672422.git.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
+References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
 From: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 07 Dec 2026 19:40:15 +0000
-Subject: [PATCH 0/7] repack: harden --drop-filtered and support --filter=blob:none
+Date: Mon, 07 Dec 2026 19:40:16 +0000
+Subject: [PATCH 1/7] repack: do not filter non-promisor pack with
+ --drop-filtered
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -98,59 +102,129 @@ Cc: Siddharth Shrimali <r.siddharth.shrimali@gmail.com>,
     Christian Couder <christian.couder@gmail.com>,
     Patrick Steinhardt <ps@pks.im>,
     Taylor Blau <ttaylorr@openai.com>,
+    Ravi Mistry <rmistry@google.com>,
     Ravi Mistry <rmistry@google.com>
 
-This series fixes several safety and usability issues in "git repack
---drop-filtered" and adds support for --filter=blob:none so partial clones
-can evict previously fetched promisor blobs.
+From: Ravi Mistry <rmistry@google.com>
 
-Patches 1-3 make --drop-filtered safe against data loss and conflicting
-options, Patches 4-5 make it usable in non-bare repositories while
-preserving HEAD and checked-out files, and Patches 6-7 speed up pack
-scanning and enable --filter=blob:none on top of that foundation:
+Since 0c4142a25b (builtin/repack: actually drop filtered promisor blobs,
+2026-08-14), "git repack --drop-filtered -a --filter=..." drops matching
+promisor blobs when repacking promisor packs and skips writing a
+separate filtered pack. However, it still passes --filter=<spec> to the
+main pack-objects invocation that repacks locally created objects.
 
- * Patch 1/7 stops filtering the non-promisor pack so locally created blobs
-   matching the filter are not permanently deleted.
- * Patch 2/7 rejects repack options that conflict with --drop-filtered.
- * Patch 3/7 honors kept packs, --local, and preciousObjects consistently,
-   and aborts if promisor pack iteration fails.
- * Patch 4/7 adds a read-only index loader flag so callers can inspect
-   sparse indices without expanding them or modifying disk state.
- * Patch 5/7 checks all worktrees for in-progress operations, disables lazy
-   fetches during pack and worktree inspection, and preserves HEAD and
-   worktree index blobs instead of aborting.
- * Patch 6/7 iterates promisor packs in pack order, reading object types
-   directly from pack entries and failing fast on iteration errors.
- * Patch 7/7 adds --filter=blob:none support and collects matching promisor
-   blobs in a single pass.
+Because no separate filtered pack is written and old packs are deleted,
+any locally created packed blob that matches the filter and is not in
+the index is omitted from the new pack and permanently lost.
 
-Combining --drop-filtered with --geometric repacks or automatic
-git-maintenance runs is left for follow-up work.
+Stop passing --filter=<spec> to the main pack-objects invocation when
+--drop-filtered is active so only promisor blobs are filtered out, and
+add a regression test for a historical packed local blob.
 
-Ravi Mistry (7):
-  repack: do not filter non-promisor pack with --drop-filtered
-  repack: reject incompatible options with --drop-filtered
-  repack: respect kept packs, --local, and preciousObjects
-  read-cache: add read_index_from_ext() with READ_INDEX_READ_ONLY
-  repack: preserve HEAD and worktree blobs with --drop-filtered
-  repack-filtered: iterate promisor packs in pack order
-  repack: support --filter=blob:none with --drop-filtered
+Signed-off-by: Ravi Mistry <rmistry@google.com>
+---
+ Documentation/git-repack.adoc   |  5 ++--
+ builtin/repack.c                |  8 +++++-
+ t/t7706-repack-drop-filtered.sh | 43 ++++++++++++++++++++++++++++++++-
+ 3 files changed, 52 insertions(+), 4 deletions(-)
 
- Documentation/git-repack.adoc   |  40 +-
- builtin/repack.c                | 192 +++++----
- read-cache-ll.h                 |  21 +
- read-cache.c                    |  55 ++-
- repack-filtered.c               | 314 ++++++++++++--
- repack-promisor.c               |  15 +-
- repack.c                        |  20 +-
- repack.h                        |  28 +-
- t/t7706-repack-drop-filtered.sh | 738 +++++++++++++++++++++++++++++++-
- 9 files changed, 1243 insertions(+), 180 deletions(-)
-
-
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2352%2Frmistry%2Frepack-drop-filtered-fixes-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2352/rmistry/repack-drop-filtered-fixes-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2352
+diff --git a/Documentation/git-repack.adoc b/Documentation/git-repack.adoc
+index ee59b76580..64295421bc 100644
+--- a/Documentation/git-repack.adoc
++++ b/Documentation/git-repack.adoc
+@@ -184,12 +184,13 @@ depth is 4095.
+ 	linkgit:gitrepository-layout[5].
+ 
+ --drop-filtered::
+-	Delete the local objects that match the `--filter` specification
++	Delete local promisor objects that match the `--filter` specification
+ 	instead of keeping them in a separate packfile, reclaiming the
+ 	disk space they occupy. This is intended for partial clones,
+ 	where the filtered objects are promisor objects that remain
+ 	recoverable from the promisor remote and are lazily re-fetched
+-	on demand when they are next needed.
++	on demand when they are next needed. Reachable locally created
++	non-promisor objects are preserved.
+ +
+ Only large blobs are supported for now, so `--filter=blob:limit=<n>`
+ is currently the only accepted filter. Because dropped objects must be
+diff --git a/builtin/repack.c b/builtin/repack.c
+index 71b3e9f56d..6c089c6faf 100644
+--- a/builtin/repack.c
++++ b/builtin/repack.c
+@@ -560,7 +560,13 @@ int cmd_repack(int argc,
+ 		strvec_push(&cmd.args, "--incremental");
+ 	}
+ 
+-	if (po_args.filter_options.choice)
++	/*
++	 * With --drop-filtered, filtering applies only to promisor objects
++	 * handled in repack_promisor_objects(). Do not pass --filter to the
++	 * main pack-objects invocation, which repacks locally created
++	 * non-promisor objects that cannot be re-fetched from the remote.
++	 */
++	if (po_args.filter_options.choice && !drop_filtered)
+ 		strvec_pushf(&cmd.args, "--filter=%s",
+ 			     expand_list_objects_filter_spec(&po_args.filter_options));
+ 	else if (filter_to)
+diff --git a/t/t7706-repack-drop-filtered.sh b/t/t7706-repack-drop-filtered.sh
+index a1c475e4ec..d487738db1 100755
+--- a/t/t7706-repack-drop-filtered.sh
++++ b/t/t7706-repack-drop-filtered.sh
+@@ -1,6 +1,6 @@
+ #!/bin/sh
+ 
+-test_description='git repack --drop-filtered enumerates filtered promisor blobs'
++test_description='git repack --drop-filtered'
+ 
+ . ./test-lib.sh
+ 
+@@ -201,4 +201,45 @@ test_expect_success '--drop-filtered refuses to drop an index-referenced blob' '
+ 	test_grep "referenced by the current index" err
+ '
+ 
++test_expect_success '--drop-filtered preserves packed local blobs' '
++	test_when_finished "rm -rf local-repo" &&
++	test_create_repo local-repo &&
++	test_commit -C local-repo base &&
++	git -C local-repo config core.repositoryformatversion 1 &&
++	git -C local-repo config extensions.partialclone origin &&
++	git -C local-repo config remote.origin.promisor true &&
++	git -C local-repo config remote.origin.url "." &&
++
++	# Commit a large local blob, then remove it from HEAD/index so it is
++	# reachable only via HEAD~1 (not --indexed-objects), and pack it into
++	# a non-promisor pack with the loose copy removed.
++	test-tool genrandom local-committed 4096 >local-repo/local-big.bin &&
++	git -C local-repo add local-big.bin &&
++	git -C local-repo commit -m "add local big blob" &&
++	LOCAL_BLOB=$(git -C local-repo rev-parse HEAD:local-big.bin) &&
++	git -C local-repo rm local-big.bin &&
++	git -C local-repo commit -m "remove local big blob" &&
++	git -C local-repo repack -a -d &&
++	test_path_is_missing "local-repo/.git/objects/$(test_oid_to_path "$LOCAL_BLOB")" &&
++
++	# Add a promisor pack with a big blob and a small blob.
++	test-tool genrandom pbig 3072 >pbig &&
++	PROM_BIG=$(git -C local-repo hash-object -w --stdin <pbig) &&
++	test-tool genrandom psmall 512 >psmall &&
++	PROM_SMALL=$(git -C local-repo hash-object -w --stdin <psmall) &&
++	HASH=$(printf "%s\n%s\n" "$PROM_BIG" "$PROM_SMALL" |
++		git -C local-repo pack-objects .git/objects/pack/pack) &&
++	>"local-repo/.git/objects/pack/pack-$HASH.promisor" &&
++	delete_object local-repo "$PROM_BIG" &&
++	delete_object local-repo "$PROM_SMALL" &&
++
++	git -C local-repo repack --drop-filtered --filter=blob:limit=1k -a &&
++
++	git -C local-repo cat-file --batch-all-objects --batch-check="%(objectname)" >present &&
++	test_grep "$LOCAL_BLOB" present &&
++	test_grep "$PROM_SMALL" present &&
++	test_grep ! "$PROM_BIG" present &&
++	git -C local-repo cat-file -e "$LOCAL_BLOB"
++'
++
+ test_done
 -- 
 gitgitgadget
+
