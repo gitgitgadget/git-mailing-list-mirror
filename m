@@ -1,126 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686973;
-	b=BSOyniZ4PFP+3mxRV2CRAhDFBSx9gSgsYuGyx3WcuJp736p9DDpgCVwdUqtt++QbYGMh
-	 iFQnAYJQ+S2RfJlVCTo1MsSjWLbYoNDpIODITgwyFPULRs+l7s6YrL0M9gV6Ze0AOExi0
-	 skl5rEookOEotnT4q7/lUbzt/RJoD0CQTzYiObn3EZCBllpVhweUg++tUvwvSfH5CQJeu
-	 e6v7LNTVt067WpgovNjq6/lgF5WxrdR+2d+3jPYQitsvhpvTNy1q0KpXDc39oi39gWtbC
-	 Eosk1JbsCcdqVTwPSqpXy3+SphR7S3/SjbNrArASP+40wwdUeoXBxSY+gddJxwFHAQg==
+	t=1796687009;
+	b=RWinnMwQA+sQOTllkezHRWDaJbSWVQsOBb6OtYzi5CqQD11xRRZ0wqM45lLYgMelgZ+Y
+	 SA5xc+T8gbjY2UD6LQjwX2zyM5RGUQpCnYOJO5lYD0r5GqLt/it81phOFIy0Fe+sKWkQy
+	 cb6yXvhUGL28kqraomif6C42nVo7zteCujxEVdITxF/uqCB/AcsgZcdwCoXCg212cHngV
+	 IUj7JS8nrPbV0zFSDtO38ZGcCUdCwJalNj/2FkuSbVxOV6uRmb5ZNuH7N6ntvNkgxg3He
+	 jE6n7PxsUkPL7aAr2WYCJal8J28QDgBmQtrDajGstxh1aXFWDZvh98NSFrC0BRQztvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687009;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=jGzNTeLDpylHuReQjjNJnbgJ5DuQWFwRZaSU0BcA7tY=;
-	b=fzfonJ8b/j1CV+wMiaMebLCkYEDS6i/VO2c7d50FNci3byDeCgBmIgWuzW8GyA/oIT5x
-	 YVRrEJ1XE8xjBfjyCq+NUK13rBxvTzXctFXlWYYlnSBE4BJ/08NaKWCLy/ZOzBcDXieDo
-	 rihwHyYtGmvSGQlfhB9hHefGVsM4y5KW2fJqTz2diWet8+Z4UHlnwniWmXa5FI+qVW2xD
-	 RK8QPefKwWcSCzC68mqMly6/G3eCmmiUcZMYd7Iu7wrgPg7mBbQDVx7rnfKWHGKjehV4a
-	 zQ6jzVCEtyJZoOy2VsuZVGbfGVuzaVLQOON7l1WEDwwQURkWyAeC8SHmatTmIcuUCUA==
+	bh=LiIqJLFD7izq1TOvYaslRQp6IjnPjKQaIMP9q3NCq/o=;
+	b=sAtChXva0YF6LOpNraAdtN7ZZSJICLJY2gpj8Zd7FsmLfudy4sZ2ZhjRmViiQlOtDWdy
+	 U83BLNqYw5M7dUvukD35NHoIixPtm4hvidpm5MTm3mZqGRQwcNWzpaVg9JKxDtPgcSgN9
+	 XQlv3cM3GZgG2TWVUJ1RRS4PHl2Td7VxyDNdDFdhljN9is4EVK15VDeavL/IZxZfq8zhh
+	 DbJBxzjv1i9/AyFJRBo58qikfafDzCqM0VZ586UlJXhlUBbgB2VJraZWI1xXtE7yjdrq9
+	 V/sdGEUgvf3RMGBx/kzDndHfduv9sDWWKVleqOFEprNXVc2/ScFctPvb4MWkuMvpXXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FH0PLvxM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JjujeDF7;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=lnSjMkRs;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=11ZwPejm;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F20606A31D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 23:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F20606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A874606A32D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 23:43:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A874606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FH0PLvxM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JjujeDF7
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id D20961400057
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:42:51 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 18:42:51 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=lnSjMkRs;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=11ZwPejm
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5D756EC0101
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:43:28 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 18:43:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796686971; x=1796773371; bh=jGzNTeLDpy
-	lHuReQjjNJnbgJ5DuQWFwRZaSU0BcA7tY=; b=FH0PLvxMLGMqksPAqxdcu0PyS8
-	CECOO7N5GH3HJ79CTXczTsKydDWM5pAfex3qtwhZ3z292xSJrRWk8AQw8ygny7N8
-	w+IxVw768KM1zuYGO9iKEHBvUlu5kQKcgBQN73YWOBh2wtpi9CyVoZoeF8qVC6xF
-	dGlSKIrgqRVY5ASEhAowhCba05OH+lgkYQUrRQtsP/H1RQRp6NsQXRS0JcSPeRey
-	NeXjwp7GGTBfxpPtR8VykEw71vyXEH/MfLDl5kFOLNazWbvoBf9+0I98KTrakXT1
-	r2tySgqfZu4bY3AgBcLl67n50rGNZAGPd1HscEi8gBmJ7yLloW0+QbIxRrXA==
+	:subject:to:to; s=fm3; t=1796687008; x=1796773408; bh=LiIqJLFD7i
+	zq1TOvYaslRQp6IjnPjKQaIMP9q3NCq/o=; b=lnSjMkRs8RYhN5vEBsW9oyBglb
+	6LWwz6MekkOJe8chv3TCQusgjf2g4R5Z6oTIzXae8OhcuVFYRmmw9jWtLlt2ZMct
+	K0mKqEuUYLEdlnLalFrcwHpUb0TAIIEGgmDs8KJKBVYMNWAm/WNtHmxDStGVNCm7
+	Rx2m4ubuoS3nuVsYpjGnofFT4qWwDlHn2aeTNlAFarblkRyzKgxoJlDonPXsevZk
+	UPz9SW2bMlG5rAZXyHacJhzGsFZ9YmIdzbZGv6D57w5bqtPrgpZA4XQZ5CCMBiR/
+	1uOHY3NhawQZPWeY1JpGI5CRnHsuOb+WqHZhzpS0maJGPI8uxg1K181isxAA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796686971; x=1796773371; bh=jGzNTeLDpylHuReQjjNJnbgJ5DuQWFwRZaS
-	U0BcA7tY=; b=JjujeDF76nQxSfpZUCx4URhjMD/l4427bG2zHaDastkQUl+JFMb
-	3g5GlCQsfBbAvLY7eQ40F8vWlGJyCHB1H9JMdwOC4DOqLdoU//vIZJo7B77wGTfW
-	/6UGeMl1HU3Xa8m2YraAOiOOQ9H/TiQKH0ZAScJPBdelNY/XI/w6yGnnpJqWAl3p
-	IOqWxMz1JjyjA81PLWjBCws1ePi2TEbSs3nLEq78Z2e5gG2+EURTmXEsbhY4sH/C
-	xk62IPgpb2D3lumVg489ihQj5DeSt16vz/WFSXXN2c+FrkfFgau33XFM9svY64ld
-	p477Mwhuxp5vIGf7Mw1JvaRSWY5N4V9TurQ==
+	1796687008; x=1796773408; bh=LiIqJLFD7izq1TOvYaslRQp6IjnPjKQaIMP
+	9q3NCq/o=; b=11ZwPejmb/PXP9RdmnmEYmRNyXJ57s1sYwe7+xfyrxqOrSEqgDw
+	Vhh6+sDXqn9hC4QrVadjfrY/FZcNWwFoWmEEaboqBlUImQytDrojIIciqWxPNhi2
+	V/tOr6ypWAfb3VVRSMACmf02zlZHd7yKN8zgad1+9npBuYK+ykqleIVV0qD30c9V
+	u93ENaZLSDcQwxaASo9Hy2kk9jW0qMR+gseve1BjZdclNDNPwj7jjMnaK2j3vwU+
+	7VDD20El0Ih2nuhM7Oy90xgBo2qzQdiKDDng/QEbEEQEHkwt2WG7t16eUsICBrsw
+	QtaHtizYJrwiTFlwLYS/afGYTuemSTOlhRw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796686971; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796687008; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Hy1zOvsGl/jzrdqWh8H8RXxyMu2cEE1AH630L+xqF65EGiE
-	LEDEpeA+1p2kPza2a2sFqhgEi5PTyBzrMyamdwR+bNx4uw+krVzAGCgcVHFdFO2S
-	v7g3vD5pQYCz+ELlsNXtu1LFo5s6nLH1P621ub6HAoHvDn2MlzxIvRj2YYhrGg9e
-	aekOf6zSpNs/CsjcDTsVG+ozIbrqPHhMHm0OSsOhG4ns4Qu2wozBrTvn1ujPqcY0
-	ddrIK26I6mL8wIUQEzk0UhgwdUGiL39+wVivir1LCO4GbFpqKdGRZ7s/XktIR/0l
-	NRHtIjGsABAG63xRyxLule9JDKO3IPGL13xBylQ==;
+	s=fm3:rsa-sha256:UzjON2jm39y6zWnCHw6Cos1WOdh4jkjQxQzS5w1BofNDftS
+	qPtyEhqYVME3K5KZuPjJ1eLJuAFz5fRedqNspCerXkIwoUUq9/sNvJ/NZTNhj9In
+	f/R+l9Smm2bNJPCOJTV+L1QHeRzp6B9K8LTWbnfMLmsfB5vFZidLwCK7Lief+deJ
+	81SCZWpSHzhOI8Qj/OLzlyyb+YZPhqFHJYOrfugv5xbAIvYHjYb/0VGSKM5s0Grx
+	vA8g8gKcdGUOArLiquCsEOIwRdaX5KXA8bfWvkUcPKDsiap/Gd8HySA9j1n5ac/p
+	2D3YXZqivUUf9B2IUUekvgPLwQo3vz4X7JuSwag==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:YvJVEhsHnHB0TgjnyTrjB4460TTueGfKchBs8MSYnrE=:I9tWl+p06OuiLG+jsiNB7TOl671lOtiy1QMM6f/bdBw=;
-X-ME-Sender: <xms:e0QXa-_SeIe8Aor7FMGp_peQzQraQ6UBPzj8N0pZ7ZpPhFq5VNKrJw>
-    <xme:e0QXa1lwdQ2QFFYhfsJCPGDLDuYL6OvYOFoyh9lRb1OOEtlvnENcZiboIB-fZIbd3
-    6GSEe3mfTMQGEMbOt7bBmJwG49eoQYOg5-m3PTEo1mcQhY7d1v6Lj4>
-X-ME-Received: <xmr:e0QXa8VeD6GeGSKtxCtpPvIMmvzmgIR9qRyZLEBLWFojMH3zZdivaWiz_zUgGVlaSlrT0Pm1KWY9DXYp2M1sjFa0IM7DnZY1789n>
-X-ME-Proxy-Cause: dmFkZTGxjL9kXp1IyPTKgqaLYKcZXJfx0RgsirNqVv2q8CyGA+QRgbpuhB8fZjZK96xiOx
-    gteYxhkM+409qjAAKb2KG+j+CsLxuhzv6SdyUJzpBRqqneDNzE2Ma+t4vwIr48UfG9ORbl
-    qtIz1kM7xeuCSjzw2Bb88M5UxVDH3/Kv7rCMeJ+hkkgO9y7KbX+WnxvuXN7J8cR1T0+F8S
-    z7bejk6bXVVYVIkE97caHc/Yh7X943zt8VdBlQ3phbO8ZzEA9nPvwyqPNrrvFvSSb/3wRC
-    VLSSbRt4ZSBZ0yO1nNlVINIZb+zC6PVA1RBpe04PQnUcGWmjFcLt2HLpLVBlc/QwksClO/
-    fEWjTjpkS+oybt+XAUzktGsIA1M/86SgLvL8utBTF85q4e+UKpNjeQXiC4OoPI42PYOp1t
-    ZeWAvNgcaB+x4ezssAsFdTtIrrXo9Sgikw5PMmTqH7GP+ZimAllTl70ElmwKIkgFZAuthb
-    VFz4+nOTE3RUUkWK5qaEfG7QEf0sZtuxfSIF9KQqbDo5haod7SiyzjXbkyCqwWx68OpjHa
-    BD25MEiwAA+vBtbvOfK2547At6PrFJnsfD3d2dikU7xmAWcWKwsGpPaxCCnxWkqXuHfQaZ
-    dFsauj24UEiu+HLExKI9w3bBSv/STnV/sSDpd8CrzssV49iSEpThcibLpefw
-X-ME-Proxy: <xmx:e0QXayGC7RuDrNttNUkeMqJxsEq4tM0hvuWRqjsua078NJYGbKurBA>
-    <xmx:e0QXawfLixC_GYnvQjA03l3j4DOw-NVddTKb6wutGiUQJk_RbEa2Yw>
-    <xmx:e0QXa7IVXuQf3QE4z9N_dJIFQPLnqblN3F72mXE-D1hgpQncNA_Sxw>
-    <xmx:e0QXa9Fw3nW4ruGpNcJYgf-Gh8TdlpQYiy3wmWkBxGPiPwRmmMoShA>
-    <xmx:e0QXa5V3dn2_OT0D651yrlAmbihnHbk4AbZPUpvSijx-t1udm7FlWWwK>
+Message-Instance: m=1; h=sha256:qPMppvMIfjoov+30Vz4hOG8xPzjnNHNmYlM7TyMO1I8=:VpeFF7fHzRmQCh2wOUBuMizxXS3QoQqfH0EX5nkCayQ=;
+X-ME-Sender: <xms:oEQXa9G5C4t6VqDBXOr5mm5yFTe6sW6CJ31zqGHvEZPO7gt9hn89zQ>
+    <xme:oEQXa5Wkyqq0kL4gxg78zO7joEuOfM4w6uVpM881u5dQwOmxHUHHivOvh-pKbMjWI
+    x6Zl5lu9yadz8We6_Znnqe3YmFFw70uPWN9sNJY-slb0SFXU4CLleg>
+X-ME-Received: <xmr:oEQXa0L_ayWDRrTNjNeNLbQotnXkfSd50pYcDXamnd3-2ncmkYPSgBrX2vqls5gs3uvhBn659xsTEMgvDWwB1LnnvYTviL22DHCi>
+X-ME-Proxy-Cause: dmFkZTFpzNg/NmckhKEZCTuGVrcVkrlKn6K3TormOlkgjwMy1aRdul7fSIJYI+4MflXtTd
+    1Zv1g1blrBQ09VEI2lOS3+/NBiQi3SrNaOx9I5D3DiM4PzW3o6BMLJKUC6Fpzvz09naH/0
+    hOgqmGwOeeI71Zw3lU5K0Jhng6uvHRiKdeqNTkg9nq5loPnFUiy8DNUD1r0QciJSW77Z8N
+    d71jWfQQ2/mWfWrAT2+DStLDyGN9yLYBq3T//U8BR/E3hTsLyhuyjxuBMQN0c46hdO/ib2
+    4hPDYMwv4ocVePLWOe6BW6kOTwKoBsgO2vusG61WeaI6zSkEOSUmMdMVL0FU+lS3Z60JSJ
+    iCbvueQC+XKpv7VNh/629e6P3GzhZcIf3jFzF5nnv23OIUwVwcU8nTTp0HrhH+DII0eMhA
+    C/SB1Vlpc1Q96J9+G/jNfnj4de3V/5e2kvN1w7mr3b89tBT/2a9o7ZClPjUdyWr7qJxXXk
+    p1wRIz8/6nPYKPf/scubfnkX19KAkt0/eBvU+OqVjz3/4GVCeRklEyYFMHcEo+Nr9xLuIa
+    4EjbchB2ExdafiLO/KoS7ITf/S/O9Q6sj4bUEIzU4AfZyNSANiVU24P6HVC8U+mQzM/0PE
+    5vfYqRr4uwqSERr0rd8cnZOhN3vMTGUsgCbhSLmGomrLc9d4LBv9d3FqpgjA
+X-ME-Proxy: <xmx:oEQXax8JSVxP9T35ODwe4XBA54KnVCVQ-ByaVkBVxOYXhVDsy77UWQ>
+    <xmx:oEQXa_LxH-HRA9z6KyJRDm-mHRbgA06vI39wxyCfr6QWpuD-M36Hsw>
+    <xmx:oEQXa-m9p8MsSrwp14jIPVniMrhopO5tZx4PIGJ8Amxs-pRjkJvxBg>
+    <xmx:oEQXa7NFwqstzofFTKcHHnADNnd-aC8dU6rhX5jjjVthIWZxXTutCw>
+    <xmx:oEQXaxiZ97YI1Wao2eql4jogxmhNpl_lqM9GidDvFUFShizPGnLHXGMi>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:42:50 -0500 (EST)
+ 7 Dec 2026 18:43:27 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>,  Onur
- =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget
- <gitgitgadget@gmail.com>,  git@vger.kernel.org
-Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
-In-Reply-To: <axboVt8jK6aDNoNE@pks.im> (Patrick Steinhardt's message of "Mon,
-	7 Dec 2026 18:09:42 +0100")
-References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
-	<pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
-	<axafjZuL5afOfrhv@pks.im>
-	<CAPT+ZcrHu1ja+mCcOXEYW+biCHO4BO=Pd0Or1E1p-HGqMPZDtA@mail.gmail.com>
-	<axa8tpQuG4HCM8lJ@pks.im> <xmqqfqw92m11.fsf@gitster.g>
-	<CAPT+ZcpBzaph-PjNPR3gYe0e261B1i-gZHcspinKeFVVpF8Qag@mail.gmail.com>
-	<axboVt8jK6aDNoNE@pks.im>
-Date: Tue, 08 Dec 2026 08:42:49 +0900
-Message-ID: <xmqqfqw81wue.fsf@gitster.g>
+To: "Daniel Fox via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Daniel Fox <danudey@me.com>
+Subject: Re: [PATCH] clone: pass work tree to repack child of --dissociate
+In-Reply-To: <pull.2346.git.1796244340074.gitgitgadget@gmail.com> (Daniel Fox
+	via GitGitGadget's message of "Wed, 02 Dec 2026 20:45:40 +0000")
+References: <pull.2346.git.1796244340074.gitgitgadget@gmail.com>
+Date: Tue, 08 Dec 2026 08:43:26 +0900
+Message-ID: <xmqqbj6w1wtd.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -133,30 +125,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Patrick Steinhardt <ps@pks.im> writes:
+"Daniel Fox via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> I have mixed feelings about introducing an AGENTS.md file. On the one
-> hand I would hope that it indeed helps us, as it can ask the agent to
-> review our contributing guidelines and threat model, which might help to
-> improve to reduce the noise and improve the quality. On the other hand
-> though it may feel like we're encouraging the use of AI, which I think
-> doesn't quite align with the project's stance, and it may invite _more_
-> people to contribute using an agent.
+> From: Daniel Fox <danudey@me.com>
+>
+> After "git clone --dissociate" copies the borrowed objects,
+> dissociate_from_references() runs "git repack -a -d" in a child
+> process. init_db() exports GIT_DIR, so the child inherits it.
+> GIT_WORK_TREE is not exported. With GIT_DIR set and no
+> GIT_WORK_TREE, the child treats its current directory as the top of
+> the work tree. That directory is the one clone was run from, which
+> is usually the parent of the new work tree.
 
-The above matches my feeling more or less, except that I would change
-"contribute using an agent" with something like "throw more crap at us"
-;-).
+Yeah, the description is accurate.
 
-> The file you linked to feels quite sensible as a potential starting
-> point though, as it certainly doesn't encourage the irresponsible use of
-> AI and rather expects the user to invest their own time. And that would
-> certainly be a good result, if you ask me.
+A bit of historical background is that in the beginning there was only
+GIT_DIR, and you were supposed to always work from the top of the
+working tree.  Much later, GIT_WORK_TREE was invented so you wouldn't
+always have to be at the top when working with a relocated GIT_DIR,
+but that was way before the worktree feature (which is totally
+unrelated) came along, so a wrong name stuck---if we were naming the
+variable today, it would be called GIT_WORKING_TREE instead.  Anyway,
+enough digression, back to the topic.
 
-Interesting.
+In cmd_clone(), dissociate_from_references() runs before checkout()
+calls setup_work_tree(), so the current working directory is still the
+directory 'clone' was invoked from.  Because GIT_DIR is exported and
+GIT_WORK_TREE is not, repo_discover_explicit_gitdir() in setup.c falls
+back to treating "." as the work tree when core.bare is not set.
 
-  https://github.com/ml-explore/mlx/blob/HEAD/AGENTS.md
+As a minor note if you reroll on top of newer 'master', init_db() was
+recently renamed to create_repository() in setup.c, though it still
+exports GIT_DIR without exporting GIT_WORK_TREE in the same way.
 
-The agent is forbidden from inventing its own solution without explicit
-guidance from the user, from writing any non-code material, and from
-assembling the final product the user is expected by the community to
-produce.  It is not even clear what is allowed there ;-).
+> Repack itself does not care about the work tree, but it reads the
+> index. When core.fsmonitor is enabled, reading the index can start
+> the fsmonitor daemon implicitly. That daemon then watches the wrong
+> directory and never sees the cookie files that clients create in
+> the real work tree. As a result, every fsmonitor query in the new
+> clone waits for the cookie timeout.
+
+"git repack -a -d" passes "--indexed-objects" to pack-objects, which
+triggers add_index_objects_to_pending() and repo_read_index().
+
+Even though the index file does not exist yet before checkout(),
+read_index_from() still calls post_read_index_from() and
+tweak_fsmonitor(), which sends a query via fsmonitor_ipc__send_query()
+and spawns "git fsmonitor--daemon start".
+
+Because the daemon inherits GIT_DIR pointing to "<new_clone>/.git"
+without GIT_WORK_TREE, it watches the parent directory as its work tree
+and adds <new_clone>/.git as a second watched path.
+
+When a client query creates a cookie file inside
+<new_clone>/.git/fsmonitor--daemon/cookies/,
+fsmonitor_classify_path_absolute() checks the worktree prefix first,
+sees "<new_clone>/.git/..." inside the parent directory rather than
+".git/..." at its root, classifies it as IS_WORKDIR_PATH, and returns
+early before checking the separate gitdir watch.  The listener never
+recognizes the cookie, so every query waits out the one-second cookie
+timeout.
+
+> diff --git a/builtin/clone.c b/builtin/clone.c
+> index ac40250d25..f10f95e017 100644
+> --- a/builtin/clone.c
+> +++ b/builtin/clone.c
+> @@ -851,6 +851,17 @@ static void dissociate_from_references(void)
+ >  
+>  		cmd.git_cmd = 1;
+>  		cmd.no_stdin = 1;
+> +		/*
+> +		 * We export GIT_DIR but not GIT_WORK_TREE, so without this
+> +		 * the child would treat our cwd (the parent of the new
+> +		 * work tree) as its work tree.  That matters because
+> +		 * "repack" reads the index, which can auto-start the
+> +		 * fsmonitor daemon, and it would then watch the wrong
+> +		 * directory.
+> +		 */
+> +		if (the_repository->worktree)
+> +			strvec_pushf(&cmd.env, "%s=%s", GIT_WORK_TREE_ENVIRONMENT,
+> +				     the_repository->worktree);
+>  		strvec_pushl(&cmd.args, "repack", "-a", "-d", NULL);
+
+Checking the '.worktree' member of the_repository guards against bare
+and mirror clones, where cmd_clone() sets work_tree to NULL and leaves
+'.worktree' unset.
+
+For non-bare clones (including --no-checkout and --separate-git-dir),
+create_repository() populates the_repository->worktree via
+repo_set_worktree(), which normalizes the path with real_pathdup().
+Even if bundle URI handling re-initializes the_repository earlier in
+cmd_clone(), repo_init() sets '.worktree' again when work_tree is
+non-NULL.  Passing GIT_WORK_TREE only through '.env' of cmd scopes it to
+the repack child and leaves the parent process environment untouched for
+checkout().  Good.
+
+> diff --git a/t/t7527-builtin-fsmonitor.sh b/t/t7527-builtin-fsmonitor.sh
+> index 86195770e9..a49511945b 100755
+> --- a/t/t7527-builtin-fsmonitor.sh
+> +++ b/t/t7527-builtin-fsmonitor.sh
+> @@ -304,6 +304,30 @@ test_expect_success MINGW,SHORTNAMES 'implicit daemon stop (rename GIT~2)' '
+>  	verify_implicit_shutdown test_implicit_1s2
+>  '
+>  
+> +test_expect_success 'clone --dissociate starts daemon on the new work tree' '
+> +	test_when_finished "stop_daemon_delete_repo dissociate/clone; rm -rf dissociate dissociate.trace" &&
+
+This line is overly long.
+
+> +	git init dissociate/src &&
+> +	test_commit -C dissociate/src file &&
+> +	git clone dissociate/src dissociate/ref &&
+> +
+> +	# "--dissociate" runs "git repack" in a child process, which
+> +	# reads the index and so implicitly starts the daemon.  That
+> +	# daemon must watch the new work tree, not the directory clone
+> +	# was run from; otherwise it never sees its own cookie files
+> +	# and every query waits for the cookie timeout.
+> +	(
+> +		cd dissociate &&
+> +		GIT_TRACE_FSMONITOR="$TRASH_DIRECTORY/dissociate.trace" &&
+> +		export GIT_TRACE_FSMONITOR &&
+> +		git -c core.fsmonitor=true clone --reference ref --dissociate \
+> +			"file://$TRASH_DIRECTORY/dissociate/src" clone &&
+> +		git -C clone fsmonitor--daemon status &&
+> +		test-tool -C clone fsmonitor-client query --token 0 >/dev/null
+> +	) &&
+> +	test_grep ! "cookie_wait timed out" dissociate.trace
+> +'
+
+The clone needs to run with a relative destination from a parent
+directory outside the new work tree and with core.fsmonitor enabled so
+the repack child starts the daemon.
+
+Using "file://$TRASH_DIRECTORY/dissociate/src" prevents a local hardlink
+clone and exercises the --reference and --dissociate path, while
+confirming the daemon is running and querying it with test-tool forces
+cookie creation.
+
+Because do_handle_client() in builtin/fsmonitor--daemon.c still exits 0 
+and falls back to a trivial "/" response when a cookie times out, the
+test-tool query alone would succeed either way.  Checking
+dissociate.trace with "test_grep !" for "cookie_wait timed out" catches
+the failure mode directly while still requiring the trace file to exist.
+
+Looking good.
