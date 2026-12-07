@@ -1,89 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640006;
-	b=C37qFompAwY0yStTtGr0NrL9cDJCaxIdQOZ6XKEwYdWLy8lGPyVwavUSo8KeHmzfU17c
-	 EKo+1zjRAWN3zTICWyUAkhsB/1x08Xb/HvWTbRTU89PBs8uLB03Gb9F2yB5s3AaVWVFH1
-	 SCQ2TRoetqLciRkEsLFWs36//RX8HRqupPy0PWBlWJ03oaLNaXrVXCLjShciX+y2Tr58R
-	 vZPagpFQ21f2gtFCAD4fBXoFWoQ9wSKtyebxNwSO6gAzaVerq3AMQh5W9wT1MztuFTxZz
-	 IBcwvTpPljfHuccB4Y2a8S4mpvB3HRvkbBo4bv3iL/qBZAgQ1p/n1T8kybc+uNv9wSQ==
+	t=1796644760;
+	b=xpHv+U6skcQem6jTsXFymet/HjvhpzJXB15j8VSS8XW83gL7JoCQno/J6Cd3gDamMlen
+	 YU+yKdIFnDdPZRYh9mFKrjyG6dDjYwn22MfLeANxJMvGQLlRO83dsbzY/Q1Rj8YbtJmnT
+	 IMtSTcN25zfyzJzSqLpdEds5fKb0pW5kR2eypzJfhO+tDhcUPzjy9dV14jKmnxUnNPNlY
+	 QfwJv1pfzvyR5f/+AUlKS6peNtAs5NoaqBqERyBgdacHs5+vstpSuihJvpe3+ILmgL7bD
+	 1YZP8K1fHZYoIUYusDwh5W+s8C2UE6U0DNfl+v5SQ6On93vGxYZosGPECRFIZDlFv4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640006;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=RTaPTMYIBc6O6+03d2LhGnmBJF4iXbGimCzgvhsiHsQ=;
-	b=pBIDhcFCYD3+0cSHL2yfuaONOoAn45pI4V48ohTKqbikMld+WvvXXhWHjOLXwxZVtuFw
-	 +0dg8O0Kivp3k6Kvvyb70oX3RsjYj9o0CEJG22NkkfcIlj1knMqf0CDj7plxBrCjpYmiS
-	 AvGKoyP6ryrrYNLsAfeQYdDZvyDpV4gPcnyw0CWHiT1WuL5EVhntDq5klC1NznwfJ/Z/a
-	 jfMsIUiKaKot3LRSEObQZhf0h2jrBlsV9NOblwEa/fFh82hIJzuBA2nE0xrlwkvNBmlOT
-	 2IAttS1IyHe/oPhtTq6xMkKAX3MoS4iWOnduPdH4CGrswwST0pEC/HhM5JpdmVY9zZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644760;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7NWApFcKO1JilRNw+SUxpBvIkoqFbX3bjmmoZ4dhrtg=;
+	b=OS9Zy7qcYaOCdR2tuW1b6lB1pULST41Ptvh1bhhTWNGxroJgKYcKO59/KzCeK9IBx6bJ
+	 9Fajcqsei006oEtYwMeXwVHO5U/kw4wh4cofzUMvQtNhUTJscKnD9hJark9TChyzKulu1
+	 D+qTOZ9CzSiekOmE1gt4ruveCEtZMCZrhDkQRzNtph/EyZWz4pxUH/4iKtpqYOgO+zIQe
+	 cySkfQP1BP238JybQ4pm1xJuxQYpd+U3RjMVt3hl3Txs3T0A9dY0KQDkIw59alesPu+5L
+	 uP1pmNu9CrUxf1JD0kL9CaX3BbuVg2mRhIFZ9G5M3gNUJcfLE/OhOs6mCSWD09YqmnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCbkJyC3;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=FEfgtieC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C+QN5yYG;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC3D606A31D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC3D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB8606BB4C
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 11:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EB8606BB4C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCbkJyC3
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86103aaac12so2318691a34.0
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 02:40:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796640005; x=1797244805; darn=vger.kernel.org;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RTaPTMYIBc6O6+03d2LhGnmBJF4iXbGimCzgvhsiHsQ=;
-        b=OCbkJyC3pjQJJbSlqup3nAgKz0CC81J2KtlAWBjIV3mUgXIJ7q3M5fbNE5Ztl14297
-         PT5EoHec9nR9lYOUcQvnctsHEgZqTrD6MPevEokxyuweCNU6dGVNm7b3PMrtCUdgtW+t
-         vDTSW6qZhgOCXGO64oOLjF9WeSub1XlscQST3lAAv/NFl/dSA9LApDa8hAeaMifeKqks
-         w2Lh6819x9tCojeRoSWIfKPyGJALilWxXfE/zbUMd08kZlRoEPtVlBVO6Rteas3jRVKD
-         hWyRZ1n4VOldkGfYwmhNyknRokhHBTXdI0EolKX+ICcF6BNHK4S2SExsSPyINw7Ltu48
-         YSXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640005; x=1797244805;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RTaPTMYIBc6O6+03d2LhGnmBJF4iXbGimCzgvhsiHsQ=;
-        b=VnI7PauzDCZiW0xyJSXC/7Aav1U3jvvgSa5zKoMDqawkhS68F1I39MA8sswZdT8suv
-         99zXNOgmpHicmUV4su3MwbLMH+61nUDYrL9HA2p/WXI6ReKfnjcqsLPsEebUX/WcUspo
-         59kQ3Pm6elbZSa6OxjvcLezCnut1Pspa2kwX8RCsTdx0rMk7FmElqTnyxmI6PonuaoOX
-         iLzpMjIUnvVuLQBwDM4xRcNatbZ0wOeHpxUFoBTV98NHCKfUq/i9JdXwKjN+VxoYifts
-         uswB+n0ffL/eMuqT05YOIV5VJTbaAS8jOVEXui3nIxrMAQYrA7+g06iZCPJRtee1/Zra
-         Nskw==
-X-Gm-Message-State: APuU4Z9X0DEVQSoyV9AJXfjNSwh+VTxiD4xKKEA6u7TOBsogPzwM0BjH
-	yTIm0D+iAXMB7HcPO63KPg0LjzO/ja2XC81sRbhYNBWF9ukiaxwmbZ581duZTQ==
-X-Gm-Gg: AZFdTZc2bgnhPOgTn+F0pprW6vpKt5G8PIM0BtqKRmH9XsEVmYFlRdmDxGfc4q1Lg40
-	8q8zvCm8l6vyFoLHMvQ9HWIoYzkzZQCeY2ESXh6GC+T9bqcJqWa3Lg6Ol9nNMflufW1pF6Pk3p7
-	pVYk4jomWIN/15Mlf9ZtCkpNc2DLm0FLP3PYguMg9lyy66l4UxfKnrTwGItst5bJOjZFWemoaIB
-	MuOOFbNwirrSwRxcQmONXyokrqbWQD/n2VwE09kfOcB1KTDjGrTXb9bFdoQvZEXCtBRw7G53Nao
-	gDh+Zdvc+ME3X1Fg142WcETPZND84UKZbRVdoo+fJT+If3JSf4b89MKEu5OleUVX4DBZMKLxUzU
-	9+Msyy9ug7H5I4oXw6RDlSC0o2kz3Ny5n3BdBC+AcdgWrJcxuM9nvmOWtvGeMbgQULbl5MtK6AV
-	0gAXn+bSGozupgwwD8V8lgC3RBMSoclf0r9Klt9vFMfKWw50tItgrQsH54eXAB9OJf6Z+20k9Rg
-	woEulw70k5Hk/6w5HJA+jTKoQ2kq2ketxkghAlJ/fQxB5hrHMzMAnp1SIFjjKhwrIrgueD/Z1SN
-	TNOIpTiuRC6q6OwlEctiT0qvMAISgdyB
-X-Received: by 2002:a05:6830:3d8f:b0:862:ba03:74ff with SMTP id 46e09a7af769-863ec0d5da3mr9180538a34.8.1796640005073;
-        Mon, 07 Dec 2026 02:40:05 -0800 (PST)
-Received: from [127.0.0.1] ([135.233.118.0])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e7629sm11020189a34.6.2026.12.07.02.40.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:40:04 -0800 (PST)
-Message-Id: <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=FEfgtieC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C+QN5yYG
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id C5E601D00296
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 06:59:18 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 07 Dec 2026 06:59:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796644758;
+	 x=1796731158; bh=7NWApFcKO1JilRNw+SUxpBvIkoqFbX3bjmmoZ4dhrtg=; b=
+	FEfgtieCPN0NJfKlQx+ZiNLa7fJbpxDA9XRYcsBE0adWzmDkjncyFINf5QE6cFcV
+	+yUu7YBgQyMjFBKyb92x6Eshhr4k/uYmbzMgq6Ch2VwjpLiIXYTrUgGPGZDxsMNR
+	rf/9TwWx8UgbZU0tnLDIrG9FrSBiOJvAixTove2ZzladzlQba7Y+bOLxOq4bX+lh
+	6ARNNAGpAuNRUZNy4nYfrSiw8cSSltDrhDrQXKzZbuX2P6JfD7MtTnVRnmJsjqp4
+	q2m+p7lrVmlqV20WxxLDZ2O5gyZr9Eg0yCxnfukrGf52cBlaRgkFhgINrvBPXgAA
+	ymzS3H6H4XFOsSeyzjk3cw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796644758; x=
+	1796731158; bh=7NWApFcKO1JilRNw+SUxpBvIkoqFbX3bjmmoZ4dhrtg=; b=C
+	+QN5yYGgDCcQZYrX0/pawbWXB2q2Z2tdXTmQJsvREE/Dt2s6xEN41yRaSAYm/yl9
+	3RL1YoWTe89fIeui/YFpwfDH8Z4TpF6DG3gtRqF92uGcog7kcgw+cH5ibp/I9oyM
+	8wbzC3TZaPzjeRo44+Ab0VVQDuXNLTc4mgVVC+8PigNk9CF1CHoFwuSS1URZVeVR
+	4mqAKYieWwrrS+PWcRmoc1tkruHdV9e2a3KZG9N4GeOZEyeCTBvUoSgvRHNsO90L
+	aK2zC6WAqISzrlPUEGr3DaGx4UjLg4IjG3toCQzZUxc/dGJyAaIwNQQgmdl3sikL
+	JqyU/TJI3Jd6dkkyM3WVg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796644758; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:FdxOBB/MzqRKCz5POqRsjFIURtrP1DVMnUWNTK0jWOamKNM
+	QduV7Ebc/D8C6B+KBo05zkmxKkALLJAlMllHXMkP8kjpOTts6ErzgWNJ25n0ZIqz
+	q8SeU3uutdgqA11pLP7QriXQxbslTZqEVSLlza1GJvK4Qj7Dt9G23LKvbNFcSjZW
+	RhjLKgz+XCIBM8HXfPsCmUvjNRi43ZCaMOpfzSi/cunMCigcFjc5Xu8m28ZzqUdo
+	1AEhvD4tiQII8IvUD/se/zcVmOkBriPUCurYyskgT4T0+H6AoNe3a0drGGbscrkm
+	qfcnEbDg2d8wsmuPOBU7MGf/sfUxq+g5SYM9eBA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QDLccwJQIOhZ/PV3iI0xtnch2T6YvTsZYvo9/4O3vDc=:DRb1DexTv9a/C17R5bJ0/WUth/H4/W6s9cZFtf5Bot8=;
+X-ME-Sender: <xms:lp8Wa4040kcw1a2kXDndfAl2frJLc3qWOZWfivmIw02PudsaLvHc9A>
+    <xme:lp8Wa6i5Ho1MATCUgDa8Z4jGbNCrkcF9yIKdu_Ox7tQTYyMfzReWWaItnwhQq_qJD
+    LNLJKre2l7HGBsOQFScrk0XzXAGz23vUb6xPywCJe-qhvrnjxgZDuWu>
+X-ME-Received: <xmr:lp8Wa-QEQLwdg1MhdVsb2xStWlndAhkG99retuCjS6IcEgm7dIPGdQ>
+X-ME-Proxy-Cause: dmFkZTFI6YtoKfAYFYZml7euYPGHcJ/DiDY+T9XSukwlVyn3e9GMq4R/ca2a2u2fezi2bA
+    55NoKKfmCRiYjQKW0a6E7TBMyn+THf/UR6M4LfPHo/IX7S8CmQCla7BsH/hp6AlkhPDKJS
+    wYOW6l7VI/umhg90e/iJ3eAE7WQ2c9xPA3p468YXgT7nY/t5N9vQ+YAic+3tIIXwH7aXp4
+    3ckrBhPrsqH8W40VSQCcLZo6Ilo7MikUpHcLvR07CQhHKmiuQC42YLz1gEC17GdrDHClJn
+    S/r+kp6BTpglxVkc6xoSZ88wMzT2pfLZUdOVEEI5RLdjsI4quEo1AhFXaGK7qz8Nmxu9ZB
+    qXNmkK5QjaclJ1EXaeO2J7EIuy1jXnV9yWWTZ+YxkOIH+N4Sm60wYHqxl34l8+/HImreM6
+    eS6iQ0E7Q6KYlRv9A7BzfDi+l5PIHszA6hNI9MYOPzzXAK3nOG1NX7fJyh8u1CVm7SFs4P
+    Nz0ncxk4fltl2g/huX3L66VRSeMelEe9yVu5wRbeDSkIT+9DvWP3GjTsWnoGVdxoG58jOd
+    HtATGB+KK6su1AikkuvrFmY4x5vu7qr/ef91zsU3MNRt66YAkXzNbeHTY0WR3sAbMH+HO5
+    30gWRaWgZAk/7DyvfpWUkC7CgpO6OpZxjmXf549UxkZHAVkDRxStfOW9CNBA
+X-ME-Proxy: <xmx:lp8Wa7hwoc5yg2nAf_buYcDjSSF1WUuzJVMbVuCEmuiX7fG4R4G8_g>
+    <xmx:lp8Wa-7JA-qiLBoSlvmvSajNRMi0Cz3JEK3zaQ6ILPNL4wBPDffBjw>
+    <xmx:lp8Wa4BPAqExsYs7jhp3HDsYVSSvzjZr4aAVGtH3oKCM4EZnlW_ddw>
+    <xmx:lp8Wa1bjO1nm9Uc_ZgvE_-uNrg5_DUtdqLNzfAX32VrqUBccJSjkdg>
+    <xmx:lp8Wa2_sK_cv4jPhj86sUYa6qlIN_CoBKbgMw2E5Gv3IsenAP4w-PDvX>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 06:59:17 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id df4d1c0b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 7 Dec 2026 11:59:14 +0000 (UTC)
+Date: Mon, 7 Dec 2026 12:59:09 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
+Subject: Re: [PATCH v2] blame: free the suspects slab at scoreboard teardown
+Message-ID: <axafjZuL5afOfrhv@pks.im>
 References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
-From: "Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 07 Dec 2026 10:40:03 +0000
-Subject: [PATCH v2] blame: free the suspects slab at scoreboard teardown
+ <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,224 +127,56 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Fcc: Sent
-To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-    Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
-    =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+In-Reply-To: <pull.2330.v2.git.1796640003170.gitgitgadget@gmail.com>
 
-From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+On Mon, Dec 07, 2026 at 10:40:03AM +0000, Onur Gündüz via GitGitGadget wrote:
+> From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+> 
+> setup_scoreboard() initializes the file-static suspects slab each
+> time it runs, but cleanup_scoreboard() doesn't free the slab. The
+> only current caller sets up one scoreboard per invocation, so the
+> slab remains reachable until the process exits. A future caller
+> that sets up a second scoreboard would overwrite the pointer to
+> the previous slab and leak its allocations.
+> 
+> Make cleanup symmetric with setup by clearing the global slab in
+> cleanup_scoreboard(). Each final blame entry holds a reference to
+> its origin. Freeing those entries without dropping their references
+> leaves the origins reachable through the slab. Release the entry
+> references before clearing the slab, as blame_origin_decref() uses
+> it to unlink origins when their reference counts reach zero.
 
-setup_scoreboard() initializes the file-static suspects slab each
-time it runs, but cleanup_scoreboard() doesn't free the slab. The
-only current caller sets up one scoreboard per invocation, so the
-slab remains reachable until the process exits. A future caller
-that sets up a second scoreboard would overwrite the pointer to
-the previous slab and leak its allocations.
+This reads very much AI generated to me. It certainly has that feeling
+of my soul being sucked out while reading it, where you're sitting there
+completely empty and you simply cannot comprehend what you're reading.
+There are words that read like they should make sense, but somehow they
+just don't. *sigh*
 
-Make cleanup symmetric with setup by clearing the global slab in
-cleanup_scoreboard(). Each final blame entry holds a reference to
-its origin. Freeing those entries without dropping their references
-leaves the origins reachable through the slab. Release the entry
-references before clearing the slab, as blame_origin_decref() uses
-it to unlink origins when their reference counts reach zero.
+By now I can really only give one recommendation: keep your hands away
+from writing commit messages with AI and write them yourselves. They
+don't do you a favor at all. If there is a language barrier, maybe try
+writing the message in your native tongue and then let AI translate it.
+Hopefully, that would result in something that isn't soul-sucking.
 
-Helped-by: Patrick Steinhardt <ps@pks.im>
-Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
----
-    blame: free the suspects slab at scoreboard teardown
+> diff --git a/blame.h b/blame.h
+> index 3b34be0e5c..9c0d37b432 100644
+> --- a/blame.h
+> +++ b/blame.h
+> @@ -180,6 +180,10 @@ void init_scoreboard(struct blame_scoreboard *sb);
+>  void setup_scoreboard(struct blame_scoreboard *sb,
+>  		      struct blame_origin **orig);
+>  void setup_blame_bloom_data(struct blame_scoreboard *sb);
+> +/*
+> + * Releases the global suspects slab. Callers must release all references to
+> + * blame origins before calling this function.
+> + */
+>  void cleanup_scoreboard(struct blame_scoreboard *sb);
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2330%2Ftetsuo%2Fsubmit%2Fblame-lifetime-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2330/tetsuo/submit/blame-lifetime-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2330
+But... this now reads as if it was only cleaning up global state. But
+the main purpose is to release memory of the scoreboard, where freeing
+the global state is just a secondary effect.
 
-Range-diff vs v1:
-
- 1:  c3023b9f23 ! 1:  e2a56e357c blame: free the suspects slab at scoreboard teardown
-     @@ Commit message
-          blame: free the suspects slab at scoreboard teardown
-      
-          setup_scoreboard() initializes the file-static suspects slab each
-     -    time it runs, but cleanup_scoreboard() doesn't free the slab. A
-     -    second setup overwrites the pointer to the previous slab and leaks
-     -    its allocations.
-     -
-     -    Clear the slab during cleanup. Each final blame entry holds a
-     -    reference to its origin, so release those references first:
-     -    blame_origin_decref() uses the slab to unlink an origin when its
-     -    reference count reaches zero.
-     -
-     -    Add a regression test that sets up and cleans up two scoreboards
-     -    in one process. Without the fix, LeakSanitizer reports a leaked
-     -    slab; with the fix the test passes for both files and reftable.
-     -
-     +    time it runs, but cleanup_scoreboard() doesn't free the slab. The
-     +    only current caller sets up one scoreboard per invocation, so the
-     +    slab remains reachable until the process exits. A future caller
-     +    that sets up a second scoreboard would overwrite the pointer to
-     +    the previous slab and leak its allocations.
-     +
-     +    Make cleanup symmetric with setup by clearing the global slab in
-     +    cleanup_scoreboard(). Each final blame entry holds a reference to
-     +    its origin. Freeing those entries without dropping their references
-     +    leaves the origins reachable through the slab. Release the entry
-     +    references before clearing the slab, as blame_origin_decref() uses
-     +    it to unlink origins when their reference counts reach zero.
-     +
-     +    Helped-by: Patrick Steinhardt <ps@pks.im>
-          Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
-      
-       ## blame.c ##
-     @@ blame.h: void init_scoreboard(struct blame_scoreboard *sb);
-       void setup_scoreboard(struct blame_scoreboard *sb,
-       		      struct blame_origin **orig);
-       void setup_blame_bloom_data(struct blame_scoreboard *sb);
-     -+/* Release all entry and caller references to origins before clearing the slab. */
-     ++/*
-     ++ * Releases the global suspects slab. Callers must release all references to
-     ++ * blame origins before calling this function.
-     ++ */
-       void cleanup_scoreboard(struct blame_scoreboard *sb);
-       
-       struct blame_entry *blame_entry_prepend(struct blame_entry *head,
-     @@ builtin/blame.c: parse_done:
-       		free(ent);
-       		ent = e;
-       	}
-     -
-     - ## t/helper/test-repository.c ##
-     -@@
-     - #define USE_THE_REPOSITORY_VARIABLE
-     - 
-     - #include "test-tool.h"
-     -+#include "blame.h"
-     - #include "commit-graph.h"
-     - #include "commit.h"
-     - #include "environment.h"
-     - #include "hex.h"
-     - #include "object.h"
-     - #include "repository.h"
-     -+#include "revision.h"
-     - #include "setup.h"
-     - #include "tree.h"
-     - 
-     -@@ t/helper/test-repository.c: static void test_get_commit_tree_in_graph(const char *gitdir,
-     - 	repo_clear(&r);
-     - }
-     - 
-     -+static void test_blame_scoreboard(const char *path)
-     -+{
-     -+	struct repository *repo = the_repository;
-     -+
-     -+	setup_git_directory(repo);
-     -+	/* A second setup exposes leaks left by the first scoreboard. */
-     -+	for (int i = 0; i < 2; i++) {
-     -+		const char *args[] = { "blame", "HEAD", NULL };
-     -+		struct blame_scoreboard sb;
-     -+		struct blame_origin *origin;
-     -+		struct rev_info revs;
-     -+
-     -+		repo_init_revisions(repo, &revs, NULL);
-     -+		setup_revisions(ARRAY_SIZE(args) - 1, args, &revs, NULL);
-     -+		init_scoreboard(&sb);
-     -+		sb.repo = repo;
-     -+		sb.revs = &revs;
-     -+		sb.path = path;
-     -+		setup_scoreboard(&sb, &origin);
-     -+		blame_origin_decref(origin);
-     -+		cleanup_scoreboard(&sb);
-     -+		release_revisions(&revs);
-     -+	}
-     -+	repo_clear(repo);
-     -+}
-     -+
-     - int cmd__repository(int argc, const char **argv)
-     - {
-     - 	if (argc < 2)
-     - 		die("must have at least 2 arguments");
-     --	if (!strcmp(argv[1], "parse_commit_in_graph")) {
-     -+	if (!strcmp(argv[1], "blame-scoreboard")) {
-     -+		if (argc != 3)
-     -+			die("usage: test-tool repository blame-scoreboard <path>");
-     -+		test_blame_scoreboard(argv[2]);
-     -+	} else if (!strcmp(argv[1], "parse_commit_in_graph")) {
-     - 		struct object_id oid;
-     - 		if (argc < 5)
-     - 			die("not enough arguments");
-     -
-     - ## t/meson.build ##
-     -@@ t/meson.build: integration_tests = [
-     -   't8013-blame-ignore-revs.sh',
-     -   't8014-blame-ignore-fuzzy.sh',
-     -   't8015-blame-diff-algorithm.sh',
-     -+  't8016-blame-scoreboard.sh',
-     -   't8020-last-modified.sh',
-     -   't9001-send-email.sh',
-     -   't9002-column.sh',
-     -
-     - ## t/t8016-blame-scoreboard.sh (new) ##
-     -@@
-     -+#!/bin/sh
-     -+
-     -+test_description='blame scoreboard teardown'
-     -+
-     -+. ./test-lib.sh
-     -+
-     -+test_expect_success 'set up and tear down two scoreboards in one process' '
-     -+	test_commit one file &&
-     -+	test-tool repository blame-scoreboard file
-     -+'
-     -+
-     -+test_done
-
-
- blame.c         | 1 +
- blame.h         | 4 ++++
- builtin/blame.c | 1 +
- 3 files changed, 6 insertions(+)
-
-diff --git a/blame.c b/blame.c
-index 126e232416..61e1a45650 100644
---- a/blame.c
-+++ b/blame.c
-@@ -2935,6 +2935,7 @@ void setup_blame_bloom_data(struct blame_scoreboard *sb)
- 
- void cleanup_scoreboard(struct blame_scoreboard *sb)
- {
-+	clear_blame_suspects(&blame_suspects);
- 	free(sb->lineno);
- 	free(sb->final_buf);
- 	clear_prio_queue(&sb->commits);
-diff --git a/blame.h b/blame.h
-index 3b34be0e5c..9c0d37b432 100644
---- a/blame.h
-+++ b/blame.h
-@@ -180,6 +180,10 @@ void init_scoreboard(struct blame_scoreboard *sb);
- void setup_scoreboard(struct blame_scoreboard *sb,
- 		      struct blame_origin **orig);
- void setup_blame_bloom_data(struct blame_scoreboard *sb);
-+/*
-+ * Releases the global suspects slab. Callers must release all references to
-+ * blame origins before calling this function.
-+ */
- void cleanup_scoreboard(struct blame_scoreboard *sb);
- 
- struct blame_entry *blame_entry_prepend(struct blame_entry *head,
-diff --git a/builtin/blame.c b/builtin/blame.c
-index 48d5251c6d..332795d18f 100644
---- a/builtin/blame.c
-+++ b/builtin/blame.c
-@@ -1323,6 +1323,7 @@ parse_done:
- cleanup:
- 	for (ent = sb.ent; ent; ) {
- 		struct blame_entry *e = ent->next;
-+		blame_origin_decref(ent->suspect);
- 		free(ent);
- 		ent = e;
- 	}
-
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+Patrick
