@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658481;
-	b=pCGi8r4vs9aSayTPHXckJSYBh9pJ+X/cFhE12+oWZJ2q0CBdGE4/dvATSWfj6fY5qvuU
-	 5g+os41BGXUGn3GRLj2kz9V+CngBgmCi7tcZAvVZQdMjKLVyM/CDaczlma5rQcewbEJFu
-	 qo6yuCXmRlB2cf4H8/RVJtDmv+9wI7+VsLDwy8MZYyjm2p12ojZY53/XfD3IXauX5OD2Z
-	 +ayucGG6dwdjCWPndx3cmDdVLu/x6UhFZhHDDAUVxtwZJ6T14aNASNqs4wbvmNbPk4FXF
-	 O11f9i/jvaxOUxSlQ8NUGj4sljpvan4RA2kzXp56mXuEgZOzeo+KcunFBI28M5LTvbg==
+	t=1796658566;
+	b=4e4kLbMmJTqoy6I4q/ir+fFVOxs/VTRBGply3+ifpQHsgfytzdkrFDZoNOEEyQJMx3on
+	 uLYqHwsNuLpqvRWQpnfDprw+TtNI2s6Mp7wgVzkpfNZbi1YAvKJitrW/x6UoKDkg/EyZ/
+	 V3oSiNO9/BRdwAXG4/uo4L2y9cUQ9edvjsYtbaVgcXHw78vqY8/Qwm0HCAV/K+vjoAAzJ
+	 VNrzxZDiaHhHJdq+alDXz160DVSXqIHRvRROHZI1rrA39YNK6zA/GYG+0tl09PhKJO2WR
+	 u5m4ol1kSmBXbNk/9+j5DiZOoRu9OeKaU0QGo0s3KuNqiixYZVDCwKoP+1o3ss6OAAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658566;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
-	b=uR64vL+7lljEVN/X4uTimAMKbDCSTHmK8ZM9es+KgLG80HVo9nH8SwBu57vSvP45YdUH
-	 ACyojONM5Nc+/3cB2dGJDeD/knpEyzZ+TvcFmggfBRAGIwOiOv+qBn63jmN8mOKChVKRZ
-	 4UuJBl15g56l2KcqvLS+SiL0xiLWxiwnA8TIPLXu43FUF6/ngoeMLm+exZkrYd6ld+hR8
-	 hKLjWSoxtHVXKSKUZ5XcHPA57ohGjvY9rrRMFoff+J+vhPD7/LQCUjy8d1Q1/HJntyQSv
-	 DAKTjPYF05Oq6JZz+LwxRBo4n+UdmnYoUnZvZDzcV7XJDsOvS44/iqztsjkZSwynMhA==
+	bh=cjyx6H1aFQGCi85juz4+syXc66Xv9PMgk/mYbZMWLUQ=;
+	b=Ifg46OgP+pdCiuNWjGauiB4wGfjCExz3m7bRLG77vbAI2tZyFSbvfFSHskBsU8LU7+lW
+	 X0bTWm3DKANFatSFfN22e4meQFUU2p9ENwoBdzP/4qlyS+yRIX1Rk5qJcqrPjMVE0JdOL
+	 LKp+UrOFSlHVBCsdxkTBacyGS6otlLkKoa8xMarGdVhMgK6wfe+SwEjQIXPwth0APrAsS
+	 UconiOty94ryhIB2c2yhc6HSCR0nFgnHM45BnaMxUeobRxm/oVeUyDM59IB9v6w6cIDJN
+	 BNt3cY+eoRpxZPqJEF7+CMTrvBtsNDdqpzbLQS3huj9qxqOhQ6SDJUmcdheHyrFk4Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vrzOo9L/";
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hH2ojrR/";
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF82606A338
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF82606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF278606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 15:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF278606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vrzOo9L/
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so4553818c88.0
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 07:48:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hH2ojrR/
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7736395eec.0
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 07:49:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796658480; x=1797263280; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796658565; x=1797263365; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
-        b=vrzOo9L/a8s1sARqZaHEckMk6+TshxPnji8PrI9YvWBt/P5vQ6vBL0RLFP154q57nA
-         XPjd2VB41LMFtqwSA1NpQvbWtUlLV+e0DybXT+rtngmOw6jKZjMI+CcjU63Z4XCVxiV4
-         dKGcuwaB9fTm73kOqfZ9iy2nwxGI+Xt/KgGlNC26RkjtpOR7AESQPR5LEhK6IVWtxooa
-         bEY35aFXhsEBHr4UGugDYDoW3DPC3JxayP56B8njzb7/oyPKQxy9Lk+9PpFjL5ZMrfVA
-         mPv7VCktm5+UWpnEfZUWskfmLfVLctHbmStMCSycbzBAPnKbFwfRHrDrP5Nc14Ejuiv3
-         yRLg==
+        bh=cjyx6H1aFQGCi85juz4+syXc66Xv9PMgk/mYbZMWLUQ=;
+        b=hH2ojrR/kamTDI46hWp+b6cRuAn9pghDTCcYNHKwprYw6jkfEr72+GOW/N/sdA8Fls
+         3P9ORx6Oel+0U4BBaNIMHTt5PIErZT4yJ15xVRgdq056SfsWcvb21VgdKlCr3cftRzzi
+         IzKYi3x/P7xpoo7HnR7IwJLDuJ8+kHgVGUrFEt6IT2NdiwgLEhUsZALthAHt0LHQDZUD
+         ovpqvI+mQOmTBrRdP8eKbV6AnLeEoTq+3yTZ3G6sjCGwjd02cwgx0uNMRL1GZUX9L0eJ
+         yhXulBZNErMC45MfHfPSdxMp3/QgvniiZuNRq9mKujVUVh7VGU4Zw35ezo8QdL37m7Yx
+         +i5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658480; x=1797263280;
+        d=1e100.net; s=20260707; t=1796658565; x=1797263365;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gcbj1lFwGTcb9jgWEeIJwiC8ckcpsXh1el2m3rm2wgk=;
-        b=KnUQTDiVVdyco/QnZZocPywSw54Of/ZNEySB+0CzY9Wf+unrP60G6cTnlEKXSNrHos
-         VZ6yPbtYb7U0FHTiQpy3P4rd8VRKBNBKGbK8J4h/VvuhIQVpjVeWSTfzD5ooe9vJmoBr
-         PNJ45tEoSyjvvUoYuj2FyNBK8Cif1NzwpkVmQxHBfMdn22yST8Bm7xsZj4LXHEIVJmDT
-         Uq6IbbqfEB0c4W/8EWrLJnXEPBDwVnRIx24+3N7G8+SLBk1EUwjWiNMNjO1XbXPX9kFh
-         HFg6Gf/Hr5KKCUdBAC++E7gp7vVDNwmjS5MPoFAsM1izdmsHB+a3U3wu+OOvsR/deeQa
-         UnWw==
-X-Gm-Message-State: AB4q+uFxSlI/WP6dgZ6qLK6GScKg5bj0RRtzBERNu5KDVAfVS4kUGF3p
-	AAJHeqN6ibX5do0Y6uJ0zjeWITJgEHM85+kCGA6HHc+VttpOG99ikW25cBTz76Am
-X-Gm-Gg: AZFdTZe2k8mmUQ9yHhLzgmMuxj9XeqcRI4+YZaVnYCZo1Lb3ENiZL0pqf23pyj3Ef7L
-	xaIXMIw+cJdsNOJyduv7YVyNmLm5d/JYbMSFvBEa/yXhv1+dyeP6wp5uF23QMi8EeTxSALWWqiF
-	aVEMnOfFB+34AX30YXL81jO97qAtkzW1xSYJgkwVXeo0yJ1QxAxUx4EGI1E1Y6ek84IyYhlDYhI
-	xSwIyBsnCqUthLRzbe+vudQ/qhy2s9NqOUM6R3LsNmQIGp88nKuCox8VlCAtSzzHMqYRDVn/JSb
-	zioHxko3asYAztSzkpeFWisIfEiPh5hfKzc8L1J6yLxWd9n5knw7BgPi8FdZNtBpFTPJyyUWBJz
-	TzRV2rZLNmLWXLWfHJpFuoSr7pKJ8+09N+zvEHqNfvt4rtbQFGDL8VOy/n6FhgDn59c8KTyHW3U
-	Ob3uPgPAZjqhYGJFR567qd85kQS9OHgv1ZtNSeEh5BY4XyJqdG8ZPwLw16WUUU0pAWnkIk60mlj
-	SqMIm5x+EXPmZkUXXuVOBMeWk/V4gy8nfi4682dMJTgR/Ljh2bn/lH3l9Qb+6Qk/hnucfmMMoWR
-	Q4uKjuHiUM5bajxpqPA2FC107ny2iA==
-X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr11522916eec.17.1796658479515;
-        Mon, 07 Dec 2026 07:47:59 -0800 (PST)
+        bh=cjyx6H1aFQGCi85juz4+syXc66Xv9PMgk/mYbZMWLUQ=;
+        b=WmHfZMHGoe9mB+d18eRqBoBmjz1qEZr/2etsInzs4l9W+G9il0uSsv5LaojOitjqJ2
+         F6Q1a67tmwu48MC7vZ5xjcUEpZWOb7yxWZuEO42Y3dDu3+GQrSkK+NJzHa7/Tkby5KQs
+         KfCq2GkzxJh/r5i0SJiex3UVnxRTh4M9c2ouP6G1CYxffZLFYgOe5TuVV/X9+3a9V4mZ
+         YN3df5068lCJVn3Lygk+H29One+npLTNgpF2M+g+czJ/G63Y/fTdqHSylCaZde/I3jUz
+         dVXolnoYD2+VjkQYAl05z9Xky5MbBvwLLXKgkkz9d66+a1YdIy3W7fou73TlXJJEztg4
+         w3pg==
+X-Gm-Message-State: AB4q+uG4HpuX+U8msh3AZs+lnpVzbwliAnz13XcBCPAkN2Z0JfRPDcNa
+	XijS/R7HZV7Vtr78gGP+nLy15W5duhv+y9RdeCOQ/iXygkOkr0T3sWqYzw4UIrhh
+X-Gm-Gg: AZFdTZfRPFnAYq5tJKuIbVLIVMKbYuwWLsB9uRaL8fOh0iKBpZdsTbEOmB4icUicmzH
+	tode0cwXsFlbCFyWqXPcJUWj5A0e5/0G/aaUJzLPDDxlsqrC2jL9X20CAoH7jGqmWv14mc8G2vT
+	asSzmq5/0Lz8kFvefUSGbiqOBJ4YtmANhV5/f5RCTQ4+ICxeY8GESfSMY8yiDo9uXAufrkLPzDE
+	NtTqyJeVLGQ1aaR+soFJEBOt6VYJlJz6yIIpjDA5Ck4TohdDMH4VlxYov2aEtUtKmSMMjZcLcpK
+	AjjAAqYyYFjqsIJGW4KueKn+sUcrGxzBtPJk8oOCibxz2l091w/tD6x5/s+uP3DXJlc08HCDB7i
+	zwjZcDcdJFst0mTvLRgGkq56Grgm4Pq+KWOwjCIzGaikqLOSrm8QFB73m16L6Q8gnUS7thxd1e1
+	ueOrXIbvreYtvCoGtMZV4r8cqhWzMaivpzH3PI3ZfUBXuG6b0bFvNy/OCIJvFZxgLZme/s8s+IU
+	VcNNuPrKFsmiWw06hULKu09o+to32DFX7kxuTO0biJ+pV6VrrC+qlE3AS+gYXBy8AtTYqoT/1ML
+	Pfve/MoNWypqSyIGS9Um5eT9i7RR
+X-Received: by 2002:a05:693c:42dc:b0:386:9b72:274 with SMTP id 5a478bee46e88-38752199d2fmr10459036eec.39.1796658563687;
+        Mon, 07 Dec 2026 07:49:23 -0800 (PST)
 Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm45301331eec.22.2026.12.07.07.47.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43244130eec.12.2026.12.07.07.49.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:47:59 -0800 (PST)
+        Mon, 07 Dec 2026 07:49:23 -0800 (PST)
 From: Abhishek Agarwal <agab0323@gmail.com>
 To: git@vger.kernel.org
-Cc: Nicolas Riebesel <nicolas@adamatec.com>,
-	Junio C Hamano <gitster@pobox.com>,
+Cc: Junio C Hamano <gitster@pobox.com>,
 	Patrick Steinhardt <ps@pks.im>,
-	Paul Tarjan <github@paulisageek.com>,
-	Erik Cervin-Edin <erik@cervined.in>,
-	John Mellor <johnme@google.com>
-Subject: Re: [PATCH 0/3] fsmonitor: fix rename handling in the Linux listener
-Date: Mon,  7 Dec 2026 21:17:27 +0530
-Message-ID: <20261207154727.22386-1-agab0323@gmail.com>
+	Jacob Keller <jacob.keller@gmail.com>,
+	Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
+Date: Mon,  7 Dec 2026 21:19:09 +0530
+Message-ID: <20261207154909.23346-1-agab0323@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com>
-References: <20261206070045.12607-1-agab0323@gmail.com> <e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com>
+In-Reply-To: <xmqq8q22gget.fsf@gitster.g>
+References: <20261202171328.805150-1-agab0323@gmail.com> <20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im> <xmqq8q22gget.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,57 +100,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Nicolas,
+Junio C Hamano <gitster@pobox.com> writes:
 
-On Mon, Dec 07 2026, Nicolas Riebesel wrote:
-> Thanks for picking this up. I tested the series on top of 566b6997dd
-> (Git 2.98-rc0) on NixOS, x86_64, Linux 6.18:
+> Or if we were to add '--jobs' to individual commands, then we can teach
+> the parse-options API a new OPT_JOBS() that lets you set an unsigned
+> integer and also use '--no-jobs' to negate (i.e.  set *jobs=0).
+>
+> So you do not necessarily have to duplicate parse_jobs_cb() in 'clone'
+> and 'fetch' like this series does.  I am not sure if we are ready to do
+> "git --jobs=X cmd", but with parse-options approach, parse-options-cb.c
+> can house the callback, I think.
 
-Thank you for testing it this carefully, and on a different setup than
-mine. I'm glad the larger case that bit you in practice works now too.
+Thanks, that makes sense. You are right that having the same callback
+in two places is not nice, and OPT_JOBS() would also take care of
+"--no-jobs", which was one of the things that made OPT_UNSIGNED()
+awkward here.
 
-> 1. In 3/3, a failure to add the watch is only traced:
-[...]
->    This follows the existing code for the matched-cookie branch, but
->    if the watch cannot be added (e.g. when the watch limit is reached),
->    changes in that directory are silently missed again. The handler
->    for newly created directories sets SHUTDOWN_ERROR instead, so the
->    client falls back to a full scan. Would it make sense to do the
->    same in both branches of rename_dir()?
+One question before I start on v2. When I tried Patrick's
+OPT_UNSIGNED() idea, the trouble was that the value goes into an int
+later anyway (max_children in fetch, and "--jobs=%d" for "submodule
+update" in clone), so values above INT_MAX needed an extra check. Both
+commands also use -1 to mean that --jobs was not given.
 
-Yes, I think it would. I followed the matched-cookie branch there and
-did not think about the failure case. It is also inconsistent today:
-register_inotify(), which runs right after rename_dir(), only adds
-watches for the subdirectories, and a failure there already sets
-SHUTDOWN_ERROR, while a failure for the renamed directory itself is
-only traced. In v2 I'll let rename_dir() return the error, so that both
-branches end in SHUTDOWN_ERROR like a new directory does.
+So I was thinking of OPT_JOBS() storing into an int: the callback
+accepts 0 up to INT_MAX, rejects negative values, and "--no-jobs" sets
+it to 0. Then clone and fetch can keep -1 as "not given", and
+"submodule update --jobs", which still uses OPT_INTEGER() with a check
+after parsing, could use it as well.
 
-> 2. Pending renames still identify their watch by path: add_dir_rename()
->    stores re->dir, and rename_dir() looks it up in revwatches with
->    NULL keydata.
-[...]
->    storing the watch
->    descriptor in the rename entry (it is known in add_dir_rename())
->    would make the lookup in rename_dir() unambiguous.
-
-Good point. In 1/3 I only fixed the lookup in remove_watch() and left
-this one alone. I'll try storing the wd in the rename entry for v2, as
-a separate patch.
-
-> Two smaller things: the new test in 2/3 could use
-> check_fsmonitor_status from 1/3, which would also notice a daemon that
-> died, and update_watch_path() could mention in a comment that calling
-> inotify_add_watch() without IN_MASK_CREATE replaces the event mask,
-> which is harmless here because it is the same WATCH_MASK.
-
-Agreed on both. I'll use check_fsmonitor_status in the tests of 2/3 and
-3/3, and add the comment.
-
-> Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
-
-Thanks, I'll add it. I'll wait a bit for other comments before sending
-v2.
+Would that be OK, or would you prefer an unsigned int with UINT_MAX as
+"not given", as Patrick suggested?
 
 Thanks,
 Abhishek
