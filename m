@@ -1,92 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683965;
-	b=Umw87G+UmRBuo/GJZW+VNuQ2QHnsyqO+ldbLywCkvTShZcGnmbe+4/5FRKPMs+fJZGx6
-	 lrjOB09hAZhO5AOdU3VTLdmiIkQDgKU6f0zR5YXngGS/AuI43++cYpkg3c9rLPwAIf9sZ
-	 wGav/+K3zSShL/f8Hy0yaoSOFZfcfLOArudxJofltdISpW4QPPY/YOnRbL4l57eDViJrJ
-	 QrR5dS7Az/Vt8hV4128qS0Y+sCblqgIILKi76W/FsSxya3IedQfVj+Qs2hvze0yAc2HNk
-	 BBJusg46ir0tSr4/5nxuMM3nw7xTGNjLmuq+q4f4BjuFORWmp+lfuh9vFwFbtrlAyag==
+	t=1796685738;
+	b=I3cPHVjKi4wlv2YWviAQjnfDcHTQqP4Q+tSvUYPEB4mPhBfqSsW+wyjuxX5T+ZOhgcwv
+	 ZaEMrobewtdB9kq1IFGXzksZSlS/PgWJJ78UT5tcrftJRf2DNKocARH22SYztEjGqNjpn
+	 /eBPyZa50nPEvHo4NpKiUTT+tXtJa+ZX+vyXPF8fB+wlAuTukg0t0T7BN/C0bnu5G811r
+	 GT3EXdbObHQkKmQcQKQIeAakCi1wzUlmtuasN6gHzAzsTMmwlDAJ957aSF1NDqTuajCAN
+	 N3++VzhmoUr50+drTFREJbKmNIVL/B//fFkrP43MOEq7QJtezNbN8QS5f+uNUXTRcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1HxXelLhb/F7DI5cIIKcq15D2MxAGM85kR6npYhJokI=;
-	b=TE9A2Iz/CdyNMkI9ZC4do7yMqoFaDwdIz6f9Yt8veqgqH0u4vlTsZMsI0lqMu8ExkW73
-	 UHHR2eMz9iQMzJ2FDvs+3g5JJO87QTGTgoei+xHiHECgR+YFuTcSmlA6xgBa6hnyxnHyH
-	 XLPgdeTlSJ2yBPnmj8qI86ouM/6Zw3DIMW0ls9vDZrcTDdyV177A1L7QTzDzLCXh1B3oO
-	 pYOkksDu34A+MpZ/BW2lFo3HM7wpP1PgUUCWu7xl00XyhgOT6CO0t+QQBwXq/ha66BMZe
-	 336hURvFJ2oY66m7EmtSxJgTNoPmhDZv2/Os0mH2YmEdFL5s2MiBeIqhyRO9mrokwyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685738;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=cyWSHwBsiFRWbDEksZdubBShDmYkX1dyA0lcmouhRso=;
+	b=hvr5sixp8Bnho1eV00oFc3Os31VEXnpj7ujSjvKQGzZ78TjkYqGe6WCzY1kFe8k63szF
+	 DjPKDgeIX9ncUeyyCXU5ZTrss7c1CfmHZQiyrVmAhrm4nOBRBzbYfjyLGoK7OX1kZsWeq
+	 m0kisW9toHEQ6vGdsFpn7TOXyBz3dlbOYvXEHtkTqxITmUaj7mDEvWzsZREwqtqeXSzrl
+	 db9UKK3qBdzOfauu8H6RK4sR9t34exS0z0b9wqYLusl6Y8vPv2l36cSrw4C9emnc2T4I4
+	 OHK3+z9yG0vhx42BeaAr0pADOtSPp7BK5VGd7x++ZWSaYhg7IXJVg82ufLz35OikVBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nfdwLoAS;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=py0TNer3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=baKOojFR;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4CC606A686
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 22:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A4CC606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED684606A32D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 23:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED684606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nfdwLoAS
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71ad047710aso2277938eaf.3
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 14:52:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796683964; x=1797288764; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1HxXelLhb/F7DI5cIIKcq15D2MxAGM85kR6npYhJokI=;
-        b=nfdwLoASu0OBRtRpJGUVf1ciRSZj61iw93fNIuPCyUVgoYS6wIcgT5MUwnfbpNhfQA
-         NFz71nH2dhx4i7/n9ciYWX+trnqRM7iXzS90TpsOnwx2CNIqvoVZXT/Z3hdTJgnbZgpV
-         RYCJxh9dQ1vZOkitRAN2is2oZSBbo/z6Sp6scF0taXxc7vwn8fsdpBDveAFbfGeKU6Ch
-         PZU4K+jfjwBQo1YXd8mCQwb30wox7Dv4r0Vxd4uaZPDBr2mcDR2CK8R+xzzy8miuGoAx
-         af3g4fckDb9eAqPUroUwRnbd9J/YsHHDxAE9nH2OdfYZo5hJRu2T9qpr96wKExjiec93
-         Pxuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796683964; x=1797288764;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1HxXelLhb/F7DI5cIIKcq15D2MxAGM85kR6npYhJokI=;
-        b=p+h+Jh1n5u1gGKh3QJZgoKh8EnQAlJks9f7inPaNfZFa/cF1Wjgdh1NRmKoWZnjObM
-         RocVJuiA8EQgo9jPeG3cfDdvy3z7KFedEiKX9x9tVg0eyOTDh3RVJ6jga0WPa6f4H5m2
-         KsQXOvEqw0dZRZ+7lFNNJEycARyzKs5n844Evx+shoo4gXKok6XZ+MLL4N0TkRKPF/Xn
-         b6GoZIXlyGATMTJ+f6QR+DuP74iqU80BlYsJ5tXq6DP/nholvwbvtQn8YdKQAwO3EG+c
-         k0ueEwYvg6v1yj9r+E9mROn33W3a33A9yKg+AXgy2lkDZt0+M7x4cEQZp/rpB8ZBPGJJ
-         PN7g==
-X-Gm-Message-State: APuU4Z+4/njaePippkbKgF+Wni6iL66tIo/UC5UiqSDYDwozvE0+r+NL
-	rnEyvIBP8buZ+xLgFqmzdg0rQUQWyn8zwVUamOHYJDZugx2HTPxyPCIN
-X-Gm-Gg: AZFdTZeLxcx5p9OB/DDLB3wzAkmSDpIJ7rMDlgUc83MMV0u62FYxEgtdTru3oVgvIqb
-	2pjgKZ2rMr8vhQHQ2Ppmcsjd5k+Dh2Hz2cufdXrgX8qFbxklba5sxIH/m0jTnGFjW07RARpvKVi
-	0N826WBTGVzMmTx18rEqPjMmbVO8cL4OprULH3Pl3DAo9iL6nPsFEMb9yTc0H0xxzmk46k7fkVL
-	i3Lo9fFS1Z2L2PyzfSKar+UQEwRROePA6nFsnoqh261H89UuETikoAcqeAhxqcTY1B+A5dy4Oxn
-	5o//toavKx9a2cVUUOFNe/sxoTPLNR/dV7g/fz7aUatV41yXMOjozcZugAczoKAIyYr7jI9yIpz
-	yflO7wXPx7x/96eUuQ8Z1dsDLaMGcFLlxYAMW+mHyX6Q6nOXg3858v8azlToWNjpEqyzJDZF3Ch
-	6wDji3DqCkwAqnF0lKbhcOA45U5vqjxjiUu9XT23ykPq1rtO4rk5JzOrCqkAWN0Y2sJVYHD+zmF
-	mFO5kQQGY/2QWCfFrw6ZAWjKljCiLm3KZm0gSdI0SdO3rS50gtP79US6eGIqPLoO12T5hyR3BRd
-	u9zF0L/4B6/jR2fes9ZuAAryKdBLg22AbHLiYSdLKPyo2nxitgi+
-X-Received: by 2002:a05:6820:809:b0:71a:f211:9547 with SMTP id 006d021491bc7-71bf1ad57dbmr10784032eaf.4.1796683964067;
-        Mon, 07 Dec 2026 14:52:44 -0800 (PST)
-Received: from localhost ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef137524sm11213543eaf.11.2026.12.07.14.52.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:52:43 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:52:40 -0600
-From: Justin Tobler <jltobler@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
-	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v3 2/9] t/helper: report number of layers in "read-graph"
-Message-ID: <axc2TOW7Jq2bhUKy@denethor>
-References: <20261204-pks-odb-pluggable-commit-graphs-v3-0-85dafc8ce396@pks.im>
- <20261204-pks-odb-pluggable-commit-graphs-v3-2-85dafc8ce396@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=py0TNer3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=baKOojFR
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 2CD8D1400076
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:22:17 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 18:22:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796685737; x=1796772137; bh=cyWSHwBsiF
+	RWbDEksZdubBShDmYkX1dyA0lcmouhRso=; b=py0TNer3dXUfQ4UhZhCPrSza4D
+	2KHC61NQ12xlMKxVZGw4n/T6wU0F64DodlvjnFoVXN66Do3ZbcBYqrjgh+e3sGzx
+	iIk0AtCQ4RcgoxzwyoJp4NbK4P2SI680GFtpZkIMwwehIcWr74n3iWrqYNnLMCKE
+	HPudufs0O2y1cd8FtZPZXo+qNup00FjslE5nMjIrt2Ky70B/LfOdkbojV3eOl3IP
+	8lApNe2VEdukhJ36zGvffzn39xemBPgh2FDH9tQ4+gg4t2O6RN4SwpB99104UvVE
+	RozHe63H0svEvtDLQDSFv+8Mnt71unwU9Cs5aFs+/QLXA/5wVXigTM/KotSw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796685737; x=1796772137; bh=cyWSHwBsiFRWbDEksZdubBShDmYkX1dyA0l
+	cmouhRso=; b=baKOojFRj80sEBuYmo1Du0fkCHkjx7IRruddRfYH38/twnIsgWx
+	nXUWsQ3a2sbKfVhmWvvIAqZ9XK/FfyhSew95YuCstYBO+cLp1I4FUUNGj5SRk+1q
+	7VY4XzhY9qDmX/bJ6IAJR3UMSDpqJ0Dnjyoeno35e5IIW3WkkwUpplZ3KH/qqsi8
+	Fl1jZS4+PFRfr/X7CoikL5p9y9lbklu30NOdsh8iUzjs+aLpKNo/Jpa+Skitu12N
+	vL+naBr5MgPp/Nb1IxKvdLMr4MAy456Xi6lm+ExRqpAo2pIHb3A+MnwsSJbCggNa
+	kgSh8LTxvQQgkWsxF6ayl/yKKqurwuSu0rQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796685737; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:cURhy3hEdkXDQy1PeVk5ssLPe0N6NEJOIss2NT9wNPKzSCN
+	ZMJxX1pksNxBwheRBTp+31GPgld9vC2EEE/fq7g3oCKrSvYXU6zAIEfuOM/jhe+R
+	IDhvkeWYGw/XM7iP/r6KELB0762G+Aibg5aKGkSYWb4t5ffsIitUZIfQ5d3l9idr
+	BclmjyUXxtYtvIbnt2m3vJRkz4iuzuEiiw2f9Hbj4ODiEde997tXD6Gz+3NMKYHp
+	VVSlhTzs5hhCGK9WwcHNQQJHsSLkLCzwxDbHT6+/9uLJUO0HHSvIvWF++5rsvCKK
+	ETTG0fdrIpPABCSVmvcruSLGeUZNq1IMWb1dLoQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:cfsvbWDX83cvjTRfjAdmF4MMelTwZEuZ0ZAkiybyBws=:Jwg54+sJWiySG45MfGgH0PeO2uWzxwcylMtWbLrDOdk=;
+X-ME-Sender: <xms:qD8XaylM7HlRn26X0DiQ6-mN0px9bPqSnfB3fjTjxZJDEmlGXELZOw>
+    <xme:qD8Xa9iERvFYjfph3uUVrOip9Pda8l470opowK02i8P-y8cmM5QHm5w825hpurqAy
+    qR79kt1N5FSttQ9kAiFw88u57HTSR4Zb90aYyDgVbT_lsfg1L84gg4>
+X-ME-Received: <xmr:qD8Xa6f6QyY4UTl5Eg--iRyegR-iQZYvPjOqlhDIw8zxuhpx2O_u2hTA4v_d1B4nNpRb2hDdtdk2jzmuxNI-FkvhIuscz6G6PuDK>
+X-ME-Proxy-Cause: dmFkZTGs7a9uk+AcWt97kvwVAZhkq1JKgh8VIpfCzfg2wmaxVmIar4TrFjefyUqKHMNiuW
+    9C1xIfkMedhyV0dXgTrpT7Y4rItPyQZWxWtFFF+ZQgKF4qJKxamos7tXErXnNInHL28Y9f
+    m0RL9+RPtZ72d1fA9A72o5klEXxK/iyOEN5tUr+zx83L9fGYj8LAszLiayQTrmp1NXjv9n
+    re/SG1MB1tZSWV1S57ap2cS0wepBDQFFzyHr3kvw9zpsIqoxyAAXae271JeXUIQoxR3CTx
+    dws8Fe/u2PG8I6k91LGqG0VX175Ukn12Ta83VJRsra/3508+Rn0itIuJygQNPxOnvlJeJn
+    BXBxH3JBElgdSqMyfHqXIhW0fkOtD+9Cctir5ZhBM1Ya5XzJTwOtMAd1Bnn4ZypxfP8dnw
+    1cJUWeMGmAsVeU7L+DmdfjH6s19kPNbRwlus0ntX9Wiccxva/r5F6Quz3mskB3aDDJuZz0
+    CDDkE+24MBblhMMZVk+MCBU84eGL7pIayIpoOb7DWiE4Zhb3krHedewFZx+ju3wLFynYh4
+    Tg7sk6GEZUGYcrxg4mEKvqGaVoIMgpYuf7pxCqkcPgWJ65Vh4wPeSIQjM9kiCFUw2ZKnzH
+    XaHsCx47IJkIfZ75DTu5vr4cokgW9iA/jNTsaLJHxyaQ+F+btMo6Kh9r3jlA
+X-ME-Proxy: <xmx:qD8Xa9gyBSYMS6vFkXpHoGlDwSCDajv4RBtb4SPpt8S_unmlPJrodA>
+    <xmx:qT8XayyFenGx0pYV-xX3evvJ03pn2ScUdmkB0V9PnbJZgvhsMmbVDA>
+    <xmx:qT8Xa5NakOCn-LU5V4vrXeIIFwUi6BAykJ1voplWHEts1CkoQs5gMg>
+    <xmx:qT8XazUZY1YHaZfXSYXQXj8rtWCfIVG-UxYMOJ4hXnP-9tnXTYwXqw>
+    <xmx:qT8Xayj406sZVu3Q86wQisY4CYt-GHHna8bq_avFzBLXFI-Od-novOno>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:22:16 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Abhishek Agarwal <agab0323@gmail.com>
+Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Jacob Keller
+ <jacob.keller@gmail.com>,  Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: Re: [PATCH 1/2] clone: reject a negative --jobs before cloning
+In-Reply-To: <20261207154909.23346-1-agab0323@gmail.com> (Abhishek Agarwal's
+	message of "Mon, 7 Dec 2026 21:19:09 +0530")
+References: <20261202171328.805150-1-agab0323@gmail.com>
+	<20261202171328.805150-2-agab0323@gmail.com> <axE8s0A8snwyvyX9@pks.im>
+	<xmqq8q22gget.fsf@gitster.g>
+	<20261207154909.23346-1-agab0323@gmail.com>
+Date: Tue, 08 Dec 2026 08:22:15 +0900
+Message-ID: <xmqqpkvc1xso.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,119 +127,40 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-pks-odb-pluggable-commit-graphs-v3-2-85dafc8ce396@pks.im>
+Content-Type: text/plain
 
-On 26/12/04 07:53AM, Patrick Steinhardt wrote:
-> We don't have an easy way to tell how many layers the loaded commit
-> graph has. While it would typically match exactly the number of layers
-> in the commit-graph-chain file, that's not always the case. For example,
-> when some of the layers are corrupt then we'd only load valid layers.
+Abhishek Agarwal <agab0323@gmail.com> writes:
 
-Ok.
+> So I was thinking of OPT_JOBS() storing into an int: the callback
+> accepts 0 up to INT_MAX, rejects negative values, and "--no-jobs" sets
+> it to 0. Then clone and fetch can keep -1 as "not given", and
+> "submodule update --jobs", which still uses OPT_INTEGER() with a check
+> after parsing, could use it as well.
+>
+> Would that be OK, or would you prefer an unsigned int with UINT_MAX as
+> "not given", as Patrick suggested?
 
-> Extend `test-tool read-graph` to report on the number of loaded layers
-> so that we can test for this and expose this via `graph_read_expect ()`.
-> Note that this also requires us to report on the "base_graphs" chunk, as
-> otherwise the number of expected chunks would be off.
+Unless we have a strong desire to be able to specify more than INT_MAX
+but fewer than UINT_MAX jobs (and the purist in me would take the uint
+approach in a brand new codebase exactly for that reason), there
+wouldn't be practical differences between the two approaches, would
+there?
 
-Sounds reasonable to extend to the tool to keep track of the loaded
-layer count. That way we can more explitily validate the layers that got
-loaded in a scenario where one of the layers is corrupt.
+In a specialized environment, there might be use cases where being able
+to say "use 200 jobs" matters, and if we are on an 8-bit system where
+our int/uint count up to 127 and 254 in the positive direction, the
+distinction may make a practical difference.  On a 16-bit system, "use
+60000 jobs" cannot be expressed with "store it in int, -1 is sentinel"
+but can with "count in uint, UINT_MAX is sentinel", and that might still
+be (remotely) practical.
 
-> Adapt tests to use the helper.
-> 
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  t/helper/test-read-graph.c    |  9 +++++++++
->  t/lib-commit-graph.sh         | 17 ++++++++++++++---
->  t/t5324-split-commit-graph.sh | 37 +++++--------------------------------
->  3 files changed, 28 insertions(+), 35 deletions(-)
-> 
-> diff --git a/t/helper/test-read-graph.c b/t/helper/test-read-graph.c
-> index 9642e55b8c0..5c1fa9f5596 100644
-> --- a/t/helper/test-read-graph.c
-> +++ b/t/helper/test-read-graph.c
-> @@ -13,6 +13,12 @@
->  
->  static void dump_graph_info(struct commit_graph *graph)
->  {
-> +	struct commit_graph *base;
-> +	size_t layers = 1;
-> +
-> +	for (base = graph->base_graph; base; base = base->base_graph)
-> +		layers++;
-> +
->  	printf("header: %08x %d %d %d %d\n",
->  		ntohl(*(uint32_t*)graph->data),
->  		*(unsigned char*)(graph->data + 4),
-> @@ -20,6 +26,7 @@ static void dump_graph_info(struct commit_graph *graph)
->  		*(unsigned char*)(graph->data + 6),
->  		*(unsigned char*)(graph->data + 7));
->  	printf("num_commits: %u\n", graph->num_commits);
-> +	printf("layers: %"PRIuMAX"\n", (uintmax_t)layers);
->  	printf("chunks:");
->  
->  	if (graph->chunk_oid_fanout)
-> @@ -28,6 +35,8 @@ static void dump_graph_info(struct commit_graph *graph)
->  		printf(" oid_lookup");
->  	if (graph->chunk_commit_data)
->  		printf(" commit_metadata");
-> +	if (graph->chunk_base_graphs)
-> +		printf(" base_graphs");
->  	if (graph->chunk_generation_data)
->  		printf(" generation_data");
->  	if (graph->chunk_generation_data_overflow)
-> diff --git a/t/lib-commit-graph.sh b/t/lib-commit-graph.sh
-> index d3963dc89ca..dade9d3ce59 100755
-> --- a/t/lib-commit-graph.sh
-> +++ b/t/lib-commit-graph.sh
-> @@ -41,6 +41,7 @@ graph_read_expect() {
->  	DIR="."
->  	GENERATION_VERSION=2
->  	OPTIONS=
-> +	LAYERS=1
->  	COMMITS=$1
->  	shift
->  
-> @@ -52,8 +53,8 @@ graph_read_expect() {
->  			shift
->  			;;
->  		-c)
-> -			OPTIONAL=" $2"
-> -			NUM_CHUNKS=$((3 + $(echo "$2" | wc -w)))
-> +			OPTIONAL="$OPTIONAL $2"
-> +			NUM_CHUNKS=$(($NUM_CHUNKS + $(echo "$2" | wc -w)))
-
-Ok, now we append the optional chunks. I assume this is so the order of
-the positional arguments doesn't cause issues. Looks good.
-
->  			shift
->  			;;
->  		-v)
-> @@ -64,6 +65,15 @@ graph_read_expect() {
->  			OPTIONS=" $2"
->  			shift
->  			;;
-> +		-l)
-> +			LAYERS="$2"
-> +			if test "$2" -gt 1
-> +			then
-> +				OPTIONAL=" base_graphs$OPTIONAL"
-> +				NUM_CHUNKS=$(($NUM_CHUNKS + 1))
-> +			fi
-> +			shift
-> +			;;
-
-Here is the new option to specify the number of expected layers. IIUC,
-the "base_graphs" chunk is only expected when there is more than one
-layer which would make sense.
-
-I suppose if a caller also specified a "base_graphs" chunk via the -c
-option, that could cause some issues, but that is probably just a minor
-quirk.
-
-The rest of this patch looks good.
-
--Justin
+But on a 32-bit or larger system, we probably do not care if we can or
+cannot tell the system to use 3 billion jobs.  If many code paths in the
+current system use int to store the specified number of jobs to be used,
+they all have to be converted if we choose the uint version for a wider
+range.  How many of them are we talking about?  If the answer is "not
+too many", and if you are interested in the challenge, then the uint
+approach may be worth taking and I wouldn't object, but if not, then I
+think "count in int, negative is 'unspecified', but the parser rejects
+negative input (there is an explicit way to say 'use the default' and it
+does not have to be '--jobs=-1')" would be sufficient.
