@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669913;
-	b=W4fQUguuj7uaX7DwM1sRxxgEiBnkAEMHVWV7pXv2JiBr83vWK/YO5NC2dr10ZVpddu41
-	 IsyOz0m86iDO7I6jcPqbrfGyY8Vp9nTScwK7qYquTACmeJpV2CaXTag5d/oNmvrWS0Z+Z
-	 jb0T3RtW6XsebreXvnbRQNMW/3b9F40wdJCUNX6B4xxB04O9I7VeInbDgHFzRk5KesGyo
-	 ooEMoQFoiGBBzrjAd0wg1vTbAaHVVN/k98xFLdjpNI6WLC5uHCg0Q9Tca+iKGJA4pMkwK
-	 PInfm0d4SvPD/d4kxGBlVM2L9yu+OjTMGez3fMoY+qq5p5Z+CJYwxBFOQ9ZjzLDAWyw==
+	t=1796670046;
+	b=m2EHwOCf3VqauiDfNqUPMqMxh+9qd+YVayXiVBjUEQJgB2jQNuWa5A8ChLYKac38crgG
+	 rAm6N+gPc30n90DXgFSTOsK7T9v+53yD3u8F/k17FIaf8E8L2kB1QJWl+Fs1yjpTCOUP1
+	 ZtjRyJIJSSUnBAR8yePq7CK/RKbtFXOEVAm0BVX/oFJSdk5HLSieZkBnIY0ejFtPeFKzq
+	 NoaErIQu9kWURTSn3epPJpwSaoUtVUk2Ey8vuLhtAyihQXLilgWVZWXHxo841QgPz63EK
+	 0HnYYwXjKXyyfVJ5yRBvb4CJYzi1KOn4KE40YMGGcLQ30FSClYSmSyTEJ+3FAXxb8Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669913;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DTpKtebfBRvcKy3oem0lW7vPGqfzopBAB4zVJwqF1Tk=;
-	b=xaEofIdK2ipb/B3kUYqq6aHpyXznifBhrMvW50AZRyvfLHj4wFrxYW1P9Vm7hIiocTdp
-	 gq70Bga3fGZkncykP8badLAF+Xh2EJu4H+ENAY1uw/xKDpjT9mNQfCUz5SoNTCBXKgkyw
-	 7CGqPOdU0LC/51KBgzCAnnZrsD4QkQ50PO35OiYZ+g5lOK46QM8DZ+dspR6uP31NCJ5OY
-	 O26w2KBKvtRpV3TwCVAPMpDEFwEVUeqQLpBoSZpOptKHoOK0ejyLt4Gn0V43zrEP8Qsud
-	 xPAvhYRhwbvaV2FGWAL61T+AxMT8MpvqVUZ7C/BicV4xTQiiHsL0SLOLyiBrEeHNLew==
+	bh=L5SUxylsCVpSP58Mgria6Teb2KReD/6ISmUswT76xco=;
+	b=NYY0e8Lo1IepObTHyeh3L6OWsXe+wDtZDgtMVWAbbjPEqpoMyJjbsVclyzrhoKlesw1r
+	 jX8cMmk9+ou87I18BwRKaCss3NQifmibfFbj4B8/suZLNUnQRy02YQ0SHs9bLp2SKGcvO
+	 fAiYQz7qUjyro8jAzKnAPMnw+ZLZpfrbDIt/P91eq5VjNfgFL9LjzIg0GS0opt2n0R1Xh
+	 7pLOt9LTLDfeSMaZ/5MfPsTiNv2RpR4IIZ/XhM5TEvMVsAJi9AXIghJHrwW5tAWXUSho/
+	 qSNoHFpOBv5r36SXO3ZlbeE862I3oX2FzuKVJnU6QtOmgFNkyGkz4Tyf3vkFQa21ItQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=BU6IE7Eb;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yet5Rzqx;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2563E606A32D
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 18:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2563E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337A6606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 19:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337A6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=BU6IE7Eb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796669910; x=1796929110;
-	bh=DTpKtebfBRvcKy3oem0lW7vPGqfzopBAB4zVJwqF1Tk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=BU6IE7EbKvmfy1wUyocNvdD0A7htGieReaGNJba37BbsublnnnXR4lo/zHxzL5Fx7
-	 qWZyfOvlaRorwyrAd/moTYEpis0PcYBQwJY8vroz5jrfdeFmFPd+C19d8+e0a0OSXI
-	 OgpzQtVxnxU7Q8Qf0BibxR98rgp1jwgZCzLTPH+WEIa63vfMtgGxbllOqwOs6LrlZa
-	 dccHS9gH+a4Z+sR3nCKUWoNsywLc0HxBzIsa1Y1+ipXrIfffxi1TlzkQ1gwLk5bLoG
-	 6OJDAYFhw7DkCzPkPxPhYTkzmYiQ2+k6ihMGbrrxwsZThyrQdbiGQAD9bHzTP9z1N7
-	 FqOMy5W5xoQ+g==
-Date: Mon, 07 Dec 2026 18:58:23 +0000
-To: "git@vger.kernel.org" <git@vger.kernel.org>
-From: ocampeau <ocampeau@proton.me>
-Cc: Olivier Campeau <ocampeau@proton.me>
-Subject: [PATCH] receive-pack: run receive-report hook without a requested report
-Message-ID: <20261207185818.55404-1-ocampeau@proton.me>
-Feedback-ID: 137532455:user:proton
-X-Pm-Message-ID: d07812784f588ef3a9649c519caf738f23de1daa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yet5Rzqx
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso3808870f8f.0
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 11:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796670044; x=1797274844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L5SUxylsCVpSP58Mgria6Teb2KReD/6ISmUswT76xco=;
+        b=Yet5Rzqxhet3G/kb/NXy5Xtyt0l1zEOWMDtQjvYE7Hu0Bub7vnqpyDRDVRdIVF/KD6
+         eiLAHV5JQrvMiP4lLe/h20cQiGQRb4b+g4foPWg0wP1oRO456nc+0+K82fVIl28qWZwP
+         e/qv00hHyu7myYoCHJIrYgl8Uq7GZ/dS4hhg98e3HyMHB3FBEvYdgZO0Qvl46EDc3uR9
+         w7TOTDABQG2xNO20XYW6xs6weXqdkp/wwLE5pcXFvpK/z0VY3vuUi8uPYzEomYBfzlng
+         PfUA0nkg2XBgPhBh8BoN3UGcP7GO+jHlNYI4DuZ/EsYX0VBI2LTDSxXenK0NY9oGSyvt
+         VDsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796670044; x=1797274844;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L5SUxylsCVpSP58Mgria6Teb2KReD/6ISmUswT76xco=;
+        b=SEGjLK8T1tIiiob7jyydnoZT8XrM/SrJ8DxpSey0L5Fhv9XWFPrckvamQrDZTZ2X0v
+         kn1XQUCtu0ftGxSCLFC+bKy1Dd/wa9wHOOpHGVFq8Ajlv3rUDzKficSjwN+SzqU+910M
+         3Qo3LCcIRZL10TIIrkgCgUlOYj2+7nwkIy2s0yr6PeTiJvG54arxz0gM2Sy9mWM7q2ib
+         19sFNALe/bYa2XB4gPq+46yGdJq9buJazy5mGDIefvTA6WBhU4AyJNOcFZVro6B2Sgf1
+         zFa0lKhEfHcJqj9l5M9G8YTxWJRgnOdCtRgZYegV9K0MXN68IGKKSQwJgTmEktcMDGTi
+         O/Ag==
+X-Gm-Message-State: AB4q+uGXOgj+lpd4LX16bC0o7kVDaYFBY1HCaZb53C9h+REkvtFWVBc5
+	7Pl7LfL8mGUs3jVBjpTki5yvX0M7YKJ9WMDWJziIsmEMPg86AkYRgU4D515RrA==
+X-Gm-Gg: AZFdTZfhOxaEJZpnLSFHLLTvTfg5sKTGlsHEBWTndHrMZBTjDvZlGAxsMIVmrMd2QGx
+	gq293OUDnRZ7M7AUN3fksMTwYgmKBje3ThrSAEI9675ee4Yq+lsb3O48jREZN3gO2vkBxe7glOl
+	AUgNjUTvEc5d3JL8WxautDuTKqV4+N0rh4tKmU372i7wakgU9kCQmDM6O5m7RV9aB7id1ALt54n
+	lhXtnQdIwIyjea6B8zD7BDZIJiHjx0eyYTXxgApZpBV7VIDHl630OZP6bhyeLXDkaIykFojtv9p
+	+mLziiwW7v0KFRjKM1xwlURd2OUsOXGuz1JB1ThzuMLW1U798wePCTUZB74x3mqNaWFSUFp6Rqr
+	/Dd7Oznm/f4UHE9/+aoEaiMfDJ+Ms1+yraj1KZlqg1x0VJPES0GYPtiNl5D31rA5UtJDbjx3Muo
+	7omimSB2mHiSRxattorKyJcJMrlkLJtG0fBhpXU44nIIMLBf/uNoTQM6qwM1vSjGNDk2nAQQsBl
+	TuRM4N+QlOBS+zBdN1WSx8YDetNGBQGpO+5s0bXSfNgg+Gd+Bv/nLw/lDRBzIJT+nDzXoJuLuX0
+	VATyQk0OtRwRaGrNXHvteTvVSGfkCzmvLS/G0CMjaEHhvlp2Dj++ZwszhIXdsv86BmqH6us=
+X-Received: by 2002:a05:6000:2b89:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4d1ec16d4e5mr15960411f8f.46.1796670044412;
+        Mon, 07 Dec 2026 11:00:44 -0800 (PST)
+Received: from ubuntu26lts1.example.com ([146.70.182.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm26361302f8f.11.2026.12.07.11.00.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:00:43 -0800 (PST)
+From: Elia Pinto <gitter.spiros@gmail.com>
+To: git@vger.kernel.org,
+	Junio C Hamano <gitster@pobox.com>
+Cc: Patrick Steinhardt <ps@pks.im>,
+	Alessio Attilio <attilio.alessio@protonmail.com>,
+	Kristofer Karlsson <krka@spotify.com>,
+	Johannes Schindelin <johannes.schindelin@gmx.de>
+Subject: Re: t1600 long test seems to have been broken for quite some time
+Date: Mon,  7 Dec 2026 20:00:38 +0100
+Message-ID: <20261207190039.31016-1-gitter.spiros@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <xmqqy0a144vz.fsf@gitster.g>
+References: <xmqqy0a144vz.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -61,179 +99,36 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-git-receive-pack(1) runs the `receive-report` hook only when the
-client requests a status report. The hook runs after reference
-updates have been applied, so it can observe the push outcome and
-adjust the report before it is sent to the client. When the client
-doesn't request a report, however, the hook is skipped and cannot
-observe that push. This is problematic for hooks that need to act
-on every push regardless of whether the client is interested in its
-result.
+On Mon, Dec 07, 2026 at 10:06:08PM +0900, Junio C Hamano wrote:
+> When t1600-index.sh is run with GIT_TEST_LONG=true set, it fails with
+> some tests.
 
-Always run the hook after reference updates, regardless of whether the
-client requested a status report. If no report was requested, the output
-is discarded.
+Sorry about that, the breakage comes from my topic. I reproduced it
+here on master (d33fd98df5), Linux x86-64. Tests 13, 14 and 15 all
+fail the same way, with "fatal: malformed mode in tree entry" instead
+of the expected message.
 
-Signed-off-by: Olivier Campeau <ocampeau@proton.me>
----
- builtin/receive-pack.c         | 40 +++++++++++-----------
- t/t5412-receive-report-hook.sh | 62 ++++++++++++++++++++++++++++++++++
- 2 files changed, 81 insertions(+), 21 deletions(-)
+The cause is the one Kristofer described in the other thread. Before
+ep/tree-walk-size-t the tree size was truncated, and that hid the
+problem. Now the walker sees the whole entry, but the length of the
+name is still decoded into an "unsigned int" in decode_tree_entry()
+and then kept in the "int" pathlen of struct name_entry. A name of
+2^32 - 2 bytes ends up with a length of -2, and update_tree_entry()
+steps into the middle of the name.
 
-diff --git a/builtin/receive-pack.c b/builtin/receive-pack.c
-index 4f8f58950a..176fc273eb 100644
---- a/builtin/receive-pack.c
-+++ b/builtin/receive-pack.c
-@@ -2507,26 +2507,6 @@ static void generate_report(struct strbuf *buf, stru=
-ct command *commands,
- =09packet_buf_flush(buf);
- }
-=20
--static void report(struct command *commands, const struct strbuf *unpack_s=
-tatus,
--=09=09   enum report_status_version version)
--{
--=09struct strbuf buf =3D STRBUF_INIT;
--
--=09generate_report(&buf, commands, unpack_status, version);
--
--=09if (run_receive_report_hook(&buf)) {
--=09=09strbuf_reset(&buf);
--=09=09override_cmds_error(commands, "receive-report hook failed");
--=09=09generate_report(&buf, commands, unpack_status, version);
--=09}
--
--=09if (use_sideband)
--=09=09send_sideband(1, 1, buf.buf, buf.len, use_sideband);
--=09else
--=09=09write_or_die(1, buf.buf, buf.len);
--=09strbuf_release(&buf);
--}
--
- static int delete_only(struct command *commands)
- {
- =09struct command *cmd;
-@@ -2616,6 +2596,7 @@ int cmd_receive_pack(int argc,
- =09if ((commands =3D read_head_info(&reader, &shallow, &version))) {
- =09=09struct string_list push_options =3D STRING_LIST_INIT_DUP;
- =09=09struct strbuf unpack_status =3D STRBUF_INIT;
-+=09=09struct strbuf report =3D STRBUF_INIT;
-=20
- =09=09if (use_push_options)
- =09=09=09read_push_options(&reader, &push_options);
-@@ -2647,15 +2628,32 @@ int cmd_receive_pack(int argc,
- =09=09odb_transaction_finalize(transaction);
- =09=09sigchain_push(SIGPIPE, SIG_IGN);
-=20
-+=09=09/*
-+=09=09 * Run the receive-report hook even when the client did not
-+=09=09 * request a report, so that the hook always learns the outcome
-+=09=09 * of the push.
-+=09=09 */
-+=09=09generate_report(&report, commands, &unpack_status, version);
-+=09=09if (run_receive_report_hook(&report)) {
-+=09=09=09strbuf_reset(&report);
-+=09=09=09override_cmds_error(commands, "receive-report hook failed");
-+=09=09=09generate_report(&report, commands, &unpack_status, version);
-+=09=09}
-+
- =09=09switch (version) {
- =09=09case REPORT_STATUS_V2:
- =09=09case REPORT_STATUS_V0:
--=09=09=09report(commands, &unpack_status, version);
-+=09=09=09if (use_sideband)
-+=09=09=09=09send_sideband(1, 1, report.buf, report.len,
-+=09=09=09=09=09      use_sideband);
-+=09=09=09else
-+=09=09=09=09write_or_die(1, report.buf, report.len);
- =09=09=09break;
- =09=09case REPORT_STATUS_UNKNOWN:
- =09=09=09break;
- =09=09}
-=20
-+=09=09strbuf_release(&report);
- =09=09sigchain_pop(SIGPIPE);
- =09=09run_receive_hook(commands, "post-receive", 1, NULL,
- =09=09=09=09 &push_options);
-diff --git a/t/t5412-receive-report-hook.sh b/t/t5412-receive-report-hook.s=
-h
-index 2f6515b5f0..5c6f8bc9bf 100755
---- a/t/t5412-receive-report-hook.sh
-+++ b/t/t5412-receive-report-hook.sh
-@@ -254,4 +254,66 @@ test_expect_success "hook stderr is relayed to client =
-via sideband" '
- =09test_grep "remote: hook-stderr-message" out
- '
-=20
-+# Send a push that updates main from A to B to receive-pack, with the
-+# object-format capability only, without requesting a status report.
-+push_without_report () {
-+=09caps=3D"object-format=3D$(test_oid algo)" &&
-+=09{
-+=09=09printf "%s %s refs/heads/main\0%s\n" $A $B "$caps" | packetize_raw &=
-&
-+=09=09printf 0000 &&
-+=09=09printf "^%s\n%s\n" $A $B |
-+=09=09git -C workbench pack-objects --stdout --revs --thin
-+=09} | git receive-pack --stateless-rpc upstream
-+}
-+
-+test_expect_success "hook runs without a requested report" '
-+=09test_when_finished "rm -rf upstream" &&
-+=09test_when_finished "git -C workbench remote remove origin" &&
-+
-+=09git init --bare upstream &&
-+=09git -C workbench remote add origin ../upstream &&
-+=09git -C workbench push origin $A:refs/heads/main &&
-+
-+=09test_hook -C upstream --setup receive-report <<-\EOF &&
-+=09tee raw
-+=09EOF
-+
-+=09push_without_report >out &&
-+=09test_must_be_empty out &&
-+
-+=09test-tool pkt-line unpack <upstream/raw >actual-report &&
-+=09cat >expect-report <<-\EOF &&
-+=09unpack ok
-+=09ok refs/heads/main
-+=090000
-+=09EOF
-+=09test_cmp expect-report actual-report &&
-+
-+=09echo $B >expect &&
-+=09git -C upstream rev-parse refs/heads/main >actual &&
-+=09test_cmp expect actual
-+'
-+
-+test_expect_success "hook failure without a requested report skips post-re=
-ceive" '
-+=09test_when_finished "rm -rf upstream" &&
-+=09test_when_finished "git -C workbench remote remove origin" &&
-+
-+=09git init --bare upstream &&
-+=09git -C workbench remote add origin ../upstream &&
-+=09git -C workbench push origin $A:refs/heads/main &&
-+
-+=09test_hook -C upstream --setup receive-report <<-\EOF &&
-+=09exit 1
-+=09EOF
-+=09test_hook -C upstream --setup post-receive <<-\EOF &&
-+=09cat >post-receive.in
-+=09EOF
-+
-+=09push_without_report >out &&
-+=09test_must_be_empty out &&
-+
-+=09# Every update is rejected, so post-receive does not run.
-+=09test_path_is_missing upstream/post-receive.in
-+'
-+
- test_done
---=20
-2.54.0.451.g71bed573a0
+> I have no time to chase this down before tagging -rc1, so I'll leave it
+> broken for now X-<.  Help is appreciated.
 
+As Patrick said, Alessio's v2 [1] fixes it. With it applied on top of
+master, test 13 passes again and gives the expected "index entry path
+is too long (4294967298 bytes)". I could not finish 14 and 15 because
+my VM ran out of memory.
 
+I am happy to review or test Alessio's next version.
+
+[1] https://lore.kernel.org/git/pull.2514.v2.git.git.1796221514213.gitgitgadget@gmail.com/
+
+Thanks,
+Elia
