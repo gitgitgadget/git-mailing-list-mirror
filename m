@@ -1,121 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636010;
-	b=xAz6472k5TILwK6DxICZkSEVWVEGfMm5nxz9IQHEBq5O93Hlcs5+eyPqK6J9CIPeG0bB
-	 C80+9AVpmXAK9tU5ENCCCuRZcK9meKRu/R/93OPAliBlb6MDBgPPMt+4PX/N7KAhTcTrl
-	 WPgvLAQXmyUpUuClRpiJL3yBOljdcpeazBEGGAXD2pzNiSuOi4irkA63b5g9m7P3krkyh
-	 OnRjEKjefamHKpzigc9oRcleH0SC6o1C43ZIerGI6kvLn1VOOUHCvoU4ckWvk3kUevwpJ
-	 0Oc3JuNCcvhUrpYFroastrp5htwejq1U4zP7l/1r7JH0NrDb7b6UARRpgg/SHiWkbKA==
+	t=1796639648;
+	b=jq8WQttKDmwGC/lsU+mglxDpqs2ZAWUCRgpcqhm2jhedVbQlf1vGYCnbHBwVh+CyT2Da
+	 aouHy6QmUZsDHUVcVh84sLPuZemI5kZ7NRxs3fDDQ0MUhRLUiTcwHV8r0fOq1cEUtSCXb
+	 UB8SLvS77se9psPB23Dgy8f9yAdwPALw7dhx9FHHlVO9rEJwyOLoGZ5VdrX+3YDFTcj37
+	 u7XmofNkVEJpDR+0OR4d8qZpnoHBV9Sawc+XvWZKjYv5kTH7AkHXEJB0ylSbHDyw5/pES
+	 7+mxStxOmCMiEYDpIKBE8pbw0A7L/CJAV8KGa6TrjPIPW8F95R+CwFM+Rq22+9A9f7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636010;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=2B6sYp63XVtuzPUtc2IrUhMpIMgQH+bcMD0eUfyye/I=;
-	b=isP9sWjzI2sPfFzR/ed4A4IERlTVEbQtXE343cn1P/SnWyQfFGMfXlioHlZKDA+YMe8y
-	 5naNV4bZsQhDtdjXJhQuSFGafAivj4CvDTrg+5zzCl9nMDBWCJEZkKkEpP/exFoVqoXGB
-	 NR8DT35esQwn/W8STTtQNBBIfWHLEHZFqjY0TYo1UicYc1VpvKuKt5KS2+F8T3G9Qcyc2
-	 l9GAsf1+qTZmLtFSFC8pyYbA+NwarptY8pTRJN5+KRlKi53e99ps1VcQSFhpksV+5ACk2
-	 79GTfj5pCnJf8fKqXNmOhVtLCofQIU1w2GSpSjUbopqJ1yzDsMkKSibelgzarlOxGTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Fcc:To:Cc;
+	bh=hCI9dGgFWbVULKvF+C4cqkXv+geD5mxpL08feWWWbkA=;
+	b=40DlMphVb0/oeZ0oPMUUDUJHlFsSXQOylMvIUSc/3WD9+F0NdjoJy2BCFTxR1nUuLDTZ
+	 mFPaJDxilkwE/mbXNOtZWFukUQ45+PghR2q5iTrSSoOrmNypdCGScbb2HBnow4MtTrKCP
+	 s0b0jdLaOYR44GHk9mlA8ORcJzwlSAxtpxBrnzbIeoIcKmF9EjZHLfQHbJTp3Mc7aF/8o
+	 w7TxNJDU2KlPtOxscQcyDI7u0LRZJavcechBUJ3JwhpxKvIMYbU40QIWsIZJPimpKwBZP
+	 2KneiJatPAImP4N5mjHDYp9FT83C5D5REcy3BH7m6Vj7q8USwGJ/+1OQsQR8vpWS/ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QJa3+XS6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=13dJiUS2;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyunJ1HK;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E493606A686
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 09:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E493606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494F5606A31D
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 10:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QJa3+XS6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=13dJiUS2
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id A8C6EEC0386
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 04:33:28 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 04:33:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796636008; x=1796722408; bh=2B6sYp63XV
-	tuzPUtc2IrUhMpIMgQH+bcMD0eUfyye/I=; b=QJa3+XS6LkypVIdNiFJrCTDgqg
-	+poHqQkviFOP49LyaPLjXyrlLUtcGTXSLepx58yWvNm3aPtHr0Cms/shnq05QlmP
-	SmToBC7PgehCqIyTOddA1qDqc0CU+ZabnkD4uTfVbmrw0T+/dJPE9kGVbTp0ZyC4
-	fQD30NDbX4HOYLQAjRnYkQ4bXW4yq8mzDcLCMOulv/vj1FfIgYyG9UIG6b2eXz6N
-	K2CG5UdsQBicroThKMOPDYTJ2KfBMOntqBOgpWOvM6Eqnlg2CDsZvXBH73Eytjfk
-	np6iYTBwrOnUw/ELsO+PtRNeZQAn00Zs1Ub2h3lnjxUojHKbytJ9peRDBO/Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796636008; x=1796722408; bh=2B6sYp63XVtuzPUtc2IrUhMpIMgQH+bcMD0
-	eUfyye/I=; b=13dJiUS2XWK7I5qFptr3dDPRMQKCqePOkr2JNloqabNPvvPc0fq
-	n9QbZsZADemp+DlOaCEwguE3/Vevl5W9YsSpwq7NApMI5Ngt821BAnPeKFlotFOl
-	ZaBwXNsmHlYUcPqcd0gbC4IpaZ0GEgA5nErfrVXJI1qcQ+gNin9bgl/5zEqkM2wu
-	/rTnsSfSEA/6KB864ZaQ3XxPeYKjuL6f8WSv6jBSjpfx8f7QWfrtgE91Shi6RKGG
-	pA1I7F1gmyqkSoU00rV5QmiuC+A4b0KjmVtp6P+JhBmuPoWHrVnxxfk7CB+PvMr5
-	AZR33fXgn9EL3VCX9Wjydq4KaoOAxlPdPBw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796636008; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:mOW3kOy7d3r/dyHMd7Mp/Dd2I8JRiEoIPikaa4XLYopdEUG
-	Yblac+E/1R8yYuKW6wG2RRatHpNek/yCG+psh7nSmv2TUYMBPD5wuC3mRExskzjM
-	gGfUxN0toSwJcxn0ildsDt/S1ijRQNwVNYjoiTBsLmEJJKudNRoN2yzK7Iq7/KYA
-	/V/OMMyToGRJBH3qU4sUds9MYvhIs3A+9nRyhVWgHvJgIkYeZAi41fv2VkNsGUL9
-	TI0FhkghW0MAGVfjzrYumKMX0rSVnzKnwbkBOVpcNhFUn/NejtZlpXD3UGXRULuT
-	RcwEZES+C6FZPQEmtqkNA8CA22ftiUP6dZsBfOA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Hbji4LvEXmy+0Bo1DO+2EOv6sWVJQv6Q3WVY2n/T2II=:MDZMLt3x7ysNajyK9FSYmFmNqYbMYfaxsrk0g2WCjEE=;
-X-ME-Sender: <xms:aH0Wa6fpIpGml0xGpIcVeGf1AIV1kVVeN7l_KU0hp9CgPFX3QLHvuw>
-    <xme:aH0Wa7p9jxPyTvHzUa9oUAf3mWO7dk2Pj7na6ELjFu1tqc1wCEiCNb1fFYhG6ahfR
-    1lxJsYQ6SpUUy0MjucMVpbxUwi9GgSEqncEKo_LjGr9tJKy0EOSAT8>
-X-ME-Received: <xmr:aH0Wa46sA6fLmUZsq8hUMEiLp3gJmpwC12JIksU7FTKMbDcMS2IN4w6k1SWmh6KddtRKmCq5D7h3ZqO1QHRoBkg1jqb3r8Qu-Lzh>
-X-ME-Proxy-Cause: dmFkZTEtJ1ZYS7CNnzhYCnZmBUMntb4VetVuzlt1UC6mrFYLjlxaVmUjL16/4AuDK3HZ/0
-    7ceiga0riYMLHMY8hS7t8lIa9IWEQLJCwRDmoxh20K3vsZsi4fGljKLxOsMVIGDVVrjpSd
-    y0jPv7NxLDZKTMXPTll+dFj/qnbWH6pGI1qqh2rKL2Bp8CrQglm+MbI4Z2VSY/TQs10Xue
-    SirNSR6Hl7lri+4TwmHH+st9563hUsGOlOqx1E/c6xQx8mF8mRYXpItLHzipJtlouQYb7A
-    SwuZbQcGoeOcgqYCsiyiStXnlSxiT+DM6sCAYWROMHHEclnLYtXndI3ghzJxQpHZsZkPZ+
-    Do24D6X9r50VJEoIC8VLYjFjfe5IL01/KRbJJhBrTfkVVNdhJzIH1Z72H/hL1q9bGy7fTR
-    C+hnf6gWI1Gqs+kUD0vb336dDC/mi2nWqRHdrcKKnhuZUZttMwdd9ubi2TRSsfomXKh6la
-    VviIB+CDk2eCLMs3yDCYdsPqbI28qXeTPttjq67WeHNNzzaN1AnZQ5CnU47cpIh4aVoYD8
-    nqxVrgHyBUn0PJcm1c9PziZ11mptaNh0wtsPl1mlp4bQx5o3FcyIfv4iNVhlujtPdZvsEX
-    JcWGc0V33ky/zO2aXk8H7f0Xdx8deVBw+/0Q3zAaMTDMP2uUMJ4NFTaIUsxA
-X-ME-Proxy: <xmx:aH0WaxqQSomP89zfpB7DRJ6p0PoTY6tkNvRhhioz7EyIqtfZkob3oQ>
-    <xmx:aH0Wa6gykED6Lc4R2k042_ZbbeEZD_51v_KSiQLStYwyQWbUPlxjhg>
-    <xmx:aH0Wa7ICWnh6Z0wmxIg-C2JIWNqmV0r68p9c3dfg4NfUgZIeUXerGw>
-    <xmx:aH0Wa6AbqmKvlApMgwq_t4LETTORKl5ochWftpTbVcTyzr6oLmyeLg>
-    <xmx:aH0Wa3rU496C6TEgs3xDJM9vFnWCMMuahEj6R35zEYupjEB8lJ6yWOrC>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 04:33:28 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Omri Sarig <omri.sarig13@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH v3] doc: update-index: update options and section
- formatting
-In-Reply-To: <20261129184021.73255-1-omri.sarig13@gmail.com> (Omri Sarig's
-	message of "Sun, 29 Nov 2026 19:40:21 +0100")
-References: <20261122152538.107580-1-omri.sarig13@gmail.com>
-	<20261129184021.73255-1-omri.sarig13@gmail.com>
-Date: Mon, 07 Dec 2026 18:33:26 +0900
-Message-ID: <xmqqcxrd5tax.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyunJ1HK
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso1219768b3a.2
+        for <git@vger.kernel.org>; Mon, 07 Dec 2026 02:34:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796639648; x=1797244448; darn=vger.kernel.org;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hCI9dGgFWbVULKvF+C4cqkXv+geD5mxpL08feWWWbkA=;
+        b=ZyunJ1HKKfOI3TRQSKyeNJl8MKktsQ1kMsq5lgLOvIelz6GtsTb56Kcsn5Qv1BTCpz
+         fyX05Th38eJoF3Weay4tdZIxDJFuZn7UDCLYkj4FbFY6b1v79bmBmS9eabN8QS6z7kc8
+         mwC5Xx1H4PXwIwvs7Zp64BWOopoJiYEew6vEeNjpWyLXPTfp/bLQQbsOYVqK5S0IpKx8
+         1nPO646TWip/kuYE9Gtd7E//umdk7tYWzncj5Y1ENUPBFdjEd3q7vGXeNU3wOfWKQdkB
+         5kUDVwa/OAjgaXrGbl9SJepFN0RZtY64TE3miwcM/EQmwcEZYu8Mr+p8oOPMVjLbg2jI
+         HjGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796639648; x=1797244448;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hCI9dGgFWbVULKvF+C4cqkXv+geD5mxpL08feWWWbkA=;
+        b=rKF+D6jz9wMGXDDSN7ytQaiWNLHwrbRWVOyMlnhrrhhFwbR7PR0SAVLgacJrAh50to
+         BvntF3QjOOj0r0gnuTnhZ/PjrtSlRO9SGzA4gkuoXMUyr2kOmbQbSxNy40+Un8yBDBiN
+         t5jlmidqmnRsXdW+lBBhpYuUp6Ffao6/m3dCYtjWBereGSYIlqHbzbNCVXd+INyZExc9
+         stJ/9/HP+C3TPYfDmqGEsGR6WllfWD0K/VY2QKm9vsb4c21eaZ32xhuEIP37m5vZl+mC
+         JPKQBR6Yq1AJHY9swSQt9mW09V+ehJrM6f530+rV1UGy5BQ1Svj8oEej7CQda/u6SoKd
+         h54Q==
+X-Gm-Message-State: AB4q+uG6wXIheZZPjfHERSRC1RijZlevfmPVe//WichQdfPnBm2uRCbr
+	yJuF7QnkmQvrZDP98fnzdI5p3Dk1sndJvJC3l5jSuS4AoH6I3JoJYHNIvVqK0A==
+X-Gm-Gg: AZFdTZc+LVwcFKiH8cyeFoSRo8ZayslA+bMzgymiPBuLUvzpg3nS2etlbV3lYFlIR5A
+	ymrm8VKgfHPGTWksWFuHqCtp3bvT9C1kuC3TUwurkTj69oMg8bkSXBhqPXTs+wN5tKr3cGv7bNz
+	t6M+DDw6YuMIamwDNqPO5WqqHJUhcTBDz3hrv5FqWaMboEWJ0rmpyHajQBmc+FCs37PxlPdra7D
+	E3UorIcR9MzclGyOUkg3i5JvZQi/wmJWAPqVlnqfe/aJe7HckIzgVbUwj959icdRQbrvp/V4u8K
+	ZTcOOnZk1U5UF13F1lEUlol5xF5kmJGjrUBkKKIyUTSBsMaoCGhyOLHc4RByzBaDs4knL9lcqXO
+	6IhPlSKcIGjAN2ppZ5g4N+7YBYBTvcBc0zr408/EVl+h4w0o8/ZBGVaRWvF0oo3yIBIcF8hWc45
+	83eeDbpb/WW3+F2ONFSNGG1oGn5LNNl7vZf8BT1VBRMj9aKZ3uADIatH/2L2BL0WzIf4lLucWG/
+	YP+uUrF67SELipxnPVfYSm7JKeEeAe3WlyC8ipmNJEMaDdYjgksy/ZLcJtmXYCas4om/JUKx21/
+	6RP863TDcSJjWJ0OmtsQ2DRBEYLRS3Li
+X-Received: by 2002:a17:90b:4987:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b5e0622dc2mr8386043a91.28.1796639647461;
+        Mon, 07 Dec 2026 02:34:07 -0800 (PST)
+Received: from [127.0.0.1] ([20.115.213.86])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm22708403a91.7.2026.12.07.02.34.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:34:06 -0800 (PST)
+Message-Id: <pull.2332.v2.git.1796639646249.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
+References: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
+From: "Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Mon, 07 Dec 2026 10:34:06 +0000
+Subject: [PATCH v2] refs/debug: free the wrapped ref iterator
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,105 +93,121 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Fcc: Sent
+To: git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+    Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
+    =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
-Omri Sarig <omri.sarig13@gmail.com> writes:
+From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
-> Changes in V3:
-> - The original patch was a small commit, targeting 4 missing formatting for
->   options. As per the review comments from Junio, V3 is quite bigger -
->   updating the formatting of the whole document, instead of only these few
->   options.
+Commit cec2b6f55a (refs/iterator: separate lifecycle from iteration,
+2025-03-12) moved deallocation of ref iterators from the backend
+callbacks to ref_iterator_free(). However, the debug iterator still
+calls the wrapped iterator's release callback directly. This frees
+its backend-specific resources but leaks the iterator itself.
 
-Great to see that this iteration aims to be more complete.
+Call ref_iterator_free() instead so that both the resources and the
+wrapped iterator are freed. Clear the pointer afterwards to avoid
+leaving a dangling reference.
 
->   The work done in this patch is based on similar work done on other
->   documentation pages, mainly:
->   1. For the general formatting: 9a99ef2da (doc: convert git-format-patch
->      synopsis and options to new style, 2026-07-23) - as was recommended by
->      Junio.
+Add a test that compares reference iteration with tracing enabled
+and disabled, and checks that tracing emits iterator_advance messages.
+Without the fix, the traced invocation leaks under LeakSanitizer with
+both the files and reftable backends.
 
-Cut-and-paste error?  Meant to refer to e9a99ef2da, probably.  Below
-the three-dash line, this is harmless but you may want to correct if
-you need to reroll.
+Helped-by: Patrick Steinhardt <ps@pks.im>
+Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+---
+    refs/debug: free the wrapped ref iterator
 
-> - As part of this change, I've noticed that the "assume unchanged" and
->   "skip-worktree" references across the whole document were inconsistent -
->   sometimes they were in quotes, while other times not, sometimes they were
->   hyphened, while other times had spaces between them.
->
->   I've updated them to use the form that seemed to be the most used for each,
->   though, now they are not consistent with each other.
->   I also kept them with regular quotes (and not single quotes or backticks).
->   I'm not sure if this is the correct format for them. Let me know what is the
->   right thing here, I'll be happy to change accordingly.
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2332%2Ftetsuo%2Fsubmit%2Frefs-debug-iterator-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2332/tetsuo/submit/refs-debug-iterator-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2332
 
-Using regular double quotes here is the right choice, I think.  In
-our AsciiDoc setup, single quotes render as emphasis (italics), and
-backticks are reserved for literal tokens such as commands, options,
-paths, and configuration keys.  Keeping "assume unchanged" with a
-space and "skip-worktree" hyphenated matches the existing usage in
-this page and in git-ls-files(1), so it reads naturally.
+Range-diff vs v1:
 
->  Documentation/git-update-index.adoc | 240 ++++++++++++++--------------
->  1 file changed, 123 insertions(+), 117 deletions(-)
->
-> diff --git a/Documentation/git-update-index.adoc b/Documentation/git-update-index.adoc
-> ...
-> +[[USING_ASSUME_ANCHANGED_BIT]]
->  USING ``ASSUME UNCHANGED'' BIT
->  ------------------------------
+ 1:  83f2837006 ! 1:  7741eee32d refs/debug: free the wrapped ref iterator
+     @@ Commit message
+          its backend-specific resources but leaks the iterator itself.
+      
+          Call ref_iterator_free() instead so that both the resources and the
+     -    wrapped iterator are freed.
+     +    wrapped iterator are freed. Clear the pointer afterwards to avoid
+     +    leaving a dangling reference.
+      
+          Add a test that compares reference iteration with tracing enabled
+     -    and disabled. Without the fix, the traced invocation leaks under
+     -    LeakSanitizer with both the files and reftable backends.
+     +    and disabled, and checks that tracing emits iterator_advance messages.
+     +    Without the fix, the traced invocation leaks under LeakSanitizer with
+     +    both the files and reftable backends.
+      
+     +    Helped-by: Patrick Steinhardt <ps@pks.im>
+          Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+      
+       ## refs/debug.c ##
+     @@ refs/debug.c: static void debug_ref_iterator_release(struct ref_iterator *ref_it
+       		(struct debug_ref_iterator *)ref_iterator;
+      -	diter->iter->vtable->release(diter->iter);
+      +	ref_iterator_free(diter->iter);
+     ++	diter->iter = NULL;
+       	trace_printf_key(&trace_refs, "iterator_abort\n");
+       }
+       
+     @@ t/t1405-main-ref-store.sh: test_expect_success 'for_each_ref() is sorted' '
+       
+      +test_expect_success 'for_each_ref() with tracing' '
+      +	$RUN for-each-ref refs/heads/ >expected &&
+     -+	GIT_TRACE_REFS=1 $RUN for-each-ref refs/heads/ >actual &&
+     -+	test_cmp expected actual
+     ++	GIT_TRACE_REFS=1 $RUN for-each-ref refs/heads/ >actual 2>trace &&
+     ++	test_cmp expected actual &&
+     ++	test_grep iterator_advance trace
+      +'
+      +
+       test_expect_success 'resolve_ref(new-main)' '
 
-The anchor identifier is misspelled.  The referring site has the
-same misspelling and they cancel out, but since there is no strong
-reason to avoid saying [[USING_ASSUME_UNCHANGED_BIT]], perhaps
-fix all of them?
 
-The title of the next section (skip-worktree bit) is spelled without
-any quoting, which probably is better than the above ``quoted'' style
-that is from older AsciiDoc mark-up practice.
+ refs/debug.c              | 3 ++-
+ t/t1405-main-ref-store.sh | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
->  Many operations in Git depend on your filesystem to have an
-> -efficient `lstat(2)` implementation, so that `st_mtime`
-> +efficient `lstat`(2) implementation, so that `st_mtime`
->  information for working tree files can be cheaply checked to see
->  if the file contents have changed from the version recorded in
->  the index file.  Unfortunately, some filesystems have
-> -inefficient `lstat(2)`.  If your filesystem is one of them, you
-> +inefficient `lstat`(2).  If your filesystem is one of them, you
->  can set "assume unchanged" bit to paths you have not changed to
->  cause Git not to do this check.  Note that setting this bit on a
->  path does not mean Git will check the contents of the file to
+diff --git a/refs/debug.c b/refs/debug.c
+index 639db0f26e..c43d94b2bf 100644
+--- a/refs/debug.c
++++ b/refs/debug.c
+@@ -200,7 +200,8 @@ static void debug_ref_iterator_release(struct ref_iterator *ref_iterator)
+ {
+ 	struct debug_ref_iterator *diter =
+ 		(struct debug_ref_iterator *)ref_iterator;
+-	diter->iter->vtable->release(diter->iter);
++	ref_iterator_free(diter->iter);
++	diter->iter = NULL;
+ 	trace_printf_key(&trace_refs, "iterator_abort\n");
+ }
+ 
+diff --git a/t/t1405-main-ref-store.sh b/t/t1405-main-ref-store.sh
+index 6d8f401a2a..787f91c061 100755
+--- a/t/t1405-main-ref-store.sh
++++ b/t/t1405-main-ref-store.sh
+@@ -55,6 +55,13 @@ test_expect_success 'for_each_ref() is sorted' '
+ 	test_cmp expected actual
+ '
+ 
++test_expect_success 'for_each_ref() with tracing' '
++	$RUN for-each-ref refs/heads/ >expected &&
++	GIT_TRACE_REFS=1 $RUN for-each-ref refs/heads/ >actual 2>trace &&
++	test_cmp expected actual &&
++	test_grep iterator_advance trace
++'
++
+ test_expect_success 'resolve_ref(new-main)' '
+ 	SHA1=`git rev-parse new-main` &&
+ 	echo "$SHA1 refs/heads/new-main 0x0" >expected &&
 
-After the above paragraph, there are a few command references inside
-single quotes.
-
-    The command looks at `core.ignorestat` configuration variable.  When
-    this is true, paths updated with `git update-index paths...` and
-    paths updated with other Git commands that update both index and
-    working tree (e.g. 'git apply --index', 'git checkout-index -u',
-    and 'git read-tree -u') are automatically marked as "assume
-    unchanged".  Note that "assume unchanged" bit is *not* set if
-    `git update-index --refresh` finds the working tree file matches
-    the index (use `git update-index --really-refresh` if you want
-    to mark them as "assume unchanged").
-
-The first `git update-index paths...` is fine, but three commands
-after "e.g.," starting "git apply --index" still use single-quotes.
-
->  sparse checkouts (setup by `git sparse-checkout` or by configuring
-> -core.sparseCheckout to true), if a file is marked as skip-worktree in
-> +`core.sparseCheckout` to true), if a file is marked as "skip-worktree" in
-
-Minor consistency nit.  Later in UNTRACKED CACHE, boolean
-configuration values are backtick-quoted, and in CONFIGURATION
-below, the literal false is converted to backticks, so "true" here
-could use backticks as well.
-
->  The command looks at `core.ignorestat` configuration variable.  See
-> -'Using "assume unchanged" bit' section above.
-> +<<USING_ASSUME_ANCHANGED_BIT,Using "assume unchanged" bit>> section above.
-
-"ANCHNAGED" -> "UNCHANGED" to match the earlier suggestion.
-
-Thanks.
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+-- 
+gitgitgadget
