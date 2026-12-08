@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729755;
-	b=JLm9DvxLjngqfG7BhxR5nLIAAAfeuL/vYWXbAZnSlwG8frQnY4jmeaAYS7irtwymCM9U
-	 SmvK1wbkOYxTEVv/001bQC8lKkUpUzmpq2SQNFG8gbdvZYXUIoBtFctoXJ1IPx1AMR430
-	 dbEkPPIykp02GTT7vzQN+A1SHe8V56O92DPfOxtqVi1Cifh2HgHqt5r4n6GXItBFId9Fs
-	 p7y87NTz900LwB/Iav6V45Yww6Pc8MkFn/g7MNLi2+exDd879IrmnaTHP+BWgVB41Yyzh
-	 DmVoSq4L3ygtgyYZWEpGdudgB2IjiGl/yer8FmfCvDobguLh8+oj1CVJW+TIiRhL/+A==
+	t=1796729757;
+	b=P+WaptuZdbiOLskfzQS8oHnIZG7ysHNUqX0BG2Ys2WxKiMrXapPwHSpMoBOJLQWAiIJx
+	 ktJQefYUaI3ToHwA5g9apBaVa0VyFEu68hpGU7Bg+icZTRYTZYlauzPuLaGINn2gMxK6f
+	 DkWfMm2BsMILAwy7DHZzdKJHsMHgEDbzMWjOe7Ct2lCl3BlZhEDd9wf3lA367Dw4Amy14
+	 Bhom9yoo9F+R9ATD42HJpFRBHOctZEQhzV5JRKs84b6OWMFrG5qSNIrAb/nitTkmP5IBo
+	 gzPkJJ/hT5UmErvEeI5vqhtSF3MvH7DS0zAqaQrvcHpboePfxTtivN2Obh94v2bG0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bk1dyC+XOxb22FzR3COrWBjcl5U/yM0hWvBuWqQXf8Q=;
-	b=cdD7I1IDRtj0+AH4fRjpk+BferqZBc5b22UZIKjh04PH+wnqbYgEN9X3iDPBWrrsbJPr
-	 WLhJpTtKZDtkl6GIM75L9htN3Ns4nAddq8zEQsU0QbkrsZBWFoK+J3rP6sq98ppmX0VHj
-	 sNkgESxFu2rT4fGHGZRQ9mvT8za2tpQM+BoH9P09BZ6077Ewoz33kP8nQmd0u6WQxfCtd
-	 1u12zinrzmTTT/BAvOmz1o5K6eryuYfVQLqVdDGEtjzzPKfKXjebEn/E2cfhgpymc53ci
-	 7K/cIxLxA6EUSiog74vxa0QmNt2pXmufl9AlW6Cw6FgJCxYLJCgqHx4tGRyxLY8N7MA==
+	bh=X2vF0ZTfG1i1SDdYOoj+6142Q03xYI9W+0mIlQenLmU=;
+	b=uNsv0fNaAkuXwwC7zNE4lAvW937HwQ8D2uI/uaM9druiu0T96DXoymI0TL/ahRCOtYxB
+	 6sEbJz1VFb8uibD1mxCERjDtol2K+e0KMIPXZA+GR0XRS3Gt83KmfxY7dAgdG3fAe40U4
+	 BBHxWC2x/tNUS6BYZoCHyHckG1mZFQfpPmJ3VuX1pi/C3rfa3yJXZN9V37kSs+EN7f8fp
+	 0ix5Gfau9SR3sGfZX30pmCJj6Q3lj5OeET/VNihpHa9HvyO44m/rWEAE8H8322cfwQKC0
+	 1p5y0kpxMPxu21uvTtDIkG4Wj8EtMHnuOewmv69bSdPtP6V2JvSb6rECH/0xz4wTokQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b6KZ727/";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8JHN8Xk;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381E9606A68F
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 11:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381E9606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D37606A69B
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 11:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D37606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6KZ727/
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so32221215e9.3
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 03:35:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8JHN8Xk
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492f0a1b685so3656703f8f.0
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 03:35:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796729753; x=1797334553; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796729755; x=1797334555; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bk1dyC+XOxb22FzR3COrWBjcl5U/yM0hWvBuWqQXf8Q=;
-        b=b6KZ727/5bGLllxhyxQ5I2fu8BacJBkFPItMRcpgFrTH2bx0hY3la5g3WCjSh+ruNi
-         kwte5tIpyNwMlzjTTcQ+CQ/pnUhnSN4ED0bWtalhDr8XdQM14v2RlYUWKQz1xjK3c3dp
-         J7FUI5pq/SG82w++v3hK7Mj0AtxtJCY7vUZYBbfH+lqSJ82eF8bIMSpfcgT4Leul+PXW
-         h/YbwlwrJlgOFQ5KZTi/WdlZuiTKet9soBm5Lm1dq/6PniKvd5V0z7rMEzP4e5yz4g7E
-         ZeYWRhGt5v0kwiD7wT9VM554YTUiMksul0XQ7caTtKj5cQq4seNYZ32mPhVONPRTBrzp
-         M+aQ==
+        bh=X2vF0ZTfG1i1SDdYOoj+6142Q03xYI9W+0mIlQenLmU=;
+        b=c8JHN8XkPAGWjmhIYh+lH5F1gLhHs5piG0MiIVyqkOIqTSJCCYQUCXpiue/BCgKxGv
+         nebmkXt+N1ITJAedQ0nU5EAoRgoL/06Rtp54tXYeo1S3hHddeZBLbFyrg6h4LKECl/sV
+         DApnX0oRoI9Gub9rfm+mDZ+rUS3WUze/zAdUEMEVBOvhkU6pC7Y2t6Q/wrg4gCbaAlS7
+         1hubHj9/dAUOm11SMdnGOrpCaN3rxTxiffihbcAG2834MUVoZPRtpQxs2o6Y4ByCoZeP
+         XXL4qa+nJHEa+dCxrEB4emww6aytD1bApbskNGchWCnu31zIuvINs3gNqn9XCMjhiPAa
+         40Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729753; x=1797334553;
+        d=1e100.net; s=20260707; t=1796729755; x=1797334555;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bk1dyC+XOxb22FzR3COrWBjcl5U/yM0hWvBuWqQXf8Q=;
-        b=VtItW2JIgMZVk63VpRlKD310P1Wz6G9Gnzt3DCxp5iPkuzcQZM5w0zwKlN39GDr1aN
-         eQiW1yaA2/vZ6RnjpzkHM1TVNWK7YxUjBuXAeNVoxiOBAWndpZVen/fhBlB7ectsudJw
-         CKfuS6Ny4wFBQzGmfQXgI3DEywOvmoo52glA40PeXiobpzbJ3xcbMP0JW38PyyRvvN4W
-         mIX8/1cHtZn9HPKWzec4URx73I8mTqRV/z1920jm/KT9K7jC08oxAIMmyVzEzUeMd4Xh
-         xjfYMpu8dhagX8wiw2+08R4ERDcNs/RTPqf3AhZoMxlHFsYaauCO0i4hKwDE0cbLqc3+
-         XOzw==
-X-Gm-Message-State: APuU4Z9CZe2huESHHBRp+LqsSrwUTChTG10BTqyiZ/pS9kj6oxLE47cJ
-	yqtN/7h7+TymwpGokqY/+/meJlFxQrNa2W25mPQXnJtkvsOdWmWHjiWUNtIV2Q==
-X-Gm-Gg: AZFdTZeDyCTu7NZbUrOGweNukVML78jWLjbY3fNj4Suk45KOw8iGPHRk8sNZeWzy8j9
-	B0Nh9pnM7mCEU4e6Y5mogVD2JRTjuBfDjqrCL8VMjY/n35o7bn3WHvvRE2/llLTQGKNjn5/YbSK
-	mZGZhQdi2FBvCfYj1SThxMnYeXqBAymDYYszDCoXze3zxcLjee9qcTsess4kLWOdIDF+Ga2syj0
-	/vRNvQOQKh6lcPw5rlNLrlgx6V+FL3t9tBVIbqPhct4Kw6LvyL9NeG+4PSFM2KZoC6mQ6Ilkj0G
-	Ra4XaAOB3dg5ds4xEqHSdAR+geY19cPgwJXNKk79XLZnt4b38n60NXonuJIKJPtbLQtI1Kg3t4Z
-	H00pOnqTTUH3SJnd3JtvRFQHcs40zYfFWxddcRI7AjCKq67yYxPUM7RcPlp9lxW1nvvtixJtnfV
-	KKQvP2KsZtVf1X8CwOUiVN6R0KuYEg6uQJf5zGSv7p468Vb8P6sRHehJijUP86qxdhcjcbFs1YW
-	C+W7O/GY4QoFd1tTaIMiAUPpMNy1IMbKfJIFrqjN0EkyDgPY96032F0LLCF++OQLfGD2zseeVxP
-	L8PL2Bozo7XwFySJR50AlyE5lLCceI+fjFP71db4o0OklFjWEQ==
-X-Received: by 2002:a05:600c:8b67:b0:4bb:c483:ecaf with SMTP id 5b1f17b1804b1-4bbeb6fbf6fmr276521785e9.4.1796729753275;
-        Tue, 08 Dec 2026 03:35:53 -0800 (PST)
+        bh=X2vF0ZTfG1i1SDdYOoj+6142Q03xYI9W+0mIlQenLmU=;
+        b=FjVUMVYtjCt753B4dlpV+Q/IMl0B9rEtSQpOiZIvHS9Hva8F52Sz/8zFG/wYkmqtCy
+         0dAXxWMLTQWSRnu1Y4HUFrSVWQZ0cKf1XMVc8/HuLt/WbtcC2jfiTjrS2uAQQRrJ5irj
+         va5Cut20bz6ys33dgjlq2aFBdg3QcBw5hEpOFTAZQO073IIGknqRtpiLArI5L+GqykRU
+         4nRHoSL5URkopMzA0DrTOFFfuEzMzledb7S+K7EEF0puRnWB7y2CaAKU8Ob0k0nIVg/O
+         t2MbyhL/FQm6jiPfMflCZZ4xYtdBgqRm7ZflmVJHi8UN6SSK4zz7uzoqC3Cdt0Vv87c2
+         azjA==
+X-Gm-Message-State: AB4q+uEzxBGDF5ZB7Uc/+UGOs6CDgHcs5BZY6HWZKky8Z+jJnFt5uThc
+	hJeU8vt53IZwAe1LxQTMx0qOEbgFRknYbG9VdqHE5utJdLvmy5S3R73HId8rkQ==
+X-Gm-Gg: AZFdTZfU+8+IF1n2gE9QfXkdRXacviTxhVnzAOQ2xFSEU+9GP5HZYt2enHZ+PP6/9NQ
+	iilD8RWXRqf/CYDkZRICXAnqHXICU2Kbj4nwaiNpp+CGFnboQCffF7apU22HR8M7zsnQ8Ev623L
+	1kWYeMT3FBBERMJEUzV0w5UU1Yr6Ssw36T5gcRLsx+z3Yvo4HYNYsiU+guJrRCfv9UBKwKIFcAg
+	/lqqs9KuC2YZ+YGCyXfWV8/x8ji8+/Pm57t+doMaqJG75l+0U2LS/5Ri3xfwDsTdnDa2wQ2HbcN
+	rxTGQDuL5W+GwRZEIwyJDbJWpNUFloejkwPL7HfNa5JtPYAOc0QVAM9hb2c8bhsi9+yRgBOxJoO
+	cfLgCNb6L8NJpi95cz1sdPA5c1A48oc/gIBIsk9j/wEJXkyAYYM8xS2/xDxibxxKPuJ+eWsbCfu
+	orNqGlx0GviTJHPRNkXBSN8JARDMpG8ujDrldL3ciQ+abUiurAhWaSao6ClO0a+AhfcV6h7mNdI
+	K1vRX2QqjikNm4kXwSj+qoEd3DM6EgqW7MBP9ttLhJcWTaVM0pHSXm5Cc3genN3pyRTY1vifKar
+	NobdeIjknYQy4/21lgIjzFoCQLA0JKNbGwdZsnvtdvToQ3FNtQ==
+X-Received: by 2002:adf:f0c4:0:b0:48d:ff06:c626 with SMTP id ffacd0b85a97d-4d1eb12551fmr20815921f8f.35.1796729755011;
+        Tue, 08 Dec 2026 03:35:55 -0800 (PST)
 Received: from ubuntu26lts1.example.com ([205.147.30.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm31721268f8f.51.2026.12.08.03.35.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm31721268f8f.51.2026.12.08.03.35.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:35:52 -0800 (PST)
+        Tue, 08 Dec 2026 03:35:54 -0800 (PST)
 From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Johannes Schindelin <Johannes.Schindelin@gmx.de>,
 	Elia Pinto <gitter.spiros@gmail.com>,
-	Han-Wen Nienhuys <hanwen@google.com>,
 	Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v4 3/5] odb/source-loose: check object size when streaming loose objects
-Date: Tue,  8 Dec 2026 12:35:23 +0100
-Message-ID: <0170619868c8a7d086ff2ee8e19b85d3d11dfa96.1796728916.git.gitter.spiros@gmail.com>
+	=?UTF-8?q?Ren=C3=A9=20Scharfe?= <l.s.r@web.de>
+Subject: [PATCH v4 4/5] cat-file: use size_t for the length passed to batch_write()
+Date: Tue,  8 Dec 2026 12:35:24 +0100
+Message-ID: <f29bc0282fcca141a0e0989b0c21baad5d86de3f.1796728916.git.gitter.spiros@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796728916.git.gitter.spiros@gmail.com>
 References: <cover.1795069177.git.gitter.spiros@gmail.com> <cover.1796728916.git.gitter.spiros@gmail.com>
@@ -101,85 +100,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-read_istream_loose() streams a loose object until zlib reports the end,
-without comparing the number of bytes with the size in the header. So
-"git cat-file blob" on a corrupt object exits with 0, while writing a
-different number of bytes than "git cat-file -s" reports.
+batch_write() takes the length as an "int", but its callers pass the
+size of whole objects. On every platform, an object between 2GiB and
+4GiB gets a negative length, which fwrite() and write_or_die() take as
+a huge size_t. "git cat-file --batch" then dumps memory past the end of
+the object until it dies with "write error: Bad address". Larger
+objects get truncated. Blobs are only affected with --filters or
+--textconv, since they are otherwise streamed.
 
-Count the bytes and fail the read if they don't match at the end of
-the stream. As with the other errors in this function, return -1 and
-let the caller report it, e.g. "unable to stream <oid> to stdout" in
-cat-file.
+Both callees take a size_t, so just change the parameter type.
 
 Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
 ---
- odb/source-loose.c  | 11 +++++++++++
- t/t1006-cat-file.sh | 18 ++++++++++++++++++
- 2 files changed, 29 insertions(+)
+ builtin/cat-file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/odb/source-loose.c b/odb/source-loose.c
-index c157ad80d4..cfb2a35ad5 100644
---- a/odb/source-loose.c
-+++ b/odb/source-loose.c
-@@ -312,6 +312,7 @@ struct odb_loose_read_stream {
- 	char hdr[32];
- 	int hdr_avail;
- 	int hdr_used;
-+	size_t total_read;
- };
- 
- static ssize_t read_istream_loose(struct odb_stream *_st, char *buf, size_t sz)
-@@ -349,6 +350,15 @@ static ssize_t read_istream_loose(struct odb_stream *_st, char *buf, size_t sz)
- 
- 		if (status == Z_STREAM_END) {
- 			git_inflate_end(&st->z);
-+			/*
-+			 * The object must be exactly as large as its
-+			 * header claims; like the other errors below,
-+			 * this is reported by our caller.
-+			 */
-+			if (st->total_read + total_read != st->base.size) {
-+				st->z_state = ODB_LOOSE_READ_STREAM_ERROR;
-+				return -1;
-+			}
- 			st->z_state = ODB_LOOSE_READ_STREAM_DONE;
- 			break;
- 		}
-@@ -358,6 +368,7 @@ static ssize_t read_istream_loose(struct odb_stream *_st, char *buf, size_t sz)
- 			return -1;
- 		}
+diff --git a/builtin/cat-file.c b/builtin/cat-file.c
+index 8870a210ec..c846fe3116 100644
+--- a/builtin/cat-file.c
++++ b/builtin/cat-file.c
+@@ -425,7 +425,7 @@ static void expand_format(struct strbuf *sb, const char *start,
  	}
-+	st->total_read += total_read;
- 	return total_read;
  }
  
-diff --git a/t/t1006-cat-file.sh b/t/t1006-cat-file.sh
-index f2b24dd278..cfc0905292 100755
---- a/t/t1006-cat-file.sh
-+++ b/t/t1006-cat-file.sh
-@@ -1513,4 +1513,22 @@ test_expect_success PIPE 'concurrently written alternates are loaded' '
- 	)
- '
- 
-+test_expect_success 'setup blobs with bogus size in header' '
-+	git init bogus-size &&
-+	echo_without_newline short |
-+	loose_obj bogus-size/.git/objects blob 100 >oid-too-big &&
-+	echo_without_newline "much longer" |
-+	loose_obj bogus-size/.git/objects blob 3 >oid-too-small
-+'
-+
-+test_expect_success 'streaming blob shorter than its header fails' '
-+	test_must_fail git -C bogus-size cat-file blob $(cat oid-too-big) >out 2>err &&
-+	test_grep "unable to stream" err
-+'
-+
-+test_expect_success 'streaming blob longer than its header fails' '
-+	test_must_fail git -C bogus-size cat-file blob $(cat oid-too-small) >out 2>err &&
-+	test_grep "unable to stream" err
-+'
-+
- test_done
+-static void batch_write(struct batch_options *opt, const void *data, int len)
++static void batch_write(struct batch_options *opt, const void *data, size_t len)
+ {
+ 	if (opt->buffer_output) {
+ 		if (fwrite(data, 1, len, stdout) != len)
 -- 
 2.53.0
 
