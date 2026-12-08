@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723922;
-	b=Tkzo5eTw6tOFpgK1rwkS7p7FjdLaHyyzezxZiiLSBLn9uPo4lJo9+TKKr0aLJcDbYpMk
-	 4e4e1LXGEy6CUHWLbROVL/dFs9OXIg4cXCu5xNPc3B7P/Ery7hz8EorRVOP9fuIqZbKHX
-	 Hq0COiB19ETyF1C/0dhfp4DOmXbQRwR0L0m4ipOFoSJgUjDDJ2n0W4ae2Ti0wqRsDunwJ
-	 6G7EmggWvgU7pvDwT3Muj6QPwNUiAk/x49QU9TkoNzYnaFzCTE49SglXULvP5RTNImA2F
-	 jBXFLZJCTMOQi8eKnCE8umK7xIrcIYJBLy5DxrZZzbtWFXDiopaBEKBNWOPF99bXg0g==
+	t=1796723926;
+	b=bfcuq9ulwlhgniFPpKHKK12GB1fN4OswieDLoWlTFq0KF+IrURIkuj6v+WCyyv9ERsWZ
+	 Wl89Nomt4TWxUIsAWwWibdJklwIZZUOjJBf6znOsYdslXV6skOO5kmimYlAud/s8E2O91
+	 NRu/FQ2yd+5L5P28dWyoUot35pQJYIPxWiaKhjKrcuWvBQRsCreLLsJwRYDWjqK4hP8tD
+	 mvLsHlmssUgbzfNIbRX86zEIT9ssBBWAgAkKgmQA6ANka7ZY3BMac66je/um8ctG0IkvA
+	 8k9cRzFIIx911LpC/juOTzO8b4HBT50iwGnaJP/I5Zst1I/Fi/m8KtuUlw9SgvLr7qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
-	b=SqtVrOqiy7HPyFsknhme7Eu5azsGwLaeO6X4dzQO+IIVz1bj7l11g746iTtTPp1LeYsa
-	 01TsjqfhBFCco9GFcjE3/frtA7Q/msX6aqoAX2D9eTj3VOkbk7P3QoYu8/o1Zsr493+jq
-	 RRyly608aYNYYtKWIpj4qWQ7tNTTARr85t0HDePEpZCQHbo7rOqaX0UUXWBD4iCmY64LN
-	 W6vVVCLXq1H4CmYgjDj/TjjBbA2WfWbMmvP+tjDifFERvhP7n+yq6JJUWoPbJ/OBcwudn
-	 Eo2EaOt3waYHIzoBm/Fjd/P6OfA5ujQunBDk0y36mZpCSuZYWGs0iVOf9mmOsxyexCA==
+	bh=AG9SllvJfZHZkTRMs0wIug2LonnjtYWcvlGNvlDArpY=;
+	b=j3QAulbNcbyP7NN+guRAUBRbRJybH2DnV2GH7tLI8fdP7hRzknsTdsQ89+EmiZP25V83
+	 4++pdneoyWrUq5l6y1AF5nD7agVuknZh2QfnbN8nWwtoCJbJjn6AaXVdGLnJTN/Ju28yA
+	 uyZGQpwE4fIXSMloK8hiXjKijYTojL4iOHCeELL9LS96sohfwBwouij7jZwfD1uqEqD5P
+	 gEGQhlCZBixIZ3cYq9OwYG1ppmG6zy1zUrlAhnVqnojWL1Ta1pBWz0HUmEGkimhE8PKwa
+	 2DPmgFv7q30VoPV6h0fTs/5VCqBHEaHxkJAqOKB16lMlywOfalx+w5cCiLN+FsqcczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvrYX68I;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szj6MXnn;
 	arc=none smtp.remote-ip=209.85.221.44
 Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81F2606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81F2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFCD606A32D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFCD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvrYX68I
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo557749f8f.0
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 01:58:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szj6MXnn
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo557814f8f.0
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 01:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796723920; x=1797328720; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796723924; x=1797328724; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
-        b=KvrYX68IEOco1Ant7gkH7k2M2YS+bIIFUZ+i5esazXMdcYUtuP1oVBHjtyt4WhNiI8
-         GGZ0peMTn8JIT1EmimHgUOKb8IV9VjZUoYOIVjVxl6adPhThmodklM5WVUFFBLGB+0HW
-         WNHnAVNlJzP4WF3Y8suJdlOWDzFvPeDMFlpDJKWb2Xm5GCDfpy0kpFgOqRum+QKmEBNo
-         D25O/7aoiW5+rNrzRlITnVbzodQd0oJZmrc2UNujcW83P4KlkIB5LCr36pSL+C2x9bKs
-         DZdNzGpea8mqgNs94Uj82yzh/jAhcmZvSSuBtVlowYMwujZ6TEuy+QRX2l7rzib+2FNE
-         hlXQ==
+        bh=AG9SllvJfZHZkTRMs0wIug2LonnjtYWcvlGNvlDArpY=;
+        b=szj6MXnn1iImflSKRUgnRtQ8VOKdROelgOUng/zWNWGCEbeIFf9PXQf+DC0oHQhJqE
+         /h3dOg7M5mFDnd/9ZQzgl6hvnTYLLbnXbbX9dJ3r3LUvRa3ZtMIOxo7VUUqHM1Ip1epg
+         LDUsmIg6QTMSfzUNWiId6TSJQzu68GrlpjGIZBVZwBzvKSQmVkfTMJvDsjFteln18ipt
+         NnwU2kaqSz3ALpEEyVyiwmqD2DDr5TDdPOBu56jgoxHbmZrMq66kyQi15wZiFoIak6hX
+         vgEmllK9c1uCrxt2AvH/XODJCyr5VQrG7l7BTyNHco7Jb587b0981XDx/DzBlVPB9E6+
+         tjig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723920; x=1797328720;
+        d=1e100.net; s=20260707; t=1796723924; x=1797328724;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
-        b=kkgAQ+gq7WldMMxJPd6F+1zeiy9gfA1kmH7lsMezIV0kdz4VUr3hFUHYrBgZdWXPCv
-         EENA2nfZDShmOhO+hZhn1HzV1+7yiTJcRHhc28fHruz5ofJDnI9K5xbXD2o+OMsDDF+K
-         2jhGPm9fpdpgPKWfV3YydrOOxbKPxP8pclXBGR0VeDohpjlxo1pck3K0wfTfJ+KWN/si
-         nKu7tZES1wprJTgp6iLQ/o6UG8SamIMgMNqmJxJG3IIcaADuq4S/xd792lqp1bn6NbzJ
-         d2raJTH/YVCjGrzLOIzUUslx1XKR1HwK1lEVCWi6ZWPiyGznuTKRb7mt4ELv3g1KUoXE
-         URmQ==
-X-Gm-Message-State: AB4q+uEEhLyZP4WO24uP9f1mbynAWIJWsL1x3MMyxJqJrZ4f1Bs1XT6S
-	eHXvbXk0iTms1sIzc+dxqphm2lffZ/PjXOJCaCM3qh8Q8fh8w0lzve29HKYIsA==
-X-Gm-Gg: AZFdTZfRQBiZheu5USEpk5sokr+XN/I5yyi9HHaSK4DU0SFq/C/kwr5OLvLKoI0RiCv
-	0sc8RPGVTt+zF9r3Xhtj+bekV3Elz7Tpskb+1d3H4rS3/UzvAy6rPfGw9uoeIWbh3FH7VeYCczp
-	VN9dVQheV4z6iIiJgFSeLxkoLCCSRvAo4pvXX6zqBvF0zfmGMhxdrIMeoXhR5Gk4D5FUWn1JVyS
-	hXp8rZz2FaOgC8PvvoaLLH1ZnifNbuu9FRTzIr9PlkiHyEbcY4DXM0QzvqvOL55hWg3JWOfPLo9
-	aHAnXyjheWgcSobxQxT7yd5oKuUSn0tcU2wUUBT3ko2cZeRkrLCFiqflXE1Og4o8jgODR02UByL
-	Hv68grHjeNqt0xSYc34GYtgRAOsmK+Esd0Xyt/ClfhvIRVD7ezdFJ9iy01zt84FHJf2ucFuEWbh
-	c/3UyVlOzq9UDgrRUNvUOxsO09Ql/mHq19a/78n1UMh94+W4F2GzmZrwERaiZJN4IG0/QwwWKq4
-	w/rQNd6mPIWi1nDTQ2MSmvEDYGiE/knxlVtMDmfh/rbIWrc31m6wbgEEwwPTQ0BFmDaPm+Z2IE7
-	q8PpRTeZHihDMNKEtCQkucM1bAqgnA+OPqNOl3rtn6me+6dbKA==
-X-Received: by 2002:a05:6000:4615:b0:491:c392:1f31 with SMTP id ffacd0b85a97d-4dd83ddbaa6mr4660594f8f.28.1796723919867;
-        Tue, 08 Dec 2026 01:58:39 -0800 (PST)
+        bh=AG9SllvJfZHZkTRMs0wIug2LonnjtYWcvlGNvlDArpY=;
+        b=mP0KuC0peSy7oNMBG9i1ahx65uErZZF1bA+8eMhgaETaRD7EbwLHIgxsvR9GADQwQv
+         23hBuFWvY6X2dqQGE7/aGTeRVDsKn0ey22owqc62KqzvxV+GBcSC9LUL6xyYUAE6eKaI
+         G/JbpDGWPIsK1efQ90CcE3C0aknkXSoR8qW4GBxluIvvJ+2yv2DkwpuygQw54gOz5WSL
+         ELKq5LzzrootmXz2gc254AU2tHd0DRJ6IEi7FmL3XAACoilY7qGKcS3Hr/LMxkil0m4L
+         AdGokgdOlec4fmjVa4B4NgYzhdG6s7MkXBMRERpSo9y9tFiCFqygGvD7SWeB4h6PVV6z
+         g+WA==
+X-Gm-Message-State: AB4q+uHiqvSm0Rbjq3RAswB4cKWk2jT8hp7q/wMpkX90p+1LbHbc5QYU
+	aEYWri8zoN5+kXT4eAFxnGCmQ28i7uINcaDVd2Va4zmkS2u+l0rOOUQpikSUbw==
+X-Gm-Gg: AZFdTZf/KY2iIP9tQzhtDxWjyc6p0VMWbU/ta6K7WyUsxkmozPF0EtiSj9IeSdQtm1G
+	24MMz2eDTxAwXmbhnUSmApdvQE+ZeE/kspc/M5T88dE/rdsU/qq+mNUp3Zojb0MEGbl+PEXh+Ap
+	OySrH79hsj50HgMXJ7wv1mEoE8rJaRW0/3VYQy22ctsD/cCs68io/34/KNu5F7pURTr92NayXCt
+	MIFA10VAFhOKBYgBtFougtOYQef9wqu5gH7EPn65mBfxHT0Kged0gJ+ChSFpTW9AMBULai0r/Oz
+	xSwB7BCpoMXh/tfwtefxMRNJvdE/4i+ptPuOCfaySHvH1Novk12H212ESS73Fbjb8RilI3jeeW1
+	s5gXUHBO7UDbMVlKkaTB7cRfsIPbD0d7Dsi3Gcax0rrAL0+vAtCKdxBRaXLK28cMswsCRwmNGG5
+	mnSnPavWDYHdFC815H6/af0bGiNlSV3jtQcZ95qS580+JgT5JURIouGl1uQYtd4cTaCN+NOagmD
+	aeG12jvMcR1rh73F8iyg+rRayUv9+Xds17M9KLJpY+qQWlBwmQekAgdUcqtqORNGev5X6lq3KoY
+	Md12EEyiXMd4uumIFzdURoHb9Az0r3hEh2mjh9D4kKVcMAVNvg==
+X-Received: by 2002:adf:e001:0:20b0:490:1395:9b00 with SMTP id ffacd0b85a97d-4dd80ec0d69mr3065709f8f.10.1796723924361;
+        Tue, 08 Dec 2026 01:58:44 -0800 (PST)
 Received: from ubuntu26lts1.example.com ([205.147.30.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm30927630f8f.35.2026.12.08.01.58.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm30927630f8f.35.2026.12.08.01.58.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:58:39 -0800 (PST)
+        Tue, 08 Dec 2026 01:58:43 -0800 (PST)
 From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Patrick Steinhardt <ps@pks.im>,
@@ -86,16 +86,13 @@ Cc: Patrick Steinhardt <ps@pks.im>,
 	Christian Couder <christian.couder@gmail.com>,
 	Phillip Wood <phillip.wood123@gmail.com>,
 	Toon Claes <toon@iotcl.com>,
-	Elia Pinto <gitter.spiros@gmail.com>,
-	Shuqi Liang <cheskaqiqi@gmail.com>,
-	Karthik Nayak <karthik.188@gmail.com>,
-	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
-Subject: [PATCH v4 0/4] use size_t for a few more object and buffer sizes
-Date: Tue,  8 Dec 2026 10:58:24 +0100
-Message-ID: <cover.1796723455.git.gitter.spiros@gmail.com>
+	Elia Pinto <gitter.spiros@gmail.com>
+Subject: [PATCH v4 1/4] odb: use size_t for the length of objects to write
+Date: Tue,  8 Dec 2026 10:58:25 +0100
+Message-ID: <1a0fe5efdc656570c504c0303afdd91dee298f49.1796723455.git.gitter.spiros@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1793439137.git.gitter.spiros@gmail.com>
-References: <cover.1793439137.git.gitter.spiros@gmail.com>
+In-Reply-To: <cover.1796723455.git.gitter.spiros@gmail.com>
+References: <cover.1793439137.git.gitter.spiros@gmail.com> <cover.1796723455.git.gitter.spiros@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -107,214 +104,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thanks to Christian Couder, Phillip Wood and Toon Claes for reviewing
-v3.
+c6a4629e32 (odb: use size_t for object_info.sizep and the size APIs,
+2026-06-15) widened the read side of the object database API, and the
+write_object() callback of odb_source already takes a size_t. But the
+functions around it, odb_write_object_ext(), odb_write_object(),
+odb_source_write_object() and write_loose_object(), still take an
+"unsigned long", which on Windows is 32 bits while size_t is 64.
 
-This round only rewords the commit messages; the code is unchanged.
+Most callers hand them a size_t from a strbuf or from
+odb_read_object(), and the length is silently truncated. This shows up
+when "git add" or "git hash-object -w" runs a file over 4GiB through a
+conversion (core.autocrlf, on by default in Git for Windows, an eol or
+ident attribute, or a clean filter): index_mem() and
+index_stream_convert_blob() write a blob holding only the first "size
+mod 2^32" bytes. The index records it with the stat data of the real
+file, so "git status" stays clean and nobody notices until the file is
+checked out again. "git hash-object" without "-w" goes through
+hash_object_file(), which takes a size_t, so it reports a different
+object ID for the same file.
 
-Changes since v3:
+Use size_t throughout, including for the size kept by the in-memory
+source.
 
- - 1/4: say that size_t is 64 bits on Windows, and shorten the
-   paragraph about the test.
- - 2/4: replace the paragraph about what would happen if
-   MAX_XDIFF_SIZE went away with the actual reason for changing
-   diff_words_append() (Christian).
- - 3/4: the "git add" failure is about "text" files (Christian, Toon).
- - 4/4: make clear that the counters overflow on the common 64-bit
-   platforms, not only on Windows, and say what "check the size hint"
-   meant.
+The existing t1007 test for filtered files over 4GB only hashes them;
+add one that writes the object with "-w" and checks its object ID and
+that it exists.
 
-Christian's series "Allow merges with results over 2 GiB on 64-bit
-Windows" makes the same change as 1/4 in its 2/3; Christian said he
-would rebase it on top of this series and drop that patch.
-
-Christian also suggested EXPENSIVE tests for 3/4 and 4/4. I haven't
-added them: each would need yet another file over 4GiB, and 1/4
-already has one. I can add them if they are wanted. The cleanup of the
-existing t1007 tests he suggested will come as a separate series.
-
-Link to v3:
-  https://lore.kernel.org/git/cover.1793439137.git.gitter.spiros@gmail.com/
-
-Elia Pinto (4):
-  odb: use size_t for the length of objects to write
-  diff: use size_t for the allocation size of word-diff buffers
-  convert: use size_t for buffer sizes
-  convert: use size_t for text statistics and ident counts
-
- attr.c                 |  2 +-
- convert.c              | 24 ++++++++++++------------
- diff.c                 |  4 ++--
+Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
+---
  odb.c                  |  2 +-
  odb.h                  |  4 ++--
  odb/source-inmemory.c  |  2 +-
  odb/source-loose.c     |  2 +-
  odb/source.h           |  2 +-
- read-cache-ll.h        |  2 +-
- read-cache.c           |  4 ++--
  t/t1007-hash-object.sh | 11 +++++++++++
- 11 files changed, 35 insertions(+), 24 deletions(-)
+ 6 files changed, 17 insertions(+), 6 deletions(-)
 
-Range-diff against v3:
-1:  4961a1824a ! 1:  1a0fe5efdc odb: use size_t for the length of objects to write
-    @@ Commit message
-     
-         c6a4629e32 (odb: use size_t for object_info.sizep and the size APIs,
-         2026-06-15) widened the read side of the object database API, and the
-    -    write_object() callback of odb_source already takes a size_t. But
-    -    odb_write_object_ext(), odb_write_object() and odb_source_write_object()
-    -    in front of it, as well as write_loose_object() behind it, still take
-    -    an "unsigned long", which is only 32 bits wide on Windows.
-    +    write_object() callback of odb_source already takes a size_t. But the
-    +    functions around it, odb_write_object_ext(), odb_write_object(),
-    +    odb_source_write_object() and write_loose_object(), still take an
-    +    "unsigned long", which on Windows is 32 bits while size_t is 64.
-     
-    -    Most callers hand them a size_t from a strbuf or from odb_read_object(),
-    -    which silently gets truncated. The most visible case is index_mem() and
-    -    index_stream_convert_blob(): when "git add" or "git hash-object -w"
-    -    runs a file over 4GiB through a conversion (core.autocrlf, which is on
-    -    by default in Git for Windows, an eol or ident attribute, or a clean
-    -    filter), we write a blob made of the first "size mod 2^32" bytes. The
-    -    index records it with the stat data of the real file, so "git status"
-    -    stays clean and nobody notices until the file is checked out again.
-    -    "git hash-object" without "-w" uses hash_object_file(), which takes a
-    -    size_t, so the two disagree on the object ID of the same file.
-    +    Most callers hand them a size_t from a strbuf or from
-    +    odb_read_object(), and the length is silently truncated. This shows up
-    +    when "git add" or "git hash-object -w" runs a file over 4GiB through a
-    +    conversion (core.autocrlf, on by default in Git for Windows, an eol or
-    +    ident attribute, or a clean filter): index_mem() and
-    +    index_stream_convert_blob() write a blob holding only the first "size
-    +    mod 2^32" bytes. The index records it with the stat data of the real
-    +    file, so "git status" stays clean and nobody notices until the file is
-    +    checked out again. "git hash-object" without "-w" goes through
-    +    hash_object_file(), which takes a size_t, so it reports a different
-    +    object ID for the same file.
-     
-         Use size_t throughout, including for the size kept by the in-memory
-         source.
-     
-    -    The existing "hash filtered files over 4GB correctly" test in t1007
-    -    only hashes, so add a variant that writes the object with "git
-    -    hash-object -w" and checks its object ID and that it exists. Like the
-    -    other tests over 4GB, it needs EXPENSIVE and SIZE_T_IS_64BIT. Truncating
-    -    the length to 32 bits in odb_write_object_ext(), as happens on Windows
-    -    without this patch, makes it fail with a different object ID.
-    +    The existing t1007 test for filtered files over 4GB only hashes them;
-    +    add one that writes the object with "-w" and checks its object ID and
-    +    that it exists.
-     
-         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
-     
-2:  b27ef2a888 ! 2:  7314b20a22 diff: use size_t for the allocation size of word-diff buffers
-    @@ Commit message
-         Since 3c7a31204f (xdiff: use size_t for buffer sizes, 2026-09-30) the
-         size of an mmfile_t is a size_t, but the word-diff code still grows
-         these buffers with ALLOC_GROW() using an "unsigned long" (in struct
-    -    diff_words_buffer) or a "long" (in diff_words_fill()) for the allocated
-    -    size.
-    +    diff_words_buffer) or a "long" (in diff_words_fill()) for the
-    +    allocated size.
-     
-    -    On platforms where "long" is 32 bits wide this is not just cosmetic.
-    -    diff_words_fill() writes every word followed by a newline, so its
-    -    output can be up to twice as large as its input, which is limited by
-    -    MAX_XDIFF_SIZE to just under 1GiB. alloc_nr() computes (alloc + 16) * 3
-    -    in the type of "alloc", which overflows a signed 32-bit "long" as soon
-    -    as the buffer grows past about 700MiB. The result is undefined behavior,
-    -    in practice a negative size that REALLOC_ARRAY() turns into a huge
-    -    allocation request and a die().
-    +    Where "long" is 32 bits wide while size_t is wider, this is a real
-    +    problem in diff_words_fill(). It writes every word followed by a
-    +    newline, so its output can be about twice as large as its input, which
-    +    MAX_XDIFF_SIZE limits to just under 1GiB. alloc_nr() computes
-    +    (alloc + 16) * 3 / 2 in the type of "alloc", so a signed 32-bit "long"
-    +    overflows once the buffer grows past about 680MiB. That is undefined
-    +    behavior, and in practice a negative size that REALLOC_ARRAY() turns
-    +    into a huge allocation request and a die().
-     
-    -    The buffer in diff_words_append() is bounded by MAX_XDIFF_SIZE, so
-    -    there it is only a matter of consistency, but if that limit ever went
-    -    away, ALLOC_GROW() would truncate the requested size, and the memcpy()
-    -    right after it would overflow the buffer.
-    +    In diff_words_append() nothing overflows, but "alloc" there tracks the
-    +    allocation behind "text", so it should have the same type as
-    +    text.size.
-     
-         Use size_t for both.
-     
-    +    Helped-by: Christian Couder <christian.couder@gmail.com>
-         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
-     
-      ## diff.c ##
-3:  1617177880 ! 3:  efadb06246 convert: use size_t for buffer sizes
-    @@ Commit message
-     
-         The conversion code receives its buffers with a size_t length, but the
-         helpers that scan them, gather_stats(), gather_convert_stats(),
-    -    gather_convert_stats_ascii() and count_ident(), take an "unsigned long".
-    -    On platforms where that is 32 bits wide, like Windows, they only look
-    -    at the first "size mod 2^32" bytes of a file over 4GiB. The decision
-    -    whether a file is binary, or contains CRLF line endings or "$Id$"
-    -    keywords, is then based on that prefix, and we may convert the line
-    -    endings of a file that is binary further down, or not expand keywords
-    -    that appear after the first 4GiB.
-    +    gather_convert_stats_ascii() and count_ident(), take an "unsigned
-    +    long". On platforms where that is 32 bits while size_t is 64, like
-    +    Windows, they only see the first "size mod 2^32" bytes of a file over
-    +    4GiB. Whether the file is binary, has CRLF line endings or contains
-    +    "$Id$" is then decided on that prefix alone, so we may convert the
-    +    line endings of a file that turns out to be binary further down, or
-    +    leave keywords after the first 4GiB unexpanded.
-     
-         read_blob_data_from_index(), which feeds has_crlf_in_index(),
-    -    get_cached_convert_stats_ascii() and the reading of .gitattributes from
-    -    the index, gets the size of the blob as a size_t, but hands it out
-    -    through cast_size_t_to_ulong(), so on such platforms "git add" of a file
-    -    whose staged version is over 4GiB dies when core.autocrlf is in effect.
-    +    get_cached_convert_stats_ascii() and the reading of .gitattributes
-    +    from the index, gets the size of the blob as a size_t but hands it out
-    +    through cast_size_t_to_ulong(). On those platforms, "git add" of a
-    +    "text" file whose staged version is over 4GiB dies when core.autocrlf
-    +    is in effect.
-     
-         Use size_t for all of them.
-     
-4:  153463b531 ! 4:  6db46b3f11 convert: use size_t for text statistics and ident counts
-    @@ Metadata
-      ## Commit message ##
-         convert: use size_t for text statistics and ident counts
-     
-    -    gather_stats() and count_ident() use "unsigned" and "int" counters to
-    -    count characters and markers in buffers whose sizes are measured in
-    -    size_t. On platforms where size_t can exceed 32 bits, large inputs can
-    -    overflow these counters.
-    +    gather_stats() counts characters in "unsigned" fields of struct
-    +    text_stat, and count_ident() counts "$Id$" markers in an "int". These
-    +    are 32 bits wide on the common 64-bit platforms, Linux and macOS
-    +    included, while the buffers they scan are measured in a 64-bit size_t,
-    +    so a large enough input overflows them. A file with exactly 2^32 lone
-    +    LFs, for example, wraps lonelf back to zero, and
-    +    will_convert_lf_to_crlf() then decides there is nothing to convert.
-     
-    -    For example, a file with exactly 2^32 lone LFs wraps lonelf back
-    -    to zero, causing will_convert_lf_to_crlf() to miss the conversion.
-    +    Use size_t for the counters, which cannot overflow when they count the
-    +    bytes of a buffer held in memory. In ident_to_worktree(), compute the
-    +    size hint passed to strbuf_grow() with st_add() and st_mult(), so that
-    +    it dies instead of wrapping around.
-     
-    -    Switch the counters to size_t and check the size hint for overflow.
-    -
-    -    Triggering this requires processing over 4GiB of input, so no test
-    -    is added.
-    +    Triggering this requires more than 4GiB of input, so no test is added.
-     
-         Suggested-by: Patrick Steinhardt <ps@pks.im>
-         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
-
-base-commit: d33fd98df5ded28b9e01411e3a272517291825da
+diff --git a/odb.c b/odb.c
+index 4d4fc4a571..80bb8895cd 100644
+--- a/odb.c
++++ b/odb.c
+@@ -702,7 +702,7 @@ void odb_assert_oid_type(struct object_database *odb,
+ }
+ 
+ int odb_write_object_ext(struct object_database *odb,
+-			 const void *buf, unsigned long len,
++			 const void *buf, size_t len,
+ 			 enum object_type type,
+ 			 struct object_id *oid,
+ 			 const struct object_id *compat_oid_in,
+diff --git a/odb.h b/odb.h
+index 857637f980..a09748bdc2 100644
+--- a/odb.h
++++ b/odb.h
+@@ -634,14 +634,14 @@ enum odb_write_object_flags {
+  * Returns 0 on success, a negative error code otherwise.
+  */
+ int odb_write_object_ext(struct object_database *odb,
+-			 const void *buf, unsigned long len,
++			 const void *buf, size_t len,
+ 			 enum object_type type,
+ 			 struct object_id *oid,
+ 			 const struct object_id *compat_oid,
+ 			 enum odb_write_object_flags flags);
+ 
+ static inline int odb_write_object(struct object_database *odb,
+-				   const void *buf, unsigned long len,
++				   const void *buf, size_t len,
+ 				   enum object_type type,
+ 				   struct object_id *oid)
+ {
+diff --git a/odb/source-inmemory.c b/odb/source-inmemory.c
+index 75cf29fa9d..c13cffc805 100644
+--- a/odb/source-inmemory.c
++++ b/odb/source-inmemory.c
+@@ -10,7 +10,7 @@
+ struct inmemory_object {
+ 	enum object_type type;
+ 	const void *buf;
+-	unsigned long size;
++	size_t size;
+ };
+ 
+ static const struct inmemory_object *find_cached_object(struct odb_source_inmemory *source,
+diff --git a/odb/source-loose.c b/odb/source-loose.c
+index e6d908229b..e6a8782199 100644
+--- a/odb/source-loose.c
++++ b/odb/source-loose.c
+@@ -781,7 +781,7 @@ static int end_loose_object_common(struct odb_source_loose *loose,
+ 
+ static int write_loose_object(struct odb_source_loose *loose,
+ 			      const struct object_id *oid, char *hdr,
+-			      int hdrlen, const void *buf, unsigned long len,
++			      int hdrlen, const void *buf, size_t len,
+ 			      const time_t *mtime, unsigned flags)
+ {
+ 	int fd, ret;
+diff --git a/odb/source.h b/odb/source.h
+index 7b56f51b82..8daf5df31c 100644
+--- a/odb/source.h
++++ b/odb/source.h
+@@ -454,7 +454,7 @@ static inline int odb_source_freshen_object(struct odb_source *source,
+  * object ID and the compatibility object ID, if non-NULL.
+  */
+ static inline int odb_source_write_object(struct odb_source *source,
+-					  const void *buf, unsigned long len,
++					  const void *buf, size_t len,
+ 					  enum object_type type,
+ 					  const struct object_id *oid,
+ 					  const struct object_id *compat_oid,
+diff --git a/t/t1007-hash-object.sh b/t/t1007-hash-object.sh
+index 463b38f990..e76557981d 100755
+--- a/t/t1007-hash-object.sh
++++ b/t/t1007-hash-object.sh
+@@ -297,4 +297,15 @@ test_expect_success EXPENSIVE,SIZE_T_IS_64BIT \
+ 	test_cmp expect actual
+ '
+ 
++test_expect_success EXPENSIVE,SIZE_T_IS_64BIT \
++		'write filtered files over 4GB correctly' '
++	{ test -f big || test-tool genzeros $((5*1024*1024*1024)) >big; } &&
++	test_oid large5GB >expect &&
++	test_config filter.null-filter.clean "cat" &&
++	echo "big filter=null-filter" >.gitattributes &&
++	git hash-object -w -- big >actual &&
++	test_cmp expect actual &&
++	git cat-file -e "$(cat actual)"
++'
++
+ test_done
 -- 
 2.53.0
 
