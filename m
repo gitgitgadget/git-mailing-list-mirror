@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750096;
-	b=hB8m76oOdiImSy3ltWtFN/5Aqdp5lKtn3Go3M8sHEfLRg+FfU4gzpU+QO+trzgHVI7o3
-	 iGuL3eHpDzw0VyftjDPcY9Xrf0YRoZTuImcf2XsZMvCSDg9qZMY66VoPakJNLT8qX9u18
-	 0vbHsd9RYSQpjvORA0+wg2FxGzIeJqONxKPJG+TF/jPDDNObskFxAxtSDtCTqGX7lMPla
-	 p09WhVVQlOPz2vKqv3KWOmbr3cFXQyItyWlpDGl7ESZZtUxTRi/d7P/3Qd+vQidbD0Pjp
-	 5kzTk8pkHYa0hcHm39NQpWiIl7O1qDX0VF95Dn3q3h8+Uad8ElC+UgNmjgazSSUDbkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=ZzrK4y0bpQ1SioBQ6TdvIL1Dqza+acKZuLkUUQ+f6Lo=;
-	b=DM6Ox5bHyB1t/eQqIqBLLAonourLOQhTqPBT42TDR7tSglGOUlZuTPkMGSwhRBPYJYfx
-	 nEME/9pgBmdfEz66joa6ztR/xwKAeQvrk3cXkMSVLkQRfyWqAQVko1MuCFH2yZ6y0SfQh
-	 kw/csh0i9tETiPvWULF12jKRmU2qjCY3ebmna3+3+OjbDU4fN/WRlEA7YRPht2jEAQEFd
-	 bJaQl6S75X2zGVjVXg2yxOroJ8zL8rxLXo2U7+nPvo4F6FNKqRhd7bwMBcljDmAXo1Yck
-	 dHnwerXPoHTKsDUC0QF6LGd48EbdM5jskAUH4TGqJr53P8bUoClslBHV5otCKLCl/iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0e28Wid;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796753554;
+	b=pKjCqrQiR23wSh2QhJJvVCXFtA/Uu/IMs8Ia4RjxXdjKC+/bJM7wzTyBsLpHHrt1xL3b
+	 L08kP011dmmD4xYDj3pQtNoEOJzcB7t3YBEFgbCuECKON9WxUkyQuNxEGfBg/IiG4rWya
+	 TOpn5U8NU+5xCiRH9rko5+wf2+v+jW2tB/oi3B6AEfUp/QPeQGKzrD+gJ1Ti7wR7J1OIj
+	 gY0fVcKEi1qbcVtJdlEwHcRaDGBAKZD2kZOaUYZ2H1D6JYajXygAv1vs0pSMNKyEEsjVh
+	 4T/xcWDR1Kt03pjmS6z3kfKrHHAo92IVWMxSMuUwrTZJvOtgzesaZyz9y3cYIFIOTcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753554;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=3rn3WECICCptWWO7VGkpcJaH9DZ5s4fZiNUB0Xj+kXA=;
+	b=5IC2bA+3j7lCQEAVQtXleLcUYY0WPAhtPahIxBDiEttF/MaBjAEGyRCthsMivRX8jezR
+	 NmopxWHOOJhfuBZX6SfhSrkk7ZWWEvq6INkZdT4Cje51YQy5u9K7Xp7zbAZWbjOahE6bv
+	 BGrQ1PZO4IHDVf5YY7N8jJL7Y0Piry/6KtQ/1djPkIsocMQQ3bEyCbWvPiVyFem+45cXX
+	 q9Yo9zmJmIk8chl5B4vVf2Rw+wi5C5ZL2On/GwwBoT/xypf8y6cWs0WkLnXr44FYgvld/
+	 PGLrhQWysJBIF/7vARHjQAxqFT5jjiASqhOZrXhfWMza0u/VHeuA63fiS4SXehnikjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfPYQ9cO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A55F606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 18:12:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfPYQ9cO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796753554;
+	b=EU3DkICyXS0vkf4bIORoH9y4GnMLExosgWGw9VDqPFoQE7rnMe1IS12MjNA7+ixFQE4v
+	 vfasAzbDhcfFePXbTPXQjx96a6K1XC0q5hU//jMuvdPthw76ekcLuFRWPgfS+8JkEsLRn
+	 ri7snezPN+j1h22H66ypneSfUij+cS+z/NuiBWr5LbSp2uMbUqAvjC7cqsN46sHqvOj0o
+	 mvJBcnB2TiP3LHKyO/Mz/I3PsrLjA6ohtgG9iaNaIgukoxhuqEcL8ogxK/YXhAYes+g3S
+	 9W0TUWlcIcgpJZxWFAvy1KPuw1AmXJitiW94rZFvCqN7WGYtoIOphkqMow3DnTqM+HA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796753554;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:In-Reply-To:References:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3rn3WECICCptWWO7VGkpcJaH9DZ5s4fZiNUB0Xj+kXA=;
+	b=EG7+EoXBwrv6awKfyP4Fs4iLCFYamy4pKFyDYEaXVMacxDsIUMBmCzEEUHbRWLhlNlsR
+	 +q3WgF+dWq4eSxEbkrYfu2R91IgvMuF/FG6bQ1KyhRa05qyQB24WxvN299u+HB8oc7bHD
+	 WPq/FrPxmxltC9KmpRVtKQFh8p19m/dk1QciZOJllMw+kUGdJEQAh+R63Yq0UqiCAYo6D
+	 Lf022anjCQUd7qr0YX84/UG2l9cMGxTm9++Xxjv1MhXfeBwkZ3JKZdUxeHk3WY5QIPav8
+	 +F9W2cYxeWK7+pmuAISlpMWOrXK+HWFa/rMxYoNZrthRGS8EtNScpT3QmDAf3gML4kg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92460606A682
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 17:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92460606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0e28Wid
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b589050416so8686c88.0
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 09:14:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750096; x=1797354896; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZzrK4y0bpQ1SioBQ6TdvIL1Dqza+acKZuLkUUQ+f6Lo=;
-        b=K0e28Widdpikyiu5725gd0bCfEWsEPeF8T3ZMLPbF0X3dHgbfVKhfn4uAjZ/0kxWby
-         vXqr9/AeDUEqjF6ElNkGHljVxt7el3+LtL23jJONWGnl62gB8aIJ+w1agZkp+oTRLR3T
-         naVAlqmXzHo//teJNirX9VdYcGg7na4YXQShCVeTZGHfpnIKjcmwjLnTeH7wCC1A/TIc
-         pHqAB3kWFs8IcEwX7NJbLy8NDSa4psTNpLRY+q9Z0XxaavjIUFeXIJC8zxp55w76sRkJ
-         sRSbm/VTY2Dc/sgDqgsJHNB0iViiMn7aLUkT2WQQ+vl9p7yk5zgMrUxMOOT9wwUdMBlH
-         ibog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750096; x=1797354896;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZzrK4y0bpQ1SioBQ6TdvIL1Dqza+acKZuLkUUQ+f6Lo=;
-        b=JyIloifqzcT0kIsNeb+Q3k8M7tDj149KomFJOZCDJVVQ49/h4nG7FNurDuz9JmkF/X
-         2kLpJ2LFm0iSFuIIYn6VguVadgi52AhkDxM+Ni46xtlLZkzLfacAYS3eQccR4rljgXv3
-         P613I6Ut0t/ugvI65Cr/mHETUBsxu1WWNDO/JHe6I3cFPVyk1YcE8dZo2zdo6W0R+h2n
-         0VondcJoEeQotg8OQmFSjAKD6owoI3/8b4QRqgwSbRQPsR3bZ+fqidxxaBlLbCD7GhXm
-         Id7h/RGKHTfn52Yvxl8eDXky27npwOwtXrHiREZ5euR4maQTnG/q7kGCgsrtfOxpJAQv
-         UUwg==
-X-Gm-Message-State: APuU4Z/sLrONTnujsYgARfPbHfgLPWzPO+ZUc2uDtdSpmf0ofo6pc2Mt
-	EzPWhcUIrPBvxlSCJDQn2vdfgHtIkfTkivosLn23DDWQBrOTLYp1wvla41YXYg==
-X-Gm-Gg: AZFdTZdSWc9CaFytGloVRg/W6t26J29R8BLYbM31xSSLMAuBwUEczmb+ngimA+OUZCm
-	8MEpXEYOxlSyCqag08M63G5kuBPRlpMBfHQic6L0bGG0YwNmTbXYmOA6ursS1+9WA5+6RtHl4A6
-	GT4v2ajd2IKii9v4+2KrJM2FVGpWoMv6C7hnHmvGb1uIh2YD9JMsiHKDMH5gGd7bj4oGydlLGUw
-	ZnFXbPRljgpJTjrxSOw4L4TFmPhDpMo634aOUFO6vKsw9X6KQRtG8BdPAr9UbL8oBrGWj1NibZg
-	Fhch+1u8WltyPg7Nn4kqc+vcY8FnCT5+8B2sHWbHH7hK64KBliaZbGpfLiBuoLyJOzwXP8/+wEO
-	8A4t37UK0DH3i8VSAz5fc/pZnfU+N8DRwB3SCITs1CeJpYh3T23VhOucwcb/wcxutoApPA6qPEK
-	yxGoadz8JtYEF2PFO0J2J2C9bSTlQ5iYWHQAB4TUX0bTBhdZlbOTY2dliQQg8589ayyvRy0Bcch
-	EJicZX1pJm/lPQh/lfaFg0uqF2Tz997bZm5JpKtp0nhyYT1682Yg72glknl4XpeWuNYP86Aph0C
-	SBI5Uj/kLYxsCaAr7jltnFA93mbGWmDu3g==
-X-Received: by 2002:a05:7023:90b:b0:1b5:f6c7:1069 with SMTP id a92af1059eb24-1b5f6c71316mr2792168c88.15.1796750095385;
-        Tue, 08 Dec 2026 09:14:55 -0800 (PST)
-Received: from [127.0.0.1] ([52.161.180.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm41162672c88.11.2026.12.08.09.14.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:14:54 -0800 (PST)
-Message-Id: <7de5c116c89d08ca9282ee5efbc615e2afbcbe00.1796750091.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2514.v3.git.git.1796750091.gitgitgadget@gmail.com>
-References: <pull.2514.git.git.1796150994354.gitgitgadget@gmail.com>
-	<pull.2514.v3.git.git.1796750091.gitgitgadget@gmail.com>
-From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 08 Dec 2026 17:14:51 +0000
-Subject: [PATCH v3 2/2] tree-diff: keep saved base length as size_t in
- emit_path()
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C4041F00A12;
+	Tue,  8 Dec 2026 18:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796753553;
+	bh=3rn3WECICCptWWO7VGkpcJaH9DZ5s4fZiNUB0Xj+kXA=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=kfPYQ9cO6k1TzfnlEUsdloSyAeCtImc2r3nHog4m2P08a0GnHKz88GzFqq+XzDcLV
+	 wXG9gwTgqr+IAtF8hjmpvu6AYTJfNpwn++eMM0+OIaXSQri/q67aZctpCEMd+OFtBY
+	 O7pcqLyMqnu1hG/SdhNb/7tsUyrmjW4+pSJ/+l7WN+9zGLZcvLjyM/9B3n/ofKY68X
+	 sqcF3huIWpTAegKYJVmW/go1+WFkVw8k6ohZRVA5vZbYQ0F3f2ECs6V99vhbh4MsFJ
+	 qZyagOg4I9fMhdOp2vXZ/97L54NgWcBuWTjjary5TqhJYfaCFp6NsaXiLKAo8JgSaO
+	 19yDkxbvs35ew==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8F01E51460;
+	Tue,  8 Dec 2026 18:12:32 +0000 (UTC)
+From: Elvis Pranskevichus via B4 Relay <devnull+el.prans.net@kernel.org>
+Date: Tue, 08 Dec 2026 10:12:32 -0800
+Subject: [PATCH v2] diff: honor --no-optional-locks when refreshing the
+ index
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,38 +84,148 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-diff-optional-locks-v2-1-c8bcc406549a@prans.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBBEf4X07BpaRMCT/2E41HYrq6Yl3Uo0h
+ H+34N1kLi95MzMLxkjI4lTMIuJETMFnULtCmEH7GwLZzEKV6ihVWYEl5yCMKXv6Cc9gHgyds12
+ Hh7pF24jcHCM6em+rl/7H/Lre0aR1ajUG4hTiZ7ud5Or9f5gkSDC6cjllK5v6PEbtee8xiX5Zl
+ i/+8y+9yAAAAA==
+X-Change-ID: 20261203-diff-optional-locks-9fd99e458ed7
+In-Reply-To: <20261203-diff-optional-locks-v1-1-ca3fa3f08175@prans.net>
+References: <20261203-diff-optional-locks-v1-1-ca3fa3f08175@prans.net>
 To: git@vger.kernel.org
-Cc: Kristofer Karlsson <krka@spotify.com>,
-    Alessio Attilio <attilio.alessio@protonmail.com>,
-    Alessio Attilio <attilio.alessio@protonmail.com>
+Cc: Junio C Hamano <gitster@pobox.com>, Jeff King <peff@peff.net>, 
+ Elijah Newren <newren@gmail.com>, Elvis Pranskevichus <el@prans.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4309; i=el@prans.net;
+ h=from:subject:message-id;
+ bh=zfkCJwMQ1CrWBWbFsNgkUgws7J8vxcL2uxWjyOYiusY=;
+ b=owEBiQJ2/ZANAwAIAVA2MjqpipzsAcsmYgBrGEiQYlM35hO4oy0ZXAMTeaZaRiABWcXIHilLC
+ q5JIXFYwoKJAk8EAAEIADkWIQTBxwvgDTX/s9V480tQNjI6qYqc7AUCaxhIkBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwzLDIACgkQUDYyOqmKnOzyJhAAmfetD3dohGua0OjBaVwR0Qvb0BOAnuh
+ +XU87ktO8K5r8IraN6UHev6umUWLb2efc/WDsnWnye7y7EOISEwQPoQU05nQ2ZslpRsytkhJbos
+ nVK+Va9+mfEXb5VdVY50jxanSNlkE4OAeMxjIpTasSjC7cf370G0IjN+LDwaC27CvCYElXFNUe3
+ /HFvvj/xIocirJhdMa5xFqFIoEEUXEBGbNVX3ZE1lPwfPibKqAxVr1+WGasVQ4k3rS5KwNkxvbA
+ nsG5oORX9Rku3vDTwJmS2RzqUA17+txstNmygu+VQnTBq4RfMrdBqWoZ0KzT0qA+zfbk9S7nDwR
+ iHvAGraGi/Mkv8Z3czHzT2PeKYbaFmJnO+J60gHUX2tOp3bDARqXzavsWDSwAF8f2orJYFguP9Y
+ ismKUpPusKTRHJPi0qv7a4K1pETyzU18wwFzmCXkGWyXTI0jpQfRg7Sk3S2ziTKexTwgJdFsksm
+ ypZWkaoRp8t/jnG3kWUfcUdqlrlOebNS2+NTbtIAAWKUgtXzYRT3LzScEvEqe53lbbJO6b3m85X
+ G+a5Ud8ZEhaVfGnhcqCGIDksoqa9YrEm7RnBLP3ONi68beuP1/2wCO2CWm/w/TL+rs49zQAdAo6
+ 5Gpi/ygCGbCFWPK1+Y6eiJbp1+akjyS2WGfQYcngGBLHp8WqHzAw=
+X-Developer-Key: i=el@prans.net; a=openpgp;
+ fpr=DC5DF68AFF7AB9EFA5AD2E09C105B3AAFCEA6BB1
+X-Endpoint-Received: by B4 Relay for el@prans.net/default with auth_id=1735
+X-Original-From: Elvis Pranskevichus <el@prans.net>
+Reply-To: el@prans.net
+Content-Transfer-Encoding: 7bit
 
-From: Alessio Attilio <attilio.alessio@protonmail.com>
+From: Elvis Pranskevichus <el@prans.net>
 
-emit_path() saves the base path's length before appending an entry's
-name and restores it via strbuf_setlen(). With entry paths longer than
-INT_MAX now preserved, a directory name of 2^31 bytes or more can
-make the saved int length wrap negative and sign-extend to a huge
-size_t, aborting with "BUG: strbuf_setlen() beyond buffer" instead of
-failing cleanly. Store the saved length as size_t, matching the
-strbuf's length type.
+When "git diff" compares the work tree with the index and finds paths
+whose stat information changed but whose contents did not, it takes the
+index lock and writes the refreshed stat information back.  27344d6a6c
+(git: add --no-optional-locks option, 2017-09-27) taught "git status" to
+skip this opportunistic write, so that tools running in the background
+do not hold index.lock while the user runs a command, but "git diff"
+still takes the lock and ignores --no-optional-locks.  Fix this.
 
-Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+Signed-off-by: Elvis Pranskevichus <el@prans.net>
 ---
- tree-diff.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Drop the note in config/diff.adoc; the GIT_OPTIONAL_LOCKS entry in
+  git.adoc already covers it.
+- Refill the whole GIT_OPTIONAL_LOCKS entry, whose first line was
+  already overlong, instead of keeping the diff to the changed lines.
+- Move the tests into t7508-status.sh, next to the --no-optional-locks
+  test for status, instead of a new t4075.
+- Link to v1: https://patch.msgid.link/20261203-diff-optional-locks-v1-1-ca3fa3f08175@prans.net
+---
+ Documentation/git.adoc | 13 +++++++------
+ builtin/diff.c         |  4 ++++
+ t/t7508-status.sh      | 21 +++++++++++++++++++++
+ 3 files changed, 32 insertions(+), 6 deletions(-)
 
-diff --git a/tree-diff.c b/tree-diff.c
-index 38ac465666..2ffd1d1275 100644
---- a/tree-diff.c
-+++ b/tree-diff.c
-@@ -209,7 +209,7 @@ static void emit_path(struct combine_diff_path ***tail,
- 	const char *path;
- 	const struct object_id *oid;
- 	size_t pathlen;
--	int old_baselen = base->len;
-+	size_t old_baselen = base->len;
- 	int i, isdir, recurse = 0, emitthis = 1;
+diff --git a/Documentation/git.adoc b/Documentation/git.adoc
+index 1aa0608bae..1f463166fe 100644
+--- a/Documentation/git.adoc
++++ b/Documentation/git.adoc
+@@ -1040,12 +1040,13 @@ only affects clones and fetches; it is not yet used for pushes (but may
+ be in the future).
  
- 	/* at least something has to be valid */
--- 
-gitgitgadget
+ `GIT_OPTIONAL_LOCKS`::
+-	If this Boolean environment variable is set to false, Git will complete any requested operation without
+-	performing any optional sub-operations that require taking a lock.
+-	For example, this will prevent `git status` from refreshing the
+-	index as a side effect. This is useful for processes running in
+-	the background which do not want to cause lock contention with
+-	other operations on the repository.  Defaults to `1`.
++	If this Boolean environment variable is set to false, Git will
++	complete any requested operation without performing any optional
++	sub-operations that require taking a lock. For example, this will
++	prevent `git status` and `git diff` from refreshing the index as a
++	side effect. This is useful for processes running in the
++	background which do not want to cause lock contention with other
++	operations on the repository. Defaults to `1`.
+ 
+ `GIT_REDIRECT_STDIN`::
+ `GIT_REDIRECT_STDOUT`::
+diff --git a/builtin/diff.c b/builtin/diff.c
+index 18b1083e98..c70f93ba29 100644
+--- a/builtin/diff.c
++++ b/builtin/diff.c
+@@ -18,6 +18,7 @@
+ #include "diff.h"
+ #include "diff-merges.h"
+ #include "diffcore.h"
++#include "environment.h"
+ #include "preload-index.h"
+ #include "read-cache-ll.h"
+ #include "revision.h"
+@@ -239,6 +240,9 @@ static void refresh_index_quietly(void)
+ 	struct lock_file lock_file = LOCK_INIT;
+ 	int fd;
+ 
++	if (!use_optional_locks())
++		return;
++
+ 	fd = repo_hold_locked_index(the_repository, &lock_file, 0);
+ 	if (fd < 0)
+ 		return;
+diff --git a/t/t7508-status.sh b/t/t7508-status.sh
+index e10c961268..968d27cb19 100755
+--- a/t/t7508-status.sh
++++ b/t/t7508-status.sh
+@@ -1681,6 +1681,27 @@ test_expect_success '--no-optional-locks prevents index update' '
+ 	! test_is_magic_mtime .git/index
+ '
+ 
++test_expect_success '--no-optional-locks prevents index refresh by diff' '
++	echo content >diff-locks &&
++	git add diff-locks &&
++	test-tool chmtime -10 diff-locks &&
++	test_set_magic_mtime .git/index &&
++	git --no-optional-locks diff -- diff-locks >out &&
++	test_must_be_empty out &&
++	test_is_magic_mtime .git/index &&
++	git diff -- diff-locks >out &&
++	test_must_be_empty out &&
++	! test_is_magic_mtime .git/index
++'
++
++test_expect_success 'GIT_OPTIONAL_LOCKS=0 prevents index refresh by diff' '
++	test-tool chmtime -10 diff-locks &&
++	test_set_magic_mtime .git/index &&
++	GIT_OPTIONAL_LOCKS=0 git diff -- diff-locks >out &&
++	test_must_be_empty out &&
++	test_is_magic_mtime .git/index
++'
++
+ # The fsmonitor hook runs while status reads the index, before status
+ # takes the lock, and stands in for a user command that updates the
+ # index at that moment.
+
+---
+base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
+change-id: 20261203-diff-optional-locks-9fd99e458ed7
+
+
