@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723929;
-	b=DEOWe2i/QKzifqyGZIUyKZZeMJWJIbJWjSdYO1/9wjefLgO7yYRUJ7eFxjzHWbeqalzQ
-	 nFREqGqX/aX1IMk5x6lRQIrM//ZOenqrwBUn61uTZoMfTVlbEdrrFLWzTt9szlSGDXv7l
-	 Yss1IeR4/seXLk7ouwCrIcaaPqdRu4aejy3SGqaN7Zim4uVLjGQUzGl1XTjI7t0TSCf27
-	 Bh+P0c5aCjOOpTa+CuDGrtHbRYhTEPxphX2YjkNHmWtvSN8vOItMwsxwnASUfawMHzQs7
-	 nGkujLjc9Y2yE6OtvfJSckIzy7DLrugFK9m98GdsL08NR3bdhfQnXzjYWZga6QK+8Ig==
+	t=1796723932;
+	b=Qae1ziEubsvHbM39WvB/t+xOzEXSDZMlBrvkjhrEvgX0vVIQEdMkH29+F+/0Qt/IqaXG
+	 0bY7uhgjv33fhxOYaUzE7j065QyafAGh1X13IA+rMs4sxWGgh3MpHIw6NvRvdLNFrewmg
+	 tC8osf9aBDQzJmfW9h2gFitgid/ajoAMt1gAEEWIZPLKx3kR/jE3ZWQKCGnpnfLgOnPeC
+	 tYaiWESHJuBEn2wu1hBwEUVZVe7m3ZA2FcxQve/4KRH7+tUQZsYIjLqw/qLHrJxKeCvMF
+	 y3IbTrKNhsrEHh+dBo09SpymMs7NGXPamhabhB9er1QrwfD0Nj+86P5QhW+KQZwpJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J4ya+GWgczhsdRTja4/7rR5F+HiRxrSacRrYC5mkpqo=;
-	b=YNXrgG20lLeCezTOwL+BMp8XrkGoTwLmqN/F7O1w3pv8PokHx+PWYgssYqCEjUozdOc8
-	 86dk/AKx7r2D47pO7oenCJamDuzsca1UzN7nj4/ofgSjRTx1rcEt1eTIul4UVvLDFnF4C
-	 K+NfBqT4Ujn2mHSkMZsjtqXZToiXngL5WiX5oLT8m+jWXUgsz6rhklhhNSD5K0zqOWVsX
-	 y/FiVmvCqWVQ9tyXG2+fYoCtLoDTH6kGadSrtgqG3sdVZOGKZhZsJ8M8eTai3FStYvqGB
-	 emYX9ES9yw63nVHPdrQwO2R/pZ3uxZ2yVqeHgTC5MgdbHCMdvX2SGrBDUVSu2pyFooA==
+	bh=Ha+tTCDDL0EaLw1A4QXHvD71I1LpsdECBBu4ARkspuI=;
+	b=l/wPe/MEZ4E7aDxvAWNiHFH+f4aE6vZXITMrKDbI8v6s0hk4q3d4N2ZyS3eLnMNk+qLQ
+	 i+fAEobKv1Vsxud2EW6ASSTVWcmfOHMQdfsrg789jMdM5G58uAEo0B6MnPLnzeVNs5CRF
+	 0VclXEDqHqzDWtyW42D5+nhs8AprDh3xcXeVQd33UWM3tC+sx8UIu8pthiZ5n6nLSR6H+
+	 NrynkgKxphJdZvwr0ChgFrrp2QlzgbuPP2rGMK2udcrw59X9dhWOU19htIRXotrajNRmb
+	 eeZA8dNqnaOQSTUQYLoYq1z/B7hqg11AsLLlD9DtM3GazbiKhFENzngbyXurSE3UiGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvmLeC3T;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elpgP0Ey;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D86606A687
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D86606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40210606A336
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40210606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvmLeC3T
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso4409299f8f.0
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 01:58:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elpgP0Ey
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso36479665e9.1
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 01:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796723926; x=1797328726; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796723931; x=1797328731; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J4ya+GWgczhsdRTja4/7rR5F+HiRxrSacRrYC5mkpqo=;
-        b=JvmLeC3TEpx1hFTbUKBvxbkadFZbP7ruEZ8t2sRXZ0Zvz3YMZFq6Jje+ShL98ssJre
-         nKXV6p+HnOS0K/s3urs3xeEdBTalFOLTnGSwjPK83th2QcR7CaGBxXyp0Vo2aZk7EjCT
-         iySU73Eg8XUEWvtTsgdSFR5V2C87xJB5oGif2ZGrMl9WISXnDEbuAOf/xuSz5Lphcl3B
-         kPKuIV/cubV5BF50nqZN5WPlDFtJsNvhPYe0cMzx60d0KWLePQ72hwxJHYDt9v1WNCZ3
-         qggO4qeniLz/1eC22/bjfD2Y89+qsT3L76tGQnMHL9ctc5aXJRbQzUtIGRis7fFHkK4n
-         0Ifg==
+        bh=Ha+tTCDDL0EaLw1A4QXHvD71I1LpsdECBBu4ARkspuI=;
+        b=elpgP0EyOGTtggEF28afcZXDCTqgOibtb41Mv6XGZ3wkKETPg7h+pOweAF9n6ZJSx7
+         nvNEHjO8pmoK7+1UQEtQcRSoLVAmKFZZP0yNeH7k0KT8CpP7vVA3LoU5XT90yTBsup9L
+         G9i/7gTZsfJtSpfr8l7Otd2q/YNeR2di+50KJ8CLYIN+JG79JEqMdqIXlHWZRIP437Mx
+         YDh2VKLEC8dIeUJwwnk8OeMefOYs1YOGe/P3AsIoz4THU7zWqUqkna6wUtqJaT0cUCX9
+         QNA5TjDJCYxdy3b4pqDI/a8toB14L46qSvOlbTrgd7eDSRsLajx6nElfNwzPXdcI3982
+         BuxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723926; x=1797328726;
+        d=1e100.net; s=20260707; t=1796723931; x=1797328731;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J4ya+GWgczhsdRTja4/7rR5F+HiRxrSacRrYC5mkpqo=;
-        b=O83Em74OrHrzwOwxr+DdY323xd+ZLQhvpsnpFYA7rgI6o4CirKR0CUqp02xgWsE1Q1
-         0cslU9WukF6nytAFrCWS/pUj6nZ6ODl/olaoEusMaO4Z+UGuFpiKGpYa6BmmX2eua/h+
-         fGijTnupwwQJhJRMW6E2/1uzUM87uojoN9gnOvjtFptm/ap5nFxnslJEGFYOGp2st9sR
-         ICDrOJb5rOpsVMgQuDXqxCyOVYOQOgAG0NW+0p9nETbXSkLGFmGsBmnneGw7TRZC+onm
-         1UtSb0GJcJDZ6AVm0Vf8soyxErmDQ5NMw4Q/c9J0dOv2xXBsdJlaThTi3y2c+spFla+z
-         HO2A==
-X-Gm-Message-State: AB4q+uGQwRQEmBs1ekaod9T5ak7Rdya1EVMuno7teMecTk8YhMWT3U9s
-	nac4PPxjnHCJxb7WV+q9CmfIXe9OA5O9of2WAVUu+ayTRuZMQ6n7kOywk8L4ow==
-X-Gm-Gg: AZFdTZdSzSdJmRjsT0CSiUiIMYw1liK2LXfJThicsO3E4HF+S02R9qHTeNceFhRIwjL
-	T9tGUe7u5KzkhZfCGRVHK1h0ywoJjBBDUCDjgFIZAFmjbNeY1OqstY+nS9BhtGWPEdNLP66qX5s
-	7p7oXoctTc3Kl/7MG4xizpSuH/4w0pITEAYiSMIx+uwzjYctaNqwNdOYYmwSsgVGjvpQGT5b2Gs
-	kcVXE0AyxTDGgapQihCruz/1XayFuX4muSKqPiaF1cv2QNAfD/yl57bXZ4uTv02E4jZJsb4aHN3
-	z6IvL/4CTL9HGqoIp7I5aLHnDkGwalosMuo7DYzlKSCZcTwJaTqOvp6F7K6OpaPPWOlN9MuvkQi
-	/u1orP/+JOd9YFFhzrWqC1yFTANAE3AkwInPFIpQyETw9l3vTqgEoF0KLNldIlZWJD9sSkwuwiF
-	ixf3IPf8wxaYvInh0xUvPGaUKwvLxk8Jb2WSdlDakVXk6ppychwkksN/iBPkjOYRxZcfev01D1s
-	EsegnarCUB1+vpPFH+QSYoSzwLEc7TkOO951D3pgYH3dx3Hf2FabkIKZQDHg+tQR3gv4ou3SGxt
-	d1oE4c1qsZZ3gep745W5lJaQ9R0E5t/7S36MkVR1WG0t5gYzZQ==
-X-Received: by 2002:a5d:4389:0:b0:4a6:b87:d7a1 with SMTP id ffacd0b85a97d-4d1ec9188edmr20909734f8f.49.1796723926419;
-        Tue, 08 Dec 2026 01:58:46 -0800 (PST)
+        bh=Ha+tTCDDL0EaLw1A4QXHvD71I1LpsdECBBu4ARkspuI=;
+        b=xZkynIYpz8oreXZL4+VQ9yo3HGw7VbrUG9lwaebBpWH+/xrWax6cvYNCfPqBJ4POJa
+         n2Ua1J2Mf8fegVWRtunjoT+xX2W8kfMBNHn9zqVK9naxMrVK3htWW2s5zuBMIfWBJqNm
+         S+tZR4W7YKDR2sNUWiDcgTJ3FiSv+XqgNJCD1VAOz+wZOqz4DOhEIE7R0JeZyYyelWdk
+         daQr581BYOPDB/gaZi8isXFhnR7jxDnp7MaR3vjxh5N3ICau/9QH49DUFWJkCeZbTrt8
+         jWLcCJU8aSY/ItcW4XvV8TVs/ajlutpX6qI4V1XtTk1mh/MyPES76ysSNMMHJS8mzxH1
+         LK0g==
+X-Gm-Message-State: APuU4Z9voIbzc2po+pysMrzoFvJo/YY8u6kDwFXOo6HlF/QbRLiPz/te
+	slJs3/gu9ZVio6qqKLQUi59FkZQf8YIN9ZMiUAOfJ9yi70iBVQWXc9lGt5vMQw==
+X-Gm-Gg: AZFdTZdm64KJEXJP+RRT8hm1g3TXncJK2hSu7jDIZZK3Y2RQ77hhCaFYT5vYM/+gUBb
+	4zW+xVzizLSeh69yQEN3cRJLoDAYM9eu0+YvVpM7xz49yHMhoVxoph7y0poTHaWHm8i5Ou6lP8l
+	Uogn3jHdMtmNPuu5Q+KGwD8sHqryMIyFHhqAbDboWoOc8PQGA8Xf4ofw5V0aE/BoxtOF0TwEeSD
+	VIKm2Gl1POG1eA9QQHyxVVp17uXKfAJuW4lbWGwXh23pYN7FF2rLEOKCE4NikZGykY+4oUaOC/z
+	pFCqN7C+u9TvuOLfzOqCLkVgvLrJseUZeHJvptLqFuSd7WmdKA3ER9xRPw+dhnNIDRUcwdoKpB6
+	qEIDcnc7aElBeRXUuhvWFDQ0wUffvb2RVEoUgKduPBfx50xS7vCF+gBZH0E650cTh6wJ4YTobqx
+	r0kTVdIVqQM7Sa64KIWh2/ErdvQK/W+aJhm26TeVT/XwH7qQhiRQ8pcnpUWOurvjyRPYJWOU/zL
+	t50J/dCJXCDrQtfb1VlBt36F5s7lByPyc8a3udXM1ltl9zSoNxCy16cAKzxsam4tRFfcfj/Srx8
+	RbYlY+msLt33bVluUMUIOT3oagu74NmQdKhzZxICHvJwpsXNxQ==
+X-Received: by 2002:a05:600d:6504:10b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bbeb8f5c3amr184681135e9.31.1796723930530;
+        Tue, 08 Dec 2026 01:58:50 -0800 (PST)
 Received: from ubuntu26lts1.example.com ([205.147.30.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm30927630f8f.35.2026.12.08.01.58.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm30927630f8f.35.2026.12.08.01.58.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:58:45 -0800 (PST)
+        Tue, 08 Dec 2026 01:58:49 -0800 (PST)
 From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Patrick Steinhardt <ps@pks.im>,
@@ -87,10 +87,11 @@ Cc: Patrick Steinhardt <ps@pks.im>,
 	Phillip Wood <phillip.wood123@gmail.com>,
 	Toon Claes <toon@iotcl.com>,
 	Elia Pinto <gitter.spiros@gmail.com>,
-	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
-Subject: [PATCH v4 2/4] diff: use size_t for the allocation size of word-diff buffers
-Date: Tue,  8 Dec 2026 10:58:26 +0100
-Message-ID: <7314b20a228aba2f9d4a7d246ff674d2e0732301.1796723455.git.gitter.spiros@gmail.com>
+	Shuqi Liang <cheskaqiqi@gmail.com>,
+	Karthik Nayak <karthik.188@gmail.com>
+Subject: [PATCH v4 3/4] convert: use size_t for buffer sizes
+Date: Tue,  8 Dec 2026 10:58:27 +0100
+Message-ID: <efadb06246faf148f8332966f9c80b22aecb1d2e.1796723455.git.gitter.spiros@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796723455.git.gitter.spiros@gmail.com>
 References: <cover.1793439137.git.gitter.spiros@gmail.com> <cover.1796723455.git.gitter.spiros@gmail.com>
@@ -105,55 +106,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since 3c7a31204f (xdiff: use size_t for buffer sizes, 2026-09-30) the
-size of an mmfile_t is a size_t, but the word-diff code still grows
-these buffers with ALLOC_GROW() using an "unsigned long" (in struct
-diff_words_buffer) or a "long" (in diff_words_fill()) for the
-allocated size.
+The conversion code receives its buffers with a size_t length, but the
+helpers that scan them, gather_stats(), gather_convert_stats(),
+gather_convert_stats_ascii() and count_ident(), take an "unsigned
+long". On platforms where that is 32 bits while size_t is 64, like
+Windows, they only see the first "size mod 2^32" bytes of a file over
+4GiB. Whether the file is binary, has CRLF line endings or contains
+"$Id$" is then decided on that prefix alone, so we may convert the
+line endings of a file that turns out to be binary further down, or
+leave keywords after the first 4GiB unexpanded.
 
-Where "long" is 32 bits wide while size_t is wider, this is a real
-problem in diff_words_fill(). It writes every word followed by a
-newline, so its output can be about twice as large as its input, which
-MAX_XDIFF_SIZE limits to just under 1GiB. alloc_nr() computes
-(alloc + 16) * 3 / 2 in the type of "alloc", so a signed 32-bit "long"
-overflows once the buffer grows past about 680MiB. That is undefined
-behavior, and in practice a negative size that REALLOC_ARRAY() turns
-into a huge allocation request and a die().
+read_blob_data_from_index(), which feeds has_crlf_in_index(),
+get_cached_convert_stats_ascii() and the reading of .gitattributes
+from the index, gets the size of the blob as a size_t but hands it out
+through cast_size_t_to_ulong(). On those platforms, "git add" of a
+"text" file whose staged version is over 4GiB dies when core.autocrlf
+is in effect.
 
-In diff_words_append() nothing overflows, but "alloc" there tracks the
-allocation behind "text", so it should have the same type as
-text.size.
+Use size_t for all of them.
 
-Use size_t for both.
-
-Helped-by: Christian Couder <christian.couder@gmail.com>
 Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
 ---
- diff.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ attr.c          |  2 +-
+ convert.c       | 14 +++++++-------
+ read-cache-ll.h |  2 +-
+ read-cache.c    |  4 ++--
+ 4 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/diff.c b/diff.c
-index 6f92c97c17..7712af67a2 100644
---- a/diff.c
-+++ b/diff.c
-@@ -1959,7 +1959,7 @@ static void emit_rewrite_diff(const char *name_a,
- 
- struct diff_words_buffer {
- 	mmfile_t text;
--	unsigned long alloc;
-+	size_t alloc;
- 	struct diff_words_orig {
- 		const char *begin, *end;
- 	} *orig;
-@@ -2192,7 +2192,7 @@ static void diff_words_fill(struct diff_words_buffer *buffer, mmfile_t *out,
- 		regex_t *word_regex)
+diff --git a/attr.c b/attr.c
+index 0e63f1b6de..1acb4ef430 100644
+--- a/attr.c
++++ b/attr.c
+@@ -793,7 +793,7 @@ static struct attr_stack *read_attr_from_index(struct index_state *istate,
  {
- 	int i, j;
--	long alloc = 0;
-+	size_t alloc = 0;
+ 	struct attr_stack *stack = NULL;
+ 	char *buf;
+-	unsigned long size;
++	size_t size;
+ 	int sparse_dir_pos = -1;
  
- 	out->size = 0;
- 	out->ptr = NULL;
+ 	if (!istate)
+diff --git a/convert.c b/convert.c
+index 036506842c..ca5594cab0 100644
+--- a/convert.c
++++ b/convert.c
+@@ -42,9 +42,9 @@ struct text_stat {
+ 	unsigned printable, nonprintable;
+ };
+ 
+-static void gather_stats(const char *buf, unsigned long size, struct text_stat *stats)
++static void gather_stats(const char *buf, size_t size, struct text_stat *stats)
+ {
+-	unsigned long i;
++	size_t i;
+ 
+ 	memset(stats, 0, sizeof(*stats));
+ 
+@@ -102,7 +102,7 @@ static int convert_is_binary(const struct text_stat *stats)
+ 	return 0;
+ }
+ 
+-static unsigned int gather_convert_stats(const char *data, unsigned long size)
++static unsigned int gather_convert_stats(const char *data, size_t size)
+ {
+ 	struct text_stat stats;
+ 	int ret = 0;
+@@ -119,7 +119,7 @@ static unsigned int gather_convert_stats(const char *data, unsigned long size)
+ 	return ret;
+ }
+ 
+-static const char *gather_convert_stats_ascii(const char *data, unsigned long size)
++static const char *gather_convert_stats_ascii(const char *data, size_t size)
+ {
+ 	unsigned int convert_stats = gather_convert_stats(data, size);
+ 
+@@ -141,7 +141,7 @@ const char *get_cached_convert_stats_ascii(struct index_state *istate,
+ 					   const char *path)
+ {
+ 	const char *ret;
+-	unsigned long sz;
++	size_t sz;
+ 	void *data = read_blob_data_from_index(istate, path, &sz);
+ 	ret = gather_convert_stats_ascii(data, sz);
+ 	free(data);
+@@ -223,7 +223,7 @@ static void check_global_conv_flags_eol(const char *path,
+ 
+ static int has_crlf_in_index(struct index_state *istate, const char *path)
+ {
+-	unsigned long sz;
++	size_t sz;
+ 	void *data;
+ 	const char *crp;
+ 	int has_crlf = 0;
+@@ -1077,7 +1077,7 @@ static int read_convert_config(const char *var, const char *value,
+ 	return 0;
+ }
+ 
+-static int count_ident(const char *cp, unsigned long size)
++static int count_ident(const char *cp, size_t size)
+ {
+ 	/*
+ 	 * "$Id: 0000000000000000000000000000000000000000 $" <=> "$Id$"
+diff --git a/read-cache-ll.h b/read-cache-ll.h
+index 182fe0a08c..49c816f7d0 100644
+--- a/read-cache-ll.h
++++ b/read-cache-ll.h
+@@ -417,7 +417,7 @@ int chmod_index_entry(struct index_state *, struct cache_entry *ce, char flip);
+ int ce_same_name(const struct cache_entry *a, const struct cache_entry *b);
+ void set_object_name_for_intent_to_add_entry(struct cache_entry *ce);
+ int index_name_is_other(struct index_state *, const char *, int);
+-void *read_blob_data_from_index(struct index_state *, const char *, unsigned long *);
++void *read_blob_data_from_index(struct index_state *, const char *, size_t *);
+ 
+ /* do stat comparison even if CE_VALID is true */
+ #define CE_MATCH_IGNORE_VALID		01
+diff --git a/read-cache.c b/read-cache.c
+index 59c94d6e27..17692c3931 100644
+--- a/read-cache.c
++++ b/read-cache.c
+@@ -3554,7 +3554,7 @@ int index_name_is_other(struct index_state *istate, const char *name,
+ }
+ 
+ void *read_blob_data_from_index(struct index_state *istate,
+-				const char *path, unsigned long *size)
++				const char *path, size_t *size)
+ {
+ 	int pos, len;
+ 	size_t sz;
+@@ -3585,7 +3585,7 @@ void *read_blob_data_from_index(struct index_state *istate,
+ 		return NULL;
+ 	}
+ 	if (size)
+-		*size = cast_size_t_to_ulong(sz);
++		*size = sz;
+ 	return data;
+ }
+ 
 -- 
 2.53.0
 
