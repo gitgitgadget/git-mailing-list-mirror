@@ -1,120 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697871;
-	b=eSAOC5xTQRf+QhYewq8UDXDPYKJr3fEX1KBBI1NyoIKmhtDGH2h/UELV17Qpy1w3+EI+
-	 /r5MNzbwvWtE30BHYQvR4vsb/VINnL/8cD+9EoZcu7z6gEyvtdYt8bmg4SPoYiJKQ9ATN
-	 3jI0nJr8mSvzFVIqSQYBY9HVwPw/mAwWkR0bJpcrf4h/qqGsiY8qsiUC7+UavM6ZO9CwY
-	 AhiJERVnMiDVt10EGDS4Uxyydd0DrOAFVgQq+BVn37AoL4YdeYiBg0bXhbOU5r/sjXEbI
-	 sRSxghH2Rp2EMfRTzg67c3WAf0frwPsPga1gb5A1TjToRNxS7jtWszkIFY5eyDEhyVA==
+	t=1796698673;
+	b=lyzTqAKscwAw0MoYfnOyD+Zko6/KkmIIewFnZxWDRSvA0VTwEDSf0oFuksIuPI8Ph+iu
+	 mQHzasLqnXO7/ueYc+PhwoVerKTvVbDZgPiVT6y46uTB+0hlDc+Fy2FvIeiMEi2pOSVkL
+	 nCFGmqnL2tP5+F3Q1f20VORA6XKqRVWbstHY9dOvSfe5ac19Br2nOdf9rvnLSlLJCWPF+
+	 TVptPO8/pZPqqNlPnVxN/crjNIoY5Cp6Nmm6aLGkrXQaavk0pXjMD0XBrcqIsS8MtMXoF
+	 m44AXu7Dtv6/fq1BryCl3NeIapjwkeyuTQ4/5vvZ96oHDudodmCuTBeR/ew16cjkC7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697871;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=8X09B/jPRw+3g22LcLpsKPL49bazyRq62S+AawpyJDg=;
-	b=i95ZssIQ80a4R+IENaIDKVTlE8BVIZiM8wcsfVjnYW3DRF/uCP1n1uyNM+IQ2HyLmvYC
-	 PdLn9U7Eltio0vQiEvlqhlbdqSNv8kW1vCjngrYqi87YpPBwWVPHrKYA+F/VugIDYR/l0
-	 U81X8bJo++T3nCwB88jWVb4Mi2WEq9W5PObaOUKvu70hMQQfa2AnudgryU4t6lwmggD3U
-	 cO4opRO5lNFgtDyGutJGBwHUUBV6wlAdIAsluTENgLNBkrutBMsdHKrU3Ou2VkNoSLoK8
-	 vki21Va+6mbXoaxx0GMZoRcrZmEUJY4eMl06HZtMdVIMspYJFTxXucBcILVCoWNZC1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698673;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=2BSDRXkVmzFY5c6nbaUs/GZDAMElPSgFQQS45U3SS2s=;
+	b=c+VfxD+koJsn/z8+2w6iuuY/RGN38d0A58fQjVlrxzy8E4xVG8lFoVbhcZH6kWpYf0Uu
+	 ME5hwRzZFCcuH9v3HeeycNVlT0cEhV1EeHSPGm9r6vP2exEuP3EQOlCuA/1CYLcuGR01+
+	 Jst1svrRVaSwP6W36E/6ZJ2vfioEh4MWmQ9walb473cVf9e61A8K7qBmNPIhVAtSLZdr6
+	 8mhVxmzkNaJNNsb8oHN3509ZMRGxv5n640anJ3RblxXE5mAbyRUHouy7M3jT9X3rx2o15
+	 undn2wEkfXtz+hMWEr9/odIDjv4q7izrZplRG0lkb1PWUoLxMkByVWJq8Or+I1gH5Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=OIMhdwXj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sfKdcR9f;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dmarc=pass header.from=lfurio.us;
+	spf=pass smtp.mailfrom=lfurio.us;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=Zkm6jB4q;
+	arc=none smtp.remote-ip=157.230.60.252
+Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730FE606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 02:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 730FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81AD606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 02:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=OIMhdwXj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sfKdcR9f
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9703DEC0198
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 21:44:29 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 21:44:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796697869; x=1796784269; bh=8X09B/jPRw
-	+3g22LcLpsKPL49bazyRq62S+AawpyJDg=; b=OIMhdwXj6m80cyEngaGEycuoE3
-	SifBUGYF6qgt9jOSBQkCmZDMUp0NDv7uVPvsq2dUQwQzTiY3cbWZrSwOiQHg33ko
-	674TOy/DSRnvaAGsPcdmGmsTV+MP4wezptOh1d2gfVVwQhdQvatQfd5xZs9wquMf
-	oYEiNl5QdzeUcmEy6joIxo6/p1uhmELTmcPSy+TmT8mOG2ZFkD1OMOFnAgMANBRn
-	OAO5V5mNxa1avZBHMDyGKcat/VpaAUDCqW+4Rg9Irxbtr9+YCjM0tmLE+vuYQhtt
-	qjZBh+y++y4wKYgMDuokdVS7AYbWMZANTNNAfMZYXDsTQGcPZENqKZAkej8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796697869; x=1796784269; bh=8X09B/jPRw+3g22LcLpsKPL49bazyRq62S+
-	AawpyJDg=; b=sfKdcR9f6Ro7n+eXtrhJSXg/JH5cBIdpr7h2dLvkrx270KQIyvx
-	6XGJfzVS55Fb0gJgnkAmTqCI1CtwRe9vsu/sm1ncU3NJDqcg66FbJglpC/5NaLJ8
-	226faK4aSY6IHjpxl/4Qy7d4yMHBR5iNXaT4GMAfL3KAfdCkYqSnOSkehEV0PP6T
-	u8dWCtcdFLxyGkySKMV84taDid6pCP8KNNVDhiHkhojEt/B1iENdbTs2E++Zjt+6
-	sgj3bAJvZNWFOzNpNrxTHCVYCnYrklvAXyCOM7zGrFKrbQrxwJKz6DWcq7MoHQT5
-	RRrQVIrtp+zQ2JQjwZA/UlBuSeL2tpjbncA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796697869; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:TXS2kJVoCg62EsLoW6v7WtOeMwDKI60oIGE33ZeqWTEO4DG
-	TK8tORYdMIqrJsD1oc8kdFxJrgT/DMWLStc32Sjtq0UVXBJjnBSbsY0pMTNlie29
-	SXSsKnr4exaM3Gge/jdKTCAlGNxNrRFzIuOaOwdz2W+/o82MVO9SvILOEedM0X6Y
-	aP14Cca2tUWC+L9DjrdRwuNZvY1wBtqrNS/IXf+ukOXDBx5csc2Y/HhZpgMIoQHo
-	CAcSFBDW7qW7eN8Nb1riq53u1D5MeaQbBCO441m8gnpTro3HaU7EzUIIvGf/ihTd
-	rldZufsp+icnXtxxf4QcAykjbvFhN2r/2ekUZlg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:m2K5RMzLL0ImxH9uCjfXYmQLsAH/B68oSAbHvy0KchY=:DITb+niDiy9mutSPfMcfCwbClmFoYdPGZDBLkWamH0Q=;
-X-ME-Sender: <xms:DW8Xa787ZBLkCoI3MRtiKr_KRdieIXYT4lUl7er4lHrnvZT5tlFvyQ>
-    <xme:DW8XaxB6XHzO4UnTSGLup7QQUd0jJv3njuTUU0L5uaTOupd_dnQhAwCBX6Z2oVxng
-    ukyJF6WLr7LB1F71arbnM3E6dgxDXCRh9d3_Bmyz1u0MA3Ii73syAY>
-X-ME-Received: <xmr:DW8XawQoQNaGBuAN_Dl-ldp1akF6s7HRC88-KNTqiAAdqBrz9vRdMX5IRz-fy5HSX0BV2dtugKmjzrBcj79L-VqHu5bJ34F4bkcC>
-X-ME-Proxy-Cause: dmFkZTFs2hFX1invrm+Gv6oaL3+bK395w1XMoIWOrWcuT3LQW4ZBtd78IKyjMdclmR4gFz
-    ynRl8tcg6633BM9HNnIMzJAzqUa8+m8FLQb9lN9TGxahcwPfsxjarrW6dy+1EPnF6ViR+K
-    O4QRfeeB24DJ843IHepfNEMyeQzUTPqreemUh1YJNWgvrFA/uvpMbR9bya9IXtpF5nNYoI
-    L39YBbrg02HjhZitxZxhlD6MFOqkW0bKbvlKz8eRqYiPnDDG51XpV+3zNuS3S30V58XOFC
-    jSkOd5CYP8pn1Ja24IdR7fmztL2O7iHic8mZFcfNRnnW7PlKLUNRGDQ/iWTDxcA2iGkUNO
-    HWvxzFKhHtaCThI+BAaBYdvlfcmfSIHZXRcebEYyZkSk10COKEnQJzxl7S/eXftpy9C7bj
-    enhDxkPfeeEPBOczeB7SEq0w0EZWQyMpTkAsrPJCuAhhLSW+iwXBXAgepdYzC5oFmmVf39
-    OvXXraOxFEJ5A75R4R/sWH8jdGnMDtvVz2afPB4ilhwHGKVp+OlibsopKGr08hi49z+ZOi
-    T1DOddKXmm/BGdrFJT3v4qmUuZzDdC5GT6aq5wVdSjKLbcy7RqbDwW+mjqaLQMStn9t9Iz
-    yIDPpqa8JWAfZkA8DvpjVNXLXYuBUQvLdh7UsxFHOWK1PjL8Td7SP7cacx+g
-X-ME-Proxy: <xmx:DW8Xa4vAJMhe8d1MHvb0-p18GuJDRq-HuV4Agzfyy8znEo9SR0ZZsA>
-    <xmx:DW8Xa81Tz1TnUE3kgxW-V4Skr7BtAw6TZ4d4itRM43SH6YW-pyvYKw>
-    <xmx:DW8Xa5XgWmfQ-9CpSXYplYW-B2Who50tiuvDA2mzqnfAxZ24ipB11w>
-    <xmx:DW8Xa3JZF9I5uMw0PTURs8mkNRWgMB8xxFF24xUrczk5r4M8thJfhg>
-    <xmx:DW8Xaw1wVUJJx3GEy4z9AHGTbiu-yFHO3BxjultmfEF-g4VL5FdFXsc8>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 21:44:28 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Iliass Ayaou via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Eric Sunshine <sunshine@sunshineco.com>,  Phillip
- Wood <phillip.wood@dunelm.org.uk>,  Iliass Ayaou <iayaou@groupbees.fr>
-Subject: Re: [PATCH] worktree remove: ignore status.showUntrackedFiles
-In-Reply-To: <pull.2354.git.1796687119147.gitgitgadget@gmail.com> (Iliass
-	Ayaou via GitGitGadget's message of "Mon, 07 Dec 2026 23:45:19 +0000")
-References: <pull.2354.git.1796687119147.gitgitgadget@gmail.com>
-Date: Tue, 08 Dec 2026 11:44:27 +0900
-Message-ID: <xmqqbj6wze2c.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=Zkm6jB4q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
+	t=1796698671; bh=+3DFFSbdYjZOKDqJ+6vPUik4SeaIG7qm0vlI2ckbK54=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To:From;
+	b=Zkm6jB4q6+OHS2xHdcTLVCRiTBsVUAvAif7zQriI3jdk2XGj17M44CHPEELzysLFP
+	 fFtlAtmBJrOWqW5fsW57bUidchh3mGWaqW6+/LOZ3b7mTbBp49BzVskFxrVwFE7Ocg
+	 VDvuVRldJC2Ct0IOUNs/MRjZggIO1psaNRVPlG4I=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id D91E76419C;
+	Tue,  8 Dec 2026 02:57:51 +0000 (UTC)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,100 +49,59 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 21:57:28 -0500
+Message-Id: <DNF0IKL0B0WY.1OQPA4G9CW9TR@lfurio.us>
+Subject: Re: [PATCH] doc: gitignore: rejoin related paragraphs
+Cc: <git@vger.kernel.org>
+To: "Junio C Hamano" <gitster@pobox.com>
+From: "Matt Hunter" <m@lfurio.us>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261128071613.3386188-1-m@lfurio.us>
+ <xmqq4id0qlze.fsf@gitster.g> <DN7KWQHLF7Q2.84SK0XQELPSU@lfurio.us>
+ <xmqqa4mif1s0.fsf@gitster.g>
+In-Reply-To: <xmqqa4mif1s0.fsf@gitster.g>
 
-"Iliass Ayaou via GitGitGadget" <gitgitgadget@gmail.com> writes:
-
-> Relying on what the user's "git status" shows is not safe here.  The
-> variable controls how untracked files are displayed, and
-> git-worktree(1) says that a worktree with untracked files is removed
-> only with --force.
-
-Very sound reasoning, very clearly described.  Very nice.
-
-> diff --git a/builtin/worktree.c b/builtin/worktree.c
-> index 77ecd0f71f..af104c6a21 100644
-> --- a/builtin/worktree.c
-> +++ b/builtin/worktree.c
-> @@ -1360,14 +1360,9 @@ static int move_worktree(int ac, const char **av, const char *prefix,
->  
->  /*
->   * Note, "git status --porcelain" is used to determine if it's safe to
-> - * delete a whole worktree. "git status" does not ignore user
-> - * configuration, so if a normal "git status" shows "clean" for the
-> - * user, then it's ok to remove it.
-
-Funny that the above claim directly contradicts the goal of the commit.
-Even the author of the above comment ...
-
-> - * This assumption may be a bad one. We may want to ignore
-> - * (potentially bad) user settings and only delete a worktree when
-> - * it's absolutely safe to do so from _our_ point of view because we
-> - * know better.
-
-... admits that the assumption may be a bad one.
-
-> + * delete a whole worktree. Untracked files and changes in submodules
-> + * are asked for explicitly, so that status.showUntrackedFiles and the
-> + * submodule ignore settings cannot hide them.
->   */
-
-OK.
-
->  static void check_clean_worktree(struct worktree *wt,
->  				 const char *original_path)
-> @@ -1389,7 +1384,7 @@ static void check_clean_worktree(struct worktree *wt,
->  		     GIT_WORK_TREE_ENVIRONMENT, wt->path);
->  	strvec_pushl(&cp.args, "status",
->  		     "--porcelain", "--ignore-submodules=none",
-> -		     NULL);
-> +		     "--untracked-files=normal", NULL);
-
-In the longer term, it may be better to list the options like
-ignore-submodules and untracked-files (but not the command name "status"
-itself or the "--porcelain" option) one on each line, i.e.,
-
-	strvec_pushl(&cp.args, "status", "--porcelain",
-		     "--ignore-submodules=none",
-		     "--untracked-files=normal",
-		     NULL);
-
-and the way the original placed NULL on its own line may have been a
-good starting point for that.  I would not personally bother for this
-particular patch, but if somebody comes to add a third "no this should
-not be ignored either" option, I *will* demand that the code to be laid
-out like the above.
-
-> diff --git a/t/t2403-worktree-move.sh b/t/t2403-worktree-move.sh
-> index 69768c1207..fc3d4b26c9 100755
-> --- a/t/t2403-worktree-move.sh
-> +++ b/t/t2403-worktree-move.sh
-> @@ -175,6 +175,12 @@ test_expect_success 'remove worktree with untracked file' '
->  	test_must_fail git worktree remove destination
->  '
->  
-> +test_expect_success 'remove worktree with untracked file and status.showUntrackedFiles=no' '
-> +	test_config status.showUntrackedFiles no &&
-> +	test_must_fail git worktree remove destination &&
-> +	test_path_is_file destination/untracked
-> +'
-
-This is not a new problem, but if this test fails to correctly fail "git
-worktree remove", that will impact the next test that expects the
-'destination' worktree to exist when it starts.  I suspect that this
-test, together with the one before it that also expects to leave the
-'destination' worktree unremoved, should be fixed in the longer term.
-There may be other tests outside the context of this patch that can
-break preconditions for later tests when they fail, but I didn't look
-beyond the context.
-
->  test_expect_success 'force remove worktree with untracked file' '
->  	git worktree remove --force destination &&
->  	test_path_is_missing destination
+On Sun Dec 6, 2026 at 6:05 PM EST, Junio C Hamano wrote:
+> "Matt Hunter" <m@lfurio.us> writes:
 >
-> base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+>> The thing that got me to prepare a patch in the first place was the
+>> jarring experience of reading (5) while bullet (2) was falling out of
+>> prominence in my brain, due to being multiple paragraphs up at that
+>> point.  Though, your suggestion should make _this_ better as well.
+>
+> The rule before the trailing slash got in the picture was a lot
+> simpler to explain.
+>
+> A pattern that has a slash anywhere is relative to where the
+> .gitignore file is [*1*].
+>
+> The trailing slash is only about marking the pattern to match with
+> only directories, so it would not affect the above rule.  But
+> because we do not explicitly say that the trailing slash is not
+> really a part of a pattern that matches the pathnames [*2*], we
+> ended up with a rather awkward phrasing in these documents.
 
-Other than that, looks very good to me.
+That makes sense.  And yeah, maybe the phrasing around trailing slashes
+could be made clearer, though I don't have any changes to throw out at
+the moment.
 
-Thanks.
+Thanks for this bit of historical context, as well as the review(s) on
+this simple patch.
+
+>
+> [Footnotes]
+>
+> *1* You can draw a distant parallel to a comparison between
+>     "bin/hello" given on the command line (which only checks the
+>     ./bin/hello file) and "hello" given on the command line (looked
+>     for in the directories listed on $PATH).
+>
+> *2* An entry "a/" in the .gitignore file matches a directory "a",
+>     even though the name of the directory does not have a trailing
+>     slash.  We could have used a different notation other than the
+>     "trailing slash" to mark a pattern as "matching directory only"
+>     and it might have been better, because there is no way to mark a
+>     pattern as "matching non-directory only" as things stand.
