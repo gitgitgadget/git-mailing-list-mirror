@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738820;
-	b=d4NWxb305bp1jnXPnn4lLe3qqscTrfg9McFUy1Pn7h73EVNciF4Dw7PUW7lhsnpugczS
-	 CH678Siw+36K6pJ1QmxCEP9BTpGwnVbodqww+yD5FsUymJEQ4s2mvHnDR601zI7B5uP7d
-	 mjNmhKbghNy+A0n4ww0EcwKw+rPIBEEVSi4UZnfOummSlHcJXAvmbWb0oUkksNU/jTihF
-	 OxEVH4c+Xah7kE3lMzL7lWGkHuIdFKmcEkMLMJDLjZuJB202J+Gc9QGfC9xlx0iiJnHRC
-	 jCxGA2PH7lyCT50kepbPck1eDGKGGGneacsKrHoaRdvAhh19f76aUx9sq6CsmhojtCA==
+	t=1796738840;
+	b=HRN5FN1XC2+sSSG0mpFLj3x8ecnnEfCdSe16Gh6smb//hTMBbBmPONgYpyNgE+UV7Qyg
+	 DZwlWMhAm0pYRg+hHkxshnURvP+GyCY45WgmN8/6BJAjgatuCDd7WrdkOvzBB0jrdINVe
+	 DgaNaa3mgSEGhPqB39iILi8R6fZMoCSU4tYtsRtRAL0nA5GjbY7nqXBMjkOSF2dbF+bvJ
+	 exkaQXVQx5zBvL58Yv3mM3/TDDA1L/KhraMevZa7to4+t8XWA5AVjYxjWBPcPEj048wkS
+	 bdjg8Bpf2ByTsYXHpVTt/teW1PeohlncaNJXr90OHfRmy/PuloPZzCdEWu5nhrJ9KdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738840;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=Yb52KfDLpi2z9NcNKGnEXRJksToIh5oIt8V4oV66xRY=;
-	b=d2+N0MYodxN5ReNtK9GWS6LqCVSphWnHwlZdBBm28Ocs45f0XwdrvWjqZWm5hfTdoayx
-	 fjT1AkaaAprowC6K/vdNbCyjHWgfMVOn6MIzs6IBQGJI/jYYzLB9xZjXDO5ZldMhScUWB
-	 17O9xhvknrgN0CjoZNnaLcwNxPkw3fNWtLFf3gHGzuWtl82MeBXBI5EIaprhzJ3+/NGvP
-	 W72ZshN3TDT7OeQc3fy5idpdlWcN4KVvBTLpB2B0rkPvmQ6/6UOhdtb4GErqjNcz3Jfrz
-	 LHRSSPQkAD8bZuisTnpmIIdQniZubsbxE9CdonKTeoiB8sevAFHNS4ANvzxoHr/pfHA==
+	bh=FJXGi0v2/gZRybdcsLq59JmiJLnAizH0LL77Bt3LEDY=;
+	b=4aW6r5U9UbtOxOeZoPQM0DD7RH3HohZlm8MAGJvQhh9YTQ+i7ikKZ6M7N9lq80P1DOjJ
+	 QJnM6OalCvfUdAURSIlQYVFrL4E2+s/iFeGSvHLmesWlIuaIEe982Jmy/XAwUMEoir/iI
+	 qpCKJ2UxQ5QjAjnfqox2jO1Ch91WIBC3lq3XmyVkhCTQelB3SH8yQXNKHfqpgxFOPInux
+	 Ppq8hz50+lT8thPE+IZfUwGxyyRBF9mUPF3DdI4Dh27qDz++i+ml2VFL4S9fW7C4fYue4
+	 +vPaTksv/+RVbNzBmNyMlOn6SVsgYS1l+rpjAEXjDsmW78Am0XAXfjFPHvscLTMIQqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nezNOGa5;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJaUZWYB;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50D5606A688
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 14:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50D5606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F53606A6BB
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 14:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F53606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nezNOGa5
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94962d80d34so287081385a.2
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 06:06:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJaUZWYB
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-6d68de53053so620019eaf.0
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 06:07:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796738802; x=1797343602; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796738834; x=1797343634; darn=vger.kernel.org;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Yb52KfDLpi2z9NcNKGnEXRJksToIh5oIt8V4oV66xRY=;
-        b=nezNOGa5qVtAJCiNhGdkL0evTTFysE4m/aa/EYPbPMT4NYKXkIWS80DDug1o1cwbH5
-         CKXzOye9mrKOUSB1I/xgKwBw3ZK2plFccn/Z/U3sLE/DMEfPR7oKEnnIhV3BSSJykqsQ
-         4UtIy7RbNLrzZwkInGy77ldjhJytgbCM39NQ792YrBD7UgfT5wOZDFdywEo4JDebuSJ3
-         QKnPFIUYNXvoYHBQaYWVbrxpiN8mA94unN1XiqsORl27Bvmyum2GdPsgf8ZMwy42TLr9
-         tfeofrYLgezLo8gYMaTS03fhMrj/APlebBhdbnTZa9G2ehO3OTKxsn/FUZDRhUyPx0pF
-         Urqw==
+        bh=FJXGi0v2/gZRybdcsLq59JmiJLnAizH0LL77Bt3LEDY=;
+        b=JJaUZWYB44zDSYd21ef3ZfrIkBpXOx2WgjlxMq3oHdTFhTlbTsczXynFBqVq3NGfTG
+         SC5nn0bkbOjkdmTaAyajcDdHdOTaE7FFNhtHS8Mv7wIu8K7p6G7K4eajeP5o0LVgKjYU
+         JwASSCzlJNrwp+IO5VUhIWFWQvPpDu4I5VEyDuGQqAdy/uCA5XB6sk+OhaxjVXxHgeg0
+         v2mKVDpFGmLluABa+W/NBpE8pzKaM3fpNL2Llxktr3Tyb5tSpfq5Z0hxgX52RBEqbBaX
+         l7ZPrTkhoRh7eK+eqZnKtVllk5xPDabJO8DfkgEY5cE54rSOapLCBaiRCE0KvO41YIvp
+         X4Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738802; x=1797343602;
+        d=1e100.net; s=20260707; t=1796738834; x=1797343634;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Yb52KfDLpi2z9NcNKGnEXRJksToIh5oIt8V4oV66xRY=;
-        b=wJ9gkpHtKXb0frVgusvjUMAmkB8nSJA9E53TQDvi68YgvIqjMDmfa950Jkn2WaywYb
-         9a9aSAtbVjRi/YAJol5BjdpMuA5ar3hZTNrFUI2Vg80U72OFoSZc6nOHcL/43eQKOjGL
-         8i4ootf/9EgIoeoYjfxvmK8ZxTxGxd8ExrCPFgPqa2x98N1GkRykqkk2QZxhuWIwAdUV
-         qMgpGfEqr1o8vmqvvDzmlHxkN99rGMzaXdLjidQNljAP3hhudOqpBXiAqosagyw/GSD4
-         2P3i4TqXQXMIln0cpRhEdlcZeZZ0Hdnzmx3wAGxjA5cgayK6vJNm9RzKAVKLStHUWu+f
-         Palg==
-X-Gm-Message-State: APuU4Z+fWRuGTYuYttYX9vHlIaL+6mmMEdhZzHngM0N/Xg+zjm1yp96C
-	R6r8Wso/2EQr4XCUrZDHOidcWxILpiB28mPbLUiq4X1xHumOgngqKK6lBQodaw==
-X-Gm-Gg: AZFdTZfomoM+dDg+gjwBOCudp4rYNVELz2r0QMdFxqJ6/s/74awSFBqrAWf0O+B1YRN
-	YluzHqAfwo39b/0swD1hNJfLJQuHcygOOOXadSENoyzaSXH5VDrpEvGyk3TI9A7my7y2qV0XBco
-	mTekpbQLlvWvbb2GP4J0P3+7xaKHi825xiAYbX/wDW+WVIBW8Rralz+DhABStXxDpE56/GmOeGT
-	OD/HlyYrsghrWIgb8u94c67H8Vit3hlkEp3+afxlmNkMnvnAerfRT4seofqxGB7t9W96OEaUhNU
-	H9DojVhcsR6Gw5xLaxB76ipflL7ecjvVYPm5VQsUPV5HAoLq16pkH/ej9+DSp51X1JZGUBJ/Kxo
-	WVou7pLjTalQhySrDqTO76dPUS8K7+70BAVgxiqw2HuZVC4VQjBDnB/SFvB2kb4lSBbAfRGNl9q
-	vbMTcNGOEL/2LG3l7TP0iIS/fc3G+Ht/8elakLb8MiE2kEjov20xcj/2Z9bDyeMSsskvChWTKSB
-	GoiQX3A2JcSX0yeLlcZ3l6DUcGTaY0g2qu2hhVCObXgwaDPpRdcxSwPAlBkF8RE8Q7fomLwvTCr
-	1J6rbfamadCwH2KxlOXgo64boK+9/GgG2rTdOs9L4pSL1XauU6mbbb3sBx5FsLdoL1qBB/WlLxL
-	oR9Ua1hWF03k8LcrxfaJN
-X-Received: by 2002:a05:620a:6313:10b0:94a:8337:5cb6 with SMTP id af79cd13be357-94a83375f31mr1449790385a.45.1796738801321;
-        Tue, 08 Dec 2026 06:06:41 -0800 (PST)
-Received: from [127.0.0.1] (ec2-3-41-210-136.compute-1.amazonaws.com. [3.41.210.136])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f49f3adsm1201995285a.18.2026.12.08.06.06.40
+        bh=FJXGi0v2/gZRybdcsLq59JmiJLnAizH0LL77Bt3LEDY=;
+        b=bxoGWi7VsMAqUGk8IXPaIOTWoAxUA2Puu4LwUUFtcrOJJFl+1nzPQ4Fu7ByqOpypJL
+         vtCnW2CrPc1FPd7ajoLuAzfFVcnC+ogxgIqjD5VTkZgHubkEotgDBUVbLdmvueVjPiHW
+         8NBl0yqZXZ3PGHV+Oy4PiAwwJbaodyQtvGKSt1/xT5DJ0BpQwjCFqm2feLBKwIjDEzxk
+         qnp9p/7hyFK8Q3KmOPe8IfSzA3Nl9fWZvJVXrrKgJzCrD0QVBt4dTjnmas/lmxYJsp87
+         k67KJPhV829gdjR24wextX4quuFCpCATmnxcXJEpDANRsglcHzpSUmGWvldEKf89Jcpc
+         yVHw==
+X-Gm-Message-State: APuU4Z8QNuxaiNXcGvrC6354FT2AFmqkcChHzud+7JfA3eY80mJ7l0D5
+	Up6uOnpm61jhFkNPvk69wUsY+p9NAx6owZawv/uQfLbVfn0OadtkhfzrPRFnww==
+X-Gm-Gg: AZFdTZeRuLAjTXx/Nd2bFH6jjisxNe+QBhaiMOnYZTXILq0AXgZrhFQ8b7zosaT4fcf
+	NDxkEdgFKOtSfWhJPqmG55uIx/I5M8tFK2IVECOaWJTPqzYOAiI6SyTsQ36bvMSzkQE12Jjx/L3
+	Q+NxxuwUHMApxSB7BKlCgYf2PrrGZwQnpTkYHMpVIII9D4BIgtjgcwG3ok91q0HFZkiyW8nwAVg
+	SLnNSi2jpsy+H7hFzjD+lM+g4bEZxGvekMRoe6+O68iw7MucYB9T0M6zJSCgP3UxYmMPuFLj1Sm
+	AnXNuqch3Fx14UCgFIUFrrlZ7Vqzzyvz3lQn3tdC0KEm/ut/sl7KVtq9tf/OmWRzvTGUjuZ+ziP
+	rWcSiIO0oywvH/aYopb1o96PffG5byafB6yGYSGTjeU7VlVzWzvZ6LLtZm89veF76uPoy93R1KZ
+	doI9yIKR9F6Pc64Gs0xigDSnovV4rHSml5D2sQkP/tSpImLMNcw/UcQUiwp9jK0AMFJUZOXlVjP
+	T0qpC1uRpDQvNeGic4D53fuqWTC1MCtn6ha6ej7i2R5KSxTxNyQLgUV/EgurJSYHbcl5Nu9akWk
+	v7P0HSTxGXJhgY8kh7y4LEW7Ae2LDoHy99I=
+X-Received: by 2002:a05:6820:a28d:10b0:71b:85a5:c1cf with SMTP id 006d021491bc7-71bf20746bamr7120110eaf.26.1796738833466;
+        Tue, 08 Dec 2026 06:07:13 -0800 (PST)
+Received: from [127.0.0.1] ([172.169.238.192])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef128e7fsm12064325eaf.9.2026.12.08.06.07.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:06:40 -0800 (PST)
-Message-Id: <pull.2332.v3.git.1796738800205.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
-References: <pull.2332.git.1795664263318.gitgitgadget@gmail.com>
+        Tue, 08 Dec 2026 06:07:12 -0800 (PST)
+Message-Id: <pull.2331.v2.git.1796738832277.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2331.git.1795664279088.gitgitgadget@gmail.com>
+References: <pull.2331.git.1795664279088.gitgitgadget@gmail.com>
 From: "Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 08 Dec 2026 14:06:40 +0000
-Subject: [PATCH v3] refs/debug: free the wrapped ref iterator
+Date: Tue, 08 Dec 2026 14:07:12 +0000
+Subject: [PATCH v2] refs/debug: release the wrapped ref store
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,86 +97,169 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Fcc: Sent
 To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-    Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
+Cc: Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
     =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
 From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
-Commit cec2b6f55a (refs/iterator: separate lifecycle from iteration,
-2025-03-12) moved deallocation of ref iterators from the backend
-callbacks to ref_iterator_free(). However, the debug iterator still
-calls the wrapped iterator's release callback directly. This frees
-its backend-specific resources but leaks the iterator itself.
+debug_release() only calls the wrapped backend's release callback.
+This leaks the wrapped store, its gitdir and the copied backend
+descriptor.
 
-Call ref_iterator_free() instead so that both the resources and the
-wrapped iterator are freed.
+Call ref_store_release() to also free the gitdir, then free the
+wrapped store. Embed the copied backend descriptor in the debug
+store so it is freed with the wrapper.
 
-Helped-by: Patrick Steinhardt <ps@pks.im>
 Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
 ---
-    refs/debug: free the wrapped ref iterator
+    refs/debug: release the wrapped ref store
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2332%2Ftetsuo%2Fsubmit%2Frefs-debug-iterator-v3
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2332/tetsuo/submit/refs-debug-iterator-v3
-Pull-Request: https://github.com/gitgitgadget/git/pull/2332
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2331%2Ftetsuo%2Fsubmit%2Frefs-debug-lifetime-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2331/tetsuo/submit/refs-debug-lifetime-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2331
 
-Range-diff vs v2:
+Range-diff vs v1:
 
- 1:  7741eee32d ! 1:  ec7fee2ed5 refs/debug: free the wrapped ref iterator
-     @@ Commit message
-          its backend-specific resources but leaks the iterator itself.
+ 1:  de64ef157c ! 1:  c067eca803 refs/debug: release the wrapped ref store
+     @@ Metadata
+       ## Commit message ##
+          refs/debug: release the wrapped ref store
       
-          Call ref_iterator_free() instead so that both the resources and the
-     -    wrapped iterator are freed. Clear the pointer afterwards to avoid
-     -    leaving a dangling reference.
+     -    The debug ref store owns both the wrapped store and a copy of its
+     -    backend descriptor. However, debug_release() only invokes the
+     -    wrapped backend's release callback. This leaves the wrapped store,
+     -    its gitdir and the copied descriptor allocated when the debug store
+     -    is freed.
+     +    debug_release() only calls the wrapped backend's release callback.
+     +    This leaks the wrapped store, its gitdir and the copied backend
+     +    descriptor.
+      
+     -    Release the wrapped store through ref_store_release() to free its
+     -    gitdir as well as its backend-specific resources, then free the
+     -    store itself. Embed the copied backend descriptor in the debug
+     -    store so that it shares the wrapper's lifetime.
      -
-     -    Add a test that compares reference iteration with tracing enabled
-     -    and disabled, and checks that tracing emits iterator_advance messages.
-     -    Without the fix, the traced invocation leaks under LeakSanitizer with
-     -    both the files and reftable backends.
-     +    wrapped iterator are freed.
+     -    Add a test helper that reads HEAD through a repository's main ref
+     -    store and then clears the repository. Exercise it with tracing on
+     -    and off. With GIT_TRACE_REFS=1, the test fails under LeakSanitizer
+     -    without this fix for both the files and reftable backends.
+     +    Call ref_store_release() to also free the gitdir, then free the
+     +    wrapped store. Embed the copied backend descriptor in the debug
+     +    store so it is freed with the wrapper.
       
-          Helped-by: Patrick Steinhardt <ps@pks.im>
           Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+      
 
 
- refs/debug.c              | 3 ++-
- t/t1405-main-ref-store.sh | 7 +++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ refs/debug.c               | 13 ++++++-------
+ t/helper/test-repository.c | 19 ++++++++++++++++++-
+ t/t1405-main-ref-store.sh  |  7 +++++++
+ 3 files changed, 31 insertions(+), 8 deletions(-)
 
 diff --git a/refs/debug.c b/refs/debug.c
-index 639db0f26e..c43d94b2bf 100644
+index 639db0f26e..78d1eb5a98 100644
 --- a/refs/debug.c
 +++ b/refs/debug.c
-@@ -200,7 +200,8 @@ static void debug_ref_iterator_release(struct ref_iterator *ref_iterator)
+@@ -8,6 +8,7 @@ static struct trace_key trace_refs = TRACE_KEY_INIT(REFS);
+ struct debug_ref_store {
+ 	struct ref_store base;
+ 	struct ref_store *refs;
++	struct ref_storage_be backend;
+ };
+ 
+ extern struct ref_storage_be refs_be_debug;
+@@ -15,27 +16,25 @@ extern struct ref_storage_be refs_be_debug;
+ struct ref_store *maybe_debug_wrap_ref_store(const char *gitdir, struct ref_store *store)
  {
- 	struct debug_ref_iterator *diter =
- 		(struct debug_ref_iterator *)ref_iterator;
--	diter->iter->vtable->release(diter->iter);
-+	ref_iterator_free(diter->iter);
-+	diter->iter = NULL;
- 	trace_printf_key(&trace_refs, "iterator_abort\n");
+ 	struct debug_ref_store *res;
+-	struct ref_storage_be *be_copy;
+ 
+ 	if (!trace_want(&trace_refs)) {
+ 		return store;
+ 	}
+ 	res = xmalloc(sizeof(struct debug_ref_store));
+-	be_copy = xmalloc(sizeof(*be_copy));
+-	*be_copy = refs_be_debug;
+-	/* we never deallocate backends, so safe to copy the pointer. */
+-	be_copy->name = store->be->name;
++	res->backend = refs_be_debug;
++	res->backend.name = store->be->name;
+ 	trace_printf_key(&trace_refs, "ref_store for %s\n", gitdir);
+ 	res->refs = store;
+ 	base_ref_store_init((struct ref_store *)res, store->repo, gitdir,
+-			    be_copy);
++			    &res->backend);
+ 	return (struct ref_store *)res;
  }
  
+ static void debug_release(struct ref_store *refs)
+ {
+ 	struct debug_ref_store *drefs = (struct debug_ref_store *)refs;
+-	drefs->refs->be->release(drefs->refs);
++	ref_store_release(drefs->refs);
++	free(drefs->refs);
+ 	trace_printf_key(&trace_refs, "release\n");
+ }
+ 
+diff --git a/t/helper/test-repository.c b/t/helper/test-repository.c
+index 9ba94cdffa..6184db863f 100644
+--- a/t/helper/test-repository.c
++++ b/t/helper/test-repository.c
+@@ -6,6 +6,7 @@
+ #include "environment.h"
+ #include "hex.h"
+ #include "object.h"
++#include "refs.h"
+ #include "repository.h"
+ #include "setup.h"
+ #include "tree.h"
+@@ -65,11 +66,27 @@ static void test_get_commit_tree_in_graph(const char *gitdir,
+ 	repo_clear(&r);
+ }
+ 
++static void test_ref_store(const char *gitdir)
++{
++	struct repository r;
++	struct object_id oid;
++
++	if (repo_init(&r, gitdir, NULL))
++		die("cannot open repository %s", gitdir);
++	if (refs_read_ref(get_main_ref_store(&r), "HEAD", &oid))
++		die("cannot read HEAD");
++	repo_clear(&r);
++}
++
+ int cmd__repository(int argc, const char **argv)
+ {
+ 	if (argc < 2)
+ 		die("must have at least 2 arguments");
+-	if (!strcmp(argv[1], "parse_commit_in_graph")) {
++	if (!strcmp(argv[1], "ref-store")) {
++		if (argc != 3)
++			die("usage: test-tool repository ref-store <gitdir>");
++		test_ref_store(argv[2]);
++	} else if (!strcmp(argv[1], "parse_commit_in_graph")) {
+ 		struct object_id oid;
+ 		if (argc < 5)
+ 			die("not enough arguments");
 diff --git a/t/t1405-main-ref-store.sh b/t/t1405-main-ref-store.sh
-index 6d8f401a2a..787f91c061 100755
+index 6d8f401a2a..fca3b7415b 100755
 --- a/t/t1405-main-ref-store.sh
 +++ b/t/t1405-main-ref-store.sh
-@@ -55,6 +55,13 @@ test_expect_success 'for_each_ref() is sorted' '
- 	test_cmp expected actual
+@@ -14,6 +14,13 @@ test_expect_success 'setup' '
+ 	test_commit one
  '
  
-+test_expect_success 'for_each_ref() with tracing' '
-+	$RUN for-each-ref refs/heads/ >expected &&
-+	GIT_TRACE_REFS=1 $RUN for-each-ref refs/heads/ >actual 2>trace &&
-+	test_cmp expected actual &&
-+	test_grep iterator_advance trace
-+'
++for trace in 0 1
++do
++	test_expect_success "release main ref store with GIT_TRACE_REFS=$trace" '
++		GIT_TRACE_REFS=$trace test-tool repository ref-store .git
++	'
++done
 +
- test_expect_success 'resolve_ref(new-main)' '
- 	SHA1=`git rev-parse new-main` &&
- 	echo "$SHA1 refs/heads/new-main 0x0" >expected &&
+ test_expect_success 'create_symref(FOO, refs/heads/main)' '
+ 	$RUN create-symref FOO refs/heads/main nothing &&
+ 	echo refs/heads/main >expected &&
 
 base-commit: 03b41523c576f26ad34085378717a0c1b287470f
 -- 
