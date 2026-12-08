@@ -1,125 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694640;
-	b=zZa5Ss3r5daRgrjRAWKMMIyQPOvblxoorL5LOciCNhwCf4sR0F7H8kfKs2xJml+Uak28
-	 Tfd7V32U1RN3uCd0W9UYkkygW27MeaXBNfe43LCIte8E48tt0Ew5yiCGAEvGFzGMN+Ceg
-	 rK8sjdyiUn+ePLzkrCuBbz3MO5LWVjKOeFEMWPUYFhA11YmzaoG6KvCmUj16x4zxggwOv
-	 gYCQP/gCdxxxUhn2FYoX7lccoc+CpzJKxwtgJS/9TIFJRR2Blx/hulhM8UCnoozFamKMq
-	 aA5x0HCNrhUJVHSGJhFjtJmVaz2ZdTjLD7jZ/34JY4mXTkUbaohM8XY1v0eltOj/m8g==
+	t=1796697020;
+	b=iSdV7+UV+Pnw5oMQNOkeCADk2pkddrDYK2Pg6nXDh79BL5Z/NV4vcH9ZALOpINWRl7Ev
+	 4COTmom5Oot7brDb6ggkdISTef2NujmGiistwQNmsmKVl5xME1ZzXO39L7i3gikfpzXXK
+	 n97QkEEt8PlNJICz0FkbC2QR7dAG7FCxjB/u1Tcy5JjXcNQETArLwYxm+M6OWD9waT35a
+	 wP5TQCibiS9FLn4rSKtesqXKgSx60gl3BuohZq/7cC/eB/taExiPrWRjfrw2LU0rvezoG
+	 mihVVYnmHOheKrRWr1NH7wiRyrGm0XgDSJ2bX2iAghgbrg9qx+VDgLkE/b+jHL+Wsow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694640;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=3FzsvLkEuy+jyC3v1LGeq0Pl2quTCwfZL9fKQdptRU0=;
-	b=DAnQa1lXTgSFAD5BU+Hcqva0JBIgKZtBwaMcvf8nucb7ceVpmNWfcEBVHSrfyT6+liPC
-	 /WDu+N2efhdcJs+VyMRHmxNxzqurJa571lbBRChn6JAVuTovfwxFjs50OuC+94QV3PInQ
-	 ksjtnihHyp9IpBOppzgiKVb+5r0k28BGBLSydEYO75n8nSAx7fSIoUM+xj8Dwd2q5RhxH
-	 mg0EFlkc+2iLjIQoPfqk6Tdm6mT3wd/Vsy3quZQbPhH9VZ38Oid80AUbD7XweQ6Gtcz03
-	 uwXgwkxiYCR5kMsNmA6nufTa+UIo1B019yFMH0XMC6w2BN76crNPTc32x9xa0gmdF6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697020;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zTETpZ7HpfQT0UWf1zT1sE9OUdvFVjneqG+aNxOIvfk=;
+	b=aMc+l2/mFUTbhdQk+TFkPKwds4yQZxZZlQCuQBcbH5G2vmJWlI6blBKB/wkh2ol0iIXF
+	 gTWx9AvWMqZBpUi6ULWJsTWhCghl/Z4YloEXe0hSu7d5+N7ZbQXZKIaQFe+qQ8U6zEug1
+	 gLtLvf9cTIHu/ksVqT4+bQNONvCVZxA597DRgcVaiOqiMRrYi61ezHjMzIVAGlR06yZhl
+	 /lcyIxQRGJ3BdhDS6sTTqiqScdmhIyBnDjUAV7PF1Lz6IBpiGW/d2DL/wdgusx92dBM2Z
+	 QfSCUifuSX+cjdzFIuK2jxMyjnN0kDcnDqWhvvLdksTKxYYBCszrYmFqS0iPh67sEPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IleRmnFf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RpjBlR0t;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dmarc=pass header.from=lfurio.us;
+	spf=pass smtp.mailfrom=lfurio.us;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=d3BkxvbO;
+	arc=none smtp.remote-ip=157.230.60.252
+Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F92606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 01:50:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F92606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0768F606A339
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 02:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0768F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IleRmnFf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RpjBlR0t
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3C62814000BD
-	for <git@vger.kernel.org>; Mon,  7 Dec 2026 20:50:39 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 20:50:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796694639; x=1796781039; bh=3FzsvLkEuy
-	+jyC3v1LGeq0Pl2quTCwfZL9fKQdptRU0=; b=IleRmnFfFO0az9QeKS7K7fU7fe
-	ep/d+qp0JSJJKH1T/tyxgXTWl0qdbKU+UCXrk8tp6u60FW34haKRjI1/4H0v3m4x
-	fZRbyzKt0iaJWaI/WRtzx02HiCro4h9C2aOVTcX0W6U8Ysky8/r4nHtF0hmxmIDO
-	qvY1AsgaywqI1VUXOw+Wgd2mx+fHVec8RfdFIXBazIFXeW8LajEBus7QcqNupxog
-	a9mh2Fzm2H7cyeWjuaqxKvbtr1iuYR+HhRMAHs/v4cj0pV7YS8ATyHRS6k7/ir/s
-	2O56kWrocYIZKLYuu7Dn9Vosnx6N51HQ1fVvsV5tYOVqGoYBie0n6QOvOEZw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796694639; x=1796781039; bh=3FzsvLkEuy+jyC3v1LGeq0Pl2quTCwfZL9f
-	KQdptRU0=; b=RpjBlR0tMO+hxk2fnk9XoAbWUsty3KSAiYwC3m9DOVdPLTmsO+z
-	mnPct0LhyRHABdS9bVqSZdcsO0Vh8tVCBKHmJN2zcU3aij931KZLyHJ2Rd72tEiA
-	/hCnSo/rkvGzsllO/dKX+Bi0H/IGNP1CGGPEu0qzV+cQJoNmh4IBMF/4Zf9lQo1S
-	XPkySKAbycmXlpkqcJrHkYd5GLiymqv9DTVPup+rm3lwiI03wEdv0gLXnzyvtyq6
-	ld3GD7PCSYKcxvXpPx6xiomB9jZ34GCqeDaZEKsaPoONiOuVKTAe9Ku6E+2/I6Se
-	LLUeY4X7+QCg53pligdFWjkrcPO6jLENhLQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796694639; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:lHq86awMSzuw9WeomHrbfl0CCyzjACkOHHECBKkBQYOUPHw
-	LTTsQvAXmO+ycCtzZ4t9uRUxC62yjBhQjxulM1hBJXzNJavjkfhq0T3thXTswLiD
-	i1IDsTfIEuIg8MmX/nNMbny6dssQ6rlk1kO413adnvOo8TAO6+5naiFYw1hKguW0
-	j7cmE8vSzElQs7UecSQlZlArhTg2ldxR/8EtTjdXkHc/EpKLCQmdgLg6gPQtoQ+Z
-	EjUapG+xYajpWN/rh3ZUIYlo08pnP9voBdGRN7PT2Bgj7wERVeCkJzRv1yxjivkn
-	1VbhU/MnLGxEGR93DUJO+JGXkWTIyaSqRBz/Mbg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Q99o43l+ioAtcZxBoXyexmv9d+dsJ35g2NMzukGZbhI=:/J7WHb/rMhs5qgORjDxP4I/GqteAFwS+/WNt0Iakpz8=;
-X-ME-Sender: <xms:b2IXa26IfBk8jjbtlFy1FbvV0Pvtmb-bWC7V3SdSP3reD88E13IZeg>
-    <xme:b2IXa2zRLQG9Ve0AK5blcp_g6LSigTDF5xjWJNlr09C3_ahIARBOCxE2Kazq-SQnP
-    PuwNnMW39lih9oxFYnSa9BfxGRmdwlvbQp6AxmBtoSHOAJXBYTHIjc>
-X-ME-Received: <xmr:b2IXa9zFSwWIKNis8BnphZP6CdFS6gRbiskqmLqOQnIKUE5YlX68UuRvgvblhuMZkNGli0mUAwpoSv84aiCtpaYtEAbpW1bRRslL>
-X-ME-Proxy-Cause: dmFkZTEVBBRXn2b7e+mooXLZL8AxKeMw0JRYgwMO9CP+IW0ZsUdJnhGXnlDN9Bo4LfLwu6
-    yoP/KeyBF/EcpJqDKs7A1xlv8PqnZi+SPbN72pBzAIKa2mRgO4oagutXrLPnC4YUfQHrGF
-    N6d897aSxIc2Atdo09jbdAa4608VXBy2knZcMIKgSEnfpTgTYGrpunqdXgUunT4vlyJCDu
-    KAyB4OhL3VPzGNQ2d7umnIv9U3H7ZS9696BhaTzCvNTKLPtT2OlcqKfV34zK1wIPnuAQMx
-    wFa/lZHqPpS5V9lBJolf5wNU3t9Xb5x6hjSicjmzLYWBTl43a5ZCy247xcEAXnkXibCTja
-    5ZnSxLLHHFOQTm+lBywC0PJTTUOQxzhWcmb5SYaqJv7kTexCBqN0CjdF6aKaXzhETQ28Fi
-    ZCgaTydzBP9aGCSsfnTxvWzStbz0SkK8wY99l6VohSBTsAbqDf1Lu/jXHf9I21+3ylRMWW
-    uK4GqPuVBoLUzCkH524d9VCXHTV6TTWpaiOD9JkGMZDN/M5DCg2DPeAVrpmuxmvFnN8Jbz
-    5NWZtCxC9fv4MGA3ChT5H8wKPGrfYNsIBCFUtdTXVMfRIBZ8+taszI0l7uRpzLz/w5ySNs
-    DYKIZOoBg6m7jNI+wwJ0V+waMOZIgkVuxNbmMYTNWHWdHlTE9BxOEd4/HC2w
-X-ME-Proxy: <xmx:b2IXa-wQeAnZ6SceBxVvgSRkBQ7BoBnUPsfzpiY2AJf-fpLA9cxheg>
-    <xmx:b2IXa3b5-F2ml5SsdE6onwCEsy8RGaSyMbR37p4thSwK4p-AJqs13A>
-    <xmx:b2IXa_WU5gNkbJhgllorXSq62GohSJehfdqynlBKxVRG1KUEQYKoJA>
-    <xmx:b2IXa1jSFvE7C_WRWGV-w4fx3MsJLKJY1kYIpIqGs4vJC73GU5gY3Q>
-    <xmx:b2IXayMRPlLd5amJ6YaxR8H_eQHkXChuZ7xub3Jx8oGL_CyefA1zVhZx>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 20:50:38 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
+	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=d3BkxvbO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
+	t=1796697013; bh=CSo9AbsGTDPy+xVit8w2ztxFlLTXtshgsI4Y00wnLLo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=d3BkxvbOo9y1rqvw0xsLx33opd7TWPdgTec0ilz5EPYwZRkSdt83ojZgC4tyWEYx1
+	 xLIFw5Qz4nMkxcCgMQkv0zHbQEGBtgiGII28OCscHr/fXKOxdqpIKDkymzFzH4Hmmm
+	 /EOQZe7vR71AH0AmE7NA176c88ckHYiwTsdc4AXM=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id 381106419C;
+	Tue,  8 Dec 2026 02:30:13 +0000 (UTC)
+From: Matt Hunter <m@lfurio.us>
 To: git@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,  Patrick Steinhardt
- <ps@pks.im>,
-    Kristofer Karlsson <krka@spotify.com>
-Subject: Re: [PATCH] describe: count the distance correctly when commit
- dates are skewed
-In-Reply-To: <xmqq5wyd4epv.fsf@gitster.g> (Junio C. Hamano's message of "Tue,
-	03 Nov 2026 16:34:04 -0800")
-References: <20261031065525.19883-2-torvalds@kernel.org>
-	<auiGP4XhObUzC9vD@pks.im>
-	<CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
-	<aumKXUS7_x0i7ZU1@pks.im> <xmqq5wyd4epv.fsf@gitster.g>
-Date: Tue, 08 Dec 2026 10:50:37 +0900
-Message-ID: <xmqqo6awzgk2.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Colin Hinton <colinlewishinton@gmail.com>
+Subject: [PATCH v3 0/3] remote.<name>.followRemoteHEAD lazy evaluation
+Date: Mon,  7 Dec 2026 21:29:11 -0500
+Message-ID: <20261208022943.3357950-1-m@lfurio.us>
+X-Mailer: git-send-email 2.98.0.rc0.260.g8fecd35053
+In-Reply-To: <20261018235508.848-1-colinlewishinton@gmail.com>
+References: <20261018235508.848-1-colinlewishinton@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,103 +60,368 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Junio C Hamano <gitster@pobox.com> writes:
+Prevent git commands from producing errors/warnings due to a
+misconfigured 'remote.<name>.followRemoteHEAD' in situations that do not
+need to consult the value.  This topic wraps up the work anticipated by
+7d00999b1057 (fetch: add configuration variable fetch.followRemoteHEAD,
+2026-06-19) and 86129fddb7e6 (fetch.c: defer fetch.followRemoteHEAD
+validation, 2026-10-05).
 
-> FWIW, one (out of two) tests that are expected to fail in
-> t6120-describe.sh started failing in the feature-testbed CI job
-> started failing.  I think GIT_TEST_COMMIT_GRAPH is the culprit.
+v3 converts the topic to a multi-patch series:
 
-The test failure was holding the topic from moving forward, and in the
-thread follows the message I am responding to unfortunately petered out
-without producing any applyable patch, after we discussed possible way
-out and forward.
+Patch 1/3 is the callsite cleanup/refactor for the
+get_follow_remote_head() helper that was originally discussed in [1],
+and later iterated on in [2].  The patch was rewritten to apply cleanly
+to master.
 
-So here is a 'better late than never' patch.
+Patch 2/3 is Colin's v2 patch of this topic, updated to apply atop the
+previous patch, and with some minor improvements from v2 included as
+well.  See the change itemization and diffs below.
 
------ >8 -----
-Subject: [PATCH] t6120: mark test that fails without commit-graph
+Patch 3/3 is the documentation formatting fix from earlier rounds split
+out to its own patch.
 
-The previous commit by Linus improves "git describe" to pay attention to
-the generation numbers, and accidentally introduces a regression to a
-test that we expect to fail by "fixing" it to pass, but only when the
-commit-graph is enabled.
+The usual range-diff with the previous round is at the end of this cover
+letter.  However, just before it is an interdiff comparing this v3
+against v2 with the proposed refactor from [2] applied on top of it.
 
-The setup for the disjoint1 repository creates all commits with the same
-committer timestamp.  Without the commit-graph, they tie-break in
-insertion order, so 'B' is popped before 'o' and 'A', and under the
-'--candidates=2' limit, we fail to find A-3-gHASH.
+As of v15 of hn/fetch-refmap, it and this topic are no longer in
+conflict, and these resulting patches merge cleanly to master, next, and
+seen.
 
-As "describe" did not take advantage of the commit-graph, when the test
-was run with GIT_TEST_COMMIT_GRAPH=1 (like some CI jobs do), this was
-expected to fail.  With Linus's fix, it no longer is the case.
+[1] <xmqqecdezfr1.fsf@gitster.g>
+[2] <DMJFKJCI5DLL.12R7AMFO4DK2Y@lfurio.us>
 
-Mark the test as "this is expected to fail without commit graph", and
-run such a test with "-c core.commitGraph=false" to always have it run
-without the commit-graph.
+Changes in v3:
+  - Add refactor of call setup for get_follow_remote_head()
+  - Drop FOLLOW_REMOTE_UNCONFIGURED from enum values
+  - Apply whitespace fixups
+  - Split out to multiple patches
+  - Link to v2: https://patch.msgid.link/20261023185007.21642-1-colinlewishinton@gmail.com
+  - Link to v1: https://patch.msgid.link/20261018235508.848-1-colinlewishinton@gmail.com
 
-Signed-off-by: Junio C Hamano <gitster@pobox.com>
----
- t/t6120-describe.sh | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+Colin Hinton (1):
+  remote: defer remote.<name>.followRemoteHEAD validation
 
-diff --git a/t/t6120-describe.sh b/t/t6120-describe.sh
-index a75f9227d9..dbb72922a4 100755
---- a/t/t6120-describe.sh
-+++ b/t/t6120-describe.sh
-@@ -18,7 +18,7 @@ export GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME
- 
- check_describe () {
- 	indir= &&
--	outcome=success &&
-+	outcome=success env_override= &&
- 	while test $# != 0
- 	do
- 		case "$1" in
-@@ -29,6 +29,10 @@ check_describe () {
- 		--expect-failure)
- 			outcome=failure
- 			;;
-+		--expect-failure-wo-commit-graph)
-+			outcome=failure
-+			env_override="-c core.commitGraph=false"
-+			;;
- 		*)
- 			break
- 			;;
-@@ -40,6 +44,7 @@ check_describe () {
- 	shift
- 	describe_opts="$@"
- 	test_expect_${outcome} "describe $describe_opts" '
-+		$env_override \
- 		git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
- 		sed -e "s/-g[0-9a-f]*\$/-gHASH/" <raw >actual &&
- 		echo "$expect" >expect &&
-@@ -700,6 +705,14 @@ test_expect_success 'name-rev --annotate-stdin works with commitGraph' '
- #  o-----o---o----x
- #        A
- #
-+# All of these commits are created with the same committer date.  Under
-+# the '--candidates=2' limit, describing 'x' fails to find A-3-gHASH,
-+# as commits of the same age tie-break on insertion order, and 'B' is
-+# popped before 'o' and 'A', and 'B' wins the depth-3 tie.
-+#
-+# Use of the commit-graph changes the picture, so the second test
-+# expects failure only when the commit-graph is not in use.
-+
- test_expect_success 'setup: describe commits with disjoint bases' '
- 	git init disjoint1 &&
- 	(
-@@ -719,7 +732,7 @@ test_expect_success 'setup: describe commits with disjoint bases' '
- '
- 
- check_describe -C disjoint1 "A-3-gHASH" HEAD
--check_describe -C disjoint1 --expect-failure "A-3-gHASH" --candidates=2 HEAD
-+check_describe -C disjoint1 --expect-failure-wo-commit-graph "A-3-gHASH" --candidates=2 HEAD
- 
- #       H   B
- #   o---o---o------------.
+Matt Hunter (2):
+  fetch: refactor get_follow_remote_head() setup code
+  doc: remote: fix style for warn-if-not-<branch> value
+
+ Documentation/config/remote.adoc |  4 +-
+ builtin/fetch.c                  | 76 +++++++++++++++++++++-----------
+ builtin/remote.c                 |  3 +-
+ remote.c                         | 28 ++----------
+ remote.h                         | 13 +-----
+ t/t5510-fetch.sh                 | 18 ++++++++
+ 6 files changed, 78 insertions(+), 64 deletions(-)
+
+Interdiff against v2 and proposed changes:
+   diff --git a/builtin/fetch.c b/builtin/fetch.c
+   index 844ff5105f91..f66ae39b2c06 100644
+   --- a/builtin/fetch.c
+   +++ b/builtin/fetch.c
+   @@ -67,8 +67,7 @@ enum display_format {
+    
+    #define BUILTIN_FOLLOW_REMOTE_HEAD_DFLT FOLLOW_REMOTE_CREATE
+    enum follow_remote_head_settings {
+   -	FOLLOW_REMOTE_UNCONFIGURED = 0,
+   -	FOLLOW_REMOTE_NEVER,
+   +	FOLLOW_REMOTE_NEVER = 0,
+    	FOLLOW_REMOTE_CREATE,
+    	FOLLOW_REMOTE_WARN,
+    	FOLLOW_REMOTE_ALWAYS,
+   @@ -1793,7 +1792,7 @@ static void warn_set_head(const char *remote, const char *head_name,
+    }
+    
+    static int set_head(const struct ref *remote_refs, struct remote *remote,
+   -		    int follow_remote_head, const char *no_warn_branch)
+   +		int follow_remote_head, const char *no_warn_branch)
+    {
+    	int result = 0, create_only, baremirror, was_detached;
+    	struct strbuf b_head = STRBUF_INIT, b_remote_head = STRBUF_INIT,
+   @@ -2011,9 +2010,8 @@ static int do_fetch(struct transport *transport,
+    		if (transport->remote->fetch.nr) {
+    			refspec_ref_prefixes(&transport->remote->fetch,
+    					     &transport_ls_refs_options.ref_prefixes);
+   -			follow_remote_head =
+   -				get_follow_remote_head(transport, config,
+   -						&no_warn_branch);
+   +			follow_remote_head = get_follow_remote_head(transport, config,
+   +					&no_warn_branch);
+    		}
+    		if (branch && branch_has_merge_config(branch) &&
+    		    !strcmp(branch->remote_name, transport->remote->name)) {
+   diff --git a/builtin/remote.c b/builtin/remote.c
+   index aad92c7dcd37..dcf4fc0c6438 100644
+   --- a/builtin/remote.c
+   +++ b/builtin/remote.c
+   @@ -1607,7 +1607,7 @@ static int set_head(int argc, const char **argv, const char *prefix,
+    	if (opt_a)
+    		report_set_head_auto(argv[0], head_name, &b_local_head, was_detached);
+    	if (remote->follow_remote_head_raw &&
+   -	    !strcmp(remote->follow_remote_head_raw, "always")) {
+   +			!strcmp(remote->follow_remote_head_raw, "always")) {
+    		struct strbuf config_name = STRBUF_INIT;
+    		strbuf_addf(&config_name,
+    			"remote.%s.followremotehead", remote->name);
+   diff --git a/t/t5510-fetch.sh b/t/t5510-fetch.sh
+   index 5b97dced1275..a506e2c60d17 100755
+   --- a/t/t5510-fetch.sh
+   +++ b/t/t5510-fetch.sh
+   @@ -303,9 +303,9 @@ test_expect_success "fetch test default followRemoteHEAD warn-if-not-branch is n
+    '
+    
+    test_expect_success "fetch test followRemoteHEAD unrecognized value names the remote" '
+   -   	test_config -C two remote.origin.followRemoteHEAD bogus &&
+   -   	git -C two fetch 2>err &&
+   -   	test_grep "unrecognized remote.origin.followRemoteHEAD value ${SQ}bogus${SQ} ignored" err
+   +	test_config -C two remote.origin.followRemoteHEAD bogus &&
+   +	git -C two fetch 2>err &&
+   +	test_grep "unrecognized remote.origin.followRemoteHEAD value ${SQ}bogus${SQ} ignored" err
+    '
+    
+    test_expect_success "fetch test default followRemoteHEAD always" '
+
+Range-diff against v2:
+-:  ------------ > 1:  df9d490f8d06 fetch: refactor get_follow_remote_head() setup code
+1:  58ad6bc1f383 ! 2:  240f20b0ceac remote.c: defer remote.<name>.followRemoteHEAD validation
+    @@ Metadata
+     Author: Colin Hinton <colinlewishinton@gmail.com>
+     
+      ## Commit message ##
+    -    remote.c: defer remote.<name>.followRemoteHEAD validation
+    +    remote: defer remote.<name>.followRemoteHEAD validation
+     
+    -    Continuing from 86129fd (fetch.c: defer fetch.followRemoteHEAD
+    -    validation), apply the same treatment to
+    -    remote.<name>.followRemoteHEAD, which is still validated in
+    -    handle_config(). That emits a warning for any command that loads the
+    -    remote configuration, such as "git push" or "git remote -v", even
+    -    though only "git fetch" ever consults the value.
+    +    Git emits a warning for an invalid remote followRemoteHEAD value during
+    +    any command that loads the remote's configuration, such as 'git push' or
+    +    'git remote -v', even though only 'git fetch' ever consults the value.
+     
+    -    Store the raw string in struct remote instead, and resolve it lazily
+    -    in do_fetch() through the get_follow_remote_head() helper introduced
+    -    by 86129fd. This replaces the parsed follow_remote_head and
+    -    no_warn_branch members, and the NEEDSWORK comment left behind by
+    -    86129fd is removed. "git remote set-head" now compares against the
+    -    raw string to decide whether to rewrite "always" to "warn".
+    +    This was addressed for the general 'fetch.followRemoteHEAD' variable by
+    +    86129fddb7e6 (fetch.c: defer fetch.followRemoteHEAD validation,
+    +    2026-10-05).  Apply the same treatment now to
+    +    'remote.<name>.followRemoteHEAD' variables, which are still validated
+    +    when read in remote.c:handle_config().
+     
+    -    Moved enum follow_remote_head_settings to builtin/fetch.c as it is no
+    -    longer referenced in remote.
+    +    Store the raw string when loaded and update the get_follow_remote_head()
+    +    helper function to parse either of the configuration variables when
+    +    needed.  Only at this point will a warning be raised due to a
+    +    misconfigured setting, and the parser will identify the affected
+    +    variable when this happens.
+     
+    -    Messages for an unrecognized or missing value name the full variable
+    -    name prefix, as the helper now serves both the fetch-level and
+    -    the remote-level setting.
+    +    Commit 012bc566bad7 (remote set-head: set followRemoteHEAD to "warn" if
+    +    "always", 2024-12-05) added an interaction between git-remote and this
+    +    setting and also needs to read the configured value.  Address this by
+    +    parsing the raw string again in this spot.  This feature represents a
+    +    special case where 'always' is the only expected value, so no other
+    +    error checking is necessary here.
+     
+    -    Signed-off-by: Colin Hinton <colinlewishinton@gmail.com>
+    +    Now that the enum type for valid followRemoteHEAD modes is used
+    +    exclusively within git-fetch, move the type definition to
+    +    builtin/fetch.c.  We can drop the FOLLOW_REMOTE_UNCONFIGURED reserved
+    +    value, since the 'follow_remote_head_seen' flags (found in both the fetch
+    +    and remote config structs) serve this purpose.
+     
+    - ## Documentation/config/remote.adoc ##
+    -@@ Documentation/config/remote.adoc: remote.<name>.followRemoteHEAD::
+    - 	accepted values.
+    - +
+    - In addition to the values supported by `fetch.followRemoteHEAD`, this setting
+    --may also take on the value "warn-if-not-`$branch`", which behaves like "warn",
+    --but ignores the warning if the remote's `HEAD` is `remotes/<name>/$branch`.
+    -+may also take on the value "warn-if-not-`<branch>`", which behaves like "warn",
+    -+but ignores the warning if the remote's `HEAD` is `remotes/<name>/<branch>`.
+    +    Co-authored-by: Matt Hunter <m@lfurio.us>
+    +    Signed-off-by: Colin Hinton <colinlewishinton@gmail.com>
+    +    Signed-off-by: Matt Hunter <m@lfurio.us>
+     
+      ## builtin/fetch.c ##
+     @@ builtin/fetch.c: enum display_format {
+    @@ builtin/fetch.c: enum display_format {
+      
+     +#define BUILTIN_FOLLOW_REMOTE_HEAD_DFLT FOLLOW_REMOTE_CREATE
+     +enum follow_remote_head_settings {
+    -+	FOLLOW_REMOTE_UNCONFIGURED = 0,
+    -+	FOLLOW_REMOTE_NEVER,
+    ++	FOLLOW_REMOTE_NEVER = 0,
+     +	FOLLOW_REMOTE_CREATE,
+     +	FOLLOW_REMOTE_WARN,
+     +	FOLLOW_REMOTE_ALWAYS,
+    @@ builtin/fetch.c: enum display_format {
+      	struct strbuf buf;
+      
+     @@ builtin/fetch.c: static int git_fetch_config(const char *k, const char *v,
+    - 	return git_default_config(k, v, ctx, cb);
+      }
+      
+    --static enum follow_remote_head_settings get_follow_remote_head(const char *setting)
+    -+static enum follow_remote_head_settings get_follow_remote_head(const char *setting,
+    -+    const char *key, const char **no_warn_branch)
+    + static enum follow_remote_head_settings get_follow_remote_head(
+    +-		const struct transport *transport, const struct fetch_config *config)
+    ++		const struct transport *transport, const struct fetch_config *config,
+    ++		const char **no_warn_branch)
+      {
+    - 	if (!setting)
+    + 	int ret = BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
+    ++	char *key = NULL;
+    + 	const char *setting = NULL;
+    + 
+    +-	/*
+    +-	 * See remote.c's handling of remote.<name>.followRemoteHEAD
+    +-	 * for the analogous, still-unresolved case.
+    +-	 */
+    +-	if (transport->remote->follow_remote_head)
+    +-		return transport->remote->follow_remote_head;
+    +-	else if (config->follow_remote_head_seen)
+    ++	if (transport->remote->follow_remote_head_seen) {
+    ++		key = xstrfmt("remote.%s.followRemoteHEAD", transport->remote->name);
+    ++		setting = transport->remote->follow_remote_head_raw;
+    ++	} else if (config->follow_remote_head_seen) {
+    ++		key = xstrdup("fetch.followRemoteHEAD");
+    + 		setting = config->follow_remote_head_raw;
+    +-	else
+    +-		return ret;
+    +-
+    +-	if (!setting)
+     -		die(_("missing value for 'fetch.followRemoteHEAD'"));
+    -+		die(_("missing value for '%s'"), key);
+    - 	else if (!strcmp(setting, "never"))
+    - 		return FOLLOW_REMOTE_NEVER;
+    - 	else if (!strcmp(setting, "create"))
+    - 		return FOLLOW_REMOTE_CREATE;
+    - 	else if (!strcmp(setting, "warn"))
+    - 		return FOLLOW_REMOTE_WARN;
+    -+	else if (no_warn_branch && skip_prefix(setting, "warn-if-not-", no_warn_branch))
+    -+		return FOLLOW_REMOTE_WARN;
+    - 	else if (!strcmp(setting, "always"))
+    - 		return FOLLOW_REMOTE_ALWAYS;
+    --	warning(_("unrecognized fetch.followRemoteHEAD value '%s' ignored"), setting);
+    -+	warning(_("unrecognized %s value '%s' ignored"), key, setting);
+    - 	return BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
+    - }
+    +-	else if (!strcmp(setting, "never"))
+    +-		ret = FOLLOW_REMOTE_NEVER;
+    +-	else if (!strcmp(setting, "create"))
+    +-		ret = FOLLOW_REMOTE_CREATE;
+    +-	else if (!strcmp(setting, "warn"))
+    +-		ret = FOLLOW_REMOTE_WARN;
+    +-	else if (!strcmp(setting, "always"))
+    +-		ret = FOLLOW_REMOTE_ALWAYS;
+    +-	else
+    +-		warning(_("unrecognized fetch.followRemoteHEAD value '%s' ignored"),
+    +-				setting);
+    ++		no_warn_branch = NULL;
+    ++	}
+    ++
+    ++	if (key) {
+    ++		if (!setting)
+    ++			die(_("missing value for '%s'"), key);
+    ++		else if (!strcmp(setting, "never"))
+    ++			ret = FOLLOW_REMOTE_NEVER;
+    ++		else if (!strcmp(setting, "create"))
+    ++			ret = FOLLOW_REMOTE_CREATE;
+    ++		else if (!strcmp(setting, "warn"))
+    ++			ret = FOLLOW_REMOTE_WARN;
+    ++		else if (no_warn_branch &&
+    ++				skip_prefix(setting, "warn-if-not-", no_warn_branch))
+    ++			ret = FOLLOW_REMOTE_WARN;
+    ++		else if (!strcmp(setting, "always"))
+    ++			ret = FOLLOW_REMOTE_ALWAYS;
+    ++		else
+    ++			warning(_("unrecognized %s value '%s' ignored"), key, setting);
+    ++
+    ++		free(key);
+    ++	}
+      
+    + 	return ret;
+    + }
+     @@ builtin/fetch.c: static void warn_set_head(const char *remote, const char *head_name,
+      }
+      
+      static int set_head(const struct ref *remote_refs, struct remote *remote,
+     -			int follow_remote_head)
+    -+		    int follow_remote_head, const char *no_warn_branch)
+    ++		int follow_remote_head, const char *no_warn_branch)
+      {
+      	int result = 0, create_only, baremirror, was_detached;
+      	struct strbuf b_head = STRBUF_INIT, b_remote_head = STRBUF_INIT,
+    @@ builtin/fetch.c: static int do_fetch(struct transport *transport,
+      		if (transport->remote->fetch.nr) {
+      			refspec_ref_prefixes(&transport->remote->fetch,
+      					     &transport_ls_refs_options.ref_prefixes);
+    --			/*
+    --			 * See remote.c's handling of remote.<name>.followRemoteHEAD
+    --			 * for the analogous, still-unresolved case.
+    --			 */
+    --			if (transport->remote->follow_remote_head)
+    --				follow_remote_head = transport->remote->follow_remote_head;
+    --			else if (config->follow_remote_head_seen)
+    --				follow_remote_head = get_follow_remote_head(config->follow_remote_head_raw);
+    --			else
+    -+			if (transport->remote->follow_remote_head_seen) {
+    -+				char *key = xstrfmt("remote.%s.followRemoteHEAD", transport->remote->name);
+    -+				follow_remote_head = get_follow_remote_head(
+    -+					transport->remote->follow_remote_head_raw,
+    -+					key, &no_warn_branch);
+    -+				free(key);
+    -+			} else if (config->follow_remote_head_seen) {
+    -+				follow_remote_head = get_follow_remote_head(
+    -+					config->follow_remote_head_raw,
+    -+					"fetch.followRemoteHEAD", NULL);
+    -+			} else {
+    - 				follow_remote_head = BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
+    -+			}
+    +-			follow_remote_head = get_follow_remote_head(transport, config);
+    ++			follow_remote_head = get_follow_remote_head(transport, config,
+    ++					&no_warn_branch);
+      		}
+      		if (branch && branch_has_merge_config(branch) &&
+      		    !strcmp(branch->remote_name, transport->remote->name)) {
+    @@ builtin/remote.c: static int set_head(int argc, const char **argv, const char *p
+      		report_set_head_auto(argv[0], head_name, &b_local_head, was_detached);
+     -	if (remote->follow_remote_head == FOLLOW_REMOTE_ALWAYS) {
+     +	if (remote->follow_remote_head_raw &&
+    -+	    !strcmp(remote->follow_remote_head_raw, "always")) {
+    ++			!strcmp(remote->follow_remote_head_raw, "always")) {
+      		struct strbuf config_name = STRBUF_INIT;
+      		strbuf_addf(&config_name,
+      			"remote.%s.followremotehead", remote->name);
+    @@ t/t5510-fetch.sh: test_expect_success "fetch test followRemoteHEAD warn-if-not-b
+     +'
+     +
+     +test_expect_success "fetch test followRemoteHEAD unrecognized value names the remote" '
+    -+   	test_config -C two remote.origin.followRemoteHEAD bogus &&
+    -+   	git -C two fetch 2>err &&
+    -+   	test_grep "unrecognized remote.origin.followRemoteHEAD value ${SQ}bogus${SQ} ignored" err
+    ++	test_config -C two remote.origin.followRemoteHEAD bogus &&
+    ++	git -C two fetch 2>err &&
+    ++	test_grep "unrecognized remote.origin.followRemoteHEAD value ${SQ}bogus${SQ} ignored" err
+     +'
+     +
+      test_expect_success "fetch test default followRemoteHEAD always" '
+-:  ------------ > 3:  c198eec43452 doc: remote: fix style for warn-if-not-<branch> value
+
+base-commit: 7e34d8174dcda3435d1404c9a30bef46afe6c13e
 -- 
-2.98.0-rc1-69-gf8515e072e
+2.98.0.rc0.260.g8fecd35053
 
