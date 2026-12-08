@@ -1,95 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720084;
-	b=HQeoBdkQ/kojgMuy0JfSA4TB6pIcyq0rpfXKKKDTVWiF1A8YB7TTCAxqM+bhPoLVtYfJ
-	 ucZRNqgjAAZtKjUH7ddWR3Sy+SpuI8K2vQTXGfIOGCyjVld9hsOY4dz8LgTbB8u+0MHBE
-	 b7F0pZfhMqya+CrN4iw7ZsfTbpANIUIO4Uau81uSZ2YIDSqVHCFfC8xUAbkI0KaHIZkOL
-	 aIxzoSotdIfedsE7M3on3HGT5KP055h8pCGzg7PnfNsS13u0CD8pOTF3+1xenStqVk40J
-	 /vSDXfVZ0z3Hm9GqLxlqINWqj5uNTZXrTkfAnlPGtDJDPolDCdEPBMTOStNjWRd1QVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=IogC74u+83Wwc6Y54qISI1PsRik4L2ZCus1b1U+EnNU=;
-	b=SF8oxrs+5zCA6fkL7CwZe2zajCnfUeqKKjAo+94Kh1MYkOMxVqQ90mOF/wNbEH+doGMS
-	 P9G32H1olRihMtCsOF67+swIZ0aSBGrg0p200ya8tRP4QxNU/KoYepqnnJJXOl9GbrA5j
-	 XnLpgZccxIo/Gphg57yX8hEkukCOXGtnlX00/Ghmg5n+vf9urDUQltvIvc3X+lHKo1ATF
-	 +XLllQtYm5qVug29ohdXiY8727BC3uurTQpDVUIcSODNCop5D9zMMafy7I/cBMbHDLN+C
-	 3KpMmZifqsYYSFBSa5vh+kkJqD/Zn+K5HRnVXBkwF4Jt3NEINK/UzoELFPya/Lqhnyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=spotify.com;
-	spf=pass smtp.mailfrom=spotify.com;
-	dkim=pass header.d=spotify.com header.i=@spotify.com header.a=rsa-sha256 header.s=google header.b=O6au4jzL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796720240;
+	b=hSNpkJyLnjceacurm6+uq3h5u07zKuWyEVAUSPKRiTSnNaBKEJWQun73D+SMBHl0QpIn
+	 4HEabl51F8feAfw796Ei7cVeRpRTRGfOVTd8vu0OaRzgzd53O2pm+7Z7ziVmdtAPfx5PV
+	 JFlT9tRP/JZiJRtjHaXGAnt6ZvQODpYsj8BatP1gjCsjCuCbiMUpqWatezNNEl68kA6SB
+	 xGHEljQJPv+ZOE7xIU1F8sdyYe3rr6m9IU8HgNZrdoMlEnBpy584TOfAmr16z4HHKIE3x
+	 1nHQFN3iS8/POKTM5MFLpeV/6ZaUO2JwYPhP/TP19SRzAYRxjbuuz/7DAPwnKi+Dz5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720240;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=T8v16r34EBsi1hlFG8yhySbIyisegrajCndMtoTYrf8=;
+	b=4elqk4PLLmgMoWfuQilrkKZJlEQBEKwp+ZznB7/EisemeMZ4vgw4HTBvNUEAfwu41xj5
+	 71QI+kXbgnvtrls8D5Eu6biMSSx0iRWoG4Q7bEuiWtUGs5CwLpSyyYaM8/iouxPazvJmd
+	 +aO8xr5byqL8JN2BUhLiHYekZjduTsIYDXxD7qBpEIDDTkE5e+aA4wDP/HncUIEb5oStT
+	 ZNywEPV9JjdKIaSr4CWuryPiV61/25FPxD7gRXN7ZTbvdaUXnt9fqIWqKszuTkObElHwK
+	 yv05v/L/UkDvjYod6GxHARt/fEwD5kZ0Tl7FM+GJSXRzXSMzR824M5Sez+Dgozy1kxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=hX86qKYy;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2t5K9hvC;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00057606A33C
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 08:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00057606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=spotify.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=spotify.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762D2606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 08:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=spotify.com header.i=@spotify.com header.a=rsa-sha256 header.s=google header.b=O6au4jzL
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-677bc4704cbso4375970d50.0
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 00:54:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796720083; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XWBG4xWm6HwEhqX85Eo9II/W9ZI8KTuI5Weycb29Npn9jXKH7UdIKZ27kwKnOTab3P
-         rSVD3+e/O2oY2XkFVttIDmJXJIcTA0vc3faSaVEU6ChAmLbojNvfePH2Dxsc3IFa6Lyi
-         YacVe4bvxAkeLKTSIqTL4PVGmr85KEMf1vs9cYVGTggemlf/PaSFKtSwI+kqXi0yQWm7
-         3EU9a78BwEbUR1pGNcvrTdk0506VeUQOCKmCsDHI4otQnlCS6MBX5VHA7Mi5A7VSG3pr
-         ReNczXP72aNbastqYw2rcDY2jYjLVWWdjsPJ6sGLzbq2VBqHkBfQ0jCrbSBaH/Qosmk+
-         u2Eg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=IogC74u+83Wwc6Y54qISI1PsRik4L2ZCus1b1U+EnNU=;
-        fh=BrstIafJdyycL0p9oQuSYDuGbQoBt6tLAH3iBuMbwW0=;
-        b=DfZrLdwg6xLw2il7dw5dXnsqPhjKGJmsp+yA6K4Cukvn82p8+Z0sBthK7TrerAJNGo
-         fnmmbTfkIdhh3/K45I7MHwKefeFiSQm/48nD3iKXAX3NOADBe1iL7ehChotY8Z2WQUZf
-         iyatco1lOUL8mi/rxsvbO5LOHZni50U4hJIUg2d0bkjPFgr4pRFMJ6SiVx86v+ROVI3T
-         WRsU8Gtq0X4ppJzMXuWFSBdu2VxLIjGuG7icdxoFFfwJiN8C2E9DMlM6dNKv9StGlpCU
-         toQNPtnp1gr/ZuPf1JKOrmgzXS6TOfR9GOkUB0N8ZDCIMLFAjATELQgbovZwM9AP5IhP
-         2Vjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=spotify.com; s=google; t=1796720083; x=1797324883; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IogC74u+83Wwc6Y54qISI1PsRik4L2ZCus1b1U+EnNU=;
-        b=O6au4jzLzpKVYdUg97rEHveS6gk7RDOCKMpFIVkwOZTVhhP5SWuJ6PD6Bl2EXOdHue
-         a1enlLAzmppZF2TfbDxp4IvbFgHoPVQJoMt38gGbkpcp7hBcI0QcZP3MDk1pPr1dUYgH
-         mZRTr0SAeSKvMLc9D7pUfWo6EnlbKKBXHo4Fg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720083; x=1797324883;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IogC74u+83Wwc6Y54qISI1PsRik4L2ZCus1b1U+EnNU=;
-        b=pDaMNvag+40CnJglxBBWoP8D5VFzKT2LtufExg9CFYxw19UouiHoade+8W+Yj6IW+v
-         iu0rj8z9yz7iy2iKcIrjE+yarY8hV1BOi2J1eAmxcByekTs57zXxUhqh2HUyfJBSsocw
-         g0I4Wg5H4SGqziiGqmhg1+8sH/gjYQ9Ygn1TL11o1Wq045QyT98tM7/oTsbySh50+alV
-         bj/NOXyq37gCSFrf6QL7zCFNloqJ3ORcfjdcWXfvRnzTfx9KHTtWYeEy6srcLrgNd8OS
-         ai3aeLhcCS/SwsdtceVDf1PhxC5XO7MazhNxP1a14cBWATshmKhiV5urrWqRApErvmRD
-         NqbQ==
-X-Gm-Message-State: AB4q+uGpheUW87kU0ihqTTEkWjAGxYNEdd7iFMUIA9DYx7hDXFG74n6X
-	nR5Lh/rkgRqCgzOTN/N0xxwMrBuNyyXDpH3EcTJyfkHi3HX812PvbDFHRVY3QrGIhYRbFCOlUte
-	KS113ehOXaGrAEs2YT1L/9/1popxxlUrPjL6mQE6gJBW/oiGmJjbJMwsOEA==
-X-Gm-Gg: AZFdTZe5UOwFKuoPO8VeMp2LFXKqbeQRXcXw7HoSAmxTjFcbG8RkGVeOAl0SA75ob0i
-	SXoAQq+fORbt5mVucpTqM79ApipRen1jsWHF1IIQdexciW0GNCfHz5glHm88wxGm+1H1a1XjOyK
-	9pHt1anINjNNoUQX1QwQUV0CC0ooYR141p2UWxSeVO93xAzt6c+XaRBRNN7wREDizosi+fCBd92
-	P882I+gJp0FpP88/kxTY9ow9c+m5UNqcd9JjYekbDykaIbTpLuK9yEu6fPdFMATpoETlA8Chefd
-	6BxEy0lzzrWDD1CPE19eHaZnw4xx2KqD1n3cKopZxgdQTyYDdILL7U/HCwXjvZ1ckQqKHHJbcwq
-	R5J5BkL1gEG0p8B35Lc0D01u9HpCbXk6wA6z83Q==
-X-Received: by 2002:a05:690e:c89:b0:67d:a750:ef7b with SMTP id
- 956f58d0204a3-67f72479d50mr4691691d50.132.1796720082964; Tue, 08 Dec 2026
- 00:54:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=hX86qKYy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2t5K9hvC
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id D8FC21D001A6
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 03:57:18 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:57:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796720238; x=1796806638; bh=T8v16r34EB
+	si1hlFG8yhySbIyisegrajCndMtoTYrf8=; b=hX86qKYynz1l1q6TCGr+EK34QD
+	EJ8AsaKd8G5LHOOWFAB0PIfxzGsxWY0rqrILh5xf9CN4BoBG/zExE7A5qE2hPCUu
+	rQx1Fb4+I8N4AW3J1gqpKU8mJtUlIdT/VxDWnI3jMq4i4EDJoc2cv1dZy4n0bBUG
+	716DGqRb5dVATcbn8lCu+Rxa9YgUAdTvQaTDn2kP5hNBjYH1tdF5p8ASltUGdXhv
+	DYVSbaLzK2ofyE3GH6rKY1gZCQ9Zgr+4DMXNkEUg/iBSkPdGK4PBKmqal+3md20v
+	s9CPrczbeO/WppbNvOtDuuB/3Aoh2G7SwAvDGmeElVCCBzECf8CKGdlIZLdg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796720238; x=1796806638; bh=T8v16r34EBsi1hlFG8yhySbIyisegrajCnd
+	MtoTYrf8=; b=2t5K9hvCSjKgJ2JrZIWBJUC1NBwb08BAs1b9dMjdl9x6Gr3SLHw
+	6ybtuJIhNWHpi5FJ1e5wehgAezetJbHJvyW+3Y/LDNeCqbvv8nBTUgYYLl+b6XYu
+	Lh7EV2+yUt/rPjodlDP/NygUZcsR6AEbOcH7ssBXUVHg864rYmuMRqt6pDFDOi4t
+	My732XVRxDWDS6w3nruhcySWF3nkIbAqISHSGz7ehrJZJhwHFl2yNFKwXqmtRgag
+	N67HmrKN23gNNyTda6pdGaT9ecCiVxUGUq767JvyH5gC8LuAnIfRz0b/gSQlTJ2S
+	5OV1nUkvv08BFG88L6PWlbfq6N+mBHrsNKA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796720238; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:XkwvnnASnpMXjt+Eqw4pl4T/wq1Azn+cV/7mJvPPWWTvmCy
+	LyNm1R813eq8LJTpCRFiaNWPuwtSU+ISV9FHcul6hfUY1NRjtL4xp+ZopnoUFOaT
+	h4Z1+ApT0eR0iJgmof0YHHYAiru2hduzIxXmzucaJJXaC7E2to2MwhWkdXfIYWX0
+	+VxOfViJ9le3dwN7FJDZyLzfOlFV/RbEiHFdq4wLH+SbaHpEyPFB3w6e7RU2pmf4
+	7Ifajk0iSv91PxyRT9Y8JRjECVEaR9u6f7qw1TGDiyCFXR8jKGObWIn+ysyjO/Ze
+	eb/Cy2InsDs59i/svTBWN5m0KGVhlO+Vcf8gRzQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:c/E4UShot9qxBfuiOd9d1o6GRoz0FjZqCFw3Xw+osV4=:mAUVynBCM9TS8WXf6XbeXJSCpLv4hPYN6wcBVvjpSF0=;
+X-ME-Sender: <xms:bcYXay_7_R0r4sxLZGsncaZ5SwofITjjRpboAQmsMk2-jmgNO_o_ZQ>
+    <xme:bcYXa08x8kQZq0Uj8hxXAQweRLVqjg6LyQCZ8lk8PN47iYNbLG9Nt3_OcPvxQdOCs
+    x_qbcxeW3buv_sGqskFUPLngLx8evkfQNmAhbEYJ3dVRvs8dhAfM7A>
+X-ME-Received: <xmr:bcYXa6TUg9W8LsfhG3cNWtH5CZxqIzOTm871bT_yWztyqedYF8vPlg>
+X-ME-Proxy-Cause: dmFkZTEQaKYiGAnG2FFCh9fO4MLOqslJJS66eD1KraVN57Si6maNzKco7Zdo8UAXxuSecq
+    ESCaf8nroXqoCIFF+DezD1gqBGinS5Uzps2S6nNym9Ud76g5MAThuFifv6eD5CaJuRq/RW
+    qIRuEIZpGquIJxskM2WvVZ55PHYLE0lre4u5F+4sbVZO8hvOdl3bvEX6McniHVxavNvrdq
+    p76iWOzDSCQMg98Ax87rExp1TC4yjoQR5KqRM447DrUzdtHb2hgFv9y0CEFQZ0NghRHA3h
+    9ErHwd6KP1Vkby3QqiUnrT/QC+3GX6aqqgO3pygmWBMxDzI7e6yajUzPjeprSqsvjr0lfQ
+    DOt5jRDblAXcJmWioSEuHYWPtkpeCTkcjaoxSJZ3C9XLpIvRZyRFw1gZ8bayjnFGcQk+05
+    UTGGuRv5liUtYwqsZlabMOPhE4uRwkJocv9zIMOYG8vK1y0+izmuVOo/dE7tjat6YYjliK
+    63TEaxvwF3890uPNMOWg7gfciPWbMnm1nFu4gWHQcijeK6lRrv/jq8BUfW839hGR5NSk9v
+    freShCkRliWq54AJdCN1HfkeYsK5AsY31ihXOGetPOXnvRttjPnRoXnXYQobgwj2btiX3C
+    ntr2m1rRMIArR/J5UK43hgBCN+GEvNIl1E33aQPB28LmT5shZ3HXz75Iyt/A
+X-ME-Proxy: <xmx:bcYXawdQDCgGKTpYn-Do_GeOmBnLMx1LPT49AKA_-RJ-YckEKNLCQw>
+    <xmx:bcYXa2AxTT2sF-EAH8JPlRovpQw0HRNPCbHuKs4Dv_H3-lqrWfVIFg>
+    <xmx:bcYXa6mlB4toWKeGSYlP2NaFvzhP-rX7mwLE0ZFn6lun1PNL1BSoZg>
+    <xmx:bcYXa5e6vcpc2J-jqAGu5Xix4m2Az6lf8cAier69TCkXLA1F-EbykA>
+    <xmx:bsYXa8KHtDlZmrRR4tArEDmk4cXHVpGQgDpJol679XOJhBx5Rx3omXiR>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 03:57:16 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 41dcf441 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 8 Dec 2026 08:57:14 +0000 (UTC)
+Date: Tue, 8 Dec 2026 09:57:09 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Pfeifer <daniel@pfeifer-mail.de>
+Cc: git@vger.kernel.org, Jiang Xin <zhiyou.jx@alibaba-inc.com>,
+	=?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?= Bjarmason <avarab@gmail.com>,
+	Frantisek Hrbata <frantisek@hrbata.com>,
+	Junio C Hamano <gitster@pobox.com>,
+	Josh Steadmon <steadmon@google.com>
+Subject: Re: [PATCH] transport-helper: negotiate dry-run before list
+Message-ID: <axfGZenOi_zmwj_2@pks.im>
+References: <20261205102246.47182-1-daniel@pfeifer-mail.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,55 +126,111 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261031065525.19883-2-torvalds@kernel.org> <auiGP4XhObUzC9vD@pks.im>
- <CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
- <aumKXUS7_x0i7ZU1@pks.im> <xmqq5wyd4epv.fsf@gitster.g> <xmqqo6awzgk2.fsf@gitster.g>
-In-Reply-To: <xmqqo6awzgk2.fsf@gitster.g>
-From: Kristofer Karlsson <krka@spotify.com>
-Date: Tue, 8 Dec 2026 09:54:29 +0100
-X-Gm-Features: Aa3M54oFAsD3jFULKwABCLp8Ud0CzkG_5UeNGHoksGzyq6pQ8CLMtgDUo_i_iuE
-Message-ID: <CAL71e4MwD+OgY156_3NvO8rSeR-_PyXTfKRSj2KR-3BteBXCOg@mail.gmail.com>
-Subject: Re: [PATCH] describe: count the distance correctly when commit dates
- are skewed
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Patrick Steinhardt <ps@pks.im>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205102246.47182-1-daniel@pfeifer-mail.de>
 
-On Tue, 8 Dec 2026 at 02:50, Junio C Hamano <gitster@pobox.com> wrote:
->
-> The test failure was holding the topic from moving forward, and in the
-> thread follows the message I am responding to unfortunately petered out
-> without producing any applyable patch, after we discussed possible way
-> out and forward.
+On Sat, Dec 05, 2026 at 11:17:42AM +0100, Daniel Pfeifer wrote:
+> When all refs are up to date, push_refs_with_push()
+> returns before sending the dry-run option. This makes
+> an ordinary push indistinguishable from a dry run
+> for the remote helper.
+> 
+> Negotiate dry-run before listing refs. Send false
+> explicitly so helpers can distinguish ordinary pushes
+> from sessions initiated by older versions of Git.
+> 
+> Preserve the existing behavior for helpers that do
+> not support the dry-run option.
+> 
+> Signed-off-by: Daniel Pfeifer <daniel@pfeifer-mail.de>
+> ---
+> I maintain git-nostr (https://git-nostr.dev), a remote
+> helper that uses existing Git hosting services for object
+> storage and publishes repository state to Nostr relays.
+> 
+> A push to the Git server may succeed while publication to
+> one or more Nostr relays fails. I would like users to be
+> able to retry publication by simply repeating `git push`,
+> without having to change any refs. The helper could
+> reconcile the published state with the actual repository
+> state at the end of the session.
+> 
+> However, when all refs are already up to date, both
+> `git push` and `git push --dry-run` produce the same
+> protocol sequence:
+> 
+> ```
+> capabilities
+> option progress false
+> option verbosity 1
+> list for-push
+> <blank line>
+> ```
 
-Hm, I wonder if that's a ball I dropped, since I suggested an idea
-for fixing up the original patch.  I think I initially waited for a
-reroll or reply from Linus, but then I lost track of the topic.
+I think most of this motivation should be part of the commit message.
+Right now, it is rather light on details and doesn't really give the
+reader much context around why the change is made.
 
-> +                       env_override="-c core.commitGraph=false"
+> The helper cannot determine whether it is permitted to
+> publish anything.
 
-I think this is a bug -- we can't have a git option here...
+There's also a couple more edge case that you still cannot distinguish
+even with this change, namely every single case where the client decides
+to ultimately not pursue the push. The most common scenario for this
+will be when the client observes that a specific ref updates is in fact
+not a fast-forward push. If so, you'll see "option dry-run false", but
+in the end the client still won't perform the push. There's other cases
+of course, like the "pre-push" hook that may abort the update.
 
->   test_expect_${outcome} "describe $describe_opts" '
-> + $env_override \
->   git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
+So that makes me question whether this really is the right design
+choice. Being less ambiguous might be good, but I guess your goal is to
+have no ambiguity at all. So we'd have to perform additional changes to
+reach that goal, and at that point I wonder whether we should approach
+the problem from a different angle right from the start.
 
-... because then this expands to "-c core.commitGraph=false git",
-which fails with "-c: not found", so describe is never actually
-run.
+Would it be better for example to introduce a "push-done" capability
+that gets written to the helper at the end of the operation, regardless
+of whether we actually performed a push or not? It could then carry
+additional information on whether the push was successful or not:
 
-Moving the option after "git" is not enough either: with
-GIT_TEST_COMMIT_GRAPH set, prepare_commit_graph() uses the
-commit-graph regardless of core.commitGraph, so the CI job would
-see "known breakage vanished" again.  Locally it works with both,
-"env GIT_TEST_COMMIT_GRAPH=0" in front and the -c after "git".
+  capabilities push option push-done
+  list for-push
+  [option dry-run ...]
+  [push ...]
+  push-done (ok|rejected|error)
 
-That this went unnoticed also shows that test_expect_failure can
-hide unintended breakages: a describe that cannot run at all looks
-the same as one that gives the wrong answer.  I am experimenting
-with some type of way to improve that, will send as a separate
-topic if I get anywhere.
+So you know you'll observe the "dry-run" option if given, and regardless
+of whether or not there was an actual push you'll be able to say when
+exactly the operation has finished and whether you should act on it.
+For aborted pushes we'd then not write "push-done" at all so that you
+can distinguish that case, too.
 
-Thanks,
-Kristofer
+> diff --git a/Documentation/gitremote-helpers.adoc b/Documentation/gitremote-helpers.adoc
+> index 440a55d9c7..faa843834b 100644
+> --- a/Documentation/gitremote-helpers.adoc
+> +++ b/Documentation/gitremote-helpers.adoc
+> @@ -507,6 +507,10 @@ set by Git if the remote helper has the 'option' capability.
+>  	If true, pretend the operation completed successfully,
+>  	but don't actually change any repository data.  For most
+>  	helpers this only applies to the 'push', if supported.
+> +	When preparing a push via the 'push' or 'export' capability,
+> +	Git sends this option before listing refs when the helper
+> +	advertises the 'option' capability, even if no ref updates
+> +	are needed.
+>  
+>  'option servpath <c-style-quoted-path>'::
+>  	Sets service path (--upload-pack, --receive-pack etc.) for
+> diff --git a/t/t5803-remote-helper-push.sh b/t/t5803-remote-helper-push.sh
+> new file mode 100755
+> index 0000000000..cf1201949f
+> --- /dev/null
+> +++ b/t/t5803-remote-helper-push.sh
+
+This needs to also be wired up in Meson. Running `make test` should in
+theory have pointed that out to you.
+
+The question though is whether this really needs a completely new test
+suite, or whether we could've easily added it to t5801.
+
+Patrick
