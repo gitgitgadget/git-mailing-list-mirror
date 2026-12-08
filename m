@@ -1,105 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796743346;
-	b=C2rgCo/JqmdQy8MGI4KfJIvlLUB+3xtSdbNw2bTSkMmBlEWI6HbdPkT0CQoVlBpsnC0Z
-	 gjF+VJNxtz5iI3eeeyZsOHte+ZAoozdY4TRuCFwQGu3oJDIvVkS787qpCO9oCrldXvVyc
-	 ke6dssnXKld0vO78we+gSPDZau7JBzC7akSaVnLYyvNi6vAo+6IBuUyytk5K+StodKAd9
-	 reoXbb5rd9D9c5CJN4YkLmGu85cjycNc8Lx1wl81Ibo4rVL6dq012/tEiXeQzPB3ZK6Wv
-	 fmCuN4eWrfsB9kRK4KKHSJRlN5f7Y8gCf4m/SuRk8MdfGi28E8W5cobuYJvJJy/jPjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743346;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796750094;
+	b=G1PHrnx/2DqW8Ap9mBxirzkjYQBbOQZ3Ky9BWG/N+80d/mygElkelD49WWJSH8nhZ9yN
+	 abzKBPdZFh/sxfEGTip5PUOcPhF47rTbuGIyyBPYOXpjnNmKQ0MPxvnYvsjnCqp4lxjLX
+	 cSCUTzktkdZ4Rp+Pbiphf0JSaP2q1+waOM+f90YV2lcDD1EJph88qGgwogzaotK4iEKJw
+	 agI81Dt5UtgMpLI+/UVAROT4dFpaYo90fI9Zs9ospID6KXlk/OZOLlUkTrzy8Pqp0m5nA
+	 pS4ElwN5wZQVqYnqT3D6YjqibZH55W6Tdkzd9TYfjETDKF1p1P/HnokhT+HtTujuyWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750094;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
-	b=FLKED2Qt+Et678ijsREFouZUAgmDEsWD8nNN55ABjRF7jJMHI5dkHVXte1xsVIJr8USh
-	 y8zgApXAFyd96NiY1Hm4b+Whf37QkVbl/cZPFSuCmHhXOZusfTfntj/tEBN+kwsJGfN5v
-	 +SYohLmvDlFWRcs6RsEkgkL/rbwTiPMc11ShLY1oEb1cZqhw6amdkhb2wy/O1ZmBvI2pD
-	 H6JdCmvyNqIfDDwCMt8syoAuLTQyCO7mzTF4qxTPgA+f/t5j5BEc3mx+V0gy+gY8b2AQ6
-	 sy4fZK6OG2/WbccMpDgSJAM48nrzWGB543/5jfMeSv48HwD6aQssqM9ND7jbZ4ZgAEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kdj/HcpK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=RFgWzgi/IjGzcH6cgMLEy5/36ZBHX49/I5zBKKDKOo0=;
+	b=oYibH/6sir7Tkcig2vQXmkXqlA9ST8LnjNTlyFKrZTouRm8OjHXHmKW0BiJM+2H202DM
+	 EW9niTkzDUCZkemoSxnSXtDpim8ntdzzc097EdxE8L8QTjdRDuSBnz+Pf5sQQyG9RDVnM
+	 7PZNeoTOsWeclwRdzSQMsUaCEEifeFTg5kfm78TItQ+JoVzoRtuHlIqbGWslc7acDE3fm
+	 oCFOzH9YjFuvWM+hIBj/qLWTnYGn5qj+2Pcba/CvzLe1lK9fgRl8wJc++oY0smyZKMl51
+	 OQa5s2rF+GxvTdyM/JOihrULD632o4GWR0EOUZ2qOq1jBnPaOA+zkHqG+9AfaaCh1mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHEg2zAr;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77046606A696
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 15:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77046606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7D8606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 17:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kdj/HcpK
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb845433b8so47215e9.0
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 07:22:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796743345; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kSQ4/Giy3m6muUVTjPuYesLdlSQoSxsE3HDzrhjB3DcvEMEXqttwUProWT/dzVesvE
-         FeBJhfCbLWHCxFLJRqMLyFwjt+vSlZiG027mDDsVuMtWBkg3KJzuQh5XbWsHKKWoVwq8
-         qEAu1jIBTyPLKwsk1ukFcyjrvrt0BahjOiDQOzwQA+haYleI37syfro813cv0wJxetVM
-         1bS4p7ME4b/NJPnY8x60a7MvY2dw3Rmg30ZDq/dCtl7SgXiaAnXV+Q+x7jrJ2NaUyw0a
-         quh0Zyuwg5QF0Tq1Nnl7an3DDuKPMf6PaS3Rsr4ghtigi5h7xEzMjxcBAA46UDTW5rqN
-         JxXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
-        fh=zDvdUF0eUAc1Ie4/dJi+qMas0LEQN6UdHu2wdU1RcZ0=;
-        b=lSpTy2dcWNdDfhpSCD3zJOT4bJBaUleV9VlR3aRlKzbMqHyLKDWdRP9xN5XoYH1CNV
-         yaExRN9wEy0ehF2t9LAbqeqEX96IhwOHgoHjDSUnOgF68di+USO9GaZ6k/IPuccOrrM3
-         LutrkheWN6JQg92I9j3gEZKZe3JmlA9kJIpHhfY8pGshbHWAL4/EBcAQ02nonQAtlzIy
-         yEkIGvdtk5q9RLlT+mPtdCNDjhDkGNEgiWubWDzfygpkN7wnOz7e52bDLZOPs8Ecaumd
-         GFY/emnI3sGNkGVx1rJKSsQRkbps84rmIrSuXhF3+hVCMRsD0bFYXb4DW8b1E9wkHsyA
-         BbDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHEg2zAr
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-385c497bf94so5360869eec.1
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 09:14:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796743345; x=1797348145; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
-        b=kdj/HcpKZR6ZeobT+zJhzW5uONpaPRa30tifBy+X1Vnot9cZBfUWo1CWD4nuAw8jlJ
-         TxvH8TjNdmPAqXYT1p7a6xogMPYXLpuzw5DzZW/TXNSlmcHYgS0M9uEhjQ8SMGCfKIh9
-         gyhnj4TDdnlew7xc01ijOTt5x0yX5T+gETVV2NEL6LpEJDkx+rvd7TRkjoCDzgF7cHxy
-         89Jip7vZ9WoGRxuzk4bcsXEveOQ8j8x2RgEf3hgeQ2xLOYpPnykrhpm4bng+cVRyqhSn
-         k7Um1ORBujan/v2TmEfjaHDPcONe+3QdxUgVbvwQkmjgG2WBg0X1s6f5Cjnx/pDCNcqK
-         Lqpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743345; x=1797348145;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1796750093; x=1797354893; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
-        b=sH689hlpr0z4TN2+n2vEbEK4jYTdFuzLc9wa9w9lHDeOvteUqTQcYC3miYXC1dko33
-         3cRl1L6FEBFVdBDJbWBhXc1qQBLSn8RLgfp3PHpZgbi/CLBD+mG2jDdZtbVznOdGfEfG
-         bkjfEaittEO0NUqeXLNnK0171wjH8Q9jewsmF3mF15qOSVfsvr55b/LQtnLIzky/SE17
-         GJOZzBnAwe9OFrH4T98EreFWPVF9QwLY/CzAM4zdoSc7zX5UL3ienZqBp98QaJUvn7RS
-         1/bQZ/eZPNAp1JmdxZf/5xDHtmtsuYD1HNjkN8roGSTjZxrHbObc82uCHgaAU6gkSgDS
-         /gMQ==
-X-Gm-Message-State: APuU4Z/2u7fbEG93HQO3pK00mwfBx5Jd7UBcSdVhDazq4fuRxD0NOSJm
-	+o0lpcNg8UvRDD4ColqBV0uOqHx9730X3eB9IVmUKYZFrCUPa8rSUqtiIIcjFoTUx2DH9e8L5PA
-	3GypOWjeML0V2/PqAajVtq/YwIWp1TQmj6Aa/de9L
-X-Gm-Gg: AZFdTZfTyxWco/hpgYyxG5FCZSa2GcfzZAy6KkzSTx2GA2tu/AUBy33b/0MZoHzoOYl
-	qnTtqUbb1JR6kQ4Ju/bBsTWTAzkZqnxr0l8SrFNpFxdt3AZ9jNUTWwiqtoBmqjvK5OPGHP/vEPe
-	eK17pYbS8aRRKtMPPI6+MezuqBjhvS4JkQghhBAm4X3qRz8rbCfLtdch8YzgHGuKO0DTjPGAXRW
-	P86nfGbi6s9VQ6YxWyQZlLEdR0z54ma3jlS4RTFAyggdy6jjibLM1qRyQY02Pm/q1Cqy1K0Fpyw
-	+cBpCQNzmE9IOgtqTYf6KgHjhEUvnn5qSum/aUMHVVJBy6ajXVxPUhynvgWCsF676jb0hlDzNu9
-	UHqSgsIiI0Zu4wavziFFtwJq4+OffG/yQU4ZUuor/JbXv4ev9pzRY1XC8j30i7aotX2XewSR+M0
-	Cj2d0aCviR2yCPkstOPThfvrUx0cFEKXWqPgW+66O1yZdB7mTZKdIT
-X-Received: by 2002:a05:600c:a08b:b0:4bb:b631:92e9 with SMTP id
- 5b1f17b1804b1-4bc073d1275mr520705e9.12.1796743344192; Tue, 08 Dec 2026
- 07:22:24 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 8 Dec 2026 07:22:23 -0800
-In-Reply-To: <xmqqjylkxie5.fsf@gitster.g>
-References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
- <817654ef5948f8f42fe2e4e7259c59a6887ee29f.1796672422.git.gitgitgadget@gmail.com>
- <xmqqjylkxie5.fsf@gitster.g>
+        bh=RFgWzgi/IjGzcH6cgMLEy5/36ZBHX49/I5zBKKDKOo0=;
+        b=JHEg2zAr1stnYJbnnHLhc8nEOhGTapeOW6b6aMWwh5MXF1OAPzdYHbYUrOUPKtwx9H
+         kJttM9hBknCVPX4UDBlfvAcaVGFystrlHZl8eWL1gGxBCS8bqk9Ppbjzf/Lsg2MfvnWQ
+         WBL2E2WGLd+9Ddnbna7/9ust1bDNpTJUgLZoJp39QJVLgG7bE6MO3tdrtzb6BMJjfDGe
+         8apyddEjrw6JZH5zhP8mi1uWnfqdwnG/L/Ie/CdqIkx4hb0o92fvCHzHSWr1BMwXKWkM
+         1wOMcKVwobtQKleuqJkOfBq40B/cVvDSol10xJ5UuSrcEipZUXDliSFzNRzkmS2W5q+B
+         Xvfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796750093; x=1797354893;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RFgWzgi/IjGzcH6cgMLEy5/36ZBHX49/I5zBKKDKOo0=;
+        b=hnpIdgtSugzEuKxqfgM2OLnnWo9ZryzapXgRl05JFPmW85CbaS/ywzSDVzbKpRGPfr
+         a+EOOWV246OxSyYMF/hHF8kpWxc4rq+I7o8B8ZzvU9CsR7yiEJ4wyPHvLkljRVK/Fv0z
+         DfHfzMOXvuAOK/5M/xR2hu/BRmCJsEwRxE6ko843oBPLicMbjHM26DKbDOg/NVtC6L7G
+         UqQQbN5gTtYVi8ArBNsJqB5wt9uQKR3Sk6nlcSfuFe53sgmr3/tKzkkmlenMASDvQyD2
+         XXUW3Jb6XaN9AF1ihkKU4NyB0H/hJdQSZP0wqEpJ7q1U42A9KwUtzZVz+HlI4csr133C
+         HAWQ==
+X-Gm-Message-State: AB4q+uHgFCMHjSlsi0TeB2byYmhAdTxHDbHPLo3zqpSTKrb4wuXssnrI
+	YMk5I9jQqeXZQP4dezJ1bweVHrp8Hl0BemDxRFSptFQOm8Jcm2/4I3MgFt6UoQ==
+X-Gm-Gg: AZFdTZdiI4JFGZ+AHFv6h8C6OAx9v3/DkvNv/FkqcVlIiuxYbtIfuN/z+RKTLsv8V2u
+	LdrXF+BfIc+RUtx+yeYsv3Zn7DEv/BjRgEUgkzTdrG6O2E1xLf6A9pYY52xuEpc4vh8VB1pxez1
+	+rcwJqnLkaY/UOGktacKNq4jExWl+EYL8bKb1Yih7nfkIqQ2Cxi7A+5N5pgMihM8Jqs1lJVa02o
+	4/byuJ3YtwgtRGBcv1pOAK0Q/y8EFK3WvW6vxemz/MBtTwnXZEtsBE7xkC9jYF8FM7BXjBUGV6+
+	cQk9JqjgdZpDkQ7lgbtCdUpWFc9WdsQkzowhBdOzSeNm4BJGtz6fHJbQI1SlIUXHIyy1UsykSO/
+	kLD+5fI92aHEl7UojooUVRk93GItqhYY7qc6mEvQYXk0UBITPuxzIeeQDkn3r3UeUC2XB6vr0uB
+	Ud5HenLkXFGW9EgpFtXWcqpMF9gLqUtZE5M7b+UOzhWW5BdF8IgTzwd8ffPnh9swg9RwxrL8+qA
+	WkirHdARyg645VugvoN5r5pSRw6qI1UGwlqC5+5FY5dY4+bSd2f/VjekwHwMvGMjYjmPu38UHwl
+	n6dOA9pcSUHqf9cU02ndfBuoW5f1v+Qw+g==
+X-Received: by 2002:a05:7300:f80a:b0:389:9f31:5600 with SMTP id 5a478bee46e88-389bc5926e4mr110440eec.38.1796750092802;
+        Tue, 08 Dec 2026 09:14:52 -0800 (PST)
+Received: from [127.0.0.1] ([52.161.180.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm10909632eec.10.2026.12.08.09.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:14:52 -0800 (PST)
+Message-Id: <pull.2514.v3.git.git.1796750091.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2514.git.git.1796150994354.gitgitgadget@gmail.com>
+References: <pull.2514.git.git.1796150994354.gitgitgadget@gmail.com>
+From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Tue, 08 Dec 2026 17:14:49 +0000
+Subject: [PATCH v3 0/2] tree-walk: preserve large entry path lengths
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -109,71 +96,296 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Ravi Mistry <rmistry@google.com>
-Date: Tue, 8 Dec 2026 07:22:23 -0800
-X-Gm-Features: Aa3M54onmf5BfX-kCNvPV3zku29ayL7v44GJ9XfZs0cHWdD_uFJ23u873ZYJ6D4
-Message-ID: <CAF+mdidOd6isZVkfqhUzJVTduBEJsnszFNq7W8cTB9DDeFK7=Q@mail.gmail.com>
-Subject: Re: [PATCH 1/7] repack: do not filter non-promisor pack with --drop-filtered
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org, Siddharth Shrimali <r.siddharth.shrimali@gmail.com>, 
-	Christian Couder <christian.couder@gmail.com>, Patrick Steinhardt <ps@pks.im>, 
-	Taylor Blau <ttaylorr@openai.com>
-Content-Type: text/plain; charset="UTF-8"
+To: git@vger.kernel.org
+Cc: Kristofer Karlsson <krka@spotify.com>,
+    Alessio Attilio <attilio.alessio@protonmail.com>
 
-Junio C Hamano <gitster@pobox.com> writes:
+Tree entry path lengths are decoded into narrower integer types before the
+tree buffer has finished parsing them. Keep the decoded length as size_t so
+oversized paths are not truncated before tree walkers can reject them.
 
-> My reading hiccupped at "is not in the index" but the mechanics that
-> objects referred to by the index is preserved is because they are not
-> affected by --filter=<spec> and in handle_revision_pseudo_opt() that is
-> fairly early in the process before we start traversing the reachability
-> tag.  Some objects in the index may have come from a promisor, but a
-> later list_object_filter__filter_object() call would then smudge them
-> not to call show_object() with, so non-promisor objects that are
-> registered to the index are protected.  Is that how it works?
+Changes since v1:
 
-Yes, I think very close.  The difference, IIUC, is that promisor objects
-in the index are excluded by --exclude-promisor-objects rather than by
-the filter: those in promisor packs are marked UNINTERESTING before
-traversal, and missing ones are skipped before filtering.
+ * Explain that 53d5cfc3b8 (tree-walk: use size_t for the size of tree
+   buffers, 2026-10-30) stopped truncating the tree size, exposing the
+   wrapped path length and causing t1600.13-15 to fail with --long.
+ * Parse the fsck.largePathname limit as size_t with git_parse_size_t().
+ * Preserve the entry length as size_t in builtin/grep.c.
+ * Document that names longer than 4096 bytes are not portable.
 
-For non-promisor blobs in the index, --indexed-objects adds them without
-the NOT_USER_GIVEN flag, so --filter=<spec> does not filter them and
-they stay protected.  An older packed local blob that matches the filter
-and is no longer in the index is only reached by walking commit trees,
-which sets NOT_USER_GIVEN, so --filter=<spec> omits it and it gets lost.
+Alessio Attilio (2):
+  tree-walk: preserve large entry path lengths
+  tree-diff: keep saved base length as size_t in emit_path()
 
-I will briefly mention --indexed-objects in the commit message in v2 so
-that part reads more clearly.
+ Documentation/gitdatamodel.adoc |  7 +++++-
+ builtin/grep.c                  |  6 ++---
+ fsck.c                          |  4 ++--
+ tree-diff.c                     |  4 ++--
+ tree-walk.c                     | 42 ++++++++++++++++++---------------
+ tree-walk.h                     |  4 ++--
+ tree.c                          |  2 +-
+ 7 files changed, 39 insertions(+), 30 deletions(-)
 
-> OK.  builtin/repack.c still enumerates the objects to drop using the
-> list_object_filter created from --filter so not passing it to the
-> underlying pack-objects does not mean we disable the filtering
-> altogether, I hope ;-).
 
-Right, enumerate_promisor_blobs() still uses po_args.filter_options to
-collect the promisor blobs to drop.
+base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2514%2Faattilio%2Ftopic%2Ftree-walk-pathlen-v3
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2514/aattilio/topic/tree-walk-pathlen-v3
+Pull-Request: https://github.com/git/git/pull/2514
 
-> Given the error message that is triggered when the "else if (filter_to)"
-> branch is taken, it would have been more logical to write this part like
-> this:
->
-> 	if (po_args.filter_options.choice) {
-> 		if (!drop_filtered)
-> 			strvec_pushf(...);
-> 	} else if (filter_to) {
-> 		die(... --filter-to and --filter are incompatible...);
-> 	}
->
-> but it would force the strvec_pushf() to be overly deeply indented, and
-> is not necessary with the code after this patch, because the check done
-> by die_for_incompatible_opt2() near the start of cmd_repack() rejects
-> '--filter-to' whenever '--drop-filtered' is given, so what was posted is
-> probably better than the "more logical" alternative above.
->
-> It still feels a bit brittle, though.
+Range-diff vs v2:
 
-Makes sense.  I will separate the filter_to check from the --filter push
-in v2 after the rest of the series is reviewed, so it is neither deeply
-indented nor reliant on the earlier incompatibility check.
+ 1:  f59137c9c8 ! 1:  30dd22bf09 tree-walk: preserve large entry path lengths
+     @@ Commit message
+          tree-walk: preserve large entry path lengths
+      
+          Tree entry path lengths were stored in unsigned int and int even
+     -    though tree buffers are sized with size_t. This truncated paths larger
+     -    than those types can represent.
+     +    though tree buffers are sized with size_t.  The path bytes themselves
+     +    were not truncated, but the decoded length wrapped (to -2 in the
+     +    t1600 test).
+      
+          This became visible after 53d5cfc3b8 (tree-walk: use size_t for the
+          size of tree buffers, 2026-10-30) stopped truncating the tree size:
+          walkers could reach the full entry, but its path length had already
+     -    wrapped. In particular, index path length checks then saw the wrong
+     -    length, causing t1600 tests 13-15 to fail with --long.
+     +    wrapped.  In t1600, update_tree_entry() then used the wrapped length
+     +    to find the next entry, ended up in the middle of the name, and died
+     +    with "malformed mode in tree entry"; traverse_trees() reached
+     +    create_ce_entry() first, where traverse_path_len() sign-extends the
+     +    wrapped length and dies in st_add() with a size_t overflow.
+      
+     -    Keep the decoded length as size_t throughout tree-walk, including its
+     -    callers, so the walkers can correctly handle or reject large paths.
+     -    Document that names longer than 4096 bytes are not portable, while
+     -    leaving rejection of such trees to the configurable fsck check.
+     +    Keep the decoded length as size_t throughout tree-walk and widen the
+     +    remaining int variables that hold entry path lengths or base path
+     +    lengths (in find_tree_entry(), do_match() and match_entry(), in
+     +    traverse_trees() and its helpers, in read_tree_at(), emit_path() and
+     +    grep_tree()), so walkers handle or reject large paths cleanly instead
+     +    of reading out of bounds or matching on wrapped lengths.
+     +
+     +    Turn max_tree_entry_len into a size_t parsed with git_parse_size_t()
+     +    so the fsck largePathname comparison works across the full range and
+     +    rejects negative values.  Document in gitdatamodel(7) that the tree
+     +    format imposes no fixed filename length limit, that the fsck
+     +    largePathname check defaults to 4096 bytes, and that OS limits can be
+     +    lower, leaving rejection of such trees to the configurable fsck
+     +    check.
+      
+          Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+      
+     @@ Documentation/gitdatamodel.adoc: tree::
+           It lists, for each item in the tree:
+       +
+      -1. The *filename*, for example `hello.py`
+     -+1. The *filename*, for example `hello.py`. Names longer than 4096 bytes
+     -+   are not portable across all systems.
+     ++1. The *filename*, for example `hello.py`. The tree format itself imposes
+     ++   no fixed limit on the filename length, but such names are not portable
+     ++   across all systems: the `largePathname` check of linkgit:git-fsck[1]
+     ++   warns about names longer than 4096 bytes by default, and operating
+     ++   systems impose lower limits (POSIX `NAME_MAX` is 255 bytes on Linux,
+     ++   and Windows limits full paths to 260 characters by default).
+       2. The *file type*, which must be one of these five types:
+         - *regular file*
+         - *executable file*
+      
+       ## builtin/grep.c ##
+     +@@ builtin/grep.c: static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
+     + 	int hit = 0;
+     + 	enum interesting match = entry_not_interesting;
+     + 	struct name_entry entry;
+     +-	int old_baselen = base->len;
+     ++	size_t old_baselen = base->len;
+     + 	struct strbuf name = STRBUF_INIT;
+     + 	int name_base_len = 0;
+     + 	if (repo->submodule_prefix) {
+      @@ builtin/grep.c: static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
+       	}
+       
+     @@ builtin/grep.c: static int grep_tree(struct grep_opt *opt, const struct pathspec
+       
+       		if (match != all_entries_interesting) {
+       			strbuf_addstr(&name, base->buf + tn_len);
+     +@@ builtin/grep.c: static void collect_blob_oids_for_tree(struct repository *repo,
+     + 				       struct oidset *blob_oids)
+     + {
+     + 	struct name_entry entry;
+     +-	int old_baselen = base->len;
+     ++	size_t old_baselen = base->len;
+     + 	struct strbuf name = STRBUF_INIT;
+     + 	enum interesting match = entry_not_interesting;
+     + 
+      
+       ## fsck.c ##
+      @@
+     @@ fsck.c: void fsck_set_msg_type(struct fsck_options *options,
+       		}
+       	}
+      
+     + ## tree-diff.c ##
+     +@@ tree-diff.c: static void emit_path(struct combine_diff_path ***tail,
+     + 	unsigned short mode;
+     + 	const char *path;
+     + 	const struct object_id *oid;
+     +-	int pathlen;
+     ++	size_t pathlen;
+     + 	int old_baselen = base->len;
+     + 	int i, isdir, recurse = 0, emitthis = 1;
+     + 
+     +
+       ## tree-walk.c ##
+      @@
+       static int decode_tree_entry(struct tree_desc *desc, const char *buf, size_t size, struct strbuf *err)
+     @@ tree-walk.c
+       	uint16_t mode;
+       	const unsigned hashsz = desc->algo->rawsz;
+       
+     +@@ tree-walk.c: struct tree_desc_x {
+     + 	struct tree_desc_skip *skip;
+     + };
+     + 
+     +-static int check_entry_match(const char *a, int a_len, const char *b, int b_len)
+     ++static int check_entry_match(const char *a, size_t a_len, const char *b, size_t b_len)
+     + {
+     + 	/*
+     + 	 * The caller wants to pick *a* from a tree or nothing.
+     +@@ tree-walk.c: static int check_entry_match(const char *a, int a_len, const char *b, int b_len)
+     + static void extended_entry_extract(struct tree_desc_x *t,
+     + 				   struct name_entry *a,
+     + 				   const char *first,
+     +-				   int first_len)
+     ++				   size_t first_len)
+     + {
+     + 	const char *path;
+     +-	int len;
+     ++	size_t len;
+     + 	struct tree_desc probe;
+     + 	struct tree_desc_skip *skip;
+     + 
+     +@@ tree-walk.c: int traverse_trees(struct index_state *istate,
+     + 		int trees_used;
+     + 		unsigned long mask, dirmask;
+     + 		const char *first = NULL;
+     +-		int first_len = 0;
+     ++		size_t first_len = 0;
+     + 		struct name_entry *e = NULL;
+     +-		int len;
+     ++		size_t len;
+     + 
+     + 		for (i = 0; i < n; i++) {
+     + 			e = entry + i;
+     +@@ tree-walk.c: static int find_tree_entry(struct repository *r, struct tree_desc *t,
+     + 			   const char *name, struct object_id *result,
+     + 			   unsigned short *mode)
+     + {
+     +-	int namelen = strlen(name);
+     ++	size_t namelen = strlen(name);
+     + 	while (t->size) {
+     + 		const char *entry;
+     + 		struct object_id oid;
+     +-		int entrylen, cmp;
+     ++		size_t entrylen;
+     ++		int cmp;
+     + 
+     + 		oidcpy(&oid, tree_entry_extract(t, &entry, mode));
+     + 		entrylen = tree_entry_len(&t->entry);
+     +@@ tree-walk.c: done:
+     + }
+     + 
+     + static int match_entry(const struct pathspec_item *item,
+     +-		       const struct name_entry *entry, int pathlen,
+     +-		       const char *match, int matchlen,
+     ++		       const struct name_entry *entry, size_t pathlen,
+     ++		       const char *match, size_t matchlen,
+     + 		       enum interesting *never_interesting)
+     + {
+     + 	int m = -1; /* signals that we haven't called strncmp() */
+     +@@ tree-walk.c: static int match_entry(const struct pathspec_item *item,
+     + 
+     + /* :(icase)-aware string compare */
+     + static int basecmp(const struct pathspec_item *item,
+     +-		   const char *base, const char *match, int len)
+     ++		   const char *base, const char *match, size_t len)
+     + {
+     + 	if (item->magic & PATHSPEC_ICASE) {
+     +-		int ret, n = len > item->prefix ? item->prefix : len;
+     ++		int ret;
+     ++		size_t prefix = item->prefix;
+     ++		size_t n = len > prefix ? prefix : len;
+     + 		ret = strncmp(base, match, n);
+     + 		if (ret)
+     + 			return ret;
+     +@@ tree-walk.c: static int basecmp(const struct pathspec_item *item,
+     + 
+     + static int match_dir_prefix(const struct pathspec_item *item,
+     + 			    const char *base,
+     +-			    const char *match, int matchlen)
+     ++			    const char *match, size_t matchlen)
+     + {
+     + 	if (basecmp(item, base, match, matchlen))
+     + 		return 0;
+     +@@ tree-walk.c: static int match_dir_prefix(const struct pathspec_item *item,
+     +  * non-zero if base is matched.
+     +  */
+     + static int match_wildcard_base(const struct pathspec_item *item,
+     +-			       const char *base, int baselen,
+     +-			       int *matched)
+     ++			       const char *base, size_t baselen,
+     ++			       size_t *matched)
+     + {
+     + 	const char *match = item->match;
+     + 	/* the wildcard part is not considered in this function */
+     +-	int matchlen = item->nowildcard_len;
+     ++	size_t matchlen = item->nowildcard_len;
+     + 
+     + 	if (baselen) {
+     +-		int dirlen;
+     ++		size_t dirlen;
+     + 		/*
+     + 		 * Return early if base is longer than the
+     + 		 * non-wildcard part but it does not match.
+     +@@ tree-walk.c: static enum interesting do_match(struct index_state *istate,
+     + 				 int exclude)
+     + {
+     + 	int i;
+     +-	int pathlen, baselen = base->len;
+     ++	size_t pathlen;
+     ++	size_t baselen = base->len;
+     + 	enum interesting never_interesting = ps->has_wildcard ?
+     + 		entry_not_interesting : all_entries_not_interesting;
+     + 
+     +@@ tree-walk.c: static enum interesting do_match(struct index_state *istate,
+     + 		const struct pathspec_item *item = ps->items+i;
+     + 		const char *match = item->match;
+     + 		const char *base_str = base->buf;
+     +-		int matchlen = item->len, matched = 0;
+     ++		size_t matchlen = item->len, matched = 0;
+     + 
+     + 		if ((!exclude &&   item->magic & PATHSPEC_EXCLUDE) ||
+     + 		    ( exclude && !(item->magic & PATHSPEC_EXCLUDE)))
+      
+       ## tree-walk.h ##
+      @@ tree-walk.h: struct repository;
+     @@ tree-walk.h: static inline const struct object_id *tree_entry_extract(struct tre
+       {
+       	return ne->pathlen;
+       }
+     +
+     + ## tree.c ##
+     +@@ tree.c: int read_tree_at(struct repository *r,
+     + 	struct tree_desc desc;
+     + 	struct name_entry entry;
+     + 	struct object_id oid;
+     +-	int len, oldlen = base->len;
+     ++	size_t len, oldlen = base->len;
+     + 	enum interesting retval = entry_not_interesting;
+     + 
+     + 	if (depth > r->settings.max_allowed_tree_depth)
+ -:  ---------- > 2:  7de5c116c8 tree-diff: keep saved base length as size_t in emit_path()
 
-Thanks!
+-- 
+gitgitgadget
