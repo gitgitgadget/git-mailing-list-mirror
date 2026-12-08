@@ -1,93 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692174;
-	b=IYzMkR2a7uycYQQfvt7SDb8hQVr78MSm+7NgNr8Lqz2DGaid5eOqfc5IILo3lwMwQvUE
-	 JNLC0+pXm+iVC3WCe50MrqwovuEGoJxRB1LLuMM45kCtvq0gon5j6cSeLGXzmgE9hhhCU
-	 N/w+jchTO1V9ZzdH8M4BdmmRwAR4Lth4s3rvRfTRSVzVh1kXu+tMWOEPlfZHXh1hqLJta
-	 T3mZ9UjjrHshr91y3HLeVNcCap+pt1603mB+y6aiZaPoTr4Ff+sdfff/uFO2Vt/EBgdKZ
-	 xnRqG9yRfK/ceRFXDxgUwgHbni8TKq8e4PZDrOeG17NeFG5KJ/+NrvzocA8+LkrwWgQ==
+	t=1796694640;
+	b=zZa5Ss3r5daRgrjRAWKMMIyQPOvblxoorL5LOciCNhwCf4sR0F7H8kfKs2xJml+Uak28
+	 Tfd7V32U1RN3uCd0W9UYkkygW27MeaXBNfe43LCIte8E48tt0Ew5yiCGAEvGFzGMN+Ceg
+	 rK8sjdyiUn+ePLzkrCuBbz3MO5LWVjKOeFEMWPUYFhA11YmzaoG6KvCmUj16x4zxggwOv
+	 gYCQP/gCdxxxUhn2FYoX7lccoc+CpzJKxwtgJS/9TIFJRR2Blx/hulhM8UCnoozFamKMq
+	 aA5x0HCNrhUJVHSGJhFjtJmVaz2ZdTjLD7jZ/34JY4mXTkUbaohM8XY1v0eltOj/m8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RYYhoUeXRhb8NUn0+xNIQOgOzrWB+dmEDaMRYB1u+GY=;
-	b=rrLFTqSQhPSyU9AvNzVMaOfVSpGSVTlIpQ/KglfovkdusMI3VuQe79YJPzNOgQINJeFM
-	 /0C6/zW6L0SOJUbCVSQ5fIondnnUl2XB3oQfUpzI8mVOFfivqf0BDyKJG2HFcieJOV40T
-	 F3Hnc94BMl9+8Uu89fnSBhsjCneysB5I2Lc+382Nb3KtQEF/4iynCVXhuwhEq7v2eptyF
-	 kC57/B1j7+Nge4owzrfTJqCmnRyK1aW75LrZjxB+mNWeoRGNA0bT6M43xRT5Rfjyl1Q/i
-	 79rRxjsrtJOkLMg8AAbhZp3QL3s/Ar9DmUWU2i/41FiT/nCOb2qaYdjm9DMil94YPDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694640;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=3FzsvLkEuy+jyC3v1LGeq0Pl2quTCwfZL9fKQdptRU0=;
+	b=DAnQa1lXTgSFAD5BU+Hcqva0JBIgKZtBwaMcvf8nucb7ceVpmNWfcEBVHSrfyT6+liPC
+	 /WDu+N2efhdcJs+VyMRHmxNxzqurJa571lbBRChn6JAVuTovfwxFjs50OuC+94QV3PInQ
+	 ksjtnihHyp9IpBOppzgiKVb+5r0k28BGBLSydEYO75n8nSAx7fSIoUM+xj8Dwd2q5RhxH
+	 mg0EFlkc+2iLjIQoPfqk6Tdm6mT3wd/Vsy3quZQbPhH9VZ38Oid80AUbD7XweQ6Gtcz03
+	 uwXgwkxiYCR5kMsNmA6nufTa+UIo1B019yFMH0XMC6w2BN76crNPTc32x9xa0gmdF6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+NQTF9X;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IleRmnFf;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RpjBlR0t;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E060606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 01:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E060606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F92606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 01:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F92606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+NQTF9X
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8773870eec.0
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 17:09:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796692173; x=1797296973; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RYYhoUeXRhb8NUn0+xNIQOgOzrWB+dmEDaMRYB1u+GY=;
-        b=E+NQTF9XGMmBnV17rdkof6B/PYBMpnUA0R+Am0HIQdYfd1RxTKC1u33PfDdQqF18mX
-         CS5ojMeEEIiIVxfICqKd5DpUXmEbks+dkn0AaBpCeszO3KbK4tSUD42dz5VG1OS2vHbD
-         GA0NgEha0FlDnxxFnIYZnOGWAZx1oOn3SaRNz4sortjCIaA6pQvhLEXKCGEnoIRqsgt3
-         dv8q/WtXCB3ua7xKR5CBS8/o7w8dxY+CgKsJtlUhsGL3NljSydu4dKZA/Tbbe6H3uEJ3
-         stxpQSOtxmiZnbC6BLt+AvkpHEaA3aVrNq3L7TdNTDRBRpM6aB67PDpoahNZnD4E+RQ/
-         rgFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692173; x=1797296973;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RYYhoUeXRhb8NUn0+xNIQOgOzrWB+dmEDaMRYB1u+GY=;
-        b=EAlE5sD3TCRUWb+ixbF/JtBmA3RboJEr7nk/1hbX5j9AI2KpP161V1zrhqldyKZ3ik
-         picaOSbZqJM955dZXk1rYt+77VDq/hCwl3xWDjZSBkhObU5rAV/YdC8R+ZO2E1Tm5Foo
-         PLh2Dm715/Y0MwOD6ihne262IFZsavNqIKZlfyIN8QNavA6VouGI8PyBz9PqQIeIW5xj
-         Y+stsN/c74H46mIGAwRVZI7IrSu46yQJKRJqFscH0DLiHmeq78NEzTbrZvyiJZrqmNuN
-         BZe8q8KTVoU5BEhmGIHd2o3yzqbhk/+ccUtnDH+JdXcL8Y+4by5TILwSvkoVnILh4yIA
-         uENg==
-X-Gm-Message-State: AB4q+uEIFruNhrLJMIcF31F7Oq3bdC13ggjuffMA0+h/2/V26AHd3YYQ
-	OlwxcPMOuOS2SBSDynOup2x8t11fD6ZyIQQ3SJKjM/yPPjc1xES4WHvG
-X-Gm-Gg: AZFdTZcN7h4/0E9To5epd+XgnHaV36k/+t6kUwX6TQ76N1NxETii0ZW3zWjS2RaBLhn
-	mqE8v3wCqtyCofiyXDZc5uJznccwDzF2o5BH9I3UwhXXiweUgtxYA7cqXgEtu4YgjwvcDGz8es7
-	ZSnzjNSmk+8X/rIkgYApTr+bGQjU+KyRMeSqwIgTdv3g0hZKOPEyIsHxXyw1R5JwKwxphJOnNlU
-	OBpDNMlpRxHPdEyhmjL/IxP82AyR1AUAaTbQYBpnJi5k2ztO6MfzgVCbfORXSb9t9Gu93GJdD+f
-	g00MRgKQ4m8u9K9zTDH8Lbdk239UMnlrktbM1B8XyETaI/Uj9tySrb6FCKMfsLoCFbVEit9e07h
-	DKJOoffqZ60xY7ttRTKA4v8eiSXuFh3bffTs8foHnJuLEEU/wryFjCKioFQI1Fguimqw/JXa9aa
-	XxNhlyfE7BUoljCmK9xbNJR79Hq89173n0ZfFQ2kpdO9SoAyBpriUWVnImdZcjnXWwQbFvK48V7
-	lm1Yse1uIMFaN9NcKAvLwRkB0SEB4YPymE3+IbXgG3dvodb15Oztdym5urUCpM5cPkHM7WGAzRg
-	GfXge8bvrQNQBeEBOxVgmwcn4IEKAztuvk3tegZkt0xrg7hLf80lVG80duiuid4DEXHIPhGeies
-	chwZWiDcJJJHLUIPG2umgNw==
-X-Received: by 2002:a05:7300:d107:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-387520d28a0mr11825879eec.12.1796692173190;
-        Mon, 07 Dec 2026 17:09:33 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:8100:18e8:644a:899:33c4:f73b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm44247402eec.9.2026.12.07.17.09.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 17:09:32 -0800 (PST)
-From: Aman Ganapathy <amanganapathy@gmail.com>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org,
-	Aman Ganapathy <amanganapathy@gmail.com>
-Subject: Re: [PATCH v2] mktree, bisect, remote: load the default config
-Date: Mon,  7 Dec 2026 17:09:26 -0800
-Message-Id: <20261208010926.57977-1-amanganapathy@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <xmqqwlpkzizq.fsf@gitster.g>
-References: <xmqqwlpkzizq.fsf@gitster.g>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IleRmnFf;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RpjBlR0t
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 3C62814000BD
+	for <git@vger.kernel.org>; Mon,  7 Dec 2026 20:50:39 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 20:50:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796694639; x=1796781039; bh=3FzsvLkEuy
+	+jyC3v1LGeq0Pl2quTCwfZL9fKQdptRU0=; b=IleRmnFfFO0az9QeKS7K7fU7fe
+	ep/d+qp0JSJJKH1T/tyxgXTWl0qdbKU+UCXrk8tp6u60FW34haKRjI1/4H0v3m4x
+	fZRbyzKt0iaJWaI/WRtzx02HiCro4h9C2aOVTcX0W6U8Ysky8/r4nHtF0hmxmIDO
+	qvY1AsgaywqI1VUXOw+Wgd2mx+fHVec8RfdFIXBazIFXeW8LajEBus7QcqNupxog
+	a9mh2Fzm2H7cyeWjuaqxKvbtr1iuYR+HhRMAHs/v4cj0pV7YS8ATyHRS6k7/ir/s
+	2O56kWrocYIZKLYuu7Dn9Vosnx6N51HQ1fVvsV5tYOVqGoYBie0n6QOvOEZw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796694639; x=1796781039; bh=3FzsvLkEuy+jyC3v1LGeq0Pl2quTCwfZL9f
+	KQdptRU0=; b=RpjBlR0tMO+hxk2fnk9XoAbWUsty3KSAiYwC3m9DOVdPLTmsO+z
+	mnPct0LhyRHABdS9bVqSZdcsO0Vh8tVCBKHmJN2zcU3aij931KZLyHJ2Rd72tEiA
+	/hCnSo/rkvGzsllO/dKX+Bi0H/IGNP1CGGPEu0qzV+cQJoNmh4IBMF/4Zf9lQo1S
+	XPkySKAbycmXlpkqcJrHkYd5GLiymqv9DTVPup+rm3lwiI03wEdv0gLXnzyvtyq6
+	ld3GD7PCSYKcxvXpPx6xiomB9jZ34GCqeDaZEKsaPoONiOuVKTAe9Ku6E+2/I6Se
+	LLUeY4X7+QCg53pligdFWjkrcPO6jLENhLQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796694639; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:lHq86awMSzuw9WeomHrbfl0CCyzjACkOHHECBKkBQYOUPHw
+	LTTsQvAXmO+ycCtzZ4t9uRUxC62yjBhQjxulM1hBJXzNJavjkfhq0T3thXTswLiD
+	i1IDsTfIEuIg8MmX/nNMbny6dssQ6rlk1kO413adnvOo8TAO6+5naiFYw1hKguW0
+	j7cmE8vSzElQs7UecSQlZlArhTg2ldxR/8EtTjdXkHc/EpKLCQmdgLg6gPQtoQ+Z
+	EjUapG+xYajpWN/rh3ZUIYlo08pnP9voBdGRN7PT2Bgj7wERVeCkJzRv1yxjivkn
+	1VbhU/MnLGxEGR93DUJO+JGXkWTIyaSqRBz/Mbg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:Q99o43l+ioAtcZxBoXyexmv9d+dsJ35g2NMzukGZbhI=:/J7WHb/rMhs5qgORjDxP4I/GqteAFwS+/WNt0Iakpz8=;
+X-ME-Sender: <xms:b2IXa26IfBk8jjbtlFy1FbvV0Pvtmb-bWC7V3SdSP3reD88E13IZeg>
+    <xme:b2IXa2zRLQG9Ve0AK5blcp_g6LSigTDF5xjWJNlr09C3_ahIARBOCxE2Kazq-SQnP
+    PuwNnMW39lih9oxFYnSa9BfxGRmdwlvbQp6AxmBtoSHOAJXBYTHIjc>
+X-ME-Received: <xmr:b2IXa9zFSwWIKNis8BnphZP6CdFS6gRbiskqmLqOQnIKUE5YlX68UuRvgvblhuMZkNGli0mUAwpoSv84aiCtpaYtEAbpW1bRRslL>
+X-ME-Proxy-Cause: dmFkZTEVBBRXn2b7e+mooXLZL8AxKeMw0JRYgwMO9CP+IW0ZsUdJnhGXnlDN9Bo4LfLwu6
+    yoP/KeyBF/EcpJqDKs7A1xlv8PqnZi+SPbN72pBzAIKa2mRgO4oagutXrLPnC4YUfQHrGF
+    N6d897aSxIc2Atdo09jbdAa4608VXBy2knZcMIKgSEnfpTgTYGrpunqdXgUunT4vlyJCDu
+    KAyB4OhL3VPzGNQ2d7umnIv9U3H7ZS9696BhaTzCvNTKLPtT2OlcqKfV34zK1wIPnuAQMx
+    wFa/lZHqPpS5V9lBJolf5wNU3t9Xb5x6hjSicjmzLYWBTl43a5ZCy247xcEAXnkXibCTja
+    5ZnSxLLHHFOQTm+lBywC0PJTTUOQxzhWcmb5SYaqJv7kTexCBqN0CjdF6aKaXzhETQ28Fi
+    ZCgaTydzBP9aGCSsfnTxvWzStbz0SkK8wY99l6VohSBTsAbqDf1Lu/jXHf9I21+3ylRMWW
+    uK4GqPuVBoLUzCkH524d9VCXHTV6TTWpaiOD9JkGMZDN/M5DCg2DPeAVrpmuxmvFnN8Jbz
+    5NWZtCxC9fv4MGA3ChT5H8wKPGrfYNsIBCFUtdTXVMfRIBZ8+taszI0l7uRpzLz/w5ySNs
+    DYKIZOoBg6m7jNI+wwJ0V+waMOZIgkVuxNbmMYTNWHWdHlTE9BxOEd4/HC2w
+X-ME-Proxy: <xmx:b2IXa-wQeAnZ6SceBxVvgSRkBQ7BoBnUPsfzpiY2AJf-fpLA9cxheg>
+    <xmx:b2IXa3b5-F2ml5SsdE6onwCEsy8RGaSyMbR37p4thSwK4p-AJqs13A>
+    <xmx:b2IXa_WU5gNkbJhgllorXSq62GohSJehfdqynlBKxVRG1KUEQYKoJA>
+    <xmx:b2IXa1jSFvE7C_WRWGV-w4fx3MsJLKJY1kYIpIqGs4vJC73GU5gY3Q>
+    <xmx:b2IXayMRPlLd5amJ6YaxR8H_eQHkXChuZ7xub3Jx8oGL_CyefA1zVhZx>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 20:50:38 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: git@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,  Patrick Steinhardt
+ <ps@pks.im>,
+    Kristofer Karlsson <krka@spotify.com>
+Subject: Re: [PATCH] describe: count the distance correctly when commit
+ dates are skewed
+In-Reply-To: <xmqq5wyd4epv.fsf@gitster.g> (Junio C. Hamano's message of "Tue,
+	03 Nov 2026 16:34:04 -0800")
+References: <20261031065525.19883-2-torvalds@kernel.org>
+	<auiGP4XhObUzC9vD@pks.im>
+	<CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
+	<aumKXUS7_x0i7ZU1@pks.im> <xmqq5wyd4epv.fsf@gitster.g>
+Date: Tue, 08 Dec 2026 10:50:37 +0900
+Message-ID: <xmqqo6awzgk2.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,23 +129,103 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Tue, Dec 08, 2026 at 09:58:01AM +0900, Junio C Hamano wrote:
-> Hmph.  I have a mild preference for the approach to match "count:[1-9]"
-> to ensure that we do perform a hard-flush (or more) regardless of the
-> ref backend, over the approach taken by this patch to completely ignore
-> if we fail to hard-flush while using the reftable backend.
->
-> We do have the REFFILES prerequisite on one existing test, but what it
-> checks (i.e. origin/HEAD.lock) is fundamentally tied to the reffiles
-> backend, whereas the new test primarily cares about fixing the total
-> lack of hard-flushes due to not reading the configuration files.  Unless
-> we really want to ensure that the hard-flush is done once and only once,
-> the exact "count:1" check feels brittle, even if we limit ourselves to
-> the reffiles backend.
+Junio C Hamano <gitster@pobox.com> writes:
 
-Yeah I see your point here. I'd rather do this the right way, so I'll
-send a v3 that matches "count":[1-9] and drops the REFFILES
-prerequisite, if that's ok! It might take me a day or so to get to it,
-but I'm happy to learn how to do these better!
+> FWIW, one (out of two) tests that are expected to fail in
+> t6120-describe.sh started failing in the feature-testbed CI job
+> started failing.  I think GIT_TEST_COMMIT_GRAPH is the culprit.
+
+The test failure was holding the topic from moving forward, and in the
+thread follows the message I am responding to unfortunately petered out
+without producing any applyable patch, after we discussed possible way
+out and forward.
+
+So here is a 'better late than never' patch.
+
+----- >8 -----
+Subject: [PATCH] t6120: mark test that fails without commit-graph
+
+The previous commit by Linus improves "git describe" to pay attention to
+the generation numbers, and accidentally introduces a regression to a
+test that we expect to fail by "fixing" it to pass, but only when the
+commit-graph is enabled.
+
+The setup for the disjoint1 repository creates all commits with the same
+committer timestamp.  Without the commit-graph, they tie-break in
+insertion order, so 'B' is popped before 'o' and 'A', and under the
+'--candidates=2' limit, we fail to find A-3-gHASH.
+
+As "describe" did not take advantage of the commit-graph, when the test
+was run with GIT_TEST_COMMIT_GRAPH=1 (like some CI jobs do), this was
+expected to fail.  With Linus's fix, it no longer is the case.
+
+Mark the test as "this is expected to fail without commit graph", and
+run such a test with "-c core.commitGraph=false" to always have it run
+without the commit-graph.
+
+Signed-off-by: Junio C Hamano <gitster@pobox.com>
+---
+ t/t6120-describe.sh | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/t/t6120-describe.sh b/t/t6120-describe.sh
+index a75f9227d9..dbb72922a4 100755
+--- a/t/t6120-describe.sh
++++ b/t/t6120-describe.sh
+@@ -18,7 +18,7 @@ export GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME
+ 
+ check_describe () {
+ 	indir= &&
+-	outcome=success &&
++	outcome=success env_override= &&
+ 	while test $# != 0
+ 	do
+ 		case "$1" in
+@@ -29,6 +29,10 @@ check_describe () {
+ 		--expect-failure)
+ 			outcome=failure
+ 			;;
++		--expect-failure-wo-commit-graph)
++			outcome=failure
++			env_override="-c core.commitGraph=false"
++			;;
+ 		*)
+ 			break
+ 			;;
+@@ -40,6 +44,7 @@ check_describe () {
+ 	shift
+ 	describe_opts="$@"
+ 	test_expect_${outcome} "describe $describe_opts" '
++		$env_override \
+ 		git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
+ 		sed -e "s/-g[0-9a-f]*\$/-gHASH/" <raw >actual &&
+ 		echo "$expect" >expect &&
+@@ -700,6 +705,14 @@ test_expect_success 'name-rev --annotate-stdin works with commitGraph' '
+ #  o-----o---o----x
+ #        A
+ #
++# All of these commits are created with the same committer date.  Under
++# the '--candidates=2' limit, describing 'x' fails to find A-3-gHASH,
++# as commits of the same age tie-break on insertion order, and 'B' is
++# popped before 'o' and 'A', and 'B' wins the depth-3 tie.
++#
++# Use of the commit-graph changes the picture, so the second test
++# expects failure only when the commit-graph is not in use.
++
+ test_expect_success 'setup: describe commits with disjoint bases' '
+ 	git init disjoint1 &&
+ 	(
+@@ -719,7 +732,7 @@ test_expect_success 'setup: describe commits with disjoint bases' '
+ '
+ 
+ check_describe -C disjoint1 "A-3-gHASH" HEAD
+-check_describe -C disjoint1 --expect-failure "A-3-gHASH" --candidates=2 HEAD
++check_describe -C disjoint1 --expect-failure-wo-commit-graph "A-3-gHASH" --candidates=2 HEAD
+ 
+ #       H   B
+ #   o---o---o------------.
+-- 
+2.98.0-rc1-69-gf8515e072e
+
