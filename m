@@ -1,119 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740085;
-	b=Vpmug7MKJzBCiBMsUOJnx7dLsBPvS4d2eQQmsWc4hy5EW94KuRKbU3gbS26l9JWwyiOM
-	 DhhkoKobnH2adbC+cwRL0iBIXejc7tBMArbzfGZeTof6R6yN+vctoA/VVd9PpnSGx5rjb
-	 ya4DZA9vJxc/eceMwj6k6geNSdZ9bcG+f3mL9z/zORJKx5k8/w7+cuILdNNRBPABKOUX5
-	 DuBFecYu5f3k/Y+REUMcyYnhQg8U633bXaT9ixBJqwkVLMW2zzmI6onDkdM++cEWoy2W3
-	 gjZcd0eGHbxs2q1Zt06Kwtm837Q71+re7Tmwd9IcGZ5qQRyrFwDGNpcyYYPXL3m6KxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740085;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=BnS087o0+zhpvqNcGWFXCpEAQqOh5tDgn6SpQpYG/qw=;
-	b=kbzeihiOhZvj3Oap9ihT5k6lLuDn3Dx8qPxG6zlp+IK3G3Xdv3OET04IJOgdaxRe99Up
-	 vMkhic7uk230f0NXCum7Yk2KASUPHC/AxUKFtAp8pdOlJ8XujQCfz9eEo01mnvLwnMZgY
-	 34N9jN2hbPCEETHEBxS23ZTSzveQBYgPuAS/GwZXBVf0ZEt6lXuKEeLgAAYDDoBtBbaTi
-	 6UOH4FDj1eQjZeOqXzUrcy8GOgLDOyUB2bRXNf5rqLaLzNO/GBO6sVkrnaLfcm2w5BIBd
-	 Ven47OQnIw6ZBtV4s8L9JttqH2qjXiGXrWBvKCbzH+Ar0NpDFPq7vnW8UmzwvXA6CDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=bk2kiyQQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yrdy0X8C;
-	arc=none smtp.remote-ip=202.12.124.148
-Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743346;
+	b=C2rgCo/JqmdQy8MGI4KfJIvlLUB+3xtSdbNw2bTSkMmBlEWI6HbdPkT0CQoVlBpsnC0Z
+	 gjF+VJNxtz5iI3eeeyZsOHte+ZAoozdY4TRuCFwQGu3oJDIvVkS787qpCO9oCrldXvVyc
+	 ke6dssnXKld0vO78we+gSPDZau7JBzC7akSaVnLYyvNi6vAo+6IBuUyytk5K+StodKAd9
+	 reoXbb5rd9D9c5CJN4YkLmGu85cjycNc8Lx1wl81Ibo4rVL6dq012/tEiXeQzPB3ZK6Wv
+	 fmCuN4eWrfsB9kRK4KKHSJRlN5f7Y8gCf4m/SuRk8MdfGi28E8W5cobuYJvJJy/jPjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
+	b=FLKED2Qt+Et678ijsREFouZUAgmDEsWD8nNN55ABjRF7jJMHI5dkHVXte1xsVIJr8USh
+	 y8zgApXAFyd96NiY1Hm4b+Whf37QkVbl/cZPFSuCmHhXOZusfTfntj/tEBN+kwsJGfN5v
+	 +SYohLmvDlFWRcs6RsEkgkL/rbwTiPMc11ShLY1oEb1cZqhw6amdkhb2wy/O1ZmBvI2pD
+	 H6JdCmvyNqIfDDwCMt8syoAuLTQyCO7mzTF4qxTPgA+f/t5j5BEc3mx+V0gy+gY8b2AQ6
+	 sy4fZK6OG2/WbccMpDgSJAM48nrzWGB543/5jfMeSv48HwD6aQssqM9ND7jbZ4ZgAEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kdj/HcpK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82FB606A33B
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 14:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82FB606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77046606A696
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 15:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77046606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=bk2kiyQQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yrdy0X8C
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id D64891D0008F
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:28:03 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Tue, 08 Dec 2026 09:28:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796740083; x=1796826483; bh=BnS087o0+z
-	hpvqNcGWFXCpEAQqOh5tDgn6SpQpYG/qw=; b=bk2kiyQQ4MS1TFjhgruKLFjElK
-	zDG/T9cTZQTwqb7apca6NWQ4IiQCo6vVQaOo6RCkx4V1VuIkJ3P+hQMvxIM7qA9W
-	VnSUbcQEGURCGpzMyyfgpwIm/89R3ZD0Yjm7W8/mAiC3Zp3YcvFU17kFCborPjbX
-	n6jW9SjY8JWdV4/0whTPoMPBAkuupHgBzjn8G5tbYAzgSQWqCGI+8gB8toaqa3EI
-	fMFx1+0EmAFjlubMlqsk++ZwJb9JZKaAK1qD3Zm79yk0H4wV67/4ODajz0n/TPHe
-	dFRj70porgSjMYZcWhLJyZAYwMaqFJAK87Q5kOCXS9dJXVsZBE5K0dOHhrmg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796740083; x=1796826483; bh=BnS087o0+zhpvqNcGWFXCpEAQqOh5tDgn6S
-	pQpYG/qw=; b=yrdy0X8CCJV86JEj0/i4rtknANO2myN8w8ctmYwT1XODv7lt36w
-	23dH7t/tMnuwlYn57x5owqU+IW+MDztM5YGdE0BEqIE8hyhGYdTqey6y92aSod+0
-	46S74hLSCsR7kJRM5XimaN0UfzLQ0sSdM3Npb4ys4H1XvvLguiQ2QnFCiDd/qSkx
-	alMaw8GTLpmkdGAZeyS9YP6+hvIaB/I1Rkg7py2s2uTDAwEVrM1LL/AhfYyxzT5Z
-	bvjSdBIYAJOTO6Sp4mTUqu6hQ//bybVlmSHaMlC6mXzx6liknG0TE8cJw5iCutL8
-	6n+1CtchNOorHZ1+JqGk/igsmHmGMCfOI4w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796740083; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:r42m5jltX8gAUDhu1ZO+IQ8jvl4etkXX79JcjajHLECZ1rt
-	F4HzZyQfV8OUHyFcLScXlwVmcQpze/qq2BnZrHTaJPpKLDUIFHOvdOFZfP17iMRF
-	QJfPqlh+FD+OyNk9Q1EvJo/RM1NuqOxJBIVZoaRNlWJ5lA0O44kVCoNCGNGN5OxO
-	6Y/1vpKIk2h1z2x8XA4NJCCSFr7wqo2mu6HcAPwIWCNwMhg6lIDWN/D8BMUYSdJY
-	JktDn1Od/htS7C2VQw6ZiAX0RBSllQ3VauIQrFAn7byq8SIpJHZYlvYNpOJTqwOA
-	xrWWRNQuz7DGey+xkSyQV+ORDUz0fcelZkJ7IbQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:DBf+2Kdvshb8BaTyh9o6VvCR7SEU/yp8zf344xL3Amk=:/ml5UWu9gLOKGWdWNGCBp4qmT/FcDOgccmL8Uzraupo=;
-X-ME-Sender: <xms:8xMYa7C7iN7buw5zYHHczWg5U9SADmPLXHL-7GpStPidGKltWz0Jmw>
-    <xme:8xMYa4jKRqLtPPgMPEu1OFpGEsn7AuROP6MJVjLVKBsq0ckk73almGK22UPyPaZXS
-    8xFamLpVSr4YfnMljde1797O_W3oGAOcefC1vOaOZknSdTYpAeRjw>
-X-ME-Received: <xmr:8xMYa7l5ZMVC0yOrn5XDBIBoKTJAqkahwnclHzXbtC18WOfmDT15b3Z3fCzjW0_IeG97uKbhg-OZcFJga6GCflMTBTHOblPOzXKu>
-X-ME-Proxy-Cause: dmFkZTF4T4Sf+tDr8n4JtWSsFfngciNhw/OdCwff/Rf1UM8mVCBJ3H2QmuEHqyG4QurAys
-    gm8gxEKEmN8tLPR/J006q4gmLk/Lu4ufXFbfJ00QvD5t/7p0aPmDVV2GAschMi6ZCjk12D
-    Ufnx0E0bYrzyFYATzm7M+c/KeHlABHmJKCykYiwOhNp4pZMznZ2FK8mqlv33VF+xP3L87v
-    w+q27v3G4d66JrFyBxseuAk8KWHYzDxZLX2Ch/qaT/u6TxR46TNf5S6R1TErQDZRb3KIi6
-    r/MveM9kk1c21csmj89jylxvkDF7uerkPxrBfU+nL5g8mQvxb667JN62L5CGgIfLCjc6Mc
-    8APjSwcwocFdgt87H2Dnq8XCWx6SMPmKNQD1teYdg57UYQNjho0JxGmQi/c+0HjEc0PcSG
-    SUW+mCkODglTH4brkPPcq1VIWF85AibVAIqs5C6kzsuo79yj3M3E4/Ww1+On/8tZipscBb
-    rl3ZD1rORaXYqqEnp8srvTqQtDrllFXb51Q3v9ItPbHEvdaqucyOaFtz3p0RelCyyXEWwz
-    IqWL7PS5IrmEeTcqFSCkNbl77Mdb3acHcxIq5gqQbpIb4/sWFseHz0MfzAZ+unP5jBPdti
-    YWzV+IuWFrPipQPjj77rtgkxEpxOWM7zN7PM6DqT1xCUyUHxcjX+PpnHCEOQ
-X-ME-Proxy: <xmx:8xMYa8oX0M444WwEexBdPH8UMw51M4QKK0cWtbw7gdh0PBiw7sUORQ>
-    <xmx:8xMYa8HScsuLM0PST_0iU5PGDYT4fBLnAf7X5z6UfmkHeCgIdE0UGQ>
-    <xmx:8xMYawxwv79OUjbobdHDl6933ltBmar-qiLS2_QH5C2oPuZrw8RUTg>
-    <xmx:8xMYa5qQKN7IuTN-py433AjiMbd0XD2-UNAspujlF2yXXdj0pHfAig>
-    <xmx:8xMYazGhYr2YR0hYDWRTe4QWhA57RliAUVB3MWRfYSJIZakPJ6Wl_w2Z>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 09:28:03 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,  Elia Pinto <gitter.spiros@gmail.com>
-Subject: Re: t1600 long test seems to have been broken for quite some time
-In-Reply-To: <axawMuueyfqHhF0m@pks.im> (Patrick Steinhardt's message of "Mon,
-	7 Dec 2026 14:10:10 +0100")
-References: <xmqqy0a144vz.fsf@gitster.g> <axawMuueyfqHhF0m@pks.im>
-Date: Tue, 08 Dec 2026 23:28:01 +0900
-Message-ID: <xmqqy09zx2xa.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kdj/HcpK
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb845433b8so47215e9.0
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 07:22:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796743345; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kSQ4/Giy3m6muUVTjPuYesLdlSQoSxsE3HDzrhjB3DcvEMEXqttwUProWT/dzVesvE
+         FeBJhfCbLWHCxFLJRqMLyFwjt+vSlZiG027mDDsVuMtWBkg3KJzuQh5XbWsHKKWoVwq8
+         qEAu1jIBTyPLKwsk1ukFcyjrvrt0BahjOiDQOzwQA+haYleI37syfro813cv0wJxetVM
+         1bS4p7ME4b/NJPnY8x60a7MvY2dw3Rmg30ZDq/dCtl7SgXiaAnXV+Q+x7jrJ2NaUyw0a
+         quh0Zyuwg5QF0Tq1Nnl7an3DDuKPMf6PaS3Rsr4ghtigi5h7xEzMjxcBAA46UDTW5rqN
+         JxXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
+        fh=zDvdUF0eUAc1Ie4/dJi+qMas0LEQN6UdHu2wdU1RcZ0=;
+        b=lSpTy2dcWNdDfhpSCD3zJOT4bJBaUleV9VlR3aRlKzbMqHyLKDWdRP9xN5XoYH1CNV
+         yaExRN9wEy0ehF2t9LAbqeqEX96IhwOHgoHjDSUnOgF68di+USO9GaZ6k/IPuccOrrM3
+         LutrkheWN6JQg92I9j3gEZKZe3JmlA9kJIpHhfY8pGshbHWAL4/EBcAQ02nonQAtlzIy
+         yEkIGvdtk5q9RLlT+mPtdCNDjhDkGNEgiWubWDzfygpkN7wnOz7e52bDLZOPs8Ecaumd
+         GFY/emnI3sGNkGVx1rJKSsQRkbps84rmIrSuXhF3+hVCMRsD0bFYXb4DW8b1E9wkHsyA
+         BbDw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796743345; x=1797348145; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
+        b=kdj/HcpKZR6ZeobT+zJhzW5uONpaPRa30tifBy+X1Vnot9cZBfUWo1CWD4nuAw8jlJ
+         TxvH8TjNdmPAqXYT1p7a6xogMPYXLpuzw5DzZW/TXNSlmcHYgS0M9uEhjQ8SMGCfKIh9
+         gyhnj4TDdnlew7xc01ijOTt5x0yX5T+gETVV2NEL6LpEJDkx+rvd7TRkjoCDzgF7cHxy
+         89Jip7vZ9WoGRxuzk4bcsXEveOQ8j8x2RgEf3hgeQ2xLOYpPnykrhpm4bng+cVRyqhSn
+         k7Um1ORBujan/v2TmEfjaHDPcONe+3QdxUgVbvwQkmjgG2WBg0X1s6f5Cjnx/pDCNcqK
+         Lqpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743345; x=1797348145;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SLmjtWLv5gwlgdmjOaIGIoX8dp9BgKUouPNttnoL4rc=;
+        b=sH689hlpr0z4TN2+n2vEbEK4jYTdFuzLc9wa9w9lHDeOvteUqTQcYC3miYXC1dko33
+         3cRl1L6FEBFVdBDJbWBhXc1qQBLSn8RLgfp3PHpZgbi/CLBD+mG2jDdZtbVznOdGfEfG
+         bkjfEaittEO0NUqeXLNnK0171wjH8Q9jewsmF3mF15qOSVfsvr55b/LQtnLIzky/SE17
+         GJOZzBnAwe9OFrH4T98EreFWPVF9QwLY/CzAM4zdoSc7zX5UL3ienZqBp98QaJUvn7RS
+         1/bQZ/eZPNAp1JmdxZf/5xDHtmtsuYD1HNjkN8roGSTjZxrHbObc82uCHgaAU6gkSgDS
+         /gMQ==
+X-Gm-Message-State: APuU4Z/2u7fbEG93HQO3pK00mwfBx5Jd7UBcSdVhDazq4fuRxD0NOSJm
+	+o0lpcNg8UvRDD4ColqBV0uOqHx9730X3eB9IVmUKYZFrCUPa8rSUqtiIIcjFoTUx2DH9e8L5PA
+	3GypOWjeML0V2/PqAajVtq/YwIWp1TQmj6Aa/de9L
+X-Gm-Gg: AZFdTZfTyxWco/hpgYyxG5FCZSa2GcfzZAy6KkzSTx2GA2tu/AUBy33b/0MZoHzoOYl
+	qnTtqUbb1JR6kQ4Ju/bBsTWTAzkZqnxr0l8SrFNpFxdt3AZ9jNUTWwiqtoBmqjvK5OPGHP/vEPe
+	eK17pYbS8aRRKtMPPI6+MezuqBjhvS4JkQghhBAm4X3qRz8rbCfLtdch8YzgHGuKO0DTjPGAXRW
+	P86nfGbi6s9VQ6YxWyQZlLEdR0z54ma3jlS4RTFAyggdy6jjibLM1qRyQY02Pm/q1Cqy1K0Fpyw
+	+cBpCQNzmE9IOgtqTYf6KgHjhEUvnn5qSum/aUMHVVJBy6ajXVxPUhynvgWCsF676jb0hlDzNu9
+	UHqSgsIiI0Zu4wavziFFtwJq4+OffG/yQU4ZUuor/JbXv4ev9pzRY1XC8j30i7aotX2XewSR+M0
+	Cj2d0aCviR2yCPkstOPThfvrUx0cFEKXWqPgW+66O1yZdB7mTZKdIT
+X-Received: by 2002:a05:600c:a08b:b0:4bb:b631:92e9 with SMTP id
+ 5b1f17b1804b1-4bc073d1275mr520705e9.12.1796743344192; Tue, 08 Dec 2026
+ 07:22:24 -0800 (PST)
+Received: from 913411032810 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 07:22:23 -0800
+In-Reply-To: <xmqqjylkxie5.fsf@gitster.g>
+References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
+ <817654ef5948f8f42fe2e4e7259c59a6887ee29f.1796672422.git.gitgitgadget@gmail.com>
+ <xmqqjylkxie5.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,32 +109,71 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+From: Ravi Mistry <rmistry@google.com>
+Date: Tue, 8 Dec 2026 07:22:23 -0800
+X-Gm-Features: Aa3M54onmf5BfX-kCNvPV3zku29ayL7v44GJ9XfZs0cHWdD_uFJ23u873ZYJ6D4
+Message-ID: <CAF+mdidOd6isZVkfqhUzJVTduBEJsnszFNq7W8cTB9DDeFK7=Q@mail.gmail.com>
+Subject: Re: [PATCH 1/7] repack: do not filter non-promisor pack with --drop-filtered
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org, Siddharth Shrimali <r.siddharth.shrimali@gmail.com>, 
+	Christian Couder <christian.couder@gmail.com>, Patrick Steinhardt <ps@pks.im>, 
+	Taylor Blau <ttaylorr@openai.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Patrick Steinhardt <ps@pks.im> writes:
+Junio C Hamano <gitster@pobox.com> writes:
 
-> On Mon, Dec 07, 2026 at 10:06:08PM +0900, Junio C Hamano wrote:
->> When t1600-index.sh is run with GIT_TEST_LONG=true set, it fails with
->> some tests.
->> 
->> --- expect-overlong     2026-12-07 12:53:26.707855134 +0000
->> +++ err 2026-12-07 12:53:29.355848370 +0000
->> @@ -1 +1 @@
->> -fatal: index entry path is too long (4294967298 bytes)
->> +fatal: malformed mode in tree entry
->> not ok 13 - checkout rejects a path before its length is truncated
->> 
->> 
->> It seems that the breakage happened some time ago, before I went
->> offline.  Bisection (along the first parent chain) took me to this
->> merge:
->
-> Yes. But isn't this already getting fixed by [1]? At least that's what I
-> started to pick into our pipelines to make them pass again.
->
-> Patrick
->
-> [1]:  <pull.2514.v2.git.git.1796221514213.gitgitgadget@gmail.com>
+> My reading hiccupped at "is not in the index" but the mechanics that
+> objects referred to by the index is preserved is because they are not
+> affected by --filter=<spec> and in handle_revision_pseudo_opt() that is
+> fairly early in the process before we start traversing the reachability
+> tag.  Some objects in the index may have come from a promisor, but a
+> later list_object_filter__filter_object() call would then smudge them
+> not to call show_object() with, so non-promisor objects that are
+> registered to the index are protected.  Is that how it works?
 
-Oh, yes, the message mentions exactly that --long breaks t1600.13 so we
-are OK.
+Yes, I think very close.  The difference, IIUC, is that promisor objects
+in the index are excluded by --exclude-promisor-objects rather than by
+the filter: those in promisor packs are marked UNINTERESTING before
+traversal, and missing ones are skipped before filtering.
+
+For non-promisor blobs in the index, --indexed-objects adds them without
+the NOT_USER_GIVEN flag, so --filter=<spec> does not filter them and
+they stay protected.  An older packed local blob that matches the filter
+and is no longer in the index is only reached by walking commit trees,
+which sets NOT_USER_GIVEN, so --filter=<spec> omits it and it gets lost.
+
+I will briefly mention --indexed-objects in the commit message in v2 so
+that part reads more clearly.
+
+> OK.  builtin/repack.c still enumerates the objects to drop using the
+> list_object_filter created from --filter so not passing it to the
+> underlying pack-objects does not mean we disable the filtering
+> altogether, I hope ;-).
+
+Right, enumerate_promisor_blobs() still uses po_args.filter_options to
+collect the promisor blobs to drop.
+
+> Given the error message that is triggered when the "else if (filter_to)"
+> branch is taken, it would have been more logical to write this part like
+> this:
+>
+> 	if (po_args.filter_options.choice) {
+> 		if (!drop_filtered)
+> 			strvec_pushf(...);
+> 	} else if (filter_to) {
+> 		die(... --filter-to and --filter are incompatible...);
+> 	}
+>
+> but it would force the strvec_pushf() to be overly deeply indented, and
+> is not necessary with the code after this patch, because the check done
+> by die_for_incompatible_opt2() near the start of cmd_repack() rejects
+> '--filter-to' whenever '--drop-filtered' is given, so what was posted is
+> probably better than the "more logical" alternative above.
+>
+> It still feels a bit brittle, though.
+
+Makes sense.  I will separate the filter_to check from the --filter push
+in v2 after the rest of the series is reviewed, so it is neither deeply
+indented nor reliant on the earlier incompatibility check.
+
+Thanks!
