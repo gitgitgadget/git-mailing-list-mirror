@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796770468;
-	b=FEmeO2Fp96hZrBxHP3B3GC8bXUJgJyT2+6iKmpu2xPCITgiGWJfW5hwhR7t0NzRIZ/a7
-	 76m9P99NoSiho6cDy0zPP/B/6kreT8DIJL6vp90lE63xfqm3ptIBbdYRW/3ztuTYw7Efi
-	 HJc5JHXu1GbxQUMloTDmLkjqptuCTut/s/YOzhWFHeCO0B96ph7s3yoGaQw11OQsiHYgt
-	 6PpPexjlOXYiUyDKxQB2DSa8WInNalxsXDMPrcHy77J8R8WFfffIzQ0delkHytbNXc7jM
-	 U7fbBB6x1BmUXzupLPBn799PsWHvEOAMe18mku4MlDPh7p3FT77d/DrZ9ulYTaMxoRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770468;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Content-Language:To:From:Subject:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
-	b=zflB2eAHs9hhUiq+spwtUPqYDlHEzdg9DKlqrRnkV3L9ftrqV7Qxbi9TzAu54vED1rRV
-	 wMvycB2DROp84uEtQtIK9F2QeiDYFpXIUkz4ToGKeb+t3iH6U9/pmyi/3aJHXdo/kr4Pq
-	 2yuCFlR02tTowGgWU/3wgPNCI9Sv8BmJ+5BowjRBjt/WujdH45mTfbhvMu1UnOmfdvxmN
-	 UKsNW93OLmS5glSiWCTWThAHrgIMm/6SlEjjF1nuFzu5qz2HoreNLHGsJ551jsPwbXh4a
-	 9s26jxtGlU3dc5EjuceD63gNnT+QVkfLjcUZueN2x0oOC8l6uTpYZiNZfgDMIRbJ2Nw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=live.de;
-	spf=pass smtp.mailfrom=live.de;
-	dkim=pass header.d=LIVE.DE header.i=@LIVE.DE header.a=rsa-sha256 header.s=selector1 header.b=BelG1LNc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.73
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazolkn19013073.outbound.protection.outlook.com [52.103.35.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796771815;
+	b=y/5jXQQ2xTdM3nDYV0uK2Vm7EHWlCXZIO+G9JnIKfejuYsaRuHFJ6FNrlbnzSmqHBNJt
+	 pyWffaIAhWUwgq6J6c/NY+Mzme4BuzKl1Pfo1eCKY2toJYfsEx60TonA+VKqFT4XEVAa3
+	 FLTxasRKOG1kcvR080yGp/5VgEI1nRnJ5RmBuenQjrZSAdiMp4VQRSFKtsJx/ns6RdXMI
+	 DURXv/NINtpMzCd3TmL0/5AbvdK7IzJ8wGBvLqBg55r3INymIarl7SVd5de88ZQOTmiEe
+	 JAsYhIkRkjUmxLNjqLleS05ty0p8fGVCORiJ7hZA/6TXu2D5UH1V9D9DnPE3nkUl0bA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Fcc:To:
+	 Cc;
+	bh=7bQPSyTVDuhObNUOL4gSWMsqrOU0+JAZGUCROPRr2/o=;
+	b=ftRmfAURz1D3/ZXX2t041Hrsgi/Kpv5sXsI2zBJHOyt1BKONzYCWAy2b8N9YtbosjbtV
+	 q+EbfAaXjDKXk+jNKYEG7Cf63NFfk5yqa7FqjRi/kJvB1hrEO2Zctm53bRiGO/oH39S88
+	 IAs/Me5+3G0jjAXi52tzjqeAK8GppCavDh4kTccTDhFVPXnQvn7rr82we9yScXnwmdQ7N
+	 Ts8MCfU8HHO6Nt+eBoSitU4XLapd5oaTG327yCt5SgKsZBAgjb7yZEGN6Y8TC2s06032j
+	 701dYny4DTll8xrCyMDRIMhCCoqYZY5IayuEoLw0Ze2mYQq7iGJDrM4+7XiLUCU80+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JWFl1uGJ;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D12606A32D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 22:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D12606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA5A606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 23:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA5A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=LIVE.DE header.i=@LIVE.DE header.a=rsa-sha256 header.s=selector1 header.b=BelG1LNc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AEWjprUQobgPTt6h/qHHXTpFTmNhCMumbEmXbgPBlC42F+sJa+GJ51KuhwV9r9gDuaok0lR9ieAR6PEkv4rtqM58W2PNf47Fhv93uALGU47KAGkBS7eLQZ4ahuF36PhgLcBZWH44mFfKFNsOAiKNn/4wpCpfqdYL/JHD+6F9d5hqSfv0suOtFiDkgI2b5QT9NO+vJJw2PVWR7Y5G8UaMO+MSDL34Kdr0tqt2p0Od8H9A3+mL4qgbHGnvZCN+9IgSPtU4uZqKryVK++mq5PeNVS8FaVR2sLX5X55auZ29ZyZB9t46IbgK/Yyo/YicIFK7QTIPSLgJJcsALHvkfb+CXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
- b=apvGOJhW/U2DRMXCT3jjTGI86IyurxjDe6k0CzNofpw7b5djfBDDMVF8+6T01sJTYJn+qn/H3yn7ps10PF/ftE5zhfEljAYYGpucOeRvIy1IRH8QyKMwsSLG+fzTaJkHJ10AnNehktrHIhp9ihfkJeWQfI22hS2YsQNXSsh4Sb6pZ6u9rE4ljE/yLj5BFI+q9ZHKaYex9yzcQOz/FVhJaXpDbH6PcW1o5Izm2e2OGwb5m6qXos7ME7hg0g9RmHLDzXGuAf6V/h9NTPFBHZFIvdZyoIaWppUW2APEjvzfJdDoE3i+DpGluY9U8haRpOX6Evq3/MmTvHPAlDSb965EOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=LIVE.DE; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
- b=BelG1LNcNAq9yz3dZ8UgpTzyv2hMX/eqh2wSS4b43wjYQZ6kQ9FJjZaHxCW+CnkCJjMajxRTOaRJDFLN6EEJ08EjZp2Vxe7uX1eoMZKfIQL72+UmhT4Tvqd03CE05sQ4c1pWCvSdOxT9PYaMGqBB6+mWka0UugZd4/imsqhVTIDXg9h8vlqlcIUbZGifkyTTAJ2yFS0aKAS3Lwbd0MocZnmtVr1IGO0dOeq+SvzkXPora+WYW8a5BIaxb0DnsFbAs/sveHOMtg/kq/9gdOLGWMMQkUjawGGj/QznKPQZQEGADfYNkZlm1tI7W292DOZVn11PvAW/hd2fp+gq9HW2Pw==
-Received: from GV2PR08MB9208.eurprd08.prod.outlook.com (2603:10a6:150:dc::14)
- by MRWPR08MB11683.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 22:54:25 +0000
-Received: from GV2PR08MB9208.eurprd08.prod.outlook.com
- ([fe80::4728:ba8d:79f1:2f2d]) by GV2PR08MB9208.eurprd08.prod.outlook.com
- ([fe80::4728:ba8d:79f1:2f2d%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 22:54:24 +0000
-Message-ID:
- <GV2PR08MB9208C11D56D9FAD873E2F65A91562@GV2PR08MB9208.eurprd08.prod.outlook.com>
-Date: Tue, 8 Dec 2026 23:54:21 +0100
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: git@vger.kernel.org
-From: "m.vanderwijden@live.de" <m.vanderwijden@live.de>
-Subject: [BUG] upload-pack: v2 aborts on a 0002 packet from the client
-Autocrypt: addr=m.vanderwijden@live.de; keydata=
- xjMEawIisRYJKwYBBAHaRw8BAQdAhSt8XBoKcVuzaN2I1VFbR8o03wLSBTtprzeKdDTLLmLN
- L20udmFuZGVyd2lqZGVuQGxpdmUuZGUgPG0udmFuZGVyd2lqZGVuQGxpdmUuZGU+wo8EExYI
- ADcWIQTMEyts92CDKwC/+p7K40LVK7aRSQUCawIisQUJBaOagAIbAwQLCQgHBRUICQoLBRYC
- AwEAAAoJEMrjQtUrtpFJIFUA/AkdYmKA15B26VPa6XNZInO25k1iDmlw9nGUfrMeq9IsAP9y
- JvMBlSzBrOsPOO3IUma8dXlqXvZVpl6W7D3KPAX5Cc44BGsCIrESCisGAQQBl1UBBQEBB0Dm
- fcqAiSmFwZxMqLGOinFMo7z03kaO/ksCvCiQK5p2NgMBCAfCfgQYFggAJhYhBMwTK2z3YIMr
- AL/6nsrjQtUrtpFJBQJrAiKxBQkFo5qAAhsMAAoJEMrjQtUrtpFJQn0BALNFi/S3m+kqFQqh
- fQg3VAWd3GzjgxGnIM8JoLG7RY/aAP9dRyTomx1sZDi1LJTRGqOfT2Kd5sU2iAPsEBA5wZfE Cg==
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CPBP307CA0003.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::15) To GV2PR08MB9208.eurprd08.prod.outlook.com
- (2603:10a6:150:dc::14)
-X-Microsoft-Original-Message-ID:
- <bdd00387-3ee5-4395-a3a7-f19e1d6da8c6@live.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JWFl1uGJ
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-86288992de5so254272a34.1
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 15:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796771814; x=1797376614; darn=vger.kernel.org;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7bQPSyTVDuhObNUOL4gSWMsqrOU0+JAZGUCROPRr2/o=;
+        b=JWFl1uGJtIQrgGeAjlVKo9lf9M0ToNc6muVMgbhoRtlmkF7UG5EYdGy/h28szhqAfh
+         8QM0NLpmKBE13tOQZ2EebH0nYB+2qpndGoZYD9KkixeP6N3pe3TZA2eIJME/W4iqCTUL
+         coeNk9tzKw8Y71YQoL/64TvV/HLVca1HM1R5oQhNZFeEfp5cEwWuqRpftTgsVo2fHuq1
+         sje+lmSKO7763vZWOe6yigeSyLed0hAQ7BBbW/9bjXpKWV9W0nVgiqrpfC4nwpigU7V1
+         b4A1ZFPJwjFt3pkm3Xe0IntHPOvuZLUZLKt5kU4aW1qU6QRo45mFbBNK1frSaUEdImGG
+         gL0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796771814; x=1797376614;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7bQPSyTVDuhObNUOL4gSWMsqrOU0+JAZGUCROPRr2/o=;
+        b=DZZWRRNKAFLPoq5/Br2Un82VqY2PHTIRwQDe7ufVMXoajib0l6vfD34tjSFCJaOlCO
+         Yq7PqPyQG+jSqZ/e4eNDhXBbI+fpklqdaequmdLipCSrZELgGToEGwr6lchxNTDhRNe3
+         RM4WekqTL0SylO8/3uLoQy5ckVsO+lKsSPa0SVfJQVTvG5k6s7NWLzictENBb0eZzwn1
+         gqvE9vB/VzFLUK7N40F8Mm+jhT+1UBalcABdNUAI6MO4O8yY7i71brZ2dWGji+HA8cYi
+         Nj4YJeGAZpD/M36ygKQoLT9bzK4fvvN04Y8HCS45qc19yk35wFwVwOkKqqprPx7VbuGh
+         P0fA==
+X-Gm-Message-State: APuU4Z+RjWhDu14IJ/MwNfy5MuJWPHjo1hoC8oxI6o2EG7fWi8ataJJj
+	DYTSTOUPVLTiKpHFGCt8vSVY36eOJiekICPxw71L7yquwgfNqD26qal89y6u1Q==
+X-Gm-Gg: AZFdTZe0ofBxFuQ7KrZMmNS5dNGANO5nNP5Ta+VTTvM4tN+VrOTIFD3OY5KJoZFaHxn
+	W3q/DYDjMyNSGhuN4iLAieZ6meb+R1zlXzi0RILdS2rLKzsnsb7EEfUVl0YM+ztgZWLnJ3+AkNV
+	ysq6KPPsuCahgBisnq8VNswR1KhlAUClNPtWSfs1H7cch9TvnIDsPSODsbAnEosmGvQydaIC6/M
+	XAbAlmocZnErSw8uPiY2VgENmDSLUHwSVZfI1GKLAFdu4kK5ZgD9z5N+ABOLz2aDVy7966c3Ppk
+	J1kioOx1fCy8E1wbUyKC4Dzndgsdv4T+HQDwxVqsM+h3r6tYe9QafrU/a7lNPvEBuc5grufVPD0
+	LjJ3oxre7jOMkgyqPeTCrQKu0c7zoEigj8SmNDq+sGFzyFVuNpOiwUbAll5uiyxTY6uf8hFwa9r
+	wMrofBuxcBL7+vRjxDvLjgb0Rh/vvAq1zhsAg87l7HOUjh5B1Gj/SDHr2JTp4rJgVS5Fdffpob1
+	acChKzoP2rS3N+iM/HVbM8LgaiV75cdpIL2uFMSaMKj5Gmi+LmNvrpLu8UvRmRqgNLcm+Otk9Y2
+	rUJMqtlFd5dQL/8CVJpKgHXJ4WjlzO1jpmI=
+X-Received: by 2002:a05:6830:304e:b0:862:eaac:1738 with SMTP id 46e09a7af769-8642a29e2c9mr2733873a34.10.1796771814031;
+        Tue, 08 Dec 2026 15:16:54 -0800 (PST)
+Received: from [127.0.0.1] ([172.212.206.142])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9838d2sm508536a34.22.2026.12.08.15.16.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:16:53 -0800 (PST)
+Message-Id: <pull.2350.git.1796771812818.gitgitgadget@gmail.com>
+From: "Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Tue, 08 Dec 2026 23:16:52 +0000
+Subject: [PATCH] object-name: reject trailing syntax in reflog dates
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,134 +90,90 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR08MB9208:EE_|MRWPR08MB11683:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 89e4bbd8-b752-4c40-b5f5-004b1a0a7555
-request-id: 0b3f23f9-b2df-458c-de11-08df557e3488
-X-MS-Office365-Filtering-Correlation-Id: 0b3f23f9-b2df-458c-de11-08df557e3488
-X-MS-Exchange-SLBlob-MailProps:
-	qdrM8TqeFBvhuFgLLe5qs4jWk9CHdv0AoSLXnpT9YIWmA0M07oVgknE05Y6VFYB2OS82hI8DFqHODWPSH6CUQK49WMbDeJWgM833cVPR/kabfn8nSpMr8cbxAXGKxzpMrPWxLXCEfPN1IQChOEepTMdKDVqiH35af2AWDO5NbjisGOQYIs4yplnVJQR6d/9ETmVrpHWAeuflw3vZ41fXak6UOHwTFcVqta7sHr52G5XOJWaej6BwPEhJ/puP6Vw5F5GMQsUXCQ9TIN3NnIuQu9TiwfYF6VYb1oO4pDRWaCrzuhJlJMT2WQ7d93Naxvd26uXdDBLVSfCoi9SOiRrv8tL1MbGaIV6Jg/Kl/nov0TT83zPXaCw+Q34mil0A8VqSztVL1YMvzDedZoBGnm9ZCAPaPPFFxGj87AQmS0pxeKD1H/1lUN9NGO/iVUSVyo8OMtZpQsJDIxfwNCKl9+prHF4S0+1cI4q/K0DMA/dNM9xiy3bb3xkawhoLJlNGtawo4gG0A3TYv9XfrdPklpdQFfc490bcNiYFCVRc4No3AlnAW709AnSWi5nrhAe8q93saJ9SpNpR/TXG4d4QNVQasQLWEGzCx7US2LH0aFlh4pnGBzu7XyhvDaoEwqz5Jx7Ky/NdIdGIQRNPsC6s1Gt4S2TppZyrIvm/9/xPtkaBoEhWRA9GXZ/jep53DSHXWA1DTNvtcB8HT8SXEPlndqauZNsLjZkfkS+rNsJ/Muv79P/eQYxXaXLD80XDDkWonyaw5G0e5MIbAI34Mri1UMeyy0b1+VLkNR4N
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|20031999006|5072599009|25031999004|6090799003|19110799012|8060799015|23021999003|15080799012|10092599007|24071999003|24021099003|55001999006|39105399006|25010399006|4140399003|440099028|3412199025|40105399003;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?WWg0V1R2NG5YdmxlaXQ3QStyUjNPU1VRWmQrYkRzNW1FbHBQaUhmRnRWdGFV?=
- =?utf-8?B?QmtkWWNtUWdyajBPS2pIN25tQWZJa0VMR3ptTVFKUkxnV3BhQ092eDlhRUI2?=
- =?utf-8?B?ZHZnWXlVdm1BeHd1NDlhVlUxMUszNGRPSDZYY3JnL09FcFlSY3RadTgzNW9u?=
- =?utf-8?B?K21zT1FiK2ordE55UG5JaFVZMXVsbDAwMnA4M1lQdkN5d1BtK1dxQ0l3Njhx?=
- =?utf-8?B?bmc5L0Y0MDVIZFdtNm1RYmVPYkt1akM0SElLdCtlWC9LN0NxbjEyQTZEbmFN?=
- =?utf-8?B?bytsdDJyL3Vzc1hBeUtYMFlReGdvTVgwSGxHTXI5aXFiUDdIampvVGRZM2hr?=
- =?utf-8?B?cVdVK1NHY2I2TG9ZTnhwa1haOXlYcmhBaU44WlNuUVYwNHBmNzI4ZXB6akRs?=
- =?utf-8?B?NFZoZ2RpcldldDdqT0pMcE4yZmM4dENFbHVIKzR4SFNocUxWcHNlQlJTeUVh?=
- =?utf-8?B?N1hMZUNUaXdxRnl0ZlJhV2I1bitmNmt3Z2YwM2d4VUtCSTAyOWsycy9LdXhW?=
- =?utf-8?B?YVZ0b20rU0prd3R4M0lhQ1R6TGtLbGUzdzNpYzdpZEtlcnVHOGMzdTB6dWpv?=
- =?utf-8?B?bVE0UG9FbzRmRDZwV3N0OXFkRXdWK0hub0svT1JYckE0LzhNR3I0SU90MDBo?=
- =?utf-8?B?R1B6UkNIRVFuTGhnY3ZDMnh3bXAvMkVCbFNocy8ycjZ1cDNlUCtYVnFGVVBz?=
- =?utf-8?B?Nm9BaDl0L1gxbU13ZnJtNnRLMHNTa3MvVXlDaUNWbkZnbDBNMlVMaytaNGMy?=
- =?utf-8?B?ZjFLb1M2Z3FOc3pTUlpZdDJXOWtWSVE5OUNOcHd0R2VzR0NvVlBWeGZZMThr?=
- =?utf-8?B?Q3Z6Uks3dXlleDhpM0d1NUIyN2RwT1VJbUc5ZEh0OExPT0dzWlFTZnB4WkE2?=
- =?utf-8?B?TUJ5b244RSs3OGVtc0tBdHNPRkIyL3R1LzhSMDU0Z2FOdjIvREJUMGhMQWdG?=
- =?utf-8?B?eHZVNmhwTGFSUjdsNSs4eis3R3hnYVFEZCtQMmhjeG1RR1UzbTVKeVdpWk1m?=
- =?utf-8?B?TFNsVFFaRGloZEIyUGhFZi9YcDZNWjIzVkR6NkhYYklhVVZHS1gvdGd5WWFI?=
- =?utf-8?B?andsMTY0M0dIVUxFVVdaQ0xieWYvMk4wWEJOeW9OSUdXVURpS2lSSkhSbHVa?=
- =?utf-8?B?WEJJRzA4QnlRZ1ZaVEoxTjRqRzRyTXM2SDAvVUxmby9HRk42Ynl4UmlIakwz?=
- =?utf-8?B?bzEvT2paZFFrWWFBbmIwV1N2Q2pFZm0rMFFrUVRvc0QyRzAyNlhaR0JCYUp0?=
- =?utf-8?B?M2QrSDF2bDdwRWE1bVFRakpGalFEL05BOWt4aXlPNjVKTzBaR0QvVzhIZkxm?=
- =?utf-8?B?RFp6bW5RdTR0SzFYVjh6RVRPdnVOVVVGVVZzbFRSb2U3RGl0NWZuWHBiR3pR?=
- =?utf-8?B?OGxJUDNtM3FhS2tzN29sZ05nUXNheTZtRWIzeC9yZ28xb1A4YlNZNEhDdHgw?=
- =?utf-8?B?cmpTb1l0ak5PRlNqWWh6NldIWVdPSWhaUHltcjJOL2hTTU02WnFXdVovRkYr?=
- =?utf-8?Q?sKuFxKVEmJ6xbK/XWoEAgmqNIej?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SERTMDNKY250SkxwckUzNmJjREJycVhHK1FXajZCVk1rOFFpM3NQZk9oaU9s?=
- =?utf-8?B?VTJjUGE4VEJFOTlwdUtmTURLN3VoMUZ6QjFCeTBoYXBacDdTNHhqYXc1WjZ5?=
- =?utf-8?B?MTBYb0ExTVZxemhOVWlJYW1vS2prZW9vdTAyZ0l5NXZ0WnRubk5iQVZTSS9Q?=
- =?utf-8?B?VTQySVRTcFloeDJjVzUreEN0cStnRjN1Q0N6S0diOXZFcDFhclRqVlovV2hx?=
- =?utf-8?B?NkVTSXIyMkhycFkweTk0aDcyOFdSVkR6bU5wUyt5d3g1OElvMFhxbHVITWNX?=
- =?utf-8?B?S0xXNWY0dmpUVENyVUE2VHYzR3YxN3pYWEpWUkZ0TDA2d20vK3cxNm1Obksv?=
- =?utf-8?B?LzFna1pSY1M3SzEvRTRYOUFleUZKZUNLYTI5YjVIdFdvcmE0M1FTbG1uWXIy?=
- =?utf-8?B?dEtzNTVta093cGo0Q1ZhRFZPQTQ3N04yQ1h6aU5WZ3hWSSthYXU3ZUxuMldq?=
- =?utf-8?B?dGlJcVBqNEdUWFBlZTg0MVFtN25mdzRETzRzem9HOHFhaTBpU252S25vd0pX?=
- =?utf-8?B?MXJxV2ZhcXU4ZXIwYVlKR2xvdHhhR01NalViM2czNHhYdHQrT2JzRGhxLzBE?=
- =?utf-8?B?aXBoaC95SjdPMFp6ajk3TmVqWGtnSWVzWWhURmY2czk0dHFUMDZKSnU4WHlL?=
- =?utf-8?B?S2Z0bEUvMWRJNE5kRWozbWx6Y25FZVlTTGdkeDNuTitFOE9RbUtISnRVR1Zn?=
- =?utf-8?B?RFFIOUNVdXBXeGdyTnAwYm1WUDVsOFo4cVRRclBWK09zbW5zU0VhOSsxa3pK?=
- =?utf-8?B?YTBaZWovU3ZLVm85TFg4aGtYdmFVMVF5QXFDYVRGLy9SOUJkUUFxWDB2MDBm?=
- =?utf-8?B?dXhidVdKN0RUbVhtdGtEZWlDUDdJd1NyQ09WUDA1byt4aVZtQit0T3dQZVh1?=
- =?utf-8?B?RXpkVlg5T3FRSjlkL0JhMlgxZ0J5SnN0aTRLTk90ZXdVMmFtYW54ZURCcFc2?=
- =?utf-8?B?Vklrak5JYVBWZWozTVQ4ZmdjNXFWRURwQUxrOFM3LzFhZzBVa29oeG1YTE1Z?=
- =?utf-8?B?cEdUNm0rRWNSVTkyRS9IaTJ5NVhMVy9NSGYwMlorMWQvK3J3SWROZkhSRFZU?=
- =?utf-8?B?eStIK041YVNHK2xKVDNlTHRjeW1rM3Q5WFU5ekhjOVpHY1haaDMxbDI2TVd4?=
- =?utf-8?B?UnRFRGJyZGExdyt6ckVDY3hNZEpJSzB2T21Yelo5cyttMzdOZ1lJT3lUNkFk?=
- =?utf-8?B?LzEwTENuMElhVjhQcVg4Z1ZKZEdFZE1vUk1pWDhrNDUwS29HQkpMaFZSdndm?=
- =?utf-8?B?MmorYmxESXIrU2JmOVJwWEpqa1dsa09mVUwzQmlpNGtMd2FnRFdYRTVlaXNo?=
- =?utf-8?B?a21QWEdWSlc0WElPSnduNW0yeVY2c2dBSnJDQ3BWblpiQnpva2liaU45VlpV?=
- =?utf-8?B?QTFnWG9yRm9pQUNYb0RRY2Z0ZlJnK3k5VmxiMnVaVHJpTXhLa2lQdG96dHFX?=
- =?utf-8?B?VFBqWDJvSWNXcmVacE04MHdwbkZUdHMvWDRJeUhKVFJmSk5uTG5sczBpYTAx?=
- =?utf-8?B?Ly9hNkNaYlVtRERzUDlpSkZuYU9sUXZLNUR0VGFsa1JrZ3l5T0RYc1p3d0Jl?=
- =?utf-8?B?bW4rMmhqQmtQMWFTeGhGZFM1Z1JjYXYvZDg3TVJ2UEFKR0RnR0QrTWE3OExE?=
- =?utf-8?B?cW8xZThiQTc4L01qeVh4VzAzc1ZMSCtGUk5uMUJXOVl2bE5FdjZqenNzMVFr?=
- =?utf-8?B?YVNGRGpxTWhsTktncytuSWdPUkd2SVlhWXc4Z1R4UHBPSFhFQXVHaC9tdzNR?=
- =?utf-8?B?TDAzVVhSK01lQWNZaW8xeWdObWZzSHFUbjMrKzlzbHROYUFMeENHcG9JS1lK?=
- =?utf-8?B?WEY3SWdkZkl2SUVlUG5ZTW1SdU12UUsvU2piUitVZjVvZ1VUL2RHNnZhOFAy?=
- =?utf-8?Q?VPnOLkq4SYcMG?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-fbb9b.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b3f23f9-b2df-458c-de11-08df557e3488
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR08MB9208.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 22:54:24.8633
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR08MB11683
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Fcc: Sent
+To: git@vger.kernel.org
+Cc: Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
+    =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
-What did you do before the bug happened? 
+From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
 
-$ printf '0002' | GIT_PROTOCOL=version=2 git upload-pack --stateless-rpc repo 
+When a peel fails, get_oid_basic() can interpret a final closing brace
+as the end of an earlier reflog selector. It then passes everything
+after that selector's opener to the approximate date parser. As a
+result, HEAD@{1}^{tag} can resolve to a commit even though the tag
+peel fails. A literal tree path ending in ^{tree} can likewise be
+swallowed by that date lookup.
 
-What did you expect to happen?
-die() with a clear message
+Reject a candidate reflog date containing a closing brace before its
+end. The earlier brace already terminates the selector, so the
+remaining text belongs to normal revision or path syntax.
 
-What happened instead? (Actual behavior)
-BUG: serve.c:318: unexpected response end packet
-Aborted, exit 134
+Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+---
+    object-name: reject trailing syntax in reflog dates
 
-What's different between what you expected and what actually happened?
-0002 should behave like all the other invalid cases
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2350%2Ftetsuo%2Ffix%2Freflog-revision-fallback-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2350/tetsuo/fix/reflog-revision-fallback-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2350
 
-Anything else you want to add:
+ object-name.c              |  7 +++++++
+ t/t1508-at-combinations.sh | 24 ++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-Please review the rest of the bug report below.
-You can delete any lines you don't wish to share.
+diff --git a/object-name.c b/object-name.c
+index 4eda8c8eac..750ac2c4a2 100644
+--- a/object-name.c
++++ b/object-name.c
+@@ -715,6 +715,13 @@ static int get_oid_basic(struct repository *r, const char *str, int len,
+ 				if (!upstream_mark(str + at, len - at) &&
+ 				    !push_mark(str + at, len - at)) {
+ 					reflog_len = (len-1) - (at+2);
++					/*
++					 * A closed reflog selector must not
++					 * consume trailing revision syntax as a
++					 * date after peeling fails.
++					 */
++					if (memchr(str + at + 2, '}', reflog_len))
++						return -1;
+ 					len = at;
+ 				}
+ 				break;
+diff --git a/t/t1508-at-combinations.sh b/t/t1508-at-combinations.sh
+index 87a4286414..026bf91081 100755
+--- a/t/t1508-at-combinations.sh
++++ b/t/t1508-at-combinations.sh
+@@ -115,4 +115,28 @@ test_expect_success '@{0} works with empty reflog' '
+ 	test_cmp_rev newbranch newbranch@{0}
+ '
+ 
++test_expect_success 'setup reflog peel and path expressions' '
++	git init peel-context &&
++	test_commit -C peel-context --no-tag base &&
++	test_commit -C peel-context --no-tag "aa tracking" "literal^{tree}" contents &&
++	test_commit -C peel-context --no-tag tip
++'
++
++test_expect_success 'failed peel is not a reflog date' '
++	(
++		cd peel-context &&
++		test_cmp_rev HEAD~ "HEAD@{1}^{/a{2}}" &&
++		test_must_fail git rev-parse --verify "HEAD@{1}^{tag}" &&
++		test_must_fail git rev-parse --verify "HEAD@{1}^{/missing{2}}" &&
++		test_must_fail git rev-parse --verify "HEAD@{1}^{/a{2}}^{tag}"
++	)
++'
++
++test_expect_success 'reflog peel followed by literal path context' '
++	(
++		cd peel-context &&
++		test_cmp_rev "HEAD~:literal^{tree}" "HEAD@{1}^{/a{2}}:literal^{tree}"
++	)
++'
++
+ test_done
 
-
-[System Info]
-git version:
-git version 2.56.0
-cpu: x86_64
-built from commit: a018953688f1b10bddf91bff8747068f5f4746a4
-sizeof-long: 8
-sizeof-size_t: 8
-shell-path: /bin/sh
-rust: enabled
-feature: fsmonitor--daemon
-gettext: enabled
-libcurl: 8.22.0
-OpenSSL: OpenSSL 3.6.4 25 Aug 2026
-zlib-ng: 2.3.3
-SHA-1: SHA1_DC
-SHA-256: SHA256_BLK
-default-ref-format: files
-default-hash: sha1
-uname: Linux 7.2.11-arch1-1 #1 SMP PREEMPT_DYNAMIC Fri, 16 Oct 2026 00:28:58 +0000 x86_64
-compiler info: gnuc: 16.2
-libc info: glibc: 2.44
-$SHELL (typically, interactive shell): /usr/bin/bash
-
-
-[Enabled Hooks]
-not run from a git repository - no hooks to show
-
-Best, Marius
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+-- 
+gitgitgadget
