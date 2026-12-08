@@ -1,94 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729759;
-	b=c6oc9C1hnTJ0MwlCvJK72jN8cmVUwnbGrFB1iaGR776yq2qLGVScbrBvfkbccpi3mwyP
-	 IZ572oBSo607Hqyir4e1HhLxOko50sfvCy5+j+sM5ZIiWzDSauIpPHJ0J8LH4namQPSRf
-	 ff5fU58UreLnC3Clzbmseqd55xCMu56sKNwShzDlZbZYuSQti5xhtuoCOVy+ZW8Xih7GG
-	 wrj1GyY1H5hxoqb5IKzQXc3U5f687NcTY7JcN5cqIV0OtcZhqPtr/vd2Sv50AqFJGD0jY
-	 leAfdWsDmfQ3PTGUz2jANtv6BfvDCT1AaL2nwkn6vOtWEkobu8S/QQ5aL8bHd9/4F8A==
+	t=1796735521;
+	b=rka2qVUewgTRp9HlrvJHe7SW3fqqyc5NzzFMFd+EzNc+NtzvurNF8N6XTmmm7nQvgyPj
+	 T/hJAhNXtlMTDtAnFF8gpsmZYyLQv8xHSe96sTfXVIoly/xStCe+JFpEPK0PD2fs3H661
+	 51/Pwn5iI5i13ja9uxR28F4cWZofRBNhyUUD2i6MkrPCpun2zyz9IT/tvBIN5EYfk1SO8
+	 njYmY+5WV8FUUBvPlWMBqwWx7zVRUsflo0Eg2ERg1KTVR9d49LwhwOhWSsW45JFLPoZEc
+	 iBTUGpS+FCgvPAGf5o5FNXMsG7Q07/gY5SCrRj9+xfPxvLIBHBDGUctxLxHBBc2TZJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lSo7DEUYpOyxW9+/iJfLjjtgsK6QlpEQvtrGsStVyXo=;
-	b=sMJLUG0OLwTzu5Ezy4ge8XYzuS5c+M7iqM4QbRrlsXygCQkyVHEPE3eX8jSkRqYo1JOD
-	 J+svkTnGG16sD6dD8kL5QV5mL+ig7uuX05dbXgL0Lx7gml2aGh3SMgriW81Hh4wxO2Ioj
-	 +VaUREMCcxln6QVtYJk/XKUM4ld2hbplNBYXDP4sOYW1HkHxP+K1GRSHt8RK59p1wciF4
-	 7iqI4TYj85VhANU/kIfuXq9bFkELeAmrMLOts5WPxjflecGmq8TZRPNLRS4CUwpu72PP3
-	 52c4i8Sn17iBcw1ofUSjBeiWPftl4xtrbac6MKDKFLT1+xGMr6YtVyFbZhZEM/njq2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735521;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=WeM0/hjsM3Xp5elcQyOqGejcLTGJ+JN7+3kzAq5icpQ=;
+	b=rUrl1lRzbWaMLY9jTCNRJ7s29oQDO+q/NKMK1auogc7k9fpgnKQXYzdcAZr9g0ezGL4Q
+	 LKL7yHO8RbuhHp7VmlQuVOSTM7aiWHq+GQNy+hai+yhdj6ELv4cP3F30uBmzawfrFOiq/
+	 opYCDDdu2pmjIUVdR9MsgYRGExe5tB4Aex3xe/llGaA1SPdtBW/DwLWSMvti57ypL1+x4
+	 +UQoTiMydDdsWAYianZPuQ5N7lc5QBbGdLE2mBZF/JQAYz6gpB+Ouq6wJ+3kmCJK3Atap
+	 FyRVwVEUPJf5qYBopM+w0lVWdPZX1N1xhDMo4Kil6izqeNMXwHQ3jKF2cukmKF/YvQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSjXPxEo;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=qe+rPZRX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vig4kug8;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55DA606A682
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 11:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55DA606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC76606A33E
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 13:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC76606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSjXPxEo
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so2471190f8f.3
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 03:35:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796729757; x=1797334557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lSo7DEUYpOyxW9+/iJfLjjtgsK6QlpEQvtrGsStVyXo=;
-        b=DSjXPxEohmjIxCWAVd1PqCg33gJjfy/D6wFCn4+oasLnbb0ALXm5oj9Xd09V/fHswu
-         FtEOPYcARJw7UfWrAG+MKtf2WgnzpmG/gDoFl+N94BpqzTlepvzIihLyLIlPUNpXPmM8
-         Glr1Rl7YxGEckEZhmb1O+DMFi2T+NPCqC3yW92WQVLxwKrENXZrztn7ZJtuCqGUhCePF
-         of8RjegpG5tAZvulHdfPlArL8koZxs0dwF0S5miwyY/rh6E4SfsdRGCztzxMbymcBsNl
-         vspCV+aWqT3levuTVF0RJGr3jdElhMx7SWVaRRTpmG13WdGPVZu/TUdPmRR3G5c4hGDC
-         +aNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729757; x=1797334557;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lSo7DEUYpOyxW9+/iJfLjjtgsK6QlpEQvtrGsStVyXo=;
-        b=xde45U+82tKw+/qowZmIEHOEjCcEdPmVXrTcI/jhHQ6IZ6mqX0Gu7abpEc/rDCg9oC
-         bO7LqxWQ3INvpF4PrJKqZ9rSGf3O6/GfbMCQHes2dDBKviTZ9gV1V/csjdwjMsHQfbtV
-         lKpaEihj+zxw32BmocI6tuDsmjpCMCp+IrtQ1NXK/ny5OOBOUz2mz8zjrlEqy+WthJhZ
-         PYArGXfSs8KpsR8zIBluMhOfb+3+XyYddix0ZSTtfb/hv7LMbkKL4czHC6diel4/Ufth
-         Fxt1HiKRRnE8mxF/wehx/pxkbz5Gb2wvrqvWUcYFwHqAG0qYS1lsXnE9MklOUcXpOXQz
-         1btw==
-X-Gm-Message-State: AB4q+uHGmbuPzEHrZLTXhBJfSYukTi2aHCdDYkRNHSeJVVKcvuT4moUO
-	Av1KBdlYeAR3M4qgXOOHXLE2TgQ5F+Gwzt2z91kmSvQUp+Omf+2kg60QoB2dMQ==
-X-Gm-Gg: AZFdTZc2I/d9ZaPoQsz6HRMHSdfzBAMFmVgQG5ygX+P92k6urwA3nqjZkU/qhklT9TR
-	giwNwGD54SM6Y6JaDGkPdId2ue+QJoo1NeswlYlrx1GjZxKoV2yueUWAfx8s/SolucZyAF0ToS9
-	k6q4zODrQzg9SWtoOvehzTl9hNBgCzNlLVi69PbNQAaykRI8FJkg9lAuYgB1+JS1wTTEZYYH5PO
-	P1XOea+EOLxF93rHRnaWtNrtJWNjQTVJHh3ZQJSLSyzXn2B/mzEhU4VlC5sIQTy6BbVxL3HwNot
-	xz8XQTRnAhQMRjIR0j5j4Xe6FDSWsPrWSKIsMUVBX0pgpVSAj/E08KWMfeRqDLC6q6FhOpN9CN1
-	2YmF7QEaYTsvQY0V9a+gVZGoFIsSkN80YnY5KDkWGmrMGCdIhCVj+BwKZ/3dS/YKTweUHmX7BW+
-	0d7yq+C86KSK2zBWBQHQhmpHsJuXdbBkrhhOECoPwYz48BMtEIOsHMc0cQdjdQjtc6oVcd0OCv4
-	cXiABw18QobTEtnGyEinkrb/r+h1BtW8iV+iHBXJ25Vq9zpIP89X8QUD62NlwjyKKQLgvMAOemY
-	IeW6HmwWTad+1QR+JMK59lC9Fr93HoB8dTyxKe9q9Y62enDeUIISloDYVpIq9RlP4IG+NyU=
-X-Received: by 2002:adf:d030:0:b0:4c3:c220:c1a0 with SMTP id ffacd0b85a97d-4d1ed1bab64mr21387618f8f.56.1796729756765;
-        Tue, 08 Dec 2026 03:35:56 -0800 (PST)
-Received: from ubuntu26lts1.example.com ([205.147.30.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm31721268f8f.51.2026.12.08.03.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:35:56 -0800 (PST)
-From: Elia Pinto <gitter.spiros@gmail.com>
-To: git@vger.kernel.org
-Cc: Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	Elia Pinto <gitter.spiros@gmail.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Junio C Hamano <gitster@pobox.com>
-Subject: [PATCH v4 5/5] notes: avoid truncating the size of concatenated notes
-Date: Tue,  8 Dec 2026 12:35:25 +0100
-Message-ID: <8f64f5e521976fbd5bbe6f4879ca1bfb473c2558.1796728916.git.gitter.spiros@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796728916.git.gitter.spiros@gmail.com>
-References: <cover.1795069177.git.gitter.spiros@gmail.com> <cover.1796728916.git.gitter.spiros@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=qe+rPZRX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vig4kug8
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id D04821D00256
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 08:11:59 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 08:11:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796735519; x=1796821919; bh=WeM0/hjsM3
+	Xp5elcQyOqGejcLTGJ+JN7+3kzAq5icpQ=; b=qe+rPZRXdL7i4qdjGoJ2b9lfk4
+	+KmVd0ROMm13JWPzv4kI6DAvoocZWi/dMR3v4u+qqfj9UrKD9K8zUGS7iJ/f2D7G
+	59Q33gvscHn7qklPE/SWNjLGLc8YuVr5s8GIv36vO2J8+ALP7UCcMh2tN7spZnHk
+	+YeVHFDb7MYDvJWumG7v9JaK+2E0pOKZWGcqkDaGdXBbBLAFWjTNPnWN5KlVb6IF
+	NN4nYAOzMOFDHH42ZLpiyOnfruGyV0wihP9yXm/50ZeO3yiHw3NHrXZ9tzcbBBJk
+	Vwauj4dWPAwDp4RCBGHH6ldhMExtuDFNkse124qrT+WtWoe4Uz9onqTGnX/w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796735519; x=1796821919; bh=WeM0/hjsM3Xp5elcQyOqGejcLTGJ+JN7+3k
+	zAq5icpQ=; b=vig4kug8PjsXA7DdAvzO7apv04DzoGp2ufdfXGyk/0T01qC4kNC
+	SCxEjP5GAFYPed3GgWQsEKBrUBmLJhpmRdo9aYrNmgmho1gdJ5qPDd97tqzIM7fq
+	1gyof7q3oroBaBC5RqSRvp86Y8h62FUy5DfrCQFLyFuIpBbmDoIR/F0VyQcPNv04
+	LUQwfS0K+A9V/FokzcoMYvbCTZlkDwGNtYhzqpzncwFYUMuGehvE9rNjUlaXg4ce
+	hN0Qys3hi8/HvIrDA3ZpXX/5ysSY0M2H3h/jBHvs249GumvArmIKr9Tjg4hCZ8/6
+	Ke2xqnG0zELOwcsjwADT8xBESxOrjBdA+rA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796735519; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:raIz/uHTRlaGxZvP2Jsak8OpswOfSqftaRAtsa/CiYM8OQR
+	QqWxSH2jcv0/gu2o2Mx5040JAvB6ks1NWTksLphtUrnQJdHfoMdnw+a31vRKXSct
+	2bFS7Xm9KlSS5CujkOLeDNrOk/BNSL2/A11JsLqX9W8YyaMLtIgzW/vr1An+sUNt
+	R7oA96vylUIxMh8XUMkK7qQys9FuztLCGSVMyBC6HdYQZ1WPWHN8IhzQMlpq/AA6
+	rBj0OT9QfgO0l/ObFu8v7mGjeJGkOIXo4coiNODXNtSowGKxXrS4RVQef1DJWteY
+	SnmJ4ejzxD1urZDFdlqtcVuNHHtPiRaOUqqmFuQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:ZHUkMk7sDuk0nij9dODO4AF4Ar789eEiy0aNVh/lchY=:f9Z6RXr+/7avjnxzPAJELhjPSj+0cf7Z+0o1gbefsuo=;
+X-ME-Sender: <xms:HwIYazYEKo_RFkuf8th0J_v6LXTpa1UyXdv4ce9TcE63Mm3iwTdYFQ>
+    <xme:HwIYa5Q1oYUqEmCvLjClAn5ViCdFWtOrEH3SyOl5RRJuxHKBV9E7er7Z5zdty6yBm
+    Dz07JxxbZNfKhRDCnfwY-Hn2Sqyx8UOSrYy4NKmJ2UZC_XiRXHuQg>
+X-ME-Received: <xmr:HwIYa-RaSRsa_0Mbd64aEtRAL6PvcgDiVmeG51goK3oYYWFpauWNTR9Owx_elYeRxJQVm0NEgKQY9U8SP-hwmVyLLjf1OwUExN7D>
+X-ME-Proxy-Cause: dmFkZTGakXXTV6xCWfm/n292hYKj8w3WJDkk15Ko0lwN0jnucONRWalDc+hmgnF5JP/2RL
+    UNZ9qDGosPyXglXF9BaawVjhFi5kAur+/w4vOaHyBBDii+2bQU9ui8sl2N/B+GyP64mGC5
+    oin0tzbQCX3bhLoo0FGa0X+0MxN0i7ct4PET9ETg4QHPX8s6Cx3KyGTMsg8KSDd72GqE4N
+    pj4OlaeOUrCHJVRNpoGC7WtkXqaoPcY7H7CPuamunmKPWtC1x2RBi0QKZA+KrJIp9Xw64s
+    aeUwl6Oatol7HxW5rZewsQJNRDmlz0s0TdOY2JuDJYHH1EdC8JEQmsWAhQW4phZJ7WEwYg
+    ziNWCOgi5088kAgYR0JAnwuOXJaQ/T2W6C8wpCOwCWfD1iv8jMx5YcXOcmhnXGmIT/4fWK
+    c+fjoNdd//FLbydOG+s8Q35L+pCmI77luUrBrOywprYQf7xf44GkaQOCIKCW1r+RwPP/65
+    dQuSuNBGleHXMvpvR+YppdgjMmTo1HMFXI2EtF9gaecARyBayH0uGRFpMAH+pTC/uLba2X
+    TpKbZNuvROpYpxXMO6plWALSbI4x57n2VaG4dkTnyQnejLYXAtqXI0aehnWel8BhwDLbZZ
+    x1sBllInQUgcYi64QPZ//yH/EE2eJhOZyslHsqHCTgXyiEZrF4Kk+Hzp3bWQ
+X-ME-Proxy: <xmx:HwIYa1S1tY0ZAyXwctCQozkbyrvWV1Pr_UZulWhJ88UlHKPYlyhJog>
+    <xmx:HwIYa75pzc21VgIp-_mHqowEGa_YMivgT4cJRxyEr8-bnyXX9Lz63Q>
+    <xmx:HwIYa50Tm3BUYy-xYQwr0ei_-dh9iYsloeoBiZYfDckllWXY2aIQQg>
+    <xmx:HwIYa-Cvm9ZCowE9aKxLzsi26tLe8P2eYKR-f8oEas0_1PA5rPlnXQ>
+    <xmx:HwIYa4tWfQuwMgA7RXGNpFmOyH7VTsnutmnjApNUnFJmYtwUYvZ67WJa>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 08:11:58 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Kristofer Karlsson <krka@spotify.com>
+Cc: git@vger.kernel.org,  Linus Torvalds <torvalds@linux-foundation.org>,
+  Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH] describe: count the distance correctly when commit
+ dates are skewed
+In-Reply-To: <CAL71e4MwD+OgY156_3NvO8rSeR-_PyXTfKRSj2KR-3BteBXCOg@mail.gmail.com>
+	(Kristofer Karlsson's message of "Tue, 8 Dec 2026 09:54:29 +0100")
+References: <20261031065525.19883-2-torvalds@kernel.org>
+	<auiGP4XhObUzC9vD@pks.im>
+	<CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
+	<aumKXUS7_x0i7ZU1@pks.im> <xmqq5wyd4epv.fsf@gitster.g>
+	<xmqqo6awzgk2.fsf@gitster.g>
+	<CAL71e4MwD+OgY156_3NvO8rSeR-_PyXTfKRSj2KR-3BteBXCOg@mail.gmail.com>
+Date: Tue, 08 Dec 2026 22:11:57 +0900
+Message-ID: <xmqq33s7yl0i.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,62 +130,26 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-combine_notes_concatenate() gets the sizes of both notes as size_t, but
-adds them up in an "unsigned long". On 64-bit Windows, two notes
-totalling 4GiB or more give a small buf_len, and copying both notes
-into the buffer then writes far past its end.
+Kristofer Karlsson <krka@spotify.com> writes:
 
-Besides "union" notes merges and notes.rewriteMode=concatenate (the
-default), the function also runs when a notes tree has more than one
-note for the same object, e.g. at different fanout levels. The notes
-may come from a fetched notes ref, so merely displaying them is
-enough.
+>> +                       env_override="-c core.commitGraph=false"
+>
+> I think this is a bug -- we can't have a git option here...
 
-Compute the size with st_add3(). odb_write_object() still takes an
-"unsigned long", so pass the size through cast_size_t_to_ulong().
-That way we die on such platforms instead of writing a truncated blob.
+Yeah, placing that before "git" is nonsense.
 
-No test, as this needs a 32-bit "long" and notes over 4GiB.
+> Moving the option after "git" is not enough either: with
+> GIT_TEST_COMMIT_GRAPH set, prepare_commit_graph() uses the
+> commit-graph regardless of core.commitGraph, so the CI job would
+> see "known breakage vanished" again.
 
-Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
----
- notes.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+OK, GIT_TEST_COMMIT_GRAPH=1 overrides core.commitGraph=false, so you're
+right, this would not work
 
-diff --git a/notes.c b/notes.c
-index ec9c2cb150..05da28b8d4 100644
---- a/notes.c
-+++ b/notes.c
-@@ -811,8 +811,7 @@ int combine_notes_concatenate(struct object_id *cur_oid,
- 			      const struct object_id *new_oid)
- {
- 	char *cur_msg = NULL, *new_msg = NULL, *buf;
--	unsigned long buf_len;
--	size_t cur_len, new_len;
-+	size_t cur_len, new_len, buf_len;
- 	enum object_type cur_type, new_type;
- 	int ret;
- 
-@@ -839,7 +838,7 @@ int combine_notes_concatenate(struct object_id *cur_oid,
- 		cur_len--;
- 
- 	/* concatenate cur_msg and new_msg into buf */
--	buf_len = cur_len + 2 + new_len;
-+	buf_len = st_add3(cur_len, 2, new_len);
- 	buf = (char *) xmalloc(buf_len);
- 	memcpy(buf, cur_msg, cur_len);
- 	buf[cur_len] = '\n';
-@@ -850,7 +849,7 @@ int combine_notes_concatenate(struct object_id *cur_oid,
- 
- 	/* create a new blob object from buf */
- 	ret = odb_write_object(the_repository->objects, buf,
--			       buf_len, OBJ_BLOB, cur_oid);
-+			       cast_size_t_to_ulong(buf_len), OBJ_BLOB, cur_oid);
- 	free(buf);
- 	return ret;
- }
--- 
-2.53.0
+> ... I am experimenting
+> with some type of way to improve that, will send as a separate
+> topic if I get anywhere.
 
+Thanks.
