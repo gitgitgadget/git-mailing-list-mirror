@@ -1,125 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723780;
-	b=jcIJNxcKdcuP2sl0MnROBHhA98k/v8I1IHbnBHiJszyDKQ+ffpKOHn1EJ+VNS37WcGEn
-	 m/XOYMAPiSfEj/nVH/Md/WZL/XN5645FEg28e7I+fNlPThcTD5KNOfMSunqzLfREwDZ4v
-	 sL7gYD111/gxDHAYfQFjSQyoiXCdlOl5Z84CkauVEY/JkazQRHGsPqFYFhol3cIqobIl7
-	 42q7DuwdbhHCrlLdEN+MyGuUIyDWSol4RuG7D/eGnLNsiW+9TfSE8QQTWXP1RqHAz0Sbo
-	 05chChBNG7sb6Zd/qvJolqnx7PNN4E5z35vFKfza3GtpAycwIu5uhSEVqKzFPmui66g==
+	t=1796723922;
+	b=Tkzo5eTw6tOFpgK1rwkS7p7FjdLaHyyzezxZiiLSBLn9uPo4lJo9+TKKr0aLJcDbYpMk
+	 4e4e1LXGEy6CUHWLbROVL/dFs9OXIg4cXCu5xNPc3B7P/Ery7hz8EorRVOP9fuIqZbKHX
+	 Hq0COiB19ETyF1C/0dhfp4DOmXbQRwR0L0m4ipOFoSJgUjDDJ2n0W4ae2Ti0wqRsDunwJ
+	 6G7EmggWvgU7pvDwT3Muj6QPwNUiAk/x49QU9TkoNzYnaFzCTE49SglXULvP5RTNImA2F
+	 jBXFLZJCTMOQi8eKnCE8umK7xIrcIYJBLy5DxrZZzbtWFXDiopaBEKBNWOPF99bXg0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723780;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=K7cDRjcQRfbTCd7BGad4ntxCRZfDDmcLTcTBsdUGEhQ=;
-	b=D/2ZvO1B5Z4XSoYyn7mIU8UhhrRo36YZ4Y88EgOgYGtfcwKZqJBx2IwCdsgPw2zstZ0X
-	 JK0EpGJ09zLAzmkxwtoduzY0sM7RWhraSumNS6/sLxZr9UW6q/fOi7FeTyqpn5tIdnNSj
-	 RtAmNcwm9Fg6942C97pIDhD3ugz68eqmomto4mhKhUTsmAJRhgUYK3WXuJoIdHbgzw949
-	 WoYteKazQwXwB7fqoLIPHwyv9ROBDkjqeGlE/6Wk80C/C4FusO9H9c6qHZWUxiEkqptQY
-	 aSihldz9BfgTsNcpXA18hAeBCrVAXD0adVzmdM35d2vJbqdAogMHcaKq69MhWM/NuWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723922;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
+	b=SqtVrOqiy7HPyFsknhme7Eu5azsGwLaeO6X4dzQO+IIVz1bj7l11g746iTtTPp1LeYsa
+	 01TsjqfhBFCco9GFcjE3/frtA7Q/msX6aqoAX2D9eTj3VOkbk7P3QoYu8/o1Zsr493+jq
+	 RRyly608aYNYYtKWIpj4qWQ7tNTTARr85t0HDePEpZCQHbo7rOqaX0UUXWBD4iCmY64LN
+	 W6vVVCLXq1H4CmYgjDj/TjjBbA2WfWbMmvP+tjDifFERvhP7n+yq6JJUWoPbJ/OBcwudn
+	 Eo2EaOt3waYHIzoBm/Fjd/P6OfA5ujQunBDk0y36mZpCSuZYWGs0iVOf9mmOsxyexCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="j/+2fCd5";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="E3i6/noY";
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvrYX68I;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7432606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7432606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81F2606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 09:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=j/+2fCd5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E3i6/noY
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 38ED21D002E3
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 04:56:19 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-02.internal (MEProxy); Tue, 08 Dec 2026 04:56:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796723778; x=1796810178; bh=K7cDRjcQRf
-	bTCd7BGad4ntxCRZfDDmcLTcTBsdUGEhQ=; b=j/+2fCd5Yg3XbX3upY5PEDm66l
-	FmYTif19UXP4e9bh9+If3OEXdcYeeagcYS22xVKqvwPTvuvZnoHTL0nqG6JjFbIH
-	fxKtjvT48gkdw3eAxO3GgY32+mGqi3AV6J6c+NnBXBU82itluIZvTzggdIUfftSv
-	TY5T8vcKu/I1hhOh9MoIIP/WYX/b4+ToV77Vg5KU4Gc0Mi72ruDnhcCRaZJdW4Gj
-	nTVkmEAdWqJ8oys0zbPfGy+M2Gh2PtBVg7rK/VcuYhp5kZtvs4P1V/klqcZsG2mY
-	nD2ajRhh/SXrMtV6day8jJnp/QDIuDOtLRn7l8/rz2XTMf5CKcoOpOOze+XA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796723778; x=1796810178; bh=K7cDRjcQRfbTCd7BGad4ntxCRZfDDmcLTcT
-	BsdUGEhQ=; b=E3i6/noY38xuN0dtBAa/4iO2xd4nd6xZ0NWAoUsPwWwtCpFtmAS
-	IFQpl5PQq/fPthEa4OXEykc0i4tczTRpO9RXsaZT6UeVsyet1R/EhSUfliE+tgHE
-	0tqWV5bqS6hzWZc/XagwoontPSWUr1nYydyPCnjdS7CTNCHXs+fbovYx0pGlWgKr
-	rzJeMgtpfrz/h9ZZOOyh4UrNIXOq11wB0Ij84xlVisgUz08Ly+UwGp2FUAsTZZ8s
-	VEnpibPneYZ1T1z91pvpYnlccbNY+kGbOKwvBEkB1RX5GTl9JJ4kXZ9FDzpI8HU5
-	YeviPbZ/qpi6atHkstRDbK1+TTW49VbSdxw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796723778; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:SYCbEwkkFxSuw6zgZvHkWkqnZIomzjFvwB/8CrrHbIFzJZh
-	UmMOceuoVDq/6HCp0e19rPEDMcuMNjvqECVRLHmZx24zZFsXwCCy8JINqd4KiSg0
-	4SXCH9ec7Fpd70kSYAHkPP0fkzSfzGz8LPOYO8yCrxAX2zJhuRottL7ylB6ykkwK
-	z9HccCwy/xxUfuWu8Wl/WnA6ZhXHQm82bSsuwUDQLmHob01hRxFP4qbgh5Zjj2cw
-	3ihGa1iawbE+7lCGJ6EYfKmCahnsv6VecvEp5PTt1l9eXL+GEugioGFXaWqULkVK
-	QmM6c2/XLwymSOS8PrVoSOVtSUOavoRMaKMJKlw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:/dVY8KpvKTmpJFR76H7iLVV6vHF4K3pTgHWq6ytdaOQ=:2LTc/xM28o+fEhvXnpjEMbfPNK1LRIJlwTw6EyEQprE=;
-X-ME-Sender: <xms:QtQXaylHl0Ep5dxbbHeUZ-nnYqPFujENQntoA-Tqp7QSsKq_GBy2NQ>
-    <xme:QtQXa44djY06hfxis-U5n7Wqpu3iNZrkLP3xnwoKgQ_uutJp8oYY7UM0D18kXvsuh
-    93lHp8a7d_V3WNUwMKSYkGDJU-esdNKpmWEOcdYvc0TTPV_ir2l6CQ>
-X-ME-Received: <xmr:QtQXa23nFwSITkB4JOGwLzQMDydWZoRqoYftzkR82wzdz895IEIcDHzM8iy8ipJ-AN-bJgUInr_wOe8G24iKjAw1FZFE63ONuwaw>
-X-ME-Proxy-Cause: dmFkZTEuL6ZyhC89wUOuxcRrGRrZfWu+siqonKNm4G5dWTXdQ+3Yh3sbA41YjJciVKd2S2
-    vetSLBroQWPmIPAtj7TVzhNVexv8XGh9LlkefAqQSjlEIjtLPrisonqro+O/Gf6fRklL+k
-    4EOboDdKMmcS+OTkTsA19jkLAz4Ov3yBlJ8E0yjqEsozDmJ+3vFuxu+MEPwbMy5BEF8fQ0
-    D84vo3H5cB0qWLOlXjGQ/zxQTL+udgRZU/pKwOBPSt4t49edg03VOwfNomV776t/W25MUm
-    yRqmjLG23TqR7xsGt5eHTMrk6PZd24JWnyYGPu4Wg5rypiJxz2+RUzQ79tbkNyWX8L24G7
-    Yqx6rDpRPorn514nOOwCFrpYqsviY5ikm4XDBRCRerBf3taYPK7M563YbmsqnktDZhCyze
-    JVAJGBzTfQC8x+lOYw6TUANIalhdfU7aciVusggFlyiiSM5tkbwzp3LTd9I/aE5rQDbdF4
-    b+z7WX5E3c66rrbm4hz/UWXlDJXIgqeZqhyWnwkwrHc+yKtjBH0aVgPqrZ8AUeX5TtDbDQ
-    uvP/pdJZ6lEFjhtaAloLWGTClUUYNq/2aWXTU0HCRVKrj/LScvLRTcnwuUY1DM5BUF6a4s
-    c+/ztR+AA74uq8Jjq7Ktzk5gk/p5LkTtXHIongE2VnTPd/hJgCQtFYZqDshA
-X-ME-Proxy: <xmx:QtQXazGVfosC2wxaigNcj6Pr_cNt02mSDSB7i9Kigme-vuqCcW-O8w>
-    <xmx:QtQXa1gaWk7nuHz7JZHBGUfbJl8fxUlQ1nPTvPDm8lRyq4juA8ozDQ>
-    <xmx:QtQXa2BF4MmJO2bGlFyRJz-NsWZaENC8KS0f71j3UhyiDx8LoBG9RQ>
-    <xmx:QtQXa3QaFSpWPJg1GvB7Op4mQZWs_Wzo8ET3P95TBJ-X8JhMQCDTSw>
-    <xmx:QtQXa9Md2RwZTowLdp3_MSHEBMM2uzSli-NLphix4kFtqHRTrrg4cFc8>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 04:56:18 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Siddharth Shrimali
- <r.siddharth.shrimali@gmail.com>,  Christian Couder
- <christian.couder@gmail.com>,  Patrick Steinhardt <ps@pks.im>,  Taylor
- Blau <ttaylorr@openai.com>,  Ravi Mistry <rmistry@google.com>
-Subject: Re: [PATCH 2/7] repack: reject incompatible options with
- --drop-filtered
-In-Reply-To: <5d556a9ef190c0c28edba364ff9d1343a6291607.1796672422.git.gitgitgadget@gmail.com>
-	(Ravi Mistry via GitGitGadget's message of "Mon, 07 Dec 2026 19:40:17
-	+0000")
-References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
-	<5d556a9ef190c0c28edba364ff9d1343a6291607.1796672422.git.gitgitgadget@gmail.com>
-Date: Tue, 08 Dec 2026 18:56:17 +0900
-Message-ID: <xmqq8q20xfi6.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvrYX68I
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo557749f8f.0
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 01:58:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796723920; x=1797328720; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
+        b=KvrYX68IEOco1Ant7gkH7k2M2YS+bIIFUZ+i5esazXMdcYUtuP1oVBHjtyt4WhNiI8
+         GGZ0peMTn8JIT1EmimHgUOKb8IV9VjZUoYOIVjVxl6adPhThmodklM5WVUFFBLGB+0HW
+         WNHnAVNlJzP4WF3Y8suJdlOWDzFvPeDMFlpDJKWb2Xm5GCDfpy0kpFgOqRum+QKmEBNo
+         D25O/7aoiW5+rNrzRlITnVbzodQd0oJZmrc2UNujcW83P4KlkIB5LCr36pSL+C2x9bKs
+         DZdNzGpea8mqgNs94Uj82yzh/jAhcmZvSSuBtVlowYMwujZ6TEuy+QRX2l7rzib+2FNE
+         hlXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723920; x=1797328720;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cdDmV7GMqgefbsvYamYeMbhGiaTv5Tr5CoE34TTXkOw=;
+        b=kkgAQ+gq7WldMMxJPd6F+1zeiy9gfA1kmH7lsMezIV0kdz4VUr3hFUHYrBgZdWXPCv
+         EENA2nfZDShmOhO+hZhn1HzV1+7yiTJcRHhc28fHruz5ofJDnI9K5xbXD2o+OMsDDF+K
+         2jhGPm9fpdpgPKWfV3YydrOOxbKPxP8pclXBGR0VeDohpjlxo1pck3K0wfTfJ+KWN/si
+         nKu7tZES1wprJTgp6iLQ/o6UG8SamIMgMNqmJxJG3IIcaADuq4S/xd792lqp1bn6NbzJ
+         d2raJTH/YVCjGrzLOIzUUslx1XKR1HwK1lEVCWi6ZWPiyGznuTKRb7mt4ELv3g1KUoXE
+         URmQ==
+X-Gm-Message-State: AB4q+uEEhLyZP4WO24uP9f1mbynAWIJWsL1x3MMyxJqJrZ4f1Bs1XT6S
+	eHXvbXk0iTms1sIzc+dxqphm2lffZ/PjXOJCaCM3qh8Q8fh8w0lzve29HKYIsA==
+X-Gm-Gg: AZFdTZfRQBiZheu5USEpk5sokr+XN/I5yyi9HHaSK4DU0SFq/C/kwr5OLvLKoI0RiCv
+	0sc8RPGVTt+zF9r3Xhtj+bekV3Elz7Tpskb+1d3H4rS3/UzvAy6rPfGw9uoeIWbh3FH7VeYCczp
+	VN9dVQheV4z6iIiJgFSeLxkoLCCSRvAo4pvXX6zqBvF0zfmGMhxdrIMeoXhR5Gk4D5FUWn1JVyS
+	hXp8rZz2FaOgC8PvvoaLLH1ZnifNbuu9FRTzIr9PlkiHyEbcY4DXM0QzvqvOL55hWg3JWOfPLo9
+	aHAnXyjheWgcSobxQxT7yd5oKuUSn0tcU2wUUBT3ko2cZeRkrLCFiqflXE1Og4o8jgODR02UByL
+	Hv68grHjeNqt0xSYc34GYtgRAOsmK+Esd0Xyt/ClfhvIRVD7ezdFJ9iy01zt84FHJf2ucFuEWbh
+	c/3UyVlOzq9UDgrRUNvUOxsO09Ql/mHq19a/78n1UMh94+W4F2GzmZrwERaiZJN4IG0/QwwWKq4
+	w/rQNd6mPIWi1nDTQ2MSmvEDYGiE/knxlVtMDmfh/rbIWrc31m6wbgEEwwPTQ0BFmDaPm+Z2IE7
+	q8PpRTeZHihDMNKEtCQkucM1bAqgnA+OPqNOl3rtn6me+6dbKA==
+X-Received: by 2002:a05:6000:4615:b0:491:c392:1f31 with SMTP id ffacd0b85a97d-4dd83ddbaa6mr4660594f8f.28.1796723919867;
+        Tue, 08 Dec 2026 01:58:39 -0800 (PST)
+Received: from ubuntu26lts1.example.com ([205.147.30.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm30927630f8f.35.2026.12.08.01.58.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:58:39 -0800 (PST)
+From: Elia Pinto <gitter.spiros@gmail.com>
+To: git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
+	Jeff King <peff@peff.net>,
+	Junio C Hamano <gitster@pobox.com>,
+	Christian Couder <christian.couder@gmail.com>,
+	Phillip Wood <phillip.wood123@gmail.com>,
+	Toon Claes <toon@iotcl.com>,
+	Elia Pinto <gitter.spiros@gmail.com>,
+	Shuqi Liang <cheskaqiqi@gmail.com>,
+	Karthik Nayak <karthik.188@gmail.com>,
+	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
+Subject: [PATCH v4 0/4] use size_t for a few more object and buffer sizes
+Date: Tue,  8 Dec 2026 10:58:24 +0100
+Message-ID: <cover.1796723455.git.gitter.spiros@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1793439137.git.gitter.spiros@gmail.com>
+References: <cover.1793439137.git.gitter.spiros@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,140 +105,216 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-"Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Thanks to Christian Couder, Phillip Wood and Toon Claes for reviewing
+v3.
 
-> From: Ravi Mistry <rmistry@google.com>
->
-> Several repack options defeat or conflict with --drop-filtered:
->
->  - -A and --unpack-unreachable loosen objects omitted from the new pack,
->    turning dropped promisor blobs into loose objects instead of removing
->    them.
->
->  - -k/--keep-unreachable and --cruft copy omitted objects into the
->    non-promisor or cruft pack instead of dropping them.
->
->  - --geometric conflicts with -a, which --drop-filtered requires, and
->    should fail before --dry-run walks the object database.
->
->  - --write-midx=incremental leaves existing MIDX-covered packs on disk,
->    so dropped blobs are not reclaimed while surviving objects are
->    duplicated.
->
->  - --pack-kept-objects copies objects out of .keep packs while leaving
->    the .keep packs on disk, preventing filtered blobs in them from being
->    reclaimed.
+This round only rewords the commit messages; the code is unchanged.
 
-A very well reasoned set of options that are incompatible with the
-'--drop-filtered' feature.  Reading the sequence of calls to
-die_for_incompatible_opt2() made me wonder if we want an optN() variant
-that extends the interface in a different direction[*], but it is quite
-outside the scope of this change.
+Changes since v3:
 
+ - 1/4: say that size_t is 64 bits on Windows, and shorten the
+   paragraph about the test.
+ - 2/4: replace the paragraph about what would happen if
+   MAX_XDIFF_SIZE went away with the actual reason for changing
+   diff_words_append() (Christian).
+ - 3/4: the "git add" failure is about "text" files (Christian, Toon).
+ - 4/4: make clear that the counters overflow on the common 64-bit
+   platforms, not only on Windows, and say what "check the size hint"
+   meant.
 
-> diff --git a/builtin/repack.c b/builtin/repack.c
-> index 6c089c6faf..d28d1bfb19 100644
-> --- a/builtin/repack.c
-> +++ b/builtin/repack.c
-> @@ -187,6 +187,7 @@ int cmd_repack(int argc,
->  	const char *opt_window_memory = NULL;
->  	const char *opt_depth = NULL;
->  	const char *opt_threads = NULL;
-> +	int opt_pack_kept_objects = -1;
->  	unsigned long combine_cruft_below_size = 0ul;
->  
->  	struct option builtin_repack_options[] = {
-> @@ -240,7 +241,7 @@ int cmd_repack(int argc,
->  		OPT_UNSIGNED(0, "max-pack-size", &po_args.max_pack_size,
->  			     N_("maximum size of each packfile")),
->  		OPT_PARSE_LIST_OBJECTS_FILTER(&po_args.filter_options),
-> -		OPT_BOOL(0, "pack-kept-objects", &po_args.pack_kept_objects,
-> +		OPT_BOOL(0, "pack-kept-objects", &opt_pack_kept_objects,
->  				N_("repack objects in packs marked with .keep")),
->  		OPT_STRING_LIST(0, "keep-pack", &keep_pack_list, N_("name"),
->  				N_("do not repack this pack")),
-> @@ -282,9 +283,30 @@ int cmd_repack(int argc,
->  	po_args.window_memory = xstrdup_or_null(opt_window_memory);
->  	po_args.depth = xstrdup_or_null(opt_depth);
->  	po_args.threads = xstrdup_or_null(opt_threads);
-> +	if (opt_pack_kept_objects >= 0)
-> +		po_args.pack_kept_objects = opt_pack_kept_objects;
+Christian's series "Allow merges with results over 2 GiB on 64-bit
+Windows" makes the same change as 1/4 in its 2/3; Christian said he
+would rebase it on top of this series and drop that patch.
 
-The changes in the above three hunks lets us tell the difference between
-'--pack-kept-objects' given from the command line and the
-repack.packKeptObjects configuration variable.  We do want to complain
-on an explicit request on the command line, while neutering incompatible
-settings given from the configuration file, with or without a warning.
+Christian also suggested EXPENSIVE tests for 3/4 and 4/4. I haven't
+added them: each would need yet another file over 4GiB, and 1/4
+already has one. I can add them if they are wanted. The cleanup of the
+existing t1007 tests he suggested will come as a separate series.
 
-Presumably, when the handling of '--write-bitmap-index' vs
-{repack,pack}.writeBitmaps was written, we needed to solve exactly the
-same issue, right?  The structure this patch uses, without having to
-have an extra global write_bitmaps_given, looks a lot nicer.
+Link to v3:
+  https://lore.kernel.org/git/cover.1793439137.git.gitter.spiros@gmail.com/
 
->  	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> -		!!filter_to, "--filter-to");
-> +				  !!filter_to, "--filter-to");
+Elia Pinto (4):
+  odb: use size_t for the length of objects to write
+  diff: use size_t for the allocation size of word-diff buffers
+  convert: use size_t for buffer sizes
+  convert: use size_t for text statistics and ident counts
 
-Thanks for aligning these ;-).
+ attr.c                 |  2 +-
+ convert.c              | 24 ++++++++++++------------
+ diff.c                 |  4 ++--
+ odb.c                  |  2 +-
+ odb.h                  |  4 ++--
+ odb/source-inmemory.c  |  2 +-
+ odb/source-loose.c     |  2 +-
+ odb/source.h           |  2 +-
+ read-cache-ll.h        |  2 +-
+ read-cache.c           |  4 ++--
+ t/t1007-hash-object.sh | 11 +++++++++++
+ 11 files changed, 35 insertions(+), 24 deletions(-)
 
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  pack_everything & LOOSEN_UNREACHABLE, "-A");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  !!unpack_unreachable, "--unpack-unreachable");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  keep_unreachable, "-k/--keep-unreachable");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  pack_everything & PACK_CRUFT, "--cruft");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  !!geometry.split_factor, "--geometric");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  write_midx == REPACK_WRITE_MIDX_INCREMENTAL,
-> +				  "--write-midx=incremental");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  opt_pack_kept_objects > 0,
-> +				  "--pack-kept-objects");
-> +	die_for_incompatible_opt2(drop_filtered, "--drop-filtered",
-> +				  write_bitmaps_given && write_bitmaps > 0,
-> +				  "--write-bitmap-index");
+Range-diff against v3:
+1:  4961a1824a ! 1:  1a0fe5efdc odb: use size_t for the length of objects to write
+    @@ Commit message
+     
+         c6a4629e32 (odb: use size_t for object_info.sizep and the size APIs,
+         2026-06-15) widened the read side of the object database API, and the
+    -    write_object() callback of odb_source already takes a size_t. But
+    -    odb_write_object_ext(), odb_write_object() and odb_source_write_object()
+    -    in front of it, as well as write_loose_object() behind it, still take
+    -    an "unsigned long", which is only 32 bits wide on Windows.
+    +    write_object() callback of odb_source already takes a size_t. But the
+    +    functions around it, odb_write_object_ext(), odb_write_object(),
+    +    odb_source_write_object() and write_loose_object(), still take an
+    +    "unsigned long", which on Windows is 32 bits while size_t is 64.
+     
+    -    Most callers hand them a size_t from a strbuf or from odb_read_object(),
+    -    which silently gets truncated. The most visible case is index_mem() and
+    -    index_stream_convert_blob(): when "git add" or "git hash-object -w"
+    -    runs a file over 4GiB through a conversion (core.autocrlf, which is on
+    -    by default in Git for Windows, an eol or ident attribute, or a clean
+    -    filter), we write a blob made of the first "size mod 2^32" bytes. The
+    -    index records it with the stat data of the real file, so "git status"
+    -    stays clean and nobody notices until the file is checked out again.
+    -    "git hash-object" without "-w" uses hash_object_file(), which takes a
+    -    size_t, so the two disagree on the object ID of the same file.
+    +    Most callers hand them a size_t from a strbuf or from
+    +    odb_read_object(), and the length is silently truncated. This shows up
+    +    when "git add" or "git hash-object -w" runs a file over 4GiB through a
+    +    conversion (core.autocrlf, on by default in Git for Windows, an eol or
+    +    ident attribute, or a clean filter): index_mem() and
+    +    index_stream_convert_blob() write a blob holding only the first "size
+    +    mod 2^32" bytes. The index records it with the stat data of the real
+    +    file, so "git status" stays clean and nobody notices until the file is
+    +    checked out again. "git hash-object" without "-w" goes through
+    +    hash_object_file(), which takes a size_t, so it reports a different
+    +    object ID for the same file.
+     
+         Use size_t throughout, including for the size kept by the in-memory
+         source.
+     
+    -    The existing "hash filtered files over 4GB correctly" test in t1007
+    -    only hashes, so add a variant that writes the object with "git
+    -    hash-object -w" and checks its object ID and that it exists. Like the
+    -    other tests over 4GB, it needs EXPENSIVE and SIZE_T_IS_64BIT. Truncating
+    -    the length to 32 bits in odb_write_object_ext(), as happens on Windows
+    -    without this patch, makes it fail with a different object ID.
+    +    The existing t1007 test for filtered files over 4GB only hashes them;
+    +    add one that writes the object with "-w" and checks its object ID and
+    +    that it exists.
+     
+         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
+     
+2:  b27ef2a888 ! 2:  7314b20a22 diff: use size_t for the allocation size of word-diff buffers
+    @@ Commit message
+         Since 3c7a31204f (xdiff: use size_t for buffer sizes, 2026-09-30) the
+         size of an mmfile_t is a size_t, but the word-diff code still grows
+         these buffers with ALLOC_GROW() using an "unsigned long" (in struct
+    -    diff_words_buffer) or a "long" (in diff_words_fill()) for the allocated
+    -    size.
+    +    diff_words_buffer) or a "long" (in diff_words_fill()) for the
+    +    allocated size.
+     
+    -    On platforms where "long" is 32 bits wide this is not just cosmetic.
+    -    diff_words_fill() writes every word followed by a newline, so its
+    -    output can be up to twice as large as its input, which is limited by
+    -    MAX_XDIFF_SIZE to just under 1GiB. alloc_nr() computes (alloc + 16) * 3
+    -    in the type of "alloc", which overflows a signed 32-bit "long" as soon
+    -    as the buffer grows past about 700MiB. The result is undefined behavior,
+    -    in practice a negative size that REALLOC_ARRAY() turns into a huge
+    -    allocation request and a die().
+    +    Where "long" is 32 bits wide while size_t is wider, this is a real
+    +    problem in diff_words_fill(). It writes every word followed by a
+    +    newline, so its output can be about twice as large as its input, which
+    +    MAX_XDIFF_SIZE limits to just under 1GiB. alloc_nr() computes
+    +    (alloc + 16) * 3 / 2 in the type of "alloc", so a signed 32-bit "long"
+    +    overflows once the buffer grows past about 680MiB. That is undefined
+    +    behavior, and in practice a negative size that REALLOC_ARRAY() turns
+    +    into a huge allocation request and a die().
+     
+    -    The buffer in diff_words_append() is bounded by MAX_XDIFF_SIZE, so
+    -    there it is only a matter of consistency, but if that limit ever went
+    -    away, ALLOC_GROW() would truncate the requested size, and the memcpy()
+    -    right after it would overflow the buffer.
+    +    In diff_words_append() nothing overflows, but "alloc" there tracks the
+    +    allocation behind "text", so it should have the same type as
+    +    text.size.
+     
+         Use size_t for both.
+     
+    +    Helped-by: Christian Couder <christian.couder@gmail.com>
+         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
+     
+      ## diff.c ##
+3:  1617177880 ! 3:  efadb06246 convert: use size_t for buffer sizes
+    @@ Commit message
+     
+         The conversion code receives its buffers with a size_t length, but the
+         helpers that scan them, gather_stats(), gather_convert_stats(),
+    -    gather_convert_stats_ascii() and count_ident(), take an "unsigned long".
+    -    On platforms where that is 32 bits wide, like Windows, they only look
+    -    at the first "size mod 2^32" bytes of a file over 4GiB. The decision
+    -    whether a file is binary, or contains CRLF line endings or "$Id$"
+    -    keywords, is then based on that prefix, and we may convert the line
+    -    endings of a file that is binary further down, or not expand keywords
+    -    that appear after the first 4GiB.
+    +    gather_convert_stats_ascii() and count_ident(), take an "unsigned
+    +    long". On platforms where that is 32 bits while size_t is 64, like
+    +    Windows, they only see the first "size mod 2^32" bytes of a file over
+    +    4GiB. Whether the file is binary, has CRLF line endings or contains
+    +    "$Id$" is then decided on that prefix alone, so we may convert the
+    +    line endings of a file that turns out to be binary further down, or
+    +    leave keywords after the first 4GiB unexpanded.
+     
+         read_blob_data_from_index(), which feeds has_crlf_in_index(),
+    -    get_cached_convert_stats_ascii() and the reading of .gitattributes from
+    -    the index, gets the size of the blob as a size_t, but hands it out
+    -    through cast_size_t_to_ulong(), so on such platforms "git add" of a file
+    -    whose staged version is over 4GiB dies when core.autocrlf is in effect.
+    +    get_cached_convert_stats_ascii() and the reading of .gitattributes
+    +    from the index, gets the size of the blob as a size_t but hands it out
+    +    through cast_size_t_to_ulong(). On those platforms, "git add" of a
+    +    "text" file whose staged version is over 4GiB dies when core.autocrlf
+    +    is in effect.
+     
+         Use size_t for all of them.
+     
+4:  153463b531 ! 4:  6db46b3f11 convert: use size_t for text statistics and ident counts
+    @@ Metadata
+      ## Commit message ##
+         convert: use size_t for text statistics and ident counts
+     
+    -    gather_stats() and count_ident() use "unsigned" and "int" counters to
+    -    count characters and markers in buffers whose sizes are measured in
+    -    size_t. On platforms where size_t can exceed 32 bits, large inputs can
+    -    overflow these counters.
+    +    gather_stats() counts characters in "unsigned" fields of struct
+    +    text_stat, and count_ident() counts "$Id$" markers in an "int". These
+    +    are 32 bits wide on the common 64-bit platforms, Linux and macOS
+    +    included, while the buffers they scan are measured in a 64-bit size_t,
+    +    so a large enough input overflows them. A file with exactly 2^32 lone
+    +    LFs, for example, wraps lonelf back to zero, and
+    +    will_convert_lf_to_crlf() then decides there is nothing to convert.
+     
+    -    For example, a file with exactly 2^32 lone LFs wraps lonelf back
+    -    to zero, causing will_convert_lf_to_crlf() to miss the conversion.
+    +    Use size_t for the counters, which cannot overflow when they count the
+    +    bytes of a buffer held in memory. In ident_to_worktree(), compute the
+    +    size hint passed to strbuf_grow() with st_add() and st_mult(), so that
+    +    it dies instead of wrapping around.
+     
+    -    Switch the counters to size_t and check the size hint for overflow.
+    -
+    -    Triggering this requires processing over 4GiB of input, so no test
+    -    is added.
+    +    Triggering this requires more than 4GiB of input, so no test is added.
+     
+         Suggested-by: Patrick Steinhardt <ps@pks.im>
+         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
 
-OK.
+base-commit: d33fd98df5ded28b9e01411e3a272517291825da
+-- 
+2.53.0
 
->  	if (dry_run && !drop_filtered)
->  		die(_("--dry-run only takes effect with --drop-filtered"));
-> @@ -303,15 +325,6 @@ int cmd_repack(int argc,
->  		if (po_args.filter_options.choice != LOFC_BLOB_LIMIT)
->  			die(_("--drop-filtered only supports --filter=blob:limit=<n> for now"));
->  
-> -		/*
-> -		 * An explicit -b on the command line is a conflict we have to
-> -		 * report; a bitmap setting from config is silently overridden
-> -		 * for the duration of the command.
-> -		 */
-> -		if (write_bitmaps_given && write_bitmaps > 0)
-> -			die(_("options '%s' and '%s' cannot be used together"),
-> -				"--drop-filtered", "--write-bitmap-index");
-> -
->  		/*
->  		 * Without a promisor remote there is nowhere to re-fetch the
->  		 * dropped objects from, so dropping them would be permanent
-> @@ -347,7 +360,13 @@ int cmd_repack(int argc,
->  			wt_status_state_free_buffers(&state);
->  		}
->  
-> +		/*
-> +		 * Explicit -b or --pack-kept-objects on the command line were
-> +		 * rejected above; silently override config-derived settings
-> +		 * for the duration of the command.
-> +		 */
->  		write_bitmaps = 0;
-> +		po_args.pack_kept_objects = 0;
-
-OK.  The above two hunks all happen inside "if (drop_filtered) {" block,
-and these make sense.  I wonder if the bodies of these huge "if (cond)
-{" blocks should become their own helper function, so that we can tell
-which part of the logic flow we are looking at from the function name on
-the hunk header.  Again totally outside the scope of this patch.
-
-Looking good.
