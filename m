@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726557;
-	b=lg8fH7ogNEeTMZsaWwt9dFWyKMryGStkt+yFFGZECGnwq9W1PV7lBqjEwg8xCQMbGhBs
-	 Aq51ZIfOQFKUW2vIuXISgFgdK1oKmcMqefKe2q7tulEdLm7RBI7HiyRbHSFHN/wf+NFcv
-	 ulnTMPQSOs3tZWwMcd26KT3MaNkWu28j6Sq9hPEoHu0+gMZ63TDRmCUaxnlGAaKHfDplc
-	 w3mkblWhL1hIXSJZmeRZ9unjuomQL9Gl9uPuKvaT9Q469+xg4MPofPGWkvndgNyalkdXB
-	 FWnk8qfcT9kM1L+Gkz4pxuTq9y4PY2aB0HP1XlTqtui6ghq7PQfP+TebhIEAeyp0J+A==
+	t=1796727804;
+	b=Hp2T1/ttoyFuQqeby5dFl5IqOU7LGgF/mLfAwpztoLJ7ABj64SuPJOcUTKrju1FXNcW8
+	 cNVNlVBCxm5LJcZyeUjeEKdNxzORaa0mx/yXaZHjkdDXOyHbqqUNCPco124wSp5jAO2d4
+	 JNuBuNrao7MtJXHF9V5xS+eoBzZiIq9m8bnEpoaMqHU+ZzdaAF+xgvsbVXDYbME0cKgO1
+	 OlHOlfGCRp/NHIkPNS3h2FXn1bqUJIR5iLA9JLNsoDjxI/qfuYcG3SlHwxkX6l8hoap+R
+	 9LUvhvq49+RdMyVLZi1hojFfsYkLEtrP5X5eZSOxItIAuhxSzOpPygMu49/hh34smkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uVtOyT7d7wQSUtXfugVCdbvj8G4OKzojIekdTcZ9RWQ=;
-	b=aAhn0B4wXlf2MhXTr3TVNbXZVeY6U+5qy4bKdXiBSuSFd3jWA1K+NOoSXS8OnNuFXlVf
-	 717Ntc15r2OOQ5eOOB0jwOTOONj/6hv6lL6fJbm8ZhO7JKdiW35iV1q+e2A3xSdDcej4V
-	 1MpBerh5rSFNAcjVrAIXVebmfeIhcbYz08yL7Iv10Jvz/2Nw7J/Um9CGSkfVdX1vxMR6U
-	 X3ducox3cSYvcbes+I1aQU58Q3wQWbmdnUJXjhP4LUVP52yYbZAhScukQZiDQMoHPxo5P
-	 W2x9gAUUJ/rQ+JfxYJM1YOSmHxRVI3zIwehDj/8xcjG31uBbw9tYk0NY7+PLzEZ3J0Q==
+	bh=Zm7LwnRGTYrvLQl0dmNXxzwcRNPEeMHYrQJc1GuYFMo=;
+	b=wU4uHTVhW+7z0qZIlCWz78DYft0ZDlr2X73WMWkVrkDDzi1MVWNzRHkG47mXPGGXecKs
+	 9Q+Qb2IEUR7LMb8qh9lmmmzncmFLit/ilvMAcnhHt3Ss+xqk4l/G9atvKirK75MiAYBjk
+	 9qicRH1a3VrV0iZThqvVePnPZvHB7GttmOYKdq4/306iuIAngABQ0Z/AIJuBf6F/AYZ4u
+	 765mH+W9C7NJVYGA1QcoaD4PIY9dlUiz5+y2csKxR4QqAMi9+mgF23coloJmkqTG6kbGi
+	 odTvRyD6qjrU/Anz/8SoZ2j1YjKDlUvS0hpT99f0gUtZV+0t+gjM8eW2MEKKb03UweA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhGy3LsW;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWqXFeVh;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0365A606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 10:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0365A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED574606A32D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 11:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED574606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhGy3LsW
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b439e37813so2975351a91.3
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 02:42:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWqXFeVh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so412510f8f.2
+        for <git@vger.kernel.org>; Tue, 08 Dec 2026 03:03:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796726556; x=1797331356; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796727802; x=1797332602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uVtOyT7d7wQSUtXfugVCdbvj8G4OKzojIekdTcZ9RWQ=;
-        b=JhGy3LsWujV0xlffWBZolNS25pM0Go0JvBDfKA5W/7d+9FeOK+J0LnbizsbWKSIuD8
-         i8ewBLEBW3WGEDPvwefE/0c9TsrNc6C9vATJWyZiVLEGANOGp8i4HsU7FJMJpRbyGXLa
-         oqa0fIJT2uz6tqjKfdOH0iHG5UxJI22Z5x3N+Kw+GLzZCa31W8JaDefv/qz+ikIc8xrG
-         1FTYKOT9EglCII8I0/ILOIIK6F1yHv/DvFAwK5JWpquG8GH4vrtwcd9fSGO5CzVFHwp/
-         LkHkLAher4FACsDQFd50IN1VNKFNQSE15vksrVnWSdKWgrakUvZxBGwoXwLdilmm+Wy6
-         UAKA==
+        bh=Zm7LwnRGTYrvLQl0dmNXxzwcRNPEeMHYrQJc1GuYFMo=;
+        b=lWqXFeVh3XSbu9ZvXXpG7vACceuqhXs0mL/Pmn81OKXATci7u1gTii896QnJLueVWm
+         uVMFnliCA2XYHhIEBc5zpGp3tqphFdXGMkZN4+v4BAD2ThAArBkdwiQc1rIL7xr8E/9Q
+         DNDfpyL5+wjolD0KBrlh7+eHJ3zl3DYuO9JbadZMKVvk7ncpCW4gxLSZe7QM0WuC0CdL
+         ory2eFZuebEdbtvM5krJm8uiitg6CHc+DEcEFMxZtPaBjTPUQ3Dd3lxmU0Dr8T66H9AO
+         XlvJ0imxIc0Kv86W1FdY9yL3LYUOfrpFapck1hq/VRLxufigJPP4YUMWRvSWy/fVLMaG
+         Y0sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726556; x=1797331356;
+        d=1e100.net; s=20260707; t=1796727802; x=1797332602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uVtOyT7d7wQSUtXfugVCdbvj8G4OKzojIekdTcZ9RWQ=;
-        b=bg5KIWOoENGtDFaAL1+xlKbPydN3uy1D6YBw6T/qpgL5LUc0QIJDQVZedcuBN8E3Os
-         mjI5jRVKBEZ17dt1nZgVQfJn2gTbHCjSHj07upRMOyRObhVvaFYWB7Wy9T5PcqVszlJ4
-         DVBYgbXSP2e3o/kmkZOAM9rXYayowR/8tBrJrgpxIm1PvsP0mMzdWS5Y+BkbPNGNbMg7
-         WZUuDKCDJEDo86fxzc9Blb/2Hx8GhdHpD5gIYAi6aUJCbgVOxcc+tYZMXxw77tTp9enI
-         mrVk8O5xghsFFu1NHvsakCwwOAvi9JBYRUKPnH5M7zGItrojlOSc8WzyXgaJnfjltw1V
-         o07w==
-X-Gm-Message-State: AB4q+uHsxpgd9i/KeXLzg90uMmnsq4Ygy0XWVc+g9vd8ulTFS/1B/Qt0
-	5HyC72ZQqtKxnaI+TjLbBEMFbMp8vBWq/2HI9cDkbBmrrcedzEJsowD7s6VO2w==
-X-Gm-Gg: AZFdTZdGtCSvSSicZQQ/F180hmXbs8SGumQbS1PCWY9kGW7WGezej71PknOoZWmRMHz
-	5JKn+NuSJDbIZunmkSAR1JziPtxWj+jeLF0NgQ784uT0Ng+jSh41SlAAcRKnFlZD7nB9PQB8Sha
-	rgifHB5Zhy/trNv/PWd2uHTdtBRFWrCbSzXdkPBlImbxvYCTbMjaQquptwRvEbRt9SeNFpDpLoL
-	qdLLvYGkyDt8x+4ZLugQ/a6aMcMQrku6U93S1/mKTurW3vASBC0XnromgQ0ZI4mkDscpj5fKNpe
-	1irjjZfptxD/51bPfcSCnvIWAqRX310hd6ynWZF+M7YD9zheRihmSXye5WFxtmdgqHzB8itpfGa
-	+K5/k8o4om+FYJ05zgz4odn7z/VNSLZkOqmn6xsOPlHmqePd0ujArHwyEKYQ4PCmGwDjGMzZDpI
-	QRDnBkN490a1RIVKCakd2R/ucreMSj+S8NdDS8VxUbeAyV46nNTudPLgze5hoCd9cF0sebpwv3a
-	sxw6yLEmPWbxlxY0H+1FmDVRNa2myz3y9YnbpRIQTqwLzHU/jD/teZwmg+DaFzd8RzCPnjZAzHX
-	LWrrVe31TDtj/IZlOq9tdtlEbbnQY4pLbVN1CnQ1Jnj3DsGSIQQAZ8Lbw2lHam66UsDJHvYQcxB
-	Cfxlw+u+JRKa1bHhTZYh66A==
-X-Received: by 2002:a17:90b:390e:b0:3ac:4e18:238c with SMTP id 98e67ed59e1d1-3b5e064d6a5mr11252772a91.49.1796726555882;
-        Tue, 08 Dec 2026 02:42:35 -0800 (PST)
-Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd21117sm3733493a91.8.2026.12.08.02.42.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 02:42:35 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
+        bh=Zm7LwnRGTYrvLQl0dmNXxzwcRNPEeMHYrQJc1GuYFMo=;
+        b=FB3m6BQ/NS1aLLxw+GeMQEQge9CgAG3CCEqannSTzKFcB+hOraNWEWiKRFzB2nWtCQ
+         kkSKg+mDROTtllSTwO/+oW4rCjvWI8uPwA6tDIVZ+4OYUAJDdJRWUgKA8/qyvtkRuGKu
+         k/mBUyN4uw4OslmY4NYSByUmd7Aj35E9CsfauXeugE96hNf+pR5/kIuirIexzB55SKOj
+         3Xo6hRBpsiQQyi9t8yA+doXEjHvKs75Gd4S4dl3zar/RlbYd3PPYJGYIZkUkTLMsDZUp
+         Mm0P1MBX/8Xd2AJXTNc8kYpdoE7bqBuwXel0ApKuUQ8tOzGtRVgU0nKnhy/MMSfEC1Ou
+         bJ0w==
+X-Gm-Message-State: APuU4Z/otXllqwxalLe3QjvoukgEmi62HffK8RvGTt3MUzljmJZJvJjk
+	q8qqrFDJqvFVvu22o0nPORG+OufETshWnWWcj00FhFkxHadpVaNYw5/aLnN/Vw==
+X-Gm-Gg: AZFdTZdY8MG5kgJ4q6OdPVfwJfNpIQi23V9hjdz3qtXlGXMuBqjpZoDhMzYkB+hRAON
+	e0bKChSYVQQefJYqajVodpzqLtq1gOQfrLTD8G3JBBH7F8q9whTDSSqEr5XowppgFd3fPGQRgY+
+	Mll4UCHagd4JWTLUoRdkLBiMRQjkF+iv4H4zOOFTfFr4OS0vFCjKiKprk5x3ep6Sw0AdTKmYQrd
+	jY/fpgYanuwQv5Rv6qnoiFnE4U7rUjXjOhk1KbT6CRAR1eczG9EpHQzIpbqXWJsKoClT/YUJihI
+	UgVLdacr9TbAmuwsV6NT0QT+oNl7orEu7wkJk4PH6GF+l4KJpfc836yQG+DQtgPQZcYIR2EtSaZ
+	ehIs1xfZVsZdMBBnhNM3gkvdwRtIuyrrtRZpqoN+wAoniD8P92NGPNkTl4ZKmwKHOpKyNPbG2iL
+	c/hez4xj1RwmyECfwjfVuyxshqhKIArDHhEhl2NZlgiiijyNvKoybkWD3wzzIeKFvZSdf8HvDlO
+	Rt20QTdaC5cJG9CiJo4fxYV2SkwzxngYUW9zPUIY/2vP4aOrKY5aHBSGq2aAjNqHXqJqCEzGW4y
+	/zMggrkMhyttLJxLPmVnURfcV49L7BTmtfIFM4P1lt1BAtLfWmE=
+X-Received: by 2002:a05:600c:3547:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bbeb8bbfd7mr251700245e9.20.1796727802078;
+        Tue, 08 Dec 2026 03:03:22 -0800 (PST)
+Received: from ubuntu26lts1.example.com ([205.147.30.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07f66461sm46230295e9.5.2026.12.08.03.03.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:03:21 -0800 (PST)
+From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Matt Hunter <m@lfurio.us>,
-	Mike Beaton <mjsbeaton@gmail.com>,
-	Phillip Wood <phillip.wood123@gmail.com>
-Subject: [PATCH v4] dir: ignore CRLF-empty and space-only lines in pattern files
-Date: Tue,  8 Dec 2026 16:12:29 +0530
-Message-ID: <20261208104229.13217-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201080040.47247-1-aniketgupta3001@gmail.com>
-References: <20261106182945.1316297-1-aniketgupta3001@gmail.com> <20261129060057.74590-1-aniketgupta3001@gmail.com> <20261201080040.47247-1-aniketgupta3001@gmail.com>
+	Harald Nordgren <haraldnordgren@gmail.com>,
+	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
+Subject: [PATCH v4 0/2] status: reword message for a missing upstream branch
+Date: Tue,  8 Dec 2026 12:03:14 +0100
+Message-ID: <cover.1796726864.git.gitter.spiros@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261119055726.774485-1-gitter.spiros@gmail.com>
+References: <20261119055726.774485-1-gitter.spiros@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,174 +99,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While reading a pattern file like .gitignore, we skip empty lines.
-However, a two byte "\r\n" line in a file with CRLF line endings, or a
-line that holds only spaces, does not look empty yet when we check for
-that. The '\r' and the trailing spaces are only removed afterwards,
-which leaves an empty string that we then pass to add_pattern() as a
-pattern of zero length.
+Junio found a case where v3 gets the advice wrong: with push.default
+set to "upstream" and a push remote other than the remote of the
+branch, @{push} still resolves to the upstream, so "git status"
+suggests "git push" even though "git push" fails.
 
-A pattern like this matches a path argument that ends in a slash since
-its basename is empty. Thus, "git check-ignore foo/" reports an
-untracked foo/ as ignored and, with "-v", names that line as the reason,
-while "git check-ignore foo" does not.
+  https://lore.kernel.org/git/xmqqjym8y9vy.fsf@gitster.g/
 
-In a cone-mode sparse-checkout file, such a line makes git warn
-"unrecognized pattern: ''" and "disabling cone pattern matching". The
-sparse index then has to be expanded to a full index, which is slow.
+Of the three fixes he suggested, I went for fixing branch_get_push_1()
+(the new 1/2) rather than working around it in push_creates(). @{push}
+now follows "git push" here too, as eb26c3a044 already made it do for
+"simple" in branch_get_push_simple(). I checked the other callers of
+branch_get_push(), and they already handle the error.
 
-"git status" and "git add" are not affected by this because the
-directory walk checks a directory before it appends the trailing slash.
+Other changes since v3:
 
-We can skip the line when it is empty after the '\r' and the trailing
-spaces get removed. This matches gitignore(5), where trailing spaces are
-ignored unless they are quoted with backslash, so a file name made of
-spaces can still be matched by quoting the spaces. Let's also mention in
-gitignore(5) that a line of only spaces matches no files, like a blank
-line.
+ - 2/2 is v3 plus Junio's test in t6040.
+ - The series is now based on master (d33fd98df5) instead of
+   47fdf2208c, because it needs eb26c3a044.
 
-Reported-by: Mike Beaton <mjsbeaton@gmail.com>
-Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
----
-Changes in v4:
+Link to v3:
+  https://lore.kernel.org/git/20261119055726.774485-1-gitter.spiros@gmail.com/
 
- - Start the log message with a plain description of the problem and
-   what it breaks, including what cone-mode sparse-checkout does
-   (Patrick).
- - Mention in gitignore(5) that a line which consists of spaces only
-   matches no files (Patrick).
+Elia Pinto (2):
+  remote: reject "upstream" @{push} to another remote
+  status: reword message for a missing upstream branch
 
-The code and the test are unchanged from v3.
-
- Documentation/gitignore.adoc | 4 ++--
- dir.c                        | 3 ++-
- t/t0008-ignores.sh           | 7 +++++++
- 3 files changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
-index 7979e50f18..7b5f2ec38a 100644
---- a/Documentation/gitignore.adoc
-+++ b/Documentation/gitignore.adoc
-@@ -69,8 +69,8 @@ use patterns from the sources specified above.
- PATTERN FORMAT
- --------------
- 
-- - A blank line matches no files, so it can serve as a separator
--   for readability.
-+ - A blank line or a line that consists of spaces only matches no
-+   files, so it can serve as a separator for readability.
- 
-  - A line starting with # serves as a comment.
-    Put a backslash ("`\`") in front of the first hash for patterns
-diff --git a/dir.c b/dir.c
-index d896e7be4b..5a8a28afef 100644
---- a/dir.c
-+++ b/dir.c
-@@ -1249,7 +1249,8 @@ int add_patterns_from_buffer(char *buf, size_t size,
- 			if (entry != buf + i && entry[0] != '#') {
- 				buf[i - (i && buf[i-1] == '\r')] = 0;
- 				trim_trailing_spaces(entry);
--				add_pattern(entry, base, baselen, pl, lineno);
-+				if (*entry)
-+					add_pattern(entry, base, baselen, pl, lineno);
- 			}
- 			lineno++;
- 			entry = buf + i + 1;
-diff --git a/t/t0008-ignores.sh b/t/t0008-ignores.sh
-index ed95faf327..9884f67650 100755
---- a/t/t0008-ignores.sh
-+++ b/t/t0008-ignores.sh
-@@ -875,6 +875,13 @@ EOF
- 	test_must_be_empty err
- '
- 
-+test_expect_success 'trailing-slash directory is not ignored by CRLF-empty or space-only lines' '
-+	printf "\r\n   \n   \r\n" >empty-lines &&
-+	test_expect_code 1 git -c core.excludesfile=empty-lines \
-+		check-ignore dir/ >actual &&
-+	test_must_be_empty actual
-+'
-+
- test_expect_success !MINGW 'quoting allows trailing whitespace' '
- 	rm -rf whitespace &&
- 	mkdir whitespace &&
+ remote.c                  |  54 +++++++++++--
+ t/t1514-rev-parse-push.sh |  11 +++
+ t/t6040-tracking-info.sh  | 158 +++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 215 insertions(+), 8 deletions(-)
 
 Range-diff against v3:
-1:  ae00026399 ! 1:  0e9229f037 dir: ignore CRLF-empty and space-only lines in pattern files
-    @@ Metadata
-      ## Commit message ##
-         dir: ignore CRLF-empty and space-only lines in pattern files
+-:  ---------- > 1:  fa8273a746 remote: reject "upstream" @{push} to another remote
+1:  0d4dfd06ab ! 2:  a1d428bd0e status: reword message for a missing upstream branch
+    @@ Commit message
+         that is when the push destination of the branch (what "@{push}"
+         resolves to) is the upstream itself. This is not the case, for
+         example, with push.default set to "nothing", or when pushing to a
+    -    different remote (branch.<name>.pushRemote or remote.pushDefault).
+    +    different remote (branch.<name>.pushRemote or remote.pushDefault,
+    +    with push.default set to "upstream" too since the previous commit).
+         It is also not the case with push.default set to "matching": it
+         only pushes branches that already exist on the remote, so it would
+         not create the missing upstream. In all these cases only suggest
+    @@ Commit message
+         "git branch -vv | grep ': gone]'" are common. Rewording it can be
+         done separately.
      
-    -    add_patterns_from_buffer() skips an empty line which starts right at the
-    -    '\n', before it strips the '\r' or any trailing spaces. A two byte
-    -    "\r\n" line in a CRLF file, or a line that holds only spaces (with or
-    -    without the '\r') is not empty at that point. Stripping the '\r' and
-    -    calling trim_trailing_spaces() reduces it to an empty string, which is
-    -    then passed to add_pattern().
-    -
-    -    parse_path_pattern() turns that empty string into a 0 length pattern
-    -    with PATTERN_FLAG_NODIR. The directory walk checks a directory before it
-    -    appends the trailing slash. Thus, status and a plain add are not
-    -    affected. A path argument that ends in a slash is a different scenario.
-    -    For eg, with "git check-ignore foo/", the basename is empty and
-    -    match_basename() matches the 0 length pattern and "check-ignore -v"
-    -    names that line as the reason foo/ is ignored.
-    -
-    -    Cone-mode sparse-checkout is affected as well. For such a line,
-    -    add_pattern_to_hashsets() sees a pattern shorter than 2 characters,
-    -    warns "unrecognized pattern: ''" and disables cone pattern matching.
-    -
-    -    Skip calling add_pattern() when the trimmed line is empty. This follows
-    -    gitignore(5) which says that trailing spaces are ignored unless quoted
-    -    with backslash. A file name made of spaces can still be matched by
-    -    quoting the spaces.
-    +    While reading a pattern file like .gitignore, we skip empty lines.
-    +    However, a two byte "\r\n" line in a file with CRLF line endings, or a
-    +    line that holds only spaces, does not look empty yet when we check for
-    +    that. The '\r' and the trailing spaces are only removed afterwards,
-    +    which leaves an empty string that we then pass to add_pattern() as a
-    +    pattern of zero length.
-    +
-    +    A pattern like this matches a path argument that ends in a slash since
-    +    its basename is empty. Thus, "git check-ignore foo/" reports an
-    +    untracked foo/ as ignored and, with "-v", names that line as the reason,
-    +    while "git check-ignore foo" does not.
-    +
-    +    In a cone-mode sparse-checkout file, such a line makes git warn
-    +    "unrecognized pattern: ''" and "disabling cone pattern matching". The
-    +    sparse index then has to be expanded to a full index, which is slow.
-    +
-    +    "git status" and "git add" are not affected by this because the
-    +    directory walk checks a directory before it appends the trailing slash.
-    +
-    +    We can skip the line when it is empty after the '\r' and the trailing
-    +    spaces get removed. This matches gitignore(5), where trailing spaces are
-    +    ignored unless they are quoted with backslash, so a file name made of
-    +    spaces can still be matched by quoting the spaces. Let's also mention in
-    +    gitignore(5) that a line of only spaces matches no files, like a blank
-    +    line.
+    +    Helped-by: Junio C Hamano <gitster@pobox.com>
+         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
      
-         Reported-by: Mike Beaton <mjsbeaton@gmail.com>
-         Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
-     
-    + ## Documentation/gitignore.adoc ##
-    +@@ Documentation/gitignore.adoc: use patterns from the sources specified above.
-    + PATTERN FORMAT
-    + --------------
-    + 
-    +- - A blank line matches no files, so it can serve as a separator
-    +-   for readability.
-    ++ - A blank line or a line that consists of spaces only matches no
-    ++   files, so it can serve as a separator for readability.
-    + 
-    +  - A line starting with # serves as a comment.
-    +    Put a backslash ("`\`") in front of the first hash for patterns
-    +
-      ## dir.c ##
-     @@ dir.c: int add_patterns_from_buffer(char *buf, size_t size,
-      			if (entry != buf + i && entry[0] != '#') {
+      ## remote.c ##
+    @@ t/t6040-tracking-info.sh: test_expect_success 'status (upstream is gone)' '
+     +	test_cmp expect-no-push actual
+     +'
+     +
+    ++test_expect_success 'status (missing upstream, push.default=upstream with pushRemote)' '
+    ++	test_must_fail git -C empty-clone -c push.default=upstream \
+    ++		-c branch.main.pushRemote=fork push &&
+    ++	git -C empty-clone -c push.default=upstream \
+    ++		-c branch.main.pushRemote=fork status >actual &&
+    ++	test_cmp expect-no-push actual
+    ++'
+    ++
+     +test_expect_success 'status (missing upstream, advice.statusHints=false)' '
+     +	cat >expect <<-EOF &&
+     +	On branch main
 
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+base-commit: d33fd98df5ded28b9e01411e3a272517291825da
 -- 
-2.54.0 (Apple Git-157)
+2.53.0
 
