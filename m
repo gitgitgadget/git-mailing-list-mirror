@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768443;
-	b=hzczn9KT33/b2ht8s3T/OnQdygU70SKCHLCeOdabj3HdhAJjXGfqLig50Wmlj09IW2WV
-	 0/Xj9q2x/ep3BLY0kA9y74DjVvf0pH5v6nj5LPtOyVfGeAuUX705K+mkZ2ubVmtKUJ0aN
-	 WBIgK+6rDmXdfz5HsNunKaAoIM+vSNyIGyO9obNnbzA4SdWCHZNWza3jQxK7v59jGcm/4
-	 SGWuPuJMJQ6rC42KSRRJLiVbpY1goyVIgBByU4wkNNkPY9qP+G3M7Pwe0TK3KlZz1fDyJ
-	 qeewDG6Z/2EeH+IvCQFxQOT4ak/MNanOHTS0viO1aFJhoED4YonmK5kK73baymHCv6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wyui8KyOFT4UtErUyunpiir4UVT2YFHUTRlfsqafRJY=;
-	b=V6/4wm1Db56ggQrhv2on9K8SdoBMkGlK2+FtAMcePGFGDqNjS7NJeAhiAxdP8Y5GY2xF
-	 mkEw00f5WBWf4+epz2KAd8ZKDBT1V+i9Ln6izSx2V9dM58Pb/PNc/I/0UNaX4h1tzXkgw
-	 Fpwy5NstJOsoUb3yJ9AHm+P+UDO3vgXpV6QftDr0xINilxAWU5eTlzIeRj4jNhM/KsqQC
-	 kJtmFRJ1HYwWtL02Ucu6cr2t6FZ8rK2Z5pQxBxwiPnARtIN3+2tBUixq9Sbwr8vnrI+2a
-	 qI0Xfr0WTYl+vah+c0uB69oLnp0boGCmfAhKTLfWgEIollJD0eozyzNVsTXaZj2wY4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKhiicAN;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.73
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796770468;
+	b=FEmeO2Fp96hZrBxHP3B3GC8bXUJgJyT2+6iKmpu2xPCITgiGWJfW5hwhR7t0NzRIZ/a7
+	 76m9P99NoSiho6cDy0zPP/B/6kreT8DIJL6vp90lE63xfqm3ptIBbdYRW/3ztuTYw7Efi
+	 HJc5JHXu1GbxQUMloTDmLkjqptuCTut/s/YOzhWFHeCO0B96ph7s3yoGaQw11OQsiHYgt
+	 6PpPexjlOXYiUyDKxQB2DSa8WInNalxsXDMPrcHy77J8R8WFfffIzQ0delkHytbNXc7jM
+	 U7fbBB6x1BmUXzupLPBn799PsWHvEOAMe18mku4MlDPh7p3FT77d/DrZ9ulYTaMxoRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770468;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Content-Language:To:From:Subject:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
+	b=zflB2eAHs9hhUiq+spwtUPqYDlHEzdg9DKlqrRnkV3L9ftrqV7Qxbi9TzAu54vED1rRV
+	 wMvycB2DROp84uEtQtIK9F2QeiDYFpXIUkz4ToGKeb+t3iH6U9/pmyi/3aJHXdo/kr4Pq
+	 2yuCFlR02tTowGgWU/3wgPNCI9Sv8BmJ+5BowjRBjt/WujdH45mTfbhvMu1UnOmfdvxmN
+	 UKsNW93OLmS5glSiWCTWThAHrgIMm/6SlEjjF1nuFzu5qz2HoreNLHGsJ551jsPwbXh4a
+	 9s26jxtGlU3dc5EjuceD63gNnT+QVkfLjcUZueN2x0oOC8l6uTpYZiNZfgDMIRbJ2Nw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=live.de;
+	spf=pass smtp.mailfrom=live.de;
+	dkim=pass header.d=LIVE.DE header.i=@LIVE.DE header.a=rsa-sha256 header.s=selector1 header.b=BelG1LNc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.73
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazolkn19013073.outbound.protection.outlook.com [52.103.35.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4F8606A31D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 22:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D12606A32D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 22:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D12606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKhiicAN
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so245846c88.1
-        for <git@vger.kernel.org>; Tue, 08 Dec 2026 14:20:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796768442; x=1797373242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wyui8KyOFT4UtErUyunpiir4UVT2YFHUTRlfsqafRJY=;
-        b=uKhiicANCsDZtIk3OtJ05FQUOBePtjMhLQ9KDEp6CHqSDt91t7/SLIIlAwDRa5eXMb
-         8wd9loSsZLx1FlTfVghJMAeSTB/uxDPN5CFox9dYqpuoS5S6OVes3vWxeZ9D+QvOL0QX
-         JDYCr80PboCi1u09uj/JCk1RSrcMzHH8Rfgi7io4DuMrt0dMtV6Qm/kMIJna0RWd/V9a
-         qapTYTDjggQ7jq4kI14WCTGsi4NACkPMlDNihnPAxRBmJG5lyxa0fqZ1kghDUWjZvN8H
-         HvaU9M5lKFjgkdoa1ObH2l2llapykSPfSjx0zH7zuaOUb0ZCigCVqIuDTXRmlr4Hqwfu
-         SG2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796768442; x=1797373242;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wyui8KyOFT4UtErUyunpiir4UVT2YFHUTRlfsqafRJY=;
-        b=nbcsCAiGE/tSpuIZALrlUyhA5cu6WiT43587Uc2PsCAu3YDV1BC/1UsHE6INHK+Y1F
-         TaB2ZXk4Z64vPMG60zD9DAYn6vm0VEOP1Gm9nqBwcvNjipc2aHcptV+Q6IuBMvbGNPOT
-         Q/ctwIqjSAAm/gva6+F1CWcFgccUxM2W/bun1MnR8EFjSQ/3HliCjxd0lSpT+OPH1giF
-         Tus6K8kPDOuXPCHJE6XcBgo56FjjGAZlELxoszPLGHQJ+Fgruk73vJla8xOnlFzBZH9n
-         dTiUMMvQYkI1PA2rL2cKZz2w9MQu34I8vp3u9eGcYFgKei+73LG1Y+dYL1PjXMxG8ldu
-         Joqg==
-X-Gm-Message-State: APuU4Z8alGKgmv71JMN7azazWexT4QEO2kZpbKXS0jza/um5Elbk4RjB
-	Pio7co+u3km4ycGttSuHzem2fcHH0Xyr6W1GzfTP49USORk2ZaxqFsfRhjwx646q3Nw=
-X-Gm-Gg: AZFdTZeX3MHia0SwoOdFXrIkomuvZnHGteebAcY3N0y2w3z4XmrUHxAv94DeJWkq5b2
-	ewrtT3zTl9uWtXb7ouakWoH+JrkKzqDEr5yurMculgemLPBJJ1fBmFlN6W6ZS+XG2cfViaJB+Zd
-	vkbOPIfrDDgamRwoVS+ty2D1QnownJ9A9p7UkG3Fc4EYAWREvBWLlpsErIvSX2SBlycfdwBkwLN
-	OymhySrO6LJ7XO2Bzhyz2XzUHrtxeuKsXNY3HwZUXjiNr7nGVi68xmfHZd8zG5jOUCOHkVDHZbp
-	q/Z30FmccbBCBm0sLM5KCN291nln1TZSy/3gEkOZq9s16o617FVP3thyxhn/K6fGmsw83J4QB07
-	6t1yTi9v3RMDVe1OBhlAKrXLHaC8s63QP1WNPlgYyrDrNSBRl3QmCS6rgbbsbVs001oILJ07jE4
-	4U5eF6f08EGdOlFz9FV+VnKOZQqkCd1IGHiCqIy/19Go6MeijLaI/iPkMr0tOOx8jGVWPVaotPC
-	zSEoH65Qy89kexoYeE8CezGnBk2YYWJyopmtqfbJBgDOL/NJZtCso+Cgi1cTBPleAVzjgEaAlPz
-	TcHJ/pOIBs5oeuZbn8bVEyNdN54yireSKuIyUud4hhJ4j7kRYsEsRKaLTU2oheYC7DBHp5Tu5OO
-	NMAHKEzjPU/WzIZxljMGLxAQ=
-X-Received: by 2002:a05:7022:b184:10b0:1b5:cdc4:c43d with SMTP id a92af1059eb24-1b5fe871445mr463687c88.13.1796768441420;
-        Tue, 08 Dec 2026 14:20:41 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:8100:18e8:d8b0:a411:6a02:78e8])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm1679099c88.3.2026.12.08.14.20.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 14:20:40 -0800 (PST)
-From: Aman Ganapathy <amanganapathy@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=LIVE.DE header.i=@LIVE.DE header.a=rsa-sha256 header.s=selector1 header.b=BelG1LNc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AEWjprUQobgPTt6h/qHHXTpFTmNhCMumbEmXbgPBlC42F+sJa+GJ51KuhwV9r9gDuaok0lR9ieAR6PEkv4rtqM58W2PNf47Fhv93uALGU47KAGkBS7eLQZ4ahuF36PhgLcBZWH44mFfKFNsOAiKNn/4wpCpfqdYL/JHD+6F9d5hqSfv0suOtFiDkgI2b5QT9NO+vJJw2PVWR7Y5G8UaMO+MSDL34Kdr0tqt2p0Od8H9A3+mL4qgbHGnvZCN+9IgSPtU4uZqKryVK++mq5PeNVS8FaVR2sLX5X55auZ29ZyZB9t46IbgK/Yyo/YicIFK7QTIPSLgJJcsALHvkfb+CXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
+ b=apvGOJhW/U2DRMXCT3jjTGI86IyurxjDe6k0CzNofpw7b5djfBDDMVF8+6T01sJTYJn+qn/H3yn7ps10PF/ftE5zhfEljAYYGpucOeRvIy1IRH8QyKMwsSLG+fzTaJkHJ10AnNehktrHIhp9ihfkJeWQfI22hS2YsQNXSsh4Sb6pZ6u9rE4ljE/yLj5BFI+q9ZHKaYex9yzcQOz/FVhJaXpDbH6PcW1o5Izm2e2OGwb5m6qXos7ME7hg0g9RmHLDzXGuAf6V/h9NTPFBHZFIvdZyoIaWppUW2APEjvzfJdDoE3i+DpGluY9U8haRpOX6Evq3/MmTvHPAlDSb965EOQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=LIVE.DE; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kYGOTZ8ep6GvsxzqCwBBKteiQDmbI5zHTRiY3bWHzFk=;
+ b=BelG1LNcNAq9yz3dZ8UgpTzyv2hMX/eqh2wSS4b43wjYQZ6kQ9FJjZaHxCW+CnkCJjMajxRTOaRJDFLN6EEJ08EjZp2Vxe7uX1eoMZKfIQL72+UmhT4Tvqd03CE05sQ4c1pWCvSdOxT9PYaMGqBB6+mWka0UugZd4/imsqhVTIDXg9h8vlqlcIUbZGifkyTTAJ2yFS0aKAS3Lwbd0MocZnmtVr1IGO0dOeq+SvzkXPora+WYW8a5BIaxb0DnsFbAs/sveHOMtg/kq/9gdOLGWMMQkUjawGGj/QznKPQZQEGADfYNkZlm1tI7W292DOZVn11PvAW/hd2fp+gq9HW2Pw==
+Received: from GV2PR08MB9208.eurprd08.prod.outlook.com (2603:10a6:150:dc::14)
+ by MRWPR08MB11683.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 22:54:25 +0000
+Received: from GV2PR08MB9208.eurprd08.prod.outlook.com
+ ([fe80::4728:ba8d:79f1:2f2d]) by GV2PR08MB9208.eurprd08.prod.outlook.com
+ ([fe80::4728:ba8d:79f1:2f2d%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 22:54:24 +0000
+Message-ID:
+ <GV2PR08MB9208C11D56D9FAD873E2F65A91562@GV2PR08MB9208.eurprd08.prod.outlook.com>
+Date: Tue, 8 Dec 2026 23:54:21 +0100
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
 To: git@vger.kernel.org
-Cc: gitster@pobox.com,
-	ps@pks.im,
-	Aman Ganapathy <amanganapathy@gmail.com>
-Subject: [PATCH v3] mktree, bisect, remote: load the default config
-Date: Tue,  8 Dec 2026 14:20:01 -0800
-Message-Id: <20261208222001.99718-1-amanganapathy@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <xmqqwlpkzizq.fsf@gitster.g>
-References: <xmqqwlpkzizq.fsf@gitster.g>
+From: "m.vanderwijden@live.de" <m.vanderwijden@live.de>
+Subject: [BUG] upload-pack: v2 aborts on a 0002 packet from the client
+Autocrypt: addr=m.vanderwijden@live.de; keydata=
+ xjMEawIisRYJKwYBBAHaRw8BAQdAhSt8XBoKcVuzaN2I1VFbR8o03wLSBTtprzeKdDTLLmLN
+ L20udmFuZGVyd2lqZGVuQGxpdmUuZGUgPG0udmFuZGVyd2lqZGVuQGxpdmUuZGU+wo8EExYI
+ ADcWIQTMEyts92CDKwC/+p7K40LVK7aRSQUCawIisQUJBaOagAIbAwQLCQgHBRUICQoLBRYC
+ AwEAAAoJEMrjQtUrtpFJIFUA/AkdYmKA15B26VPa6XNZInO25k1iDmlw9nGUfrMeq9IsAP9y
+ JvMBlSzBrOsPOO3IUma8dXlqXvZVpl6W7D3KPAX5Cc44BGsCIrESCisGAQQBl1UBBQEBB0Dm
+ fcqAiSmFwZxMqLGOinFMo7z03kaO/ksCvCiQK5p2NgMBCAfCfgQYFggAJhYhBMwTK2z3YIMr
+ AL/6nsrjQtUrtpFJBQJrAiKxBQkFo5qAAhsMAAoJEMrjQtUrtpFJQn0BALNFi/S3m+kqFQqh
+ fQg3VAWd3GzjgxGnIM8JoLG7RY/aAP9dRyTomx1sZDi1LJTRGqOfT2Kd5sU2iAPsEBA5wZfE Cg==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CPBP307CA0003.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::15) To GV2PR08MB9208.eurprd08.prod.outlook.com
+ (2603:10a6:150:dc::14)
+X-Microsoft-Original-Message-ID:
+ <bdd00387-3ee5-4395-a3a7-f19e1d6da8c6@live.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,215 +101,134 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GV2PR08MB9208:EE_|MRWPR08MB11683:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 89e4bbd8-b752-4c40-b5f5-004b1a0a7555
+request-id: 0b3f23f9-b2df-458c-de11-08df557e3488
+X-MS-Office365-Filtering-Correlation-Id: 0b3f23f9-b2df-458c-de11-08df557e3488
+X-MS-Exchange-SLBlob-MailProps:
+	qdrM8TqeFBvhuFgLLe5qs4jWk9CHdv0AoSLXnpT9YIWmA0M07oVgknE05Y6VFYB2OS82hI8DFqHODWPSH6CUQK49WMbDeJWgM833cVPR/kabfn8nSpMr8cbxAXGKxzpMrPWxLXCEfPN1IQChOEepTMdKDVqiH35af2AWDO5NbjisGOQYIs4yplnVJQR6d/9ETmVrpHWAeuflw3vZ41fXak6UOHwTFcVqta7sHr52G5XOJWaej6BwPEhJ/puP6Vw5F5GMQsUXCQ9TIN3NnIuQu9TiwfYF6VYb1oO4pDRWaCrzuhJlJMT2WQ7d93Naxvd26uXdDBLVSfCoi9SOiRrv8tL1MbGaIV6Jg/Kl/nov0TT83zPXaCw+Q34mil0A8VqSztVL1YMvzDedZoBGnm9ZCAPaPPFFxGj87AQmS0pxeKD1H/1lUN9NGO/iVUSVyo8OMtZpQsJDIxfwNCKl9+prHF4S0+1cI4q/K0DMA/dNM9xiy3bb3xkawhoLJlNGtawo4gG0A3TYv9XfrdPklpdQFfc490bcNiYFCVRc4No3AlnAW709AnSWi5nrhAe8q93saJ9SpNpR/TXG4d4QNVQasQLWEGzCx7US2LH0aFlh4pnGBzu7XyhvDaoEwqz5Jx7Ky/NdIdGIQRNPsC6s1Gt4S2TppZyrIvm/9/xPtkaBoEhWRA9GXZ/jep53DSHXWA1DTNvtcB8HT8SXEPlndqauZNsLjZkfkS+rNsJ/Muv79P/eQYxXaXLD80XDDkWonyaw5G0e5MIbAI34Mri1UMeyy0b1+VLkNR4N
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|20031999006|5072599009|25031999004|6090799003|19110799012|8060799015|23021999003|15080799012|10092599007|24071999003|24021099003|55001999006|39105399006|25010399006|4140399003|440099028|3412199025|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?WWg0V1R2NG5YdmxlaXQ3QStyUjNPU1VRWmQrYkRzNW1FbHBQaUhmRnRWdGFV?=
+ =?utf-8?B?QmtkWWNtUWdyajBPS2pIN25tQWZJa0VMR3ptTVFKUkxnV3BhQ092eDlhRUI2?=
+ =?utf-8?B?ZHZnWXlVdm1BeHd1NDlhVlUxMUszNGRPSDZYY3JnL09FcFlSY3RadTgzNW9u?=
+ =?utf-8?B?K21zT1FiK2ordE55UG5JaFVZMXVsbDAwMnA4M1lQdkN5d1BtK1dxQ0l3Njhx?=
+ =?utf-8?B?bmc5L0Y0MDVIZFdtNm1RYmVPYkt1akM0SElLdCtlWC9LN0NxbjEyQTZEbmFN?=
+ =?utf-8?B?bytsdDJyL3Vzc1hBeUtYMFlReGdvTVgwSGxHTXI5aXFiUDdIampvVGRZM2hr?=
+ =?utf-8?B?cVdVK1NHY2I2TG9ZTnhwa1haOXlYcmhBaU44WlNuUVYwNHBmNzI4ZXB6akRs?=
+ =?utf-8?B?NFZoZ2RpcldldDdqT0pMcE4yZmM4dENFbHVIKzR4SFNocUxWcHNlQlJTeUVh?=
+ =?utf-8?B?N1hMZUNUaXdxRnl0ZlJhV2I1bitmNmt3Z2YwM2d4VUtCSTAyOWsycy9LdXhW?=
+ =?utf-8?B?YVZ0b20rU0prd3R4M0lhQ1R6TGtLbGUzdzNpYzdpZEtlcnVHOGMzdTB6dWpv?=
+ =?utf-8?B?bVE0UG9FbzRmRDZwV3N0OXFkRXdWK0hub0svT1JYckE0LzhNR3I0SU90MDBo?=
+ =?utf-8?B?R1B6UkNIRVFuTGhnY3ZDMnh3bXAvMkVCbFNocy8ycjZ1cDNlUCtYVnFGVVBz?=
+ =?utf-8?B?Nm9BaDl0L1gxbU13ZnJtNnRLMHNTa3MvVXlDaUNWbkZnbDBNMlVMaytaNGMy?=
+ =?utf-8?B?ZjFLb1M2Z3FOc3pTUlpZdDJXOWtWSVE5OUNOcHd0R2VzR0NvVlBWeGZZMThr?=
+ =?utf-8?B?Q3Z6Uks3dXlleDhpM0d1NUIyN2RwT1VJbUc5ZEh0OExPT0dzWlFTZnB4WkE2?=
+ =?utf-8?B?TUJ5b244RSs3OGVtc0tBdHNPRkIyL3R1LzhSMDU0Z2FOdjIvREJUMGhMQWdG?=
+ =?utf-8?B?eHZVNmhwTGFSUjdsNSs4eis3R3hnYVFEZCtQMmhjeG1RR1UzbTVKeVdpWk1m?=
+ =?utf-8?B?TFNsVFFaRGloZEIyUGhFZi9YcDZNWjIzVkR6NkhYYklhVVZHS1gvdGd5WWFI?=
+ =?utf-8?B?andsMTY0M0dIVUxFVVdaQ0xieWYvMk4wWEJOeW9OSUdXVURpS2lSSkhSbHVa?=
+ =?utf-8?B?WEJJRzA4QnlRZ1ZaVEoxTjRqRzRyTXM2SDAvVUxmby9HRk42Ynl4UmlIakwz?=
+ =?utf-8?B?bzEvT2paZFFrWWFBbmIwV1N2Q2pFZm0rMFFrUVRvc0QyRzAyNlhaR0JCYUp0?=
+ =?utf-8?B?M2QrSDF2bDdwRWE1bVFRakpGalFEL05BOWt4aXlPNjVKTzBaR0QvVzhIZkxm?=
+ =?utf-8?B?RFp6bW5RdTR0SzFYVjh6RVRPdnVOVVVGVVZzbFRSb2U3RGl0NWZuWHBiR3pR?=
+ =?utf-8?B?OGxJUDNtM3FhS2tzN29sZ05nUXNheTZtRWIzeC9yZ28xb1A4YlNZNEhDdHgw?=
+ =?utf-8?B?cmpTb1l0ak5PRlNqWWh6NldIWVdPSWhaUHltcjJOL2hTTU02WnFXdVovRkYr?=
+ =?utf-8?Q?sKuFxKVEmJ6xbK/XWoEAgmqNIej?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SERTMDNKY250SkxwckUzNmJjREJycVhHK1FXajZCVk1rOFFpM3NQZk9oaU9s?=
+ =?utf-8?B?VTJjUGE4VEJFOTlwdUtmTURLN3VoMUZ6QjFCeTBoYXBacDdTNHhqYXc1WjZ5?=
+ =?utf-8?B?MTBYb0ExTVZxemhOVWlJYW1vS2prZW9vdTAyZ0l5NXZ0WnRubk5iQVZTSS9Q?=
+ =?utf-8?B?VTQySVRTcFloeDJjVzUreEN0cStnRjN1Q0N6S0diOXZFcDFhclRqVlovV2hx?=
+ =?utf-8?B?NkVTSXIyMkhycFkweTk0aDcyOFdSVkR6bU5wUyt5d3g1OElvMFhxbHVITWNX?=
+ =?utf-8?B?S0xXNWY0dmpUVENyVUE2VHYzR3YxN3pYWEpWUkZ0TDA2d20vK3cxNm1Obksv?=
+ =?utf-8?B?LzFna1pSY1M3SzEvRTRYOUFleUZKZUNLYTI5YjVIdFdvcmE0M1FTbG1uWXIy?=
+ =?utf-8?B?dEtzNTVta093cGo0Q1ZhRFZPQTQ3N04yQ1h6aU5WZ3hWSSthYXU3ZUxuMldq?=
+ =?utf-8?B?dGlJcVBqNEdUWFBlZTg0MVFtN25mdzRETzRzem9HOHFhaTBpU252S25vd0pX?=
+ =?utf-8?B?MXJxV2ZhcXU4ZXIwYVlKR2xvdHhhR01NalViM2czNHhYdHQrT2JzRGhxLzBE?=
+ =?utf-8?B?aXBoaC95SjdPMFp6ajk3TmVqWGtnSWVzWWhURmY2czk0dHFUMDZKSnU4WHlL?=
+ =?utf-8?B?S2Z0bEUvMWRJNE5kRWozbWx6Y25FZVlTTGdkeDNuTitFOE9RbUtISnRVR1Zn?=
+ =?utf-8?B?RFFIOUNVdXBXeGdyTnAwYm1WUDVsOFo4cVRRclBWK09zbW5zU0VhOSsxa3pK?=
+ =?utf-8?B?YTBaZWovU3ZLVm85TFg4aGtYdmFVMVF5QXFDYVRGLy9SOUJkUUFxWDB2MDBm?=
+ =?utf-8?B?dXhidVdKN0RUbVhtdGtEZWlDUDdJd1NyQ09WUDA1byt4aVZtQit0T3dQZVh1?=
+ =?utf-8?B?RXpkVlg5T3FRSjlkL0JhMlgxZ0J5SnN0aTRLTk90ZXdVMmFtYW54ZURCcFc2?=
+ =?utf-8?B?Vklrak5JYVBWZWozTVQ4ZmdjNXFWRURwQUxrOFM3LzFhZzBVa29oeG1YTE1Z?=
+ =?utf-8?B?cEdUNm0rRWNSVTkyRS9IaTJ5NVhMVy9NSGYwMlorMWQvK3J3SWROZkhSRFZU?=
+ =?utf-8?B?eStIK041YVNHK2xKVDNlTHRjeW1rM3Q5WFU5ekhjOVpHY1haaDMxbDI2TVd4?=
+ =?utf-8?B?UnRFRGJyZGExdyt6ckVDY3hNZEpJSzB2T21Yelo5cyttMzdOZ1lJT3lUNkFk?=
+ =?utf-8?B?LzEwTENuMElhVjhQcVg4Z1ZKZEdFZE1vUk1pWDhrNDUwS29HQkpMaFZSdndm?=
+ =?utf-8?B?MmorYmxESXIrU2JmOVJwWEpqa1dsa09mVUwzQmlpNGtMd2FnRFdYRTVlaXNo?=
+ =?utf-8?B?a21QWEdWSlc0WElPSnduNW0yeVY2c2dBSnJDQ3BWblpiQnpva2liaU45VlpV?=
+ =?utf-8?B?QTFnWG9yRm9pQUNYb0RRY2Z0ZlJnK3k5VmxiMnVaVHJpTXhLa2lQdG96dHFX?=
+ =?utf-8?B?VFBqWDJvSWNXcmVacE04MHdwbkZUdHMvWDRJeUhKVFJmSk5uTG5sczBpYTAx?=
+ =?utf-8?B?Ly9hNkNaYlVtRERzUDlpSkZuYU9sUXZLNUR0VGFsa1JrZ3l5T0RYc1p3d0Jl?=
+ =?utf-8?B?bW4rMmhqQmtQMWFTeGhGZFM1Z1JjYXYvZDg3TVJ2UEFKR0RnR0QrTWE3OExE?=
+ =?utf-8?B?cW8xZThiQTc4L01qeVh4VzAzc1ZMSCtGUk5uMUJXOVl2bE5FdjZqenNzMVFr?=
+ =?utf-8?B?YVNGRGpxTWhsTktncytuSWdPUkd2SVlhWXc4Z1R4UHBPSFhFQXVHaC9tdzNR?=
+ =?utf-8?B?TDAzVVhSK01lQWNZaW8xeWdObWZzSHFUbjMrKzlzbHROYUFMeENHcG9JS1lK?=
+ =?utf-8?B?WEY3SWdkZkl2SUVlUG5ZTW1SdU12UUsvU2piUitVZjVvZ1VUL2RHNnZhOFAy?=
+ =?utf-8?Q?VPnOLkq4SYcMG?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-fbb9b.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0b3f23f9-b2df-458c-de11-08df557e3488
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR08MB9208.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 22:54:24.8633
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR08MB11683
 
-When core.fsync is set, the expected result is that whatever components
-it lists get synced to disk, no matter which command writes them.
-Implementation wise, core.fsync is only parsed when a command loads the
-default config with git_default_config(). "git mktree", "git bisect"
-and "git remote" never do this, so they keep the built-in default,
-which doesn't sync loose objects or refs. What this means is that even
-with core.fsync=all, mktree doesn't sync the tree it writes, and bisect
-and "remote rename" don't sync the refs they write.
+What did you do before the bug happened? 
 
-mktree is where this hurts the most. A script that builds a commit with
-hash-object, mktree, commit-tree and update-ref would expect all of it
-to be synced, but the tree isn't. On XFS and ext4, a crash shortly
-after can leave the branch pointing at a commit whose tree is an empty
-file, and "git status" then fails with "loose object ... is corrupt".
+$ printf '0002' | GIT_PROTOCOL=version=2 git upload-pack --stateless-rpc repo 
 
-Fix this by loading the default config in all three, like 29c83fc23f
-(interpret-trailers: load default config, 2019-06-18) did.
+What did you expect to happen?
+die() with a clear message
 
-Helped-by: Junio C Hamano <gitster@pobox.com>
-Signed-off-by: Aman Ganapathy <amanganapathy@gmail.com>
----
-Changes since v2:
- - The tests check for a non-zero flush count instead of exactly 1.
- - Dropped the REFFILES prerequisite, so the remote and bisect tests
-   now run under reftable too.
+What happened instead? (Actual behavior)
+BUG: serve.c:318: unexpected response end packet
+Aborted, exit 134
 
-Decided to go with the count range check as suggested by Junio. The
-previous count:1 check was a little brittle, especially since the main
-thing we're guarding against is these commands not flushing at all.
-core.fsync=reference already keeps object flushes out of the count, so
-I didn't do the two-run comparison Patrick mentioned.
+What's different between what you expected and what actually happened?
+0002 should behave like all the other invalid cases
 
-All three tests pass with GIT_TEST_DEFAULT_REF_STORAGE_FORMAT set to
-files and to reftable, and fail on both without the fix.
+Anything else you want to add:
 
-Range-diff against v2:
-1:  e4b0a5e3b4 ! 1:  436317fa67 mktree, bisect, remote: load the default config
-    @@ t/t1010-mktree.sh: test_expect_success PIPE 'mktree --batch survives a concurren
-     +	GIT_TEST_FSYNC=true \
-     +		git -c core.fsync=loose-object -c core.fsyncMethod=fsync \
-     +		mktree <input &&
-    -+	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
-    ++	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-     +'
-     +
-      test_done
-    @@ t/t5505-remote.sh: test_expect_success 'rename moves around the reflog' '
-      	test_cmp expect reflog-entries-new
-      '
-      
-    -+test_expect_success REFFILES 'remote rename syncs the renamed refs' '
-    ++test_expect_success 'remote rename syncs the renamed refs' '
-     +	test_when_finished "rm -rf fsync trace2.txt" &&
-     +	git init fsync &&
-     +	test_commit -C fsync one &&
-    @@ t/t5505-remote.sh: test_expect_success 'rename moves around the reflog' '
-     +	GIT_TEST_FSYNC=true \
-     +		git -C fsync -c core.fsync=reference -c core.fsyncMethod=fsync \
-     +		remote rename origin upstream &&
-    -+	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
-    ++	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-     +'
-     +
-      test_done
-    @@ t/t6030-bisect-porcelain.sh: test_expect_success 'verify correct error message'
-      	test_grep "git bisect good.*exited with error code" error
-      '
-      
-    -+test_expect_success REFFILES 'bisect syncs its refs' '
-    ++test_expect_success 'bisect syncs its refs' '
-     +	test_when_finished "git bisect reset && rm -f trace2.txt" &&
-     +	git bisect start &&
-     +	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-     +	GIT_TEST_FSYNC=true \
-     +		git -c core.fsync=reference -c core.fsyncMethod=fsync \
-     +		bisect bad &&
-    -+	test_grep "\"name\":\"hardware-flush\",\"count\":1}" trace2.txt
-    ++	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-     +'
-     +
-      test_done
+Please review the rest of the bug report below.
+You can delete any lines you don't wish to share.
 
- builtin/bisect.c            |  4 ++++
- builtin/mktree.c            |  3 +++
- builtin/remote.c            |  2 ++
- t/t1010-mktree.sh           | 11 +++++++++++
- t/t5505-remote.sh           | 13 +++++++++++++
- t/t6030-bisect-porcelain.sh | 10 ++++++++++
- 6 files changed, 43 insertions(+)
 
-diff --git a/builtin/bisect.c b/builtin/bisect.c
-index 1cfb8a794b..9bb886a9bf 100644
---- a/builtin/bisect.c
-+++ b/builtin/bisect.c
-@@ -2,6 +2,7 @@
- #define DISABLE_SIGN_COMPARE_WARNINGS
- 
- #include "builtin.h"
-+#include "config.h"
- #include "copy.h"
- #include "environment.h"
- #include "gettext.h"
-@@ -1615,6 +1616,9 @@ int cmd_bisect(int argc,
- 		OPT_SUBCOMMAND("run", &fn, cmd_bisect__run),
- 		OPT_END()
- 	};
-+
-+	repo_config(repo, git_default_config, NULL);
-+
- 	argc = parse_options(argc, argv, prefix, options, git_bisect_usage,
- 			     PARSE_OPT_SUBCOMMAND_OPTIONAL);
- 
-diff --git a/builtin/mktree.c b/builtin/mktree.c
-index 45ae2af3b5..1b4d9d8ccc 100644
---- a/builtin/mktree.c
-+++ b/builtin/mktree.c
-@@ -4,6 +4,7 @@
-  * Copyright (c) Junio C Hamano, 2006, 2009
-  */
- #include "builtin.h"
-+#include "config.h"
- #include "gettext.h"
- #include "hex.h"
- #include "quote.h"
-@@ -170,6 +171,8 @@ int cmd_mktree(int ac,
- 		OPT_END()
- 	};
- 
-+	repo_config(repo, git_default_config, NULL);
-+
- 	ac = parse_options(ac, av, prefix, option, mktree_usage, 0);
- 	getline_fn = nul_term_line ? strbuf_getline_nul : strbuf_getline_lf;
- 
-diff --git a/builtin/remote.c b/builtin/remote.c
-index fb7e5b114f..e53e9db3fa 100644
---- a/builtin/remote.c
-+++ b/builtin/remote.c
-@@ -1952,6 +1952,8 @@ int cmd_remote(int argc,
- 		OPT_END()
- 	};
- 
-+	repo_config(repo, git_default_config, NULL);
-+
- 	argc = parse_options(argc, argv, prefix, options, builtin_remote_usage,
- 			     PARSE_OPT_SUBCOMMAND_OPTIONAL);
- 
-diff --git a/t/t1010-mktree.sh b/t/t1010-mktree.sh
-index cecba55d45..9c17b6db4d 100755
---- a/t/t1010-mktree.sh
-+++ b/t/t1010-mktree.sh
-@@ -117,4 +117,15 @@ test_expect_success PIPE 'mktree --batch survives a concurrent repack retiring a
- 	)
- '
- 
-+test_expect_success 'mktree syncs the tree' '
-+	test_when_finished "rm -f input trace2.txt" &&
-+	blob=$(echo sync | git hash-object -w --stdin) &&
-+	printf "100644 blob %s\tsync\n" "$blob" >input &&
-+	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-+	GIT_TEST_FSYNC=true \
-+		git -c core.fsync=loose-object -c core.fsyncMethod=fsync \
-+		mktree <input &&
-+	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-+'
-+
- test_done
-diff --git a/t/t5505-remote.sh b/t/t5505-remote.sh
-index 8b4c7006ec..1e76492e67 100755
---- a/t/t5505-remote.sh
-+++ b/t/t5505-remote.sh
-@@ -1883,4 +1883,17 @@ test_expect_success 'rename moves around the reflog' '
- 	test_cmp expect reflog-entries-new
- '
- 
-+test_expect_success 'remote rename syncs the renamed refs' '
-+	test_when_finished "rm -rf fsync trace2.txt" &&
-+	git init fsync &&
-+	test_commit -C fsync one &&
-+	git -C fsync remote add origin ../nowhere &&
-+	git -C fsync update-ref refs/remotes/origin/main HEAD &&
-+	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-+	GIT_TEST_FSYNC=true \
-+		git -C fsync -c core.fsync=reference -c core.fsyncMethod=fsync \
-+		remote rename origin upstream &&
-+	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-+'
-+
- test_done
-diff --git a/t/t6030-bisect-porcelain.sh b/t/t6030-bisect-porcelain.sh
-index d5e7987f56..8d1574ae6a 100755
---- a/t/t6030-bisect-porcelain.sh
-+++ b/t/t6030-bisect-porcelain.sh
-@@ -1392,4 +1392,14 @@ test_expect_success 'verify correct error message' '
- 	test_grep "git bisect good.*exited with error code" error
- '
- 
-+test_expect_success 'bisect syncs its refs' '
-+	test_when_finished "git bisect reset && rm -f trace2.txt" &&
-+	git bisect start &&
-+	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
-+	GIT_TEST_FSYNC=true \
-+		git -c core.fsync=reference -c core.fsyncMethod=fsync \
-+		bisect bad &&
-+	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
-+'
-+
- test_done
--- 
-2.39.5 (Apple Git-154)
+[System Info]
+git version:
+git version 2.56.0
+cpu: x86_64
+built from commit: a018953688f1b10bddf91bff8747068f5f4746a4
+sizeof-long: 8
+sizeof-size_t: 8
+shell-path: /bin/sh
+rust: enabled
+feature: fsmonitor--daemon
+gettext: enabled
+libcurl: 8.22.0
+OpenSSL: OpenSSL 3.6.4 25 Aug 2026
+zlib-ng: 2.3.3
+SHA-1: SHA1_DC
+SHA-256: SHA256_BLK
+default-ref-format: files
+default-hash: sha1
+uname: Linux 7.2.11-arch1-1 #1 SMP PREEMPT_DYNAMIC Fri, 16 Oct 2026 00:28:58 +0000 x86_64
+compiler info: gnuc: 16.2
+libc info: glibc: 2.44
+$SHELL (typically, interactive shell): /usr/bin/bash
 
+
+[Enabled Hooks]
+not run from a git repository - no hooks to show
+
+Best, Marius
