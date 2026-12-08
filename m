@@ -1,95 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713654;
-	b=d8cBdeZubBHLaELXDHtt2VQxr3GH4Wr3kvUZoVXr7+AVFADNtYLrK2cLpitLGyHrK3/2
-	 3AeiGcGSSJCeEuJx0+g+oXB3dhYymqh1+ZfrpQSxzgXivSXSO09eOuneh/VpWrpMabcEY
-	 9LqmebyaE6yeO+DBnSsV80Rgq3BG10cTZue4FfC4iJ+DVSzJTlkh3YSxrtymRbb6wYrG8
-	 IAM2pVvBwqMrzBt/4P5jJb7fCL0wNx0upQZVssFL9nqhcyG4qs5JrWAOqEOfwiyWsGu+C
-	 LsU0Gxde/EJ+Or5tn3+J8BYVyGBuq/PgkTtpqs83XxMxBpLftap7xdZfsoZscoX7Wtw==
+	t=1796713976;
+	b=E2BtFpTU5pqkdAvcOHlWWu2QvqSgiF966wzBL5UyK6KVcm/X/ThwhW8888mV4VORfjuq
+	 raJF8w2w9hzJVMEhD9zidpAwUMoHS3kuiX4+1PHblc8Pcf6vm8jb9MEWYi0zLqKP4QiXs
+	 ISomFMl7PVgZJX/aJs6BpIB+/PJG1JfOirzSxiff+rgdA8iSXMygZjjgn7avEyqsb1qjK
+	 44jmIc2MWiuYgsjga2o/8AV/K0ri95B6mULz3bGC4CC7IlWemucLcviLOB4qI3vbGZVai
+	 FQ6eqgE7otHO53UzusgCZ9wrzzVAxmol0VI1a6WuJB3GLZlx17/7rQT488ppoloKHVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HwTmdADJ/hoqoWzm5OHdFOh1+UHAW/4oBVocYjisfqw=;
-	b=Empq2kYfW8TcOXe7hbZ2mme02i/IxOKrPHp7vPQzhfo6mGxDLKlRqfQSWhnuJSy3pFGo
-	 HJvKconp9W4LDlT6vrG5tMEkG6vRTzdwcx04tWphvFECaYYUAD9jMvbAJuOE+MwDErElo
-	 7onnKKlDf77eA/Mxt6L7obhkGEJI4chORbzZDKQJmz4Ly3XCa4LQ54IYjUcYahB5ugGzA
-	 RxnULFcRZ4DUFlyWjSbDgOqbL/ec9od3VbYHPTI0EV00Hha8nNwESY9d+UWBJdTU0Jelf
-	 QqSy2UmcEejL7wCh1aH8lVwqC98ItBGZQJGnteGSsq7mdNun21f+STjc+T2ZTkV1unw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713976;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xN0e79q+yHcpVBI6f8dYMpqtOg3yYvUmtHUBnODr9po=;
+	b=hHoRwZhkMriO0otf9tHVSvhS/1BBHSIYdHJwr/kOBtMba59MZjoRQ1JvYUiqx5PeEXv/
+	 bl4RtBMe8MQTtOORv4ImwFnSxAjJvf4/Fpb15AvrRinY5zEzyV2/uNEUqBrwpj91HDBJY
+	 w5SPB1VqYzIUsVyeHR/9kfk3ZSBuz4iGglstgJD03bOrecs6l1y74DYwPQAKOhiXz6oDw
+	 Ef7gaLSp40Zs6GENl/9TrF5T4rRW+fGA1tKL+Bv0REufEKb/lZqJ0oZM0pycKKenRDpNr
+	 PsXj+4MDSdd7x8MbaR8jxf0sZD0nTq35SQvU1j1vAgCqb7Oo7NQHTybcXVxCSiTe+wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzIdTofX;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=PqxVRZbY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FJstH1lL;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD75606A32D
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 07:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD75606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A6B606A31D
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 07:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzIdTofX
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86408192288so534049a34.0
-        for <git@vger.kernel.org>; Mon, 07 Dec 2026 23:07:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796713653; x=1797318453; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HwTmdADJ/hoqoWzm5OHdFOh1+UHAW/4oBVocYjisfqw=;
-        b=WzIdTofXf9E1Lucj53JDAVll2FKpknSjDLXjjr6nuseHVd8+nw5NyC/K+YZzGi2ViX
-         1QiueS/EeflCBetyVYn7ZZpc6W5D3Fgy3iZwcfULFtkcsd0Mp0XHl/c0PUofYzjL9Y3M
-         ajnJ1Z3z0G9htj3uiiaZnPhcN5Lj2/62xYEkOyVE1fIYCejTp0uHrpEJ/7tH+6dC4ILH
-         gzx3BcE9g5ohVSmpAj41mQNEg5jhawFYDgro3rx++7GULf+4Czya2aZmXU+eZl5TPO91
-         8aivoaq9SEMNBTUtBQi8BezpBAV/1Ye+HYM5t+pTnaIUlVA7bqGP/vi8PUikYYD9XTDP
-         XwfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713653; x=1797318453;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HwTmdADJ/hoqoWzm5OHdFOh1+UHAW/4oBVocYjisfqw=;
-        b=vwsp2unKOlw4h1BUXQBrLvYIx/28XCs9OBcBik6aVaBLmd1G5o800wSGgLh07Ecf/4
-         FIb30VuK8VB2l++5grMCrnHJgx0xfvenWfUE9dD4d/Z4iyB5zaPSy8kzwwPYPO0D0h6l
-         O+4O9B9lNSIlYR2GpRZkKuDDMNNxG+shS4j9jI7dpyyTwaSRF0aGiSdZtrI8FCgvlKvD
-         Ad1BSBXpaqy1wWr62G2cYc81KZYn98oRL3+mN0VinXot+5z3t3W5Zgy743fO5Yk3fmKK
-         ekXOiaa+jW6q+KqJbQw0kBgDL+bG3Uy+M0Gz9JfxfzjyRcjsp/4I5DS6TX0aTEV1XpvV
-         yWoA==
-X-Gm-Message-State: APuU4Z8Qi+VHvLhmK6Kw/EgvUELQImCLz19wZUz4ns8ognN6C3iqhvTm
-	/OCeprkwCLclA93udLnlF2sltkvTjsgIzlWLivh+NzbePqkd3I9o1Uk9JxySAw==
-X-Gm-Gg: AZFdTZc6V+4BUjecFWmjo2tJgUQe4SPXUt2N4v20e+iNIT9h+vAhFDQuqwd2yVb0Chl
-	DjNfJDPa/rqJ8rogrqhHwooqflLoPctKDybglDSla8MJrJCr+pkVCRq40RjA9uBOskd2br8ZUSk
-	klhRhADDVWvvELBD4EyA+IDH7m9+jDV8ERi3vfTJ0yjru+G2dFe1d0bfntqcxEIb9KKZuCTPpd5
-	yHhHRzt5bidlGlxi0aZymBC6zJM7L7elSVByaqOYmPMIJxjdAgdcwf+qw61freN0yUAVRjdlg0f
-	BundMpCWbHqDQvQpSI0e0kxy0avKBR2dpwIpY7yG49uUPA4JqbZ6BcYn96cANCqXqtmtJ8oHz7G
-	8BCla+dMZC/TShkQAjSHk9yeNoa3/4mtRFnARSX5yIpJsRvVBLUKEO29OjREzzRiq5b9kWs99nx
-	uB7dt2Z41dQSeaOL119yx93dE3Y2bkU5KifMiRSo/nNlf7csB8obzNAoABLfEhH9BEqnS/83Exw
-	l2a/qvBdYYzxJMc+lX+e1PF4BsvPEfoW5N89NqiZulkFrS5ADTMdnctiu3O14Vbq2qUFwLUWeQ1
-	g2wdR8AqLBLSjpJ2AoUo8FEjnEklr98+piA8KRfqDb1l/gOYxp+J
-X-Received: by 2002:a05:6830:310c:b0:845:614b:eab9 with SMTP id 46e09a7af769-8642a29e26bmr1712117a34.6.1796713652808;
-        Mon, 07 Dec 2026 23:07:32 -0800 (PST)
-Received: from localhost ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f83316c2sm13245796a34.20.2026.12.07.23.07.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:07:32 -0800 (PST)
-Date: Tue, 8 Dec 2026 01:07:31 -0600
-From: Justin Tobler <jltobler@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
-	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v3 1/9] t: deduplicate `graph_read_expect()`
- implementations
-Message-ID: <axescYJQiAq88Ei6@denethor>
-References: <20261204-pks-odb-pluggable-commit-graphs-v3-0-85dafc8ce396@pks.im>
- <20261204-pks-odb-pluggable-commit-graphs-v3-1-85dafc8ce396@pks.im>
- <axcwpaE_keLRy39v@denethor>
- <axerazhCq0tOl-p7@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=PqxVRZbY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FJstH1lL
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id E80721D00184
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 02:12:55 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 02:12:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796713975; x=1796800375; bh=xN0e79q+yH
+	cpVBI6f8dYMpqtOg3yYvUmtHUBnODr9po=; b=PqxVRZbYaQP/mRV9vPWNyoP8l0
+	48tgIftTu80V5DvkoQimtWrsUr316CZSXuPdIwVnbDqXVQndrkDcdaPUxAMi4wx1
+	+c46MIBIlIaUdM96j9A1pwr9MXMqUMGMsZW3r39gRY6h4pDMjPnNdBZ22lmvxjOW
+	JdwvR8NOokbsHUpppPgT5b4pJ4AzVTyHlZW3MoAlrD+Uv7Qu8kZkZjuhU2uhBHFm
+	9jv8KGjbhMSUdVH9TnwuxfQB5dKUz71okfeLCcfzWJ94Zafg4WGwkC5AiSjmWJVt
+	m9c9sTkXv4E1d9wk75xViEwdFV+RYPHThN7e6UcSAYSMT4Wre4Xy0WGJLJ7g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796713975; x=1796800375; bh=xN0e79q+yHcpVBI6f8dYMpqtOg3yYvUmtHU
+	BnODr9po=; b=FJstH1lLVLAG128kM4RWc3vfmTCbssc5ORxxKsP66lrRGplRC6F
+	ebw3toibeTzxXTC0dLJfck+Qe2niXr4kcXvVMpJ98frtCuU+xOixF550pF/u4l8J
+	BZvWEoJKY6nbooebbeR1GrSEB52ihrbHEQEQ3MKdGQCX2r4RkNfpvie+oJfrT6g7
+	jFYeO8fs5+GKAuzcaODDUz0gNKMDsFk3hy/Yo8Rv6vbND8d7FPXJsQKYJIhcxplQ
+	cuRRu5k+DEwDoIoSArgcT8SyGsaZJVJ5Gx2e/edV97DRYYq5af0W9lwb2EVqoAW6
+	0CUA/bLfDSp3wmK+v/q/7uHLVlF3MXvaeOA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796713975; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:pEMegXGAiZFsMmO10RhuS4LvItJFDd1esE7bkjdZcpga4mX
+	QbrkaWHqoM+38gEYpOdlazoSPgYnnymdtujvuovma/i4JbvlEbU6qysZlVvQUg3S
+	ChEFKb3mllkT+0SBjkbNLLeer9NCPXyVfqWszwoVNz8Rcl10P81zQIKe+9Gql6zZ
+	912qnc8qPF5+ERRvzPBK3u6hV1Pvbz8v13xdinYdKHPnegfGChpHth9Ovp5haAlv
+	NEB9WrvVDKPMc1evhFBzg/O5IPKRkjr2KJecGJAauB5okyHlBmDmvreVsXSHdFCf
+	6qFgQvt7uPMaKRIO5EDWMUgv3vGXq2UNw3Prziw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:/22UH1/KjCc+STER909qae7s5dkZTZJa7WVu5nmQ/NQ=:Ws8W9NCCy/7xg6PE5cnDpuEznCVOSR1yhMWsyhdcwJA=;
+X-ME-Sender: <xms:960Xa7TurbtvPlTeFFdcjqwd247T1-XSwy73v-cVTgHQDovYkXq0rw>
+    <xme:960Xa0NSRgUZFrrrGOWsZlKXltWvGzmzI8gHUgFpn2DSuWDAhJcMNIf_SbVoNTNjc
+    McRKFvTVOT0oCJOYmfD6yArZGD-3ZJcAheicYp0o-qe09T3jOWXvQ>
+X-ME-Received: <xmr:960Xa-NAG5FnTCu6qPSKu-DBLzsZqolywTHG3SmD18W1iM0bnvIPnw>
+X-ME-Proxy-Cause: dmFkZTGh/PyMKiP4sLNPefUDPq7RuWaq/KyQo9rDxdhJLIZqjfLZPfhsyJxTY/Ll+h9ibV
+    p8CLaG8Vca/93dMfqyKpfRhi9hRCk4lScvij5JGPAOp/m3AUZzYHtoXGYwyZeOp55RoBpe
+    ZG7uzu/indJepwpLzctderkRji5ck+N9dmjWBPxZfMbQ+fLdktG6f/128zltWKjBSGqn0h
+    hglHirPnM51c8QbDQmBVObxpIIPVDzu7UmIu8Lw//LIHkNBoZ04/Z0kmuiB3RQtlsf99+Y
+    EUZ97Yc51wKOxTjEs0TcqC+bsPzjh25KGyI8ingt7RdS97AK+/3bA6Kl2m2xEa4biAZ2Wz
+    XV/Usia9seFft4pG1HcfGl+blbJeLe1bmBICZuvMwSBL3wCwlgR7ZouMRLmsIhWdnHR70e
+    P3UgY8CKXAn74uSCiXMBEus3a9ydpAp32xY/bae/FpMlN7mzdRFCGie2G5aKtc8DWavdmk
+    egT2f2tApvGzZKQCjAd0NHKT5/XhxOv97cSt8fg0GSrgyQYhUDQCXuA0Kgnr/iXatMJ2zd
+    Eveqt7yi/zHjlK6YutskJLoE3s25SxtuqakMit+BY1nYYvneFynMeLhy32yPlEGHpDe2io
+    jMKtZqyHZpJEws4G+RnneNvTg0gmzrrptNA4cBUu+7Dx2+vUv/IDy7bNXEWw
+X-ME-Proxy: <xmx:960Xa0sW9di6-Dhyhvx4ZOVqL1lTq0GmKl2amNcZyHSWVqGoZGeJuw>
+    <xmx:960Xa4Vb55MngAv_b7Ofhl7OkmTFoMrkTDhXZ7bCfLQq2bAqFzVsZQ>
+    <xmx:960Xa8v26JS7KNYx757mxMtNlw5uH4Em90SGGvNO83hZYLfWfzTYKA>
+    <xmx:960Xa0WA4q_J8QLUCAtnSLa2K5hhv5T--d3CvgIWU1-NpXVYg930MQ>
+    <xmx:960Xa0NOlW28RjK3pS_6K5BAjPpimMPidcXvOc244ndM6AqsMWKXOiS->
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 02:12:54 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 15aa01ec (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 8 Dec 2026 07:12:52 +0000 (UTC)
+Date: Tue, 8 Dec 2026 08:12:49 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Aman Ganapathy <amanganapathy@gmail.com>
+Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
+Subject: Re: [PATCH v2] mktree, bisect, remote: load the default config
+Message-ID: <axet8WvW_OgqDgT5@pks.im>
+References: <xmqqwlpkzizq.fsf@gitster.g>
+ <20261208010926.57977-1-amanganapathy@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,30 +125,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axerazhCq0tOl-p7@pks.im>
+In-Reply-To: <20261208010926.57977-1-amanganapathy@gmail.com>
 
-On 26/12/08 08:02AM, Patrick Steinhardt wrote:
-> > Do we document anywhere the expected calling convention? If not, it
-> > might be nice to add a comment of something for future readers/users.
+On Mon, Dec 07, 2026 at 05:09:26PM -0800, Aman Ganapathy wrote:
+> On Tue, Dec 08, 2026 at 09:58:01AM +0900, Junio C Hamano wrote:
+> > Hmph.  I have a mild preference for the approach to match "count:[1-9]"
+> > to ensure that we do perform a hard-flush (or more) regardless of the
+> > ref backend, over the approach taken by this patch to completely ignore
+> > if we fail to hard-flush while using the reftable backend.
+> >
+> > We do have the REFFILES prerequisite on one existing test, but what it
+> > checks (i.e. origin/HEAD.lock) is fundamentally tied to the reffiles
+> > backend, whereas the new test primarily cares about fixing the total
+> > lack of hard-flushes due to not reading the configuration files.  Unless
+> > we really want to ensure that the hard-flush is done once and only once,
+> > the exact "count:1" check feels brittle, even if we limit ourselves to
+> > the reffiles backend.
 > 
-> No, we don't yet. How about this?
-> 
-> # graph_read_expect <commits> [<options>...]
-> #
-> # Ensure that the commit graph exists in the given repository and that it
-> # contains the specified number of commits. Supported options:
-> #
-> #   -C <path>: Read the commit graph from the given repository.
-> #
-> #   -c <chunks>: Require the space-separated list of chunks to exist.
-> #
-> #   -v <version>: Require the specified generation version.
-> #
-> #   -o <options>: Require the space-separated list of options to exist.
-> #
-> #   -l <layers>: Require the chained commit graph to have the number of
-> #                specified layers.
+> Yeah I see your point here. I'd rather do this the right way, so I'll
+> send a v3 that matches "count":[1-9] and drops the REFFILES
+> prerequisite, if that's ok! It might take me a day or so to get to it,
+> but I'm happy to learn how to do these better!
 
-Ya, the above seems good :)
+An alternative could be that you prepare a repository, copy it and then
+perform the operation twice: once with ref syncing enabled and once with
+it disabled. You'd then essentially just verify that there's at least
+one more hardware flush compared to before. That should work regardless
+of the backend while also ruling out that the additional flush is caused
+e.g. by us flushing objects to disk.
 
--Justin
+But even that is somewhat flawed, as you still don't know _what_ was
+flushed to disk. So that additional complexity may not be worth it over
+disabling all non-ref flushes and then checking for a non-zero number of
+flushes.
+
+Patrick
