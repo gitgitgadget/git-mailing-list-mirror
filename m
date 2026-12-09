@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796818835;
-	b=XrY3YW+fDa6v83o+38kC0cPnOL24nnQoQBCkmcNP8lFhW3WxBcC7Z8GOFEy+AIq5cEQo
-	 Z1YJjqrdk53BH+bUPO/Q66tvybCnKdqOXlxv469WsMwQXKlsjwBXZdqkNuhtIQuySUK3U
-	 Xld1jRkEbF8XCGEGEO3ldqtNmpEs4hVvL6j6pvMMty67lF+l77u8bVm0bmZOXaPhjA9NB
-	 AoEJWn3CqWI5QwVhO/HiG/h4PVOLr57aJAlbDnUE2kmCeBKgOCUVEtjcJ7PLNOfENxFxg
-	 AeEqJUL7N2OnxlYxzSRNofxyAa491f4unegrCXGGZITYvbRD2KvSKqP8R1UzNY7V1gA==
+	t=1796818836;
+	b=Ij2qjoZJdukIgFj/h6mTYpTUNW6HXIFazidm5EdTVDuCuEsv14lmXRVn1Dpia7Dzm3zf
+	 p+KHxUppXRt0krnNQpobLOPKUR1i32mk/+8P+E51j1I7P/rIHmO/a9HmAJTZGuGjQW2ZZ
+	 jqBGrQ66R/Kil+SSFK6zb80/5MSPVMscVi/KhaBhbhenKsPwfNrpnIa+w0HdhEBBZw5/b
+	 SWQ5oNekstvu6yOBvJ1oCUFDlodVtMfz5+MdWA7XCnVKbZhgC5Uww8giyNhbZo+9ElyCg
+	 EkNlLNJVd2ZgiMcj+lAA46ml1cf6zBqOEL6gFfYxSEFYhWtxnA0F2bbupCC+r9T2c0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818836;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TZB47u6cujNiKxc1xGcYAAJY5x3c+AC3nxUkfABmECY=;
-	b=4RHdKVIsMiukYGfNhFqzGKtDSZtG0Rb0WSRZcmpHllD0ee32imFGcZu7vj3HZqZdj4wf
-	 BsuwcIRCla1x82mQmKXr5DkmU6WCsHoh41SSGd1sy5nlaEdmm7n2YRzKbteaSAT1twlcK
-	 igVtpmYfsNgwZDTM0FOPUmgbCSXmhsRvSyX+GdnsAIhCHMWwpzx+WROJSpbS/IQDCWgCr
-	 zec1jNxbJ9pULhXZ5/lx1wLlNdc/ZmITBwWPrtm9TtzcF95K/YZTcd1RES3ezYK9HPzcR
-	 oAHRzX85Moi/e1gH+/dAJ7NXPhlpqUZVYWk2b8QgU40u7swKvvcxXdW/zQoBsyzRLJQ==
+	bh=fHXV47+WX1CUSDMmmN5v01n02lp4nQAy4fDAR9dkSOU=;
+	b=Mm1uFLfJNmaJPy6HgfUraZDsa4Tj+S8T3+RzTalwTaeYj3/XsT4a23yFiv84uIaPHjsN
+	 gbfyLcUOUGvuJG5nuIqtt4E3P4XvEumPzPXbaJbrQhInNnZ717A5nfZSZ3vwearQKJxJR
+	 FVaFadNDtHDKWCpjOhWXJKbCA8nQ4cQxyJTykDQZYSvEVVHyDyD0rjIK3PvUd8g1Sjwj/
+	 E1mQoYKspqXRAOwcaYYOUMKmFsbTRoV4gPdUrwHfYvvgt++0DTkHJ9RIKaX1y8X9gJ60g
+	 Pp3eq1iOntwOJO7V1/Y+u4VUbPbta3oKZCxynJj+wIWU5YUOgh9QbewpQyE9vJNLJtA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MqMq3ICe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Xp6XhDPf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40AEA606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B576D606A33F
 	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40AEA606A686
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B576D606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MqMq3ICe
-ARC-Seal: i=1; a=rsa-sha256; t=1796818823; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Xp6XhDPf
+ARC-Seal: i=1; a=rsa-sha256; t=1796818825; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=BnBsHW8QGZkyX+O2p8gJNC0f5KvlZmERVNxuUZAGkj8fQZB4MsYtLlFJwLMk8/h6eSuWb8QnRB+My32pAlfZpqYKhoLjrXp4z/h4cm5Ok4x/htSeO24AjJKK6FBzWhQTvjRAP9+zDZO56hSb6lVi3pyN6E+/PCNWmiQYi0F9IMQ=
+	b=A0kV9u1nwoJpTlm0DTdfUSft6fH+/SeQc6//xAFjYehQIMsFQZhzTfwCB/D9o4iLLa5Dbc63Niu4FhPTnL9oa6XELl/fDgefMPyclj/uGYd2UBvPB2/97RRprCEmahm6DbgFQZAG36LYHFwvU5QK+oW5C7WLey/iCAWfRRzpUw4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796818823; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=TZB47u6cujNiKxc1xGcYAAJY5x3c+AC3nxUkfABmECY=; 
-	b=XedHpyxWmwEl30AN4TbSoTkjJ8/ErXIkQalLJSLft8LtysOR4H8eDNglfzSjVi3iSFt15YuqkU9zu0CnxxVv+3k9ZOhltKJvtiLAKHF2+s6+16FwHGIm0opk0Ad4GPFp8ibsgttXckOUKfQf9KzFZZhebyBIfIPW0I3cbUoX7pY=
+	t=1796818825; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=fHXV47+WX1CUSDMmmN5v01n02lp4nQAy4fDAR9dkSOU=; 
+	b=X5CVrF7mXbJqfzXRm3WUa/j/nOjOuuJ78eBjVjeyQg4J6l18tQzB4hFpjfCbRThhpPEJPK/HdToCX/ItvO0xT1ma1YONfs8AqMX+fyt9hviI8BHAO2J7v4wf6K4/h9RjUxjk6w7FtaNcan29/W/6qEBMU4TYdIJvAbNT1hldvYo=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=adrian.ratiu@collabora.com;
 	dmarc=pass header.from=<adrian.ratiu@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=MqMq3ICekVnUHqshpe8L3WKhB2Pskt7LkkKG2ObEh+w08OS2IWhKABSlCBQxOBP7UnohuIssk+2Nm9I1fN4J1lYFxEmioxA9ktM4k25h0ja3IdnGMHj9PJX0Hi4yNBZ0bSOUD5ZXEQkzrkn8WB+ia4Y7MGG9Mltv+dA174V0+fs=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=TZB47u6cujNiKxc1xGcYAAJY5x3c+AC3nxUkfABmECY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796818821456353.301355811333;
-	Wed, 9 Dec 2026 04:20:21 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=Xp6XhDPfMHmPfsy6hyO+LIAMqsGgA94z+ntgDV0SO40F2GQy3pw29ew5OVJxAfqs8pHrKVvkDGNlMKobprzrbaUG9k9KFxT1B7R0wDOD0RhV5SFm3ZQ9xYhLjGEd1fscWbHRChR0llHMrDwuvtHVOzCFHH74aBpnRrUwsB3LmKo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fHXV47+WX1CUSDMmmN5v01n02lp4nQAy4fDAR9dkSOU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796818823812199.04864338784876;
+	Wed, 9 Dec 2026 04:20:23 -0800 (PST)
 From: Adrian Ratiu <adrian.ratiu@collabora.com>
 To: git@vger.kernel.org,
 	"Eric W . Biederman" <ebiederm@xmission.com>
@@ -54,9 +54,9 @@ Cc: Adrian Ratiu <adrian.ratiu@collabora.com>,
 	Junio C Hamano <gitster@pobox.com>,
 	Patrick Steinhardt <ps@pks.im>,
 	"brian m . carlson" <sandals@crustytoothpaste.net>
-Subject: [PATCH v4 2/5] rev-parse: die when --output-object-format cannot map an object
-Date: Wed,  9 Dec 2026 14:16:41 +0200
-Message-ID: <20261209121644.277992-3-adrian.ratiu@collabora.com>
+Subject: [PATCH v4 3/5] object-file-convert: reject continuation lines after tree and parent
+Date: Wed,  9 Dec 2026 14:16:42 +0200
+Message-ID: <20261209121644.277992-4-adrian.ratiu@collabora.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1795455594.git.adrian.ratiu@collabora.com>
 References: <cover.1795455594.git.adrian.ratiu@collabora.com>
@@ -71,86 +71,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"git rev-parse --output-object-format=<compat-format>" should print
-the compat ID of an object when extensions.compatObjectFormat is
-enabled.
+convert_commit_object(), which converts commits to the compat object
+format, copies continuation lines after any header, including after
+tree and parent.
 
-Git however doesn't record a compat ID for every object, e.g. for
-objects received by a fetch that goes through index-pack.
-For such objects, rev-parse silently prints the wrong ID: it prints
-the storage ID where the compat ID is expected and exits with 0.
+Git never writes continuation lines after these two headers and fsck
+rejects them, which is the correct behavior, so make the conversion
+logic match it.
 
-This happens because rev-parse ignores the repo_oid_to_algop() return
-value. When no mapping is found, that function fails and leaves the
-ID unchanged, so the storage ID is what gets printed.
+For example, git-fetch(1) doesn't run fsck by default, so a fetched
+commit can have the continuations, e.g. with an object ID:
 
-Fix it to die with the same message as pack-objects. The other callers
-of repo_oid_to_algop() already check its result.
+    tree <SHA-1 ID>
+    parent <SHA-1 ID>
+     <SHA-1 ID>
 
-Note that this only covers the "rev" and "^rev" arguments, e.g.
-"git rev-parse --output-object-format=sha1 main ^next". The other
-ways rev-parse prints object IDs ignore the output format, so they
-still print storage IDs:
+In a SHA-1 repo with SHA-256 compat IDs, that ID is then copied into
+the compat object without being converted:
 
- - the "A..B" and "A...B" ranges,
- - the "rev^!", "rev^@" and "rev^-" shorthands,
- - the object named by --default,
- - the refs listed by --all, --branches, --tags, --remotes, --glob
-   and --bisect, and the objects listed by --disambiguate.
+    tree <SHA-256 ID>
+    parent <SHA-256 ID>
+     <SHA-1 ID>
 
-Fixing these would be a bigger change, so it is left for a future
-series.
+So reject continuation lines after tree and parent, matching fsck.
 
 Signed-off-by: Adrian Ratiu <adrian.ratiu@collabora.com>
 ---
- builtin/rev-parse.c  |  8 +++++---
- t/t1500-rev-parse.sh | 14 ++++++++++++++
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ object-file-convert.c         |  6 ++++--
+ t/t1016-compatObjectFormat.sh | 21 +++++++++++++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/builtin/rev-parse.c b/builtin/rev-parse.c
-index d2154eac8d..f4b5a31aff 100644
---- a/builtin/rev-parse.c
-+++ b/builtin/rev-parse.c
-@@ -1171,9 +1171,11 @@ int cmd_rev_parse(int argc,
- 		}
- 		if (!repo_get_oid_with_flags(the_repository, name, &oid,
- 					     flags)) {
--			if (output_algo)
--				repo_oid_to_algop(the_repository, &oid,
--						  output_algo, &oid);
-+			if (output_algo &&
-+			    repo_oid_to_algop(the_repository, &oid,
-+					      output_algo, &oid) < 0)
-+				die(_("cannot map object %s to %s"),
-+				    oid_to_hex(&oid), output_algo->name);
- 			if (verify)
- 				revs_count++;
- 			else
-diff --git a/t/t1500-rev-parse.sh b/t/t1500-rev-parse.sh
-index 30bf8a4d0a..a945f421da 100755
---- a/t/t1500-rev-parse.sh
-+++ b/t/t1500-rev-parse.sh
-@@ -241,6 +241,20 @@ test_expect_success RUST 'rev-parse --show-object-format in repo with compat mod
- 	)
- '
+diff --git a/object-file-convert.c b/object-file-convert.c
+index 63ee18630b..2987c8bbac 100644
+--- a/object-file-convert.c
++++ b/object-file-convert.c
+@@ -171,7 +171,8 @@ static int convert_commit_object(struct repository *repo,
+ 		{
+ 			if (((bufptr + tree_entry_len) != eol) ||
+ 			    parse_oid_hex_algop(bufptr + 5, &oid, &p, from) ||
+-			    (p != eol))
++			    (p != eol) ||
++			    ((eol + 1 < tail) && (eol[1] == ' ')))
+ 				return error(_("bad %s in commit"), "tree");
  
-+test_expect_success RUST 'rev-parse --output-object-format with unmapped object' '
-+	test_when_finished "rm -rf unmapped" &&
-+	git init --object-format=sha256 unmapped &&
-+	# write the object before enabling compat, so it gets no compat mapping
-+	oid=$(echo unmapped | git -C unmapped hash-object -w --stdin) &&
-+	git -C unmapped config set extensions.compatObjectFormat sha1 &&
-+	echo $oid >expect &&
-+	git -C unmapped rev-parse --output-object-format=sha256 $oid >actual &&
-+	test_cmp expect actual &&
-+	test_must_fail git -C unmapped rev-parse --output-object-format=sha1 $oid >actual 2>err &&
-+	test_must_be_empty actual &&
-+	test_grep "cannot map object $oid to sha1" err
-+'
+ 			if (repo_oid_to_algop(repo, &oid, to, &mapped_oid))
+@@ -183,7 +184,8 @@ static int convert_commit_object(struct repository *repo,
+ 		{
+ 			if (((bufptr + parent_entry_len) != eol) ||
+ 			    parse_oid_hex_algop(bufptr + 7, &oid, &p, from) ||
+-			    (p != eol))
++			    (p != eol) ||
++			    ((eol + 1 < tail) && (eol[1] == ' ')))
+ 				return error(_("bad %s in commit"), "parent");
+ 
+ 			if (repo_oid_to_algop(repo, &oid, to, &mapped_oid))
+diff --git a/t/t1016-compatObjectFormat.sh b/t/t1016-compatObjectFormat.sh
+index 9cafcee509..115cb47b7f 100755
+--- a/t/t1016-compatObjectFormat.sh
++++ b/t/t1016-compatObjectFormat.sh
+@@ -188,6 +188,27 @@ do
+ 		eval signedtag4_${hash}_oid=$(git hash-object -t tag -w ../${hash}_signedtag4)
+ 	'
+ 
++	test_expect_success "reject fetching a $hash commit with a continuation line after tree or parent" '
++		test_when_finished "rm -rf ../${hash}_plain" &&
++		git clone --no-local . ../${hash}_plain &&
++		oid=$(commit2_oid $hash) &&
++		git cat-file commit $oid >../${hash}_commit2 &&
++		for header in tree parent
++		do
++			awk "{ print } /^$header / { print \" $oid\" }" \
++				<../${hash}_commit2 >../${hash}_continuation &&
++			bad=$(git -C ../${hash}_plain hash-object --literally \
++				-t commit -w ../${hash}_continuation) &&
++			git -C ../${hash}_plain branch -f continuation $bad &&
 +
- test_expect_success 'rev-parse --show-ref-storage-format' '
- 	test_detect_ref_format >expect &&
- 	git rev-parse --show-ref-storage-format >actual &&
++			# unpack-objects converts the objects it receives,
++			# unlike index-pack
++			test_must_fail git -c fetch.unpackLimit=100 \
++				fetch ../${hash}_plain continuation 2>err &&
++			test_grep "bad $header in commit" err || return 1
++		done
++	'
++
+ 	test_expect_success 'rev-parse maps oid of object borrowed from alternate' '
+ 		for repo in alt borrow
+ 		do
 -- 
 2.56.1
 
