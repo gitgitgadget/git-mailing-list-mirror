@@ -1,94 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827849;
-	b=TvKLMgw7/dCQRHdiLK/Lr5LCkuqblh18xbnabp2E+rW1s349bXjJ1z54uBLjWZrvEEIW
-	 j/MYu2hg+eu9Eth8Wo7qLvTqq3RIGwYFnGxVy0rTbt37rdknABKe1+lC/t7yeajCk6HJB
-	 jcsRUG3smJUuEn1N/fJdO0CmQbIX0FIrDhCiEhxfAXEM1b1eXc7lKQQvURvOczdXkd468
-	 x6oZ4cyPQUJnZ+KIurkQkclylpSvIr54m8nIMzHprLCAI5mNU8YlZZX9TDdh74WSMTdj0
-	 M3s9xFMjnQrKL+5JTqAJLG6XmoMx+6YWaCnyf7Ae1E/LwIs0mQV7HsTCXdqCJYpNlSA==
+	t=1796830023;
+	b=wG/5uB4A8hkvG8ZM/Jef5uLMHZhj56NefP7e6zh6iyNFfmeop6s6XC6X938v6C13V8X0
+	 mrd1Fod3R+/g3cxlAUHeR/BURIb/TbDfF7weZyFwaWr1Q+YIM7XQ4JBGY/J01QnlCYnqz
+	 WUMVQSAABMNB5fEp/VNFRYaqHz7q0hlDl4zRlF2+e0R00ExXZ52wnqU/oxxzC4YKMUTSK
+	 PxI3BSz0K31niSnXSSRweiRXNj2yzcrxNWOUdWTYDbJQr0kiceIXqHliYx0bvRWGwdgT4
+	 VB05GHvdbo4/fKTNG9Mg9nCMpJ+EmDuPFZrReBQde5ar+X1jkNMZfb0aIT1YdW817IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827849;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=rbFY1frTzWr7a1j0NtMKxnmxWcGHUM/mf3GXOBg0Ga0=;
-	b=lXNwsUnCVwu9jS9jC09Xl19ykw+JvI4O5OyZ1+2qBwFaN81zXR/Fivjw2aJ8YiXi5RQW
-	 FcA0oMsRAmXC6lSr+PksTyj4JAGIR7mHRc42SJLugYMIufZjzblHeII7piEI3vWdGZwSz
-	 VHCTeyxgIKYvup/J/DMv2yEoqYOpif+ZgepVW4rBzsRpCLIg8SDKmEArzfhCWZUZRSPU6
-	 HrfMUpWq1nEP4i3GaGPnewaztsnO5N1VdVSCZTjs5laFr49juUPlX0LlmWwbX2nTmITA2
-	 0R/97ZDheet0lV3GbIJ7+qC6olUnflyL4KWSCkYJsAYNnXdORGh2fRatgDHVScWehpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830023;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+x6jf7mb3m8Mn2XXlwllfMXgPbsqjRbQ83KfUn9x0Ro=;
+	b=LrvHFv5BOabiEVb7qItBQF3F5LSm1WrubmrMLfumchzDobHxyzA7DBv8yahtekt9E4At
+	 KX2ZnCPMJonQ8oGYxziEv2i7faCVQthJ1Dw7QZBlD4umgeezoKN6K41Y7KZxvRyx/MIjW
+	 8MTfw+aZ5FWeuQ78LQXREQIwEeoKNWKHxem7/fnfsS7GWBwxL+c815rHxVPbL4UuMa/8w
+	 YwH3gnQ07hkaZWCTUS4MTjpd/fuq0qVwW3rpu8DNKG4pMVZNZfDkgYeodMQRt8v/byJfT
+	 KQ2aY22dwYtKXe2fMBynOHcNrRirR0h9fN1v7L2znCRP/l0+2TYdtqqLcJxksMGEp3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ga8eKYzn;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=LTqpyOGK;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IXy4vp+5;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6900B606A338
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 14:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6900B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3FD606A685
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 15:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3FD606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ga8eKYzn
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-862b76e3c8cso425532a34.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 06:50:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796827848; x=1797432648; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rbFY1frTzWr7a1j0NtMKxnmxWcGHUM/mf3GXOBg0Ga0=;
-        b=ga8eKYznN7VubKWR5TADxLqJnM0o16eDt7e+ggBlytthAzFdxwDS9VZkTgpNAXAGJd
-         J8UsVMbZxaKPQSgfQrp3qupVX9WEL8CrQt+0Dj6G7T6/kpWBH4Opy+BlSQz8uh1UE053
-         SBbymnC36qTPPL1hxCOCUB8N6L1XBsDtOSFUoGKCc1H9h6Ah1sGLFMaEdA77wtx7df93
-         pgGQxcYy7BQ/sKjsXAQN73Qa9uizPYKGNI5/p2i8eWDYk9uvCJmacYlS8LDcOCx1IFqW
-         gRf8a8UoiFaxqnJh60ArHkTsWgUX3pvN8Yqc2klfDcGq2n95NWpnsFUiYS/7ATL03O0S
-         5Hxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827848; x=1797432648;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rbFY1frTzWr7a1j0NtMKxnmxWcGHUM/mf3GXOBg0Ga0=;
-        b=V0e54qpo8I8zLHBm1zNBjDl0cILO0vVCAQ+zd6PFL/xprDuqGeUdX2oOITQ1SX7RPG
-         tZrhfCpI1rKcddzp5G/V4dRZJd56upxsRKLKnFHYKQEG8Wle46VhY/5R9byfi9W6dlU8
-         84oIRVA2dVO3yqKQKmpwYC6qXyke+aJmXFU1DCighcvIPJlGhtTjmEMhhygKLViqy3ZG
-         1MpeRVZmxibXEzp9RrzdIYVY7XdvtLoQ1t0PmH/Pncn8crrMBjJslwjM3t5oCER915Ee
-         V8rhq/LCbRr6qr1VPtcOnzQS2+0pkkNU688yCk5DidNY80bOzgDGRSpr5C+q1G0VSHah
-         eumA==
-X-Gm-Message-State: APuU4Z9x6oL2IYsv8kjaVtatZQrCkkRl8nIPgAXgS+BFk3RHDNW9MRSH
-	ym72Bj/zmz/VaIXR+RZZ0lGAilRshpIObjAX8eD9WMzrg5AlriGzwf/Ar/YYmmCO
-X-Gm-Gg: AZFdTZexeNFM0oExzYUsAI9VkpMnc2XLzKZg8tk7Sz4E+8ow0QRzLaeyQfnss6Ex7rd
-	gMTZ7mPwGQxwxXnBViUPeW8jlgBWySWJ024e9W6K16933Gs1VYLz8qOFlNvOfwYgzyFt/a0HgHy
-	c16hIn/pGpm6qnGTmwv2QFYtwd+pKkyzC5Xv+xe/1cNUgpoMww9H6kcGvee9wmy1Yp2Z5a7J9Mm
-	sM+cMBmdl/efxS233bH57YR/5zOjJRS8wnugXuTm5lZmX4nhZmMYsGjnWOOSTNvNpxbTw67kgNt
-	1XUQxp8mz5jjSTCiqelig1A6LtdbsMPN47VUbEBjtGSb/r4MmUMzXbTt0wrFug5sS6qvVCt8QZo
-	Al+sma08lZjIURBsVAsS/evbdOvLa4YOs9h9hqOFAjINw0VFpRmN3k+4PiMTQB1KJJ71wcX2Esl
-	LcMA6Mt2ETfd70aiPdQYKXluIZA9WF9g7YDlj7H5czCIUBQvvFCUx9B2zqTm9Ht19qG6pBDW32v
-	d9joCel+abm/dslbF3mXF7f6RAwdQwL+C7c6a41wVl2sI1p0AphS7fiFhu/Nfhglvdzuegh6GX+
-	ug9Cr4j9PifV1KCqILaVxqtbLUu2a/1CFqSO2kQ6Gz58f0Ck3waSlQ==
-X-Received: by 2002:a05:6830:4388:b0:81e:b1d2:95f with SMTP id 46e09a7af769-8643c44f163mr1699815a34.28.1796827848025;
-        Wed, 09 Dec 2026 06:50:48 -0800 (PST)
-Received: from [127.0.0.1] ([20.40.212.244])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55e495sm2702616a34.2.2026.12.09.06.50.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:50:47 -0800 (PST)
-Message-Id: <15d73372a8dd45a748aaae0dd679f4bc4c19350a.1796827838.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2306.v5.git.1796827838.gitgitgadget@gmail.com>
-References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
-	<pull.2306.v5.git.1796827838.gitgitgadget@gmail.com>
-From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Wed, 09 Dec 2026 14:50:38 +0000
-Subject: [PATCH v5 4/4] submodule init: copy submodule.<name>.gitdir to
- config.worktree
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=LTqpyOGK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IXy4vp+5
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 194C9EC01FB
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 10:26:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 10:26:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796830019; x=1796916419; bh=+x
+	6jf7mb3m8Mn2XXlwllfMXgPbsqjRbQ83KfUn9x0Ro=; b=LTqpyOGKpOWH0+Jmvu
+	xj+bXC7yII4xdfaby825aWvTChuonRBLNDOzxVo0SAK8W6JWCVyvEq5/9q9QaE+z
+	1YYl3F1IeKYv7D9wZqAZlKDPncLtsIWDXWT+pl/6pNzZvFO//2LYRoSEijjNOKkw
+	ZzRPPZrijIbYVzvbkNgEsaBFDJGvfkQZYa+msqKYT+7yQounA7/zcXHe70EjAX1R
+	ZbB71mCC3OJgT0/zwv7wIJwDCmt7AWs+BGlTpuBineVmTXnfGvdzprB+ShHOg5i0
+	5xz1brc6ORQOUZHN0WRdzmCUDOX9OEvPmn+I3mqE8wt4kBXhM/nV3fuG/RSWGm/P
+	sYNQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796830019; x=1796916419; bh=+x6jf7mb3m8Mn2XXlwllfMXgPbsq
+	jRbQ83KfUn9x0Ro=; b=IXy4vp+5XY0MAPXFKAknC509gZsGCU6Yj82Vb7IdPrhY
+	YcLbCF/vv+pJttfL65i8Gj2PiDMlOtXVK81DywXTpZT7W7ytvijFFwZ4CI7ZvUir
+	I8iPaO8uCuRzzsADX7XiV47aubUH/GPu7oyezxWyOS2OadCNH9MH29d8WCbq6lsm
+	z9ezMP2NXwTHA1DswWSy9xKuJc7l13o+QvkXGm1Qv77FvZwG8AQNSA8Ysjj/sM/R
+	zKm0vA8d5vpp2jdDLioFo0drjmO8xNX8uxK3QmmZLYMtpuN1aYlZlTOugkJySkRK
+	LiPN9qz4o+9WWmLbP0GKJU6G+tFX6TSkiIQP8WYz4g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796830019; d=fastmail.com;
+	mf=PGtyaXN0b2ZmZXJoYXVnc2Jha2tAZmFzdG1haWwuY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:NScLfM75tP7q6J4ZLwQ6LTh9YhocMzg3zoRqBQe95cQm5+3
+	ZNgT0/yVBLnG0/m7OqBss+WvmJETpbjgGVDIPelFNbjFLNGI+Uxvvpa+UENBNkSp
+	jvrZusDv4yUCDSKzsjGEh6jCjbtLw3/+XFCVgUJIXy0MDtJRbSC6KFcB+hyiJixE
+	Efv76ajKx6fT/yJY3B0aNqn15cJRAEobVJ66X6BKDQM3BbfSgcJcFYQ5hhyfSs8Q
+	4WGbO2lNrt8jhNRLs3Snq6d+CIrBQkE4rv+ZdcxONFpw5e3eAFkLpj3pdxj9SxH7
+	q3XJxEcb/tfRMqoCebLSeMIz6XHqCT4Phl2IYKQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:RVvRc2j/Yo4y5mI5c0RRD+HjWHdHv6rBijV6wmyNPxs=:MurhS2pQ8I8fE9QXU6dn5jAB9kbUopdVMm6ivuXNsKI=;
+X-ME-Sender: <xms:QnMZa2lLEAlhkNyGtYFwqiW-Hp20_jTHi5EOlBHAkBldwY8YBpoqpz4>
+    <xme:QnMZaz0REOvyz-tuO5f_8wC0U04bERSnvBV6A9ANZJ4PILMMLQcIFYq9Bck6veEci
+    -IbRTg-KiPJrz8lz0684HScc5aNTi8PxzoAJAiAvNCSMwTTIlz5Eg0>
+X-ME-Received: <xmr:QnMZayQb2YPI1BY69D1n8ZUbTxvrE5wKpaujkq8rC5B2DMMaGiBGMXMVN6Oknn8vhs0bTybr3x103AjpimxmqZ4ULQZ7Thh3E1tdCBI>
+X-ME-Proxy-Cause: dmFkZTFUl7XzEVrvo5SXhsTqfRnpfrW009Xbd4u+zt19XPv4BJ0ybqMvuage5KlV0jXWKR
+    FbTWqQjim7zTBcFr1oWl6WzrKZqcfBA2bbC5CWKW5FD04U2lQLIpX4JltG5tGfmizLIL41
+    zPFFYnyhADYJRHUqlvY8d1yNVFf93qeBbh6ANBhtUdY9MEYIDP+Z48Ux9k96w74qQbA5bB
+    uFqcFtevBBIhIiIyd51WWEVpznHARWRs1LdA1UtygUt5/OsqjCEOdZevNLBnhkgyoZtySE
+    8Wr5aI7TjWoQgtr7yFCZZOH4DiWV9aOXUilge7zlohnvIRZ201dHpfMx9AiXemVUr+DecO
+    7y9A/NryXjPM4sTtrcL/JGcsQZap83yP6to5FWzLgduA8COGHYCmU1gic3jlIzApxobY64
+    GsyTT5JImG73lUC2XR5cX47H5XiW63ecYNhF+BJ+L48t7jtK+uRDvDPq/MBahtmvdgPrtp
+    8EFG08KSpegDm3q6fZI+71rtVAeJcmIwoCNk/QfygLe0nHdpq2anlJ3PcfBWI6ckJ+aRxN
+    M0IsP8K9O8UaFdRMyUzEaL83eHYbVmhK+UHLrRQLQbSdn927mylIgnHk1bDHyEjSVYj0Kb
+    GmZrqBA4k4pAiMaC3TTnJm7ACMX/OMvKC1Zo3uNTH9WjTjiqDZmGAGAirhQA
+X-ME-Proxy: <xmx:QnMZa1sv3Zag-JeYgEG3qi732hrG9IZgKoqXbu97YCAE3AZFImCO7Q>
+    <xmx:Q3MZa3ZpY3AeG4sWGncvCpnoAetThpkf2ycD81E_SBCkQYEotQNq6g>
+    <xmx:Q3MZa6vWc1U_XWItD4ZnzAqfDXP2NR25F_zjMhbTHFSZNfkX_frsJw>
+    <xmx:Q3MZa5G7aIDz4ThH1CbpWFzqJlw2kbfZuQ0eF7EqH2JriL9z3-YKnw>
+    <xmx:Q3MZax9CpCe4N6A9z79ToF81FF0GUsVr6dJtMXYYSOYAcH8b6Fd-o7tt>
+Feedback-ID: i8b11424c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 10:26:58 -0500 (EST)
+From: kristofferhaugsbakk@fastmail.com
+To: git@vger.kernel.org
+Cc: Kristoffer Haugsbakk <code@khaugsbakk.name>
+Subject: [PATCH] range-diff: learn options for suppressing diff output
+Date: Wed,  9 Dec 2026 16:26:13 +0100
+Message-ID: <range-diff_suppress.e05@m5gid.xyz>
+X-Mailer: git-send-email 2.56.1.5.g155936fbb2a
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,351 +121,375 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
-    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
-    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+From: Kristoffer Haugsbakk <code@khaugsbakk.name>
 
-When extensions.worktreeConfig is enabled, an existing
-`submodule.<name>.gitdir` setting in the repository config may have
-been written by 'git submodule init' in another worktree. Reusing
-that setting would cause the current worktree to use the submodule
-gitdir of the other worktree.
+git-range-diff(1) prints pairs of headers and then the range diff, which
+consists of the metadata (commit message and notes) and the diff
+proper. The whole range diff can be suppressed with '--no-patch' (so
+that only the pairs of headers are printed), but there is no way to
+suppress either the metadata or the diff part.
 
-Make 'git submodule init' copy an existing setting to the worktree
-config only if it belongs to the current worktree; otherwise, generate
-a new setting.
+It can be useful to just print the metadata part. As an example, imagine
+a script which prints the differences between iterations on a branch,
+similar to this command, except it uses an *interdiff* when two
+consecutive versions are based on the same branch (see '--interdiff'
+for git-format-patch(1)). Such a program might want to use git-diff(1)
+or git-diff-tree(1) for the interdiff, but only be interested in the
+metadata diff from git-range-diff(1).
 
-Warn when an existing setting does not match the current worktree and
-is not copied to the worktree config.
+Let’s add some new options to this command which can suppress either
+the metadata part or the diff proper. I see no use case for suppressing
+the metadata part and only showing the diff, but adding options for all
+cases right away forces us to make up option names that make sense from
+the start[1] and to not risk user confusion when they find out they can
+only suppress *one* of the parts and not the other.
 
-Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+† 1: My first idea was '--only-metadata'. Which is unfortunate if you
+     later want '--only-diff'. “Only” option names don’t really compose,
+     conceptually speaking.
+
+Signed-off-by: Kristoffer Haugsbakk <code@khaugsbakk.name>
 ---
- Documentation/config/submodule.adoc        |   6 +-
- builtin/submodule--helper.c                | 113 ++++++++++++++++++---
- t/t7425-submodule-gitdir-path-extension.sh | 102 ++++++++++++++++++-
- 3 files changed, 205 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/config/submodule.adoc b/Documentation/config/submodule.adoc
-index 352f2d0a63..a292e3cf0b 100644
---- a/Documentation/config/submodule.adoc
-+++ b/Documentation/config/submodule.adoc
-@@ -70,8 +70,10 @@ submodule.<name>.gitdir::
- 	has no effect. When enabled, this config becomes the single source of
- 	truth for submodule gitdir paths and Git will error if it is missing.
- 	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
--	this setting in the current worktree's config (`config.worktree`). See
--	linkgit:git-config[1] for details.
-+	this setting in the current worktree's config (`config.worktree`). If
-+	this setting already exists in the repository config, copy the value
-+	only if it belongs to the current worktree. See linkgit:git-config[1]
-+	for details.
+Notes (series):
+    Topic name: kh/range-diff-suppress-output
+    
+    Topic summary: git-range-diff(1) was taught options to suppress parts of
+    the output (either the commit message or the diff).
+
+ Documentation/git-range-diff.adoc | 20 +++++++
+ builtin/log.c                     |  2 +
+ builtin/range-diff.c              | 31 +++++++++++
+ log-tree.c                        |  2 +
+ range-diff.c                      | 59 ++++++++++++++++----
+ range-diff.h                      |  2 +
+ t/t3206-range-diff.sh             | 91 +++++++++++++++++++++++++++++++
+ 7 files changed, 197 insertions(+), 10 deletions(-)
+
+diff --git a/Documentation/git-range-diff.adoc b/Documentation/git-range-diff.adoc
+index 5cc5e2ed567..6a4974c300b 100644
+--- a/Documentation/git-range-diff.adoc
++++ b/Documentation/git-range-diff.adoc
+@@ -101,6 +101,26 @@ diff.
+ 	This flag is passed to the `git log` program
+ 	(see linkgit:git-log[1]) that generates the patches.
  
- submodule.active::
- 	A repeated field which contains a pathspec used to match against a
-diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-index c64846e56b..e6078951bf 100644
---- a/builtin/submodule--helper.c
-+++ b/builtin/submodule--helper.c
-@@ -481,10 +481,44 @@ struct init_cb {
++`--show-all`::
++`--show-metadata`::
++`--no-show-metadata`::
++`--show-diff`::
++`--no-show-diff`::
++	Options for what parts of the range diff to show. The default is
++	`--show-all`.
+++
++One of the negated options (`--no-*`) can be used to suppress parts of
++the output.
+++
++--
++`--show-all`;;
++	Show both the commit message, notes, and diff proper.
++`--show-metadata`;;
++	Show the commit message and notes.
++`--show-diff`;;
++	Show the diff proper.
++--
++
+ `<range1> <range2>`::
+ 	Compare the commits specified by the two ranges, where
+ 	_<range1>_ is considered an older version of _<range2>_.
+diff --git a/builtin/log.c b/builtin/log.c
+index f44d0c6e651..e7d3ad68849 100644
+--- a/builtin/log.c
++++ b/builtin/log.c
+@@ -1515,6 +1515,8 @@ static void make_cover_letter(struct rev_info *rev, int use_separate_file,
+ 		 */
+ 		struct diff_options opts;
+ 		struct range_diff_options range_diff_opts = {
++			.show_metadata = 1,
++			.show_diff = 1,
+ 			.creation_factor = rev->creation_factor,
+ 			.dual_color = 1,
+ 			.max_memory = RANGE_DIFF_MAX_MEMORY_DEFAULT,
+diff --git a/builtin/range-diff.c b/builtin/range-diff.c
+index e54c0f7fe15..d582beb05c4 100644
+--- a/builtin/range-diff.c
++++ b/builtin/range-diff.c
+@@ -17,6 +17,24 @@ N_("git range-diff [<options>] <base> <old-tip> <new-tip>"),
+ NULL
  };
- #define INIT_CB_INIT { 0 }
  
-+static bool submodule_git_dir_matches_current_worktree(const char *gitdir)
++struct show {
++	bool metadata;
++	bool diff;
++};
++
++static int show_all_cb(const struct option *option,
++		       const char *arg,
++		       int unset)
 +{
-+	struct strbuf tmp = STRBUF_INIT;
-+	struct strbuf submodule = STRBUF_INIT;
-+	char *super;
-+	bool matches;
++	struct show *data = option->value;
 +
-+	if (is_absolute_path(gitdir))
-+		strbuf_addstr(&submodule, gitdir);
-+	else if (!repo_worktree_path_append(the_repository, &submodule,
-+					    "%s", gitdir))
-+		return false;
-+
-+	if (!strbuf_realpath_forgiving(&submodule, submodule.buf, 0)) {
-+		strbuf_release(&submodule);
-+		return false;
-+	}
-+
-+	super = real_pathdup(repo_get_git_dir(the_repository), 1);
-+	matches = starts_with(relative_path(submodule.buf, super, &tmp),
-+			      "modules/");
-+
-+	strbuf_release(&submodule);
-+	strbuf_release(&tmp);
-+	free(super);
-+	return matches;
++	BUG_ON_OPT_NEG(unset);
++	BUG_ON_OPT_ARG(arg);
++	data->metadata = 1;
++	data->diff = 1;
++	return 0;
 +}
 +
-+static const char submodule_mismatch_warning[] = N_(
-+"config '%s' exists but was not copied to the worktree config because "
-+"it does not point to a gitdir for the current worktree"
-+);
-+
- static int validate_and_set_submodule_gitdir(struct strbuf *gitdir_path,
--					     const char *submodule_name)
-+					     const char *submodule_name,
-+					     struct worktree *wt)
+ static int parse_max_memory(const struct option *opt, const char *arg, int unset)
  {
--	const char *value;
-+	char *value = NULL;
- 	char *key;
+ 	size_t *max_memory = opt->value;
+@@ -38,6 +56,10 @@ int cmd_range_diff(int argc,
+ 		   struct repository *repo UNUSED)
+ {
+ 	struct diff_options diffopt = { NULL };
++	struct show show = {
++		.metadata = 1,
++		.diff = 1,
++	};
+ 	struct strvec log_arg = STRVEC_INIT;
+ 	struct strvec diff_merges_arg = STRVEC_INIT;
+ 	struct range_diff_options range_diff_opts = {
+@@ -68,6 +90,13 @@ int cmd_range_diff(int argc,
+ 			 N_("only emit output related to the first range")),
+ 		OPT_BOOL(0, "right-only", &right_only,
+ 			 N_("only emit output related to the second range")),
++		OPT_CALLBACK_F(0, "show-all", &show, NULL,
++			       N_("show both commit message and commit diff"),
++			       PARSE_OPT_NOARG | PARSE_OPT_NONEG, show_all_cb),
++		OPT_BOOL(0, "show-metadata", &show.metadata,
++			 N_("show commit message diff")),
++		OPT_BOOL(0, "show-diff", &show.diff,
++			 N_("show the commit diff")),
+ 		OPT_END()
+ 	};
+ 	struct option *options;
+@@ -186,6 +215,8 @@ int cmd_range_diff(int argc,
+ 	range_diff_opts.dual_color = simple_color < 1;
+ 	range_diff_opts.left_only = left_only;
+ 	range_diff_opts.right_only = right_only;
++	range_diff_opts.show_metadata = show.metadata;
++	range_diff_opts.show_diff = show.diff;
+ 	res = show_range_diff(range1.buf, range2.buf, &range_diff_opts);
  
- 	if (validate_submodule_git_dir(gitdir_path->buf, submodule_name))
-@@ -492,18 +526,65 @@ static int validate_and_set_submodule_gitdir(struct strbuf *gitdir_path,
+ 	strvec_clear(&log_arg);
+diff --git a/log-tree.c b/log-tree.c
+index 6fca377ed19..a8bb6471ab4 100644
+--- a/log-tree.c
++++ b/log-tree.c
+@@ -714,6 +714,8 @@ static void show_diff_of_diff(struct rev_info *opt)
+ 		struct diff_queue_struct dq;
+ 		struct diff_options opts;
+ 		struct range_diff_options range_diff_opts = {
++			.show_metadata = 1,
++			.show_diff = 1,
+ 			.creation_factor = opt->creation_factor,
+ 			.dual_color = 1,
+ 			.max_memory = RANGE_DIFF_MAX_MEMORY_DEFAULT,
+diff --git a/range-diff.c b/range-diff.c
+index 3f56a4f71af..e6bfb546f05 100644
+--- a/range-diff.c
++++ b/range-diff.c
+@@ -24,7 +24,8 @@
+ struct patch_util {
+ 	/* For the search for an exact match */
+ 	struct hashmap_entry e;
+-	const char *diff, *patch;
++	const char *diff;
++	char *patch;
  
- 	key = xstrfmt("submodule.%s.gitdir", submodule_name);
- 
--	/* Nothing to do if the config already exists. */
--	if (!repo_config_get_string_tmp(the_repository, key, &value)) {
--		free(key);
--		return 0;
-+	if (wt->repo->repository_format_worktree_config) {
-+		struct config_set cs = { 0 };
-+		const char *filename = worktree_git_path(wt, "config.worktree");
-+		char *tmp;
-+
-+		git_configset_init(&cs);
-+		git_configset_add_file(&cs, filename);
-+
-+		/*
-+		 * Nothing to do if the config already exists in the config set
-+		 * for the current worktree.
-+		 */
-+		if (!git_configset_get(&cs, key)) {
-+			git_configset_clear(&cs);
-+			free(key);
-+			return 0;
-+		}
-+
-+		git_configset_clear(&cs);
-+
-+		/*
-+		 * If the worktree config does not have this key, check the
-+		 * effective value from lower-priority config scopes and copy
-+		 * it to the worktree config if it belongs to the current
-+		 * worktree.
-+		 */
-+		if (!repo_config_get_string(wt->repo, key, &tmp)) {
-+			bool matches =
-+			  submodule_git_dir_matches_current_worktree(tmp);
-+
-+			if (!matches ||
-+			    validate_submodule_git_dir(tmp, submodule_name)) {
-+				if (!matches)
-+					warning(_(submodule_mismatch_warning),
-+						key);
-+				free(tmp);
-+			} else {
-+				value = tmp;
-+			}
-+		}
-+	} else {
-+		const char *value_;
-+
-+		/* Nothing to do if the config already exists. */
-+		if (!repo_config_get_string_tmp(wt->repo, key, &value_)) {
-+			free(key);
-+			return 0;
-+		}
- 	}
- 
--	if (repo_config_set_worktree_gently(the_repository, key, gitdir_path->buf)) {
-+	if (repo_config_set_worktree_gently(wt->repo, key,
-+					    value ? value : gitdir_path->buf)) {
- 		free(key);
-+		free(value);
- 		return -1;
- 	}
- 
- 	free(key);
-+	free(value);
- 	return 0;
+ 	int i, shown;
+ 	int diffsize;
+@@ -489,15 +490,51 @@ static struct diff_filespec *get_filespec(const struct git_hash_algo *algop,
+ 	return spec;
  }
  
-@@ -528,7 +609,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 	strbuf_addstr(&gitdir_path, modules_dir);
- 	strbuf_addstr(&gitdir_path, submodule_name);
- 	if (!validate_and_set_submodule_gitdir(&gitdir_path,
--					       submodule_name))
-+					       submodule_name,
-+					       wt))
- 		goto cleanup;
+-static void patch_diff(const char *a, const char *b,
+-		       struct diff_options *diffopt)
++static void truncate_string(char *str, size_t offset, char *marker)
++{
++	*marker = str[offset];
++	str[offset] = '\0';
++}
++
++static void untruncate_string(char *str, size_t offset, char marker)
+ {
+-	diff_queue(&diff_queued_diff,
+-		   get_filespec(diffopt->repo->hash_algo, "a", a),
+-		   get_filespec(diffopt->repo->hash_algo, "b", b));
++	str[offset] = marker;
++}
  
- 	/* Case 2.1: Try URI-safe (RFC3986) encoding first, this fixes nested gitdirs */
-@@ -536,7 +618,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 	strbuf_addstr(&gitdir_path, modules_dir);
- 	strbuf_addstr_urlencode(&gitdir_path, submodule_name, is_rfc3986_unreserved);
- 	if (!validate_and_set_submodule_gitdir(&gitdir_path,
--					       submodule_name))
-+					       submodule_name,
-+					       wt))
- 		goto cleanup;
+-	diffcore_std(diffopt);
+-	diff_flush(diffopt);
++static void patch_diff(struct patch_util *a,
++		       struct patch_util *b,
++		       bool show_metadata,
++		       bool show_diff,
++		       struct diff_options *diffopt)
++{
++	if (show_metadata && show_diff) {
++		diff_queue(&diff_queued_diff,
++			   get_filespec(diffopt->repo->hash_algo, "a", a->patch),
++			   get_filespec(diffopt->repo->hash_algo, "b", b->patch));
++
++		diffcore_std(diffopt);
++		diff_flush(diffopt);
++	} else if (show_metadata) {
++		char a_marker;
++		char b_marker;
++		truncate_string(a->patch, a->diff_offset, &a_marker);
++		truncate_string(b->patch, b->diff_offset, &b_marker);
++		diff_queue(&diff_queued_diff,
++			   get_filespec(diffopt->repo->hash_algo, "a", a->patch),
++			   get_filespec(diffopt->repo->hash_algo, "b", b->patch));
++
++		diffcore_std(diffopt);
++		diff_flush(diffopt);
++		untruncate_string(a->patch, a->diff_offset, a_marker);
++		untruncate_string(b->patch, b->diff_offset, b_marker);
++	} else if (show_diff) {
++		diff_queue(&diff_queued_diff,
++			   get_filespec(diffopt->repo->hash_algo, "a", a->diff),
++			   get_filespec(diffopt->repo->hash_algo, "b", b->diff));
++
++		diffcore_std(diffopt);
++		diff_flush(diffopt);
++	}
+ }
  
- 	/* Case 2.2: Try extended uppercase URI (RFC3986) encoding, to fix case-folding */
-@@ -544,7 +627,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 	strbuf_addstr(&gitdir_path, modules_dir);
- 	strbuf_addstr_urlencode(&gitdir_path, submodule_name, is_casefolding_rfc3986_unreserved);
- 	if (!validate_and_set_submodule_gitdir(&gitdir_path,
--					       submodule_name))
-+					       submodule_name,
-+					       wt))
- 		goto cleanup;
- 
- 	/* Case 2.3: Try some derived gitdir names, see if one sticks */
-@@ -554,7 +638,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 		strbuf_addstr_urlencode(&gitdir_path, submodule_name, is_rfc3986_unreserved);
- 		strbuf_addch(&gitdir_path, c);
- 		if (!validate_and_set_submodule_gitdir(&gitdir_path,
--						       submodule_name))
-+						       submodule_name,
-+						       wt))
- 			goto cleanup;
- 
- 		strbuf_reset(&gitdir_path);
-@@ -562,7 +647,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 		strbuf_addstr_urlencode(&gitdir_path, submodule_name, is_casefolding_rfc3986_unreserved);
- 		strbuf_addch(&gitdir_path, c);
- 		if (!validate_and_set_submodule_gitdir(&gitdir_path,
--						       submodule_name))
-+						       submodule_name,
-+						       wt))
- 			goto cleanup;
- 	}
- 
-@@ -579,7 +665,8 @@ static void create_default_gitdir_config(const char *submodule_name)
- 	strbuf_addstr(&gitdir_path, modules_dir);
- 	strbuf_addstr(&gitdir_path, hex_name_hash);
- 	if (!validate_and_set_submodule_gitdir(&gitdir_path,
--					       submodule_name))
-+					       submodule_name,
-+					       wt))
- 		goto cleanup;
- 
- 	/* Case 3: nothing worked, error out */
-diff --git a/t/t7425-submodule-gitdir-path-extension.sh b/t/t7425-submodule-gitdir-path-extension.sh
-index 590febcafd..854ddb9edd 100755
---- a/t/t7425-submodule-gitdir-path-extension.sh
-+++ b/t/t7425-submodule-gitdir-path-extension.sh
-@@ -338,7 +338,49 @@ test_expect_success '`git clone --recurse-submodules` respects init.defaultSubmo
- 	)
+ static const char *output_prefix_cb(struct diff_options *opt UNUSED, void *data)
+@@ -571,8 +608,10 @@ static void output(struct string_list *a, struct string_list *b,
+ 			output_pair_header(&opts, patch_no_width,
+ 					   &buf, &dashes, a_util, b_util);
+ 			if (!(opts.output_format & DIFF_FORMAT_NO_OUTPUT))
+-				patch_diff(a->items[b_util->matching].string,
+-					   b->items[j].string, &opts);
++				patch_diff(a_util, b_util,
++					   range_diff_opts->show_metadata,
++					   range_diff_opts->show_diff,
++					   &opts);
+ 			a_util->shown = 1;
+ 			j++;
+ 		}
+diff --git a/range-diff.h b/range-diff.h
+index 9b70a80009e..1cabfb7f19b 100644
+--- a/range-diff.h
++++ b/range-diff.h
+@@ -20,6 +20,8 @@ struct range_diff_options {
+ 	int creation_factor;
+ 	unsigned dual_color:1;
+ 	unsigned left_only:1, right_only:1;
++	unsigned show_metadata:1;
++	unsigned show_diff:1;
+ 	unsigned include_merges:1;
+ 	size_t max_memory;
+ 	const struct diff_options *diffopt; /* may be NULL */
+diff --git a/t/t3206-range-diff.sh b/t/t3206-range-diff.sh
+index 679a707c873..ee9e93f0d87 100755
+--- a/t/t3206-range-diff.sh
++++ b/t/t3206-range-diff.sh
+@@ -1024,4 +1024,95 @@ test_expect_success '--diff-merges' '
+ 	test_cmp expect actual
  '
  
--test_expect_success 'git submodule init make gitdir relative' '
-+test_expect_success 'git submodule init inherits related repository config for main' '
-+	test_when_finished "rm -rf repo-clone-init-main" &&
-+	git clone upstream repo-clone-init-main &&
-+	(
-+		cd repo-clone-init-main &&
-+		git config core.repositoryformatversion 1 &&
-+		git config extensions.submodulePathConfig true &&
-+		git submodule init &&
-+		git config submodule.sub1.gitdir >actual &&
-+		echo ".git/modules/sub1" >expect &&
-+		test_cmp expect actual &&
-+		git config submodule.sub2.gitdir >actual &&
-+		echo ".git/modules/sub2" >expect &&
-+		test_cmp expect actual &&
++for opt in --show-all --show-diff --no-show-diff \
++		      --show-metadata --no-show-metadata
++do
++	test_expect_success "$opt smoketest" '
++		git range-diff "$opt" topic...renamed-file >/dev/null
++	'
++done
 +
-+		# Modify values so that they can be distinguished from the default
-+		git config submodule.sub1.gitdir .git/modules/sub1_custom &&
-+		git config submodule.sub2.gitdir .git/modules/sub2_custom &&
-+
-+		git config extensions.worktreeConfig true &&
-+		git submodule init 2>err &&
-+		test_must_be_empty err &&
-+		git config --worktree submodule.sub1.gitdir >actual &&
-+		echo ".git/modules/sub1_custom" >expect &&
-+		test_cmp expect actual &&
-+		git config --worktree submodule.sub2.gitdir >actual &&
-+		echo ".git/modules/sub2_custom" >expect &&
-+		test_cmp expect actual &&
-+
-+		git worktree add wt &&
-+		cd wt &&
-+		git submodule init 2>err &&
-+		test_grep "does not point to a gitdir for the current worktree" err &&
-+		git config --worktree submodule.sub1.gitdir >actual &&
-+		echo "../.git/worktrees/wt/modules/sub1" >expect &&
-+		test_cmp expect actual &&
-+		git config --worktree submodule.sub2.gitdir >actual &&
-+		echo "../.git/worktrees/wt/modules/sub2" >expect &&
-+		test_cmp expect actual
-+	)
++test_expect_success '--show-all is the default' '
++	git range-diff --no-color --submodule=log \
++		topic...renamed-file >expect &&
++	git range-diff --no-color --submodule=log \
++		--show-all \
++		topic...renamed-file >actual &&
++	test_cmp expect actual
 +'
 +
-+test_expect_success 'git submodule init inherits related repository config for worktree' '
- 	test_when_finished "rm -rf repo-clone-init-wt" &&
- 	git clone upstream repo-clone-init-wt &&
- 	(
-@@ -353,6 +395,64 @@ test_expect_success 'git submodule init make gitdir relative' '
- 		test_cmp expect actual &&
- 		git config submodule.sub2.gitdir >actual &&
- 		echo "../.git/worktrees/wt/modules/sub2" >expect &&
-+		test_cmp expect actual &&
-+
-+		# Modify values so that they can be distinguished from the default
-+		git config submodule.sub1.gitdir ../.git/worktrees/wt/modules/sub1_custom &&
-+		# Use an absolute path to simulate a value written by older Git
-+		git config submodule.sub2.gitdir "$(cd .. && pwd -P)/.git/worktrees/wt/modules/sub2_custom" &&
-+
-+		git config extensions.worktreeConfig true &&
-+		git submodule init 2>err &&
-+		test_must_be_empty err &&
-+		git config --worktree submodule.sub1.gitdir >actual &&
-+		echo "../.git/worktrees/wt/modules/sub1_custom" >expect &&
-+		test_cmp expect actual &&
-+		git config --worktree submodule.sub2.gitdir >actual &&
-+		echo "$(cd .. && pwd -P)/.git/worktrees/wt/modules/sub2_custom" >expect &&
-+		test_cmp expect actual &&
-+
-+		cd .. &&
-+		git submodule init 2>err &&
-+		test_grep "does not point to a gitdir for the current worktree" err &&
-+		git config --worktree submodule.sub1.gitdir >actual &&
-+		echo ".git/modules/sub1" >expect &&
-+		test_cmp expect actual &&
-+		git config --worktree submodule.sub2.gitdir >actual &&
-+		echo ".git/modules/sub2" >expect &&
-+		test_cmp expect actual
-+	)
++test_expect_success '--no-show-metadata --no-show-diff --show-all' '
++	git range-diff --no-color --submodule=log \
++		topic...renamed-file >expect &&
++	git range-diff --no-color --submodule=log \
++		--no-show-metadata --no-show-diff \
++		--show-all \
++		topic...renamed-file >actual &&
++	test_cmp expect actual
 +'
 +
-+test_expect_success SYMLINKS 'git submodule init inherits related repository config by resolving symlinks' '
-+	test_when_finished "rm -rf repo-clone-init-symlink" &&
-+	git clone upstream repo-clone-init-symlink &&
-+	(
-+		cd repo-clone-init-symlink &&
-+		git config core.repositoryformatversion 1 &&
-+		git config extensions.submodulePathConfig true &&
-+		git submodule init &&
-+		git config submodule.sub1.gitdir >actual &&
-+		echo ".git/modules/sub1" >expect &&
-+		test_cmp expect actual &&
-+		git config submodule.sub2.gitdir >actual &&
-+		echo ".git/modules/sub2" >expect &&
-+		test_cmp expect actual &&
++test_expect_success '--no-show-diff' '
++	# Adjusted based on "renamed file"
++	sed s/Z/\ /g >expect <<-EOF &&
++	1:  $(test_oid t1) = 1:  $(test_oid n1) s/5/A/
++	2:  $(test_oid t2) ! 2:  $(test_oid n2) s/4/A/
++	    @@ Metadata
++	    ZAuthor: Thomas Rast <trast@inf.ethz.ch>
++	    Z
++	    Z ## Commit message ##
++	    -    s/4/A/
++	    +    s/4/A/ + rename file
++	    Z
++	3:  $(test_oid t3) ! 3:  $(test_oid n3) s/11/B/
++	4:  $(test_oid t4) ! 4:  $(test_oid n4) s/12/B/
++	EOF
++	git range-diff --no-color --submodule=log --no-show-diff \
++		topic...renamed-file >actual &&
++	test_cmp expect actual
++'
 +
-+		ln -s ../repo-clone-init-symlink link &&
-+		git config submodule.sub2.gitdir "$(pwd -P)/link/.git/modules/sub2" &&
-+		git config extensions.worktreeConfig true &&
++test_expect_success '--no-show-metadata' '
++	# Adjusted based on "renamed file"
++	sed s/Z/\ /g >expect <<-EOF &&
++	1:  $(test_oid t1) = 1:  $(test_oid n1) s/5/A/
++	2:  $(test_oid t2) ! 2:  $(test_oid n2) s/4/A/
++	    @@
++	    - ## file ##
++	    + ## file => renamed-file ##
++	    Z@@
++	    Z 1
++	    Z 2
++	3:  $(test_oid t3) ! 3:  $(test_oid n3) s/11/B/
++	    @@
++	    - ## file ##
++	    -@@ file: A
++	    + ## renamed-file ##
++	    +@@ renamed-file: A
++	    Z 8
++	    Z 9
++	    Z 10
++	4:  $(test_oid t4) ! 4:  $(test_oid n4) s/12/B/
++	    @@
++	    - ## file ##
++	    -@@ file: A
++	    + ## renamed-file ##
++	    +@@ renamed-file: A
++	    Z 9
++	    Z 10
++	    Z B
++	EOF
++	git range-diff --no-color --submodule=log --no-show-metadata \
++		topic...renamed-file >actual &&
++	test_cmp expect actual
++'
 +
-+		GIT_DIR=link/.git git submodule init sub1 2>err &&
-+		test_must_be_empty err &&
-+		git config --worktree submodule.sub1.gitdir >actual &&
-+		git config --local submodule.sub1.gitdir >expect &&
-+		test_cmp expect actual &&
++test_expect_success '--no-show-metadata and --no-show-diff equals --no-patch' '
++	git range-diff --no-color --submodule=log --no-patch \
++		topic...renamed-file >expect &&
++	git range-diff --no-color --submodule=log --no-show-metadata \
++		--no-show-diff \
++		topic...renamed-file >actual &&
++	test_cmp expect actual
++'
 +
-+		git submodule init sub2 2>err &&
-+		test_must_be_empty err &&
-+		git config --worktree submodule.sub2.gitdir >actual &&
-+		git config --local submodule.sub2.gitdir >expect &&
- 		test_cmp expect actual
- 	)
- '
+ test_done
+
+base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
 -- 
-gitgitgadget
+2.56.1.5.g155936fbb2a
+
