@@ -1,119 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794883;
-	b=C4jl5LVQBsXEIGxhTywxUgD3E5e7G7u7XmQsS9II66v8BAikkMZ/GAP5pVq5pYdAhVV4
-	 vS3kCM9wJ4A6bSjJ5/lXsae5yRr1Gb7J587enkr5yNLvpubqHDLVMcD4MCArmze1fv9ro
-	 D9Af3dY+xV34bOjdt/BiDRrwbTXRHGOxf8RjjAv6xLJlj7td0V9VdElg90qharGq5lAyw
-	 1QThW3GomqcIgE2T7gL9ulEYY2UjQvhYmxfr7UlaexbVRpQtD1hRGnw6HPflUYsjqXIGJ
-	 k2Dqw1v9xP+/XQ6HInspYzsDOXlanRvOmk0ceQYYBE2d4Ztg/0KGeZxi8ezCU3L7WQw==
+	t=1796795137;
+	b=EJeSEQQaRVwKD0Pg+W/aXAQ60M/6bK4Ad87bqQVrfIF43grY6aNdVrVJXDvjsJ3x3cpd
+	 SKHRoWXlYh8bj9JmLZISjbm9q1lOaTRGdKPPqvgpL31ioYX31xXnyaRFm0x5gRzM2ikFb
+	 8t5Tqy6Anm5qXNYDKQR6vJ19kYu9BMa3caP0eiUpVkgW9QEzMKlzFc+ckBqBuUD20YjQL
+	 81yDSH74I0USWvar5ICC0qZvFKqzF/D5WTmktJ+hGivagd1fBNczTU/HeuypJOOTFGkRH
+	 gHvwTHLiixyKe1oLLihVvOp69dXpKbrVD7+LFT3UiY7nyqt3xMl/pL0cPUNbZ6dGsng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795137;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=Uo3QqQrGrqFoBTdkH02/7fnuG33Z81mtd2gKKBHvsIQ=;
-	b=Zm8TFQs3ughal5tlDT0vMd0q8jl2fKKRGe4mQ2lQMtiZsUabstgeAHgQh0LECNeY4S/3
-	 sDBrkrjSuumDRE26dtbYoE0tBtWLb5GAHcVcui/O3qx9i6/55YvIfwFxYClQOUPo/H44p
-	 SDfr7qnv0hkOLi2FX8QkfYd/YAcQuGmNjj+L55w+qQ+5krnuXCPjR8QPDw7aHzwPxvDl5
-	 exYECqamb38eB0k9p3OtyjHqExhffgzo3uczpN/vvBMdTms5EbBM8Z7Ry0uhr4rWskerU
-	 EfSNEvKm2gjro7vuTr5oDVija/MdUc0ja3Yv5Q5ouOGU1yH5+Se3F8lefjZbjS1dGoA==
+	bh=QlUR9wTgMdC8uWjYT50/6I1wLg7DK8IPvuCOwzatPBM=;
+	b=AsxD6ok41JNVnN6bG7EoiuRAwPSrE04h+7WP9RHxsA5lSmz8597IVQOyjo8rRnHHXqak
+	 YDrXJvvrWnWO2n6VCv1n1h2KtSZEIkwBMRMW/BQY01nTYhdLaTRTTeopMZQgvcnrjRLV+
+	 MDnOjmQLGTBI4hbaorCEXAbBgtzmNElIB7Ye27BJIQYZ794bjZpgO4WKKg2UXvxbEtcQM
+	 KzmHWDQd17NQ+0EbDeg3vKxR/2J7OxGIQ/BuoNHgOakyG0J4zfG+4EfaZpLv5BxFQL31k
+	 NS0UYOm0XZWzpAsQNFyhusIj3BQz6bS+GewE7iRGZeeHCBttVbopcynNkoT1JoVbngQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=sU+cXI95;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OvFME6Zj;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ZrhZ1I1J;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i1jiUbwj;
 	arc=none smtp.remote-ip=103.168.172.149
 Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F8606A32F
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 05:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96F8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DB8606A320
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 05:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48DB8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=sU+cXI95;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OvFME6Zj
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id E4DEBEC01A2
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 00:41:21 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ZrhZ1I1J;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i1jiUbwj
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 653F1EC01A4
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 00:45:36 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 00:41:21 -0500
+  by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 00:45:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796794881; x=1796881281; bh=Uo3QqQrGrq
-	FoBTdkH02/7fnuG33Z81mtd2gKKBHvsIQ=; b=sU+cXI95KDz0lssGrsW1n3YZiX
-	Kz2BjsFpNPV/HGI9ctLv7J6iuDumEKxmOVL8MIYuK8PbNx2bCCpRuKDwF2/Djzy2
-	Y7oCIikrZoAFYbjlwDiPSuTKuIJcZBcpsZyDZD3mHUi5ESfk7vsS2fwTiA6Dd8ha
-	xhGO4t4yGYOewe4eMvehi8KEC/XmWItF0EFku74Y8W3Lu3X3g0lG60Ifkp65hIRo
-	hsuj83Y49R3jU+rEjVrdYXxhhvrRO5ecgjZ8RXscDRW/Ob1woQSHCEkuULq5ZuyX
-	lFnnT+Ldafpd5D1v5GsOXiGbEqlqjGhzuUduOXeGAbsGdiq/WF0mXXxCzb5g==
+	:subject:to:to; s=fm3; t=1796795136; x=1796881536; bh=QlUR9wTgMd
+	C8uWjYT50/6I1wLg7DK8IPvuCOwzatPBM=; b=ZrhZ1I1J6TfBFpeER3Vj7r64o9
+	8WaFD+2gApavNklVlUmqhMeOBJY2t6Yr69LM2UHmpmjC2MiLU5OF/mnAGIGyP4TF
+	55aBlzM77H1sS4C1rgLK1j/ymuSPyCFLSLs0Nf7KMRWTg/PNutykgVRODfBBqeyx
+	YSsJYeBZJzUIH8Dq4WxJImdytKzol2iG5z+W0Y38N9dE6dL0UYY3TAc+Ofh7iYca
+	QvRzobnwemhU3LZfFbiTU9SwbY6bZ62lameKqdYborqYrCG8widYFeN4RzAqlBrO
+	2fk/2m3jAQ24phv4MlS2KlPHq0Q+DTTl/q8fOQeHg0+3aJmTQEqi/J1K1OAQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796794881; x=1796881281; bh=Uo3QqQrGrqFoBTdkH02/7fnuG33Z81mtd2g
-	KKBHvsIQ=; b=OvFME6ZjT2NGVRdmLJCw+XgkeXyQo0aRPK0b8VBXLHuiIE6qsuw
-	l3pcy4STO3jyXgI25umwVJr2VxLLven/D4wdWliwRS05SqFKNZUcWALbY0wcT3Zs
-	24eUlYFmpO5gx1QSOAh9Bg9frCzwbH5QbRm4EnTSt/498ABpZALLUfgKDhBwcRMy
-	VgbyyskfQF+IYLJs2Qt26dps6i2xoALnMm4fyKd3UFXQOn6Beh7G/sGA0O69Q7hH
-	SlxYFxc166HxhDsYEBCt/HIfNzOn5XCwuzMMCcCdNMOFo4Pv3m6AyMGXWq2zLE7l
-	1cCmXWNlipz89+xP7AwwgFkXwJobrC3jXkQ==
+	1796795136; x=1796881536; bh=QlUR9wTgMdC8uWjYT50/6I1wLg7DK8IPvuC
+	OwzatPBM=; b=i1jiUbwjWVRR90rBbJ9iz66xoDY3yCashqfa0m0dqX7UM9DAw7l
+	fnWbCpm9b/tZNtffdv+ov4Rw7lT5MSsEMaBJqZjuWij0n16iN3Y4V8ctmA1ohOD3
+	bONHDDTmJFXzfP1yh/AyUfZdLwY3wKAdE+ZKjAI3BCEedIri62HlPQb+f9akbwHO
+	wFxLaoSIAWxFMS4BPtsxN5AQymRluVWDnZjeZz6DeqjTatphgAOCvxODckeKAWSW
+	7+eI/FPMtaVoX6izoBhZUVmgmGAT05JH1IdnpCCRUWl62KoooYL7Lbib553B8o3z
+	gvNkCA7wQGGC6/An7htiG+n3WGZVnGZARJg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796794881; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796795136; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:fGl0xkwPmZ8at5CL5qY/IT1ljSHvQkgcAm8hCFRGTo2F7pw
-	XH8GOdX9XMKq0xTR+uxssUQ0JQRIM1jd/08cPR3TNZKJCBpamMIQTlVmOJtFAFpE
-	YjARijOydmYCs28Ra/VYYrSxefiZFGC6RafNQmFNA0qMfDBYwl31ajFmt7yL7wL2
-	ZZquJMzcUJayg6gtgjSwTTsABbm2Tkip3ht4keBfaehkQgGC9A7F32+wZ2H6Sqi/
-	KJhmXv2/uLJygI5OJlA+FHYTFRDIZEsu/Fwn6cWz2MIKypF7JcVn1D0Lpzc0eGZw
-	woUK703xYemq6ucZrln3Li2tSzdjDz2Nl7ZlfAw==;
+	s=fm3:rsa-sha256:iPDpkazG8O9J/ZvkeYdUQ3W6zanhHSbcppwbNT1ywe4bq5K
+	VkTCKNrwheuMzBk9CHAFO9fR/wYwHc3txNplndSwsxCpH4lZS8zq7pmgYQoAw+oR
+	rg5FVG+W2wJkBiNnmhe/lm+zBGyj2gjtokmnldJR/wzh3dZsAAMBSh+EOqMzoRyO
+	0qdo0snY9Yy5HESbless3+A+b4BR2r+dW3Yf5q955vPqTNxBhdrvZNHIUFXZMpIZ
+	owWwD5xu0VWnkGRxzxG/+fv4SxKhikbUS6Z76E2RyaZ52ba13lgNdHeiJ7pJHWWM
+	qXn427s8k9CFqKMMNoElmYaEklYl3AmbRPQFHGQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:FWtZloqhdmZsUkD6K1zPdb/+kyU6pXk6KP7QCvndhe8=:lCe8IZ7wInlOvOI305MG2OG1ZBDgz8Vgujho8OQnEOA=;
-X-ME-Sender: <xms:AeoYa2OuEXO0SIcMfgrUFnHJR4ZhW_dSyiyzcbrWTq-cgCvMRnAZWw>
-    <xme:AeoYa8YpSjCjabOwSw4tn4upcKeV-JPW_wfRnKMY3rJpP7DqYfW79JVwmcuoFCDIR
-    WTPfYfuOshPoEZDa9UREujw9YHfgjzAJ6gj826jGapcBe25m4FNgQ>
-X-ME-Received: <xmr:AeoYa6q1IZw2bWlrhOcdJMlNDLC7FEtEfvoen1Ck27kXGFYhJ5qziKyIr_dQOkX7p0WCAI74zrZbYst-_xZlMJB-U3HwhOp1f50a>
-X-ME-Proxy-Cause: dmFkZTFm/5EOKx3uDraRHHiqaAYA7zOVEC+dZh8e4QFbnjRVSVyhSYvGgilRtr9lQvp0gi
-    +VM9Z3ucdkQtdzvd5HyjngUF/pOnFbwfSZ6qIuIlmTNjQfRuWNaivgst7Lsdc2xGSEErKv
-    rMIzaAlHtQAZ++9AIA7LH6lbEEIqYojsMLyMM91BOm74gcvzQECkoUW/bmnvKZd+C5g5yI
-    jyWmZJ8Z0JQeLJIxyVOD3nAbzf8zeG1CRIR8I4WT1jBmTNCUG1PS/a7tv9ZpYAyKYZaUTj
-    zmUXBroeHo9JEkhijLqQhrgHJC6V2qxJqj6j4nlg6hWhE2iIGH6+v1gfflWQBxMpHd2hQY
-    UPtfWwvJ+P0aCpzBYHOS8YwWhmPRQ60I6OdjNHEaOX372+Tu217vDYBNpuK5wJecQO/56M
-    yrE1PlOMbqrJgHZDoEl2G+sAr0SdfdONyRKTLaswh41TKvEOrD7rAlsKo2GxqwsFzAAD5j
-    zKcDYQnkvwf2yb7SyMe8GnQSbGlDccmrXT88ucSSpGJmsXBsIrZEpJ8lEabWnJysjGV6po
-    VSDaHiCqKaOuPF/Gb6ZAnVEMDBwqmMmF7Qlxsorf9qkzSq3iEXg0CNJs7PUQzEypDifDYV
-    j/qVUdaP3gJttiZD4J2yBaFwLfAYh0jHP+aI5FngK9v9UbxChdJCkNj3dusA
-X-ME-Proxy: <xmx:AeoYawaZE5FNPfbW0auutjmZTV2jTLQVYNTmA8hMcka8iw3IGdXbLw>
-    <xmx:AeoYayQHvRD4phu4HDHMke6bSWnVLlHeg-h7bISrYrqo3wIDU2JrWA>
-    <xmx:AeoYa37jp8weYv-yf7M_4FWdM1PtKq-hF3shjjsu06-Vgk3sE7b-qA>
-    <xmx:AeoYa3wa2mNTaOxju7qRRFS_fCKXxwRgXwagl3dE6M0f8p8ke3uiXA>
-    <xmx:AeoYa8CvR1qt03EQISAEQUO8RrhHH1ktU2qFJ38ibSjc8gMHuMgFVZaA>
+Message-Instance: m=1; h=sha256:/rwKNSFLkYVoEhD+7Ph2R3DI9rbAU+eo2eAl0asb6P0=:A4ecmR9PmqQP7BNEZUgXxnXfisrKhadEyDsjFFSRn/Y=;
+X-ME-Sender: <xms:AOsYa8rEEsM3pedhKbt-a7u5EgTAn5loSkczaM3tnHD8sNnJUB4RjA>
+    <xme:AOsYa6E91TN1xkyCQSoNOSVna3GyprRA_VKV5PCucMTZ5EwoUCIcbFlOPFSlu13Sn
+    1CyNtuPV0roA5iS5gpHcrusUuJ_NSaLHC4eKA_24B8RXW0sA6PVja0>
+X-ME-Received: <xmr:AOsYa-nrE0qUf4pY_sCuckR1Tsg5dFxLjwnC3mBRyIHNgLHva10A1Cq5dbhLy1VIsyvTUc_EPckUfO8Ng3sraVz6QUIPm4jN_TrM>
+X-ME-Proxy-Cause: dmFkZTFyIhh0IUe/384luNz3HBfq4v+pK6JOhqaIG8EjQdqoQkidcLx/SeCJnWycugg3Bq
+    Ysg0aEjJATJepVzyzzR5USBW1SJ0DuVT0sipQYDtMWR8NISYuxMW1UK883VfD9onEDifHN
+    ILlvGQkOrGVpsN/msO6LFPYqs230s+uMQ06K8R26KdKC5uRwmOES+P/7w2ljbpvYPu70dt
+    oISRjIe4CctEaLRNCc65ukToZ7PK97hPKK271G/KZgiM0cBcDmR4H4g4H3KvsOnt25Ijwl
+    w1ViP2C7jJ5JBXww+AO4Gh2CaegkcIFu99EcdW4ZmjZ3IfPhMLm6nBWHyNSRkGGY4adoEr
+    bxZaxnksvg5zrs0JFpjNUzNA/jH377LKujZG3I440Y8SXJXyG1zOgAcmnfggBm8hXaTrFX
+    TTBoUfFyCLj0Da5xgXgt2ddMAY/yoIhUjda0WbeQfYMTMg+Vx3z67b31Uw+rTt2o7BFha/
+    Nk3mTyHBGHAQxDEiAVrS7qZkXaVynXvG/Ft7wFvcbOMn7Mi6n0/R1JDSlBBDpuahCEvIC5
+    62QH/dsvGv+42kgQ/VbFjxqsGzX8qSfvVHJPU4aqBPHC5UKYCoBujjgd4rmbX7gSuqWNeb
+    chUXmPeTnVaTMTiYsmCuP/r9sG0olQGIs1BbJeT3bnFiqr2f4aE/eYWIVQfw
+X-ME-Proxy: <xmx:AOsYa9lLBeLiz3cWOZ9e5o0NnTWKW6fLcUKirp7xD0XcHf0dbYcHYQ>
+    <xmx:AOsYa_u804JZp4J49WN62OraGyXLvf2m4BG6LjOKS2JAHDJ0sKzPgw>
+    <xmx:AOsYawl65tviZEL96Z6pc2-H_h9mYovtGCTUJlcRWZ4SB_BWNw8kFg>
+    <xmx:AOsYa6sV5W6axynYkQqL1J0cw0T99FCuOkeFAb4G8jcMMl13zqo7VA>
+    <xmx:AOsYayHbmslc0Qms2QU9F2qZDU0QMMaRdUJ8Ol1l2gmp6uHgL63Rk0W0>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 00:41:21 -0500 (EST)
+ 9 Dec 2026 00:45:35 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: ocampeau <ocampeau@proton.me>
-Cc: "git@vger.kernel.org" <git@vger.kernel.org>
-Subject: Re: [PATCH] receive-pack: run receive-report hook without a
- requested report
-In-Reply-To: <20261207185818.55404-1-ocampeau@proton.me> (ocampeau@proton.me's
-	message of "Mon, 07 Dec 2026 18:58:23 +0000")
-References: <20261207185818.55404-1-ocampeau@proton.me>
-Date: Wed, 09 Dec 2026 14:41:20 +0900
-Message-ID: <xmqq1p7rui2n.fsf@gitster.g>
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH v2] ls-files: clarify what --error-unmatch matches
+In-Reply-To: <CAFsHQ-a=jtgm3pftctNvMgw3Kv_CrsbcSVV8wZd1qhvOZaysEw@mail.gmail.com>
+	(Christian Sagstetter's message of "Mon, 7 Dec 2026 23:33:13 -0800")
+References: <CAFsHQ-a=jtgm3pftctNvMgw3Kv_CrsbcSVV8wZd1qhvOZaysEw@mail.gmail.com>
+Date: Wed, 09 Dec 2026 14:45:34 +0900
+Message-ID: <xmqqwlpjt3b5.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -126,35 +125,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-ocampeau <ocampeau@proton.me> writes:
+Christian Sagstetter <christian.sagstetter@gmail.com> writes:
 
-> git-receive-pack(1) runs the `receive-report` hook only when the
-> client requests a status report. The hook runs after reference
-> updates have been applied, so it can observe the push outcome and
-> adjust the report before it is sent to the client. When the client
-> doesn't request a report, however, the hook is skipped and cannot
-> observe that push. This is problematic for hooks that need to act
-> on every push regardless of whether the client is interested in its
-> result.
+> The manual and short help describe --error-unmatch as a check for
+> index membership. With --others, an untracked file satisfies the
+> check. With --modified, a tracked file with no unstaged changes
+> causes the command to exit with status 1.
+>
+> Describe the check in terms of the paths selected by the other
+> options. Both cases are covered by t3005 and t3010.
+>
+> Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+> ---
+> Changes since v1:
+> - Use <file> in the short help, as Junio suggested, to match the
+>   usage string and manual.
 
-This sounds like a typical "I am running a hosting site and I want to
-abuse existing hooks for my statistics or whatever purposes" feature.
+Thanks.  This iteration looks good.  Will queue and mark it for 'next'.
 
-> Always run the hook after reference updates, regardless of whether the
-> client requested a status report. If no report was requested, the output
-> is discarded.
-
-Oh, how wasteful and selfish ;-).
-
-A separate and new hook would not negatively affect folks who want to
-push with '--quiet' because they want to skip the overhead of invoking
-the receive-report hook and having to wait for its completion.  If the
-"always record what the push did" process is heavyweight, instead of
-having everybody wait, you might consider backgrounding it, but I assume
-that the hook writers can do the backgrounding themselves.
-
-If you really have to change when and how the receive-report hook is
-called, the server operators may thank you if you give their hook a way
-to tell if it is invoked even if the caller does not need the result
-(i.e., 'push --quiet'), so that they can avoid the cost of generating a
-full report, yet still record what the push did.
+>
+> v1: https://lore.kernel.org/git/CAFsHQ-bMu=9X=j7m3rDm6y6Ax4hxN4vYV2eUoh1F9Lx5HebpVA@mail.gmail.com/
+>
+>  Documentation/git-ls-files.adoc | 5 +++--
+>  builtin/ls-files.c              | 2 +-
+>  2 files changed, 4 insertions(+), 3 deletions(-)
+>
+> diff --git a/Documentation/git-ls-files.adoc b/Documentation/git-ls-files.adoc
+> index 14ebad8b71..87b3b7f5e3 100644
+> --- a/Documentation/git-ls-files.adoc
+> +++ b/Documentation/git-ls-files.adoc
+> @@ -129,8 +129,9 @@ OPTIONS
+>  	in each directory, and the user's global exclusion file.
+>
+>  --error-unmatch::
+> -	If any <file> does not appear in the index, treat this as an
+> -	error (return 1).
+> +	If any <file> argument matches no path selected by the other
+> +	options, report an error and exit with status 1. For example,
+> +	`--others` checks for matches among untracked files.
+>
+>  --with-tree=<tree-ish>::
+>  	When using --error-unmatch to expand the user supplied
+> diff --git a/builtin/ls-files.c b/builtin/ls-files.c
+> index b044520f9e..1ef77b59d1 100644
+> --- a/builtin/ls-files.c
+> +++ b/builtin/ls-files.c
+> @@ -651,7 +651,7 @@ int cmd_ls_files(int argc,
+>  		OPT_BOOL(0, "recurse-submodules", &recurse_submodules,
+>  			N_("recurse through submodules")),
+>  		OPT_BOOL(0, "error-unmatch", &error_unmatch,
+> -			N_("if any <file> is not in the index, treat this as an error")),
+> +			N_("report an error if any <file> matches no selected path")),
+>  		OPT_STRING(0, "with-tree", &with_tree, N_("tree-ish"),
+>  			N_("pretend that paths removed since <tree-ish> are still present")),
+>  		OPT__ABBREV(&abbrev),
+>
+> base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
