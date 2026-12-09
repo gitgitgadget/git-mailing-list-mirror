@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796852674;
-	b=LdR1oqa/Vd2FyB+V7yTNnuEl0ZolDr0XcbtspPHPOMuPxcco06tZuavKWoPl4IPjNR/P
-	 S/vQAEuTddx7nivupeWSl1HwoszYwc6PxZEeT8wctjGaVz5tEvJq7lbZKs13v6cp8r4K5
-	 AgpbEFX+Ech1IxDBYWSUWKOT0WsRIjiWeEMhSxCeg0y6815cdk41fMyww2/BvJI3wcBtb
-	 0+jl4AXu/OskBm9TCehlzf3yMJqhugn1PDmiW+rUiG0Z8oPIipJ6ZQpxfoBOtPk5lInlO
-	 byL2d4ojMo31kxBPdIztCerMkPlv5H20LbWyyxD0kpDLQ1ua4xWW6CTmdGpr+ibmgUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852674;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796852773;
+	b=WK0CasUoJh2jXaFOTOw0EEL8hiHxlTCexa7a7Tn4Fe5Soq0JTEzP1rD5V0u882pA4sRB
+	 2I42MiUmbzLHPih16KfIuWTtmZ6Kuglw7uX8QTwZ++5nHf2m8lj8B/XT1DSVIN2saCzfT
+	 oAfr1DSfZcaotzlFLmMVx+F1OZ8hx48+VlfJaiRKu3wPjgdn6G0eQmukwnMQEC6nb3ced
+	 2vB1ZG30rePqkpAqK5HTBhyu6Qt9o27O+QeFyoBBDWNlM0lKrCo+ymgKHPfCKhH5s7GVA
+	 SbffQt8XSUXivRYlbxUrEmtZf2c0SHsX8L0yuERps8RMNkhU8Je80E/rwmh6Y6wNNaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
-	b=OEXA22Co5llCX45Sk1R735ZwZHK/gkCOWv/513SP9R2+VuhtU1Pf13H9hE7lvOOt31bz
-	 xpBxKQOcAsQijewh1duF62trHhJgDh1FAfKoe9zz3diVdG3U7fclxeimQMEk7XrepAOYv
-	 rtEuRUlZY472EJRdeDmQuR77yzIW/8oidThBPV5Oc8G/cDJ1toFy6xqiqlwPts7N9r9v4
-	 ypH+igBKNqVuQMKivvXTZBInlTCzclsbCdVfs7uWuyiDKXxAJ4seXagMsz91XQ76dKWt9
-	 O6DceH3aOkAXseeN/GTpD3JZY26GcoNDYaSOzc/zhdeLymjyhWp5d+RoX8dmgz4zZSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6h62A/eyku+6ltAXmQoys2qSSBggYmKUwjnzcs4G2XI=;
+	b=fkJY/6a7qt+Wgx3lkjcZMzj/oRwmoIw3cUCmG7sATsJkZx44h3F4IQ3xTgDrhP+pR76D
+	 Jtsc6xxchlsH0WIkmIji1D/JZM+P4snDtIRpHWwO4Mt8eobE27ohDb7WGXFAf9bmr2tP/
+	 01Mr0uJb8Gj+nk24wxdcA+D2KLe8JM3IsP/rdaBIsdbXW0CSXInz+bIIpNZcL36dYMcPy
+	 52wDY7cDnNFR6I6Ev9QItFspTBJMf+bTE6yzKHWIftdZL0Ddk81++f2jidrl1ARC+uPx8
+	 8VLe7hgt+8mI+HRzOkkzsBlmlTJsBSJhwAp6gJ4+A7cZtPnBOVHAIpc7DuZQyWQTcGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4LyLK4X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQDQLpQi;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E22606A31A
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 21:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E22606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F69606A31A
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 21:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F69606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4LyLK4X
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92123f02faeso12831176d6.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 13:44:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796852673; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KGYFvL4/8qvkln8l2ldehRZPru5VTBmBJaLAasFS8w+T1JCiARj/QIfm42knzKSv7h
-         S5N8tG9KdjcjFhSnpVVflqUUXtPX2C83K8k2eZwBpdYK/1UL3oYZd4ozeAr46XNRaG9N
-         pJvpsZlya3hULL/jhoQKQx59doTrkTzr7G/3R57pndWzQ0nH4gMDkEABTbIWzFqhOrSX
-         9SdNQ6WXBOVjwciPU3Rfsl4Z9YlQtmqblpX/7JheT7j83CiZejVEeggSRL3xAOnwfCWP
-         qmh4Ng2sgJ8FgoZmHWYSlR/aRXhPn0U8r6+pdRuXGj+1CnCQWTwNoM/xMxcfE62epdoJ
-         nQeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
-        fh=u9yfyCdmCDJbmAG+N4r35wjk+9ndIpmjJZUWoyS41jM=;
-        b=NI5HTk1BQsmzgRM7VV+1EQq50PAMQXimIzee166MVRpC4T8hzxH0t1JpbQ3R1KG1IS
-         hZ+48FjX6tgJIWD6/YKgSktN8ahdZK1+p5Fya2iJjOjml0RELQw1EH/zZ4Xki4SiVb6k
-         rvgtkXhY5fw8/hxXy4mY5mJPTP7ClWOZeWYILfMHKvZB/f52v2QaKNA1xT02An9DX8T/
-         We9Fx1aq3WaPF0SsgSZQ+tVv0tS0uPJw4HXvwk+6Ahf/zLkk+vZlbr+d9T/gtZ66jzmF
-         7ysXOT/8jVaORm38Q/TFudxVpdcC/QbJ7ba/XiPleFOiqf5KC/Xbu1wPVk5o3hDhzO00
-         fTSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQDQLpQi
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8643e92736eso720872a34.1
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 13:46:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796852673; x=1797457473; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796852772; x=1797457572; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
-        b=t4LyLK4X3kYrgrN/PIwovQ37N2KvVWKTuQJpu2HtjmF8DNK/s6WPgQrGm29ug8frpj
-         vh7tn5483De12SrutGkfj9EVa+JlUtOLv6TyuTrPM2MrAd5W82EkgxnPeDuMBkL5ai/4
-         e8XYM6vDvkrwOjEd50j2NBPW/f+mx+BRrgZsIX1rydUIWjBtA5LGRcvOrFTbcpWpl1mc
-         /xs1g1vCTtfeexy7RQk43yha4rU291UD50SgMuemIKx7UtVc2ZJ/ec1q1ud4XOThwmy7
-         ZunmqX45n5pO3HDOYo4jE0Uc4oyMCqkZECEf80+DxJpehWJZ6GUxP0l45ldAoqazG0kV
-         o+ug==
+        bh=6h62A/eyku+6ltAXmQoys2qSSBggYmKUwjnzcs4G2XI=;
+        b=wQDQLpQiM84Cdg/r0OpGBEFpdnqscdC+TkITW0sSdHfMcqWPVJYbCXy0sx4ZvWBUee
+         fp1iwchAOMGirRtY1/+sKLneGo3L30JxPwxRRjAypsSyrAqy93vNzxJIblM5dh+OmtO/
+         dOvIdr4r4XIyDTahNAelgP82w80XAJPG/88nwF9kGTmwz5yJuCI3fZuasqCNDknWPbbH
+         aPUhJztv2OcFa/nqiHgJtq2W10NwT1Zall/V5v+PJTUuVxyvOe+JOPgtqe09mrdILXor
+         F2D7j+86Opz41VD6DrMYwEOgEDNHcHg+dQJvwjWhaC2azAgGD53hTmhplscQFyrRFaO1
+         52/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852673; x=1797457473;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796852772; x=1797457572;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
-        b=HRc2Zpq8oVufVlQTxIUZgaE6KX7vIVuUMP+B2JppbWGQQFkH+FyZbl4iqDifbUhtnL
-         jMbXiOD4Q3MueZGmIe0q+nWsvx3b0YohOxWj1uNiZT4PxspkTq9ctf6llBidcW8NPcIM
-         42iOFLs1aPnxslNP0mePxhq132lwdu7YUQfqI7AYhc3ACBXAptHnPDwjbdTJjWpyAd+p
-         iN+Xp/ICwuINKdpauKYixe6Z8sc1qIAmiiLWnhUjJMnkKdjL5H5vnevVz9fi9vR5Awb3
-         kEIxOiqIzXz95sNvg3C0F9zwmwzBm+D/SeVz3jzMOdfyFpDTDYz/cYly6jgJXxICeZop
-         XIsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHw+99ARY2PLos5jQzKQNw39MOD1Pc7ihWRPPwD5AV9I1IbfFwpEX1MdFCrMZa+S2xioqk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzGy//kf/48MnQ4ZKn0ZsWkllKcb2zCmP3nMY7ft95Ddc+vSx6
-	dlw8C7Jl15gDdvn+a2AzdWJMe1251dIl4ji9N4QvfqXXrpUTaP/hnCsXQAvVx2QvcGErWHeJ04W
-	V7Cv29zlLPnhGEsWAe0006kFMW4RrTnah/+UcjwE=
-X-Gm-Gg: AZFdTZcLOH59bhac3rZ2CH5GLndscEMjiEIImEmrRSWC3xyyGQV9+N3UhfcFMgspaMh
-	C9y98moLhRyAVvh6YDCDIdAMbDNe1dse8v0olZ8MRlcILoNZRaR3BUvjhzKxZqei91DImXacCyQ
-	wPCzFrjBOBXuUMUXS5JBTKzuq8qkeBUBi1/AZ86itt6dygVmUtIfND6jNnjSqeql6PtW9/mxU9s
-	eoH+ztDyvkvOIjOfrOQl3ykHKkIgU1m+wQARturUZq/q/MeVypIn9vBs8OeIWRAW0H66Imvep0o
-	BM2X5WUv0OiR7f158tlGAhN+uManXpAbxmcaKQFFlukaegEXo2013Q+kHkjTOTP4dljJtnVmZqW
-	uaIWII/2Rwy9+yXqojLHA/s47QUWyuK79C9vG4c17dI9BWU9w2I9VHk35UnOXqeLqrhKP4c0wyK
-	0trIhOg4tdLZPabAq8R5T/+uI3Pg==
-X-Received: by 2002:ad4:5747:0:b0:91e:a840:6931 with SMTP id
- 6a1803df08f44-923c372e40cmr65228006d6.58.1796852672898; Wed, 09 Dec 2026
- 13:44:32 -0800 (PST)
+        bh=6h62A/eyku+6ltAXmQoys2qSSBggYmKUwjnzcs4G2XI=;
+        b=p9mNowCOpKCJo+8o8EiqNLxyX3RPM9yVuCxfZHsPWUH1D0TtIz2n6NQijgiwbrx/rs
+         HP9LHoHi2ZnH9H3OOjJds5ApIaXEP7bYJoTIC9egnrzbLUH71qDTS/tH5POcP0NeFFhc
+         Mh16KwjS0D+B1FlGDncFXA39eeIRDk7cV+DDl0aFXbH0srChryqTW5m5gZlYnul2BfAC
+         DhdW2Nkf5Qct9nKnFH00OiWQkB1BjXRhxb5wlvXDSRNZvU0dmuCisE9LkSzQziOQ7x5x
+         vkkIMsGqU9rcQvxrZdeugEPZMz7z8uIfrtBNI7tfNq050mIvvPahke51Fj8fLQZAKmmf
+         PnOQ==
+X-Gm-Message-State: APuU4Z9zExMO5lWcPCNe+vnJwvePPl55Cyva3KZ+kKeSY49G9VJBle1f
+	eYd+bv1ARE77PynJQbHHJaQf837Rq3qZAf/2nrcvyNkFjldttjWspakTAtM74g==
+X-Gm-Gg: AZFdTZefetuHl0EIhJfOESIjhzUDt4aMG0jeVncLy5kXYEkqnP5r5oGBuzjCqAcy3xU
+	1xYke3MrRcMv/x6R3kP5VnZSawhCdw2ONcEpELqvISfk7dJugtnWlgZTAw9j+YN/BGlfBBQ1fqD
+	agLCqbFf/e90xEuRJ2c+pr4T4UrWYAXlnJv5GuHQHa6BKFO5rRzazyl1UulNJx5FKjX2bskuUk0
+	EUUE0hsQIBjSH14DiU4evYvI9PlS2hjnaobbEEpJWqU2xVdbNvw61SF+5j614Zg3H5t6TYPvXcO
+	pE8NfZWpT1dn9ygbJ7s0u1b/yaw4M2i4Mi4TvscLMYLzKZE2Rtqga+sznWiAWjz4l+g0mm0k1/l
+	uucjZOyCnDt3J4sPLYsWde207HDMe6iVlKQcQ7aPEm1AZHqQ6GcqgH/+fT1jaVL52ahaJ5FMaLy
+	RWVZ/T56fwRCT6ZLoS7MenmAoMqRhnK1gLypWWueIWFIEpnncA2DTGjctjHiQgZGotRq2CFPPpW
+	NlIRGMyEJrPEgiVjgucvIiNd2VcJaVURcIx45ah+kHH4tNJc+7to/1Nj+RfhOn3inLJBzkbiXSX
+	u5CExo7to9qniE/z90O/VpWWjC+mLzpa88r2aRZoLze1nT9NWs4G
+X-Received: by 2002:a05:6830:44a0:b0:80c:6371:21fb with SMTP id 46e09a7af769-8643c343083mr3481442a34.16.1796852770272;
+        Wed, 09 Dec 2026 13:46:10 -0800 (PST)
+Received: from localhost ([136.51.44.64])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9838d2sm3394409a34.22.2026.12.09.13.46.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:46:09 -0800 (PST)
+Date: Wed, 9 Dec 2026 15:46:06 -0600
+From: Justin Tobler <jltobler@gmail.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH 1/2] fetch-pack: respect fsck config when checking only
+ objects
+Message-ID: <axnJnhpv5N0e3Wba@denethor>
+References: <20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im>
+ <20261209-pks-fetch-pack-honor-fsck-v1-1-9d88085ccf7a@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,94 +96,111 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
- <005c3d4428442e930935341e246d971f0f7883a3.1795989773.git.gitgitgadget@gmail.com>
- <xmqqjyllaj29.fsf@gitster.g>
-In-Reply-To: <xmqqjyllaj29.fsf@gitster.g>
-From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
-Date: Thu, 10 Dec 2026 06:44:20 +0900
-X-Gm-Features: Aa3M54p4NQeEdk3RYj50P3ILLc5g8dy9ZocS8a1Kxm97F88QiDP0bDfeBos8Pes
-Message-ID: <CAF5D8-t9JQ7Ym45BVjGFQsXkATAog=25S36dEoobc9FVZQ=zNQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] submodule deinit: handle regexp metacharacters in names
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-pks-fetch-pack-honor-fsck-v1-1-9d88085ccf7a@pks.im>
 
-On Mon, Dec 7, 2026 at 12:03=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
-wrote:
-> > diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-> > ...
-> > @@ -1649,11 +1651,29 @@ static void deinit_submodule(const char *path, =
-const char *prefix,
-> >                     displaypath);
-> >
-> >       cp_config.git_cmd =3D 1;
-> > -     strvec_pushl(&cp_config.args, "config", "--get-regexp", NULL);
-> > -     strvec_pushf(&cp_config.args, "submodule.%s\\.", sub->name);
-> > +     strvec_pushl(&cp_config.args, "config", "get", "--all", "--show-n=
-ames",
-> > +                  "--name-only", "-z", "--regexp", "submodule\\.", NUL=
-L);
->
-> Unanchored "submodule\\." also matches keys that merely contain that
-> substring later in the name (for instance "xsubmodule.bar"), which
-> parse_config_key() then skips.  Anchoring it as "^submodule\\."
-> would avoid collecting unrelated keys.
+On 26/12/09 10:59AM, Patrick Steinhardt wrote:
+> When fetching a packfile we know to also optionally check received
+> objects for consistency depending on whether or not "fetch.fsckObjects"
+> is set. But there are two different cases here for how we perform those
+> checks:
+> 
+>   - When processing a "normal" fetch of a packfile we pass "--strict" to
+>     git-index-pack(1). This has the effect that we check objects, but we
+>     also check whether all objects are fully connected.
+> 
+>   - When processing a partial fetch or a fetch that includes packfile
+>     URIs we pass "--fsck-objects" instead. In contrast to the first
+>     case, this only checks objects for consistency without verifying
+>     connectivity.
+> 
+> This restriction exists because we don't necessarily have all objects
+> available to us in a partial clone or when processing packfile URIs, and
+> hence we simply skip those checks altogether.
+> 
+> This distinction was introduced via 98a2ea46c2d (fetch-pack: do not
+> check links for partial fetch, 2018-03-14). At that point we did not yet
+> have the ability to turn off individual consistency checks, which was
+> only introduced later with 1362df0d413 (fetch: implement fetch.fsck.*,
+> 2018-07-27). But we only started to honor this config for the first code
+> path, and consequently we ignore "fetch.fsck.*" for both partial fetches
+> and fetches with packfile URIs.
+> 
+> It's unclear whether this restriction was already known at the time the
+> logic was introduced. In any case though, "--fsck-objects" did not yet
+> have the ability to configure checks as it did not accept any arguments
+> back then. This was later implemented via 0f8edf7317c (index-pack:
+> --fsck-objects to take an optional argument for fsck msgs, 2024-02-01)
+> though, so it's easy to fix this now.
 
-I've confirmed the problem. I'll fix it as "^submodule\\.".
+I find it somewhat funny that the "strict" option is the one that is
+flexible, but the other is not. Anyways this sounds like a reasonable
+and straight-forward change.
 
-> For a two-part variable without a subsection (such as
-> "submodule.fetchJobs"), parse_config_key() returns 0 with subsection
-> set to NULL and subsection_len set to 0.  The above is not wrong
-> per se, but it probably is more common to check that a subsection
-> exists immediately after parse_config_key() returns success, i.e.,
->
->         if (!parse_config_key((*ptr)->buf, "submodule",
->                               &subsection, &subsection_len, &key) &&
->                 subsection &&
->                 subsection_len =3D=3D strlen(sub->name) &&
->                 ...
+> Do so by forwarding the fsck configuration to "--fsck-objects".
+> 
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  fetch-pack.c                    |  3 ++-
+>  t/t5504-fetch-receive-strict.sh | 21 +++++++++++++++++++++
+>  2 files changed, 23 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fetch-pack.c b/fetch-pack.c
+> index 55d311c0c32..a91fafb85c7 100644
+> --- a/fetch-pack.c
+> +++ b/fetch-pack.c
+> @@ -1058,7 +1058,8 @@ static int get_pack(struct fetch_pack_args *args,
+>  			 * checks both broken objects and links, but we only
+>  			 * want to check for broken objects.
+>  			 */
+> -			strvec_push(&cmd.args, "--fsck-objects");
+> +			strvec_pushf(&cmd.args, "--fsck-objects%s",
+> +				     fsck_msg_types.buf);
 
-Checking the subsection before checking `subsection_len`
-is natural and easy to understand. I will proceed that way.
+The fsck configuration is the same as what is used by the "--strict"
+option. So we can just reuse it here. Looks good.
 
-> > diff --git a/t/t7400-submodule-basic.sh b/t/t7400-submodule-basic.sh
-> > index 345c257829..2b3aff4cb1 100755
-> > --- a/t/t7400-submodule-basic.sh
-> > +++ b/t/t7400-submodule-basic.sh
-> > @@ -1283,6 +1283,22 @@ test_expect_success 'submodule deinit absorbs .g=
-it directory if .git is a direct
-> >       test -z "$(git config --get-regexp "submodule\.example\.")"
-> >  '
-> >
-> > +test_expect_success 'deinit with regexp metacharacters in submodule na=
-me' '
-> > +     test_when_finished "rm -rf submodule-name-with-metachar" &&
-> > +     git init submodule-name-with-metachar &&
-> > +     (
-> > +             cd submodule-name-with-metachar &&
-> > +             git submodule add --name "(" "$submodurl" paren &&
-> > +             git submodule add --name "[" "$submodurl" bra &&
-> > +             git submodule add --name "^" "$submodurl" hat &&
-> > +             git submodule add --name "$" "$submodurl" dollar &&
-> > +             git commit -m "add submodules" &&
-> > +             git submodule deinit --all &&
-> > +             (git config --get-regexp "submodule\." || true) >config &=
-&
->
-> Isn't the exit status of 'git config' a bit more tightly and
-> usefully defined?  I am wondering if
->
->                 test_expect_code 1 git config --get-regexp ...
->
-> would be more precise.  We want to make sure it dies a specific kind
-> of death, not that just any non-zero exit is welcome, right?
+>  		else
+>  			strvec_pushf(&cmd.args, "--strict%s",
+>  				     fsck_msg_types.buf);
+> diff --git a/t/t5504-fetch-receive-strict.sh b/t/t5504-fetch-receive-strict.sh
+> index 75b2b87999a..ec236e43c71 100755
+> --- a/t/t5504-fetch-receive-strict.sh
+> +++ b/t/t5504-fetch-receive-strict.sh
+> @@ -337,6 +337,27 @@ test_expect_success 'fetch with fetch.fsck.missingEmail=warn' '
+>  	test_grep ! "missingEmail" act
+>  '
+>  
+> +test_expect_success 'partial clone with fetch.fsck.missingEmail' '
+> +	test_when_finished "rm -rf dst" &&
+> +	git push . $commit:refs/heads/bogus &&
+> +	test_config uploadpack.allowFilter true &&
+> +
+> +	rm -rf dst &&
+> +	test_must_fail git -c fetch.fsckObjects=true \
+> +		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
+> +	test_grep "missingEmail" err &&
 
-It is better to check the expected exit code. I'll handle it that way.
-I will also update the regular expression here to "^submodule\."
-so that it checks relevant items.
+By default, we expect the missing email to be reported during the clone
+and cause it to fail.
 
-Thanks,
---=20
-Yoichi NAKAYAMA
+> +	rm -rf dst &&
+> +	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=warn \
+> +		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
+> +	test_grep "missingEmail" err &&
+
+Here we set the fsck config to only warn about the missing email and
+assert accordingly.
+
+> +	rm -rf dst &&
+> +	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=ignore \
+> +		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
+> +	test_grep ! "missingEmail" err
+> +'
+
+...and here we set it to ignore the issue entirely.
+
+This patch looks good to me.
+
+-Justin
