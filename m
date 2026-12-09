@@ -1,92 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835097;
-	b=QrhMXBeTRdAGBzJlPwQNzynKIEi9YDrJmfZYq3moSy+pzNWB/i+NvVL9HvhGFcI1DiVY
-	 Z7w+iGkN1D2DCcrvSbF1U5pAO0RvXtLrf6Q5JP4ZTvkC2IvHulZIn/CA5pby0q5gW9pZR
-	 CzD2lB645SYtmr2l0zdIvz3zqyGOJ+zAYiGT5cMg1zI+uCvHxFdVlRqEUBoitWfWa+Gre
-	 hIYNXw4nQq8Z5V9q8w94sk7ROo8P1H0HOngyiCFaxNmAQrTOiETvfC9bFjOO09I4P+3ps
-	 bZfWw2kHtsKlzfRoAg+vTdYuHsKge9eAXdEgfVUpQkTmMzLcPMK4yBWIIAuaFAPrvPQ==
+	t=1796836898;
+	b=nJXIgrjHz8vLTf/F5kiB552eGjhT1++ou8cNowdFwKJBC9XihDmaaoC/4SifE59aWA+J
+	 NvE4lKxBL8rxbos+h4IueOh+bAhgMt0MLm9xMSPxPnQORPEVmhWnlA3yoMWFB8/hZQJzh
+	 Fi6TKYjM+Bv2I7Y0gygiLo+mQayQsTfEFFErvQ7wKrxnOzhhw2sLwWwDANrv8rAh8uUc4
+	 uFLtCI+cSbFP3uIfA6LZNw+TfFE8n90+SqYGhEp2kG3YT1iM9KLetbh1YL45O5kFd9Y+3
+	 ZQllTxzixU2wQ/DilIzLRuvPzcHCC4kR+h3jS+nhiCrCKdh8P0uCJmavKDjP5A8QkOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835097;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=ubTL17XQ/QqLhBst6JkeoZlK/3D8GgaEPFZBtYQuHGk=;
-	b=4z3NRxSG28Zn3VUxokk/Xeurk8c8RiahgcSaDrzlS07w9++9AWocGMTqxD4YQQoncu6c
-	 37ovE9mEXvEMrTtCLpovxYPbGzwNDPbkg6V3Ko3vSSQfvvjaD2Lpksga6aPrQqSKPDwHx
-	 tMcQFsMsWZzBRKNszC4rtuAmHhwUWTZxgNw+CYkh329gS4NU3Wp4B0J0DtGM59FIXq2As
-	 nUCI4HmHGchs0Tn+LiQbintkmlgS21uG66UVVI4CSA384Z0vEt/QgfT4aamlXyFi8ZQkF
-	 Z0Ta3Xsn1g3hwBpJkcsrav/oqC1r4olhpoXECek0966dd2a1OBVtolc/rRE/Zg4Q4Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836898;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:
+	 Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=C14frXI/UrPA7ozCpqnyW9RxUDV4zbmpibSA9qXbgVU=;
+	b=q7Nqo8nLQaTcYor+0MvJbcR3py1oF+k/8kGt4CuFj+1RY41OGwiSQF801oq0oIk0vsI6
+	 XIcBPLIZdmXeQwECTyPNZ2T7tmnLuwiH8n3QCct/35HlCvxI0F6QnHef1QFrRz9wS2djj
+	 f8ULL92RxJxQr9ZT9GwqUliNoOBFH5vniN9huFdjifhDmsdWyAr7yXUAhlWAUD1j5kPwq
+	 /wYmw1WGT7hZ5GBitmx+T+a2UtFCM+J+wM2jm18c8DO2yd/hKf8DCiKJ1cYi9yp1D8ZZy
+	 Q7BlQEaWs4k0l8+cKIe2HQ/6/GoS1oQofQm75W8CMxdVPa8PAzdiOK7b3nEqdch4sfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMO1uvQv;
-	arc=none smtp.remote-ip=209.85.167.171
-Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=me.com;
+	spf=pass smtp.mailfrom=me.com;
+	dkim=pass header.d=me.com header.i=@me.com header.a=rsa-sha256 header.s=1a1hai header.b=kawg2dPO;
+	arc=none smtp.remote-ip=57.103.86.93
+Received: from outbound.qs.icloud.com (qs-2003i-snip4-11.eps.apple.com [57.103.86.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E024606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 16:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E024606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BD4606A32D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 17:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81BD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=me.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=me.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMO1uvQv
-Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-51f2e9e6987so17285b6e.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 08:51:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796835096; x=1797439896; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ubTL17XQ/QqLhBst6JkeoZlK/3D8GgaEPFZBtYQuHGk=;
-        b=LMO1uvQvQeyv4r4oWM/Jr2mHDEx98ef8EbRDh1+FGdSKSW8BV1v0nHHz/TMbD/r6lY
-         CJAz0YCQd6ScO+qxyT47Ez8not82mXOvhz4u52TuL1WHI78AjZSO1QfrwCBIiIYn27aH
-         GVRra8W4dBmRLFt2joyGPY9cR81h06lWSAZD/foLVnC/ttorxxT/em8GknLhb3pvYIVy
-         0lI+zUsAGJhatKPYOYsUpnuMALyjTqPa86DZ5Vg5j+iCovwcsNezsFr74a4aeTsAifyM
-         nFkdo72xk1Z4Hm93x0D3UGKBXp0VtSdZXqHRktangiuBHkyofUvEZJfQeyZoCGGuoKA8
-         cPZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835096; x=1797439896;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ubTL17XQ/QqLhBst6JkeoZlK/3D8GgaEPFZBtYQuHGk=;
-        b=ksfWxIWJc8ChFIa5kMCXl3V9dvNfphfFcR254o7g6ypKhY7nhHznB/j5xQCHu98+6v
-         uW6YGrlZsdLxxv+OJqPhriZvA/ITj3ZRVHKe88GEP3Hi+sJ5GEjvnROO3gFb6xDKg8MF
-         0+7VCquPpv4ahKpK1sJw9HK65W7k/jj3Fnxfu7NSDrzi/Tw6I4TNsh8ipRXVRGAHEK8e
-         n8FoVD1QRovDxv22/Hn5N25qwNEzHaTaWquRztlE1VvU2AWZzlzINfzLS4+kyXsBph6L
-         T8D7Vrvma5Ejo3CshGhMfhWerNUfYinPfuH5u6DwYs9eY2VPsUMRaUcS9JhXBplUp2m8
-         0vXg==
-X-Gm-Message-State: AB4q+uHQlHg3+T6ZU3N7ret1hFPLjpzIqPHrIIuczAnwcp+TbE7530ga
-	72GBBuHX5B7/+IeRYvNaEkhEMZ2uJ15qbley8uUqcVR/AfCdZLBpJRRuK9tOJA==
-X-Gm-Gg: AZFdTZeT5coUAwg/Qxkr8h6fMjREYtux2RegsRWk6CZqzaRi7GOt0nQhIVc3hpykQ7i
-	9OkGnDAlR4GqOIoMqEew2QRzYRVilav4KfnUnFxDhi0X+ncWD8VlQj9pwhXFtrEHKauO41DvTMe
-	dEAUTvn6caPfq4RoZ/nE31YdU5/pQXMN7IYFNAT472S2ObO4Ux9BCZDFNX45QhnzI9qB6kCrJaA
-	0bQ2opkKIb6mkQp+hEVjpgONgo/AD5m68peiITlvzKGGa+vt2rP7zYWyRXU9fo1x4uTi95QPn5h
-	o62ZXaTOXXmhxk5CaFLlMPj1us/wUsyYv+nv1QQkV6ioexe16EwSsantCroBC+fr9tAx3ChtFL0
-	z3SGY9oDwScR+ZPzYYa4PFJjs6xNRSOx4cdVNBfay5ptMd7DAw5bXFar0odHL5Me+SoNMLSOchi
-	Xy4eaXO0trXjNn/5EgBx/3f/caXFvEiDb2wS70cLfWydv06x4JwJ7GSKrLf3JFcFScZ/o7C63HD
-	A0upTn1X0/4D2ZTdFrjzS39jmrdj1WqugTh1PH4vTpd8TocDFkzznbWvo1/gUBSCnrQI0V+M5/w
-	4aJeXCUauBZzwG8Woo5iwAcf80HiiUFjWg==
-X-Received: by 2002:a05:6808:11cb:b0:544:9281:a3a9 with SMTP id 5614622812f47-57faacc8dadmr33197b6e.19.1796835095572;
-        Wed, 09 Dec 2026 08:51:35 -0800 (PST)
-Received: from [127.0.0.1] ([74.249.181.204])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm1935414b6e.17.2026.12.09.08.51.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:51:34 -0800 (PST)
-Message-Id: <pull.2346.v2.git.1796835092723.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2346.git.1796244340074.gitgitgadget@gmail.com>
-References: <pull.2346.git.1796244340074.gitgitgadget@gmail.com>
-From: "Daniel Fox via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Wed, 09 Dec 2026 16:51:32 +0000
-Subject: [PATCH v2] clone: pass work tree to repack child of --dissociate
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=me.com header.i=@me.com header.a=rsa-sha256 header.s=1a1hai header.b=kawg2dPO
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-10-percent-1 (Postfix) with ESMTPS id 8EFF630024AD
+	for <git@vger.kernel.org>; Wed, 09 Dec 2026 17:21:35 +0000 (UTC)
+X-ICL-RepId: 01a25bd3-2b15-7b80-9b29-60010a60c279
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=me.com; s=1a1hai; t=1796836897; x=1828372897; bh=C14frXI/UrPA7ozCpqnyW9RxUDV4zbmpibSA9qXbgVU=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=kawg2dPO43xRR2m0zabLoTUbtjs0H20aM975sPqZHEAzv993E/yIELIBmatgk3AetXDH3J+jFeWsuBvLnD5Oh4YGyn6Xf9t8l5GVRhvMnXSQ4PzL2cfnot+hWh6SOJytGC3YAgcCnmWsQCicPZCwOoe+jTOBn466YJI8M5GaCkPC+d/RQCFxmZ0PX/JrH02LYs5Xfi4IDs84NU6il/N1osUeE7BVvgQ0xMSJPJcW3ACKsTW4D+CBKu/6UO7j5C6kyXDS/yrAsW2JtNwSaD1Em0US+kBZT7I4+/nNQ5J+gltV3uhz+7GYO/qjOTRodwOI2J1GzRJU60zWk7pVpsqGWQ==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-10-percent-1 (Postfix) with ESMTPSA id 68DA73000DD8
+	for <git@vger.kernel.org>; Wed, 09 Dec 2026 17:21:34 +0000 (UTC)
+From: Ivan Tung <ivantung@me.com>
+To: git@vger.kernel.org
+Subject: [BUG] update-ref --batch-updates segfaults when HEAD's branch is locked
+Date: Thu, 10 Dec 2026 01:21:30 +0800
+Message-ID: <1796836890.29104.gitbug@me.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,120 +57,96 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Daniel Fox <danudey@me.com>,
-    Daniel Fox <danudey@me.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 38A9dTCIjBCOIbxxx_r1NFtAMTpIMuBD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NSBTYWx0ZWRfXyKOpwAzTA8Pl
+ m/l8AHS2VKOVsmLoXSTEDCTGFUCgGbXCrwJ65xj9xMfVTOtUamvU55839UJVlaJPmtxWb9RlrA6
+ fUY8jG/ZP8BBl9AvHHl8du07ZLmcLMVgstlmW/yuhQaJKjwexXQehcu+qriZswkRC+ug165qMsC
+ c5yXn88ToicNyjeVOJj8XsTe3ETnUN9yhHPWPwZR+LAwamc0vrBVW2zT8REPbfPH7gQiv5/XBhP
+ fO/eDEjVY2wFYtemPDZG6M9n0BPvq1uhFeD3vv8P8jYWl+Jucfi/tsuWrgEotbAk2WioF0LiO3/
+ NR3vAF6RVEir9wcnNp/1ke0DMt3IHcp0ES64zkCOvfPaL9rhtahpLKYBkNYcz4=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NSBTYWx0ZWRfX8pARJ+eFLFXD
+ /GH87r0Wuftpnmgy1r1FY63XQFHpoZFDddUBr9IyjAJDMLaGtYsYTC6uhsc5HLR3z2FS4gb8Eee
+ koBMI6BNXosxIz6pgZVoAiz34G3KdD4=
+X-Proofpoint-GUID: 38A9dTCIjBCOIbxxx_r1NFtAMTpIMuBD
+X-Authority-Info-Out: v=2.4 cv=Bs4IUoX5 c=1 sm=1 tr=0 ts=6b198e1f
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=HYxA5uPiPjsA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=n4j2meYs4cM6Nswp5Wgl:22 a=pTDOwgR6uCMPxTHG3SAA:9
+ a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABcdjZkr9+OnyNob37w1DCXPi0Y7UJeh9L9dH4zNV8+zYtDNCSlunNW/X5NfO+kF
+ HqmKw73AXhTR3sN7LwmLTCVlZrCFW4uNulUbIcaQUDWXy+Bva05k0yjHCB1KQlRx1u5stP
+ t6+JiTo6dJ/SxKvVZpfIUWjzDM7tqiIUwD61xEMe9BxWOTqyJymUIeK/gsJ8th3tWFXx9U
+ ITTF1zs/1yRT8M3XiUDoDLxOcYy7Xjk+/Gl9v3KNmelCboa3S+WPdJlfh6uc30TGKfDGyW
+ AXL7aPO9rwCZUqcqMcnqdkQtjzkfLDQPMZouHuJwQpxSqkyAU75e/RE9QJzsRHGNPrPpSi
+ O3M/nwtWTa8XoVYhmNc0NBB4V7Ga9YfugnEJEMmH52jcDsivJUVCcIpZW80ZFOGE6fcK3/
+ 8MKqjtoAAux1oOHWiMfqhgRHzlwxgiWSyYrJKLuBONfPJAsZSW1RX40tn+1wNk86HmFigu
+ MLqdz2yx607rWLt3BN8Pg8aRHST3zH31Lzitr+rRyxzgimCkzhHazqLiHYdh8SeryYscmC
+ sFjymxxszrb181lA/qVNtnwBhdAyWB5G8VhZIrBNVM4E013MidLvVCD5j93spAeIAMYfWq
+ uTPbJKv+5MLqWMRefOwoFty1Q6h1ybYKpOQPhMZ7U/ELt6fICdZNFxP9pfeyV8/+S8PiPs
+ zR2n6udgitdklHzumsYFL+QB92+NY2MnV8Lxv3DUbz7M6wHcGNWzX2y44dPK5vGWDyS0XZ
+ 3FZK8H0OOWwEeaTTAJRcVc50GkZQlETknUxofI5YHk5Ffx/KRyG1OR1MhlnsnEhH+qQdWP
+ E1HN716CJtwEq+N8vImWqMXWOklPtd6Vf7+nHgf3P45BX/VDnX6oIhMPd+ORiBczIuKJjo
+ C/Sq6iOxgmoInatEM3Dj07rjvYqEV09ulB+XubCfJGbPZeRbJqfLIC5NAFSQ4D2K3lad9w
+ +h+DQeIZ7btPNNA72/GQNP5D0bLQ6M0kOjqf75bFlvL70wkZtUUKTp5TD2PKS/S9yNe6fA
+ 1nTXiJra6di8rU2xeqDEVzNX21BJzTbF9weHWP7II+w36ogTUSfMyIKvQlgHvHTN2KDJZi
+ lU0jNoMJ6aopkdOO+ir03lMzIwr03XHPPex9HgTzuSiVeLnHjKbcPT4+nrz30a0rqmxxiF
+ qKeRwWdnh59MQi20bXhJI=
 
-From: Daniel Fox <danudey@me.com>
+What did you do before the bug happened? (Steps to reproduce your issue)
 
-After "git clone --dissociate" copies the borrowed objects,
-dissociate_from_references() runs "git repack -a -d" in a child
-process. init_db() exports GIT_DIR, so the child inherits it.
-GIT_WORK_TREE is not exported. With GIT_DIR set and no
-GIT_WORK_TREE, the child treats its current directory as the top of
-the work tree. That directory is the one clone was run from, which
-is usually the parent of the new work tree.
+  git init -q --bare --initial-branch=main repo.git
+  cd repo.git
+  C=$(git commit-tree $(git mktree </dev/null) -m init)
+  git update-ref refs/heads/main "$C"
+  git update-ref refs/heads/other "$C"
+  : > refs/heads/main.lock          # main locked, HEAD.lock absent
+  printf 'update refs/heads/main %s\nupdate refs/heads/other %s\n' "$C" "$C" \
+    | git update-ref --stdin --batch-updates
+  echo "exit=$?"
+  find . -name '*.lock' | sort
 
-Repack itself does not care about the work tree, but it reads the
-index. When core.fsmonitor is enabled, reading the index can start
-the fsmonitor daemon implicitly. That daemon then watches the wrong
-directory and never sees the cookie files that clients create in
-the real work tree. As a result, every fsmonitor query in the new
-clone waits for the cookie timeout.
+What did you expect to happen? (Expected behavior)
 
-When we have a work tree, export it to the child as GIT_WORK_TREE.
+  "rejected refs/heads/main ..." on stdout, refs/heads/other updated,
+  exit 0, and no lock files other than the one created by hand.
 
-Signed-off-by: Daniel Fox <danudey@me.com>
----
-    clone: pass work tree to repack child of --dissociate
-    
-    Changes since v1:
-    
-     * Split the overly long test_when_finished line in the new t7527 test
-       into two calls, as Junio pointed out. No code changes.
+What happened instead? (Actual behavior)
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2346%2Fdanudey%2Ffsmonitor-clone-dissociate-worktree-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2346/danudey/fsmonitor-clone-dissociate-worktree-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2346
+  Exit 139 (SIGSEGV). HEAD.lock and refs/heads/other.lock are left
+  behind, in addition to refs/heads/main.lock.
 
-Range-diff vs v1:
+What's different between what you expected and what actually happened?
 
- 1:  f4519e364a ! 1:  ddc4b99cdb clone: pass work tree to repack child of --dissociate
-     @@ t/t7527-builtin-fsmonitor.sh: test_expect_success MINGW,SHORTNAMES 'implicit dae
-       '
-       
-      +test_expect_success 'clone --dissociate starts daemon on the new work tree' '
-     -+	test_when_finished "stop_daemon_delete_repo dissociate/clone; rm -rf dissociate dissociate.trace" &&
-     ++	test_when_finished "rm -rf dissociate dissociate.trace" &&
-     ++	test_when_finished "stop_daemon_delete_repo dissociate/clone" &&
-      +
-      +	git init dissociate/src &&
-      +	test_commit -C dissociate/src file &&
+  Without --batch-updates the same input fails cleanly with "cannot
+  lock ref" (exit 128). With HEAD.lock also present, or with a locked
+  ref that HEAD does not point to, both cases are rejected cleanly
+  (exit 0). Only a locked branch that HEAD points to crashes.
 
+Anything else you want to add:
 
- builtin/clone.c              | 11 +++++++++++
- t/t7527-builtin-fsmonitor.sh | 25 +++++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
+  From reading the source (not debugged): in lock_ref_for_update(),
+  the update for refs/heads/main fails to lock and is marked rejected
+  by ref_transaction_maybe_set_rejected(), so its backend_data stays
+  NULL. The log-only HEAD update split off from it (REF_LOG_VIA_SPLIT)
+  is then processed, and with no old value it does
 
-diff --git a/builtin/clone.c b/builtin/clone.c
-index ac40250d25..f10f95e017 100644
---- a/builtin/clone.c
-+++ b/builtin/clone.c
-@@ -851,6 +851,17 @@ static void dissociate_from_references(void)
- 
- 		cmd.git_cmd = 1;
- 		cmd.no_stdin = 1;
-+		/*
-+		 * We export GIT_DIR but not GIT_WORK_TREE, so without this
-+		 * the child would treat our cwd (the parent of the new
-+		 * work tree) as its work tree.  That matters because
-+		 * "repack" reads the index, which can auto-start the
-+		 * fsmonitor daemon, and it would then watch the wrong
-+		 * directory.
-+		 */
-+		if (the_repository->worktree)
-+			strvec_pushf(&cmd.env, "%s=%s", GIT_WORK_TREE_ENVIRONMENT,
-+				     the_repository->worktree);
- 		strvec_pushl(&cmd.args, "repack", "-a", "-d", NULL);
- 		if (run_command(&cmd))
- 			die(_("cannot repack to clean up"));
-diff --git a/t/t7527-builtin-fsmonitor.sh b/t/t7527-builtin-fsmonitor.sh
-index 86195770e9..93bd58c874 100755
---- a/t/t7527-builtin-fsmonitor.sh
-+++ b/t/t7527-builtin-fsmonitor.sh
-@@ -304,6 +304,31 @@ test_expect_success MINGW,SHORTNAMES 'implicit daemon stop (rename GIT~2)' '
- 	verify_implicit_shutdown test_implicit_1s2
- '
- 
-+test_expect_success 'clone --dissociate starts daemon on the new work tree' '
-+	test_when_finished "rm -rf dissociate dissociate.trace" &&
-+	test_when_finished "stop_daemon_delete_repo dissociate/clone" &&
-+
-+	git init dissociate/src &&
-+	test_commit -C dissociate/src file &&
-+	git clone dissociate/src dissociate/ref &&
-+
-+	# "--dissociate" runs "git repack" in a child process, which
-+	# reads the index and so implicitly starts the daemon.  That
-+	# daemon must watch the new work tree, not the directory clone
-+	# was run from; otherwise it never sees its own cookie files
-+	# and every query waits for the cookie timeout.
-+	(
-+		cd dissociate &&
-+		GIT_TRACE_FSMONITOR="$TRASH_DIRECTORY/dissociate.trace" &&
-+		export GIT_TRACE_FSMONITOR &&
-+		git -c core.fsmonitor=true clone --reference ref --dissociate \
-+			"file://$TRASH_DIRECTORY/dissociate/src" clone &&
-+		git -C clone fsmonitor--daemon status &&
-+		test-tool -C clone fsmonitor-client query --token 0 >/dev/null
-+	) &&
-+	test_grep ! "cookie_wait timed out" dissociate.trace
-+'
-+
- test_expect_success 'cannot start multiple daemons' '
- 	test_when_finished "stop_daemon_delete_repo test_multiple" &&
- 
+    oidcpy(&lock->old_oid, &parent_lock->old_oid);
 
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+  where parent_lock = update->parent_update->backend_data is NULL.
+  Rejecting the split update whenever its parent was rejected (or
+  checking parent_lock for NULL) looks like the fix.
+
+  Reproduced on 2.56.0. The same code is unchanged in v2.56.1,
+  v2.98.0-rc1 and master as of 2026-12-09 (refs/files-backend.c),
+  so those are likely affected too, but only 2.56.0 was run.
+
+[System Info]
+git version:
+git version 2.56.0
+uname: Linux 7.3.4 x86_64
+
+Thanks,
+Ivan
