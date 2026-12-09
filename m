@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819077;
-	b=bmgfThnZk+ze8zP7Ul9hxC/38amoXhGfbESuWrtQswSKk3o2vtC4AR96RDSvJGUIedoF
-	 edi1EZz7KuIKjAo91lAcK9apBppas//I8g3HHAnrNAokv34rtjaNXdTxA06JVOrpRjMIT
-	 mXjxcNJtZ8OXlELoVSx5eQvhM4Yxq14kn2pfd29NS8GuYMCEjqYaxaV8SYlGuFggCgGJW
-	 26EOEqgJemdAYp0Y7QVTXdBVr0jJUVhL4AwkzHRo6yI4lqYw7FA/IoDv7dxQXp2I4dUuj
-	 PgwnRW2UfbwHhcvYXFn5vkM6dUZjtEo+rPS1ZRggZsowvLKgZodaNCMksjRdW52eKwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819077;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796819568;
+	b=JS2OYpOgH7QKMmu/AJFbsH1OAkb0G5XW03x6ctsMq80qugqXziXNwxl9rmGaJbMcYf3I
+	 bKEfqqOYyIgacVSVxheBlsaoZbH5R6aJWOrpGQhW+e6iS1I3S8X0xuG5B5LXRSnIaLp22
+	 N6ddtC/xclmnXkBoDZLEFyvePikMLje3bYU3vn3ls4zuQ2vaoLnwqdaEZBfPKB+B3F2D0
+	 jJC9WTunibFVpV4OWkUEkJZQadwPd+cIhR2fx/9rqYnZq50T09z+IOfYJKrRasuQECOpi
+	 1HivBJPDsW4GgoHQHjO800csG28o4PKqi+xiHX3oOYyXNm1yZKuECacdr6Sjk+uLlQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZvFFjtPo8GfmjDRPbTCjdIr+1mgn/d3JUMosByJQLNQ=;
-	b=IfirjfwK543+sXgGbFNWQtwGW6TPowJ0Z7wVjmN3ZEI6dOJrj43yVUt6tVAI75sVsqem
-	 9zpyWzX9QW/tMM+6kTZN7F8Yckfj/q0WzM5GCSAtytjOJ0yKLZ7TRiN6VUok0u4j1X2BS
-	 tFDdN9C048+xqb8hYLVNwv4vuSqSvQaFJFd1oT3ONwCsyRHk6IIOsnowxTAmZmGEe9qGI
-	 ApsJwBi/DLjhwThbjzPRBjiMiUPnLe74c1CFxtTWbsjFrBGlP/wg7b4T9uOpV8ennVvd5
-	 dHkGWDva8t0v4RZVtGm0/MofgYTYDZJt3tzNvK3k9vLJVLft/VTCl+T8DfqcQUrgrrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sYSSH3ACo1XjspFeTCwfbBmHNYkZlya0KkzMpdK1eBk=;
+	b=K1AroX92h0g82phnx7KIUIfBPR5k9WScp8lt0xYtnicywXJASoB9eG76tBCIDavTQXDy
+	 0agNUr9tmaTdmYX61DuuRvSyu8oMT7ieIZJkaU480tXrOwB+mWlC/OTr3UWSQaVjxC5/S
+	 ahSn1v5VY8rj4HWwmMmrl/dFED424SCcVZ7hpdnrvg6dvI/o8OG3G1Gm8hkWiJIX5oay3
+	 ySTSU40GZSzEg/hUmR1Esl2cvlXEyn8fhjl7W/8C4IrSN4aCNs/SPbWFqnGiOA9LvHSSX
+	 6Pvu243UX52OPUmfdyrLRi2THKaKp7fCWLichRTz49OqNRFxaeMoae8EgXnOkAHdhjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WB6+YmMT;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5yQDvIW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C693606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C693606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C0D606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C0D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WB6+YmMT
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so4688745e9.3
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 04:24:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5yQDvIW
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc013095d4so205763137.2
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 04:32:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796819567; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rv12et/tW6+6669YlJqhIdl19yRfsfP1sSJpYI08c4j8nVCVa1IlmHYAeG+JGX9TBV
+         6YUtFKdSvm7jXe0CsVMX2HJoo62YTxz+CbDA2DuE8RZU5ZOyuB9maJypIzD85YItEwJP
+         I1DP9CSr8zFJ/lJlLxZD4ItxeOwHR1Y0Ic16ZE+ceQQIeZDGzeCa2wg9aP8cHPDB4Iu0
+         LPCPfCP6HLcCzpyOwt6Y0JfE18W/D401mc4gbG3YtU1mVEMCwvo0DGJnn+UpcZWsepr9
+         aYNA8QSVL1LONOIc7VQEsG9PDamzJFDkOgmRri+M326Mhrjv0Up77a6dIFE2Rc6WhhGN
+         Ny8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sYSSH3ACo1XjspFeTCwfbBmHNYkZlya0KkzMpdK1eBk=;
+        fh=1Y35upVTMxxiHlxvgTPcmY5bOv76fYxJHlpkIGEGSSw=;
+        b=FPPy2Cjx6qaBQjPDxGNS+6LrFiIONwbn4UJ6nJg8IcySFiAN+7idIZvuNt4IGVjeV9
+         TVnzCA+qXeVmILmH8EssZzxkIQpjJymYCle0OJEXKP3e8cXVrnCnxdiu1MNaxFHxrITU
+         GXrBc45gv7V1tVpUl4vjjtDG4NqbB3myYIL91EvuXkE2m0DgHaNX/7SXaJUqE+hnSACE
+         BkEP9LkK4yi+3ekjchDuQK4dv4HFPIJvekX08NiSzIZ770IVynNEYtxfoZRW1mzwMfas
+         e/3c/DG8S26wuTCVNHCmgZZcZuoVaHaSe9+1D8ATJyEyjfqlthVRNYCXlM+gH13Q/bhZ
+         g/TA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796819075; x=1797423875; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZvFFjtPo8GfmjDRPbTCjdIr+1mgn/d3JUMosByJQLNQ=;
-        b=WB6+YmMTLY/+izB6iFlOSXM5gNwdtgMBtpxUSlXceedQ1Syu/7XtuyXj5fpl5477s8
-         DnahdU1QVTA7rMm7veAq2b4kLoGXgPD7fsO60HyAs8uVQHrT9mDWRlNhH6oeOMgUg0mD
-         j+eJCyGk7SqkNKz91G6T5KmeeH1U3qqwWyIVRyh2JMqXaErfS0gdWK1a2cYI0yb/meLK
-         Sh+WbeztxMcdUU0XZ5tvHtUw9npc7lM2s0ecl+SntWiCSZ7LWM5XUCnjaU/Ima5b98Jr
-         39ka6XXBi0bDUlxDZrSwMbdHJ2Slqp7ui0L7YAaGyic/1yQlHCNUBj1Bqt3kTTO9ita6
-         Vyww==
+        d=gmail.com; s=20260707; t=1796819567; x=1797424367; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sYSSH3ACo1XjspFeTCwfbBmHNYkZlya0KkzMpdK1eBk=;
+        b=f5yQDvIW++gRfEvfExhpwBZ76Q+VSz7oC6MHA/MNp62l8HTSpU02uFgGpzWROwEVvB
+         XPBDgWrs8APO4rEm2Wv9HjDvVopIpE/mGXat2gWf11SjTlmX2LTl7pPBsm0lIajf5+vD
+         VLq4KcxtzzndWNR1FMZywHlUHn2xi43jcXqeG3EHquhgKPCPeVBQw3TV6dl6PQvA6q4I
+         YV8XZLrRmkBYFCHfAwT15QbV2pfVJ2j0NNs4B2Ms0tChYiwlSsMefR2t4DHhSoax+mtN
+         ShOCrfCao/o0iHPsRbVgSkQjMxTASNHM5NGdvcDLWHaWhHYvszunPgfmO1R5lMeS1zDD
+         NxbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796819075; x=1797423875;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZvFFjtPo8GfmjDRPbTCjdIr+1mgn/d3JUMosByJQLNQ=;
-        b=pQTGRpLpS2hQ/TsFcho7471v0KRsx0mECViUcAkthccRiheywLnR7XuLRjJoAw00Vi
-         PDjc/xY+eQoySOIKGqHqFyXaxMx/+eiR6KghPKPMlOXqTH2hIiX3wIKq/QZ1z29DRNUl
-         bLUgnTabr8keNn4eCBc4ciZiN4h3a9f2zjmY/2UA3gseeAo/PEhTYN1nqWC8K9EifkVi
-         y0nvEWt7AEeoqT2lVvqBFqIzFlJ+xTp5XZRIN1DIvjjILIVX6lAJf2igaxSe2kTK1tb4
-         C+ylJGS+/Pc4/3iJTuTCU20ClJ08762hOCnJ07tcv2pdW7pnrr9EoBazPrskq0HWs0o0
-         vVoQ==
-X-Gm-Message-State: APuU4Z+eV+Vurw7q5TMn1F4V2yWp+imu+L2xHKln3yXVzQuOLrLeIo+i
-	lV5B3vDLfjOkcpDsaZ4ME3NjkxRlGzG/C8PyxCve8C3tTivk+UZOYhc6ellZRQ==
-X-Gm-Gg: AZFdTZcfcfZKWDfmzHcPw+3A4MW7g2xYghDa8qgNLG+CWigSADJ0w4QQJ1phtauqdfW
-	gQjbqlnwlz/LCJWCEy06FcPDA8RNz+pK/mwf268VFVkfUi+VTm4ECDTtC0h9dS2yiVbSiGT/gaa
-	6YoSkO9BMMBMOhFgZqgqJ6NCJswRxIJ+ulAMF66afe/SuC4E7FLj4JmdWhTQQg1O41RVCAGhkzg
-	hxxX8uDqcAdgco0T5XTLV+5Q7+Vh0CX2+rzKC4yp/JUt8s/a+oRnKdBB1kIFkKZw/Oo5Dosjoxj
-	u5Zz9VquhocsV3cOVPxHbCwV6i0TAXYBIdx6nq00uTFvZXCqt5EZu0AnSM8DwOmYlSE6G+Lr5ol
-	wCYYtAwyx5zCvPiGhZyLAef1a4ID0lSuQPzXHWSAwgaJ2xGmcCS93RMgC1Po467PbHb2u36Lqp7
-	hfE+AxpG2WNpGH0bDa2ojdAmOEkCg/UKf3dRB9a+Jw55MaaIFrNdyGBsAHFQM6yOo9/KnPM5rq7
-	1W4VjWwGvR4RblhfGIZlcKI3qs+9SqsaesRNVF2CaDmVy+KWeurw9xbxEK01/i8NJXmXpvjQePC
-	8eEDfLP1NVqV3lbZKyRAgDPzCK8N8Xt/He/KdaXPlu+EcFimpg==
-X-Received: by 2002:a05:600c:4e14:b0:4bc:5e8:80ed with SMTP id 5b1f17b1804b1-4bc0ed341b4mr48214215e9.25.1796819075221;
-        Wed, 09 Dec 2026 04:24:35 -0800 (PST)
-Received: from ubuntu26lts1.example.com ([205.147.30.14])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cda245sm45633205e9.4.2026.12.09.04.24.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:24:34 -0800 (PST)
-From: Elia Pinto <gitter.spiros@gmail.com>
-To: git@vger.kernel.org
-Cc: Elia Pinto <gitter.spiros@gmail.com>,
-	Jeff King <peff@peff.net>,
-	Junio C Hamano <gitster@pobox.com>,
-	Antoni Borowski <antekborowski11@gmail.com>,
-	=?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>
-Subject: [PATCH] describe: document and test the --debug option
-Date: Wed,  9 Dec 2026 13:24:29 +0100
-Message-ID: <20261209122433.741887-1-gitter.spiros@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796819567; x=1797424367;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sYSSH3ACo1XjspFeTCwfbBmHNYkZlya0KkzMpdK1eBk=;
+        b=KFB9cSlDjnyaRD6S9DjYdOmj3SjSvf5shrs1cEQnfmtueqmp0iigAj3yLdfZZvxmKE
+         s/8ZWi2ytPJWeKpHs1BTqqxIkUXXitim8lI49dfhz7mNrs3kI3nwtm+B2H0ftP4Mq1Ey
+         d8CRTi2ru4kz2mZzKYlvOMta5RHIc2p1tOSVcvP+DL4maPLKhpf6/8T/lWpvJtMjdJqo
+         IeO2nckHOzfHDm6Xfjs4rgA35gW5xzdnkw6py/KQTp/Xln/NDxUjL+UdOq9vdQY6fhDV
+         wK9JNqOQcseAU8X5EgKBDXoy4PJWiGfZangwjdRQpTiTWvjno0ueuMf5/nLg4kFWSyiB
+         0WZw==
+X-Forwarded-Encrypted: i=1; AL+hErEoV2xKKDu1KU7E8IpvHxrX3ivAwDjyG+G2rWxJm2r9Rk8BJ7ppObQcgluhwMCjUz3MMds=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmKBFpsmTM6qjtRegB2DlALp4ZfMZTq2VHkvA08aCpKViEXosg
+	klhg6yEYZWlMW6Uj4TeJWZQXnIJ1FgPU6+l4H80tkzmB8xS8+nVxKwptaE19AXFxJn4t+veEOgh
+	m4aul2PGSkAj3zPDfmmrhAMR+m1jszXU=
+X-Gm-Gg: AZFdTZcgRo+f57bcloQEBd1e1KQusFs/coinlqyNPjNf+7Q+tVllRhGOTpqBipO9wmw
+	s52zuxm+UeSteZheukK/bmK99OiwsRdcI2UcwOKbqomTFloj+U3n5EEPW+pvhT53irIFY55WWh8
+	05BuuZM9sYOyxtQ8yYjnOANwKHx6H+8Qu2Cunyth9iZHBPVUVQViYxZXweKbt1klQ09VhPcIOsI
+	f45eTaTECRH5y4xvOw0lS0X0FDOnEi+tfFw+DybQebF4lB23WHdmhIs3JmSeanb7EHapuisIpGv
+	P3auN8D1INNTzOxiZgvYbboW15qPH5urgj8sN82zrQkYNHWF9mRv2fWMG8hFv/g+9+b9k/tJKCH
+	KZiur9eAs0U3G2eCrMdeNIrV9PhJ8p38IQOBS09NeppG5FSdL5gNKohsC28C5ZrOokxcG0GRqEh
+	5S2shcvKuGoKOnkVZW611k88bNbA==
+X-Received: by 2002:a05:6102:5816:b0:7db:320c:8f1d with SMTP id
+ ada2fe7eead31-7db48f16ac9mr846733137.20.1796819567355; Wed, 09 Dec 2026
+ 04:32:47 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -95,87 +105,70 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+ <pull.2306.v4.git.1796245612.gitgitgadget@gmail.com> <594eefeceb153141b84585b7a0aa318631fa6dba.1796245612.git.gitgitgadget@gmail.com>
+ <xmqqik157h4p.fsf@gitster.g>
+In-Reply-To: <xmqqik157h4p.fsf@gitster.g>
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Date: Wed, 9 Dec 2026 21:32:34 +0900
+X-Gm-Features: Aa3M54p0fzitjOHKefLD2Sw75WCxl0-_nNqPNk77lmbXwinlT6TQul6r0uL3AfE
+Message-ID: <CAF5D8-se6+KrRqkw5Ti3FXHhfAOwDh4HQCmg0B98B9Heo_2vdQ@mail.gmail.com>
+Subject: Re: [PATCH v4 2/4] submodule init: resolve symlinks in submodule.<name>.gitdir
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The documentation of "git describe --debug" only says that it shows
-information about the search strategy on standard error. It does not
-say what that information is. No test in t6120 uses the option either,
-so nothing checks that the trace goes to standard error and the
-description to standard output.
+On Mon, Dec 7, 2026 at 3:13=E2=80=AFPM Junio C Hamano <gitster@pobox.com> w=
+rote:
+>
+> "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com> writes:
+>
+> > From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+> >
+> > When GIT_DIR is specified with a path containing symbolic links,
+> > 'git submodule init' generates a non-canonical path for
+> > `submodule.<name>.gitdir`. Use strbuf_realpath_forgiving to
+> > resolve the symlinks.
+>
+> So does 'git submodule add' and this patch fixes that subcommand the
+> same way (which is what the new test checks).  I do not know retitling
+> the patch to "submodule init/add: ..." would be helpful.
 
-The option dates back to 8713ab3079 (Improve git-describe performance by
-reducing revision listing., 2007-01-13), which kept the debugging output
-added during that work because it may help users understand why describe
-picked one tag over another. It is still the only way to see the
-candidates, their distance from the commit and where the search stopped,
-e.g. when a lightweight tag loses to an annotated one, or when
---candidates is too low, so it is worth keeping and documenting.
+I=E2=80=99ll simply use "submodule:" for the title line and explain relevan=
+t commands
+in the body:
 
-Describe what the trace contains, and say that its format is not
-guaranteed to be stable. Add a test that checks that the description
-goes to standard output and the trace to standard error, without
-leaking into standard output.
+    submodule: resolve symlinks in submodule.<name>.gitdir
 
-Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
----
-This overlaps with ab/describe-no-i18n-of-debug-messages, which stops
-translating these messages and adds a "Debug: " prefix. The test only
-looks for substrings like "searching to describe" and "traversed", so
-it passes with or without that topic.
+    When GIT_DIR is specified with a path containing symbolic links,
+    'git submodule init' and 'git submodule add' generate a
+    non-canonical path for `submodule.<name>.gitdir`. Use
+    strbuf_realpath_forgiving to resolve the symlinks in the path.
 
- Documentation/git-describe.adoc | 11 ++++++++---
- t/t6120-describe.sh             | 14 ++++++++++++++
- 2 files changed, 22 insertions(+), 3 deletions(-)
+I'll also use submodule: instead of submodule init: for the first
+commit's title line.
 
-diff --git a/Documentation/git-describe.adoc b/Documentation/git-describe.adoc
-index b2cb1e47e4..9b6784f5d8 100644
---- a/Documentation/git-describe.adoc
-+++ b/Documentation/git-describe.adoc
-@@ -81,9 +81,14 @@ OPTIONS
- 	supplied commit).  This is a synonym for `--candidates=0`.
- 
- `--debug`::
--	Verbosely display information about the searching strategy
--	being employed to standard error.  The tag name will still
--	be printed to standard out.
-+	Show on standard error how the candidate tags were searched
-+	for. This includes each argument being described, each
-+	candidate tag with its type (head, lightweight or annotated)
-+	and its distance from the commit being described, the number
-+	of commits traversed, and where the search stopped. This helps
-+	to understand why a particular tag was chosen. The exact
-+	format of this output is not guaranteed to be stable. The
-+	description itself is still printed to standard output.
- 
- `--long`::
- 	Always output the long format (the tag, the number of commits
-diff --git a/t/t6120-describe.sh b/t/t6120-describe.sh
-index 7a7c46658a..2cd3d086f3 100755
---- a/t/t6120-describe.sh
-+++ b/t/t6120-describe.sh
-@@ -77,6 +77,20 @@ test_expect_success setup '
- '
- 
- check_describe A-8-gHASH HEAD
-+
-+test_expect_success '--debug describes to stdout and traces to stderr' '
-+	git describe --debug HEAD >out 2>err &&
-+	# the description itself still goes to standard output
-+	test_grep "^A-8-g" out &&
-+	# ... and the debug trace does not leak into it
-+	test_grep ! traversed out &&
-+	# the search progress goes to standard error
-+	test_grep "describe HEAD" err &&
-+	test_grep "searching to describe" err &&
-+	test_grep "annotated" err &&
-+	test_grep "traversed" err
-+'
-+
- check_describe A-7-gHASH HEAD^
- check_describe R-2-gHASH HEAD^^
- check_describe A-3-gHASH HEAD^^2
+> > diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
+> > index c20540497b..9faa532854 100644
+> > --- a/builtin/submodule--helper.c
+> > +++ b/builtin/submodule--helper.c
+> > @@ -509,20 +509,18 @@ static int validate_and_set_submodule_gitdir(stru=
+ct strbuf *gitdir_path,
+> > ...
+> > -     raw_modules_dir =3D worktree_git_path(wt, "modules/");
+> > -     modules_dir =3D xstrdup(is_absolute_path(raw_modules_dir) ?
+> > -                           relative_path(raw_modules_dir, wt->path, &t=
+mp) :
+> > -                           raw_modules_dir);
+> > -     strbuf_release(&tmp);
+> > +     strbuf_realpath_forgiving(&raw_modules_dir, worktree_git_path(wt,=
+ "modules"), 1);
+>
+> Overlong line?  Perhaps wrap at ',' before worktree_git_path() call?
 
-base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
--- 
-2.53.0
+You're right. I'll wrap the line.
 
+Thanks,
+--=20
+Yoichi NAKAYAMA
