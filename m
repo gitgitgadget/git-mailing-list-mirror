@@ -1,124 +1,121 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782792;
-	b=Ac+Wa4Yf99bDxs8+FC77IxCwUZt61z1eC9n/gOZ7ADBfgYDQbBz65qj5+QGtfUItI3h4
-	 BLX3yeX81zRABhUUGpP7/Ha7QAcEtGqswxz8/HcZR2aeh3SkwA5z0th3mTjRNWiurmGA1
-	 WuDDRlOqJuIXonNreCj9D6LJGvRhc1yEW+WEPaxd4701aw/jzx1wZhFRyIje2HXsvhcgf
-	 +9w5YZjh1UqKhou02W3a5jfe5xxnIaoPh4ESKlNz/9Cp2RRZWmTU4xL0JF1SQwkVdZ2c/
-	 8i//ztbHKOSps6/jCQRuAzhkWMaa4kn8DG5POVM66BjfprXZf0H39nLwwqM95fCG4UA==
+	t=1796783458;
+	b=OjHr5GbctjKdTGV/NumkVhLeTX6isx/5QeMe5pJKan8PJexkM+o0bf7UrNvuNcfeNa/V
+	 /C74rK4aQ0X1IUvU3vbMkAbT85NS3SvTzgZfAA95NIXWMnBgnAvjicoWe1Xc1IxCYBrF2
+	 NVpc9sjY3Ugbgn8/oX/UFOfQHmw/bE6Pwb21JkHedSxgP/GsrtSlSPf0MKBZEn0mCHA/z
+	 2HBZFocakB6z+gHI8ZnEUcUKKeQG97pZyhWJYwSQ1ymelnHnE0kS+gKvzoUcT/Pkk2eTD
+	 RsQOzCvqYwVMh4yaQPEoJbHiq5d1VIr0uIZD77N3eLieBFssbYTd0Qj3agrfWsusXZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783458;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=a0Ya1FFLXvDS2bsNbA5ryQ000g4i1a/FWyAy0XsqhuA=;
-	b=yLUsRzefyXjcbfM7jQzVeoC/E1AyytNayrIFBWO5mVy1NJFI+lAEzYkvB4l7uNqa/iq4
-	 iaQABet9OswuhSq0lZpyDfF26s6+H4FBHGk94DHBdX1yr1Lfzt9XY3hoE2GWsIlnwOGjT
-	 OkMvX36lgxHF35lTPj594zENRHlEV6S3YPMKbdL0ztoP3w9ZburVYbRuRwZh8wDprmgI8
-	 vcutR0gNEXt5pdBqXlshZQJxcVQqDmVqSg2kTumEb1No9qunskhtXL1WUJdSBKaLeLdH1
-	 WQe7SQHV0wUcrzTO6aFEwFAnORIywbU/FddJ9St1DKQiJ4KG230iVPDwdKr4mkvDCnA==
+	bh=q1D/K/Vj/8q99K+iHZ8anLcMVu6te2sGa1WSjAnzxTY=;
+	b=IV1t6moRtweaKV86m4BTbjPKRRh40aLyz2T2qNZ/lZzI1MzUo6fgCrKYrIY1B7kV/vO/
+	 VKrc3gmTDwAGIokSqcGS+kz7uJbALX6Ipg9nyQip7Wiu6PW2ppDzWuBxVLJHqFbrciWGS
+	 wcTJ12wqQskeWol+5TMo7gABrN78DQnSwvvINDZBxeZ3dYUAAdSzoSD8EjCNz1EyjOlLV
+	 ETwDCB9eD3ZvSHPFF/Las1ii9rRelj1NEbrJkRsDVxc5riXyf8vaaatqeZNCzPQpLxgCv
+	 FZOxg7AjCq+F1aUZ5JJH2fgLtRu96XlDoztMd8rqS/rjs8DJr04pX295uXAWaVT81zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MlDMMNMX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=znh69i2V;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=nsgFUa7U;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GfAi6Ztr;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC6F606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 02:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC6F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C701F606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 02:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C701F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MlDMMNMX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=znh69i2V
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id CD6D6EC035B
-	for <git@vger.kernel.org>; Tue,  8 Dec 2026 21:19:50 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=nsgFUa7U;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GfAi6Ztr
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id D5721EC00DA
+	for <git@vger.kernel.org>; Tue,  8 Dec 2026 21:30:56 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 21:19:50 -0500
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 21:30:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796782790; x=1796869190; bh=a0Ya1FFLXv
-	DS2bsNbA5ryQ000g4i1a/FWyAy0XsqhuA=; b=MlDMMNMXb5BrE1o82fioWkB3x5
-	sHv1KP1G7tSzRoe01G9B/7BY2mP0c0c8EtaeY+RYg+Ch6z3QvatO4HDVssHXankE
-	iYF7fzfHYcxegTxXzO4UDuGC1yf0YFqK0nfin55wS+CnRWcVurVLfCW3zAVyCcjN
-	nQ2VWkwnEKPc3sXLRRC5I9LBu4TDb77W9FdiFV93YbE6pPOz22UC5omPm7SIeM2+
-	9CJ/OXRcMw9qbcC/WEaR1i7v3PXZhqbGCZ6UqH524utVJ5hwDiVpqx8Nr9KvFgcz
-	bnDbMWdx+oRL0hXHBLtpvKLMISNPxwLW52M7oTKmtHfUexlh3S6bsgC7eebw==
+	:subject:to:to; s=fm3; t=1796783456; x=1796869856; bh=q1D/K/Vj/8
+	q99K+iHZ8anLcMVu6te2sGa1WSjAnzxTY=; b=nsgFUa7Uh148lmITqbw5CGNCMr
+	SKPvfg+1lKTZ/mU47+XqAMfyw5pQS5dYyq7oLHnT7e763fgp5Fo3wYMX2hOW9dqB
+	BorU6IPbq2wQeb4KYPIFe7Ej1TuGkT/jiTWxXBigIJA2Y3qZVHV3zDjBnKNknfHr
+	3bXeqr5z4XsZPhNEj3vNzgHjfn7O5FK3MIPQZP96t1LPmXKg1Zoa1KCakePNZ9qv
+	keJLUOuJFf7h3DrIrnKNaTEz9o3Rxl/OrUcZM2O9WXPJtGQZNLI58ej0wXenVkjY
+	G6ZBkaDVyrm0QAvouuPNZE571CJ3L090NsOoqr+gmRUFT4SPHrlYBOfla8ug==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796782790; x=1796869190; bh=a0Ya1FFLXvDS2bsNbA5ryQ000g4i1a/FWyA
-	y0XsqhuA=; b=znh69i2VlSqPAZ7SbFjL3WZoishvnAvLeqh6Ajy8KIcSMp2Zk9g
-	gQGMbYruEIyEN2sbmPVQRDBW9n6GgsrS3MjBliIOVvhgbEAiGO4YKi9E+2QNGkhT
-	B1WKr+dV3H1tbFR7Uq/kIdteyjlpR3W6isdmfpjPEvViOD0gHtqoPw4zzOPjvuy1
-	Ohqnm9sILa1r/Kt+d6RuGgkmxpXQfl3Tdzjsk2iVQlgJs+0sP+SxSSbVzud65vUX
-	Ie/IBUPM00It0rRQG3sLgYj299ptMgj6QWVIPFk3jge1tGpZ1DNckFitRNN3U9mU
-	lNYy5DwhPt3/jeE7wQCYTip2RzNiwi9yedA==
+	1796783456; x=1796869856; bh=q1D/K/Vj/8q99K+iHZ8anLcMVu6te2sGa1W
+	SjAnzxTY=; b=GfAi6Ztr1DbOmy5A6XN/drVPmNlYS0CAIWi3Ak0QFvfUTjR27rB
+	Js38XiQkpqBpc1ontRTTndIMtRoVcgHo6UyI3EtT6uPUd8RPUiGJTjIacvLN4CB7
+	r0RXazzZGhAiKWYGwfy0gablQo4+HQDIjL13EgQj1o5m859gTTiXkpnkoLiYcyaF
+	Ykq56v8myHYBfB/nd2Lw14bP5/IKYbRjp/qSh3CKm2UkCFpA9wLLvbpfUA0lgTWh
+	DnnP1d+MZV+3L4GRleCgZ1uRM1DSLNYVeMGUoutyil9Yd5OHsXyHHEsp4t7Iq+ag
+	5NIsYLFLLjSgKFpBzpupSmKtVTkrxn1tNGA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796782790; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796783456; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:cM7dfrvJI3bxdAfQBcG4CbPbrOanFEcEjbLQtsM2wIUu+We
-	sIHji/aoqmHZIv8Y8mIMZq/IdVFsiu5VbKGqRukuwgjk7TC/Gr7v3rD+g9qw9hMg
-	C1ZdR8RTcdyxGeUnPC0jZZuzroVGukL8AnbcyelrTdA6XAnsWc3Q5aWy0UtL1bGl
-	UA3esZ7AHJ5eA/LtCKRXMgy6DqoHeibxZhpZwSgCaeePsj4srxROMCsXPzz2gQCq
-	8luvPPPA2H6A0ijISsB05Wa4URymJSQz6EXPaM7lqXw3UXig/UIgfD2JZCBUB2xp
-	sYUyNfYu+bA615szP4yVILe8hrHm4IaL9LuxA4g==;
+	s=fm3:rsa-sha256:I3h5+loD4wIFJvXQfFTn99GuRWltim5CV2tauHcCP0QDqM+
+	l0txnTnrvr/VcWNP2jdCJAHTe0phYnis8TlKMA/ByOuA4C8SKqesK0ZdBxg2rPge
+	7vfi/wZd2VhdnqrrxZDFy6mJLgPUfFTTjN5Ul7zMcSXepFh7tvDkUCj+K6v4/Ju5
+	pvPZXK8Uuph6+bkGCTsFFwp3EEg5XwGREiYTMBnclFcXtPy7HqFL9rragsVHMp7C
+	G5Lwn1rGm7v/yRvTPvmhysUd9vtjjdGPor3MEWy4Sw7AItKtoTBAyWcXyhWThlt1
+	2+jcLFgpVXpO3cbcVB4GGPzixJPQ115Hcjr4ztw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:E9wD81O6t2PGQ2j7pUOlyATUyYFarrtv0qsXTnM6FeE=:sZlXKXL8126RY351AARZ3zwvXXi544hqVCzbunXHqZM=;
-X-ME-Sender: <xms:xroYa7E7qdzh0K-Y_HkETjnpuayavT3a3diiSb9Q-k8imsfyxbh9Vw>
-    <xme:xroYa_NWCKDN4y9vgGhf_Gx3XMRQRxhVlFjUA6ynT5Z1qhZWOepHPH-hYTyfvzQSS
-    TZ8aMvy3sON7ng_hV_l9IaGNb3l6hTdxf5-ztuqJoX4jzzCfwBD1FM>
-X-ME-Received: <xmr:xroYa1fqwSaU_mWRFFBIV6Ww4FesYflRRoVYD0JrUz63gkH_pwL9H0L6P8wtpQbfvunW8GA0fXa_Q15Ne65fVomM705Ch8oI5cYl>
-X-ME-Proxy-Cause: dmFkZTFOMztiwyAt9sH4R9iA/v1/ftomqPmSNwjXnH9oDYgP6WUEO+YFkdqwmh2vsOiPYO
-    6v38MYjkzr60AXVirIhN0hXnVr68x17sdAchX5t43IpP6763zvlryNdY80d/qrl93ovSap
-    OoWfhzA9oNfTwpMFsCysCzWU+VSCfqHqAUL8S9cGVgidzh3QZKt/ZJSpAfoF0n9t6y//OA
-    Twhd1aTfu0iKaw1aO/YtB98HZUh6ncCk/gnieJr/bELHai/3FF7o/sgfVz/JYJxRoNqv71
-    YZP3mFgLreTG/xKBX2Wkc3U0G9W4wxJrWxDeRBHqL7WeDYN+BttsKXODhcj0vrjzHBaYj4
-    R0HKETn4z8VAdT8DlwQG5FSqk7+ZVcTfulv77d7DbLYG3XnZ59XRWaWVYL0Vz3yj9W8utM
-    ircpw2TPF8ecI2nKuQB+aUoYSSQ0Y7JwkYGSoE8U/0rIvJAyHnBsPwo/OFOrPwcd2hssGf
-    1sGXZoa3uo5dIDQNTPmdBVQ8F5E6IwvA4B8840ouoKdFzf8Gmx2CZHZitr+s0anghA+SrJ
-    CY0443/38LOu+2ytSC/xOpyaL2o2cerjAbsS9P3mOLlkXt7Zsd7gVkorZvc/dDArMhZfOq
-    201ShO22W4XWJkuWLpYlKVHn++jeIn95T0+bhixYpFj3agUCbN5O8ag3YD3A
-X-ME-Proxy: <xmx:xroYa0sb8Lgyt7pbOD_h6ldNP-8w6RJR-xDOmGjO8u6yGT4eA5ipDw>
-    <xmx:xroYa-m9-t7NXarAyKfD2UgeMPp1sdO6Wcw7E9f9mwxWjwaJ25bOTA>
-    <xmx:xroYa-yLKlyTkXj7hsxCh2K3NlgTiDoEJ3LvXQG_gaaQIpiwW-YgSg>
-    <xmx:xroYa4PjnHNgqZ4Jnk0ChFQv16argYJiXEfAgjWiaCRdo3mXJrfYEQ>
-    <xmx:xroYaz9p2hYKOK3iDm_4PvpKBlu6u9m524H-OfrNSMZZWkAHgRPrfYyd>
+Message-Instance: m=1; h=sha256:Lr7x8n5jPG4citRzQQh9f1rRyzygHo3Qq0O/CJiTk8o=:emlyoBHIyca5wZU++a76fSfokFE7J5WZBn0tavg6znQ=;
+X-ME-Sender: <xms:YL0Ya5uNQTKN7aFAtqc53-sr9xnG2gcgnK_0vcvWyz8IW0GnD8ZBKA>
+    <xme:YL0Ya5VzM1sJQV2sdJ1v1n1tVEEaUKtLSHCXFhhKakbpCL0optbxTXby9pIod9x48
+    cSsYDnBmkDuD51Jz6UzHYDawwfvCcFf_mmg-GOrHGLaGB6u4FNLCts>
+X-ME-Received: <xmr:YL0Ya1GnLnX8w_3XoVlPjQkFLjkIVXLgZJ86FxoJyopejnV5vhL1q75CqiVA2Ju6NP9UPI7E3mi-vBUsj9-9Kq9jeid5KzxpF9i2>
+X-ME-Proxy-Cause: dmFkZTFtcxNHxZxs7J6X9E3Fsw2DnZvf9VIE6rtNiR+msQxvVnNUcXquOVTQchepsPLPLE
+    2gCGlMafepUWvL5DwK7whbfP6u3uwxmP9pxxad8VtMPGyHIJJhbPCKvGiA3h88sb1002X0
+    bRHPlkHpGk7nzPgEXscv0DNJOvx76YITR98OZJSvenLnn3dybsYnXsN9XaY0J5quWymxcW
+    0FCEX68pW5o2N+L485v8W5sDu+NIEhnfsC6R7DwUg0U5GwLoL3KtLWsFPCuL45U5w3FH91
+    xYU8fEh5X0PgJ62CLnvyXsuBCCUutSLh3eRm8G9ILM8jOGG4EwOHZWGYBK+i23gsHlpxeb
+    5pN9czo/z+KZubu1r3O0IdjOPLPCzSWHK6Fn1MPaGdqAqkdljKjSfcn5YItQEDErU5JuVP
+    /ZxBsgGsTRtYUJKHlfzVjA3GVDbhaoPgRq+6X8nTiVP6DUWvmZkGpWNMv7FEJ5me8B0RZv
+    J01S4nMAlMI5kMp2LP2aoBGJzhehkIqYpPPLs6Vz/NIBn4vvFo6tDELnSEtrY7rHTynvVz
+    x8Yhu+UNmNTFeZCqlguOXYmTnG7ira6fBmae37+JVLxjBmSvfA1gxC5JdVSITy9u4hm84/
+    qWMQqSMySJl0ZUrdzkPaz6oIluNscVly8TeEamHXk48gU9SJYJyDBOUdRxiQ
+X-ME-Proxy: <xmx:YL0Ya70tfdEAmNMxlAYi2c1R4fOSgJ-st_5Q7jHWU0bsXQptVRDPdw>
+    <xmx:YL0Ya3MEtu6CTRU4089Kjc36XwOOLjMM3_79iwSOzRCQP8d0AIvMLw>
+    <xmx:YL0Ya66QfwOHWn6FCbfv_t5-PhXVzpEOOVAMqQ8oaQw1CFVDMuabyQ>
+    <xmx:YL0Yax027rOW8cA9Y6DfF3NChI4VuQcrNRHpvxyT670XulxS9uvTkA>
+    <xmx:YL0Ya9TVQAnrWVlcKlBW1c5SPSj6OoaE_a1C3IwiTtYuR-A8jfxi-u_I>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 21:19:50 -0500 (EST)
+ 8 Dec 2026 21:30:55 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Aniket Gupta <aniketgupta3001@gmail.com>,  git@vger.kernel.org,  Derrick
- Stolee <stolee@gmail.com>
-Subject: Re: [PATCH v7 0/3] bundle-uri: do not die on unresolvable relative
- URIs
-In-Reply-To: <axZb-yuCfcFKILQ9@pks.im> (Patrick Steinhardt's message of "Mon,
-	7 Dec 2026 08:10:51 +0100")
-References: <20261105152842.566318-1-aniketgupta3001@gmail.com>
-	<20261126115803.30015-1-aniketgupta3001@gmail.com>
-	<20261202204608.97770-1-aniketgupta3001@gmail.com>
-	<20261206200044.98397-1-aniketgupta3001@gmail.com>
-	<axZb-yuCfcFKILQ9@pks.im>
-Date: Wed, 09 Dec 2026 11:19:49 +0900
-Message-ID: <xmqq8q1zw5yy.fsf@gitster.g>
+To: "blanet via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  blanet <bupt_xingxin@163.com>,  Xing Xin
+ <xingxin.xx@bytedance.com>
+Subject: Re: [PATCH v3] read-cache: hash the shared index even with
+ index.skipHash
+In-Reply-To: <pull.2337.v3.git.1796616017202.gitgitgadget@gmail.com> (blanet
+	via GitGitGadget's message of "Mon, 07 Dec 2026 04:00:17 +0000")
+References: <pull.2337.git.1795701443098.gitgitgadget@gmail.com>
+	<pull.2337.v3.git.1796616017202.gitgitgadget@gmail.com>
+Date: Wed, 09 Dec 2026 11:30:54 +0900
+Message-ID: <xmqq33s7w5gh.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,28 +128,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Patrick Steinhardt <ps@pks.im> writes:
+"blanet via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> On Mon, Dec 07, 2026 at 01:30:41AM +0530, Aniket Gupta wrote:
->> Range-diff against v6:
->> 1:  0f15f6c89c = 1:  0f15f6c89c remote: add relative_url_gently()
->> 2:  bcec8bf453 = 2:  bcec8bf453 remote: name the original URL when relative_url() fails
->> 3:  16e6441992 ! 3:  1d3af9cd8d bundle-uri: do not die on unresolvable relative URIs
->>     @@ bundle-uri.c: void print_bundle_list(FILE *fp, struct bundle_list *list)
->>       	for_all_bundles_in_list(list, summarize_bundle, fp);
->>       }
->>       
->>     -+/*
->>     -+ * Remove a bundle from the list when its URI cannot be used, so that the
->>     -+ * list does not keep an entry without a URI.
->>     -+ */
->>      +static int drop_bundle(struct bundle_list *list,
->>      +		       struct remote_bundle_info *bundle)
->>      +{
->
-> Yup, this version looks good to me. Thanks!
->
-> Patrick
+> Let the callers of do_write_index() decide whether to skip the hash,
+> and always compute it for the shared index, so that the two settings
+> no longer conflict.
 
-Thanks for writing and reviewing.  Let me mark the topic as ready for
-'next' then.
+This is a clean fix, and the updated commit message lays out the
+trade-off and the interaction with concurrent-update detection and "git
+fsck" clearly.
+
+>  1:  16091375ca ! 1:  a67f1ec39e read-cache: hash the shared index even with index.skipHash
+>      @@ Commit message
+>           entries added or changed since the shared index was written, as well
+>           as all the extensions, and still skips the hash.
+>       
+>      +    With both settings, .git/index thus ends in a null trailer and the
+>      +    shared index in a real one. Each file is checked on its own, so the
+>      +    mix confuses neither of the two users of the trailer:
+>      +
+>      +     - To detect a concurrent update before writing the index back,
+>      +       verify_index_from() looks only at .git/index. do_read_index()
+>      +       records its null trailer in istate->oid and its stat data in
+>      +       istate->file_stat, while the shared index is read into the separate
+>      +       istate->split_index->base, from which merge_base_index() only
+>      +       copies the cache entries. So the stat data is compared, as for any
+>      +       index written with index.skipHash, and that notices every update,
+>      +       with or without a new shared index, as each one ends by renaming a
+>      +       new .git/index into place.
+>      +
+>      +     - "git fsck" has do_read_index() verify the checksum of both files:
+>      +       verify_hdr() accepts the null trailer of .git/index and verifies
+>      +       the hash of the shared index, so a corrupt shared index is still
+>      +       reported.
+>      +
+>           Document this under index.skipHash, add a test, and drop the
+>      -    workarounds, as those tests now pass with GIT_TEST_SPLIT_INDEX.
+>      +    workarounds, as those tests now pass with GIT_TEST_SPLIT_INDEX. Among
+>      +    them, the two index.skipHash=true tests in t7508 now cover the
+>      +    detection of concurrent updates with a split index as well.
+>       
+>           Signed-off-by: Xing Xin <xingxin.xx@bytedance.com>
+
+OK.  The code was right already in earlier iterations, and with the
+above commit log, it would be obvious to "git log" readers what it is
+about.  Nicely done.
