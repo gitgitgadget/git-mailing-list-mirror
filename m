@@ -1,124 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800338;
-	b=0yzYgTT0M7cxTpwP35nhLMCicue0CfLfgZWBkvumUMtEua2u7O9h1n/XLoZNV0x1WUys
-	 pMSZGlC9wnzBgKjIm98n6sM8y4siGrYfzWS9nMNdrrHSaMbgp78xyuc4ryZkL7V9Y9+i4
-	 78n1I92bgsIMefylCTnjC6O5iIOA6i+i7B1d5YW9c2YpwyEETZ5sekjNSs8oBxhqT4TDm
-	 YRsKmFxvtF21o21M5g/6kBHeQIlspCCEQOadfeb2XsYjtiV0LlpPAGfPdRpCM4aLkVFq7
-	 BIcJzDa/cmDAn19Ww97CBIkasucf0Ift5zlYlfYGhU3iMEYzDpiPpe91TaFiAY9oKog==
+	t=1796806809;
+	b=IhhW1xDR1Atbnj4YRtKUacRWs1Wo5kvjMQ6H19Q+ms3/cfWe5E9emjUFjiCzuokd0ekA
+	 Z0Y0wQ9UElz/NTWZIGojD3Ax4HY1KPSVjJ4QzSjcVOlYeKjR16VjduA0vDufBB9TfM0lK
+	 wznVNeSY2mwHfNkZkQG94fpRSvvBQ17yS+hsQ3DlhAsoPp/PxG4mCknbByl3WnG/laRdd
+	 6H5ILWJMS4uPCq1bBSKjotzXXOvq84sZhaQie51tUb9v3oe1ElB350pFZBCuZc+SYKVuH
+	 8OTl4cb+2W4L6Yw6256f8HQWxMylCo8SxkN0dH/d8nRrLLDtNV+rpAHt9uuKzwWg+Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806809;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=+AaG0P4JG9fQ00PZjgnSmg3vZaRRpuzyVRZPTzsP5ds=;
-	b=vfzlf+sIDJSiBSvOqKKt7SdiM4XI+qqUq6iGi6gY7pN61am1+8uzHW4WlMlxqvGEy0Q/
-	 Q1DLZSPtDl1UBSoRXN92ua25ulbMDSgpd9NHa94Vf6VfzHUxk7gRJGn7QoSpqqMl1GLdx
-	 4y7cAr8RQ7ZKGQYsib/10BNl+tfbPflFGbuWPb4hHW9NicOBHGljfKP4KjuAW9oXjzcVI
-	 B4GSTqap1EadEabWLqP80BiAyMIvt8EVz0YAxkwieKVwHdtoc+E2YmofRt2UMHwV0rwN3
-	 1GDwiR2S3Cfl5vFb/xjD8FBmRJulaKxojZ7FKCfh2BPPLtXcdSk9Qh22BGpNrovEfQg==
+	bh=yF//Li8hcsg7viatFbbdwGA/CufA+szFY6HnG3faAwA=;
+	b=1fDEd+SePapcm2D2CwKsOVu2/rxssorzanovkLdfCBx2FPbnLbpy26NXUYd7NUareBkn
+	 RhgwOSuLIZU4u73l73bRuhoEj6Emr1alJLBwmY0C9WhLFbxuIjFVF9EW5C5N+1K5t+uUP
+	 JpsRTpskVUO5uGzu6C4fdtOhk/W5xAIbJj0rIGCUzEoUpyT5vlbAZ2mt0ETWoiJBUwYff
+	 olqr2KOiYMlqXGJrI/QaXFHGsNv8/lZijYoY8IaMoPku5o22eJisK8DHmT9Wjgjch8K8O
+	 rM/ZqWNql2dkuaN8KymgCvjqzw3MbTAsxcRwCagoaxjK1oECqxCCxWElJVt9Gc9ptsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RXAyJdu7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iEfaeMVy;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=JiyKIXj6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qbce9GXg;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7C8606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7C8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575EC606A339
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575EC606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RXAyJdu7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iEfaeMVy
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 6C03B7A0230
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 02:12:16 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=JiyKIXj6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qbce9GXg
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7EFCC1D00294
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 04:00:07 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 02:12:16 -0500
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 04:00:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796800336; x=1796886736; bh=+AaG0P4JG9
-	fQ00PZjgnSmg3vZaRRpuzyVRZPTzsP5ds=; b=RXAyJdu7onSULNpxoUZHPTyDKy
-	uOP5nYzVIQGI28ZjGGgg6PUXFDRuyvzruYcSdlWr5ZHdTWACl9yIa+xRnwnj5jwR
-	afZ4kyUH1dvI8fL/6dByzrIti3g9u95VwOo1Rw86+EbMMiKd9VWwTlEGqNB2JP2S
-	HpVZ16s/1hxMJtNiSFSozXavXuQGS/VrTk+MQ7JnODw3KHH5vccfCiWsfXdJ2jDU
-	Z07++Ml677DKiCfhhUDD2rGNVZLo8h2a8FtMYaKptEd2hBguUVqhW73eM23HG9nc
-	Y/M98QFpYVenaZHlOl1G/Ivj5mqO9hkfP9cgmlWAMS9b2isSwIrLEF4xbXbQ==
+	:subject:to:to; s=fm3; t=1796806807; x=1796893207; bh=yF//Li8hcs
+	g7viatFbbdwGA/CufA+szFY6HnG3faAwA=; b=JiyKIXj6jvzXUeevff5LrXn4Kr
+	xMhtbruTBzwiQzTk+l9CpvO02PLSVYuGiXYDt1eOeD0ZPYFUK/GgC+nfADcZRBYB
+	WHKKmUiEdpgaywslT4qsqu/TEbQVqxsfCjoWfGckUvCP0mvg98pwxl/umQVzbVjk
+	Yhm0XVHS2jMECuKnV++VQrIu1mznAirTiBrCrXPerK8a7Q8OpicYFndhDyAqxfqx
+	7ckuDpWBnYPOS0rm0EyotTldVBN/yREzs9YV/jnspaQjHCn6/pEevtbjncC+OvAB
+	ASK6sKqGto4UHX5YPBil7EF94eKwb/420x+e8r1+CM57PXd5zkvFMnt8Qouw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796800336; x=1796886736; bh=+AaG0P4JG9fQ00PZjgnSmg3vZaRRpuzyVRZ
-	PTzsP5ds=; b=iEfaeMVyqTXa38tVii8RLuCHgEJLaPgRjVyrJ9Xn56O5f7Y86y9
-	HpyzdvYnhuUKBJK0yjImbArYUp1HxS55JJCQ8MsTTGqUFJLAbZ1KGFXGzr+Khz+n
-	/TGCwgcg/N7Dg1giMNZd5nT3zBsYcJTaedxwhksJA70wyv4NELr8rYzRCsyXmSJB
-	yVuDD//2YDjOYE1N2adfCVg3LPld00YDRhdb9cKDLHQHs8sIB3guUsbWGC0aOdrD
-	Tw98eiD5LsUwUuKAznVeRlDf8w3b3HMVFfRdf9gZ6v8vyAvMgiu0jYmHBwomBASA
-	bzrKsc5Y+pZ01znP6k3X0u7Rqc7YY/PMynw==
+	1796806807; x=1796893207; bh=yF//Li8hcsg7viatFbbdwGA/CufA+szFY6H
+	nG3faAwA=; b=qbce9GXgUEwFllgr1okaemmtaG8bXtdSGp5CZA4fbiQOBjc5Bs1
+	e0cF1ryHnNm4HRtUwvq/WZFFs1VSaIfQHo/S9/hbOKrDNpLnpmxii6bCdxKFcY9Y
+	AXawxzMeXFkcVjZXy3OQuSEbmOg+Yht6mS512XBEmBgT1pptzONMkHDdlRBWaigT
+	GQKQoSjan6Rk60gqdCJZA59/z9F0wxxoqq5zgnW5gnA49oyJNLSqNtPhgBur1jfw
+	kuDYNUIRSprOcjEA6s/Alo/ctvv/tl0jYZQ0+2NDabrrwGA/gzTVVwxRP1yCXrJj
+	htjLEt2FEjImyEI7Gg+xSTwLrSLFTw3QCVQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796800336; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796806807; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:hPIyuwy8yVLvjbIcXlqrXTYqKaneC0l3geXPxyIQijVYFnJ
-	2w1q6Rt3Iph5Va8O7rMP9XTn5HUn+6b/l0JPz2n3DsWFKKQyQW785abMz7JKNpal
-	wGPiEuTbytjTndL/c0hu3EcszEqyc/flwirE1tfGgZsappM8vTgzN2EcQLg6Nb4+
-	VlQn7L4ey4HX/mdhFmBvOF2wLSSyudOy+g60ujJSPLdnQ6STqEknK4dlQVdnCZz6
-	p3Si3vP5rt7EbNWBaFkjguAeqtf11yH+BvY/qozcjTMcU721wfJcIsIZ/nUhdKAt
-	TiDUIDDXslEcqDsLNYHUkZjA16okKJf1poV2c+g==;
+	s=fm3:rsa-sha256:X9m+TOrXf/whVfvGyOxl8WUNdO1lsnAiFwCkpw3z4kbHLPw
+	GbBsAg64zbU/uvotRi1X1FVD547ZKzLqUGV9a1VRdt2qX6AFVOaYhQDTmwq+PKNU
+	RqP7tCVbXhPDnRtHRicNroO21G29syPmqVFrUrVtEBulKjhrJ7tfu220WEhm0rgJ
+	ZjcyAacA4SmYjKXAO7e1wLjsD3mkbkhsJpzNHxwdxnT2LYRZwrAWyHvcYa7sKSvg
+	7L3khUUGrIAzIzTqUeNyRrSFaodN5YOjRlM1m/fy6z7d6plFLnUJI6cFvZNCFjlu
+	sfzqC6vkTQInSlfrh1vfW0HGNZB1ZOKjPEm1RJw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:qwFH8INJQwBX20ldm4DF6p1xO4DK+XqMbeAefrKnyBc=:ExVC886ZUsMFSzeq/Ta3c+Zt3i6F+l6w7TEUCVc+oOE=;
-X-ME-Sender: <xms:T_8Ya-4doka4ujkTkMpw-7__LL2ir1VsYXlJLSQh7PEvhHa26nHQPA>
-    <xme:T_8Ya2-Nu0P-K0Orr9ne3p5fvwrhE09RNrOL8rFXsmIr0n-sEydegigLKV6ktzkl6
-    d53xfboCHnZPqMYtwCKl-fl6wFniqdf3mLwWj2qGEGeZTm3q1M-mgA>
-X-ME-Received: <xmr:T_8YazqwzY_VVsqyYjfp6JqPmbzCHVwfD0eK51q4bc5dDsI706R-UX45GS8s8VymzJIJ_ds-651kqALoot3E9p7SBKlbDBwIMSQX>
-X-ME-Proxy-Cause: dmFkZTEtfiouPwba4v+QD0584obv/FKrWSJcvtocO0TAQe8Vr3J/aCspMVplOi5b5oXsHF
-    H008mqrOJDS3Qt8zt1TGN5key8ARde0TfOhqL5ZzG6k4vnAMPl3gpkTow4Qa9JpuIvyxo2
-    20uHIFWkzlWU0IGtggqcMu5P8kJfOHUKOLcco34QTX7HRkbSmyjlmYK6p8fE5GMSyqWJo9
-    q75NYg1hZz+Su1PXQcGDs9t+ny8Eux5saD7/js8VwUZPd4q91zjKJg3GOPH63xziIZr4JM
-    rF+CqAtVX+KsPFM9FtCsCAauQzFN0MaW5agDxT5H1wbWPEDe8nKMJFrfp9P5nmeoH70Nan
-    /WFwC8qMUXYkHR57YxRYjXtr2AvFG/u0CEIuj3YHpXgJeqqDJeWhfDhRL4S/NEKgO5CqKc
-    NgQsLLWaP6vJ/6oF0inYeO3F1MSV3g+qHN0Ij4BF5wUW6HwMurYiNhwhgd27Wc3GoNAuPs
-    8+s145mQtNrZWTG2jYvB2+21ziI8UZpEbhyW9bf2dpAGfwXD3MsH7wa5KvIZxc/up7TJD8
-    MZyiyC411b7GmIbMwDp3rqNOBpWHaJUUdjfZgRyxMqIFnnWFqH4fkvjcHIfSwesHUR2kXS
-    Fd7prPCIIskNwOP0jhNOABebdry+s6jTuzkt0tig4bADNomIObpUzM5gp7uw
-X-ME-Proxy: <xmx:T_8Ya3pCST0hMNwxUoc7tkN1A2o5k3ILW2CJpGex0aoLgJZEDNdbSw>
-    <xmx:T_8Ya214oSY5GUYDcR7Sb6BUE_TkXX_1uphyxw2-_1qOhhCTxTOcgA>
-    <xmx:T_8Ya1EyJvDcs8g9y85UE1lInwswgiWe36qjzmKVNHB5SXYPGKC78A>
-    <xmx:T_8YaxGD57SJM2UXR1h0FU3ec6a8WEqkxq8mJInpHi68ENaVTXXXJw>
-    <xmx:UP8Ya4jDj7ep0O4Qdczv2I6liFdHgGtKhYyl_Y3Yx9bXSdm2QEuz-qcn>
+Message-Instance: m=1; h=sha256:PTD3mSi6U+EycdSlOaeftZ6FA9BCz6UZGNkcfbwgSss=:8+UZujVixPmzeQgnJ8N+lxqo1PQP0U26QYPmD99YY/8=;
+X-ME-Sender: <xms:lhgZa-y4EJQuDBC7lRqUARDc0cw_bCcJ_0n04SXHmBIP5hS6F8borg>
+    <xme:lhgZa22rnqp4w8hU7FeKbqJQeBBFi1xQtfJ5ERxuU10u9WwHt3tMMXHXDYGjBC3OJ
+    i3rTu8E6W7AzxLSpK4676rGHiFlPTUtj-1GLyQMe5CDe1sVGtcwfQ>
+X-ME-Received: <xmr:lhgZa0wktTXT8uVY16Jg-9jZtdmqidhzsUL1hLlbcyPjyk53SbYi21I66xQJYt7m7wQN2gOtNLzgU9A06ijRltmoPw9_vHRu3q7Z>
+X-ME-Proxy-Cause: dmFkZTF8Xpquu2euzp2590aF7vnPbulNSyHSPx/5GOhAzaOERz9trq0QIERNG1r4N42GiV
+    Df3LFxS3QR2FuIYnwgvlHsGT8jdxSukGOshvV2kCvw1tA3drz70IGirXmf+5PC7ellxtvw
+    Q953xSxgUz0XodpWazF5VuqIyRvF839I0fdxhJcnCgh2IezTN6zKtaT8NwPFjDb4c66U7J
+    JiTuxz2reQ3XgPRh9+a4M53oXbD3xIf9OJtXNAarMOQ+UvEmA4jbOQKDyqbeqoL3NqZ83U
+    Tl9YrW+T/CTjvfkgEPaZDAgQvE2bTmUQg8W+0ToUH9DfADFjpJ4tY5AF2AklQHQt73myL0
+    A2NsKFgZTh6Jym+8lTLVzCMTIp68/vKE/6deTIAwWRVMovgR4lKWUie7CLUxdfV3Yl4+3V
+    jU+iMsUUJYweydDZpHUDVs64sF8/OMq/5dFUCz3B7kkgUq5prQQOtM41fvfxscwh7mz+aG
+    4g6/eNOxEWi9T3qRHZS9DJ4cS9A/1zdpH5zdA0ctE1ZkrZOXF917/DicN6nxFmbcA7R+1K
+    /Mxh5r9MeReOpCcO/vTI3mArgWuNqTVKMA6KRMQMWnksOtiA1TDKvdqoaz0KERUqSyPpHz
+    lQdyS0agB76XIbDNUKr1whvxF5+Jtj/n7mXoRbrjVQlRQRnWvXEU/ezTfouQ
+X-ME-Proxy: <xmx:lhgZa7W9QSv8dCAgSe0fXuLn5aN__FBnGt8bmyapoqwsqsBublXL5Q>
+    <xmx:lhgZaw88aLAKIZTxxcQD-MZGyckZqa9Jux43mRhJ_MjjjFQTiMA5RA>
+    <xmx:lhgZa-uDLftOmNTcrvgdTaHLN9r16VZsKVA_xLx49PPTrYjyxGDFJA>
+    <xmx:lhgZaw22StEJrqRME322tLNzAQXujj3YY0NuNPJuMAA5AVgHTZmutA>
+    <xmx:lxgZa0R6zqoZlyj_HhnDAYOpR9IYdt66wDazoWPxACfZWctXEfv31KEa>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 02:12:15 -0500 (EST)
+ 9 Dec 2026 04:00:05 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Siddharth Shrimali
- <r.siddharth.shrimali@gmail.com>,  Christian Couder
- <christian.couder@gmail.com>,  Patrick Steinhardt <ps@pks.im>,  Taylor
- Blau <ttaylorr@openai.com>,  Ravi Mistry <rmistry@google.com>
-Subject: Re: [PATCH 4/7] read-cache: add read_index_from_ext() with
- READ_INDEX_READ_ONLY
-In-Reply-To: <381dfab0dd58205de318f46f3d2c15ba6ee7e7ad.1796672422.git.gitgitgadget@gmail.com>
-	(Ravi Mistry via GitGitGadget's message of "Mon, 07 Dec 2026 19:40:19
-	+0000")
-References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
-	<381dfab0dd58205de318f46f3d2c15ba6ee7e7ad.1796672422.git.gitgitgadget@gmail.com>
-Date: Wed, 09 Dec 2026 16:12:13 +0900
-Message-ID: <xmqqcxrbszaq.fsf@gitster.g>
+To: Elia Pinto <gitter.spiros@gmail.com>
+Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Johannes
+ Schindelin <Johannes.Schindelin@gmx.de>,  Jeff King <peff@peff.net>,
+  Christian Couder <christian.couder@gmail.com>,  Phillip Wood
+ <phillip.wood123@gmail.com>,  Toon Claes <toon@iotcl.com>,
+  =?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?=
+ Bjarmason <avarab@gmail.com>
+Subject: Re: [PATCH v4 4/4] convert: use size_t for text statistics and
+ ident counts
+In-Reply-To: <6db46b3f11bcb446816ac9e9aa18a24ba503ea13.1796723455.git.gitter.spiros@gmail.com>
+	(Elia Pinto's message of "Tue, 8 Dec 2026 10:58:28 +0100")
+References: <cover.1793439137.git.gitter.spiros@gmail.com>
+	<cover.1796723455.git.gitter.spiros@gmail.com>
+	<6db46b3f11bcb446816ac9e9aa18a24ba503ea13.1796723455.git.gitter.spiros@gmail.com>
+Date: Wed, 09 Dec 2026 18:00:04 +0900
+Message-ID: <xmqq33s6u8vf.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,177 +133,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-"Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Elia Pinto <gitter.spiros@gmail.com> writes:
 
-> From: Ravi Mistry <rmistry@google.com>
->
-> read_index_from() converts the loaded index's sparsity using the
-> current repository's settings and runs post-load hooks that update
-> untracked-cache, split-index, and fsmonitor state.
->
-> When a caller only needs to inspect another worktree's index (such as
-> "git repack --drop-filtered" checking which blobs are checked out),
-> converting sparsity can expand a sparse index, write loose trees to
-> disk, or trigger lazy fetches from a promisor remote.
+> gather_stats() counts characters in "unsigned" fields of struct
+> text_stat, and count_ident() counts "$Id$" markers in an "int". These
+> are 32 bits wide on the common 64-bit platforms, Linux and macOS
+> included, while the buffers they scan are measured in a 64-bit size_t,
+> so a large enough input overflows them. A file with exactly 2^32 lone
+> LFs, for example, wraps lonelf back to zero, and
+> will_convert_lf_to_crlf() then decides there is nothing to convert.
 
-True.
+It is needless to say that the '.printable' and the '.nonprintable'
+members can also wrap in a similar way as '.lonelf' can.  And the patch
+converts all of them.
 
-> Add read_index_from_ext() with a READ_INDEX_READ_ONLY flag that loads
-> the index and merges any split-index base without changing sparsity or
-> causing disk or worktree side effects. Free istate->fsmonitor_dirty in
-> release_index() so skipping the fsmonitor hook does not leak the FSMN
-> bitmap, and keep read_index_from() as a thin wrapper passing 0.
-
-Hmph, for the purpose of seeing which blobs are checked out, the index's
-current sparsity by definition matches what is in the working tree, so I
-can see that not exploding the sparse entry is absolutely the right
-thing to do.  But I somehow feel that READ_ONLY is a lot broader concept
-than that, in that as long as you do not add or replace or remove an
-entry from the index, you are doing a read-only operation (e.g., you may
-have directory t/ sparsed out, and then 'git cat-file blob :t/README',
-which is a read-only operation from the user's point of view).
-
-Having said that, (1) I do think what you have _is_ definitely a
-read-only, just at a lower level, that no entries in the cache[] array
-are ever modified, (2) I do not think of a better name to call this
-read-only at a lower level, and (3) the comment you have for 'enum
-read_index_flags' is clear enough.
-
-> Signed-off-by: Ravi Mistry <rmistry@google.com>
-> ---
->  read-cache-ll.h | 21 +++++++++++++++++++
->  read-cache.c    | 55 +++++++++++++++++++++++++++++++++++--------------
->  2 files changed, 61 insertions(+), 15 deletions(-)
->
-> diff --git a/read-cache-ll.h b/read-cache-ll.h
-> index 182fe0a08c..12ddb53f09 100644
-> --- a/read-cache-ll.h
-> +++ b/read-cache-ll.h
-> @@ -279,6 +279,27 @@ void prefetch_cache_entries(const struct index_state *istate,
->  struct lock_file;
->  int do_read_index(struct index_state *istate, const char *path,
->  		  int must_exist); /* for testting only! */
-> +
-> +/* Flags for `read_index_from_ext()`. */
-> +enum read_index_flags {
-> +	/*
-> +	 * Load the index for read-only inspection without converting its
-> +	 * sparsity (neither expanding a sparse index nor collapsing a full
-> +	 * index) and without modifying on-disk or repository state (no
-> +	 * shared-index freshening, untracked-cache, split-index, or fsmonitor
-> +	 * tweaks). Any split-index base is still merged. An index loaded with
-> +	 * this flag must not be written back to disk.
-> +	 */
-> +	READ_INDEX_READ_ONLY = (1 << 0),
-> +};
-> +
-> +/*
-> + * Load the index from `path` (resolving any split-index base relative to
-> + * `gitdir`) into `istate`. Pass 0 for default `read_index_from()` behavior,
-> + * or `READ_INDEX_READ_ONLY` for side-effect-free inspection.
-> + */
-> +int read_index_from_ext(struct index_state *istate, const char *path,
-> +			const char *gitdir, enum read_index_flags flags);
->  int read_index_from(struct index_state *, const char *path,
->  		    const char *gitdir);
->  int is_index_unborn(struct index_state *);
-> diff --git a/read-cache.c b/read-cache.c
-> index 595497d14c..fc454c664e 100644
-> --- a/read-cache.c
-> +++ b/read-cache.c
-> @@ -25,6 +25,7 @@
->  #include "tree.h"
->  #include "commit.h"
->  #include "environment.h"
-> +#include "ewah/ewok.h"
->  #include "gettext.h"
->  #include "mem-pool.h"
->  #include "name-hash.h"
-> @@ -2219,7 +2220,8 @@ static void set_new_index_sparsity(struct index_state *istate)
+> @@ -1077,12 +1077,12 @@ static int read_convert_config(const char *var, const char *value,
+>  	return 0;
 >  }
 >  
->  /* remember to discard_cache() before reading a different cache! */
-> -int do_read_index(struct index_state *istate, const char *path, int must_exist)
-> +static int do_read_index_1(struct index_state *istate, const char *path,
-> +			   int must_exist, enum read_index_flags flags)
+> -static int count_ident(const char *cp, size_t size)
+> +static size_t count_ident(const char *cp, size_t size)
 >  {
->  	int fd;
->  	struct stat st;
-> @@ -2240,7 +2242,8 @@ int do_read_index(struct index_state *istate, const char *path, int must_exist)
->  	fd = open(path, O_RDONLY);
->  	if (fd < 0) {
->  		if (!must_exist && errno == ENOENT) {
-> -			set_new_index_sparsity(istate);
-> +			if (!(flags & READ_INDEX_READ_ONLY))
-> +				set_new_index_sparsity(istate);
->  			istate->initialized = 1;
->  			return 0;
-
-when we did not have the index file ourseles, so does "READ_ONLY" mode
-matter, and how?
-
->  		}
-> @@ -2345,11 +2348,13 @@ int do_read_index(struct index_state *istate, const char *path, int must_exist)
->  	 * to be full. Otherwise, correct the sparsity based on repository
->  	 * settings and other properties of the index (if necessary).
+>  	/*
+>  	 * "$Id: 0000000000000000000000000000000000000000 $" <=> "$Id$"
 >  	 */
-> -	prepare_repo_settings(istate->repo);
-> -	if (istate->repo->settings.command_requires_full_index)
-> -		ensure_full_index(istate);
-> -	else
-> -		ensure_correct_sparsity(istate);
-> +	if (!(flags & READ_INDEX_READ_ONLY)) {
-> +		prepare_repo_settings(istate->repo);
-> +		if (istate->repo->settings.command_requires_full_index)
-> +			ensure_full_index(istate);
-> +		else
-> +			ensure_correct_sparsity(istate);
-> +	}
-
-This avoids expanding the sparse entries.  Even though we skip sparsity
-conversion, we still call load_index_extensions().  I wonder this
-interacts with extensions like "sdir"?
-
-> @@ -2385,14 +2395,17 @@ int read_index_from(struct index_state *istate, const char *path,
->  	trace2_region_enter_printf("index", "do_read_index", istate->repo,
->  				   "%s", path);
->  	trace_performance_enter();
-> -	ret = do_read_index(istate, path, 0);
-> +	ret = do_read_index_1(istate, path, 0, flags);
->  	trace_performance_leave("read cache %s", path);
->  	trace2_region_leave_printf("index", "do_read_index", istate->repo,
->  				   "%s", path);
+> -	int cnt = 0;
+> +	size_t cnt = 0;
+>  	char ch;
 >  
->  	split_index = istate->split_index;
->  	if (!split_index || is_null_oid(&split_index->base_oid)) {
-> -		post_read_index_from(istate);
-> +		if (flags & READ_INDEX_READ_ONLY)
-> +			check_ce_order(istate);
-> +		else
-> +			post_read_index_from(istate);
->  		return ret;
->  	}
-
-This somehow feels a bit brittle.  Shouldn't post_read_index_from()
-learn about READ_INDEX_READ_ONLY flag and skip the processing it does
-that are against the spirit of the flag itself?  This caller instead
-knows that check_ce_order() is (1) a part of post_read_index_from(), and
-(2) the only part of post_read_index_from() that is safe to perform
-under the READ_INDEX_READ_ONLY flag.
-
-> @@ -2429,14 +2442,24 @@ int read_index_from(struct index_state *istate, const char *path,
->  		    base_oid_hex, base_path,
->  		    oid_to_hex(&split_index->base->oid));
+>  	while (size) {
+> @@ -1170,7 +1170,7 @@ static int ident_to_worktree(const char *src, size_t len,
+>  	struct object_id oid;
+>  	char *to_free = NULL;
+>  	const char *dollar, *spc;
+> -	int cnt;
+> +	size_t cnt;
 >  
-> -	freshen_shared_index(base_path, 0);
-> +	if (!(flags & READ_INDEX_READ_ONLY))
-> +		freshen_shared_index(base_path, 0);
->  	merge_base_index(istate);
-> -	post_read_index_from(istate);
-> +	if (flags & READ_INDEX_READ_ONLY)
-> +		check_ce_order(istate);
-> +	else
-> +		post_read_index_from(istate);
+>  	if (!ident)
+>  		return 0;
+> @@ -1184,7 +1184,7 @@ static int ident_to_worktree(const char *src, size_t len,
+>  		to_free = strbuf_detach(buf, NULL);
+>  	hash_object_file(the_hash_algo, src, len, OBJ_BLOB, &oid);
+>  
+> -	strbuf_grow(buf, len + cnt * (the_hash_algo->hexsz + 3));
+> +	strbuf_grow(buf, st_add(len, st_mult(cnt, the_hash_algo->hexsz + 3)));
 
-Ditto.
+This one grows $Id$ to "$Id: xxxx....xxxx $".  And the math checks out.
+3 is for ": " between "$Id" and the hexadecimal object name, and " "
+after that before the terminating "$", and we have 'cnt' of them.
 
+The loop has provisions to deal with an existing "$Id: xxxx.....xxxx $"
+in the blob object by first contracting it back into "$Id$", and this
+math does not account for it (in other words, st_add() may declare that
+the result won't fit, when it does due to contraction of pre-expanded Id
+string in the source), but it probably is OK.
+
+By the way, if (len + cnt * (hexsz + 3)) < len due to wraparound, we
+will lose the original buffer contents, so the original presizing code
+cannot stay as is, but we can drop it without affecting correctness.
+The presizing only matters when 'len' is meaningfully large, and each
+time we expand "$Id$" as we scan the buffer, we potentially have to
+reallocate if we do not presize, so it is strictly a performance
+measure, and meaningful one to avoid O(len^2) reallocation cost on
+really large blob with many $Id$ string.
+
+>  	for (;;) {
+>  		/* step 1: run to the next '$' */
+>  		dollar = memchr(src, '$', len);
