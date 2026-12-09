@@ -1,125 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827242;
-	b=UFrEDaeZx0mkiCsgHyb1NGOWYDA11yibvcMHFgEdeNjYNnKb/GhrfZ67qkznY6pagFiC
-	 9rd1PLaSAECnEVpRQnULZ+PyYluOi3sMOI7zssut+2BmFR4+V9z2/lHI7hu4Y13wcosCE
-	 yUJQAfe3Pul8waSY9ssNYJ3EZOhGLLGWyH9W6NadRydJph8DW+C0cVTSQu7Y8hiC2GSAH
-	 8OvC1qT2FJCRETfxYPsnIEroZguJ0OjbbL2zdZll0LkUzNntDtwKlczlhrmOAnVR/VY7j
-	 KF6XYcbS8vDze0PxhkP4K3nbqJTuZpfFF4zHo/ysJilTDuYw4OiDMg5xn8xiUz5j7GQ==
+	t=1796827841;
+	b=gS3K5ulfC43jwlXkbvvRtITnE656KbTFKcN68dDsBlgqihruojwqPq7DTKKmdP9woi2e
+	 r2Dzbgcyp4FCQjIq/g6NGIp/HewyoJq13O+dZ205fgvE/CC/DldBgoFKx7UplPgpj09Ll
+	 PJixWL6/2tDVO36yzYYLx6OVU6TYm7i3TmABE9SFtBcvrs/NFaPA9KdtVzS3LBhDWh1RB
+	 NlWk/HPHcJxtvd1DnnUQP5OPk0fg72eHkLsGuH8WUOtXbMcRR8TuwWqQPn8ko2KOMGbo/
+	 xyV1LDFqLthu9l05iqR83u9TzBopV1/T4PU/k524PFR/m/pfxXLGdKgow7ypZcjn+yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827242;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ftp/qOXDJbg+gCHSLZc3cOQ0V5xaHARD1atz0bVygBc=;
-	b=h1C5SfA5BEqvzuRwj+cb+BwVTnCXx2e7gM6ag9ZbpbhIKwjGXhsFUTQgjYfvIzNA1h+2
-	 bWeBbN4ohO9YMBJMeDNXgjQhvC3SuBuFMfp7nrARIuzHH82EEip8RGNvWHHTMdzNAk/Ha
-	 3aPwD49dtTfgp5dmRxPGAXyrNnc3uqWwHVxiLOEFmFXojGq85n3IPQRueAK5ymlbQ+6ZP
-	 WymOpXnarR2y01OsBSHPtKnUrU9e2sP/nURH0upsAL+sT3kkxLFz13SctthCFiasXD/hJ
-	 n6/qXihBfZmBXjspV7gl1MF9DFfCRLeaoAmoQMVvxfjppQ12SNd8WKpX4wMxFaxo6pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=d4o0x2LrfEjFvAdie870emsJg/29Mv9ZJ6KDN0hi/1g=;
+	b=5nz1aEpCmwippQZd3D4uGT1Ub1e1w6otqTA8NAdJWCnBGH1jpGpMFSzT1ddCvZt1ifse
+	 H5YW4g27fegC2bKjPjIljNEbY0rrjGRUw2/BNAp6bhxtO6b1T0ATrv174+iX7gy8TwsvR
+	 1YZcxWtz58h6R71H4UxKnSfjJiOPLrSUN7ThqXxzxbd85TYHkrjoaXrOjWiWLnU1H880i
+	 ENfTCeHkXmwryvZxtTc5trZtp0beqJRr5FFQ5wCUbslx37Iu2Eb10qVf7E60p0Iw2gKHe
+	 HIIJwyP+6FuJHyZMRfKgMDD9umWQukroTbqHQmz3uVk5yVEbZEpydws0WS7Thj48bdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=IjIF3UqF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rMqXeqp4;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SR11Ee1r;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166F0606A336
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 14:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166F0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EEA606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 14:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=IjIF3UqF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rMqXeqp4
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7F1161D002F5
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:40:41 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 09:40:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796827241;
-	 x=1796913641; bh=ftp/qOXDJbg+gCHSLZc3cOQ0V5xaHARD1atz0bVygBc=; b=
-	IjIF3UqF+2YGfJyurb5nNLi4jKnIpRNNgGaF3qGiof2VLx4VB1Z3Hl/ObCyI4H6n
-	O757erWx6r6VTm/nKtRwGG2ZYS4/Euw1jjnpywdFG8MeLZsp3gS09CjMJo1ROH4A
-	1+bfUlahuOkT2wWnbprf/wgHQbjmyChEaM6SNIF/fZPS8XNAt3TgTSBPW1tIiz/U
-	Yxi4jmsAVCAJXnltiC+4ZIia2TUWTPqK2H/WQhYOEslAKT4qlhIejtseQbethdvU
-	yjW09Zeu0cEKUgyBR8DD1EACI6gtXYneiylQ1ryqxBbhd8nDOQ2gC2BC6itOFsEy
-	2D/Qac+3lSkFxg9US2GnNA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796827241; x=
-	1796913641; bh=ftp/qOXDJbg+gCHSLZc3cOQ0V5xaHARD1atz0bVygBc=; b=r
-	MqXeqp4V+vrPrjVY7iRLeuzeYlpWfZKGed2BSD3ogSINmBuTdzIPS4Fmo8jG8aQm
-	bndsyD+2Sn6oHBKqDxZtTYmdXcE5zzwFmdmALQNFnxBtorIUvDwYJlmubdyslrS0
-	jA2T23FMtn+PpBDEcQi9RV/QQTaWrUqtBxHxBqe0p7P7+StkHNgpDoNRT7/0+XHG
-	sur2jFHWlNVbXqsxj2VdAtWoftRnw+xLM3YTIZWbFQGBDDVQqogKNWLb0b+iAZ5Z
-	DD9YxnfJvFx/PzeDxGM/JxH4D4qWcBX96rA+4L1cIPk/7OJDjh7uPxTHrzw3mFB9
-	Bu7gm5y82ieJPGkZfb1lQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796827241; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:EehFv1nOW6T7je0ULA6J9Tcuj4AQvW4l1iM/RGGhp+hA9al
-	AvqVmuDCCDXLP9tmZwnx1jHwQtl08EG4nLoLnA9o/fVzAMAZRxpqxHw0oSz7o9an
-	UfT0qPMgoqSFsdUf3L010i3CSADlfOMjosY9r8mTE5Ob/Sh72iY644kXwVr2xsur
-	QBQ8ZnCb1RDcX3hcKzuJtWzgSKLqoHYNJP8eqsUih5XhqahfcblTrjsbMPIVZOVP
-	8fJj8cFsfzLyOv/LPHJ8xR7lhpWPkzEzn7ayi2wsxbVDQ44/wnnbjPYcNIy6vaUD
-	vU3iqBy0Vm0MdMg8qtfztbYBFnzz9c6RvvpWdQg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:xR/Wwoqc1UDfNpBwSqGTCQy75DDXkNQ36CgqbW9AF4k=:mh+5QT12oQbQYtvtYX8zA4U4Phoz4/bJkN0czZ4E5t8=;
-X-ME-Sender: <xms:aWgZa5uEza8_9meO7tf0ESIPmg98krb7ousG7EM2kHzVBP7_BqiLuQ>
-    <xme:aWgZa4dXHAFTzKeoEqD6MTWv3FWSw2vquflHEj26em_TUs9x5aBIpxASSe2qrADMI
-    s51JWFqXUQcYGxaRn0QsVoUEYSD0vqE9S-uzgGN67-VJDkrS_LtnH8>
-X-ME-Received: <xmr:aWgZa6aEcea7P6Cuu8NFJGsl8MTKGkLu-ZBB3q7vNU8waoiyb8WzVdDKqBI5o9g7pWnsdA>
-X-ME-Proxy-Cause: dmFkZTF9+wWw3sZU24xv2vFvad2fR2UhdCUZ2zoBe5C9NdCEnx0n+azHgWHVigJIuIW4Q2
-    P6x9+eipZRG97x2eBsfxq5yL5m/mBa77jVR4O9kg6JA9XRU+K6xS67mLpW2krnd4bPmGVb
-    qjv71GpGlMzO8CtrZnb/2lVt5ef3yevDdxRX7XJ/CLuQ9UUddaHmx9f9O/1uo//4UqXuFo
-    +eguJtiFcU0We65FVp/Xc6+2i+DRdnEyRkyIJopET9VTePUG3urREN/IPqxy/rJJhbh53V
-    GBaKO2OB81jBZ+wOCTaZVdbHALZiLfqG5qtEt6LoJluP2VOdNDthroDk+R0bB9JZL4+PVM
-    gsAKkZ3XXYRxQ3uBY8xO8BzOxU9eghtU7eRGlVFwg9CXcBI1dHHeguEh5s7uOcrCqk9+9C
-    zn67vt9DVIvRr6GD8dS/Yz5+PJvt13vERx/Dc2TDSgq5Xm+PUVHzM1WV+3pNTC11YctjI6
-    VynaQ54I+w5LKJZsT8ip2owCf/0U9IqnwDMc/3spZKACOKIXxy6owHc+RZWDJv3XcbUqsm
-    SfrOKZGTUtgpSjIz08uBeaRVi3oeOpTP1zRCptubOHzxK5KkonCp+ayFawDtbbBRFJ4XRd
-    P83u8l/QY4x0zFYTI7BzeKtBEtMGzbpEOpcD9l6tvbYgmY4rhBHUwNPE+f5g
-X-ME-Proxy: <xmx:aWgZa7XnZIBGmSihRbH_MjsOgzdPGjYgjKTs9RpIt8i570yxdD-PqQ>
-    <xmx:aWgZa8jDxc26vMTYvY7dmdPR2A-4Xv0QAlBdz4yicEz8VYm7m-Yovw>
-    <xmx:aWgZa5X3EdXMQELs_R2_bZQMC9ymwjCgq0c7rc5GYQL9EndUEco0-Q>
-    <xmx:aWgZazP7BixwuPfOvEhFEaxhy3AIIgr29DJfUx44tIAL-k2gc-xg5g>
-    <xmx:aWgZa1H8v1xp-hYLVWUDMWIYVKz73kK6bYttJq8HxSzHc1Fk7WB_RON2>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 09:40:40 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 4ed79a53 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 9 Dec 2026 14:40:38 +0000 (UTC)
-Date: Wed, 9 Dec 2026 15:40:32 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: ocampeau <ocampeau@proton.me>
-Cc: "git@vger.kernel.org" <git@vger.kernel.org>
-Subject: Re: [PATCH] receive-pack: run receive-report hook without a
- requested report
-Message-ID: <axloYG2paI77ihqg@pks.im>
-References: <20261207185818.55404-1-ocampeau@proton.me>
- <axe1yUWkGscM1wjA@pks.im>
- <sFJAtQb_qV1-HJfsSz2Z_5H45nruRJUUrWcGNDCiX4hCWjJokA_ZtV4e53Wkf_-lhDxuWNNMGdIrEIbtQWjOQygSH1TOswinsOc1yUEVKGg=@proton.me>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SR11Ee1r
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ae5389c00so602140eaf.2
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 06:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827840; x=1797432640; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=d4o0x2LrfEjFvAdie870emsJg/29Mv9ZJ6KDN0hi/1g=;
+        b=SR11Ee1rhAbj6aZREF6ubYnzyt5/vKaUnJwqVUcUygwLf6EU423eRq4AIWwAobvcI1
+         yWPmjoc2TUOlFNxhI1k+URjXfdaHscGko0Vm48jOJdFNhF50IlzFBzJAaCvY9HsKItGu
+         caULoiXCkpnI+qJf/PklZtguDstoHt6paFeutQo/mJs19sZK+6WkSdzhJ6biYZAnjTP5
+         YoEn3HJiorU847lyJUICVlqlBzpeH5f5aePF5Dns67CIQRuOxG78pe8UxORh8BgRjckh
+         s+4HDvOVoo7syOW/0uaidqTUQqx307MG8fDuMrvU/BqkadcPwAn4nrbkDweoqQmpeC3G
+         6yyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827840; x=1797432640;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d4o0x2LrfEjFvAdie870emsJg/29Mv9ZJ6KDN0hi/1g=;
+        b=Fb1Jm7rpQRKXnf2We9xEbKXEgl/F+SorfcIaYzBclvQT/xtIh8gOmqWzr/yj9jmRGW
+         uMI1EWf67wtrAIrjD03oBEZPTFCuIhp4vy1FlrrQdw0mKu1euup+WmeJPK5k5uQ41Rdh
+         LpgYYpKni5IritGnISqGDQQKjcPEhrv0TL6H6TxCfeOXIvEoZtNX92iZUT1jDkMWMsVk
+         8kjhDRvZ2TY2c21dzs/Knh+OhT1IQ5Mo8Avfy1PpIrmLW74mSX8HIlDcMBzYLMzEZvET
+         OG4n5sB/exz/b9eRuzHDbIKHSNLGGbUCLHS7byvIIo55DJ33IuW/yim3gfSejXM9swP1
+         8l3w==
+X-Gm-Message-State: APuU4Z+sedJoswEbLbXIiY8YSjB4nwyHbKKFW0CMPYWYIu123QkdQBiM
+	OXmGAlkNFFPRnmGkcJ01TeuJfqCDu7qpQg97vHvCXhdr8UCJl1bFsUxZBQWp5Q==
+X-Gm-Gg: AZFdTZeL7zZlVX27xPXCvbeUzj1iz+8RsM3mXCHiuQYUL2YerJusd9eqylHJpUSonZG
+	BsqSLmYfjNLa/1QjCkYKci4ehd7kp9wldy5wOh4h9AqluIat1R1uWVoDwcyD7pXvuM/tK8+ok6r
+	P+LBbdSItWFy2LxpkrXAicqocKPSa8mRl2/edJxm4ZY5/O84534JPtSCncse0xIEwujCVRJ+D6V
+	/q+dJ5clfsifaaJY+0/cYBuna5Mcn3T1omv5Ai+PvIiMJozSqgfVt7G2joeHOlMsLi1qlha3Fhf
+	+I53bWqi7apc0A2IunTLjXkdGlxGCGHZNFNgj+WRHqEPRAMK1ovuikF0pjc3Efy7kUJvxa/IozB
+	qgyTVXPmDD9jzriTeJWahWOaJAHhbi5w/P4Wu56YfqQrsogGXXUazzAOPD4XszoPrsOuT2Fwwef
+	1/G7DaV8PTkVLjBLzpAg62r+sMZaCiD6whudsObB4u+Mc46CvPjeKnULszqwFU20lZ57TbledWm
+	58BMum++xPrBU66pfBYqwZ02pKMyk9L8kr9D+NEs/kfwRjgHqjrhNhVMNUONsr5+RXSAStJIlWI
+	IgJWUCmep8AzhA9L7J5dDI3mYNTdVPdG
+X-Received: by 2002:a05:6820:a706:10b0:71a:e389:9270 with SMTP id 006d021491bc7-71c29bacd74mr1492212eaf.79.1796827840131;
+        Wed, 09 Dec 2026 06:50:40 -0800 (PST)
+Received: from [127.0.0.1] ([20.40.212.244])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2acbba16sm2583995eaf.10.2026.12.09.06.50.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:50:38 -0800 (PST)
+Message-Id: <pull.2306.v5.git.1796827838.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+References: <pull.2306.git.1794484985.gitgitgadget@gmail.com>
+From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Wed, 09 Dec 2026 14:50:34 +0000
+Subject: [PATCH v5 0/4] submodule: support worktree-specific configuration
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,93 +96,294 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sFJAtQb_qV1-HJfsSz2Z_5H45nruRJUUrWcGNDCiX4hCWjJokA_ZtV4e53Wkf_-lhDxuWNNMGdIrEIbtQWjOQygSH1TOswinsOc1yUEVKGg=@proton.me>
+To: git@vger.kernel.org
+Cc: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
+    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-On Wed, Dec 09, 2026 at 02:27:05PM +0000, ocampeau wrote:
-> On Tuesday, December 8th, 2026 at 2:46 AM, Patrick Steinhardt <ps@pks.im> wrote:
-> > On Mon, Dec 07, 2026 at 06:58:23PM +0000, ocampeau wrote:
-> > > diff --git a/t/t5412-receive-report-hook.sh b/t/t5412-receive-report-hook.sh
-> > > index 2f6515b5f0..5c6f8bc9bf 100755
-> > > --- a/t/t5412-receive-report-hook.sh
-> > > +++ b/t/t5412-receive-report-hook.sh
-> > > @@ -254,4 +254,66 @@ test_expect_success "hook stderr is relayed to client via sideband" '
-> > >  	test_grep "remote: hook-stderr-message" out
-> > >  '
-> > >
-> > > +# Send a push that updates main from A to B to receive-pack, with the
-> > > +# object-format capability only, without requesting a status report.
-> > > +push_without_report () {
-> > > +	caps="object-format=$(test_oid algo)" &&
-> > > +	{
-> > > +		printf "%s %s refs/heads/main\0%s\n" $A $B "$caps" | packetize_raw &&
-> > > +		printf 0000 &&
-> > > +		printf "^%s\n%s\n" $A $B |
-> > > +		git -C workbench pack-objects --stdout --revs --thin
-> > > +	} | git receive-pack --stateless-rpc upstream
-> > > +}
-> > 
-> > I quess you have to drive this push yourself because Git would _always_
-> > request the "report-status{,-v2}" capability? An alternative would have
-> > been to adjust the server-side to not report those capabilities, but we
-> > don't provide an obvious way to do that, either.
-> > 
-> > What's a bit unfortunate is that it doesn't allow us to verify whether
-> > the client-side would detect the cancelled push. So a test like this
-> > here might help:
-> > 
-> > test_expect_success 'hook failure propagates to client without report-status capability' '
-> > 	test_when_finished "rm -rf upstream" &&
-> > 	git init --bare upstream &&
-> > 	write_script upstream/receive-pack-without-report <<-EOF &&
-> > 	printf "%s refs/heads/main\0side-band-64k object-format=%s\n" "$A" "$(test_oid algo)" |
-> > 	test-tool pkt-line pack-raw-stdin &&
-> > 	printf 0000 &&
-> > 	git-receive-pack --stateless-rpc "\$@"
-> > 	EOF
-> > 
-> > 	test_hook -C upstream --setup receive-report <<-\EOF &&
-> > 	exit 1
-> > 	EOF
-> > 
-> > 	test_when_finished "git -C workbench remote remove origin" &&
-> > 	git -C workbench remote add origin ../upstream &&
-> > 	git -C workbench push origin $B:refs/heads/foo \
-> > 		--receive-pack="\"$(pwd)\"/upstream/receive-pack-without-report"
-> > '
-> > 
-> > Curiously though, the push doesn't actually fail. And honestly, I have
-> > no idea whether it even should when not receiving status reports...?
-> 
-> That's a good question. My understanding is that the `receive-report`
-> hook does not control the outcome of a push, it only controls what the
-> client sees (the report). So I guess it should not fail the push.
-> 
-> Is that correct?
+When using multiple worktrees, submodule settings stored in the repository
+config are shared between all worktrees, even when they need to differ.
 
-Not quite -- by changing the report we also tell the client that the
-push has failed in the first place, and consequently git-push(1) should
-know to raise an error when it sees either an unpack error in the
-report, or when any of the ref updates have been rejected.
+For example, different branches may use different URLs for the same
+submodule. More importantly, sharing submodule.<name>.gitdir causes
+submodule worktrees to share the same HEAD and index, even when the
+corresponding superproject worktrees record different commits for the
+submodule.
 
-> > We probably could detect failure via SSH by using the exit code, but we
-> > don't have that ability when using smarthttp as a transport as there
-> > simply is no exist code.
-> > 
-> > In any case, in that case it doesn't really make sense to add a test for
-> > this specifically, as we have no way to signal failures to such clients.
-> > 
-> > Out of curiosity, do you know what kind of client does this?
-> 
-> It would have to be custom clients or third-party tools/client, but I
-> have none in mind at the moment. But a Git server can’t control which
-> clients push to it, so because third-party clients can disable
-> receiving the report, the server should support clients that doesn’t
-> request a status report.
+This series makes submodule settings worktree-specific when
+extensions.worktreeConfig is enabled. It also keeps submodule.<name>.gitdir
+relative for linked worktrees, so it continues to work when the worktree is
+moved along with the main worktree.
 
-Yup. Was just wondering whether there even are any such clients out
-there or whether this is a hypothetical concern.
+Included commits:
 
-Patrick
+ * [1/4] Keep submodule.<name>.gitdir relative for linked worktrees.
+ * [2/4] Resolve symlinks in submodule.<name>.gitdir.
+ * [3/4] Store submodule settings in the worktree config when
+   extensions.worktreeConfig is enabled.
+ * [4/4] Make git submodule init copy an existing gitdir setting to the
+   current worktree config only when it belongs to that worktree.
+
+
+Changes in v5
+=============
+
+ * sync with Git 2.98-rc1
+ * [1/4] Update the title line, as this change has implications beyond just
+   'git submodule init'.
+ * [2/4] Update the title line, as this change has implications beyond just
+   'git submodule init'. Explain explain relevant commands in the body.
+ * [2/4] Wrap a long line
+ * [3/4] Explain submodule.<name>.url can be set by 'git submodule add'
+ * [3/4] Use unsigned int i
+ * [4/4] Remove a full stop at the end of the single-sentence warning
+   message
+ * [4/4] Use wt->repo instead of the_repository
+
+
+Changes in v4
+=============
+
+ * [4/4] Resolve symlinks in submodule.<name>.gitdir value
+ * [4/4] Fix the warning message
+
+
+Changes in v3
+=============
+
+ * [1/4] Copy the path early, as relative_path may continue to use the
+   provided buffer
+ * [2/4] Add new commit to resolve symlinks in submodule.<name>.gitdir value
+ * [3/4] Handle duplicate submodule.<name>.gitdir on 'git worktree add'
+ * [3/4] Add more explanations
+ * [4/4] Resolve symlinks in submodule_git_dir_matches_current_worktree()
+
+
+Changes in v2
+=============
+
+ * Update the cover letter to better explain the problems this series
+   addresses.
+ * [1/3] Copy the string returned by worktree_git_path() early.
+ * [2/3] Expand the explanation in the commit message for why the gitdir
+   config is excluded from worktree add.
+ * [3/3] Explain the case where the repository config contains a gitdir
+   setting for another worktree, and warn when the setting is not copied.
+
+Included commits:
+
+ * [1/3] Keep submodule.<name>.gitdir relative for linked worktrees.
+ * [2/3] Store submodule settings in the worktree config when
+   extensions.worktreeConfig is enabled.
+ * [3/3] Make git submodule init copy an existing gitdir setting to the
+   current worktree config only when it belongs to that worktree.
+
+Yoichi NAKAYAMA (4):
+  submodule: make submodule.<name>.gitdir relative for worktrees
+  submodule: resolve symlinks in submodule.<name>.gitdir
+  submodule: store settings in worktree config when enabled
+  submodule init: copy submodule.<name>.gitdir to config.worktree
+
+ Documentation/config/extensions.adoc       |   9 +
+ Documentation/config/submodule.adoc        |  21 +-
+ Documentation/gitsubmodules.adoc           |  26 ++-
+ builtin/submodule--helper.c                | 212 ++++++++++++++++-----
+ builtin/worktree.c                         |  23 +++
+ t/t2405-worktree-submodule.sh              | 157 +++++++++++++++
+ t/t7425-submodule-gitdir-path-extension.sh | 180 ++++++++++++++++-
+ 7 files changed, 569 insertions(+), 59 deletions(-)
+
+
+base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2306%2Fyoichi%2Fsubmodule-with-worktree-v5
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2306/yoichi/submodule-with-worktree-v5
+Pull-Request: https://github.com/gitgitgadget/git/pull/2306
+
+Range-diff vs v4:
+
+ 1:  6ed1297d8f ! 1:  7521955f4b submodule init: make submodule.<name>.gitdir relative for worktrees
+     @@ Metadata
+      Author: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+       ## Commit message ##
+     -    submodule init: make submodule.<name>.gitdir relative for worktrees
+     +    submodule: make submodule.<name>.gitdir relative for worktrees
+      
+          Currently, repo_git_path_append() can produce an absolute path when
+          running in a linked worktree or when GIT_DIR is set to an absolute
+     @@ Commit message
+      
+       ## builtin/submodule--helper.c ##
+      @@
+     - #include "wildmatch.h"
+       #include "strbuf.h"
+       #include "url.h"
+     + #include "thread-utils.h"
+      +#include "worktree.h"
+       
+       #define OPT_QUIET (1 << 0)
+ 2:  594eefeceb ! 2:  0f3b742865 submodule init: resolve symlinks in submodule.<name>.gitdir
+     @@ Metadata
+      Author: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+       ## Commit message ##
+     -    submodule init: resolve symlinks in submodule.<name>.gitdir
+     +    submodule: resolve symlinks in submodule.<name>.gitdir
+      
+          When GIT_DIR is specified with a path containing symbolic links,
+     -    'git submodule init' generates a non-canonical path for
+     -    `submodule.<name>.gitdir`. Use strbuf_realpath_forgiving to
+     -    resolve the symlinks.
+     +    'git submodule init' and 'git submodule add' generate a non-canonical
+     +    path for `submodule.<name>.gitdir`. Use strbuf_realpath_forgiving to
+     +    resolve the symlinks in the path.
+      
+          Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+      
+     @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct
+      -			      relative_path(raw_modules_dir, wt->path, &tmp) :
+      -			      raw_modules_dir);
+      -	strbuf_release(&tmp);
+     -+	strbuf_realpath_forgiving(&raw_modules_dir, worktree_git_path(wt, "modules"), 1);
+     ++	strbuf_realpath_forgiving(&raw_modules_dir,
+     ++				  worktree_git_path(wt, "modules"), 1);
+      +	strbuf_addch(&raw_modules_dir, '/');
+      +	modules_dir = relative_path(raw_modules_dir.buf, wt->path, &tmp);
+       
+ 3:  f5d3f71748 ! 3:  54c34e396b submodule: store settings in worktree config when enabled
+     @@ Documentation/config/extensions.adoc: these config values on a per-worktree basi
+       `core.repositoryFormatVersion` setting.
+      
+       ## Documentation/config/submodule.adoc ##
+     -@@ Documentation/config/submodule.adoc: submodule.<name>.url::
+     +@@
+     + submodule.<name>.url::
+     + 	The URL for a submodule. This variable is copied from the .gitmodules
+     +-	file to the git config via 'git submodule init'. The user can change
+     +-	the configured URL before obtaining the submodule via 'git submodule
+     ++	file to the git config via 'git submodule init'. 'git submodule add'
+     ++	also sets this variable in the git config. The user can change the
+     ++	configured URL before obtaining the submodule via 'git submodule
+     + 	update'. If neither submodule.<name>.active nor submodule.active are
+       	set, the presence of this variable is used as a fallback to indicate
+       	whether the submodule is of interest to git commands.
+       	See linkgit:git-submodule[1] and linkgit:gitmodules[5] for details.
+     -+	When `extensions.worktreeConfig` is enabled, 'git submodule init' and
+     -+	'git submodule sync' store this setting in each worktree's config.
+     -+	See linkgit:git-config[1] for details.
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule add',
+     ++	'git submodule init' and 'git submodule sync' store this setting in
+     ++	the current worktree's config (`config.worktree`). See
+     ++	linkgit:git-config[1] for details.
+       
+       submodule.<name>.update::
+       	The method by which a submodule is updated by 'git submodule update',
+     @@ Documentation/config/submodule.adoc: submodule.<name>.update::
+       	and `pull.rebase` are more specific. It is populated by
+       	`git submodule init` from the linkgit:gitmodules[5] file.
+       	See description of 'update' command in linkgit:git-submodule[1].
+     -+	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     -+	this setting in each worktree's config. See linkgit:git-config[1] for
+     -+	details.
+     ++	When `extensions.worktreeConfig` is enabled, 'git submodule init'
+     ++	stores this setting in the current worktree's config
+     ++	(`config.worktree`). See linkgit:git-config[1] for details.
+       
+       submodule.<name>.branch::
+       	The remote branch name for a submodule, used by `git submodule
+     @@ Documentation/config/submodule.adoc: submodule.<name>.active::
+       	submodule.active config option. See linkgit:gitsubmodules[7] for
+       	details.
+      +	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     -+	this setting in each worktree's config. See linkgit:git-config[1] for
+     -+	details.
+     ++	this setting in the current worktree's config (`config.worktree`). See
+     ++	linkgit:git-config[1] for details.
+       
+       submodule.<name>.gitdir::
+       	This sets the gitdir path for submodule <name>. This configuration is
+     @@ Documentation/config/submodule.adoc: submodule.<name>.active::
+       	truth for submodule gitdir paths and Git will error if it is missing.
+      -	See linkgit:git-config[1] for details.
+      +	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     -+	this setting in each worktree's config. See linkgit:git-config[1] for
+     -+	details.
+     ++	this setting in the current worktree's config (`config.worktree`). See
+     ++	linkgit:git-config[1] for details.
+       
+       submodule.active::
+       	A repeated field which contains a pathspec used to match against a
+     @@ builtin/worktree.c: static void copy_filtered_worktree_config(const char *worktr
+       		int bare;
+      +		struct string_list keys = STRING_LIST_INIT_DUP;
+      +		struct string_list_item *item;
+     -+		int i;
+     ++		unsigned int i;
+       
+       		if (safe_create_leading_directories(the_repository, to_file) ||
+       			copy_file(the_repository, to_file, from_file, 0666)) {
+ 4:  cfee53fc44 ! 4:  15d73372a8 submodule init: copy submodule.<name>.gitdir to config.worktree
+     @@ Documentation/config/submodule.adoc: submodule.<name>.gitdir::
+       	has no effect. When enabled, this config becomes the single source of
+       	truth for submodule gitdir paths and Git will error if it is missing.
+       	When `extensions.worktreeConfig` is enabled, 'git submodule init' stores
+     --	this setting in each worktree's config. See linkgit:git-config[1] for
+     --	details.
+     -+	this setting in each worktree's config. If this setting already exists
+     -+	in the repository config, copy the value only if it belongs to the
+     -+	current worktree. See linkgit:git-config[1] for details.
+     +-	this setting in the current worktree's config (`config.worktree`). See
+     +-	linkgit:git-config[1] for details.
+     ++	this setting in the current worktree's config (`config.worktree`). If
+     ++	this setting already exists in the repository config, copy the value
+     ++	only if it belongs to the current worktree. See linkgit:git-config[1]
+     ++	for details.
+       
+       submodule.active::
+       	A repeated field which contains a pathspec used to match against a
+     @@ builtin/submodule--helper.c: struct init_cb {
+      +
+      +static const char submodule_mismatch_warning[] = N_(
+      +"config '%s' exists but was not copied to the worktree config because "
+     -+"it does not point to a gitdir for the current worktree."
+     ++"it does not point to a gitdir for the current worktree"
+      +);
+      +
+       static int validate_and_set_submodule_gitdir(struct strbuf *gitdir_path,
+     @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct
+      -	if (!repo_config_get_string_tmp(the_repository, key, &value)) {
+      -		free(key);
+      -		return 0;
+     -+	if (the_repository->repository_format_worktree_config) {
+     ++	if (wt->repo->repository_format_worktree_config) {
+      +		struct config_set cs = { 0 };
+      +		const char *filename = worktree_git_path(wt, "config.worktree");
+      +		char *tmp;
+     @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct
+      +		 * it to the worktree config if it belongs to the current
+      +		 * worktree.
+      +		 */
+     -+		if (!repo_config_get_string(the_repository, key, &tmp)) {
+     ++		if (!repo_config_get_string(wt->repo, key, &tmp)) {
+      +			bool matches =
+      +			  submodule_git_dir_matches_current_worktree(tmp);
+      +
+     @@ builtin/submodule--helper.c: static int validate_and_set_submodule_gitdir(struct
+      +		const char *value_;
+      +
+      +		/* Nothing to do if the config already exists. */
+     -+		if (!repo_config_get_string_tmp(the_repository, key, &value_)) {
+     ++		if (!repo_config_get_string_tmp(wt->repo, key, &value_)) {
+      +			free(key);
+      +			return 0;
+      +		}
+       	}
+       
+      -	if (repo_config_set_worktree_gently(the_repository, key, gitdir_path->buf)) {
+     -+	if (repo_config_set_worktree_gently(the_repository, key,
+     ++	if (repo_config_set_worktree_gently(wt->repo, key,
+      +					    value ? value : gitdir_path->buf)) {
+       		free(key);
+      +		free(value);
+
+-- 
+gitgitgadget
