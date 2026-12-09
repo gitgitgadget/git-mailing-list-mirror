@@ -1,118 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817878;
-	b=I1lmoOAhnh1Yn792ZNsbQw1psB6QE6yQrg4ZBMufRDSI16UX3Lmb18nEkL4F0amU3JR7
-	 lew6aTXobwrFdkPaEPOzbZNrNxNfRq8mGJoyzlbzBaynI8HMtIC58DPKyYuQA7ye6P7kC
-	 oJpubze/Xf/CoGXoP3c03LAH0znDpXZ4tAcdokI3eATaFIu92aDJAHSYkRvTLidmG4TON
-	 he/Xx4YgkgWolAKKTMUpvl6wOVlQtYm9fg5M2e+q3Tu2lu8nFWterZWdsX80SwdqdZkOV
-	 ZxWCfwceaPWodHfUAhb07q+m34aLM5ik1xDAwLNnT7Q4vzM2W5hI8fVTdlDRqpiWlGw==
+	t=1796817892;
+	b=Bm8R5SKOOzErXtwHt9QOxBUcnsSq6j864cyx0lKjhGEp5gV4zDAsq6VFoa8Di39N6LBg
+	 Hoh7Oauu0mMvUgghGL+NKk6N4LlxhMn6fHil2gNEKcxtZ91JNHn+16fe34XtHht7ORQaK
+	 2cHXmaWKO5jokSq9+2swAXLO2Q+BTKiwNPh35sHiTr3I8r6Bl2T8teqMB1LiWtpagc/Vg
+	 ZEiITzgwEk+rfa/qltF0WL5/zO+z/aJZUbyrB2M6JnUVbZnUICNQ8a7UL79pj6ZcypOBr
+	 rsO56Ru4gKRorZNyLvET8HIKW6RW4LV3EiL70NLe93D2MQbW7vMME32k+t9rJjzE83A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817892;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=YissRQbecg+51BKkYvAUxL95rjyorK3BgIIWIYYcZMI=;
-	b=mqeUUlmbkeGE8+KVY8u7xnSH2/TLtNhrtw8NZlowmrsRygI/a9V+tvYcgozHNj/fnirY
-	 J3xPlawkumHiYIYDcOleXbljiSmNwRFciMkiWzxKI4XMlWu9ao8mYFjcoivxUzVHeA3q9
-	 MZSy58roOGoC4QBrN24U4mFe5O1TGjNt2sjA2y3d7BGRMl1WEkfAGYkMW1CgoQH6O1ORw
-	 XXpU6yjD459MrazUWTCIFmdgWQY7jmH7PkeU1U3uuL1FYJgvwWvx5ITAS/U4aTiWXFYwC
-	 qq2pyrr1p85wQ6IkkL9zulAEgLhnvY8fCW3S97e1mImttnKP8xO1l18RlRduRB7IPMA==
+	bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=;
+	b=DpRlKZVTF3yVGytsFhm9ZJa8N6csLZmyP+Q1DWuIPeRQSVYbdmq3/4mdIjvKYgpMd4YX
+	 aknWBbuLzRuvPa3naV8x7o8+25HecJaLA58xg6WsLPP1bLeGcKfJaF/GeqN9/bIFvfOSs
+	 30Ur2PWZ4s099t5THVMHIf77ggWeJO3ftkoc6jfGmTryWPnSkEnrtGbBEtl8EeA8d63Kv
+	 lsAM8rQYJhcFatQhXZQbvTMvA0bJP2zoeIUxeh88qOyfbxUyjx06qxzZCSIXQ7VaIZ53Z
+	 9vcrQCuhplk6jk3ZHIpXTopooXGQHEmbYDnGTA9Ma6y+7cvajJ2CJgq87xIH4BUO6EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=bLUFFuqj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VhGNin4O;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=k7NUsQ3O;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvqGh4xT;
 	arc=none smtp.remote-ip=202.12.124.155
 Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F04C606A33E
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F04C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA752606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA752606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=bLUFFuqj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VhGNin4O
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B9E2E7A02DF
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:04:36 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=k7NUsQ3O;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvqGh4xT
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 52EF97A02EF
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:04:51 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 07:04:36 -0500
+  by phl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 07:04:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817876;
-	 x=1796904276; bh=YissRQbecg+51BKkYvAUxL95rjyorK3BgIIWIYYcZMI=; b=
-	bLUFFuqjmge8tp/09d5/igoGmvKZZv0gjIEp0NkvWaNNVX0DygBLXKz3ZLFkrEoH
-	sErnIGse8atjgEfTIVVMN3jjaD5RYVWPSgRKmuHHZSToL4R70EY3FvCwxPXE63nU
-	yJMuHLYqZaatZrUCfmJP7mO5ZieJLgo6V0ybciZpvzyKd0dg6VoVg+3XdA22MyLp
-	eLTkdWGgFYngO4xP8jyd/QEVhFFYOw+g2n+b6V8l/vNoutm6l2DrDUSSxoCtalvi
-	/hvI2OqkPjYGafzVjm5DpBncOIJEKshbotDVpEa40DdwciAm/qHST042M+sC6Y0e
-	0S3drr5JWiC585NUovxoUw==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817891;
+	 x=1796904291; bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=; b=
+	k7NUsQ3OU8CBjkMwj0KeX70zRawM59VO1Yt1IFBUBZqLanb5BbLa6oY9b5YeAK4e
+	jjO3gg5wF17Idit3cyS59hyWayrDnUt0YVT/Bq28Wvx0sDNN6cTk6h/safemp+bB
+	Sho3btc1VEjsv/F5u3TjogxskQnXKKvuJ8ceOvyLQAtvdue/ZVQsqejdnhhXaqw9
+	bwGD0j/KGV2pNz4Gw/f1dqW4lTbE6Ebg3SdzJviCjjTuzvUHUlDcnMTqBFD3He49
+	6SlJb0ppfWWxlt65oCTpDzuoxXSjcWS6XnuXDtKdAW/NR3j5W6ykzCGKinIB5SVR
+	eI78BfPZlUKyTzAcGLt3og==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817876; x=
-	1796904276; bh=YissRQbecg+51BKkYvAUxL95rjyorK3BgIIWIYYcZMI=; b=V
-	hGNin4Ojcpfq56w8+mF9meAyAXDaHRhE2SdBMQBaRs4dK5XDkHGnZK263+j29Z8p
-	gVwY0dD+GaSrnfIzw/8I39YwKyu4budC5Of9L/jMkC8x6gLlyUELacmzxK4Ptawp
-	hCgcABVs/WefxzpfNu/W+uuLis/B68QROobyucRQd8DsugxSPW3sAmDzYpbOebz2
-	XEr9AJfkVYkBySxj1DGctc6mGjvXxHB3+Ge4rB+jX1qGNNzv78bRB9+yeTIkFUBv
-	/HXu96FxGCC99igdHYACa9mKFbvorqkwjli035ptmRKCLqPTpGU2wZbnKDjTpSI2
-	kN0dWcfwJGSfkCBlOvs8A==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817891; x=
+	1796904291; bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=; b=p
+	vqGh4xTFIKCoBpUVDk69Uhhw/TeMcv+WxpxjK3SU2kl1BbZVd79JsrzftbY1biQS
+	zKfv9I6m0Y9RCwl0JJ0E4/u7S2Kzi4u2GE82iIS7cIkdXOY+dc3Sz+PRaTw6aehe
+	2gwtwwG8CvJi+u/nKV4DIOAMuXotqOExfUB1VqWICLu8eNs9B40MRAqLT+S+vnIj
+	/DvdhJL36jpIilMmPlFjZ6L/cQ22pUIET5H1xmTI2DxFmZdKj4AB/At50Ob/hMkW
+	sTYYB78EHWmb9aYtel069/OAyGyjUPVLZTnEgERBrRJPIeOYx7MoJEqaZCzvklue
+	+yyiUf1nRpcG8SUJGx/Qg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796817876; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796817891; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:XpmlWSZEVGrXIn/KUhzZZ1LAAijuvgnv3LgVkv6KoRaOxDv
-	B6gs/X/rcFahLZQI66Hp4vhrcpnBYcvfCgcHHwisdJiWd+1gX7M+9UCYOoPvyXLF
-	vq9XXxSZo5VzP6Wyh8Lf60M9aezPp82qNz1zvlqMz7+zzHKCfXxVGfa4v+HNRYcD
-	A8nxci9Yx63oIVtrVuThcfolJ9C+oJ0Ori9b5TFjC8oqVIwP29pRiTvkxeCLml6C
-	668OmijUFjO5v933WfHo0sK0f048oP6ssoZSdVYHQkq1B54wa4QMGZq1c3zn+aG1
-	TITvFmy0UI5+ATRe8GJw9ov5Q0TJRi77QL5GRBQ==;
+	s=fm1:rsa-sha256:RfI4TS7uJARJK56u3rdIPLfSfmYroB6uKycGk3YTSseW7Li
+	Rau/D3NP8YtqCPboT0WbsRflII2YbDKiqzq1vB8OcdOJ92QrPOr2Kyv4v36ii7YN
+	rUkOmR4asmMOCkal6/YmfGHFsqOzo5/4YrSQb6XvIholKtMviwHs+Iv0UDabEVDe
+	GMLu3FQga+IIscRM87YJW6Olnl8W4HWkzfyhXPjxYp3h+ae2kOLLZyufNGPTw7my
+	FUw+GWvFPwg5P22eu2xjxVw4YV61Rr/n+hTXVpsk3Did8zJL2RHmOXKCYBAbpZle
+	u7QWLVMj3bXTqKo/jqCnnR3WDssmE3zRIer68rQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TAn71eoWPStFBiqEun8+c5irjRslo2tm4NpxvwoF8ao=:XI+iN+gmvT3z1xCfWfIQUooBtmzcR/Kbdm0ATaL6gRo=;
-X-ME-Sender: <xms:1EMZa0D9hQ_LxXrXz30iPQrj7r9_0Tg1kWspoL5Bm5dWTgVT4CMmtQ>
-    <xme:1EMZa9gUw1foWf1pADWVQH9BTz8Xs-TwcGh9O2fTJh7WugeVC3s77g3hI09JAv-PY
-    piVCWfRnRCW9iT75dVw0CcDyWQVvPCmPUZXx_0bguxbOSf7x5Hiaw>
-X-ME-Received: <xmr:1EMZa8n905cfWi0BTWCTX3LmsBm249b51TmZzOAfawshaRLVvUmn8hQn34viiK9rvEnjPA>
-X-ME-Proxy-Cause: dmFkZTF2Zbdb1339jdvixe3zrHjlQOhYX7z+/QtnOE+eK39aBD9+jKbwO6scntLUW84UT/
-    a8OBMAzYgj0scTqPw4SBAGVxNoJ70sXYnELnXWdZ5CnSw2ePXcPX3uTlnq3OSlqXVlJV8I
-    hHLXGAQtJaZgsBDfRD+kq4HhQD/LD+EzYZTtCi+CTNxRWnTUkEo3e3wNTWCk+kTb5Fkf1w
-    9L9u9s5J8WUuSWGo4/YcR8rhQLN27jxsLdL3ObCdv0Sd/vOkWNk92vqbGTw9Ev3cYSYVvW
-    RFIVILgT3V2zoXFt6piwEMTQJKVS/J023aGKFNlcjcjeNh8i+em/p3x0rU4pDZakc6lspI
-    JYMtb0KBy7JsAqHe9X+KwRX2uM7A7vDy8EElRPs+2gtt/95qnZuTG/UwsIxBszAkg36yY9
-    OHlRaSRURmZgEeBxuZ91n1IcxI4q3Nj6ml56OD5SmP4BQ77zQlzTB8nfedhlVRk0AX7Lri
-    Fele1Jnw0x/AgRUgPYY7TS7Zd8oVAJzNEToMqU5TY7cutLApbnQROPax/MbdHGBM0O8UGx
-    hqAYJwxXjlgFPGMCI/3JIxOCvbwVLBqv0YZAcmUGFf7RR8tzSmdoJRUAU15g+wkF5q3Koz
-    C9P8zO3+ei5rmy9TDRgGIRoJmBRkskc+l76MTGt54qAoUkXGJlGtL0em0pLw
-X-ME-Proxy: <xmx:1EMZa5qysTf8mHXHEwN7QhSq36LqzDDPVm-66GD71p6MYj4FnTmIwQ>
-    <xmx:1EMZa1GdWDymPoMOBS6Syp1-eYz7fF7VhjzJ4LUMemxUS1fwb2eG0Q>
-    <xmx:1EMZa1wPVOKgc34nYXhMxnZSpWl5ObiJe5oTMRmqXViuEYzrgDsZUg>
-    <xmx:1EMZa6pFUlw5YYpSDX7kguPwdNsjUZfegYlfR7PSlVLN2e2Zz_ZGqQ>
-    <xmx:1EMZa0HZyfbhBeVnUV1BEnEpavPJgD15RWhgZNTARMoKGYaLQX8VJ_P2>
+Message-Instance: m=1; h=sha256:XR1BpX4CtO5KCq/TAw0evFrrDZogkv+tBcAUzYPDFHI=:gq8/35vNPEZp6G5SVD5N9fO1kxwf54pVkk0q7XOXZfE=;
+X-ME-Sender: <xms:40MZa96YW1Yi6F0MEK5yEEpSsjIdtmuSonzbbuGsUcVv8j97dLjpig>
+    <xme:40MZax5LLuSWfbaajn5qgRdlwhghfA9AMF2NZyfk1UTNRLuampKWiZjIP1eUTyXRw
+    NRD2430dIimZNxh99uuT2wm--uaiHD9t3GpTagIKbW_x6uj7VAU>
+X-ME-Received: <xmr:40MZa5f9xHAEdkAGIxAuCZOyFs07US-DPdXbej_AplLLFeKFHaqz-NLxjJRQIM1USwFfOQ>
+X-ME-Proxy-Cause: dmFkZTFwTYo3Q26oVamJ80VVuf9FwcnnxZFn3TA7vQw/I8X6TYaQG12/90fpX6RgeoNjZT
+    2H+Qw1ClfIn3sIJUV1cFr8J92QIiB6ENJtWuUiBPTXadXOMTBL7MHnkR3T5K9DJN59A2tb
+    gwforO8Ee2iWBqbXkNvEqCsH1XgNy5eX6MUPvfdNQMwUJIpLk4PWoZA8EpIPTWa/CLpNW3
+    V8Iztvsg8JFyFM3Dw/e+LJSM/33+AlbPmVwV1Poyr7M79Szi566AtrZOht3EAJ4ipxVwKr
+    4UhncKJzEGmug7zjr/hd7j0vywsmikn3AjGbKfzl5WzCZYVw6YRmn63UarXWO3Bow/4ED3
+    s5GziL6cS9NHhszdwIvMeI/fwA7zj96hLrgKaiN7KVEjaitwZKH05X7QeZj8bq1rYmmk5q
+    GmzvwqyGtc3faSVVtfbZE7tBidBzvMPOvLnixdSF8s5pCGDu7C3S8ygSLFCDT12MZvE9Ye
+    PB5/VXUGIji6mkyAzemQxJQCseoFfnQEm3/H1NlIq+WhJ+rbHNYrmkHILImQz/g9V1Ulqe
+    y/rtbZ61oEFU4kWOuACq2lpTEroeLZjx/PAG0URlzegXUma1zpOBh+2J9EnQ9rfAGAA4Ra
+    0zVjxCRCjhMQwveyrwHpJn4fw7bNeR5FwzIeRRpkyS7XHnj5SuA6zhi5Ep1Q
+X-ME-Proxy: <xmx:40MZa1CxCZIlEOOl2bUXJ38TPJN-fuy4jtO_Y2Q00p1TqVRYJJ94UQ>
+    <xmx:40MZa8-Ub2YQQDTxqG37eTgVuHnvjrdk9k49eYW9w4ESWJOeKRoDiQ>
+    <xmx:40MZawKkntwvUczAXNEx44KA1JwctbcmgWoDud5BOt-pLCdaXI_Snw>
+    <xmx:40MZa1i0qOxNBvOVf7Q9itzJI_oP2Kd8iZY8C1zuV_xym1vdPQbZwA>
+    <xmx:40MZa49mfUoLnEqYcZwbyXsED8DnzjMKPf3V_sGbLBBBHhf0UjW2SFSW>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:04:35 -0500 (EST)
+ 9 Dec 2026 07:04:50 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id ecfdb9f1 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 9 Dec 2026 12:04:35 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 5f63181e (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 9 Dec 2026 12:04:49 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 09 Dec 2026 13:04:19 +0100
-Subject: [PATCH v4 1/9] t: deduplicate `graph_read_expect()`
- implementations
+Date: Wed, 09 Dec 2026 13:04:21 +0100
+Subject: [PATCH v4 3/9] commit-graph: verify all trailer hashes against the
+ chain file
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,7 +124,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-1-1ba9a154d865@pks.im>
+Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-3-1ba9a154d865@pks.im>
 References: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 In-Reply-To: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 To: git@vger.kernel.org
@@ -132,414 +132,183 @@ Cc: Junio C Hamano <gitster@pobox.com>, Justin Tobler <jltobler@gmail.com>,
  Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
 X-Mailer: b4 0.15.2
 
-The function `graph_read_expect()` is a wrapper around `test-tool
-read-graph` that makes it easier to check whether the commit graph has
-the expected format. Besides the number of commits covered by the graph,
-it also allows us to check for optional chunks and other options.
+Since 118bd570029 (commit-graph: add base graphs chunk, 2019-06-18) we
+verify that the hashes in the commit-graph-chain file match the trailer
+hashes of the respective layers. That check is performed in
+`add_graph_to_chain()`, which is responsible for linking a layer onto a
+base layer.
 
-The canonical implementation of it lives in "lib-commit-graph.sh", but
-it isn't generic enough to also support use cases in t4216 and t5324.
-Consequently, we have three different implementations of it that are all
-very similar.
+The fact that we perform the validation when linking means that the
+check of trailer hashes is delayed: we only verify the hash of layer N
+when linking layer N+1 onto it. That of course doesn't make sense, as we
+will then happily use a layer with a mismatching hash while dropping all
+layers built on top of that. What we should do though is to cut the
+commit graph chain at the first mismatching layer.
 
-Refactor the canonical implementation so that it properly parses
-arguments, which makes it more flexible, and replace the two specialized
-implementations with it.
+Furthermore, this also means that we never verify the trailer hash of
+the topmost layer: there is nothing to link onto that layer, and hence
+we never verify it.
+
+Fix this by verifying each layer's trailer hash against the chain file.
+
+Note that this breaks two tests, which both implicitly rely on this old
+behaviour. Adapt those so that we observe the expected error and add two
+more tests which verify that we detect invalid trailer hashes in the
+lowest and topmost layers.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- t/lib-commit-graph.sh              | 66 +++++++++++++++++++++++++++-----------
- t/t4216-log-bloom.sh               | 15 ++-------
- t/t5318-commit-graph.sh            | 34 ++++++++++----------
- t/t5324-split-commit-graph.sh      | 32 ++++--------------
- t/t5328-commit-graph-64bit-time.sh | 10 +++---
- 5 files changed, 77 insertions(+), 80 deletions(-)
+ commit-graph.c                | 20 ++++++++---------
+ t/t5324-split-commit-graph.sh | 51 ++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 53 insertions(+), 18 deletions(-)
 
-diff --git a/t/lib-commit-graph.sh b/t/lib-commit-graph.sh
-index 89b26676fbb..c41b7e62c79 100755
---- a/t/lib-commit-graph.sh
-+++ b/t/lib-commit-graph.sh
-@@ -35,34 +35,62 @@ graph_git_behavior() {
- 	'
- }
- 
--graph_read_expect() {
-+# graph_read_expect <commits> [<options>...]
-+#
-+# Ensure that the commit graph exists and that it contains the specified number
-+# of commits. Supported options:
-+#
-+#   -C <path>: Read the commit graph from the given repository.
-+#
-+#   -c <chunks>: Require the space-separated list of chunks to exist.
-+#
-+#   -v <version>: Require the specified generation version.
-+#
-+#   -o <options>: Require the space-separated list of options to exist.
-+graph_read_expect () {
- 	OPTIONAL=""
- 	NUM_CHUNKS=3
- 	DIR="."
--	if test "$1" = -C
--	then
--		shift
--		DIR="$1"
--		shift
--	fi
--	if test -n "$2"
--	then
--		OPTIONAL=" $2"
--		NUM_CHUNKS=$((3 + $(echo "$2" | wc -w)))
--	fi
- 	GENERATION_VERSION=2
--	if test -n "$3"
--	then
--		GENERATION_VERSION=$3
--	fi
- 	OPTIONS=
--	if test $GENERATION_VERSION -gt 1
-+	COMMITS=$1
-+	shift
-+
-+	while test "$#" != 0
-+	do
-+		case "$1" in
-+		-C)
-+			DIR="$2"
-+			shift
-+			;;
-+		-c)
-+			OPTIONAL=" $2"
-+			NUM_CHUNKS=$((3 + $(echo "$2" | wc -w)))
-+			shift
-+			;;
-+		-v)
-+			GENERATION_VERSION="$2"
-+			shift
-+			;;
-+		-o)
-+			OPTIONS=" $2"
-+			shift
-+			;;
-+		*)
-+			BUG "unknown argument for graph_read_expect: $1"
-+			;;
-+		esac
-+		shift
-+	done
-+
-+	if test "$GENERATION_VERSION" -gt 1
- 	then
--		OPTIONS=" read_generation_data"
-+		OPTIONS="$OPTIONS read_generation_data"
- 	fi
-+
- 	cat >"$DIR/expect" <<-EOF
- 	header: 43475048 1 $(test_oid oid_version) $NUM_CHUNKS 0
--	num_commits: $1
-+	num_commits: $COMMITS
- 	chunks: oid_fanout oid_lookup commit_metadata$OPTIONAL
- 	options:$OPTIONS
- 	EOF
-diff --git a/t/t4216-log-bloom.sh b/t/t4216-log-bloom.sh
-index f57a3d66215..94cbe9f16ea 100755
---- a/t/t4216-log-bloom.sh
-+++ b/t/t4216-log-bloom.sh
-@@ -6,6 +6,7 @@ export GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME
- 
- . ./test-lib.sh
- . "$TEST_DIRECTORY"/lib-chunk.sh
-+. "$TEST_DIRECTORY"/lib-commit-graph.sh
- 
- GIT_TEST_COMMIT_GRAPH=0
- GIT_TEST_COMMIT_GRAPH_CHANGED_PATHS=0
-@@ -43,20 +44,8 @@ test_expect_success 'setup test - repo, commits, commit graph, log outputs' '
- 	EOF
- '
- 
--graph_read_expect () {
--	NUM_CHUNKS=6
--	cat >expect <<- EOF
--	header: 43475048 1 $(test_oid oid_version) $NUM_CHUNKS 0
--	num_commits: $1
--	chunks: oid_fanout oid_lookup commit_metadata generation_data bloom_indexes bloom_data
--	options: bloom(1,10,7) read_generation_data
--	EOF
--	test-tool read-graph >actual &&
--	test_cmp expect actual
--}
+diff --git a/commit-graph.c b/commit-graph.c
+index da65cd3deb9..0c75939910d 100644
+--- a/commit-graph.c
++++ b/commit-graph.c
+@@ -580,8 +580,6 @@ static int add_graph_to_chain(struct commit_graph *g,
+ 			      struct object_id *oids,
+ 			      int n)
+ {
+-	struct commit_graph *cur_g = chain;
 -
- test_expect_success 'commit-graph write wrote out the bloom chunks' '
--	graph_read_expect 16
-+	graph_read_expect 16 -c "generation_data bloom_indexes bloom_data" -o "bloom(1,10,7)"
- '
+ 	if (n && !g->chunk_base_graphs) {
+ 		warning(_("commit-graph has no base graphs chunk"));
+ 		return 0;
+@@ -595,15 +593,11 @@ static int add_graph_to_chain(struct commit_graph *g,
+ 	while (n) {
+ 		n--;
  
- # Turn off any inherited trace2 settings for this test.
-diff --git a/t/t5318-commit-graph.sh b/t/t5318-commit-graph.sh
-index 6cecfbeaa1d..156324da977 100755
---- a/t/t5318-commit-graph.sh
-+++ b/t/t5318-commit-graph.sh
-@@ -77,13 +77,13 @@ test_expect_success 'exit with correct error on bad input to --stdin-commits' '
- 	# valid commit and tree OID
- 	git -C full rev-parse HEAD HEAD^{tree} >in &&
- 	git -C full commit-graph write --stdin-commits <in &&
--	graph_read_expect -C full 3 generation_data
-+	graph_read_expect 3 -C full -c generation_data
- '
+-		if (!cur_g ||
+-		    !oideq(&oids[n], &cur_g->oid) ||
+-		    !hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
++		if (!hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
+ 			    g->hash_algo)) {
+ 			warning(_("commit-graph chain does not match"));
+ 			return 0;
+ 		}
+-
+-		cur_g = cur_g->base_graph;
+ 	}
  
- test_expect_success 'write graph' '
- 	git -C full commit-graph write &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 3 generation_data
-+	graph_read_expect 3 -C full -c generation_data
- '
+ 	if (chain) {
+@@ -682,13 +676,19 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
+ 			free(graph_name);
  
- test_expect_success POSIXPERM 'write graph has correct permissions' '
-@@ -182,7 +182,7 @@ test_expect_success 'commit-graph verify with the --no-progress option' '
- test_expect_success 'write graph with merges' '
- 	git -C full commit-graph write &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 10 "generation_data extra_edges"
-+	graph_read_expect 10 -C full -c "generation_data extra_edges"
- '
+ 			if (g) {
+-				if (add_graph_to_chain(g, graph_chain, oids, i)) {
++				/*
++				 * Verify that the loaded commit graph's
++				 * trailer matches the chain file.
++				 */
++				if (!oideq(&g->oid, &oids[i])) {
++					warning(_("commit-graph chain does not match"));
++				} else if (add_graph_to_chain(g, graph_chain, oids, i)) {
+ 					graph_chain = g;
+ 					valid = 1;
+-				} else {
+-					commit_graph_free(g);
+ 				}
  
- graph_git_behavior 'merge 1 vs 2' full merge/1 merge/2
-@@ -215,7 +215,7 @@ graph_git_behavior 'mixed mode, commit 8 vs merge 2' full commits/8 merge/2
- test_expect_success 'write graph with new commit' '
- 	git -C full commit-graph write &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 11 "generation_data extra_edges"
-+	graph_read_expect 11 -C full -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'full graph, commit 8 vs merge 1' full commits/8 merge/1
-@@ -224,7 +224,7 @@ graph_git_behavior 'full graph, commit 8 vs merge 2' full commits/8 merge/2
- test_expect_success 'write graph with nothing new' '
- 	git -C full commit-graph write &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 11 "generation_data extra_edges"
-+	graph_read_expect 11 -C full -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'cleared graph, commit 8 vs merge 1' full commits/8 merge/1
-@@ -233,7 +233,7 @@ graph_git_behavior 'cleared graph, commit 8 vs merge 2' full commits/8 merge/2
- test_expect_success 'build graph from latest pack with closure' '
- 	git -C full commit-graph write --stdin-packs <new-idx &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 9 "generation_data extra_edges"
-+	graph_read_expect 9 -C full -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'graph from pack, commit 8 vs merge 1' full commits/8 merge/1
-@@ -245,7 +245,7 @@ test_expect_success 'build graph from commits with closure' '
- 	git -C full rev-parse merge/1 >>commits-in &&
- 	git -C full commit-graph write --stdin-commits <commits-in &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 6 "generation_data"
-+	graph_read_expect 6 -C full -c "generation_data"
- '
- 
- graph_git_behavior 'graph from commits, commit 8 vs merge 1' full commits/8 merge/1
-@@ -255,7 +255,7 @@ test_expect_success 'build graph from commits with append' '
- 	git -C full rev-parse merge/3 >in &&
- 	git -C full commit-graph write --stdin-commits --append <in &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 10 "generation_data extra_edges"
-+	graph_read_expect 10 -C full -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'append graph, commit 8 vs merge 1' full commits/8 merge/1
-@@ -264,7 +264,7 @@ graph_git_behavior 'append graph, commit 8 vs merge 2' full commits/8 merge/2
- test_expect_success 'build graph using --reachable' '
- 	git -C full commit-graph write --reachable &&
- 	test_path_is_file full/$objdir/info/commit-graph &&
--	graph_read_expect -C full 11 "generation_data extra_edges"
-+	graph_read_expect 11 -C full -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'append graph, commit 8 vs merge 1' full commits/8 merge/1
-@@ -280,7 +280,7 @@ graph_git_behavior 'bare repo, commit 8 vs merge 2' bare commits/8 merge/2
- test_expect_success 'write graph in bare repo' '
- 	git -C bare commit-graph write &&
- 	test_path_is_file bare/objects/info/commit-graph &&
--	graph_read_expect -C bare 11 "generation_data extra_edges"
-+	graph_read_expect 11 -C bare -c "generation_data extra_edges"
- '
- 
- graph_git_behavior 'bare repo with graph, commit 8 vs merge 1' bare commits/8 merge/1
-@@ -408,12 +408,12 @@ test_expect_success TIME_IS_64BIT,TIME_T_IS_64BIT 'lower layers have overflow ch
- 	test_commit -C full extra &&
- 	git -C full commit-graph write --reachable --split=no-merge &&
- 	git -C full commit-graph write --reachable &&
--	graph_read_expect -C full 16 \
--		"generation_data generation_data_overflow extra_edges" &&
-+	graph_read_expect 16 -C full \
-+		-c "generation_data generation_data_overflow extra_edges" &&
- 	mv full/.git/objects/info/commit-graph commit-graph-upgraded &&
- 	git -C full commit-graph write --reachable &&
--	graph_read_expect -C full 16 \
--		"generation_data generation_data_overflow extra_edges" &&
-+	graph_read_expect 16 -C full \
-+		-c "generation_data generation_data_overflow extra_edges" &&
- 	test_cmp full/.git/objects/info/commit-graph commit-graph-upgraded
- '
- 
-@@ -448,7 +448,7 @@ test_expect_success 'git commit-graph verify' '
- 	git -C full -c commitGraph.generationVersion=1 commit-graph write \
- 		--stdin-commits <in &&
- 	git -C full commit-graph verify >output &&
--	graph_read_expect -C full 9 extra_edges 1
-+	graph_read_expect 9 -C full -c extra_edges -v 1
- '
- 
- NUM_COMMITS=9
-@@ -796,7 +796,7 @@ test_expect_success 'set up and verify repo with generation data overflow chunk'
- 		test_commit 2 &&
- 		test_commit --date "$UNIX_EPOCH_ZERO" 3 &&
- 		git commit-graph write --reachable &&
--		graph_read_expect 3 generation_data &&
-+		graph_read_expect 3 -c generation_data &&
- 		test_commit --date "$FUTURE_DATE" 4 &&
- 		test_commit 5 &&
- 		test_commit --date "$UNIX_EPOCH_ZERO" 6 &&
-@@ -809,7 +809,7 @@ test_expect_success 'set up and verify repo with generation data overflow chunk'
- 		git reset --hard 3 &&
- 		test_merge M left right &&
- 		git commit-graph write --reachable &&
--		graph_read_expect 10 "generation_data generation_data_overflow" &&
-+		graph_read_expect 10 -c "generation_data generation_data_overflow" &&
- 		git commit-graph verify
- 	)
- '
++				if (!valid)
++					commit_graph_free(g);
+ 				break;
+ 			}
+ 		}
 diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
-index bf7ba0e5580..84ae9a202aa 100755
+index ac614b5e878..22138af38ef 100755
 --- a/t/t5324-split-commit-graph.sh
 +++ b/t/t5324-split-commit-graph.sh
-@@ -4,6 +4,7 @@ test_description='split commit graph'
- 
- . ./test-lib.sh
- . "$TEST_DIRECTORY"/lib-chunk.sh
-+. "$TEST_DIRECTORY"/lib-commit-graph.sh
- 
- GIT_TEST_COMMIT_GRAPH=0
- GIT_TEST_COMMIT_GRAPH_CHANGED_PATHS=0
-@@ -27,27 +28,6 @@ test_expect_success 'setup repo' '
- 	EOM
- '
- 
--graph_read_expect() {
--	NUM_BASE=0
--	if test ! -z $2
--	then
--		NUM_BASE=$2
--	fi
--	OPTIONS=
--	if test -z "$3"
--	then
--		OPTIONS=" read_generation_data"
--	fi
--	cat >expect <<- EOF
--	header: 43475048 1 $(test_oid oid_version) 4 $NUM_BASE
--	num_commits: $1
--	chunks: oid_fanout oid_lookup commit_metadata generation_data
--	options:$OPTIONS
--	EOF
--	test-tool read-graph >output &&
--	test_cmp expect output
--}
+@@ -17,9 +17,6 @@ test_expect_success 'setup repo' '
+ 	infodir="$objdir/info" &&
+ 	graphdir="$infodir/commit-graphs" &&
+ 	test_oid_cache <<-EOM
+-	shallow sha1:2132
+-	shallow sha256:2436
 -
- test_expect_success POSIXPERM 'tweak umask for modebit tests' '
- 	umask 022
- '
-@@ -60,7 +40,7 @@ test_expect_success 'create commits and write commit-graph' '
- 	done &&
- 	git commit-graph write --reachable &&
- 	test_path_is_file $infodir/commit-graph &&
--	graph_read_expect 3
-+	graph_read_expect 3 -c generation_data
- '
+ 	base sha1:1408
+ 	base sha256:1528
  
- graph_git_two_modes() {
-@@ -112,7 +92,7 @@ test_expect_success 'add more commits, and write a new base graph' '
- 	git merge commits/6 &&
- 	git branch merge/2 &&
- 	git commit-graph write --reachable &&
--	graph_read_expect 12
-+	graph_read_expect 12 -c generation_data
- '
+@@ -255,13 +252,17 @@ corrupt_file() {
+ 	printf "$data" | dd of="$file" bs=1 seek="$pos" conv=notrunc
+ }
  
- test_expect_success 'fork and fail to base a chain on a commit-graph file' '
-@@ -471,7 +451,7 @@ test_expect_success '--split=replace replaces the chain' '
- 	ls $graphdir/graph-*.graph >graph-files &&
- 	test_line_count = 1 graph-files &&
- 	verify_chain_files_exist $graphdir &&
--	graph_read_expect 2
-+	graph_read_expect 2 -c generation_data
- '
- 
- test_expect_success ULIMIT_FILE_DESCRIPTORS 'handles file descriptor exhaustion' '
-@@ -570,7 +550,7 @@ test_expect_success 'setup repo for mixed generation commit-graph-chain' '
- 			git branch commits/$i || return 1
- 		done &&
- 		git -c commitGraph.generationVersion=2 commit-graph write --reachable --split &&
--		graph_read_expect $NUM_FIRST_LAYER_COMMITS &&
-+		graph_read_expect $NUM_FIRST_LAYER_COMMITS -c generation_data &&
- 		test_line_count = 1 $graphdir/commit-graph-chain &&
- 		for i in $(test_seq $SECOND_LAYER_SEQUENCE_START $SECOND_LAYER_SEQUENCE_END)
- 		do
-@@ -713,7 +693,7 @@ test_expect_success 'write generation data chunk when commit-graph chain is repl
- 		test_path_is_file $graphdir/commit-graph-chain &&
- 		test_line_count = 1 $graphdir/commit-graph-chain &&
- 		verify_chain_files_exist $graphdir &&
--		graph_read_expect $(($NUM_FIRST_LAYER_COMMITS + $NUM_SECOND_LAYER_COMMITS)) &&
-+		graph_read_expect $(($NUM_FIRST_LAYER_COMMITS + $NUM_SECOND_LAYER_COMMITS)) -c generation_data &&
- 		git commit-graph verify
+-test_expect_success 'verify hashes along chain, even in shallow' '
++corrupt_trailer() {
++	corrupt_file "$1" $(($(test_file_size "$1") - 7)) "corrupt"
++}
++
++test_expect_success PERL_TEST_HELPERS 'verify --shallow detects corrupt tip layer' '
+ 	git clone --no-hardlinks . verify &&
+ 	(
+ 		cd verify &&
+ 		git commit-graph verify &&
+-		base_file=$graphdir/graph-$(head -n 1 $graphdir/commit-graph-chain).graph &&
+-		corrupt_file "$base_file" $(test_oid shallow) "\01" &&
++		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
++		corrupt_chunk_file "$tip_file" OIDL 0 ff &&
+ 		test_must_fail git commit-graph verify --shallow 2>test_err &&
+ 		grep -v "^+" test_err >err &&
+ 		test_grep "incorrect checksum" err
+@@ -321,6 +322,40 @@ test_expect_success 'warn on base graph chunk incorrect' '
  	)
  '
-diff --git a/t/t5328-commit-graph-64bit-time.sh b/t/t5328-commit-graph-64bit-time.sh
-index 09194176053..883bd39dc2f 100755
---- a/t/t5328-commit-graph-64bit-time.sh
-+++ b/t/t5328-commit-graph-64bit-time.sh
-@@ -29,10 +29,10 @@ test_expect_success 'lower layers have overflow chunk' '
- 	test_commit extra &&
- 	git commit-graph write --reachable --split=no-merge &&
- 	git commit-graph write --reachable &&
--	graph_read_expect 5 "generation_data generation_data_overflow" &&
-+	graph_read_expect 5 -c "generation_data generation_data_overflow" &&
- 	mv .git/objects/info/commit-graph commit-graph-upgraded &&
- 	git commit-graph write --reachable &&
--	graph_read_expect 5 "generation_data generation_data_overflow" &&
-+	graph_read_expect 5 -c "generation_data generation_data_overflow" &&
- 	test_cmp .git/objects/info/commit-graph commit-graph-upgraded
- '
  
-@@ -46,7 +46,7 @@ test_expect_success 'set up and verify repo with generation data overflow chunk'
- 		test_commit 2 &&
- 		test_commit --date "$UNIX_EPOCH_ZERO" 3 &&
- 		git commit-graph write --reachable &&
--		graph_read_expect 3 generation_data &&
-+		graph_read_expect 3 -c generation_data &&
- 		test_commit --date "$FUTURE_DATE" 4 &&
- 		test_commit 5 &&
- 		test_commit --date "$UNIX_EPOCH_ZERO" 6 &&
-@@ -59,7 +59,7 @@ test_expect_success 'set up and verify repo with generation data overflow chunk'
- 		git reset --hard 3 &&
- 		test_merge M left right &&
- 		git commit-graph write --reachable &&
--		graph_read_expect 10 "generation_data generation_data_overflow" &&
-+		graph_read_expect 10 -c "generation_data generation_data_overflow" &&
- 		git commit-graph verify
++test_expect_success 'tip layer trailer must match chain file' '
++	git clone --no-hardlinks . tip-trailer &&
++	(
++		cd tip-trailer &&
++		test_line_count = 2 $graphdir/commit-graph-chain &&
++		graph_read_expect 5 -l 2 -c generation_data &&
++
++		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
++		corrupt_trailer "$tip_file" &&
++		graph_read_expect 12 -c generation_data &&
++
++		git -c core.commitGraph=false log >expect &&
++		git -c core.commitGraph=true log >actual 2>err &&
++		test_cmp expect actual &&
++		cat >expect <<-\EOF &&
++		warning: commit-graph chain does not match
++		warning: unable to find all commit-graph files
++		EOF
++		test_cmp expect err
++	)
++'
++
++test_expect_success 'base layer trailer must match chain file' '
++	git clone --no-hardlinks . base-trailer &&
++	(
++		cd base-trailer &&
++		test_line_count = 2 $graphdir/commit-graph-chain &&
++		base_file=$graphdir/graph-$(head -n 1 $graphdir/commit-graph-chain).graph &&
++		corrupt_trailer "$base_file" &&
++		test_must_fail test-tool read-graph 2>err &&
++		test_grep "commit-graph chain does not match" err
++	)
++'
++
+ test_expect_success 'verify after commit-graph-chain corruption (base)' '
+ 	git clone --no-hardlinks . verify-chain-base &&
+ 	(
+@@ -363,7 +398,7 @@ test_expect_success 'verify notices too-short chain file' '
  	)
  '
-@@ -70,7 +70,7 @@ test_expect_success 'single commit with generation data exceeding UINT32_MAX' '
- 	git init repo-uint32-max &&
- 	test_commit -C repo-uint32-max --date "@4294967297 +0000" 1 &&
- 	git -C repo-uint32-max commit-graph write --reachable &&
--	graph_read_expect -C repo-uint32-max 1 "generation_data" &&
-+	graph_read_expect 1 -C repo-uint32-max -c "generation_data" &&
- 	git -C repo-uint32-max commit-graph verify
- '
  
+-test_expect_success 'verify across alternates' '
++test_expect_success PERL_TEST_HELPERS 'verify across alternates' '
+ 	git clone --no-hardlinks . verify-alt &&
+ 	(
+ 		cd verify-alt &&
+@@ -374,7 +409,7 @@ test_expect_success 'verify across alternates' '
+ 		test_commit extra &&
+ 		git commit-graph write --reachable --split &&
+ 		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
+-		corrupt_file "$tip_file" 1500 "\01" &&
++		corrupt_chunk_file "$tip_file" OIDL 0 ff &&
+ 		test_must_fail git commit-graph verify --shallow 2>test_err &&
+ 		grep -v "^+" test_err >err &&
+ 		test_grep "incorrect checksum" err
 
 -- 
 2.98.0.rc0.336.g4424ad2c13.dirty
