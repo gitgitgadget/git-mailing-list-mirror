@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796846836;
-	b=gGIGONHMWQed7Z+AWhP9wdyrHnc/OpJguWCZ4rCBFnR59kGv0/UcbeH9FE5cIOhEgUZ7
-	 H5mubWiJl+i2bxFe+nQDjqCCUqL3oKm9g7L/40Au8Dak5iANJSVzkOc4d0oEg48gEDpTU
-	 S4JUc2/sncCJSfX88Tub5/lndTa3/H1qcyHAkOY7aiHuXSjPccQjX5GCd7p0frhx2VCWV
-	 r+jg/fTiqGxYev6Zka1lJTf4K9dhdx4A5HQ9Via1NtYroDDUsY7fIa+uq6qHRzR7q/7BG
-	 JMKLZN1uExU+vd0BNshNLN1cxsMVi5jcvepSApPrL11NrPHjDPvpzkfIIc96MJ3iJpw==
+	t=1796847157;
+	b=F7Py4eqhxIA3EEBpuG9Bd1kMWRnpeEiemSbv3N5phHStPLdMd++BjDFM+UOkN30FceYO
+	 NkJNdS/pas6Z0NH02DMHGZSsLgmcuEiGgx6fBY5x5tPukpUEnZaga3GvENOpUBK7UJLLt
+	 YHtxACY/WwZzwrf+M+CWIMxi1jzqfQNB9qdecU1KALdS+LLczaui57uUZUefhzxBoBSOB
+	 W5vAmrvmu+2Ws+7jAzaXycuUzMz9aqZv3At2m7/9fwgKpaAR1Z8wbUZYgfWEj9yi+KPUj
+	 Y6ICwFgBKBkRqAZ9IC8m78hZeKqI+WkrCkJSmKmF5Ca7VeRYHTxQJTPFtlwd9g6ReVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=wz7uEvZsSxVnHq1SF5pD8EwBfuXxwFwCQtCCaGznrvM=;
-	b=QYIPf6mYErkYzewaSVZ+N/NQiPnBSiOIdq4OvoTsDPe9+3bHo52DmL+IAxsPrkCJyJB+
-	 9t9kqK9JpXsYGwjqjkbdOxtFbt4gBqXAIjvxxY/qwU5nT2thG0F2XSYxgF6NhWt4ffROt
-	 Li1ynqaNNSZD25I+hU+MBc7SmNXVany68S8zsrAZUq/osqjS166XmidcmO6PGrDywwWKu
-	 tg267IPquAC0wyxh4nhyKhWiBwPacCmya69tkopW5pVPpJH3ZwHFIPtcMyNCu79NV5DUK
-	 P/wY4WjeJoI18maQU4VAmYv6GxuZrX72eFABS8JZRoiK6gPQOnwGx0egNWG6bypKCWQ==
+	bh=scIiYy87ZHe2YRozwmb0DZu7GQ4gC9stY84aUTmYnC4=;
+	b=mRPeAIryMorH7oo8fa0N6fUpAmKBk1zz4+v6rYB2Nr+xPV4C1j0NNU8HxcAN3tzCgkC9
+	 3hYNnbXFDP8UX7JEclcG6oO6jyLRWyegaGH7oIkJA/5sJBu+OURyGPPar4lRSxc8ljXxN
+	 0bqP8/49FbhFHBbnBWMxuV/IE6AM/+wBTuA1LLzf5Sl7kInV/uvoSd97u9NA2+aUmoFXu
+	 MbQ766wM+d1PejP5ukZsgy/3KfFJjW2/T5kb96BS1134yBduD8WDKNuzW5Y40T3zCCbqB
+	 0T/ww75CFaDuvAGgp+vCMcDCYXHDEXDWX3obdQj4pTIJhaPopkXMAD/8vKzt6c6EOHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1898r1S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AfptD5/E";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FE6606A31A
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:07:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09FE6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FD1606A323
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36FD1606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1898r1S
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55995a9ca3so142896866b.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 12:07:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796846834; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfptD5/E
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so1692375a12.0
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 12:12:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796847155; cv=none;
         d=google.com; s=arc-20260327;
-        b=XorAsodUTwvyQr+pKv+E5NTvrdpBTvmFdv/zXfAEIxscEbGVAkF3vuZRZfMiYzZX2m
-         ZKrCdLFtbkfxWuXfioatO4FcuzXy3DGIEdyTqHZTaxneehgrQ340JtWqbMmB/Ri3/ROp
-         dP+X46X+lVHL4/VA2M3wPcUPLC05YpzOGX6u2L6B4lpY67jc3jtL5BLRd359VWXo4eF7
-         uldmNnIDNIdTp0bPU/c1iU2iBslsy4G0tYq+rc/f2sWbWjVq+syivBw8k03pfVfLJ4Cg
-         JBqcCzudALHcc67fUOwT6vLlJmMe7JNAUvdbQV2jepempEpSBROCIbFn54utKg6ZgXIE
-         OJTg==
+        b=Zy4V/mAoVW/lRSV6/fMRKti2PXaCj6wZddtyyPSVi1v5hkPKNN4YO+0rpB0h8p/B42
+         fHAhStUK1vkT9mLqgrXUvMTFm7uzT1aBpfkmlJVB9o95CXkDf4pBbgpN/qeF9IO1XQb5
+         9/GyZ9S4vpuwMhQ8msv+5K8UlgdVrfTUVlYr2s9GbS/11lSr+tVzT9ziAdtTm63HKH7+
+         vL7Tl9eOuy/YHeKIkZEF6XsbeMZ0vodAZzQ3eOsEiUvrbVHaI7CeV212FkJ4tCfsGX1k
+         r9/AcrJWrFowDODElBNBBuKs+c+x3ZT4KLaVunkLqQliUJgzLHQ3VJY3WL49ke/5yUU1
+         CxoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=wz7uEvZsSxVnHq1SF5pD8EwBfuXxwFwCQtCCaGznrvM=;
-        fh=nNncwGcWI5zQRUSbLza8YiHd16YO5NoPctWpEY7+u3k=;
-        b=A8BdP5i4NR9Y2QsEMi2L6siRDNAJT++bppauQL0MDAxR1s6/2R5Pghg8+OXIGqxyrm
-         bgQnOXe7c7kYZdzehNldx4pg+x7rkd/l8PWAzZWywgogkh7Mh504DK/rwx6UP5Ck83fm
-         wy/JaCrHjOCbA49++gIVsYjHOnqtFGOh/uXw+xJGPjFSxuRZysg5Ndit18N4UmQleCRW
-         4Icq/qQoUbzxiwBKsjlpqFHcgcan8HkySR/8c3LzW249NE4JCcerr8ShpwVEldc3QVQF
-         LfimDNHk0jVU1Q5qeLHSFB72QZq/KBs/pmY7nFuKmzzuYwu20+9YqER/QFyTMrgg+cNC
-         BYvQ==;
+        bh=scIiYy87ZHe2YRozwmb0DZu7GQ4gC9stY84aUTmYnC4=;
+        fh=eI0CCkPUCXz5coLuC7KQo72zFHm6wMUUsRUtKf/5EX0=;
+        b=MbF34kNhYHroHtDv3EFc8cdBT63+qHbri4dZUdU1vnwzHdY9DH8dRVbLSe8wZXN6EI
+         1me+q4hQEiR+wE/Xj7gc4tRsvTSY/QN+MZgdqEvegU80UsfO733nk8Y0WpBCuFGhGgqU
+         PdKJfW6g6jMTY3jkNUOFtDS/J4iORAX339/5eKMUmPVeUmGCu28p8TpbBXZPiyus6uaP
+         inc/P61kfOjilEAo5Eyly3/H4lu3s8t6Vlp4ao8ctAHaa8R9UvjSbhweFqYvudMIebiX
+         q4kv0ZMKUE5znQxZy8nv6wlP8yWBagIOwptrnmE0124uIkI02jKIH54NUfeOr7koWwUN
+         pWcQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796846834; x=1797451634; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796847155; x=1797451955; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wz7uEvZsSxVnHq1SF5pD8EwBfuXxwFwCQtCCaGznrvM=;
-        b=S1898r1SiuvPPy8sp+N7Z7eYxeLV6az2rnVS0Xfjmsj/XTF5yyBNoUq6iD2RljSPXT
-         BTMaSiz/BH8KDHzRz3JiibTt9bN33i6P+bqAAqw9lXwQVzvbJfBxCd2m+Mfnnl+aMXH5
-         3+/BAhlwXS6o+VMHIM/1qFoTnlv2juElGg/SBDSI3O6VnJc8DcE8JnvPR/rZY3a0IzC0
-         /HWtuV72vDCalhwtWevp7h2fsLMDzW0ARQw0YGf2vgEYOcSYnx5L6Eli+g0IiRifJzuU
-         nryRvvqJjm6MgUWiC/PrJM4/tzjy2G/SlKbTIl4iQeo3HaAz4Xsr711JHHmKFpuqklka
-         TblA==
+        bh=scIiYy87ZHe2YRozwmb0DZu7GQ4gC9stY84aUTmYnC4=;
+        b=AfptD5/EwC+Y7w5G2u5sy/Za0EwiaH0dJDAZnvFR7VtgNlX2tKRGXbY+leOG6xam5b
+         gxKYZoe7oYKzyJrAMALx/ofeBTTWa7BQBqOSmo2phnRQfOixnQgIOFXpVS5bPlX/bT5v
+         uBuOy2ABICLubSDH5EHTy33yyZr84zs4SXALFyamuJMo5Xn34bi7CWJrbucXKuMcSbBn
+         IuAfKqxRZOQ9ud05D19JVwpR+UtQvHe62B8QaD0VkEt20T13vfJR71p2+WnWqB2Rfet2
+         NvtoLM9gBaTHhrffr4JeQAfgMD9vu7IHV82AFW3wtKStgTVsIqPRUgWBGaXNjp81Qlr8
+         ckog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846834; x=1797451634;
+        d=1e100.net; s=20260707; t=1796847155; x=1797451955;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=wz7uEvZsSxVnHq1SF5pD8EwBfuXxwFwCQtCCaGznrvM=;
-        b=PURT7adZANg7GhR2EwPbj0kAHObOZJwdguAevti+gz5nyJ4Gp6hFV+Uo7FYZMR9CFH
-         a9wFwPVwG2e+F66tmhbLA+KVVWyU95uK5HayZgMwZzkGxzioiGkJCA1s0u7o8Nywg4kR
-         KXNj1TphzzJO5bvGS0eniBihijht8gC2ys8Sih9d8uWpB+GcomTaNzvOFY5NufF+9oJy
-         8ZdrcKesnxfz9vErKnMU4+kIHQnWEmqqdvxtEHTd84+DBMzIvRrXHE98XxjwiT8HH3Op
-         FDHUPhley+wWxC+YCHfKarSR23zKWhNzbrmkpNBtWggpB08zRnwLQn8TdfhYwOica0bb
-         sf4A==
-X-Forwarded-Encrypted: i=1; AL+hErFpIyUN3oi4XiP1y0eBxiEBM5vXpn9MfTxEIQQKNkKMUOrvXQFrcA/nDgrKiEy1nPZJX0g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP4NvwhFa86WuTykSgpZZCPj/ZGxYwxZdl3n5kOF+RWJE4aUB9
-	hSCpwCHzY6xmTlqzYmhqOgP49FEWaxDrkRbswslf5V+R6hBGawSJkw5kkJ086m64FOmDi6X9OhV
-	2lDAfC/s3jV9/isW4tfyjV6BcNNxMfro=
-X-Gm-Gg: AZFdTZc/FXBPKtmN45nD1JhU0/ksPHPqkzBmw5rqQTeS1DaQ6gJ7mLbOLDqLjhJGkt2
-	zj9z9VFDSc3+m8RetDMvjunMDNOCTzzv1wT8ZOZldVCSjeE6ijS2XBSL24fgcQl/7UV0jvS9U59
-	aShS3pyrbwKdxGRyVSO8n+4LG8i9Sj2Uk8VeOqmfzXR8MecvOUl/v3JlTuTqa1oiZ7JN3lgJUA4
-	Y7+MqrvDfXMf8xYqxqZZNPqgdzdognk7ESgJkFqmPemesYE27eWnvShgcdTToM/ff2ebIPlRqoX
-	8tpfK07eErIDOJglXEF4p2YHiMX5b7DC3m2MQJOD0jZvhAqEtT+fhZzijGp3KD8kglhDntcW/Y3
-	XF3f4AR7MLHAL96W2P92VPfBkShhDDF2ENBYTPg==
-X-Received: by 2002:a17:907:7917:b0:c55:8878:c563 with SMTP id
- a640c23a62f3a-c55965e43f0mr270570166b.45.1796846834189; Wed, 09 Dec 2026
- 12:07:14 -0800 (PST)
+        bh=scIiYy87ZHe2YRozwmb0DZu7GQ4gC9stY84aUTmYnC4=;
+        b=GE126HToV05wGDXclDQe76Y1Y7LlpXUUdwELGXvdRTdwWs37VKAp96NY4x2sWAUK6/
+         ZtmtPkDq7dw4X5UNgNCuw5eNEN+y9KDQIabPZ5/OWUpBZX3YAyQ1E1SWXjMVtklgYpj4
+         jYPg7dIFzEOl/sLha3POOvIGGPot+pWoWrzY3BZ/VxXaKH1DXs3NEIdt0qEF+qW/T+nW
+         0hqVFA40ol7WQfn3y813cpg7YVQy7YOtDgHpkgnCf2buCX8EwqyGai6kGRmBV7jjt0cw
+         FJm0ULwhcQDd03dom2TsX4ojJvSC9kzdOXBPCMbz1y3kP9H2s5sUXJyXEAt2DoesrWwP
+         sNgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHg4FsIBQG2I7g22yEjIWQcNNLI6pljzSzVovwYjg9/qmFaBcEHLcUMSjlG2w8QoRHBWUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0ZHjMbALvWQT4vW/OpaFrYA42BqYF2DUXmF5M7yjn1SD+V7FJ
+	73i6YjaCgHIkUvgKHCGvw5VXmd3KosOas8cOjV3N2AxEAtI8yfxwwgz+tgClfSKxfnBRj6Lnfmq
+	I7hV7DleT/dBWFhfNlEUisbo84RyC7ws=
+X-Gm-Gg: AZFdTZd9EG/JAuT4p8D8V/pyoMox77u29upjjdoAHwUEkcxMfWU4pIvl8VtryeBcOP0
+	C6LdVTjHm2exPvWP4HfyE6YygTsfHCAkx7AbZVbG3u/epji3HxyHIPOkwHpl3IlNT7Gq2v2D/hR
+	D5L2TVxy/9tXJDxCNIg2umUvFTDdyEaYzDNW7oUtZbg5tSwG4boIjihEbgFz1TBVDdoas1YAcnU
+	cAA5NdcfJoPDx7LMykk4YuMl5Whgy4v+1VmSGK/BC1nvxDlp/ReCxp3sgJar+l0ywUpotn7HgQB
+	kJPqWWJ5wIycgUyuJoUToZion/hAJgQBLjhszT6UXWDfznnxEyyo9Kt0Mycr87X5B+JvnHdy98Z
+	8E1M+qiiqzCa7olnhfn68YmqjjHScwE7Ehzni
+X-Received: by 2002:a05:6402:42d3:b0:6bd:310e:8667 with SMTP id
+ 4fb4d7f45d1cf-6be65feffa8mr2244711a12.44.1796847155404; Wed, 09 Dec 2026
+ 12:12:35 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,56 +104,58 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
- <pull.2412.v16.git.git.1795633584.gitgitgadget@gmail.com> <72c288a81ece231434d3e4fa870cce714c9942da.1795633584.git.gitgitgadget@gmail.com>
- <xmqqld6gs3zp.fsf@gitster.g>
-In-Reply-To: <xmqqld6gs3zp.fsf@gitster.g>
+ <pull.2412.v16.git.git.1795633584.gitgitgadget@gmail.com> <f94dd7244335206114930d33b2bbaa577fece4f0.1795633584.git.gitgitgadget@gmail.com>
+ <xmqqpkvss5dp.fsf@gitster.g>
+In-Reply-To: <xmqqpkvss5dp.fsf@gitster.g>
 From: Harald Nordgren <haraldnordgren@gmail.com>
-Date: Wed, 9 Dec 2026 21:06:37 +0100
-X-Gm-Features: Aa3M54qrQlOh9pX9L1sPmHbRQ3q0BvVv6RMzKPkGlwUmySP3vbEPke1fLk_K3Ic
-Message-ID: <CAHwyqnUmTM7R_15VVj1VnoKxw-nH6QipfkbvL5EhyvsJ6cr04A@mail.gmail.com>
-Subject: Re: [PATCH v16 2/7] fetch: let --refmap apply to configured refspecs
+Date: Wed, 9 Dec 2026 21:11:57 +0100
+X-Gm-Features: Aa3M54rAwOwzlMwQKj-o8gyUmsOkte-D7FSpIV_Y1uKhkgqZKAEpkW_fXvkLVhU
+Message-ID: <CAHwyqnUhbQCtLEeBKrQwbA_7nx1TPyfzApGiM1XHQtTK-CFAGw@mail.gmail.com>
+Subject: Re: [PATCH v16 3/7] fetch: add remote.<name>.fetchRefmap
 To: Junio C Hamano <gitster@pobox.com>
 Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
 	Phillip Wood <phillip.wood123@gmail.com>, "D. Ben Knoble" <ben.knoble@gmail.com>, 
 	Matt Hunter <m@lfurio.us>, Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
-> > Tags are followed when the fetched refs end up stored somewhere, so
-> > --refmap="" follows none.
-> > ...
-> > +             if (refmap.nr) {
-> > +                     drop_destinations(ref_map);
-> > +                     map_refs_without_dst(ref_map, &refmap, &oref_tail);
-> > +                     if (orefs)
-> > +                             *autotags = 1;
-> > +             }
+> > +     if (effective_refmap)
+> > +             filter_prefetch_refspec(effective_refmap);
 >
-> Is "if (orefs)" here enough to tell whether anything was actually mapped
-> for storage?  Because get_fetch_map() still appends entries with
-> peer_ref == NULL when a refmap item has no destination, a non-empty
-> orefs does not necessarily mean fetched refs end up stored anywhere, no?
+> Doesn't it break "--refmap=" and "remote.<name>.fetchRefmap =" used with
+> "--prefetch" if you call filter_prefetch_refspec() on effective_refmap
+> here?  In filter_prefetch_refspec(), any item without a destination is
+> removed.
+
+Yes, it did. With its only item removed, an empty refmap looked as if
+it had never been given. In v17 the refmap gets its own filter that
+keeps every item and only moves non-empty destinations under
+refs/prefetch/, so an empty refmap stays empty. Two tests cover
+--prefetch with --refmap= and with an empty fetchRefmap.
+
+> > +             if (refmap.nr)
+> >                       drop_destinations(ref_map);
+> > -                     map_refs_without_dst(ref_map, &refmap, &oref_tail);
+> > -                     if (orefs)
+> > -                             *autotags = 1;
+> > -             }
+> > +             if (effective_refmap)
+> > +                     map_refs_without_dst(ref_map, effective_refmap,
+> > +                                          &oref_tail);
 >
-> A refmap entry without a colon or with an empty right-hand side (such as
-> "--refmap=refs/heads/main" or "--refmap=refs/heads/main:") likewise
-> creates an orefs entry with peer_ref == NULL and triggers tag following
-> without storing any ref.  Only setting "*autotags = 1" when some entry
-> in orefs has a non-NULL peer_ref (or skipping refmap items without a
-> non-empty dst in map_refs_without_dst()) would make "--refmap=" and
-> destinationless refmap items behave as documented, I guess?
+> This does not check effective_refmap->nr, so when no refmap is
+> configured it still copies and frees every unmapped ref in
+> map_refs_without_dst().
+>
+> > +             if (orefs)
+> > +                     *autotags = 1;
+>
+> This probably has the same issue as [2/7]?
 
-No, it was not enough. A refmap item without a destination adds an
-entry with no peer_ref, so tags were followed although nothing was
-stored. v17 takes your second suggestion, map_refs_without_dst() skips
-refmap items without a non-empty dst. Every entry in orefs then has a
-peer_ref.
-
-> We would want to have tests to cover such cases, as apparently the ones
-> in this patch did not catch such a corner case?
-
-The v16 test only ran --refmap="", which adds no entry, so it passed.
-In v17 it fetches with --refmap="", --refmap=refs/heads/main and
---refmap=refs/heads/main: and checks that nothing is stored and no tag
-is followed.
+Both are fixed in v17. The call now checks effective_refmap->nr. And
+yes, a refmap item without a destination left an entry in orefs that
+is stored nowhere, so tags were followed. map_refs_without_dst() now
+skips such items, and orefs is only non-empty when something is
+stored.
 
 
 Harald
