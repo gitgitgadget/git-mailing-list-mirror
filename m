@@ -1,118 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795137;
-	b=EJeSEQQaRVwKD0Pg+W/aXAQ60M/6bK4Ad87bqQVrfIF43grY6aNdVrVJXDvjsJ3x3cpd
-	 SKHRoWXlYh8bj9JmLZISjbm9q1lOaTRGdKPPqvgpL31ioYX31xXnyaRFm0x5gRzM2ikFb
-	 8t5Tqy6Anm5qXNYDKQR6vJ19kYu9BMa3caP0eiUpVkgW9QEzMKlzFc+ckBqBuUD20YjQL
-	 81yDSH74I0USWvar5ICC0qZvFKqzF/D5WTmktJ+hGivagd1fBNczTU/HeuypJOOTFGkRH
-	 gHvwTHLiixyKe1oLLihVvOp69dXpKbrVD7+LFT3UiY7nyqt3xMl/pL0cPUNbZ6dGsng==
+	t=1796797367;
+	b=GJQM3/4/gjBVdOTS4Q3GUN1l5U4L9dplymrHAYuRJ+JyWlT1QTtPZCi4J3KoeFBvRAdp
+	 iicmCzlx9Fu9ylSnXfWba7FK0rIaZEc2BBpwoPWNIQVVh4cT+vZuh3BNEmwUMSsGJUIu2
+	 K3kTHjmSo4CcEYd+aVYGQ3KkX06dMFRKN639PbRLEK5+eZ1/cCU/BUIsmIVLCeV+/i3LH
+	 XP2W/FIL7kqmasIlMpAGxwrQ1mF+TfQdsNHaKrkL6uieDiwmhScEeu1JssxexAgVB9IEw
+	 U2j516pd1j5BlxYuk2scgUpWd8020yE/ezB8yimYMSmephQDnI9lGRIqXNND7u7oUcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797367;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=QlUR9wTgMdC8uWjYT50/6I1wLg7DK8IPvuCOwzatPBM=;
-	b=AsxD6ok41JNVnN6bG7EoiuRAwPSrE04h+7WP9RHxsA5lSmz8597IVQOyjo8rRnHHXqak
-	 YDrXJvvrWnWO2n6VCv1n1h2KtSZEIkwBMRMW/BQY01nTYhdLaTRTTeopMZQgvcnrjRLV+
-	 MDnOjmQLGTBI4hbaorCEXAbBgtzmNElIB7Ye27BJIQYZ794bjZpgO4WKKg2UXvxbEtcQM
-	 KzmHWDQd17NQ+0EbDeg3vKxR/2J7OxGIQ/BuoNHgOakyG0J4zfG+4EfaZpLv5BxFQL31k
-	 NS0UYOm0XZWzpAsQNFyhusIj3BQz6bS+GewE7iRGZeeHCBttVbopcynNkoT1JoVbngQ==
+	bh=UYNeKdYZGtRxHgsOIbwuXcpyuwqmWBuLt7BngWu+SnI=;
+	b=xlYwTv5mXSXRUHBBNfn72lAPM6aR/2/iFVHrE8XlDNIdvO7jSLsg7OsoW+fmfgyXE9Uc
+	 sLOXS0IUlxcREMPgkguDl9DUuR6lkul6fAKBcmFd4jmdMpDsHqY/ZLaTkCBvP6P9i7Kei
+	 VXyhp7YxJqT3qIX7frAMLecQlz9Nw8dP5LskQgTNUbEM4QU0d/kwSvsh9i1oNb/Uzhvk0
+	 TYRY0zxle1aNqBnAskmd/yEHq1EkXA7dHorP6/e8w6XKMPHCAolSFRRAJYzJCB9ev53IQ
+	 gB1oDkrn9V+ccMZHzcmrliAWH3w/59DDee6CMBSW9kMk7e8tMHP7fUzlgx9NYp1EAOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ZrhZ1I1J;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i1jiUbwj;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=N+AUhWa0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vwNLCA10;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DB8606A320
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 05:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48DB8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1F5606A320
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 06:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1F5606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ZrhZ1I1J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i1jiUbwj
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 653F1EC01A4
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 00:45:36 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=N+AUhWa0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vwNLCA10
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C23A17A019D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 01:22:45 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 00:45:36 -0500
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 01:22:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796795136; x=1796881536; bh=QlUR9wTgMd
-	C8uWjYT50/6I1wLg7DK8IPvuCOwzatPBM=; b=ZrhZ1I1J6TfBFpeER3Vj7r64o9
-	8WaFD+2gApavNklVlUmqhMeOBJY2t6Yr69LM2UHmpmjC2MiLU5OF/mnAGIGyP4TF
-	55aBlzM77H1sS4C1rgLK1j/ymuSPyCFLSLs0Nf7KMRWTg/PNutykgVRODfBBqeyx
-	YSsJYeBZJzUIH8Dq4WxJImdytKzol2iG5z+W0Y38N9dE6dL0UYY3TAc+Ofh7iYca
-	QvRzobnwemhU3LZfFbiTU9SwbY6bZ62lameKqdYborqYrCG8widYFeN4RzAqlBrO
-	2fk/2m3jAQ24phv4MlS2KlPHq0Q+DTTl/q8fOQeHg0+3aJmTQEqi/J1K1OAQ==
+	:subject:to:to; s=fm3; t=1796797365; x=1796883765; bh=UYNeKdYZGt
+	RxHgsOIbwuXcpyuwqmWBuLt7BngWu+SnI=; b=N+AUhWa0R68pj3V8SUNkUCwc+z
+	z5QOeHwU0ROFZG6Tni3H+h3KId3w/4gSKHdlFdSmjFW6BNrZ7AY8vSHYVui1RYE9
+	3/wrdJblBxVIDE6X54LVYcbkTf/BcetxlBHoO+3Hz3YGGgHVo7KXAI4eu9vPkL3h
+	U9Dfy5Pl+5jwxY3dJpObt0IKdQ5CS9PokltgWgfze3dhQrVlc35Utmq29nrO/fcB
+	LZAzmIbxFvUBfLFXkXIT856Ow+GRYe72gdDNfar8oSvWHvfQJRj8S6i76LF3Be1P
+	BoyZm7Cl0uPBy2U9q0PYC+YsCO8LJLzfYfIvY0tcFXB4k3elA3oApS3NHofg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796795136; x=1796881536; bh=QlUR9wTgMdC8uWjYT50/6I1wLg7DK8IPvuC
-	OwzatPBM=; b=i1jiUbwjWVRR90rBbJ9iz66xoDY3yCashqfa0m0dqX7UM9DAw7l
-	fnWbCpm9b/tZNtffdv+ov4Rw7lT5MSsEMaBJqZjuWij0n16iN3Y4V8ctmA1ohOD3
-	bONHDDTmJFXzfP1yh/AyUfZdLwY3wKAdE+ZKjAI3BCEedIri62HlPQb+f9akbwHO
-	wFxLaoSIAWxFMS4BPtsxN5AQymRluVWDnZjeZz6DeqjTatphgAOCvxODckeKAWSW
-	7+eI/FPMtaVoX6izoBhZUVmgmGAT05JH1IdnpCCRUWl62KoooYL7Lbib553B8o3z
-	gvNkCA7wQGGC6/An7htiG+n3WGZVnGZARJg==
+	1796797365; x=1796883765; bh=UYNeKdYZGtRxHgsOIbwuXcpyuwqmWBuLt7B
+	ngWu+SnI=; b=vwNLCA10jMGYBtJfZFDoj01prMMw7k3dS8mj7hhsS9p+MphGO2/
+	aWa4dwKftbbzg91dfWzxRa/LBBZfvIzr04h/OGOCcTcUFcR72Fyhg3vYy6y7WQlZ
+	7D1ZieJ5OpdqAix8f7tsqbkXvpyyYqRuUUqceIe/YocJ7rJHJDwGHWkTBeqBqWt8
+	AiTuGjZjvjZ99N9tB21/sp4/wMP8Qujg0pCVOh5YxIXoLUhHK+JZFUn3Xhnd3tW+
+	W7M+EHfJL+4su2xW3EocSRHS0OPkVOYWhLxcVMi2kcKYKULjnPXu1lF5QXTnzxEy
+	pqZdXvlHFdWpaIzZ5w7pTHNGfzoC29smgnQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796795136; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796797365; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:iPDpkazG8O9J/ZvkeYdUQ3W6zanhHSbcppwbNT1ywe4bq5K
-	VkTCKNrwheuMzBk9CHAFO9fR/wYwHc3txNplndSwsxCpH4lZS8zq7pmgYQoAw+oR
-	rg5FVG+W2wJkBiNnmhe/lm+zBGyj2gjtokmnldJR/wzh3dZsAAMBSh+EOqMzoRyO
-	0qdo0snY9Yy5HESbless3+A+b4BR2r+dW3Yf5q955vPqTNxBhdrvZNHIUFXZMpIZ
-	owWwD5xu0VWnkGRxzxG/+fv4SxKhikbUS6Z76E2RyaZ52ba13lgNdHeiJ7pJHWWM
-	qXn427s8k9CFqKMMNoElmYaEklYl3AmbRPQFHGQ==;
+	s=fm3:rsa-sha256:HHzgERFzv4VJZdgJ+qUr/djPqNV77TCADIXAm2SCVWNBGvk
+	Eu/K4aW/MfZph2cpIUsK2q5piCSYpVICaH+G6Nw9DHTmZdozCL+OpIq7UaxFk0NF
+	Dr4wg0fe+WclrCQryD0q2cr7lYyvV0tWHlGYLWtxq354GJ/u/w1hnU7thA7Ii3ct
+	1Uno5kzrguObut7Zs0XLWbPteYgEZnL9CRmDR7F5dSek6lMNH7gckNEXY0bnUPjn
+	IEEDNxmpEyfQlfVweHDejPiaya78Q+AafIxCbmxP0Tv24sn3/v2sr+OV22rhLjkm
+	Z1zxwIWzAF1/Gjm42OBgnpXrkZTkwl5DN0eIvag==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:/rwKNSFLkYVoEhD+7Ph2R3DI9rbAU+eo2eAl0asb6P0=:A4ecmR9PmqQP7BNEZUgXxnXfisrKhadEyDsjFFSRn/Y=;
-X-ME-Sender: <xms:AOsYa8rEEsM3pedhKbt-a7u5EgTAn5loSkczaM3tnHD8sNnJUB4RjA>
-    <xme:AOsYa6E91TN1xkyCQSoNOSVna3GyprRA_VKV5PCucMTZ5EwoUCIcbFlOPFSlu13Sn
-    1CyNtuPV0roA5iS5gpHcrusUuJ_NSaLHC4eKA_24B8RXW0sA6PVja0>
-X-ME-Received: <xmr:AOsYa-nrE0qUf4pY_sCuckR1Tsg5dFxLjwnC3mBRyIHNgLHva10A1Cq5dbhLy1VIsyvTUc_EPckUfO8Ng3sraVz6QUIPm4jN_TrM>
-X-ME-Proxy-Cause: dmFkZTFyIhh0IUe/384luNz3HBfq4v+pK6JOhqaIG8EjQdqoQkidcLx/SeCJnWycugg3Bq
-    Ysg0aEjJATJepVzyzzR5USBW1SJ0DuVT0sipQYDtMWR8NISYuxMW1UK883VfD9onEDifHN
-    ILlvGQkOrGVpsN/msO6LFPYqs230s+uMQ06K8R26KdKC5uRwmOES+P/7w2ljbpvYPu70dt
-    oISRjIe4CctEaLRNCc65ukToZ7PK97hPKK271G/KZgiM0cBcDmR4H4g4H3KvsOnt25Ijwl
-    w1ViP2C7jJ5JBXww+AO4Gh2CaegkcIFu99EcdW4ZmjZ3IfPhMLm6nBWHyNSRkGGY4adoEr
-    bxZaxnksvg5zrs0JFpjNUzNA/jH377LKujZG3I440Y8SXJXyG1zOgAcmnfggBm8hXaTrFX
-    TTBoUfFyCLj0Da5xgXgt2ddMAY/yoIhUjda0WbeQfYMTMg+Vx3z67b31Uw+rTt2o7BFha/
-    Nk3mTyHBGHAQxDEiAVrS7qZkXaVynXvG/Ft7wFvcbOMn7Mi6n0/R1JDSlBBDpuahCEvIC5
-    62QH/dsvGv+42kgQ/VbFjxqsGzX8qSfvVHJPU4aqBPHC5UKYCoBujjgd4rmbX7gSuqWNeb
-    chUXmPeTnVaTMTiYsmCuP/r9sG0olQGIs1BbJeT3bnFiqr2f4aE/eYWIVQfw
-X-ME-Proxy: <xmx:AOsYa9lLBeLiz3cWOZ9e5o0NnTWKW6fLcUKirp7xD0XcHf0dbYcHYQ>
-    <xmx:AOsYa_u804JZp4J49WN62OraGyXLvf2m4BG6LjOKS2JAHDJ0sKzPgw>
-    <xmx:AOsYawl65tviZEL96Z6pc2-H_h9mYovtGCTUJlcRWZ4SB_BWNw8kFg>
-    <xmx:AOsYa6sV5W6axynYkQqL1J0cw0T99FCuOkeFAb4G8jcMMl13zqo7VA>
-    <xmx:AOsYayHbmslc0Qms2QU9F2qZDU0QMMaRdUJ8Ol1l2gmp6uHgL63Rk0W0>
+Message-Instance: m=1; h=sha256:2yCfRu2W87WjeyvyUDiTuMvSSY0gZA1PgLTIvR1uXKk=:1nxn7MsDXqym14u420GuJSVjxFZ1lBUknfk9Fu2dIW8=;
+X-ME-Sender: <xms:tfMYa984nxtOMqjBUEgP0p2J9m33Se0kQZlynx8g1Oy77_2RHRIkZQ>
+    <xme:tfMYa1bS6JYS7fhtPfM02ysSzDWMG9HCRRHoW94oUnbn4VcZJhwSV7LrSdPbJs48-
+    XTldWLg2hr99JAbbIqkLincpFuMCA6NbLN6vgNZClOuC5XvokwlB8Q>
+X-ME-Received: <xmr:tfMYa00tJjKaT_7ImmL3tEBd94-FlvZUwRmFswlYv_FOsPbmDAJ2asxprsC93Ki_y_IFyUb5qjHOO1WRFn4xtLLgquK_bek1v1nR>
+X-ME-Proxy-Cause: dmFkZTF4rxHpTpj3a4TY2BssLf0xUmYCWxepusenRfVGGOFxus5NphZNVVOeR0nqpZ04R9
+    w+1tATtiHepETjYHULtCex+C+5SB9saiXuAxUWZAg+t3DTg9x5TyhsLgyiQ5q3EZPJgZHs
+    TOUjLmfZT+jqJrx46tKSoCwAQhEEkZBQWcFv4zW/ZivvPFueQiUhCK3LiIwsJG4CpvDnD/
+    6d6YODH5vwKpJ0NAD254wcFAyoGeQePTGvMuZuvI0KD6LObvlO2uwpyTTZcDk3kH0arAKH
+    B43TIU3NLcoWp/PcLhzM78xpuXTURqKPkzZw38Fw/PIyxX7xG2WdMAIqVx4IwvPotytYb+
+    MxTOSbdMd/VJOxZlbRJofeVz11yf5DVyGDxNtYYIPsaW0Ta8+Jqshtyn78y5UNPh1x+RA+
+    Oi73MIzFKoUtc+rb1dNWrN5xTF0RR0yuvM1NdLyElHgV+CGerlYXaae8XyVqT/H2nuF2XD
+    cp250PVqx1D4ycrR91CRmjparYD/9L81/0D3zj1DAd7GAOCJq8wnjxWM4cDUtsvgZXseb6
+    qLXQUF5MN82qHh7kYC4eYudWq17s87DVAwWCK/9Cs7Lzw54ZKPI2j8MDiK7rkVzWy63LLw
+    Foqs5UkzCHkd5pbEYJEBE0xPQEQyPuTKs9R9HXp133s+OPasqqVmT+AyD4kQ
+X-ME-Proxy: <xmx:tfMYa4bn3RMvKOLJBnaBOml_5_gsiB2jLEt9l4cz9GXTaQxemloLLw>
+    <xmx:tfMYa0LHe93X_bTecCNXXP_EwaZ84mvZdRsNhlabwHWMjMeGOYGmUg>
+    <xmx:tfMYa_FBwf7nGngVDxzOx9nYQiM1Y7bzWsh8SCykSqtM4AvZjFz48g>
+    <xmx:tfMYazsQvO_fRWVBpAsyiZTFWgFbaMRSBSCN8KF44hZ5Hxm23WC08A>
+    <xmx:tfMYa_AeAo-1YzSYsDfwXqvWgWFyJYlkGMSMFMGXwc0rHj-gEJIx-mDT>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 00:45:35 -0500 (EST)
+ 9 Dec 2026 01:22:44 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Christian Sagstetter <christian.sagstetter@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH v2] ls-files: clarify what --error-unmatch matches
-In-Reply-To: <CAFsHQ-a=jtgm3pftctNvMgw3Kv_CrsbcSVV8wZd1qhvOZaysEw@mail.gmail.com>
-	(Christian Sagstetter's message of "Mon, 7 Dec 2026 23:33:13 -0800")
-References: <CAFsHQ-a=jtgm3pftctNvMgw3Kv_CrsbcSVV8wZd1qhvOZaysEw@mail.gmail.com>
-Date: Wed, 09 Dec 2026 14:45:34 +0900
-Message-ID: <xmqqwlpjt3b5.fsf@gitster.g>
+To: "Julian Maurin via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Julian Maurin
+ <julian.maurin.dev+github@proton.me>,  Julian Maurin
+ <julian.maurin.dev@proton.me>
+Subject: Re: [PATCH] remote-curl: match option names exactly
+In-Reply-To: <pull.2356.git.1796737236039.gitgitgadget@gmail.com> (Julian
+	Maurin via GitGitGadget's message of "Tue, 08 Dec 2026 13:40:36
+	+0000")
+References: <pull.2356.git.1796737236039.gitgitgadget@gmail.com>
+Date: Wed, 09 Dec 2026 15:22:43 +0900
+Message-ID: <xmqqse07t1l8.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -125,59 +128,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Christian Sagstetter <christian.sagstetter@gmail.com> writes:
+"Julian Maurin via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> The manual and short help describe --error-unmatch as a check for
-> index membership. With --others, an untracked file satisfies the
-> check. With --modified, a tracked file with no unstaged changes
-> causes the command to exit with status 1.
+> From: Julian Maurin <julian.maurin.dev@proton.me>
 >
-> Describe the check in terms of the paths selected by the other
-> options. Both cases are covered by t3005 and t3010.
+> Since a3da6948c3 (remote-curl: avoid assigning string constant to
+> non-const variable, 2024-06-07), set_option() is given the option name
+> as a pointer and a length, and compares it with
+> strncmp(name, "<option>", namelen). That only checks the first namelen
+> bytes of the known name, so any prefix of it matches: "option th false"
+> turns off thin packs, and an empty name is taken as "verbosity".
 >
-> Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
-> ---
-> Changes since v1:
-> - Use <file> in the short help, as Junio suggested, to match the
->   usage string and manual.
+> Git itself always sends full option names, so this has no effect in
+> practice. Compare with xstrncmpz() instead, which also requires the
+> known name to end where the given one does, so that the helper answers
+> "unsupported" to a name it does not know.
+> ...
+>  remote-curl.c              | 44 +++++++++++++++++++-------------------
+>  t/t5550-http-fetch-dumb.sh | 14 ++++++++++++
+>  2 files changed, 36 insertions(+), 22 deletions(-)
+>
+> diff --git a/remote-curl.c b/remote-curl.c
+> index 7e5917493d..77b97c5f03 100644
+> --- a/remote-curl.c
+> +++ b/remote-curl.c
+> @@ -63,7 +63,7 @@ static struct string_list cas_options = STRING_LIST_INIT_DUP;
+>  
+>  static int set_option(const char *name, size_t namelen, const char *value)
+>  {
+> -	if (!strncmp(name, "verbosity", namelen)) {
+> +	if (!xstrncmpz("verbosity", name, namelen)) {
+>  		char *end;
+>  		int v = strtol(value, &end, 10);
+>  		if (value == end || *end)
 
-Thanks.  This iteration looks good.  Will queue and mark it for 'next'.
+In cmd_main() of remote-curl.c, the "option " parser splits the input
+line using strchrnul(arg, ' '), computes arglen as value - arg, and
+passes (arg, arglen, value) to set_option().  Because strchrnul() stops
+at either a space or a NUL byte, the slice name[0..namelen-1] cannot
+contain any embedded NUL, and name[namelen] is typically a space when a
+value is given.
 
->
-> v1: https://lore.kernel.org/git/CAFsHQ-bMu=9X=j7m3rDm6y6Ax4hxN4vYV2eUoh1F9Lx5HebpVA@mail.gmail.com/
->
->  Documentation/git-ls-files.adoc | 5 +++--
->  builtin/ls-files.c              | 2 +-
->  2 files changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/Documentation/git-ls-files.adoc b/Documentation/git-ls-files.adoc
-> index 14ebad8b71..87b3b7f5e3 100644
-> --- a/Documentation/git-ls-files.adoc
-> +++ b/Documentation/git-ls-files.adoc
-> @@ -129,8 +129,9 @@ OPTIONS
->  	in each directory, and the user's global exclusion file.
->
->  --error-unmatch::
-> -	If any <file> does not appear in the index, treat this as an
-> -	error (return 1).
-> +	If any <file> argument matches no path selected by the other
-> +	options, report an error and exit with status 1. For example,
-> +	`--others` checks for matches among untracked files.
->
->  --with-tree=<tree-ish>::
->  	When using --error-unmatch to expand the user supplied
-> diff --git a/builtin/ls-files.c b/builtin/ls-files.c
-> index b044520f9e..1ef77b59d1 100644
-> --- a/builtin/ls-files.c
-> +++ b/builtin/ls-files.c
-> @@ -651,7 +651,7 @@ int cmd_ls_files(int argc,
->  		OPT_BOOL(0, "recurse-submodules", &recurse_submodules,
->  			N_("recurse through submodules")),
->  		OPT_BOOL(0, "error-unmatch", &error_unmatch,
-> -			N_("if any <file> is not in the index, treat this as an error")),
-> +			N_("report an error if any <file> matches no selected path")),
->  		OPT_STRING(0, "with-tree", &with_tree, N_("tree-ish"),
->  			N_("pretend that paths removed since <tree-ish> are still present")),
->  		OPT__ABBREV(&abbrev),
->
-> base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
+xstrncmpz() introduced by 14570dc67d (wrapper: add function to compare
+strings with different NUL termination, 2020-05-25) indeed smells like
+it was designed exactly for this use case.  <name, namelen> is the token
+that followed "option ", and xstrncmpz() insists that
+
+ (1) name[0..namelen-1] matches the first namelen bytes of "verbosity", and
+ (2) "verbosity" is exactly namelen bytes long.
+
+which is exactly what we want.
+
+The remaining branches in set_option() apply the same mechanical
+replacement across every option check, leaving no other strncmp() calls
+in remote-curl.c, so unknown or abbreviated names fall through to
+returning 1 ("unsupported").  Good.
+
+Looking good.  Let me mark the topic as ready for 'next'.  Thanks.
