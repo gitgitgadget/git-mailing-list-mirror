@@ -1,118 +1,117 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817949;
-	b=AdQ1ha2eZc0nBqjux+uYYW+WPKWi8ilxy27VL8mnsulw+Mde95hJUoJ7gWop0dHgqZoE
-	 cKJV4VYi8IugRSRMMGyHEhSHPEgzhIRhP4TDa0hOzQNaxaIw0TyvsGG5dzouCYTKJ14Mt
-	 rd3uIQS9sacltUHzqyEmuamJhifBNVnPFU8m1lg0eD6jXuZdoeTOW+3SVREfBx7Cfsyhb
-	 kAwxZvoWzLNhy5EE1NqYCYR0tNjW15I4h+rm1Ihdy3/YogrBJPF47wbmRRN6fWdL75fcE
-	 j8sQDjP1Wz8RAMSpwiNvIg4Qc05r1mBLfWktEAwzgxR3mDhj4e9NxCqLIFu1fIiItzw==
+	t=1796817950;
+	b=SLFFb0zSJhQRV2sXCCinCvWrnC7NBC4FdhoIS8E6cxDpZHdeRfkbKPA7S06pGpl2hoEj
+	 dmI+6MDYubcQeZuySYpE7xfkREHv8TWK3GomnEpBQo9GC2u4TtUWMCmESg1odMQpY7OiX
+	 HtZwY/+/djhieLbPNSzxNeZPA7FLougBPuY2wbSwu3oncVSzwOODiGe1NdhER1gU/Xedd
+	 GHsozFAMHfLdpT5o6UEk0Nczor0R45BHiwCDUeHVP4d9iLi2ND2gCuGMVVs+YVHqHXwJF
+	 1rCjOHNirt5bkvmHWS3ft4EFTplN8Rsc2JsgupQ58ulCbJkqnlHixcjf06Te7SALq3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817950;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=fWKdk8WdqTwVlmELXPVXYM4ehRu/CtoC/am4HKotafQ=;
-	b=jzZ6V5GCdYsp6b5VhPRYDZbODkgDQvovGvFRlBVChDIZQNYUpmtTNDBBy9CwmZE0gXiH
-	 p1o0uBVadNFj/KXctAyyBZkDrFFXv+lWNv/qao8LjmKmXs1EOdfpp8tRDrjbdHjEeMkKV
-	 Vr3ndmELjN9Um9SqxKNsEHOGnZAO9St9Izqp4pd9xIYUm2KTvLazkWJTq+Ntfm49D6Ax3
-	 3AiZJ7XW/OP1leLwgFpRJ8wFQjhlwKPCcFHduiJTe1F9+U/6ZTyl376CnPQiu1qxOBjhZ
-	 YuhDY7cow/Ze21zp7HmKe0ISUNdroIYxCDZ+J01LJ1BZaYsXfkAMSLaDHgvoHVtC0tw==
+	bh=Hm9Sm2pPVpKoIw8/tEujishuJObX6WYEfUS9ZjsLtzU=;
+	b=KLTXAkU5cfvqXL1NoZeVLVKaY84zX3lGQ2s6LEW7krP82UYJwim62wvMN5iiT03alyFT
+	 +8w9NH+puwtSXxJCSauRoumSkxIYqgApdStZYS8ZC0nuUi13uA4gFgN9sbWp/3o5a2yuf
+	 Jnl3WkiwvpuB1+H8taTNH+Lf7pMdirjiSvwxB29Bn6akIjEe+j7mbHFGVlGCMjRlUM1Mm
+	 sQCJsYiLTOAdOmkYbcltxXfbhdj0evOfmmwEMkKbfoiePbcvBr8FxbpUdH9XXbtqVxqg+
+	 SnCT3re90BjeXhZqnmd1JjLjXhHMXSOa8/qNU/JNB1tCHwa0tH4ybqRiQAoSMBMSvPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jB026flU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KnKhxZfr;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=NniMfH7x;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="E9R+/oox";
 	arc=none smtp.remote-ip=202.12.124.146
 Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09614606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094F4606A32F
 	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09614606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094F4606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jB026flU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KnKhxZfr
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id D64841D00388
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:05:08 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=NniMfH7x;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E9R+/oox
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7C7951D00363
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:04:44 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 07:05:08 -0500
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 07:04:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817908;
-	 x=1796904308; bh=fWKdk8WdqTwVlmELXPVXYM4ehRu/CtoC/am4HKotafQ=; b=
-	jB026flUysyte+QDcEsxbsx7Sw5FGvqx0YEMO4DOZ0pWkgobEiL7nITR638+/bam
-	Rd9dVXFKfvI/GHiCE4A7CA9NQiMmPAVowv6HFvy3vSJecX55LNBfRbLdJfguy6r5
-	EraKzEcdbfkDcvaEM7SuV3kjqn7HFOqCk4/o73aR3VNlJSKcuy6bFjrsZnu6bvcM
-	8Y9ws54zvrHT321OJBnn5w4YLYScEKecoKKdkG82LFkHd33T/oLz3Y1hV0hFWM9O
-	jbVtKPE3YMJN0bnaNfOgbkrG7y9QcHSgX1NmeNeBljrlJtNL3CikcNBDKNxhbqlA
-	63FnIGM4VVtP7VQSBDAUxw==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817884;
+	 x=1796904284; bh=Hm9Sm2pPVpKoIw8/tEujishuJObX6WYEfUS9ZjsLtzU=; b=
+	NniMfH7xgy49ynyfbJXySf9LPaHp+fpYSaDpLjXneBHq66ohv8FpdmjY2EDzQDDo
+	LfAIhvkRHbSSE6yhCpIusjYjRPOkyUtJtmgYusBEVXTRxWIcr6pYJB2KPLjeX063
+	FhZerrNPGJ3eJhGN8CafxbupOXG0Njpjn68EtIez+rXEHjzcnsL4fPNl7OxzeM3l
+	nbEAr6rAGhIM9I5Ww1cw9BDuYas57er3Om0JnW+dE8T/s+qabCR3OLBJ9nr1Kjpk
+	RQbygzSXcP8yXsYNBhvMUNLx8fB1mvg7gyT7HLkxlnNR5GeCTUPM8N2CaHFSUurY
+	3aDlbJfZNMB0WagZ51YYSg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817908; x=
-	1796904308; bh=fWKdk8WdqTwVlmELXPVXYM4ehRu/CtoC/am4HKotafQ=; b=K
-	nKhxZfr9rhEsJUUlX+5m24J6CyoniPGDWlOSLNiabn+FEB6kgn1GVR3fEvfOf/cg
-	PqtQqUysl4MLMuAJfgwkBBsDG9Jp4KpGI9tKa5L7RayrDzfA5H/VKCvG2FWxu1uv
-	sbXhpNVPH3+XtxoN4wk8rrP8ffxng2CL6gzTeMVyV1h+HcRNOxytcChkG1KiwnDU
-	gF5uOD6Ng7ruPi1pKA357TLssVF02xynCjLEs0unkSHRBivuoCszLSObRhiF54Cq
-	7wMwbMsUkxhk7Nxzzd6bsWcPSBs8kM/As1JgNlRnU2tpE7mGou5ZZRWIbpdgE2UR
-	32kBAqnma4A+3jFktn+Kw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817884; x=
+	1796904284; bh=Hm9Sm2pPVpKoIw8/tEujishuJObX6WYEfUS9ZjsLtzU=; b=E
+	9R+/oox28RIfOgG2rQYDct3hpX+VBAU/CDwetDl6jnwMwMBL7LGedjLUmC9s7QBX
+	3svfe70TKfkoaiITj34sTmhGwa7swDCecKQLKfacUYwiEXATy5vnMvS1rUI4bQen
+	BTF69jDVMYQ0yNFALk/niXepztozfeJHQqR7L3eLfGBPIs2qPmmwlUfio0DoQYcc
+	8vofiEqagVvlMfJx8dh6TN0/Y7YzVXwu7UC5FhFynnivv9ocnt44N5pu+Y8+kLAU
+	xJMfnYwb11o1Xz+ru+mJByrxnLfH1r3CFcJbISR6kjeYT7HNOh+DSv/4qK0VN+hQ
+	nEZC/g6UsRkxLqcExCt2Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796817908; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796817884; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:bAwmnijpAwFdwg3tCb3X/tZv0BhIlSXM2Iz+yyCJomBEJTh
-	+PODS8YQgPjV1UHrriOL1qbL23E+shw4qFRYaVNnZQThymwH/LJYV5wqY8WRgnGc
-	rAgVHXv/RWO4Fy/stV2AeaMo6rOijMZpPvnkEoPMPu442DuuVcf13rgIrF1dIxdD
-	/PyBaSPuukcDwdW+oRffW78O94TNa/tpylo4JRK/3iFDTFGDPRv31wIzFlraXZwA
-	SpShuimtK23tRtBLgyzk/efa7/H85QIWBXplVCF7kzkXf2ddnMZQHG7MDJl1hlOR
-	wnbDjt2lnJPSuw5I5rvpEdHNjIwKNOeJMeaaBRw==;
+	s=fm1:rsa-sha256:RbUnAYC/iw7ALpBS0H9TM5xztkHfSFccUAzkJzb8oIQH9Av
+	/36i0LU4MoxwWx+jmDqhKXBTSvuDxu5dSkWwm75QIlptOyzuaAFvM8OcJj27hfVX
+	72Ce2oa+rtXKOBirwrVFXAhWcxQygfqjJt56XMcyykFXI7SM1VWWv8JxrzQ6T48t
+	jRGc1WSTc1kzPSg2NBYbcjg4bDFg7tnxeMyx5w/yEIm3RED8XVhkzMITjU41P5Ci
+	EQwalw/wX6Jih5V9b0AKUcZd/hdCVdy/F4cm2EAJaLyhpAlJvXhj+2k1SlwlfKOa
+	PLSzXOYbSYBaoqGR8qrfm3tcXvcmv30OmmPV8BA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4028Zzy9NusaYiwzc0DFrO+qjuSWP9FP8PxoaZIsJpo=:sMZJDlIdIz+UHpeoARHWP3zCVRgwC2vC/U98bgRR3Jk=;
-X-ME-Sender: <xms:9EMZa7YnsGe4gSOBQydxaR5IseSZp2-JTAEQbEMiQXRAa9EAnHpv6A>
-    <xme:9EMZaxYtpTy8phpKU7-lFDs9eoCGP2UP9R-HWtfRGWa8rDtdw6N1xAg0kSB5bwbKf
-    xRR7Xf5GxLH8lHmBuNzprPIzCAzImM06s1tJMsu5h-eVrTSAzPCSbk>
-X-ME-Received: <xmr:9EMZay8ECEvKRhRJtPIFcm-YKRDDZtPMBHNEn9_xdHIQlL2ktgmZVqb1ZyutjkMdxuk2Sw>
-X-ME-Proxy-Cause: dmFkZTF2Zbdb1339jdvixe3zrHjlQOhYX7z+/QtnOE+eK39aBD9+jKbwO6scntLUW84UT/
-    a8OBMAzYgj0scTqPw4SBAGVxNoJ70sXYnELnXWdZ5CnSw2ePXcPX3uTlnq3OSlqXVlJV8I
-    hHLXGAQtJaZgsBDfRD+kq4HhQD/LD+EzYZTtCi+CTNxRWnTUkEo3e3wNTWCk+kTb5Fkf1w
-    9L9u9s5J8WUuSWGo4/YcR8rhQLN27jxsLdL3ObCdv0Sd/vOkWNk92vqbGTw9Ev3cYSYVvW
-    RFIVILgT3V2zoXFt6piwEMTQJKVS/J023aGKFNlcjcjeNh8i+em/p3x0rU4pDZakc6lsdS
-    p+vTDc/HYCIfYrfXR6X3JBv+7EtJBcsiI71YpJW3mr7QT3Xdx6iOSIYi15ghbmBieHFlBz
-    0UA9pqcUKRrB4aWD23eESspM/T7nvVdoIw8hI2UyASgowh385fvrct9ZcoIukxThEZS4VI
-    aVmCsaaXCvNU9lR107UE9LFbXHJsK3DkFknLDCjK2ecFh9ljC5N9J5FExOOAvG/REMckrO
-    6glS4I3dsVXymiWFuwt9Xf42zAX+45qwtrpQCWUNm7fsXqHkBIFJIaE4dl9ikrtZSRTVC9
-    h4CJ23i93Ivn5DuLiwMbXti3vM8ufYf/KSeYFxjVUk6V5Rz3gc3pKjxNDTDg
-X-ME-Proxy: <xmx:9EMZawgQoJxdPAT4YAYRuBDQWFzRJUjwradnVMJerAdRSuGrbAb78w>
-    <xmx:9EMZayc5L-Ny5qXM7UvdqipSce4yTvkEg7horGO5wUiDOIkdGvRckg>
-    <xmx:9EMZa3qt_vh9G4ugGNSPQWuDMM_kULbsJUHFS28CwIDGh4Vdi8AtOA>
-    <xmx:9EMZa3CMrhSFGQB2Xx4pz703TOMR9QDxkeRGmRGXxOG2UaIhWXH2OA>
-    <xmx:9EMZayebuR73IsHwd58wYbFrPZb9M7dhEUWCuJTxhkdOI6ms593YKCo_>
+Message-Instance: m=1; h=sha256:bApZN+4NEg0a6Ul/6FGVqA3r+FYyX7UYMWzYLoi/440=:ieZ6obC/iG7/yrJScW3xgBfdnugvNl5Rz4nkoTN0g4o=;
+X-ME-Sender: <xms:3EMZayu4hlMrQSZrV-T2gry_XXhqZVnwL7VZJUyaVv_1m0GzjaUXkQ>
+    <xme:3EMZa-fMpQ6ou2jBe38cuVaF0GqAFDqgaHWRlG35jqlpg2I-WrzMK1ePr8ZqX0J6x
+    EAeyxlS3wTejDMiE2DYI0aEB3f-zF8r7pgT3QFt-xwVwY62DXG7_hdu>
+X-ME-Received: <xmr:3EMZayzWjddg5AnDxLk_1fhPM-YhkZcHVjlf0zaiEW-cvaJ88bDfk5bCBeUl7jHy01wOnQ>
+X-ME-Proxy-Cause: dmFkZTFwTYo3Q26oVamJ80VVuf9FwcnnxZFn3TA7vQw/I8X6TYaQG12/90fpX6RgeoNjZT
+    2H+Qw1ClfIn3sIJUV1cFr8J92QIiB6ENJtWuUiBPTXadXOMTBL7MHnkR3T5K9DJN59A2tb
+    gwforO8Ee2iWBqbXkNvEqCsH1XgNy5eX6MUPvfdNQMwUJIpLk4PWoZA8EpIPTWa/CLpNW3
+    V8Iztvsg8JFyFM3Dw/e+LJSM/33+AlbPmVwV1Poyr7M79Szi566AtrZOht3EAJ4ipxVwKr
+    4UhncKJzEGmug7zjr/hd7j0vywsmikn3AjGbKfzl5WzCZYVw6YRmn63UarXWO3Bow/4ENq
+    UQptleCa0zjLnfTepVIEm1XCH2p4k1vfRYYkmmCnAUEyZuhD5L1FxCSvkdahuXnPDG2t0R
+    82sTI9vBy9ey1h9YoC7a+Kl4HZPZRtUYtmlRvJPzdtTQpl0T9BCaQ9joGu2+tSvUttUS1o
+    sQBfHskKqq6CoX2T8ELS/stJ7tZo8P503pNnup7Y8ElLjoh/AATqu87O84M3+cHRzaeJ8X
+    toMEYuW0TZoPY3S+YSkxrNRgvjNfCDf5XfJYU6t6d31FQn6jRzsZSR8dgFphun7lC/PwUU
+    numFOikVPcjZM9tpowxSnjL1+zI7nO/t4vvbzD9hPz24KWNTqg+xfRp27Dtw
+X-ME-Proxy: <xmx:3EMZa8HGf6cR-juR531hLLFjSdZy1xuLDLtQUrbC-SvFCF1Bc6qbSg>
+    <xmx:3EMZa-w7JmOj213wpPqvp24jmpCMb5PcRLmilXGY8dp9vemM463Lpw>
+    <xmx:3EMZa1vZQ8Wbka08BsZ6ivPTJdiRNCU2Rt3xVA9i18p6pYejzFaXJA>
+    <xmx:3EMZaz1h-sSlIB7N5GO9bsA8BP__1twBwRLE-Ko_YdYnCeIorjTztw>
+    <xmx:3EMZa2Tr3XMiVEtz-FNLJGcRN64FMfAx3cQBvhriumkhaR-RXS6rZ7Ap>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:05:07 -0500 (EST)
+ 9 Dec 2026 07:04:43 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id b429d0e1 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 9 Dec 2026 12:05:06 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 74b864f9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 9 Dec 2026 12:04:42 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 09 Dec 2026 13:04:24 +0100
-Subject: [PATCH v4 6/9] commit-graph: expose function to finalize a commit
- graph chain
+Date: Wed, 09 Dec 2026 13:04:20 +0100
+Subject: [PATCH v4 2/9] t/helper: report number of layers in "read-graph"
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,7 +123,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-6-1ba9a154d865@pks.im>
+Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-2-1ba9a154d865@pks.im>
 References: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 In-Reply-To: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 To: git@vger.kernel.org
@@ -132,67 +131,186 @@ Cc: Junio C Hamano <gitster@pobox.com>, Justin Tobler <jltobler@gmail.com>,
  Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
 X-Mailer: b4 0.15.2
 
-When we have loaded a commit graph chain we need to validate whether all
-of its layers have been written with compatible settings. If that's not
-the case, then some functionality of the chain needs to be restricted as
-it would otherwise yield inconsistent results.
+We don't have an easy way to tell how many layers the loaded commit
+graph has. While it would typically match exactly the number of layers
+in the commit-graph-chain file, that's not always the case. For example,
+when some of the layers are corrupt then we'd only load valid layers.
 
-In a subsequent commit we'll move loading of commit graphs into the
-object database backend, and consequently the backend will have to
-perform this step. Expose this functionality to prepare for this.
+Extend `test-tool read-graph` to report on the number of loaded layers
+so that we can test for this and expose this via `graph_read_expect ()`.
+Note that this also requires us to report on the "base_graphs" chunk, as
+otherwise the number of expected chunks would be off.
+
+Adapt tests to use the helper.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- commit-graph.c | 9 +++++++--
- commit-graph.h | 9 +++++++++
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ t/helper/test-read-graph.c    |  9 +++++++++
+ t/lib-commit-graph.sh         | 20 +++++++++++++++++---
+ t/t5324-split-commit-graph.sh | 37 +++++--------------------------------
+ 3 files changed, 31 insertions(+), 35 deletions(-)
 
-diff --git a/commit-graph.c b/commit-graph.c
-index 08a151af29a..8ba7aadce0c 100644
---- a/commit-graph.c
-+++ b/commit-graph.c
-@@ -574,6 +574,12 @@ static void validate_mixed_bloom_settings(struct commit_graph *g)
- 	}
- }
+diff --git a/t/helper/test-read-graph.c b/t/helper/test-read-graph.c
+index 9642e55b8c0..5c1fa9f5596 100644
+--- a/t/helper/test-read-graph.c
++++ b/t/helper/test-read-graph.c
+@@ -13,6 +13,12 @@
  
-+void commit_graph_finalize_chain(struct commit_graph *g)
-+{
-+	validate_mixed_generation_chain(g);
-+	validate_mixed_bloom_settings(g);
-+}
-+
- int commit_graph_link_base(struct commit_graph *g,
- 			   struct commit_graph *base)
+ static void dump_graph_info(struct commit_graph *graph)
  {
-@@ -701,8 +707,7 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
- 		}
- 	}
- 
--	validate_mixed_generation_chain(graph_chain);
--	validate_mixed_bloom_settings(graph_chain);
-+	commit_graph_finalize_chain(graph_chain);
- 
- 	fclose(fp);
- 	strbuf_release(&line);
-diff --git a/commit-graph.h b/commit-graph.h
-index 8660c7fe698..1f7bb1e91c2 100644
---- a/commit-graph.h
-+++ b/commit-graph.h
-@@ -134,6 +134,15 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
-  */
- int commit_graph_link_base(struct commit_graph *g,
- 			   struct commit_graph *base);
++	struct commit_graph *base;
++	size_t layers = 1;
 +
-+/*
-+ * Finalize a linked commit graph chain, where `g` is the tip of the chain.
-+ * Must be called after all layers have been linked to check whether all layers
-+ * of the chain are compatible with one another. If not, incompatible features
-+ * will be disabled.
-+ */
-+void commit_graph_finalize_chain(struct commit_graph *g);
++	for (base = graph->base_graph; base; base = base->base_graph)
++		layers++;
 +
- struct commit_graph *read_commit_graph_one(struct repository *repo,
- 					   const char *dir);
+ 	printf("header: %08x %d %d %d %d\n",
+ 		ntohl(*(uint32_t*)graph->data),
+ 		*(unsigned char*)(graph->data + 4),
+@@ -20,6 +26,7 @@ static void dump_graph_info(struct commit_graph *graph)
+ 		*(unsigned char*)(graph->data + 6),
+ 		*(unsigned char*)(graph->data + 7));
+ 	printf("num_commits: %u\n", graph->num_commits);
++	printf("layers: %"PRIuMAX"\n", (uintmax_t)layers);
+ 	printf("chunks:");
+ 
+ 	if (graph->chunk_oid_fanout)
+@@ -28,6 +35,8 @@ static void dump_graph_info(struct commit_graph *graph)
+ 		printf(" oid_lookup");
+ 	if (graph->chunk_commit_data)
+ 		printf(" commit_metadata");
++	if (graph->chunk_base_graphs)
++		printf(" base_graphs");
+ 	if (graph->chunk_generation_data)
+ 		printf(" generation_data");
+ 	if (graph->chunk_generation_data_overflow)
+diff --git a/t/lib-commit-graph.sh b/t/lib-commit-graph.sh
+index c41b7e62c79..e7ee4003d6c 100755
+--- a/t/lib-commit-graph.sh
++++ b/t/lib-commit-graph.sh
+@@ -47,12 +47,16 @@ graph_git_behavior() {
+ #   -v <version>: Require the specified generation version.
+ #
+ #   -o <options>: Require the space-separated list of options to exist.
++#
++#   -l <layers>: Require the chained commit graph to have the number of
++#                specified layers.
+ graph_read_expect () {
+ 	OPTIONAL=""
+ 	NUM_CHUNKS=3
+ 	DIR="."
+ 	GENERATION_VERSION=2
+ 	OPTIONS=
++	LAYERS=1
+ 	COMMITS=$1
+ 	shift
+ 
+@@ -64,8 +68,8 @@ graph_read_expect () {
+ 			shift
+ 			;;
+ 		-c)
+-			OPTIONAL=" $2"
+-			NUM_CHUNKS=$((3 + $(echo "$2" | wc -w)))
++			OPTIONAL="$OPTIONAL $2"
++			NUM_CHUNKS=$(($NUM_CHUNKS + $(echo "$2" | wc -w)))
+ 			shift
+ 			;;
+ 		-v)
+@@ -76,6 +80,15 @@ graph_read_expect () {
+ 			OPTIONS=" $2"
+ 			shift
+ 			;;
++		-l)
++			LAYERS="$2"
++			if test "$2" -gt 1
++			then
++				OPTIONAL=" base_graphs$OPTIONAL"
++				NUM_CHUNKS=$(($NUM_CHUNKS + 1))
++			fi
++			shift
++			;;
+ 		*)
+ 			BUG "unknown argument for graph_read_expect: $1"
+ 			;;
+@@ -89,8 +102,9 @@ graph_read_expect () {
+ 	fi
+ 
+ 	cat >"$DIR/expect" <<-EOF
+-	header: 43475048 1 $(test_oid oid_version) $NUM_CHUNKS 0
++	header: 43475048 1 $(test_oid oid_version) $NUM_CHUNKS $(($LAYERS - 1))
+ 	num_commits: $COMMITS
++	layers: $LAYERS
+ 	chunks: oid_fanout oid_lookup commit_metadata$OPTIONAL
+ 	options:$OPTIONS
+ 	EOF
+diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
+index 84ae9a202aa..ac614b5e878 100755
+--- a/t/t5324-split-commit-graph.sh
++++ b/t/t5324-split-commit-graph.sh
+@@ -559,14 +559,7 @@ test_expect_success 'setup repo for mixed generation commit-graph-chain' '
+ 		done &&
+ 		git -c commitGraph.generationVersion=1 commit-graph write --reachable --split=no-merge &&
+ 		test_line_count = 2 $graphdir/commit-graph-chain &&
+-		test-tool read-graph >output &&
+-		cat >expect <<-EOF &&
+-		header: 43475048 1 $(test_oid oid_version) 4 1
+-		num_commits: $NUM_SECOND_LAYER_COMMITS
+-		chunks: oid_fanout oid_lookup commit_metadata
+-		options:
+-		EOF
+-		test_cmp expect output &&
++		graph_read_expect $NUM_SECOND_LAYER_COMMITS -v 1 -l 2 &&
+ 		git commit-graph verify &&
+ 		cat $graphdir/commit-graph-chain
+ 	)
+@@ -592,14 +585,7 @@ test_expect_success 'do not write generation data chunk if not present on existi
+ 		done &&
+ 		git commit-graph write --reachable --split=no-merge &&
+ 		test_line_count = 3 $graphdir/commit-graph-chain &&
+-		test-tool read-graph >output &&
+-		cat >expect <<-EOF &&
+-		header: 43475048 1 $(test_oid oid_version) 4 2
+-		num_commits: $NUM_THIRD_LAYER_COMMITS
+-		chunks: oid_fanout oid_lookup commit_metadata
+-		options:
+-		EOF
+-		test_cmp expect output &&
++		graph_read_expect $NUM_THIRD_LAYER_COMMITS -v 1 -l 3 &&
+ 		git commit-graph verify
+ 	)
+ '
+@@ -634,14 +620,7 @@ test_expect_success 'do not write generation data chunk if the topmost remaining
+ 		done &&
+ 		git commit-graph write --reachable --split --size-multiple 1 &&
+ 		test_line_count = 3 $graphdir/commit-graph-chain &&
+-		test-tool read-graph >output &&
+-		cat >expect <<-EOF &&
+-		header: 43475048 1 $(test_oid oid_version) 4 2
+-		num_commits: $(($NUM_THIRD_LAYER_COMMITS + $NUM_FOURTH_LAYER_COMMITS))
+-		chunks: oid_fanout oid_lookup commit_metadata
+-		options:
+-		EOF
+-		test_cmp expect output &&
++		graph_read_expect $(($NUM_THIRD_LAYER_COMMITS + $NUM_FOURTH_LAYER_COMMITS)) -v 1 -l 3 &&
+ 		git commit-graph verify
+ 	)
+ '
+@@ -674,14 +653,8 @@ test_expect_success 'write generation data chunk if topmost remaining layer has
+ 		done &&
+ 		git commit-graph write --reachable --split --size-multiple 1 &&
+ 		test_line_count = 2 $graphdir/commit-graph-chain &&
+-		test-tool read-graph >output &&
+-		cat >expect <<-EOF &&
+-		header: 43475048 1 $(test_oid oid_version) 5 1
+-		num_commits: $(($NUM_SECOND_LAYER_COMMITS + $NUM_THIRD_LAYER_COMMITS + $NUM_FOURTH_LAYER_COMMITS + $NUM_FIFTH_LAYER_COMMITS))
+-		chunks: oid_fanout oid_lookup commit_metadata generation_data
+-		options: read_generation_data
+-		EOF
+-		test_cmp expect output
++		NUM_COMMITS=$(($NUM_SECOND_LAYER_COMMITS + $NUM_THIRD_LAYER_COMMITS + $NUM_FOURTH_LAYER_COMMITS + $NUM_FIFTH_LAYER_COMMITS)) &&
++		graph_read_expect "$NUM_COMMITS" -l 2 -c generation_data
+ 	)
+ '
  
 
 -- 
