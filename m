@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849805;
-	b=p+9lPaH3vVYdiEbvuYmtLu+mQNXjSCCXBRPjG+Oa89lgncpKjwQEZNL/k4OiSP1EkYq/
-	 53obj5PAuyuiS7tjADXob8thtc2r56MiNaSZskpKGanhzA+ak72HYkad1s4R7cMBm2ToR
-	 fAMY1ALBeEK24JHKRWQNMU8dMhZqiIPlgQvEDocZrdbYRla0TfORDScA+xixKiTBath7w
-	 67na4MqOX1q11dE7EhHs800xAxsfr2jHH7eBHN7xwHg6A7mU4LCgJVYFGGZ+cDklLFeU0
-	 xWK5f6vfF94EH/Sa2rrRHCucnfUNHzwZIYFlF0dAtiZjvAucfrY/TPrIyKS/YW7loWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849805;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852674;
+	b=LdR1oqa/Vd2FyB+V7yTNnuEl0ZolDr0XcbtspPHPOMuPxcco06tZuavKWoPl4IPjNR/P
+	 S/vQAEuTddx7nivupeWSl1HwoszYwc6PxZEeT8wctjGaVz5tEvJq7lbZKs13v6cp8r4K5
+	 AgpbEFX+Ech1IxDBYWSUWKOT0WsRIjiWeEMhSxCeg0y6815cdk41fMyww2/BvJI3wcBtb
+	 0+jl4AXu/OskBm9TCehlzf3yMJqhugn1PDmiW+rUiG0Z8oPIipJ6ZQpxfoBOtPk5lInlO
+	 byL2d4ojMo31kxBPdIztCerMkPlv5H20LbWyyxD0kpDLQ1ua4xWW6CTmdGpr+ibmgUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lqNJohLBoRyC51sX3cVqAeeBJ5+y5MCE4+vf1TbUHio=;
-	b=hqvrUadaGBJXyonvbdfzXCRPU4h2dsX7G480K1i48zluBgr2Jwslp+Ny9p71It8eOA9t
-	 XP9HzQgCk2yuHJ/u2YyvAbbIQcuEiaNEegJwC5j3R13AQ63uLPxhNhspHLgkapMrKeEim
-	 cGz7PTUPP0JHm+1Y/wrpVBykuRsdMMfgNq6Zq8pcVb4TZB1+SOX+e9kTEQ6ctpFDkiv3I
-	 /GAQUlDPOfkrG918A3EBtDRXEx6cQrMRNSRaHnnEeh7BEb2xeSqMwxC7O4KoxeCAeqPTa
-	 T9+vMF18Qq90Lek2wW0DgoTdmPcLSPjwHANPJC5i36lxNl7Xx0wBV4TUtP6CCVGtwkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
+	b=OEXA22Co5llCX45Sk1R735ZwZHK/gkCOWv/513SP9R2+VuhtU1Pf13H9hE7lvOOt31bz
+	 xpBxKQOcAsQijewh1duF62trHhJgDh1FAfKoe9zz3diVdG3U7fclxeimQMEk7XrepAOYv
+	 rtEuRUlZY472EJRdeDmQuR77yzIW/8oidThBPV5Oc8G/cDJ1toFy6xqiqlwPts7N9r9v4
+	 ypH+igBKNqVuQMKivvXTZBInlTCzclsbCdVfs7uWuyiDKXxAJ4seXagMsz91XQ76dKWt9
+	 O6DceH3aOkAXseeN/GTpD3JZY26GcoNDYaSOzc/zhdeLymjyhWp5d+RoX8dmgz4zZSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ohSa9tSS;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4LyLK4X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8518606A686
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8518606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E22606A31A
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 21:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E22606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ohSa9tSS
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-702dedeb70dso814404eaf.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 12:56:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4LyLK4X
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92123f02faeso12831176d6.1
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 13:44:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796852673; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KGYFvL4/8qvkln8l2ldehRZPru5VTBmBJaLAasFS8w+T1JCiARj/QIfm42knzKSv7h
+         S5N8tG9KdjcjFhSnpVVflqUUXtPX2C83K8k2eZwBpdYK/1UL3oYZd4ozeAr46XNRaG9N
+         pJvpsZlya3hULL/jhoQKQx59doTrkTzr7G/3R57pndWzQ0nH4gMDkEABTbIWzFqhOrSX
+         9SdNQ6WXBOVjwciPU3Rfsl4Z9YlQtmqblpX/7JheT7j83CiZejVEeggSRL3xAOnwfCWP
+         qmh4Ng2sgJ8FgoZmHWYSlR/aRXhPn0U8r6+pdRuXGj+1CnCQWTwNoM/xMxcfE62epdoJ
+         nQeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
+        fh=u9yfyCdmCDJbmAG+N4r35wjk+9ndIpmjJZUWoyS41jM=;
+        b=NI5HTk1BQsmzgRM7VV+1EQq50PAMQXimIzee166MVRpC4T8hzxH0t1JpbQ3R1KG1IS
+         hZ+48FjX6tgJIWD6/YKgSktN8ahdZK1+p5Fya2iJjOjml0RELQw1EH/zZ4Xki4SiVb6k
+         rvgtkXhY5fw8/hxXy4mY5mJPTP7ClWOZeWYILfMHKvZB/f52v2QaKNA1xT02An9DX8T/
+         We9Fx1aq3WaPF0SsgSZQ+tVv0tS0uPJw4HXvwk+6Ahf/zLkk+vZlbr+d9T/gtZ66jzmF
+         7ysXOT/8jVaORm38Q/TFudxVpdcC/QbJ7ba/XiPleFOiqf5KC/Xbu1wPVk5o3hDhzO00
+         fTSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849804; x=1797454604; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796852673; x=1797457473; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=lqNJohLBoRyC51sX3cVqAeeBJ5+y5MCE4+vf1TbUHio=;
-        b=ohSa9tSSlmIx9UvLIMmjoMLWcaTk0TdzjDRR6uofZh93DVBnr0QuE+YDFGCXkSM6qh
-         X8zAdnVmZHsBDNBH5AnzqMRDsD1fpeyfbR+PqIcgTPoNZMo4ufRbW+iolM8dTH5S5gAW
-         ZbXYpQns5gcv7p15+hWiP0U8Bjn/ZDlJocX5YfQe4zRujdnWjhRJpHdeNbQ481l8KPji
-         fzV9y8xhCckbD5T+J3H0PTpGEB6ClbUARmCCXX787rOFYzXC8XXBHG5O+Nowd7OraCLK
-         HqH8M4GdUJ6euO3jaZe/4qqNYCjoXujSPgrwFUoY+r0N2sU06m3MoA4Wujq0D2ephPeS
-         X/XQ==
+        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
+        b=t4LyLK4X3kYrgrN/PIwovQ37N2KvVWKTuQJpu2HtjmF8DNK/s6WPgQrGm29ug8frpj
+         vh7tn5483De12SrutGkfj9EVa+JlUtOLv6TyuTrPM2MrAd5W82EkgxnPeDuMBkL5ai/4
+         e8XYM6vDvkrwOjEd50j2NBPW/f+mx+BRrgZsIX1rydUIWjBtA5LGRcvOrFTbcpWpl1mc
+         /xs1g1vCTtfeexy7RQk43yha4rU291UD50SgMuemIKx7UtVc2ZJ/ec1q1ud4XOThwmy7
+         ZunmqX45n5pO3HDOYo4jE0Uc4oyMCqkZECEf80+DxJpehWJZ6GUxP0l45ldAoqazG0kV
+         o+ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849804; x=1797454604;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796852673; x=1797457473;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lqNJohLBoRyC51sX3cVqAeeBJ5+y5MCE4+vf1TbUHio=;
-        b=Mk0z4x5/ImmvbniBC80VCQQGpDp5O+/Sljn+ehkIWCjDFAkfUq9N3jIXjVm3D4GxYg
-         KzEdEggoSDppPTdD6E2XeKY6TvzuBfihb6EBLbhk9whHvzzkg18NcWpswzAdGdZIw3bZ
-         1SWRo4Zz/SG894ur2yxT55VqrClfzYN1f10kUMC7UjsDLUjoEVDXItUey6iQkAgucyxF
-         JK6JrHtZ9l3e4MfNTY32Wljct6bXwwp7dl4WiSt0Sdqi0M1353ElXehcNod0aQy8IcSQ
-         OCYQsxG0eXBPv5XPkcZ+78uQZ97l4GsMPSdhcCD+f1tMn5fX0n2zHQZcgKz9j262GbJb
-         dhnA==
-X-Gm-Message-State: APuU4Z+/X0GA2HlUvt9GKIKKJCdHaSJRjPQ08fL7N8ralSvUJ05PxQK8
-	b5Tlw0Afm4V7BHs3iLA76pCyhrxTEu7YaNqpVdGPRnT9+5luc+rK1J/ytjVVqQ==
-X-Gm-Gg: AZFdTZeZBHZHrxWbSjzuszYl0Y4dPKkvoZaWnzcnOS7GkQD0I4Wz1/BX2NLNb6KdNNA
-	fgcqflmBLJ65CLUr/qaw1I2OWYuSosGyNGOA9kqE+sgfl7cnRbyJKOlPIoGonQ/hW9KyDBzBAms
-	lvfpgM21Ru8MrSyJpbtcNoRcxs9UTIZ8eWMGQZ7g2rv1FSadJQ4iCxTgCT7/yxde1sRGeBa8es3
-	cwFp2fTyCniB8L8sgqrm6fHXnDv8ToZIDawBiW+1X0KqaDfZ8TaxX5cwC1+3fwW5M9TKF63ZQY0
-	nIxofqqVZr2JwU3FzuhJskk6Rd+uvzAsecyN7UTGLj/Fmd3J5ddTcsIPetVfHjCABaZ6AEFCNwL
-	qDT/mAr1gkg8dn0xgtY7WUiCk+edopz4BdGZR9qBnV3V9Ftl+4sktZ2tNTPWEspEHT4M3WcnjTY
-	IPtB/GOmB96RTtvmXGYnwmqU+JdxX95fWfSNUUKXDEEw7JC8wKs8HXMDhdR/FjYc27z2+xx2m2H
-	nQ+JZAvT4r5saI9HvXCKIon+PYvlcaXGmVI2Hm4JnMAI2TB6Lb+JCheuMLiCAAF1UcgShHiD8b+
-	/MCtEu2sg8w8RacO4g8DWjdUIWNCF9vwWIfE6P1Sry7Z0H1mw5WZ7sCBLUK3bSV0a+8qbCj+WB6
-	sBmNpM8ttvlyD
-X-Received: by 2002:a05:6820:16a5:b0:71b:bfdb:a87b with SMTP id 006d021491bc7-71c29bbf3bfmr3129391eaf.41.1796849803734;
-        Wed, 09 Dec 2026 12:56:43 -0800 (PST)
-Received: from jtobler--20250820-SHC54.localdomain ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac67b49sm3317456eaf.5.2026.12.09.12.56.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:56:43 -0800 (PST)
-From: Justin Tobler <jltobler@gmail.com>
-To: git@vger.kernel.org
-Cc: Justin Tobler <jltobler@gmail.com>
-Subject: [PATCH 5/7] log-tree: recreate temporary object directory per remerge diff
-Date: Wed,  9 Dec 2026 14:51:50 -0600
-Message-ID: <c3868a455b9b61bc62dbd3fdf2ed31d8eff2f73a.1796848278.git.jltobler@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796848278.git.jltobler@gmail.com>
-References: <cover.1796848278.git.jltobler@gmail.com>
+        bh=I/Y8tPQNRZRF+kz54YWdiEpIxkunL1B+TMl2xk3f7pI=;
+        b=HRc2Zpq8oVufVlQTxIUZgaE6KX7vIVuUMP+B2JppbWGQQFkH+FyZbl4iqDifbUhtnL
+         jMbXiOD4Q3MueZGmIe0q+nWsvx3b0YohOxWj1uNiZT4PxspkTq9ctf6llBidcW8NPcIM
+         42iOFLs1aPnxslNP0mePxhq132lwdu7YUQfqI7AYhc3ACBXAptHnPDwjbdTJjWpyAd+p
+         iN+Xp/ICwuINKdpauKYixe6Z8sc1qIAmiiLWnhUjJMnkKdjL5H5vnevVz9fi9vR5Awb3
+         kEIxOiqIzXz95sNvg3C0F9zwmwzBm+D/SeVz3jzMOdfyFpDTDYz/cYly6jgJXxICeZop
+         XIsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHw+99ARY2PLos5jQzKQNw39MOD1Pc7ihWRPPwD5AV9I1IbfFwpEX1MdFCrMZa+S2xioqk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzGy//kf/48MnQ4ZKn0ZsWkllKcb2zCmP3nMY7ft95Ddc+vSx6
+	dlw8C7Jl15gDdvn+a2AzdWJMe1251dIl4ji9N4QvfqXXrpUTaP/hnCsXQAvVx2QvcGErWHeJ04W
+	V7Cv29zlLPnhGEsWAe0006kFMW4RrTnah/+UcjwE=
+X-Gm-Gg: AZFdTZcLOH59bhac3rZ2CH5GLndscEMjiEIImEmrRSWC3xyyGQV9+N3UhfcFMgspaMh
+	C9y98moLhRyAVvh6YDCDIdAMbDNe1dse8v0olZ8MRlcILoNZRaR3BUvjhzKxZqei91DImXacCyQ
+	wPCzFrjBOBXuUMUXS5JBTKzuq8qkeBUBi1/AZ86itt6dygVmUtIfND6jNnjSqeql6PtW9/mxU9s
+	eoH+ztDyvkvOIjOfrOQl3ykHKkIgU1m+wQARturUZq/q/MeVypIn9vBs8OeIWRAW0H66Imvep0o
+	BM2X5WUv0OiR7f158tlGAhN+uManXpAbxmcaKQFFlukaegEXo2013Q+kHkjTOTP4dljJtnVmZqW
+	uaIWII/2Rwy9+yXqojLHA/s47QUWyuK79C9vG4c17dI9BWU9w2I9VHk35UnOXqeLqrhKP4c0wyK
+	0trIhOg4tdLZPabAq8R5T/+uI3Pg==
+X-Received: by 2002:ad4:5747:0:b0:91e:a840:6931 with SMTP id
+ 6a1803df08f44-923c372e40cmr65228006d6.58.1796852672898; Wed, 09 Dec 2026
+ 13:44:32 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,121 +105,94 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+ <005c3d4428442e930935341e246d971f0f7883a3.1795989773.git.gitgitgadget@gmail.com>
+ <xmqqjyllaj29.fsf@gitster.g>
+In-Reply-To: <xmqqjyllaj29.fsf@gitster.g>
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Date: Thu, 10 Dec 2026 06:44:20 +0900
+X-Gm-Features: Aa3M54p4NQeEdk3RYj50P3ILLc5g8dy9ZocS8a1Kxm97F88QiDP0bDfeBos8Pes
+Message-ID: <CAF5D8-t9JQ7Ym45BVjGFQsXkATAog=25S36dEoobc9FVZQ=zNQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] submodule deinit: handle regexp metacharacters in names
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When computing a remerge diff, the objects written while re-merging the
-parents of a merge are staged in a temporary object directory. The
-directory is created for the first merge, its contents are discarded
-after each merge, and it is only removed once the revision walk
-completes.
+On Mon, Dec 7, 2026 at 12:03=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
+> > diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
+> > ...
+> > @@ -1649,11 +1651,29 @@ static void deinit_submodule(const char *path, =
+const char *prefix,
+> >                     displaypath);
+> >
+> >       cp_config.git_cmd =3D 1;
+> > -     strvec_pushl(&cp_config.args, "config", "--get-regexp", NULL);
+> > -     strvec_pushf(&cp_config.args, "submodule.%s\\.", sub->name);
+> > +     strvec_pushl(&cp_config.args, "config", "get", "--all", "--show-n=
+ames",
+> > +                  "--name-only", "-z", "--regexp", "submodule\\.", NUL=
+L);
+>
+> Unanchored "submodule\\." also matches keys that merely contain that
+> substring later in the name (for instance "xsubmodule.bar"), which
+> parse_config_key() then skips.  Anchoring it as "^submodule\\."
+> would avoid collecting unrelated keys.
 
-A subsequent commit converts remerge diffs to ODB transactions. A
-transaction can be aborted to discard its objects, but it cannot
-discard them while staying open. Prepare for this by creating and
-destroying the temporary object directory for each merge instead, which
-maps onto beginning and aborting a transaction per merge.
+I've confirmed the problem. I'll fix it as "^submodule\\.".
 
-Recreating the directory for every merge is somewhat more expensive, as
-each merge now has to create the directory and rotate it into the list
-of object sources. The following benchmark computes remerge diffs for
-3000 merges in git.git.
+> For a two-part variable without a subsection (such as
+> "submodule.fetchJobs"), parse_config_key() returns 0 with subsection
+> set to NULL and subsection_len set to 0.  The above is not wrong
+> per se, but it probably is more common to check that a subsection
+> exists immediately after parse_config_key() returns success, i.e.,
+>
+>         if (!parse_config_key((*ptr)->buf, "submodule",
+>                               &subsection, &subsection_len, &key) &&
+>                 subsection &&
+>                 subsection_len =3D=3D strlen(sub->name) &&
+>                 ...
 
-  Benchmark 1: git log --merges --remerge-diff -3000 (rev = HEAD~)
-    Time (mean ± σ):      8.708 s ±  0.288 s    [User: 8.318 s, System: 0.323 s]
-    Range (min … max):    8.340 s …  9.112 s    10 runs
+Checking the subsection before checking `subsection_len`
+is natural and easy to understand. I will proceed that way.
 
-  Benchmark 2: git log --merges --remerge-diff -3000 (rev = HEAD)
-    Time (mean ± σ):      8.807 s ±  0.268 s    [User: 8.276 s, System: 0.461 s]
-    Range (min … max):    8.515 s …  9.190 s    10 runs
+> > diff --git a/t/t7400-submodule-basic.sh b/t/t7400-submodule-basic.sh
+> > index 345c257829..2b3aff4cb1 100755
+> > --- a/t/t7400-submodule-basic.sh
+> > +++ b/t/t7400-submodule-basic.sh
+> > @@ -1283,6 +1283,22 @@ test_expect_success 'submodule deinit absorbs .g=
+it directory if .git is a direct
+> >       test -z "$(git config --get-regexp "submodule\.example\.")"
+> >  '
+> >
+> > +test_expect_success 'deinit with regexp metacharacters in submodule na=
+me' '
+> > +     test_when_finished "rm -rf submodule-name-with-metachar" &&
+> > +     git init submodule-name-with-metachar &&
+> > +     (
+> > +             cd submodule-name-with-metachar &&
+> > +             git submodule add --name "(" "$submodurl" paren &&
+> > +             git submodule add --name "[" "$submodurl" bra &&
+> > +             git submodule add --name "^" "$submodurl" hat &&
+> > +             git submodule add --name "$" "$submodurl" dollar &&
+> > +             git commit -m "add submodules" &&
+> > +             git submodule deinit --all &&
+> > +             (git config --get-regexp "submodule\." || true) >config &=
+&
+>
+> Isn't the exit status of 'git config' a bit more tightly and
+> usefully defined?  I am wondering if
+>
+>                 test_expect_code 1 git config --get-regexp ...
+>
+> would be more precise.  We want to make sure it dies a specific kind
+> of death, not that just any non-zero exit is welcome, right?
 
-  Summary
-    git log --merges --remerge-diff -3000 (rev = HEAD~) ran
-      1.01 ± 0.05 times faster than git log --merges --remerge-diff -3000 (rev = HEAD)
+It is better to check the expected exit code. I'll handle it that way.
+I will also update the regular expression here to "^submodule\."
+so that it checks relevant items.
 
-So while we do pay a small price for recreating the directory, the
-difference is likely negligible.
-
-Signed-off-by: Justin Tobler <jltobler@gmail.com>
----
- diff.c     |  6 ------
- log-tree.c | 16 +++++-----------
- revision.h |  3 ---
- 3 files changed, 5 insertions(+), 20 deletions(-)
-
-diff --git a/diff.c b/diff.c
-index 6f92c97c1724..f91629d47a17 100644
---- a/diff.c
-+++ b/diff.c
-@@ -31,7 +31,6 @@
- #include "merge-ll.h"
- #include "string-list.h"
- #include "strvec.h"
--#include "tmp-objdir.h"
- #include "graph.h"
- #include "oid-array.h"
- #include "packfile.h"
-@@ -7511,11 +7510,6 @@ int diff_result_code(struct rev_info *revs)
- 	struct diff_options *opt = &revs->diffopt;
- 	int result = 0;
- 
--	if (revs->remerge_diff) {
--		tmp_objdir_destroy(revs->remerge_objdir);
--		revs->remerge_objdir = NULL;
--	}
--
- 	diff_warn_rename_limit("diff.renameLimit",
- 			       opt->needed_rename_limit,
- 			       opt->degraded_cc_to_c);
-diff --git a/log-tree.c b/log-tree.c
-index 6fca377ed190..a9026a417688 100644
---- a/log-tree.c
-+++ b/log-tree.c
-@@ -1037,16 +1037,11 @@ static int do_remerge_diff(struct rev_info *opt,
- 	struct commit *parent2 = parents->next->item;
- 	struct strbuf parent1_desc = STRBUF_INIT;
- 	struct strbuf parent2_desc = STRBUF_INIT;
-+	struct tmp_objdir *objdir;
- 
--	/*
--	 * Lazily prepare a temporary object directory and rotate it
--	 * into the alternative object store list as the primary.
--	 */
--	if (opt->remerge_diff && !opt->remerge_objdir) {
--		opt->remerge_objdir = tmp_objdir_create(the_repository, "remerge-diff", 1);
--		if (!opt->remerge_objdir)
--			return error(_("unable to create temporary object directory"));
--	}
-+	objdir = tmp_objdir_create(the_repository, "remerge-diff", 1);
-+	if (!objdir)
-+		return error(_("unable to create temporary object directory"));
- 
- 	/* Setup merge options */
- 	init_ui_merge_options(&o, the_repository);
-@@ -1083,8 +1078,7 @@ static int do_remerge_diff(struct rev_info *opt,
- 	strbuf_release(&parent2_desc);
- 	merge_finalize(&o, &res);
- 
--	/* Clean up the contents of the temporary object directory */
--	tmp_objdir_discard_objects(opt->remerge_objdir);
-+	tmp_objdir_destroy(objdir);
- 
- 	return !opt->loginfo;
- }
-diff --git a/revision.h b/revision.h
-index e5dabd18ce1e..afbf83e20fab 100644
---- a/revision.h
-+++ b/revision.h
-@@ -391,9 +391,6 @@ struct rev_info {
- 	/* misc. flags related to '--no-kept-objects' */
- 	unsigned keep_pack_cache_flags;
- 
--	/* Location where temporary objects for remerge-diff are written. */
--	struct tmp_objdir *remerge_objdir;
--
- 	/* Missing commits to be tracked without failing traversal. */
- 	struct oidset missing_commits;
- 
--- 
-2.56.0
-
+Thanks,
+--=20
+Yoichi NAKAYAMA
