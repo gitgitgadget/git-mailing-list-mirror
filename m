@@ -1,118 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817892;
-	b=Bm8R5SKOOzErXtwHt9QOxBUcnsSq6j864cyx0lKjhGEp5gV4zDAsq6VFoa8Di39N6LBg
-	 Hoh7Oauu0mMvUgghGL+NKk6N4LlxhMn6fHil2gNEKcxtZ91JNHn+16fe34XtHht7ORQaK
-	 2cHXmaWKO5jokSq9+2swAXLO2Q+BTKiwNPh35sHiTr3I8r6Bl2T8teqMB1LiWtpagc/Vg
-	 ZEiITzgwEk+rfa/qltF0WL5/zO+z/aJZUbyrB2M6JnUVbZnUICNQ8a7UL79pj6ZcypOBr
-	 rsO56Ru4gKRorZNyLvET8HIKW6RW4LV3EiL70NLe93D2MQbW7vMME32k+t9rJjzE83A==
+	t=1796817915;
+	b=N2aH0uBCQdhm7yMR4ORXtlhTdHvUTwPuySoGB/tnySCBgRPgd2j6kP7nmWaXGoRLbq/W
+	 wF7jd6sMHOrAtBQihjmA9H+LbZHQa8IdU10kjFMTLNNIINdXaE0Ggt/xrRExAX1BbpdNO
+	 jYK7tZmcF7VSK2SEqOnpNBs8No7eqecjRW/yP50SM9qtBY6c7o6pDOGxs1WH2t6jCKcWp
+	 QQuK7aMb52mVY3zX10CvSfg9nEGSMDcsSGcbieV2njRRFC7/l5ivAwoGDAvs+S+BDI0mF
+	 0XnDGYUWb743skY5tUhU7Kn4K+SyrBsg5Wgktg/MELo7+Omb5EBtqdpd+ioLqlFYZGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817915;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=;
-	b=DpRlKZVTF3yVGytsFhm9ZJa8N6csLZmyP+Q1DWuIPeRQSVYbdmq3/4mdIjvKYgpMd4YX
-	 aknWBbuLzRuvPa3naV8x7o8+25HecJaLA58xg6WsLPP1bLeGcKfJaF/GeqN9/bIFvfOSs
-	 30Ur2PWZ4s099t5THVMHIf77ggWeJO3ftkoc6jfGmTryWPnSkEnrtGbBEtl8EeA8d63Kv
-	 lsAM8rQYJhcFatQhXZQbvTMvA0bJP2zoeIUxeh88qOyfbxUyjx06qxzZCSIXQ7VaIZ53Z
-	 9vcrQCuhplk6jk3ZHIpXTopooXGQHEmbYDnGTA9Ma6y+7cvajJ2CJgq87xIH4BUO6EQ==
+	bh=VZGtG+44caVVHdGbqfYwdnZTG3wgf+JdyEsBJTs7vAU=;
+	b=ctwKpvLUfppl6hQUs6/HQMYVAGk7hBy63M7egXv8vGBMlymW/jEnSMO0LJezj4Ts9Vad
+	 kXTfGW/cl/uXRYDeak78M5Xo/NziehWBcDIGpA1aO6qmp33EP4QbvO0uXAwHl0d3/49SM
+	 cF1/3LsplchxQ2McrSFGSJ2LPoo8nHJEGtX7CrXyW5IZ/VvQbHqKmvKU1CPgnvsfN2MQq
+	 gWxgqI05BucF8cnspTs/kYc0hfNYh0IenHLf81lRz2pDgt/6qwmcemjM0iwzf65mntLHx
+	 yWPmQCJmqAetPzggFgcyzrk73xIh4HX5TyDFdGd0eT9Mng7AV8x55w8kv+LikufIJsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=k7NUsQ3O;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvqGh4xT;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=NYkrFYnI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=y8HmMbRr;
 	arc=none smtp.remote-ip=202.12.124.155
 Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA752606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA752606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C769606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 12:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C769606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=k7NUsQ3O;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvqGh4xT
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=NYkrFYnI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=y8HmMbRr
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 52EF97A02EF
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:04:51 -0500 (EST)
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 750177A02ED
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 07:05:14 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 07:04:51 -0500
+  by phl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 07:05:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817891;
-	 x=1796904291; bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=; b=
-	k7NUsQ3OU8CBjkMwj0KeX70zRawM59VO1Yt1IFBUBZqLanb5BbLa6oY9b5YeAK4e
-	jjO3gg5wF17Idit3cyS59hyWayrDnUt0YVT/Bq28Wvx0sDNN6cTk6h/safemp+bB
-	Sho3btc1VEjsv/F5u3TjogxskQnXKKvuJ8ceOvyLQAtvdue/ZVQsqejdnhhXaqw9
-	bwGD0j/KGV2pNz4Gw/f1dqW4lTbE6Ebg3SdzJviCjjTuzvUHUlDcnMTqBFD3He49
-	6SlJb0ppfWWxlt65oCTpDzuoxXSjcWS6XnuXDtKdAW/NR3j5W6ykzCGKinIB5SVR
-	eI78BfPZlUKyTzAcGLt3og==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796817914;
+	 x=1796904314; bh=VZGtG+44caVVHdGbqfYwdnZTG3wgf+JdyEsBJTs7vAU=; b=
+	NYkrFYnIhe5IwCieXQfrzlGLmcgk3rqLcmRo9YpDGlC8KxtIZ1PsxiTnYkgHWydg
+	uPX6bGCn9IZr/JGCM8F4bGM9LT6M/uzPf54HoS7OsE/Kjix3PbwZ9BIYXHTPO3Ki
+	oCC6RHf490PcFIcb0pSfblsvxwa94hbz9MSB7wFQk1R2/2lsbAs8L/W1GVJK4BHu
+	CkggFuAIOnw4Dmux+TXf8YwEPSKhrnNdePyNb1vOCq1xD5YiXLcMsSklrgofpvkx
+	VwQvWVIiCoq/24GDdIc6Lmwo6co+yUMxOOf1xvo9amYX3uQPTFcwxX8F80ZtuGVL
+	dWimeIwxa/fiBmXmD10UoQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817891; x=
-	1796904291; bh=Q8kRvqnklTOmRmyKZo+0NC0IdfhOmSviUzIGkdPhrx4=; b=p
-	vqGh4xTFIKCoBpUVDk69Uhhw/TeMcv+WxpxjK3SU2kl1BbZVd79JsrzftbY1biQS
-	zKfv9I6m0Y9RCwl0JJ0E4/u7S2Kzi4u2GE82iIS7cIkdXOY+dc3Sz+PRaTw6aehe
-	2gwtwwG8CvJi+u/nKV4DIOAMuXotqOExfUB1VqWICLu8eNs9B40MRAqLT+S+vnIj
-	/DvdhJL36jpIilMmPlFjZ6L/cQ22pUIET5H1xmTI2DxFmZdKj4AB/At50Ob/hMkW
-	sTYYB78EHWmb9aYtel069/OAyGyjUPVLZTnEgERBrRJPIeOYx7MoJEqaZCzvklue
-	+yyiUf1nRpcG8SUJGx/Qg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817914; x=
+	1796904314; bh=VZGtG+44caVVHdGbqfYwdnZTG3wgf+JdyEsBJTs7vAU=; b=y
+	8HmMbRr+lB/izdcfUg0LS47rbP/bJDrPi1bfi4oiVRt5nOn1ZUez9NYK65ZN9QIO
+	MwA3/pA0BJ81n+2gh8NdOPVtatH++Ig6YL+FEcYnOy1cJWaoe3yjfU6qYIxhgJmB
+	tACpO7EWQmEhEdGHzUMdmzoQL3ivuIgvJUS0+/YQ23hdgxzCGsRdNifCSeFDEPf6
+	u2tdJICbbkMRIgrqKTbvfPrC8rs6mPo3sbejY7tYKCvedv99CObWPbjxy9cdDobG
+	RKrGuhW0dxfWIYsF2S+50uOWcHQMaAOUM6iDFeLWu25l8ClpMc7LheLUTx2aEiSP
+	T7cnHKjUEtxHX2bD3rteg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796817891; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796817914; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:RfI4TS7uJARJK56u3rdIPLfSfmYroB6uKycGk3YTSseW7Li
-	Rau/D3NP8YtqCPboT0WbsRflII2YbDKiqzq1vB8OcdOJ92QrPOr2Kyv4v36ii7YN
-	rUkOmR4asmMOCkal6/YmfGHFsqOzo5/4YrSQb6XvIholKtMviwHs+Iv0UDabEVDe
-	GMLu3FQga+IIscRM87YJW6Olnl8W4HWkzfyhXPjxYp3h+ae2kOLLZyufNGPTw7my
-	FUw+GWvFPwg5P22eu2xjxVw4YV61Rr/n+hTXVpsk3Did8zJL2RHmOXKCYBAbpZle
-	u7QWLVMj3bXTqKo/jqCnnR3WDssmE3zRIer68rQ==;
+	s=fm1:rsa-sha256:QGxaBRFMdlgXJWEIxWGJ/braQH6HBYjvMpqkI0OedmdOcl4
+	IpbMcP209qZCTtOM1mOCKdnAOMIMl4E/2KCI2YnUMiYtXAz+aLEtQVS+0akgzzbG
+	KgPJSkaE8/yuQ6UvJslzWE6EXAQbXIhH3AL3NkAGVmWaldXWSE1epiil5xNPk1l0
+	HWbekM/sVmsV2RLNMeCtYSIo8SvMptkRqDdmQyFAz/M6dWZSNfFUxpRwWb1Mzfpw
+	wh95jbJbbklhyotrJgmFsKDmdoktwkbXFYd5iGvI0VKOfYa9XSk7mEYfOnduT1wI
+	5Z6g+BryFlzcfvexuhY+CLPRTsCgPwVg8rcb+Zw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:XR1BpX4CtO5KCq/TAw0evFrrDZogkv+tBcAUzYPDFHI=:gq8/35vNPEZp6G5SVD5N9fO1kxwf54pVkk0q7XOXZfE=;
-X-ME-Sender: <xms:40MZa96YW1Yi6F0MEK5yEEpSsjIdtmuSonzbbuGsUcVv8j97dLjpig>
-    <xme:40MZax5LLuSWfbaajn5qgRdlwhghfA9AMF2NZyfk1UTNRLuampKWiZjIP1eUTyXRw
-    NRD2430dIimZNxh99uuT2wm--uaiHD9t3GpTagIKbW_x6uj7VAU>
-X-ME-Received: <xmr:40MZa5f9xHAEdkAGIxAuCZOyFs07US-DPdXbej_AplLLFeKFHaqz-NLxjJRQIM1USwFfOQ>
-X-ME-Proxy-Cause: dmFkZTFwTYo3Q26oVamJ80VVuf9FwcnnxZFn3TA7vQw/I8X6TYaQG12/90fpX6RgeoNjZT
-    2H+Qw1ClfIn3sIJUV1cFr8J92QIiB6ENJtWuUiBPTXadXOMTBL7MHnkR3T5K9DJN59A2tb
-    gwforO8Ee2iWBqbXkNvEqCsH1XgNy5eX6MUPvfdNQMwUJIpLk4PWoZA8EpIPTWa/CLpNW3
-    V8Iztvsg8JFyFM3Dw/e+LJSM/33+AlbPmVwV1Poyr7M79Szi566AtrZOht3EAJ4ipxVwKr
-    4UhncKJzEGmug7zjr/hd7j0vywsmikn3AjGbKfzl5WzCZYVw6YRmn63UarXWO3Bow/4ED3
-    s5GziL6cS9NHhszdwIvMeI/fwA7zj96hLrgKaiN7KVEjaitwZKH05X7QeZj8bq1rYmmk5q
-    GmzvwqyGtc3faSVVtfbZE7tBidBzvMPOvLnixdSF8s5pCGDu7C3S8ygSLFCDT12MZvE9Ye
-    PB5/VXUGIji6mkyAzemQxJQCseoFfnQEm3/H1NlIq+WhJ+rbHNYrmkHILImQz/g9V1Ulqe
-    y/rtbZ61oEFU4kWOuACq2lpTEroeLZjx/PAG0URlzegXUma1zpOBh+2J9EnQ9rfAGAA4Ra
-    0zVjxCRCjhMQwveyrwHpJn4fw7bNeR5FwzIeRRpkyS7XHnj5SuA6zhi5Ep1Q
-X-ME-Proxy: <xmx:40MZa1CxCZIlEOOl2bUXJ38TPJN-fuy4jtO_Y2Q00p1TqVRYJJ94UQ>
-    <xmx:40MZa8-Ub2YQQDTxqG37eTgVuHnvjrdk9k49eYW9w4ESWJOeKRoDiQ>
-    <xmx:40MZawKkntwvUczAXNEx44KA1JwctbcmgWoDud5BOt-pLCdaXI_Snw>
-    <xmx:40MZa1i0qOxNBvOVf7Q9itzJI_oP2Kd8iZY8C1zuV_xym1vdPQbZwA>
-    <xmx:40MZa49mfUoLnEqYcZwbyXsED8DnzjMKPf3V_sGbLBBBHhf0UjW2SFSW>
+Message-Instance: m=1; h=sha256:G6WqDo5CzdE2iPDIyoWIID+8sH2f0OXifSZfi7t3oxY=:rDUKe/OUeOOXSyrjbSddfLioIZ1MDm86TVHFcCW82fE=;
+X-ME-Sender: <xms:-kMZa8g5ic29M0SdQKlxIHNMhJSryTGbJeAxbDOO0nHtGSK_YTB4sA>
+    <xme:-kMZa8AK5uQ8ICrAVmtttQaxWUWhg9RnM9FnS-k0bDija7frZ2qxZrsuqaaieXxB-
+    QtkqT0e2Gi7oF0OAw5LH6D86Bg0RSyipS7UUGBkkv-K0nhxQcFa>
+X-ME-Received: <xmr:-kMZa5EhhfrJ4wwISZ6vfvqWtf1kiJpqtLMbpdF6EQIt-cWIXh2PYEWz48LB_ocPmXj2Cg>
+X-ME-Proxy-Cause: dmFkZTFNh/tCZTVkOstk15VksY5nErUxIFZ/XTOi7UYFn9Gzm3FrclmuYZAhASYwHhSJpD
+    nM38gGbWT1IU4CrOeuQYRKe0yf/beIu5yyqL8rlKfNG8j7NUiZ4B2/NKeN+RfQ4Gp+tTja
+    vh/IihYK96b+0o0DPxvo/I3GhJ/GhyNzmd4mnLLPuEdWBXTEqcsrXs+QooZIjJmuA/sC7P
+    LoUQKp55L2MBpafTKz+sIAe5LMvcMi9TSk/0RrAiNFM6x8AGBX4T/P941aaxPBZD8wSQx/
+    ZVJPbhF73H9tLTfBPZvCezurE5j4QoT0zBdOXMXbq//I+0/sORIPKe0OQ2TMVRji+gK8KX
+    pj07xHdxFdw3o00CM/zD4B35f/xbbJLS0tEUUtMJY7blCZ9yBu+PPW0cxMnP/nyAyuM3cs
+    P8N16I3Qn6OFYnk+0RBTRpZ522Ys8Dahjy/VEyEzA5dOk2LRXWDjdui4oYMD7di/HBTaAY
+    8hSyPUgljvl+ph00hl76FQdDguCNE+AFjuP1zfw9DV9hzvAr+vdNQBZp3IA1cA2pXJzEOJ
+    T/RM1T6FSyLROgMM1mfMGTjHzreHI+QPE/lItUeFnjCeTmmiAeL8YZG+5rGG87AKkM2mKR
+    i7loVuRUADXWj/izuFMj/EkTDELTf73HgLsLSCM0ARE12U0Lc7sOacUZHekw
+X-ME-Proxy: <xmx:-kMZa8Keo8_2hCb8zXw1h57Ko19y82o7l1k0Bug9EFL1N9znfhNpsA>
+    <xmx:-kMZa1kaZq2Ss7yv_WrHZ_vHoQPSMyZNSnp8cI-kDJ87E_nDLKPHwg>
+    <xmx:-kMZa8R7x1Z94hpscJPCTSuIHhGE8BekLSPiMTazQSVdFx64GoSZ3w>
+    <xmx:-kMZa_LdvMSzKZ64uped0TNu3LXgG8yeluUjAMQP0tfP9UH30WT5ig>
+    <xmx:-kMZawmHGiTfPjJaXBcGLzM5KrCNSbq6vtxJ1fRLRHhR5vYOV6anUfZZ>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:04:50 -0500 (EST)
+ 9 Dec 2026 07:05:13 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 5f63181e (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 9 Dec 2026 12:04:49 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 2473f1e8 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 9 Dec 2026 12:05:12 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 09 Dec 2026 13:04:21 +0100
-Subject: [PATCH v4 3/9] commit-graph: verify all trailer hashes against the
- chain file
+Date: Wed, 09 Dec 2026 13:04:25 +0100
+Subject: [PATCH v4 7/9] commit-graph: decide mergeable and chainable layers
+ by depth
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,7 +124,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-3-1ba9a154d865@pks.im>
+Message-Id: <20261209-pks-odb-pluggable-commit-graphs-v4-7-1ba9a154d865@pks.im>
 References: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 In-Reply-To: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
 To: git@vger.kernel.org
@@ -132,183 +132,144 @@ Cc: Junio C Hamano <gitster@pobox.com>, Justin Tobler <jltobler@gmail.com>,
  Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
 X-Mailer: b4 0.15.2
 
-Since 118bd570029 (commit-graph: add base graphs chunk, 2019-06-18) we
-verify that the hashes in the commit-graph-chain file match the trailer
-hashes of the respective layers. That check is performed in
-`add_graph_to_chain()`, which is responsible for linking a layer onto a
-base layer.
+When writing a split commit graph, `split_graph_merge_strategy()`
+decides which layers of the existing chain get merged into the new
+layer and which layer the new one builds upon. This is decided on two
+simple rules:
 
-The fact that we perform the validation when linking means that the
-check of trailer hashes is delayed: we only verify the hash of layer N
-when linking layer N+1 onto it. That of course doesn't make sense, as we
-will then happily use a layer with a mismatching hash while dropping all
-layers built on top of that. What we should do though is to cut the
-commit graph chain at the first mismatching layer.
+  - A layer may be merged into the new layer only if it is local,
+    that is, it lives in the object directory we are writing to.
 
-Furthermore, this also means that we never verify the trailer hash of
-the topmost layer: there is nothing to link onto that layer, and hence
-we never verify it.
+  - A layer may be kept as a base of the new layer if it is a split
+    commit-graph layer, whether it is local or comes from an
+    alternate. A non-split commit-graph may also be kept, but only if
+    it is local, because we have to convert it into a split layer
+    first.
 
-Fix this by verifying each layer's trailer hash against the chain file.
+These checks require us to know about where exactly these commit graphs
+are stored on disk as we compare directories of the respective files
+with one another to figure out whether or not a layer is local. So as a
+consequence, this policy becomes backend-specific once the backend
+controls where exactly commit graphs are stored.
 
-Note that this breaks two tests, which both implicitly rely on this old
-behaviour. Adapt those so that we observe the expected error and add two
-more tests which verify that we detect invalid trailer hashes in the
-lowest and topmost layers.
+Refactor the code so that we instead tell the merge strategy how many of
+the topmost layers are mergeable and chainable, respectively, which will
+let the backends decide on that property.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- commit-graph.c                | 20 ++++++++---------
- t/t5324-split-commit-graph.sh | 51 ++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 53 insertions(+), 18 deletions(-)
+ commit-graph.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 50 insertions(+), 12 deletions(-)
 
 diff --git a/commit-graph.c b/commit-graph.c
-index da65cd3deb9..0c75939910d 100644
+index 8ba7aadce0c..1ef7c7805ef 100644
 --- a/commit-graph.c
 +++ b/commit-graph.c
-@@ -580,8 +580,6 @@ static int add_graph_to_chain(struct commit_graph *g,
- 			      struct object_id *oids,
- 			      int n)
- {
--	struct commit_graph *cur_g = chain;
--
- 	if (n && !g->chunk_base_graphs) {
- 		warning(_("commit-graph has no base graphs chunk"));
- 		return 0;
-@@ -595,15 +593,11 @@ static int add_graph_to_chain(struct commit_graph *g,
- 	while (n) {
- 		n--;
+@@ -1157,6 +1157,15 @@ struct write_commit_graph_context {
+ 	uint64_t progress_cnt;
  
--		if (!cur_g ||
--		    !oideq(&oids[n], &cur_g->oid) ||
--		    !hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
-+		if (!hasheq(oids[n].hash, g->chunk_base_graphs + st_mult(g->hash_algo->rawsz, n),
- 			    g->hash_algo)) {
- 			warning(_("commit-graph chain does not match"));
- 			return 0;
+ 	char *base_graph_name;
++
++	/*
++	 * Number of topmost layers of the existing chain that may be merged
++	 * into the new layer, and that the new layer may be built on top of,
++	 * respectively.
++	 */
++	size_t mergeable_layers;
++	size_t chainable_layers;
++
+ 	int num_commit_graphs_before;
+ 	int num_commit_graphs_after;
+ 	char **commit_graph_filenames_before;
+@@ -2289,6 +2298,7 @@ static void split_graph_merge_strategy(struct write_commit_graph_context *ctx,
+ 	enum commit_graph_split_flags flags = ctx->opts->split_flags;
+ 	int max_commits = ctx->opts->max_commits;
+ 	int size_mult = 2;
++	size_t depth = 0;
+ 	uint32_t i;
+ 
+ 	if (ctx->opts->size_multiple)
+@@ -2305,7 +2315,7 @@ static void split_graph_merge_strategy(struct write_commit_graph_context *ctx,
+ 	    flags != COMMIT_GRAPH_SPLIT_REPLACE) {
+ 		while (g && (g->num_commits <= st_mult(size_mult, num_commits) ||
+ 			    (max_commits && num_commits > max_commits))) {
+-			if (strcmp(g->dir, ctx->dir))
++			if (depth >= ctx->mergeable_layers)
+ 				break;
+ 
+ 			if (unsigned_add_overflows(num_commits, g->num_commits))
+@@ -2315,6 +2325,7 @@ static void split_graph_merge_strategy(struct write_commit_graph_context *ctx,
+ 				    (uintmax_t)g->num_commits);
+ 			num_commits += g->num_commits;
+ 			g = g->base_graph;
++			depth++;
+ 
+ 			ctx->num_commit_graphs_after--;
  		}
+@@ -2326,16 +2337,13 @@ static void split_graph_merge_strategy(struct write_commit_graph_context *ctx,
+ 		BUG("split_graph_merge_strategy: num_commit_graphs_after "
+ 		    "should be 1 with --split=replace");
+ 
+-	if (ctx->num_commit_graphs_after == 2) {
+-		char *old_graph_name = get_commit_graph_filename(g->dir);
 -
--		cur_g = cur_g->base_graph;
+-		if (!strcmp(g->filename, old_graph_name) &&
+-		    strcmp(g->dir, ctx->dir)) {
+-			ctx->num_commit_graphs_after = 1;
+-			ctx->new_base_graph = NULL;
+-		}
+-
+-		free(old_graph_name);
++	/*
++	 * If we cannot add the new base to our chain we instead merge it and
++	 * all of its base layers.
++	 */
++	if (ctx->new_base_graph && depth >= ctx->chainable_layers) {
++		ctx->num_commit_graphs_after = 1;
++		ctx->new_base_graph = NULL;
  	}
  
- 	if (chain) {
-@@ -682,13 +676,19 @@ struct commit_graph *load_commit_graph_chain_fd_st(struct object_database *odb,
- 			free(graph_name);
+ 	CALLOC_ARRAY(ctx->commit_graph_filenames_after, ctx->num_commit_graphs_after);
+@@ -2622,8 +2630,38 @@ int commit_graph_write(struct repository *r,
+ 	bloom_settings.hash_version = bloom_settings.hash_version == 2 ? 2 : 1;
  
- 			if (g) {
--				if (add_graph_to_chain(g, graph_chain, oids, i)) {
-+				/*
-+				 * Verify that the loaded commit graph's
-+				 * trailer matches the chain file.
-+				 */
-+				if (!oideq(&g->oid, &oids[i])) {
-+					warning(_("commit-graph chain does not match"));
-+				} else if (add_graph_to_chain(g, graph_chain, oids, i)) {
- 					graph_chain = g;
- 					valid = 1;
--				} else {
--					commit_graph_free(g);
- 				}
- 
-+				if (!valid)
-+					commit_graph_free(g);
- 				break;
- 			}
- 		}
-diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
-index ac614b5e878..22138af38ef 100755
---- a/t/t5324-split-commit-graph.sh
-+++ b/t/t5324-split-commit-graph.sh
-@@ -17,9 +17,6 @@ test_expect_success 'setup repo' '
- 	infodir="$objdir/info" &&
- 	graphdir="$infodir/commit-graphs" &&
- 	test_oid_cache <<-EOM
--	shallow sha1:2132
--	shallow sha256:2436
--
- 	base sha1:1408
- 	base sha256:1528
- 
-@@ -255,13 +252,17 @@ corrupt_file() {
- 	printf "$data" | dd of="$file" bs=1 seek="$pos" conv=notrunc
- }
- 
--test_expect_success 'verify hashes along chain, even in shallow' '
-+corrupt_trailer() {
-+	corrupt_file "$1" $(($(test_file_size "$1") - 7)) "corrupt"
-+}
+ 	if (ctx.opts->flags & COMMIT_GRAPH_WRITE_SPLIT) {
+-		for (struct commit_graph *chain = g; chain; chain = chain->base_graph)
++		bool mergeable = true, chainable = true;
 +
-+test_expect_success PERL_TEST_HELPERS 'verify --shallow detects corrupt tip layer' '
- 	git clone --no-hardlinks . verify &&
- 	(
- 		cd verify &&
- 		git commit-graph verify &&
--		base_file=$graphdir/graph-$(head -n 1 $graphdir/commit-graph-chain).graph &&
--		corrupt_file "$base_file" $(test_oid shallow) "\01" &&
-+		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
-+		corrupt_chunk_file "$tip_file" OIDL 0 ff &&
- 		test_must_fail git commit-graph verify --shallow 2>test_err &&
- 		grep -v "^+" test_err >err &&
- 		test_grep "incorrect checksum" err
-@@ -321,6 +322,40 @@ test_expect_success 'warn on base graph chunk incorrect' '
- 	)
- '
++		for (struct commit_graph *layer = g; layer; layer = layer->base_graph) {
++			char *path = get_commit_graph_filename(layer->dir);
++			bool is_split = !!strcmp(layer->filename, path);
++			bool is_local = !strcmp(layer->dir, ctx.dir);
++
++			free(path);
++
++			/*
++			 * We only consider layers mergeable that belong to our
++			 * own object directory because we don't want to delete
++			 * them from an alternate.
++			 */
++			if (!is_local)
++				mergeable = false;
++
++			/*
++			 * All layers are chainable, except a non-split commit
++			 * graph part of an alternate because we would have to
++			 * convert that layer into a split commit graph layer.
++			 * And again, we don't want to touch an alternate.
++			 */
++			if (!is_local && !is_split)
++				chainable = false;
++
++			if (mergeable)
++				ctx.mergeable_layers++;
++			if (chainable)
++				ctx.chainable_layers++;
+ 			ctx.num_commit_graphs_before++;
++		}
  
-+test_expect_success 'tip layer trailer must match chain file' '
-+	git clone --no-hardlinks . tip-trailer &&
-+	(
-+		cd tip-trailer &&
-+		test_line_count = 2 $graphdir/commit-graph-chain &&
-+		graph_read_expect 5 -l 2 -c generation_data &&
-+
-+		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
-+		corrupt_trailer "$tip_file" &&
-+		graph_read_expect 12 -c generation_data &&
-+
-+		git -c core.commitGraph=false log >expect &&
-+		git -c core.commitGraph=true log >actual 2>err &&
-+		test_cmp expect actual &&
-+		cat >expect <<-\EOF &&
-+		warning: commit-graph chain does not match
-+		warning: unable to find all commit-graph files
-+		EOF
-+		test_cmp expect err
-+	)
-+'
-+
-+test_expect_success 'base layer trailer must match chain file' '
-+	git clone --no-hardlinks . base-trailer &&
-+	(
-+		cd base-trailer &&
-+		test_line_count = 2 $graphdir/commit-graph-chain &&
-+		base_file=$graphdir/graph-$(head -n 1 $graphdir/commit-graph-chain).graph &&
-+		corrupt_trailer "$base_file" &&
-+		test_must_fail test-tool read-graph 2>err &&
-+		test_grep "commit-graph chain does not match" err
-+	)
-+'
-+
- test_expect_success 'verify after commit-graph-chain corruption (base)' '
- 	git clone --no-hardlinks . verify-chain-base &&
- 	(
-@@ -363,7 +398,7 @@ test_expect_success 'verify notices too-short chain file' '
- 	)
- '
- 
--test_expect_success 'verify across alternates' '
-+test_expect_success PERL_TEST_HELPERS 'verify across alternates' '
- 	git clone --no-hardlinks . verify-alt &&
- 	(
- 		cd verify-alt &&
-@@ -374,7 +409,7 @@ test_expect_success 'verify across alternates' '
- 		test_commit extra &&
- 		git commit-graph write --reachable --split &&
- 		tip_file=$graphdir/graph-$(tail -n 1 $graphdir/commit-graph-chain).graph &&
--		corrupt_file "$tip_file" 1500 "\01" &&
-+		corrupt_chunk_file "$tip_file" OIDL 0 ff &&
- 		test_must_fail git commit-graph verify --shallow 2>test_err &&
- 		grep -v "^+" test_err >err &&
- 		test_grep "incorrect checksum" err
+ 		if (ctx.num_commit_graphs_before) {
+ 			ALLOC_ARRAY(ctx.commit_graph_filenames_before, ctx.num_commit_graphs_before);
 
 -- 
 2.98.0.rc0.336.g4424ad2c13.dirty
