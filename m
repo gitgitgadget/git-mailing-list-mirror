@@ -1,102 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838455;
-	b=rsPRE7KpKWBA1+Hm+bUAWHo9K+PkTUFAwGlMonHC5fHV7dfIC+8RzK+DYDD5kimfFI2x
-	 Iyrns5MQqibWVKVAIqLAyyxWlK5/3I3CgK4DTkxaH9U6TKCOWcVDdtNOfeM/XjD6/vBKD
-	 3Fb4f6i0GDwogNk4GXGAgeTKw4C0PwfLR6+v4Ucv0rnIXWSl5vnD2hSZwU9oOO5s6iTNG
-	 SSao7uQGhtu2BdXSNHbuiCC5P44y5kSJ1SBH+v1pqdneuVkJp3dLqxdDiG9+qecrx6eny
-	 ndw4lk33cKyIgy42kZkIsRgHJyBt+YQWq4ZF1TsBUI2qO4RyYKzJgo/vYLJ31eFU0XA==
+	t=1796840633;
+	b=GQkTKasBJW9+T1f2Z2QR30uqFCs5MLQfJ96ToBb62BgMzQ4SYx3cFbex6oxOPTDljZ3e
+	 ZLYDERe4XxZnrFtISgZfH1JxiAgBn7LwG/ASJ98OFBeo7HT6caAB1ckQFZDOIViIa6dRY
+	 ZuJPBTpIm+Q3myE0TRRiPFyDI7Fht1YPQ3StOcppmzDjibrF2vHPJI5Jn6c8g0JvPqlBR
+	 PRXm6w67tkyDihDS4iNUtEW2OF14EEY4kH/jHFpB3a2M6I2KLxlHKZ3up5eGY/dXWn2Pp
+	 cNpo5H9OFTaytfl60DtmjuNX9ascw7pko0Cl1BPfQddGxrkoobYrWWOpiFX7hlX8TQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840633;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zuJG7jLf+m9RiIeaoBmnk4tPBTx0VAy2IvEZJRgt0H4=;
-	b=vY3lHU+bHlsWSIgQzFclyGcSBd9bN+xj0ttAWzXhpMgyAhJU2ftKufVM3l2U1c30JxtI
-	 jC64l4mvzG2A5KGaeSA7dyNf4sznJu7UKPug8Ny8wAQ0EeSo9/PjYOR236ClbcElAsczK
-	 ktPxt12QghFrjAxpTk5zXxgpYRhYs5536XUvznVJM56r8x84xlJQSCvO7WSaiZBqOe7Eu
-	 T4pz9LE0AFchyC2+5z9gtHT4eq39sae28/xaxXJ5hA0J84QUBFj+z8QzR5fW2p53EWTCL
-	 diJm3aDcwHs3GbydTgvofFLZoDB6lTzjKvhY3jXCVBgs5uv9xbGLbbvjhAYtDI0EgAQ==
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=U8tTRMaskN2SZZTG+yRaIHktbRYQRJTCCn70PAHBllM=;
+	b=zoLO3IJSOw7V/KysnbUpcDo2Dr8O7hXdMeui6BrF51BfCGamdpdhrgWhBW2TUhLYfaZj
+	 QUdO6ljqDEDbyiPB0D1FY+D3AeddZiXm6k84f/TIBD/YWmOmhExj6/JLguKyNY/kU6Gg5
+	 ieIdbN5gNTU0176ApW8QwqkIEw+k+ucZFYmHdmQ+n3IkqMWoQIlTu3LUdR4dtYnHWB5bm
+	 IViTNh56XNozsO+gCt9u+t3u13/dNQdELzlIMgznr2HtYw9G1xvOAxCsZcDHfjkNT8zej
+	 zPasStcZ66EKiVfmv2fCBTsyNuEO83Iw61l0aV9p68npEtTyCWBrK/E6vgMaZnIxDKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaspermayone.com;
-	spf=pass smtp.mailfrom=singlefeather.com;
-	dkim=pass header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b=ckIC09ib;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLMx2xwQ;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA44606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 17:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA44606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaspermayone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=singlefeather.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEC0606A31A
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 18:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b=ckIC09ib
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496317b730so111333685a.1
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 09:47:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLMx2xwQ
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so2129225eec.1
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 10:23:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jaspermayone.com; s=google; t=1796838454; x=1797443254; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zuJG7jLf+m9RiIeaoBmnk4tPBTx0VAy2IvEZJRgt0H4=;
-        b=ckIC09ibgU7JoQfpdnHZLjXYqQQYaYcyf8aqg4v5NqWAOYPZMZTaTvsGLqU+LNwmKO
-         JfigspTJVrYanAvU21jA1Q7nTns4dvb19ePGbt8W1piNJjnoj3ZnDp9qyMGlNk1xNHeq
-         4rDKQgmrYSRf0DPdjRJAHnTj03G3dcJoPQCahZarVBv+1FW8Uzpkru9cNXqDXJ9yczBt
-         OWWm3wvuysr0y7LOVBfPXuPI/oAiGiBOZvzlZn3bpWOCmebFDjv9QnlivbQYB95FGd01
-         k+Ga1Vnwo1N2I5MC2+S8Rgfo2hGEpmtPE0p8KZEbbqO4JtD2QxGnjHw+FF2DnFIt8bQC
-         iKZA==
+        d=gmail.com; s=20260707; t=1796840632; x=1797445432; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U8tTRMaskN2SZZTG+yRaIHktbRYQRJTCCn70PAHBllM=;
+        b=oLMx2xwQsVNc4K+SYrbe32sgpjmqZQyTtUaQsGQE1BBdTmlbIND+qqVJVMUGU7wYt5
+         q2YPxAB0PzjbUM0vpcj0L5I2HYewvHTIxZkunv0Qwmm3oyi9CwGG63rWn7PpVaRBNIi6
+         PHnbice4wOXkM//cZZXdPo66hZqYKBvUvv5Ui7Ujpb3S9xdY7gVJrxl1CeWTXUvE4drc
+         R62y8eNxReIxWVd6LOagmJ1dLuns5VMvPD3CCPIDslu+B2Vot4QN8wuowgQnvbv+HUeR
+         itfABPzUjUaBP42KJUVCrlN6GUxL/G11RIAna+795jsv0CI0+uKaRO11mgJb7vAT/3Ma
+         z+Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838454; x=1797443254;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zuJG7jLf+m9RiIeaoBmnk4tPBTx0VAy2IvEZJRgt0H4=;
-        b=o32S9dj75B4M/PYsn38QdNig+Z3OoPFWw+Hw8g6xuFf/NvJNdbYnu/LPlZIK9KH856
-         pq6C0iMcTvmp0n+g+klHQO2inbQoYeuPISkJfdqTBl2qQ489cOx8LHRuQ1BV56To1cTZ
-         0XQ4drwUWfEKR3CWIzju445lVMXTpNFyioZmBLBugtsgIHucpcj7GnEl85QnE7SFusc7
-         4FXbGUdzb4ZGD88HLKpl6pkMi1zlH+CkwjaFp11zrCzmyOQ4m3yCyv+9Jmn1mByXOlG5
-         aupoHz4m35kPzW+C4WTYQueC4h5ww0GLPUE87sxUoDsrORlhaCXY7bbswDjFF2bUL1HH
-         Nkcg==
-X-Gm-Message-State: APuU4Z9X/zjbZO+uEnn9hoVG9iYe3ImHAGNcNwnivVooQEibQXYJ/UVu
-	P1hQPiPt1fsd/UiaYQFrRC27O2Fd/Ld0Xcr2KnU4V1qV220FT8u/nr7sH3RnU6yQjsIyKTURfmI
-	U0h7fWIgO3yBLqZXds5aWPUQXRm+YITU95SzCO2I44DeN9iSA2B7gIjC81rPadvfAYii3mwc1AN
-	8qPrJW8GC3APhOM1ZZ/70lqAPejk95XPg=
-X-Gm-Gg: AZFdTZf1WSelLO8QdK/7+Iazt8QgSAH4YvDiOUbq23MGR7tpisE5TdG/kIgW+ZpYy83
-	vfVSGRr6k0Smc2t4DZ9h9ueTzwmf2A1M8NhP136qbxDN9Sl++CziJOcHtCrEsEPHtUZAZkERkes
-	DAmXQ1DsoXjDef/PNb106HzoT215EClPuxJ+dGc7E+vy5oGwQtZFQdBbGLz7mlWPbSCBfUxTOwq
-	QTaAQ5TVB8wnhE6A+S+ED7quTyoYEs5oxLM2IKNozsLXy3AgXn2lQAx5/Adb6tG0767DeWgvbCd
-	e6SSjKc1Y6cVaCgBlFljTx9hh3doXoEpOzI/13XzVlFiqQuH9rhGFvsSVYSz7xG63CsRLKvDdUe
-	QWLyTz6Bn51EwB7qI+DX37RJWuDPpTRlfvpWuiXMDa58i8QxVoo8NTYgK5Es0xZYeoljqHVMrdJ
-	BsUUc4wHEaWe+IloOzvqGfo1HQZZ/ge3+15UQyT/LPp+3I4m8c9JdachygP7+nfC4LA0SpjTeLT
-	DPtD68GonABEo5prxKsOopVTTZbGtjvxsIn9i8VGfhOVo8cvtlL7glOQTlZPA4oAZpOpnJZxYO/
-	0LcqyTZos+rlaORDwAmxLIPtWF7gCzXQoQOL9cHZ3ylufNN8H70GIUvNIg/SNQ0VvholP3kjWl0
-	olFued9AOcCRjB19NwII1qooc6MgJGR4xQU9l7/UeaR7KvBIZ25s+Kpq6DSXAEpOVELmUyplBC0
-	49UOZNRQknxM4QK3tYyTqtwBNSiE+E1jGqxvQaXT4Chlj1+qcNs0vC5LXntTcLjFWmwYu84kKLg
-	T1+4NlALTpbX0CxhqyYJDyE8g+jbMJOU+Tub/G+bdt89OKw1cRNbUVVOpduhhO8cgtP
-X-Received: by 2002:a05:620a:7003:b0:949:7759:7fb4 with SMTP id af79cd13be357-94ac2d4cc88mr632360485a.39.1796838454141;
-        Wed, 09 Dec 2026 09:47:34 -0800 (PST)
-Received: from remus.wildebeest-stargazer.ts.net ([69.43.65.112])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4426df4sm231464485a.18.2026.12.09.09.47.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:47:33 -0800 (PST)
-From: Jasper Mayone <me@jaspermayone.com>
-To: gitgitgadget@gmail.com
-Cc: git@vger.kernel.org,
-	kristofferhaugsbakk@fastmail.com,
-	ben.knoble@gmail.com,
-	phillip.wood123@gmail.com,
-	taahol@utu.fi,
-	haraldnordgren@gmail.com,
-	Jasper Mayone <me@jaspermayone.com>
-Subject: Re: [PATCH v12 8/8] branch: let --delete-merged remove the worktrees of merged branches
-Date: Wed,  9 Dec 2026 12:47:29 -0500
-Message-ID: <20261209174729.56732-1-me@jaspermayone.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <58d75ada680f0faacf9f0b81ca28363bcd92940c.1796837335.git.gitgitgadget@gmail.com>
-References: <pull.2425.v12.git.git.1796837335.gitgitgadget@gmail.com> <58d75ada680f0faacf9f0b81ca28363bcd92940c.1796837335.git.gitgitgadget@gmail.com>
+        d=1e100.net; s=20260707; t=1796840632; x=1797445432;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U8tTRMaskN2SZZTG+yRaIHktbRYQRJTCCn70PAHBllM=;
+        b=nihKQNnX00kNWmI3iNp8CTqEdXDl7DVy5ly0mAtPcY9OJHTyoLPsVdO4D+Nhq7GWq8
+         98lqPVgSTuKa66EJo3G+ksqEbbH8BQdcWQZPZOQZzvjnwgNEFJwOvu3msgmJTXM1a1ib
+         V3qFNDwHTURZA+GBYVHACDCD+xIGHpyBXJkZ+xBwonBVLNVNGZqtYU/BWY+/YRo7zjJk
+         0hKdXemW1iqTJeQ8OKeaZ0p52nEivrxG3OezBJrAQ6ygtg2hWWgV+sS2L/rBZHL6aub1
+         iQs/wCreuEL7gtVS1IXBaCRgVz3q3z58zTheIBQjyO/tPJaKEiIVzRYucxLsxwwLPwnX
+         mTvw==
+X-Gm-Message-State: AB4q+uGThquwP9UyH5f4pYe0KLpXsYvHF+0iiRtNoMVZJOiYoyCQEnGD
+	4xTtvp2UMha+ITJs3o/2WkwagnfUwxdT20QHM5qHvYKxS4G4VxJNAryps/FSoP5Zg5Q=
+X-Gm-Gg: AZFdTZfMJquarSHI8YQLXMvjiBYb6Pwoj1jTcwZ3HtpS7BIMfunDqW4C2MK3Jyk2DU1
+	iP76n6nKQkOPci17tiEIzHr861nI88gqSYls+7LjDjBDRemT5yIfLS/QNOM2iOfUg3ajpwGuzzn
+	iu2PD9dsqYZ7LObrdFXLljLxjGYY0tJ1kuhPWp+LPfqgPAtXJkN3YQ5weQ8CSwwIxfMYDQCiAEL
+	jx884FP15fV9kHdH3SDd3m+WZts3WY2uGwN9R+Ffx1WC9JCUH2ElEOVJ1AB8OhCY1Cvsid3oRCD
+	blWhUYm5pQnqJa9W1ue/ylltE25m6FUFPekwzp5GkXE7wisTnGSgdHFIQ6/xStmXZ1Ydz/50J64
+	3pQ7li22eOwykNuSxS4w/QqwZYThpSNBGyPShodrx6z9b0L9kC9FuwvAmW/fmimHrsSywUIshNI
+	SG1hsm6ugrU0apaBKcxiuwDh9EBafdqUBnuPjUDxoEx9HKhthjAKYqrH0zJe0jG5z/DH5pC4jMW
+	Vq141kH9qs2c3VVKvJNM6dkO8kB/NwIEIJJfSaW3cUsYakaQPSYmJpH/Ju9XYZ7T5Rk5Pjdt/6x
+	BlCpEXVjx+iab8M/uoFCg3qWjFozSOARKGkO73bUmjwM+CEPWNniWrZcZs+eAuT/Kjj8kHENXRj
+	Z/ePJY0RbOgIqkg==
+X-Received: by 2002:a05:7301:da83:b0:387:44ca:2d6 with SMTP id 5a478bee46e88-389bc32ff2fmr2678365eec.8.1796840631754;
+        Wed, 09 Dec 2026 10:23:51 -0800 (PST)
+Received: from localhost.localdomain ([73.162.184.155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm13074241eec.29.2026.12.09.10.23.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 10:23:51 -0800 (PST)
+From: nams1570 <amanganapathy@gmail.com>
+To: git@vger.kernel.org
+Cc: ps@pks.im,
+	gitster@pobox.com,
+	Aman Ganapathy <amanganapathy@gmail.com>
+Subject: [PATCH 0/5] revision, reachable: stop ignoring errors from reading refs
+Date: Wed,  9 Dec 2026 10:23:36 -0800
+Message-Id: <20261209182341.50308-1-amanganapathy@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -108,26 +96,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 05:29:03PM +0000, Harald Nordgren via GitGitGadget wrote:
-> Someone who keeps one worktree per topic ends up with a directory for
-> every topic that has landed, each with its own checkout and build
-> output taking up disk space.
+From: Aman Ganapathy <amanganapathy@gmail.com>
 
-That is me, so thanks for this one. I built v12 and tried it on my own
-repos. The build has no warnings, and t3200, t2403 and t3203 pass.
+This is the follow up Patrick suggested in the reftable footer thread
+[1]. When the reftable stack can't be loaded, the ref iterators do
+return an error, but handle_refs() and add_reflogs_to_pending() throw it
+away. So with a corrupt table "git rev-list --all" prints nothing and
+exits 0, and "git prune" thinks nothing is reachable and deletes every
+commit.
 
-> With --dry-run the worktrees are listed without asking whether
-> "git worktree remove" would refuse them.
+Patch 1 fixes a small existing problem these patches rely on where
+handle_revision_pseudo_opt() can already return an error, but its
+callers never check for one. Patches 2-4 pass the errors up from
+handle_refs(), add_reflogs_to_pending() and handle_one_reflog(). Patch 5
+makes prune die instead of deleting objects.
 
-In my biggest repo (19 worktrees), --dry-run --remove-worktrees
---delete-integrated origin lists 6 worktrees and 7 branches, and the
-list is right. Two of the 6 worktrees have untracked files, though, so
-a real run would keep them and their branches. You say so in the
-commit message, so it is not a bug, but it did surprise me when I
-compared the two. If the dry run could ask the same question that
-"git worktree remove" asks, the list would match the real run. I'm
-fine with it as it is if that is hard.
+I went back and forth on what to put in the error messages. I went with
+just saying that we couldn't read the references or reflogs, plus the
+name of the reflog when a single one fails. This seems in line with
+other errors I've seen in git, but I worry they may not be actionable
+enough, so I'm definitely open to suggestions here.
 
-Thanks for 7/8 too. The "Skipping" line is exactly what I was missing.
+I'm pretty sure git fsck and git for-each-ref have the same problem.
+fsck ignores the error from listing the refs when it snapshots them, so
+it can check nothing and still report success, and for-each-ref drops
+the error in filter_and_format_refs(). In the other thread the
+suggestion was not to fix every callsite in one go, so I've left them
+out of this series, but I can deal with those next if need be. There may
+be other commands with the same issue too; I haven't gone through every
+file yet, so I can't say for sure.
 
-Tested-by: Jasper Mayone <me@jaspermayone.com>
+[1] https://lore.kernel.org/git/axZZP8SYw2bzX0tw@pks.im/
+
+Aman Ganapathy (5):
+  revision: stop on errors from handle_revision_pseudo_opt()
+  revision: report errors from reading refs for --all and friends
+  revision: report errors from add_reflogs_to_pending()
+  revision: report errors from reading a single reflog
+  reachable: die when the refs or reflogs can't be read
+
+ reachable.c                        |   9 +--
+ revision.c                         | 102 +++++++++++++++++++----------
+ revision.h                         |   2 +-
+ t/t0610-reftable-basics.sh         |  51 +++++++++++++++
+ t/t1410-reflog.sh                  |  11 ++++
+ t/t6021-rev-list-exclude-hidden.sh |   4 +-
+ 6 files changed, 137 insertions(+), 42 deletions(-)
+
+-- 
+2.39.5 (Apple Git-154)
+
