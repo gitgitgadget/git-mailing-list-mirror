@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808428;
-	b=mU4LDkFcjIeU7pFc+Q5TCHWe7DOttwXtlISSZYMBoQk/B2kP3xQQa0m1ZyyWgo4d5LYw
-	 g6HRH59y/iFuWNG1iM5JXugBvn1O/reKo5e6rEJcKmqztDzXtLkoUedHGU3CI38tfVSlk
-	 JeFPsVUBxXyNafZFs8IS9l+WO2kialdOJkksoZKouBDo2pmIARmGKv+QBvAD+OzJ+F3+e
-	 uPFIzV+QJoDG0VLKUs3RGOGHVEbDNpumZK2mGD58aAKdOCNLDYWGJWhJmpc2olvihgCbP
-	 /rVSeIfaIWD1Oc8U9fcNABpbkFSYfdyVBcpdw5p0Hp92AqfbHRWeycBiCBQj0h2bFEA==
+	t=1796808439;
+	b=m2jCNHf+4O56k1QHh5RhlzUCxS2Z2e2YzUPrwwKDRr/AbF7PF96Av/4HhBVzREpoRaa7
+	 6meH/ZVD/t99AiX8RKJ5u8zunseIy5YogWSo/K80hLb99cIhaYRQy2wkDLNbudCCC2rTL
+	 CeBgT0fRIRQcLqvqAFIIlyQ8n8g1zM9BHAwkrHRpi5zBKNq0U1AePnOk10hWSO9OB3Xsm
+	 OTSrw5upfgD3X4JOlPL3x+PDPrhvd+S2Uw8WBhkRfuircnIlhXI+SLAdFPWgkBPOcKh/a
+	 Pukix1iFboaAni8Z5ctz84m80DPS1GaOc2zYqVWLIHu+vDGaMnUuV4RJK10xgjshrsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808439;
 	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
 	 Subject:To:Cc:Content-Language:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FvWL/Pzuea2uUqIhAUbr4NhRKs4Duyi4EfXJKVNmKV0=;
-	b=u4zHpiMiKShsew7BcPHDykWoZXrMbyZDb8H++cf425IhwrJrqg2KaWxUSFxUR85zR0di
-	 apM7hgj13OSsh4Yy0xpULwUARFsR77hIxX0uyAJ5IKNPayBzzbou0OI1eTJkGtefoEv2y
-	 X6AWqmx83Pcyyp8k89jtfNKnvJ1i066F/KyR3d0KgqecQqyxSfVVqZrwTIdracZoEbgaJ
-	 TNYij+DpyYc+JdjAPWOM3ctnVPKF+6xlvKq0/iU5tL3tFzk0FwJzSdQH4OZDOWXuzOiqQ
-	 F7z727QTe/CSdcPAxLqgYEjZ0ZKSm2pYsA2lxzfp5JRywrlKQ0/hQdZTxHcV624tF/w==
+	bh=/fpn0guJsaaG7o6VK9e5NN3Y/rJIYvVKUAZ4+nDmxSo=;
+	b=Kk9rs2S+B9STRxIK8vd2+m3eMXq73y0sSyY86xbyzZo1QsK//XUoVojgiCAxGC+YN+7q
+	 oU9z2hwnjGqNF3fowrZH4Qke6GGi0q04JNqAgymXldYbDG+tP8Ug9hqW/uZklkv3m4SPK
+	 W5dbSk7iaZDZBqJThDlvk8r5zSHrTOpMMd3Eg2SU5KiiXn+zjU7akvSHkrlxZgWaKxjrf
+	 CwQw8gCLXJJoCt3Bo2FeCB7ZAVvG+PY22T0ERI7AYgn8pRX0b25QOBermCQGptJ1cmN4m
+	 5dl1jprxbLnWIoXurAsqqY9x90I6LkfbwNLIn50mK66iYBBgKHkrJKFj6UBnRxT0oGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kdbg.org;
 	spf=pass smtp.mailfrom=kdbg.org;
-	arc=none smtp.remote-ip=213.33.87.16
-Received: from bsmtp2.bon.at (bsmtp2.bon.at [213.33.87.16])
+	arc=none smtp.remote-ip=213.33.87.14
+Received: from bsmtp.bon.at (bsmtp.bon.at [213.33.87.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAE3606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAAE3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B924606A31D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B924606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kdbg.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kdbg.org
 Received: from [192.168.0.101] (unknown [93.83.142.38])
-	by bsmtp2.bon.at (Postfix) with ESMTPSA id 4jkr831VjfzRnlh;
-	Wed,  9 Dec 2026 10:26:58 +0100 (CET)
-Message-ID: <e1aedaae-17c4-449d-adbb-504945aeb458@kdbg.org>
-Date: Wed, 9 Dec 2026 10:26:58 +0100
+	by bsmtp.bon.at (Postfix) with ESMTPSA id 4jkr8F3XklzRnm0;
+	Wed,  9 Dec 2026 10:27:09 +0100 (CET)
+Message-ID: <2b10360c-9a64-4593-bc82-d785469abe62@kdbg.org>
+Date: Wed, 9 Dec 2026 10:27:09 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -46,43 +46,41 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Johannes Sixt <j6t@kdbg.org>
-Subject: [GIT PULL] gitk: Afrikaans, Bulgarian, Japanese translations
+Subject: [GIT PULL] git-gui: Afrikaans, Bulgarian, Japanese translations
 To: Junio C Hamano <gitster@pobox.com>
 Cc: Git Mailing List <git@vger.kernel.org>
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following changes since commit a6457acb0f56cc2de76bcc12a5d18217973fbba1:
+The following changes since commit 5dcb97869546d600a114ef422a135e2e909c923c:
 
-  Merge branch 'js/prefs-color-buttons' (2026-09-04 17:08:34 +0200)
+  Merge branch 'master' of github.com:alshopov/git-gui (2026-07-16 11:05:03 +0200)
 
 are available in the Git repository at:
 
-  https://github.com/j6t/gitk.git master
+  https://github.com/j6t/git-gui.git master
 
-for you to fetch changes up to 6e6d75f468f36b3e8faa2779191bd9f77f9fb206:
+for you to fetch changes up to 37a93f518b4b52492acebe39b1ea6a7b939d37c8:
 
-  gitk: include Afrikaans language in meson.build (2026-12-09 10:23:46 +0100)
+  Merge branch 'master' of https://github.com/alshopov/git-gui (2026-12-07 21:33:38 +0100)
 
 ----------------------------------------------------------------
 Alexander Shopov (1):
-      gitk i18n: Update Bulgarian translation (329t)
+      git-gui i18n: Update Bulgarian translation (562t)
 
 Coline Vitto (1):
-      gitk: update Japanese translation
+      git-gui: update Japanese translation
 
-Johannes Sixt (3):
-      Merge branch 'afrikaans' of github.com:Topsy2003Turvey/gitk
-      Merge branch 'master' of https://github.com/alshopov/gitk
-      gitk: include Afrikaans language in meson.build
+Johannes Sixt (1):
+      Merge branch 'master' of https://github.com/alshopov/git-gui
 
 Stéfan Driaan Turvey (1):
-      gitk: add Afrikaans translation
+      git-gui: add Afrikaans translation
 
- po/af.po       | 1116 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- po/bg.po       |  125 ++++---
- po/ja.po       |  408 ++++++++++++---------
+ po/af.po       | 2156 +++++++++++++++++++++++++++++++++++++
+ po/bg.po       |   34 +-
+ po/ja.po       | 3232 ++++++++++++++++++++++++++++----------------------------
  po/meson.build |    1 +
- 4 files changed, 1410 insertions(+), 240 deletions(-)
+ 4 files changed, 3810 insertions(+), 1613 deletions(-)
  create mode 100644 po/af.po
