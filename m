@@ -1,119 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810381;
-	b=uvImCVKCHOGXdF2v/J/C0A0USOabfhADDMjF0iZZTIEISxXDbsvsi6wiHdy0r8XO2QBV
-	 wf72J0PjZgQIa1JMIlBi0Hdb12jQxBu9lImecZpkaYXJ7BhTa1NPSI+MIqs0JC8F1/dh2
-	 /wrWZ9s+an3pF5Y7ZJ/238wODPtIsmwpQKzshEPnzFunSZM/92+TMt9gkLtMz9oqcsgAU
-	 V04i++uiT9S3COaodegZbNG9iLjkG18Del5I58z968bWeZLHrzTZznKarDpTogPJoS/QW
-	 mTFcV0lUNI1yEufAbTuML9MFamhXEj8L1xTTzODWzl4i9X63UjxdJMr0elOewRX/oYA==
+	t=1796810385;
+	b=1mqvjeq8bSWJVAA22WiShpUUM9PIGkOOXlSK+LRh0eOzkl7CKdQPSAZoI43oU4IQ21nF
+	 9Ssry+5/pX0lZ1mNxZO158COXiwW5Fr9h/nOMijbZplU1GyvDOeH57pcAuxnpOQ5OX0hd
+	 qVmmvAZE9qtwKoZqazCnX/G1Ot3/oxOc0fT8r2hDyr9IlnYkVO94TclhK+xf6GBrEmkwU
+	 sQzrQ4NKqtB11I89QIO7uJpkuYTktJ0eOPkveSi+HrSMZzG3Cm1oa1A1KpBjo+ELryW3w
+	 2ZkL/RSFJJ9CEnnnDngFliDOHHO6aRyf+gd3sSFPruFe3Ng7Lh6Oah6EQdu835WWQhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810385;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=ZPtbwcQJygSFQ3XBrFbU9wmuAaaSTGZeX5N5BImUT1g=;
-	b=0mpu37TSnVLNtMQkgc9o/ovwzmVYAIZlY2N5jTAFc8KP6SI++5GUzRuGkxQtvA4z6b0/
-	 5u0UptI7VsXNTd5myMTqGQ/rX18G7+EfJKAWPeN93ee6SkOoDzbmwKC/vpLHsy03qqAU+
-	 L5O7ThOs6wnfTtG1m6z3gmgBy7EFBHncGsQCLFSN7Yat7rLlReamFQLLSeUiIOmO8cP6G
-	 DKjs+BBQdFAbTPmesNW2EZmC3NGgDciwjJsW3eWUuGn8G4k+gCMxv1v9y4FKHvZUn/auZ
-	 aou02mP9HDN4XosBq31NqNMSL3Rc+Z+pIA888l40avNF6yrSoFppH4Wm2yXCE4jZLzg==
+	bh=b25npFtWgGW5jL/VBQ5Ng5F3QHn16Sjc5INTjYd59Jk=;
+	b=0imLkcT/aKhU/W0BZKNHKDFYt4R7qRlJF9D82+mJ02ERPgLxAPxpJnxcAdAHfy5f1Ha+
+	 QU3SGmpzMKp6OMOxtbpS5iMaCFbfhCDdqHNUXjhGFgE3IxePcm1D5hT/1joNO6KkMYBsR
+	 m0RcC+U5mZyFZoM8boUW3j087LBw6oIzE26A66JSmaPylCqm+QeqG12dVO31W7QZxpBio
+	 p9IlkLqU+3geA1l6x/I8BkroiXzycs9Vp+FDF19+X0rr4OPmPNAjV860NAbKm4GyuygR/
+	 SwVzNHfM9618KwEU41fzPjZjQicYK8g50H3yB7hSEvFBftz3yaQ32aLfhSEU4SCW2wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="Jit/PHHF";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a2AjBtch;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=QpWFP8nb;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMng1uq;
 	arc=none smtp.remote-ip=202.12.124.153
 Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A7C606A31D
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A7C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08736606A32D
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 09:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08736606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Jit/PHHF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a2AjBtch
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 687C67A0078
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 04:59:40 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=QpWFP8nb;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMng1uq
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 5B54A7A02B6
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 04:59:44 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 04:59:40 -0500
+  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 04:59:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796810380;
-	 x=1796896780; bh=ZPtbwcQJygSFQ3XBrFbU9wmuAaaSTGZeX5N5BImUT1g=; b=
-	Jit/PHHF4W50VLZd7vt2vupjsZJ245CRLxJIbAA7w92dvARGGZHaBOFIU/M0rTu/
-	vKI3cVsQ93TGAYKHMHw9WoPuI9qSRi51FTu6yHUshXudpZ9R4w5PeY91496e40wv
-	N8AnxNzpDLF3IO0ReKdUziuDfbE/ckZA6KaCRSNnGdfs5FMrjMDdzYdlRr4xnrRf
-	y+HrVl9awbNAFL8TweFDe/Yrc4CwYT3QMgQUfDiT2d+a0qE2Y0Q6VtSRaWqte83L
-	BmphmgdeJiThZ51F6VDsinVGYRlPeqUDuDV1AM1bkfteIn59FQ60wDGljS27GE0Z
-	RYHCDw0TSKVNF3ijIq0PZw==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796810384;
+	 x=1796896784; bh=b25npFtWgGW5jL/VBQ5Ng5F3QHn16Sjc5INTjYd59Jk=; b=
+	QpWFP8nb2deudLvLJNI8m2BKPO4H7/Y3KZIR0At2CYcbFg1jftYrKIcz6GJrHNAZ
+	0Ret/bZb6f4bt38+zhZP94Y3BqkUxPfYEBym2+EBoXRbnTjwK4M2AJceynPJpD6J
+	VL+e/bNIac4CxldWQGKMWo830nEq5Rma350QfhRzqbizuHqwm8PrW2MPfMdMT7SY
+	hCBgK4CfcXtzxXQ5/lgQRd8VcPfS+XFD+9x19LUGxtvDFcM4WfKyYCFvYdKiELzu
+	tJBWtZeCquTwHhb+SoP97Vkfobsv9hwH7Zf/wwQE7P+qngT25/GkHeHNXtEBveJA
+	TXqXp6URdBETjN9VLaEkXA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796810380; x=
-	1796896780; bh=ZPtbwcQJygSFQ3XBrFbU9wmuAaaSTGZeX5N5BImUT1g=; b=a
-	2AjBtchThx4Hhf32TJwqX1BenBQnEe8RLnNRrxRHEvFK4dMnK9t6r94Dq/meAAd5
-	iEdAnLSgM6ui2Fq9O4wzWZcP55qY7dbKVl8Y2N+hZxC3OGWeR/UUr+uH7fq+uVTc
-	PCvF/ByVirOYpSr3Nx8wDHfSdeOAcBHZXzsPoxUaMx9lGHEXl3m1DRPBFUV/tZp1
-	tnDRy1qsoa1YNKy3MgtOlXS7KwAAWzHO9G3BhlKrYW5QqeJMdp60lEI/OTzgrYPk
-	0r3Uvw83T6HN7vCUKSyawgNvqwlkb9mj+02uddGxqiA1dMYn6dtimNNrJiSAqtEP
-	vqnmBff9g84Q6PPAOZUXQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796810384; x=
+	1796896784; bh=b25npFtWgGW5jL/VBQ5Ng5F3QHn16Sjc5INTjYd59Jk=; b=s
+	FMng1uqP0CvM8jdbIXliTh/0HgHbBZKiyy8KBy+yJn8d4wNQ6EEgLaCFThct84ys
+	3VPV5e6Ddg71m8bojXGM9t1iyc06rj8Jlk/XcGHM7pcgGkKDpuN4Kbqn00kp2hmL
+	tmKER86zkxmMLssuSOp9moXh1sTgiBL/hfCkWEw0cVIbKWrACJAKeMZdNc1n+WS3
+	cTc2NvBqWj/TUROTl/1tSEmfb1WFrNmQVvdl+Jtunp2hbgBJofC7SCUBKyF0bl8M
+	g0k1EI+3UgoGrsHgj5YWF6S0PyadMs/GZ4GXHJx66GUfVg4WmmZtGHqiJC1WUVwj
+	Y61TT7Futmq61KGORCkfQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796810380; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796810384; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:bN3nNC96fCbUfbXpZUqWAzhYU3tET2qnGhgFZykt7X0meiR
-	lCsjp8dNSHR/daIzHh3xjoFL7Qx+XBTid2Xi30UpBmu9eeDCaO4iPoudv3ZE9XNS
-	7D+mxJyawZFNzuykDMZqL9MWeKzPlllbAJPkI5laZBqYyLnZtprXKcG+BS0suuoP
-	vMwlzksWrgZ5zDSxJ8A7BMRhBy2xUByIkTlAcmyQHJNwS/d7u3kNQx7UwRGIMaPj
-	pO1CoPQdi7XLacLwY/KC7nXOEsFZkJc4KTc2REYek3wiVn3RD6U1jnqmIDNSkp3O
-	y8kFmjKQk7R7IQ+YtpgYWjjPg+VcUxZxxB5vUvQ==;
+	s=fm1:rsa-sha256:MaeBQ1+mtSnkVBKTDsxdipAYqsZUCaP8sM1ppbX5Gems9L3
+	IbUgd4zCLpntDAgD4N8M2Z0Pqonby2pyE4A8fMHSROVTXL6uhcIqBFlceIk4WLok
+	NjkpcOAKd944VLfat1Gb2EKhs9YquIK7wPk9UUzp814S+y5aBgwb+3DHJyFQ0TX7
+	1Jz6FdSHD5A1AkuStMkrieSwa/o8SMmC3x0D/xLVYWLJvV36jClHRyQ5ZYfce6oz
+	GnbMqZcImJ+rShKvBAMgkZ88/pJCssDOc5x9NQxBtfGL98n8DshSWz3sdtKWqtTJ
+	WKIoNu1rgHd4oL1H4SFAkQ6Xbvl+gMkMQJe/r9Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:p59C/UcJwxYUjdTNzmKEWVwB8lF4XVUE8/F0J28jLgY=:HQZz8a/kSwrdjoeAjX7TO7MGmXIwfQSTB5LmaK7lXlk=;
-X-ME-Sender: <xms:jCYZayKZtQTDZZiZ5r5_QY6Hf0odPQQOAxLatYWgJbBAaBiB2Y4l-Q>
-    <xme:jCYZaxHU3nYxScWwE68KV92qRZDQgeCBUcuDxwcFS_uTSeWp178n-bM81UHHLvrNo
-    pdfqxqasOGyE9sSpBnqV06lF-gPwveGd-bPEtoVepApECnieekUQmI>
-X-ME-Received: <xmr:jCYZa4X8NYlNAIMyLdwnuJ5nB-wWQkfBvVdFuLrT_XV6VrdBfxobYPNl4kt-ccAnl2Ib9w>
-X-ME-Proxy-Cause: dmFkZTEc5BWUDeN2Cs3gGAmvJh/9KVkcvsnP+f5zBW33mVOewTubm2lpcIk7RsAJdtb98Y
-    3x9CBB558mBer4kugL13DDEq6InFI56ROH1L1suCANvwhEyeCbf4AjuLCdpCIBBpwQ3SoW
-    7+XfOF49Z8oOO1LvXWxUGyHBOPHxMH4ohAw60/9k/G9cSlt+HnU0NwazBkTIFeO4MBg9T+
-    TjCkfFz/l5pR/jtCyUh2TtY9c9zR8OTY85l4a4VoC/zk01t1yazC5Z6zzqhoWWLsG5hlVt
-    3ZU3B9r4XhgS9j/gOWOgJ3UspOoV3w0KDJF/vPUEsbK28hcr5FO7ISOLFqTbq/io2kLDAr
-    peQjKuGLrLrqF0MLy+RZiQ21QhXQgNbqHq2IVixvmJYoMkm51wA73ylkpzA7UrlSUvdxhc
-    kM1dRdUdg3UVWfS7U9uwR934tC8M8BAw67PB7hPf88v0pbAbKtnyzxbu/+MhGju+yzQ1Hr
-    jx0P0nndjYqg4uQANGxAfOf5Tixg7/Uhl7sq33b+xXq+DjQ7KodgQnliOEGMXDXlEM4fRB
-    StlH1UvVVov7HLOuM5oQ/UYo/6MJYx42RnAT0Ph/RS5wNQlTvdh0jNKF+qiGXPZ5xkHKnl
-    61FNXYs+xFxbWPLv3/Tl4PtjXlTeWc+4/e1ER7DUmHXc8hCCoEdxkCx+MRNQ
-X-ME-Proxy: <xmx:jCYZa8iD7XVzAOyhJh-ESbzix4j181MrJvZh0ACHZHTwZk5b90d8rw>
-    <xmx:jCYZa5TBCyibbyCLDuv8skWXYvJIZ1dFoJrh1IKZUyA9b-Jhpjk0GA>
-    <xmx:jCYZa_FQBysB1WWtceFif99a1d0TztF3ISSZu1p3lVXImnFvxsFC2A>
-    <xmx:jCYZaxkGAZBnanr4PzFAmlS1A11XTkvXWs2Aica8cuEMEAqfTFOLqQ>
-    <xmx:jCYZazpV6uQJNxQrJvKkdhKTgtAOWsRZrUZwfBye9dug9FFyhVi9gR6T>
+Message-Instance: m=1; h=sha256:UBHVKXVF+dmCxBK6wmX0w25azlS+sidWG1zakKfjWJY=:EI7bYVfuebGA5iwWiupMi9KTsqdxDkG1PcsXuc6MwXY=;
+X-ME-Sender: <xms:kCYZawWOlczujkEeQ_FYeq0cv7IUCDV9CWKhM6VtWGIMotom-nfZmg>
+    <xme:kCYZa7gKgmIUMs_KrW5WDyI1RKZHHCrgPflTwYVoK1CFY5o32Im2mx2ACBBs9l-__
+    Fp_3GPmLCdouSZxZsEAaJL1LsWFfRU50HXr5jJTAK7EwVB0aEmROXcX>
+X-ME-Received: <xmr:kCYZa6BLwrRWFsUGxBVXu43_tABePPDVKl_9QWsYTQfDHIL29TFNBZwfKfhDtw6qYnWagw>
+X-ME-Proxy-Cause: dmFkZTFFWS28sLMVrYgJiKNk8vb6/GherVJtWNH71BvesDZ0MiPbwms3jauZu9bs/695SJ
+    A7DtQK/j/lPXqDnrgBykkdCEo7iKAFVVNQdkJpw29+wxz88Ome5Rzfr2Mfj4zeUB6QinBw
+    fQAW62lbuuQagpvhX58GVNsozVN5b41Qmh1vtDVtQj9Gnu7/7Fs39q6VToBXUbNXGq2Iie
+    HRBv8TQ+pPO1c8EHb5KX1J5H9VEaj9TkyCbnNGcoMPdlUrAtT/1OqOuFj3qc1SPpiuDG6F
+    5S2KaN66ZL6fbIXK7TGRpC9MqD3XB56jyvE+CVmVPwAVe+/0oT3F/mi4nvd6nqMbM1DkP+
+    IL1QkS6U7sRpNKG6ok8dCbdCfKT4ZmroH9rRPcUIHWeiQhjpIZhe6ChXLdTRND7uaYW99W
+    9wZrENeujpr/7wIWWYrKQYfkA8t1WZuDE3mXBEF68pOOyJezdC/V1+v8fRW6atyXdcylpk
+    WSRtjWHUWweugMsHxti8owpucV6LUSokhykYPlT8EakTZ2J7NiwN8vnF2nDVbsOfmnj1bE
+    Aovk6mC7VdV0R8FD103z+nYJHzHkba6cxM/hvOelJl8gH153h9cbxokG8V3H4lHUsGhvO2
+    Q1g4uwjZKLHPV/DNIvkJykPg8U4+ZFC5Z3is1gD2mAl779joqq96yTVkL8eg
+X-ME-Proxy: <xmx:kCYZa0d0oWbaUl0gUcFpEr2GpYSeFxEgVT7su6u2lDcODDaxqXs5Vg>
+    <xmx:kCYZa6dBzyW25S174EhDVbDjXY8AbBgFZTdOtxb7I6iTgvR3iz9STw>
+    <xmx:kCYZawjr2We5HS9LgPEHtCIJkSLUE23BLxJvMNZ_Sy_UPkrujArodQ>
+    <xmx:kCYZa-RLUasis8ut4mCqAGh_GzdsfVuTGNMX5YSY2FYXB3Cibit_FA>
+    <xmx:kCYZa3ljBwT2vbmxbPdZyaHhr-bNgQ-elcXIJthkCYlfV1vdLpj8Ke23>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <git@vger.kernel.org>; Wed, 9 Dec 2026 04:59:39 -0500 (EST)
+ <git@vger.kernel.org>; Wed, 9 Dec 2026 04:59:43 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 67b98a36 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
+	by mail (OpenSMTPD) with ESMTPSA id df5d1728 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
 	for <git@vger.kernel.org>;
-	Wed, 9 Dec 2026 09:59:38 +0000 (UTC)
+	Wed, 9 Dec 2026 09:59:42 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Wed, 09 Dec 2026 10:59:30 +0100
-Subject: [PATCH 1/2] fetch-pack: respect fsck config when checking only
- objects
+Date: Wed, 09 Dec 2026 10:59:31 +0100
+Subject: [PATCH 2/2] fetch-pack: respect fsck config for deferred checks
+ with packfile URIs
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,100 +125,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pks-fetch-pack-honor-fsck-v1-1-9d88085ccf7a@pks.im>
+Message-Id: <20261209-pks-fetch-pack-honor-fsck-v1-2-9d88085ccf7a@pks.im>
 References: <20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im>
 In-Reply-To: <20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im>
 To: git@vger.kernel.org
 Cc: 
 X-Mailer: b4 0.15.2
 
-When fetching a packfile we know to also optionally check received
-objects for consistency depending on whether or not "fetch.fsckObjects"
-is set. But there are two different cases here for how we perform those
-checks:
+As explained in the preceding commit, we need to handle consistency
+checks specially when performing either a partial fetch or a fetch that
+involves packfile URIs because we may not have all objects available to
+us. Another special case though is that we may also defer checks for any
+".gitmodules" blobs: when we have a tree that refers to a ".gitmodules"
+blob, then we also verify the format of that blob. But same as for the
+connectivity checks, we may not have all objects available to us and
+hence we cannot handle those checks in git-index-pack(1).
 
-  - When processing a "normal" fetch of a packfile we pass "--strict" to
-    git-index-pack(1). This has the effect that we check objects, but we
-    also check whether all objects are fully connected.
+Instead, we ask git-index-pack(1) to output ".gitmodules" and then
+perform deferred verification via `fsck_finish()`. But similar to the
+bug fixed in the preceding commit, we don't honor "fetch.fsck.*" here,
+and consequently we may flag ".gitmodules" files even though the user
+has explicitly asked us not to.
 
-  - When processing a partial fetch or a fetch that includes packfile
-    URIs we pass "--fsck-objects" instead. In contrast to the first
-    case, this only checks objects for consistency without verifying
-    connectivity.
-
-This restriction exists because we don't necessarily have all objects
-available to us in a partial clone or when processing packfile URIs, and
-hence we simply skip those checks altogether.
-
-This distinction was introduced via 98a2ea46c2d (fetch-pack: do not
-check links for partial fetch, 2018-03-14). At that point we did not yet
-have the ability to turn off individual consistency checks, which was
-only introduced later with 1362df0d413 (fetch: implement fetch.fsck.*,
-2018-07-27). But we only started to honor this config for the first code
-path, and consequently we ignore "fetch.fsck.*" for both partial fetches
-and fetches with packfile URIs.
-
-It's unclear whether this restriction was already known at the time the
-logic was introduced. In any case though, "--fsck-objects" did not yet
-have the ability to configure checks as it did not accept any arguments
-back then. This was later implemented via 0f8edf7317c (index-pack:
---fsck-objects to take an optional argument for fsck msgs, 2024-02-01)
-though, so it's easy to fix this now.
-
-Do so by forwarding the fsck configuration to "--fsck-objects".
+Fix the bug by propagating the configured fsck message types into the
+options struct that we pass to `fsck_finish()`.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- fetch-pack.c                    |  3 ++-
- t/t5504-fetch-receive-strict.sh | 21 +++++++++++++++++++++
- 2 files changed, 23 insertions(+), 1 deletion(-)
+ fetch-pack.c           | 21 +++++++++++++++++++--
+ t/t5702-protocol-v2.sh | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
 
 diff --git a/fetch-pack.c b/fetch-pack.c
-index 55d311c0c32..a91fafb85c7 100644
+index a91fafb85c7..993db850469 100644
 --- a/fetch-pack.c
 +++ b/fetch-pack.c
-@@ -1058,7 +1058,8 @@ static int get_pack(struct fetch_pack_args *args,
- 			 * checks both broken objects and links, but we only
- 			 * want to check for broken objects.
- 			 */
--			strvec_push(&cmd.args, "--fsck-objects");
-+			strvec_pushf(&cmd.args, "--fsck-objects%s",
-+				     fsck_msg_types.buf);
- 		else
- 			strvec_pushf(&cmd.args, "--strict%s",
- 				     fsck_msg_types.buf);
-diff --git a/t/t5504-fetch-receive-strict.sh b/t/t5504-fetch-receive-strict.sh
-index 75b2b87999a..ec236e43c71 100755
---- a/t/t5504-fetch-receive-strict.sh
-+++ b/t/t5504-fetch-receive-strict.sh
-@@ -337,6 +337,27 @@ test_expect_success 'fetch with fetch.fsck.missingEmail=warn' '
- 	test_grep ! "missingEmail" act
+@@ -1130,6 +1130,23 @@ static int cmp_ref_by_name(const void *a_, const void *b_)
+ 	return strcmp(a->name, b->name);
+ }
+ 
++static void fetch_pack_init_fsck_options(struct fsck_options *options)
++{
++	fsck_options_init(options, the_repository,
++			  FSCK_OPTIONS_MISSING_GITMODULES);
++
++	/*
++	 * The message types are formatted so that they can be appended to
++	 * "--strict" and "--fsck-objects" and thus have a leading "=" that we
++	 * need to skip.
++	 */
++	if (fetch_pack_fsck_objects() && fsck_msg_types.len) {
++		if (fsck_msg_types.buf[0] != '=')
++			BUG("expected that fsck_msg_types starts with a '='");
++		fsck_set_msg_types(options, fsck_msg_types.buf + 1);
++	}
++}
++
+ static struct ref *do_fetch_pack(struct fetch_pack_args *args,
+ 				 int fd[2],
+ 				 const struct ref *orig_ref,
+@@ -1264,7 +1281,7 @@ static struct ref *do_fetch_pack(struct fetch_pack_args *args,
+ 	} else
+ 		alternate_shallow_file = NULL;
+ 
+-	fsck_options_init(&fsck_options, the_repository, FSCK_OPTIONS_MISSING_GITMODULES);
++	fetch_pack_init_fsck_options(&fsck_options);
+ 	if (get_pack(args, fd, pack_lockfiles, NULL, sought, nr_sought,
+ 		     &fsck_options.gitmodules_found))
+ 		die(_("git fetch-pack: fetch failed."));
+@@ -1697,7 +1714,7 @@ static struct ref *do_fetch_pack_v2(struct fetch_pack_args *args,
+ 	struct strvec index_pack_args = STRVEC_INIT;
+ 	const char *promisor_remote_config;
+ 
+-	fsck_options_init(&fsck_options, the_repository, FSCK_OPTIONS_MISSING_GITMODULES);
++	fetch_pack_init_fsck_options(&fsck_options);
+ 
+ 	if (server_feature_v2("promisor-remote", &promisor_remote_config))
+ 		promisor_remote_reply(promisor_remote_config, NULL);
+diff --git a/t/t5702-protocol-v2.sh b/t/t5702-protocol-v2.sh
+index e5e73eb4077..36ac62c78f8 100755
+--- a/t/t5702-protocol-v2.sh
++++ b/t/t5702-protocol-v2.sh
+@@ -1537,6 +1537,38 @@ test_expect_success 'packfile-uri with transfer.fsckobjects fails when .gitmodul
+ 	test_grep "disallowed submodule name" err
  '
  
-+test_expect_success 'partial clone with fetch.fsck.missingEmail' '
-+	test_when_finished "rm -rf dst" &&
-+	git push . $commit:refs/heads/bogus &&
-+	test_config uploadpack.allowFilter true &&
++test_expect_success 'packfile-uri with transfer.fsckobjects honors fetch.fsck.* when .gitmodules is separate from tree' '
++	P="$HTTPD_DOCUMENT_ROOT_PATH/http_parent" &&
++	rm -rf "$P" http_child err &&
 +
-+	rm -rf dst &&
-+	test_must_fail git -c fetch.fsckObjects=true \
-+		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
-+	test_grep "missingEmail" err &&
++	git init "$P" &&
++	git -C "$P" config "uploadpack.allowsidebandall" "true" &&
 +
-+	rm -rf dst &&
-+	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=warn \
-+		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
-+	test_grep "missingEmail" err &&
++	cat >"$P/.gitmodules" <<-\EOF &&
++	[submodule ".."]
++	path = include/foo
++	url = git://example.com/git/lib.git
++	EOF
++	git -C "$P" add .gitmodules &&
++	git -C "$P" commit -m x &&
 +
-+	rm -rf dst &&
-+	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=ignore \
-+		clone --filter=blob:none "file://$(pwd)" dst 2>err &&
-+	test_grep ! "missingEmail" err
++	configure_exclusion "$P" .gitmodules &&
++
++	sane_unset GIT_TEST_SIDEBAND_ALL &&
++	git -c protocol.version=2 -c transfer.fsckobjects=1 \
++		-c fetch.fsck.gitmodulesName=warn \
++		-c fetch.uriprotocols=http,https \
++		clone "$HTTPD_URL/smart/http_parent" http_child 2>err &&
++	test_grep "warning:.*disallowed submodule name" err &&
++
++	rm -rf http_child &&
++	git -c protocol.version=2 -c transfer.fsckobjects=1 \
++		-c fetch.fsck.gitmodulesName=ignore \
++		-c fetch.uriprotocols=http,https \
++		clone "$HTTPD_URL/smart/http_parent" http_child 2>err &&
++	test_grep ! "disallowed submodule name" err
 +'
 +
- test_expect_success \
- 	'receive.fsck.unterminatedHeader=warn triggers error' '
- 	rm -rf dst &&
+ test_expect_success 'packfile-uri path redacted in trace' '
+ 	P="$HTTPD_DOCUMENT_ROOT_PATH/http_parent" &&
+ 	rm -rf "$P" http_child log &&
 
 -- 
 2.98.0.rc0.336.g4424ad2c13.dirty
