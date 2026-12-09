@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849803;
-	b=AEebptVN3zgmrki/AxMbc/xVp+HDKyT1sNU4mE+Fw1KEf72DRMuyf/0WYpH4A+yWyXM8
-	 GYAiuI2idwRM1YFvrOeQ19irLIJgqwAjxd19XdAliz1HSgEBZ2H4FL/e56GlD42KshPP1
-	 2u1g6XW05LpgImpFGWUgYTAKvRAdICl6HFKCos92I+umcwsy4Fspzrsiv/5flnWXoKMVW
-	 xHKtQfPRIBw5xF6E0O6oZuUfFE9aT6mmpBizVgDyf9+UUBeCS8WAtd3BNz3rJqEHveVDV
-	 FesyJF8oiN+OQpWp7W/oisWraze8QMlAzgfBB9jbMsrYp+KV3HBLkKhaOGoa5qGuZOw==
+	t=1796849804;
+	b=shp6jfZQWElOXYM43v6iEAfPimUh3NgzZeuwjKvdqf7G8LvrehXwKvE8hqloKsBJEesk
+	 LkBPQcXrWeiRpOrhHuspeQms2Un4bRFZIJP2vuIOdf7VwlUQuZG+MXGacWWR7o8NZqkT9
+	 hzdEOnBlznhjESg89jor1v2ldyoxGwCpUL30FSsqEkhw1dUaqtl+Wp35Po5LqAJIRPKj7
+	 jdRVhPoDMQl7hO/lcGr3EpaC2askaNFyhrkI5RFMMZn/vRqjggLtX/vi4F6auXWhen5w1
+	 bKwwOzs43wMXXI39MsXeKI1efYlqn55b1fop/RyIvmgB0eWhzVVlRpaPErtfu5N8Z3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eIuK5xucVUEVs5JGtX7iR+7Gr3WJBk2CRHF0j7uus+0=;
-	b=SC1+6I40QKBIanmXNBdzjmWfocdLyU/5tkZvY/t3obijqPneTRbLeKpDzLIhJitAU+9K
-	 vKBVZzUQK/OG9MC2XKpnuwPdqGdS/4OiQBQsxjz+IYlEey46p8LZdc8jPyI1e/hwpjIar
-	 vacbP/mpGywskDwaz8ZHTZ1q0rAYoethFbO5iNUObB59+o6BUnuiSc77hGN01DopOYHFq
-	 nZNrIsfYlnS23GirSnpW0C+/OwOczGVPUj7emVj+LtpEwTCC9urvZWOREhSA11FYIUDL2
-	 AwdVLqlCum+FJdzKkbE16mhtIjljPFJa287Lqfeb+L/02ziMMHP0irjrFpZsKN9lSAA==
+	bh=pSeHlGhsZuhzHcDWoFiHPN44XHB+DWVZsY9sds9mBQw=;
+	b=WjupmV769UN2Hpy2vZ1X8h2yuICVdYjIxpwEngXmmP+xfnOpL2gNx26s5fVXruRR78Fe
+	 86vcaWcJI03/wGnqEDdr8uQ4YI164DdEA2/OPkP7OrojZr9daNWIM1RX5lcq5DFVH5x/8
+	 PQczVR14CQxokPuuEwOy6kyHrEms0gGyB8lrTh03mm3QGJ+6aB4g156ZNJfW6JgEXiD3z
+	 76XfBEO1cco5ILNghXcDJBgBuYR2f5YlprU0YAY37iAkFI2zkEtDykjbZZHHfODT8mmf4
+	 qtPtOfkNoXAf2h+C8mU769+LoZq6dtmk6uO9i62znplXYzOaHf7l1g2SScVWoweERaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aWtc0nSw;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntvZyk6H;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF55606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C1A606A680
 	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF55606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C1A606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aWtc0nSw
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-6d290b10a35so632465eaf.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntvZyk6H
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-70bf1671c21so816964eaf.1
         for <git@vger.kernel.org>; Wed, 09 Dec 2026 12:56:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849802; x=1797454602; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849803; x=1797454603; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eIuK5xucVUEVs5JGtX7iR+7Gr3WJBk2CRHF0j7uus+0=;
-        b=aWtc0nSw3SuS+ufGl0M2KRP0H8vz0kfOOkUnwFXXYORMqsq3vxFh2aP6fvbVMP4fTn
-         U8CMlTtfq3WPL9Vo9v4fx/zDBdMSJJTv75z2ipuKjiJ+MhwPtej2Uo2ezEdWstzNKDob
-         s3WwSada65Fprens/LWuieBhQvsT4xOqOpfsZN4JO9xMQCDLiL2bOwUyADDCehtCek8B
-         Kydo7kaT9Iygrzi2zHwU8FUlhp1nB2QfUDf5flzvAM8lAtlinW7xsXePUQaAbuuy9ixF
-         L5YYLmF4FrWJtuZAxyE1f7uf82CDqT+ME22ofX2djkIGShTbtDok7FEhvSE93HEoIA/k
-         54sw==
+        bh=pSeHlGhsZuhzHcDWoFiHPN44XHB+DWVZsY9sds9mBQw=;
+        b=ntvZyk6HDcgIEaxlWhRsUkc80EYHojJTMRaehzPChfMTFNos9407tc/I27vhqPbXx/
+         y1aCgxW1iO6gY9pG+BpUSq8w427A25ucom+OV3i/CfDbV0kaFKxdU44tiPZm0eJQpl5T
+         TO/Ws0EVv2lIyO6keCgITSqxdMB8QFmF0lvL+nV6IsU0FQE97uQ2LqmxqRdnQerVscUI
+         6MBPSRU7qeOHxYkkC6aV80RxXrHuP9hYAQWdUcV2HIISgIhF8xRaPSlO63PI8TB8Iuv4
+         sDttGAvTj1IWSVqYygHhhImRtOvGj0e6BeujqrPP+UEF+fWSYCqvTk5+0tkxonaa7GQu
+         v0hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849802; x=1797454602;
+        d=1e100.net; s=20260707; t=1796849803; x=1797454603;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eIuK5xucVUEVs5JGtX7iR+7Gr3WJBk2CRHF0j7uus+0=;
-        b=rgTMKyuW8nbVrD5WyiJm+dRIr8IEA9GKkFJnJsKpRh4bB9AQ1KdqC81zsy+ySVqded
-         KXfGk4cta93pxEVcvzFQ7LaRtLY511Hno0rnUnH3ZgSverg/Jf/kQSmqP65fVih0kMp+
-         vJYTEOoDL+ymhkGp3jHLq7GGVu7MIpNy6Jrf2Y7veOyOJSZT4ge1yEoaj+OKkdcDL+WZ
-         QSaLGT31BpBTEY4dQFpNp9NGGpZNtw24oZ3PiZNVFGdd+uRrwZCx7oiAQACOejindYn2
-         8OEE+QQqfjD1unVfAmmY1WGTv3RdQACv/0MIGlnjxALKQ+fJBISBX8ZDbfmEVSZbf39/
-         5Iig==
-X-Gm-Message-State: APuU4Z+jS2vDuhsrT8HVm0pv7oj9/4uz/lE7IdxEPM87pUj8F5bt3jQR
-	xRQzTUYImi9o/rHbq80SafOyXzf6EvBBBnBvWej4ak0+5uQ4/zG8GxtP/bQRIA==
-X-Gm-Gg: AZFdTZfazKjjU+gVquEh01p5jJ1m4FYVmzD71AD+euYp3DxKsOd/0CN6uv2WRIks8yE
-	VS6eYh0ApdorQucnsMy57qNRnbpSxZjiv4Niy4EA4K189qaD58tit1cPBPet0Rko7ZpHjsGAZrv
-	xyvXCBx5hiwiRZwONt4WfaX7ThneB0PSoVynNRCVV+gzApep2ahzlnF5XDAL7/NgJRpB4/GLDb3
-	d4T06Uokto9EUHX8N8OhzF+Fjl5Gf8lme0nAdZwpdKsHGBRPHAtL79i97x9/DsfvPjLDW8Gsx3T
-	6Jvp9Q9hHMKaqlcEZei4HrvU8Z73JqEtgmYJmtQ1bRSyms24T3bir7MsQqppo9LlTJEL/LGVH8w
-	pstgoM4d9kSWzcghPbUt+FOpHcFZaK7qAhVvSVBw4OjmqT2yZS+3zC5Ihl6WfToSoXxApFv0AS8
-	hJiz+S9Wxc+EMQpXYl3KwJYbS/XhNs620PvRyrM2GSVk4JO9p5OL9NuWkWeAMnM5C0dYS7R+VOG
-	WhjLb+3ZX4UKDLU6rHrpDw+mhR65UcWfidQp6V5cadvFQIZsFYxZzyCnmX0eWYXQ29woczbd6II
-	zEM7bNUlgvBEgl5UVPlfCccvThGEjG+C4GAGfHeEC6k9C0H0nugBp8Damiawhh8eUVCKRTB6pCg
-	zh2SsVKT+Qslv
-X-Received: by 2002:a05:6820:1627:b0:70b:9806:c916 with SMTP id 006d021491bc7-71c29a30db7mr2901525eaf.51.1796849802416;
+        bh=pSeHlGhsZuhzHcDWoFiHPN44XHB+DWVZsY9sds9mBQw=;
+        b=RfnHlWs5R+A2ojMqn81bz7o1msZESGnnfT2DVTPPPVqF906n9uHzN8ATV/Dq3zKdl0
+         D9P9uDGdRNBfDFafOi9wqpXY+eD/xAixjvGXv/c9GKfSGMoBXerFeuVJroidWg4WI/Ef
+         4Agcy0VBQD0kMUZXE17Es/cU3Tt1J7D5TStR7b/ru2Yu2OXBXhHC0oZTr64ODAGEppvv
+         XxaQ1W3iA+NvGBNvd6/HyA2OT9N0JGs2YWihepE8MAciw2J6OXplih4OO/eECyCYphxy
+         mWRzNiwce44OZ1dS2gufbjY3/MSdpmwTa2uQd2xLVlnznalAtIlBBnaiIwnT7O6FoOW0
+         es8Q==
+X-Gm-Message-State: APuU4Z9xIP6mhUy8hrZ73ANP6uJLQkXRS/Nf/K/NTV0Vgf75GrxZ8AHs
+	+DNjxZG+0hk3wHO6fzU0rutIFwF1mylhXSkf5zuzS797B//fdFP+sn1JlvKa5g==
+X-Gm-Gg: AZFdTZdRpsPhQClMzucBBNH7hX2XnICdRpUU3X08uMqoHzCrEIThyPYO8L/F2YRNaV9
+	eqAS8vfx/ieZaAhrpyhtjrnYcdKZ7ke5nmGom6XGGe56dnoHQ/bHDvb2zBFESICrhBwFcyeCE0X
+	YbQhvgrAQPN/c5hr7tdnhQynAtA11v45uH3b15OLWxwJTrkj4X0zcU6EupUEp3hP+uLK5Q79oJx
+	imOZnN3KOP4VXanAhx8rGK/tmUC1sql/coiDnQJPWiXNACAQyGYaeniM3K8wTf/1p7QfX22RX0L
+	pGd4CCuUPh0CJjG5+Wwu+ISaZI+xo1o0BAz+eRgVc2SGyNoToZTot/hwpPYZ4uIYwUgKPJhFvDy
+	if9F4NmEh5LSk/CJHHeiPiKQPtXXN8nDG7QoMuKw+p5uFO5o13ygApjsUiS/V0dWVM/X4Ecmp11
+	1DAEKVx5gO8B5EvWCyqL1/WnAyD5eanuefhepBu5RWMfZEll/k5OnSMH2/L43xPtyfN5bM3kfFS
+	gQBMGuKOZNMKUZC//8x/mfrIwySHh7bDeum+7VkVkhueNcE+A0G7a/M4tKE+xLTT9uyG3oRNM1m
+	zuZBk5EA5Cng5WE5gvSN8ka7DosJ0KRyrEHa8KyB3vnSPoz/r2h6gbob2t3pvJ/D982HoF8RcOO
+	OByrhkzlKU75s
+X-Received: by 2002:a05:6820:2215:b0:71b:7929:cb69 with SMTP id 006d021491bc7-71c29a4a902mr3290705eaf.24.1796849802968;
         Wed, 09 Dec 2026 12:56:42 -0800 (PST)
 Received: from jtobler--20250820-SHC54.localdomain ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac67b49sm3317456eaf.5.2026.12.09.12.56.41
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac67b49sm3317456eaf.5.2026.12.09.12.56.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 12:56:42 -0800 (PST)
 From: Justin Tobler <jltobler@gmail.com>
 To: git@vger.kernel.org
 Cc: Justin Tobler <jltobler@gmail.com>
-Subject: [PATCH 3/7] odb/transaction: introduce `odb_transaction_abort()`
-Date: Wed,  9 Dec 2026 14:51:48 -0600
-Message-ID: <ab9be6b9740aa84c1e560e5c21530a0dd292af88.1796848278.git.jltobler@gmail.com>
+Subject: [PATCH 4/7] builtin/receive-pack: abort transaction when objects are not committed
+Date: Wed,  9 Dec 2026 14:51:49 -0600
+Message-ID: <d811307a7b81c4be4bfd4727a3130075a1790b3a.1796848278.git.jltobler@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796848278.git.jltobler@gmail.com>
 References: <cover.1796848278.git.jltobler@gmail.com>
@@ -98,167 +98,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Objects written to an ODB transaction only become visible once the
-transaction is committed. There is no way for callers to discard a
-pending transaction though, so for the "files" backend the temporary
-object directory is only removed by the `tmp_objdir` exit handler.
+In git-receive-pack(1), objects received from the client are written
+into an ODB transaction which is only committed once all checks have
+passed, right before references are updated. If any of these checks
+fails, `execute_commands()` returns early without committing the
+transaction, and the caller then finalizes it anyway. This leaves the
+ODB pointing at the freed transaction, and the quarantined objects are
+only removed by the `tmp_objdir` exit handler.
 
-Introduce `odb_transaction_abort()`, which ends a pending transaction
-and discards any objects written to it. Subsequent commits use it to
-explicitly clean up transactions that are not going to be committed,
-instead of relying on exit handlers to do so implicitly.
+Abort the transaction when it is not committed, and only finalize it
+once it has been committed and references have been updated.
 
 Signed-off-by: Justin Tobler <jltobler@gmail.com>
 ---
- object-file.c     | 41 ++++++++++++++++++++++++++++++++++++-----
- odb/transaction.c | 18 ++++++++++++++++++
- odb/transaction.h | 17 +++++++++++++++++
- 3 files changed, 71 insertions(+), 5 deletions(-)
+ builtin/receive-pack.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/object-file.c b/object-file.c
-index efa6f8b902a6..bb0d6b2c4990 100644
---- a/object-file.c
-+++ b/object-file.c
-@@ -787,6 +787,24 @@ static void stream_to_pack(struct transaction_packfile *state,
- 	git_deflate_end(&s);
- }
+diff --git a/builtin/receive-pack.c b/builtin/receive-pack.c
+index e1cc430d0851..b768d8d03a2c 100644
+--- a/builtin/receive-pack.c
++++ b/builtin/receive-pack.c
+@@ -2065,11 +2065,12 @@ static void execute_commands(struct command *commands,
+ 	struct async muxer;
+ 	int err_fd = 0;
+ 	int run_proc_receive = 0;
++	int committed = 0;
  
-+static void discard_packfile_transaction(struct odb_transaction_files *transaction)
-+{
-+	struct transaction_packfile *state = &transaction->packfile;
-+
-+	if (!state->f)
-+		return;
-+
-+	close(state->f->fd);
-+	free_hashfile(state->f);
-+	unlink_or_warn(state->pack_tmp_name);
-+
-+	for (uint32_t i = 0; i < state->nr_written; i++)
-+		free(state->written[i]);
-+	free(state->pack_tmp_name);
-+	free(state->written);
-+	memset(state, 0, sizeof(*state));
-+}
-+
- static void flush_packfile_transaction(struct odb_transaction_files *transaction)
- {
- 	struct transaction_packfile *state = &transaction->packfile;
-@@ -799,10 +817,8 @@ static void flush_packfile_transaction(struct odb_transaction_files *transaction
- 		return;
+ 	if (unpacker_error) {
+ 		for (cmd = commands; cmd; cmd = cmd->next)
+ 			cmd->error_string = "unpacker error";
+-		return;
++		goto out;
+ 	}
  
- 	if (state->nr_written == 0) {
--		close(state->f->fd);
--		free_hashfile(state->f);
--		unlink_or_warn(state->pack_tmp_name);
--		goto clear_exit;
-+		discard_packfile_transaction(transaction);
-+		return;
- 	} else if (state->nr_written == 1) {
- 		finalize_hashfile(state->f, hash, FSYNC_COMPONENT_PACK,
- 				  CSUM_HASH_IN_STREAM | CSUM_FSYNC | CSUM_CLOSE);
-@@ -826,7 +842,6 @@ static void flush_packfile_transaction(struct odb_transaction_files *transaction
- 	for (uint32_t i = 0; i < state->nr_written; i++)
- 		free(state->written[i]);
+ 	if (!skip_connectivity_check) {
+@@ -2126,7 +2127,7 @@ static void execute_commands(struct command *commands,
+ 			if (!cmd->error_string)
+ 				cmd->error_string = "pre-receive hook declined";
+ 		}
+-		return;
++		goto out;
+ 	}
  
--clear_exit:
- 	free(idx_tmp_name);
- 	free(state->pack_tmp_name);
- 	free(state->written);
-@@ -1387,6 +1402,21 @@ static int odb_transaction_files_commit(struct odb_transaction *base)
- 	return ret;
- }
- 
-+static int odb_transaction_files_abort(struct odb_transaction *base)
-+{
-+	struct odb_transaction_files *transaction =
-+		container_of(base, struct odb_transaction_files, base);
-+	int ret = 0;
-+
-+	discard_packfile_transaction(transaction);
-+
-+	if (tmp_objdir_destroy(transaction->objdir))
-+		ret = error(_("unable to remove temporary object directory"));
-+	transaction->objdir = NULL;
-+
-+	return ret;
-+}
-+
- static const char *parse_pack_header(struct pack_header *hdr, int pack_fd)
- {
- 	switch (read_pack_header(pack_fd, hdr)) {
-@@ -1571,6 +1601,7 @@ int odb_transaction_files_begin(struct odb_source *source,
- 	transaction = xcalloc(1, sizeof(*transaction));
- 	transaction->base.source = source;
- 	transaction->base.commit = odb_transaction_files_commit;
-+	transaction->base.abort = odb_transaction_files_abort;
- 	transaction->base.finalize = odb_transaction_files_finalize;
- 	transaction->base.free = odb_transaction_files_free;
- 	transaction->base.write_object_stream = odb_transaction_files_write_object_stream;
-diff --git a/odb/transaction.c b/odb/transaction.c
-index bfeb12dfff98..f62dc40c0c10 100644
---- a/odb/transaction.c
-+++ b/odb/transaction.c
-@@ -37,6 +37,24 @@ int odb_transaction_commit(struct odb_transaction *transaction)
- 	return ret;
- }
- 
-+int odb_transaction_abort(struct odb_transaction *transaction)
-+{
-+	int ret;
-+
-+	if (!transaction)
-+		return 0;
-+
-+	/*
-+	 * Ensure the transaction being aborted is still pending.
-+	 */
-+	ASSERT(transaction == transaction->source->odb->transaction);
-+
-+	ret = transaction->abort(transaction);
-+	transaction->source->odb->transaction = NULL;
-+
-+	return ret;
-+}
-+
- int odb_transaction_finalize(struct odb_transaction *transaction)
- {
- 	int ret = 0;
-diff --git a/odb/transaction.h b/odb/transaction.h
-index 43c95098567d..704cfee2fc8e 100644
---- a/odb/transaction.h
-+++ b/odb/transaction.h
-@@ -66,6 +66,13 @@ struct odb_transaction {
- 	 */
- 	int (*commit)(struct odb_transaction *transaction);
- 
-+	/*
-+	 * The ODB source specific callback invoked to abort a pending
-+	 * transaction, discarding any objects written to it instead of making
-+	 * them visible. Returns 0 on success, a negative error code otherwise.
-+	 */
-+	int (*abort)(struct odb_transaction *transaction);
-+
  	/*
- 	 * Optional ODB source specific callback invoked when the transaction
- 	 * needs to perform any deferred cleanup after objects have been
-@@ -142,6 +149,16 @@ static inline void odb_transaction_begin_or_die(struct object_database *odb,
-  */
- int odb_transaction_commit(struct odb_transaction *transaction);
+@@ -2136,18 +2137,19 @@ static void execute_commands(struct command *commands,
+ 	for (cmd = commands; cmd && cmd->error_string; cmd = cmd->next)
+ 		; /* nothing */
+ 	if (!cmd)
+-		return;
++		goto out;
  
-+/*
-+ * Aborts a pending ODB transaction, discarding any objects written to it
-+ * without making them visible. Only a pending transaction may be aborted. A
-+ * transaction that has been committed, even unsuccessfully, cannot be aborted
-+ * anymore. Returns 0 on success, a negative error code otherwise. Note that, if
-+ * the specified transaction is NULL, the function is a no-op and no error is
-+ * returned.
-+ */
-+int odb_transaction_abort(struct odb_transaction *transaction);
+ 	/*
+ 	 * Now we'll start writing out refs, which means the objects need
+ 	 * to be in their final positions so that other processes can see them.
+ 	 */
++	committed = 1;
+ 	if (odb_transaction_commit(transaction)) {
+ 		for (cmd = commands; cmd; cmd = cmd->next) {
+ 			if (!cmd->error_string)
+ 				cmd->error_string = "unable to migrate objects to permanent storage";
+ 		}
+-		return;
++		goto out;
+ 	}
+ 
+ 	check_aliased_updates(commands);
+@@ -2172,6 +2174,12 @@ static void execute_commands(struct command *commands,
+ 
+ 	if (shallow_update)
+ 		BUG_if_skipped_connectivity_check(commands, si);
 +
- /*
-  * Finalizes a committed ODB transaction, performing any deferred cleanup. Must
-  * be called after the transaction has been successfully committed. Note that,
++	odb_transaction_finalize(transaction);
++
++out:
++	if (!committed)
++		odb_transaction_abort(transaction);
+ }
+ 
+ static struct command **queue_command(struct command **tail,
+@@ -2644,7 +2652,6 @@ int cmd_receive_pack(int argc,
+ 		use_keepalive = KEEPALIVE_ALWAYS;
+ 		execute_commands(commands, !!unpack_status.len, &si, transaction,
+ 				 &push_options);
+-		odb_transaction_finalize(transaction);
+ 		odb_transaction_free(transaction);
+ 		sigchain_push(SIGPIPE, SIG_IGN);
+ 
 -- 
 2.56.0
 
