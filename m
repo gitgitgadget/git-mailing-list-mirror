@@ -1,90 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849801;
-	b=bcJ/zYT8vijuLXuVuiYwzcnp3sRuX72nOMB3OoD+PDl4bflyqISFrNpp82wvMKiGWdSu
-	 8kBuZuINAxHEwoyZxh4sbdIbSzKxo84kQM0fwakG9Hk0y2VSCQ42DB8bot7+BAb/OkU8v
-	 2ghlpZAjt383bB2iZ0qTKE/WNmOqULGpvI41XR7ZPKwvdJHczTqpYT5Fag+OXiqynmL9X
-	 q7kQ491+t52UTf5WNpIyIXmCD2zsKgX3OgYbxE5tr6Wpp9vKBq8fx9A74DmZ7/Ut7zc/u
-	 9DrrzIdvZTXf5t3hQtBWNLpsaJa1LABRaz0Tif7271Nuvz9baNQT8+QrMP4fh93ilrA==
+	t=1796849802;
+	b=pr2NFvK8SBFqZgJ9HyiBnSAoJbAnItn0zXykxrvzKPMx6/vud166J5v6VdzzH58ugBo9
+	 HNEr7R8BQ7HyG+hP+IP6HJ4rfqL6fp2hFUYLmJ7QmdRAO9l/wVQnXmE+oI4yDyoUBh7le
+	 rsn8zoi1yoMP1oXanbCPIh0ZsmNrGXzSQQHnZmoUSuStl8U53wJEhHynLTJcQZ/QOERoW
+	 BlA9KK5/mi1TGLtX4JwStHgrIOZU/JTg1298rd83DoTFcrB25dGgEwpI+zOoaR6v9YliS
+	 PVhzZm3JVAlB/T/otxUnUEj778914St/YdmejrSzUOiOCsVJtLQq6XZoDQyK1WT4CyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tAMr9ceeWBbsieTZ4vMnTGjOp/c52k3hGz7ncEx4nUI=;
-	b=V7tJFooVOgINvm25PC1uEMCBS+jeGhXGVOdaWi51b8lO5kzeE5k0MZeuppcfLUhyvcQz
-	 N8XechXA84R3/EcZHGx6K1hIf9YNXzpNRwpX//Dz14mYHQhKFRMLdevsF/NvFvhn/d3Gb
-	 R0OurP0M+tCPwqQ94EVFxuboYOCKD02DPjRi/J5cskYNoaRf4+xDgYTfTnHLU6k9IV4wc
-	 VPKB03t3x9omS6EiqRocyCcfO1bLDskZyoW0sST4dYBu2WBhYSUnxU82QrZteEPivFHJ+
-	 ULuA+W8UNgZK4BTThz72oiaxAhDm7rpXQ4hfb5EShOhCdw7A0g1ou8xQHSGu0mdOg4g==
+	bh=bESoOI34oda3ev/MC0wnYVkVgaqdtdmsju/1StHsYhc=;
+	b=S8204XCH0kQDf7XQViH69bAoiWcXUmhMsHDIemnxroOxis28Z9jCRlxNMv+4lbVVY/lp
+	 ryHZh4vPbaBXRlmge+bJB1gxFQKak7rPYGGuHXGBNR15UbduxQ+1P+wQltzhsY5sbQq/Q
+	 GDmh+VWlHU4jGV2im2xGz1D6GydXFVYnw7VGIESZiNwEjZJqRwvova6eBh9YK8+h9ab60
+	 ljvMkj1zNTcTSxygTO4Hlx8eHE1JTJykeALjwjc9NhxF1iaVOGzam2EBMXBp4JrgNuOxx
+	 d283bUJMVadSV4mzk+Ufd7+KtuegIjSFgEJC3uLZpoGGMkba5ny58MrNeFr5RoHnH2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fP7ur0eI;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/vUoiTj";
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCD2606A31A
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BCD2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18670606A327
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18670606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fP7ur0eI
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-70b875f6f1fso1284634eaf.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/vUoiTj
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6d290b10a35so632458eaf.2
         for <git@vger.kernel.org>; Wed, 09 Dec 2026 12:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849800; x=1797454600; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tAMr9ceeWBbsieTZ4vMnTGjOp/c52k3hGz7ncEx4nUI=;
-        b=fP7ur0eI7ia5JpdAREXOwwHRP1LZpcqcXbaub4T51cC+FAeC82Zml5zNCDXDWL+af7
-         ANB9cCo/WFmZy1TG15vWcLZyvetlOSdxyFXIxiob4XvWrer6RF4WVVxqlFjnhjSEtKqQ
-         zvRLRdQe8+hAMz6xdDUKvinELdazAtlRmqamaiDIJ0hMwovU5B80mk00eTKNCMkH/mYA
-         553kZadSpXYJ6h+KTh/IzeK6ICpGHY4henxMuN912uip8wSOZTjyTBL9OVzVwSDAK0qY
-         elxWdCMwd16mNfFEo+EDIYBBN7daBkYhdENIA3WwTLwX0hhDeVG5hyCU7RcO/hyxxjT8
-         nKsw==
+        d=gmail.com; s=20260707; t=1796849801; x=1797454601; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bESoOI34oda3ev/MC0wnYVkVgaqdtdmsju/1StHsYhc=;
+        b=D/vUoiTj8tS5hBW/lAybyJwjyxb0wQJsrh1jgiuPpLPGMCuEHgXHbblcDncOZ593ST
+         aWpSc5NZD9dIzUyyQnnUcEu3kZ7Rmxgc4pO+6Rv9+yYP/W+KQR8PAzrJB0twLx2H4VFp
+         +qh3Gy0ahSM+bObRjjI7UoHQ7gjiLM5zz5EzMcODmWnI9nOu+AK7v6PRY7PBiOmO9mrN
+         CpNq/e1+gDQCwiJq7k9SdOXW/IUzFWIc0so5MfYEnSd02Yv4GYcwKwB0et7tspNCDueO
+         p6QUrTN8WBtkfuH487NggkTooAWqeXo3BFYpBLXKj6rMT/hTQXBzWUGt8yg6WR+Mwl/C
+         W90g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849800; x=1797454600;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tAMr9ceeWBbsieTZ4vMnTGjOp/c52k3hGz7ncEx4nUI=;
-        b=XHItbLZjDgxjqwN/rjN6jLZ48LbBHQhj6CD+cplk7Odzv/jX77lh26H1ZADYZLqHZZ
-         TBFQR3CLTVCIPwKYVWWgKqWD5zAjihNyR0/DMopHvU8X5NM+UlSDm/Vu0b2KXhFF8GBW
-         ukFyMBfOBIEKcBqvRylVeJmX2BHk4FrZSxkFqM2y9NxOxAMwqM+QSsEk5SMHs06wCjit
-         A0riNXYPwgNCk1p0S8CqkVRlql36DpLqVpw5gFJPkalMvJhETWbbnoTh6WgN7VEBDgkH
-         JPSV3LFBGgDekA3eYrPpbKE2QnT8LtbI+il8NvNeErtuq9k/UWLWTyMLgZi0dzgCl/IH
-         a+IA==
-X-Gm-Message-State: APuU4Z9B1Z/agge/ZfhQJL+hkWp4sjYGJaCCAnfLQFKn7e7hMtw7ntDH
-	hv1vOkgDiL4j6uPBDq5ma0YXpGsuKACr+iAOLD/eiTSluxRKJaHYfmt2Mt21bA==
-X-Gm-Gg: AZFdTZd/QuzRUC7k3N+eRLVifdnmqaC2960dXg8wEOMVPhwiiy8JRSZOWp1ZBOj7SUb
-	y5TnuGMLNbgi11EoivD8CG5x62Ixf9UQRQR3zNimZath3tdxw5MnyvGPsJBtgkvLf2z0hAVzrTu
-	72cJyg+XZusQchinGVQxiFNwUwwHyUcVZFo9qa6vj04RyIzfogdw1Lf8cY9ETIc5nPMoZVU5NUZ
-	xlM5k8L807SNXlq5Waa4JvmxIXawYviDfCNbzjqvZhHoKJASrkXOATdio5zl1HQ8xNrDRXdImL7
-	9Gy/K9NFKukPWlfXLDkZqtYY8t6DUjYlRfWsp9uOhJM2cruyll5ThauIJAVHia8Hk3KprRmJ7+o
-	NfrLQM8VvUC8cUtnmd6/8OWzbKMKrPikRSW0KhR7cVEvkGzxJ4NwxcEYCtLpkSqmTjENLJTx3yR
-	m7Pho1ge4B5uvezabgoaMJE/3dV3KSduutlVkbt1r2ADqoEC2jt4q50GzREI3hHKffN/1oYFnCk
-	3sMRSpavPsjyYxrFexK8/mDtLX4lHSB12MVKAUvaJ4ZOyQgBn5jIErgeG3nNcn3EKaF5Yr3Zewy
-	lv66f5rhNAjz5xPBZb5UY1nE/ov8BRsdsYmg28e3g1HCA7zSR6b2At+8jwpmue8Ld1ZeklcwjnD
-	mZbTPOM/tc3jz
-X-Received: by 2002:a05:6820:f034:b0:71a:e6e4:5557 with SMTP id 006d021491bc7-71c29a3d129mr3009987eaf.41.1796849800406;
+        d=1e100.net; s=20260707; t=1796849801; x=1797454601;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bESoOI34oda3ev/MC0wnYVkVgaqdtdmsju/1StHsYhc=;
+        b=Rm5G5f5iPSpM++6G2N4Rkf6A5ybRO/DEXAZhO23Y4NPAWDm7KZ8C6iAtrAChMEA9Qk
+         BdHOkmlGhvJuvGO6H1nxmBU8QktDfDtqMft84iqUINNSDB1Fjusv7KByHyVJ/+zVUjox
+         mritjR9IKKV85+ddrlu2vy2ilrc2zxHdgzJ9hKg6uqyPTdOjAPs+cCjvnU827HBWZoT2
+         URHVqdUKjhO/yaRlDn0zZw/VmZrAcdNiinWAnTg3lrsJ+hM2E4kUw+y2rJrWgQDxHxri
+         OPKzSILX3X7IzAJVYzf4SEP3BkVshQ2bDN6Yd/pRvzaxAt1SZnll4CUWv6l3owfbuUSY
+         3C6g==
+X-Gm-Message-State: APuU4Z8TEWbLQs/MrcNgS2f05jQnEp+cqZR6rF/3Cp4R1lu+avgkb+us
+	PnkYypiro+ebU3eOeBya0yQOd4SkGeu009ahYrVnRVRla8XkizRIvUG5ugirWg==
+X-Gm-Gg: AZFdTZffAOCnrje5bu9Mzy3rjATOoNJtb76T39qKUNyvHSgMl6J7huf50UpAU8nS4Gv
+	WoR8fCnxa/vzBJTi/7vRAirYOHgNEObaUZFrss8IKWlSZwDFyL7ynKBIfRP4uvCcrj8SCyVtkJb
+	5V3Bmn1+5I0x06DxXkfzMDIv4tvrjABeBFMvyr3YOW1BZc8GQ19hGu9TpIgl2NdWBUlVjz++6rx
+	9cdyorbim4PFiV2sg9iFoYjzlVK3zNkwvuSTmw8eaHwG9Kl8fRTngA2nOKygyjwHjOADfLB7190
+	Yapt80JG4czeXb2QKHmG+WPxmroM/NPiMGdEVOEIbPsPvGSwJs1m6onS/skfsDY4Js04DpX4lTn
+	+860Z505m6KZx9EE11gay7ugyNbdAyYNbijDdhoSa644kiVxNhyvz022OXcbWxcKHAgcO1cvz1d
+	nGDh9qyTvA3efqt9RpDDGnfGxthY5y3NoBrM6oJ/BfkesUpsfgA1AXelmUGue4sNswCyfSOp7DC
+	5rGXi3AQMuyAwQwPYWzEhfnazvncRNJjqWBGkRP5sMYjyJX1THWws5Nzy+zMI5GjvdUOKSqae7h
+	8W5x5dwKGqJzWu+lI0rz/mvq0zc/NPCgLCc+IuTGtUVi+vH3NG4muj8S6vwBetI1lE5geoMoVjl
+	CdCNUN2zPw69AIFZ+9mfoI1VWY4mw8rOQ1w==
+X-Received: by 2002:a05:6820:f025:b0:71b:78f0:73b6 with SMTP id 006d021491bc7-71c29a0df71mr3148432eaf.48.1796849800934;
         Wed, 09 Dec 2026 12:56:40 -0800 (PST)
 Received: from jtobler--20250820-SHC54.localdomain ([136.51.44.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac67b49sm3317456eaf.5.2026.12.09.12.56.39
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac67b49sm3317456eaf.5.2026.12.09.12.56.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 12:56:40 -0800 (PST)
 From: Justin Tobler <jltobler@gmail.com>
 To: git@vger.kernel.org
 Cc: Justin Tobler <jltobler@gmail.com>
-Subject: [PATCH 0/7] odb/transaction: support aborting transactions
-Date: Wed,  9 Dec 2026 14:51:45 -0600
-Message-ID: <cover.1796848278.git.jltobler@gmail.com>
+Subject: [PATCH 1/7] object-file: clean up after a failed transaction commit
+Date: Wed,  9 Dec 2026 14:51:46 -0600
+Message-ID: <09af56257d8aa966cc81315414d86d72b52ec103.1796848278.git.jltobler@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796848278.git.jltobler@gmail.com>
+References: <cover.1796848278.git.jltobler@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,62 +96,114 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ODB transactions only provide a way to commit the objects written to
-them. Callers that decide not to commit a transaction have no way to
-discard it, and instead rely on the exit handler of the `tmp_objdir`
-interface to implicitly clean up the temporary object directory of the
-"files" backend. git-receive-pack(1) does so when a push is rejected,
-and remerge diffs avoid transactions altogether by using the
-`tmp_objdir` interface directly, which ties them to the "files" backend.
+When a "files" ODB transaction commits, ".keep" lockfiles are first
+written for the packfiles it has received, and the staged objects are
+then migrated from the temporary object directory into the main ODB via
+`tmp_objdir_migrate()`. If either step fails, the commit reports an
+error but leaves things behind. Lockfiles which have already been
+written are only removed once the caller finalizes the transaction or
+the process exits. And if writing the lockfiles fails, the temporary
+object directory even remains installed as the primary object directory
+until the exit handler of the `tmp_objdir` API removes it.
 
-This series introduces `odb_transaction_abort()` to explicitly discard
-a pending transaction and converts both of these users to it:
+In a subsequent commit, finalizing a transaction is only expected to
+happen after a successful commit. Have a failed commit clean up after
+itself instead by removing the lockfiles and destroying the temporary
+object directory.
 
-  - Patches 1-3 prepare the transaction interface. A failed commit now
-    cleans up after itself, freeing a transaction is split out of
-    finalizing it, and `odb_transaction_abort()` is introduced.
+Signed-off-by: Justin Tobler <jltobler@gmail.com>
+---
+ object-file.c | 42 ++++++++++++++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
-  - Patch 4 has git-receive-pack(1) abort its transaction when the
-    received objects are not committed.
-
-  - Patches 5-7 convert remerge diffs to use a transaction per merge
-    instead of the `tmp_objdir` interface.
-
-This series is built on top of dbf0ae4b031f (Git 2.98-rc1).
-
-Thanks,
--Justin
-
-Justin Tobler (7):
-  object-file: clean up after a failed transaction commit
-  odb/transaction: split freeing out of `odb_transaction_finalize()`
-  odb/transaction: introduce `odb_transaction_abort()`
-  builtin/receive-pack: abort transaction when objects are not committed
-  log-tree: recreate temporary object directory per remerge diff
-  tmp-objdir: drop unused `tmp_objdir_discard_objects()`
-  log-tree: use ODB transactions to compute remerge diffs
-
- builtin/add.c            |  1 +
- builtin/receive-pack.c   | 18 +++++---
- builtin/unpack-objects.c |  1 +
- builtin/update-index.c   |  2 +
- cache-tree.c             |  4 +-
- diff.c                   |  6 ---
- log-tree.c               | 18 +++-----
- object-file.c            | 95 +++++++++++++++++++++++++++++++++-------
- odb/transaction.c        | 28 +++++++++++-
- odb/transaction.h        | 39 +++++++++++++++--
- read-cache.c             |  4 +-
- revision.h               |  3 --
- tmp-objdir.c             |  5 ---
- tmp-objdir.h             |  6 ---
- 14 files changed, 168 insertions(+), 62 deletions(-)
-
-
-base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
+diff --git a/object-file.c b/object-file.c
+index 4c3e9d960e3f..0d691a94d15b 100644
+--- a/object-file.c
++++ b/object-file.c
+@@ -1308,6 +1308,16 @@ static int write_pack_lockfiles(struct odb_transaction_files *transaction)
+ 	return ret;
+ }
+ 
++static int delete_pack_lockfiles(struct odb_transaction_files *transaction)
++{
++	int ret = 0;
++
++	for (size_t i = 0; i < transaction->pack_lockfiles_nr; i++)
++		ret |= delete_tempfile(&transaction->pack_lockfiles[i]);
++
++	return ret;
++}
++
+ /*
+  * Issue a full hardware flush against a temporary file to ensure that all
+  * objects are durable before any renames occur. The code in
+@@ -1335,6 +1345,7 @@ static int odb_transaction_files_commit(struct odb_transaction *base)
+ 	struct odb_transaction_files *transaction =
+ 		container_of(base, struct odb_transaction_files, base);
+ 	int have_packfile = !!transaction->packfile.f;
++	int ret;
+ 
+ 	flush_packfile_transaction(transaction);
+ 
+@@ -1342,23 +1353,36 @@ static int odb_transaction_files_commit(struct odb_transaction *base)
+ 		if (batch_fsync_enabled(FSYNC_COMPONENT_LOOSE_OBJECT))
+ 			flush_batched_fsync(transaction->base.source->odb->repo);
+ 
+-		if (write_pack_lockfiles(transaction))
+-			return error(_("unable to lock packfiles"));
++		if (write_pack_lockfiles(transaction)) {
++			ret = error(_("unable to lock packfiles"));
++			goto out;
++		}
+ 
+ 		/*
+ 		 * Make the object files visible in the primary ODB after their data is
+ 		 * fully durable.
+ 		 */
+-		if (tmp_objdir_migrate(transaction->objdir))
+-			return error(_("unable to migrate temporary objects"));
+-
++		ret = tmp_objdir_migrate(transaction->objdir);
+ 		transaction->objdir = NULL;
++		if (ret) {
++			ret = error(_("unable to migrate temporary objects"));
++			goto out;
++		}
+ 	}
+ 
+ 	if (have_packfile)
+ 		odb_reprepare(transaction->base.source->odb);
+ 
+-	return 0;
++	ret = 0;
++
++out:
++	if (ret < 0) {
++		delete_pack_lockfiles(transaction);
++		tmp_objdir_destroy(transaction->objdir);
++		transaction->objdir = NULL;
++	}
++
++	return ret;
+ }
+ 
+ static const char *parse_pack_header(struct pack_header *hdr, int pack_fd)
+@@ -1509,11 +1533,9 @@ static int odb_transaction_files_finalize(struct odb_transaction *base)
+ {
+ 	struct odb_transaction_files *transaction =
+ 		container_of(base, struct odb_transaction_files, base);
+-	int ret = 0;
+-
+-	for (size_t i = 0; i < transaction->pack_lockfiles_nr; i++)
+-		ret |= delete_tempfile(&transaction->pack_lockfiles[i]);
++	int ret;
+ 
++	ret = delete_pack_lockfiles(transaction);
+ 	free(transaction->pack_lockfiles);
+ 	strvec_clear(&transaction->pack_names);
+ 
 -- 
 2.56.0
 
