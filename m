@@ -1,123 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894106;
-	b=IE5mDnWHnUuOcq2FrTh7wj/kEd2Xuh/TQoPsH0N4fvmZVrbIDKoJrt5/NE1oSaISFoM4
-	 g/Ql9IMydMyEqpGRrYdRO4zwaISTGwfufQ5ls8smA9ZO9d2esXhCOlfmfnCbPRfbS+9Fx
-	 1bCNKsm+CBatnU0CESNn5rXfaSLxeMgjQhs7rO2CgV6CT9QPIbh1zuWDbeKTgU1DbMwQs
-	 YjnFKqfVu+yKlojnN/LvRRR/yChYsy2CDokmpNJuVh0Q+86d6ANVDL1xMhNFgkwRnk0tk
-	 EFwnGd3I0Eeiv7koSKBdjcKYdWBjKtmeLuOl0UUSfTKiBHcntyvAfHJVHPNfeM2xEmQ==
+	t=1796894765;
+	b=0PoID38KyGhirMVs46sWzEyL+C4EZtIXnXCWRLyaBcTFHXluKOXUYZvP+CoTHOMzcTwy
+	 fUQSUNph5FeHoZi8VE0q3WMPgg2gu3VdZ1nvU+M9QuDuGlDmTRqIOF4DL1GGn1HmVq9to
+	 ri4LrPzWwrBIBKX1LH98bo87NEueB9zsGeKtRHNrw6nUj+v6cvo6xG9Xmbwr8VKVDgBCE
+	 fs9SsWA9wCbNdQ+fV1z43r2ormhqVONksI4tjZMKfp6rfw4X9BNbr7M6sqJNqwQ4Pre4Y
+	 2rqhD9lM1TH4pKHJzWSbMgUoZpOsfV0DOHJ4CcKHsrr/gMK/R8GEz46VmwfpjypELpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894106;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ooo9Hu23W1/vubQPltyQwcLKQkxaBtfgqXl0itKqGbM=;
-	b=3pFcqR2D6aoUJOFp7H1rouP7QDAvgoYmtQpM4iXd1c5IX1P9q2xgG35KBrX4W6tp/LZj
-	 n3K/eE2kTf3RE7L8lTMqnzg3h65bC/IfNP5RoZ2x7kzaK/LWQzIZHNY7jU5vgIHSIWzIR
-	 JHcnVSRyZBBNds9rMLTf4WLMmn4S6mmYAUrQTrk7SzCBcPIHG0jlrHPGdAv5mYXRdezwF
-	 gKYVjEDnpEN3c2eiZWkv3Lob3pW6XeLeKPEDHFC9ar6xH3vNa1zH01i9oCVWAG9w4n1r3
-	 uIZpVlzeCCVlFSYFg21NntbF6XUbZFL25R3XTeeTEYdrqHtUxKVdrflVKNpeXv+hUpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kPF3gFRjsqv+rKXH6s9Ole6mTSAyqWljCDaGC/V1qrc=;
+	b=rDlzts3sg2aEw7shLMaJyWJfVAvIwHEIBPZ1a2dBBbkqyW6U2IxB7RKYO3hufKrVxGiC
+	 FLG7n3kZ2VbzDGLQvP70+iuap1a2/SnMgh+jwWGHGZDrK3kJe6qptQumNbttp4t6frtiu
+	 gb2v0HWxgz7vklLa6w1ZBjV06pt1fKa8GU+4FkFV0wsIHYoYMG6qdVjZBMILJ+0v7t+ZI
+	 jC6f7FrWHKZHd98Se4DDPMuzLfc+9ykbDKvvFIOnm8BRu/uhDzICkDjiAcDuIO8XcIO9O
+	 /7dozPu4vNEW1BpHJ//cK/Gxv3K8fDebvXFwur2JxZw3spUfVSR+nr0/LXzkBqF3H0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=GxFR0jps;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rXqaYI4F;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WJE6Cc+F;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A661606A323
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A661606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCA2606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCA2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=GxFR0jps;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rXqaYI4F
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4906A14000B3
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 04:15:05 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 04:15:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796894105; x=1796980505; bh=Ooo9Hu23W1
-	/vubQPltyQwcLKQkxaBtfgqXl0itKqGbM=; b=GxFR0jpsZgYSFnkH6dc26AJfzp
-	5XWUSmKPia9w3D/3Zkyp/0YL6PMeHKIIGp0QeC/61dmTIIcbl8GRwJldaMSqBARR
-	WZ7boZAf2D9nhq+qDIzSu1GUJRb860Dg+bWdnyr2CBrl9X5axpoU1UImiKmlqowo
-	UYEpXKg5x1HWXaTxt/nZhQVlXAJsKStFKCaehl6Ra5POF1qW+w/eHZ5z5bzBOILn
-	zeVGrHYTFjXBMz7txBSzlTpmIeUH6oSWFE6vtjcbtChMGMUZT8cVf5cwr1keY0rg
-	D4TAKm1kHle/nyJ493HU2q2ybrZN756S2J3Ty8rHuG/REclqjzmmj/4qRcjw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796894105; x=1796980505; bh=Ooo9Hu23W1/vubQPltyQwcLKQkxaBtfgqXl
-	0itKqGbM=; b=rXqaYI4FeNr2QXEj9QrWF30OG9qKuMxZMZkMzdKlQ7SAI8abEeC
-	qGMSBOb7HWf6f8f/laFvWGn1aLjwNXj8PC6YuVQq+udf09jUFicyKi9naz/BbzJD
-	6ZWsWNLVc+MYaf0bkNBVRNikCfvgxH5sV+AnFWxDI6umyIqp42Q/nyYx4km0yR2z
-	Fn189U3JTKVIYJW7iTZlCqlGHsnMII1g9njxyfReQ/Nkk8vZLgYpozHG8n1LVgEH
-	1MKoq1dxDhIWo/lWaUJwdFyoene4bgdDAq8iz7aqAtWGEE+wjY6/YgYObSyGoHHl
-	/FizyF7NEcuFJqJYVFXeMtlj6pBxQnUC0Eg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796894105; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Kl2ar/COBex5hRU/XTFGS1LCPUN1R9nLOhVm/48i8BeSgpr
-	rvbxoQ3K0DLgBj76whtQImjPLPPnodnRyMnA5pb9t1ki6m1qILKEkboj/flsZi54
-	mEWdEGZneCJi3bMbjsPtl80H6rESn0mbc/BY8bB1DfCa3TrtN5xRGR/rkfZ30iJX
-	MVhjigBSexLfuH5PJkEh+ObJPfOAL6fOGxTDQdpgbbi5ACw2dZBC+zlB9T6eZNMU
-	+uPH92BGBvekpaYW8wAhD5RTVrvvZ5THT+K7wcXT2XqLcKqkun/PxxZvNfwS8Jg/
-	Cx5xdbamcu3DJl/QVm2x6rIuLuGuVQ1OGBdVYEA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+Xdkpp1vMQmNtChe0YDXWpbmqj0KGUfkHiI3iG/IhpU=:OvZrhGT2cf3B75nuc3wFJzuMUtT4O2Cj8gXGdg/zLF4=;
-X-ME-Sender: <xms:mW0aawwAwC38wzj41g1TTO9zu7PWt722_FVBojm_a8UZ8sQ50l5eFA>
-    <xme:mW0aa7vErB9ihxDt3oJ-odwp1GRY7XwUl0anLLCYDu9D2Nu8sV7Q8qg3VQ3M9fKTX
-    p_SMyH-h07pp41sG29Ezqv_u1XuiVZv_IP5_Heh54coQteXGVW-Dw>
-X-ME-Received: <xmr:mW0aa_vNMXAjkbZYhnO2GXUuB21H-yZapDo3IuVAevGMYrBCd61LFn9eEYdmPgBV2Wd8GQ>
-X-ME-Proxy-Cause: dmFkZTFkWcdqCyw/BvMt718G7bNmjA/38DcmaZ0U/OyrTJJ4aPK8AFzICZJH73zm00cBdb
-    sOqCPnqb1g2T03HSWyk0nGHO7iAH6ImZQe151sMfatASDmgsiX+d89Pl29j0DcbHItwpfI
-    pfVrMbM0+YOgOdo3Fgv8rttPDwoRCQsL9NvFgi3l2M9EogoUwj2EgqoSS1E5zDaGtzmCI5
-    ixRHBfA7ttIE2+q5QNQaSDoAe/oupJqFQWVWy9E6yBUvmGVHCd0pg9N04Ajg4a/aBK85db
-    ittZm+tKk9ZwCvmiH2c080gMYgbbDEPoVtlHeUK37isXcgDrqcyv6qKPzhc9Pk3cQH1cLc
-    gzPo2dOk1UVQa/fII6/kCKP4ISwI6bWriGpwMpY7nnPHeYCETVGY92/D5XhJ5OCuW/R4kb
-    N1FmSyUh3pGcdjavMsOtdb/47xDmu8lzOF8W7r84lFPS6yQzEEAgPKlNJVEgIGgtaCApsz
-    Kawan5Ftnpz+n0W1HJan8sIUo/vyD1oVp7nHqBVSxa5+OabWQhSajv6FRw/9z+5c6JT0ri
-    GEtFEFSOljDqcCA/z8xBHQobPKQEm6FyjQl36aD64rP0GSLB7ktevQe/IuYCeX7vPz9yWM
-    9sLv/oTTz/kyfnP4W+nl95HDSLV0Mn2xVhayMBFhh6b9iAW6Zv3tJWmCT6iw
-X-ME-Proxy: <xmx:mW0aa4O5cvqkT9xOsohHiPU39MfTOxb5P-2DLqKZiB3Q8gRwUWtpcQ>
-    <xmx:mW0aa10qqr5gJAocm1r_NxJIw1XHRJAq_qng6gVFuewVpFj-9qsShA>
-    <xmx:mW0aa8MY0c7PYnsKSQFl5kV54pXQSkmO5EDwaUxyPMg2VHhMIOsspw>
-    <xmx:mW0aa93G3UYI0tXkUmpq-7lHHJQNhxZ182fm86gVZjJsslnCmv5OHQ>
-    <xmx:mW0aayW_dbt6jmgWPY4Iot3l5yLwhC26UFrjDYWaa0DHDM5ZQWAW21pm>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 04:15:04 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 339bb491 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 09:15:01 +0000 (UTC)
-Date: Thu, 10 Dec 2026 10:14:57 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: ocampeau <ocampeau@proton.me>,
-	"git@vger.kernel.org" <git@vger.kernel.org>
-Subject: Re: [PATCH] receive-pack: run receive-report hook without a
- requested report
-Message-ID: <axpthk6CQF14p13H@pks.im>
-References: <20261207185818.55404-1-ocampeau@proton.me>
- <xmqq1p7rui2n.fsf@gitster.g>
- <Ng0pV--YdwmeShxyi2Yx3xlUhnc9vGUMO96EcQA722xOCxCpZ-44nPEWFBCXo5XUjCx1VhVI_NrT4PHwuR27GiXJPSWbsjAphaQLmjv0ohU=@proton.me>
- <xmqq5wx1oimu.fsf@gitster.g>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WJE6Cc+F
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0458cc9easo5327765ad.3
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 01:26:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894765; x=1797499565; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kPF3gFRjsqv+rKXH6s9Ole6mTSAyqWljCDaGC/V1qrc=;
+        b=WJE6Cc+FsdQAHoJkFqFkvI1HKdkRRzTL5EsLynNjj+RTCrLTJHNV3ozsBieEHxEP8N
+         mbJOOOHnZt4wSDC6VN0VXmC0sS079mz+pH/9DnCei9K259PZg+bT/oiNFZHaQvSGSZPl
+         Fp+0QazQz4aWutpfH0+afkXpktqk4IOPE7N1y/tDBNLmcQaxitY9w/MAmSMIz0/L4N+Y
+         sQU2mYTFqhPXIM/YOg7ge1+N+RF6Gk718mYhBeA0t181RzSTy3pTWdsclNPIvyeHoJ8H
+         8h3ADoxiIntxUWXvTrJIrJqn76lVkn57BOMldfaqJukBVMK5Ys2xosN1WYCs6Dn0CfIM
+         DhNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894765; x=1797499565;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kPF3gFRjsqv+rKXH6s9Ole6mTSAyqWljCDaGC/V1qrc=;
+        b=kzkNtGcus5dOwCUXZ43/gnAUAsrlerp9K7sNcsN37IWOzjqRtP/hLr0FdhfBJwtDGp
+         Idq+oYxIk1enxi0RBndE4URxlTNlE5FqfvEQmh+w1cXWKZT1t64wYeX6qhJraTCWX0Q4
+         5Gdq69115SpYMlRNAaRbUI82jPXyE5nN5EZcKfiz0e7wxIR0CRrgon5IcW+k0eYs0Xjm
+         qf7nQfpMWIbKqtphqw5T//heqqbp8ZrQ0c1dX1gPJ8opztib1KU+qk6qSrtw9k2q+pKp
+         s/I+niL+vUP+zT+C+8ZxKqesn81dowCjDiA+dWmOzBPgjqb+Q7+ngNTtu9pPdm+gFOge
+         drPA==
+X-Forwarded-Encrypted: i=1; AL+hErFGGmkZJ/7WmVzOWwkoEHAW49Icc7jKVqlYwyr0OFlmI4Wuyr50FiSlNUn4Tso0Ngxn+Nc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYFPA8HeUX53xixZs9hm1ezYQWdzEZldSaat5fYYue0te/rN+6
+	B08GVDclNwgxUFAWWlRLzFUmaPMRi+iftqKj56fcVxNskFSrA96p3B7ZibL4tA==
+X-Gm-Gg: AZFdTZcVEkKT72KDIHpPGuOVg9HEyTGgg7MOO8hW+kBqMEovRm9BgqJT3kXvRnZ9XDx
+	JEqUKu9bxfdK3uzRrub1wqHPJLXpoHm5xerBfDFtxBUiiGhQYxaj1qMfi8N+Aq+x0QHCslpGFxt
+	lwM66VNWWJpA+9Uo8g/cTKDNFdmunDWYZbxVB5+oYbFfA2DVmNKfztBip0pniXya3/L2GbK4Xc4
+	w2sAW0GtcRy05wllw39PTRxd27AzHHYh3J0VTWie4sc5IyPrawAKjWPrJGLYfpt4SCho4uv7h7P
+	sxAZQ7VofbbE3gBQn0zwfYjNWY9wh54nh4g9r38fqc3QooAqajENXub/S0eUHiYv4GUgol5yYWa
+	5zEHEeryt3++4/zi88ly8trZsiyRhpaObTgbrZeaGBN1GFSssz5MRym8kJgpXx/ZOAXcXjDnIuQ
+	NiZEdxevZk/Bbf1ibz5lo8c/nTd5KhgZjT8O2EpSPIs2APgqbGCKEUEYu1TQfZZjulhNxFhM/XS
+	/bKcBKa699IWbEU1HH/EWd4OTUk6Ta8IM1EZ+mcTyUMd46QxiZGDrno3nxMGDl5TaRDKb+K3PHM
+	AS2PcZ+qE58k2xwMKgKch6hYMdPlZ4Zi1XLTLqPRN/fj7ZJ5pdVAKr6C4ICqZvYcjlCro6pmmuM
+	o
+X-Received: by 2002:a17:903:3c4c:b0:2ef:de9a:e59 with SMTP id d9443c01a7336-2f42c43a5a2mr52754485ad.23.1796894764887;
+        Thu, 10 Dec 2026 01:26:04 -0800 (PST)
+Received: from ?IPV6:2406:7400:12b:a95c:dd96:ade:d6c:9cf? ([2406:7400:12b:a95c:dd96:ade:d6c:9cf])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm35900795ad.29.2026.12.10.01.26.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 01:26:04 -0800 (PST)
+Message-ID: <8f2bb91e-2c6e-471b-bb93-5ac74d2b5cb0@gmail.com>
+Date: Thu, 10 Dec 2026 14:56:00 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,49 +93,40 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xmqq5wx1oimu.fsf@gitster.g>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] Introduce pluggable commit graphs (pt.1)
+To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>, Justin Tobler <jltobler@gmail.com>
+References: <20261116-pks-odb-pluggable-commit-graphs-v1-0-a83fc1ff0808@pks.im>
+ <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
+Content-Language: en-US
+From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+In-Reply-To: <20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 01:38:01PM +0900, Junio C Hamano wrote:
-> ocampeau <ocampeau@proton.me> writes:
+On 12/9/26 17:34, Patrick Steinhardt wrote:
+> Changes in v4:
+>    - Document `graph_read_expect ()` helper function.
+>    - Link to v3: https://patch.msgid.link/20261204-pks-odb-pluggable-commit-graphs-v3-0-85dafc8ce396@pks.im
 > 
-> > On Wednesday, December 9th, 2026 at 12:41 AM, Junio C Hamano <gitster@pobox.com> wrote:
-> >
-> >> If you really have to change when and how the receive-report hook is
-> >> called, the server operators may thank you if you give their hook a way
-> >> to tell if it is invoked even if the caller does not need the result
-> >> (i.e., 'push --quiet'), so that they can avoid the cost of generating a
-> >> full report, yet still record what the push did.
-> >> 
+> Changes in v3:
+>    - Add two commits that refactor and extend our test helpers that read
+>      commit graphs. This allows us to more directly test that we really
+>      only load the expected number of graphs when some of the layers of a
+>      commit graph chain are corrupt.
+>    - Some polishing for `commit_graph_validate_chain()`, which has now
+>      been renamed to `commit_graph_finalize_chain()`.
+>    - Only compute mergeable and chainable layers when writing a split
+>      commit graph.
+>    - The usual commit message polishing.
+>    - Link to v2: https://patch.msgid.link/20261120-pks-odb-pluggable-commit-graphs-v2-0-31f2341a9932@pks.im
 > 
-> I usually do not reply to malformatted e-mails, but I'll make an
-> exception here.  Next time, please wrap your lines to reasonable length
-> just like everybody else does on this list.
-> 
-> > The issue I want to address here is that `report-status` is a
-> > client-requested capability. While default git always advertise it, a
-> > third-party client can simply omit it, which means the client
-> > effectively decides whether the hook runs. That is problematic for
-> > server implementations that need the hook to run on every push, since
-> > a client can now cause it to be skipped.
-> >
-> > What do you think?
-> 
-> I think our "git push --quiet" implementation is buggy, if I understand
-> what you describe happens with the current client of ours and third
-> party ones correctly.  If it is a capability that the client can choose
-> to ask or not to ask, then our client should allow users not to send
-> report-status, no?
 
-We actually need the report even in the case where we perform a quiet
-push, as the report is what tells git-push(1) whether the push was
-successful in the first place. So it's not necessarily about the
-progress report, but rather about which refs were ok and which refs have
-been rejected.
 
-So in the end, as far as I can tell, a client that doesn't have this
-capability does not have any way to learn whether the push was
-successful or not.
+ From reviewing v4, I could confirm that the v2 comments have been 
+addressed. FWIW, I could also confirm that this version looks good to me.
 
-Patrick
+-- 
+Sivaraam
+
