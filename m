@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911800;
-	b=LhjVkQM1z3NtgAZcggLsqPiLudCYbc/aUKv+y3u3OzAWJp77kMcj5hStOx8CWxElcNTc
-	 682c1pWeqZomXRy32jEOMiSf04Dq6ICmY5dz/ijf2gfNg3a/A1VkameBeWTXc1a3ALR+l
-	 Kms35eeMBtnf7h3psllHoliQUrDtZ1CoaHjiNTN7yr9tV6tz6wSOxMi728/7t7ET+68UV
-	 ck90pQllFRcXwiB7K2NP8H/jZKO/iOHoaegC91g5LxUcRS5avXepleWzSj/D357Lko/iy
-	 QiNdaeAden4iI/YNET/0sZqPcF/iJsJajxD7xuDnYuS/uvAVUZuuLRx9GTxSE1w+u/g==
+	t=1796911925;
+	b=vnKZqdENrMFVA7f20m5h3FqDbgnmXRQPpVN/b3gzpmCV9NWOay090eienSFN+Hr6BmY8
+	 qSt0n8nKsSMyK/S43tkeFlcvJKZTCTWIF/y7w6emsSLKsGO/lG5NO1t+CBPpKW4XOjAhY
+	 ilLwkWSeBwPREEKGh6NHLkUni2lh7yp2cylb6+sCExQ7qDR3B84bjRwzfW1NbppC4BlEH
+	 1u4iufNspk6Ko3MAARCCSKF1cjFeHrT8xrzTanHMKeGHuK+JMFX1b6MqtE9WOnmNfyKbY
+	 TB3qzJUvDZpVjbNsVLiJFyICg1i94ftNmFPdLEgTIEa0asDTMoBWDxkM8Rocu9mH3eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911925;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lv1gfWLJBN0crjst2VWDz9xdHoXWBtCdReUsnD94f70=;
-	b=wsr73PtA0L1wgg0IOeYmwaXpVXh6dpwHuVR6LMtr9fGIvJWq5W1gUjJkJPN0+1/Mixs2
-	 lln/nDyLuY2UEgQdojvyHpFex0sZ3UsPBxAzoojianPwozm5hAIuRPiSh34clmS7l7Ekq
-	 OoyOYAaBmab2yG88S+jPyfyAJFqXh8F9ah6L+ZqB5RG1G+B3ygfX/YqOVyMfYn2oO6VYZ
-	 RtWGQmNNm74hyZa0UHnr6bPnMsA0YHqAd7udqhS4wYwWyH1+9lBlRjFNjrtvfnrEO+p3o
-	 96wYpWI7OWEqHDR9/rrbBNuSWJoidLmhzYZiAih3w7tlrt2eyrozUVehk5YhllaYE3A==
+	bh=dxxb64AOpBaPPGy6JOuydNcZveW0XELkl2LhI7TG1Us=;
+	b=l7d0zAdGUwTL5xvb4vztv+Zwoe3zcofK0t5Qju9cElBDYFMbYiaUZ5LFr0rjYuMN/KSq
+	 8rVGeA6GlXhXZYRugg67Nc67eHN9LzO0xM1/+nJv7fyEsLs3c88evn6wwI1CQPSVaLGJ5
+	 t9FcHYiANtElgrCOXkfinpnq2dypsqzGBb2AaaZsuWhWjZr7bBj7Is4i3p+XP16NLZoEu
+	 6OYkORenyOIneKYzcPrYovyUV3ZxxLsnUAW9zjx0/49qttqyY2liKSVT4U/Ybo4wmqZE/
+	 jFeee7apn2++pkZX4F3O0GSRlMyZ34XW1NDr1kbGes0VxF5Y1sOxlqRh5ul432ZtB0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=SeCSq3Nn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b7QPDN6J;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jwgYdq53;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U7PGso3P;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF16606A327
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF16606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DCB606A31D
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DCB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=SeCSq3Nn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b7QPDN6J
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 547FF14001F3
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:09:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 09:09:59 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=jwgYdq53;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U7PGso3P
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id D930DEC0462
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:12:03 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 09:12:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796911799; x=1796998199; bh=lv1gfWLJBN
-	0crjst2VWDz9xdHoXWBtCdReUsnD94f70=; b=SeCSq3NndyU5DAzp0FAnIVKVVV
-	DCkLrs7xJbrJGL8lwdCLnMMe5GbmNLH9f5h5eVQKPsnFNM10Xns149VEqHLrDpPL
-	lZTnU4DtlACbM4WkjExo7UeITS3pk3thQdirhT89dbYoDqOTHJ426bpUoDvsWClq
-	XxrWyBwMPORG9wn5UlmevNDJgV/w9o3C2aJCCjkuiesrHhG0HkS0HrQ/zN4cpgqa
-	TO3RdwKYLd4VtMDrcxcjAIF0ooCk9HLM90bFRQ2QzOSlG8lxEMNrbfw1bjqKcDKW
-	aFcs2uf1TS/3azw+FkgXhDV3gpWPQMQFzCKtxkodqcEBNagZULcbZ+p5itOg==
+	:subject:to:to; s=fm1; t=1796911923; x=1796998323; bh=dxxb64AOpB
+	aPPGy6JOuydNcZveW0XELkl2LhI7TG1Us=; b=jwgYdq53JcZPRP9t7xsZEWgeCZ
+	S4dWqwNeMOQ+4ukPkYb6l9vzHof8BYf+tqKkGLOk1sYC3h/Q/HM/V8imJQKshfO8
+	aAT4lLlsQswV/V57sVhRl5OBxrbI2jr/ecFljcm6bt/RRTApmImXLJ7GpXXi8dFo
+	B6ymAMCPDzi3N3ibYMa6oTiRsf4n2IvCG9CgxEqmv9SCWOcrRKHdH5O6h3CpI5PT
+	ZOxze41gouphiwL1r1pKKufLTbjX8N5eVt0gpyhfNVvIMgiqs2Ahz1xDIpbeo+wm
+	1XCIkcQNvGpt3Ka2CdxwkH2m6d9aVlJLpzVped3zJPFxq0Cy2ZJIC4frdkww==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796911799; x=1796998199; bh=lv1gfWLJBN0crjst2VWDz9xdHoXWBtCdReU
-	snD94f70=; b=b7QPDN6JroFppt4Nm8NVYYzhqulOPb82fTiaoBgrWDqHwTmHlSC
-	i0jzG1ZlKojDpi/GPPTl21fel8B6B4MmA5x+uV4umWP9XOe6UwKN4Q/siq2IPEeP
-	A6qCYKfAjn6Wl7omocp6ylgDxmfooQOPaMmfmaRBzTkf+ONBay2sdvhChRungDZC
-	yD4YCjag2g5VQwhTaeCGmnUVnrBRqOGJ6DDZajUbGV1GBKLUmURytSILMx9RVK1j
-	VekLau6oqa3WDBq1actBRtmCwgkdg8bJJRHp9SVA1ZkbHXBS2Pob8vIb1rj5wlWg
-	54lCz8YlcQvS6OXgzp6PjrP255KwV0AzTUA==
+	1796911923; x=1796998323; bh=dxxb64AOpBaPPGy6JOuydNcZveW0XELkl2L
+	hI7TG1Us=; b=U7PGso3PWae14BtkYlNadsA39p4zG9S4TIQh6EJ4NzaRwGIEpHx
+	ygiTdyb0eDtNq5OmECRcuDkFu0poV06bc45wlRcbThGMvTRE5X9KtaiT4hOnuS+H
+	Lq1lFPOOliTb5mXIZfXy269/8uoyIP33EXbid5FOOk6L4bAfW7IPaFbagyxle+zh
+	Gl9blc/xwbP1pBcPC3s0dXXGEl/AyQWfpj399BJQAVBMDVRUEStsKIS55V49/lbm
+	7yJ2c2YiyKCmMNWhzaHYKajdTAI6aEO+nNkK/ZXLTMWoBkSX3uBRbRcJirbFSGvu
+	YtS8Y6jgXow8AoGg+yd8/z2mnduwYuEaKQQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796911799; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796911923; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Iqd8t7au5o9Aw0jZIGj2WnH/9K9lDuz4zuBzVYCBsHO9Rs8
-	27JE8vGAIKtAgfiIhaiEegM6lY34qOrnVRPJm/wf1RO5R9fwRC1RFGizixwy2oJL
-	t76vVCUczQql8WZIYBfQDXZPslb7/S4U5mnersO7U9qy7JFA6fnIugING8l/SV1g
-	S77RkVbxz9XKWOQQisp28Z6NlibOpn/5cd8q5t2Oyf9KOhcugzG0tTQuZrrLVpR9
-	IJO1R5K5L02bcrU/AfWa91URuM9KZ00maNhPYjzONSGWqkdgA/MHjwvuU+xHPw91
-	akYMCNjCyUOPS/vBSwOyZCAr9X/KDbGbgR8U1SQ==;
+	s=fm1:rsa-sha256:CKSAiyL5bPNN5Eudz8BkJ5D8e1WezbSsZHvPynANjsSb6rF
+	QftmUX6cgK4Ve0RaJnBhDa2BSvsamW19bZAOO7t5kyFB1+PaM2pBgtWVU2r6HXhI
+	FcxB5mll0HiXiUVnDoeaIv0Hjz7pXeeQuA9brXB7URKf2kZADIF3J7DgcRKALWZI
+	GTCYgAE1u2QwSCks9HPNV3rDvFY1h7qwRd0TEX+Kjd4sx5itZnRAYfe9eoKHZXI3
+	7FDwbEzqllTnTDBXDQB198iTLmQ4iDdjr001Mx6plGyz5EOY8gQzlPy6bavznyRo
+	k1v9CReVW3F3H3rujTFhgk9DloYxIKwOAhmDXlA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Alu9E3yULGw6Bd2D/yLWeb2HLfdKdrO/Nze9yCep+/4=:uBOk32DXKHW5LzIK5+0HMDkin4+qRhCubCzEqcsJeac=;
-X-ME-Sender: <xms:trIaa1FbCF9uAWg-UorHduDvWAEFvZk8X-D6x_4l2mxshODia3GulA>
-    <xme:trIaa4K1ZT6r8GxywduEt70_ec9ogvAX2_IigFaB2zivMp8n7Mkcm-CaanfzMOr-p
-    MvKBtI-cx26EXZybXRcgFWOz-V6CBSNcMFZPPXtnZ0lnW808WL9RCAH>
-X-ME-Received: <xmr:trIaaxlKeq_z3eVNtixeLSvvqYxUiy6DaUfhh8TFJaCEyX6ap_u8WPT1HvNylyotCa5cCQ>
-X-ME-Proxy-Cause: dmFkZTFo8EyJahFk4DrthwpB83uo+qz7Ow+g1ppvrmi1pRX72eG18Oy/PwJ67RfSZmK9rc
-    MGO2ceBed6vAHu7zgDNrZ4L/DpK8PjKAjHfHhpGlPUy8yjoBwKUh03eut8J5/2A9WHYLAh
-    dckpkSwog2ijS9IlO/xsAalKSFQ8qfCAeaqr2ywXuedlwMaYfjkXLNGCPOQ/66RDNnOvCT
-    x9V6xTMNQ+/4ofVK90jicZzHGfbQfSUL7fVu1oAiyV5zQt22APk/lcoRbtHk/abPyf4gDl
-    G+n//VfrFwlQkUpPGi8kgTI8SmaufRgKroKq8qWYEml7Lmz2y48nPJ5kkOlSXvx35NhTWj
-    B9J/FNBokkKEEur+Vj0KsBalnQq7FvEvAyKNZnMjHTgCZSVWc1a8WUfPk1DyAOJXRmVZ2c
-    iDj6ku3zlreejBpjHoKATTcIHjXXAp4hZHCJbtQsoawPTEEy2D3HSo5YyRBLLTWdNL2JJH
-    r7HOwaVUOchHBr79C2nWSIfs+tcq/1Y5umF3Gl3+/P1Q3+YCvpV0+VJFU0QO8i9RbkBmHl
-    sWyDR6wOrIyCJzoODmUD8Rh0VK6DiVyFSnONN9ISWSKE1MvDfE+f/u6HyqwYrn0wL8AEOy
-    70uU93X3SZjVjBNIRAq/ROPvmXcBnT/75l4KOrd34c/sipb126SROfGn4YQw
-X-ME-Proxy: <xmx:trIaa4RQRuGz4hi_vsFnsLTSL11tKdrp-Xmei9lXgn2we9mh6wukRg>
-    <xmx:trIaa7Lz4VAPa3aHto0gzMRCdigNdW1q9jacHr1tV98aHev8qivRSg>
-    <xmx:trIaa2CVa5DXzlxp3f_f6o1SQL71uSJONdbiul6q3VQWLtNi5Vu11g>
-    <xmx:trIaa8Bslb0vYNyMtb5FtCCydDX0yv9-U4lDiAJj1Xyh8wGKgzkemA>
-    <xmx:t7Iaa7iC4XaiUNdRK8Yng9JJY-0-xIsZltAizjfsVYh-D44kyw_f3LA_>
+Message-Instance: m=1; h=sha256:6EbbkZAt5qjZuiIHsdQOWXBapXkgaxsvgovd+xySCuk=:6eqeTfwLbeBxt49lBa2jzR8zCVPCVC/Q1A2mwH+agt8=;
+X-ME-Sender: <xms:M7Maa30_etPAHdT5ziVeg2FizLQHQz463gU180q034U8CPKQE7bsAw>
+    <xme:M7Maa8H15qUmunW-WBd25WIfm7-8MnUOQ93eTCd3Ja2XJ0yWN-9qDTzLJvDJygSNW
+    Ht7ZAt12xwo6BjnfwGRmI20uVKYiEH_0aRixho5eifCQgiKz-nF4A>
+X-ME-Received: <xmr:M7Maa1j_VkSfSePtHu8itQw0J6e3LDdtuf8i-aZuTrrzK3faSaLGz-gEcrmAcQkvGlNe4g>
+X-ME-Proxy-Cause: dmFkZTEF+1iRu0t7jr5hQD6hzcxT2G4gmMSckI6KEwmmBVeS7Vz28nmGBu0/gtTBaIriRR
+    XfuPM+857E1yuaRPLsMJP2H8twgm1v+4zBbvwNnl7GyicyPweokRmwwU1q5Ih8K+G7d9o6
+    MUUYLj7ImQnsvaLF0TVoBqBorsoCZZb/xvRZ/IeskNfXzfr7k45dibtCcZF+ydY83e7xhY
+    7cdnMXHvxunkHsWTNuW2dyNgYXImMwjm4tyZm8OOn5sI4fFza4xSwkMtb4ONuYFcUU3Frc
+    bBE5IhYeEXsohS6v7Fi6qUIk9RBh9jJDEsBES4TOj2U3sy+cVbZAixohBM5izYG+ESP2JR
+    3QB8o1Pt+z0g6WviUitm5gyYiG74uie9gkl/uJQhmCH5WUyHfbK4C85cNQ9wWVIEf+wpY6
+    xyArt0ANRKX86r7oeW661Ul00Wb4I8zCFE2wdqk3eDV+0sfwGpToBWDjG4s9B4YctEA1h5
+    qGU+KQP1XMvDCBPjh/NsJbzlcQfp4th+sxpW3Bahai7mPC2MAQr48cYazP+x26UBe3i5dg
+    Xnnxt7gNuc+bqOtkvSYN4DyMdnzWhncwNmfvGFx/UJL25LCZYwJVcYDlAlCNsqBHrvvtAq
+    QPq1mTBZxp/UerhuVURva/cECpts3ebuW23tDuWwMuC/D2Z1rv0vzsF05EXA
+X-ME-Proxy: <xmx:M7Maa38Rbh8FZDdaNsn2WIKh699Y6txCV1uKbHbuzDPwnvrSrrDD3w>
+    <xmx:M7Maa8oKcHLsGzSEoprjyUDHD4cVu25pzorEJNiQ-cY-9SKS7jHFdw>
+    <xmx:M7Maa2__NR8r3CHNnN3ChZrNR5K4vUBkh4gbgzj90py3__87FqwTdg>
+    <xmx:M7MaawUvZGUQ6F0Ee5Xi30jkz3zEtHSIHLsC6WKcUF3aAUzYoofXNA>
+    <xmx:M7Maa0kqcJZ6NZNA5T-4Q_tS8Irve_JBfVpFP7MLAqA6vgz8G-FLhfsv>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 09:09:57 -0500 (EST)
+ 10 Dec 2026 09:12:03 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 597dfd90 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 14:09:55 +0000 (UTC)
-Date: Thu, 10 Dec 2026 15:09:50 +0100
+	by mail (OpenSMTPD) with ESMTPSA id b66b2ab0 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 14:12:01 +0000 (UTC)
+Date: Thu, 10 Dec 2026 15:11:56 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: phillip.wood@dunelm.org.uk
-Cc: Harald Nordgren <haraldnordgren@gmail.com>,
-	Alessio Attilio <attilio.alessio@protonmail.com>,
-	git@vger.kernel.org
-Subject: Re: [PATCH 0/2] ci: make Ubuntu container dependency setup reliable
-Message-ID: <axqyrmr5IFwE7Ju2@pks.im>
-References: <7b6fda0e-f666-49d0-b1ab-55089c7b4a48@gmail.com>
- <20261209173026.240-1-haraldnordgren@gmail.com>
- <7a1214f5-2dae-47c2-ae12-9ff807beef30@gmail.com>
+To: Rezanur Rahman Tomal <tomal5085@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: Question about test coverage for git init object storage format
+ precedence
+Message-ID: <axqzLCci_ZhpcTqR@pks.im>
+References: <CAJViUnENuU0xPbtP9QeNfLa7XQX1r-vYb+5aHHULep3qxx0hEQ@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,32 +125,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <7a1214f5-2dae-47c2-ae12-9ff807beef30@gmail.com>
+In-Reply-To: <CAJViUnENuU0xPbtP9QeNfLa7XQX1r-vYb+5aHHULep3qxx0hEQ@mail.gmail.com>
 
-On Thu, Dec 10, 2026 at 11:07:12AM +0000, Phillip Wood wrote:
-> Hi Harald
+On Thu, Dec 10, 2026 at 07:46:38PM +0600, Rezanur Rahman Tomal wrote:
+> Hi,
 > 
-> On 09/12/2026 17:30, Harald Nordgren wrote:
-> > On 09/12/2026 14:39, Phillip Wood wrote:
-> > > I'm confused by this. The jobs that use the Ubuntu rolling images seem
-> > > to be installing packages just fine (see [1] for example). What problem
-> > > is this patch series trying to solve?
-> > 
-> > Today linux-meson, linux-breaking-changes and linux-feature-testbed failed for me while installing dependencies, with a 404 for libcups2t64 from security.ubuntu.com:
-> > 
-> > https://github.com/git/git/actions/runs/48330935581
+> I'm studying Git's git init implementation and its tests, and I
+> noticed a possible test-coverage gap around object storage format
+> precedence.
 > 
-> Thanks for the link. I wonder what happened in the couple of hours between
-> the job I linked to and this patch being sent. It is strange that we
-> successfully download and install packages from http://archive.ubuntu.com
-> but not http://security.ubuntu.com. Looking at the CI runs overnight [1]
-> this problem seems to have resolved itself.
+> The existing tests in t/t0001-init.sh cover several precedence
+> relationships, including:
+> 
+> --object-storage-format overriding GIT_OBJECT_STORAGE_FORMAT
+> GIT_OBJECT_STORAGE_FORMAT overriding
+> GIT_DEFAULT_OBJECT_STORAGE_FORMAT
+> The init.defaultObjectStorageFormat configuration setting
+> 
+> However, I couldn't find a test that directly checks whether an
+> explicit --object-storage-format option overrides
+> init.defaultObjectStorageFormat.
+> 
+> The documented precedence indicates that the command-line option
+> should take priority over the configuration setting.
+> 
+> Would adding a focused test for this specific combination be useful,
+> or do you think the existing tests already provide sufficient
+> coverage?
 
-Yeah, probably just an infrastructure fluke at GitHub or Ubuntu. In any
-case, I'd say it doesn't make sense to add complexity to protect against
-such hiccups. But as far as I can see this patch series is basically
-superseded anyway by the patches at [1]?
+I don't think it's really worth it -- we already have a bunch of other
+tests checking for precedence here, which is probably good enough for
+now.
+
+Thanks!
 
 Patrick
-
-[1]: pull.2514.v3.git.git.1796750091.gitgitgadget@gmail.com
