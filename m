@@ -1,118 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912614;
-	b=joF77IB7hgKnghRqMF8mTzEAiabOHCNXq1mP7m8fzJy5tv9hLwwJ3cjs/V09aDQVbuVj
-	 jkutaiYb/QD+cIUdMcku371eqCRzpUdPKlYq5biO6gpmpgvDvKla/I6IilqIgVI0KV/uo
-	 i+NdZjiT5xKQwqXVaR62xdcQtFJ+A6Pg85orxeaF5csa9vxeI2Kb80tDnAModuicQQ9X+
-	 98Fkhd9elwi3FPTN88Jp48x7Nir7TyE+ngdbJBISF/9EIN/COxhVTFl1RSbZh0Hp6EjXE
-	 CPtZOAuSnIGbCiOku4P3C4OvyfvWA6TUbLJRN7UQoPRj8p6ckwn59xMdBF7eMVE02ew==
+	t=1796913590;
+	b=X7qECK+9W9Y9vppZoVaRqo1GY3bggLiy0yrVT3Ya8DqUpGmlnic4rSkOcTd45AEmfbeD
+	 lcOUmtScMA3KG6EF21lvV/75Q/rD+jMwaA+WmHHXSAARKmhoHdhdW80nmMvWeKVe7gWq5
+	 5/vUzFUuf+wEZ4VIHg/4DKK6S/RJrNYifmN0vmygCkRgr3FNTnM2uTbF29MFum/moXJBG
+	 Ntp0ivPeudSbtWfRjFipuMFCz3gWh7D/IDDsCqMfEtrUDecDddUltbFuTA983aOcGVStv
+	 gkrlvxvef+h+QxFsPLbZwC1wfKJcJI+x4QNvl/7bK+lzeX7Wq/PNLIzJno37YfYXHKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912614;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rdWv62Kcwp79NFwGkM+QWKEUAAlTHutCcPoy1Nj/zcA=;
-	b=IhPXqqmmyjoNaclhKmn0matyHa7q7Po0GNA9bFzBkstrPZomyhGfsJ0pBY1fAqCxLHRB
-	 hA2s8PPfFI2lgNvQKjOLR+o3KPZGGk9YLqwR05W4+8Oh8C+GhnlqDP4tfZTgMRkQr5ryj
-	 BhNeHUAFqjJoTI5Nu/jGfr1heU4LKuqv/NYuTJXlciIx7sT1SCfKoLVdsiwFBuat7Ara5
-	 KE9gBQvj4pta9dKSnYSOO5HT6cGwILyQcYIVEiIfq40zGQDdPgBoPVGy+1OMH9vJjEAq5
-	 ZRokR7PfMV/NGudB9+QNtp/BHpCovzmgW7C3EHn1GLL+5nkNlIBd0cIsOhgT4+wmzJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913590;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n7kV+kCg5Sdw3cc5H99+to6dvB5iqZePPce+HASg9co=;
+	b=pgs/4VTbUvQ2MJsTyHmbZOFSlDTl/GDVd85/kqkwK7bzoOmDMTfnX9odn3w1i4FBF7So
+	 j0Fu68Ow72hphCIfRXLnkvCGUXYXkNDrWchq/ddSQKVbcTgzmOXpCkIGus6xARtG5jfJL
+	 +jFnf+thEtmj21pizqyiGve4gyIwd3ZvSAcj/ksF516SdhrwbvI1aFl7I0HOi1jXzPtIt
+	 fRcQMdBjt0OJL6THvaSuGZO42eAeQnvxqOL2kF7UbTmjv8P01cYLzAeARuDn6TqBL4efn
+	 kuQVlBCZfP6YCHx2bGd0ggTeH/SlDypclpaIlXZw7bETFz0iGDMwyqiP3ZBiRebPhrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=PmSRp1iJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Lbh7f8nb;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKf1YlF8;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EAD606A33C
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EAD606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AA0606A32E
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16AA0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=PmSRp1iJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Lbh7f8nb
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 84E28EC03EF
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:23:33 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Thu, 10 Dec 2026 09:23:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796912613; x=1796999013; bh=rdWv62Kcwp
-	79NFwGkM+QWKEUAAlTHutCcPoy1Nj/zcA=; b=PmSRp1iJKtf/1+ZYOcNAoCzyWm
-	9oEcqiT6faKXtxPEuG5Aw0otnIuENr0WDzHX8bRGPApPbNVVN8R/tMskLtSZfefo
-	CVrD84iXJd68rqvTPJCame4o5lgLwNN5yGN6VIcAINtR4GOru5Utho7vYFs2asoC
-	I7sNayjmbDPg8CQXj5kJStTFyZXKHI5aRs5IrLkXRGygZVEUdocEGrtdluGhy1Lf
-	zzoKQ4I40G0/0nKZpmrL13prodS7yublrjgTFrQWdy1sbbxvFXx8aekTPiKZN5IP
-	hXiPsVsp+Ydj9vyf8HfZp1qGIqA0cqQQ8UuGV0w5wxWCj7m0UTdG63SRt0lQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796912613; x=1796999013; bh=rdWv62Kcwp79NFwGkM+QWKEUAAlTHutCcPo
-	y1Nj/zcA=; b=Lbh7f8nbgiGNtYkmWfEnqBGeLuhhED359I4BaEfyLydQixlBxHt
-	W49h7kgLqrF8LNyzEfFskABmubNGD7MftWWJKAosC7kK7TQQhmdevEgI1yHO+8O3
-	mfCHqjaIBCcfiH/0Pe4XwOMjChcgP24yt77jAgQAoaRcHEuwSNJ/ZQQFTTUUwE55
-	fL9aEMolvkykiqF80DRRcWpc9mHb0rns8eM7ooLgglcQd8jeZnlrle2G6QftTwEH
-	nQXy5mwQuZ4eY62AD3qj04uV5k0KyBwUFr6WADmTziiroMZ32sSK8HlASP0dRwo1
-	n4zX+KJyBSK/ijPl6AkZmnJB4dV40JA3xww==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796912613; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:rUGfjQWaUSE1xVm+shHDMiQd8ctVosmt3+iEVzb8wXerJmW
-	cedQaRftzOQ8+MJLlxPfVwE0cPlFEJ3B6UjIP+9QWlD/D5D3Ojzl3+vGgPiK+3Nm
-	hnnV2ArNKVfoOLqfVRWblR6ktTAgZ2ZE0euL0FUbYh7CZiNgdDwvBAaDNsodJTLd
-	DTgZoxBlt1oXSe2BO65yjnR+eayCN87xWuUf6hQv3wPjAZHWBfsB7sE10ECW1x+D
-	Y+LSyy/t67rs22iqNaR6XJkxQaJjsrw1H0iPNUkVA0hNhjXiKE0JHOAY5UAsIDeD
-	g7nEkviuDgpc8YGk1t3QqI0TdJzblL6CSuxc0xA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:XWufKYDi6qtiyKJ8rHv7WoeqoNObC8lyFsfqU1xQEwk=:UVvb3bR2ieYlp7B/QrUol26L82u1Ad7gQH5KyikokeA=;
-X-ME-Sender: <xms:5bUaa0B4eyD3xd6cJn3eoKgHpaKB0Zp_ue0bPjWHYD1VLmUyAxAUYA>
-    <xme:5bUaa8hSL_bnK3l2wKYMvhE1SnBxMQH1csQ0mQx5eQahCQjUP5ZNZ4Un0KechToMk
-    EuF7frUobCk8Aj-EFfqHWWe9z8qgdOo8qSwrwjXndSACm6cv0pX1SM>
-X-ME-Received: <xmr:5bUaa1PlLkt9H-zeHJOh_ih_oRCykVf3c-uDuvcbBPyoL8EvwGQ3kubPQ5PnELkB8d8AcQ>
-X-ME-Proxy-Cause: dmFkZTE1ZuN/fAvLhUYeCLFQxpEPEOPevf4SrWXhM4zfPV8HnaiuhJ9+kV3mHhmN5CyhQm
-    zkscLcaMBusimr05h1aH+9TaTDYrcFPW+0FRTQNlspsXElQQR8hRkavqaEXHQ88O+1yDJN
-    vLBfduBshHUKtB7c9Qd2mdkcOGH4jUbq6/JqhY2mC/CJXf96jjC8HcL4kqjvUPbjnSU5y8
-    30Gi8fqZX4B/jtmcyLSgxpHYqM03bzjUiGso9XJtqGVs/cySCtJZUdUrzf4T5a4LOTASaC
-    0yfx5stm6/F6eYnnkHIW0VLja32RkjxIN0SezUFyeY7ykBkKfQt2sP7B6RPJ/vphaHCXEe
-    5Y8yEeSlv1WEHDgrt63rz8jBP+2S0QrOzmavRCDPUmKPYlFklRRGlqb3vpZhfFwjBzRVFb
-    oXis1MjgZ8PaVKw69s173QQovVmcVWThyF6g/fcNYBK0V82cxkLXA6KeIKlWaHUKB7uTms
-    WfydMkyFOvZglBlHc0IyKdJJg5i6cMCoVs+j05ANGIVcXgOxSwdNiv3HK9SbaH/cmi8YSY
-    Pww+LNJwj2ncGXgpUYx/YzeA0pPsoRF1eeEnrF7X+jojvyCWMkgs3SLj832mW7/OhkW9fs
-    oVHW0AUM47PYAvssISDmyO/yd5Brdk8ftwdjsvgo48/Txn2x+EoSaepgVEZQ
-X-ME-Proxy: <xmx:5bUaa15_Xq8OrhG8mdWzr8gS5RSa5oZ3XBTI62aGcP3bKVNRErqgBw>
-    <xmx:5bUaa70sGWqq2Q6EOV555ySOUMaUEDw__2hpo0jRmL3BTCM_8zw0gQ>
-    <xmx:5bUaa-bFvYza2b3C2cyL5DIIFoZimQowhFWYy3a9Y1GYBOE0KxFDUw>
-    <xmx:5bUaa7CZNiwzB1SIbIPfuFV0VNqjYk725aLh2DpEno7zc7xykpdNTg>
-    <xmx:5bUaazEw1F-1VY9TDQntE0KAXukAUYWeAqzBbwSKrqHsYSAKLe7X9fYx>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 09:23:32 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 1afacf5d (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 14:23:31 +0000 (UTC)
-Date: Thu, 10 Dec 2026 15:23:26 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: "m.vanderwijden@live.de" <m.vanderwijden@live.de>
-Cc: git@vger.kernel.org
-Subject: Re: [BUG] upload-pack: v2 aborts on a 0002 packet from the client
-Message-ID: <axq13tWbLOlAjuJp@pks.im>
-References: <GV2PR08MB9208C11D56D9FAD873E2F65A91562@GV2PR08MB9208.eurprd08.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKf1YlF8
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38747f42472so3505790eec.0
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 06:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796913589; x=1797518389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n7kV+kCg5Sdw3cc5H99+to6dvB5iqZePPce+HASg9co=;
+        b=NKf1YlF8CsPFffN4l6rVOiwTk14rDfH8xsZ4VTkCdD+4xsrIUbmn7IUzAC6S6AKYX2
+         WtK5adsKtxSrOY4ebLJHOO2C9SwKGSBhoJXE6uluj/UB2qCZlSiMdrhF+ouAF5qQwpDO
+         PwSCvUx0Bvx/4xwBqWcphnol9rXfUzQNem40HHmfCXO/5A3SUljnbPFhZ5AqE6ysZlKR
+         UDRomyJql2I5ppIcZq+/wmAxN7PqkKLfzSQaBNN3tG4Vkyjo1D/lrA3zNOBeAxBwgaLc
+         hV5LtDI9QR1kMDgx3u2bFw7jUOgj4jUjDM3/Po/mrZZfQRO/JcGYyvl3TSi14f2hfgLS
+         osSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796913589; x=1797518389;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n7kV+kCg5Sdw3cc5H99+to6dvB5iqZePPce+HASg9co=;
+        b=g1Mnq25zGei1BFe3hYJnMBYD42aaJPv4PkAMNc+oGeK3I7NeDNYZPcUBaPKJ+0e6Oy
+         klFX12+h9NzhYH4itjUNgXriBke1kRTk/CiuseOeNsh3EBq+G0e6ROSjCf8PFG4E/ufL
+         wUIeb3JFZg11NEgwHOujFnKbVR73O2/LLCUL4PhC86JRay56lfMEW/fiL0dfhGJ8EgLc
+         batxULelJpsLQRb6AhvMrA6aOalRfxVQG7Tr9b1aARsDJhQXDAXfeSWya3PU5vl0NFmd
+         VBrfchORCp+0OgJWunLH1vYrKCm/DlMKMwuPDH10rfYk8JU0PkjwcyNviuNOc+MlE1E5
+         4kzg==
+X-Gm-Message-State: APuU4Z+lJ5xuTujB8TZdyT30nkT1rKHgf/ihG39+QBFgr9A9g8WHCNEd
+	cwwGwgbt+sobGcWzDHDIiCVN7QSUhG7CqbG/h48J3vFANZaJUCvoX2mZ0kfAIDye
+X-Gm-Gg: AZFdTZeKFn2NairL2wOAZEyT3aJzfdk6PB7zUekG70mT44PAExJA6wMaDC3bUFZRYN2
+	Xlr9J8KpKp+XxEI9dN2+TbTO/9e2Jouyt/xBiZbSkSuZDgfFyf9pPPocV8AEGJ+sVwALP1UIoP8
+	hrM/nGnUpDYlTSSd2hnPdGCbpqgPIF6s3o6uJHZDtj0crUgwO/sdg2Le3VPDhH8fokQamMbpMaN
+	wyAC2OuIKXz5VZQzJSUU3uYYNgs8zetZK9sM92lu7XaAiPykmO26G9KuLFOpI8/dgG0hzZ0IIzb
+	Rk+9gXEi8qpIa1y5I8OvHzywuT3YP13PF7W4AZuEQR8fd6yJ5aasfbIWdCx84MniZAbMqEZX+To
+	PG/jSjxB5nA1bXx3Kc+wII1BL1tPvHUQt1J22mF+rnjy1dWieTZMYM5NsUHE9+PuBRXd/L0IfsS
+	Xz6fTNZBAlR3Duz0Z62cmyvLJdqeQrTXSi9WS4KKuTug2NqyvfWGLJFKZnbhAMF6mH0tPk1NtwO
+	D1eoLxxoaF2JBVmcnkKRRON87Inl9KIS+UnX12FJjZ6D0eFEM+vKRoM5Mjpo25zecNZUt8EgfKv
+	FBVdwCithSEqUqiYNXy+jjif0KVB
+X-Received: by 2002:a05:7022:1715:b0:1b5:c8be:5dd8 with SMTP id a92af1059eb24-1b5fe8ccbf6mr4980042c88.38.1796913588949;
+        Thu, 10 Dec 2026 06:39:48 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm18613705c88.11.2026.12.10.06.39.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:39:48 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Jacob Keller <jacob.keller@gmail.com>,
+	Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: [PATCH v2 0/4] clone, fetch: reject a negative --jobs
+Date: Thu, 10 Dec 2026 20:09:34 +0530
+Message-ID: <20261210143938.1453845-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261202171328.805150-1-agab0323@gmail.com>
+References: <20261202171328.805150-1-agab0323@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,43 +98,161 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <GV2PR08MB9208C11D56D9FAD873E2F65A91562@GV2PR08MB9208.eurprd08.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 11:54:21PM +0100, m.vanderwijden@live.de wrote:
-> What did you do before the bug happened? 
-> 
-> $ printf '0002' | GIT_PROTOCOL=version=2 git upload-pack --stateless-rpc repo 
-> 
-> What did you expect to happen?
-> die() with a clear message
-> 
-> What happened instead? (Actual behavior)
-> BUG: serve.c:318: unexpected response end packet
-> Aborted, exit 134
-> 
-> What's different between what you expected and what actually happened?
-> 0002 should behave like all the other invalid cases
+In v1 [1], "git clone" and "git fetch" each got their own copy of a
+callback that rejects a negative --jobs. Following Junio's suggestion
+[2], v2 adds OPT_JOBS() to the parse-options API instead and uses it
+for both, and also for "git submodule update --jobs", which had its
+own check after parsing.
 
-Yeah, this indeed shouldn't be a call to `BUG()`. I guess a fix could be
-as simple as this, which roughly matches "remote-curl.c":
+As discussed in [3], OPT_JOBS() stores an int. The callers keep -1 to
+mean that --jobs was not given, and the parser rejects a negative
+value. Junio asked there how many code paths would have to be
+converted for an unsigned int. The number of jobs is kept in an int
+all the way from the command line and the configuration to the
+run-command API, in clone, fetch, submodule--helper, submodule.c and
+submodule-config.c.
 
-diff --git a/serve.c b/serve.c
-index 1b4369fb683..f9468550ea8 100644
---- a/serve.c
-+++ b/serve.c
-@@ -342,7 +342,7 @@ static int process_request(struct repository *r)
- 			state = PROCESS_REQUEST_DONE;
- 			break;
- 		case PACKET_READ_RESPONSE_END:
--			BUG("unexpected response end packet");
-+			die("unexpected response end packet");
- 		}
- 	}
+"git hook run --jobs" is left alone. Like "hook.jobs", it takes -1 to
+mean the number of CPUs, and it already rejects other negative values.
 
-Would you maybe want to try to turn this into a patch?
+Changes since v1:
 
-Thanks for your report!
+ - 1/4 is new: OPT_JOBS(), with its callback in parse-options-cb.c,
+   documentation, and tests in t0040.
+ - 2/4 and 3/4 use OPT_JOBS() instead of their own copies of the
+   callback. Apart from the sentence that says so, their messages and
+   tests are the same as in v1.
+ - 4/4 is new: "git submodule update --jobs" uses OPT_JOBS() too, and
+   its check after parsing goes away. A negative value now makes it
+   exit with 129 instead of 128.
 
-Patrick
+This is not a fix for a regression in 2.98, so it can wait until after
+the release. Thanks to Patrick and Junio for the review.
+
+[1] https://lore.kernel.org/git/20261202171328.805150-1-agab0323@gmail.com/
+[2] https://lore.kernel.org/git/xmqq8q22gget.fsf@gitster.g/
+[3] https://lore.kernel.org/git/xmqqpkvc1xso.fsf@gitster.g/
+
+Abhishek Agarwal (4):
+  parse-options: add OPT_JOBS()
+  clone: reject a negative --jobs before cloning
+  fetch: reject a negative --jobs
+  submodule--helper: use OPT_JOBS() for "update --jobs"
+
+ .../technical/api-parse-options.adoc          |  8 ++++
+ builtin/clone.c                               |  4 +-
+ builtin/fetch.c                               |  4 +-
+ builtin/submodule--helper.c                   |  6 +--
+ parse-options-cb.c                            | 31 ++++++++++++++
+ parse-options.h                               | 10 +++++
+ t/helper/test-parse-options.c                 |  3 ++
+ t/t0040-parse-options.sh                      | 40 +++++++++++++++++++
+ t/t5514-fetch-multiple.sh                     |  8 ++++
+ t/t7406-submodule-update.sh                   | 10 +++++
+ 10 files changed, 116 insertions(+), 8 deletions(-)
+
+Range-diff against v1:
+-:  ---------- > 1:  c036a5a1a8 parse-options: add OPT_JOBS()
+1:  c020c16893 ! 2:  c8888f7dbe clone: reject a negative --jobs before cloning
+    @@ Commit message
+         cloned, so the user waits for the whole clone and is left with one
+         whose submodules are not checked out.
+     
+    -    Parse the option with a callback that rejects a negative value, like
+    +    Parse the option with OPT_JOBS(), which rejects a negative value, like
+         "git submodule update --jobs" and "submodule.fetchJobs" already do.
+         The error now comes before anything is cloned, and -1 can again only
+         mean that the option was not given. "--no-jobs" still means the same
+    @@ Commit message
+         Reported-by: Junio C Hamano <gitster@pobox.com>
+     
+      ## builtin/clone.c ##
+    -@@ builtin/clone.c: static int recurse_submodules_cb(const struct option *opt,
+    - 	return 0;
+    - }
+    - 
+    -+static int parse_jobs_cb(const struct option *opt, const char *arg, int unset)
+    -+{
+    -+	int *jobs = opt->value;
+    -+
+    -+	if (unset)
+    -+		*jobs = 0;
+    -+	else if (!git_parse_int(arg, jobs))
+    -+		return error(_("invalid value for '%s': '%s'"), "--jobs", arg);
+    -+	else if (*jobs < 0)
+    -+		return error(_("'%s' cannot be negative"), "--jobs");
+    -+	return 0;
+    -+}
+    -+
+    - static const char *get_repo_path_1(struct strbuf *path, int *is_bundle)
+    - {
+    - 	static const char *suffix[] = { "/.git", "", ".git/.git", ".git" };
+     @@ builtin/clone.c: int cmd_clone(int argc,
+      			.defval = (intptr_t)".",
+      		},
+      		OPT_ALIAS(0, "recursive", "recurse-submodules"),
+     -		OPT_INTEGER('j', "jobs", &max_jobs,
+     -			    N_("number of submodules cloned in parallel")),
+    -+		OPT_CALLBACK('j', "jobs", &max_jobs, N_("n"),
+    -+			     N_("number of submodules cloned in parallel"),
+    -+			     parse_jobs_cb),
+    ++		OPT_JOBS('j', "jobs", &max_jobs,
+    ++			 N_("number of submodules cloned in parallel")),
+      		OPT_STRING(0, "template", &option_template, N_("template-directory"),
+      			   N_("directory from which templates will be used")),
+      		OPT_STRING_LIST(0, "reference", &option_required_reference, N_("repo"),
+2:  444ad4b699 ! 3:  8b37174325 fetch: reject a negative --jobs
+    @@ Commit message
+         value. "git pull" passes "--jobs" on to "git fetch" and behaves the
+         same way.
+     
+    -    Parse the option with the same callback the previous commit added to
+    -    "git clone", so that a negative value is rejected while the command
+    -    line is parsed. "--no-jobs" still means the same as "--jobs=0".
+    +    Parse the option with OPT_JOBS(), as "git clone" now does, so that a
+    +    negative value is rejected while the command line is parsed.
+    +    "--no-jobs" still means the same as "--jobs=0".
+     
+      ## builtin/fetch.c ##
+    -@@ builtin/fetch.c: static int parse_refmap_arg(const struct option *opt, const char *arg, int unset
+    - 	return 0;
+    - }
+    - 
+    -+static int parse_jobs_cb(const struct option *opt, const char *arg, int unset)
+    -+{
+    -+	int *jobs = opt->value;
+    -+
+    -+	if (unset)
+    -+		*jobs = 0;
+    -+	else if (!git_parse_int(arg, jobs))
+    -+		return error(_("invalid value for '%s': '%s'"), "--jobs", arg);
+    -+	else if (*jobs < 0)
+    -+		return error(_("'%s' cannot be negative"), "--jobs");
+    -+	return 0;
+    -+}
+    -+
+    - static void unlock_pack(unsigned int flags)
+    - {
+    - 	if (gtransport)
+     @@ builtin/fetch.c: int cmd_fetch(int argc,
+      			    N_("fetch all tags and associated objects"), TAGS_SET),
+      		OPT_SET_INT('n', NULL, &tags,
+      			    N_("do not fetch all tags (--no-tags)"), TAGS_UNSET),
+     -		OPT_INTEGER('j', "jobs", &max_jobs,
+     -			    N_("number of submodules fetched in parallel")),
+    -+		OPT_CALLBACK('j', "jobs", &max_jobs, N_("n"),
+    -+			     N_("number of submodules fetched in parallel"),
+    -+			     parse_jobs_cb),
+    ++		OPT_JOBS('j', "jobs", &max_jobs,
+    ++			 N_("number of submodules fetched in parallel")),
+      		OPT_BOOL(0, "prefetch", &prefetch,
+      			 N_("modify the refspec to place all refs within refs/prefetch/")),
+      		OPT_BOOL('p', "prune", &prune,
+-:  ---------- > 4:  b00ac86791 submodule--helper: use OPT_JOBS() for "update --jobs"
+
+base-commit: effcdde351a5f37d13f21ce6d2af9c61f156cfe6
+-- 
+2.56.0
+
