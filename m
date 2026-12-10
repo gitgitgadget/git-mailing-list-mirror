@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908405;
-	b=s6NHR3F5viCzNXPCpORO9evuxjg7cwXY0unZFIoEu+nfvqCg4cTFuAH9u4uYIN5UkaAt
-	 ya+NN//Jv21JExQ7dWPJhkYyrMg1YmHltRaNEeFCGVj1c7EX2xqmItgjYgHTrys3vlodp
-	 aMCCHTcXYRQJvhmlk9oLsEAYmYAfmTeCcK7cugoMMFNcDiGzw9Eu9Ov+cGiEBIkxBkAv6
-	 LNwtCfYHokaWvfuDxakEZwwF980/+lZcYCae1DYzNXYNP7/0ij996Tya6xjr7HPRQREzP
-	 GVPw8V5652WmIgakKk0w60Y19OEo0BshkRuuficV7H68IoTCCoYHuEVvTF//D5lsCYw==
+	t=1796908406;
+	b=G0VwMKq5WYL+Ycxf9+JOXj3QpP0DeLtJ2Pv73DpeDma08zhMm/0BfZSiSJUjZXNnTfHM
+	 wxhtcweEHdgsYdvKqkYB+aPvoJgjnFDhijrWe3qSky6upP13UTBj6GM8I9joJB4JjHF9/
+	 BIiG3RLrvmntS4kbBa0WBW0sVuGE+OuL4P6lFFR+/ihEgmxjll/jw72zZIxPg8gKjorgI
+	 +IjDjivNuWqWWwt/yhvsReon7jXTGdxjuaAWjxTQ1JiaVEdxd+aWx8ryyp0U8JBQkT3tC
+	 Mo6AdFim6mvowsc0m+TmDpc+gODwWbgRtep7hob5JHywySvCDoz78qCInGL2Lsw+/Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lqv0W2GkQxEWnxNwZ6kGND9GnTlv84JEEOLOAZIHs6Y=;
-	b=4koIKdjGPJ42KCaQVWhKgG0Ew7ZjpOXN51DrTHrseSr+RL3AQpLYAJxCkCSz1/IM21Jk
-	 +XTM5WKmBV4ZdMo8FcfNcJPMe7Frc0qHu3vGiPvvtUNYje5MGu8Zwyd3XirDFL2sTLDJl
-	 xvRYst8jlndajIAAX+39aCuGpjHx6Tbg+q31TQpZI1PGa9pAmmsT2uKoZfLzU6+l3ia5x
-	 ldH/OjJplcP8DxsaXNl90ubHcVEeAn+kd7OV5YhLl75VNKusxwssEuRIHnBfpv72U3laB
-	 mc1jYXr0604ZzCLsKns7ZHMSoUrrQ7n6ekSZejjV9htkUPM4ii1/3PGi9uN4bJOGNkg==
+	bh=RdhOp58FArlUU4YIfrnMPht5mFwPOSVdT89PQ2fD7og=;
+	b=pEWZL+3T1r/CE782+69Slw2tmrMpPlmO3L6m83CK9RkB6BfPiWRCtvq48eaZpgaTB2pc
+	 UeDFhGkulb7z9Ck/32cLfE59+7usxBGUQ0dGMSV3AgAmPYUmPL4UxaHnAT7QZSlnph9Hv
+	 r/uKTLFImsOeFJmnqqaeOmKdKeUdNesAp/84p4eykK13hXFd06eX+5nJKldR2jztEigUZ
+	 t+tjHyN38900GhRlmOjvgzgVvcyk+wtooBSSRqUkTEU7JYeUBwb+DVJWWUXeEXjrPHKGP
+	 rYRWYiwO0HXrEeEJ2FnmzifW+4nmaBffYjmbAa51M0VXBt7vCFpgo4g6coFlZdkK0RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apJZl45X;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dc+zc6ia;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACE7606A6BE
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACE7606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F53760A260F
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:13:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F53760A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apJZl45X
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3869f03af6aso1055655eec.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 05:13:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dc+zc6ia
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386c336eab8so1017025eec.0
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 05:13:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908404; x=1797513204; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796908405; x=1797513205; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lqv0W2GkQxEWnxNwZ6kGND9GnTlv84JEEOLOAZIHs6Y=;
-        b=apJZl45X1IgwFOyEwl2G7lonvydRdfJ8c2JV4zUG9nT4F1HOhRUwzFVqoxPhO2lyzp
-         932L+GyXxFMbqHSoFPWe+jgItCCnTTGXzxzZnz2hKn8d/tNANiH+GuUEl2oO08V9x1SG
-         efTVVNsBYFZmlkAsd4O1SygsWPfjITrderzSkrluPXQnp52/PkhfQj8Muk0BbeGF23OY
-         mWVZH7in8CKbUVbJYZNUbHDywZmV3Ac58bLwoiEmXKwKDyJBLRym20DE85XwyBTF4A9S
-         VT89v04o0+YfOPTk4eDWcTghZdAgxtyoP6fcbkHITuUESRRjO7Okm1X+ufZN/mnhSk9U
-         48sw==
+        bh=RdhOp58FArlUU4YIfrnMPht5mFwPOSVdT89PQ2fD7og=;
+        b=Dc+zc6iat7rpQLOxMNRkH6/N19R3Ubs1Jw81fkbs3eHxUqETaSZkj7LhQZ27wysExn
+         BME6c/guoaPjeoAXzji9q2RxfJf5MmJgLT267esi2CbgVLAz87p63HJXnnFwznlAaSrd
+         L0wO89l+4HLm3n7k80ZwuLwvoftJXTArUvyq4lZhSCKTlMx6VpbtAG1IHDJhD3M0Le9N
+         OYghzZirZFutMdDVDiYx1D389FUL72uwwDWjKTX5ddMj+gZDsWjdJagbS6oG371dSb7i
+         EDgymGZt3nRzU5dzoO91SXbaXHjAsb7qI4Xh/u89sTRXO9pHG/GpG3YHN+NE/m8Kows7
+         6TYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908404; x=1797513204;
+        d=1e100.net; s=20260707; t=1796908405; x=1797513205;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lqv0W2GkQxEWnxNwZ6kGND9GnTlv84JEEOLOAZIHs6Y=;
-        b=eAWl3SavmQ4xVNHT4wK5eU+jBqdmuBEPkOCxS89Uxi9NgQOjSuYsbKbHJo9+QxAZh6
-         sWjkinXMiMrhR7zUvsjX/1lqnS0kaGbHlfSr+zmNXivKdkb388VVxHbxSmUAuHc2cDLi
-         V+KSJdMLn8RYGDUylNpHThVRA3n129BnyQ8uOwvT7RtJWwzUGkbz+5uwyjO8ycweTLCT
-         amzWH6fQPiND3L1iXNPG5clapi+2Nnx6QwkICuDEyCxiHzv31y6eiT91JJ8cji+p5Psj
-         VnreYqcPtvBqaiRH8UqcFZsTPKebvgD5M10FC8x0JjtomVKRKqJ8SFgoI1NQbXYhtNsy
-         qslA==
-X-Forwarded-Encrypted: i=1; AL+hErHHIDALRgzoeDvHJh5hNNU9jJGHH75LDafgtwtx6LfQ6P4iVojc/vNWPPl2Nfcd3pcXlUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKG93ZLshgxTjnxiBb7WgrLGWhX1Sa72pgVqS5HvcNFPjF5NZE
-	OicPa1/XXUbhirs9Dgspsu6O6gr3NcqQZNwFZFLOhkIsIUpyoyhlDcAC8yadWQgv
-X-Gm-Gg: AZFdTZer0dbGpruWNRlKMAFhcNR3QjW5dQ4AFfE7dATGvqjVFInW9Odmu9X36dN6HKI
-	yu6HbhrXA/dIy0ECHdTpJih1f/zSAIqcfj9GueawdhHzNDFBokf3m1LpAJZDK6pteMpQ8lgVxkY
-	OdLthNNMf6XFR5r8pqu+EMkq/qGRlWj4Xav7tP4S/DJ5lDEnvF3x86qgOPbWrL9R/GFSdYdWKPZ
-	84XZRWeRuides69b3KKezyh3CZxkquRKQGDMr7zDdDH8QKOf5Sl9P5Ibwbqs2MLboR8njP7WVCM
-	W44W6VIVp81i5TKwyYlU2oUqUZ07a1LIq+o1loDI+JByhJoR92yQmeC9DeYdeVWKYCig1aTP58A
-	6zLf8MH0Uv9s6ZaDWYjJiRMIsmpjUFUj84L2p/mCWOV9rUMk5HwazMdkXB4c2tgXeKlhe2u7ZpG
-	mwtjdHv+o/oLMGXedy1fu32KFxJ81x1ftdK9qwoMKm7ogsVOFonFh7W3YFJ1IB4WoSKG4GcTn6h
-	J936J/0sHpml1qiKEgQJr5R8h8OQCk9MYN8a2oNOHJh92Hz9ARk+Ma7T6RrQfI7m3BGkJXpwS1S
-	RNRWVZMXmALFBsvnUbPWeqJI9KkiiWhagqYyssWd0lAZWT0+kr6lkFQnrzNmiHRXLfZZwCXzW6w
-	50MWbhfGNR5WxkdZ8KV+3SukrUqjsPf7C8cP0GwqQ2PCBglL9+l3FiSmKbora/7JOYWlf6exbUb
-	4VLhC5xbpazB5E
-X-Received: by 2002:a05:693c:87cf:10b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389ccb28aa9mr2592310eec.12.1796908404015;
+        bh=RdhOp58FArlUU4YIfrnMPht5mFwPOSVdT89PQ2fD7og=;
+        b=Gqay9o+giNy9KM8XT1clbgO7D2N8fAsIpWx16swjh/UKy43qDK0dfjRaKzI10x4f37
+         lcFuSSkM6YOo0Kpzc0I9Dn0BjqKZNsuvzZxTXtFmcWekNPxA/IGvShMpvGiBBOYJ0m+O
+         n7al7NWkg+RBVJ26Z0EPGO/7iEy2qAK4DHG10fVEChN0UIGhk2QfpdQho/zYE+/YGjZE
+         eWd3KnEs9pP4alWLkg1GG+uTuqAQrOz+9X27PbanBAdyToJeqUhWOTmHHeKSPCPnydfT
+         i+h2GL8Be5zp30TtCdQdHKoFd2udmuz3Vx4LzNTNNvh6BWSaKPtwYdt39irut5+PnnP1
+         DkDw==
+X-Forwarded-Encrypted: i=1; AL+hErHXhkmHyYg6SrHmrxurYz+Up0jpaQ/psX5LwANsCEPzffQVPSxJecR+ye/hzsrdpKP70FQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFew8xGEpPpPUwH4IjeGHrnltv+J9rFgCZeCkMksDrIme2gIT2j
+	qGxbZl/9WyNMr4sFT7DnOp0L6hb9sNFwFJWijVkVFspoFHCyJHF9eWm8
+X-Gm-Gg: AZFdTZcI4X+Kn9IIRTXKiH9NriSwY2ZqxnEmnqJTKr4NS1UYXiUabnARlceWAjS48FI
+	WlrBcALbBYMBCN69qi7xbrY3p2uw7+f+9Ic8XwJO4DK/JrLqK5c/FzmEEALqTZrnpP4A4AnoLkS
+	p+L8GZoprtmEBNzGDubKv/ILnOKLTXJq7EjXTE/ShZ4cWzp6KNXFW79qXfc1VsNRch4bpsBw0Y3
+	OMwLAYZTOc9hstGcvtKQiVrLBL7U5I9X55k+gvJJM4EXEXRgDwrghOm3UDv7BJgoMX59GQKitu4
+	ohbMDyAr3lhHVW/Y7xZPUQOHohcu3s/FW2F0BzoJjBHN0Avnb+LE7eoFQZBRnxS3bpxpLXPal0W
+	iM4tRB0fXBLlzG+oi+ZkWmgOOdBFf65Y/VXENtEkwl6MnHQnSKScAFo3XAUxSd/Pfik48ncmrNL
+	DttdnsYxtbsP+yxW5LfgN+dL1cL/M0LlEaJivN9J9t5DigNg6ADDH0i6oFLPmsybLIjn4yT4LrH
+	u5x1dYxRnxuxTo+6j21aY/S0xfBs/pA8HF+ghbNMXO3rlZCz/sp3OLkl8lCQ5KO7lms53T9+07w
+	KGIg64h+wRlKRFifHSvnOUu62vFS2ISa79jQGKqM3drAvY2EO4rGcFBIqgT1+Yse4bm/9EvA8Kb
+	wzXS6kDi8N5wZKy1Otl50dK+FIgYC8aMer55oP6SRfaH2fD05Li/MINDd/Q1nlJ2ahK6v0kylqn
+	iNdeoj4lcDV7e6
+X-Received: by 2002:a05:693c:4154:10b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389ccb89f9emr2767534eec.6.1796908404996;
         Thu, 10 Dec 2026 05:13:24 -0800 (PST)
 Received: from jiangxin-bandwagon-2.localdomain (172.96.255.155.16clouds.com. [172.96.255.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm17409281eec.8.2026.12.10.05.13.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm17409281eec.8.2026.12.10.05.13.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:13:23 -0800 (PST)
+        Thu, 10 Dec 2026 05:13:24 -0800 (PST)
 From: Jiang Xin <worldhello.net@gmail.com>
 To: Junio C Hamano <gitster@pobox.com>,
 	Git List <git@vger.kernel.org>,
 	Yi-Jyun Pan <pan93412@gmail.com>
 Cc: Jiang Xin <worldhello.net@gmail.com>
-Subject: [PATCH 7/8] ci: limit l10n job runtimes
-Date: Thu, 10 Dec 2026 21:13:09 +0800
-Message-ID: <71aad9bfe68d903f88f18e8e4dbc3154d47ea57d.1796908142.git.worldhello.net@gmail.com>
+Subject: [PATCH 8/8] ci: post l10n reports with GitHub CLI
+Date: Thu, 10 Dec 2026 21:13:10 +0800
+Message-ID: <358744a8b59997c052b52364666bb18efeb6f7bf.1796908142.git.worldhello.net@gmail.com>
 X-Mailer: git-send-email 2.51.0.rc2
 In-Reply-To: <cover.1796908142.git.worldhello.net@gmail.com>
 References: <cover.1796908142.git.worldhello.net@gmail.com>
@@ -102,35 +102,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dependency setup and report publishing can stall while waiting on
-external services. Give the checker and comment publisher separate
-time limits so each job has a bounded runner lifetime.
+Remove the third-party comment action from the job that holds PR write
+access. Use GitHub CLI to publish the report for each check attempt.
+
+Keep long diagnostics readable by posting a UTF-8 preview when the
+report exceeds GitHub's comment limit. The workflow artifact retains
+the complete report.
 
 Signed-off-by: Jiang Xin <worldhello.net@gmail.com>
 ---
- .github/workflows/l10n.yml | 2 ++
- 1 file changed, 2 insertions(+)
+ .github/workflows/l10n.yml | 31 ++++++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
 diff --git a/.github/workflows/l10n.yml b/.github/workflows/l10n.yml
-index 61561cd278..6ae7879d4e 100644
+index 6ae7879d4e..1ee49da14c 100644
 --- a/.github/workflows/l10n.yml
 +++ b/.github/workflows/l10n.yml
-@@ -31,6 +31,7 @@ jobs:
-        contains(github.head_ref, 'l10n') ||
-        contains(github.ref, 'l10n'))
-     runs-on: ubuntu-latest
-+    timeout-minutes: 30
-     outputs:
-       report-artifact-id: ${{ steps.upload-report.outputs.artifact-id }}
-       report-artifact-name: ${{ steps.check-commits.outputs.report-artifact-name }}
-@@ -170,6 +171,7 @@ jobs:
-       github.event_name == 'pull_request_target' &&
-       needs.git-po-helper.outputs.report-artifact-id != ''
-     runs-on: ubuntu-latest
-+    timeout-minutes: 10
-     permissions:
-       pull-requests: write # Publish the report on the pull request.
-     steps:
+@@ -181,8 +181,29 @@ jobs:
+           artifact-ids: ${{ needs.git-po-helper.outputs.report-artifact-id }}
+           path: ${{ runner.temp }}/l10n-report
+       - name: Create PR comment for this check attempt
+-        uses: mshick/add-pr-comment@v3
+-        with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+-          message-id: l10n-${{ github.run_id }}-${{ github.run_attempt }}
+-          message-path: ${{ runner.temp }}/l10n-report/l10n-comment.md
++        env:
++          GH_TOKEN: ${{ github.token }}
++          GH_REPO: ${{ github.repository }}
++          PR_NUMBER: ${{ github.event.pull_request.number }}
++          REPORT_ARTIFACT_NAME: ${{ needs.git-po-helper.outputs.report-artifact-name }}
++        run: |
++          report="$RUNNER_TEMP/l10n-report/l10n-comment.md"
++          # GitHub limits PR comments to 65,536 characters.
++          if test "$(LC_ALL=C.UTF-8 wc -m <"$report")" -gt 65536
++          then
++            preview="$RUNNER_TEMP/l10n-comment-preview.md"
++            {
++              # Read characters rather than bytes to keep UTF-8 intact.
++              perl -e '
++                open my $report, "<:encoding(UTF-8)", $ARGV[0] or die "$ARGV[0]: $!";
++                binmode STDOUT, ":encoding(UTF-8)" or die "stdout: $!";
++                defined read($report, my $preview, 60_000) or die "$ARGV[0]: $!";
++                print $preview;
++              ' "$report"
++              printf '\n\n</details>\n\n'
++              printf 'Diagnostics truncated. The full report is in the \140%s\140 artifact on the workflow run.\n' \
++                "$REPORT_ARTIFACT_NAME"
++            } >"$preview"
++            report="$preview"
++          fi
++          gh pr comment "$PR_NUMBER" --body-file "$report"
 -- 
 2.98.0.rc1.341.g74b56ebf34
 
