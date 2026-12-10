@@ -1,124 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919298;
-	b=OSQl0nAHChkh6ul7ifI3rToR4tr9DQUQXm5J4vtSlKfnt9P+8MRRB3LGwxQBKiKGOPXv
-	 yi/7uLBGnFfoi9O06etsXdpY7hxCyQL2FwVP1+pw4NM7r6ZB4KYPtV/zvF8r050UJfGlY
-	 NzuNKhllea+mw1s/I4Rynl4AYFR9NWjqE1EFDcYkT9+Vvxoehllfcj3y+Mw+hu1gULVvI
-	 KxkqbM4NnjESkqcjGMFpCpMihpFIFEQDrJ2A1Uq4PsfcD4C8qMxzyoi24f3BcRDrNQzHf
-	 Z+izBWm5d59/LNX50dKkjLfvDUPTd8++gDEdVi7uuTiChKUvv4ZOK2MbQkLXl9RUagA==
+	t=1796920487;
+	b=ZvtodjbNAayMhndunoQABHtCaSxrYHBG9SaqkcOjBnDDETRoKS7xJcqB0MEaITvtn/G3
+	 Wj8mMcTCtT6AN13EaOApBDWTyr3D4JvxGnqdRcm8FiMTj6xv8XKaNk+B8kzDkM+CeQlFk
+	 N9D5sXC0ym93QHFWtCAAzwM7JWRtncNN3pBVS0XnQjDGbHQwAxtrbi5n+OWtnTC4NDpTE
+	 HwUC7O0lxP8As/Hi+RgCfIRm6iyLSPmtdvCgNeGTqk6Y9P1B/iX153R+NhVdlvjvKIbav
+	 nDmxImcpGp08tkiOOPoCVYcEANJqyFFBQwLM3vKVnX6zgP+JSiSTpyi+INfzDTqDcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919298;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IFzZs2WYMJfQcIxJbO4l+Y9fcr3/eTUr5/ucKXUq4kg=;
-	b=qFVHIt+Q5xRQv+LvosyT1c1cHGAxD0kl/eJb5f5gkxZXmsdUYOtQzUorNHOzF0GIHTlU
-	 yo3+/UaCuiki6CFXUhWyoTyKNJEJ/QoitGAEI+1C5v4dXx6k/9DKnR85wU30GvooT9f8/
-	 EnEUjeCDa50zULOpInBXSojTM2jL9LkaKDnjiEwvR1ZWJcePs7mALLvFmsZih4Xq/iuuE
-	 4hrWwtK+3NEXC2f98WnWqQffzvV5mG0aI/X7dOrhbEsEwXnc+zp4gVI3t8S4c+qnzf5xv
-	 /AiMO09QbDgL5OtgGZTnN9M10YV7xdjHnoQopYlJPKvrQVPHEryy0FYsqgPe3NK088w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
+	b=H1FantJy6Dud+vWEZcVbv3ojrNfSIH0rY5DgIRu7a5wp0SpnXEM/B41vETYi4tGQI7nh
+	 kYx1g1ZCi+qV4SIO98VHof9hdjPn6dkM+i39nkRoZRWX7f9EZN9Gj39tpe5JdX2mciiZI
+	 iOKhGFiOevJZF//E5+JnoFfp126l1xI8/6soJQinYDapQJUZpMPsjWWx23eCHe7KkZOC7
+	 RW2AYqrrbhbwUB2GpjnVUB8J/FU1vMQnjx9QwCMDx79c3OJ9NjdG6ntglFQvcW9ZXKfta
+	 YAstELJ6yp25zVvACZ48x5zzXz9/0gsnzEPWBwaNiOHeFTjnG7kInrTXGPYZPotrWAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=hpi8DICm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AP6+LhQp;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aN+VNOQF;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B1D606A32F
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 16:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B1D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3917D606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 16:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3917D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=hpi8DICm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AP6+LhQp
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 8928BEC01CB
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 11:14:57 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 11:14:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796919297; x=
-	1797005697; bh=IFzZs2WYMJfQcIxJbO4l+Y9fcr3/eTUr5/ucKXUq4kg=; b=h
-	pi8DICmPkyN0+AUylbsOJk/kirth5XUKNzg7+Tu8s4DDCt68W49OO5vbn+uZG5iG
-	+ekjCY3AgKTk8aOeWaz1aMLKRVBIKIn6edaEdZ3tGplUfQAssaWrEXtEtii8Y1Br
-	fpWfOeCEMe0UPNcjtPLSxRzma/41QCioahPNQ7nAJ7PSan1jShnrQ4DAPLy1omwI
-	VPIlY4EcDx8SRW20UAmQrLBA7YI/E9HG5uf4Ns0BsKZK8Blv8bFTwmihsd1UgGVC
-	wqgQF1sBBEQBUHDpO5Mg5u6+ekG9S5d5PF0uYBrHCcpk3ISh2kiUGFabidT56hR5
-	gy2MaSUchA8qeBkmXjDwA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796919297; x=1797005697; bh=I
-	FzZs2WYMJfQcIxJbO4l+Y9fcr3/eTUr5/ucKXUq4kg=; b=AP6+LhQpAqGk1Ly0z
-	3HvqvJY3GuyGMlgRc+/AXRyA7eS70Ajgn0b5gwOb+A6bJQAva3vficj3/DbDflUQ
-	2ImCSE46xRiUzucyhC4U9w7NnS90vuI/b3dBqjgwd2kDiMixhZhfKynRXdtQutLc
-	ZoInNj2SbH/AkHHJ/gmcCumzF27DrUyDruZmz8xGgk77BcoWEKWbEumkKROoXVV8
-	OBq0fwA/1J4G859j3jpGn8rDvdO6l42EG5kGDTY/9bRg1W61u088DH/43kJxo6C5
-	5DAhp8GJctN9OJ/cpN434spxDYGLrqlKVeZb8xzFvYm7JnZYc1AJ0imJQr3vCTMP
-	zogyg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796919297; d=fastmail.com;
-	mf=PG1hcmtjaHVjYXJyb2xsQGZhc3RtYWlsLmNvbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:JfAdpvZY72jCtqIbBGSrfTu+SbYisufRpsKwBFUKS2bslq9
-	NI1qkkfSYGkVgWsJyR4a40k4RLk+PcM2g4GWj318sLIQ4sf/peIKRG6XCLJty96K
-	AoNww28m/RHH/tO7QKLfnmXH9s4fJ4Crwj7sW7PKK3x9gbU2TMhYkJ5D8Z0e9wJB
-	OL5JtT3BQHtAHg7Kv8EjA6wcUDm9mBc4Xnsgx/vTj6pPWzoHUDHkV7ioPqSLnzpf
-	k2Id4C27aviW2vruVj/0vjiWSozI+gg3/C6kSCqeMKzeM6NAQ5ZSnypBny5dVJlq
-	gCCBQAnW1HR3P6psdT3ANlibF3ic5nT1+CzhBWg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eCJH+siby/ZIuaIRGy1RpXs+KUjA7ZnG6eJlD1+7+mI=:XxGdFEX8iurUVM7QGq99ue2ReAnnth79Lxj5Sg8tzAM=;
-X-ME-Sender: <xms:AdAaa619-H61Olpfdlum60Vi8_W2Cyzm3sWuHYAt9viAhF8H9k16MQ>
-    <xme:AdAaaz_XX02oex_TPEocOXYhJFJs6R0MM4ALsM4NgnF8eoPInJpT7j4s52ObgMhMv
-    ryoncGcwLELa4EYzBCfMsGYp6vREL2lgl5Nd5o_ze-36n3jSQt2pCYH>
-X-ME-Received: <xmr:AdAaa7PSV8Ax00rxY5ILf85oXfAdiX5toz1yFOBlaaTJJGM88R5hHuus1a8HUXlcW6cQp1Tdf-znsKybhJxWDucL_TezZQvPlatXkU-tec6s>
-X-ME-Proxy-Cause: dmFkZTE4HejRq3d2XW89zRU9dNPEx6Uj0g5Bd87aQ58rrt5wC0h6W49iy6XXAiRhzHkwuR
-    sS8uGfBmPzD79a8f92IqXDbn+2wurMB8TLH85q2tZUM+g30jg5mKHqYON5/U3uq7KJJVvO
-    VJgeEw+KtcDplS+1unENUthfSpSz97yQJu0NQDsxzi5v0JVsJy53L1+wdUDqDbdkVxkErn
-    KplX4LeDjEAiMeaIp/GBxaHhzI252Lidq2dylBmd0dcWekJ7bSKVJ9j0Xbnth24MG1Qgx7
-    +xS6Vk6QMg5Wv5R2WIrJe2+3xW6vQhdxxMTCG6YcdqIu9ACxck8AgfBaiUqh/TqXJZSJpG
-    Vl18caAd2IxS1VTkK9fXzPTYYmS29WZjR+JN4Xgq4aDg04s0+Y9adwMLF3DK2wGrmrfHTm
-    OMNfFYb600A1At0A/BkQ2qNvkjWyYynYPoOpK9wqQYKiOZgBDsjk8e3kHk5IwN177C4L+u
-    i851njZ2umkCdvglYQbgYiQW4rO09OAkobj+L1LWRMQ4p3T7BTcm963t4GFcsCx7rJDGJf
-    fX0GLEA4o/PrxN9UWkawh75KZu6o81oVY/KIfmtpgMEn97KbLpVU5hwTh68B/PCmWyTB1F
-    h7Tg8O5O0naFvCeB2P2Agzj9UAvxYC3H7Gp7U/Bs5d3oy6VIJwiXr6+TBpEA
-X-ME-Proxy: <xmx:AdAaa3eyVsk2HB75pWSshtzh3BVlXRraISn7iT45vxw8A6sxhUH5BQ>
-    <xmx:AdAaa6WjCosr22fK3NZlVGYzAa64TMlJE-1dQ_oUT8kbFL4J7w3xWg>
-    <xmx:AdAaa_hEpri8LeusVsZ2gfbrReroBXFQSYryl28Gt0r99WIIwEJmIg>
-    <xmx:AdAaa591m_sXIJrcfa_Q9018eDYOl0eHcMl9k1kHU2Y0WrNuOifh9w>
-    <xmx:AdAaa2svCUZj_Y9voxQ6mXsVxZKyNR-n5f9XhGLUmiH4BD5dXGZDUNJ1>
-Feedback-ID: id2564aa6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 11:14:57 -0500 (EST)
-From: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
-To: gitster@pobox.com,
-	git@vger.kernel.org
-Cc: jltobler@gmail.com,
-	ps@pks.im,
-	"Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
-Subject: [PATCH v10 1/1] repo: add filtering options to "repo structure"
-Date: Thu, 10 Dec 2026 11:14:54 -0500
-Message-ID: <20261210161454.1330440-2-markchucarroll@fastmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210161454.1330440-1-markchucarroll@fastmail.com>
-References: <20261130204858.3538546-1-markchucarroll@fastmail.com>
- <20261210161454.1330440-1-markchucarroll@fastmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aN+VNOQF
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-6d290b10a35so1047859eaf.2
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 08:34:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796920486; x=1797525286; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
+        b=aN+VNOQFIBuDtrBfRFaqhnR/6I7ioZKebvGkM+Kf8RyiT7S5j6rked0kH4R2P/CHgQ
+         fy4/303A3AFaZhE4Iy/CHKleOS/gE5RBKUm+LMqIGtBY+EOWmyckBqPS+7AOSLkpdTp/
+         nSg+rX51oJQ+a50oZt496a3/hM9l/egi2nT4TkpnihyXVkhrtmQEED9aiCSHKszom6A8
+         FLSf1aaUhMehfPYwwuGAZGb/BtqA5E0TlXo6H1M2Mvt0h/4TAvE/rUNXTNtrWp+TC1vK
+         aQMgWmyKy/867FBRZLwvZo1jdm5Ap7KdowRRUIWYq7HhMOHRUY9Tq+9osihcfKwrdL+W
+         R/YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920486; x=1797525286;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
+        b=iIMb9Z2K3losh8ZqzN2Xy+pJ+JNAuYuCN4oazHJ1K8QUL3cMvQuhBpJnRvDkFNr7Xg
+         D4cKpPeLSyj3278TIwPA6/5SU+KqfPuI1OxMPfsOUOLP1I6DWdXZ6pxcrHwPy9hDmkC4
+         Vb5ijGOdxL6QHhKEzDHiE/BCq40J6CGMWeixXr+Y4fYUQHmnnOUVNF34n6iPxf1L/jlN
+         3nwRAHx7PAytW49oJe62oE1Q7BF0liCIwxhJ84Erfb5ukBj0/pauB2fjxfl968bAuX0S
+         ZW8klVPJ0ZkCKkZu3vFJpm3rD1XVjNUqgbgKlnILF2BpfFiJSVbDa5NgHDanKabbp1Bg
+         WfuQ==
+X-Gm-Message-State: APuU4Z+jdSkR6zay9E/dtQSj9gaBDwYGC9wV8nMWMEsX0rBT9WIrP1ZW
+	wsbUC8eUUFxPvqzgAyglkM8Ty509sCGUCrXA1ET3OpS4W9YnMpkM+ASWXtaCPA==
+X-Gm-Gg: AZFdTZey2e8TubQiOWIkGw9RgU3VHxvo7xYR6m0DT0Fl3mjPCr6g2DhEKMzx4RumO1b
+	Ankd6QGHsemUsobDxYFP9Spsfq2YkMgZpS6ypGM1kUFYKmlmtF/liZMkTck+tFh/FUe6Txr5w9D
+	7CiWUQzeOuC2KD8JVSyUYytgO0MTlCIctdffaaHyxamCUq8t2CfGk6XGa+tC03yLaOpA51iaU/z
+	YcLsng2xtdb2QQk4mGyUF0+AmxXn182TE+N7jmCMap9D1nkMHOZUXiF3yriG3RLYci/XIqe/MQm
+	niXhJTbjNDwZ1b0Vu93NSqv0ee+i6PYDy8zv+Dn/Z/2w2BXk80pKfMQ2FnzdzycrKTIF70zEpdZ
+	aOG3wNo+EMe/qOlB4Fn91w2uzbWor8pIi17vKzjMzkiddtzEarTVB6Px/y/gmo4LIbUBn60tSTC
+	7fAvAFvnthxtm9Ttj/6Er4PzpOEzTgB50dFi50lu1B8e3ODbX1KMRMZOVzfzx3usTxGfz9GGYqr
+	4+S2jYzdfbHEjGTMOyr1v5uRM49yc8RG0G/wkqbmPyeWLO7NqxB/5LZgHVJ1rDdSFWak4NyBgaQ
+	pj/LqBg2gvAohT+Hs9XP3dyNau5vMWdH
+X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr3474026eaf.35.1796920485931;
+        Thu, 10 Dec 2026 08:34:45 -0800 (PST)
+Received: from [127.0.0.1] ([64.236.200.81])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d951cf8sm5411195a34.12.2026.12.10.08.34.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:34:45 -0800 (PST)
+Message-Id: <pull.2359.git.1796920484833.gitgitgadget@gmail.com>
+From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Thu, 10 Dec 2026 16:34:44 +0000
+Subject: [PATCH] ci: download JGit from Google's copy of Maven Central first
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,442 +93,75 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+To: git@vger.kernel.org
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
+    Johannes Schindelin <johannes.schindelin@gmx.de>
 
-The current implementation of "git repo stucture" provides summary
-information about everything in the repository - all of the
-branches, remotes, tags, stashes, and notes. But sometimes
-to properly diagnose a problem, it's useful to be able to
-filter this information to get focused data about the specific
-part of the repo that's exhibiting a problem.
+From: Johannes Schindelin <johannes.schindelin@gmx.de>
 
-Update "git repo structure" to use rev expressions
-to filter the set of objects to be processed.
+In Git for Windows' CI, 8 of the last 40 runs had an Ubuntu job fail
+because JGit could not be downloaded from repo1.maven.org. `wget` exited
+with code 8, which means that the server answered with an HTTP error.
+Since `wget` runs with `--quiet`, the logs did not say which error.
 
-This implementation makes an awkward trade-off involving
-"setup_revisions" which results in doing the ref-walk twice when
-revisions are specified on the command line. In order to accept
-the standard revs parameters, it uses `setup_revisions`, which does a
-ref walk and populates the pending objects list that will be used by
-"repo structure". But this ref walk doesn't count refs in the way that
-"repo structure" requires, and because "setup_revisions" doesn't support
-a custom callback for its ref-walk, that's not changeable.
+An experiment that let `wget` report its errors showed the cause at the
+next failure
+(https://github.com/git-for-windows/git/actions/runs/48495129428/job/148975555812):
 
-So in the cases where a user specifies revs, "repo structure" does
-an initial ref-walk as part of "setup_revisions", and then a second
-ref-walk in "count_references" in repo.c to count by reference type.
-Further, if the user doesn't specify a revs parameter, "setup_revisions"
-is not called, so the "count_references" walk needs to add objects
-to the pending list. A parameter is added to "count_references"
-to allow it to distinguish the cases where the pending
-list is already populated from the case where it needs to
-populate it.
+    https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh:
+    2026-12-10 07:38:50 ERROR 429: Too Many Requests.
 
-Signed-off-by: Mark C. Chu-Carroll <markchucarroll@fastmail.com>
+Maven Central therefore limits downloads from the network that GitHub's
+CI machines run on. Sonatype documents that these blocks start short but
+keep coming back and get longer, up to 30 days, as long as the heavy use
+continues (https://central.sonatype.org/faq/429-error/). Every Ubuntu
+job downloads the 27 MB file anew, and retrying would only add more
+downloads from Maven Central.
+
+Google keeps a copy of Maven Central
+(https://storage-download.googleapis.com/maven-central/index.html). The
+file there is identical to the one on Maven Central (same SHA-256) and
+matches the SHA-1 checksum that Maven Central publishes for it. So
+download it from Google's copy first. Since that page says the copy is
+not an officially supported Google product, still fall back to Maven
+Central when the download from Google's copy fails.
+
+Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
 ---
- Documentation/git-repo.adoc |  31 +++++-
- builtin/repo.c              |  39 ++++---
- t/t1901-repo-structure.sh   | 207 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 263 insertions(+), 14 deletions(-)
+    ci: download JGit from Google's copy of Maven Central first
 
-diff --git a/Documentation/git-repo.adoc b/Documentation/git-repo.adoc
-index ed7d80c690..819202dc4e 100644
---- a/Documentation/git-repo.adoc
-+++ b/Documentation/git-repo.adoc
-@@ -10,7 +10,7 @@ SYNOPSIS
- [synopsis]
- git repo info [--format=(lines|nul) | -z] [--all | <key>...]
- git repo info --keys [--format=(lines|nul) | -z]
--git repo structure [--format=(table|lines|nul) | -z]
-+git repo structure [--format=(table|lines|nul) | -z] [<revs>...]
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2359%2Fdscho%2Fci-jgit-from-google-mirror-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2359/dscho/ci-jgit-from-google-mirror-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2359
+
+ ci/install-dependencies.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/ci/install-dependencies.sh b/ci/install-dependencies.sh
+index d35c64102e..c2ba6bc6b2 100755
+--- a/ci/install-dependencies.sh
++++ b/ci/install-dependencies.sh
+@@ -9,7 +9,9 @@ begin_group "Install dependencies"
  
- DESCRIPTION
- -----------
-@@ -56,7 +56,7 @@ supported:
- `nul`:::
- 	Similar to `lines`, but using a _NUL_ character after each value.
+ P4WHENCE=https://cdist2.perforce.com/perforce/r23.2
+ LFSWHENCE=https://github.com/github/git-lfs/releases/download/v$LINUX_GIT_LFS_VERSION
+-JGITWHENCE=https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
++JGITPATH=maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
++JGITMIRROR=https://maven-central.storage-download.googleapis.com/$JGITPATH
++JGITWHENCE=https://repo1.maven.org/$JGITPATH
+ CARGO_MSRV_VERSION=0.18.4
+ CARGO_MSRV_WHENCE=https://github.com/foresterre/cargo-msrv/releases/download/v$CARGO_MSRV_VERSION/cargo-msrv-x86_64-unknown-linux-musl-v$CARGO_MSRV_VERSION.tgz
  
--`structure [--format=(table|lines|nul) | -z]`::
-+`structure [--format=(table|lines|nul) | -z] [<revs>...]`::
- 	Retrieve statistics about the current repository structure. The
- 	following kinds of information are reported:
- +
-@@ -66,6 +66,11 @@ supported:
- * Total disk size of reachable objects by type
- * Largest reachable objects in the repository by type
- +
-+The set of objects counted can be filtered by specifying a collection
-+of revisions to select which objects will be counted. These parameters
-+follow the same syntax as the parameters to similar commands like
-+`git log`. Defaults to all objects reachable from a reference.
-++
- The output format can be chosen through the flag `--format`. Three formats are
- supported:
- +
-@@ -141,6 +146,28 @@ using the `nul` format:
- git repo info --format=nul layout.bare layout.shallow
- ------------
+@@ -109,6 +111,8 @@ ubuntu-*|i386/ubuntu-*|debian-*)
+ 		echo "$(tput setaf 6)Git-LFS Version$(tput sgr0)"
+ 		git-lfs version
  
-+* Generates information about storage usage in the repository:
-++
-+------------
-+git repo structure
-+------------
-++
-+
-+* Generates information about storage usage in the repository omitting
-+the branch "foo":
-++
-+------------
-+git repo structure --all ^foo
-+------------
-++
-+* Generates information about repository objects reachable from
-+the references "x" and "y", but omitting anything that can
-+only be reached on a path including "xchild":
-++
-+------------
-+git repo structure x y ^xchild
-+------------
-++
- SEE ALSO
- --------
- linkgit:git-rev-parse[1]
-diff --git a/builtin/repo.c b/builtin/repo.c
-index 84e012f83f..c4162555d1 100644
---- a/builtin/repo.c
-+++ b/builtin/repo.c
-@@ -27,7 +27,7 @@
- 	"git repo info --keys [--format=(lines|nul) | -z]"
- 
- #define REPO_STRUCTURE_USAGE \
--	"git repo structure [--format=(table|lines|nul) | -z]"
-+	"git repo structure [--format=(table|lines|nul) | -z] [<revs>...]"
- 
- static const char *const repo_usage[] = {
- 	REPO_INFO_USAGE,
-@@ -740,6 +740,7 @@ struct count_references_data {
- 	struct ref_stats *stats;
- 	struct rev_info *revs;
- 	struct progress *progress;
-+	bool add_to_pending;
- };
- 
- static int count_references(const struct reference *ref, void *cb_data)
-@@ -766,10 +767,12 @@ static int count_references(const struct reference *ref, void *cb_data)
- 	}
- 
- 	/*
--	 * While iterating through references for counting, also add OIDs in
-+	 * While iterating through references for counting, if we didn't already
-+	 * populate the pending list in setup_revisions, also add OIDs in
- 	 * preparation for the path walk.
- 	 */
--	add_pending_oid(data->revs, NULL, ref->oid, 0);
-+	if (data->add_to_pending)
-+		add_pending_oid(data->revs, NULL, ref->oid, 0);
- 
- 	ref_count = get_total_reference_count(stats);
- 	display_progress(data->progress, ref_count);
-@@ -780,11 +783,13 @@ static int count_references(const struct reference *ref, void *cb_data)
- static void structure_count_references(struct ref_stats *stats,
- 				       struct rev_info *revs,
- 				       struct repository *repo,
--				       int show_progress)
-+				       int show_progress,
-+				       bool add_to_pending)
- {
- 	struct count_references_data data = {
- 		.stats = stats,
- 		.revs = revs,
-+		.add_to_pending = add_to_pending
- 	};
- 
- 	if (show_progress)
-@@ -927,6 +932,7 @@ static void structure_count_objects(struct object_stats *stats,
- static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 			      struct repository *repo)
- {
-+	int ret = 0;
- 	struct stats_table table = {
- 		.rows = STRING_LIST_INIT_DUP,
- 		.annotations = STRING_LIST_INIT_DUP,
-@@ -935,6 +941,7 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 	struct repo_structure stats = { 0 };
- 	struct rev_info revs;
- 	int show_progress = -1;
-+	bool included_revision_args = false;
- 	struct option options[] = {
- 		OPT_CALLBACK_F(0, "format", &format, N_("format"),
- 			       N_("output format"),
-@@ -947,16 +954,23 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 		OPT_END()
- 	};
- 
--	argc = parse_options(argc, argv, prefix, options, repo_structure_usage, 0);
--	if (argc)
--		usage(_("too many arguments"));
--
--	repo_init_revisions(repo, &revs, prefix);
--
-+	argc = parse_options(argc, argv, prefix, options, repo_structure_usage,
-+			     PARSE_OPT_KEEP_ARGV0 | PARSE_OPT_KEEP_UNKNOWN_OPT |
-+			     PARSE_OPT_KEEP_DASHDASH);
- 	if (show_progress < 0)
- 		show_progress = isatty(2);
- 
--	structure_count_references(&stats.refs, &revs, repo, show_progress);
-+	repo_init_revisions(repo, &revs, prefix);
-+	if (argc > 1) {
-+		argc = setup_revisions(argc, argv, &revs, NULL);
-+		included_revision_args = revs.rev_input_given;
-+		if (argc > 1) {
-+			ret = error(_("unrecognized argument: %s"), argv[1]);
-+			goto out;
-+		}
-+	}
-+
-+	structure_count_references(&stats.refs, &revs, repo, show_progress, !included_revision_args);
- 	structure_count_objects(&stats.objects, &revs, repo, show_progress);
- 
- 	switch (format) {
-@@ -975,9 +989,10 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 	}
- 
- 	stats_table_clear(&table);
-+out:
- 	release_revisions(&revs);
- 
--	return 0;
-+	return ret;
- }
- 
- int cmd_repo(int argc, const char **argv, const char *prefix,
-diff --git a/t/t1901-repo-structure.sh b/t/t1901-repo-structure.sh
-index 02cc2b594a..08178e2500 100755
---- a/t/t1901-repo-structure.sh
-+++ b/t/t1901-repo-structure.sh
-@@ -21,6 +21,20 @@ object_type_disk_usage() {
- 	fi
- }
- 
-+filtered_object_type_disk_usage() {
-+	objtype=$1
-+	shift
-+	if test "$objtype" = "all"
-+	then
-+		git rev-list --objects --disk-usage $*
-+	else
-+
-+		git rev-list --objects --disk-usage $* \
-+			--filter=object:type=$objtype --filter-provided-objects
-+	fi
-+}
-+
-+
- test_expect_success 'empty repository' '
- 	test_when_finished "rm -rf repo" &&
- 	git init repo &&
-@@ -144,6 +158,199 @@ test_expect_success SHA1 'repository with references and objects' '
- 	)
- '
- 
-+test_expect_success SHA1 'repository with branches' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+		git repo structure --format=lines >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		cat >expect <<-\EOF &&
-+		objects.commits.count=1046
-+		objects.trees.count=1006
-+		objects.blobs.count=1006
-+		objects.tags.count=1
-+		objects.commits.inflated_size=231976
-+		objects.trees.inflated_size=16578431
-+		objects.blobs.inflated_size=11962
-+		objects.tags.inflated_size=132
-+		objects.commits.disk_size=163722
-+		objects.trees.disk_size=284547
-+		objects.blobs.disk_size=21022
-+		objects.tags.disk_size=126
-+		objects.commits.max_size=223
-+		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
-+		objects.trees.max_size=33063
-+		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=132
-+		objects.tags.max_size_oid=4dae4f5954f5e6feb3577cfb1b181daa3fd3afd2
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=df6400c01440c329f1011669c4c26cc0c7852887
-+		objects.trees.max_entries=1005
-+		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		EOF
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by a positive rev' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=1025
-+		objects.trees.count=1005
-+		objects.blobs.count=1005
-+		objects.tags.count=0
-+		objects.commits.inflated_size=227371
-+		objects.trees.inflated_size=16578363
-+		objects.blobs.inflated_size=11958
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=$(filtered_object_type_disk_usage commit grobble)
-+		objects.trees.disk_size=$(filtered_object_type_disk_usage tree grobble)
-+		objects.blobs.disk_size=$(filtered_object_type_disk_usage blob grobble)
-+		objects.tags.disk_size=$(filtered_object_type_disk_usage tag grobble)
-+		objects.commits.max_size=223
-+		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
-+		objects.trees.max_size=33063
-+		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_entries=1005
-+		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		EOF
-+		git repo structure --format=lines grobble >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by both positive and negative revs' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=20
-+		objects.trees.count=1
-+		objects.blobs.count=1005
-+		objects.tags.count=0
-+		objects.commits.inflated_size=4411
-+		objects.trees.inflated_size=33063
-+		objects.blobs.inflated_size=11958
-+		objects.tags.inflated_size=0
-+		objects.commits.max_size=221
-+		objects.commits.max_size_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_size=33063
-+		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_entries=1005
-+		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		EOF
-+		git repo structure --format=lines grobble ^master >actual 2>err &&
-+		test_grep "^objects" actual | grep -v "disk_size" >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by object type' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=0
-+		objects.trees.count=0
-+		objects.blobs.count=1006
-+		objects.tags.count=0
-+		objects.commits.inflated_size=0
-+		objects.trees.inflated_size=0
-+		objects.blobs.inflated_size=11962
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=0
-+		objects.trees.disk_size=0
-+		objects.blobs.disk_size=$(object_type_disk_usage blob)
-+		objects.tags.disk_size=0
-+		objects.commits.max_size=0
-+		objects.commits.max_size_oid=0000000000000000000000000000000000000000
-+		objects.trees.max_size=0
-+		objects.trees.max_size_oid=0000000000000000000000000000000000000000
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=0
-+		objects.commits.max_parents_oid=0000000000000000000000000000000000000000
-+		objects.trees.max_entries=0
-+		objects.trees.max_entries_oid=0000000000000000000000000000000000000000
-+		EOF
-+		git repo structure --format=lines --objects --all --filter=object:type=blob >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
- test_expect_success SHA1 'lines and nul format' '
- 	test_when_finished "rm -rf repo" &&
- 	git init repo &&
++		wget --quiet "$JGITMIRROR" \
++			--output-document="$CUSTOM_PATH/jgit" ||
+ 		wget --quiet "$JGITWHENCE" --output-document="$CUSTOM_PATH/jgit"
+ 		chmod a+x "$CUSTOM_PATH/jgit"
+ 		echo "$(tput setaf 6)JGit Version$(tput sgr0)"
+
+base-commit: 266e43f1f7d2a0bae6eff610dc2ea8c572cb321e
 -- 
-2.53.0
-
+gitgitgadget
