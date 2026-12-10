@@ -1,119 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900199;
-	b=bgLkMj3KF5J4B56cTFudZACBAE28sYs2sY4VUW7cvLrDAyP5hqo6OBSO7RYbvjEDNs3J
-	 XoycLTQkm/Kh7qHz4MHfstGWaAvqrgOhKi/e9LV1P/zZM20HqYNaZJYEtHb8PPfHERpIn
-	 L4YRiGGIx/pCG9B2Lh/BBkGZWQcWq3XU7uShf0Ky+IquBrYnWS69yTf8MK6GUZmT5Wix8
-	 sqNGKpfBp8W5mrzFzHg/tAzqGgXdvkNu0W+wQjmfwIOfjte6gjAtHITcOGEnXGpzeX0k4
-	 eioe3/8nEkUOKV84dscHw32998TRl0ygyvVbk150A+yH0AgUsfgc33xAl13pGXOAa5w==
+	t=1796900202;
+	b=20omRAIaAWCg0ZTvBol3/qOzQChwlavd0fcWVkbnBuyfRe04aI4DjvpMebHD8tUhsUu7
+	 WYEXrWO6QD7tBVtVyc2qiJjQ8SqfVpDkJEQMA46KRLxFdML1v6SyKQKmLm4qjhsvztZFc
+	 YbEzXmvtYr6pcEej5Zl7EWSii+QhGLVWbRufxmoLqb7u9ViER7toDmmxQFo990SsOy6Cy
+	 /EdmWeg1lSgExRLyXNj89X5OrqZJ6PQFvT0XxL8Su7rx2hlzNTnLe2ztCHikTR1cQNxKo
+	 m4skAnJfIsTjTLGiT3psjqSfekMUHyGkbs7ZLZJ9tA8f8pigYlk9x0da90FAwMk4CGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900202;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer;
-	bh=SnyUyU8sxlLgOzeWLTBqVMyuEmnineeIwo574xzMf1Q=;
-	b=ObK3GGARdS9rfxXzm6GTAIPGiBrhOi/tH+wDZg/3SKgV7rWqtCyYpURilojvWfcDYx09
-	 NR9ANXa531eadjbJOId4TCVD3KJmGKLPk709hnHXPdrWjuTbPCQHdve6+REbIZJIqE0oQ
-	 6WQAkCo8MwV24zWvDpUrkm+5xE9XU5g/6LnjfbNL+Ftl4Hf4tQbPpht3IflOmuf4ozKkN
-	 wSuTcTr3X1zIvGSm8QO8NUNhXM6CRAvWOtiuX/60ql7Grj8sSdQGZpqWNnSHat5qLV1Vd
-	 gvDkphwApZsLOGcLfVg/xd5Rj9uKRlhESq4ixJWzk+rhlffNbRy0sNM49/Mr/GpWLgw==
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=QY/0GI31QSvCtS4hsyPXsMymT03oLdS0YDQQqFnF6mM=;
+	b=I7OZ82n3/6gwaB/lmoncjZsgF0PZPKQjJe6gg4zzJeSosBv3L67gBYdQZtuclwiTgYM7
+	 IPANowt/lMienGrEsLrBqa9821xmwhfiMkhMoGW/fmZhbYjFijq97wAlm2yQh+EIL5q65
+	 3f7W2ozChHSzBH17WhodPElc3u22G4rlT7cSJf2qDqWRw1WIIlKEizYjTKDf/uCBF97+T
+	 IS4/OPlLhlYo60AKi9Va/HEJbK5JVs6oDLAKtCirDdzZ33J4NnTYFvn/ZzvtR0tXKS2OA
+	 UeQcGcyiYELDDCSrCLludIU6hAO/wHlty56xMqyRLLfaTfVvUaI7d5LrlQ0xVYXUAaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=n4Y2R6GK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="b4sISx/E";
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=OGWvcbyo;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SouG7WHk;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E15D606A31A
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 10:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E15D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C0B606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 10:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C0B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=n4Y2R6GK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b4sISx/E
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id C3D5B1400197
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 05:56:37 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=OGWvcbyo;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SouG7WHk
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9E993EC0312
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 05:56:41 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Thu, 10 Dec 2026 05:56:37 -0500
+  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 05:56:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796900197;
-	 x=1796986597; bh=SnyUyU8sxlLgOzeWLTBqVMyuEmnineeIwo574xzMf1Q=; b=
-	n4Y2R6GKbX1Y/b541WntqmTPFAIemGfmniuvJxMHtSpmtUPo1kQlRhzWKpADrbZV
-	Pb0KwMmSu/onWixc+xOPMoxxUTeJLZa8RBgFtrpinVFV5HvUl8spwworSizOrjmo
-	p2ZysSi3//BQf7jAKCGP2HVsTWurYmPtQBYZ4d3DbruZYMh1I9c3RFEdqskyiKHC
-	Z070gvx0psLOxHQIDm2kUfcJRLaYnBWQXy4TT0L0PjXFQ26Ivc+mYaNXn93mmwhh
-	YFsWqqxFhUesAh7csdDkLp4T6aCEkW7cqAUlDPORbWrqAp7UwrIDDi3Jwn2+pi52
-	Dg7MqEpMGYq7qThBSRyoeQ==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796900201;
+	 x=1796986601; bh=QY/0GI31QSvCtS4hsyPXsMymT03oLdS0YDQQqFnF6mM=; b=
+	OGWvcbyo4ZAkNsGVy41IO8q3f7TmWmWY0sIpTCNLtQ8CkhWaJ2wMhVaq5pcgeoGm
+	FVOiUH1YxObQcFkItc2m8oVa9p4ObsHUXy7DbKaHbzgTxxyvc1ccevN61gb6bari
+	9r0cBAA6RMmmnmNhWMV5Pcg7NwdX1lwIAuMl3Upxi8uuCzdHput27hTkMC46T8Ty
+	vZUYZNLyUCRusQcMeLEsmB1fz8/QygE/213awcpmzJJN9lbLyLnSnEPMfcAiJ6o5
+	tev6pqRqFbK3Ekvu0d/cfxFFNPbK+dJtnutbgUYS5JYNqR+oPf+I6rttnej3A7Rh
+	7kj8daBs6EsiqXt9nJwsWg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796900197; x=
-	1796986597; bh=SnyUyU8sxlLgOzeWLTBqVMyuEmnineeIwo574xzMf1Q=; b=b
-	4sISx/ECnFcz5nb4lW4qD0CaZdulPEPohajfZFYTUtVPg4kLVoGFgaJrmv73Tq3V
-	UR+A74SS0CvT8Fvo6JJr6BsXtXywzdae+RHqfJpG4TCt7dn401nc+xktIuAET355
-	VKW0xwHf6ZQOIn2MhVWgLJU+ZTJGzyPHr0qy6rRNLsjRYguQECIjtyBf7x74Jqco
-	7XvjNt98RmgawxEewg3RKNPTRvYfFTLaDFy15Fz9OnBQoXJcfu4qgbSPR9Au1+cR
-	q1UntnsdwAk2ZVbEoex/o6+J6JnnOGiXK6U2LiZc7A3PflwhS7rvMEwHV5PSruAl
-	awYyPkpCNB9RLEy+46AAw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796900201; x=
+	1796986601; bh=QY/0GI31QSvCtS4hsyPXsMymT03oLdS0YDQQqFnF6mM=; b=S
+	ouG7WHkqoIBVD4u9VLM9pswv0oLH3Cl6hXXG7d38zsVckk7hm6rQT5/yyKuqptrM
+	ZXy+LeFId/v4s4HbysfV3Pjb7DR1hWmwEKgi1+hn8fLbgREhPalb5s0PPwb83hJB
+	LFhrcbW2gkViK1vaWMq+ASzwQhlx/lUW3s850cgo41VRgRRNKp2UzqrfDnu14wXw
+	aZEDXSZPkThFclft0TXPZ/dLrv5G223bzurtMSnoBT/lHj56s3sjvRSUTGFpfNcQ
+	eZdQEamtWpD6QnavaAu0SsJpCLik1A3g0oyXqEMA5NjRwWW+TxEPP0jFSpa0PmVF
+	ufw/f1wA6VFQCeFojfKYQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796900197; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796900201; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:ljS6kfD67F7EXWQuJtJ+zOBkF+Mj4oylh7PyHbUxoFZVL/T
-	kd67C2RaCci2arLSK5YEsA2vmW2xzdQ5dM5571tR9tfaIkjxNC2z/KOXILX5wgNt
-	BSxEqcOWcva1Ym1ox1Xrfh+T8Vs+m+GL8ugzb0WWOHjHx0Q2dpNxkJxQbmICX+Ng
-	/NRGksJlqnfySU2kj+LWsM3oCGpjx/+woNn1kptWmAKn9NxkMdiJdpFpCsYctih0
-	VXHwiaLezhJz99DN7WCD74FTcDLcHkQap5wp6Bp3R19JeQ7rwxSoWDB7mRD6YpZ7
-	1bu3wBTUlB2flAXBoW9dmsFuCdJ3AsAp5AeSIuQ==;
+	s=fm1:rsa-sha256:hQidjyfe0rrHZqjoeCmPq4UYHbCttAeaNtb7l0VqVsQld02
+	SHpDEYi2sws4TFzZ+OrnamRpV9buh9QSuiKPtw+7dWg+i2uMVJo1OE4iT0p3S7wI
+	23FYM8ewbNPIYriXzH2LOVZQz0lCVf2O/8wQGiKKVX0NNLHHcl1ylpbBNkoyQwjc
+	oSw7/cPPxWKUu3IYnAqaBt7U/o1gVQDzkV8sHgzYurnKsljKtx6WZy5CUeE6Z/Fu
+	Z1R5IYWgTMz3H7ScVK0XHO8QP4oCNt7QLF/NUx4SAfYncSl4nzfgX09SefPn8MLX
+	42forri7D9yLbUhetyojTmac6QsMQojgNKeA6Gg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+9krUfmdrcMV8yJqobSKV5Y6KfmWArrCphEvMcEAkvI=:M57gwf0hQWExnMm6Pnj45sNNbOg2EnODb+B8ghJiY9g=;
-X-ME-Sender: <xms:ZYUaa9cf3Tj2gmHKKf69xesxJvJohwNsEPgUBuNBaceaAREuQzmMKw>
-    <xme:ZYUaaxNYiYXd-ND1WijgvvdJDdTVZS2FLFH9d9zbBzHi9-MDe6WIDdJ7CnTl8vWDn
-    7cEa7a5hwQZDcw-icDKngaUEAhCC-jUmR48Dnj8f3k8Wh0mafOoSbE>
-X-ME-Received: <xmr:ZYUaa0KIaCDd7TqUQLlcgK1oTkF7AuGLrhAI1PTKO0RCq5mPwNWAIGsH7i73M01_ErcCKQ>
-X-ME-Proxy-Cause: dmFkZTE+aJumjvQboLOkmZyn+0MS6BlWOHtR0duRafd2rdzgLs4cRisv1ddX/NG6BQbatr
-    iltQCFcPfooW+DKbSLV5mxhcp0q6eHkjx455iNv5+AUnxvXTjmluQJbwaYe8Td9nq3wXoG
-    uhgZHDs2Gp6FXbwkzVaSE/6bGv8ZXaNYaGUgWweBNtyaPC0TZNcJ3kMZqNr/QVcDI3R6SJ
-    BKnqAh5kl39QH9AXgr/eGgbSYXxdttgGzgMkLYPTwkUAMXGnYkPc0oDHUZg1JfwX3gPrv1
-    6ew2xpjXKenVhTjLi5ddz4Fyj/AZ1Mw8QRVgNEfBencafd4dDADECiBmElKhdA9J2vBTPB
-    g83OjQJaijVPyQ35rFlqIXV+e8LGxAkrKuVg9qEOfV6qpfFQn4tsjYgkFJNeG7YzUdOIy3
-    1fz44d95U/Rp2l8WFQhimsl1+iXm1gMvbwAQgObmB3p+DqbLHgs7dX2cMh3PLT0RtswAld
-    YJPCupxdCsV3dfmytY6xz/4V1mk0IW2VbuoV7thCheKN6AfyFJB6/hlt1VRKFGndMNJ8Dr
-    Jsl5t2nxlZ2A6m9QG/Aht/233XoOPMKGLMdY5ML7dCjQzdNRnCIreAmW0UMAGSD8piflmz
-    Fz2+lmQGqb0ND6QoBh3aiYtMj1OlnzMhCJl50XruMKBAnOfq5QKGwUO7Mclg
-X-ME-Proxy: <xmx:ZYUaayGZn7ezgH054qUlg6Q7Kezg2p2GKG8yFgH7nGlkTVwayZPUIg>
-    <xmx:ZYUaa8RWukShjA0b6w78mkp_vIuflU3Cyf2pxcvcNhKM3ISNiX8Zcw>
-    <xmx:ZYUaa-H0kj-ZfsDe9a2Ce0EQrXqbIOUS95K1XikwJugBnWZilx8hzg>
-    <xmx:ZYUaa48cldKMWNBv50C5atCB0Y7A0yFtEFiLBNNYsSmr11zC8Xfg6A>
-    <xmx:ZYUaa0MA8P7JambAljsa4qMjysHizGn4yfp6uT4PvjHBXMeBtbrkHNnl>
+Message-Instance: m=1; h=sha256:FIt0lSLB2tQ6DVov1EFNqVFMSMwqiZyBkkOVtnsv4Gg=:v3k1ObcAvDi4atuVMArmptdBTZQ0b+8JcpvzJ94Vfas=;
+X-ME-Sender: <xms:aYUaa_EbDkXhLUEKWn7zZFLDnTiFwPScIw_Rk34cBzZl8B5VtpQ9HQ>
+    <xme:aYUaayUL3Kyap_OuzmvBBvNXxMs6vunIgtZJykSXJgpwASn0JZSDUjnb32hzvYZ5m
+    2_FJDyDVUr3utLCKftwY387BOPJMtuVn6Y8b5yFhlvH_QPqncgwhDg>
+X-ME-Received: <xmr:aYUaa-zyGNwK9SORHnh7Qyt0jJsVgQvQxDFgBj6bW1aF9lbeRtXDnC1mA69U8E5dzTncIQ>
+X-ME-Proxy-Cause: dmFkZTGAxlNpDl+vW0n7h1Mri0fC7R3/bmo5I3fQOmE0gc6WeC97Uzm3C7YySnpUwPlgS+
+    zjXLmDnzWeSf/x1ijbFIl8PbxwS4FWwfiq2ckuiV4K40hrHBq+WosQGEfAiy/K97/oqUv3
+    JFQ9+CvxijyyRYsJGG0gg3eDUGaw3A2m/XN9+KVSo4oL9GW4VRXH0vngXI205bFg0DCk7i
+    EX661ig7i6XxppFpvkf05SAYZI+qC7Jaw+APw4SZYfvXM4uKbk5FBF9arUeMsA2Hl/glrM
+    coJcXH07mD7tsF5L6uD+IhTVjtGo4p8+vn1Ga02s29zVKkBrkrvePcryVM9i0rqtUWThtn
+    GxTubdfedeXjuvyzPGerC3ncd+D+iPiTZl56IaTbrnFAWcYTJm5saucFpwwJ1fP5XcxDrs
+    2neoSHi9pwcOImixuXdr+AYBKmCuFBc6tZy6aOma/9hgE73xXotxdlnZ3T9tjW+RJ2cJk9
+    JRzTR/JKnx3+zx2cHDwlGXtzU/tnzLe/zASwY7KlKOiVR2uEy+Kb7D6PelVa1NVKYb5aYq
+    qxC98YVUEbD+BaXWEvcm5Hg+D78JzvA5zidYGtR3ZKDEwaS6puSRFMCv0vMxu+Q4p6MB18
+    p5oXPw87GGID1I4DVEG/sdgPYObq94AxyEjxe+Y1dk+3GVc+AQJIHt0IqM/w
+X-ME-Proxy: <xmx:aYUaa4O_SeJMiCR4ytP3IUWTEQsptnX1358unhsn-Eit10Kvy1A8dQ>
+    <xmx:aYUaa366AKzf45zS-snrrJ965EI5TdwpH4XNEQP6CDgKK9lMxRT62w>
+    <xmx:aYUaaxOHnLFbyNLuHt67liQ4sgtOya8ezBzTN2H6HguPG3IK2abSbw>
+    <xmx:aYUaa9lHGRztE9DBbnXOe_a_mgUkJ-aa2hWsBjPuajRetNMuN1r9sw>
+    <xmx:aYUaa_2tqRIAKk1iznP_ZiG2AYvukmjOjv-Rs8-q6uDzR-O2JVkDqN-7>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 05:56:37 -0500 (EST)
+ 10 Dec 2026 05:56:40 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 496cba9d (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 10:56:35 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 35418fda (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 10:56:39 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v2 0/7] fetch-pack: honor fsck config with partial
- fetches/packfile URIs
-Date: Thu, 10 Dec 2026 11:56:17 +0100
-Message-Id: <20261210-pks-fetch-pack-honor-fsck-v2-0-d6e98cb12fbb@pks.im>
+Date: Thu, 10 Dec 2026 11:56:18 +0100
+Subject: [PATCH v2 1/7] fetch-pack: inline `fetch_pack_config()`
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,65 +123,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NTQ6CMBCFr2Jm7Zi2kT9X3sOwgGFqK5GSDhIN4
- e4WvIC79yXfe28B4ehZ4HJYIPLsxYchgTkegFwz3Bl9lxiMMrk2qsKxF7Q8kcOxoR5dGEJEKyn
- qXBeFOWeW2gpSf4xs/XvfvtU/llf7YJq2wc1wXqYQP/v5rDfvn59Zo8KqK0tVZkS2aK7JPfkn1
- Ou6fgE2sA1Z0QAAAA==
-X-Change-ID: 20261209-pks-fetch-pack-honor-fsck-16177245fcb9
-In-Reply-To: <20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im>
-References: <20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im>
+Message-Id: <20261210-pks-fetch-pack-honor-fsck-v2-1-d6e98cb12fbb@pks.im>
+References: <20261210-pks-fetch-pack-honor-fsck-v2-0-d6e98cb12fbb@pks.im>
+In-Reply-To: <20261210-pks-fetch-pack-honor-fsck-v2-0-d6e98cb12fbb@pks.im>
 To: git@vger.kernel.org
 Cc: Justin Tobler <jltobler@gmail.com>
 X-Mailer: b4 0.15.2
 
-Hi,
+The function `fetch_pack_config()` has only a single caller,
+`fetch_pack_setup()`. The split mostly exists so that we can
+short-circuit in case we have already set up the configuration in an
+earlier call. But still, having this split across two functions feels
+unnecessary and allows callers to accidentally call the wrong one of
+these two functions.
 
-when performing a partial fetch or a fetch that involves packfile URIs
-we don't honor "fetch.fsck.*". This small patch series fixes that.
+Inline `fetch_pack_config()` into `fetch_pack_setup()` to simplify this.
 
-Changes in v2:
-  - I've now added a bunch of commits to also refactor how we parse the
-    fsck configuration in the first place. This gets rid of some awkward
-    global state, and surfaces another bug in how bundle URIs didn't
-    respect "fetch.fsck.*" either.
-  - A new fix to also respect configuration when unbundling bundle URIs.
-  - Link to v1: https://patch.msgid.link/20261209-pks-fetch-pack-honor-fsck-v1-0-9d88085ccf7a@pks.im
-
-Thanks!
-
-Patrick
-
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
-Patrick Steinhardt (7):
-      fetch-pack: inline `fetch_pack_config()`
-      fetch-pack: split up concerns of `fetch_pack_setup()`
-      fetch-pack: turn `fetch_pack_fsck_config()` into a config callback
-      fetch-pack: de-globalize handling of fsck config
-      fetch-pack: respect fsck config when checking only objects
-      fetch-pack: respect fsck config for deferred checks with packfile URIs
-      bundle-uri: respect fsck config when unbundling
+ fetch-pack.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
- bundle-uri.c                    |  10 +++-
- fetch-pack.c                    | 100 ++++++++++++++++++++++------------------
- fetch-pack.h                    |  16 ++-----
- t/t5504-fetch-receive-strict.sh |  21 +++++++++
- t/t5558-clone-bundle-uri.sh     |  27 +++++++++++
- t/t5702-protocol-v2.sh          |  32 +++++++++++++
- transport.c                     |  23 ++-------
- 7 files changed, 150 insertions(+), 79 deletions(-)
+diff --git a/fetch-pack.c b/fetch-pack.c
+index 55d311c0c32..8e22bf2c89c 100644
+--- a/fetch-pack.c
++++ b/fetch-pack.c
+@@ -1974,8 +1974,13 @@ static int fetch_pack_config_cb(const char *var, const char *value,
+ 	return ret;
+ }
+ 
+-static void fetch_pack_config(void)
++static void fetch_pack_setup(void)
+ {
++	static int did_setup;
++
++	if (did_setup)
++		return;
++
+ 	repo_config_get_int(the_repository, "fetch.unpacklimit", &fetch_unpack_limit);
+ 	repo_config_get_int(the_repository, "transfer.unpacklimit", &transfer_unpack_limit);
+ 	repo_config_get_bool(the_repository, "repack.usedeltabaseoffset", &prefer_ofs_delta);
+@@ -1991,14 +1996,7 @@ static void fetch_pack_config(void)
+ 	}
+ 
+ 	repo_config(the_repository, fetch_pack_config_cb, NULL);
+-}
+ 
+-static void fetch_pack_setup(void)
+-{
+-	static int did_setup;
+-	if (did_setup)
+-		return;
+-	fetch_pack_config();
+ 	if (0 <= fetch_unpack_limit)
+ 		unpack_limit = fetch_unpack_limit;
+ 	else if (0 <= transfer_unpack_limit)
 
-Range-diff versus v1:
-
--:  ----------- > 1:  b2cfc4ad98e fetch-pack: inline `fetch_pack_config()`
--:  ----------- > 2:  28b3dae0af2 fetch-pack: split up concerns of `fetch_pack_setup()`
--:  ----------- > 3:  4d05ef8fed1 fetch-pack: turn `fetch_pack_fsck_config()` into a config callback
--:  ----------- > 4:  1a9509e1d87 fetch-pack: de-globalize handling of fsck config
-1:  0511174ef53 = 5:  aadfd12427d fetch-pack: respect fsck config when checking only objects
-2:  3e76d1767d1 < -:  ----------- fetch-pack: respect fsck config for deferred checks with packfile URIs
--:  ----------- > 6:  4bd85182806 fetch-pack: respect fsck config for deferred checks with packfile URIs
--:  ----------- > 7:  657bb6dc892 bundle-uri: respect fsck config when unbundling
-
----
-base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
-change-id: 20261209-pks-fetch-pack-honor-fsck-16177245fcb9
+-- 
+2.98.0.rc0.336.g4424ad2c13.dirty
 
