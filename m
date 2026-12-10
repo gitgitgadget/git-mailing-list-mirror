@@ -1,122 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885885;
-	b=p2tSvyyQT4F+zgYNey4AeekzDrT6LinBSLcsEsCQyx+qEYaQDQ4P2hyssDsFBL325taK
-	 kvd/0PNHlmChB7qg1Ww0hty5g/iGDZ0BVhDPMHHa6Ga1GqfznasX63dwMKJIWY+7jxduo
-	 xnoyP0FP9ecnedNfMNmZTSkcqKcIGjOMCqd9Ng4kc4waEpSlfST7JRe/VjVYl4c897ABI
-	 IyoHbY4SmQc2bRHoEyo9syxvDs/RuIfFKkHLNbrrHPxVk1fVr4cHorlW82MmewQUwAN1m
-	 JBZs7xhQl1YtYcemcHIIskuG0gWB/9zYxh1IxA+2zeCKmFmUF1P8oX4tkflcOJYGTeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885885;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=4sBLd9aiaegT77CoN8snUGeEwpi3wjwNFQB+CIwVzDI=;
-	b=f/an7tB0B4BuBHxDMHf0sXNFqQfK3pH+4A5Zzp2VG8tmmToUKR7zTE0HWFmayKvZmKTq
-	 iFQoMMlmPUpO7ApKS9nyjwhllrmah6q9CqqJM5Z9V5Z17Vt2K6REoGcvxdWPNmUwC8DUW
-	 qfKjzyOYLR3v1wAVyscqWaDJXe4OMkGxKAzmslaDvAgCncJoBzTPs8LDm/DDlZHz+XfN8
-	 mUB5+SjEnrmI2ub0MmVKiryR2k6kYeD9nJy4BCG+Gx6JyxCMPaGHAECWht4gUN+o7g3dW
-	 qjLdFuKfyOxsgkr6JuZUp7U4kKM3B1yNfc8xkM00//iaXykuJQVxhYO50kEsAJTDivw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=mazMEg2W;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="uzzRXI/y";
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796887059;
+	b=CDCqa+dFw6xlBhFkrjnpJBFt2zCk9Yf4vDt0VOVb1q6PqB1wnwEhn00BxoTsLjpNw7Qp
+	 cHVSdPeDCgqZuAb5mHUqHfrVmw1xrRvg414lNI8ttOlwBFXRv8XQ6/y4XXzRIHyh33OvK
+	 vdG6Z1zB/ry8OBaYuDLbvNPWuJx74hJedt2Ixn0zwuJRI+0SOljmPKHMUvnelDngbM1dr
+	 fUfBjsgRm46mgFuOMNsb7lywdXe0YG2Ai0nin1zakBnSKoTgLq66UwnUe7hkIUs43G7Z7
+	 5Y7RuX8cz2MXB4gxZdxOz7sM3zxOHrPN0GiNUOKKZ85ZYH3Rx174HbS+mlbO811vYwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=f4CuQN6Q8UJ0ID46Xvo3CNVgz7JsQQAWhO4m6bV1FjE=;
+	b=OFTTDAeeLMdYnj8EFAV8IBh8/y73ib5cpwEHCVfQC0IKZeRkhllaB/97zpE/6FUB4Q9L
+	 LGa5WJL6dxq+Tlf3t8vqdpksXIOBYn1s2yBXxtbCU0/kLDerbMfFo0EwZDJ1XfB5g9Mwm
+	 i/5bEC62hkmynr0G0V3bkLGpI4MiZSosurDzpkD3zJWZR3h+dFW5Pj4By6B1H+5U7kwY3
+	 iuZpb3X6Zan1yisOKlteBMXaXg8RBFW3aNABSto5nh05b8AOCePS8JrvdAYC7jKxVaEwh
+	 rGmA+mMTDE8zBiBFGiKkMHKdAioyWxd1fAOTX1fqLRh1vg/znkRBTuPxbBYoqFelcmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHiyW2Gt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C501606A31D
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 06:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C501606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F3A606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 07:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=mazMEg2W;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uzzRXI/y
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.stl.internal (Postfix) with ESMTP id 225161D001A5
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 01:58:04 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 01:58:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796885883; x=1796972283; bh=4sBLd9aiae
-	gT77CoN8snUGeEwpi3wjwNFQB+CIwVzDI=; b=mazMEg2WNvmlFZKiHWqKRgfrNe
-	ArxsHJHjn2ou9eU6vDZ3R1Zwy1QWLm91yi1LeYldH40+RYWzpqTfZTfHtPYTQrv4
-	afYeAiNVKalhxtucWVZsHCSTRxH/gbbMO29cxKsrZHdfQiCz8mQ1FPgYKqZgo51T
-	Z+W6ojkRiWvaAYD8Dj+1Xr46s0lT8Nk0Bm7OlT+y6ybziRLU25XQRlgnWyxfgmLf
-	q+plso/EGPgvng7lIpdyO06qIaOfBSFtu+jaK6p2ED6nQl7Lk49ul/KgIlu3vZ5x
-	7b4hsFZT9ei/1HCnhsfCMBK9RQ4jqFn2KFAet6JOvGb2drh/lHBn4xup579w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796885883; x=1796972283; bh=4sBLd9aiaegT77CoN8snUGeEwpi3wjwNFQB
-	+CIwVzDI=; b=uzzRXI/yJNX/tg2MpnpUohLn6II6bsX3TN7RTFgRV2Nu0vIBiaT
-	pNkpeIskbPh4SghdSR7PH/WA/58ZZ5Vmg9ScR2MS3GXd3vr4vmuSW0PA/JvQINDq
-	6kW59iXQ30PIe62CEl0xvw2yvmmV1ekbw3A2GrHBtAgL7a7eWK+04PcOhNMoxclG
-	x0BigwW/t9McjVeE6Hq22oz8dvJCmYF/pF+E012i9B4lelK7GVPShmFcH6pUnWBZ
-	YtIVa9BKCVNCx1xYkxHvFwc3yvgBiTsyqEjLXs0U6pzImxKp/0HhqJUT3j5ojjdZ
-	Ry2HjxXnJg8E64B9lLkKwUKJQzkYiXgD2vA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796885883; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ckbs5rnnScMqWGChtG0iWdQJ0f0DK+Sv6I5u5xdJ3jJpYli
-	PwulHLgcCaoR8I8hOlT3LVl6HOi6QQPbp+j2XnKEpPUAFG8yT8xyohl1UDdYM2uc
-	FhJbRbyayAX+EJ/aom0m0mc+Jg3A3ig1GBagyux4BaWY4dCKP+lBcs59ypRVrinD
-	aIDJOueiKXbXz7brKzNdFOSZJ+vttxxKZl4sjE+Djv4o93+KnBJN0xCQaNYcIDeE
-	kSAKlswfmFqsXwf2lpU+UIvmOQz16wrGzsCalZpB8tNBf++/gwwZr3PyLNAlZXfc
-	wIOJ9l8PyDFTxaMR/zfCUfzvy/DHsHV/xa3Gihw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:twegJFYcH4rXRWyAINaHV0SfRdtFj29KxKt55Ue4lkE=:a4SQwY6olK4gprD61B2kmkuzpJ6q6gw6fbpYxZfr+NU=;
-X-ME-Sender: <xms:e00aayDOM2uzyVbKJW2nz1sE06Fp1A224TdvdMY4tz14NYG5NTarPQ>
-    <xme:e00aazZq7BCr4WtVPgpJETBmuQQZfM1wCmomZGqRvCb6agRAeEG0GKdPLycEUIVzn
-    gStctm3RYAQ962G6cx0l63KMq98PZ9JPk06V_-W9G1IWef_JfUEl4M>
-X-ME-Received: <xmr:e00aa95P8PyTjC3JHIGff1n_mavjLNavCreVBDvB3Duu1aAq4bcyyyTSJYgbtq9Qj-Aroy0vqPUMCqTOWHU5aUisDrXTtsGDxiwB>
-X-ME-Proxy-Cause: dmFkZTE2TGjG+BHrV1VBxJonZKcs0GnJJO6DwfUfXBRFfVuprs9D0Uio+EkGdHoz3oP02O
-    0v5Cyv9FSMgcBD/9/W7QW5hH/SraspBVL4hTsRrMwFiAXD41uMvgB8L0+5AmR8+xU0xJ4B
-    3N8xz3Gf6GyVFzvsoF2bxUY9rWHs/A3+jbbHJiI7aLGuQIZhM9gSEW2bLHwbEMiYyFW8Bn
-    TEv06vLOvxUpM1D+yQ5u4okUzCAM+7oQV6TSD4nyEtJjopH87P+OhX8WTZ7+nOOZtIisAR
-    kNFcLO9jmWqAh/YF4CdE34C25dMM/euVn/6oaW6H5CsQIXFZE6LJ1fVEk9DQR1S8rqkzQL
-    G3/e1mhyiSf7droNHbNU53hcxQJS4dSaqg5ALbVAGbuy44t+LwCVuW5+Qc1du1FKtuKGLf
-    1/tys1TDjlBq+xtIskw96nW1/jzHqBX8VC2Ah4brJOePN3v23CqqEE9TwOxqbbopA3pAC2
-    sk0PDqeUFBYhYTzlnu33RWlorDMjwZERBlnnPw3wI63z1lSe09WZNuzp9HJO+tbqun9CVJ
-    WLj+iWMxXRQDUv5IKBBrWWdGqq+NJ+t/b/sE7vmuwonRDWaIvMjVA3fObQHeJApLW4jRSJ
-    va4FjKUi1lXWAOx6toaPgqBlukFdnEk99Sduro7PrruE1cQ1+I2nxNM5lOBw
-X-ME-Proxy: <xmx:e00aa8afXEQ2gFbPaembGTQoUw_pmSetOyM4aziVAnx0V1whxEYlrw>
-    <xmx:e00aa0iomYZmE54nefcTGqGBZGy7ZvdOMyxD1XSxjLUhILd9Kyb0tg>
-    <xmx:e00aa1-w-fJtfRJyjTgZcSJBejrfC-HDsHYFbV5OlEvodh9xD3aHzA>
-    <xmx:e00aa3q6khiuZKtkcUuE1s5Zjqtec8I7iNKBJQPNwYCMC5usVn2mpg>
-    <xmx:e00aa74TKrL5PR9TG83zrDK4htIuIXQbgj6NDN5xJHYbkAfNxQALC5Dd>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 01:58:03 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Wyatt Holden <wyattj.holden@gmail.com>
-Cc: Wyatt Holden via GitGitGadget <gitgitgadget@gmail.com>,
-  git@vger.kernel.org,  stolee@gmail.com
-Subject: Re: [PATCH 0/3] Make orphaned commit checks configurable
-In-Reply-To: <4dd2d232-8c7c-4be3-8e65-83392780f527@gmail.com> (Wyatt Holden's
-	message of "Wed, 9 Dec 2026 15:49:43 -0800")
-References: <pull.2264.git.1794337920.gitgitgadget@gmail.com>
-	<xmqqcxrjz7a5.fsf@gitster.g>
-	<4dd2d232-8c7c-4be3-8e65-83392780f527@gmail.com>
-Date: Thu, 10 Dec 2026 15:58:01 +0900
-Message-ID: <xmqqfqw5mxl2.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHiyW2Gt
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e6287f7ccso3591581cf.2
+        for <git@vger.kernel.org>; Wed, 09 Dec 2026 23:17:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796887058; cv=none;
+        d=google.com; s=arc-20260327;
+        b=g2o+EHk2c2LZ+d7P4dF350rM2VCCmembNGzZy4Eog6xVctIpL7ZwKb1Rjm3XwdQk/r
+         e/mgdJDYyWEKQDNn7DI7hGOtaPj7+D6d2re4tmQYYkBgWpP1nHCRpk6VTxf7dGjEzN4s
+         ZhWOyJolwE+xaDCdJDk0ZFKvRcMjjYik61SXFlYJ7+AVZbuX3s/53jotbrnFMkqZI+Zf
+         zIiiGxjhptPt7j4uB2JAXNq2RMjej60AMOzJxpKX5pwsnCT6o1R/fs0gedjoQOhC/KkF
+         ldb/1qsFQySrY6qpJFv/sXVci9hKAM6PBV8Ux2sOUXXcp0riaifmGu6KABv3m7fI6uWw
+         nsMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=f4CuQN6Q8UJ0ID46Xvo3CNVgz7JsQQAWhO4m6bV1FjE=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=Fw6D7TsnP5ppqlJG4hGsfcqoQSKcAAuiLfgCtjFzU6ErD1pq1t3ijJKfTPH70581Oe
+         HRagtKRq2chY3zeUFpa1zGVojREB0QZOmD0BnnsJ4i1vMbuyjvhTihn3Aqp1Nfa7m0ys
+         OtcnqPKMOQNtnjKmZu0cqJxsjgFGQTly0FYr/j8R9lBtIIb8Adh0hors38ADUvQ9RHim
+         5B/4g57MJI/ULGNnCDZ2lAToWOMSEE+19zfeJYzPwoNKdny79d4OmGtJjxFCrucKCtBE
+         GWPDf5qu42zwfbJPigfBJMbfWFEUNmsNjInbCMw/ZGW1BDCbDtMiwp6gLgSgYHGJTgHV
+         MFeA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796887058; x=1797491858; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f4CuQN6Q8UJ0ID46Xvo3CNVgz7JsQQAWhO4m6bV1FjE=;
+        b=AHiyW2GtQYYvBexGpzUhnZ4FN3bpPXlcoYA7tPRJEeSFMCdk1OuGVGX8q0rtYDBcq3
+         Khv3QivHudnaRMXY9x17YmgKmgrqLYMyCFe059I+9nESOrkWnpvMMfiVMkVK1YJcm8fx
+         Ud6A2AkpWlPIM9CxTU/YSwWsfZfJ8i6zibTjRrkMbD3YISB47vR8dQj383pysXUx/BKm
+         jKeA+AM0wA1wKXzrKzsTwc5ouXUkAlCwE+Kk8pp+F0IOiDE874WcT+kATUHyPTXPJ00s
+         YqVgI523VmBRvhJ32a/zlU7XcA1G+sU0jdG+5kDH+CAaY6o3GdKSL7BymObw+oITjcga
+         /3rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796887058; x=1797491858;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=f4CuQN6Q8UJ0ID46Xvo3CNVgz7JsQQAWhO4m6bV1FjE=;
+        b=L9G/QmqMFtKdv4xSFG7gSfhVeP4QPwlviBLmcnhgyJEwf2kDoNTXC3JZGt2UaJjTnt
+         tDE2VOkiyODVl319BsmQQRWBydlaYKjVXK7dDD4V8+/L+qp6g3dVeVs4T1lugxGuaBpd
+         PmoFyTIMry+sdbMHOzarKx/dkUWNy1gad7TIyQnag9ERqQ7ILqDWvWqkIDvPst3uH59i
+         2UVliKq5mJ2T4pBh7CAAldzO7WWQ0ZVxm1uvs483w13Q3TkxKVbkkRHvxmspqdf9C/cK
+         8+y/V0LniHCmdCj5tOYp0qqzJXB7ITiv1Jaz00prKLmGjbv7I67JVKIdhJgvL1hmvT46
+         xDUA==
+X-Gm-Message-State: APuU4Z/N+k/UJdCHCQBgCFQirWZZkF4giL9ModBW72KAf6bppn7R/+lU
+	Ahlfa3lgfbP2xHinRD1OUJhZxOCbqPLRFtclmaGMRUrL0L/pDIY3cbfyCmRLAfmbfeaECtrLNeR
+	bEulfj4M9Is0wdRwCYAoYI8PKqP8kQIg9U2BMgbc=
+X-Gm-Gg: AZFdTZfuU4SKOzYtWQyQiwcmRrdxEOuNbCZA4toKBJOEUabmVnISOxCblUi3ZvL9NSs
+	Xlop0yW3d820ULab61Kb5IxqO8IKnxJfgKSbSbOjlK//DsxbGvdJCLaDwk5t2qFR6M9ogyn2jMf
+	zSlLvstdLtc/ZtiNR/zewoarLdYGgk94QE12ICvXvwfTnt6Ki/9huM4kXQwbB+9HiT8VhPg/+Ci
+	iuUUqYSx/6no+6GHErVlSNG7+PEj51RMYMu79HD9ZyLKWqiQUpKhIBwVrbxV9e6cd+vNxntviqb
+	5iRs/CLsH5gjal4EamEXbURBZQ04EzEKTf0sesvnEHCRJYqtfdpFSM7YjNIKO2kYJHK6BwedexO
+	YJcRfVd0TFy8Tip/h786n075yDmrzLFD9LeEwyA==
+X-Received: by 2002:a05:622a:410b:b0:535:f92d:5c00 with SMTP id
+ d75a77b69052e-55e7da829f1mr68492741cf.76.1796887057570; Wed, 09 Dec 2026
+ 23:17:37 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,21 +102,89 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+From: =?UTF-8?B?6KW/5r6k5ZKM5pmD?= <kazuaki.nishizawa@gmail.com>
+Date: Thu, 10 Dec 2026 16:17:01 +0900
+X-Gm-Features: Aa3M54p8FJyScbvdzf1ezPkRslt8XDySqdxL5l_qMdZhmRcrcWVvcH5kQ5hoYaI
+Message-ID: <CADANwb7KsDywO4k=R0mDS85m85rh3x=hGNdysyFvAZ_QTVBdBg@mail.gmail.com>
+Subject: [RFC] Transparent tree-based tracking for archive containers (zip,
+ docx, xlsx, etc.)
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Wyatt Holden <wyattj.holden@gmail.com> writes:
+Hi everyone,
 
-> That makes me unsure how much stopping the counting loop early
-> would save in this case, particularly given the ref enumeration
-> seen in the stack samples. I'd like to measure those parts
-> separately to understand where an early exit would help most.
->
-> Would it make sense to keep the opt-out in this series and explore
-> a bounded check as a follow-up? That could preserve the warning
-> for users who want it, while callers that don't need it could
-> still skip the work entirely.
+I would like to propose a feature idea (or discuss possible approaches)
+for handling archive containers=E2=80=94such as .zip, .7z, and zip-based of=
+fice
+documents (.docx, .xlsx, .odt)=E2=80=94more efficiently in Git, both in ter=
+ms
+of storage efficiency and diff readability.
 
-It certainly feels it is worth measuring before doing anything
-(including "tentatively queuing this version").  If the measurement
-would certainly change what the final design should look like, it means
-it is a bit premature to talk about implementation.
+Problem statement
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+In many enterprise and documentation workflows, specification files and
+reports in formats like .docx or .xlsx are tracked alongside source code
+in Git repositories. Under the hood, these files are standard ZIP
+archives containing plain-text XML files and assets.
+
+Currently, Git treats them as opaque binary blobs, which leads to two
+major issues:
+
+1. Poor storage efficiency (ineffective delta compression):
+   Even a single-line text change inside an XML document alters the
+   compressed binary stream of the entire archive. As a result, Git's
+   delta compression in packfiles becomes largely ineffective, causing
+   repository size to bloat rapidly over time.
+
+2. Lack of out-of-the-box diff readability:
+   Running `git diff` yields only "Binary files differ". While users
+   can configure `.gitattributes` with `diff.<driver>.textconv` or
+   custom `clean`/`smudge` filters (e.g., wrapping `unzip`, `zip`, and
+   `xmllint`), doing so requires every contributor to install external
+   dependencies and manually configure their local `.gitconfig`. It does
+   not work out of the box from the repository configuration alone.
+
+Proposal / Desired behavior
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+
+Rather than teaching Git core about proprietary office formats, I would
+like to explore a generic mechanism to treat recognized archive
+containers as virtual subtrees (or decomposed inner objects) configured
+via `.gitattributes`:
+
+1. Storage-level decomposition (Commit / Object database):
+   When tracking an archive marked with a specific attribute, Git could
+   transparently unpack its entries and store the internal files (mostly
+   plain-text XML) as individual objects=E2=80=94or store the container
+   uncompressed/decomposed=E2=80=94so that standard delta compression works
+   effectively on the modified XML files.
+
+2. Native diff inspection:
+   `git diff` would naturally show which internal files changed and
+   display readable text diffs (ideally with optional pretty-printing
+   for XML), without requiring external third-party scripts on every
+   client machine.
+
+3. Transparent checkout:
+   On checkout, Git reconstructs the archive container in the working
+   tree so external applications (such as Word, Excel, or archive tools)
+   can open it seamlessly as a single file.
+
+Questions for discussion
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+- Has a similar virtual-tree or built-in archive filter approach been
+  discussed or attempted before?
+- Would a built-in clean/smudge or diff driver (leveraging zlib, which
+  Git already links against) be a realistic starting point for ZIP-based
+  containers, or would tree-level decomposition fit better into Git's
+  architecture?
+
+Any feedback, pointers to prior discussions, or thoughts on feasibility
+would be greatly appreciated.
+
+Best regards,
+Kazuaki Nishizawa
