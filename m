@@ -1,86 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860184;
-	b=YUe+Ys+JaiUdg0h074kKtf21xcG78+Zj5elfAgr9zWlraxYTkwLv3FnUhkD3BPxAggIN
-	 pIPG7bbXkNQ5daMMmkIwrhXHNsL25K9ycY5mCHxTWgRA1QcUoT4tP9Lz7UPWEiRRbOOhx
-	 O7IaOpakasZmrRxxUkw94HVObZ1fbkGEfUHtHK0YdWIQyMVsXZd6ckJtGeqdAWrBaGA1E
-	 avyv3xQs9P8rDN607hx96XnjmJH4LMHz6EafI7/XldzGvb6csQh3l3WQdcVkIoGLkELWh
-	 syEyKDW8lrlq+ak2QrxtPXQTYufl4DNrMDq9BrVRWYZSK5vrNbnAxjB5SkloD5myYKg==
+	t=1796867372;
+	b=PE0NSQfgjIQsSlV+YEPctedREfdXXj6p7ArZSMGtStLdH204g54jr/Qaxf7s6QQK7YO8
+	 VbqfhxYdyVjUiLzTuG/aSGanEAp5aqDbatXSCDALq08+PCvofLnUxP+JZSRDBJGJC7AlC
+	 jzeoJZ5w1fdVx4oO088BrBDtLF/mIp/a7LhByansWh2oDK07uEq2oHp4ODUNInHZ9FA8u
+	 is+L3Iqu1EWNlcK/xMkkAT4ISAC/0LTYTOvgkT06tiy7h/BjZ0OBsSv/lsx0sYMgjW8fH
+	 w3IeNXiOox0GwoZjQOjV4W8Exx319511frnc7qwYjwLztH3idPzl6h77P+46fhpgpSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860184;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6R095PyEqfeZSJhz8yZMvwcqh1WEZtJGy+4dyW6DVwg=;
-	b=zsEUI8iIenS1wH4dZIV4vefjAcbJAx/mupjmHBwB7MOsaiby1btPtR0K+rzultvN3uB2
-	 pwPkXvxhimIDkSmiJ4/JTa53YZVapd9B8wTE35isptVXjPcg3IeGle4BwYLTJFQqx9fBt
-	 K11OJAkdNDPHo+akkANMY8rnlvukbVVk4+1xY/jsD9v1BWS7kI3LYV9WdgLK6LVzvDTke
-	 QlwKqU47bQ4hQrzPvpeEo3kKIDUFx5kH1Ae3nULczY27rnq6oWQq3mAxf2+RmZqG4HxBf
-	 OjbLbPX3/ns9wIWw5vaE6UMxZvEnTNuT9VhWl759HD1GwWOVk+dwMGfIvxBqvxo8r4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867372;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=sGrpswKdslhtwE4aeERr8TE+ikFT2r7TYoW113cWMts=;
+	b=e4q+umDahLVpnXlaU3VLzq434rlr2CXgr4HVZ/cx2oGxbFU0kaww9SZxfe2o+gIddm+m
+	 1qqUVoNjQG3L7o5WyS4qnkGuSAAnu/q7LKbTCTE0gvzhFG29lYVPh4/vCj1ZYDDYYe924
+	 My9YWhGb4ApHLKD8wpTYiuk3ertbWFqXJjsPPhN6G+R/HFvRJKckQR9ZSfqK/PWDJpvgw
+	 ESsDFF6601cdS8dODiJBzxU+b/b0s+KhFCz9zbOSQbvcnPo0vebpMuErzYbxzc3JbDFeA
+	 Ch+LE9e7l6vJNSn8zJxreZVC3ublyvYIkGnGI0MwIsARBtS8d2q32oheR1Stn+rvBhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIV6b4DS;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rfl6OVom;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hs00VFE1;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6B6606A31A
-	for <git@vger.kernel.org>; Wed,  9 Dec 2026 23:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D212606A33F
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 01:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D212606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIV6b4DS
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so3083872eec.0
-        for <git@vger.kernel.org>; Wed, 09 Dec 2026 15:49:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796860184; x=1797464984; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6R095PyEqfeZSJhz8yZMvwcqh1WEZtJGy+4dyW6DVwg=;
-        b=zIV6b4DSzNvbNjUcySVhbDzt3sJEOWMVEVTrgrF7nrUJrYkq3RiCLFZdBnUU7Fwl6r
-         ADol64JI0Ph3ZRkpkG1l/5T+QuJorec9Jwh6fwdwGGVpkmojL+30vXdqqJoGxAomXJhO
-         vMDkfHSWUnwfdh+q6W1mm4454i/qkVjWetGx+RKC/Q9RFYe1x6mJ/M4CqoujcBErJ1TV
-         +VxReLTsBgqAIJw1+V7yVZPalP95Qh+463aMMALIlDxuSoMO+9lRDnZs3iTr8ujKvuDf
-         GOnaIuOLjB8QPjK2MKIQP2c23Lt/cgsu+8Des7gdSe9GDNyuY3upgCKDdt3bAGP6hV73
-         Cr5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796860184; x=1797464984;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6R095PyEqfeZSJhz8yZMvwcqh1WEZtJGy+4dyW6DVwg=;
-        b=m/mvmTHNcV5ydtosDy4FexF/RShomgK1rf3CLBLR8pHMVOz0CrV1rSA1gzepV5OoZW
-         WRNvM5oNozm+KNnoVHKVAxhmXG/nnowq1cnBKI+A4Hx7w8tmgceMbdcObs/8e+iiWRRh
-         4Dg51RD9k08F8sjd4XH4Y4d7WxRzrRs8y/gAeVbWTnboo61C5w8BZCsC4OwXgpmO4Dom
-         EW/UpQDkmvUGp5xTpBwZG0pyhXC52+RWpMA1K0zCOAtgdrsFA5YQSfaVp0Bir2pWOpuV
-         SC7rWOqQTfGiY61fkg9OgNgNhu8kGzF3Gh5uhAh1Ugo20KZMx9e2KRRoA7mBVBw5N/3A
-         KoIQ==
-X-Gm-Message-State: AB4q+uHdQ5CUqYPTJoPo6u9680iEKTNLkRWlWbhn5nt6ENhcglFtk5wB
-	5hCT9FGvR2ht+bWB/C6hVvjtmqqSx1ZYK8tLj9M7+tKzVSkomici+FrsJOOEQpLD
-X-Gm-Gg: AZFdTZdXzMSUx2s51y34P8/KNeprV+GHqMPAugunqcA/CJxOo8itAwwUeEcRvs9gqaW
-	olvZ6z+gIYbEt6l9qkinnASROp4lkf3ZQpOHCtlGVaJTS2kU3m5agxcUyWws9ewTT1XD4aRgUBf
-	5/mST8C+yiXZ4HVMIS3pDB0wLfGhhiDTrkSu4dEbUOcuiuR+vrTX6Z4x6BKiqKbp2njezFokcX1
-	Xa2QTQ2W/isMSfe3TsKtJUyiN/wXWDcU21DdU0v/8hjlJEFkFqoAjCkTgusNFTjaAAIt447mNXe
-	bcwiIPzHE/qaN8cd0UTWhPLtQx/L7Jr7J1G7KYDcfHsQ8NSCr1XTIOHinvdIMvyfrXSzS+A4Lrc
-	oHIFxSuM+M5Y8LB2fa0jsVXZIXp9RYXtau0Wjf/dnuEhOOKWfEodp5sd4ySa8SgjrcsYnHmXA0q
-	1+7X3UYKKat3b2P7dS+v8UgWWVL8Hsfxw2VvZsaESalZO96t0xLkk89pKUrqVRsii9FXHr1nYJe
-	KRYKsZcKz29qp7/wvatSpf4R9TGCwDhluzdCKerIl05J+OeWhQ1HSTrjGUQI4jbQnp7VfYwui6T
-	GTN/zepUX8mPVeNey7Ii9OpoVForRoxF6bGo4iq/WLoeeDCAJ4TNj4uQVambQUA0Cuw=
-X-Received: by 2002:a05:693c:8390:10b0:389:9b9e:15e2 with SMTP id 5a478bee46e88-389bc4fc54dmr4661504eec.13.1796860183603;
-        Wed, 09 Dec 2026 15:49:43 -0800 (PST)
-Received: from [10.0.0.168] ([24.10.242.206])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm11988808eec.16.2026.12.09.15.49.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 15:49:43 -0800 (PST)
-Message-ID: <4dd2d232-8c7c-4be3-8e65-83392780f527@gmail.com>
-Date: Wed, 9 Dec 2026 15:49:43 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rfl6OVom;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hs00VFE1
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id C6DEB1D00212
+	for <git@vger.kernel.org>; Wed,  9 Dec 2026 20:49:30 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 20:49:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796867370; x=1796953770; bh=sGrpswKdsl
+	htwE4aeERr8TE+ikFT2r7TYoW113cWMts=; b=rfl6OVomWsxkOW0sjAs3CiQiwD
+	mSPfStSdilFVxODZqVdOV8dGUHJmmTbULh/BKcumLAThnIvracVCLIvQN6bp31Ic
+	h9Y7Tdbb6MAnd1+lmGIRT4VbuCdSr9iTnJ76PPbgaNUgaNsF7Emw2JSgZUmdeaf5
+	mK/hbHpa6x+XxVUjN3uocC/5H6x+rlDY3FHc1gLUAtiT5TIyNf58/dtKaGp3d5A3
+	36KhcmQpxZNfpDqt7P8GM5M5CD2Ur9Vj3XH9lS9EeW5Gvx5uVh1AG2SxUEVPNPWi
+	AedkS0MUqdgvAnYhlxhKy6cuKCq+oPaCpgG/66jI+XrljE28K2OCgSAuSrlA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796867370; x=1796953770; bh=sGrpswKdslhtwE4aeERr8TE+ikFT2r7TYoW
+	113cWMts=; b=Hs00VFE13qXkphBQRvjgteFBBuP8sHvhQtXYYOsj9aZx+jEWK5W
+	xHK3+/OFJUBe23VFrp9IPuDuLHLYBjTs/6652oibD91HwSbUj9oWLsfgDqBdR2AV
+	993DyAyqa8v4l2CLXpuSGAEKqg9vJ3Hrg752511Wnx12MDbg6uJqfch9MZSwWUCV
+	0xqL/oIlLQJNjw+LWReY8Bve+DcMzPP+oM9xEuCd/NiCHnuBOMmmmvH1Lg//5GrT
+	X15c1kyh0S5SYDl98Css1s9v8uS4IwY+DNxtl/AXQwllULlJH4nPM6/Vs/vie13K
+	9RVBAPvddXn91bjPymFGJ1rjh8HAj7NfXKg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796867370; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Ebo2cVsIzTH9CKNNGoL5VbR1EwNVXp7/6YKsJmVQakzzQ7Q
+	FvZpPDwKDwKvHMJkkr+tngsyCCwqLLzNw0IET2CoKx3zwmx7KBBiqYPtzWNBjH0M
+	+GUupewfAYuK2PbERS8xtzsD9pLmx9A3mfePfqFy3XHtt/S1sTua7Wf/8reW5nf5
+	Tr/oEXHbvu+TWB/MFrj8oLTq0g1zvNyhCTKT14Mb7+5D5gPGAKzvvBPddNwDBPfu
+	nECGTXqzCCaqxxwtlOhTI5C5lEjBYLREjPnuRuSKDP9IqQiIk+wH0MgmwEFsP44G
+	zYKEASdGDDRCM1HYrhr+3maCprRcf6AWI3sUYyg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:CR0yEn5rY6CUyieWJB1dSlAPmzTCokKNawLO3dnPCOQ=:DV1mvQc2tK+wDlx1fMJ23i3LjHxc9F7cI9+a4SGYeSs=;
+X-ME-Sender: <xms:KgUaaxtd4_pXc4P-PFgHiSTiKuPVfTYsvpdDGs8EW50bQBnvsZ_N_w>
+    <xme:KgUaax7eKgnwF5ZnG0ynH6tVP6G0NiO6XUb4w_dRM94Mf7ury6OfIXBpKz_hQ_6VJ
+    fsvkYsNP0FUChuTRjLt-2HrqTypU81SVKiwDGRHfOvMFlso1YrH-Q>
+X-ME-Received: <xmr:KgUaayKP9WblWBrmMWzVBOEpneWye_tS2swhPeBGUXUTSAozwvQZdx-vWvPzf9kFfrpV8A4Gr8Qx8_IlblE4mX6XIBs1GQo0dyzO>
+X-ME-Proxy-Cause: dmFkZTFHSSZpGra6PwE8ssTMsCTvzT4uLJcWY1TB08LD1SCL0sJi2mbzKJ1ye/cOmvgaBX
+    9weATUEjEUk7frvzWuk9c/AiC1xmchkc65AyfxaWosnpolfukRFuhy0EYPyGI6PoeNPOeY
+    tISg6Qwb2f+5/Vb2IeNttZ8/CBGQQJ8EaLEVlZmSvFlrH8BjoXDo3cSiwQTpOO5Gngjf3c
+    /jrrpr+ngIA3Jnmw117+0Cv61jMIr134IWpXQiGEaDRVzafbqwTIa2B6SjeGVXpHczdoIk
+    AmRWIr+tcXeMPYsWrffFnsIRqADlp3s8Z6NnVyG76hBcY1IMyrsStQjDe9+w6QcQ30I+k0
+    9R45MIWQZfFVB1YggEfg+YdhLwpiKnH4IYpFcnA4Y+/MiPBqsb52fE/lsc4jNtWN6I8og8
+    zHdVBo73fn4LlXm3MXeRhXf6tq4esiV1GukPa5pE2LQTw6CQFp3RaNvJNd5AsEsRneHrR5
+    jI32bg9AwoU3PonYbpPFWu8UZCwUeIws8gC7QZmEGwO6FMwjHR92DiXDAFihNBSoqb0LAH
+    V+PpbrdOkPycCZ24UGNFPLpe0BwhL1FanadWyCDqymU+UFCb34oelrZKv5I4XWXXy7hIoU
+    4kzU0TdqGkIABlnF4orBoSkBKBE983BiBk90J6o/jmdZJrzdnLD2Q7yfpOaQ
+X-ME-Proxy: <xmx:KgUaax4BSc0A3nCPSklCMQ73Uv_C5oMkhIJFR3vNvL_s9O6ArKnBrw>
+    <xmx:KgUaa1zpH3UY521zhq8ITPTtwpDxSuPkMPMgsf4P3U5onSf_nSGh7g>
+    <xmx:KgUaa1aFoH2fxIRk42t2pri_GHuVt-yhuPeajK6vHvA8lA1kRotkUw>
+    <xmx:KgUaa3QTP6K4d33wgdyXYM2zPMqKF6qOb-B7mOO8kc6TX9zKYKp-qg>
+    <xmx:KgUaa-kbhvzDRTA9O7j9Lm1KuTOOTi1_5XAbI9pWz6Otz4V5veooov0u>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 20:49:30 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Johannes Sixt <j6t@kdbg.org>
+Cc: Git Mailing List <git@vger.kernel.org>
+Subject: Re: [GIT PULL] git-gui: Afrikaans, Bulgarian, Japanese translations
+In-Reply-To: <2b10360c-9a64-4593-bc82-d785469abe62@kdbg.org> (Johannes Sixt's
+	message of "Wed, 9 Dec 2026 10:27:09 +0100")
+References: <2b10360c-9a64-4593-bc82-d785469abe62@kdbg.org>
+Date: Thu, 10 Dec 2026 10:49:28 +0900
+Message-ID: <xmqqecbprjkn.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -90,99 +123,20 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Make orphaned commit checks configurable
-To: Junio C Hamano <gitster@pobox.com>,
- Wyatt Holden via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, stolee@gmail.com
-References: <pull.2264.git.1794337920.gitgitgadget@gmail.com>
- <xmqqcxrjz7a5.fsf@gitster.g>
-Content-Language: en-US
-From: Wyatt Holden <wyattj.holden@gmail.com>
-In-Reply-To: <xmqqcxrjz7a5.fsf@gitster.g>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hi Junio, thank you so much for taking a look. I've been having
-some trouble sending my emails. My previous attempts weren't
-in plain text mode. Sorry about that. Going to try again.
-Here's what I sent over -
+Johannes Sixt <j6t@kdbg.org> writes:
 
- > What factors are involved in making this
- > "orphaned commits" check more expensive?  The total number of
- > branches?  The length of commit chain we are leaving behind?
- > So, in short, the answer to my earlier question is "we don't know".
+> The following changes since commit 5dcb97869546d600a114ef422a135e2e909c923c:
+>
+>   Merge branch 'master' of github.com:alshopov/git-gui (2026-07-16 11:05:03 +0200)
+>
+> are available in the Git repository at:
+>
+>   https://github.com/j6t/git-gui.git master
+>
+> for you to fetch changes up to 37a93f518b4b52492acebe39b1ea6a7b939d37c8:
+>
+>   Merge branch 'master' of https://github.com/alshopov/git-gui (2026-12-07 21:33:38 +0100)
 
-Yes, we haven't separated the cost of ref enumeration from history
-traversal in the affected repository. The stack samples at roughly
-15, 45, and 75 seconds showed loose-ref filesystem operations inside
-orphaned_commit_warning(). Skipping the routine with --quiet reduced
-the observed checkout time from about 204 seconds to 14 seconds.
-
-That points to ref enumeration as a contributor, but doesn't tell us
-how much of the total time it accounts for. I wouldn't want to rule
-out improving the check based on those observations. The opt-out
-would let callers that don't need the warning avoid the work, while
-leaving the default behavior unchanged for ordinary Git users.
-
- > I am not sure how justifiable the design decision to leave the
- > command line option out is.
-
-Yeah, I agree. I initially intended the configuration setting for persistent
-use and git -c for individual invocations, but a dedicated option is
-more convenient and follows the status.aheadBehind precedent more
-closely.
-
-I've added --[no-]orphaned-commit-warning for both checkout
-and switch. It overrides checkout.orphanedCommitWarning, so users can
-also enable the check for an individual invocation when Scalar has
-disabled it. --quiet retains its existing behavior of skipping the
-check. I'll include the option, documentation, and tests in v2.
-
- > But for human users, what are they losing by passing "-q" when they
- > do not want to pay the cost of this check because we are not giving
- > them an easy to use command line option?  What other output are they
- > declining by "--quiet"?  "The following paths have local changes"
- > list?  Anything else?
-
-Yes, the local change summary, along with the previous HEAD
-description, branch-switch/reset messages, the new HEAD description
-when detaching, and upstream tracking information.
-
-For our automated runs, the output is also useful to people
-inspecting the logs, even though the automation itself doesn't
-consume it.
-
-There is a qualification to the progress argument: --quiet --progress
-can restore progress reporting. Retaining progress alone therefore
-isn't sufficient justification for the option. The targeted opt-out
-lets callers retain the other feedback as well.
-
- > Another thing I noticed is that the loop in suggest_reattach() stops
- > showing each commit after showing ORPHAN_CUTOFF but keeps counting.
- > I wonder if it becomes palatable to introduce a configuration to
- > stop it early, instead of disabling the orphaned_commit_warning()
- > altogether?
-
-Thanks, that seems worth exploring, especially if we can keep a
-useful warning while reducing the cost.
-
-Looking through the code, I noticed that ref enumeration happens
-before suggest_reattach(). The UNINTERESTING commits supplied to
-the walk also cause prepare_revision_walk() to run limit_list(),
-so reachability traversal happens before the counting loop begins.
-
-That makes me unsure how much stopping the counting loop early
-would save in this case, particularly given the ref enumeration
-seen in the stack samples. I'd like to measure those parts
-separately to understand where an early exit would help most.
-
-Would it make sense to keep the opt-out in this series and explore
-a bounded check as a follow-up? That could preserve the warning
-for users who want it, while callers that don't need it could
-still skip the work entirely.
-
-Thanks again for the thoughtful review and the encouraging
-comments ⁠:)
-
-Wyatt
+Thanks.  Pulled.
