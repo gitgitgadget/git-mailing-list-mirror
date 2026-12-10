@@ -1,92 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901183;
-	b=vhYQ1iJ6U7ijGzVyNnvRc3yxn7KTDqCZusVxMkokXMNopFEr0A9fdo9bbMxuZ/TOTqrr
-	 Wx6giAzMb0K5Efxp3JT+ATu6QLkrz0C6vSvJUbgaRP+9da7RB9o/tb1PDfTQFjknElE6B
-	 xktxGZJ+MQjXdME8Nybjna5RLxkazwfE5tj9pzIMrjiK0nOMyeMw/JDlE0nCN2V6S6QLG
-	 F/2NMeMrNB2ut9gSEZ5Vh2xudTLHWG+E0rasu4NcEy55RUC3Qr2xq3/8IyVdKIkZq01PF
-	 xvA43DmbXy4ke18RFCmGWwcHkGrZE6BzPt8vLOy9eYPv+YnfrWsR8mXkLdgg77gKq6w==
+	t=1796904183;
+	b=IpJ0X1HPYFJepsTOyGXkxRJnLOtVDtbznMSaTv2CkZcoHhv3NviRC9QwTwA9WVZ3x8LW
+	 +izr5k+KtKWaGgo9FXjzIezl0I9mOqwA9AAbp6LVvdWB63WcnrdJDeYC4KUfyulwJKBh4
+	 ojyvrS3NcipU8NvXxZQAwnVzygR0GrfCGgmXp+HzpVZFu3hzxCZ+Xh+ZGQ4DvA6e4+xIe
+	 H4F7jegh5Hh2gReCPywHS/C9PaguLuutAw9sGQUY0ApYdNeeMLmL1lG09IsO6TZH/TlC1
+	 wPIjTHeOlYi1shrnuzVGFRSWjO20QgWaMz46JlbjO9QER5d9bRoA1V1YUmpJTUQzf7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=CnXzw+WCwRkQolTgWg2grT2g55d4z2DbmAUL/IfhGhM=;
-	b=RSID8nh6iL0QKevSoPFk9EyExIeKjXjY9UszGVYUDUsH8dflmGYkgdHO9keYf7q7aFAo
-	 fsJryp02NQ1qIRwaASGqWyHFE4AjcWfmGwFLFbZYpLAkShi5vz3MCkzqnYTKDeZ6dDMib
-	 ByXYrzaALBLNyqsv3Oql0fAVPLxncunEVM6RACEMQwVRpOhSvJGECPem/QR+AtZByatQI
-	 UmJw1yRzN1dwO3ckxPGkOTG8h0yFMLXU7oP354C9xzwvndeqGgreMq4dZdWAtQpyukRLe
-	 hu/U5rRJnyAP3O2UuBrvDNgkyul6PORB8R79L8ZglhykMua8Rk9Skq18D1pgt7Uq2QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904183;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=KcHBpjJ8aWPbKJgObbTjvS+U93nQzi7WxbiVuu8AuMg=;
+	b=KsRlc43KFCH0xLsNas5/rhW2CZxkJQeZRLkONk+q8gfgfMLawPUYeRyTbucHft8Lotjn
+	 9Bcq79qMjlP38Far1050P64ASTicn6SkC6zaRjENMuojpgqTZXmgKkBwbp2wlVj91RHUR
+	 4XOK0ZPbvytwLqRbiLHmqbKcxaWbq4xAPus8PTZp7kqd3Z2dXgQW0HpGiVIXdmOckgoW0
+	 Pau56dR/L4GwwZga/clTH0loVr86spfaUzN/Bp/MODEVOccS3U6D7HbhtUZLphjUsLaXW
+	 aQnuWi0eOF1PLKNbJIjWKgwBdj77EJVnULF9iMxXXKN7eQKlyvjLBN8t1Z7bQJ0AEMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwl6pUbG;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Kvag3Dz9;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tGh5XsAz;
+	arc=none smtp.remote-ip=103.168.172.152
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38053606A335
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 11:13:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38053606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF067606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 12:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF067606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwl6pUbG
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55d3563e50eso23814961cf.0
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 03:13:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901182; x=1797505982; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CnXzw+WCwRkQolTgWg2grT2g55d4z2DbmAUL/IfhGhM=;
-        b=hwl6pUbG/K9iuMXxepEzSk8l8pelg6Nv9q+EyeVZFlw0l3EKiiDsyivS3/hVid+EQW
-         FNIF+MwCyREbv/VaxIfms8/mVj5mZ7OHKH9WXZduidjUXljp+vmiflSOPMy1Ae6/qmc1
-         aL4rwhHfEFiq56MFbCBplY9D3kHUjkCeOOevAXW16zwoaQscI86Ov+4vQ6AUr1Bj3j/a
-         WmgvQWBw8yE9uydZbWB+uXMeQK9NjiV6Pq77DO4owRpUReWgTgX/AgE4RgsS4ha/gSlN
-         fiQUTbdDXMfljwxVpW2mcl6EDZvYEuMik8i8yQPo3s4YJIYlJjXezXbvjRcUqItgjQat
-         26ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901182; x=1797505982;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CnXzw+WCwRkQolTgWg2grT2g55d4z2DbmAUL/IfhGhM=;
-        b=TwAnAR8vTb1Q501QkF6ulUHmJddH4Hp53GAEsVXB/y9Ufd2Gl7CjEvKh9d7clF+Im0
-         4mYmob5gffTpAtUyJ+C4CGsww1RDEVIga9ne2XUZMqS/9cqpfPYOO/w/HwhhvxlG7Hpf
-         OsvRrLTmudU44yOk+GfAKNrunbnJX8nwrX/RTEo9LR4xeqt8gvL8TS2XSWt4PldROluP
-         hjvs8O47eu24p0CwDRPtg9qK61ZgTTktlQeVFvHkbuAtcAG8eeJvCxXZSIy3r2heEE7P
-         7E6H/aBlTOmLwP/W9n+jG9r055WBQa7dm2yIkQVrG3WYwJ+giNZD/fxLiBXUt4o8IZnM
-         0z0A==
-X-Gm-Message-State: APuU4Z/gmKveoBjna7Zl2eSxeQ4kxIcRY1mc4Fxf2lrbWrvQX9lkkS0+
-	F8qLcFQypzLnrRG8/9WYKUIU80OigZuOxIk2q6ZyZ6EdA1JfqGypIYHQLBgDgQ==
-X-Gm-Gg: AZFdTZeu9FttAP815a5IdbH1zPYA7FJhcdUgDXEuRM8FuW9fhOSDC6rBMnelp8TOCwV
-	aAAzZip4oCy5u7YwK3Av02jEG7zKOQTaWhMi/aNHQpr2yx8DNSC9D1fMuKQEiU77HUXV02i8hmG
-	1uGR9VZlxT3c+sDyyEyD4MjFCv9Zd5SsB7faP0DqHpNCGsEs4sL59jjE4E1Z6MqDQI/eBiGQrPU
-	PcAqcdaY6QLpd3CRTDGIR1x7REPlXnrNsJ7svfnLsKPBPovjCBxKg6rzRXCdDsx58IXOGyAEwf8
-	5luQD87Bk0lYnOPVbDFQzJI8worbRt1bNn60VmuDtga8aDTouLII1x93pLQ0WQU5Zn55Y+YXkBm
-	P4YV7Hjgt1YupoTuqXMnlZX6lrC5/qj6HHurTt78pOl6pQFtHYMXlgE+nxwbgkh+7ztQ79uwTnm
-	zlcbThN5rejaK/MrbQy2vdQ/oIE8JNkdQ13vG6m0H0lSZdVzJtfKEcok7Et/xJrctsgaERZuFNp
-	UarpCbgKH5s0dm3cZX7NTbIgwGYeLSyyuQjstddyukB9Uqcmm3tESPzATRvjj8aKRHlvmi9zgym
-	xO6CfQ+Oqobj4kjVeCvJ2qT3bx9IjMiDJZg=
-X-Received: by 2002:a05:622a:4d4e:b0:536:6013:bea6 with SMTP id d75a77b69052e-55e7d957a0amr85680891cf.2.1796901182065;
-        Thu, 10 Dec 2026 03:13:02 -0800 (PST)
-Received: from [127.0.0.1] ([172.203.100.132])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c46d438sm44589331cf.19.2026.12.10.03.13.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:13:01 -0800 (PST)
-Message-Id: <df8e39b3e8f2c10f6f799cef19844157fbba2a9b.1796901180.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2329.git.1796901180.gitgitgadget@gmail.com>
-References: <pull.2329.git.1796901180.gitgitgadget@gmail.com>
-From: "Matthew John Cheetham via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 10 Dec 2026 11:12:58 +0000
-Subject: [PATCH/RFC 1/3] urlmatch: expose host glob matching
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Kvag3Dz9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tGh5XsAz
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E5EEC140021E
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 07:03:01 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Thu, 10 Dec 2026 07:03:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796904181; x=1796990581; bh=KcHBpjJ8aW
+	PbKJgObbTjvS+U93nQzi7WxbiVuu8AuMg=; b=Kvag3Dz9dNWFgrw1l2jLT9vlS9
+	9mwpfQp5qxpfxifr3laQlx5RiOoSXrCBMq6r5CSZhlN52+kgwu8PMTF0QhsDDgU4
+	Ox0VpvnfHQNeGuDQacaE9ffcswH2cvylfKkrc9YixDAl1Q/XKMLMuXtBBph+uZ00
+	kLK3YifRpCTqD8HjSVgETiaYZWL3J2xQVwJ7BDAOSf4IOiFKYrCpj4j50Qt2Ht1J
+	EwjwyizqcSYed/B1i7hCvlJ9iMo9G/czgO83gd26LiF3NxbFf73pDKNMQRk6dm50
+	e0GgqK9Sidhv+ByhvmKR3YfepMWYGdLgWdzTRpiyLBK3tAxSZozHl9SMAOKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796904181; x=1796990581; bh=KcHBpjJ8aWPbKJgObbTjvS+U93nQzi7Wxbi
+	Vuu8AuMg=; b=tGh5XsAzbFjZpoL2NgXoZZtdb9+XOYHX0Ig8SzHEPOsZfAzLrWm
+	yCsOife7WPKrtcDmBXaZFJCnWdfucLQEuXT4FashD3gWGelN3BRPEc6S3BVtlsgY
+	rcIkKXsYAFRTuPZO3Tq2PDE1SEIDn64XFdSxVxfrUFVtx4fOEZfol7BCga0WgXV8
+	8CfLBaWxGaNs+H2J/bJOKxIf+7yxQES/eXvVJb7q2mideX6YEl2cJ+d3zr+RBXFr
+	iadcQoPXpYDwWaIYmwL84WYgoxpCKZs0Fn+Gl831Sqo+BNfqmsNhQGsSt/MGeMOp
+	jzX8tm8iTv7Owye9S2ZW4dB2IiMC+Op7Iaw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796904181; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:bgxJQusBgUhcpq4qXAh3uiD63u+jdX1g9dnNL/k5NSNUvZD
+	c3qYXLIo1ag2+Gokmrcx1scQL/f35sR7Cj2fI0eDu6ED9aCXDOlS29CNy5PPWkV5
+	0hroPKGuhrBFPTlpfuSn83AqC2iFVykFOJXK+89OmRqa3leaVzzcmaxMmmCrFY/X
+	ZUP4wv+7bS7lGE9SRlnhVs131v8jFduJo/ibatBwdfQxR5vuVg6pp7NwubnlAs1j
+	VCXuEgyuuNnxD/PSCSB8XnEe049XEgmpMFHmae0z7ydEYk30xxUvKq6V+XE0n0Ug
+	d5QYmJq1NnHuFonIfWx0Pc+ub0MW8Uotuoq6Rxw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:NxpiHJnjiP4D7fSZLninYhTahuADdYYFd1D4Onpch20=:MdYeBIaNB9bVNp6rui5HqvoqXNBk5r1BVOgYpJsOwYI=;
+X-ME-Sender: <xms:9ZQaa8hioDLr9NzuMtIJEgb0MP8kSLIYHigo3ORj8SaX_xLt9qnnwg>
+    <xme:9ZQaa8B_mIqorDqJwdqdO5v5hFN2Xw3Pduozx9sxlq1W85OpoTUBwYKOSONH5xsfO
+    j8d53ndL62OGYIEqUjwK20WwxE5afGVpf24sACAPNa-y4fHhgIVw7o>
+X-ME-Received: <xmr:9ZQaa5Hynrj0KYC9DPnWcR25kceyaJC59gfJD8mI9iZJkgGHWe2D_53JReFxRtZhZI9NhEojn43LCAaYWNDKesfo5CYDFliqNswe>
+X-ME-Proxy-Cause: dmFkZTEWFMZYOtu4I2TxhiklVLPNT+LRsD2Qlhzse+zqvvFCsrNcoj+g21mBPRrynyI7+N
+    uCT0FECv1b5Xp79SMbFsW1+hKyRDgFJ0vdymCrfib9DZkV/Ut0WF79Hc1LrbXp6KUokc6l
+    i9Jy0xkWFB48CZQ5GaCJAho7AuEtoHd/6GbzqfAyP/DhFud6wiLlJP9HnkixeYEdWr7Gzw
+    Swj1gADPh6MMvTq0VgSVwiux72NU7Vr1w2SzQZE/UFXyj0nJx8sZb+Sjx2Uq1jHdIeWpeJ
+    O21r9VS6Giv0xtd/sUymHgu+ZUNTSA2j6LwwXP6JTCq4H+dHo+TfHI4nWOvDVEwlmeB9Z3
+    Cw+vpilWGOR081OyEgMFZj0OJNjxbvhLw1dC+xmQgRXLPRDIB7yjdauSBPo6M8aYr0hd8F
+    mDuIuiYkgbI2hG7iBAo/VQeWrwTd4nujvyVLBDWfwRCe655W/1rtwOJamW5sLuMrKGs3YP
+    wRwQn/smrUCOVnmXbjOrlupK0JhdVpV5CBDyNZ5vIqYjXkEPjvzzvW57J65ZeBNltPWYVH
+    twWDHYXJ1y/uc/jPZY5ji2231B3qy4NjXCyNTTqqeBwgrIEbEFzQ+jzaegxAQ+S2moPZdk
+    M2Z7UbhqctwUT+/yuuviFEBUGxeggSIv/MyTYXlarBbz7VWZ8+I9qXIg9z3Q
+X-ME-Proxy: <xmx:9ZQaa8KbZ56rhpHWl4VYIoet-1y2oLgsLiO5Tq1B652gcLycJSwa4A>
+    <xmx:9ZQaa1nTJghWZehE74xvzpf1NBifI_G7ZDS3M_zxPZtaPIfloy4O8A>
+    <xmx:9ZQaa8RADK1E7Rtl_Ux-xhnjAkyv-HQUvU9BYxtGu5_Pdrb9A-8rIg>
+    <xmx:9ZQaa_K-AuW1LcVsTOq33kvNEpoCAsl7AufYsrJfPEBS987hnfrkbQ>
+    <xmx:9ZQaa5BcNW-H73oIZaHx5f-WHyvjBTxb25QLRscbApnjyXIv7ymT8fiG>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 07:03:01 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: ocampeau <ocampeau@proton.me>,  "git@vger.kernel.org" <git@vger.kernel.org>
+Subject: Re: [PATCH] receive-pack: run receive-report hook without a
+ requested report
+In-Reply-To: <axpthk6CQF14p13H@pks.im> (Patrick Steinhardt's message of "Thu,
+	10 Dec 2026 10:14:57 +0100")
+References: <20261207185818.55404-1-ocampeau@proton.me>
+	<xmqq1p7rui2n.fsf@gitster.g>
+	<Ng0pV--YdwmeShxyi2Yx3xlUhnc9vGUMO96EcQA722xOCxCpZ-44nPEWFBCXo5XUjCx1VhVI_NrT4PHwuR27GiXJPSWbsjAphaQLmjv0ohU=@proton.me>
+	<xmqq5wx1oimu.fsf@gitster.g> <axpthk6CQF14p13H@pks.im>
+Date: Thu, 10 Dec 2026 21:02:59 +0900
+Message-ID: <xmqq33s5mjgs.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,91 +127,16 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Matthew John Cheetham <mjcheetham@outlook.com>,
-    Matthew John Cheetham <mjcheetham@outlook.com>
+Content-Type: text/plain
 
-From: Matthew John Cheetham <mjcheetham@outlook.com>
+Patrick Steinhardt <ps@pks.im> writes:
 
-The '*' glob matching of host names used by the http.<url>.* family of
-configuration is buried inside match_urls(), and requires both sides to
-be wrapped up in a fully normalized url_info.
+> So in the end, as far as I can tell, a client that doesn't have this
+> capability does not have any way to learn whether the push was
+> successful or not.
 
-An upcoming safe.host setting wants to match host names using the same
-rules, so that '*.example.com' means the same thing there as it does in
-http.<url>.*, but its entries are not URLs and so cannot be fed through
-url_normalize().
-
-Split the label-wise comparison out into urlmatch_host(), which takes a
-bare host and pattern, and keep match_host() as a thin wrapper over it.
-
-Signed-off-by: Matthew John Cheetham <mjcheetham@outlook.com>
----
- urlmatch.c | 18 +++++++++++-------
- urlmatch.h | 12 ++++++++++++
- 2 files changed, 23 insertions(+), 7 deletions(-)
-
-diff --git a/urlmatch.c b/urlmatch.c
-index 20bc2d009c..02d13b75ec 100644
---- a/urlmatch.c
-+++ b/urlmatch.c
-@@ -77,14 +77,9 @@ static const char *end_of_token(const char *s, int c, size_t n)
- 	return next;
- }
- 
--static int match_host(const struct url_info *url_info,
--		      const struct url_info *pattern_info)
-+int urlmatch_host(const char *url, size_t url_len,
-+		  const char *pat, size_t pat_len)
- {
--	const char *url = url_info->url + url_info->host_off;
--	const char *pat = pattern_info->url + pattern_info->host_off;
--	int url_len = url_info->host_len;
--	int pat_len = pattern_info->host_len;
--
- 	while (url_len && pat_len) {
- 		const char *url_next = end_of_token(url, '.', url_len);
- 		const char *pat_next = end_of_token(pat, '.', pat_len);
-@@ -112,6 +107,15 @@ static int match_host(const struct url_info *url_info,
- 	return (!url_len && !pat_len);
- }
- 
-+static int match_host(const struct url_info *url_info,
-+		      const struct url_info *pattern_info)
-+{
-+	return urlmatch_host(url_info->url + url_info->host_off,
-+			     url_info->host_len,
-+			     pattern_info->url + pattern_info->host_off,
-+			     pattern_info->host_len);
-+}
-+
- static char *url_normalize_1(const char *url, struct url_info *out_info, bool allow_globs)
- {
- 	/*
-diff --git a/urlmatch.h b/urlmatch.h
-index db1a335e72..d6c663a245 100644
---- a/urlmatch.h
-+++ b/urlmatch.h
-@@ -49,6 +49,18 @@ char *url_parse(const char *, struct url_info *);
-  */
- char *url_normalize_pattern(const char *url, struct url_info *out_info);
- 
-+/*
-+ * Match the host name "url" (of length "url_len") against the host
-+ * pattern "pat" (of length "pat_len"), neither of which need be NUL
-+ * terminated. A dot-separated component of "pat" consisting solely of
-+ * '*' matches exactly one component of "url"; all other components
-+ * must match exactly (callers are expected to have normalized case).
-+ *
-+ * Returns 1 on a match and 0 otherwise.
-+ */
-+int urlmatch_host(const char *url, size_t url_len,
-+		  const char *pat, size_t pat_len);
-+
- struct urlmatch_item {
- 	size_t hostmatch_len;
- 	size_t pathmatch_len;
--- 
-gitgitgadget
+OK.  If they just want to do fire-and-forget push, that is their choice.
+We can argue that the design that allows such a choice in the first
+place may be a stupid one ;-).  But it still is a choice the client
+made.
 
