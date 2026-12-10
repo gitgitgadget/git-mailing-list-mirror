@@ -1,98 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914535;
-	b=wxwN8tcejJD0qsOm3AgFkWk+AIAOiJ/p2bGvWr1Gm9AjR6zsA44UUcHxRRFGsjv4Wz+v
-	 giJCgvs0XX6hvcOmDAYx2uMVw5wVkz8MUdfAPg7Cj5xF0Wj17tTix77rCMEPfv7BCMTqO
-	 cpH3T+9a935ktNtXJcGnIqV9dyabMNAYcOnBxOreigfz7ebEHAaqMvNdUyOc0+e7gqI0g
-	 p9/VnVeXjraDMNleL6i0ymh2cyxKdYSxZqodK8izWlq0Q+JcMqKCIx/+sf55JRN7m8sSB
-	 JBSmqjKqBUGqrE34B1kXo8kQdErmi+69ulSJDfl1BkrURbUeyf2F/xZSkQTDAVnwJeg==
+	t=1796915492;
+	b=HL4DoPUOPDXbVPU3N+SJ8WJ2o2sEewq77W36JC23zizWqT06mv6fQxy21w2SuJ3exMr0
+	 8dwFdf2W76m5YtXwqLhK9EiM0c3KhFJq01P5HguWyn6BFZngDkDh4Ur6s3CJy+jLn93f2
+	 t5rqXWdF0Ba5RtIJDD6JTF5BsHT3w2ytMSA/3Q8HUbm2SahX/UfA4feiQLDTXlZSOHPGJ
+	 v9/xZX9sp4dTw5DbqJrHDJezcDGyzqC+wlKU5XvrdBJqRQ1o8mV41MDUBsg6oXWFx1oi/
+	 RC2mHFGnuvHx08G/cSQLcbovjttpBqGOxAf1L+IR9R+uJqgUg7bx6o+SY3qrEtvLMBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Qdv/zpBTAf+YXfJRBrld3DloMBKzg4tZ2BB9feiyiQg=;
-	b=jUdWbQfRkKpP4TU1cScpEh7AVQPEZR1i6hEudgmuSs9upW0QOzpcC/DHB3Nsn75D9At9
-	 P+0OnYt5OIbt8Xr+lO8E8aNUaF60Pv7QMWUuDCOTNlSAW/b7fVRQ9EeUEWjvwq0vQKnmm
-	 WqYOoH7VmeIHj++9wugm24wRadGD9G0QBcO+D3GBGr5hFgYyOD/QPpRwNDuaihRfAgyDf
-	 k0pmlmplu0JJKtQPxupaxKUK+m6YHIx3D0Ag5PYnt2+UQt81eV3bALZhJCNpo1QzYwoB5
-	 ZpGfiyEdWOh+Qx8FC/0JBD2Cb6kBkCP+ii0N80cFAFHulXeSI+5RaIwLiZIMXzq7G+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915492;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SeEdMkDgYYOhAzT4Gw93wt19XeDYsmRuEMkNw0ADohw=;
+	b=i+lw+UNglnalxPAnURkK/69MeobDKJAOznFZx4OcVL6ilK+SCXt3trDmFJwq9hqV9M6/
+	 uj02jcLlvXPdPZvVCMyIJyTl+Uz62Ghh+vMIkMTsrM2W8CNT/cMrO55eDUg1spKAiFIA0
+	 OThEoRrM+VPCbGTcEO08LEfTZvxx7ca6hFDMUdFsAi6b9rP6U6SUm8L19gogEBLdWKgsa
+	 y71p3Jkb/HlyhCJ+BpGw3wPhlDkS8/fLhN3iXcXvTFqHfdf12h3CXVJim0TbfpgFWPH5y
+	 hE5n6GL0NH4SbLaaxGPd6YPXzlvlkX2q9+CuOy82y4Iqfn1v0yslryoNb/1hb8y7zeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fK1cZaEf;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=TcfyFdgw;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ocFR3IBI;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C75E606A32E
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C75E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02DA606A336
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 15:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F02DA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fK1cZaEf
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so3373912eec.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 06:55:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914535; x=1797519335; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qdv/zpBTAf+YXfJRBrld3DloMBKzg4tZ2BB9feiyiQg=;
-        b=fK1cZaEfzk2N/OeSlXzuoYdF0jg+ivOBn0WbdXhnKKXYImRUzVupNKPK0d/zQWJVGU
-         vgeTm1drcWhgGVB4sL3uwMerI/sLhpW9f4ECLfG0SCLFnRMQXyioSsQ7FGQ6+90ao/k1
-         cuEcWnQJEb6CuGFocPNLQkp6/bgpfrsmQVJCfyqLB+ZKeTWO6gHh++zolox+hxOXm6Dc
-         h8EG1ZGydO1K1Zmg+4B2RLyNQoEP9tT+9Xa1XRtUD/E/WjTSWX0xCXmDMaL9sSlBLM9b
-         JnoC4Ina8qz+RKID660hP8EwmtijNhZCapkFLDqHWjpd5d3VIoXde4z2ijuyrFtYeTeO
-         iJFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914535; x=1797519335;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qdv/zpBTAf+YXfJRBrld3DloMBKzg4tZ2BB9feiyiQg=;
-        b=cw7/TyxFIe83J5FV/+zzwoNdiPzhSBLrfFzLrvdNQTBcA4dTrG6pQg0xHa2OuXPYg7
-         sxsSt0jJULN0VFCF0HHzfZ7X0x/lCa7bSGJmxrZPnyl50qGWcRsLyv4+zmK358A9Ao7M
-         fT0iXUPAoliqfAgKcFGKrgwjWGvMhngYWAWKPNMn8+P37XdE9/teQ+sM/OPkUbpOAK77
-         o8HCzx8v7tkBTTx7fmCHrheq8FIKgFrWbaeDDk9mLW6xl3ycV1JZxDpI8eZfSc66QhER
-         O0x5ZEyyYLUPrfDXYKPk/EW0ud28FhI1pXsX9h34XafACXQmGDCAYJactIHjJj/UYtn7
-         hgaQ==
-X-Gm-Message-State: AB4q+uEGqEC48uYvHz+BQUjiBGeR3fdNhg0i9MPrNUzZG3Kbva/rQTS4
-	h1EXQYEZerZpDXjBRJsn3wdDoGC1PF5wNQLhSd3Xd/HKkPIJNqE6bMmSs8KqrPgQ
-X-Gm-Gg: AZFdTZdamzNIhRPNouxuP4KLKxjqJed8wLz8TMQX+j+eEybh9BMRpmvLnh6LCdHNioL
-	OE66tiH5RCCEdUBrqbOm4nJ7qUcPyWfNN7jpioahG1dyhUZbW6ZrI3h4meh0J5fcP95roXMrzGH
-	wEX+PRVeuSN+2NMyf5yGoXi10pCjrPmJuG6E0eyNlb3biyxMRuQSKlRpGJzLA83BNI5JW7plw6Q
-	R8J8R2ruzKksZeZUnfqlfFamFfmQJK0tL+c6YVzkuURiYTtZ/ngd/0Y33l1F7Uzs/hbAgJXNhy1
-	zTaqzcNuXOMe4vzNFYp02cmn4Z5HLNOj/AtCzJNg4h1pZX8dBuRCh1IazGChLyFybZzZqKaS1Nx
-	bKmBUonNuEytjzrBk1dnQSgdcVcWDnZNpS1LYOLF0Rs7ns7Wm0IOIvUfkIWfgAlud5kgqRiabnA
-	LIqqTvcPDlSxpFRMPNEWNwBYaGqK5yXLvhl/uyMGLQv1w93hzyF0AXxS588U3Kv+Z9sp3hjvQZu
-	8+YhG/+sF7LRLIIEx7rpX4EEgNYHCAw57gBklXY5WyG/6SwMhy3/uZ24pDC3lDzK5G+357oWy1n
-	bDPBb5PmwLVbm2SvHruzANhdxOzKOUs7bqHQwlm3Y/+wr+JtxQ==
-X-Received: by 2002:a05:7300:c019:10b0:387:2e08:8085 with SMTP id 5a478bee46e88-389bc62ebb2mr6424412eec.31.1796914534373;
-        Thu, 10 Dec 2026 06:55:34 -0800 (PST)
-Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef931a7sm21835829eec.15.2026.12.10.06.55.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:55:34 -0800 (PST)
-From: Abhishek Agarwal <agab0323@gmail.com>
-To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Paul Tarjan <github@paulisageek.com>,
-	Erik Cervin-Edin <erik@cervined.in>,
-	John Mellor <johnme@google.com>,
-	Nicolas Riebesel <nicolas@adamatec.com>,
-	Dirk Gouders <dirk@gouders.net>
-Subject: [PATCH v2 5/5] fsmonitor: remember the watch of a pending rename on Linux
-Date: Thu, 10 Dec 2026 20:24:54 +0530
-Message-ID: <20261210145455.1460923-6-agab0323@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210145455.1460923-1-agab0323@gmail.com>
-References: <20261206070045.12607-1-agab0323@gmail.com>
- <20261210145455.1460923-1-agab0323@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=TcfyFdgw;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ocFR3IBI
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 16D8B140006B
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 10:11:31 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 10:11:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796915491; x=1797001891; bh=SeEdMkDgYY
+	OhAzT4Gw93wt19XeDYsmRuEMkNw0ADohw=; b=TcfyFdgwRlWHTK3GFcLIWctFcL
+	jO0BZncljzKF/XnowparbYBgurHYwqz++CgqvohrikcgKd8MhmPxL88pHMlwFYFp
+	b98gaJQWX//Edu33xWSHYwMOUAfaGHbdsZiLoS8BCYlR5ajmWEOPdnnk6O2e2dXf
+	UD50BsIfYf5w3RaL72/eGUdKOCi8eJUE00vjmYQLsmkdEAiVkNQuBwd8+vtp+eaK
+	p0w93+OtdtJ7ZejjzvFzeo5Yb05kxr+rDazfl1XhV6XdG8XMfYNTxQF4Dx2dNh3+
+	T4MVAUoagqyQvb8lS6YpL2YjuLVquYK8kdsxEQa82Lc4Fe0P1WXi0j6plFDg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796915491; x=1797001891; bh=SeEdMkDgYYOhAzT4Gw93wt19XeDYsmRuEMk
+	Nw0ADohw=; b=ocFR3IBIbOcpcyJY5POgZZzorHn6SyDjzqE9ilDdfRx/Fw5dEiC
+	/7IOWMbjYNbeGx3BwEm0NuAIa6kfLGc5K366ra85e1/v5yKE0ZFdteeTGMy1QS6j
+	z0oHODAJc5Trk2WEOT7dLy18bPtAOULkja7+6Loyp5ImwhcRkMcXtx/vphO1K3jz
+	cQtbVlyYIu9RV/EAD7ODwY923JJ5MHRAoN1SGb1ZqRYgn5CWvW1/81/2KsVBxXfF
+	/8sd+uKENXUhCJTKbOHetAyAU9fsX653ZX/GkJflWiLGNBsxD+iR8f3FkLDpnWU1
+	sH0yVIJSYZLllwdcOW6ElJkUdI4sDtxZ3mQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796915491; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:pwdosiSbOeVAOw/fy0Bg3BAg/V1+7agLOMBBXjA5zUxmQ/L
+	OSODJ4vDW2qkwuktBbfop4YCKAe9MgV4SKyODfSi9FWszGd9MWHOifNJGP7aZQbQ
+	5F6SO1VriPJ6IqpMxmx/nycRFWPbxGnOXvuJzfqCx3J5K4yRtXXPImRaEHEs/mu8
+	iYqbYkqLBEjcvoPY6jCBzz4K7/DjcMKDjLTbppLsjatyvjBGOvD+SkJk+luEYI1a
+	Pv3gsyMM78kcA/KFdFvi0PieUBbQExOKQ1nvn9A1Jg022SdryL/Jpj5C3qNQjViP
+	rUXsvStZfi2aySeRK7AMbf1nHIP8WnFJy9zjFIw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:R0Ce7mmTbt8tU5Gx+L1z1wp6lMEF4im+y9fCQksbilw=:oTXqrD2wyDks+xIkDBTdbqIhovLOfj75Fja9Mh7U8gQ=;
+X-ME-Sender: <xms:IsEaa1G_fKocuvHeO8h3nQytGOXkRkaitJSQsi8wnwsqKpy32g6pxg>
+    <xme:IsEaa-B8HT-cToPghNs3-IoKO7iu-El6pjK5S_usEdgpIes2W_dDjU5MI6w_5PUC8
+    Fb1ud54LSpF_05cuE06iKxj99nhE33NpDXIpOcr4Y4Symi0LbZ76qo>
+X-ME-Received: <xmr:IsEaaw_GAgXXbIAgrGYxLUnPTFXw7qQt2Ndym3fQl606zMV8h3nwJB-FUn1Tl3aB20wZfA>
+X-ME-Proxy-Cause: dmFkZTEMrYGuYu/u4CsyFdM/1o0LKzACUAQk+FxeAt6vNGxahbGzXKcf4kqhyE70zHTYwe
+    MNxxq1avvPT037p6GJDDoSXMTgs9UTJKGhDZ/pjFXoDQOpoI0RlCICTFTy/esAPIlkw6N9
+    Esb/ZghhwoBq7Yoqu+2jBdInhMQiyQ4+S9WamGcbKWAfrLwbxfsYgV/RRVQSWc5eD/HUfh
+    eOmww4zBsEVBBJUzEDhgaRqXGOPFBgtpGh7CSfeswXMt9ODjreRxf+UhPXbjqzKPICW5t8
+    JkJ9qLHb+aHirZypUFZ9/AX/XoSZthLEHz776W/igfuDeuTv0cYm29LH2q3OMiVRWxIcB1
+    FILiav9pON8JmF1s52ifc8iQGobGtSSS+tNctc7NCknFrSFDz959rQpJQmUNWIf97gLPHh
+    u4iu4rlBy5oIIWzKmObAuaw3RDJ0pK8PR086YV9YcTe/ChDNzO+iSftxHR0zIJqO0Hce1M
+    hhUyN7oA3X4mG87S4vxehXMuX87FkqO3VrMYDzPZRLyfKh24R9yyCg9ALPIikkajj7uv9a
+    LB20M1uMxTtBbCILUBe7TCtGJyifSLdAYZmuwQp+gtrE75ey5eETe5TlTJze+k5I5395wp
+    xARAcSyC4itH9dXe3gVkvNHt5V9U45QAO8uGwfYkj1Uj9ci/Regv6sQcybDQ
+X-ME-Proxy: <xmx:IsEaayA-4Rur3XffRJHFeMKqNO4eE-LW3u9L6LKY2Ng90xEghk3Oaw>
+    <xmx:IsEaa9QCrqjPNUK1uTAcY-8Kmj2Z8NaeOWpVSLzli2LFt4r6K9hYzg>
+    <xmx:IsEaaxvLQSuLq6zcBWVcVam0HCPxcDj7p5ODG3WJNj9PNFlP6swqEA>
+    <xmx:IsEaax0zajzPhDLRpMrGibbVWhsLTg6lpwXdqSmHXsZKICdmvc3UXQ>
+    <xmx:I8Eaa-zbuCLlb0MXeHmsFx2uwMJkJt97IB84QlcUnqqKuVpXxxmpIt3Y>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 10:11:29 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 01f5f2e6 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 15:11:27 +0000 (UTC)
+Date: Thu, 10 Dec 2026 16:11:21 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Aniket Gupta <aniketgupta3001@gmail.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
+	Matt Hunter <m@lfurio.us>, Mike Beaton <mjsbeaton@gmail.com>,
+	Phillip Wood <phillip.wood123@gmail.com>
+Subject: Re: [PATCH v4] dir: ignore CRLF-empty and space-only lines in
+ pattern files
+Message-ID: <axrBGbf8BKgLRrc4@pks.im>
+References: <20261106182945.1316297-1-aniketgupta3001@gmail.com>
+ <20261129060057.74590-1-aniketgupta3001@gmail.com>
+ <20261201080040.47247-1-aniketgupta3001@gmail.com>
+ <20261208104229.13217-1-aniketgupta3001@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,68 +128,56 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208104229.13217-1-aniketgupta3001@gmail.com>
 
-When a directory is renamed, the Linux listener gets an IN_MOVED_FROM
-event and then an IN_MOVED_TO event with the same cookie.
-add_dir_rename() finds the watch of the directory by its path, and
-rename_dir() looks the watch up by the same path again when the
-IN_MOVED_TO event arrives.
+On Tue, Dec 08, 2026 at 04:12:29PM +0530, Aniket Gupta wrote:
+> While reading a pattern file like .gitignore, we skip empty lines.
+> However, a two byte "\r\n" line in a file with CRLF line endings, or a
+> line that holds only spaces, does not look empty yet when we check for
+> that. The '\r' and the trailing spaces are only removed afterwards,
+> which leaves an empty string that we then pass to add_pattern() as a
+> pattern of zero length.
+> 
+> A pattern like this matches a path argument that ends in a slash since
+> its basename is empty. Thus, "git check-ignore foo/" reports an
+> untracked foo/ as ignored and, with "-v", names that line as the reason,
+> while "git check-ignore foo" does not.
+> 
+> In a cone-mode sparse-checkout file, such a line makes git warn
+> "unrecognized pattern: ''" and "disabling cone pattern matching". The
+> sparse index then has to be expanded to a full index, which is slow.
+> 
+> "git status" and "git add" are not affected by this because the
+> directory walk checks a directory before it appends the trailing slash.
+> 
+> We can skip the line when it is empty after the '\r' and the trailing
+> spaces get removed. This matches gitignore(5), where trailing spaces are
+> ignored unless they are quoted with backslash, so a file name made of
+> spaces can still be matched by quoting the spaces. Let's also mention in
+> gitignore(5) that a line of only spaces matches no files, like a blank
+> line.
 
-Usually the two events are consecutive, so both lookups find the same
-watch. But inotify(7) does not promise that: when several processes
-cause events, other events can come in between. If those change the
-path of the watch (update_watch_path() does that), or add or remove
-another watch under the same path (see the first commit of this
-series), the second lookup can find no watch, or a different one.
+Thanks, this message reads a lot better to me.
 
-Remember the watch descriptor in the pending rename instead of the
-path, and look the watch up by it.
+> diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
+> index 7979e50f18..7b5f2ec38a 100644
+> --- a/Documentation/gitignore.adoc
+> +++ b/Documentation/gitignore.adoc
+> @@ -69,8 +69,8 @@ use patterns from the sources specified above.
+>  PATTERN FORMAT
+>  --------------
+>  
+> - - A blank line matches no files, so it can serve as a separator
+> -   for readability.
+> + - A blank line or a line that consists of spaces only matches no
+> +   files, so it can serve as a separator for readability.
 
-There is no test, as a test cannot make the kernel put other events
-between the two halves of a rename.
+Good, spelling this out should hopefully help users understand it
+better. We could've also pointed out that this can be worked around by
+escaping, but I think the current version is good enough.
 
-Suggested-by: Nicolas Riebesel <nicolas@adamatec.com>
-Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
----
- compat/fsmonitor/fsm-listen-linux.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks!
 
-diff --git a/compat/fsmonitor/fsm-listen-linux.c b/compat/fsmonitor/fsm-listen-linux.c
-index e22d8e82a5..d2a7bc048f 100644
---- a/compat/fsmonitor/fsm-listen-linux.c
-+++ b/compat/fsmonitor/fsm-listen-linux.c
-@@ -37,7 +37,7 @@ struct rename_entry {
- 	struct hashmap_entry ent;
- 	time_t whence;
- 	uint32_t cookie;
--	const char *dir;
-+	int wd;
- };
- 
- struct fsm_listen_data {
-@@ -284,7 +284,7 @@ static void add_dir_rename(uint32_t cookie, const char *path,
- 
- 	/* add the pending rename to match against later */
- 	CALLOC_ARRAY(re, 1);
--	re->dir = w->dir;
-+	re->wd = w->wd;
- 	re->cookie = w->cookie;
- 	re->whence = time(NULL);
- 	hashmap_entry_init(&re->ent, memhash(&re->cookie, sizeof(uint32_t)));
-@@ -311,9 +311,9 @@ static int rename_dir(uint32_t cookie, const char *path,
- 	hashmap_entry_init(&rek.ent, memhash(&rek.cookie, sizeof(uint32_t)));
- 	re = hashmap_get_entry(&data->renames, &rek, ent, NULL);
- 	if (re) {
--		k.dir = re->dir;
--		hashmap_entry_init(&k.ent, strhash(k.dir));
--		w = hashmap_get_entry(&data->revwatches, &k, ent, NULL);
-+		k.wd = re->wd;
-+		hashmap_entry_init(&k.ent, memhash(&k.wd, sizeof(int)));
-+		w = hashmap_get_entry(&data->watches, &k, ent, NULL);
- 		if (w) {
- 			w->cookie = 0; /* rename handled */
- 			remove_watch(w, data);
--- 
-2.56.0
-
+Patrick
