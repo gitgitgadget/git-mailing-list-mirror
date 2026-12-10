@@ -1,94 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908403;
-	b=DteOz3Ar/Uo0rmQqv4d4bSd2Url8AVS2tKHYaCJ87hT6qDZzZGEx1DsIYbIaMw3RkqEh
-	 9zQA75LfWmJ/02ZCECR1XbFzq0xix5nQyCgxhwFthM6E462LbJh6/Lhw90LSdEKZCz0FG
-	 9HziLHYcAVP+8bXcRirkSUdeGimxJNm8aDjeGEciBL4eL0tee4y8aS1l3fby0LCSsTaGV
-	 6LS3R5MmajAObTk5xUwfKYK6nRTcnAiT1n0fI7JGKNTLjT1ocm34EitEHsqydowy35q3e
-	 OR0wqKR53i7gjJCn8m85GuPZeo2I4EiC2QnS1uYKJIt3alcgYjKUBRkFqeT84J8Enaw==
+	t=1796908404;
+	b=3IptmoSxriKyyHFAKrYuDR6m8irb/xXzon50+cggyuYkRfzYKBtzjWpZ/0g7j4HH3XsT
+	 f5hb5PeY2REA60kq24VNJddfc1jL9uKKUPhk3oCcCdsIFQChKSP0x7zlM6CqeCVa06Z+f
+	 1SG84VdAIevX7Y/qn031/PdJCrHWXM5bGGoKuJpDKWbdE5qtnQ3TaMRTYnBrZRc+0tbw2
+	 4Rc5L30B5JQG2dtj0xL9Vt0QOBLwdWJWn+6cu/89bogRbPhDdzUUk06HVVK0xDbkJtyWs
+	 7y/6PuTVHoHkBwto9flmvT3LeeIupDEaKcAxALV9mflp9NBjzBfvsPH0GXhAmxG9s+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908404;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8Hf9TfEUgOvf7OB2r01TbBXNRnXi8tCLUxLtkc5luS4=;
-	b=cJG9D123Sph3hQHLxc4S/2pCvrTgU8YjKsUdOoY9b8smB8t6dCamZ8+jHxF+k4AT3fcR
-	 aNbNIS85IjGiOfqkgtDiWk2SBbybDAoK/1YzrNEpIIPpGS5xUJZ4yIhd9cBMDGsmgDLb/
-	 XmM4wHm38VxYhkoyv5E+b1OqkV2H3+1kbKWqM0OlYxmRgcHUJca2sKdNpnnuRzydzjfEj
-	 RJiTiKqnviVPcSr2b3IhLmc3c21uKKGS2adkFhkmq+OPatRUhVnZi3og1FFV1rh3P2A+t
-	 ND5jimmEqeQVxTgA0NG6LNZoHrBsUoMbhLe6dza5U+JtpdJjoz+s0ksVKxQF8W4P8/g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jzjRSdhT5SZ7z31fU8Q+zz87+w8IyGgDsyo3Ht58/ww=;
+	b=puKPDV7gJN4jKUwtldR4xKOhJBRS6yXr+gMd1CQReF3U57dUazTyyTnlvD7mKMVXJyZz
+	 Ssw+CUTFgVYf+Stdl7OCl0AUm/DqvHx3K+QRNZLxrzvScmN51zamGmZi+jz9FEmYR2ZtN
+	 aCNkiS/7Mw99TxaL1Igh87CaPdXtBG8WdOqzEVv2FN6W3Q8HBLlN2DFlv0zn8ZChTE7tr
+	 lUVT6yvjtm/XrFnGGOMhrf4E0+n3YGBKjUSrNU0twFfxFlG4sttFUNIESoxZ1UugAQYyD
+	 meIdTC1vgJNdJz9b5306wxKhu6H0AInvBuJZFUu9YBPGS61Lw3LOGf6XH/SamG7eWIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B757ScXz;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZB06Xq45;
 	arc=none smtp.remote-ip=74.125.82.169
 Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBE4606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B845F606A696
 	for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EBE4606A6AD
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B845F606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B757ScXz
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389b2887035so736446eec.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZB06Xq45
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3866a784546so3043989eec.0
         for <git@vger.kernel.org>; Thu, 10 Dec 2026 05:13:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908402; x=1797513202; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8Hf9TfEUgOvf7OB2r01TbBXNRnXi8tCLUxLtkc5luS4=;
-        b=B757ScXzaiiicLAJQGYrgF0DdCNzQlQ7PpvQZO96mKCyd9rNwHcXK+FWiTnnLWAypb
-         r11WqCJJ9vTyGlVPdvg5bDr0SS1BsVg5q8W6VMHF7g3iCEk6epe+cmk1S9xHmNF8RBMb
-         qOIxfxgWsZZ9A90M69+UA0HiVEe47EWaTikmnVMeqp8HMkni5bc4mwfGP0FTyBTyN+xc
-         f14V/5IhUsWaoi0ZjqXqbYLM/aQEqbdKeh6grtzq6zO8TZ0eq0t5BmMThVeR/3r9c+w4
-         ms9G9XuDwrJPK44my/OYD3V1Fer6WErH27vsBJviYjaVyDjn2b7/7Nn/IsvkoZ5PNfX4
-         9Aqg==
+        d=gmail.com; s=20260707; t=1796908403; x=1797513203; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jzjRSdhT5SZ7z31fU8Q+zz87+w8IyGgDsyo3Ht58/ww=;
+        b=ZB06Xq45sNFQYchE2Jf3ZHfmQ/WtAVWTX3MURASQINOIamqvr33VXFlJXMUnWJIo9L
+         Q1KEox7Ov4yFZStPJTfVaoSziRzeZse5qG5w7CZ0P0IEMvPuZc9/nXO6TS2ko44LxGmK
+         Ob0OGAwaLwslnOaLPX2T6xLRs5Ky3h6EKrut4qTaWreIdr3dqhMnYNj8CoTZSTv7F4x7
+         PWIu9K2/s5LRYAk3RF+AuGHXwQQF9LRZqSVXwzI5cNRA7gBM5LaZxgvUa1O1Jv1HpKtu
+         jSyWd1hIrMFSxDpQwaynCCN0EjpkFIzti7RkIq2W7fJxybewu9WXgNawA7DZOVcyUPKt
+         xz5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908402; x=1797513202;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8Hf9TfEUgOvf7OB2r01TbBXNRnXi8tCLUxLtkc5luS4=;
-        b=w08ufqVHorHQtoqRZI1LRcJiYilnDUrUj8WMCNwODDXm84+ta1Fkxk3RUA2wNqjQOL
-         SA/hvoUv21RyWGuMiMcCpRXbGXPpMfZKU3+YOhoQF8uUU660pYCzPFza4PoE1XVsuVAw
-         YSUPUWnP35XDgu21fJNmIlrcOhcdCprP+ychLtkEfTxg3syOJZ3uIiemmHyw90zqsrH3
-         Af5hQNH/EZVgCBXGbM7mqBK9H0bml1TDCUoPu9C6Dz5wEe8qmHOlwvwvis0h/9dbLV4K
-         hV0ByazpmabdG5YOTICE0kZQcpu3keX1bkOiGCUugyd0q7Ss1QQYwzGFdctuAEwa6PXi
-         mpEg==
-X-Forwarded-Encrypted: i=1; AL+hErEnUBYg6Ms2X83EnaBoodMR3Wf7H387Ma4KSzHNFJgWu7Maka8BdJHOVK3IUs5XC9YfxJM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9E/ir6cvcCi9/9+MdxR6TXI2xKYdL/vk/CueuIs/+PqQ64cGGU
-	rHj18yec/o1KLRWSDk71zlXiOgbi4FgKyUejnbVkYLTK893E5RKJCUFE
-X-Gm-Gg: AZFdTZcWSCZyvABkAwvWI8XITn9LCJD+t9669IWDZSGSsrB+fb1MggjWcrWs1y2NUZ0
-	oEZIOMSf7MeawyhiWrjS0ytN1ne61nUwis/4B2MoFyX2luP0NfW1GSitaKo+q0qfgjbtCEnrx7N
-	kKc5mT9wI7ZkOakf8r5ogvWV2Bo5Sc0vVIV33OKzEbvnWqRVUQnMNpwzjzMsbYisGWN8XaiFhfk
-	ATDfy7Ht/AzbMMBKWCr0ucz7IN7X8k7P+2g/pMzOA+8jWh1gCRSmae3kxuINX2T3H10eOkUDgHL
-	aX5y0Eeua5lR2rmIj+/Go99OuW70bujcWygplhVb+u7SZjOGvj/UeNaWLpbDJiMsKEBsxWtfztv
-	nrOj+TuDMGdBH5FUCWrDmQKDm4/g995JjCI8iOYdSVLNfDeTeulPht91XT9Tv+u58lorygHxwKz
-	pDIYku18AFzcWgmYckKrIXVGHnbpnB/AT06dcwy1FmpdxJN45Zzqfgw7hi+JjZPkPoMbSvfYwiq
-	NNemiMToAcW5lV00okQGMicZ+Xa8VkzJf7cMY6q5WiUueMbfzyCUXQ5Wxd3EFw8pNsSfrwu9sPo
-	DCG1R8AEhKCraudV9Im5KmQaRxdb+1PrRR9cKH8+6oIHuJC+7YWSGbaPOzGysFmoBG/fKtK5Be4
-	yXzjUJEX6JTsVUk4tCBPCCpdNZ2qLNRZBTh127nEhF5FaEq4cTYjMfZHyoABbfY24JqgxgNn6UV
-	RpIRpZnDyVnIDy
-X-Received: by 2002:a05:7301:905:b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-389bc59de69mr5302899eec.23.1796908402284;
+        d=1e100.net; s=20260707; t=1796908403; x=1797513203;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jzjRSdhT5SZ7z31fU8Q+zz87+w8IyGgDsyo3Ht58/ww=;
+        b=O1yeKcTRIZBBha+x9JCVxIHROgs1Mj53p8iZhsoRfXVPByRgQ6ugGuhsWkB64+cgJV
+         NDdamfT6xqznCC2Qu3rjGUkDuYQ/+m6GkNyzxf1p+FCnEXMohlXFTnvyxyiYuehFtvKn
+         xzRoACX2sA/H3V+vA4oHuVT5sBbJ9RP3b7Czgv80zxFPhM2IOWQeMsFgJ7az9Z4adX3Y
+         QMaDJ83KntM6nB7bkH2+oHIUwUInuBUtR3nMPph1MmVIVdHPlIBOhvFRtOf2qWjcZdQu
+         eVyUQCepenH1tI9XNcU7gvgDkP4ql3KhU5GMCbXSZw0w/0xuy5iVqvsAJF/fSHOdjQ52
+         qmVg==
+X-Forwarded-Encrypted: i=1; AL+hErGiEdzq1XrexjwDFdCAUzqgdMa3Cim7EAfR+2DIaK1ZMt85vpxgWY9+/oCdcAQbOKldF44=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtr8ECVki1cztnrxZ/g2qqJ50YMvSsjSD6R2dZrl3bChw/9xug
+	5LNMI9VbNFZ+ARvqenBJZWs7gwwDAd//lQ/BPWr4/J4c3yMb8UIQlRRa
+X-Gm-Gg: AZFdTZefMuQTTWnsLSI6+aFHVVZgElPMiEfF42fLVrTIvKaxgd9MrCu3Zz5HLrBhyrC
+	0RCj7QxQHS0kvbinpVTzs/GKYr9BEbATeMj/BZDtz7uFCUQZu7szhBGIPP0c6BWdqbkFaDP2taH
+	UvUh3fMADhz4mnY4NyOkIfo/o7lOgmZrQ39/EpNrFaZKF/DkYwfCQnaswKa9tHlB7O5WcH9/Me9
+	CjcbGgVZGRgNIwfAL+uqfBLG7W0Op4aL2+mNQikkSA6DO7Yr8dJoi8RlyM5N+chSMzz487tmmtz
+	IhtcA478+wrzPlgLZEfH9X9/PipAhOqgTUI4kOnPaCteUnQd59ajA6BTrCPTGPRE+taRdu7s1jN
+	hqL19y01nCWqHlJYoqyBCpiysxcnkT5s09StiNedDf3EOJtx/rUd/FC5oKh725ne1EEt0tlZoFy
+	DCRpxAXqlmDxDEU6ol7G7ti8Vgcg+c7yFCbGEMV3vrOCI9vAS83WodeMd6wFyVM67+rexmZPFqc
+	JP1xLTyIm8i1vLLnpZLdhxSESNrsQhrLf3GU8f099GPfZ7NtMuZ/GY+UDXMINTAiXQjobd9AHFK
+	xjNXVdKkADtOvy9iomuSiuN8212igzzaPVSMVa7/zj+sLVyW7tgU6Zxl5Dbc1LW2E9NvO9/eun8
+	pcrOaDliHpopJsX6SLwsDBx5sAsTP4cgDgfgTWvLUvgKMT+4IpBTYTCl4aVof0hEkbI5zcpYNvF
+	a+boP4W6bqt2Uv
+X-Received: by 2002:a05:7300:8cac:b0:383:600a:4577 with SMTP id 5a478bee46e88-389bc3749b3mr7756452eec.23.1796908402855;
         Thu, 10 Dec 2026 05:13:22 -0800 (PST)
 Received: from jiangxin-bandwagon-2.localdomain (172.96.255.155.16clouds.com. [172.96.255.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm17409281eec.8.2026.12.10.05.13.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm17409281eec.8.2026.12.10.05.13.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:13:21 -0800 (PST)
+        Thu, 10 Dec 2026 05:13:22 -0800 (PST)
 From: Jiang Xin <worldhello.net@gmail.com>
 To: Junio C Hamano <gitster@pobox.com>,
 	Git List <git@vger.kernel.org>,
 	Yi-Jyun Pan <pan93412@gmail.com>
 Cc: Jiang Xin <worldhello.net@gmail.com>
-Subject: [PATCH 4/8] ci: pass l10n inputs to the shell safely
-Date: Thu, 10 Dec 2026 21:13:06 +0800
-Message-ID: <45178af37d505148c110b076c298befbe850dcc1.1796908142.git.worldhello.net@gmail.com>
+Subject: [PATCH 5/8] ci: isolate l10n PR comment permissions
+Date: Thu, 10 Dec 2026 21:13:07 +0800
+Message-ID: <9e9060631263dabb6cef9b14b2ab88856ba16c78.1796908142.git.worldhello.net@gmail.com>
 X-Mailer: git-send-email 2.51.0.rc2
 In-Reply-To: <cover.1796908142.git.worldhello.net@gmail.com>
 References: <cover.1796908142.git.worldhello.net@gmail.com>
@@ -101,149 +100,107 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Direct expression expansion let ref names enter the generated Bash
-script. Pass event data through the environment and validate object
-IDs before making them available to later steps.
+The localization checker handles data from fork PRs and does not
+need the write token used to post comments. Upload its report as
+an artifact from the current run and grant PR write permission
+only to the job that downloads and publishes that report.
 
-Quote refs and pass object IDs as individual fetch arguments so the
-checker receives the intended range for push and PR events.
+Keep publishing reports produced by failed checks while preserving
+the check's exit status.
 
 Signed-off-by: Jiang Xin <worldhello.net@gmail.com>
 ---
- .github/workflows/l10n.yml | 70 ++++++++++++++++++++++++--------------
- 1 file changed, 45 insertions(+), 25 deletions(-)
+ .github/workflows/l10n.yml | 49 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 5 deletions(-)
 
 diff --git a/.github/workflows/l10n.yml b/.github/workflows/l10n.yml
-index d3cffc903c..19c45658ce 100644
+index 19c45658ce..e4e3d6477b 100644
 --- a/.github/workflows/l10n.yml
 +++ b/.github/workflows/l10n.yml
-@@ -2,6 +2,10 @@ name: git-l10n
+@@ -1,7 +1,18 @@
+ name: git-l10n
  
++# Use pull_request_target to post localization check reports on PRs from
++# forks. The check job only reads the PR's Git objects in a bare repository,
++# without checking out a working tree or executing code from the PR.
++# Only the comment job has pull-requests: write permission.
++#
++# GitHub's default Actions event policy can block pull_request_target for
++# public repositories. If blocked, allow the event in the policy that
++# applies to this repository to enable PR checks and report comments.
++# https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
  on: [push, pull_request_target]
  
-+defaults:
-+  run:
-+    shell: bash
++permissions: {}
 +
- # Cancel superseded runs for the same PR or push ref.
- concurrency:
-   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-@@ -19,38 +23,54 @@ jobs:
+ defaults:
+   run:
+     shell: bash
+@@ -13,13 +24,15 @@ concurrency:
+ 
+ jobs:
+   git-po-helper:
++    name: Check localization commits
+     if: >-
+       endsWith(github.repository, '/git-po') ||
+       contains(github.head_ref, 'l10n') ||
+       contains(github.ref, 'l10n')
+     runs-on: ubuntu-latest
+-    permissions:
+-      pull-requests: write
++    outputs:
++      report-artifact-id: ${{ steps.upload-report.outputs.artifact-id }}
++      report-artifact-name: ${{ steps.check-commits.outputs.report-artifact-name }}
      steps:
        - name: Setup base and head objects
          id: setup-tips
-+        env:
-+          PR_BASE: ${{ github.event.pull_request.base.sha }}
-+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-+          PUSH_BASE: ${{ github.event.before }}
-+          PUSH_HEAD: ${{ github.event.after }}
-         run: |
--          if test "${{ github.event_name }}" = "pull_request_target"
-+          if test "$GITHUB_EVENT_NAME" = "pull_request_target"
-           then
--            base=${{ github.event.pull_request.base.sha }}
--            head=${{ github.event.pull_request.head.sha }}
-+            base="$PR_BASE"
-+            head="$PR_HEAD"
-           else
--            base=${{ github.event.before }}
--            head=${{ github.event.after }}
-+            base="$PUSH_BASE"
-+            head="$PUSH_HEAD"
+@@ -132,15 +145,41 @@ jobs:
+               fi
+             } >"$RUNNER_TEMP/l10n-comment.md"
+             echo 'report=true' >>"$GITHUB_OUTPUT"
++            printf 'report-artifact-name=l10n-report-%s-%s\n' \
++              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >>"$GITHUB_OUTPUT"
            fi
--          echo base=$base >>$GITHUB_OUTPUT
--          echo head=$head >>$GITHUB_OUTPUT
-+          for oid in "$base" "$head"
-+          do
-+            case "$oid" in
-+            ''|*[!0123456789abcdefABCDEF]*)
-+              printf '%s\n' 'Expected full Git object IDs for base and head' >&2
-+              exit 1
-+              ;;
-+            esac
-+            if test "${#oid}" -ne 40 && test "${#oid}" -ne 64
-+            then
-+              printf '%s\n' 'Expected full Git object IDs for base and head' >&2
-+              exit 1
-+            fi
-+          done
-+          printf 'base=%s\nhead=%s\n' "$base" "$head" >>"$GITHUB_OUTPUT"
-       - name: Run partial clone
-+        env:
-+          BASE: ${{ steps.setup-tips.outputs.base }}
-+          HEAD_OID: ${{ steps.setup-tips.outputs.head }}
-         run: |
-           git -c init.defaultBranch=master init --bare .
-           git remote add \
-             --mirror=fetch \
-             origin \
--            https://github.com/${{ github.repository }}
-+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-           # Fetch tips that may be unreachable from github.ref:
-           # - For a forced push, "$base" may be unreachable.
-           # - For a "pull_request_target" event, "$head" may be unreachable.
--          args=
--          for commit in \
--            ${{ steps.setup-tips.outputs.base }} \
--            ${{ steps.setup-tips.outputs.head }}
-+          set --
-+          for commit in "$BASE" "$HEAD_OID"
-           do
--            case $commit in
--            *[^0]*)
--              args="$args $commit"
--              ;;
--            *)
--              # Should not fetch ZERO-OID.
-+            case "$commit" in
-+            *[!0]*)
-+              set -- "$@" "$commit"
-               ;;
-             esac
-           done
-@@ -59,9 +79,7 @@ jobs:
-             --no-tags \
-             --no-write-fetch-head \
-             --filter=blob:none \
--            origin \
--            ${{ github.ref }} \
--            $args
-+            -- origin "$GITHUB_REF" "$@"
-       - uses: actions/setup-go@v6
+           exit "$exit_code"
+-      - name: Create PR comment for this check attempt
+-        uses: mshick/add-pr-comment@v3
++      - name: Upload PR check report
++        id: upload-report
++        uses: actions/upload-artifact@v7
+         if: >-
+           !cancelled() &&
+           github.event_name == 'pull_request_target' &&
+           steps.check-commits.outputs.report == 'true'
++        with:
++          name: ${{ steps.check-commits.outputs.report-artifact-name }}
++          path: ${{ runner.temp }}/l10n-comment.md
++          if-no-files-found: error
++
++  comment:
++    name: Post localization report
++    needs: git-po-helper
++    if: >-
++      !cancelled() &&
++      github.event_name == 'pull_request_target' &&
++      needs.git-po-helper.outputs.report-artifact-id != ''
++    runs-on: ubuntu-latest
++    permissions:
++      pull-requests: write # Publish the report on the pull request.
++    steps:
++      - name: Download PR check report
++        uses: actions/download-artifact@v8
++        with:
++          artifact-ids: ${{ needs.git-po-helper.outputs.report-artifact-id }}
++          path: ${{ runner.temp }}/l10n-report
++      - name: Create PR comment for this check attempt
++        uses: mshick/add-pr-comment@v3
          with:
-           go-version: '>=1.16'
-@@ -74,11 +92,14 @@ jobs:
-           sudo apt-get install -q -y gettext
-       - name: Run git-po-helper
-         id: check-commits
-+        env:
-+          BASE: ${{ steps.setup-tips.outputs.base }}
-+          HEAD_OID: ${{ steps.setup-tips.outputs.head }}
-         run: |
-           exit_code=0
-           git-po-helper check-commits \
--            --github-action-event="${{ github.event_name }}" -- \
--            ${{ steps.setup-tips.outputs.base }}..${{ steps.setup-tips.outputs.head }} \
-+            --github-action-event="$GITHUB_EVENT_NAME" -- \
-+            "$BASE..$HEAD_OID" \
-             >git-po-helper.out 2>&1 || exit_code=$?
-           cat git-po-helper.out
-           if test "$GITHUB_EVENT_NAME" = pull_request_target
-@@ -96,10 +117,9 @@ jobs:
-               details=
-             fi
- 
--            head='${{ steps.setup-tips.outputs.head }}'
-             {
-               printf '**%s**\n\n' "$result"
--              printf 'Commit \140%.12s\140 · ' "$head"
-+              printf 'Commit \140%.12s\140 · ' "$HEAD_OID"
-               printf '[Workflow #%s · Attempt %s](%s/%s/actions/runs/%s/attempts/%s)\n' \
-                 "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SERVER_URL" \
-                 "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+           repo-token: ${{ secrets.GITHUB_TOKEN }}
+           message-id: l10n-${{ github.run_id }}-${{ github.run_attempt }}
+-          message-path: ${{ runner.temp }}/l10n-comment.md
++          message-path: ${{ runner.temp }}/l10n-report/l10n-comment.md
 -- 
 2.98.0.rc1.341.g74b56ebf34
 
