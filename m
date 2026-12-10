@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939513;
-	b=A/9FA7avkOUIcz7YsjyUalHZEjb7IbFXqnZ0yHNri9R5XG2TRUcGC0Q84IplBhIKtEg1
-	 GGQqWfijyclnodp7X+D/oNs9CQ4uqVOdBsbJCLO3gEQVi8IjdujJiN0MKfLknsQj0Dgs1
-	 6bRL0hM3jdTiO9P+C5R69gxILdXzcAAO0xM1esltrSvrlP04L8Vr2zgeokFnrB8juwe4T
-	 rfy3FQujfcEU0yJLpe2RR0CaS3GEYx9Pj6Qyq7A8YpaUMFGsoZ9H6H9FOQhnjaG/G+hQU
-	 4wGdiipHOxpl4jftF7Ynd/WWcyNK+jsSiOqj3gzi6B8gXjTZKa+0euKZVzAY+VXGDbg==
+	t=1796939515;
+	b=Wn/AUFe2u0bPqO6fxkHdIjVMsHZvvOkfVy+m8bQahjXlyHo2EvoWinSjseQgDNQPUP+J
+	 OLqhAH4xuNKT9oUcsJjq56v52TCIepR2OGz14HGcBTo6i1tTnDZoQ5VbPsE0kFAFRX0Cw
+	 wFJR+2LeEDjiqoj508GBV0LFgo0zY7pOxi99GxQp2f/PMx+Cz4mmLiIyzHtc9bNFtd3BN
+	 gorbIf83P95E1DcTxvJHz3NRWnEimCooWihQzr8xroUAWvk7liDl+16ESxGatZz1TQG+G
+	 RREDZX2mFzNmEVrk6+P+6iwh+kdqiU7JXaT99tJR97nAuA8vD36x7+4rq5W7PtQtEnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=4G0ctAxRE4lnWBddNxt96O90Wr5sdSr9eeu5yLlh77k=;
-	b=uAYHgjd+GN3F8pLgrwN/svMiFF1MjP0VtOwopXKgMIJscwbw8USPZG6vi1UY2oKJa0+/
-	 HJJ9MpOAh1is2gX0oSSUhE3qMDRcf5Wg2aDt/5AdeNhR+FH73Pdb1h6PuTms4LmUDNRh/
-	 Lqno84tcKPAlG9+JC+NQFCLy0wvZv2y2sryR9sQwP4uokf4kw3plKzYBTm6FT4TFWc4q4
-	 joiHTkjy4GG8G1tivHwoncX0TFeGJAajVZDfPfu8JdlbnypyTv715aFG1550Ua7qaDjoZ
-	 laNtKhHKS3V158ELNcxAnulC3LdnbaPDhb8Es7XhaEtDuQhpMqMmUsdcyPf+zZUGIpQ==
+	bh=vbSNXkHbb0nDJTnW0bZ3ssYbB9+hhUEMqKqYBi8zt9Y=;
+	b=IW45XVOlcMqOHkzAvRf4O/rw0o++nYjzaZIlbSzleWifo6zsNcb6yNKXffoZTu0qY429
+	 61Rk4XDzNQ6eM54r4DpsAcRrqleeah5xYouTp5mrTMnV4PSHtbSAnJnnaJrP30LfYWy+9
+	 XMXnWa3ii7f5N0IWmVB5C9tP3A2HLag/6R/nz/mcPmZAxSFAP/CICzKKA09ODRUaTWmqy
+	 PPXWik4j5yCwcvpIOpRUe/1HGY9+pcdsmvnwmE9jFF58t0/41T6hk5LZIzVN0brds5iYk
+	 +nwFYFQP8//xJWhZN/JpQACFdkV28al4FlbXCGshSvJJdA97q88dgI5RfGExUy0viAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9gLI2td;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLVOnMHo;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1E6606A33F
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 21:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1E6606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89329606A334
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 21:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89329606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9gLI2td
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f07a960666so1749765ad.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:51:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLVOnMHo
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1897021easo305885a12.1
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:51:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796939513; x=1797544313; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796939514; x=1797544314; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=4G0ctAxRE4lnWBddNxt96O90Wr5sdSr9eeu5yLlh77k=;
-        b=V9gLI2tdC2x1puR/gjK2qjyKfM65Op8huNWVe6UKJ4ai61HE+mHe9sIi+gXIr3WUxu
-         D4CmKXHxsxFwYRYMVOCJ4J3kAWDlusFiR9gNeXafvOo5SW4FzeMyf96gk27D80m8MwMz
-         IT8ajL7qQ/WHnpp7LVHMtjnuN1eIRHXqWCanGRQGBlLB6VuK6HVSvJVEn2y7ZfmDphqM
-         KYahYXK4aDqCGRnREHQU2QNGpS+Le+BncNSCATtsS8VuKVLBEHGHg3usAjlxCuQVLaTw
-         Dcs9xtqkB3lumegbuNmg+dxF9t9SjEQXs+9sK9lHQw4KYqO86U+MmYYPX/c6nGyvuD2t
-         3beA==
+        bh=vbSNXkHbb0nDJTnW0bZ3ssYbB9+hhUEMqKqYBi8zt9Y=;
+        b=wLVOnMHoLreCot7pQiFx0dxCGXNY17za/Eg3MvikCPLp6vcJWC4pHJkUxv92fcrIdG
+         1nGPpzxdpbr65Sl4ta7C6gmb3IgXlr2fodT9Lz+JuNhtftC8CXAD2KremfO9WWJGd4X7
+         WqYESOelPyApaf8TT6J2vIgSD+9OeOxRKkzNRZ4YlwctojXeebTvFGMh5+kNTg13Q9iT
+         ETpkYHdic9Sc4rXFXxRIImMkNx4clRnyyRb1EW4pNXvWBSKAQVtkLj2k1B0PkTxfyZyU
+         igfZPv1FukmYnHV9x+npD1kPh9B+H8S7xsEeagWSYVwxvoEj1ROf3vB70KiNK9hti0GM
+         WW8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939513; x=1797544313;
+        d=1e100.net; s=20260707; t=1796939514; x=1797544314;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4G0ctAxRE4lnWBddNxt96O90Wr5sdSr9eeu5yLlh77k=;
-        b=TsoiZcn3x86tzJhMF5wJFkvUlJZw99WUYTEDo+vSrmv+dXSeGN6jDBYr0AzZtTUsHN
-         aVponykGSi9x9lgcKhvG4gTqDPZNdp6hDUAPbspw9Ho5LF55powZZ43h+ZSn4MgJMhad
-         HWmTiPaqNc3Ae/ENzU28+Fr8mQ+rwTHiLy9YqoVp5HdgLif5sYL6u4CBWOCAygRJBzeQ
-         KG3VvckijaFFF8kvH0mJYL/9gQ6IsEhrKTDkQfH5yLiEIQ4s4NTtc3fabhNLXL8MsIYR
-         oIEqctajcG57YBXbpIQZ0FdesNxMn5pybiV63r0VU034pH6XbP5t+XWtNQa0m6Yu0s9Y
-         sUWA==
-X-Gm-Message-State: AB4q+uGy52vitOHaeLDmRkSl3h83sNJt+Xc3dW56y3JXsO0XRVexP9Bb
-	53yhlY3hNoCs1QbNkjFE9lfU6swnDMnPlOMFTX4rVyweyhqbQaDtN9znHNoCyA==
-X-Gm-Gg: AZFdTZfW/OlfNNU6PZ8KAtbbwzRXkaSoMHw28GuqBOdf/IQR80NT00kTiErRb/kmL/J
-	1AKDseLBMAe6SbUx6Bv25FXn9fQkPJOKXnc8dBraY/rt0jcS5TKeMB0hJfMuXteZZnwFBGcaZVG
-	Kq4EhriS7e2wx7U8D09+s9/qXxEbvlXKg6ZALddq/gRINr1eoQNccSwmUvWGxz3EZ4MpLRxYIKF
-	aWWDSPi0rWjHLkAVQ3EcjUG0S7FcHn37hDoEvGoXsZ7VuLxi/m9Zyf2dwKNjlKfgT9N/mCzrbOE
-	HwZ/onJAQp1NDTlPDhwAmYuf6PmYik27FBNdtj5xJ6PZDsf4JVGZKXYNF3kaJ+uWpY2P2u32bvU
-	rVned+NIKMe9UNXvGpt9Ugm/d3qjJ5MenWZD+oECavO6tDEfpdq4/DLlVZRkhfdh11HdfYrwLA0
-	1ZIjZeH4sOxgZVprxOUK5RKqaQj9PYQsEUdKlXV0GrhCq6A54FZbmpTIuDQ2eM94xcXzDITENAC
-	LQ5gNQzuVjIUDDzoe4dS60cvlIgHkJxT62usUa/UoayPqdFtwwUhLFZFADUdQG445oG3fMW/xS2
-	L+uBBJ5F4gQvnWPKnM0P3TRSsn08f5dC
-X-Received: by 2002:a17:902:ef45:b0:2ef:e1a8:ef1f with SMTP id d9443c01a7336-2f47b58acf7mr6464805ad.5.1796939512581;
-        Thu, 10 Dec 2026 13:51:52 -0800 (PST)
+        bh=vbSNXkHbb0nDJTnW0bZ3ssYbB9+hhUEMqKqYBi8zt9Y=;
+        b=XOiRs7YtjTR33/xyf3tzVDTUG50yC5D1y3gvj2IDlGCMZXVIVcrNyf8e98FJw8UAL5
+         sJvh8AKlcEeod7e4UbycCi8oy/5PAyAJLqQUz1hhHiy9X2ZpMru9itKQH9e6/R/oaV30
+         8nfrgACHSIdf3aLNy+Z4L71yYHioqdWCq1/brR531Q5in0mDAWBXDOETQ/TAkdTyXE7k
+         ysUKrF39ymYj9Ct1HU+zWeQROpXNIYmNDEBuQhwoAT4qYFJZiv1dIlHJeGAjvtdc30s0
+         l5I0JTkEji3G/OrEv+F9opSCE/ahVlipbe1+1vePDwRglk1d/8a7ZKs59G41Y6I0voZy
+         uiZg==
+X-Gm-Message-State: APuU4Z9cxxE3nXXQfUXobct4IjCZkq45QdiGv/qPuv+TcxBlkxCYqhj8
+	tMQDkYKL7ArzV5ZzB5RjpAWvYnT9yvALSI7kZnF5SsDyltJ5m1amRBpHNQIDtw==
+X-Gm-Gg: AZFdTZdFEOi4/rFQtNx3Tp35xAmfGKGXRnl4ksYwstkst9cq/F/c8Rp9qLClARgs5JE
+	i/SvTp55vKCY1yNfIlbV5bxud1GG25HDKhOCr7FNdLqDvx8OXDcnz+GGxfr1jEy2SI9EzGPb4/8
+	Ht+zfBkuGav5jZvYexoM3cMsHnjhQW921Z/kLpypK85LlWEGVbBjKAdjEL2xyYVspmVreKyPzKU
+	uGSWY7PypQBLuvitNxoURWXj4LLH+/L187bB16nbQHqU5/1+5wxNMp/VfMc0zzUdqiOjYZc0MN4
+	muR+Lviu+6uXxCE8hPShYavw3wULqSouX29Y1E9VqrVs5HYtRWT7reRoY00gHWGP4r2lh8p6T2V
+	lxl2iTmcOdbWZgVokDCMaPON6xrJ/0zrmmTq82hznpAd7yRd4Wc1hnuOYU4YagWXVd0MaK6Cmgx
+	2mYYaphjvqHdY3ayN49NXqrIVaUDKYtlwoTyrYb7LhcPO3oTQXmxABEpo26+AT2ATwlNYo6688Y
+	YpsYJLlZFzcxqolaQgAULPOqQZigQSon5a+bywApJeHGlx8DO12qfZrTYT2g9+iHzOqSOR1HkGS
+	v0aMu4d+vvGQfRkqFN4kzJTcGxTWlSdVOw==
+X-Received: by 2002:a05:6a21:328b:b0:40d:7d3f:dc3 with SMTP id adf61e73a8af0-41f31c9cd4emr628314637.21.1796939513859;
+        Thu, 10 Dec 2026 13:51:53 -0800 (PST)
 Received: from [127.0.0.1] ([68.220.58.224])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b04cdsm1729195ad.68.2026.12.10.13.51.51
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm153721a12.23.2026.12.10.13.51.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:51:51 -0800 (PST)
-Message-Id: <pull.2340.v2.git.1796939511.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+        Thu, 10 Dec 2026 13:51:53 -0800 (PST)
+Message-Id: <b684bb3518a0fa771e671c051ffcb8cf86c2e1f1.1796939511.git.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2340.v2.git.1796939511.gitgitgadget@gmail.com>
 References: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+	<pull.2340.v2.git.1796939511.gitgitgadget@gmail.com>
 From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 10 Dec 2026 21:51:49 +0000
-Subject: [PATCH v2 0/2] submodule: fix handling of unusual submodule names
+Date: Thu, 10 Dec 2026 21:51:50 +0000
+Subject: [PATCH v2 1/2] submodule deinit: handle regexp metacharacters in
+ names
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -99,85 +101,102 @@ MIME-Version: 1.0
 To: git@vger.kernel.org
 Cc: Ben Knoble <ben.knoble@gmail.com>,
     Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
+    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
     Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-This series fixes issues with unusual submodule names.
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-The first patch fixes 'git submodule deinit' failing to remove the
-configuration section for submodules whose names contain regexp
-metacharacters.
+'git submodule deinit' internally calls 'git config --get-regexp' to
+determine whether the configuration section for the submodule should
+be removed. Since the submodule name is included directly in the
+regular expression, names containing regexp metacharacters may cause
+the `submodule.<name>` section to remain in the configuration after
+'git submodule deinit'.
 
-The second patch rejects "." as a submodule name in 'git submodule add'.
-This avoids a confusing error and prevents an invalid submodule...gitdir
-entry from being written to the configuration when
-extensions.submodulePathConfig is enabled.
+Change the arguments passed to the internal 'git config' call to
+retrieve matching configuration keys without including the submodule
+name in the regular expression.
 
- * [1/2] submodule deinit: handle regexp metacharacters in names
- * [2/2] submodule add: reject "." as submodule name
-
-
-Changes in v2
-=============
-
- * [1/2] anchor the regexp
- * [1/2] check for a NULL subsection after parse_config_key()
- * [1/2] check the exit code of 'git config' in the test
- * [2/2] check the exit code of 'git config' in the test
-
-Yoichi NAKAYAMA (2):
-  submodule deinit: handle regexp metacharacters in names
-  submodule add: reject "." as submodule name
-
+Signed-off-by: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+---
  builtin/submodule--helper.c | 27 ++++++++++++++++++++++++---
- submodule-config.c          |  4 ++--
- t/t7400-submodule-basic.sh  | 28 ++++++++++++++++++++++++++++
- 3 files changed, 54 insertions(+), 5 deletions(-)
+ t/t7400-submodule-basic.sh  | 16 ++++++++++++++++
+ 2 files changed, 40 insertions(+), 3 deletions(-)
 
-
-base-commit: dbf0ae4b031f87a2770f0f1c1d9c7db24354236f
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2340%2Fyoichi%2Fhandle-unusual-submodule-name-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2340/yoichi/handle-unusual-submodule-name-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2340
-
-Range-diff vs v1:
-
- 1:  005c3d4428 ! 1:  b684bb3518 submodule deinit: handle regexp metacharacters in names
-     @@ builtin/submodule--helper.c: static void deinit_submodule(const char *path, cons
-      -	strvec_pushl(&cp_config.args, "config", "--get-regexp", NULL);
-      -	strvec_pushf(&cp_config.args, "submodule.%s\\.", sub->name);
-      +	strvec_pushl(&cp_config.args, "config", "get", "--all", "--show-names",
-     -+		     "--name-only", "-z", "--regexp", "submodule\\.", NULL);
-     ++		     "--name-only", "-z", "--regexp", "^submodule\\.", NULL);
-       
-       	/* remove the .git/config entries (unless the user already did it) */
-      -	if (!capture_command(&cp_config, &sb_config, 0) && sb_config.len) {
-     @@ builtin/submodule--helper.c: static void deinit_submodule(const char *path, cons
-      +
-      +		if (!parse_config_key((*ptr)->buf, "submodule",
-      +				      &subsection, &subsection_len, &key) &&
-     ++		    subsection &&
-      +		    subsection_len == strlen(sub->name) &&
-      +		    !strncmp(subsection, sub->name, subsection_len)) {
-      +			found = true;
-     @@ t/t7400-submodule-basic.sh: test_expect_success 'submodule deinit absorbs .git d
-      +		git submodule add --name "$" "$submodurl" dollar &&
-      +		git commit -m "add submodules" &&
-      +		git submodule deinit --all &&
-     -+		(git config --get-regexp "submodule\." || true) >config &&
-     ++		test_expect_code 1 git config --get-regexp "^submodule\." >config &&
-      +		test_must_be_empty config
-      +	)
-      +'
- 2:  2677cb1cfa ! 2:  57be79b113 submodule add: reject "." as submodule name
-     @@ t/t7400-submodule-basic.sh: test_expect_success 'submodule add with an existing
-      +		cd invalid-submodule-name &&
-      +		test_must_fail git submodule add --name "." "$submodurl" dot 2>err &&
-      +		test_grep "not a valid submodule name" err &&
-     -+		(git config --get-regexp "submodule\." || true) >config &&
-     ++		test_expect_code 1 git config --get-regexp "^submodule\." >config &&
-      +		test_must_be_empty config
-      +	)
-      +'
-
+diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
+index e06a724ad9..7fd3bc94a8 100644
+--- a/builtin/submodule--helper.c
++++ b/builtin/submodule--helper.c
+@@ -1590,6 +1590,8 @@ static void deinit_submodule(const char *path, const char *prefix,
+ 	struct child_process cp_config = CHILD_PROCESS_INIT;
+ 	struct strbuf sb_config = STRBUF_INIT;
+ 	char *sub_git_dir = xstrfmt("%s/.git", path);
++	struct strbuf **names, **ptr;
++	bool found = false;
+ 
+ 	if (validate_submodule_path(path) < 0)
+ 		die(NULL);
+@@ -1650,11 +1652,30 @@ static void deinit_submodule(const char *path, const char *prefix,
+ 		      displaypath);
+ 
+ 	cp_config.git_cmd = 1;
+-	strvec_pushl(&cp_config.args, "config", "--get-regexp", NULL);
+-	strvec_pushf(&cp_config.args, "submodule.%s\\.", sub->name);
++	strvec_pushl(&cp_config.args, "config", "get", "--all", "--show-names",
++		     "--name-only", "-z", "--regexp", "^submodule\\.", NULL);
+ 
+ 	/* remove the .git/config entries (unless the user already did it) */
+-	if (!capture_command(&cp_config, &sb_config, 0) && sb_config.len) {
++	if (capture_command(&cp_config, &sb_config, 0) || !sb_config.len)
++		goto cleanup;
++
++	names = strbuf_split_buf(sb_config.buf, sb_config.len - 1, '\0', 0);
++	for (ptr = names; *ptr; ptr++) {
++		const char *subsection, *key;
++		size_t subsection_len;
++
++		if (!parse_config_key((*ptr)->buf, "submodule",
++				      &subsection, &subsection_len, &key) &&
++		    subsection &&
++		    subsection_len == strlen(sub->name) &&
++		    !strncmp(subsection, sub->name, subsection_len)) {
++			found = true;
++			break;
++		}
++	}
++	strbuf_list_free(names);
++
++	if (found) {
+ 		char *sub_key = xstrfmt("submodule.%s", sub->name);
+ 
+ 		/*
+diff --git a/t/t7400-submodule-basic.sh b/t/t7400-submodule-basic.sh
+index 345c257829..f73ef63514 100755
+--- a/t/t7400-submodule-basic.sh
++++ b/t/t7400-submodule-basic.sh
+@@ -1283,6 +1283,22 @@ test_expect_success 'submodule deinit absorbs .git directory if .git is a direct
+ 	test -z "$(git config --get-regexp "submodule\.example\.")"
+ '
+ 
++test_expect_success 'deinit with regexp metacharacters in submodule name' '
++	test_when_finished "rm -rf submodule-name-with-metachar" &&
++	git init submodule-name-with-metachar &&
++	(
++		cd submodule-name-with-metachar &&
++		git submodule add --name "(" "$submodurl" paren &&
++		git submodule add --name "[" "$submodurl" bra &&
++		git submodule add --name "^" "$submodurl" hat &&
++		git submodule add --name "$" "$submodurl" dollar &&
++		git commit -m "add submodules" &&
++		git submodule deinit --all &&
++		test_expect_code 1 git config --get-regexp "^submodule\." >config &&
++		test_must_be_empty config
++	)
++'
++
+ test_expect_success 'submodule with UTF-8 name' '
+ 	svname=$(printf "\303\245 \303\244\303\266") &&
+ 	mkdir "$svname" &&
 -- 
 gitgitgadget
+
