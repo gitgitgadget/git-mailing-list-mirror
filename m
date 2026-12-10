@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923218;
-	b=pVsAO7AJuGrse0CRBrn3unSe7hhr1X0+rTVy21AxDu0iz9keHSRFNd5tgazjaFqSxzrf
-	 V9feD8FIYWj1yHtYa/5QVF4zLpzVwzRODAgmOxqFgRP1z7ZsXwaMwOAh4weoy1Z+MS0g9
-	 dzgxDVHrmuRq66oKujlQ2D9LjnOFI/cqrxSgbjK9N3Nohjp9jkTrc2JqpONlYyyEfAX96
-	 u+8BMW3PL+kv/F0xeIWC2tqTp2cNP0OyukM8Mb7oc+evIDOc+khFjodd+QKCJvioP9Dox
-	 xoAyDbzk8Swr4vksyqJN1q03eH/qPhHSIOIidhdzyPpfTUQY0PnSCEppqlg3IeYqKIw==
+	t=1796924638;
+	b=B6G/stSdNL/bpcsL2oK5zbejX6MBuJT36CpbCHKr93t0DQ5AEeG7iI+/0944/4na4OSU
+	 5BU+pEIsKueo4s0u8C4XnfNg41C39mUdbiesHHo2cRXeMpgfEp//Hzh0oIg36b1QuIEG5
+	 CXsPrztcUxpiSDX10oGw+S9pc9/8dgWsBNbrIT80NSqamlKESEIq+ftYpyLWtE/ZCmeHv
+	 wcEC9PCu1B+21gvQoLXIL2FIu6yzxjU4PZybSNeaBI8sGJhaFmw18PswvmOjNN7k8OFA0
+	 jCBH3WsQtmXsM8L1EDVs5AlaLEyjg4jl9h8C1PASU/lJBN6jHhVoYRIROJFR0mtcskA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
-	b=Kl1G0bUUKSL/gornSm3hvydfBPK+0P9nKx/aaUF2QhoRxN6Z+GSBfrR+ASMsryw0pJac
-	 hjzsoz4hrHxGIFfyTheH2kD3KK1opQhNLS/xFvf6lC8A4uMlUcPi/UmTnuN0YQ/I3xjpS
-	 Oorgdi7TOr0Y3PH8bRDT4a8gRazIbFfN7S847yp/5TM4laqUBRLhsd0eGNFue3an+yikV
-	 ptyPRj6csHEUdFkH4c2DpDNkBMitoE/vNbfflu5w9WC8SlGMJQTZaKsCJJbZXFGLtBhXa
-	 UWNYGGbdE6MypkzvN0TRQx+8okORHvla6Z26NopGYrEFSxl20SKgYXioMXJcLUnTQ7A==
+	bh=ScXgivigSP/1iJ5Axo13tPb2WLzd9cBaRb+HzGV+NIE=;
+	b=3pyKoz1sCUsi4TRxZN0ROIzMNeYf20V1Ydo9exJqXWw1gY7bp6+xalhvmrbhJk+2CNFv
+	 /h24xG4BeYNFYuNeBjiBrsuN4UU3rBACmfSOHb+aGZGbCSant5bmtCbrJAn9Gln50Eo34
+	 55Q3UPeLZnk4eeExAVxOW++0aMDw7rHSXXBctMv13PNtqlnvFMX8VmIOMhDgF8MZsggg+
+	 664zpq4e9WaVtXXWxtv5WB0sGahRyEBanJRbPP0Ym0BcD8B1bCL0fHN1oz4PmZkQxKd/s
+	 fakleaOIPcineafmRs8ZzfK+omb2sYXOu8kjkdrfqt4VBXBxp73uS/+x7GFAH5TYECg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9F9S4CN;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdrSd1rb;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4616E606A32D
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 17:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4616E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8495D606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 17:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8495D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9F9S4CN
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so4608a91.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:20:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdrSd1rb
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-170135e43c7so323591c88.0
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:43:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796923218; x=1797528018; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796924637; x=1797529437; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
-        b=t9F9S4CNhaCGNiw0pYmgsHgnEopeG5tocEb0Jw1Iw+tcO5KhcoOe/rICTnQDZ1+Pzy
-         6VuqogqJqnkRe9NS/CHnQlKhIQ5eQpKrTMXzp4UsW1ILCcZzOCUt4rhi9V7OE+r/qVHd
-         7K1kOODRZemlAUcr7D03gAxTkukgbUK8YbEWLLXjey9n60xPAdkM10VS9/r8/E5XXsAV
-         1kB8k2iTejRTTSJrubA96QL7VfUqcknnmtqpCWnGCfdo/DD0x24oZb2wCHcKFkXgHuDo
-         TpZ4+YFGR3ZKXepze0OYvdffvEDjbxsxr4znp/GwS0oSn01gH7ywWyG3tSQlM0hLnxwF
-         EJHQ==
+        bh=ScXgivigSP/1iJ5Axo13tPb2WLzd9cBaRb+HzGV+NIE=;
+        b=fdrSd1rbsYbi/izeZTUZOb+j553iUc3LYeWs0/me2+Wg3UlBwZBBnfdiwAoyScE2cs
+         mMDyiYcf8h+TR5ZH9vG1FJJAHj5/2+0lO6DkM6IYVpFHqMOLysZuZeQCVKSC8tWelHJ2
+         t79Li/lvmGu+yFcVrjpbRz8jP1l6f8Jb7kiwqFf4BEs03+XkgG3wkR0HzWMwzRdcNf5a
+         0Pe8u7fKOW22Of1uA90YNsiD2g8QmJhtp7mDhg8PrPQa5VA/LPvAp8bd2r6geL3HAtkz
+         PLu35R/iX2t/9hjOG89fiun2nEP2oZ+JyvSbKP52Jq4OKyGIgDS0pqCus5y/kNfNLDNx
+         3iWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923218; x=1797528018;
+        d=1e100.net; s=20260707; t=1796924637; x=1797529437;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
-        b=cFaKbGZslrUSkX/lvpZkM51MJLLj7QxiDyHzz+U5GJ66b/woCQGvo7vnPVAxKw2Xw5
-         JzsubcXFt1bGEHJAV29yn+xRmIeHXJXA+x64pio0fG9KBJvoXUpBzYUE8gW8QY++osIY
-         mBGQl19vTCzahn6005n6uFCs+VYZE3U/PU7uGbpGhragU6xuLslsGW/KwOBKic6txVeR
-         PUz96Ca2M9LBRc6hVLSFTITXHB4H3C8s2FER6uL/8QeDiEodOhdvgcNfc9B7iAL6EK1P
-         BQhBxou+6Z5UOaRJVX2EUq67yrmj/v0XkxgwUe01jJqHkMVBkiPqfjnNogrVDPlJsnjR
-         yDHQ==
-X-Gm-Message-State: AB4q+uFckVPBSQyb/N/XA9X2zy+Vv3mc90P5Fyo6FjdyYBEtxA/7NFPI
-	i4NFOzC6XhmJhflDGAS27HsEFCIVyKjN1h5kc+ZCjdgGDOCWlcTsszWXsj/dXFz/
-X-Gm-Gg: AZFdTZdSanS7XCS3wnuxH/11l+jz3mUjc/gwKDxmZrosQ3U5JQu+2WkrujKEQQwgWzu
-	yot18NiZWWutUUjW3WX6v5WKQgIxs6/UXlpx8pVa7ncEYYCAdOmyu8gtvNxb/gJswfFknclIOCN
-	P2vwRfWwPDtgWbNqg5xoJsK2+F6pql7LZOdySUjYabIzF/26E/EfYwYrTt9ODaAvF5QUY4vvToT
-	Ogf+NxoxmMS+XmFl4nEE+Okqywx4mIIzK4oio6ypEAkz7r9Q713LSyyRvA1+cN+lmvJpttZ/F0b
-	UtN7JVHiR7BWMvV+M7FdS2XdRPHzIuRHHYp+TYaqYi+858Y3npASm9wSIM0FAjFoPa8RYUpSo72
-	J04JTau0EX12jo3RdgmIvWhLA8MAxP1d5PMWuDLW1+64xxLiGsvcwtFA90MP3cBOadFpDowCviT
-	bRNflOd16IWmy9UV9gJ6pe9mJDuCGQ423btdDAaXXxKT2eSdvSzJg79hfPGhwPBslhJ4EYSYFqU
-	YYwBOEpBzcoc713jzqCXKvimR+sqSsH+buK9X2OoEyzOsxhpLGjhUm8a/J9ltyRLU85GZ+M66kY
-	Ql7a38+TBBJWRnJE3dieZZskzgHU
-X-Received: by 2002:a17:90b:51c3:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b86f386a52mr5949561a91.4.1796923217503;
-        Thu, 10 Dec 2026 09:20:17 -0800 (PST)
+        bh=ScXgivigSP/1iJ5Axo13tPb2WLzd9cBaRb+HzGV+NIE=;
+        b=KTjua0N1DeKquhC1yIrIJt11VUxuXY/VsOU/UyEWxs7kFGuA/HURqdsnSWeMx9EbdQ
+         MLK3FHL3J2FrUxCZ0eSh9l80h+prNhwjNcqKc+TTOdXzfd/1QoWEzVrqigAkN/FqDd/v
+         BGscVT8SCzNNYmNu0mit6Imm/lk+DakzSFaFyhweyXnIveHjBVlHNbZV44KFl/wdrRvc
+         zZonoEdB/IlKNZcw7Aj88K98Yclzwt1N94HPGdOItlwrNjEx0q3AaEwqgV5VImVF0Z5i
+         FLx+UHP1dE+H1zYxtsRcB3vTRg5E7gepNwVPIOcdPJyerQXvm2E9wJ84n3oooXjMYjSg
+         +yEw==
+X-Gm-Message-State: APuU4Z9LZcojId4jHz6bkJI0u8QoDojIjYEzngc1BXByO8UwypDK/sjX
+	g8Qw2VYxy5bLXTHnNCuq0JB8FgxJm+95Kq7+jqkVHV4HgxfFVN9fE2rh6O7jdVc4
+X-Gm-Gg: AZFdTZfUC0diGFfMfFqdMlemY0yI1rjLTPMemd5hpjm8aCiCI7hkUwzMqNijnAzDFTa
+	HUURkV28BSOuwruBq7CzfMV+y+javQJxm52dmvkwAf+CjlUXuM4afBZaVd+U07odSDhXbWQR2SD
+	vz8u6gqcq6/ILWbNGrGjd4al/KVuSkBjfNEi87RqHeowL+r0YKz0VGnNrnhVlUiYMwtS+Yb6W5D
+	hayPy1prUkns0E59cDn0dQInNcWTraX3sIdeZQPgosnw9+b0r5W+oBY4dJO6JM9pXwPL06FjUwn
+	B749NJATA+hPR6JX6/qly/6a8qTG64RI66Io04Q+R/8o6XfI/uk8dUpdqoa/gvUxbLKR8JzYhVH
+	15vCe5bljozfnHBdBP0io4BQKCBQLVfoCYhlkYifptwry0alF6cKe3VUHs4T1cPyIIVzvogOeWg
+	Xcxwq3exQ/d4l5iiBuyDNKYzVjLU3t4vdq5FPD2f+t1+wre2m1loEZyhLfbkarswe6TKUZUWAa8
+	6MWI3cWPApW7YWTZ2YTE2C3wcmpjXIU2pJFaon7EOkPPFwNRvJNALVKwsIC0TEo9Wd4R6RX2N2f
+	8zezOq0G2QakF5iuiYwkhY40ORWu
+X-Received: by 2002:a05:701b:2807:b0:1b5:e6d0:5d5b with SMTP id a92af1059eb24-1b614f25598mr216580c88.35.1796924637458;
+        Thu, 10 Dec 2026 09:43:57 -0800 (PST)
 Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b80b45e3sm183061a91.11.2026.12.10.09.20.15
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b61565227asm79377c88.2.2026.12.10.09.43.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:20:17 -0800 (PST)
+        Thu, 10 Dec 2026 09:43:57 -0800 (PST)
 From: Abhishek Agarwal <agab0323@gmail.com>
 To: git@vger.kernel.org
 Cc: Patrick Steinhardt <ps@pks.im>,
 	Junio C Hamano <gitster@pobox.com>,
 	Jacob Keller <jacob.keller@gmail.com>,
 	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: Re: [PATCH v2 1/4] parse-options: add OPT_JOBS()
-Date: Thu, 10 Dec 2026 22:50:01 +0530
-Message-ID: <20261210172001.9910-1-agab0323@gmail.com>
+Subject: Re: [PATCH v2 4/4] submodule--helper: use OPT_JOBS() for "update --jobs"
+Date: Thu, 10 Dec 2026 23:13:38 +0530
+Message-ID: <20261210174338.8399-1-agab0323@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <axrDhIrBgtqSUD1k@pks.im>
-References: <20261202171328.805150-1-agab0323@gmail.com> <20261210143938.1453845-1-agab0323@gmail.com> <20261210143938.1453845-2-agab0323@gmail.com> <axrDhIrBgtqSUD1k@pks.im>
+In-Reply-To: <axrDkLxsPjJsI-GH@pks.im>
+References: <20261202171328.805150-1-agab0323@gmail.com> <20261210143938.1453845-1-agab0323@gmail.com> <20261210143938.1453845-5-agab0323@gmail.com> <axrDkLxsPjJsI-GH@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,48 +102,22 @@ Content-Transfer-Encoding: 8bit
 
 Patrick Steinhardt <ps@pks.im> writes:
 
->> +`OPT_JOBS(short, long, &int_var, description)`::
+>> -	if (opt.max_jobs < 0)
+>> -		die(_("'%s' cannot be negative"), "--jobs");
+>>  	if (!opt.max_jobs)
+>>  		opt.max_jobs = online_cpus();
 >
-> Options like `OPT_VERBOSE()` use hardcoded short and long names. Should
-> we do the same for `OPT_JOBS()`? At least it seems like all current
-> users pass the same short and long names.
-
-Good point, all three callers use -j and --jobs. I will turn it into
-OPT__JOBS(var, h), like OPT__VERBOSE(), in v3.
-
->> +	Introduce an option for a number of parallel jobs. The argument must
->> +	be a non-negative integer that fits into an `int`, and may include a
->> +	suffix of 'k', 'm' or 'g' like for `OPT_INTEGER`.
+> So with the generic helper, "--no-jobs" would now set `opt.max_jobs` to
+> 0 and thus cause us to use as many jobs as we have CPU cores. That
+> doesn't feel right.
 >
-> Does it really make sense to support those suffixes here? As a user I
-> wouldn't ever expect that "--jobs=1g" works.
+> I just checked, and git-fetch(1) and git-clone(1) also behave this way
+> now.
 
-No, I do not think it does. I only kept them because these options use
-OPT_INTEGER() today, so "--jobs=1k" works now and gives 1024 jobs. I
-doubt anyone relies on that, so I will drop the suffixes in v3 and
-mention it in the commit message.
+Right. It was the same before this series, though: OPT_INTEGER() also
+set opt.max_jobs to 0 for "--no-jobs" here. I agree that it does not
+feel right. I wrote a bit more about it in my reply to 1/4, and asked
+Junio there whether "--no-jobs" should mean one job instead.
 
->> +	The value is put
->> +	into `int_var`, and `--no-<long>` sets it to 0. As negative values
->> +	are rejected, a negative initial value of `int_var` can be used to
->> +	tell that the option was not given.
->
-> It's a bit curious that "--no-jobs" sets it to 0. I would have expected
-> it to set it to 1, which essentially means "don't use threads".
-
-I agree that 1 would be less surprising. I kept 0 because that is what
-"--no-jobs" does today: OPT_INTEGER() sets 0 for it, and fetch has
-turned 0 into the number of CPUs since c39952b925 (fetch: choose a
-sensible default with --jobs=0 again, 2023-02-20). With Git 2.56.0,
-"git fetch --multiple --no-jobs" already runs up to 8 tasks at once on
-my laptop, which has 8 CPUs. Junio's suggestion in [1] also had
-"--no-jobs" set 0.
-
-Making it 1 would change what "--no-jobs" does today for clone, fetch
-and "submodule update". I am happy to do that in v3 and say so in the
-commit messages, if Junio is OK with it. Junio, what do you think?
-
-[1] https://lore.kernel.org/git/xmqq8q22gget.fsf@gitster.g/
-
-Thanks for the quick review,
+Thanks,
 Abhishek
