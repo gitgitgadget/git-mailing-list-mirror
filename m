@@ -1,89 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920487;
-	b=ZvtodjbNAayMhndunoQABHtCaSxrYHBG9SaqkcOjBnDDETRoKS7xJcqB0MEaITvtn/G3
-	 Wj8mMcTCtT6AN13EaOApBDWTyr3D4JvxGnqdRcm8FiMTj6xv8XKaNk+B8kzDkM+CeQlFk
-	 N9D5sXC0ym93QHFWtCAAzwM7JWRtncNN3pBVS0XnQjDGbHQwAxtrbi5n+OWtnTC4NDpTE
-	 HwUC7O0lxP8As/Hi+RgCfIRm6iyLSPmtdvCgNeGTqk6Y9P1B/iX153R+NhVdlvjvKIbav
-	 nDmxImcpGp08tkiOOPoCVYcEANJqyFFBQwLM3vKVnX6zgP+JSiSTpyi+INfzDTqDcnQ==
+	t=1796923218;
+	b=pVsAO7AJuGrse0CRBrn3unSe7hhr1X0+rTVy21AxDu0iz9keHSRFNd5tgazjaFqSxzrf
+	 V9feD8FIYWj1yHtYa/5QVF4zLpzVwzRODAgmOxqFgRP1z7ZsXwaMwOAh4weoy1Z+MS0g9
+	 dzgxDVHrmuRq66oKujlQ2D9LjnOFI/cqrxSgbjK9N3Nohjp9jkTrc2JqpONlYyyEfAX96
+	 u+8BMW3PL+kv/F0xeIWC2tqTp2cNP0OyukM8Mb7oc+evIDOc+khFjodd+QKCJvioP9Dox
+	 xoAyDbzk8Swr4vksyqJN1q03eH/qPhHSIOIidhdzyPpfTUQY0PnSCEppqlg3IeYqKIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923218;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
-	b=H1FantJy6Dud+vWEZcVbv3ojrNfSIH0rY5DgIRu7a5wp0SpnXEM/B41vETYi4tGQI7nh
-	 kYx1g1ZCi+qV4SIO98VHof9hdjPn6dkM+i39nkRoZRWX7f9EZN9Gj39tpe5JdX2mciiZI
-	 iOKhGFiOevJZF//E5+JnoFfp126l1xI8/6soJQinYDapQJUZpMPsjWWx23eCHe7KkZOC7
-	 RW2AYqrrbhbwUB2GpjnVUB8J/FU1vMQnjx9QwCMDx79c3OJ9NjdG6ntglFQvcW9ZXKfta
-	 YAstELJ6yp25zVvACZ48x5zzXz9/0gsnzEPWBwaNiOHeFTjnG7kInrTXGPYZPotrWAQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
+	b=Kl1G0bUUKSL/gornSm3hvydfBPK+0P9nKx/aaUF2QhoRxN6Z+GSBfrR+ASMsryw0pJac
+	 hjzsoz4hrHxGIFfyTheH2kD3KK1opQhNLS/xFvf6lC8A4uMlUcPi/UmTnuN0YQ/I3xjpS
+	 Oorgdi7TOr0Y3PH8bRDT4a8gRazIbFfN7S847yp/5TM4laqUBRLhsd0eGNFue3an+yikV
+	 ptyPRj6csHEUdFkH4c2DpDNkBMitoE/vNbfflu5w9WC8SlGMJQTZaKsCJJbZXFGLtBhXa
+	 UWNYGGbdE6MypkzvN0TRQx+8okORHvla6Z26NopGYrEFSxl20SKgYXioMXJcLUnTQ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aN+VNOQF;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9F9S4CN;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3917D606A31A
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 16:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3917D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4616E606A32D
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 17:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4616E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aN+VNOQF
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-6d290b10a35so1047859eaf.2
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 08:34:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9F9S4CN
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so4608a91.1
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:20:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920486; x=1797525286; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
-        b=aN+VNOQFIBuDtrBfRFaqhnR/6I7ioZKebvGkM+Kf8RyiT7S5j6rked0kH4R2P/CHgQ
-         fy4/303A3AFaZhE4Iy/CHKleOS/gE5RBKUm+LMqIGtBY+EOWmyckBqPS+7AOSLkpdTp/
-         nSg+rX51oJQ+a50oZt496a3/hM9l/egi2nT4TkpnihyXVkhrtmQEED9aiCSHKszom6A8
-         FLSf1aaUhMehfPYwwuGAZGb/BtqA5E0TlXo6H1M2Mvt0h/4TAvE/rUNXTNtrWp+TC1vK
-         aQMgWmyKy/867FBRZLwvZo1jdm5Ap7KdowRRUIWYq7HhMOHRUY9Tq+9osihcfKwrdL+W
-         R/YQ==
+        d=gmail.com; s=20260707; t=1796923218; x=1797528018; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
+        b=t9F9S4CNhaCGNiw0pYmgsHgnEopeG5tocEb0Jw1Iw+tcO5KhcoOe/rICTnQDZ1+Pzy
+         6VuqogqJqnkRe9NS/CHnQlKhIQ5eQpKrTMXzp4UsW1ILCcZzOCUt4rhi9V7OE+r/qVHd
+         7K1kOODRZemlAUcr7D03gAxTkukgbUK8YbEWLLXjey9n60xPAdkM10VS9/r8/E5XXsAV
+         1kB8k2iTejRTTSJrubA96QL7VfUqcknnmtqpCWnGCfdo/DD0x24oZb2wCHcKFkXgHuDo
+         TpZ4+YFGR3ZKXepze0OYvdffvEDjbxsxr4znp/GwS0oSn01gH7ywWyG3tSQlM0hLnxwF
+         EJHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920486; x=1797525286;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rkQ/SRrZMNC7L8V9paXqDoQtmpYCOLecxnCl7M1Rhcc=;
-        b=iIMb9Z2K3losh8ZqzN2Xy+pJ+JNAuYuCN4oazHJ1K8QUL3cMvQuhBpJnRvDkFNr7Xg
-         D4cKpPeLSyj3278TIwPA6/5SU+KqfPuI1OxMPfsOUOLP1I6DWdXZ6pxcrHwPy9hDmkC4
-         Vb5ijGOdxL6QHhKEzDHiE/BCq40J6CGMWeixXr+Y4fYUQHmnnOUVNF34n6iPxf1L/jlN
-         3nwRAHx7PAytW49oJe62oE1Q7BF0liCIwxhJ84Erfb5ukBj0/pauB2fjxfl968bAuX0S
-         ZW8klVPJ0ZkCKkZu3vFJpm3rD1XVjNUqgbgKlnILF2BpfFiJSVbDa5NgHDanKabbp1Bg
-         WfuQ==
-X-Gm-Message-State: APuU4Z+jdSkR6zay9E/dtQSj9gaBDwYGC9wV8nMWMEsX0rBT9WIrP1ZW
-	wsbUC8eUUFxPvqzgAyglkM8Ty509sCGUCrXA1ET3OpS4W9YnMpkM+ASWXtaCPA==
-X-Gm-Gg: AZFdTZey2e8TubQiOWIkGw9RgU3VHxvo7xYR6m0DT0Fl3mjPCr6g2DhEKMzx4RumO1b
-	Ankd6QGHsemUsobDxYFP9Spsfq2YkMgZpS6ypGM1kUFYKmlmtF/liZMkTck+tFh/FUe6Txr5w9D
-	7CiWUQzeOuC2KD8JVSyUYytgO0MTlCIctdffaaHyxamCUq8t2CfGk6XGa+tC03yLaOpA51iaU/z
-	YcLsng2xtdb2QQk4mGyUF0+AmxXn182TE+N7jmCMap9D1nkMHOZUXiF3yriG3RLYci/XIqe/MQm
-	niXhJTbjNDwZ1b0Vu93NSqv0ee+i6PYDy8zv+Dn/Z/2w2BXk80pKfMQ2FnzdzycrKTIF70zEpdZ
-	aOG3wNo+EMe/qOlB4Fn91w2uzbWor8pIi17vKzjMzkiddtzEarTVB6Px/y/gmo4LIbUBn60tSTC
-	7fAvAFvnthxtm9Ttj/6Er4PzpOEzTgB50dFi50lu1B8e3ODbX1KMRMZOVzfzx3usTxGfz9GGYqr
-	4+S2jYzdfbHEjGTMOyr1v5uRM49yc8RG0G/wkqbmPyeWLO7NqxB/5LZgHVJ1rDdSFWak4NyBgaQ
-	pj/LqBg2gvAohT+Hs9XP3dyNau5vMWdH
-X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr3474026eaf.35.1796920485931;
-        Thu, 10 Dec 2026 08:34:45 -0800 (PST)
-Received: from [127.0.0.1] ([64.236.200.81])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d951cf8sm5411195a34.12.2026.12.10.08.34.45
+        d=1e100.net; s=20260707; t=1796923218; x=1797528018;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y0+xLGVlKk4tex1lrjdcrLcEbDSTgciZERK7UOFKXok=;
+        b=cFaKbGZslrUSkX/lvpZkM51MJLLj7QxiDyHzz+U5GJ66b/woCQGvo7vnPVAxKw2Xw5
+         JzsubcXFt1bGEHJAV29yn+xRmIeHXJXA+x64pio0fG9KBJvoXUpBzYUE8gW8QY++osIY
+         mBGQl19vTCzahn6005n6uFCs+VYZE3U/PU7uGbpGhragU6xuLslsGW/KwOBKic6txVeR
+         PUz96Ca2M9LBRc6hVLSFTITXHB4H3C8s2FER6uL/8QeDiEodOhdvgcNfc9B7iAL6EK1P
+         BQhBxou+6Z5UOaRJVX2EUq67yrmj/v0XkxgwUe01jJqHkMVBkiPqfjnNogrVDPlJsnjR
+         yDHQ==
+X-Gm-Message-State: AB4q+uFckVPBSQyb/N/XA9X2zy+Vv3mc90P5Fyo6FjdyYBEtxA/7NFPI
+	i4NFOzC6XhmJhflDGAS27HsEFCIVyKjN1h5kc+ZCjdgGDOCWlcTsszWXsj/dXFz/
+X-Gm-Gg: AZFdTZdSanS7XCS3wnuxH/11l+jz3mUjc/gwKDxmZrosQ3U5JQu+2WkrujKEQQwgWzu
+	yot18NiZWWutUUjW3WX6v5WKQgIxs6/UXlpx8pVa7ncEYYCAdOmyu8gtvNxb/gJswfFknclIOCN
+	P2vwRfWwPDtgWbNqg5xoJsK2+F6pql7LZOdySUjYabIzF/26E/EfYwYrTt9ODaAvF5QUY4vvToT
+	Ogf+NxoxmMS+XmFl4nEE+Okqywx4mIIzK4oio6ypEAkz7r9Q713LSyyRvA1+cN+lmvJpttZ/F0b
+	UtN7JVHiR7BWMvV+M7FdS2XdRPHzIuRHHYp+TYaqYi+858Y3npASm9wSIM0FAjFoPa8RYUpSo72
+	J04JTau0EX12jo3RdgmIvWhLA8MAxP1d5PMWuDLW1+64xxLiGsvcwtFA90MP3cBOadFpDowCviT
+	bRNflOd16IWmy9UV9gJ6pe9mJDuCGQ423btdDAaXXxKT2eSdvSzJg79hfPGhwPBslhJ4EYSYFqU
+	YYwBOEpBzcoc713jzqCXKvimR+sqSsH+buK9X2OoEyzOsxhpLGjhUm8a/J9ltyRLU85GZ+M66kY
+	Ql7a38+TBBJWRnJE3dieZZskzgHU
+X-Received: by 2002:a17:90b:51c3:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b86f386a52mr5949561a91.4.1796923217503;
+        Thu, 10 Dec 2026 09:20:17 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b80b45e3sm183061a91.11.2026.12.10.09.20.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:34:45 -0800 (PST)
-Message-Id: <pull.2359.git.1796920484833.gitgitgadget@gmail.com>
-From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 10 Dec 2026 16:34:44 +0000
-Subject: [PATCH] ci: download JGit from Google's copy of Maven Central first
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Thu, 10 Dec 2026 09:20:17 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+	Junio C Hamano <gitster@pobox.com>,
+	Jacob Keller <jacob.keller@gmail.com>,
+	Adrian Ratiu <adrian.ratiu@collabora.com>
+Subject: Re: [PATCH v2 1/4] parse-options: add OPT_JOBS()
+Date: Thu, 10 Dec 2026 22:50:01 +0530
+Message-ID: <20261210172001.9910-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <axrDhIrBgtqSUD1k@pks.im>
+References: <20261202171328.805150-1-agab0323@gmail.com> <20261210143938.1453845-1-agab0323@gmail.com> <20261210143938.1453845-2-agab0323@gmail.com> <axrDhIrBgtqSUD1k@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,75 +98,52 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>
+Content-Transfer-Encoding: 8bit
 
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
+Patrick Steinhardt <ps@pks.im> writes:
 
-In Git for Windows' CI, 8 of the last 40 runs had an Ubuntu job fail
-because JGit could not be downloaded from repo1.maven.org. `wget` exited
-with code 8, which means that the server answered with an HTTP error.
-Since `wget` runs with `--quiet`, the logs did not say which error.
+>> +`OPT_JOBS(short, long, &int_var, description)`::
+>
+> Options like `OPT_VERBOSE()` use hardcoded short and long names. Should
+> we do the same for `OPT_JOBS()`? At least it seems like all current
+> users pass the same short and long names.
 
-An experiment that let `wget` report its errors showed the cause at the
-next failure
-(https://github.com/git-for-windows/git/actions/runs/48495129428/job/148975555812):
+Good point, all three callers use -j and --jobs. I will turn it into
+OPT__JOBS(var, h), like OPT__VERBOSE(), in v3.
 
-    https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh:
-    2026-12-10 07:38:50 ERROR 429: Too Many Requests.
+>> +	Introduce an option for a number of parallel jobs. The argument must
+>> +	be a non-negative integer that fits into an `int`, and may include a
+>> +	suffix of 'k', 'm' or 'g' like for `OPT_INTEGER`.
+>
+> Does it really make sense to support those suffixes here? As a user I
+> wouldn't ever expect that "--jobs=1g" works.
 
-Maven Central therefore limits downloads from the network that GitHub's
-CI machines run on. Sonatype documents that these blocks start short but
-keep coming back and get longer, up to 30 days, as long as the heavy use
-continues (https://central.sonatype.org/faq/429-error/). Every Ubuntu
-job downloads the 27 MB file anew, and retrying would only add more
-downloads from Maven Central.
+No, I do not think it does. I only kept them because these options use
+OPT_INTEGER() today, so "--jobs=1k" works now and gives 1024 jobs. I
+doubt anyone relies on that, so I will drop the suffixes in v3 and
+mention it in the commit message.
 
-Google keeps a copy of Maven Central
-(https://storage-download.googleapis.com/maven-central/index.html). The
-file there is identical to the one on Maven Central (same SHA-256) and
-matches the SHA-1 checksum that Maven Central publishes for it. So
-download it from Google's copy first. Since that page says the copy is
-not an officially supported Google product, still fall back to Maven
-Central when the download from Google's copy fails.
+>> +	The value is put
+>> +	into `int_var`, and `--no-<long>` sets it to 0. As negative values
+>> +	are rejected, a negative initial value of `int_var` can be used to
+>> +	tell that the option was not given.
+>
+> It's a bit curious that "--no-jobs" sets it to 0. I would have expected
+> it to set it to 1, which essentially means "don't use threads".
 
-Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
----
-    ci: download JGit from Google's copy of Maven Central first
+I agree that 1 would be less surprising. I kept 0 because that is what
+"--no-jobs" does today: OPT_INTEGER() sets 0 for it, and fetch has
+turned 0 into the number of CPUs since c39952b925 (fetch: choose a
+sensible default with --jobs=0 again, 2023-02-20). With Git 2.56.0,
+"git fetch --multiple --no-jobs" already runs up to 8 tasks at once on
+my laptop, which has 8 CPUs. Junio's suggestion in [1] also had
+"--no-jobs" set 0.
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2359%2Fdscho%2Fci-jgit-from-google-mirror-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2359/dscho/ci-jgit-from-google-mirror-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2359
+Making it 1 would change what "--no-jobs" does today for clone, fetch
+and "submodule update". I am happy to do that in v3 and say so in the
+commit messages, if Junio is OK with it. Junio, what do you think?
 
- ci/install-dependencies.sh | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+[1] https://lore.kernel.org/git/xmqq8q22gget.fsf@gitster.g/
 
-diff --git a/ci/install-dependencies.sh b/ci/install-dependencies.sh
-index d35c64102e..c2ba6bc6b2 100755
---- a/ci/install-dependencies.sh
-+++ b/ci/install-dependencies.sh
-@@ -9,7 +9,9 @@ begin_group "Install dependencies"
- 
- P4WHENCE=https://cdist2.perforce.com/perforce/r23.2
- LFSWHENCE=https://github.com/github/git-lfs/releases/download/v$LINUX_GIT_LFS_VERSION
--JGITWHENCE=https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
-+JGITPATH=maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
-+JGITMIRROR=https://maven-central.storage-download.googleapis.com/$JGITPATH
-+JGITWHENCE=https://repo1.maven.org/$JGITPATH
- CARGO_MSRV_VERSION=0.18.4
- CARGO_MSRV_WHENCE=https://github.com/foresterre/cargo-msrv/releases/download/v$CARGO_MSRV_VERSION/cargo-msrv-x86_64-unknown-linux-musl-v$CARGO_MSRV_VERSION.tgz
- 
-@@ -109,6 +111,8 @@ ubuntu-*|i386/ubuntu-*|debian-*)
- 		echo "$(tput setaf 6)Git-LFS Version$(tput sgr0)"
- 		git-lfs version
- 
-+		wget --quiet "$JGITMIRROR" \
-+			--output-document="$CUSTOM_PATH/jgit" ||
- 		wget --quiet "$JGITWHENCE" --output-document="$CUSTOM_PATH/jgit"
- 		chmod a+x "$CUSTOM_PATH/jgit"
- 		echo "$(tput setaf 6)JGit Version$(tput sgr0)"
-
-base-commit: 266e43f1f7d2a0bae6eff610dc2ea8c572cb321e
--- 
-gitgitgadget
+Thanks for the quick review,
+Abhishek
