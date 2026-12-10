@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913606;
-	b=lA90vl4RpwNzrEZUwxiTxK4kwNq7xyNJqCw4+FF+Fa+nmEkIzFAI8+kZrCeYkOTL+Sqn
-	 wVSUSadvD1voOKKQ3U+ap0eMZWdHGIHuDYE/K9rMoYpPLhya7Luhiazur2KFHb/zwX/xZ
-	 pFJ90pA6/JX37I+e3DcnNRn/aQUC1h1BNLqNkwXF+4L/6zWmaxhLbCoN0G9tgawyLDeZs
-	 4zT+kg1TxpT6TLvnYvjdBamGVDzjDPCij6v+1AczEhEadvvkSCND25H3xOEzccZpzVAV3
-	 cpA34sS2JrwLXGuQ7bpJpTEBDVY9ofFIyOIA384DjabDdD7upng5eY2xqOOS/3zBWCw==
+	t=1796914514;
+	b=zbNOlIUQyNtxdMN94UIPPqSdlZEnrP+9R9gTUUi2PB5PjrV+ILFnZ+K9g9MZ8WvETnAs
+	 rdUzKyXZwxkmMYy+ZfDRZCtm42UU+PqiVQnm0qho390z/KiXZ4BZH/pN0t65SepYCUHfp
+	 IHfJII9Gwnpgs2YZ3rBS78n2fMjJp4HoukjLZEPz02WvtNelKE9barNr0wMuuUiITasfd
+	 gq5Ax9cqM+DBWYYYYX8ObEoszR4d6PgW6cwmo9gCyr3jmb/9oWxmaH9Ia1MEOgmSLOkwV
+	 QCr+1zi8IMBDDMaYrJuLtaBSIMMRY377et0F9m1XC/VQiPAE0bet4eHIXqblq7Rp2lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TS5arTbcSSsB4IRU6AAL79k4f3jY4bqYKLrSjLj+nE8=;
-	b=q7uA08VHM9eOEz5jD6y1URhI0x9CQxm5ItpqcmPrC9VXWjwv5cgjhjHecDCWQj2S524Y
-	 rCb9wkfE3K0ShAeawI3Yclw9hwNdT8WQtMmC4xMh918rHbDX17+mwSPMl49jdkodTmreR
-	 eVdkHp6hA/golZjBMcOXTkhTEhg/CvNrl4PJyGWP3VnirZKAsh+KRdXL3A70RajKh0kdl
-	 2oMH1+5oGGmwIT6aD97zNBq4w9Z4x2zND+4lH/cMGuFVtguJo4cUxIPZq0hT60a5hQZi5
-	 rQo53zOJv9IgUV0pZS0fH5n4Ht4WXunDNmeqJ0JqHJhlNeA+ppYGXL4ApcpIKAnPWzw==
+	bh=7vt+hso5ubioKqQ/2xwUrW3k6K4pZovcfDTCTRg0IyA=;
+	b=Eqk2wk3SdN7UkGarFcFYAg+Mjvqk0njV+fCDwWCB26TZwDDpfAJnVzX4jCQe8kn3MkNX
+	 HGZ/Y9naY8WRJfeb42Gs8HbNqXWx0y2UeJ9SI2Csjs9/jRKgnTbYhD4GDF6q2hTE66rZf
+	 c4UcXRkvHJA+2k73PIAa0qUedaftaU+SI64UU5LhY9pUYkPlfvI8fIXFIj3if46ayZYRJ
+	 II15Ds4Yk92Xdi7ZmTsdKkMTAUsHNxyCDkDV5gTUkeJ2aF6HmRNb8MqsUMsvj0hAMS5rS
+	 Do7nD0lN4/fb7j+F+4VTuWf6KPQQPOk+Pw8wfU39S7i8gnFR1WV+OAvXD91Xzye9g0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJHVcWiN;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ePdgD3Mx;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59DD606A32E
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59DD606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B7B606A325
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B7B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJHVcWiN
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1486254c88.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 06:40:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ePdgD3Mx
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so3537352eec.0
+        for <git@vger.kernel.org>; Thu, 10 Dec 2026 06:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796913605; x=1797518405; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796914513; x=1797519313; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TS5arTbcSSsB4IRU6AAL79k4f3jY4bqYKLrSjLj+nE8=;
-        b=FJHVcWiNBQ+IcMyn+aZLUDCe5smYjM1NzXDsG9/iHut0McbliAjP5ZmfVNOHeqY0X6
-         5m3nvGZV/uIpNb8YREXEUnRzy6jJNUWMF6zKE5UgRI4IjsEDhphuEJwngDessKeUL7Ub
-         E93OWGN5iLdlWVvMHaRiGu6Aw3+m0ykMq3XrMHV9LYPclgpmyPJHxRPUiPFWRe7rdhoc
-         v0TGoQtP9njXqm+smKqBDFVEfDLcn0AqXxd25M4VgCEDqBjbxbyLY11bQBWQguzSsZJA
-         m6uUr32kKW5Dx/1eWqG2pC80HZx2Jpm0Gi9E7avvVGRG1zUbobbY7E+729IoC0mtLW3E
-         g5+w==
+        bh=7vt+hso5ubioKqQ/2xwUrW3k6K4pZovcfDTCTRg0IyA=;
+        b=ePdgD3MxWxza5izh5TdEk+q9dSnVt4Sb/G11eaGtJ6liO/3L5B3MOCIgONhtCNo++t
+         uJpmjkzQ4LXA6ztQ8j9gyJAFNVOZh3UGmL2HfBT6feuO/mD1GVkfibDmZRRzUDrnK6oY
+         +5yPiI5s7g1c1x0lscphgJFrqUCyEA2fiy+Fy/1XU8yq6DJ0DEpzC6wKdYWnGd7sL0/H
+         dfDYrQhnaRcJF6Cny0fy1+euQcOs91lZsyzP9DrD46OPeVv8XJD5KNOY3JbrqqY9KC2p
+         llCVsDH/ElhbctGobB+bF3130nqFNqV/0P9dse06QGSzJyhvcQ4ZIzffEUl9LywjeRVx
+         DBOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796913605; x=1797518405;
+        d=1e100.net; s=20260707; t=1796914513; x=1797519313;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TS5arTbcSSsB4IRU6AAL79k4f3jY4bqYKLrSjLj+nE8=;
-        b=mY/EvwsHdY2RMGEPhRgPNMVNvF3+fvI4pocq2y4+OG47Y3efDsXdfQ8Hjh0nq9VN3W
-         7HeCW/ORsS2d0XiRBoT9j+ICrgJ/R3vJrrC7SxcSmsH1v+y5mh/FjNqkmR9SPQknGudT
-         QNydKBOaPTBgCiQdTXFWiXo9utgOyre4ImW798EUmWBQxctOIZLXPgLXFwbOhxjrwb60
-         9hHY584b7e0/aR6Im96Q6lXbyb8IXhjfeCeUUFY0P8ABpTTdwV+CTmHmGdEWfsIpLHa3
-         SdDmIUtR9j/ErOVQotUbDcEK4K3fwHtXKTSqSRgiUtc8QSZLhlOESgMq0ZadbZoy9kgR
-         aqJg==
-X-Gm-Message-State: APuU4Z97iVOdJ4u4urkHhETOjBv+qz5uG1XQkQQdGL+uYbW3NDTvxBEZ
-	VcRhOIuRKhzT/wyfM3MTRcZFe+NkhNGygkC28EYohkGSHzXqH6Vq2tGF4O2yBnRn
-X-Gm-Gg: AZFdTZevSRfa472Ejg78/8ic76SxXa3fiJvmPBez0rlBnt7ZPns0ykkNSjtNjkJfeRz
-	FiDFmthEe9IFC2IPWffzyJvPsu2/kUzqLF6k9xO4e+/NZMhKf2x4tcKrNVPgLA0ZfQV+U7GNfUV
-	qOnUWqNnNPvZ6ntt2tSihVmN57gXmtOlEl8XH1++6VWW3scKMtK+hnkoc4Iq8ciXdMoUWjDfUfQ
-	kgzB4YcWGoIyOacoEgGVuj8mYl5LKeyCLSkahsQADLqJsr5sDRtIyOydKSf4yz2CbjDj4WdSG7l
-	quLUa6Xee/AQSiqFIwWPXZth+/Pd43o43VeGrwezsLTTYcztQd0MH402/XWJC97yLICniq7pPJO
-	o3gBLJO+hsZ/jB/wGvs1SHVeNYJMbBmLr/I2pZQUa0qE+BCUNGfftukPlMm5FKRg3D0DE6ZnmCa
-	cBY51Mt+GUmRDG76TiFnPVhO1vSv+0BzmvQiKT28LMIY3bFlRDLBDh9rae592WXpad5Q/jVCTUm
-	CZVe21IyyDbyG2NVOLnLxfTtvbZyfL8wHucGkKYaxLdPx+BYjSHNar3j2B1xmTKohdOAKPnu9mR
-	a4JfbV2eDbMOVgiNyjR1++gBRkXl
-X-Received: by 2002:a05:7022:1701:b0:1b5:f446:363f with SMTP id a92af1059eb24-1b5fe847d9emr4310711c88.25.1796913604847;
-        Thu, 10 Dec 2026 06:40:04 -0800 (PST)
+        bh=7vt+hso5ubioKqQ/2xwUrW3k6K4pZovcfDTCTRg0IyA=;
+        b=Pv9zUh1C2ceLDYzM4czv2v/FW8yvgVS6Q/UfpEjwEiDMf8Gu2mhHcwnjXZgm9ZI7xj
+         WRpfxPdvzz76dXEoL3Tzmixj87R0pSKes01VPuppsW/ADFARYFUGiBwgAaT+IoOyz/wo
+         +43BZifyCTqJW6MtxypJJ7EVBhLbrsD9FxFf4mrYQrISJ2BxsbUB9aBV9YtGDC+/XU4S
+         /T9YYM75uApPpueXe33Z2GK5iw95Qs3jZyf0Jbi5HbMZV3VQZrx2ZENbE46oknpaL+VC
+         kdnFwZQ2ZGw+iWA7zZfbx3SLunFdyqqNu2aVLSiw/wLNnN+gkdiDo80ZFbx5jebtjxMn
+         5Y5w==
+X-Gm-Message-State: AB4q+uEkO81pbvpEALdNJHlJenPzyI0GpGYs8KZ3rxxDCMqzaitrkJdY
+	9SxEhtHzFpUN0fUSQbO4Hw34XNjrv/i5LzGGuuU50E7UHNs8KLJVIbhouDVWy3BN
+X-Gm-Gg: AZFdTZfDMLLsa4sJBgxIpDWpsvPbDr7OB12s/EulDjhZaIAFOPK4yplL/kD9VxYztb2
+	tqZnFU9diGjTwbvGeW/GYuMvZC6hmsmohpadPpYIQuI5vdm6MjWRuY1EfIK9pw0waGJDP7jNqEL
+	uTec3lZa9XYVLBaHpsHqitLdyQhAO6kcmI+8rU+qvoWBDBeZwDkOndnekcU4X2CU4FZL59gs4nt
+	RRYAlPg45GvEg4ntvNwmMqArpgxQEMn0lEePxHichchld5kuAlZDpgelbBg14/61Iot0m//uJr1
+	FaVFjbE5fJz6z0ZirsHfb8xMoU/lDVBv35qJ57l+wI0DDzQ3eU8kYV/f3TN8OW7tsrrf8XkFqQL
+	0RyGSVgc1gqVHSiWGDJ6hFd23wj0Vr/DU4cBAS8gL71cYmZSPCwCkbmJpUbqlxM2BKbFmiX4zqW
+	0iVTDWErHexGh/NCge6Do61pl44M95WDCfbl+ZonTKbOvMQfaja9w4koTewpaMSP+JL0BvG6LvR
+	utSpglkbwbi8k5yf8PYM0yYW3upZLGs/cpAHiMu7guo2ivpgeXdl5rR2E0yGiD6D4h3Af25XI91
+	14H0fPiIhFHo0bsIZbmZ2QkWf67zTA==
+X-Received: by 2002:a05:7300:1c1a:b0:387:474a:c46c with SMTP id 5a478bee46e88-389bc32a70emr6012601eec.12.1796914512545;
+        Thu, 10 Dec 2026 06:55:12 -0800 (PST)
 Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm18613705c88.11.2026.12.10.06.40.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef931a7sm21835829eec.15.2026.12.10.06.55.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:40:04 -0800 (PST)
+        Thu, 10 Dec 2026 06:55:12 -0800 (PST)
 From: Abhishek Agarwal <agab0323@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
 	Patrick Steinhardt <ps@pks.im>,
-	Jacob Keller <jacob.keller@gmail.com>,
-	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: [PATCH v2 4/4] submodule--helper: use OPT_JOBS() for "update --jobs"
-Date: Thu, 10 Dec 2026 20:09:38 +0530
-Message-ID: <20261210143938.1453845-5-agab0323@gmail.com>
+	Paul Tarjan <github@paulisageek.com>,
+	Erik Cervin-Edin <erik@cervined.in>,
+	John Mellor <johnme@google.com>,
+	Nicolas Riebesel <nicolas@adamatec.com>,
+	Dirk Gouders <dirk@gouders.net>
+Subject: [PATCH v2 0/5] fsmonitor: fix rename handling in the Linux listener
+Date: Thu, 10 Dec 2026 20:24:49 +0530
+Message-ID: <20261210145455.1460923-1-agab0323@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210143938.1453845-1-agab0323@gmail.com>
-References: <20261202171328.805150-1-agab0323@gmail.com>
- <20261210143938.1453845-1-agab0323@gmail.com>
+In-Reply-To: <20261206070045.12607-1-agab0323@gmail.com>
+References: <20261206070045.12607-1-agab0323@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,50 +103,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"git submodule update --jobs" is parsed with OPT_INTEGER(), and a
-negative value is rejected after parse_options() has returned. Parse
-it with OPT_JOBS() instead, like "git clone" and "git fetch" now do,
-so that the check happens while the command line is parsed.
+The Linux fsmonitor listener loses track of directories in three ways,
+fixed by the first three patches:
 
-The message for a negative value stays the same, except that it now
-starts with "error:" instead of "fatal:", and git exits with 129
-instead of 128, as for other mistakes on the command line. A value
-that is not a number is now rejected with the "invalid value for"
-message, as in "git clone" and "git fetch".
+ 1/5 Two watches can be known under the same path for a while, and
+     remove_watch() can then remove the wrong reverse entry. The daemon
+     later dies in BUG("double remove of watch"). Dirk reported this in
+     November, after seeing t7527 fail because of it [1]. I only found
+     his report after sending v1.
 
-The check after parsing can go: "submodule.fetchJobs", which is read
-before the command line is parsed, cannot give a negative value
-either, as parse_submodule_fetchjobs() dies on one.
+ 2/5 Directories below a renamed directory keep their old paths, so
+     changes in them are missed. Erik reported this in October [2].
 
-Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
----
- builtin/submodule--helper.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ 3/5 A directory moved into the worktree from outside is not watched
+     itself, so changes to files directly in it are missed. John
+     reported this in November [3].
 
-diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-index e06a724ad9..2bbf2f7797 100644
---- a/builtin/submodule--helper.c
-+++ b/builtin/submodule--helper.c
-@@ -3050,8 +3050,8 @@ static int module_update(int argc, const char **argv, const char *prefix,
- 		OPT_INTEGER(0, "depth", &opt.depth,
- 			   N_("create a shallow clone truncated to the "
- 			      "specified number of revisions")),
--		OPT_INTEGER('j', "jobs", &opt.max_jobs,
--			    N_("parallel jobs")),
-+		OPT_JOBS('j', "jobs", &opt.max_jobs,
-+			 N_("parallel jobs")),
- 		OPT_BOOL(0, "recommend-shallow", &opt.recommend_shallow,
- 			    N_("whether the initial clone should follow the shallow recommendation")),
- 		OPT__QUIET(&opt.quiet, N_("don't print cloning progress")),
-@@ -3080,8 +3080,6 @@ static int module_update(int argc, const char **argv, const char *prefix,
- 	argc = parse_options(argc, argv, prefix, module_update_options,
- 			     git_submodule_helper_usage, 0);
- 
--	if (opt.max_jobs < 0)
--		die(_("'%s' cannot be negative"), "--jobs");
- 	if (!opt.max_jobs)
- 		opt.max_jobs = online_cpus();
- 
+The last two patches come from Nicolas's review of v1 [4]:
+
+ 4/5 When a renamed directory cannot be watched, for example because
+     the inotify watch limit is reached, the listener only traced it
+     and went on, and changes in that directory were missed. It now
+     shuts down, as it already does for a new directory, so that
+     clients fall back to a full scan. There is no test. I checked it
+     by faking ENOSPC in add_watch() for the new path. Without the
+     patch, the daemon keeps running and misses an edit in the renamed
+     directory. With it, the daemon stops and the edit is seen.
+
+ 5/5 A pending rename now remembers the watch descriptor instead of the
+     path, so that rename_dir() finds the same watch as
+     add_dir_rename(), even if other events come between the two halves
+     of a rename. This is only hardening and has no test, so I am fine
+     with dropping it if it does not seem worth it.
+
+Changes since v1:
+
+ - 2/5 and 3/5: the new tests use check_fsmonitor_status, so they also
+   notice a daemon that died (Nicolas).
+ - 2/5: a comment in update_watch_path() says that inotify_add_watch()
+   without IN_MASK_CREATE replaces the watch mask, which is harmless
+   here, and the commit message says so too (Nicolas).
+ - 4/5 and 5/5 are new (Nicolas).
+ - Tested-by from Dirk (1/5) and Nicolas (1/5 to 3/5).
+
+None of these are regressions in 2.98: the listener has behaved like
+this since it was added in 2.55, so this can wait until after the
+release. I could only run the tests on Linux.
+
+[1] https://lore.kernel.org/git/gh1p8cmwxf.fsf@gouders.net/
+[2] https://lore.kernel.org/git/as4z1SskiPyrSKIa@vader/
+[3] https://lore.kernel.org/git/CAG_kaUYEjQhiPMatcPXr00q3oO77BM2Mu7KUZyP0aSGGwKTsJA@mail.gmail.com/
+[4] https://lore.kernel.org/git/e9e4112e-9195-456c-8c39-ae23c2b8884f@adamatec.com/
+
+Abhishek Agarwal (5):
+  fsmonitor: remove the right reverse entry of a watch on Linux
+  fsmonitor: keep watch paths below a renamed directory up to date
+  fsmonitor: watch directories moved into the worktree on Linux
+  fsmonitor: stop when a renamed directory cannot be watched on Linux
+  fsmonitor: remember the watch of a pending rename on Linux
+
+ compat/fsmonitor/fsm-listen-linux.c | 152 +++++++++++++++++++++-------
+ t/t7527-builtin-fsmonitor.sh        |  90 ++++++++++++++++
+ 2 files changed, 208 insertions(+), 34 deletions(-)
+
+Range-diff against v1:
+1:  1fd30a898d ! 1:  ff35131ec8 fsmonitor: remove the right reverse entry of a watch on Linux
+    @@ Commit message
+         was started: a daemon that died is started again by the next query,
+         and the new one uses a different token.
+     
+    +    Tested-by: Dirk Gouders <dirk@gouders.net>
+    +    Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
+    +
+      ## compat/fsmonitor/fsm-listen-linux.c ##
+     @@ compat/fsmonitor/fsm-listen-linux.c: static int watch_entry_cmp(const void *cmp_data UNUSED,
+      	return e1->wd != e2->wd;
+2:  d3eded0fdb ! 2:  b97d55effe fsmonitor: keep watch paths below a renamed directory up to date
+    @@ Commit message
+         them until something resets the daemon's state.
+     
+         When the directory is already watched, ask for its watch again without
+    -    IN_MASK_CREATE, which returns the existing watch descriptor and leaves
+    -    the watch as it is, and record the new path in both maps.
+    +    IN_MASK_CREATE, which returns the existing watch descriptor and only
+    +    sets the same mask on it again, and record the new path in both maps.
+     
+         Erik's report [1] points out that this case was already asked about
+         when the listener was reviewed.
+    @@ Commit message
+         [1] https://lore.kernel.org/git/as4z1SskiPyrSKIa@vader/
+     
+         Reported-by: Erik Cervin-Edin <erik@cervined.in>
+    +    Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
+     
+      ## compat/fsmonitor/fsm-listen-linux.c ##
+     @@ compat/fsmonitor/fsm-listen-linux.c: static int rename_entry_cmp(const void *cmp_data UNUSED,
+    @@ compat/fsmonitor/fsm-listen-linux.c: static int add_watch(const char *path, stru
+     +{
+     +	struct watch_entry k, *w1, *w2;
+     +
+    -+	/* without IN_MASK_CREATE, this returns the existing watch */
+    ++	/*
+    ++	 * Without IN_MASK_CREATE, this returns the existing watch. It also
+    ++	 * replaces the event mask of that watch, which is harmless, as it
+    ++	 * is the same WATCH_MASK.
+    ++	 */
+     +	int wd = inotify_add_watch(data->fd_inotify, interned, WATCH_MASK);
+     +	if (wd < 0) {
+     +		if (errno == ENOENT || errno == ENOTDIR)
+    @@ t/t7527-builtin-fsmonitor.sh: test_expect_success 'rename a directory again afte
+     +	git -C below mv old new &&
+     +	git -C below commit -q -m rename &&
+     +	echo b >>below/new/sub/file &&
+    -+	echo " M new/sub/file" >expect &&
+    -+	git -C below status --porcelain >actual &&
+    -+	test_cmp expect actual
+    ++	check_fsmonitor_status below
+     +'
+     +
+      test_done
+3:  13ae374868 ! 3:  0eb4c1eed1 fsmonitor: watch directories moved into the worktree on Linux
+    @@ Commit message
+         [1] https://lore.kernel.org/git/CAG_kaUYEjQhiPMatcPXr00q3oO77BM2Mu7KUZyP0aSGGwKTsJA@mail.gmail.com/
+     
+         Reported-by: John Mellor <johnme@google.com>
+    +    Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
+     
+      ## compat/fsmonitor/fsm-listen-linux.c ##
+     @@ compat/fsmonitor/fsm-listen-linux.c: static void rename_dir(uint32_t cookie, const char *path,
+    @@ compat/fsmonitor/fsm-listen-linux.c: static void rename_dir(uint32_t cookie, con
+     
+      ## t/t7527-builtin-fsmonitor.sh ##
+     @@ t/t7527-builtin-fsmonitor.sh: test_expect_success 'edits below a renamed directory are reported' '
+    - 	test_cmp expect actual
+    + 	check_fsmonitor_status below
+      '
+      
+     +test_expect_success 'edits in a directory moved in from outside are seen' '
+    @@ t/t7527-builtin-fsmonitor.sh: test_expect_success 'edits below a renamed directo
+     +	git -C into add pkg &&
+     +	git -C into commit -q -m add &&
+     +	echo b >>into/pkg/top &&
+    -+	echo " M pkg/top" >expect &&
+    -+	git -C into status --porcelain >actual &&
+    -+	test_cmp expect actual
+    ++	check_fsmonitor_status into
+     +'
+     +
+      test_done
+-:  ---------- > 4:  b11ec75988 fsmonitor: stop when a renamed directory cannot be watched on Linux
+-:  ---------- > 5:  5654d53d79 fsmonitor: remember the watch of a pending rename on Linux
+
+base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
 -- 
 2.56.0
 
