@@ -1,123 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910610;
-	b=mjWy+wqb+ma9PE8io2qVIw481vLUv5qcH/95oYtMXKVENPHLqd6IPaj/rhEw4S2lApSB
-	 JYDkuMCFVJq5eqnb9YW//yiG077yXMQbM9/sohcqA/yM8U/tO/PUOHZP/G7wckWBbRno8
-	 96sDkel//iWCfMiGghwjZTRmlC3xpbidglFpkQJOYwwV/+dWWmSM6mNZcUiVRJcWstEfj
-	 XNbIOcXCipPwZwh4Vo0VGjtNGGhFAbvDYJ7HFrsMpKaEVXU4wmGRbTbHmFV2985RZekdd
-	 +KTXpQGuvc64IraRR3CVtR0u+VVz/v6Gf1RHjRgTTE1HvYzorSOJKnsLxpUQS/G612Q==
+	t=1796911465;
+	b=03Old633+L94c3wv3yskte6c2ggGXl9IcliqGHDzH5Ci8BSnGLkAGkJSz6Yre/8maSkw
+	 MHX24RDgNzWLcCPiNjLudflv/JpGU1wtPhIocvPdofSLWuMSM/2hHEWi5Vm7+gq7oOeqC
+	 sjT4CaG457Ne1hJyseLdkqv0YW9/bEkKzgFeMpeyZwWy3wxWoytUfOjhvFJvVO3pt3JQc
+	 r2JResaSTN0XT+cYNFMKEcX+sAJxyk4brTtUcxJPWh3q1zx/lEGmZv333T9yHQGnv32gv
+	 vQf36DQPT5a/AlCyBIzzBxOp8URKBlfnLVmVmZ9G0jDL6IfhnlNt0QZ+RocFlzXxfdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911465;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=p1cqFEpxe8jtBRKZAvc/1ADWVTgGX6AMQYtyH+r+MlM=;
-	b=f2qf8Gxmt5nbTALxhyKQBWQIGs3qvq3coKbfuUIWfzEnstkUQpNwX15tNaaIBFX7g2uA
-	 uewcOQ55dmd9mEVNPLVqlR5hFz8cx8AtEH9Qh49To1PmbBJbxynEtxpM/SzI9dsTU/YBw
-	 KAUaAJ10cCkp6ofX6bzweMY08NV/7TMvo9un0rfeirThQr7l6NK99t1y0d7a7lPA35h1S
-	 e27sig/UuW52xNpXJA6QQRNeP2dgsc2BoX+4c8XF0OalUs5xhq9xQxjQlrZEN/uYvXJXq
-	 x8Nqh57SC8rJulb1Rr6pQW5kwapa+Q+fQ2p/w6xkeOY6TWcrRy/ucxzTEa2H6JDgoqg==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xwQDuj3tfxpFc9Gfs5srAVlDJH58igNQEqmMDj9Mixw=;
+	b=SunoP8bsltxVolkho5aFHlCl12cwAnGXJ9gOj9PmlKLsx+YdelZm3mzWFlOQSuE4Eze+
+	 OlxdmiCRm7hIrKMvxIhAa3PnojoJeC+X4LqF9YPnuThDucEB2xBXmM8uozV2ReXreFSmr
+	 UrVcJZswYMVF/OZCFpgc1iriEc7kO1NHowVWNnBTvKqmjGYZ7HKJZ+NzbjqvyatUQ6ntG
+	 98NDV7ITOvWVoEK2BR4yKjMqURLT5WGQgSV6Ga5wOLellpweL9mUCCTuioeb/p0hgDg+u
+	 oQBp3PaYq+eCXXTV7P5XoqEw7UlRM0MyNA2MFljJGR9ISK0yCzCMvr+gA49xSnIosYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=b6t8yn9A;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=d3C1HNtu;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MKWuiTKg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wIPVTrPD;
 	arc=none smtp.remote-ip=103.168.172.146
 Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E2B606A31A
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 13:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E2B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0505606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 14:04:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0505606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=b6t8yn9A;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=d3C1HNtu
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 213A0EC0B88
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 08:50:09 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MKWuiTKg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wIPVTrPD
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 0B3D1EC0439
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 09:04:24 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 08:50:09 -0500
+  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 09:04:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796910609;
-	 x=1796997009; bh=p1cqFEpxe8jtBRKZAvc/1ADWVTgGX6AMQYtyH+r+MlM=; b=
-	b6t8yn9ASX3+6pplU3AwXycEJqvyY5MU8z5V684BlOOEIljUKbg/XGE0vJmB/DfH
-	Nc2pZBVv61t2A0gXbrrx+l1npGs2a8IENC0xfZf4hnWdBweFXETfYqo7+1UQvRgB
-	kHyN0ZgLjdaBgOwpz7Iy9VrdJJ/jnzHojQcjfLy9845ckgbBhJJEoqhwGm+wy/Un
-	wIL7ExW3r1TRHh4Y7FDCTRISHZZS8706i/UfyFJpqeAtKByUbPSJKam+jxIzPQT/
-	L8TWV4J9AXIuCpD86URGrJDLzAuQhqEG02AwfrnlXra/duRkwSy1dJ8tj9Tihkft
-	xjHjMQC4o2zidPl05sS0CQ==
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796911464; x=1796997864; bh=xwQDuj3tfx
+	pFc9Gfs5srAVlDJH58igNQEqmMDj9Mixw=; b=MKWuiTKgX36gYXcXR2XpWedKxc
+	qIwopA08aUX+LX3MRKPZFYH6uozVYCPnjuHkQMQ+VoQX1qSxyUvh9FE1cax/yRVp
+	iQXbYMqWRIdJnwlLM0IvYA0LhMfohyV5hcmj/zi92M1W0NAlyJfh4mcE3LhuAQtE
+	Gk7jRG6Mr1jlG4SjzaBdANeTFhId0cJimwVmPdP/PJ+YhNlXwrht0Bex5M7ruPqI
+	+7DVCGem2vNJPreQS9zKCVLKhKOgeHsg5QbHbdEo2tBauf0ixiCjHpdEFYEvbGHO
+	JaC850YQHejy22UcZc4FT3qpliwRd4MdB0AdPS3v5nfXwRZlUJj3T1gREXyQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796910609; x=
-	1796997009; bh=p1cqFEpxe8jtBRKZAvc/1ADWVTgGX6AMQYtyH+r+MlM=; b=d
-	3C1HNtu7GCslcaYIX2069vEgV7o4JJ7ckoDqPHnFwUH01s4SALzkFsaNGzGweZFl
-	btuKqDkHq5/2Nh44Q34SFEkB3Gbu1ZLJyXee0Jl0i6nh43ow0HS9WvyPgOeY6zCH
-	qE8nlEjE/NJmINk/ZuKMoWq4ryDlliwr9KxVuYDlljz/yNRmjIEEIKADjg8VNvep
-	HsMUjTKUDQHaexRraMhcx+SiS56twUB4FaufS3Ltcf0d49dCks2RAL7d9UmJeF85
-	I+J/apeII2pRnTtZ1wdpkex7OPyZbLwe+D82/xYRhbhHUAYyTbTrEeVFHA/7K6tU
-	P+ZQwx87tKrp/mPldqPnw==
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796911464; x=1796997864; bh=xwQDuj3tfxpFc9Gfs5srAVlDJH58igNQEqm
+	MDj9Mixw=; b=wIPVTrPDTfjw4KPZGCshfr604NN9lKwKrjKpZZLhcgEQ6zkGqq9
+	W+5rgtlyX4VtYYaPRh1b+vQNzBR5o6zO+tgrYkqaKpByvuzuiKFyLHeUPrmRtfKJ
+	BPei4B63IFyOv2n2f8PL7qUTGD/nPJMrmHa84hbszSRM/97aYvWfts9UyieTZKQA
+	JgX3b3K1s5aQLxDyIe+swTUXqWRbW6qOGy80KmsEpOCSONENN0DSuVYaLWrp6dWe
+	/3DfOfGtkTpcncVJrQgDngZnBawSHRNobC/aiS6rzgHXhKESe5As/rIxZhqH+RiV
+	olc/4wqJsd5l0aYS95NebOIi6d/NH9qlO2Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796910609; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1796911464; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:OKdttBLQTyNMTuoE40Ucn+UcxNWLb1H2StR1MpHgJIaTYgT
-	RECunLMDV8hQo57dKeHiQXO9YoESubUu5ygWWUQdFY3dCXO4R4ddXr48kCU2L+jw
-	NYeb5dPFePB0G0twCH+9a1QfF7j0tY/ruDUj5L5PoY0cvePRBDiXpXGb1iuT0X8b
-	aipSkDG57Uahmqs0RuutqqXQZu/Dt42Nl9mt5Cyll3w6pRNWNm3cWiP7hEXRr4EP
-	/6vTH4zm2083NKB5s5k+Oiiod08LvZV+AB+q/WdpWN4M5Bwb7zlHQ4fqHpQvveJj
-	WmfkQh13TlXNbtaDwP6rrMeUtcgUQjc+4+JooUg==;
+	s=fm1:rsa-sha256:FXHWDwjQ4wgpxTzoe6yJf6lDUNzSkMRCkov7Dr/cRn5j1Jw
+	YJ5OU6d/3+s/q1ip8HeVc3JsOCqAfk6D11j6SMUIBqmNDS7dBcZzX5KebLE/prSJ
+	dH+wbPUuyX1Xg5LW79IcvHMEBsKPr+dEaw3LGXLBoDwVwAYXZWCr8Jt1cmKlpOdZ
+	/R2twbNMTGktzVuJ1YlaQ7dOfDggbgUskfy5lJr8e2FK4vApGa08NkygynQNR4+A
+	UIIzxCHOEHtyuQpz2HQh4NW4hgnnDsLsgmLwZYabofKnqVinEX4+7NyVKjwLcZxx
+	39D9czGsJFlbizDgIL1NtKyLnV0dKeD9yl4mksw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1cm4mICB7j0fxgtbIzFs40GLVUMCvgIaJoQsxodZliw=:+Clrp5XJonhlefxM5zexg0ItExyZ4UlX+B7JvAjGZjI=;
-X-ME-Sender: <xms:EK4aaxShr1FqpxckRzCrBr6PSAr_4aidG4rZSlkPGN5oDAu-L4GFdA>
-    <xme:EK4aayOFwRp2XkqyPAp3SJa3CiMn48B9OWLHSJMAldMZR2h3ONH-IhJEOtA7v4X0c
-    Pu-n6BFrEg_EPrfKRLbYOkkXcCjFRtnFdWlb3cMbQDLmC7FYzir>
-X-ME-Received: <xmr:EK4aa0MqxYy0lPRo7tCXmAkaJr5OL1RvGWVZV0PFFsau1y3y5ZMnhzChHDhoOgU8JfcNaQ>
-X-ME-Proxy-Cause: dmFkZTEPihgzTI21a67pGG3gEwlsxUJEGUl9SXccLpOx3lrbulbTUCh69XOwjUTNRn1PdR
-    Gw2kjkloXe1yLjzuLDQUPNSD83Bq/sJaj73mKCyhzcG36YtBctMd6Ij54/NNz9YgNFP982
-    eN5jX3TyHgjAoTe0udhXV2Ez9/98zqidK95K2ZiFLPtsaTPYUN18T21cb8/v3BKMrkRyD9
-    KH7OCvHgkG7JXmGXeWMgLVPTPPlBQR90J98QeU9ozt0ga7famfoWWzFPJUis6vaR1T51aC
-    PL8IjSSBjUMY0XQCUl8S7FLhL/EVJoLNrgNdgZAZL2KFxDcEN/yOdS2V3b6J93HugHxgBf
-    QXihho/a15c7i4l7RkGAVls5XAp73XzR00MrLEBX1pUFG3UhwSCwRfibWf0AGUj/7+vPav
-    1/hXwlMJrpM5iiEVAH1THO2k3vjdkbQj/UnpoYcOIsdJqWx0KsBilb2rZI37Crw+7k9BHQ
-    CjQ7UlQL229GtLztHPqKR5YBX6YB+5SNWoovE8Cd6hqXoj2/NCf2gBjlferIvbouteYBFj
-    7eeCVdCGISmdcJ0ysWQ7/YrANTd0hz92hgadsEUjMlv1wHhtBRyN/yVVYksfNT6vXfEFsV
-    7X+XzYcLQGp+wpfYEqpDxGCINN2OX68INP3A0G2NQJAVz99x8+htwqJdN7vw
-X-ME-Proxy: <xmx:EK4aayu0eQxprxKSmAsN4zAie3Xy61ECnGvsQM9eiBFUTS9SCU5gwQ>
-    <xmx:EK4aa-XTtXOyyebfAxlxTUH5n8EVEXA_LohTKoS9lvZjeSVV-n17qA>
-    <xmx:EK4aa6t3eJgSajcz2nGsAe2FzzSsPZPc72BXhZLjswuI4odkERfXag>
-    <xmx:EK4aa6WfRTBhFevaYyhOLSEej5RFEs2wG4yAhiD44JPEJFIDlcBh2w>
-    <xmx:Ea4aa5q3Ra7ZlmuLVJmqsWyngi0gqtZZAqVHe_uo-lzTQj3gd6EfPCX4>
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TUjnIhvnaEFmzVH4gxpfaOxwbCgM2I5gL7dqvxiWImQ=:ENulg1tDQP2nWiVyGnC5u6H66rDkW46+2nKqhsQs7S0=;
+X-ME-Sender: <xms:Z7Eaa59wnlf9GXP6lqU-KsunuJpZeXR0vnw7HBGZEmHhkhJj1wjZ3w>
+    <xme:Z7Eaa1LFCg6AYPQv0LJMp8c5oj9tM49f1Ko1hzzbeH2fBrXAVRExSmzULdicni_Hu
+    _Yk1mGu5mDxhaTG8cR-hZ7-nBMtB4QE-NVc21O1hWV63Dhh0FtgiVU>
+X-ME-Received: <xmr:Z7Eaa0a489_nUpyruhY3j9lzLq4JPG2kyXxusSOwwQFnUEWrG7MTvq7pKRBgyEOhgwsU4A>
+X-ME-Proxy-Cause: dmFkZTEF+1iRu0t7jr5hQD6hzcxT2G4gmMSckI6KEwmmBVeS7Vz28nmGBu0/gtTBaIriRR
+    XfuPM+857E1yuaRPLsMJP2H8twgm1v+4zBbvwNnl7GyicyPweokRmwwU1q5Ih8K+G7d9o6
+    MUUYLj7ImQnsvaLF0TVoBqBorsoCZZb/xvRZ/IeskNfXzfr7k45dibtCcZF+ydY83e7xhY
+    7cdnMXHvxunkHsWTNuW2dyNgYXImMwjm4tyZm8OOn5sI4fFza4xSwkMtb4ONuYFcUU3Frc
+    bBE5IhYeEXsohS6v7Fi6qUIk9RBh9jJDEsBES4TOj2U3sy+cVbZAixohBM5izYG+ESP2Dv
+    SvbAk2lWB2+M3/XtuVOJjJuNDr1NNcDmKplZSUS9sARs6oou7OUJtMeVOGC5ahgdtDezPk
+    4TwOUJOT98DC0mzc65JwEOtTbIAGTcVJl+N05Szx4GKKcLzD2RhxWbRnzLywcgOoUoO+0m
+    3vt6Qgluw0chixURo2Dcbok8v47jFc4I/T+lXZRzyVt3IjOaJ9F1mv+ZDse9n20pT1U1sH
+    HFeDUh8CV6YTitfXucaKFixXp8DjaplP0Df4UYuSYv6iy8QVmnjU/jFNeERHo98fIsFx0P
+    3s2w0U1CXM/iv7Vu/yjSv3K/OsjK3eQNL4LUUhrskEglWFTB1YrQj/Cxr0aw
+X-ME-Proxy: <xmx:Z7Eaa3Ldps9rXMnAD0rFPFqyKu7Kkj7C_zDxH-XcA_nnamgYIh7Alw>
+    <xmx:Z7EaayAxesCKvT6D3Z9OglPnU8yhPMgQDG-Z3zU56WGgcoxQT15GmA>
+    <xmx:Z7Eaa8orO9DBIR1DJNyXikhPAYmp2ecQb4upkMmOxVTU2i6ceTyujg>
+    <xmx:Z7Eaa9gqlMp-t-YWRWzM__psrXG_SeJoyDfQPwMmjTXRCF907Tj40g>
+    <xmx:aLEaaxKK01K32Qc_Po5p3FgWw6dXYYyiSmmn8enf7x9iVmLouUrgGk03>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 08:50:08 -0500 (EST)
+ 10 Dec 2026 09:04:22 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id aa1090db (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 13:50:05 +0000 (UTC)
-Date: Thu, 10 Dec 2026 14:50:00 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 1f0e0301 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 14:04:21 +0000 (UTC)
+Date: Thu, 10 Dec 2026 15:04:16 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Onur =?utf-8?B?R8O8bmTDvHo=?= via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Onur =?utf-8?B?R8O8bmTDvHo=?= <ogunduz@gmail.com>
-Subject: Re: [PATCH v3] blame: free the suspects slab at scoreboard teardown
-Message-ID: <axqt-8E15dQjTuXM@pks.im>
-References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
- <pull.2330.v3.git.1796650931170.gitgitgadget@gmail.com>
+To: Aman Ganapathy <amanganapathy@gmail.com>
+Cc: git@vger.kernel.org, gitster@pobox.com
+Subject: Re: [PATCH v3] mktree, bisect, remote: load the default config
+Message-ID: <axqxYLyQCn-mb3pG@pks.im>
+References: <xmqqwlpkzizq.fsf@gitster.g>
+ <20261208222001.99718-1-amanganapathy@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,48 +123,59 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <pull.2330.v3.git.1796650931170.gitgitgadget@gmail.com>
+In-Reply-To: <20261208222001.99718-1-amanganapathy@gmail.com>
 
-On Mon, Dec 07, 2026 at 01:42:11PM +0000, Onur Gündüz via GitGitGadget wrote:
-> From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+On Tue, Dec 08, 2026 at 02:20:01PM -0800, Aman Ganapathy wrote:
+> When core.fsync is set, the expected result is that whatever components
+> it lists get synced to disk, no matter which command writes them.
+> Implementation wise, core.fsync is only parsed when a command loads the
+> default config with git_default_config(). "git mktree", "git bisect"
+> and "git remote" never do this, so they keep the built-in default,
+> which doesn't sync loose objects or refs. What this means is that even
+> with core.fsync=all, mktree doesn't sync the tree it writes, and bisect
+> and "remote rename" don't sync the refs they write.
 > 
-> cleanup_scoreboard() does not free the blame_suspects slab.
-> setup_scoreboard() resets it, so calling setup a second time in
-> the same process loses the previous allocation.
-> 
-> Free the slab during cleanup. Release the references held by
-> the final blame entries first, because blame_origin_decref()
-> needs the slab to unlink origins.
+> mktree is where this hurts the most. A script that builds a commit with
+> hash-object, mktree, commit-tree and update-ref would expect all of it
+> to be synced, but the tree isn't.
 
-The commit message still isn't great. Compare it to this:
+Well, the message has all the tells of an AI generated message, but it's
+not as bad as many others. But this claim here threw me off -- I
+certainly think that the typical end user wouldn't use git-mktree(1),
+but they may certainly use git-bisect(1). And I would bet that they
+wouldn't be happy about us potentially corrupting their repository when
+they use it.
 
-    blame: fix theoretical leak of suspects
+So the claim that git-mktree(1) is the worst of the three does not make
+any sense to me.
 
-    When setting up the blame scoreboard we also initialize a list of
-    suspects that we may blame to. In contrast to the state of the
-    scoreboard itself, this list of suspects is stored in file-global
-    context. And while we initialize suspects in `setup_scoreboard()`,
-    we don't release them in `cleanup_scoreboard()`.
+> diff --git a/t/t1010-mktree.sh b/t/t1010-mktree.sh
+> index cecba55d45..9c17b6db4d 100755
+> --- a/t/t1010-mktree.sh
+> +++ b/t/t1010-mktree.sh
+> @@ -117,4 +117,15 @@ test_expect_success PIPE 'mktree --batch survives a concurrent repack retiring a
+>  	)
+>  '
+>  
+> +test_expect_success 'mktree syncs the tree' '
+> +	test_when_finished "rm -f input trace2.txt" &&
+> +	blob=$(echo sync | git hash-object -w --stdin) &&
+> +	printf "100644 blob %s\tsync\n" "$blob" >input &&
+> +	GIT_TRACE2_EVENT="$(pwd)/trace2.txt" \
+> +	GIT_TEST_FSYNC=true \
+> +		git -c core.fsync=loose-object -c core.fsyncMethod=fsync \
+> +		mktree <input &&
+> +	test_grep "\"name\":\"hardware-flush\",\"count\":[1-9][0-9]*}" trace2.txt
+> +'
 
-    In theory, this asymmetry could cause us to leak memory in case
-    `setup_scoreboard()` was ever called multiple times. We don't
-    though, and because the suspects are stored in a global variable
-    their memory is still reachable upon exit. So this leak is purely
-    theoretical at this point in time.
+As mentioned in a previous message I would have preferred to compare
+against a baseline where we don't have loose-object fsyncing enabled to
+verify that this even changes anything, and that we don't see an
+unrelated fsync happening here. But I also don't think this is
+necessarily a hard blocker.
 
-    Fix the memory leak regardless of that by releasing the global list
-    of suspects in `cleanup_scoreboard()`. A better fix would of course
-    be to move the suspects into the scoreboard, too. But that requires
-    a bigger refactoring and is thus left for the future.
-
-It explains the context that we're operating in, explains the split
-between global and struct-specific data, points out that the leak is
-theoretical and why it cannot ever be triggered, and mentions that the
-fix itself is only papering over a bigger design flaw. So it's trying to
-provide all the relevant context to the reviewer so that their questions
-are ideally answered in the order they'll likely come up.
+Thanks!
 
 Patrick
