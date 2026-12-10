@@ -1,93 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918739;
-	b=yjhb6jNKWVU5OAzPkXo/prkuJlebEneUPSHkg5JsWwoo9gNRo5rmJJh3Sf3UybxVzYeI
-	 i0NFH2fhW62rJUMuuDLV49zECDZecpYD3dFNFBtaatpfJ4qNEi+J4Y9EmeZ8ghKM6Qns7
-	 kzg50jPCJcjVG9Ll1w/CdkRZtyesrBV87i730F7fMus8iy7rjtIwrt0+vLBHK2WSxQY3d
-	 X2PXh85gFTPpwbVqp90xBmwcA3iafZGFqys4b/rM6tnOPcpGpMQcn/Z2RlwJF+L7fTQJq
-	 4uz/n5cjcVMrcqBzgbSyTCw1jkLLizhCYuiCu8y8WGjT5Sl3AjY44ANInG232/deg6Q==
+	t=1796918854;
+	b=g2H44go0Mtae6cLNGgyiuyXFefGce5u8wdcrDcEozgILp0s+3p7e/+rYQH5BkfVBS7JF
+	 fzfoN9ZUobOsF2rniSN8h2+Ry+gEhi05lbFhpkGH0MIj8r+NJjRPP6rlAZEBmoHLx1l18
+	 uFL1BPisE22G6mh4oL6hBLGxhYWWIXD3lJC6LuzisExCZx3EnpvUN2HkD1a2FExIf3bud
+	 18jOMVraepa6jHZwM5V1F0dYjFWnf9Lo7qOCd9p2XLsPBx7dcFRnhnYBRX4wc9GQ4fOTE
+	 d2feThIDT9mTA/slpo+3PO9nD44eE2fC3DD3eLCQX7LA+0FGyTm3GbZKHVhJ5xDyN9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=70PVJF0u0i+Uv98rxmylK+Tdr/q0HdKusAbsnOzS9xY=;
-	b=OOtRKAhFp3/WO4JLmE4hrWFNlcL2oCYiUv9DKJvvX3z+q47dfNJjYYi0l3QSB7M/FSw2
-	 LR3iqprchCK4RcKqHDmycRQ5xv1j5j8VsGm/Yh0I76byDzrniZmszqD4nDtJCgW1mpDsq
-	 DsNsg6LwY5yJUueGQM9N7830O96eEhvY6ajBD1EkdiwAtMjumLDaTWkwTC66O5jJicZDN
-	 4OgKRwPX8NwIqvea5zIrFZMqbwxe4tF2mg5nTiTu+l/m6Mp9lLQezl1i2whGyKwwtfXcn
-	 mdkemJnOUYVH10IeeTJWtrkYHkighMRvbkWSby+f9puGk+6gLtRwY4o46VY5GD8zIpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918854;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dFyff1msRH3+IkO+RjOHHrHhghtkkiyuLgu6pUsuFRc=;
+	b=P3KyebJFxI3K4W2+4TkinIm2RIK+B34sobbHXY25Opn/BwlYHguXHOxvGaa8UGWrUaSA
+	 ZFcSq3tAigz/Ha8y8sXhUcd/6uveHIxeKdhet5xe92puvfHQp1wdijt5C5Is6396ugGX8
+	 u8JVv0x8bkgS1PVq5iVbErv4BaYZib5WYuFcB0+8qHHZJElc/uA6qZZJeGq6JaIZhe8Nv
+	 pNwEajZ/R2xlsKfNSYFDx9N1iyCdKeYo2zfnxkJHoKsuCOQjZroaj0RJd5xiIPecTWa4T
+	 FFq0oGO7VtXJ6NoJD/i+RrpoH/LtCXGRcA+Sho7a7esW/wGcF1D9qpnI5bxCG1lsdxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMGgfedR;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=XXUff3l9;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XY23Bqs;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88F3606A6A1
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 16:05:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88F3606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31718606A31A
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 16:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31718606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMGgfedR
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-862b76e3c8cso16535a34.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 08:05:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918738; x=1797523538; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=70PVJF0u0i+Uv98rxmylK+Tdr/q0HdKusAbsnOzS9xY=;
-        b=JMGgfedRiX7iX6mDpzXiCP3kzms6i8r8/c7lXssuy3uTa+zq2O2uJfMDbwsgSNhdZE
-         L0H5A+S19prEy9oprNT5gPPQ4jfvWJbALS/TEyuGT6CNytZr0Vh5jksX/90NO7gjvUhT
-         0jeNMFYnkoGRwuMNW1iscUk0roPsu60YOw0xk5oPr4lw5NCFcGhP4q3MTyP4J+L5RwwU
-         ancqdC6eU9e6rzU0U49N4ZItoeXyzyqzUSZv59nQr+qbbmr7cSKEM+MFx7+c+AoA9HF5
-         YYG4ZnX16RIwD9qZ0W+zwXDv7K8O0QB6aMYVfTsWQZ5xAQuVl1YYNcMroHcYJ4yyORZS
-         hvqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918738; x=1797523538;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=70PVJF0u0i+Uv98rxmylK+Tdr/q0HdKusAbsnOzS9xY=;
-        b=ADQRqTBOgHPgzwmo0ISuOCrvYekPeD9gtNt0Eo1R3jV5/FndDVcH5W3HbDMpcw2Z4q
-         xW/+5MPevUTEpGr04ekGmmPS6JTcbEC1jCgrV0LIaxXAtDEwlQg8MHzHK7dS0RNL53N8
-         Sl4egHH1KvZ+twk4HgXT6GsHC+gLbNDdk7pZp3IFNlFOBEWN0+iPHw/3zUSyntQVFvN5
-         cq6ULvVd+dWHKfETcomnS1m61a8OFViIZ25H0rCPRr8m4FK8WJw64JD+80Rw6JPZvLJT
-         L5JId3W61f4UFJrlmYZ3qbKZHdIQtC85XRK3DUF17ObWCHxc5CaTeJnhtm5PAq8kItef
-         +gmw==
-X-Gm-Message-State: APuU4Z+Mmh1+dZ+Q5px/P/RiXVVjo+n6k8i8D3jQNViH/Ocw/lrD52rM
-	LcVHrczcvlRLFRfoUVB1RQwV+him+ZxEhlt9rVOIZ+WjQb3+4LBjui7HlLfpkw==
-X-Gm-Gg: AZFdTZdRWwKBwiUxqEEvI5c/WoaqOarxzNh1Izw9zC5NzvQikGM3pP2yRvpVAPhnbqP
-	mYnuDFRDOi8QZjwb4RNXJTE2rvUGK0o7/nGfaaefs5Q4KjgB6riqDgqqhMjEdsQ2WcDcm+OE52r
-	DRvO0Uap7S2hAM7iOqwbz20juMX8SYZLavSVF7LTB69os0cchLyJvi/sFa+Zh9Z8JKVtE6Nctgg
-	gONs3MEPQzT9VWsPZZ38hKFPpZ6I1LYpluWxnY7LbTHupjlecvom6GBhf+9KLv/J2eMGKQzenXz
-	8faXbG2inUd1KMCF7r3LSEnfwhlpwPH0xKsMovNYb0rhl8kQELzf7z7NrkG5zZr+unSHjQ7aUj1
-	zz/BkcTew+CPpJEXVrxjsc3lGMAKO/kPe/JP3W3f+BFHmj4sqxBEIWJN7yAB+tf6uFqu+liuTjK
-	RZE3lt1wKNfhTctu3KAlmYTc5qYMju53RdZFGu992ySEVz3ji+2JRM6Pj04MiHUKZBIv/oM+6GY
-	Tsmt0yePWabwXaA/ReUCoFe5QB6KNtSm8T5kznyCgP+R126DzbW1c7YG4eR655QQMQKF8Y0kBvs
-	nAIn/gXoz6JKNBWbWcx+/QvbVJPk085yvZPMzUThWR3ksxMYxlHp9A==
-X-Received: by 2002:a05:6830:43a6:b0:864:4d41:1abe with SMTP id 46e09a7af769-8644d411b99mr2788107a34.0.1796918737695;
-        Thu, 10 Dec 2026 08:05:37 -0800 (PST)
-Received: from [127.0.0.1] ([64.236.201.54])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9365d2sm5667706a34.4.2026.12.10.08.05.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:05:37 -0800 (PST)
-Message-Id: <163aca9f0c914b9539bd43f2fef298744a4a82d9.1796918733.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2514.v4.git.git.1796918733.gitgitgadget@gmail.com>
-References: <pull.2514.git.git.1796150994354.gitgitgadget@gmail.com>
-	<pull.2514.v4.git.git.1796918733.gitgitgadget@gmail.com>
-From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 10 Dec 2026 16:05:33 +0000
-Subject: [PATCH v4 3/3] grep: keep tree name length as size_t
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=XXUff3l9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XY23Bqs
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 529F4EC02E6
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 11:07:33 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 11:07:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796918853; x=1797005253; bh=dFyff1msRH
+	3+IkO+RjOHHrHhghtkkiyuLgu6pUsuFRc=; b=XXUff3l9qvXJaoEkBqwx5sPVwG
+	/NWt6uqtvY2z7F8DZ+1CGnFtUWV0WnFhE32z5/rTr+pIwvMdixvCHMCt7h2rCLX5
+	M+SI7VbBRu1QAJwCQmsvfCSYaJ6S+lTtAViZt1Wh+j6hT26qrAHKmqrV8Ae/ReLg
+	dhiRdAyqfPp2P4qB3wSTx0T35CGRd2n/+K/SWeqdW2q+1UdOI6P0IyXvcvCGs1D4
+	EteWCwm2nU8rjw8/g/AQh3Sjn+XVBpG7Mxl+x8lI1FH2ZeGXQBIT0ShxzmES9Nd/
+	dzAWQSST8fWgR16mV5l06+9y8/UD3P3Vzs1wolsUlfKT7oXyZwXmKcUt4t4Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796918853; x=1797005253; bh=dFyff1msRH3+IkO+RjOHHrHhghtkkiyuLgu
+	6pUsuFRc=; b=3XY23Bqs+FPlY6jYrja9OTD/LJiAJUcg361soiRoiydJQF+QA+V
+	shbUGjkcfwaxmq0LMmJsMwizHLR7mqMg/2LbfoMOom2izZOBFKnUhmR5iby0J2aX
+	e5GBAyBas1SIVAzriQNRp1UQsXPNBwfJF05v58AYjfb0FUkkci/2Ndhqpt6VSxRp
+	kIw6Ul1vtJ3JxKLGbHgbOimH8ISys3mzHd8HpDSg8Jn6FGWCoodadR7V4Uodb30H
+	Q+ePYwVjYkIsjbnU5ynKkTh64yfTxdLzuSW7ALXGr9ctBRkmqpEADf01XyxRIdl0
+	2jG72IPeUciD3v6watLZw8UyxaRfrWrQ8hg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796918853; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:iOONmwn3VqjgDAp44m0ogqbOP50egGDUvYNB2b455p7U1JB
+	YStGNKwXeEE1mcoobQqsJYvsSzZ4SnV4jGO2newgPdR0OeAJvcXkXzHPvI6rTtyV
+	07TIao0FG1p4ZSONZP4Z+ANEMREKQKJ2LyJRax5me5bvrkp1a1mDgdjW5N6sHcuZ
+	/BQ9s81vL7effuwCur+NUKstrhCfG1Glwc3Z6MjaBkXIM+wDcEvv/tXucTfWcS9Q
+	+EhpL1Dej0xf4Q3AEDm6HwuUMFzmrYbqbY5iCsfsdcIKP0muzAPTA+LOw5+U654I
+	ltLs5V1hOCQfE6ZO8X18mRVewbx6jD5oDeXkG9A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:dUxxYyUpCgEP4r2fwUZVsdh2WM/mSItg07AnLDaeFtE=:E9ZhWCmz7DHlrWnwDuBRv90PcJ9lOJpedf/yMzKPdFA=;
+X-ME-Sender: <xms:Rc4aa-fSDXJzHXaNMG58TEAs5HMUKZ9uEgHQuYCOH7OKOyM8wU9f8w>
+    <xme:Rc4aa_MWgR38m3P5Gx5EesJB-hFLgcvxoiKa8aAXTF5aA0MHbvamGE7FXY0VeiVc_
+    C1iUpAtKewKdOXHKYq41f5tH_EIauc6KvUAFRQs_1ZgSSfJG-eUY2c>
+X-ME-Received: <xmr:Rc4aa0glg9oFlWTauAAURYLr2C84X76CC_so9GwJ5E81zNASa6WueYypeZ3tatAo7T_SmA>
+X-ME-Proxy-Cause: dmFkZTEoeZMUtVylldN80N/TBnGm9ufTuQrwFmwqveQAFO86nenoL7K1tu4Wc7kMg9dXGr
+    oEtIa/Qd4lJ7TLna/vP4s2YIrf/ZKiTH8P6c+SXRyPrrdu2yS8swuDcYfukNZ+8tXg621U
+    y0EiGWjhynUQ/OWg93pRyKFWR3tAJQgWgQf2D/uKJTfJPYTy0oikJaybYozAe+Xsp/sESi
+    6TQHbOfbifH9j0AJd1p+x/If9jpQuXLQniRjuW6IFbCotNO+HMN+hV4Y+AljScFSo5DMtL
+    ab8pc97otCuVPdRog/o97kr167dVNzveSN+i1dP7YZo+C1CDt6DkBjXDjvhMJ0gsGqo6KU
+    Olfu21gRS8DXUy3rcSv2qVGufQzuBONkquahoy8U6jMlZnjdFP6bbgcXf+qKMZbKCiBlF5
+    eiINIC2cy00ZJldwfzT+q5Hjh5Zg7dyesOROTJlzFwxA1JOjwh5W/0EJt2JEB5OA6/1Kjg
+    vQYlksY51Pur3TvE4I3xjvtCDdkYjZFblhO7I93VcC4DJURH+Z8uCrV/QhF3I0i0CMlnjR
+    XuKer0t6QCvzxqYNHk2thHWCBbFn5RVyKaFDSTFWNKEV3Oo+FtxVgVo1TQKmPQFiVLwy/k
+    6dUKDKQPSF+jx6qOd/hFWEhFiO3cvVa4gBIN2Lu1Jt9D9elNNz7UKRjBs1fA
+X-ME-Proxy: <xmx:Rc4aa62d1YS0HBLgyRvMZEnP4AimT_o_Jwt2ULyLsR1oTdebF0ID7w>
+    <xmx:Rc4aa2jGWokWWKFsciTVVETMyJ5nww1D3L60EWiRAE4Fbd3iQU8lRw>
+    <xmx:Rc4aayc4XnBwdo8dZx-2IdhI1A5hwMFyAr5TuP7hAmGQ6cUCKm7tTA>
+    <xmx:Rc4aaxkGcJwJbz6g_pTjEQsocgykSNocLOE0RluZZQ4lc1aC_2woSA>
+    <xmx:Rc4aa8iaiuEiW5S99BPoYy5_p0AeggBvbow7usEPGKm8Orb3NfhGuT-k>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 11:07:31 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id b113a166 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 10 Dec 2026 16:07:30 +0000 (UTC)
+Date: Thu, 10 Dec 2026 17:07:27 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Elia Pinto <gitter.spiros@gmail.com>
+Cc: git@vger.kernel.org, Paul Tarjan <github@paulisageek.com>,
+	Junio C Hamano <gitster@pobox.com>
+Subject: Re: [PATCH 1/5] meson: require threads and Unix sockets for
+ simple-ipc
+Message-ID: <axrOMVKjN0yShb6f@pks.im>
+References: <cover.1796815302.git.gitter.spiros@gmail.com>
+ <fc7f943eb5aabb78e1074a94bf92406bf0972fa3.1796815302.git.gitter.spiros@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,84 +125,36 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Kristofer Karlsson <krka@spotify.com>,
-    Harald Nordgren <haraldnordgren@gmail.com>,
-    Elia Pinto <gitter.spiros@gmail.com>,
-    Alessio Attilio <attilio.alessio@protonmail.com>,
-    Alessio Attilio <attilio.alessio@protonmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fc7f943eb5aabb78e1074a94bf92406bf0972fa3.1796815302.git.gitter.spiros@gmail.com>
 
-From: Alessio Attilio <attilio.alessio@protonmail.com>
+On Wed, Dec 09, 2026 at 12:25:50PM +0100, Elia Pinto wrote:
+> Outside Windows, meson always defines SUPPORTS_SIMPLE_IPC and builds
+> ipc-unix-socket.c, and on macOS it enables the fsmonitor without any
+> check. On a system without Unix domain sockets the build then fails to
+> link with "undefined reference to unix_stream_connect".
+> 
+> Simple IPC needs both threads and Unix domain sockets there, as the
+> "ifndef NO_PTHREADS" block in the Makefile already says.
 
-grep_tree(), collect_blob_oids_for_tree() and grep_oid() still took
-the base path length (tn_len / tree_name_len) as int, truncating
-base->len when a directory name is 2^31 bytes or more. Take them as
-size_t, matching strbuf's length type, so recursion into such trees
-uses the correct prefix length.
+Which is this one:
 
-Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
-Reviewed-by: Elia Pinto <gitter.spiros@gmail.com>
----
- builtin/grep.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+        ifndef NO_PTHREADS
+        ifndef NO_UNIX_SOCKETS
+                BASIC_CFLAGS += -DSUPPORTS_SIMPLE_IPC
+                LIB_OBJS += compat/simple-ipc/ipc-shared.o
+                LIB_OBJS += compat/simple-ipc/ipc-unix-socket.o
+        endif
+        endif
 
-diff --git a/builtin/grep.c b/builtin/grep.c
-index f9f762745f..765438f444 100644
---- a/builtin/grep.c
-+++ b/builtin/grep.c
-@@ -326,7 +326,7 @@ static int grep_cmd_config(const char *var, const char *value,
- }
- 
- static void grep_source_name(struct grep_opt *opt, const char *filename,
--			     int tree_name_len, struct strbuf *out)
-+			     size_t tree_name_len, struct strbuf *out)
- {
- 	strbuf_reset(out);
- 
-@@ -358,7 +358,7 @@ static void grep_source_name(struct grep_opt *opt, const char *filename,
- }
- 
- static int grep_oid(struct grep_opt *opt, const struct object_id *oid,
--		     const char *filename, int tree_name_len,
-+		     const char *filename, size_t tree_name_len,
- 		     const char *path)
- {
- 	struct strbuf pathbuf = STRBUF_INIT;
-@@ -439,7 +439,7 @@ static void run_pager(struct grep_opt *opt, const char *prefix)
- static int grep_cache(struct grep_opt *opt,
- 		      const struct pathspec *pathspec, int cached);
- static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
--		     struct tree_desc *tree, struct strbuf *base, int tn_len,
-+		     struct tree_desc *tree, struct strbuf *base, size_t tn_len,
- 		     int check_attr);
- 
- static int grep_submodule(struct grep_opt *opt,
-@@ -611,7 +611,7 @@ static int grep_cache(struct grep_opt *opt,
- }
- 
- static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
--		     struct tree_desc *tree, struct strbuf *base, int tn_len,
-+		     struct tree_desc *tree, struct strbuf *base, size_t tn_len,
- 		     int check_attr)
- {
- 	struct repository *repo = opt->repo;
-@@ -684,7 +684,7 @@ static void collect_blob_oids_for_tree(struct repository *repo,
- 				       const struct pathspec *pathspec,
- 				       struct tree_desc *tree,
- 				       struct strbuf *base,
--				       int tn_len,
-+				       size_t tn_len,
- 				       struct oidset *blob_oids)
- {
- 	struct name_entry entry;
-@@ -751,7 +751,7 @@ static void collect_blob_oids_for_treeish(struct grep_opt *opt,
- 	void *data;
- 	size_t size;
- 	struct strbuf base = STRBUF_INIT;
--	int len;
-+	size_t len;
- 
- 	data = odb_read_object_peeled(opt->repo->objects, tree_ish_oid,
- 				      OBJ_TREE, &size, NULL);
--- 
-gitgitgadget
+So yeah, makes sense.
+
+> diff --git a/meson.build b/meson.build
+> index b5ac4403c8..5ca6bb30a4 100644
+> --- a/meson.build
+> +++ b/meson.build
+
+The diff looks obviously correct to me.
+
+Patrick
