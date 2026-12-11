@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000808;
-	b=Ty8MqNsLa/qLEvHZT4igzrWprKTsk4P31KAOJ/qGZoZLANqk3oObEmVmDuCP2k3twF3e
-	 QrammFq0JDinNzdpquS2FFuurG8QWJn74nft4SUs0hSwLyb79q+GADVxkmVJXkjqe0Z2d
-	 OCVw6KWy4wL6RenguFhc4ozo+FTTgRf5Vy8IrI8w5F9WbQUjP9EYCIv+FgE1AUD/1JJ9I
-	 czWLrbsAeJRUTcycjXZjjKqqHJSFka5/A41JYjfIdaj21G2cI351ActAQFsRA0XfqINbI
-	 pnCYL4PZQDbP3TBsC8j0ilQkUF8noEfH4naGMutBuFqVUFjl9PblmRbNuZbkHb/wcpA==
+	t=1797000809;
+	b=swYxoGpkYAxs0+OzyLugHK2xe6KnczZCQsQNqgqts2HkRjaTrKhk2SVy5gPy6YOj/BXV
+	 AcZ3TxVLoUC5Px3NfXrRf4f1mLvZJTz0UdyohqIq4EIEdJQYS3No+8EpM/heHwxiHz2Ho
+	 aIL1eNvkKoRVVGnjOiih9pubK8+TjNLkIYhcj4fVo5kENHgfGLP42dFrxHssql6Y7WVTX
+	 T1QtmhR1dMhKLY/2QN4xil/vzuh4g+1qQxuwUMfqgur4Oy33/mCmNjfVzOBB7OPtlReas
+	 X8PDXDQLZc/hExJDwMHLFXMUTb3MdCRRw6GlHoSIjx4TdYiCzLyC4QdOTYXzp2KIFRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=j4gAcc/1wf0MP/dFbJ2KPU9iqz+83JbCsPG4Jn7xrJo=;
-	b=WCB1LDAy6S3dcwLoPudEY/vJQMzYSkeszZ7crj9oxh5d1WPwNVzyhfr9qxgcOq+1NZEU
-	 kmDmFG5TfeOWZGyFnNJkpL3wTa7w3FLaGZ8A0wjeaw34ZuLPK8Z1bTYJrqtuavr2waqCP
-	 WLjwIceOQL7qR7GLWoiL8l5ibMVg4K42xBVnmi8YxAR+HqqSSw0KjpuYr21co2JCUqTPd
-	 vYAUW2YwCXkdwO9XPpZJzp02PKcEUGqIEoh3NkTIWU6qsf0+drLeRF+VTBjzaP1cV7nIs
-	 YkmFDhmaIlreDSC0130XfNXw5gPoxyZTL6kzHkuoSVZzXI+BM4K/oK/4RCHEs4y68cQ==
+	bh=T5s0BRCTbDXuFvkMXJmK9g5YewolpFpBoZFwH9OARd4=;
+	b=H4G5hmazDvQnhz9O/zqg7MaRuuJU8XzH5x2Ifeu1KsS3nqdsUBLZzqsiG13YPEcJlMZr
+	 YjuS1EMF85xgAZ4FJhuymKFqpI3pTDHbBwPkX1q+B/qL3cMWQfIW95RzWsdDzjKezG97K
+	 n1urUapXDtIl/4N+ZXZJdMZ4/EbNVnKrLRF45stW2FV/XKZgzUyWex/RshH0FL/OMpkck
+	 JN/bWhPH5O8JaAQ/SsD8c347i1NyhMUaWWs+cHinPDNWZC8X93ERGS3/zgKjmatMTnHxt
+	 L18WHf6tel3KybeGqI5A//oyqXLV41v8AqLwTHrevPHcRnsaCwxPhSMDugFTrV0f0dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUaTbc6T;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6+sfG3O;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF8960A2608
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 14:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF8960A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148D860A2609
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 14:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148D860A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUaTbc6T
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so10234615e9.1
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 06:53:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6+sfG3O
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so10233625e9.1
+        for <git@vger.kernel.org>; Fri, 11 Dec 2026 06:53:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797000806; x=1797605606; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797000807; x=1797605607; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j4gAcc/1wf0MP/dFbJ2KPU9iqz+83JbCsPG4Jn7xrJo=;
-        b=FUaTbc6Tk1an07/RZPj0rZSkiZ/CxFtwvDup8l0UnfYRo7vfe/kKJLRgopau1n6LaT
-         4BoUHOTS4DS0jZuJpRm8UeZ97jYy8wVJcJLPknJ7ncY16ti+yjFjhFpB1drxRIjKLI4/
-         BEiTZ/UQK4ktoPPlj8iTynwb23U6sCeQH/mHlPGIMqBLSuvGhSRImUxeezXkPSNAG2rt
-         BqxwMnwF0sUOPEx0oGG+dlYJUQZU5LnrR/GLxNsnGIJ4ZxNDaS+h4bbXxRmAKsz/OKFh
-         +PDCs0dkBi16Vsv0kzHx5RG1tlpOiZ/ZYtEtv3O0jyi6QXAEjzLmmJ0VRB351p6rP1yv
-         52Tg==
+        bh=T5s0BRCTbDXuFvkMXJmK9g5YewolpFpBoZFwH9OARd4=;
+        b=r6+sfG3OJrKifYq15abyh1MIh8GnQ6UZoScVwQpr7+Qa6RuEbMb85FAAvmfpVtVCAM
+         CbykyBhEVLoMt0cUNffF9cWkRrnFtbImVr006qOjygjti6XjbESsPMgjEbBNYzB4DUXS
+         bRlosPQ3sUuGbmCNRr8TR734/zg14+ouNThEG17kjkFgbR88z4k50u3LLnhgl+tz/rGW
+         RaW8etl8FbJe5GbgV0gBBQIZJtm7JZ6HHjFM1YhDw18xWrGXFrejgZtlpuBmpnAfZgng
+         U/VGjQJOoTk53oOQQuPzYSzAlE3ebS1vxWA9+ArgxiU+AdyVzeGFItTifS98+XdYrEau
+         vWIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000806; x=1797605606;
+        d=1e100.net; s=20260707; t=1797000807; x=1797605607;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j4gAcc/1wf0MP/dFbJ2KPU9iqz+83JbCsPG4Jn7xrJo=;
-        b=UfMvwoyR+xFq5FiTWHEZRKybFAe2Z2P6eB2yvECFSmrxG8VWlaes7CQYGkMiW55EG8
-         KAVSXao6XWtLgRLth/IvME7/NcQjNF/IJAlJHzGs1OH+apBhExNWvZz9lX+2revmCIve
-         jxtd9gT/0iah6g6nixa33eCNhdPWSA3pu0CcgNtfb/9yhCoPWWC9dxubhNRoGZlrteJ4
-         3yQOiY0ZXahF/B7AQLp0N2H7pv9DXBgXhBe67qCYgFqrqumQnyN3GnnWw80erHLpV9EU
-         1o57ZXwxh2JgToqza3g06djn20To9v2AReGdmctfKT9msQeaZOx6P1Zu7MQQ8hNocW1q
-         Coig==
-X-Gm-Message-State: APuU4Z8vUEg/SHOF5/QOe4pA8ug0OC1eTIt4zKp/2l320iAgzsJC/Z/i
-	z5zjt+neTz5K/gakN3u1iGU2J2Td076e3h5Gd5Z6E5dL5p07uc6ukqCq5eIm8A==
-X-Gm-Gg: AZFdTZdOcnod+floTraN8Ulk610KSXtq14V56bi89DePCv3Ar5akblff7xyPAmnCvJ9
-	icsNEN2BU4MiN1g+vN4UW0sB5d3iHgssjm1tR7ah6E5JCmSLQ6tR83T4Ird7r41KOi0b7zvzbTG
-	F35L+kIigFbiWAfWmvVAcP+ooKB8Ba0hCg3c0QIek5X5VQC8Kkt/x0UVdzAkZ9bA0mlvJQpBQ6O
-	ikY/Z2xub4KdJwg1dPnDRzCbwNBZj6D2Cvfs3AuCWuMJ2pKFop0Wr4Xkwyrl5htDddbsz20ZQlC
-	7jkbVbz5KbMgtWo21tEK/3jw/AF8uNw3/f1YnC9ccek+2NsxRHhYm7Wwycyt+dGWAYWoSc9p8C1
-	U4lldgeTLJziZZnRZaLvO03HhWwUJ6nEFXqe2hBt4Gc373LloquM95IrVupSADlsrpBHfAVh5Oi
-	Vt7xTSW999+pTGkpv+2wa+4OSB+ayQFlWXP0zc8FoQCd+uy7UgODYHS0DZ398boMw9WcYSDSnmX
-	8qExuQpuxMCpRb+pSPHgw5riw3BsS1E+EsheEYCfVcp1L8+U9U8Tynn5Z2ZCLXoCoy0LieQOAbD
-	Nc8CqJwTB94OF6l2qFqhEerj0l1MtyJT60/pU+Tkr8EcB1OpeDySpWlwubkwfXAandQemjC3Adb
-	XF14YJBM2np020Mkr4bhVFMpkvZUOJyhj10S4hz2/ZHzaOiCk0JYBMZCa5BSPIunIpqn//W1OmY
-	u0viWiw20dDYO6DDlp8ou4wzPmUt7aLkxA4ZvDaYgu
-X-Received: by 2002:a05:600c:474a:b0:4bc:2f18:889f with SMTP id 5b1f17b1804b1-4bc2f188900mr29963195e9.6.1797000806343;
-        Fri, 11 Dec 2026 06:53:26 -0800 (PST)
+        bh=T5s0BRCTbDXuFvkMXJmK9g5YewolpFpBoZFwH9OARd4=;
+        b=CmRNys7km2Z7ZyF6zxYcFCP5AEkxvOoJWrwLihmUvRBX/veXck5Pp0FMnwdu3umPt7
+         1flGiZi6ILFpbo4W0rmwaDvMEQncOg9sawmgyn7qCUPXA7yafNoXa/RYnk57Wxt2WdSz
+         f9gMet9fre8CeFFmxYnGs94uSW0LZ3mOiffcfru1yf4gqK6Cmsrtrd/UxnkpPvAHCa5O
+         s5VcKElAT89fzfyl+khwmhseomAyDorN6dT3hXdKHdvKM4FlhxLfUPeNBNi/K2ogZ2+E
+         q10kootwSz42wlWLGDlfbxPDobLPZa2Nm4o9vPxyE2AOLZVoJb+oRwAHzr9G62MDOztS
+         81yA==
+X-Gm-Message-State: APuU4Z/U4m4e2tsoozFG/z2PcwMXZSjBmKZkOIxc20GzLNowD3vqo42l
+	YTZRi6uMjDElH9wCrW0JB/uyEI9xcDIbpcyDyHR3Pu2O7U+o5gT4NAakiuqaOg==
+X-Gm-Gg: AZFdTZeXxuszVh3yASSWzCAdDVNwKXG6+YCEyPbMfWWGjc7+K2hsbtCe+uuto4YYDxL
+	o+B989KpuXNLWw8QHGB9eXaS6PPNpKxsUxQBM1DG7Zg1jhHTmYS6UDvn3qrzC+xp37SdllvMhiH
+	EgpM0OCbfTkn6V1uPT5BzyP9R9TsC6QaOdqi4ktDPGWzjXHii9BkpkswpUXQ8EicmL17vhKFFEY
+	B/FRWxBoLAC0em8KsfdlVxuyQNutdc3/CA0BRFZxggrt7dl49k7GnikzlM9d+klNNu9WLBmXCcb
+	NrY1+8LAAwHi3E4OaJ2Kftg41zXaxPiJRqoQ/GKc/qrgrS3SPIgsPcrNlhRd15+7tauPmDqNljz
+	CgxKZ/mxkSySZF/77PtVtG9eFcUCCgRrEkvNsvQmKVeBku6ZRHNRH7tcnpkpVE/BRQSEblIljMw
+	5i2FGb/dv8mg3q8tad0MojjRmETyYIMlyO/u6lSUDxRIzFzjy8WRc2FT/hRng+t+effTz1jW0eX
+	1WVl6FVUfaHV1M/BYB05AjSEOWcGhv3hl8RK1ifK8rewsbBpnYT3hKtaMGHBlDu3gvAHlIVbCns
+	RaWySmlt052NLimKJ682NvTVeL1mfLhm+vmr40UBlA0uoYjMoNg2/g1WXR4k3//UKN9HuEi2418
+	H+nxtLiwuSGzsBIPB8/A6Bs3LmjdQnJ20spJtOOVvPJJtJfFCACIySECEnmWy3tX9PhXqiMgTQC
+	ZCQVIkv+6EO41/Z542H47fjzSLgIu6+JsxoEohQuc=
+X-Received: by 2002:a05:600c:1384:b0:4a3:12fb:1ef1 with SMTP id 5b1f17b1804b1-4bc27a40508mr54694605e9.29.1797000807387;
+        Fri, 11 Dec 2026 06:53:27 -0800 (PST)
 Received: from christian--20230123--2G7D3 ([62.35.114.108])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4a86fcsm55805835e9.10.2026.12.11.06.53.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4a86fcsm55805835e9.10.2026.12.11.06.53.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:53:25 -0800 (PST)
+        Fri, 11 Dec 2026 06:53:26 -0800 (PST)
 From: Christian Couder <christian.couder@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
@@ -90,9 +90,9 @@ Cc: Junio C Hamano <gitster@pobox.com>,
 	Ben Knoble <ben.knoble@gmail.com>,
 	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>,
 	Christian Couder <christian.couder@gmail.com>
-Subject: [PATCH v3 08/10] loose: remove now-unused repo-level map functions
-Date: Fri, 11 Dec 2026 15:53:10 +0100
-Message-ID: <20261211145301.1583113-20-christian.couder@gmail.com>
+Subject: [PATCH v3 09/10] loose: export loose_object_map_read()
+Date: Fri, 11 Dec 2026 15:53:11 +0100
+Message-ID: <20261211145301.1583113-21-christian.couder@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc0.56.gcff5349da8.dirty
 In-Reply-To: <20261211145301.1583113-12-christian.couder@gmail.com>
 References: <20261023072559.3204273-1-christian.couder@gmail.com>
@@ -108,83 +108,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since the previous commit, repo_oid_to_algop() looks up object ID
-mappings using odb_read_oid_map(), so repo_loose_object_map_oid() and
-repo_read_loose_object_map() are not used anymore. Reloading the loose
-object maps is now done by the "loose" source when it is asked to look
-up a mapping with ODB_READ_OID_MAP_RELOAD.
+loose_object_map_read() reads a "loose-object-idx" file at a given
+path and adds the mappings it contains to a `struct loose_object_map`,
+and optionally the compatibility object IDs to a `struct oidtree`
+cache. It doesn't need a loose source, so it could be used outside of
+"loose.c", for example by the code loading the loose object map of a
+loose source.
 
-Let's remove these functions.
+As we are going to move such code to "odb/source-loose.c" in the next
+commit, let's export loose_object_map_read(), and let's document it.
 
 Signed-off-by: Christian Couder <christian.couder@gmail.com>
 ---
- loose.c | 28 ----------------------------
- loose.h |  6 ------
- 2 files changed, 34 deletions(-)
+ loose.c |  6 +++---
+ loose.h | 13 +++++++++++++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/loose.c b/loose.c
-index 1f40eb4aa4..351bed5d09 100644
+index 351bed5d09..9e99b2f4f6 100644
 --- a/loose.c
 +++ b/loose.c
-@@ -161,18 +161,6 @@ int loose_object_map_add(struct loose_object_map *map,
- 		insert_oid_pair(map->to_storage, compat_oid, oid);
+@@ -65,9 +65,9 @@ static int insert_loose_map(struct loose_object_map *map,
+ 	return inserted;
  }
  
--int repo_read_loose_object_map(struct repository *repo)
--{
--	struct odb_source_files *files = odb_source_files_downcast(repo->objects->source);
--
--	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next) {
--		if (loose_object_map_load(dir->loose) < 0)
--			return -1;
--	}
--
--	return 0;
--}
--
- static int loose_object_map_write(const struct loose_object_map *loose_map, int fd)
+-static int loose_object_map_read(struct loose_object_map *map,
+-				 const char *path,
+-				 struct oidtree *cache)
++int loose_object_map_read(struct loose_object_map *map,
++			  const char *path,
++			  struct oidtree *cache)
  {
- 	kh_oid_map_t *map = loose_map->to_compat;
-@@ -243,22 +231,6 @@ int loose_object_map_append(struct repository *repo, const char *path,
- 	return -1;
- }
- 
--int repo_loose_object_map_oid(struct repository *repo,
--			      const struct object_id *src,
--			      const struct git_hash_algo *to,
--			      struct object_id *dest)
--{
--	struct odb_source_files *files = odb_source_files_downcast(repo->objects->source);
--
--	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next) {
--		if (!dir->loose->map)
--			continue;
--		if (!loose_object_map_lookup(dir->loose->map, src, to, dest))
--			return 0;
--	}
--	return -1;
--}
--
- void loose_object_map_clear(struct loose_object_map **map)
- {
- 	struct loose_object_map *m = *map;
+ 	struct strbuf buf = STRBUF_INIT;
+ 	FILE *fp;
 diff --git a/loose.h b/loose.h
-index 70e1487094..e0c7403e0e 100644
+index e0c7403e0e..4b9cb4de71 100644
 --- a/loose.h
 +++ b/loose.h
-@@ -51,12 +51,6 @@ int loose_object_map_append(struct repository *repo, const char *path,
- 			    const struct object_id *oid,
- 			    const struct object_id *compat_oid);
+@@ -3,6 +3,7 @@
  
--int repo_loose_object_map_oid(struct repository *repo,
--			      const struct object_id *src,
--			      const struct git_hash_algo *dest_algo,
--			      struct object_id *dest);
--int repo_read_loose_object_map(struct repository *repo);
--
+ #include "khash.h"
+ 
++struct oidtree;
+ struct repository;
+ struct odb_source_loose;
+ 
+@@ -17,6 +18,18 @@ void loose_object_map_init(struct loose_object_map **map,
+ 			   const struct git_hash_algo *storage_algo,
+ 			   const struct git_hash_algo *compat_algo);
+ void loose_object_map_clear(struct loose_object_map **map);
++
++/*
++ * Read the loose object index file at `path` and add the mappings it
++ * contains to `map`. If `cache` is not NULL, the compatibility object
++ * IDs of the newly added mappings are also inserted into it.
++ *
++ * A missing file is not an error. Returns 0 on success, -1 on error.
++ */
++int loose_object_map_read(struct loose_object_map *map,
++			  const char *path,
++			  struct oidtree *cache);
++
+ int loose_object_map_load(struct odb_source_loose *loose);
+ 
  /*
-  * Merge the mapping entries of the loose object index at `src` into the one at
-  * `dst`. The resulting mapping file is written atomically.
 -- 
 2.56.0
 
