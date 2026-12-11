@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003029;
-	b=AE+Saho2/8/xl7cDU7MaM1FbrZcjriSNVFwrBAaDI6x/wrpM7c0AsbkderqKyYv66dRy
-	 TiOWDg1tCmHySLGMYwxe9cSBL0VTTH/YmIVwibkK+NBaRllird2n+vN1nQ7jY4+yMBcKq
-	 MBBW3YWN0tlnovVYImyDI70WSeatVcFRCz+G2XkzlJSRptvpkSqRQd40lA3MIO9rqE2Oc
-	 HNMBzfKpshV5tgCANl7rqrcK+XAUlE9ArBJ8oWB9RkHB+N/0buP/k9RDmWZwRF5teOAf2
-	 zSO5ddGx0JbB9v/0eqxBq/2EJDD0ubS6tmdgWj/ciqJzKwDoyuIGkbztV1avAQoJaSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003029;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=ucZmGCzvIWk+C5USJqyChnvZFxIDsDE+STvEyNp1a+E=;
-	b=FcnizVSIS2J/wpENJctdAcZRQBs7a1GGJjvOi7qxNPAvepWMKC5ELIOGmiLTvDRE5Zz+
-	 d2GoE3BCcyJr2x2tq22Vj8wl1xZ3nxbOgH8i5ledSI6lzwHoAZcCrzmUeFFnh8lrgoMV5
-	 fFoF1RF4FprduKmjUG92ziH/B1sDpX0VchKDaiqXBgQ9/crb+BvdJCbNyIgMaUu8izpd2
-	 4ZYLProlRhesrwNUZv1yzabzhp6kv3FuwlkW+6AR3cYNdsUg6psxvwBezI9LXAxuYxoQ3
-	 3eb29AdKA/UicvqxVixpOs1fjFVJzlKJ84H8SpGVWj7ugqrtWnWCBWKRUxeatpdTRqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iotcl.com;
-	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b="Dgrvc/05";
-	arc=none smtp.remote-ip=91.218.175.55
-Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003724;
+	b=jkb4+axFhj0tyEpHv3V/dvaLd4y7K8dHZQCsRvNpTzDypS5pH/KnlIHDXkUOHaV2bkfZ
+	 7QV4bvYUxQ8Jbrh/ROCUzmyUG2/8sje0yeM6NgeGcZTBfNnnnq8l+GFAIbQHZ1CLnpHx1
+	 Vh80JjRqnX6/zaKblulGLiGeIB4cqKh3u6KK4X+zVuMjDh/VHX3rNE0dGu8bDO1BfjsSd
+	 gYmg+mkgaeU/+BMFS++4yCbxZYyrkZXr9Q5TsideZembaVPdCn1k9n0F2yUAvIOFpiYwC
+	 nEQTjkJQba7DRJ4pkAIRB2c+ALfS1GZAxQvJ6926pORoxCZ0vggcZkZWvquG7x/vA4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003724;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AaNYQ+BeiqUHrEM9h85NUz6gWiUgWk/tfBAI0+0upMY=;
+	b=oazs2yNT1a1bc/SWxOdNwp5djJb27B0KieOetGyK/9nbTBVzcLjzZYh4H+ACoWEoaflk
+	 nysEQN1GrA+9XuHVxfnzMJOlrEXZW5UXQpqh3G4Av1IAUY+l+vRh7OLhGUijmHrIZEKNq
+	 vN5ilq0RfnUFq0b1nUZZuPDSEwIx14Sykegqb/ZHEVale7dkfUzESe3YeozI6OVcqNp40
+	 L4MDjSzczgZ/iBMLsX/A48hxmOuw47Hf5AhRUHutLn0Xo/grWzzqz2ZvIQJO6nmXb7a/W
+	 cL09gTkRxRRA7Pt4auPeNIRUIXz1DFqmp/Hutinly1rPt4BlS9IILT/YkyPYEQdUHAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iRgTCJh9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C36606A335
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 15:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C36606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2407F606A31D
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 15:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2407F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=Dgrvc/05
-X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8i/a2mkLD7T+MW49+DOmGhSlaLHcqYIRM3RPCGcvK+0=;
- c=simple/simple; d=iotcl.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797003026; v=1; x=1797607826;
- b=Dgrvc/056o13d2JagD9uxDT2BT+ar+m3HBBI1TDTgDQvAeuLafBjzmUcFvBIkwGXE4hrV8+f
- XGDVTb2r8Gr0YVYdH+t/VjSk5sF0PoeDA9abde0f4nNFHzZlQvf/kiTY92yixd6m9nMTum+pwoE
- 5JXwXEUter5mluKP+k9DKx7A=
-X-Envelope-To: git@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id d4733c3068a9b49b;
-	Fri, 11 Dec 2026 15:30:25 +0000
-X-Mizu-Trace-ID: d4733c3068a9b49b
-X-Migadu-Flow: FLOW_OUT
-From: Toon Claes <toon@iotcl.com>
-To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
-Subject: Re: [PATCH 5/8] builtin/objects: introduce command to unpack objects
-In-Reply-To: <20261204-pks-objects-builtin-v1-5-155ec19bdbae@pks.im>
-References: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
- <20261204-pks-objects-builtin-v1-5-155ec19bdbae@pks.im>
-Date: Fri, 11 Dec 2026 16:30:19 +0100
-Message-ID: <87mrqbrg1g.fsf@dev.null.iotcl.com.invalid>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iRgTCJh9
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1091269c88.1
+        for <git@vger.kernel.org>; Fri, 11 Dec 2026 07:42:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797003723; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PllK1XiFFusvAak0KdlHOF5k4iRJbvB6ROrFQwuKi79ZgAVerF8F6WIXA8jgn9yUnk
+         MZFnOJFkBph4LbB3rvy1nfa2KliTN/ShI8jCBA81TstyWRMqAZqQ3QPp3ZnVxVXK0R8P
+         QGZYNq2jPsl06Kq71qvlbed71CswaUBnTNthKg7OQNdKkS6mcztt7HJEKmuKZW3p85gJ
+         0R448qsFpCC0tSaFya0st97zYbrgBIDCdzboKLo9gNNV46CeIp5lFoor8anFPXVAUhTO
+         MLL7aE/tICao6+HtbIota7D+O5KQhnHYSOP0LNZxXVWlA+lh1hsF0y7Bb9Ds1mYLajKX
+         26tA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AaNYQ+BeiqUHrEM9h85NUz6gWiUgWk/tfBAI0+0upMY=;
+        fh=yEH4wk8mPbm8ewA15qRpIcdcFQof0QfXnBeB1oM8eKc=;
+        b=ZseDv9x2h/4iY6T8U1gpJQxBWjFeGacUD58evBKV4AkUIHkL/TAMJBwuVXxp2g1ErC
+         ZpAWbuDyE3yRfoEV5EohWAzfI75DoFH/BS52b20f/1CU9dujMK9m3HOKLGD4KH1jRHSu
+         gjiiWWBXMMC/ygpb+piLi80W0bhrWkar7xLYLatMMAxYyAayKTQPzurv2el4c+gT8/1T
+         t9s1ahI62Yjddk5xuDX8mSHCRAuzw5oeyACSoYqPNTGFMcLSkKGmbiQ0NSyb+YlYxlu0
+         J6e4ZbCutcmt89AylWYszymqN5SAIJZMy8Lpu3Y9+MUyJh+yI1ZnemoAljUzr2ZvbuHh
+         Ix0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797003723; x=1797608523; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AaNYQ+BeiqUHrEM9h85NUz6gWiUgWk/tfBAI0+0upMY=;
+        b=iRgTCJh9uxebzjnPMq5LtA/qM6d8VM0Trzpb+5Su7Q/3gMRBComuaDQkQAKVWCbOMo
+         4/xcNi+hEX5j9I9u+y94cAiTCdARqaoeD3lybBf2VPmKMcK+CVdBDYrx7msdbjPZt+3z
+         Cn5GTuq+wHCKvOHATswEgIuLCUb+W6Ad5cY9jnC5PB357da8Z40oYjVQGuPdcIJtrfwB
+         FuWfXYuriM4yMP2n4An0Jj3kyxqlrO6VBLCBuXXfVJstHaPkCEVQomfbYiXswPFn95GC
+         nh/LI2LeNatR6buu1L8gmC0wivlYzjf+L4ATJQq9xRBDkenZ8D45beFTPdu6MVWoW2wI
+         hMzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003723; x=1797608523;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AaNYQ+BeiqUHrEM9h85NUz6gWiUgWk/tfBAI0+0upMY=;
+        b=jzQcliAJVJLP+FSN1rb1hfpRWyny+pmxwQ9sanARxwe//jHXdwmvaenPXC1dW9pDlZ
+         Auy703VQgtI9c6yjHfROx0l5c5MKKKzSTwPqm5Xnmzdnsrc4+NomI9NBFBgCp0LXzHTi
+         ds85MxCZMMoM50Sn4qQaXCbIpU33LObkPXNQmQp/e3XIooecl3YDrZEYQQty9O6QA6Aj
+         ykdlYQ7xQ+9szf6eOmJn28u0rnR0MjtmKx3eMV2yrPPM3vxoubr1/B3nG2OHeVEvkomx
+         54rQAB/iR/S9ZPAqWFCfgfpjP5sQenT9YkBG7LVIsHiuQ90mOyYqJYZrwae4bvCIOPbP
+         1vwQ==
+X-Gm-Message-State: APuU4Z+GC1ZhYanZ4IMML+7wl0UppFSfHNG4gkOxG0K1k0ZuaCD9+3xG
+	QCe14SO6lU3SaznYJTGEUv1jo3T0FiR+Vmfj4wSpGeLgpiKMQKSthmlPho7/Dfq0YqSVjrR3Cos
+	9yuY3E6zZoR2pk/dvoPpWF6BN33TPuPo=
+X-Gm-Gg: AZFdTZdIUooZLxhhAlq2AiUAIvYzgbOsxsdtGxBgtzE8oaWBsEwfcN8X5MkT5IXkAT3
+	W0hf3bfmP6ujp+XWnxhfJbwr4qj6dtXN0QmTXeYJd5/NsMUnxFm70BI1qvEV2WXzpXKGgIcLcBL
+	ehsaXhfixBAsT+VLtSedAoDIXzY3R6j/TC28NkhYoS0Pb3m1gLN+1KrKN20WS2akqgWs5EOFYHJ
+	DA+e5qkrlAMM3oNoxCXQFz9U/S3PemHzBqpGd9awtEwwrr1Jxfs2jF9P2I7i9RRZjtwyeufNp0e
+	uFCsmjueS0VWrjxDUuU+faspfkKLcN8tl/xsW1uJUwNDBJk9pktB1WzGyo3ZaggoVZfNR5+G8xq
+	WC+DTfRmIukk+GVKgeS3wXQxx7Qy7Ht617bGfoAxLlxW5vDJFCedqugJYegVE22SNfvgZNOjcbD
+	YcbFqP1wcmFFNh4f18DeOFZDx7oGKH+F0o3O+Bd3a42F5dk8enHLHAtPU/AdyFzTBArYAgkLseL
+	YUofFRjE1DKp29aakwweZSH
+X-Received: by 2002:a05:7022:3d0c:b0:1b5:3490:d715 with SMTP id
+ a92af1059eb24-1b614f1da2amr2862280c88.34.1797003722958; Fri, 11 Dec 2026
+ 07:42:02 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -63,476 +105,263 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261023072559.3204273-1-christian.couder@gmail.com>
+ <20261023072559.3204273-5-christian.couder@gmail.com> <178121e9-dd6a-4193-9f3b-d81754a6d448@gmail.com>
+In-Reply-To: <178121e9-dd6a-4193-9f3b-d81754a6d448@gmail.com>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Fri, 11 Dec 2026 16:41:49 +0100
+X-Gm-Features: Aa3M54paQyKMdKHmomKEGidbQJZKql1X-mlYoNDEgcu9oO1USiR7hmRwzwgx9SI
+Message-ID: <CAP8UFD2QqedmXaDLRVwdB++o5puyYX7GTdo4jj0GqChwnj9gqg@mail.gmail.com>
+Subject: Re: [PATCH v2 04/13] odb: implement interoperability functions
+To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
+	"brian m . carlson" <sandals@crustytoothpaste.net>, Patrick Steinhardt <ps@pks.im>, 
+	Elijah Newren <newren@gmail.com>, Jeff King <peff@peff.net>, 
+	Johannes Schindelin <Johannes.Schindelin@gmx.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Patrick Steinhardt <ps@pks.im> writes:
+On Thu, Nov 26, 2026 at 4:30=E2=80=AFPM Kaartic Sivaraam
+<kaartic.sivaraam@gmail.com> wrote:
 
-> Same as in the preceding commit, backends need to be able to ingest
-> packfiles regardless of whether or not they use packfiles on the storage
-> layer because we use those on the transport layer. There are two ways to
-> do that manually:
+> On 10/23/26 12:55, Christian Couder wrote:
+>  >
+> > diff --git a/odb.h b/odb.h
+> > index 0ccc47ee73..70af2c7c78 100644
+> > --- a/odb.h
+> > +++ b/odb.h
+> > @@ -2,6 +2,7 @@
+> >   #define ODB_H
+> >
+> >   #include "hashmap.h"
+> > +#include "loose.h"
 >
->   - The user can call git-unpack-objects(1) on the packfile, but that
->     command has the connotation that it will explode a packfile into
->     loose objects for the "files" backend. It's thus not an efficient
->     way to ingest large packfiles with many objects, and its semantics
->     are not a good fit for alternative object database backends.
->
->   - The user can use git-index-pack(1) and ensure that the packfile is
->     installed into the repository's objects directory. But of course,
->     this requires the user to know where the backend stores its packs in
->     the first place, if it even stores packs in the first place.
->
-> So neither of those two commands are a good fit to generically absorb a
-> packfile into an arbitrary object database backend.
->
-> Introduce a new `git objects unpack` subcommand that plugs this gap.
-> This subcommand is essentially a thin wrapper around an object database
-> transaction. Consequently, this is an all-or-nothing command: when the
-> packfile was ingested successfully then it will become visible after we
-> have committed the transaction. Otherwise, we'll discard the transaction
-> and none of the packfile's objects will be visible.
->
-> In contrast to git-unpack-objects(1), this also means that we won't
-> explode objects into loose objects. Ultimately though, it is up to the
-> backend to decide how exactly to store the objects, and the added docs
-> intentionally document this as implementation-defined.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  Documentation/git-objects.adoc |  34 ++++++
->  builtin/objects.c              |  67 ++++++++++++
->  t/meson.build                  |   1 +
->  t/t5381-objects-unpack.sh      | 237 +++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 339 insertions(+)
->
-> diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
-> index 32569627055..2795cb960c8 100644
-> --- a/Documentation/git-objects.adoc
-> +++ b/Documentation/git-objects.adoc
-> @@ -11,6 +11,7 @@ SYNOPSIS
->  git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
->  		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
->  		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-> +git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]
->  
->  DESCRIPTION
->  -----------
-> @@ -39,6 +40,17 @@ COMMANDS
->  With `--no-walk`, each line instead names a single object that shall be packed.
->  It is not valid to specify any edges in this case.
->  
-> +`unpack`::
-> +	Read a packfile from the standard input and write all of its objects
-> +	into the object database. The packfile may be thin, in which case the
-> +	objects it omits must already exist in the object database.
-> ++
-> +The objects only become available once the whole packfile has been processed
-> +successfully. If the command fails, none of the objects will have been
-> +written.
-> ++
-> +It is up to the backend to decide how the unpacked objects are stored.
-> +
->  OPTIONS
->  -------
->  
-> @@ -97,6 +109,28 @@ self-contained property.
->  	contains exactly those objects that the given revisions resolve to.
->  	Defaults to `--walk`.
->  
-> +The following options are understood by the `unpack` subcommand:
-> +
-> +`--verify`::
-> +	Verify that the objects contained in the packfile are well-formed and
-> +	that all objects they refer to exist, either in the packfile itself or
-> +	in the object database. If any of the objects is found to be malformed
-> +	or refers to a missing object the command fails and none of the objects
-> +	are written. By default, objects are not verified.
-> +
-> +`-n`::
-> +`--dry-run`::
-> +	Check the packfile without making any of its objects available in the
-> +	object database. The packfile is processed in the same way as it would
-> +	be without this option, including any checks requested via `--verify`,
-> +	so the command fails in the same situations. The backend may
-> +	temporarily store the objects while processing the packfile.
-> +
-> +`--max-input-size=<size>`::
-> +	Fail if the packfile is larger than _<size>_ bytes. The size may be
-> +	given with a `k`, `m` or `g` suffix. A value of `0`, which is the
-> +	default, means that there is no limit.
+> This looks weird. I suppose this is creating a dependency on the
+> specific loose backend just to pull in the value of OBJ_MAP_WRITE. It
+> doesn't seem sensible to me.
 
-In contrary to some other subcommands, this one doesn't have a
-`--progress` option. Is that on purpose?
+You are right, this was not needed, and has been removed from v3.
 
-> +
->  GIT
->  ---
->  Part of the linkgit:git[1] suite
-> diff --git a/builtin/objects.c b/builtin/objects.c
-> index fc2a9759da6..48b2198c8c4 100644
-> --- a/builtin/objects.c
-> +++ b/builtin/objects.c
-> @@ -5,6 +5,7 @@
->  #include "list-objects-filter-options.h"
->  #include "object-name.h"
->  #include "odb.h"
-> +#include "odb/transaction.h"
->  #include "oid-array.h"
->  #include "parse-options.h"
->  #include "replace-object.h"
-> @@ -15,6 +16,9 @@
->  	   "                 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]\n" \
->  	   "                 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>")
->  
-> +#define OBJECTS_UNPACK_USAGE \
-> +	N_("git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]")
-> +
->  static void read_pack_boundaries(struct repository *repo,
->  				 struct odb_generate_pack_options *opts)
->  {
-> @@ -179,6 +183,67 @@ static int cmd_objects_pack(int argc,
->  	return ret;
->  }
->  
-> +static int cmd_objects_unpack(int argc,
-> +			      const char **argv,
-> +			      const char *prefix,
-> +			      struct repository *repo)
-> +{
-> +	const char * const objects_unpack_usage[] = {
-> +		OBJECTS_UNPACK_USAGE,
-> +		NULL,
-> +	};
-> +	struct odb_transaction_write_pack_opts write_pack_opts = {
-> +		.fsck_msg_types = "",
-> +	};
-> +	int dry_run = 0;
-> +	struct option opts[] = {
-> +		OPT_BOOL(0, "verify", &write_pack_opts.fsck_objects,
-> +			 N_("whether to verify unpacked objects")),
-> +		OPT__DRY_RUN(&dry_run,
-> +			     N_("check the packfile without writing any objects")),
-> +		OPT_INTEGER(0, "max-input-size", &write_pack_opts.max_input_size,
-> +			    N_("maximum size of the packfile in bytes")),
-> +		OPT_END(),
-> +	};
-> +	struct strbuf errbuf = STRBUF_INIT;
-> +	struct odb_transaction *tx = NULL;
-> +	int ret;
-> +
-> +	argc = parse_options(argc, argv, prefix, opts, objects_unpack_usage, 0);
-> +	if (argc)
-> +		usage(_("command does not accept positional parameters"));
-> +
-> +	if (write_pack_opts.max_input_size < 0)
-> +		die(_("value for '%s' cannot be negative"), "--max-input-size");
-> +
-> +	ret = odb_transaction_begin(repo->objects, &tx, 0);
-> +	if (ret < 0)
-> +		goto out;
-> +
-> +	ret = odb_transaction_write_pack(tx, 0, &errbuf, &write_pack_opts);
-> +	if (ret < 0) {
-> +		error(_("could not unpack objects: %s"), errbuf.buf);
-> +		goto out;
-> +	}
-> +
-> +	/*
-> +	 * In dry-run mode we have fully ingested and checked the packfile by
-> +	 * now, but we never commit the transaction. Its objects are thus
-> +	 * discarded when the transaction is finalized.
-> +	 */
-> +	if (!dry_run) {
-> +		odb_transaction_commit_and_finalize_or_die(tx);
-> +		tx = NULL;
-> +	}
-> +
-> +	ret = 0;
-> +
-> +out:
-> +	odb_transaction_finalize(tx);
-> +	strbuf_release(&errbuf);
-> +	return ret;
-> +}
-> +
->  int cmd_objects(int argc,
->  		const char **argv,
->  		const char *prefix,
-> @@ -186,11 +251,13 @@ int cmd_objects(int argc,
->  {
->  	const char * const objects_usage[] = {
->  		OBJECTS_PACK_USAGE,
-> +		OBJECTS_UNPACK_USAGE,
->  		NULL,
->  	};
->  	parse_opt_subcommand_fn *fn = NULL;
->  	struct option opts[] = {
->  		OPT_SUBCOMMAND("pack", &fn, cmd_objects_pack),
-> +		OPT_SUBCOMMAND("unpack", &fn, cmd_objects_unpack),
->  		OPT_END(),
->  	};
->  
-> diff --git a/t/meson.build b/t/meson.build
-> index 7e270f8457c..1facb8268dc 100644
-> --- a/t/meson.build
-> +++ b/t/meson.build
-> @@ -648,6 +648,7 @@ integration_tests = [
->    't5335-compact-multi-pack-index.sh',
->    't5351-unpack-large-objects.sh',
->    't5380-objects-pack.sh',
-> +  't5381-objects-unpack.sh',
->    't5400-send-pack.sh',
->    't5401-update-hooks.sh',
->    't5402-post-merge-hook.sh',
-> diff --git a/t/t5381-objects-unpack.sh b/t/t5381-objects-unpack.sh
-> new file mode 100755
-> index 00000000000..cc342208603
-> --- /dev/null
-> +++ b/t/t5381-objects-unpack.sh
-> @@ -0,0 +1,237 @@
-> +#!/bin/sh
-> +
-> +test_description='git objects unpack'
-> +
-> +. ./test-lib.sh
-> +
-> +list_all_objects () {
-> +	git -C "$1" cat-file --batch-all-objects --batch-check="%(objectname)"
-> +}
-> +
-> +test_expect_success 'setup' '
-> +	git init src &&
-> +	(
-> +		cd src &&
-> +
-> +		test_seq 1 1000 >file &&
-> +		git add file &&
-> +		git commit -m base &&
-> +		git tag base &&
-> +
-> +		echo 1001 >>file &&
-> +		git add file &&
-> +		git commit -m tip &&
-> +		git tag tip &&
-> +
-> +		git rev-list --objects --no-object-names base >objects.raw &&
-> +		sort <objects.raw >../base.objects &&
-> +		git rev-list --objects --no-object-names tip >objects.raw &&
-> +		sort <objects.raw >../tip.objects &&
-> +
-> +		git objects pack >../base.pack <<-\EOF &&
-> +		base
-> +		EOF
-> +
-> +		git objects pack >../tip.pack <<-\EOF &&
-> +		tip
-> +		EOF
-> +
-> +		git objects pack >../incomplete.pack <<-\EOF &&
-> +		tip
-> +		^base
-> +		EOF
-> +
-> +		git objects pack --thin >../thin.pack <<-\EOF &&
-> +		tip
-> +		^base
-> +		EOF
-> +		test_must_fail git index-pack --stdin <../thin.pack &&
-> +
-> +		tree=$(git rev-parse "tip^{tree}") &&
-> +		cat >malformed-commit <<-EOF &&
-> +		tree $tree
-> +
-> +		This commit is missing its author and committer.
-> +		EOF
-> +		malformed=$(git hash-object -t commit -w --literally malformed-commit) &&
-> +		echo "$malformed" >../malformed.oid &&
-> +		git objects pack --progress=none >../malformed.pack <<-EOF
-> +		$malformed
-> +		EOF
-> +	)
-> +'
-> +
-> +test_expect_success 'positional parameters cause an error' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_expect_code 129 git -C repo objects unpack tip.pack 2>err <tip.pack &&
-> +	test_grep "does not accept positional parameters" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack with empty input fails' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_must_fail git -C repo objects unpack </dev/null 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack with garbage input fails' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	echo "this is not a packfile" >garbage.pack &&
-> +	test_must_fail git -C repo objects unpack <garbage.pack 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack with truncated pack fails' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_copy_bytes $(($(test_file_size tip.pack) / 2)) <tip.pack >repo/truncated.pack &&
-> +	test_must_fail git -C repo objects unpack <repo/truncated.pack 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack into empty repository' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <tip.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual &&
-> +	git -C src cat-file blob tip:file >expect &&
-> +	git -C repo cat-file blob "$(git -C src rev-parse tip:file)" >actual &&
-> +	test_cmp expect actual
-> +'
-> +
-> +test_expect_success 'unpack adds to already-existing objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <base.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp base.objects actual &&
-> +	git -C repo objects unpack <tip.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual
-> +'
-> +
-> +test_expect_success 'unpack of already-existing objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <tip.pack &&
-> +	git -C repo objects unpack <tip.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual
-> +'
-> +
-> +test_expect_success 'unpack completes thin pack' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <base.pack &&
-> +	git -C repo objects unpack <thin.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual &&
-> +	git -C src cat-file blob tip:file >expect &&
-> +	git -C repo cat-file blob "$(git -C src rev-parse tip:file)" >actual &&
-> +	test_cmp expect actual
-> +'
-> +
-> +test_expect_success 'unpack of thin pack with missing base fails' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_must_fail git -C repo objects unpack <thin.pack 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack accepts malformed objects by default' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <malformed.pack &&
-> +	git -C repo cat-file -e "$(cat malformed.oid)"
-> +'
-> +
-> +test_expect_success 'unpack --verify rejects malformed objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_must_fail git -C repo objects unpack --verify <malformed.pack 2>err &&
-> +	test_grep "missingAuthor" err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack --verify accepts well-formed objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack --verify <tip.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual
-> +'
-> +
-> +test_expect_success 'unpack --verify rejects objects with missing links' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_must_fail git -C repo objects unpack --verify <incomplete.pack 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack --dry-run does not write objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	find repo -type f | sort >files.before &&
-> +	git -C repo objects unpack --dry-run <tip.pack &&
-> +	find repo -type f | sort >files.after &&
-> +	test_cmp files.before files.after
-> +'
-> +
-> +test_expect_success 'unpack --dry-run does not change already-existing objects' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	git -C repo objects unpack <base.pack &&
-> +	find repo -type f | sort >files.before &&
-> +	git -C repo objects unpack --dry-run <thin.pack &&
-> +	find repo -type f | sort >files.after &&
-> +	test_cmp files.before files.after
-> +'
-> +
-> +test_expect_success 'unpack --dry-run with truncated pack fails' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	test_copy_bytes $(($(test_file_size tip.pack) / 2)) <tip.pack >repo/truncated.pack &&
-> +	test_must_fail git -C repo objects unpack --dry-run <repo/truncated.pack 2>err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack --max-input-size rejects packs exceeding the limit' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	size=$(test_file_size tip.pack) &&
-> +	test_must_fail git -C repo objects unpack --max-input-size=$((size - 1)) <tip.pack 2>err &&
-> +	test_grep "pack exceeds maximum allowed size" err &&
-> +	test_grep "could not unpack objects" err &&
-> +	list_all_objects repo >actual &&
-> +	test_must_be_empty actual
-> +'
-> +
-> +test_expect_success 'unpack --max-input-size accepts packs within the limit' '
-> +	test_when_finished "rm -rf repo" &&
-> +	git init repo &&
-> +	size=$(test_file_size tip.pack) &&
-> +	git -C repo objects unpack --max-input-size=$size <tip.pack &&
-> +	list_all_objects repo >actual &&
-> +	test_cmp tip.objects actual
-> +'
-> +
-> +test_done
+> > +enum odb_write_oid_map_flags {
+> > +     /*
+> > +      * Serialize this data to disk instead of persisting it only in m=
+emory.
+> > +      */
+> > +     ODB_WRITE_OID_MAP_WRITE =3D OBJ_MAP_WRITE,
+> > +};
+> > +
 >
-> -- 
-> 2.98.0.rc0.245.g55e557da3a.dirty
+> Could we turn this into something like:
 >
+>    ODB_WRITE_OID_MAP_WRITE =3D (1 << 0).
+>
+> ... and make loose backend derive its value from this one as it needs?
 
--- 
-Laters,
-Toon
+Yeah, that's better. In v3, ODB_WRITE_OID_MAP_WRITE is defined as (1
+<< 0), and "odb.h" doesn't #include "loose.h" anymore.
+
+It actually went a bit further, as OBJ_MAP_WRITE doesn't exist anymore
+in v3. v2's "loose: add a flag to control whether we write mapped
+OIDs" patch has been dropped, and the code adding a mapping to a loose
+source has been moved into a new static loose_add_oid_map() function
+in "odb/source-loose.c". That function directly takes an `enum
+odb_write_oid_map_flags flags` argument, so there is nothing left to
+derive in the loose backend.
+
+See patch 6/10 in v3:
+
+https://lore.kernel.org/git/20261211145301.1583113-18-christian.couder@gmai=
+l.com/
+
+Thanks.
+
+> > diff --git a/odb/source-files.c b/odb/source-files.c
+> > index 455f409db0..4f4f7f1f87 100644
+> > --- a/odb/source-files.c
+> > +++ b/odb/source-files.c
+> > @@ -6,6 +6,7 @@
+> >   #include "gettext.h"
+> >   #include "hex.h"
+> >   #include "lockfile.h"
+> > +#include "loose.h"
+>
+> I guess this is not necessary actually. Can we drop it?
+
+Yeah, this was not necessary and has been dropped.
+
+> >   #include "object-file.h"
+> >   #include "odb.h"
+> >   #include "odb/source.h"
+> > @@ -1234,6 +1235,41 @@ struct odb_files_dir *odb_source_files_find_dir(=
+struct object_database *odb, con
+> >       return dir;
+> >   }
+> >
+> > +static int odb_source_files_map_oid(struct odb_source *source,
+> > +                                 const struct object_id *src,
+> > +                                 const struct git_hash_algo *to,
+> > +                                 struct object_id *dest,
+> > +                                 enum odb_map_oid_flags flags)
+> > +{
+> > +     struct odb_source_files *files =3D odb_source_files_downcast(sour=
+ce);
+> > +
+> > +     for (struct odb_files_dir *dir =3D files->dirs; dir; dir =3D dir-=
+>next) {
+> > +             int ret;
+> > +
+> > +             ret =3D odb_source_map_oid(&dir->loose->base, src, to, de=
+st, flags);
+> > +             if (ret !=3D -1)
+> > +                     return ret;
+> > +             ret =3D odb_source_map_oid(&dir->packed->base, src, to, d=
+est, flags);
+> > +             if (ret !=3D -1)
+> > +                     return ret;
+> > +             ret =3D odb_source_map_oid(&dir->loose->base, src, to, de=
+st,
+> > +                                      flags | ODB_MAP_OID_RELOAD);
+>
+> This reloading the map per directory seems like a change in behaviour
+> when we take the next patch into account. Previously, we reloaded after
+> looking up every directory once. Is this change intentional?
+>
+> Also, there's another problem. If the caller passes ODB_MAP_OID_RELOAD
+> themsevles, the first loose lookup reloads, and then the third reloads
+> again.
+
+This has been changed to first look up in all directories, and only
+then reload the loose maps. Thanks.
+
+By the way, I have started working on a separate series to standardize
+the different pieces of code that do such lookups and reloads. I hope
+to send it soon after this series is merged.
+
+> > +             if (ret !=3D -1)
+> > +                     return ret;
+> > +     }
+> > +
+> > +     return -1;
+> > +}
+> > +
+> > +static inline int odb_source_files_write_oid_map(struct odb_source *so=
+urce,
+> > +                                              const struct object_id *=
+oid,
+> > +                                              const struct object_id *=
+compat_oid,
+> > +                                              enum odb_write_oid_map_f=
+lags flags)
+> > +{
+>
+> Nit: static inline does nothing on a function whose only use is having
+> its address stored in a vtable. That applies to the files, loose and
+> packed write callbacks. The map callbacks right next to them are plain
+> static, so make these match.
+
+Right, `inline` has been removed in v3 for such functions.
+
+> > diff --git a/odb/source-packed.c b/odb/source-packed.c
+> > index 2226fbd313..ee1edfdb2b 100644
+> > --- a/odb/source-packed.c
+> > +++ b/odb/source-packed.c
+> > @@ -863,6 +863,23 @@ static void odb_source_packed_close(struct odb_sou=
+rce *source)
+> >       packed->midx =3D NULL;
+> >   }
+> >
+> > +static int odb_source_packed_map_oid(struct odb_source *source UNUSED,
+> > +                                  const struct object_id *src UNUSED,
+> > +                                  const struct git_hash_algo *to UNUSE=
+D,
+> > +                                  struct object_id *dest UNUSED,
+> > +                                  enum odb_map_oid_flags flags UNUSED)
+> > +{
+> > +     return -1;
+> > +}
+> > +
+> > +static inline int odb_source_packed_write_oid_map(struct odb_source *s=
+ource UNUSED,
+> > +                                               const struct object_id =
+*oid UNUSED,
+> > +                                               const struct object_id =
+*compat_oid UNUSED,
+> > +                                               enum odb_write_oid_map_=
+flags flags UNUSED)
+> > +{
+> > +     return -1;
+>
+> The commit message says packed sources "don't write any information",
+> meaning the write is deliberately a no-op. Returning -1 means "error" by
+> the contract in odb/source.h. Nothing reaches it today, because the
+> files backend only writes to the loose source. Still, it should either
+> return 0 or carry a BUG()/comment saying it must not be called.
+
+This has been changed to something like:
+
+return error(_(...));
+
+to match what the other unsupported write callbacks do.
+
+> > diff --git a/odb/source.h b/odb/source.h
+> > index 1867347dfc..e1f01359ce 100644
+> > --- a/odb/source.h
+> > +++ b/odb/source.h
+> > @@ -300,6 +300,42 @@ struct odb_source {
+> >        */
+> >       int (*fsck)(struct odb_source *source,
+> >                   struct odb_fsck_options *options);
+> > +
+> > +     /*
+> > +      * This callback is expected to provide the mapping of an object =
+from
+> > +      * the algorithm specified in src to the algorithm specified in t=
+o,
+> > +      * leaving the result in dest.  flags is a combination of `enum
+> > +      * odb_map_oid_flags` values: with ODB_MAP_OID_RELOAD, the source=
+ should
+> > +      * reload its mapping data before the lookup, as another process =
+may
+> > +      * have written new mappings in the meantime.
+> > +      *
+> > +      * The algo field in src must point to a valid algorithm (specifi=
+cally,
+> > +      * it must not be zero).  to must likewise point to a valid algor=
+ithm;
+> > +      * it must be non-NULL.
+> > +      *
+>
+> Nit: algo is an index, not a pointer. "must be set to a valid algorithm"
+> would be accurate.
+
+This has been improved in v3.
+
+> > +      * The callback is expected to return 0 on success, -1 if the obj=
+ect is
+> > +      * not found, and a different negative error code on error.
+> > +      */
+> > +     int (*map_oid)(struct odb_source *source, const struct object_id =
+*src,
+> > +                    const struct git_hash_algo *to, struct object_id *=
+dest,
+> > +                    enum odb_map_oid_flags flags);
+> > +
+>  > [ ... snip ... ]
+>  >
+> > +static inline int odb_source_map_oid(struct odb_source *source,
+> > +                                 const struct object_id *src,
+> > +                                 const struct git_hash_algo *to,
+> > +                                 struct object_id *dest,
+> > +                                 int flags)> +
+> > ...
+> > +static inline int odb_source_write_oid_map(struct odb_source *source,
+> > +                                        const struct object_id *oid,
+> > +                                        const struct object_id *compat=
+_oid,
+> > +                                        int flags)
+>
+> Nit: both new wrappers in odb/source.h take int flags. The callbacks
+> they call take the enum, and so does every other wrapper in that file,
+> like count_objects and write_object. Use the enum types here too.
+
+Yeah, enum types are used in v3. Thanks.
