@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951882;
-	b=Y7Ds4G9H8DSXBL2gchI1H/uV8JwKzDIePOFPejSZ0pfKR+cF4Qr2Gu9E0MGnvLF8LqG4
-	 s2Mb9ySCzYdpzgpwXxylPjr0pf81NjsHLVPrVrjUU+sxp+yZzaqLpu1b2xmlVuBz5oTvO
-	 h/0jHTI441j8saQVZ+BKsKVNNRxy/o9WWblMUVRO4kXylcnwtPk3YSEIsdvDqQIuWZZjJ
-	 DGt1YLzYf7flcXWX7VaMP/K2PGJ3/W7XqkxZRnLA8Prlwr1IalEQvRjXEjuefxYSyz0+k
-	 Qd8xRs1ls6Hgl7Dk1aiPv/a6RKWx6CO4GZ2qBhQmFHPaDyBR5RXtOoLENLo6z5+72tg==
+	t=1796953567;
+	b=j2eJBcZIHpTbGIz6ohcrZE1p1WFWVD6fUf+UITmJ/P6HOIPck6CrXF9zP1idiblhk+Qm
+	 7bUjoIbD6rDto/wgu2GZe/A43vvK1Fg8JNpHZIT2CrsATe0NCpovRyL2k8/9pq4p+n8GC
+	 RnkyJOeqq58yxntMBdD+6wWBXKWuQT51HVWY8JutNYMUBJHRQhL8WSrLIt0+iQuxw9VSS
+	 INwXZBAogRzNaH46t9Ax4qj/vRZtPG56ZxDtdosUmOsg6gH+qMxjWPxzVcuwhjCm8fnbD
+	 XY6ILU83ZvlBXOcYxyQHDrBlRxAJwLwkCnGoMCexOCgLKEYNXLYj2X08cymjHMX986w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953567;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=FXKGfKjl16c+Ua968ykyOkQe2/x4C+VUCi1q3t9/Mw8=;
-	b=WMWy4IDyg9yNpaqVpNvX08an1do8p23XpJID8/CRNmOj3q6A2KUzV9cPvhMHA6RNva30
-	 uQy94iHB35/Eu9Vs3RlQQSuxZtPnvxf6iDiKO12Py6PgXg+xCDd8tLL2b/vHS6NN7Hmup
-	 Fi4wCClM9WAgm8Ph3t0d1oaDuzvUioIy9CzX1c0G1oIvF1ewHOzv4QiwGzzttrP6aoJqa
-	 GNNoH3HUYFnH4WR5gs5eQMGUj0ZwnJuZa+Lmm5SBsrJ+le+LKhGedidkwqwlfi5AgeagR
-	 pJn9+a7s6NxZRIHo53yx6EoU4OZ2EHe/1db4ZoJgOHDNyrcaKDb+3uuQnntEmuXviqg==
+	bh=uKGILUaKymXmv/Qob8WjrvKQPtGGRr7mBisuDMw8iIA=;
+	b=Gp4dMThTDQUSa04Th9WH6RFa9+drGNup0Y/1dHo7qJRYQoEHTG2wHuEgIWQXq4WoXiOt
+	 zaGGwDzW7FEX7p/BGr9MmuOgYAdSokonr0nMFDC/kAEzOZSEVzeF5vS46brI/5rr9HMkB
+	 2iT4/vh5xGmMJ+2ymfZ4uHi3fg1UWOQexerG+wfTZGjkhcsp0CfW4K9lAnH8NoR0429/N
+	 QAvIGK/X3XfpdRk6vKyyGo9UwQObdQOY3C6krE3tYIPjgo5s/TYlbZfg5Gz4eBdlmRVpb
+	 5JjJrKTaZjIGRGwbrkASrjd/Rxn8rEZKTESL3DKaSKzP3PbrpzsxB+cpWUHZ64z92GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EuKmtWNx;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KtyRC39U;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="YhPft/jd";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3czJYmC;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF84E606A31A
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 01:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF84E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221FB606A31D
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 01:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221FB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EuKmtWNx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KtyRC39U
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=YhPft/jd;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3czJYmC
 Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id ABF251400116
-	for <git@vger.kernel.org>; Thu, 10 Dec 2026 20:18:00 -0500 (EST)
+	by mailfout.phl.internal (Postfix) with ESMTP id 566D3EC0359
+	for <git@vger.kernel.org>; Thu, 10 Dec 2026 20:46:06 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Thu, 10 Dec 2026 20:18:00 -0500
+  by phl-compute-03.internal (MEProxy); Thu, 10 Dec 2026 20:46:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796951880; x=1797038280; bh=FXKGfKjl16
-	c+Ua968ykyOkQe2/x4C+VUCi1q3t9/Mw8=; b=EuKmtWNxNjLL7pE6Eo/1V7elaj
-	SrLb7PZLSJENv2HrUQA8GDLrS5yN3VKQluJgfpDcEsjF8WnHgzViRf9igYgWL1iH
-	holwgBHzhShZmc0oIF5WQWojIxEcQiPVMxUQKgs7eeoNhJGFXKklisev79KukEMo
-	XcPSpncmxdrLqP4dg994rufEGvwqo0oGLObvmiO4XypXsZcMQqM6nNx7+sfyDWGi
-	4oZg6/Jf/oH34aJ53F14lwOEwK37YoTAZYk/WIeh6njxaYuAIEU6ChI9Tklu/Rlk
-	xlZ2+zIwfcRrUVfBQQiMLC5UnLN2tTZxBqQ7zBKiiqd5PSPSCLU5N/YlZI7Q==
+	:subject:to:to; s=fm3; t=1796953566; x=1797039966; bh=uKGILUaKym
+	Xmv/Qob8WjrvKQPtGGRr7mBisuDMw8iIA=; b=YhPft/jdLnkUfVPUMXXMAep+qO
+	fSXoQs8HSs7zObBz8aWyhG2As8xZNivgYvEDUbdAr6qGbv62k4nvt+zmpWiTj8fE
+	13s7psWaMkO+Z+Zuj0+A4vDKu7b+BGhdVF/7VtijNZ+tyPVRFYMJaz4Jp8Dyj7Pc
+	s09jmBK823eS6QobZE1RweL+g1s8Hg0IQdMH9dE3eCZERACkabXtR5o5wcSwK7lH
+	aY7giX1T+SVKTnQOIYyHvqYxtLq01n4JPo0U6A9ygXeX0hh5KTaGxuEs6bl6HbuA
+	gt89jWpHgNRCtRQrpr2qUKee9zEf/R5USHGtAJINVsl1548miQ6YE/9GDCOg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796951880; x=1797038280; bh=FXKGfKjl16c+Ua968ykyOkQe2/x4C+VUCi1
-	q3t9/Mw8=; b=KtyRC39UxqAGHERXfm4ZwP80HjyzTyivGZRcO9NFsKw1YulTkvi
-	t9HSAOGmSqGr4F7zP7kN+uq4doQSDkdaRWrs5MwODh+hpWMdcrDvHTfH1CQwqvPi
-	rfOrFLGRuROnKe0aZwOrs6WdEwsO6GISTIiwvi0cWyqqbHDp1a5iXY2Ma9kY54l7
-	E8oJ44slCPuqD+LAmhUeJueioTpdwurdF6ne9kCOZAqQ3dTnF1jeP3sIg4g5Kv8N
-	CUt0rdOSiqXD6SmjlyncBFpViG/AEtBvmhcDWeSZhytdTmCMutJBhnOYPGoeJvQc
-	sq5hCfIKU0T5f7MKeCQketm48F3GQ1bMo5A==
+	1796953566; x=1797039966; bh=uKGILUaKymXmv/Qob8WjrvKQPtGGRr7mBis
+	uDMw8iIA=; b=j3czJYmCEljhxZeK8PCEfeEisfw1U39VWizQWRMqj61QurW8Mbm
+	UDB8U9y5TAHi2k7SPvqpePVYfJ99p85ZCY/5CzGB+0gyHRNly7hF6Sj/8qbz016Y
+	upXCkVyR9lCFQcdQcPjvtefRV4fGi7DZZgXWryOc0YNt9fdBk4wu3EGDKzz0y3hp
+	ZzCqHRIkAvHtGJsm+FEXj6mcm4NnziAHxTjNpCUE7FBeL7LEVRmVXpnqcbsXdEvf
+	buP82eWtSFZXDD1zgA/qNLD7WxLeE8g6jwzWJxdqbBg3MBC/DESVhblHMyBkPLmH
+	1F9toJfc2N6gi5d+hddziQPTWHz41oL3bSA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796951880; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1796953566; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:PlF1QcycmnhMn5Mp6/rJ/Cscw3Pbio4ebfbeCP5SbSwnHar
-	iIRLGFRBdM8f+hykuHN2C01jUD64imB9aapyaA7yfQ74sKGddJ001mFEdO2F+xdW
-	8FEg+HujGomTyIGk2mzB+NgRwGe0Y7pODtHwrpXq3V2r/2U1w+3S/xclSPMvgnQb
-	XqZpXumPfmlYiemFIgpciwyFfbuMsyTX/aH/WVvHCrzVT+cDMqyGUwC+c4yNPzO3
-	zApsd16vxDRdRm6JUlFJs5AxRX8xs6GzBKhRJbdN8FTvi9evrMRqJ5o7E8D01VMb
-	5AXvNkWuix9fTueE1ssnkWXRa9UuYuzQ7ES2zVg==;
+	s=fm3:rsa-sha256:qfRyB7k79qRxBOSygmaCMsaje+E3ijfII5OaAmKUUU/7kEi
+	GG12k91U4sAesxiUdmofCECaXOzEnFkIV6tAQH2lS/cy7nlKLh6BPHimcN93Yo9z
+	LMIab1jXjZtU3R30HmisSgy/pt7O704oB2qshTNyJ6f6vxMBcq/RhFwUdt+0RSCY
+	gLwE1glLATIOw7KAKZrAZLKsFBsyVK/vUrko0wJ2Vece65K2GZZjrTtUk9IsbhLg
+	5jHL6AwxS6xSgceHrgTOp1O5tG55xbdM02QZa4w5qYD0KKJWLmxJHsJVaN5nG0rw
+	d5rmNSr6dXIP1jx7iWhjA8kNpEEFNRq1BvUPT9Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Jpt9lHCRap5iwnJSwVRJs0BsBlBAS6l7uQM/So9jYx0=:2A/xUy85SWV/B+BpAODwxoF8kDYw8uO70T+nLxyQ9W4=;
-X-ME-Sender: <xms:SE8baygjGWmbMUMV9Ps3tCOpq87zvR-oEbn6Txo6oLs7GwQEAmdN-Q>
-    <xme:SE8ba6CoWNHlHcZ34OZgQLlrYSld3xIDzPGR_Vy3F3PTkHCbcLzDkbU5TUkbcJo-P
-    g23OSMZQ5yV1mF8tGTzZxVwy1FLs1Y5Lcs9vrzfKxfHPgTCKyr-bw>
-X-ME-Received: <xmr:SE8ba_GZqWvM2MAnGJgKmefMDZ8ODKURCPKhTLru57eRIWw4I3SXjeV1tuVKRpb9-T5AqHA_EdHPlFJI8ulGzOEdqbUQRVn0CJpK>
-X-ME-Proxy-Cause: dmFkZTEV6DHB4Ck/4fGM7fH5Upfqes1pMGhYkXF+ayJetn0V5GGb/3RkMTEKVz0HfXxiC8
-    uYWT2HrWJ+Gwl1LDjns+pp6XGI8ulMBEqYMf6woJkF0VRSujAd+HNMWxB04O+tjUaLpWAC
-    r1X9GeifLNF5qhfGplKsDuLvaVdlnwod5DgGpRJ5c4ERpEpP6kQxh1od78Fp6eXPHBfakk
-    04dkSL4P4X5XCNUsNJjQd4dzGLk/drxdPc076jiwYMNYIdNbvKNN2rdV4AX+B1kGtC/jqu
-    Ni0PoKb569MxYAycL7nJTWsUKUEOdFbFVAeIh9TNPhsdCUUTNIwsJgRBGGbo3kvhq1qSJL
-    mSdprP+8cEicDnjYxHcokw631VhUF6wuVtnpeA/vFarOLh/skoRRf3wRu0+EHff+iSIPJB
-    QLQXo14tsseS0WAPEngphMzw3gVrJc0MQejzWs3K/dCrqLMaYOzKg4RROWmsz79u4zXAEU
-    kXYQK8NazHx0OgE9H4ftCRV45UJcfoAFe1tTGduqMO43GlbkMaSRu9arC/KC+SWswd1PxK
-    a9TbXBPteKdmhoGpP7emXPZEw/a8bfEutQ3AQNxRt2wxgoddEgzIjPh6ZJ7d4lCRrexdlm
-    2L5f1H6up+7gki/GgYxM4XxTTETRrXLl4A5tN/DFQSbjhycFfruztCk/9zXg
-X-ME-Proxy: <xmx:SE8ba6If0fjGi0VJUnJEMRn05zkGAAo23HYg8bC11PaHJZV6Mf0FKw>
-    <xmx:SE8ba7k5DyZ71Yo4cbclQ4bDhILuMdhlmHWNMGp22p_b38fLjIRr0g>
-    <xmx:SE8ba6QXetUXflGtvhH2ckxeqhWMJ2gOOwDWUJS8ezjUhtCiqJtfsw>
-    <xmx:SE8ba1J8VCHXWifpCmsg9bjuszlvyYJt0mg6GKG1CKVmp6mT2JvCNw>
-    <xmx:SE8ba2k3BU5WdK3ALGSiAzOpKOVRkT6BpG5gsSXu8BVbaGCe1zSQs16N>
+Message-Instance: m=1; h=sha256:VuLxONZTpF8fAxru18owFHDxGFO0DHWZTedBXkHGgY8=:HrbG6OXUUGQe9TnjjQ2BFDmpmNrnjc4ZWDcxFJX5BDA=;
+X-ME-Sender: <xms:3lUba12JFsTkybBK4OwJW2D75xwTofEPgk9S6xAYXXLsre7wDV6EAg>
+    <xme:3lUbazHL7Gfj8DULvZphhtcY5o4zhKCZ0O_9-5ndVHef847-LdpVOkML8HffpEh5T
+    -_-jGNOdzSZSj2vD7wXG1HisHI8Dw7IDgef_FJQRXBF4ZfpUWqVCQ>
+X-ME-Received: <xmr:3lUba66XdjvND6L4c4eC6RAa6N6B6obMOI40QNklimxoMy-RJX3-mDrjXKyTq1TsLhH6uIlnJlEK5QOtWL5xmbHFNIEPkZKheXS9>
+X-ME-Proxy-Cause: dmFkZTEAp+Bi2hsUxVRE3NQrypT7pgkcNzIT4Va7JRZXvPzEKR9w8tglusXGT/jG4jSHDS
+    Tr1Afm+b+MeSGsaW9Ca/4lMcTdLU3l6+LC6a1RRkwkNXDN0RHZxoKJYXPKZFEpJhNzZPvG
+    kcYmDRv3j7E9tdJF47G5ysO7zgQx1GSmZ+b4V5gvUSm+Qg3iZ8AyfBkbVOxvqgjGX/AVcr
+    F0nirbgaOnTNIE7X95F0NP8F6OKuJl1OhGrYIcii32tNGoCZtuBCEeM2JtRyluOlvX0QeU
+    xeevLuDavpBOE8/dVJ9ZoTKDnpSMR4HYODox/sLDLaWIVlhviWp2bzXD2UQu8dHXwLRtR8
+    xBjdrgH78Xv/jhi8VZdtux5/tKCoqdnbDcirT9hEjIKwZFgUwQXRZSPnuQRafxYbzf8GyM
+    eN+Nq9VA3tmiVoSfTMQHmFQ1H70TkGp1JwlbxuJ2CPRJm9RXwAP7GB3N7/asuU1D0YoAqg
+    n0ogniVGrsvRa2Ytwmerk5bxDkqtnehAMLAa3Ao3x5GiAXnBD8uih8efxWmCMMFMz3Qirl
+    QPTo/u6lp4R+V6G+rmmxRwm+C5pjzIQQ5lY+sgMgGC18itP/tQZEKnJ1VjP4QtR7Fyrl/E
+    rkihp/ZD6rK4w3XjBPKJwImZJ6M04Gqt6B/5t4sZgioLVbvOpLuivl8c8s/Q
+X-ME-Proxy: <xmx:3lUbaxv3TG9aUg8hnkkrrkVIqI8sETgWP3WUL0NbkFTtrdzfuGgSGQ>
+    <xmx:3lUbaz6u7G2Y-vZedAARf7YK7aQVeXboBRWVIGfZ9ULQ96NXiu2aKg>
+    <xmx:3lUba0UyECbuE7O_YLYgPLoBYGHxBJnIO_4gLVuS_Z--3tQRjykBlQ>
+    <xmx:3lUba994lnen6HTycelYBPuNx9h-vFCJ6Hc6y8Uxm3gX6DEwd7jAUg>
+    <xmx:3lUba4Qj9Q8XKVlNJmDrnBjH6mTNIwKBHhNq_EhXjaY4bZJeGyUzr0Vy>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 20:18:00 -0500 (EST)
+ 10 Dec 2026 20:46:05 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: nams1570 <amanganapathy@gmail.com>
-Cc: git@vger.kernel.org,  ps@pks.im
-Subject: Re: [PATCH 2/5] revision: report errors from reading refs for --all
- and friends
-In-Reply-To: <20261209182341.50308-3-amanganapathy@gmail.com> (nams's message
-	of "Wed, 9 Dec 2026 10:23:38 -0800")
-References: <20261209182341.50308-1-amanganapathy@gmail.com>
-	<20261209182341.50308-3-amanganapathy@gmail.com>
-Date: Fri, 11 Dec 2026 10:17:59 +0900
-Message-ID: <xmqqbj6shayg.fsf@gitster.g>
+To: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Johannes Schindelin <johannes.schindelin@gmx.de>
+Subject: Re: [PATCH] ci: download JGit from Google's copy of Maven Central
+ first
+In-Reply-To: <pull.2359.git.1796920484833.gitgitgadget@gmail.com> (Johannes
+	Schindelin via GitGitGadget's message of "Thu, 10 Dec 2026 16:34:44
+	+0000")
+References: <pull.2359.git.1796920484833.gitgitgadget@gmail.com>
+Date: Fri, 11 Dec 2026 10:46:04 +0900
+Message-ID: <xmqqy09wfv37.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,52 +127,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-nams1570 <amanganapathy@gmail.com> writes:
+"Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> +static int handle_refs(struct ref_store *refs,
-> +		       struct rev_info *revs, unsigned flags,
-> +		       int (*for_each)(struct ref_store *, refs_for_each_cb, void *))
->  {
->  	struct all_refs_cb cb;
+> From: Johannes Schindelin <johannes.schindelin@gmx.de>
+>
+> In Git for Windows' CI, 8 of the last 40 runs had an Ubuntu job fail
+> because JGit could not be downloaded from repo1.maven.org. `wget` exited
+> with code 8, which means that the server answered with an HTTP error.
+> Since `wget` runs with `--quiet`, the logs did not say which error.
+>
+> An experiment that let `wget` report its errors showed the cause at the
+> next failure
+> (https://github.com/git-for-windows/git/actions/runs/48495129428/job/148975555812):
+>
+>     https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh:
+>     2026-12-10 07:38:50 ERROR 429: Too Many Requests.
+>
+> Maven Central therefore limits downloads from the network that GitHub's
+> CI machines run on. Sonatype documents that these blocks start short but
+> keep coming back and get longer, up to 30 days, as long as the heavy use
+> continues (https://central.sonatype.org/faq/429-error/). Every Ubuntu
+> job downloads the 27 MB file anew, and retrying would only add more
+> downloads from Maven Central.
+>
+> Google keeps a copy of Maven Central
+> (https://storage-download.googleapis.com/maven-central/index.html). The
+> file there is identical to the one on Maven Central (same SHA-256) and
+> matches the SHA-1 checksum that Maven Central publishes for it. So
+> download it from Google's copy first. Since that page says the copy is
+> not an officially supported Google product, still fall back to Maven
+> Central when the download from Google's copy fails.
+>
+> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
+> ---
+>     ci: download JGit from Google's copy of Maven Central first
+
+Makes sense.  Improving CI reliability is always welcome.
+
+Thanks.
+
+
+>
+> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2359%2Fdscho%2Fci-jgit-from-google-mirror-v1
+> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2359/dscho/ci-jgit-from-google-mirror-v1
+> Pull-Request: https://github.com/gitgitgadget/git/pull/2359
+>
+>  ci/install-dependencies.sh | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/ci/install-dependencies.sh b/ci/install-dependencies.sh
+> index d35c64102e..c2ba6bc6b2 100755
+> --- a/ci/install-dependencies.sh
+> +++ b/ci/install-dependencies.sh
+> @@ -9,7 +9,9 @@ begin_group "Install dependencies"
 >  
->  	if (!refs) {
->  		/* this could happen with uninitialized submodules */
-> -		return;
-> +		return 0;
->  	}
+>  P4WHENCE=https://cdist2.perforce.com/perforce/r23.2
+>  LFSWHENCE=https://github.com/github/git-lfs/releases/download/v$LINUX_GIT_LFS_VERSION
+> -JGITWHENCE=https://repo1.maven.org/maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
+> +JGITPATH=maven2/org/eclipse/jgit/org.eclipse.jgit.pgm/6.8.0.202311291450-r/org.eclipse.jgit.pgm-6.8.0.202311291450-r.sh
+> +JGITMIRROR=https://maven-central.storage-download.googleapis.com/$JGITPATH
+> +JGITWHENCE=https://repo1.maven.org/$JGITPATH
+>  CARGO_MSRV_VERSION=0.18.4
+>  CARGO_MSRV_WHENCE=https://github.com/foresterre/cargo-msrv/releases/download/v$CARGO_MSRV_VERSION/cargo-msrv-x86_64-unknown-linux-musl-v$CARGO_MSRV_VERSION.tgz
 >  
->  	init_all_refs_cb(&cb, revs, flags);
-> -	for_each(refs, handle_one_ref, &cb);
-> +	return for_each(refs, handle_one_ref, &cb);
->  }
+> @@ -109,6 +111,8 @@ ubuntu-*|i386/ubuntu-*|debian-*)
+>  		echo "$(tput setaf 6)Git-LFS Version$(tput sgr0)"
+>  		git-lfs version
 >  
->  static void handle_one_reflog_commit(struct object_id *oid, void *cb_data)
-> @@ -2847,8 +2847,9 @@ static int handle_revision_pseudo_opt(struct rev_info *revs,
->  	 * register it in the list at the top of handle_revision_opt.
->  	 */
->  	if (!strcmp(arg, "--all")) {
-> -		handle_refs(refs, revs, *flags, refs_for_each_ref);
-> -		handle_refs(refs, revs, *flags, refs_head_ref);
-> +		if (handle_refs(refs, revs, *flags, refs_for_each_ref) < 0 ||
-> +		    handle_refs(refs, revs, *flags, refs_head_ref) < 0)
-> +			return error(_("could not read references"));
-
-OK, now we return a status code from handle_refs(), and the callers
-better use it.
-
-What is hard in reviewing this kind of patch is that a patch text does
-not show what did *not* get touched.  The post context of this hunk ...
-
->  		if (!revs->single_worktree) {
->  			struct all_refs_cb cb;
->  
-
-... continues like this.  Shouldn't we be checking the result of
-
-			init_all_refs_cb(&cb, revs, *flags);
-			other_head_refs(the_repository, handle_one_ref, &cb);
-		}
-
-the other_head_refs() call here for consistency?  We could declare it as
-out of scope for this series, but it feels very much in the related
-vicinity.
+> +		wget --quiet "$JGITMIRROR" \
+> +			--output-document="$CUSTOM_PATH/jgit" ||
+>  		wget --quiet "$JGITWHENCE" --output-document="$CUSTOM_PATH/jgit"
+>  		chmod a+x "$CUSTOM_PATH/jgit"
+>  		echo "$(tput setaf 6)JGit Version$(tput sgr0)"
+>
+> base-commit: 266e43f1f7d2a0bae6eff610dc2ea8c572cb321e
