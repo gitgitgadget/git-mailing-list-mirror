@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001947;
-	b=uNLMXoidiE+xQkQQs3jBv0nUgz7IvYRESCl2xZpsgdY9CcdNXUL+0Z5UaA/LAszaozUS
-	 n/OTSotzPt9SSRo2UksIkwbfFbNXEOoy7JlMhn/xfqf40cCXj0yazCo6GAL5kTOLHyLq/
-	 a2XFmwCQzwLjy1jyT96s6V8l/IMBo0LeOrLtazzUlP116iQuqhCqe/NqlN/r9m46cKxBb
-	 Q3IP5jt/aFVMp3hpTIZbVwzX6hcEOJHTknnZGL6MySQpUGh68huNPGIKxgxUyOJP4Ja9L
-	 ZU84g5JxmkxZisKDNivfokN88iGD+CGQtjpvws6gflQMZs7S3W+JWIFV55hL38Zcelg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9IDHKCb1yCbX+CAtlKMjwe7v9Pw/t7ftbhGc6Yjtshw=;
-	b=a4Er+6FBAXYVcJLGhGKyqxfHZGKzO0qcKZpK74D4C2dHrjt87KIodtjAxL8gZr1Y6twS
-	 aRvybd9geORNCX2BopZ+am1byqdZ/zh/NtA2WKYGlS1orxV8jird3pNUjJQOoy0cnWFDV
-	 kuVNVJ6gm9k7Fy/N1lPzvznm0bcMtiQL4p872un7zuCN5iSxBQpHphjLlrJ5XgKy1wvqV
-	 jSKWjkA50YbueG/A76YdkvXTB2OTvwG77O/n+1crnn0+HO+oUKKMD03Vc7M11vdvESwZk
-	 pFmDTuukZHnk41Dc3FMM3mB3TbKqk1Bdm/1KCxV8LwSbRKW5cw23oiZbjZcPNDuOuqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCJgltW1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.117
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797002292;
+	b=ghIeG+qArwZfXPx5jclK+Zk+KNeycxGO3YU/p3IZ0StFhU/X32QKSCmZBHE+CQpUXKcD
+	 3BIWJd99O5epJsEiOr9d5QxU71h4K76okC2naXGg08If0N4xwZKG07g6qCaGI2EdgEgYF
+	 ZkkpwbwIAZA1vLntozVJYneoUhSlJnWKdRw2fopA6PYgO/k+oqy2cBOvj73q9U5pNSD6t
+	 v35yjKK3FMxSGXnwLnbj5KHO4+Cz/XotonLUSrPii5UCKgVBTAHNgM01twXySHNq9gyRn
+	 1DcZW8raL0avvzqTgwVZsvDhXjItkpbEEgdEILyt5qn6VxRCXj/wWVXV+8GBk7gGz7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002292;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lk+IHWhsbI2Y0rRZJYXFZaUdcBVUDq277PhodqC5eec=;
+	b=HKx1RP/exmzLEOsr495N3b/RR9ZNFA0StYrNZNz3XXhmLtgpUNC8tx5EOaXYepx5eluX
+	 kArwCwFwpMtm3z9HuLLKdSIrIqOTVQhzZ9tj/6C2OqVh4g9jvfF8ro3MB24tCLdoadqCn
+	 f5ZQrxmnFyc8TJfx+aZbBEldDWKY9yOKNWXnLrexMncxZR8P2K4tpDi2wapb7t+HUmcss
+	 EQ8ydm8eYkDzx8HbfvMXqFW2K5E9pG7ucVt1gWkZl8qJPt4AzN9PQoyv0UT2wgoqKlz/6
+	 7CRihmLVOVcSzmfctuZwkXoK8ni+UU7LQOI84lMzBWKRQgZ6gwyu/vjgy/l20elX8oA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Z8z7LcQh;
+	arc=none smtp.remote-ip=79.135.106.117
+Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch [79.135.106.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EED2606A31A
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 15:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EED2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A63606A31A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 15:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCJgltW1
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so1372598c88.0
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 07:12:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001946; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PpFCxmEFPSGQUmEXwEshrUFWnw5Gbw/MaM85fT6OjPAwiGjU7JF15wITijejYP7t14
-         iGzCVWrY9YmO/U+Q0aAv0gio8FvkG2iSNhGZiC4C8mMgXHAR+S4OU1RBB4IfVmkAeO1O
-         TejvwDrKZLO/pF/Dd0nERK3hUCtHiD/4WKLBv9yAE6U75L+rpxR9lv+OTCYuo/KHVrFu
-         ckm0zcCX7e+Lo4AnkdURJtK1wr12hKyRU+TnUhUs6+O1Td/VamOeFf4I0skCBu8j5Ayz
-         f7xoq6fFTqs43+FZKQqvdyROyqcy0XmGJHtnBDA/z/CDtjrJ6eAOe4fAzFZh2TSGv7V8
-         wmdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9IDHKCb1yCbX+CAtlKMjwe7v9Pw/t7ftbhGc6Yjtshw=;
-        fh=yEH4wk8mPbm8ewA15qRpIcdcFQof0QfXnBeB1oM8eKc=;
-        b=BIpka0Fb0E9m7frrahGUIWRbDoW7WJUiYbLuFtDiAJmXfn3xKC5XKl8xnEpBqgx3+D
-         v5TuxHvaA9a2jRK+63OWwJjV6GwedXWT1ONd5bzH3V/+VIiTXoioVDSXHfvMncVr06Ma
-         5qXWzy4TlfmdnOho5hdvJQ50d3bO5gRWcYC0yAG4w12LVJlvNNVbnS/p/1DsheufyFLM
-         qhiNM19U0bwJLrBoNqVwIOmdy8CtlUFfDeVg0vbF+uAVx47CHzmA9OvdF7vFjmR0jOXF
-         bmThatcHsdCUzeTgpwi5kzS+PbQIdtnS6k9B0entQ6VkKVp9s5NAl+REnBHIHVuGWV+9
-         Zjyg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001946; x=1797606746; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9IDHKCb1yCbX+CAtlKMjwe7v9Pw/t7ftbhGc6Yjtshw=;
-        b=CCJgltW1pWZvlz8LLSQYMVhf3AYvcnR+YVgj0tdbR8ZYNQFb3HXraoldpgCiLde9zH
-         3YHPAsnnMk4XypSC95eqGX2lldTb5n5M8VALDiYWrvy44bjTqe+EX223e1ELu6OffTYf
-         YlmaAB/tbsyJDkiHm73Jc4QMSXiG+8Eq4C9E0Nl6cs4y5hTRfZ8X5fpMSklUMldW4U/h
-         c09ixUNp2bDMnnTe554W/Ole8lLyGPPYPHCrQThhkvsSmXITvyPYWJxUx0rgz99nWFvY
-         WAsE1DWVlIq3dE6juxE9dIoKPZGICU3PcaIg6nSUkD01PFXRgr8QyoaK7SxYKCxb2D3q
-         Zw+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001946; x=1797606746;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9IDHKCb1yCbX+CAtlKMjwe7v9Pw/t7ftbhGc6Yjtshw=;
-        b=H4jiMdhDQ2INX2WYdGiFYvDnT2K1wptDTW2RavJkiWUGVq/ywkCUrK/pEVcp+SAqV3
-         /d/2AfEJFezFmSdgBXkcO0m4FH0mUGKFm7dD1Q01aCndhUra04hssxg+vQe7IDn+Lj99
-         Y+xVo9xbNBX12MEt+Xn7eebv0ua01Be+lwGA1LVohbh6gyhPV4Q993T7bUatOwJ5KgNu
-         EB7yFKdrfVaoIAuBcKe1YwxdK94C28MOq5BwzqSqtWWwYX6eyy1v1d9K/8qT5Ctx1iwS
-         XG+P39j+uBsyIScdbR3ti9aMr8Zv4KZ9j2kpcOXlGci50WUMDeq8iPm3McwaGhLECPOn
-         E/aA==
-X-Gm-Message-State: APuU4Z+G5oR3E1vXT9ccnqOMshpIPeu/BFym6v9pZ7YCwJVWXn0U0YvB
-	oeefXA4Vc6ES1yV/O/C5o2IqP89i6+oQljzFNYs7p6wlx6DeMu6cSujhJ5bptvkyjgkToNkIUaT
-	C+XDZ/702Pslvp2q2Grj5PN6Wih6IUac=
-X-Gm-Gg: AZFdTZflkscj30aprtw37yX0SCMmOoJe7t1hwXw4WPLHZiA8WZsLsi+u65xQ55pLOsw
-	kStV2ssln7eJUz0/huK0zLB/kVv9SrOTegipHhejNiZL73VMeoSbmSmgcuAtLjNdqUL9MTLBGar
-	rH51pUlGWkCpPgEulP6SMYdF1X9yw/ZPnoJyGHMm2Y7FsksCVBVqkttF69J6pD2wMn38yFjpdrt
-	ANqEnwPu1PsoWm7DrxoZAdWDI8uyofkj3eKTsFgCepm+oQANANNxAyMvGqOXyzljDbM+gRTw1Rw
-	K/urg5fOV7dv9L6Wjv1PX0ztKUliG7TkbSHdPEcnKMPKPVozKS1+phc59H3n4zwAzYHtAYI5/e4
-	UVrWvisMrQC+9+MP9CtjiwQI5Oy7aOIZ7GltRmhH9LN5858atqscwYuwZldIs8SOY1V/e1VIwZo
-	WCeUhq86iZVmytl9Gj5hvG+gASaKKRAzU1wsWDZ/C0J+hyjvayujWI7HRNKhB8RbewLcFBn/Cs9
-	d+ogPj/jvXcxCtLYkhhkfoY
-X-Received: by 2002:a05:7022:303:b0:1b2:42db:8a1d with SMTP id
- a92af1059eb24-1b614df3ed9mr3811045c88.29.1797001945613; Fri, 11 Dec 2026
- 07:12:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Z8z7LcQh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1797002278; x=1797261478;
+	bh=lk+IHWhsbI2Y0rRZJYXFZaUdcBVUDq277PhodqC5eec=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Z8z7LcQhnbyYGvtB3+CRcxxWPXspy457QaCj4DKFFv7SY5iWXTWmpriuYvp292jYQ
+	 WhyOe4r2mRbrfe7kzIIHuQAbjqYL5ezpKyQfBTTzFOS3gZ58wa2IVz3oAnJgyhZ/CR
+	 9rbcVbz8jg80UTTAy9iUYE1m+dAK4ulFAa0r6iFrpJGUJiqF/hReF5GNaxXjs72K2n
+	 mCq93cKEZQ/UjlV1kvOO8vQRmYpkJKBtYTJHimk4zIYhcqqSktFOQ85zK8siH9ymrW
+	 PX+jtfF4P5AMXbuNIQPG7A2V0AmDUqa6TY2NYVUtuH6w5pwGMgFtj2MGqe2Eli22Ll
+	 iWckclPe0L7oA==
+Date: Fri, 11 Dec 2026 15:17:54 +0000
+To: "git@vger.kernel.org" <git@vger.kernel.org>
+From: Miroslav Cimerman <mc@raidlab.org>
+Subject: [BUG] format-patch --base: prerequisite-patch-id ignores the indent heuristic
+Message-ID: <IVlzAk5SuEypODHDfH7eK52spVx1tgs7eoFRDYKOY9dF9PfzrKKb1b5aSjkbZZ3IIN0MGUeCn8sBQtZ7ELkFx9fqalVNtlvb_j-BBn1iwt4=@raidlab.org>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: bcc46bdcb5b95fc0f062a81d541879e9ecbc0307
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,75 +60,79 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023072559.3204273-1-christian.couder@gmail.com>
- <20261023072559.3204273-2-christian.couder@gmail.com> <8420f6d5-ae59-4bdc-b795-7187fc29784c@gmail.com>
-In-Reply-To: <8420f6d5-ae59-4bdc-b795-7187fc29784c@gmail.com>
-From: Christian Couder <christian.couder@gmail.com>
-Date: Fri, 11 Dec 2026 16:12:13 +0100
-X-Gm-Features: Aa3M54p7b4weIE5c_wPtB737OT95ut3_9btD_hVV0CFCFcWmN0oeNu99FbWYiow
-Message-ID: <CAP8UFD0-4XiJSPA3GL3=+++VV7Ybp4T2A8QR70+RCSyp5pHz+g@mail.gmail.com>
-Subject: Re: [PATCH v2 01/13] loose: allow looking up in object map with source
-To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
-	"brian m . carlson" <sandals@crustytoothpaste.net>, Patrick Steinhardt <ps@pks.im>, 
-	Elijah Newren <newren@gmail.com>, Jeff King <peff@peff.net>, 
-	Johannes Schindelin <Johannes.Schindelin@gmx.de>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 2:28=E2=80=AFPM Kaartic Sivaraam
-<kaartic.sivaraam@gmail.com> wrote:
->
-> On 10/23/26 12:55, Christian Couder wrote:
+Hi,
 
-> >   int repo_loose_object_map_oid(struct repository *repo,
-> >                             const struct object_id *src,
-> >                             const struct git_hash_algo *to,
-> >                             struct object_id *dest)
-> >   {
-> >       struct odb_source_files *files =3D odb_source_files_downcast(repo=
-->objects->source);
-> > -     kh_oid_map_t *map;
-> > -     khiter_t pos;
-> >
-> >       for (struct odb_files_dir *dir =3D files->dirs; dir; dir =3D dir-=
->next) {
-> > -             struct loose_object_map *loose_map =3D dir->loose->map;
-> > -             if (!loose_map)
-> > +             int ret;
-> > +
-> > +             if (!dir->loose)
-> >                       continue;
->
-> I'm not sure why we all of a sudden have this additional check ensuring
-> dir->loose is non-NULL. I think we could as well loose it.
+git format-patch --base writes prerequisite-patch-id values that do not
+match "git patch-id --stable" of the prerequisite patches as
+format-patch prints them. This happens whenever the indent heuristic
+moves a hunk. Tools that look up the prerequisites by patch ID, like
+"b4 shazam", then do not find these patches.
 
-You are right, `dir->loose` is always non-NULL and the original check
-was actually on `dir->loose->map`, not `dir->loose`.
+I hit this with a kernel patch [1] on top of an unmerged series of
+mine. For two patches of the series, a lore search with "patchid:"
+finds the mail by its own patch ID, but nothing by the ID in my
+trailer. The Sashiko review bot then reported "Failed To Apply" for
+my patch, probably for this reason.
 
-In the v3 I just sent, the `if (!dir->loose)` check is gone. The new
-function (now called loose_object_map_lookup(), as it takes a `struct
-loose_object_map` following Patrick's suggestion) is called with
-`dir->loose->map`, and the loop checks that map, like before this
-series:
+Reproducer (2.53.0 and master effcdde351 give the same IDs):
 
-for (struct odb_files_dir *dir =3D files->dirs; dir; dir =3D dir->next) {
-        if (!dir->loose->map)
-                continue;
-        if (!loose_object_map_lookup(dir->loose->map, src, to, dest))
-                return 0;
-}
+  git init -q t && cd t
+  printf '1\n2\n/* function */\nfoo() {\n    foo\n}\n\n3\n4\n' >f.c
+  git add f.c && git commit -qm base && git tag base
+  printf '1\n2\n/* function */\nbar() {\n    foo\n}\n\n/* function */\nfoo(=
+) {\n    foo\n}\n\n3\n4\n' >f.c
+  git commit -qam prereq && git tag prereq
+  printf '1\n2\n/* function */\nbar() {\n    foo\n}\n\n/* function */\nfoo(=
+) {\n    foo\n}\n\n3\n5\n' >f.c
+  git commit -qam top
 
-See patch 2/10 in v3:
+  git format-patch --stdout --base=3Dbase -1 HEAD | grep prerequisite-patch=
+-id
+  git format-patch --stdout -1 prereq | git patch-id --stable | cut -d' ' -=
+f1
+  git format-patch --stdout --no-indent-heuristic -1 prereq | git patch-id =
+--stable | cut -d' ' -f1
 
-https://lore.kernel.org/git/20261211145301.1583113-14-christian.couder@gmai=
-l.com/
+Output:
 
-> Or are there
-> any cases expected where this may be NULL owing to some future patches
-> in this series?
+  prerequisite-patch-id: ee8d2e19b911ba792946e16dda907009ce74d39e
+  f140a1d227eb40aa9b8601f946b9564b19f7bf03
+  ee8d2e19b911ba792946e16dda907009ce74d39e
 
-Not in this series. Maybe in future patch series, but I think we can
-add the check then.
+The trailer matches the patch without the indent heuristic, not the
+patch that format-patch prints.
 
-Thanks for the review.
+diff_get_patch_id() in diff.c sets xpp.flags to 0. So the ID comes from
+a Myers diff without the indent heuristic. The printed patch has the
+indent heuristic, which is the default since 2.14 (33de716387). The ID
+also ignores diff.algorithm and --diff-algorithm.
+
+git-format-patch(1) says that "git patch-id --stable" gives the
+prerequisite-patch-id of a patch. The message of 0570be79ea (patch-id:
+fix stable patch id for binary / header-only, 2022-10-24) says the same
+about the patch IDs that format-patch computes. So this looks like a
+bug.
+
+A 2022 thread [2] reports "different patch-ids" for "equally valid
+diffs", probably for the same reason. A reply there [3] says that git
+cannot promise to keep the same diff algorithm and parameters. Here,
+however, the same git with the same options gives two different IDs for
+one commit.
+
+I have a patch with tests. It makes prepare_bases() pass the diff
+algorithm and the indent heuristic of format-patch to the ID. Renames
+and -U<n> still give a different ID. The patch does not change that.
+git cherry, --cherry-pick and rebase keep their current patch IDs.
+
+Is this the direction you want, or should the IDs stay as they are?
+
+[1] https://lore.kernel.org/linux-btrfs/20261121205657.1108500-1-mc@raidlab=
+.org/
+[2] https://lore.kernel.org/git/69440797f302729d59f19c0994916e193c9dbf58.16=
+65737804.git.gitgitgadget@gmail.com/
+[3] https://lore.kernel.org/git/xmqqtu3zss47.fsf@gitster.g/
+
+Miroslav
