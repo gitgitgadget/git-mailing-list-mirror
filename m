@@ -1,96 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973084;
-	b=Yv2NZaHEC972xy29u/45Wva4i7zgnZvhpvexRO36uVIPBpdTiu3HliGL9P4HOs3pWsfE
-	 k4NZ8vhUKBqEuSWok1NlVaV0sVFt5w1GbW6TxXIfbLXDWJ6CO/Xmnzn+DAOttXOLKeoC+
-	 +hKzDc1ZFqW2UQ5N1oHMIXne+WbZJz7/B+4NG4b9twka/6Oxex8gWex+AdGeYCrAnF1Bu
-	 XrZzVa70ddfqpl2/eh2rvJ0ljcT6I5wXcSrz1Lii4a3qKSdBR7wVJ5l/YKby955lo6jLX
-	 JvoBDsBLWuEdmqlAs/RpbXB2Q9kdCWHDHHnXypA2fuwjETv6OrP1aH7OKXzMPxkZH7g==
+	t=1796973851;
+	b=c3TMFk4jzjpTi6qASjThSn9znYviyJHZU84rrkwFgjVmiyOJmVG6Gg0yifnbWP2goofm
+	 FshQBht/udDhfYx3xG2ED7KlxjoMrc0q0IUGUHcZMnyBXQ/3H6WpJdhWxFyBAHOkve1QT
+	 i9eh8uIr7DtCmJYcYLYr9wXm0CZJW1C3BPGjIN4XAXVz/NVQoUhPzmPbBx97hLmLinkr4
+	 o1MtspD35c4qreCohMXYvCywitWJOhPvlGYEp1Hr9khZ5QF7KKw4uwkXsJmX/zZjvMKvY
+	 Ua0wVOPVg69KghOx87pGugLlqfEPq8OOmG0cW0ybk4FagTnWsCC4IcCoGphfVyTVuzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y8OVosjRXbJh0UFnKB4NKK6CgSQYFkhfHiJQody0urU=;
-	b=fX7XIMVQvEhu4Ip1fliP0GlxclRyKrpMtq2ZEioQfz4I+kIZ0biFfqDNGStN3hdjZbSH
-	 Fo06FJyTS9zGarSS0ZxR0/yYxCnaBPeJDPe0V0Sf0nPfwa9DEjmqOm5xV+MW16DYtHi4w
-	 WPpHFTET9x7CIH0rajwGATZKDFay39e913KOB85Ce5835SDaT/wCoJNhHOlgcDPB2bF1Z
-	 gQVOV+6wyZamjkOhN5LAKVhQM6MGJFqij3aH6x980YpMAryQgf38Gs7B9db/He7Aw3bok
-	 tTyC4YEpy8TKHCZh9Z//UiylhmH62DORrRkt6H184GoJNJTP+Iarx/8hn3C5WSBQG8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973851;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=pgG6uRtxmMksr76lKRL1shYOKzFDhCsR+AYUFrBWtZI=;
+	b=FAY+zcyVLzJp/6MW2+5cD9o8qoxnlLMM1XdpbIQVfDaES1uVy0a8LGxaaXLTSfltEqXS
+	 bzA+wfxPqUNbUHBtf/PcyTihS5x2QmBlxSx9K381JKKieIreDkPsieL6LBmTB8JL2FPvj
+	 Y0QXVGiFeg2i7upkQ8J2G7X63a5qz+UDjHbKI8HlpKjP09tL4/3susBn0g5h3K9S3Pq/v
+	 9aqiQ0HTsuClJHWYf+OcjCbjulfGbaa8Jo5zIUwSJIXQE8cze/xOulAfAATTp0z0EJJWO
+	 ST8MN+hrYR0S4Nlz8Z86c4Ymg1xNIIQ3STj7xe9X8pQPzv7ZgJWvlftMCxYGXPf6gBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKRLMZj6;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fZPlTtfQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="c9BGQF/L";
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64958606A336
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 07:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64958606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A511D606A31A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 07:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A511D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKRLMZj6
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8dfe4f1128fso21769b3a.1
-        for <git@vger.kernel.org>; Thu, 10 Dec 2026 23:11:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973084; x=1797577884; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Y8OVosjRXbJh0UFnKB4NKK6CgSQYFkhfHiJQody0urU=;
-        b=YKRLMZj6rV/tZKTEq7TPuHlVgzqaWmzxF2OZtgjY6sZMu5o2jExYIniDBEWjuPw4ae
-         mLw24vNziUiawbx0CFwvPoOK+464zUmjx812IiiKqWxkRFVQ1De6WkQZiqc6RJiwWlEW
-         4AQeXTRGeJyF9JTyq/uOjSSNhMPWB4V2m56P0uLvqAMIfUEAmsp7jLUKwsoS+YQ2lCF8
-         ntBjxz8gP92jlLuTX/W+2GMExQ5b75+NCDfJbPD6FEPcHQ/kphZT8FlywvZinAXTx19X
-         h+Ivyf7rawZEyhnpu+40Frb98RGy051rdBX9x58Q+dqjgcOqI5YRDYTR2g2bnVbmOgdW
-         eT+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973084; x=1797577884;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y8OVosjRXbJh0UFnKB4NKK6CgSQYFkhfHiJQody0urU=;
-        b=JbtcKX/OMDjopOmA12n/PKQ3At3AMgX/nZmsMticzUGDvqOtChj431PdEA+veyW5Xs
-         4MwjYPfUCg+uL0H4oub1yVND/9JfmgKNSHTkXtD1XVPCNkSQInhlApXH0jPJNjkdxGM3
-         PAPQqxTkf8/vBrkL+xwzcRmrL1DIPR4zKkZeQRm55dBnOt5M5cRnYgvhrKpbMWIot/50
-         7HgwpY4XZrBUr3/2UcHnI08EXDCIYgh5bbCywefyfuurUcaG07GgHI5LLjL1yus5aSqI
-         pLmOV+LksHeOYCLz9VBEvTCf7mRyHOA5Pe6lbJMCVtpKXcETRkyKrMw3jQCyxngx9BRd
-         BfAA==
-X-Forwarded-Encrypted: i=1; AL+hErGqu4Lp+Vujc5+mEHQPVpPKKXLRTpQumwabtwFfCxhbTNRsrDu6q4oTXeWwtX1+9Ha9cLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLlnHVS7d5TtfnQYBu0agS0uZbykUTfW602W9OJ2UA/deyutmV
-	uUrXta6EAVTEkYkyE8nFfpX8y9CaYXLkrl/Q4jZTHSyxweDMvT3YQPHdgBZ9C5bedIE=
-X-Gm-Gg: AZFdTZe+LtIiXbZxJJ2Jk2Rif4CNeylm6uFPaEZkvyIXVT+DquZ8AVxaHnj6fkGRw7a
-	MKSGcCPhc3GnjhuV1cJhJku0diPi8f+IKGady0L1FwDazqu99Mjzp6tJiRQCUKbk612tIl+fXEN
-	yxur9KCR2l1nyULok+ytcpKDs872SeK/JItSSd+GmeUOODiGCjUDTT1kbxfh0tCrGATupHEE6uE
-	d7fmUE9H25cxvFZIio3mhGLgOt20FzPMy68S3Fql8iDIWKltWcY2vBlbHCspvJYvYVVguXMOnYu
-	nV5tK0zrUEPPPABQNSrwNw4A6k0S8qaOuZAPvqPZHcXdW/F2HP9nCl8rC/7jpxvtKEQrPKt2lLX
-	adPbOBdsuCkqrZgwe5qTcXZPoY6fbaol8uBO17W1Owl5kqKm7Qorhi38sk+A0Rpa67hX7eiqFug
-	yNKPsFCWEuISgylC5UZZfWq2XzlMb+Ror0d6szQNd/dkLNCKmytaCwV7REBTzdJwmVgsHGf6WKa
-	bJXGEyRjRZJyGgMQGKNlzTB1JxDFVzpsYLV+mekzMd26mAJTZ8EdxaL2PUEQBe8wZJH52bPE3rY
-	Ux6ow0XIu4nNStTPBBVVuNBDxLf9bGs5o+bAYlGlK3c0LYPVhohTVgR29Ty3P1Qo4IIuCYMD7co
-	VgVuM9xIpILaklDasvPMvOw==
-X-Received: by 2002:a05:6a00:4b03:b0:8e0:75d3:12b5 with SMTP id d2e1a72fcca58-8e7c3fb03b4mr3384944b3a.1.1796973083447;
-        Thu, 10 Dec 2026 23:11:23 -0800 (PST)
-Received: from pamplemousse ([2604:3d08:9d7b:1d10::e3f])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2841de2sm1010156b3a.50.2026.12.10.23.11.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:11:22 -0800 (PST)
-From: =?utf-8?Q?Andrei_=C8=98ova?= <andreisva2023@gmail.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: gitster@pobox.com,  git@vger.kernel.org
-Subject: Re: [PATCH v2] builtin/clone: fix --revision when remote / local
- hash algos differ
-In-Reply-To: <axfMjt95yQ6TIblO@pks.im>
-References: <87mrr486sg.fsf@gmail.com> <87a4n3ufqw.fsf@gmail.com>
-	<axfMjt95yQ6TIblO@pks.im>
-User-Agent: mu4e 1.14.4; emacs 31.1
-Date: Fri, 11 Dec 2026 00:11:21 -0700
-Message-ID: <87mrqcguli.fsf@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fZPlTtfQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c9BGQF/L
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B7FA87A02D1
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 02:24:09 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Fri, 11 Dec 2026 02:24:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796973849; x=1797060249; bh=pgG6uRtxmM
+	ksr76lKRL1shYOKzFDhCsR+AYUFrBWtZI=; b=fZPlTtfQ6/nM705ITgADVOmCKj
+	LC1Wp9jXFAVNbDXB0wMl1xqSRYCTHIFElZr/UnIQNaoxnxenE01rTsqeIjaCkFSc
+	fn4+6HeIgSeLXcIjJ0HXHjuZKydLC+POGqxDB8dXiGYqh3QrKulrdEQCJ8pQlmlE
+	ZqTG+vNuRSL7q00Zz7puknRJIW9yGWM1tzvAwMDvJFcs6DdLpaAftUNNY+HdpQ2h
+	D7M7asyrl0yeOzkP9POwFeJS0/tba6tRdjiO+MjKJPjJYTXeDOHafFPuIKKip8KS
+	UIxwLMkHviNV14gubT0lG7pSc72l4XaXOBR8SuIixz+djJ+mBk/4tPrM+7Jg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796973849; x=1797060249; bh=pgG6uRtxmMksr76lKRL1shYOKzFDhCsR+AY
+	UFrBWtZI=; b=c9BGQF/LDuR7TfYsKuTbKvRbgOZIL5OU6YNupRDoBC+g/eTOqNf
+	ipPGEeMN40dMXtoAENgV9+vPQfIfSC2Xx95i0xZ2J5DGTrezzhncaSHorFABLuWQ
+	B6wS84YAU4bFOlH/lxn3GIwQWxasbMNYKBDwgUsEGVnlqv092ByeZRgi3iTEh/qs
+	EU0jfWosl/HwuQkUZtvfBCeSH8m4iJ/KTFUGlAA2aMBbqiGUhMfH0VpBTu/NcNSn
+	f9u+yg2L1qIlsvvEjEtpqFB88pc3qCDGUfQ7QJqtCc9gnfTqvKBDxDNyAlt9yunh
+	whzxiY+oJjilT/QofYii1tyvB2fhHSwaPgg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796973849; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:UyTAdIQuDvBqUSk7VR/QwY1L0TbiBSxTiQPZZlmzsNvVVaK
+	GokohM3KFrW8OfVHKXmA3LO27GS3Pa/XrpHDU+45XGOjG0xbOWI4oDTqNtfqW6FA
+	kRh0536jmyEtmSvJcONPTI/3CXadZ8J+H0SNmCmHGoZzZVDGQpo/kj/M/FSHpJyQ
+	VtuqZlA8qCI9TAJCDMlc0WMh/1teCjQLUiUA5YVTLPPQj7G/9kF6xx6AAlBorlf9
+	jYlhBLEH3zX/69WTV86vffTzmwqRtCfG768i5zSBHVhywSXqRFbwN3yD45/0RYHg
+	hFYUtp80a+QEJ6akkoSxlSjDKWlmOon4WkLSKUw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:WchvLhPP+1FZgFZ+SGPKBqY2IVa5OdySoYYKn30kPnE=:dTiR8OJ33qimcvck//fdpUepRgtQQuQWoefa+woXpCY=;
+X-ME-Sender: <xms:GaUba1xrbCpPbDBGB4f7Nd_5lZa91Bu0aFltpxLyZ3nlZsEIpIHerw>
+    <xme:GaUba8JEm1QHKHoMbi6w1-1d1j-ycjehKLssIfwXehg4Kd5SLCwHv9A4cEF1Rl3c_
+    niA28ukBuav0mn9dMx9ax_CjmJhhU3i_qLoLp1cmZIJSHmKVJbilQ>
+X-ME-Received: <xmr:GaUba3olzcdlQAcq4hVH7xpZGW4Wxsh9szGbMOLilsdMpO7_eaQ34FR4oCIV7XUmBc5fVVAHAyC-WYf4LE2acR7jKG1iH978fT9g>
+X-ME-Proxy-Cause: dmFkZTFaucjs3nBbC1kWNHOd8FjRHtj9/ct/BENevlF+45afgLVXRkupW3S500PI0QHszt
+    TtvBdZacdXLCw8fY5ErEcRGv8IbjsCnYZe/SF0A9B7tqoI7Y6bqbGX12b/F/M+Ym7sbWzB
+    hY5zCPcv8g8qTpC95vhexBIb4PxFGyU3k2lpDAQkEp9L8fAhzpdSMT3DUs/R4zo8Wvp9dq
+    kAuvWEID3XBfdDaMTHNtdzOUa/KpInpyhB6H4b+LvESgYyN0SbK6GNLfc0yltveXR4ZEDi
+    DXbLKjD+dxmGNcNWcH9HMZsmyKo62LrC9Cl9Den/St7JQqSRQltuIjYjfVI3HlMoOUvmov
+    btTWtqXnd7oPP/TXKjHKuYcdny628psj0vhNvcXjJpk8L3/6qFptfrqoBxekMVGuKibFNS
+    xk8wZgMDzXrbTw2D1NGsi5up6b6HJsKNnBxQ3Ix0jMaUfWpKslC7P2S2kzaBbKsKqbLDMk
+    a3mlBJh4/m90hL6GXgVMJ70tGUXoeGMVfAY/mt8eyvHOOhAjJXbBRR5bbN7fO8GJ81h4A/
+    /SKfROQNXuCDjqRbGYlOZgcS7dAo+lNOGZpT5hiuVLWKmTcGXS+6m4qaioM0y5RRuRkdug
+    Ws1dls+VL7ZXigngSNfMbVG4cHDnOvbn6Qg5IOzQSCyfro1qPD5T6pqBbtPw
+X-ME-Proxy: <xmx:GaUbazK7HUB6PeLzlVMrDX2SKGBqM-aFmoQSjNQCPiNz_bX4seb7BQ>
+    <xmx:GaUba0RdBSZOuKgsebu1yg22QkppzfgylZszk2VZDWInbzmwkgY0rQ>
+    <xmx:GaUba6snwPgVvwUbngEZzC_hWDbBpvmPfL8dKwP_05QQPB8PNjPR8g>
+    <xmx:GaUba9bNUb8qMkmaiL9sVojZrT-654JjPa9ddOuayeEqX5Mld5O7Bw>
+    <xmx:GaUba-ZPEUXyMnfldeCEMLiwTznmk3YjkSPZXyK9Hor1tMLis_ecDvIX>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 02:24:08 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Ben Knoble <ben.knoble@gmail.com>,  Yoichi
+ NAKAYAMA <yoichi.nakayama@gmail.com>
+Subject: Re: [PATCH v2 2/2] submodule add: reject "." as submodule name
+In-Reply-To: <xmqqh5gkfotk.fsf@gitster.g> (Junio C. Hamano's message of "Fri,
+	11 Dec 2026 13:01:27 +0900")
+References: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+	<pull.2340.v2.git.1796939511.gitgitgadget@gmail.com>
+	<57be79b11349aab385eac8e6d8762d017cffe763.1796939511.git.gitgitgadget@gmail.com>
+	<xmqqpkv8fps4.fsf@gitster.g> <xmqqh5gkfotk.fsf@gitster.g>
+Date: Fri, 11 Dec 2026 16:24:07 +0900
+Message-ID: <xmqqcxr8fffs.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,139 +127,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Hi Patrick! Sorry for the somewhat tardy reply, it is currently exam
-season so I might be slow to answer as I prepare for my finals.
+Junio C Hamano <gitster@pobox.com> writes:
 
->> Under protocol v2, "git clone --revision" fails with "fatal: Remote
->> revision ... not found in upstream origin" when it is passed a valid
->> commit hash with an algorithm that does not match the default
->> algorithm (under protocol v1, this error message is: "fatal: couldn't
->> find remote ref ..."). However, the hash points to a valid commit object
->> on the remote.
+>> Based on the above two observations, I have to wonder if 'git submodule
+>> add' that errors out when told to use "." as the submodule name is what
+>> should be fixed.  Do we understand the mechanics of how naming a
+>> submodule, say, "," (a comma) works OK whereas it would fail if you used
+>> "." (a dot) instead of the comma?
 >
-> What do you mean with "default algorithm" in this case? Do you our
-> legacy default of SHA1 or the default configured by the user via e.g.
-> "init.defaultObjectFormat", or something else?
-It is the user's configured default, yes. If the user has SHA256 as
-their defaultObjectformat then --revision with a SHA1 hash will also
-fail just like it does with SHA256 if the user's default is SHA1.
-
->> Delay the initialization of the refspec item until after we have
->> gathered the remote repository's hash algorithm, so that it parses
->> correctly under the expected algorithm. Consequently, leave the prefix
->> list empty when --revision is used to get all the advertised refs.
+> To answer my own question, without extensions.submodulePathConfig, the
+> gitdir used by submodule <name> is the .git/modules/<name> directory.
+> And <name> being a "." would not work well, as the whole point of using
+> a directory <name> under .git/modules/ is to isolate the data for that
+> submodule from everything else.  Using "." would not give you your own
+> directory.
 >
-> Hmm, that's of course rather unfortunate as it can cause the remote side
-> to enumerate a ton of references that are irrelevant to us. That's not
-> really much of a deal when there's only a handful of refs, but it is
-> expensive when there's millions of those.
-Yea it is quite unfortunate. As I originally did in the v1 patch, we can
-avoid this if we parse the refspec item twice (once in the beginning
-before we know the algo, and once again after we know the algo), though
-that is quite ugly as Junio pointed out, and means that there is a
-period of time where there is a refspec that might not be what we
-expect, and that we might mistake the commit hash for a refname and then
-request some bogus ref prefixes.
-
+>     Side note.  Does it mean that you'd be screwing yourself if you name
+>     submodule "foo" and another "foo/objects"?
 >
->> diff --git a/builtin/clone.c b/builtin/clone.c
->> index 4b9929b980..07a4c2db98 100644
->> --- a/builtin/clone.c
->> +++ b/builtin/clone.c
->> @@ -485,7 +485,8 @@ static struct ref *find_remote_branch(const struct r=
-ef *refs, const char *branch
->>=20=20
->>  static struct ref *wanted_peer_refs(struct clone_opts *opts,
->>  				    const struct ref *refs,
->> -				    struct refspec *refspec)
->> +				    struct refspec *refspec,
->> +				    int rev_refspec_idx)
->>  {
->>  	struct ref *local_refs =3D NULL;
->>  	struct ref **tail =3D &local_refs;
->> @@ -506,7 +507,7 @@ static struct ref *wanted_peer_refs(struct clone_opt=
-s *opts,
->>  	}
->>=20=20
->>  	for (size_t i =3D 0; i < refspec->nr; i++)
->> -		get_fetch_map(refs, &refspec->items[i], &tail, 0);
->> +		get_fetch_map(refs, &refspec->items[i], &tail, i =3D=3D rev_refspec_i=
-dx);
->>=20=20
->>  	free_one_ref(to_free);
->
-> It's quite ugly that we're comparing the signed index with the unsigned
-> loop counter. I'd also claim that an unsuspecting reader will have no
-> clue what the new parameter is supposed to do.
-rev_refspec_idx needs some sentinel value so that's why I made it
-signed, though I think it is possible to check for option_rev and make
-the index unsigned, or we can change size_t to a ssize_t.
+> But when extensions.submodulePathConfig is in use, the storey should be
+> different, no?  The whole point of submodule.<name>.gitdir is to
+> decouple the <name> from its on-disk path under .git/modules/ directory,
+> to get you out of this class of problems.
 
->> @@ -1478,24 +1480,24 @@ int cmd_clone(int argc,
->>  	if (transport->smart_options && !deepen && !filter_options.choice)
->>  		transport->smart_options->check_self_contained_and_connected =3D 1;
->>=20=20
->> +	if ((option_tags || option_branch) && !option_rev)
->> +		/*
->> +		 * Add tags refspec when user asked for tags (implicitly) or
->> +		 * specified --branch, whose argument might be a tag.
->> +		 */
->> +		refspec_append(&remote->fetch, TAG_REFSPEC);
->
-> That comment needs an update to mention why we skip this in the case
-> of `!option_rev`.
-right.
+I am not familiar with the submodule code, but it appears that there is
+validate_submodule_legacy_git_dir() that is to deal with a very similar
+situation where you have two submodules with "overlapping" names, like a
+'hippo' submodule and a 'hippo/hook' submodule (they do not have to be
+located at overlapping paths in the superproject, of course.  Otherwise
+you would be making 'hippo/hook' a nested submodule in the 'hippo'
+submodule).  In a world without extensions.submodulePathConfig, a
+submodule whose name is "." would overlap with every other submodule,
+so erroring out the same way, possibly from the same place, might be
+reasonable.  The "validate" helper may also want to give advice to
+enable the extension?  I haven't thought through the ramifications of
+doing so, so I am throwing it out just as something to think about.
 
-> Anyway, what I think I don't quite grasp is why this code here needed to
-> be reordered. Wouldn't it have been fine to keep the order and just move
-> the modification fo the refspec to a later point?
->>  		option_single_branch =3D 0;
->>  		opts.wants_head =3D 0;
->>  		opts.detach =3D 1;
->> -
->> -		refspec_append(&remote->fetch, option_rev);
->>  	}
->>=20=20
->> -	if (option_tags || option_branch)
->> -		/*
->> -		 * Add tags refspec when user asked for tags (implicitly) or
->> -		 * specified --branch, whose argument might be a tag.
->> -		 */
->> -		refspec_append(&remote->fetch, TAG_REFSPEC);
->> -
->> -	refspec_ref_prefixes(&remote->fetch,
->> -			     &transport_ls_refs_options.ref_prefixes);
->
-> In other words, I thought that this here coud stay as-is, only that we
-> add the `if (!option_rev)` to the call to `refspec_ref_prefixes()`.
-Ah yea, I don't remember exactly but I believe I moved ti there to rule
-out some causes for the bug but I don't believe it is necessary, I'll
-move it back in v3.
+Thanks.
 
->> @@ -1589,7 +1597,7 @@ int cmd_clone(int argc,
->>  	}
->>=20=20
->>  	if (refs)
->> -		mapped_refs =3D wanted_peer_refs(&opts, refs, &remote->fetch);
->> +		mapped_refs =3D wanted_peer_refs(&opts, refs, &remote->fetch, rev_ref=
-spec_idx);
->>=20=20
->>  	if (mapped_refs) {
->>  		/*
->
-> But that part here still puzzles me -- why do we have to now record the
-> index of the revision refspec item explicitly?
-So that the error message when someone tries to pass in a short commit
-hash is consistent. If we don't set missing_ok to true then
-wanted_peer_refs will error but the actual error should come from
-clone.c so we need to not error in wanted_peer_refs when we pass the
-refspec from the revision. This is a consequence of the fact that now
-the short hash is no longer used to filter through the refs and so
-instead we rely on wanted_peer_refs returning no mapped refs which we
-can then test for.
-
---=20
-Andrei =C8=98ova
