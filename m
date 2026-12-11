@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976393;
-	b=IRo8Tgp4T4kJtWKzheK8TZ/Sla5cYkfjUxHty21e2/rP40P9SumNd+E/LxYFSVyOzwsJ
-	 BwvopLv1cIkglvS5l3uPySMK/ABi9f9ZPrVz1E5DXIeU5VSb55rjuWVgAhBCOx2koVDmU
-	 chN3JcuFxe5OYJ2JVcXtafia7bxhKwTUXmeIf43oSNpzDgy7Awgy7G9Mnil2xg3hvjzbA
-	 MVGJxcM58wIv9odUw2GiWM0MaDDmnhzQZTVsQDXd8CCzpVxVmuZBD3xvKf/xLQmwtHfgW
-	 tWd0p1TXk6At2RHjy5DT4a79CRYaapdvp6SmLTe/PD+wQTFWHcAR5s8pg/oMHm+2tYw==
+	t=1797976399;
+	b=ao2A5qkjhQ0BdZPLOt/HUPvgOc91QzYg0IG6aWGjruQhbbem3DeqROFqHshc8/riTcYY
+	 EOqhHtXWNlawwP6UHX7YeD71YgSiDB/Y0O6P08w4iwYPgw5z2MGktimaaz8Mhj3JQi58c
+	 IFEP6h7wflUgYYPTWzg5OvzXZVhUEV+3cJV07SUPm+w71asuNcXVcL9RLJyxv7vMJa6KD
+	 ZaGq8artUQPEwqnYIbzuPhSEc+hRh2vZI75Z2IF7VVqUpcrjSNzPUsetEPSnuqXRrRPjX
+	 SnG++rDOKwBMJZ9YVE0IunQ4xIlsLv61OXjfjRlYxEnOK7UGEwO5zSnKlgCPDrDv7lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976399;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 In-Reply-To:References:From:Date:Subject:To:Cc:Message-Id;
-	bh=FOizSpOTuvUt+YURVEeqEWi/oIDByfJDKKkVvuimay0=;
-	b=cksY0gpvQ8nsw0a4qO8GNA1JPiCh0dCkd6d2LnsI9ASGcKLWwWrcE79qIOn0VpIvSw+a
-	 3PKuebbHmeAKr77ZURWlk2QSFsjsJqLNq9wz3mkdvUtfohLDmVBeb0YCSm92v9uMRLul9
-	 lQtDYBl+KaUOOrLSSr264caUAGMwUV54w1Gzn0nsmDF1H6dYzc7KP7n4TxFCoRt3Q4Xs1
-	 GZiWOOUQgNVTngcl8RSjWuZ7hX6QWnWoMTdT9Fj7Aav0SAir4kmOdpv6GJwWRHcZB7M+j
-	 2AxnbpfnC1WamcPH9KqsaNZVo8/+IELN4qiWRWUPd1gszs4KGTuWcf9qeiF/fR2i21g==
+	bh=4qvH+LTCGDl3vUmcnz+dk7lD4q9Omy7Df/zrtfh15c0=;
+	b=VRsfbiwZcNzDXOEI5tiqPg5XdaQ1Vx4t5N14dxM2zWFocL6or54r5V3ZptB0svqMk6ON
+	 9w3LBttWHMnVsd6TfZ8ahamtDvZV2byRM56q9+dLfYaT6ZqERx6MsZpmdRHjrprMBehX1
+	 DvYlBNOzk0VDqaX/tybPT+gJaeVs9HkkrBr28IhA1XNQ4qvDgIvxrk5kwdxO4Xg8jTxXd
+	 4TESgrydk6X0dQy7fBoYG54hnPQRYXavG71Nn/PxSGK0MliqW+odGFbiFQtugot7niw0/
+	 OC2xkR2Za1Mw7YTTGqI1CCCSfspTOp+6kMjIEngalHd+EvBs0Aor0EUT4M7/CUjOz9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wolfgangfaust.com;
 	spf=pass smtp.mailfrom=wolfgangfaust.com;
-	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=hrw+kzMl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iBNaBesn;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Rzu+Yiup;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sUgw7QdV;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2263E606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2263E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4D7606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4D7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=hrw+kzMl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iBNaBesn
+	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Rzu+Yiup;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sUgw7QdV
 Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
-	by mailfout.stl.internal (Postfix) with ESMTP id 735C01D00193
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:53:12 -0500 (EST)
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 612657A015F
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:53:18 -0500 (EST)
 Received: from stl-imap-03 ([10.204.2.94])
-  by stl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 16:53:12 -0500
+  by stl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 16:53:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	wolfgangfaust.com; h=cc:cc:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797976392; x=1798062792; bh=FOizSpOTuv
-	Ut+YURVEeqEWi/oIDByfJDKKkVvuimay0=; b=hrw+kzMl6jYtawmgtVqBMQssqz
-	xqTg1r8mdvMHAe2S0tWB2wkaJZQlbrk6naHi28ic3RGsQhRSlmUyY3s8+27MTzTb
-	zKyakyURDRan++ZyPgHn1+4KFL6vcsnj8robpwJFoI4/VkL2/ALkXb/4eLxS66Xx
-	MsQQakHmZPx4jolp69gEglu+WcBoh4MTtJH4qqnxWECT8G1aQ1cZrQ+NWUkpu+b1
-	QAQ/YSSNnuJMykDTpDjbAGNyTKnHeTFBPxe3rNryQTjeC0yIIUjy0nhArGqsTPLH
-	XGuwIppTgyATWBJWXDyRmONqvje5RwttDe7ksf3zOLXCiGD0A+fdFQnio0Kg==
+	:subject:to:to; s=fm1; t=1797976398; x=1798062798; bh=4qvH+LTCGD
+	l3vUmcnz+dk7lD4q9Omy7Df/zrtfh15c0=; b=Rzu+YiupuGKgLlhjY3ZlL45YPD
+	E0Uo5li/YcNrvXq68sIRj7GJANvly/HC8DZ0p7DJ8YkrstGvzDdAUI27VfPl/TRC
+	8wQFEADPPJmkLK6DhgqaF1I+80PtBAzR+Ws6C5FpEvfUVAUmVjFNG++tseGxhtoH
+	IgVI3B7C/Efv1xVyRTJyIX2sLGcF7Xr5kgB1PauQu+2UefoBp/eCu1ezz90baWun
+	O6N5IbKBQw4I9rIYvzpW2ztX1SlXaherrFqf/9JE6iT/ruuORvx3dn7rC43DSln7
+	ModP7GYvw9FLwNSMfOXxvlOgh+XUkm5Y2cTYUM2WqNAK34Rwes3DiykvPERQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
 	:feedback-id:from:from:in-reply-to:in-reply-to:message-id
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797976392; x=
-	1798062792; bh=FOizSpOTuvUt+YURVEeqEWi/oIDByfJDKKkVvuimay0=; b=i
-	BNaBesnYnqS3G5gnod3FnGdTFDZVWFTbZovKR724yfgsogkizFp/nmfO/9Eaivtw
-	xRDVYFVmFP5U4GX8dVM5s6Hpu4gRwe+33mZn+5t3eeLvXNkcOXmoVG+vX7riaQ/d
-	UhgFtkWZ3Bx1PC5Pfqk3U8RFweP5Go+vouh+8Lc2WkPsrQZyKf/8bLXVEr+DpnU0
-	6B+SIxqcyEb8Fg6oYR9CLkPpEsrUvT2rtgYADNrVGt4Ohufg1JoK8H2vacE0pGEO
-	4gbj9gv9jHGyc/befcNy7iRLqMRzuwp7YIHfJQPTnqgbBi4xOJapZLLlJX4grg9Y
-	hW/XUNESBfeo2K/iEdlRQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797976398; x=
+	1798062798; bh=4qvH+LTCGDl3vUmcnz+dk7lD4q9Omy7Df/zrtfh15c0=; b=s
+	Ugw7QdV7OnDf+x1jojiPNhi6YXtgWSL+I42mLuSMJfHwnz7W/4/rkQ2+Ak3ez4IO
+	sZgGWnuYJa+cH5BqVfd6tJn5lBzzV1PBuiKFDUz94vHqdDESx2yld1EdEgpd3L4O
+	lTTr0k6Z1ejWtIpq0UE1O8pVQqYFKCGXzn4jdB9iigENN9Oxm4/TdeXezGhfoImz
+	QyEUe5gylNivtEclw/sTEaMccW5rP51k12TiPUfcu/l8XEWMRHrso/eWEGvZCAXJ
+	ylJi/n2K5/W5ivXkgFEtEd+2hYo3PTrHfuQumNETxARe9SjP/1U35fwyli8T2YTI
+	Ld7pAS4bke+O1ur2PfEtw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=wolfgangfaust.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797976392; d=wolfgangfaust.com;
+DKIM2-Signature: i=1; m=1; t=1797976398; d=wolfgangfaust.com;
 	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:f2jw19f1ZWX7WR+E5QcsPqjw11IQhepxftlG9VHhSrdALVh
-	llDiCZ1sATD/lElHJzjkzW/PQzfHcm3KmRTCNzV8l5EPrKCWpXFMMUbl2cb8nH/t
-	fa6JxMBel3ri98Bz/JUbnQNJxX5hBjrjJUUSZHQVKNGSCg8QWh0zxuiUN7oUGLd6
-	/+mGQKIizNSppl6/A+apsc5ywQdZEjG5SfJSUA2UnDObYbjL2QueT9ZmLl/dh4v6
-	HH/uhezPo14TinVl74BYhXq9GpeMCXwZiH+cIoFN3lEnoa1/7OBl3mzYdyUfYMFx
-	1A+Mr0EbjG5BMcsdZnTwxw9D99cXpR3J1Ev8QSQ==;
+	s=fm1:rsa-sha256:coh0AtIstCz12UDsWPQJ3Fg8+rFtFtxomcm37DRlSTIggEY
+	nD/5nbKJ9M8Uxm/VezBeIQNV2iJGtySwgwCYYcEYFV7AkIf4Zq4EdwUKFAgu7lGD
+	izRP/wP4frgf5U7Q4ebtvotsJKrgUQRiZPofoDFTw86ORkxpo+9bk+gwNc2No9ab
+	2sigZp6B6e+4e4XNqqFTb2ZddUrPmcFdYq3VEcFsrQCrEQiSRxOHEv39A9WmaQ/t
+	sA+JBeWuZDirn6Qxl4hqyK40cl2Ih/rjJJQ8qT8Iiyr36WU9YWUwdbhNmmnglqVu
+	2aENUe9nC/U9gS78n+sYvo9TWEHN2dwWE11ElWQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=9;
 	hn=cc,date,feedback-id,from,in-reply-to,message-id,references,
 	subject,to;
-Message-Instance: m=1; h=sha256:bNEYSHeauzMoIsN9TVC/snOA6tetqc8JmzCOLJftl+M=:O17BvB2nLOE/mwQwl76kb3h6CjfTAAvfcsraEHyuadM=;
-X-ME-Sender: <xms:R_Eqa0oBOItkz1K6izK8DILXueNmyqM0P6i-ldJrSXSoofViuqPmfA>
-    <xme:R_Eqa1fcx88LLS7dyANo_dRzi5G6E-NJMafwsQEoYuF5yzf2Ae2hxEXcMwP5vVeqt
-    FA6sD_wopysM6fal2DY7-23liLKCvEIcMMHHRK5c0hROPc85u27bmW2>
-X-ME-Proxy-Cause: dmFkZTF5xfaIOGf44OZ6J3g8rdlLh1FXtDeUqvu/FWfFBJU4+oNwECp1e6JfjhZQLqgooa
-    c4zAUxZruWE7fz1dzGQxGVa/1xFQTAg47PRnRaVHRV8P9dmRwMyWLAI2u8xwEhyZjZq/L4
-    +/m8XcKSIZy+9YKngI7GzCMn8Nro9Rtrvd7tItf7GQP0RORXoieg7z2oAtNQjjd55/WsfL
-    BDTHqLMxZWeAupToZ//8wjZy8HaXqGB3NRbBY/43MKMpT8xVjVm+N0D5TLgnLy+MO7buVO
-    xC18fh8+XoWSZKB2b78t9NClX/yuTlG4jJT+AaBv5fVVq2la2J4akdFBQCRHprePyzYndJ
-    SUgZ9GAP4DM15arjGMqnCE7fB6zDEOOpSeJ2zUqtdjTf9mBvzilEMK+lhuGPeHRs7V9SKg
-    Wt2dfZauts1DsBRNTLAZsqSQVic9EK5m3zkveuyPlEj8uDQkEY8rt7IIdmPE+MxJqMOMDH
-    K1bsBM/57Zl0J/6y8r7InW5O2N45uDGOXmMzvHswCrrUcczkljZ5C+kf9bF5T0l0KCWvJq
-    VRglv7QFduk9lW0ol4m/JHIdMiUbjYRU8bJSvr16xrD3eP+EE1OW3vOmP7KTAn/7kxluW2
-    +vRepAU3PqNQdJIw8E4qfiRcpxCDKXVLxBtXeID6MxWMvV2G1U5jYHBHJnNg
-X-ME-Proxy: <xmx:R_Eqa4_JkBA2cXM03zJy-JLXC9xCa6SnC0NYaqjHpCHUcRQrVlK4JA>
-    <xmx:R_Eqa6tpeWnsNy7Gs_uOH3mHuUculUpsYm_8SGFmBXYCoiNzrVJrTQ>
-    <xmx:R_Eqa0ouhNnrqGqYZQcurZJ3nL8dqzPY-Wa_JOMZZSJ2ylhnFiOENQ>
-    <xmx:R_Eqa2ovzhe_udhZDsAR-QBymNALJWZnrzLPRki6OyqWmDavSzscwQ>
-    <xmx:SPEqa9ckUzT9hHdr60rngiteeBqIa2MKyc42vOXbWwjbqqujB78H9Css>
+Message-Instance: m=1; h=sha256:d4LbhJ7Ua5hYuKYgFmmDND2dgPYTq5v14cb0HHOteFk=:Y1LXoQcU+778U5Ur0+ilafVF2n6BjjXbCK8Na61PIRc=;
+X-ME-Sender: <xms:TvEqa-OhyoxKIgUTCgDJW51c9AS668s-0H_OopRMW4uuM6jOqa4NMw>
+    <xme:TvEqa3yzi_JolZ_rAwOW8Dxrqm9bN5TxBFMjwGj5crHnjeaP24S_UfOZnhPLJPHwO
+    VN8SEY-OJ5PbQs3NvoOC4NVQ5SUj-2x3u9juENn0wfxX0fml3XAYPSP>
+X-ME-Proxy-Cause: dmFkZTGJPT+6Mt4W/XPxM1ZnNfcJ/3Sa9WyQ/WL5DLka7YXJwdEQ+D7Df3He7QvIy3BSj4
+    Dj4dLYa84j7DrvtD39zkA3h5CUbhNuxezebJl0wVI3GqmhBhoMeFrKrS3mwAkvRk49GMrs
+    4qrIV3VlFik8mLw0yw+KNB0y+btOzGVo7sP3iqke/vMP6LAQCc4KBaJByX6AcDvzBK5vLK
+    vjfWpDVgt051XY4ya5A8XXVyOkTqk7A4Y2ctXoGZIlcGf4GJKjEh8gru6P3trYFBkFNFkU
+    zJBxI9iVrs+XmKSrcup6Ta9LqGhBeuIIeYci/rXMYGCXsyuqjwcvhX9sGIoheBhgx/zGaH
+    o7vfgO/6QyM6Osuq79PsH2kxMP+PrQPCMrTnGHCwkeSeDKF7lpPfPq2uvgbkI/m0ZOcmr9
+    og6uU4YpljRfmPJZm/3grpzQB0Niv0TvfQjHQGzOQsAchXY7PuL8BLymdbrKodpnyjU0y5
+    HyQoN9IiS2ztUe344/4G5mg8928Et/3hefwjGROBlvZOozUaLGeEbizd4TeC4cJM0+LA95
+    +y3YEBy6ufQXwRFBehV5bVnM/B3x8gz6vD4C17EfsHSl1uZKdaYtYotWcOyY62V2bWloMH
+    Do2HRtItt/lsCMDLvk+VBlfzYACpXCoA/tB2bu2xgr2yUdNff9m3wk9zXxSg
+X-ME-Proxy: <xmx:TvEqa3i_TK-Mj-HcCdJmo1w_L28HQ-oGJ9XH80udqTvYSYsqN8jObw>
+    <xmx:TvEqa-BzPJ9hEbKRDibqD9VF3P6tS3WpPGP03q7mJBpNTHAp6FszvA>
+    <xmx:TvEqa9skl1evqfl_LgpW1JdEat4T3AupYJpTmJhMWME67UkcS07OCA>
+    <xmx:TvEqaydxE9vluMm32q_dySBdr_JdSbDB-kITLHCrfMdvpL7FPibgeQ>
+    <xmx:TvEqa4RZveONl33UUGaOjMZtKmBsZdOLlI9kb0M7JpSwrowOupodzNRg>
 Feedback-ID: ifd814412:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8DDA51FC0092; Tue, 22 Dec 2026 16:53:11 -0500 (EST)
+	id F1A061FC0092; Tue, 22 Dec 2026 16:53:17 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 In-Reply-To: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
 References: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
 From: Wolfgang Faust <contrib-git@wolfgangfaust.com>
-Date: Tue, 22 Dec 2026 13:51:30 -0800
-Subject: [PATCH v3 0/3] run auto maintenance in git-gui
+Date: Fri, 11 Dec 2026 01:49:17 -0800
+Subject: [PATCH v3 1/3] git-gui: run auto maintenance on commit
 To: git@vger.kernel.org
 Cc: Johannes Sixt <j6t@kdbg.org>,
     Junio C Hamano <gitster@pobox.com>,
@@ -116,7 +116,7 @@ Cc: Johannes Sixt <j6t@kdbg.org>,
     Marc Branchaud <marcnarc@xiplink.com>,
     Patrick Steinhardt <ps@pks.im>,
     Derrick Stolee <stolee@gmail.com>
-Message-Id: <20261222215311.8DDA51FC0092@mailuser.stl.internal>
+Message-Id: <20261222215317.F1A061FC0092@mailuser.stl.internal>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,52 +126,63 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 
-Replace git-gui's "loose objects" prompt with automatic maintenance after
-each commit, as `git commit` does.
+This implements the same behavior as seen in builtin/commit.c:
+run auto maintenance between rerere and the post-commit hook.
 
-Patches 1-2 touch only git-gui/. Patch 3 updates Documentation/ and is
-only accurate once the git-gui changes are in git.git.
+Signed-off-by: Wolfgang Faust <contrib-git@wolfgangfaust.com>
+---
+ git-gui/lib/commit.tcl | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-Changes since v2:
- - Does not set --detach flag, to preserve git compatibility.
- - Refactors prepare_auto_maintenance per review discussion.
-
-Wolfgang Faust (3):
-  git-gui: run auto maintenance on commit
-  git-gui: remove hint_gc dialog
-  doc: document gui.GCWarning behavior change
-
- Documentation/config/gui.adoc | 11 ++++++++---
- git-gui/git-gui.sh            |  3 ---
- git-gui/lib/commit.tcl        | 31 +++++++++++++++++++++++++++++++
- git-gui/lib/database.tcl      | 26 --------------------------
- 4 files changed, 39 insertions(+), 32 deletions(-)
-
-Range-diff against v2:
-1:  ced1390a46 ! 1:  cced8d73a8 git-gui: run auto maintenance on commit
-    @@ git-gui/lib/commit.tcl: A good commit message has the following format:
-     +	# Mirror prepare_auto_maintenance() in run-command.c
-     +	if {[info exists repo_config(maintenance.auto)]} {
-     +		if {[is_config_false maintenance.auto]} {
-    -+			return [list]
-    ++			return {}
-     +		}
-     +	} elseif {[info exists repo_config(gc.auto)]} {
-    -+		if {![catch {git config --type=int --get gc.auto} threshold]
-    ++		if {[regexp {^([+-]?[0-9]+)[kKmMgG]?$} $repo_config(gc.auto) _ threshold]
-     +			&& $threshold <= 0} {
-    -+			return [list]
-    ++			return {}
-     +		}
-     +	}
-     +
-    -+	return [list $::_git maintenance run --auto --quiet --detach]
-    ++	return [list $::_git maintenance run --auto --quiet]
-     +}
-     +
-      proc commit_committree {fd_wt curHEAD msg_p} {
-2:  ae940dadce = 2:  a12d38dd6a git-gui: remove hint_gc dialog
-3:  c8b164639c = 3:  eeb3253037 doc: document gui.GCWarning behavior change
+diff --git a/git-gui/lib/commit.tcl b/git-gui/lib/commit.tcl
+index 89eb8c7b73..15ad7a7c29 100644
+--- a/git-gui/lib/commit.tcl
++++ b/git-gui/lib/commit.tcl
+@@ -362,6 +362,24 @@ A good commit message has the following format:
+ 		[list commit_committree $fd_wt $curHEAD $msg_p]
+ }
+ 
++proc prepare_auto_maintenance {} {
++	global repo_config
++
++	# Mirror prepare_auto_maintenance() in run-command.c
++	if {[info exists repo_config(maintenance.auto)]} {
++		if {[is_config_false maintenance.auto]} {
++			return {}
++		}
++	} elseif {[info exists repo_config(gc.auto)]} {
++		if {[regexp {^([+-]?[0-9]+)[kKmMgG]?$} $repo_config(gc.auto) _ threshold]
++			&& $threshold <= 0} {
++			return {}
++		}
++	}
++
++	return [list $::_git maintenance run --auto --quiet]
++}
++
+ proc commit_committree {fd_wt curHEAD msg_p} {
+ 	global HEAD PARENT MERGE_HEAD commit_type commit_author
+ 	global current_branch
+@@ -477,6 +495,19 @@ A rescan will be automatically started now.
+ 		catch {git rerere}
+ 	}
+ 
++	# -- Run auto maintenance (e.g. garbage collection).
++	#
++	#    gui.gcwarning=false used to suppress a dialog prompting the user to
++	#    do_gc, so we take it as a sign that the user does not want git-gui
++	#    cleaning their repository.
++	#
++	if {![is_config_false gui.gcwarning]} {
++		set maint [prepare_auto_maintenance]
++		if {$maint ne {}} {
++			catch {safe_exec_bg $maint}
++		}
++	}
++
+ 	# -- Run the post-commit hook.
+ 	#
+ 	set fd_ph [githook_read post-commit]
 -- 
 2.43.0
 
