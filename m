@@ -1,88 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.80.101.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014434;
-	b=OYMRwyJ4MHO+7Qevtp23uPAZyN2kdlHGtse7n01mLuUCJNexDke2DYGm4kzAKVpcnNC+
-	 cY8dJn6XMFe4rMtLck1MtJzALZQrY6Wvi+nCKMOBFGHH8rGIIIQ1tVsHzGGdQMCP+jpX7
-	 OQod/eyhcOURCpD2lUhzDatbvoHkqbBySVy1ijh5430qw/xbSFL0drL276MYnjckT1RDg
-	 DJFYYuUXAxGyjna5GLiMrZZASHkre25S3kVtwfHxZ/6PE7gvcvHjHCMwC5t5uldqeFchu
-	 XStronYk+JcaNCfi3Dua2pI40MyuUPbhFuBGLuLp2FIEClOOvcE10k0jwL55Kc/E3bw==
+	t=1797025608;
+	b=Th8dFGcctPQHPtKxhvzT5M6wNxbvLrrp4qhlehSNZzwlzAiXatFOAItbmRk6MbpQQYUz
+	 PmdSa4myHcGV9FExh+fc8edzlcLS7KSeB6+qKiRFy6EMxpgmDgwGd/wnigg+N0plOaRQe
+	 2lI8VL5MS68+jw0H0v7VC25WqM11OZfPBTrjDFnwubGYjCLckww/SyDemKd/UfjHXJ6Yv
+	 GZ/EJd7HcLlVqUJEb1ox4TM9t7FpFL+/+/OUeF5TZJDNiMPv6PhTquedn1Sp0qJyPHhsa
+	 jhf8lXAOAEtV+0G6P0G7j11fPyfFAG1jEmQrxcSyIePmuqDK+XrsqO4bWtD6Rz0LNNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HmT32JZqHh4Bhsepb1xmawhgAVkoqryLwOhITNNckQo=;
-	b=WxLQ93IpJHk3FqQjsAjtg1YE8pXbFu/eNp9Ma8VXmpmrG895/iYUd4HEb5+QqbpL4Qpn
-	 Y/NnGgqsDFJ7oQQGS39nocjzOmVoB5cXu2UoeWVmthgopUxOLB+xhTIapIohwwmaDIAh3
-	 Pt3YvigQW8CqurYq1vFuHomUo0NxOb0zUrbFD21Stoin2u0fpREJGD0dl8MyhkZe8xifS
-	 +B7xKkwOf3qsTPiTsX6nylmng+G4l+t1hn4JacPgKxwuhbk4IiGE/arSVPTq2EoVB03I9
-	 WCAMLxSyZGy0HoSJdfItkgoY7/eUr2N9D04a01jg9gYr3ldHVoRxhTfTwJEQev7g9Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025608;
+	h=DMARC-Filter:Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:
+	 X-Spam-Level:X-Spam-Status:Received:Received:Received:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:From:
+	 Subject:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=1Hc1Ue5jrHRoiJ+kPe19GAC+Q8fVC2zXTLDiOleikqg=;
+	b=nSh3e93q3yEGzA8dTIjNPVLS0pY13+zOGJutNHtAiP1rdL3n2elDeLoOWni60oQ1xHnD
+	 f9ordbMkqVzwhPsDylhF0DFklyI0XG830GGzWkNXfM6ysG+R5JEsE/UZw9MWvhbbs6+lO
+	 Cq1psoxbMwMZv1rUuJ/ddpQzU0Z8lrIZzKnUA34075zi6DQYAg/H4a5iP1c4w4uiLGl3y
+	 RpPnxZweBm56eF32mqvTh5KIj/jlxP2foTMsYuBmDHwf9nuXnTK/J8yamXxK5e/yjHlvX
+	 C2DBVIewTnW+V7vICr3jOC6T6NEfppTadu83NJTbZA7Pqv394ghQv2nTvkefzjuSqKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PUnxRdfZ;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=jontes.page;
+	spf=pass smtp.mailfrom=jontes.page;
+	dkim=pass header.d=jontes.page header.i=@jontes.page header.a=rsa-sha256 header.s=dkim header.b=JRXLe08v;
+	arc=none smtp.remote-ip=213.80.101.71
+Received: from ste-pvt-msa2.bahnhof.se (ste-pvt-msa2.bahnhof.se [213.80.101.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB66606A31A
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 18:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DB66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA65606A31A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 21:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA65606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jontes.page
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jontes.page
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PUnxRdfZ
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1525052a1so491560a12.2
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 10:40:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797014434; x=1797619234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HmT32JZqHh4Bhsepb1xmawhgAVkoqryLwOhITNNckQo=;
-        b=PUnxRdfZ7jtTOeGD0f3722Z4oM0TJ9c5d/WGDsGE+dt0hYO8RNPQaK28rKHKV113mB
-         nDaSTd7Ga/ee0B/B180VB9vYwFrCT1z+UTgAZ9O8wfM8xkW0PXqnxOho97/wwH1dcQ8V
-         bJmZBjcmm4Nj9f2uGaGXAp7Dgm9n3ZjtorXmGeeVIYV2ojsoWaNYImYpPhxg/d1968bR
-         Bz7qtLl6oy/7ZcPwnFm6vDZ2AZ0p/ai9H+5RFJMpMV9ERYzGPVh0QxoUq27g7t+8AzDI
-         ERVWxz+2jbOHLB77QO1+k9CXcmX0VMeNxIO0fEnHtaxjlDvg4UvgGmFdEcjXymHy3dDY
-         GLAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014434; x=1797619234;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HmT32JZqHh4Bhsepb1xmawhgAVkoqryLwOhITNNckQo=;
-        b=opXNO9djA7IoX5G7LFNz8waWd9MYYxCtbf0JouQCk132glWbjKzZ41kF9X6dqOr+Bm
-         PC/yyAAOY6sclE87WTDk3gXK7zwDXsyrBbqmGZSmpsjZikxXXf9yjw4nVPQZwJaRDtV6
-         32Rqi2wi4fqXFV64lsbxwt4mrFOCWs/iY8Uj3fE9ZskeW7QOJynhHW/DcLhq9MhM1bCn
-         CpFGUO8d6Wjjbev+LFArLlXEP2ztj1hoP0UtrXbsbhOXoM5pooIIQML/45OivTpsYBSI
-         MR+XBoVVuzaPstaIcZgmjfgMRMX/DKoP02xHWJVr9xJ9x5Nn7mG/FaW9qHVrI3dC/mCQ
-         VdaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFVJpQ7hHESxIrv75Ofds0UmdjgLWbk7maMDeaZ29Fk9lyc/fT7k3eBQAALAuj7RHi4oxo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmchszJYs/hZhuCl7mqpqVcIssz9MOFkyKX7zgodC553h5J2q7
-	yy837T+eKC1fIW1zQmaMN7lkFxEsGuOoC9QQByN7shGcgEGD41Iyq9Dl
-X-Gm-Gg: AZFdTZcrGEiCnKutu1kNABHRGzQ8IhNA91shOJdp0UMn1BLP9fmP+B/Owfm4ytz+u31
-	uW0g3VvWVy+tN+O5LJutEu50WTEvrKpdPrkQgz3aqn0e4WGREq7q4IrNpm+3MNK9/mmrXlovij9
-	V3HxZ/0pFPFgyoM5idbgrcXIuJw6GNcvR46ihyDZ+vb4VMBAI3LeSKZzuYZsgJJYYmWhOMhTQEn
-	ciug3CeDus71NctGH/M7uqatiBaiDiSXdSPBWTBPGuzan/pTHPzk1hH6g4F8KYN86qcrT6g6rw1
-	a1ukalthEVCvpDOa6rf+QnWqdqC1VAxXE5TOcUI5CJQGLIMs0q2h0SWQvyskwz8o37+mteNc+Nc
-	U81OF4FlNtL6kqlpqKB4m6lcEPHY16AppnrqITW4iTRcp7waTnVgkwulPNW4bQZf6aW5VVLKbAj
-	zmUkL+en5GZww4SMcYXJal8DaIL7yRAa8rXPGxyQ8hoGrTc2X5TcVX9uvPsYDvXev45vZLbArKr
-	TFW155LmY7sDi8n2tWXtyp4EZFir+dlkG8tnGIttE3EXG+rSs/Y5sTXT+VqB3lIxvxdUm0OfKJU
-	//pjc/f3kIq7hCDlykIfIvIRnvNrUySI4mIsKSHVDim5QfM=
-X-Received: by 2002:a17:90b:3908:b0:3ac:6fcf:81a2 with SMTP id 98e67ed59e1d1-3b8ba86a207mr2825766a91.57.1797014433664;
-        Fri, 11 Dec 2026 10:40:33 -0800 (PST)
-Received: from [10.0.0.168] ([24.10.242.206])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm3027061a91.0.2026.12.11.10.40.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:40:33 -0800 (PST)
-Message-ID: <a05264eb-acb8-40c0-898b-cd3280f013fb@gmail.com>
-Date: Fri, 11 Dec 2026 10:40:32 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=jontes.page header.i=@jontes.page header.a=rsa-sha256 header.s=dkim header.b=JRXLe08v
+Received: from localhost (localhost [127.0.0.1])
+	by ste-pvt-msa2.bahnhof.se (Postfix) with ESMTP id E8D1B3FF34
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 22:46:38 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at bahnhof.se
+X-Spam-Flag: NO
+X-Spam-Score: -2.1
+X-Spam-Level:
+Authentication-Results: ste-pvt-msa2.bahnhof.se (amavisd-new);
+	dkim=pass (2048-bit key) header.d=jontes.page
+Received: from ste-pvt-msa2.bahnhof.se ([127.0.0.1])
+	by localhost (ste-pvt-msa2.bahnhof.se [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 6nqafUqbnWXQ for <git@vger.kernel.org>;
+	Fri, 11 Dec 2026 22:46:36 +0100 (CET)
+Received: 
+	by ste-pvt-msa2.bahnhof.se (Postfix) with ESMTPA id 8ED333FB77
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 22:46:36 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE73F43804
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 22:46:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jontes.page; s=dkim;
+	t=1797025593; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding:content-language:autocrypt;
+	bh=1Hc1Ue5jrHRoiJ+kPe19GAC+Q8fVC2zXTLDiOleikqg=;
+	b=JRXLe08veoweQ5Qj4ItcGGNbbVPGWJ5De1CTSwBc8qhH/as4MNMZ9x3zrGqpnZUJXWtUmI
+	k0VeA3C4GqdfJmcJ2bDQcXWSc7ZcLET78l1ej7HhzF1jBNXGTgQyAWCNNstF3AWq4KR6ik
+	E1dpIgFM9t07X1/w1QmHnvClxbh3D4l+PgvScSGN487OauEYWt7TyZsxQgC60vVRQc31Pc
+	KD6dwkaZs/eBdQrsKYWoWEOLdgg4nSOFyhAjQrDarAwefV+0LNAer62frpjSzmm3P9PD98
+	NStQufzrM2Iw6xE8ZeGXRYXy099KxdpM7FYi3PiichvVM1IB9sEme6PMCNTupA==
+Message-ID: <f9a23991-c3e9-4310-8ae2-4457beca6c23@jontes.page>
+Date: Fri, 11 Dec 2026 22:46:29 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,50 +74,83 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Make orphaned commit checks configurable
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Wyatt Holden via GitGitGadget <gitgitgadget@gmail.com>,
- git@vger.kernel.org, stolee@gmail.com
-References: <pull.2264.git.1794337920.gitgitgadget@gmail.com>
- <xmqqcxrjz7a5.fsf@gitster.g> <4dd2d232-8c7c-4be3-8e65-83392780f527@gmail.com>
- <xmqqfqw5mxl2.fsf@gitster.g>
-Content-Language: en-US
-From: Wyatt Holden <wyattj.holden@gmail.com>
-In-Reply-To: <xmqqfqw5mxl2.fsf@gitster.g>
+Content-Language: en-US, sv-SE
+To: "git@vger.kernel.org" <git@vger.kernel.org>
+From: Jonatan Holmgren <jonatan@jontes.page>
+Subject: [RFC] Downloading files/directories from remotes
+Autocrypt: addr=jonatan@jontes.page; keydata=
+ xsBNBGk7AzEBCADfKU896PNW7nxXtZaJp2oOVXbPHutBrfiGG8XAxqtSs3HQIZN96SVFSVLP
+ XLX2iYUtL0VynTAhxnvnbbaPSIMfyNDkXJV7PTv7SAWzKBqe8FK8i24MjEPt5KZ5k8RZypvN
+ 3gITqGC9w2VE7UvaPsGySRz7m3VvyC6nM8ebertEJL7hGsUqYChmgDh5ub1FmaapEgv8SCBF
+ HUyI+ngeeuG0x6cSTJKGtILPyERETY+4u+6R9f7OysqVturUvwQGjaYSmKpC1/Dmhsy6K3IF
+ upgeRhL5l5xYVomx/P2WctMQTE0JmyLaLoAhn97g53XXMSU4kncKdH5aw3kVhC9e2v5tABEB
+ AAHNK0pvbmF0YW4gTG92ZSBIb2xtZ3JlbiA8am9uYXRhbkBqb250ZXMucGFnZT7CwJcEEwEI
+ AEEWIQRY5/Zk+ojqVw9nWxsLlDHy9wLKvwUCanZUMQIbAwUJAiyivwULCQgHAgIiAgYVCgkI
+ CwIEFgIDAQIeBwIXgAAKCRALlDHy9wLKv1+6B/90iWkjA9QG3TMbEssDhuFNZteOczamcOLW
+ jIJ+rTHNjM5/W3lZBkLKuWeLvGdo1lu82bxzn0EjbcotOtLk8Et9o/XFP1UJyDT5pOScZ8ar
+ foiY2fRWXCjGQ64Iz/Dl6eIbGQznZPPV0yp9BT/6TCoc2waayAo/T5BcDHPmTQiyV2gZn4HP
+ ShxBl5cQBT0DddeEhg6472tYUnRn3mKouyNrrbM3c4eBbdjdrx9UoCTwaHdSVTGJngGOq4cE
+ dTq5o7w1cKW9xIXTWTZ7o1UozilpTRZGSut5KfxkiKVw8A9z4NSk7cb9bsw6o1SHQhdhC/NZ
+ ggVY2P9n1K78ZL33QUVdzsBNBGk7AzEBCADB+rt3zbY/vPL5IxeztguTR6FsaHA2PL1Q62T8
+ 5YJEwbP6VC9d5mJqWKbOjSG9Ne3+a0qlxOWzMnjFBko/qS3VjCCgQmO0AVMpsQO9OQSDYprJ
+ v9Ul2EMoDsUv2o4Mr/RzPPspXrTi08t55yoqXu8AWOm0SWSf58+4klWBDFZTrMolVnoG5Cx4
+ cwV6bSvPQbkTDb51w5Gjf4inNT/WYOfUrsJXehm5olOtw2XrH96YMvx5Jdw61wHMU+IErnlZ
+ G9Z0u4KBDwMcJX/hPl0S3yi0tztnM6PcbwQ/BJMwPdcp3J8yqx6c7NvGhR1vFlyYYhwkvZKq
+ f3uumgcdBn/fXDmfABEBAAHCwHwEGAEIACYWIQRY5/Zk+ojqVw9nWxsLlDHy9wLKvwUCaTsD
+ MQIbDAUJAeDUfwAKCRALlDHy9wLKv6V+CADGgArvUyA1iDajf9ZePUtEjLLOAfzknSYCfgjv
+ 4xhR7XwYhQjK9YaedCkNtW6BV3xBCJqEMU0G55Yef7z0buXLLNShwZHVWYh/jHOQ4N/9tk3o
+ f/Yv1WCugW5vcTpYNTBTFmPhmuy9KP56kbiHdg+8tGVtezWWxzgb9+ij58p11+abuZ47d4b9
+ izkbJ9TdCBANS6GJ+D4VQ73zE9NzJSxWmo2nsHuiuPZ+Vcmn3+CH8bchm7wZLoof8xhh++Y2
+ c+BhZBBx3+fS6kAaYEbrK7FfcXZ7oUHHzEtBRdGVySSaAM8tTNnorRj86JxRzPPfW7+sbPVv
+ hgEaxRiE8q/AMlfe
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Junio,
+Hi again,
 
-Thanks for suggesting that we measure this before proceeding.
+I'd like to propose an easier way to download individual files or 
+directories from a remote without creating a local repository. The UX 
+could look something like this:
+`git download git@remote.example:repo.git HEAD Documentation/` [1]
 
-We don't currently have easy access to the original machine and
-repository to rerun the 204-second checkout with instrumentation.
-Our evidence from that run is limited to the captured stack dumps
-and observed checkout timings. To evaluate the counting-loop
-limit, I used a controlled synthetic repository.
+The motivation is to support developers interested in obtaining a subset 
+of a repository's contents rather than working with the repo itself. 
+Examples include config file examples, docs, etc.
 
-I compared breaking out of the counting loop after the fifth
-iteration against both the unchanged function and skipping
-orphaned_commit_warning() entirely.
+Currently this can be achieved with:
+`git archive --remote=<someremote> HEAD <somepath> | tar -xf -`
 
-The repository had 50,000 commits on main, 30,000 orphan commits,
-and 101 packed refs, with commit-graph use disabled. All objects
-were available locally, and the commits had empty trees to avoid
-working-tree update costs.
+However this requires the remote to support git-upload-archive, which is 
+not widely available.
 
-Median whole-checkout times over five measured runs after warm-up,
-using the same instrumented executable, were:
+Alternatively, one can combine shallow partial clone with a sparse 
+checkout, copy the desired files and remove the temp repo. That does not 
+spark joy.
 
-orphaned_commit_warning(), unchanged: 506 ms
-Same function, break out of the counting loop after the fifth iteration: 
-504 ms
-Without orphaned_commit_warning(): 85 ms
+There appears to be considerable user demand for something like this. 
+For example the following SO question has over two million views:
+https://stackoverflow.com/questions/7106012/
 
-The phase timings explain the small difference: approximately
-406 ms was spent in prepare_revision_walk(), before the counting
-loop began. The early exit reduced the counting/output phase from
-1.68 ms to 0.32 ms, but left that preparation cost in place.
+Since the proposed implementation would already support retrieving tree 
+objects independently of file contents, it could also enable shell 
+completion of remote paths without downloading the corresponding blobs.
 
-Let me know your thoughts when you have time, and thank you,
-Wyatt
+Several third party tools are available:
+https://github.com/MinhasKamal/DownGit
+https://github.com/Rich-Harris/degit
+
+These solutions are often forge-specific because they rely on non-Git 
+protocol interfaces.
+
+I'd like to see something that does a partial clone and shallow fetch 
+and does not leave a git repo behind.
+
+Would this be something worth having in Git itself or is this too far 
+out of scope? I'd be interested in working on it of course.
+
+[1] I reckon it's pretty scary to add a new porcelain top-level command, 
+no? Maybe this is a job for extending `git archive`, which has a very 
+similar syntax? Just sharing my thoughts.
+
+Jonatan Holmgren
