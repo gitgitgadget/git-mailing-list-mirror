@@ -1,89 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990740;
-	b=WbEKChtMUx56SUmh1O8HRIhvQZPYINmXdBdNjlLLrpqw8vw2ukD7xVNNUiltNA39lri1
-	 joIcFNxYFIX14Fk8HXfL5cCSViH08aZNKqwKSGAp6uMXZ1oTX2hryWrqKiBjh3j9N7P6l
-	 4D6Jp7G9zn19HuwPktXmbVg0HkFyKkbIKQtlzkS/NlTegRqHW2zKOor7o4dSPDLlB/CMd
-	 kYZGwATy/gaq6HriOAHlcpSV6OHWZY5vdnFHyhMjBVrLzujN6TrTjakNCDTBcfGxygcYz
-	 lDnVfKfYApTcUEHBuEB6gjYvW+wbJbbDXUo/lL5a8vsm0VzJZAGy9VU00bo3yN5mROw==
+	t=1796996135;
+	b=OL/MgMQdEOkhkLt99o9MhsX4Io0U7jM6um+Afm8mrEm/sxSgT3Jh2TGpdOdzCtHuRSpL
+	 fgRabSxY3BOZPBzTyOn6DN8vymZ8ciEXtWhg3NBnbKaUPTrE3MTeXRv9WlLizC3k29l5d
+	 SkVUJLNt3kkBUZuh/QlG7U5/kotZjUxFofhayraVAkQvh7A7q+f+VfzR5DfMke2sWQf24
+	 k1/LSj6FT1hHkXGR9NDRAsuLWQhxko4O6f6jxz9X9JHhG7LZ+a+fVNjZqrbsBww+El/Mi
+	 VihB6pd1XYpR+TERVy2OyBIz4G1k5Es04xlj/A9OqRiuFpKO2unJOjBYYQLUzIv71+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=AMSO8wgkQjcdpMm+/WBE+rmwKXlrkfnoRuASTag9kZU=;
-	b=wqKirjmEWWkNYrmuDZrDkUo0fGklY6//hrahomaD/7wT+T7Qvrjo9hxdD+L6jB3+ZV9q
-	 l3aD5kzckBJbxkTtETNueSwEbMcZIloIdw1YxiI559gLZ5F+5bCmP29Bm1qWCukzZA9Pd
-	 J9VjEbp86YM0YB9nuPv7hjnpCMOnVaMMBflc5bGN/WutaEwtJHxpuM3YSnCyjiQzqMUOd
-	 xsVtLU3coLQtBUXT3LIzWzETjY1JxEpg5q4Lp+rCwRbKOSZOY/VOjxAguCixYMLF0YQ6b
-	 s2lB5OVvKUYqlDWugqKVnw/+RxOOJpv20UVnhJ9a4r3i1/Tud3b20OXp5BGIJGNRLdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996135;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=9Q5d8eMi9F+97hvO77+S3KQGyaoaRrbPOaEe4sKAJ8s=;
+	b=bXfqo2/2SsQCto5ht8YlKUZr4T8jxpZVCtzYoMRmaJIhAuH0WIKCdoMoBkq0TushZn5b
+	 KpNukIP9jxnQ9L2fnIj0MZXsNOYM9nXJCxLyCQl/G+l+3VeF5p0UncOZZthmVLMsKQYbk
+	 Utp4RQ/o5aG2cJsrQziAEQheoATMWyOR7iD5cfI8Qe3Hizh1jq3tjzPphAKlpWkvcU+X3
+	 pEtDaM44RepRQz7FxN+ltr6jKbsnIBRmGGXXEdYk1/6l2rgHF5avhs9HRKTJyxanS5H6K
+	 YGqp2fCs8dxH8x/45oW6ivLw9nOyw9Kr4ohx5xsB9F2upjv5TZiLoShpLNdW85P9GKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B58qVnwi;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=agjOuLrd;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vQJgKIcc;
+	arc=none smtp.remote-ip=103.168.172.152
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AFD606A31D
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 12:05:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AFD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695DB606A31A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 13:35:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 695DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B58qVnwi
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862aca1ed4dso340108a34.0
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 04:05:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990739; x=1797595539; darn=vger.kernel.org;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AMSO8wgkQjcdpMm+/WBE+rmwKXlrkfnoRuASTag9kZU=;
-        b=B58qVnwiFnq9cqHIK4JjTSPO5earCAMDCUU53FS1uSA7Leg8k4yH1tTcWMbnRIwYpS
-         SP6vEpX5hz4gigp/tIbFIdPjeAZ3faBPD+DcqopxJ1awRU43vzDebaXlqWOJvZBjmO9w
-         6/9I1gpEi6lVSSdU3PTKzPDm3hJicsOZK2pdcx2E+WY10d1Q0LZ4Fo6EzFh6NzQADqyo
-         I+UouSQfUlBJAYMtU5aHDBQtshx8HdXcbRUpxfTgI5TYpJMMypxy6u7LLXzo7JvPcTrw
-         X0pER0aqNccBrh1ak4Hgb2u5Gy5w9xjIOOmVq6sY1Nyz/rhn67W4S0hq0sc5GlhcjxKo
-         UrBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990739; x=1797595539;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AMSO8wgkQjcdpMm+/WBE+rmwKXlrkfnoRuASTag9kZU=;
-        b=e3aaxyts4nCFGJS94eEeu8y5aedBtO5kB/tzMUSrDQ3tCnaG1ygjCnXDsqUKe4rBhm
-         6dTbr1eKHm1LnZMo8jNqqgvrq2v/ziow64gGgf2qGdB0pgYtp2Gzqm5QM2pUzwjiJz2v
-         aladRvGhveB7G/dpJQk7KZXImmICEC7YRvCQERFCsEcEF/vnXGUTOVoL/6FofypG1G+0
-         wdHuuqcmbG3qSQ0aXUpvfNYERtSAPIIYzoa8BA7GSxPbyl0LFT1v/qeXqQOR58To2lLG
-         vmN+AIvCtJr2aQpONeyV9vVtIfqtRGTgSKAUQhF9YlP6O27rvgtEoQrD2tOyCY1/Rj5S
-         MwVA==
-X-Gm-Message-State: APuU4Z8H3eax8LpGLkq8f8ezW3GNdfnyYQYF1pMTIiJzkboxzcxl6mjJ
-	ynffADkE8JZ52fIeKjZNZJMJqgRB0xXXgKQ7jye67KwnoeCvszAgMPFUYYSP3GQB
-X-Gm-Gg: AZFdTZfGi/nJyztfnEqD/+HOfsM/k/t3t9xeArKLycEPurL3o+SeQGj2pT5tI7f/81y
-	qm/20DfxYk09u/iJEQlmrfEKUhmQoBCG8+kj4ztOt2rTJ8hcfg0oRVti3+lT5wHRO0t3ex1y1lf
-	bUolo4JCN+5CaMvEqwXc36NCsIAO/JJgEuBjn0ebVp+4gy0/16ssmC+cFzovrTEd0F507eUQjLa
-	FPthi1fT76vGcBidjNY7GHFElC3lTC06V+Gr9Da1FXobFlw1Nev6oNzG2Oo8DfGQKNE5IzeFXvN
-	/osOe4iJZ5mHX+FOyEoYqTwdyE2kDxrXlPVergBiTfvCC0EhyRjqsS52y56Btm9l9S/0WNhg4xn
-	clR3h7nWEsvn8XdJs6XsawlrIrnvCMl+mvU+Dk6vAg/LP0sF4iwa+ui1QoMa5SWPKC1U64DU8jI
-	+HEt7yRLxRoMBNK3u7N4oRKzZa4aAkH77uOkd1y5/6hGiztis2FTzdklq8rBod7+HBuVqA5ZOzD
-	ebK8eaOhOoBzalzokk887TRgbQC0SK50lXzdNhdnoy5lrzn4cFEyZhIm0nUIDlwIurJEUQGsotY
-	ukqpJDu7zaw/PaS9P7tBHNj48Si1vgk=
-X-Received: by 2002:a05:6830:921:b0:862:ba3a:f057 with SMTP id 46e09a7af769-8645bf96348mr3169296a34.5.1796990738532;
-        Fri, 11 Dec 2026 04:05:38 -0800 (PST)
-Received: from [127.0.0.1] ([20.64.49.210])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460ac76c3sm1437965a34.3.2026.12.11.04.05.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:05:37 -0800 (PST)
-Message-Id: <pull.2330.v4.git.1796990736543.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
-References: <pull.2330.git.1795664230820.gitgitgadget@gmail.com>
-From: "Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 11 Dec 2026 12:05:36 +0000
-Subject: [PATCH v4] blame: fix theoretical leak of suspects
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=agjOuLrd;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vQJgKIcc
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id A3EEE140014E
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 08:35:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 08:35:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796996134; x=1797082534; bh=9Q5d8eMi9F
+	+97hvO77+S3KQGyaoaRrbPOaEe4sKAJ8s=; b=agjOuLrdvtOydbmQM6oGAGsh69
+	m+4jFY+l4TRoIMNCCDnrFLDWa328aPsdm7yotjN6T1pu0mj75HzINJTJha9rnZ6A
+	UZHDUnCGVNz+DOtshqMFv8tm8OOC/a0AJB8djIKxoO10kU2C89+t4wlDaExQ8olD
+	5PKYVq9zgmO0Dk319kyH7hq+L2d93NAeY2mTn0clv3vt0CubjwX8wJIXEnwscM3X
+	0bqzfAe22aKILCLsGrg4Jy10EDLOPzL49UlNeFu+2zf8tvWKTX/ulrjAO+zNFC7v
+	YUO82UBAciBzAxHI2gUGxBjitYpJ9sYG692uTv7qx54f5+YVcfBm4d1ALkvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796996134; x=1797082534; bh=9Q5d8eMi9F+97hvO77+S3KQGyaoa
+	RrbPOaEe4sKAJ8s=; b=vQJgKIccv8qzP/AWppnCOVBRWVYHZBr6vNWuRhVtkNiW
+	YzrydWJQL6PsSLnQT8yoWeHrQf3/b5Oe+djK8De2x4VLyKOV5zoc5O2D8UChCmGT
+	438bDHlR4+LDQtcmUOu30bxHkYR8ykwzV66dlmcRcHnew8h57udKJLhUVa0HSHn5
+	Z33YMB5n6oo++O+2t/BI4UYz6WSJqC/pTEdwVKLMpavmx0tQtqnstrwhAiwL4BdP
+	Bs5JETNV5sMak5ehqSRuuVol/OxSSSzxIrmnW0cnrXaedqdRub8FZi/G5+9LVUgI
+	RwIUPQ5MMQM1cECkqz/wlu0bvHLcajTPKGnlJl66yA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796996134; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:AXhgugfqFk+VjaG53yuz/JsytuS+F5EQZKww/0vuxEd9g46
+	QVd0VIV/IeF/JtuMFSu4lUSP9Z5SBlvXeF7K5B+o2y5Z671BQI0DYNR4chnrYhws
+	uC7iy6+RH1oUAlK8lu/7C0KzUzjbMQq0CLv/Jshcp3sYTyiPwp36PGHChkiDEBtx
+	MdUnm7NFCh2ooM+mlxUtMfFR2RX1AkWl3e5MorMJ9jg9R/QE7QfUsDZ4cJS0xz/f
+	mmk2bsEap7VpufwbD5zoGT7Uadx6BvkOy2jpQkd2AK4HBFZHj9TEoRtESu1aSdLf
+	uPVHxRLYwRql5NOrUB6LkUDloxuI1BNISTqT0PA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:WCbvFyboQVAvyx/2ThRVg2b1aRTUtWohYBjzkHJfs44=:xO/UofT9Khn1QXe0me0FsxFu7Uew+Hdj6lwTnLq8Vmc=;
+X-ME-Sender: <xms:JvwbawljKtnDnuoOHKsjKLZydFXl1EtVP4zS_u8IC8AvM-EXShBDQw>
+    <xme:Jvwba2xV8kxso5RAmYcQVJza5rjN0BtxXYI_jYUOIwAISn10ozx_2bqJek_d-z44U
+    bymuSHbLdGpHkQsfxyNtQBR6MfldgEYQXc841oWHNxZOI9OprNMDQQ>
+X-ME-Received: <xmr:Jvwba0TSn1_xpO1ZVpXm7E_Lt9BbMrexklX1_uoFbDhTSDtKI_idAQ>
+X-ME-Proxy-Cause: dmFkZTGh+kjXiQuEzYuCBBuAP0gA0FWgWyAW4kqvRgwI4NWVWI3yv45pXwdMPUe3kxD6Ys
+    4CCfC5GXzgRyvlDIe4YenUbjrmSreExQ/63SSpQF2hAR0vxaxoFtDKdYOVrnMnyFrl66Yc
+    RCcFoGfPQZsa+lSNY2SfsebS8sBAHADHbbBLWzrpeBw7oIeqmHbXWDPWCTDfoYaD3Q+Qhn
+    6Xw0fxlsIMk2rL0R6+y8Wy4zpFtpH8FHcCxPTe4OgpbFSj9xvL2g+f6J/BTCoGIq6E2HVe
+    ARDgg4fNP56yvT4lG5MCvKwUufXkIuNWTTBJDZNwSgeGLXdzKsET14sTf4FNGiEeVaa/TC
+    kOfrogP/nVncupxetZxHAuFLGaX9wiXcYwKj9nnOAq85diTrJxls+XZ0LidGqSqiAg/cA6
+    SVbukrdNQN04+QzeGlpCaW/V+AoK9/8RrtHaBrrGsmi+B9k2bLJj64O3GsfHf+fPLJM34m
+    QjZIcHtkeKYHa27k5pVQgH9MkYlfLzxZk69GlZA0X4zebxlYUoutx3QDCKyu0pCCwkkETF
+    pxvhDNQwaNzd2hivxq/VxtuYsbmPfgTPgB+e8wdr8fr0uu3lyWPdX7eCiQMVunwbfvQh/a
+    NuapKn7m3SjGt7sRs6/tFmaLq+KeHMOedi0iLb0eov1/1P1mxDo/cZnm1YQA
+X-ME-Proxy: <xmx:JvwbaxsgG4UNZH3NqXAUFNVajUC2ykACrqkGwmGKo7iEffkAeClhDw>
+    <xmx:Jvwba-viba8nucb8n9b2tyqTtMi1K8y6FFpecNqrjSXlEW3ubDubhQ>
+    <xmx:Jvwba_ys9yf33-YNZMfkQcmwA9zpNacz0dcGij2KGmFzzIAmvbTJBg>
+    <xmx:Jvwba8gYLpmU4Jhe6FXAL61aSX_EMTaEFv6f1fhmaMOGqG5M5tw44A>
+    <xmx:Jvwba02sUxBbCXe2WHK3BgbnB0lQmwCPbQIqU8ss1gI-MUbMx26fkjkF>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA for
+ <git@vger.kernel.org>; Fri, 11 Dec 2026 08:35:33 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 6684ae2e (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
+	for <git@vger.kernel.org>;
+	Fri, 11 Dec 2026 13:35:31 +0000 (UTC)
+From: Patrick Steinhardt <ps@pks.im>
+Date: Fri, 11 Dec 2026 14:35:02 +0100
+Subject: [PATCH] t/lib-httpd: disable auto-detaching maintenance in CGI
+ processes
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,125 +121,75 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Fcc: Sent
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-b4-pks-t-apache-fix-racy-maintenance-v1-1-1dbcd89d3081@pks.im>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNUQrCMBCE4auUfXahCVKrVxEftuvUrmIMSSpK6
+ d2N+vjB8M9CGcmQ6dAslPC0bI9Q4TYN6SThArZzNfnWd847x8OW4y1zYYmiE3i0FyfRN9/FQkG
+ QoOAe4vvdKPsOLdVUTKi7383x9Heehyu0fNu0rh/a0GCAiAAAAA==
+X-Change-ID: 20261211-b4-pks-t-apache-fix-racy-maintenance-8ea287fa96e0
 To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-    Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
-    Onur =?UTF-8?Q?G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>,
-    =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+Cc: 
+X-Mailer: b4 0.15.2
 
-From: =?UTF-8?q?Onur=20G=C3=BCnd=C3=BCz?= <ogunduz@gmail.com>
+Starting with 09505b11153 (t: fix races caused by background
+maintenance, 2026-02-24) we set set `GIT_TEST_MAINT_AUTO_DETACH=false`
+when running tests. The effect of this is that auto-maintenance as
+triggered by many Git commands will not detach, but instead run to its
+end before the parent process can proceed. This has fixed a bunch of
+spurious test failures that we have observed in the past.
 
-When setting up the blame scoreboard we also initialize a list of
-suspects that we may blame to. In contrast to the state of the
-scoreboard itself, this list of suspects is stored in file-global
-context. And while we initialize suspects in `setup_scoreboard()`,
-we don't release them in `cleanup_scoreboard()`.
+One oversight though is that this environment variable does not
+propagate to CGI processes spawned by Apache. So in theory, we can still
+observe this kind of race when Apache receives a push. And if that race
+triggers, one is even more puzzled than usual because it is triggered by
+Apache, and because one would think that `GIT_TEST_MAINT_AUTO_DETACH`
+avoids this issue. The result is an extended debugging session with lots
+of hair-pulling.
 
-In theory, this asymmetry could cause us to leak memory in case
-`setup_scoreboard()` was ever called multiple times. We don't
-though, and because the suspects are stored in a global variable
-their memory is still reachable upon exit. So this leak is purely
-theoretical at this point in time.
+That being said, as mentioned above, this issue is only theoretical
+right now, as none of our existing tests seem to trigger this race. But
+it's very easy to hit it when developing new tests, as it may happen
+whenever a push changes the repository's on-disk shape in a way that
+would trigger auto-maintenance.
 
-Fix the memory leak regardless of that by releasing the global list
-of suspects in `cleanup_scoreboard()`. A better fix would of course
-be to move the suspects into the scoreboard, too. But that requires
-a bigger refactoring and is thus left for the future.
+Fix this footgun by propagating the environment variable to CGI
+processes spawned by Apache.
 
-Helped-by: Patrick Steinhardt <ps@pks.im>
-Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
-    blame: free the suspects slab at scoreboard teardown
+Hi,
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2330%2Ftetsuo%2Fsubmit%2Fblame-lifetime-v4
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2330/tetsuo/submit/blame-lifetime-v4
-Pull-Request: https://github.com/gitgitgadget/git/pull/2330
+I hit this issue several times today when writing a bunch of tests, so I
+thought I'd just send this standalone test fix to plug this potential
+race.
 
-Range-diff vs v3:
+I was briefly wondering whether we should extend this to always pass
+`GIT_TEST_*` so that our other test variables propagate as expected,
+too. But as far as I can see, Apache does not allow globbing here, so I
+didn't pursue this any further.
 
- 1:  8e7ef52427 ! 1:  d1d5410d20 blame: free the suspects slab at scoreboard teardown
-     @@ Metadata
-      Author: Onur Gündüz <ogunduz@gmail.com>
-      
-       ## Commit message ##
-     -    blame: free the suspects slab at scoreboard teardown
-     +    blame: fix theoretical leak of suspects
-      
-     -    cleanup_scoreboard() does not free the blame_suspects slab.
-     -    setup_scoreboard() resets it, so calling setup a second time in
-     -    the same process loses the previous allocation.
-     +    When setting up the blame scoreboard we also initialize a list of
-     +    suspects that we may blame to. In contrast to the state of the
-     +    scoreboard itself, this list of suspects is stored in file-global
-     +    context. And while we initialize suspects in `setup_scoreboard()`,
-     +    we don't release them in `cleanup_scoreboard()`.
-      
-     -    Free the slab during cleanup. Release the references held by
-     -    the final blame entries first, because blame_origin_decref()
-     -    needs the slab to unlink origins.
-     +    In theory, this asymmetry could cause us to leak memory in case
-     +    `setup_scoreboard()` was ever called multiple times. We don't
-     +    though, and because the suspects are stored in a global variable
-     +    their memory is still reachable upon exit. So this leak is purely
-     +    theoretical at this point in time.
-     +
-     +    Fix the memory leak regardless of that by releasing the global list
-     +    of suspects in `cleanup_scoreboard()`. A better fix would of course
-     +    be to move the suspects into the scoreboard, too. But that requires
-     +    a bigger refactoring and is thus left for the future.
-      
-          Helped-by: Patrick Steinhardt <ps@pks.im>
-          Signed-off-by: Onur Gündüz <ogunduz@gmail.com>
+Thanks!
 
+Patrick
+---
+ t/lib-httpd/apache.conf | 1 +
+ 1 file changed, 1 insertion(+)
 
- blame.c         | 1 +
- blame.h         | 4 ++++
- builtin/blame.c | 1 +
- 3 files changed, 6 insertions(+)
-
-diff --git a/blame.c b/blame.c
-index 126e232416..61e1a45650 100644
---- a/blame.c
-+++ b/blame.c
-@@ -2935,6 +2935,7 @@ void setup_blame_bloom_data(struct blame_scoreboard *sb)
+diff --git a/t/lib-httpd/apache.conf b/t/lib-httpd/apache.conf
+index 4149fc1078a..0706b772f2b 100644
+--- a/t/lib-httpd/apache.conf
++++ b/t/lib-httpd/apache.conf
+@@ -97,6 +97,7 @@ PassEnv UBSAN_OPTIONS
+ PassEnv GIT_TRACE
+ PassEnv GIT_CONFIG_NOSYSTEM
+ PassEnv GIT_TEST_SIDEBAND_ALL
++PassEnv GIT_TEST_MAINT_AUTO_DETACH
+ PassEnv LANG
+ PassEnv LC_ALL
  
- void cleanup_scoreboard(struct blame_scoreboard *sb)
- {
-+	clear_blame_suspects(&blame_suspects);
- 	free(sb->lineno);
- 	free(sb->final_buf);
- 	clear_prio_queue(&sb->commits);
-diff --git a/blame.h b/blame.h
-index 3b34be0e5c..aab5843bb0 100644
---- a/blame.h
-+++ b/blame.h
-@@ -180,6 +180,10 @@ void init_scoreboard(struct blame_scoreboard *sb);
- void setup_scoreboard(struct blame_scoreboard *sb,
- 		      struct blame_origin **orig);
- void setup_blame_bloom_data(struct blame_scoreboard *sb);
-+/*
-+ * Release the scoreboard's resources. Callers must release all
-+ * references to blame origins before calling this function.
-+ */
- void cleanup_scoreboard(struct blame_scoreboard *sb);
- 
- struct blame_entry *blame_entry_prepend(struct blame_entry *head,
-diff --git a/builtin/blame.c b/builtin/blame.c
-index 48d5251c6d..332795d18f 100644
---- a/builtin/blame.c
-+++ b/builtin/blame.c
-@@ -1323,6 +1323,7 @@ parse_done:
- cleanup:
- 	for (ent = sb.ent; ent; ) {
- 		struct blame_entry *e = ent->next;
-+		blame_origin_decref(ent->suspect);
- 		free(ent);
- 		ent = e;
- 	}
 
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+---
+base-commit: effcdde351a5f37d13f21ce6d2af9c61f156cfe6
+change-id: 20261211-b4-pks-t-apache-fix-racy-maintenance-8ea287fa96e0
+
