@@ -1,89 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985891;
-	b=BlBr+u38t9efQAYPFMDvyDT4sx0krMYTIOvTS2kT66nZ62NQah0W2WTnPguxjX0xzhxT
-	 Bx4FD0TRCWO9nAppTz5yysN8Gp8iUSvLKKrE03EdNYZzW9BgJAKUjz0Qc0bys0IaPuB/o
-	 y4lazut1YyAf0HChuVV9NxupiGYr+4Jnhvlss9RXCV1XD2gJz7eu5wW7/Nxcu1D+Z0HHM
-	 E2WaT4bWJtt8CnYxl8WFHb7sSYFua7dycTtsmPXH73/trxvvja6DcW3g7XzWsvbkdqAj7
-	 JQSfTbiYy7QOxKeJqKpfIw1hWAh9PMmlUPvxHUN9748axvNADS6Yi5ILKfH+EY6h77w==
+	t=1796989803;
+	b=TjTqlAAqQXrCsL6KHAyaCoZNJvTqa13FFy0Fg5vJypW5jNxjXk2x9Inrw64twceRXB3e
+	 HHHOFMpUClgC/0ipq+AJhFtxVqTILtiZ9bPE/YmQ9LLtR4/UXYYXdB52JN5lXcjTJKh22
+	 pC/CNH/r3L0XVv0xdKIQnPh8Vezgc+7ezho5POnfcnlT6LWTA/nVyIE+yqFkw8JbeNL5x
+	 0YS83tpwO2mgEp5nu9Q/tPInk33qVv8CvGGySFMmSSLe9LIkxxChVb5JzAiG/pHPohz4D
+	 Xbq0R8XIRLI6QPxIrGSzcJCMep7hVWbZNDwErnF0Am7f3JTUQ6VyzUAmbKAjJ4oiVHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985891;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
-	b=qZoO63oP3gLf/gvSeTzP2ms3leoN6Tm+LK4AUna2Ggtm8zgkGfLIUY7cLfuSRVg9ZToz
-	 WcpXFeNWIh0JoqkGK6jmLCnDF70/KPWP3uyaFqKeKtWbNB6xzUFQGiQdgyuDjUW7jpB3U
-	 ZfPeNBCPRNwWSRUl9YFy/a1/+SVsLnMHaVqOhL1IEvnr4WwyWhxz2sqkuG92IbUPPKY1v
-	 arc1MGILX5Kwz/RaaoucHguN07tSqOQrvk4VEvCV8yf0kMifnnvggBMyCXIYPJI69xaTS
-	 xPCCF+VpM3ILs7yx6z3QOodQL3j9RyPOw/+/D7CCU2/oyNXh14FeNLUYbuQHExQ8qYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989803;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Cwy+EbcOZ4+7MdCBa7fGJ/406UZ1Ek363jRWAz3wQj0=;
+	b=zR4GbN5OwzIPEb9tJK8vdXlVbKkuLl+NEp906riw60tjtpsCUEdFaQkBgabOY297nyIH
+	 Bn5vUV+5YuiCExKm5wjlXhRyni10SofR37u8MDJymznLpMfuIuhJe5miA6t0eRt86FRn7
+	 9cnv+86vSSb9kag/D35EfxM2sZM4SaaEclaOWZq6yGmqYOq7rGtDoaPKZ5/mlWRtYEUKP
+	 mXM6tCPpKBXd5VesZ7ysUGxwI3i6x04daFTlTlHCb/md2Yp49fd+CrHE9UNF/MyaGpL1I
+	 nspkPZZghtQcj21l6wP4iWGQvM1yS+LMMmYsDPhppQgk9EB1km8MsMzTkdf7nGcLyTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aP/rkdUO";
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=eOrF8e91;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wT71qgh2;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A79606A31A
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 10:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69759606A338
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 11:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69759606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aP/rkdUO
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad5f20016so448135eaf.1
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 02:44:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985890; x=1797590690; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
-        b=aP/rkdUOV6resyEXChC3eGxzNt7JIrVB6/+Gg3R75x7zsrKHgYB2YXwl251HfXsNof
-         HeQrrHq04yGrfRQuMGaLwzuEY+K4Nw+Ssl5YEAxTRpAV+fM7uNXl7eDBvj+hdr9nhiPO
-         mZeoDswe7rloerJOs18XDCPPaSzFinFtxXlEedQrkT2YDm91FrME8BUBlGwJIpwAXJtU
-         j/pfvKwf9iciS7IkMfNSGj6Fh+e8ZJemE4/uGMatGndqHGUbxfZaFErvQS462mR7WwmA
-         n/C8ZT8Y3jKTXIGIlYmpXsCBmW/9XxqH6yoawG1HXIdPVOoy4YUYdYHU0TMVALe0y9S9
-         31QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985890; x=1797590690;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
-        b=kiniO7jF12BQKbu/Kjq/XQTxpzENfhHSS58LTS21rEtlxOxYOhceP0RlI7BPyIG2Rz
-         nP/gDevMkpZzY3fBtWQoLBtFQ/RWHkhqEwKN5VIqW6Yq8RLIO1dmllrhNfSBhNahcrvr
-         1IhTbWmDW62HOXWkv2ECVuwPSzjrtua3wGWG5dGaFtJx4n4wsGcK+AY7GyWYeuD5gz+U
-         zx2uhaZ7Tmgf/jlB2nTyEmQtyW6XIErkkpZUcc/1Vv9ZtYu38iOolGVh327CD2nlmPlX
-         QWOX/b0WHg5/eDhWPoAnlB670pcKZ2SJpwW69r3EWQbyQlDVf+4bjvy9Kx1TUEDIcjO/
-         6dFQ==
-X-Gm-Message-State: APuU4Z9dskPVtLkQUkju2Sm3ScOs6l31CDPKpJ268LTjLCV8j9N67G3A
-	oY7W5rjFIRswlvVJnB8O852OjRgEkq7wfU/zx3WUj9yE1QgfaRYbE9UD0AQUclOklZg=
-X-Gm-Gg: AZFdTZfB7do2d7RIiDVuDsgHJm9DiJADuBJoviMMbkcWGLWn8BRC64LNb2Q2BD9Dm/H
-	JelVb9WP9EvlY3NnFtCNVos+PBbcF0RmxFtMu1LOlkC/2yQKbqmkwdNOeizxHvQW5ItfeybBtL8
-	BrfkrZaIjUTU8AINOK1MlGLz7e9m/bosEN9k5pVFMbRPncUxDJLm3sqNNTBgJXJax0n9Id4a8v0
-	Yl9LkQVOZDCbNTQ+izUois0L0t7qyVHCd3QY1pac2HFitq4MVw1uy7LYg0QMMlBSd2ZKDVXe+EB
-	RRMu8ejU0LAnHb8RBrLxFQbB88/zykGiCv+2mkCLO6N1lPF+EtynUynnobTuGNoqE3P+PU8Vzmi
-	aHdpulV/9twUI8ma9IK5LcdwYqNSOZwaEIIBT3t7BqDj9WiR1tCsGOAmHoa46cROwfe1lBnyYTG
-	sIraBNi0GSeZ88wsQJ5K1eZB9/gOYJMXmjK9GOpFD/HHwuBuCahStKreHb4kTk7MInDmuPDifYA
-	Ed9/rgJUN6Lrs883sWqOi0tl5d/H8RAP8Giq+rKSpwg8jwiOBhXoAvzGQhwrhq3SyhtoFZbymbk
-	l98V0bSHzONI3ScZ7aIcwBmVeA3bjXg=
-X-Received: by 2002:a05:6820:991:b0:71a:f0dc:ed4 with SMTP id 006d021491bc7-71c4cf61b5dmr1621284eaf.55.1796985890328;
-        Fri, 11 Dec 2026 02:44:50 -0800 (PST)
-Received: from [127.0.0.1] ([20.29.63.128])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c502e5010sm1413739eaf.0.2026.12.11.02.44.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:44:48 -0800 (PST)
-Message-Id: <pull.2357.git.1796985887390.gitgitgadget@gmail.com>
-From: "James Sharpe via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 11 Dec 2026 10:44:47 +0000
-Subject: [PATCH] fsmonitor: update Linux watch paths after renames
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=eOrF8e91;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wT71qgh2
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 9C6AE140025A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 06:50:01 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 06:50:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796989801; x=1797076201; bh=Cwy+EbcOZ4
+	+7MdCBa7fGJ/406UZ1Ek363jRWAz3wQj0=; b=eOrF8e91b98CmwSAOekTbl02U8
+	XVGA/ISWuAnHHg0Ywf922oy4T4lCxNU0NoKDNmbSDP/6b8wgKOl6P/z8h63+xPCj
+	v6uj9Zh9mwR8ry1td4krdEhx1dUHG/JEEtGY1Ojbpq0jPIWlosu3mZcYcVXHVm0P
+	YS6CTJhRMu6LALyL5THSoQ91+YdRRuARbx8w3GCtSfR6gvJCj8FhH65VZ+/Y/MPh
+	DPmgNy/3KEvJZvMNgEspFkOxZHvOabH4AOraF3/hN5B6TDrE+Lui1lA994QcO6D2
+	fmh37kbcgkuuXP7g/vBtYs2rVyV5GR/tBdwbrGyKyG/ieNN4Qge/Gn+s+IKQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796989801; x=1797076201; bh=Cwy+EbcOZ4+7MdCBa7fGJ/406UZ1Ek363jR
+	WAz3wQj0=; b=wT71qgh2zK6vdAD29YEj/NEY83TCWpIXCGGahndy0ioKDuBBRcL
+	2gv6uMa8bc4K2WP0Q3Afql7pYcfYctblb1zgekUr1MGL/U1RtbVgP7HTyXq1LTMC
+	KuOwCTpKT8u7tPHRog7x7qR0qvwTd3xfzlTQxfwc2KRqtgy0zAJa9XQod3WTNDL6
+	3nAIfxOmB8MEdnVzQPWo0R6WHkhxXtWYWXMpCxwZrV+PHR7Et6QutDEjjaFYf+CL
+	47obGRcQL/UoUSMHTPHU0HzclVquI+CocOkmTlpWZFzURgPHY/xKnUM3Y9fuFtFo
+	IpAel1eMnwmdbkHtzmtBqsjEEdDNVUTnRsA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796989801; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:jpOce1l817sZPRb1YwHgbpUg4kZqakxIqtgczFyPEbKJ3DQ
+	uMMDbn4/+SeMsb61E5UlRKqj8uUYnq2regXYFo6QfA8UWD+xAxk+E4Xfou98YlWr
+	0hQvjBQ3M+dThw0DL90nYeOOgZBKswS6ZQKgeBM3YHKdz5FKqzqDZyAGRXBmra/P
+	y0G5j2LBDaer+MKdikj/1gNkuYPEcU7jKFaEfTisGujNR+ZD6vu/Pm+rzVglqrCQ
+	O17Q1EJTF+8HRDoC8eVS2HZvqEHH0gUJPfbAewIjmtIVhCyi+P+9eEtqWIUEcYgQ
+	4G6NxZfKzVSeb5zpDB+oMbBKZKz+jMFVW8wNWbg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EyFuXeCn/8q7jPRK/hM0xrD4mhUPcW8fkZeeozBZcQE=:bOziCLDtYzWo2XydOFGEoaGiTI32mI1V3ZMgrEs7Oao=;
+X-ME-Sender: <xms:aeMba_wqH1ZP8kHbWpLDhFy0Hl-e8yKtmNy3NuAm_Saet_Hbccap4g>
+    <xme:aeMba-R1YjeCTx-jLfmd4RMw2gAur0hEFDj6dWiqfMzMCeSQjbgxvHPFSEJ81YJn3
+    pK3Jl7BhCD8JR-tNZtqrcW1TAa991EXOHKNQJjRFPBCKdqNMIqVjK8>
+X-ME-Received: <xmr:aeMba-UX8d4boNvz2iUW5hE_fLlKjT8V_X6fN3j9LikgGa1zQ3jZpQ>
+X-ME-Proxy-Cause: dmFkZTEZtqGopvYPyd/qAeh1Nx4mlJ23Iw85RE+2ny71O9WNj/41Kiryhvogy0rP1ff7fH
+    aPeijIC7saZ4KNt6NRmnlTqE67YZEH3dBo5saRzHN4Z6bB5hXVtPdWyjm0qMGgHNEt9jzJ
+    8DCu+5FzPmcqtmXbVz6qw7/dbKswayRkkolBxzak5poCRNaLnbDdVGsY1bhsIusv6GPT82
+    /H15vOv3G5EVfh8PQNscpg4BOk3HbhUD5pjbKoI25/urxxEbZ6fuDHvD/BtMMzp5zvgaUQ
+    lytre3AtUW4zQBFEbZPsq4SB7EIrnHwowaYFsETSVmJe2/v0ZHHfiSOCLAYEeIs9T6w4U1
+    XNFsV8Qi6PjEu4VJxWDUKHwirkICaVH+TXBHMdrojdozGJ1/bu+DKP2zLrT0zBq5gIyets
+    Qqhs+6jXYK1gWEQAQsnEtX9Q+tNhWecdbJIdEY6m/fMrJn4x4hBON32xm6Yt3YXhnNXRl2
+    9pauyHwenEfyhEMqGF8uG9Jnr9ujU4NUtrgqUl5XXmS6zdQITNhCvie8PkTMzF/rs7Cd9x
+    aI9HQPtJS4ki5pMuY5HfUmdlKb5dUehSEMWyERZbh5juxrVf0JWUpxTr1C4b0/RWIq3hA3
+    CoQdtFPSith7NOUuzvXZr26WFVUgv3Ec6i5GJxPwnSlKM8iMQ9eQdQn8acRg
+X-ME-Proxy: <xmx:aeMba4b4Wv5jBCjhh3Zdsw6K5mbqolXnBYLQ6mfMJOy953aM-NL3KA>
+    <xmx:aeMba81qzQQkmRpdo8a-amRcgWnJrUmRFP2OAYH7OmfrZPET1a3vxg>
+    <xmx:aeMbayj1_CKMt3e0tIOHUJ5Oj0ezWc21Aetu3roNsuW2rzDXsl2dbw>
+    <xmx:aeMba4ZlwWJTQXP0AMcpVFmVKkPyKh2qqsuwBEcZSHlPMfXxpc--Dw>
+    <xmx:aeMba10u5jdz1nj0daTXNgZIQ_N8BfzqSuQkPwDGoihZkYmNWK471mdf>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 06:50:00 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id de40f48f (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Fri, 11 Dec 2026 11:49:58 +0000 (UTC)
+Date: Fri, 11 Dec 2026 12:49:52 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
+Cc: gitster@pobox.com, git@vger.kernel.org, jltobler@gmail.com
+Subject: Re: [PATCH v10 1/1] repo: add filtering options to "repo structure"
+Message-ID: <axvjYJdLKELGfLV8@pks.im>
+References: <20261130204858.3538546-1-markchucarroll@fastmail.com>
+ <20261210161454.1330440-1-markchucarroll@fastmail.com>
+ <20261210161454.1330440-2-markchucarroll@fastmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,191 +124,261 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: James Sharpe <james.sharpe@datadoghq.com>,
-    "james.sharpe" <james.sharpe@datadoghq.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210161454.1330440-2-markchucarroll@fastmail.com>
 
-From: "james.sharpe" <james.sharpe@datadoghq.com>
+On Thu, Dec 10, 2026 at 11:14:54AM -0500, Mark C. Chu-Carroll wrote:
+> diff --git a/t/t1901-repo-structure.sh b/t/t1901-repo-structure.sh
+> index 02cc2b594a..08178e2500 100755
+> --- a/t/t1901-repo-structure.sh
+> +++ b/t/t1901-repo-structure.sh
+> @@ -21,6 +21,20 @@ object_type_disk_usage() {
+>  	fi
+>  }
+>  
+> +filtered_object_type_disk_usage() {
+> +	objtype=$1
+> +	shift
+> +	if test "$objtype" = "all"
+> +	then
+> +		git rev-list --objects --disk-usage $*
 
-When a watched directory is renamed within the worktree, rename_dir()
-replaces only that directory's watch. The watches on its descendants
-still have paths under the old name.
+This should probably be "$@" instead (with the quotes, in fact).
 
-The subsequent register_inotify() walk does not repair these paths.
-add_watch() uses IN_MASK_CREATE, so inotify_add_watch() fails with EEXIST
-for each already watched descendant inode. We treat that as success and
-leave the cached paths unchanged. Later modifications and deletions are
-therefore reported under the old prefix, causing clients to miss changes
-at the new paths.
+> +	else
+> +
+> +		git rev-list --objects --disk-usage $* \
 
-Replace the old prefix in every affected watch path while retaining the
-existing inotify descriptors. Iterate the descriptor map, whose keys stay
-unchanged, and remove and reinsert each reverse entry with its new path
-hash. Keep the replacement paths interned, require a directory boundary
-after the prefix, and update pending nested rename paths while preserving
-their cookies.
+Likewise. I'd alos move this 
 
-Add a Linux regression test that advances the IPC token past a directory
-rename before modifying and deleting files one and two levels below it.
-Check that queries contain the new paths and no stale paths, leave a
-similarly named sibling alone, and remove the renamed directories to
-exercise reverse watch lookup.
+> +			--filter=object:type=$objtype --filter-provided-objects
+> +	fi
+> +}
+> +
+> +
 
-Signed-off-by: james.sharpe <james.sharpe@datadoghq.com>
----
-    fsmonitor: update Linux watch paths after renames
+Nit: there's two empty lines here instead of one.
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2357%2Fjsharpe%2Ffsmonitor-linux-rename-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2357/jsharpe/fsmonitor-linux-rename-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2357
+>  test_expect_success 'empty repository' '
+>  	test_when_finished "rm -rf repo" &&
+>  	git init repo &&
+> @@ -144,6 +158,199 @@ test_expect_success SHA1 'repository with references and objects' '
+>  	)
+>  '
+>  
+> +test_expect_success SHA1 'repository with branches' '
+> +	test_when_finished "rm -rf repo" &&
+> +	git init repo &&
+> +	(
+> +		cd repo &&
+> +		test_commit_bulk 1005 &&
+> +		git tag -a foo -m bar &&
+> +
+> +		oid="$(git rev-parse HEAD)" &&
+> +		git update-ref refs/remotes/origin/foo "$oid" &&
+> +		git checkout -b grobble &&
+> +		test_commit_bulk --ref=refs/heads/grobble 20 &&
+> +		git checkout master &&
+> +		test_commit_bulk 20 &&
+> +		# Also creates a commit, tree, and blob.
+> +		git notes add -m foo &&
+> +		git repo structure --format=lines >actual 2>err &&
+> +		test_grep "^objects" actual >actual.objects &&
+> +		cat >expect <<-\EOF &&
+> +		objects.commits.count=1046
+> +		objects.trees.count=1006
+> +		objects.blobs.count=1006
+> +		objects.tags.count=1
+> +		objects.commits.inflated_size=231976
+> +		objects.trees.inflated_size=16578431
+> +		objects.blobs.inflated_size=11962
+> +		objects.tags.inflated_size=132
+> +		objects.commits.disk_size=163722
+> +		objects.trees.disk_size=284547
+> +		objects.blobs.disk_size=21022
+> +		objects.tags.disk_size=126
+> +		objects.commits.max_size=223
+> +		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
+> +		objects.trees.max_size=33063
+> +		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
+> +		objects.blobs.max_size=13
+> +		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
+> +		objects.tags.max_size=132
+> +		objects.tags.max_size_oid=4dae4f5954f5e6feb3577cfb1b181daa3fd3afd2
+> +		objects.commits.max_parents=1
+> +		objects.commits.max_parents_oid=df6400c01440c329f1011669c4c26cc0c7852887
+> +		objects.trees.max_entries=1005
+> +		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
+> +		EOF
+> +		test_cmp expect actual.objects &&
+> +		test_must_be_empty err
+> +	)
+> +'
 
- compat/fsmonitor/fsm-listen-linux.c | 55 +++++++++++++++++++++++++----
- t/t7527-builtin-fsmonitor.sh        | 54 ++++++++++++++++++++++++++++
- 2 files changed, 103 insertions(+), 6 deletions(-)
+This test here still breaks when using zlib-ng. It needs the following
+diff to make it pass:
 
-diff --git a/compat/fsmonitor/fsm-listen-linux.c b/compat/fsmonitor/fsm-listen-linux.c
-index e3dca14b62..aff23d5632 100644
---- a/compat/fsmonitor/fsm-listen-linux.c
-+++ b/compat/fsmonitor/fsm-listen-linux.c
-@@ -221,11 +221,58 @@ static void add_dir_rename(uint32_t cookie, const char *path,
- 	hashmap_add(&data->renames, &re->ent);
- }
+diff --git a/t/t1901-repo-structure.sh b/t/t1901-repo-structure.sh
+index 08178e2500a..782faebf3d2 100755
+--- a/t/t1901-repo-structure.sh
++++ b/t/t1901-repo-structure.sh
+@@ -176,7 +176,7 @@ test_expect_success SHA1 'repository with branches' '
+ 		git notes add -m foo &&
+ 		git repo structure --format=lines >actual 2>err &&
+ 		test_grep "^objects" actual >actual.objects &&
+-		cat >expect <<-\EOF &&
++		cat >expect <<-EOF &&
+ 		objects.commits.count=1046
+ 		objects.trees.count=1006
+ 		objects.blobs.count=1006
+@@ -185,10 +185,10 @@ test_expect_success SHA1 'repository with branches' '
+ 		objects.trees.inflated_size=16578431
+ 		objects.blobs.inflated_size=11962
+ 		objects.tags.inflated_size=132
+-		objects.commits.disk_size=163722
+-		objects.trees.disk_size=284547
+-		objects.blobs.disk_size=21022
+-		objects.tags.disk_size=126
++		objects.commits.disk_size=$(object_type_disk_usage commit)
++		objects.trees.disk_size=$(object_type_disk_usage tree)
++		objects.blobs.disk_size=$(object_type_disk_usage blob)
++		objects.tags.disk_size=$(object_type_disk_usage tag)
+ 		objects.commits.max_size=223
+ 		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
+ 		objects.trees.max_size=33063
+
+> +test_expect_success SHA1 'filter by a positive rev' '
+> +	test_when_finished "rm -rf repo" &&
+> +	git init repo &&
+> +	(
+> +		cd repo &&
+> +		test_commit_bulk 1005 &&
+> +		git tag -a foo -m bar &&
+> +		oid="$(git rev-parse HEAD)" &&
+> +		git update-ref refs/remotes/origin/foo "$oid" &&
+> +		git checkout -b grobble &&
+> +		test_commit_bulk --ref=refs/heads/grobble 20 &&
+> +		git checkout master &&
+> +		test_commit_bulk 20 &&
+> +		git notes add -m foo &&
+> +
+> +		cat >expect <<-EOF &&
+> +		objects.commits.count=1025
+> +		objects.trees.count=1005
+> +		objects.blobs.count=1005
+> +		objects.tags.count=0
+> +		objects.commits.inflated_size=227371
+> +		objects.trees.inflated_size=16578363
+> +		objects.blobs.inflated_size=11958
+> +		objects.tags.inflated_size=0
+> +		objects.commits.disk_size=$(filtered_object_type_disk_usage commit grobble)
+> +		objects.trees.disk_size=$(filtered_object_type_disk_usage tree grobble)
+> +		objects.blobs.disk_size=$(filtered_object_type_disk_usage blob grobble)
+> +		objects.tags.disk_size=$(filtered_object_type_disk_usage tag grobble)
+
+Good.
+
+> +test_expect_success SHA1 'filter by both positive and negative revs' '
+> +	test_when_finished "rm -rf repo" &&
+> +	git init repo &&
+> +	(
+> +		cd repo &&
+> +		test_commit_bulk 1005 &&
+> +		git tag -a foo -m bar &&
+> +
+> +		oid="$(git rev-parse HEAD)" &&
+> +		git update-ref refs/remotes/origin/foo "$oid" &&
+> +		git checkout -b grobble &&
+> +		test_commit_bulk --ref=refs/heads/grobble 20 &&
+> +		git checkout master &&
+> +		test_commit_bulk 20 &&
+> +		# Also creates a commit, tree, and blob.
+> +		git notes add -m foo &&
+> +
+> +		cat >expect <<-EOF &&
+> +		objects.commits.count=20
+> +		objects.trees.count=1
+> +		objects.blobs.count=1005
+> +		objects.tags.count=0
+> +		objects.commits.inflated_size=4411
+> +		objects.trees.inflated_size=33063
+> +		objects.blobs.inflated_size=11958
+> +		objects.tags.inflated_size=0
+> +		objects.commits.max_size=221
+> +		objects.commits.max_size_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
+> +		objects.trees.max_size=33063
+> +		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
+> +		objects.blobs.max_size=13
+> +		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
+> +		objects.tags.max_size=0
+> +		objects.tags.max_size_oid=0000000000000000000000000000000000000000
+> +		objects.commits.max_parents=1
+> +		objects.commits.max_parents_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
+> +		objects.trees.max_entries=1005
+> +		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
+> +		EOF
+> +		git repo structure --format=lines grobble ^master >actual 2>err &&
+> +		test_grep "^objects" actual | grep -v "disk_size" >actual.objects &&
+> +		test_cmp expect actual.objects &&
+> +		test_must_be_empty err
+> +	)
+> +'
+
+This part here still puzzles me. I would have expected the revision
+walks to result in the same on-disk sizes, and consequently I would have
+thought that it just works.
+
+But as it turns out, it's actually a bug in the new logic. The thing is
+that `test_commit_bulk ()` doesn't even create any new blobs and trees.
+So consequently, the blobs and trees in the negative and positive
+revisions that you pass here should be the same, and hence we should
+have no blobs and trees reported at all.
+
+The funny thing is that even though you pass the negatve revisions, the
+rev-walk surfaces those objects anyway even though they are uninteresting.
+So you have to manually filter them:
+
+diff --git a/builtin/repo.c b/builtin/repo.c
+index e52295dd37f..07ea9d1aff7 100644
+--- a/builtin/repo.c
++++ b/builtin/repo.c
+@@ -930,8 +930,18 @@ static int count_objects(const char *path UNUSED, struct oid_array *oids,
+ 		size_t inflated_st = 0;
+ 		struct commit *commit;
+ 		void *content = NULL;
++		struct object *obj;
+ 		off_t disk;
  
-+/*
-+ * Inotify watches follow inodes across renames. Update the cached paths for
-+ * the whole subtree: add_watch() uses IN_MASK_CREATE, so it leaves existing
-+ * watches untouched when inotify_add_watch() fails with EEXIST.
-+ */
-+static void update_watch_paths(const char *old_path, const char *new_path,
-+			       struct fsm_listen_data *data)
-+{
-+	struct hashmap_iter iter;
-+	struct watch_entry k, *w, *rw;
-+	struct rename_entry *re;
-+	struct strbuf path = STRBUF_INIT;
-+	const char *suffix;
-+
-+	/* The descriptor map can be iterated because its keys do not change. */
-+	hashmap_for_each_entry(&data->watches, &iter, w, ent) {
-+		if (!skip_prefix(w->dir, old_path, &suffix) ||
-+		    (*suffix && *suffix != '/'))
++		/*
++		 * The path walk also reports objects that have been excluded
++		 * via negative revisions. Those are not part of the requested
++		 * set of objects and thus must not be counted.
++		 */
++		obj = lookup_object(data->odb->repo, &oids->oid[i]);
++		if (obj && (obj->flags & UNINTERESTING))
 +			continue;
 +
-+		k.dir = w->dir;
-+		hashmap_entry_init(&k.ent, strhash(k.dir));
-+		rw = hashmap_remove_entry(&data->revwatches, &k, ent, NULL);
-+		if (!rw)
-+			BUG("missing reverse watch for '%s'", w->dir);
-+
-+		strbuf_reset(&path);
-+		strbuf_addf(&path, "%s%s", new_path, suffix);
-+		w->dir = strintern(path.buf);
-+		rw->dir = w->dir;
-+		hashmap_entry_init(&rw->ent, strhash(rw->dir));
-+		hashmap_add(&data->revwatches, &rw->ent);
-+	}
-+
-+	/* Keep pending nested renames associated with their relocated watches. */
-+	hashmap_for_each_entry(&data->renames, &iter, re, ent) {
-+		if (!skip_prefix(re->dir, old_path, &suffix) ||
-+		    (*suffix && *suffix != '/'))
-+			continue;
-+
-+		strbuf_reset(&path);
-+		strbuf_addf(&path, "%s%s", new_path, suffix);
-+		re->dir = strintern(path.buf);
-+	}
-+	strbuf_release(&path);
-+}
-+
- /*
-  * Handle directory renames
-  *
-  * Once an IN_MOVED_TO event is received, lookup the rename tracking information
-- * via the event cookie and use this information to update the watch.
-+ * via the event cookie and use it to update the watches for the whole subtree.
-  */
- static void rename_dir(uint32_t cookie, const char *path,
- 		       struct fsm_listen_data *data)
-@@ -243,11 +290,7 @@ static void rename_dir(uint32_t cookie, const char *path,
- 		w = hashmap_get_entry(&data->revwatches, &k, ent, NULL);
- 		if (w) {
- 			w->cookie = 0; /* rename handled */
--			remove_watch(w, data);
--			if (add_watch(path, data))
--				trace_printf_key(&trace_fsmonitor,
--						 "failed to add watch for renamed dir '%s'",
--						 path);
-+			update_watch_paths(re->dir, path, data);
- 		} else {
- 			/* Directory was moved out of watch tree */
- 			trace_printf_key(&trace_fsmonitor,
-diff --git a/t/t7527-builtin-fsmonitor.sh b/t/t7527-builtin-fsmonitor.sh
-index 86195770e9..1dc75fe6ac 100755
---- a/t/t7527-builtin-fsmonitor.sh
-+++ b/t/t7527-builtin-fsmonitor.sh
-@@ -551,6 +551,60 @@ test_expect_success 'rename directory' '
- 	retry_grep "^event: dirrenamed/*$"  .git/trace
- '
+ 		oi.sizep = &inflated_st;
+ 		oi.disk_sizep = &disk;
+ 		if (type == OBJ_TREE)
+@@ -1012,6 +1022,7 @@ static void structure_count_objects(struct object_stats *stats,
+ 	info.revs = revs;
+ 	info.path_fn = count_objects;
+ 	info.path_fn_data = &data;
++	info.prune_all_uninteresting = 1;
  
-+test_lazy_prereq INOTIFY 'test "$FSMONITOR_DAEMON_BACKEND" = linux'
-+
-+test_expect_success INOTIFY 'changes below a renamed directory use the new path' '
-+	test_when_finished "stop_daemon_delete_repo test_rename" &&
-+
-+	git init test_rename &&
-+	mkdir -p test_rename/d/sub/deep test_rename/d-other/sub &&
-+	echo x >test_rename/d/sub/f.txt &&
-+	echo x >test_rename/d/sub/deep/f.txt &&
-+	echo x >test_rename/d-other/sub/f.txt &&
-+	start_daemon -C test_rename &&
-+
-+	test-tool -C test_rename fsmonitor-client query --token 0 >actual.raw &&
-+	tr "\\000" "\\n" <actual.raw >actual &&
-+	token=$(head -n 1 actual) &&
-+
-+	mv test_rename/d test_rename/d2 &&
-+	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
-+	tr "\\000" "\\n" <actual.raw >actual &&
-+	test_grep "^d2/sub/f.txt$" actual &&
-+	test_grep "^d2/sub/deep/f.txt$" actual &&
-+	test_grep ! "^d/sub/" actual &&
-+	token=$(head -n 1 actual) &&
-+
-+	# Advance the token past the rename so its recursive scan cannot
-+	# hide stale watch paths in subsequent events.
-+	echo y >>test_rename/d2/sub/f.txt &&
-+	echo y >>test_rename/d2/sub/deep/f.txt &&
-+	echo y >>test_rename/d-other/sub/f.txt &&
-+	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
-+	tr "\\000" "\\n" <actual.raw >actual &&
-+	test_grep "^d2/sub/f.txt$" actual &&
-+	test_grep "^d2/sub/deep/f.txt$" actual &&
-+	test_grep "^d-other/sub/f.txt$" actual &&
-+	test_grep ! "^d/sub/" actual &&
-+	token=$(head -n 1 actual) &&
-+
-+	rm test_rename/d2/sub/f.txt test_rename/d2/sub/deep/f.txt &&
-+	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
-+	tr "\\000" "\\n" <actual.raw >actual &&
-+	test_grep "^d2/sub/f.txt$" actual &&
-+	test_grep "^d2/sub/deep/f.txt$" actual &&
-+	test_grep ! "^d/sub/" actual &&
-+	token=$(head -n 1 actual) &&
-+
-+	# Removing the relocated watches also exercises the reverse map.
-+	rmdir test_rename/d2/sub/deep test_rename/d2/sub test_rename/d2 &&
-+	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
-+	tr "\\000" "\\n" <actual.raw >actual &&
-+	test_grep "^d2/sub/deep$" actual &&
-+	test_grep ! "^d/sub/" actual &&
-+	test_grep ! "^/$" actual
-+'
-+
- test_expect_success 'file changes to directory' '
- 	test_when_finished clean_up_repo_and_stop_daemon &&
- 
+ 	if (show_progress)
+ 		data.progress = start_delayed_progress(repo, _("Counting objects"), 0);
 
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+Now that also indicates that the test itself doesn't exercise what we
+want to exercise. Which I think is good in this case because it covers
+an edge case that we probably want covered. But we should also add
+another test case that does what we think it does by creating actual new
+trees and blobs. And now with the bug fixed I think we should be able to
+use your new `filtered_object_type_disk_usage ()` helper to calculate
+the correct sizes.
+
+Thanks!
+
+Patrick
