@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000807;
-	b=06CorQZjn7yvhO1yBwuEpsNGj6pouX+/oPFnKrLfgUMM/TAhR6XNkxu0gd3X0uupNOuW
-	 bMlF/JpNJ32jXysxeBM2dqk1uHxwywlG9YoEfUkDpbVi7Zg/nXZEDeAxcJmvDd+oTKqZl
-	 dR49bDH3vASLQhxY+LHhBC7vQXljfSlzdrd4bvRHkTou0a1rnCX3iQHEHKgMupY/C9F3k
-	 dSaPHAXinGCA2EDWX60J3S7J2rPqypIqUm+LmC2WI7SRjNui1NbtsGnfbaPj1uJuPAp4Y
-	 l6Ld4BXrG/YhVzmbTjSWa491ju0ElEyHLU9giXtDBUgZFTBbO88RJam8yzTpzzPY4fA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000807;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000901;
+	b=zUwEt1JiNjO5Mz+UVaKYlmGNUhq8pJJ2WW8FsssB0ZsHc9TfTQtL4JiVyeKkVVZlzzSC
+	 FP1Zix+C27Akf+LOWLddRfkraibRJ7C/Q6S0FN/adscsWVRxQBWTr1G95jAKqWNgzpQKy
+	 cCeUCf5xbKkGfDruRXbBImqyyYGV98x0hC6U8qYHq2nZYBkVxyV2v2E3fencCJpi4Tw0K
+	 p1Klpu1ylvcSByuzNPGy5wtU+pNfkXkP7vIZhHz8yinGxT0mqTqitEqQd9kjvcD1sRiGv
+	 YUOwGfI0sfeK6cvMqHkNllrjjhNj8SRIGJXYA+yXkkzF4KuuhLVpbAOfDYKojaHP23w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000901;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/wbZ79PWOnQj678xYNQwQqE11hCUOEQVbCsTeRshcjM=;
-	b=JQkoR6Uqde0duNOXkBAV6vIfZrhm94N7pzLGd+q6KMeCeByDNN5+gr1OgrlCgZ5gE9Lp
-	 OVU2KNuP1gYg+nV5hcuxJ4ToV/Xy7JFpLdLH6xXssdN0NWcgRyH/YeAwORwo7WoMRHfNj
-	 5t0SrSraS4pf7O32zWS4kCL4BVcn1WidLAINDTbXC8Y8wL1c1hF8x5Pjtno5mzA58wQhJ
-	 EPoG4cmLI/5/2KVIOEjhN1Tm31QW18Wr/mallaSjsIRZeJOxWsZ8CtI9LsX/alljybTP5
-	 VhfKPE67SUzDaD0UZb/22uKJN5aJevSqSIl3Alo3frKvbtFrwwlYZeFawCjTmo3IezQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
+	bh=DdluvAkkv9d0w27D8ELqxu9oYwZUwhDPT7QGBTVodgI=;
+	b=tKQsg4eLm+dO3ez3WNcty5cYyVF8OjqLRm0u5jLmWNIK+OtjOceGc1uMV+JQXSYxFAB+
+	 WerRaCHvOcVYQPB8adsoV8ijvyktaEYyBNOSBIQb4dEUS7k777lyPdsVEQYllRnZr+mgP
+	 rPC8DlwfycTd2pQZ0s+RslJSRxWqUSPCZWdclME700baRvLJ/oFMxeAo6htzawVjb00l9
+	 wQpb0ayBaq+JFfXMXFgpj1GoxAh53Qin4OKQqLu+hDY0SbLPQR6x+pktOHbrBzaSEGuoJ
+	 b+s8tiNFBmRvlwQDLU+94q6miYJRH9yaq072oIR1I9roZRU6BvQREVF0p8WyNgoNy+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X41W9Fji;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr5Wm7Qj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0EF606A682
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 14:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0EF606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BDF606A32E
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 14:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BDF606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X41W9Fji
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-498f5fa5103so598135f8f.2
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 06:53:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr5Wm7Qj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so1477151eec.1
+        for <git@vger.kernel.org>; Fri, 11 Dec 2026 06:55:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000900; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q7boi+jhc6AVd4n7nC+NdmCVnj6aHIk+vr2nWv6PobUSq19+PpKvitTzU6Jm38wXpe
+         FNY5Pt9W8Srt2swxKC1vKp8eacfUdTjynajFeXvwSwwQRwjVyfx/6oDG7h5EMgBAXVJm
+         WaP87In4yVZ5Wc+r+4MbvXxUU4BlbApQDjuhGNdiaHV2h+g7SWUKWq6viCSdLG66fnhG
+         IXAMDoRuCH9tQ9oi5MdmE+Gg2ZeEZfd2pAxTZYKD8by5i+QbkS0S/hyqDGyRV4IPc08R
+         0K8lAFdy0oWV60a2AqMyY4DMp4pH+u3E5FF52CufT9ksL0CptuKEG7LbxFEZLDtT06SI
+         8xaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DdluvAkkv9d0w27D8ELqxu9oYwZUwhDPT7QGBTVodgI=;
+        fh=dyVjP2uciyfhwkqzpsLD/j4TzvnrrJborK2ddz6Ce7M=;
+        b=VNyQCFAFqVE2dlqcyBdPlC2zDdipm5T/s7VmJNhLBFY6NGxSug2+grkUQoVNEg52Co
+         cncIM+fpLE9+Jl+vuoqY6CBTKZ5N4aqW75MLQ6wuoK/IkG6ntwR4/CGKQHfqSHvRiC8+
+         PnYy65dUZ+fDzRgurL1d7pYcKREVTgqIEERkEtkYBNWzvalGpUZ0R128dh1hwNb/LPyU
+         lrhcY1zSX5gvFxX8E6juQxJ1gr0r7/ffHVmLhj8eoOlEUzggLsYGwdk4qx4hG1WHAncI
+         90342OeM1+7xH8pE9R1YKJkQkBQZ9eM3HCPkZIRxTCTFx/ZcWjwq1MMQSfkC26t6dUWp
+         aN8Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797000805; x=1797605605; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797000900; x=1797605700; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/wbZ79PWOnQj678xYNQwQqE11hCUOEQVbCsTeRshcjM=;
-        b=X41W9Fjisto8Xdo5vZcve6KavEumcY5T4fJfK7BQeLpEfJxNF4ra3bxjpmdM1Sn+Xr
-         BDXlVRLVLJWSj2ynIiavfeh4GKwhAn4LkfMMzn0kRIjVM7b6/6Zci9/0nIIf5yuX0F/0
-         b3gkacyCeuoGXEJytOPDdyblNpqBIw9XStppR2ewmu6O9Re5rHAEPDwOCwh31jH8uZWC
-         Tk6ipyVpS0xR5BUgBnmui8bkra/ly8MU77jntPpR/HIG3l2JaKZCozUGQseBwWmcEAzZ
-         FnSBRfF8g0gay12a82sbQm5/wJKWk5KCZbblMq+D3QUxGGzedmc7jHzxEADpCdVZU9Vp
-         8trA==
+        bh=DdluvAkkv9d0w27D8ELqxu9oYwZUwhDPT7QGBTVodgI=;
+        b=Pr5Wm7Qji34doDfi2lnz/ZcWBqDAu2D3ot/nUoIhH+mT4zQWS4itUnuXpx48NUiaaJ
+         de7Ci8MZrX7LllHKg3gxTRMhbePZYU4JnizrfINtFEAE60966Z4Pvj+dDWjHPuBVTr5l
+         y18xhVsI8a41gRW3Tc1pfWifJQjmkQRGOUVxbYOLAxYumyPzTP3GEJHtxzKlJRoJb8Nz
+         9BU5j0Bi2uJ2GYgKBzEML0nQAr4IsU/eqxK0Pjn9Fh/8gQpnVYxxfondjaJU+vMNNd4B
+         N9M3kyYdQX204tp/UlFuwrRuA2OHYXu1GU7vfCwE4oAtlXih3qve2ME/DmqSg7Gq7Q9k
+         dWhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000805; x=1797605605;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/wbZ79PWOnQj678xYNQwQqE11hCUOEQVbCsTeRshcjM=;
-        b=iyt12kHLO+fsjoQU5H17ljR2e6ectyN8Q/Y8wc9lqNlHxu+qi2iIymObaJgLBJpzXx
-         s5R6dHgIYdtG6gJcv39+p+S0jUiUZKewaIACXHQZahamAEGeMaIcigk2qDES54nJjDSa
-         kr8Lk7EHPjcM6iHq7f+P6Jp2WRIySZyLRmK65LP2ZuyMI3Gbq4djov9zys4hlQru0Yjn
-         86O3B/H82UQ7AByuKI3CAwcBBgVRJurq7QpWKWCAsWioVxcYQfu9Omre6o+XoCiwMtDW
-         LfRB8eYuG+rectWBH7hA1KJV7bXaRgdJ1GFvT537btn0HejgLuboUXOHziVulgcG/UnD
-         pFnA==
-X-Gm-Message-State: APuU4Z8ORwlkZ1zg2hc8+tpCg+t6c86ho+rlIRNRmKmwQwD6EfLaP6Nb
-	+WJ1Vc119ijqndmdqPNwx7JH/MZlIeJxxA+SoI2hFJSWItYwKaztlSbL5jUXEw==
-X-Gm-Gg: AZFdTZe1x+GkVcmHMJAargMtCKK7tO0cFp5FvLO0kD8tECbcRiWe0bKfanFiVP+2zg9
-	a237xFeUzQ90Q0ZZHOzFHBxGouE318TH1cQX7Lzs2txN41VuOwVDodbZNXLJyIQINDZWSj2UaM8
-	Lh46eZpWaTsGOmYK5yJOCjHW+pLoSQQ/cybDx9ZnDhyQqIMB4ykJYZQV2jzitGvh/tBrIGLJ2KV
-	YDMAtbplMN+7dHl2uBpikEuHd2HGI7SpArfcLcxbNv1M+EkqSEMKbKZvWxfSHKC/zsqBJVfa35E
-	bhtgMeTeJeyh4Rh3gSVt6iGy93/XBCPaCaw2GQcweZ0i6sLIZyQq4s3mJxzw3sbZsUU6jKzmEjb
-	okT5qHKbpst7oYjIM+dpLdwCytYwpoZc0phXRqJX9ewpOycVDMeepLJKOl/wwSHpDAOWoSpqPp7
-	ngjKli/EmnOOek5KPYdPjNdaeLN3SzfLigsT00+qK9Jo9YENLW3wXX0KwAp87OBMcWhhwGUPwg6
-	fGFFiLk7j1nKaoc4kSNrTAFWvQNbAz8+NVz364ak0ddizV9Bji2Nu/EX4ZQW+kxcdPVnfa+d3r1
-	nbeH9+pZaVYYeV6JW/vMXoytsxY7Hi7Vj28w5rBHs9XiXgkXPZCIrU1uy8V3X5Xoya/U1xsH1+h
-	39X2M8YPPjltdWT73/T/uh3Qzuz41rifgjgYb9BS32K6k/D76L6hDJyBntt9x7/uQ74lWIQWpMY
-	uHblYgKZYedNprqfyGs7OxCVBS1RqiDvL/IBef05g=
-X-Received: by 2002:a05:600c:474e:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bc27a183f8mr52746245e9.22.1797000805104;
-        Fri, 11 Dec 2026 06:53:25 -0800 (PST)
-Received: from christian--20230123--2G7D3 ([62.35.114.108])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4a86fcsm55805835e9.10.2026.12.11.06.53.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:53:24 -0800 (PST)
-From: Christian Couder <christian.couder@gmail.com>
-To: git@vger.kernel.org
-Cc: Junio C Hamano <gitster@pobox.com>,
-	"brian m . carlson" <sandals@crustytoothpaste.net>,
-	Patrick Steinhardt <ps@pks.im>,
-	Elijah Newren <newren@gmail.com>,
-	Jeff King <peff@peff.net>,
-	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	Ben Knoble <ben.knoble@gmail.com>,
-	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>,
-	Christian Couder <christian.couder@gmail.com>
-Subject: [PATCH v3 07/10] object-file-convert: implement mapping in terms of object DB
-Date: Fri, 11 Dec 2026 15:53:09 +0100
-Message-ID: <20261211145301.1583113-19-christian.couder@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc0.56.gcff5349da8.dirty
-In-Reply-To: <20261211145301.1583113-12-christian.couder@gmail.com>
-References: <20261023072559.3204273-1-christian.couder@gmail.com>
- <20261211145301.1583113-12-christian.couder@gmail.com>
+        d=1e100.net; s=20260707; t=1797000900; x=1797605700;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DdluvAkkv9d0w27D8ELqxu9oYwZUwhDPT7QGBTVodgI=;
+        b=q5i2aR359TPkHntYjFfQhA6DbgtNnSSWxVr2WP3O2j3jterqUIM7TjKTT3GitEYN3F
+         YNn9MOs79/uRMr3NDkPM6FW0dS3U7k/m0aaEtE/oPlAuPyJ4OXNqROmAfXPEdTm1udRK
+         Z+zur3SvhxGOtPwpBwqsYOJKe0AQGr0HXTUU5qjHmSsujmfCSxhnR1MZKEA05GEOnzAm
+         XgCFRNkHGetwpDkcTIGJSWNH522tg8rpzKeFiWgbo3kOPUfXCrOZVNX6uRVjehInfYfo
+         kaBJKx+10vLAJ/L1LAIfooAZRL0OHggwxquPeT4jqTh6lOE+evZCBDMhSvUg9skzB3Id
+         mr3g==
+X-Forwarded-Encrypted: i=1; AL+hErGUX4pO2xA7ThJI5fn41jz+Sm/RQ6tElPHn7PK521Ap5Eq5MU9Cu7SXZGvrQ/+F8FeGYUg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBKArG9b+ZAPdVCa7AXIXedkIdgV/dveH5qZtAkZ4CDZfzrZCM
+	8HEjkVL8ANjH4V//tThTZMCBomq7RU6LczB09ZjZeN0ZdqMrUMbv1oob+gj9258QBhS2fHO7khO
+	h6jBF7dqDc+HHU/KE8VJgnCmNaJOckyU=
+X-Gm-Gg: AZFdTZfoxtjLBaoMmPMulQ1b5aqBLaFoCEgn+jvi6UYn7LJAJzrPxmRGUna45lcdipz
+	v+01VMR9p3ImFhMulvV/5tbo/7VK1WkMYK4TmYG371/ZqVtS7b5L0f5l+GptJlzojc7ltGvcPea
+	k85Xkux9GSOakx7RjzQlz+7uOMNcQDuOx6v2dPi7yIgsiEYdalPMnMw6Lf7wGpRmYhEpolDTfBI
+	u3RJYWt1ZpSsj6k3B8RU6p169z/e8guE/h4syG7lYPBS0WY9xyubyATGZEbV14tfrcy5nC5dICn
+	tv74IGwjqS7P+Ly/bQ9UmervmYVYuXafq0NldJGGo4xJWMWSmJDyBMIzG6s8J+xbVUd2ve74Yx8
+	qGecHAqwBNftoGFmQfiHtEpVfnakBLY0vEDfENWel8FvaTaBIUTS/tSfERM4eSmEKrePANZuCmq
+	zK/KZt4OWvxlqw8x/Rrc1xVIDOgXYaPSu+arGPIAfk/B91VuOMTXBJd5OkkVW4q2BXL7OwSIXsV
+	InZ6FJuk48tkJVklw3nykvb
+X-Received: by 2002:a05:7300:148c:b0:385:4c54:3c8c with SMTP id
+ 5a478bee46e88-389e34e14camr3301223eec.1.1797000899649; Fri, 11 Dec 2026
+ 06:54:59 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -106,54 +105,45 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261023072559.3204273-1-christian.couder@gmail.com>
+ <20261023072559.3204273-4-christian.couder@gmail.com> <3b70d34b-5dba-48fb-ad5f-137e73c36c78@gmail.com>
+ <awiwQoVqW5MJZpml@fruit.crustytoothpaste.net>
+In-Reply-To: <awiwQoVqW5MJZpml@fruit.crustytoothpaste.net>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Fri, 11 Dec 2026 15:54:48 +0100
+X-Gm-Features: Aa3M54pMe07JrdxsJ6o8TXiQafRKg_whsOU295PvWlNzzMrtgdNeavKMXE8w9X8
+Message-ID: <CAP8UFD0mJKQS3sGDFTi+1Q22f4szcAnL+LH1hR+iBO94GXfBKA@mail.gmail.com>
+Subject: Re: [PATCH v2 03/13] loose: add a flag to control whether we write
+ mapped OIDs
+To: "brian m. carlson" <sandals@crustytoothpaste.net>, 
+	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>, Christian Couder <christian.couder@gmail.com>, 
+	git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, Patrick Steinhardt <ps@pks.im>, 
+	Elijah Newren <newren@gmail.com>, Jeff King <peff@peff.net>, 
+	Johannes Schindelin <Johannes.Schindelin@gmx.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: "brian m. carlson" <sandals@crustytoothpaste.net>
+On Thu, Nov 26, 2026 at 11:18=E2=80=AFPM brian m. carlson
+<sandals@crustytoothpaste.net> wrote:
 
-Now that we have odb_read_oid_map(), let's implement
-repo_oid_to_algop() in terms of it.  We still need repo_oid_to_algop()
-because it does some cleanup that needs to happen so that our object
-database backend need not deal with these issues.
+> > In retrospect, I suppose the "Let's make this ... " phrasing is kind of=
+ an
+> > unwritten unexception to the "imperative mood" guideline. I could find =
+a lot
+> > of commits using it.
+>
+> According to Wiktionary, "let's" is use to form the cohortative, which
+> is equivalent to the first-person plural imperative in other languages.
+> If I wrote this in Spanish or French, I would use the first-person
+> plural imperative here.  It is technically not imperative in English,
+> but only technically; it fulfills the same functional purpose.
+>
+> And Peff has used it in his commit messages without problem (which is
+> where I picked it up from), so I claim that it's okay on that basis.
+> It also sounds a little more informal and approachable, which is why I
+> liked it.
 
-Signed-off-by: brian m. carlson <sandals@crustytoothpaste.net>
-Signed-off-by: Christian Couder <christian.couder@gmail.com>
----
- object-file-convert.c | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
-
-diff --git a/object-file-convert.c b/object-file-convert.c
-index 63ee18630b..68b2fe29d9 100644
---- a/object-file-convert.c
-+++ b/object-file-convert.c
-@@ -7,7 +7,7 @@
- #include "repository.h"
- #include "hash.h"
- #include "object.h"
--#include "loose.h"
-+#include "odb.h"
- #include "commit.h"
- #include "gpg-interface.h"
- #include "object-file-convert.h"
-@@ -35,18 +35,7 @@ int repo_oid_to_algop(struct repository *repo, const struct object_id *srcoid,
- 			oidcpy(dest, src);
- 		return 0;
- 	}
--	if (repo_loose_object_map_oid(repo, src, to, dest)) {
--		/*
--		 * We may have loaded the object map at repo initialization but
--		 * another process (perhaps upstream of a pipe from us) may have
--		 * written a new object into the map.  If the object is missing,
--		 * let's reload the map to see if the object has appeared.
--		 */
--		repo_read_loose_object_map(repo);
--		if (repo_loose_object_map_oid(repo, src, to, dest))
--			return -1;
--	}
--	return 0;
-+	return odb_read_oid_map(repo->objects, src, to, dest, 0);
- }
- 
- static int decode_tree_entry_raw(struct object_id *oid, const char **path,
--- 
-2.56.0
-
+I use it and like it too. I think that it also makes it a bit easier
+to spot what a commit actually does compared to the imperative which
+in English looks in many cases the same as the present tense and the
+infinitive.
