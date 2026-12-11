@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983852;
-	b=XBgA23lILZOQeG2xz8zlGR+AUN3aszYAxGyMKckiJYsjrwgXbaCRpTQEcHDDg/UEYQBA
-	 8QJLh6rT2QZ2hHeQQ72lBBlkY7DrsRyOfa/4m2dQfL05nmrkU7THjqKKqfKUf8+Lsu6JS
-	 kr2/iNFneGX459UkUVjrm2smA6fsSy6yZitzc0VGH4vMzA3yYkzP+adMHj0Ld0YKa70/j
-	 /pXw0EZkfai+EYOqgq8wMu5P2gaiggVqfGtepD3JxqXpLTMWtUQyyAZuKcnzZi3cVwlmj
-	 9+kU2mZGFbW/ualTN6/A2Ry6HNstUEcq7JrEipBMaWsB6hS5YS7QXvG8jyz84cFZILg==
+	t=1796985891;
+	b=BlBr+u38t9efQAYPFMDvyDT4sx0krMYTIOvTS2kT66nZ62NQah0W2WTnPguxjX0xzhxT
+	 Bx4FD0TRCWO9nAppTz5yysN8Gp8iUSvLKKrE03EdNYZzW9BgJAKUjz0Qc0bys0IaPuB/o
+	 y4lazut1YyAf0HChuVV9NxupiGYr+4Jnhvlss9RXCV1XD2gJz7eu5wW7/Nxcu1D+Z0HHM
+	 E2WaT4bWJtt8CnYxl8WFHb7sSYFua7dycTtsmPXH73/trxvvja6DcW3g7XzWsvbkdqAj7
+	 JQSfTbiYy7QOxKeJqKpfIw1hWAh9PMmlUPvxHUN9748axvNADS6Yi5ILKfH+EY6h77w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985891;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:Cc:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OUyD7I8A3Y7tIcVZICoun2oEbFVMilZCH8iLLwZIplY=;
-	b=1VPk7dslW8VjbCn5sQnVu9ByqfyxlXtptGt2SuwgMOo3RVKPSCfKTcWtHEOQ+NbndCC9
-	 22H/hLx7Jm/xT7QPIiYIMRg+GaXXZlOfAOn+DIvpc+JPbRaVk1vZT5iTpFHWgCY0jpOho
-	 RodS2NpbCUApl/IGA6URGgF35fVNxlyoZiydO8A2448GzcbPE4/Gz/IhLchEF5crQAdTg
-	 5wDwfDHXWfWJ9U/K7XwDAUh78InopFKEc2Y+7SIXVLaOrZ7rTs2NYCndtOibk2aSpXIBn
-	 JQ57dhg6o4eqK9bdZWEatI/MGirmuciUiOJhNAi+n5dVm7EJ0RG8/JiMy11wVcqKL5A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
+	b=qZoO63oP3gLf/gvSeTzP2ms3leoN6Tm+LK4AUna2Ggtm8zgkGfLIUY7cLfuSRVg9ZToz
+	 WcpXFeNWIh0JoqkGK6jmLCnDF70/KPWP3uyaFqKeKtWbNB6xzUFQGiQdgyuDjUW7jpB3U
+	 ZfPeNBCPRNwWSRUl9YFy/a1/+SVsLnMHaVqOhL1IEvnr4WwyWhxz2sqkuG92IbUPPKY1v
+	 arc1MGILX5Kwz/RaaoucHguN07tSqOQrvk4VEvCV8yf0kMifnnvggBMyCXIYPJI69xaTS
+	 xPCCF+VpM3ILs7yx6z3QOodQL3j9RyPOw/+/D7CCU2/oyNXh14FeNLUYbuQHExQ8qYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5NzmGXt;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aP/rkdUO";
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C7A606A31A
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 10:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C7A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A79606A31A
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 10:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A79606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5NzmGXt
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso483926a91.2
-        for <git@vger.kernel.org>; Fri, 11 Dec 2026 02:10:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aP/rkdUO
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad5f20016so448135eaf.1
+        for <git@vger.kernel.org>; Fri, 11 Dec 2026 02:44:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796983852; x=1797588652; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OUyD7I8A3Y7tIcVZICoun2oEbFVMilZCH8iLLwZIplY=;
-        b=Q5NzmGXtbZfkcF4RHCJi5QTmucyOWxT1SQz3sGjw4vvTlhS/i7HSPoe2k7eFlPSCpy
-         1eS9vrveDn0tGCIcp4KvqofxK+rU6b11fnIVgOMXcF/qRhnHWbZzVDwp364OpfNS7h+E
-         FGXKTjE0A6cXZX83X27bSjYEGPx2899aXGxOkDVW+na7yDbx3kFew2nudWde9a1Ag1Ce
-         nM2gkotR3GcwFlrb8uYGfftJr0aps6J9ecMvbueIA8UelWCbvH/AmsOwxOTmutM1BgT/
-         0jRctByj80bdBVxYEHxDbgvRb/YUnZurZ478d+GMDqsYz4Fr/QgvmKYDB77R0Wo+Y3Rg
-         Uy5A==
+        d=gmail.com; s=20260707; t=1796985890; x=1797590690; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
+        b=aP/rkdUOV6resyEXChC3eGxzNt7JIrVB6/+Gg3R75x7zsrKHgYB2YXwl251HfXsNof
+         HeQrrHq04yGrfRQuMGaLwzuEY+K4Nw+Ssl5YEAxTRpAV+fM7uNXl7eDBvj+hdr9nhiPO
+         mZeoDswe7rloerJOs18XDCPPaSzFinFtxXlEedQrkT2YDm91FrME8BUBlGwJIpwAXJtU
+         j/pfvKwf9iciS7IkMfNSGj6Fh+e8ZJemE4/uGMatGndqHGUbxfZaFErvQS462mR7WwmA
+         n/C8ZT8Y3jKTXIGIlYmpXsCBmW/9XxqH6yoawG1HXIdPVOoy4YUYdYHU0TMVALe0y9S9
+         31QA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796983852; x=1797588652;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OUyD7I8A3Y7tIcVZICoun2oEbFVMilZCH8iLLwZIplY=;
-        b=noWCVCwMvyvLNyAvfr5jxoIwfbccN8xwIfohKh4Bg/wxNoKPMbK6Wm32uj/7csz394
-         /MaVXXBaYS9k5jkmUE0dmu6cLuvTbYi20bngQsdJU6/QbAyxwbLmkV1/NiZehtxUgBW6
-         o6oVVWO1nDmZp+wqZ2tpHK6XgbNm9A4VRHkakU7YG8wiyGmXu2BxShdSMHblW6WWnjId
-         5oMRAagmN4SqcHjz76+uYiS7yPQYo+P4PxgXYvN8KLCxkoixanWmTISFhGzsl+fZz3Bw
-         HARtAiBjt6BpKJK+cMfnFEDmpxPObzJUGOEIgHXNc/0tlkPyCcotRqsD0/SaeJTXEXit
-         fuuw==
-X-Gm-Message-State: AB4q+uH28oGBB+IMv5Y+dNQ8XMjtNzz4HRmI4t9vV6I2hWhK542pu+ra
-	CxyPlkoH1V7lCBO1bTzIRwPS1x6qRCPe3oYY2wr/JtfTH/5P5ypKgLtF1kIo/A==
-X-Gm-Gg: AZFdTZccqInXsKvc6xq3Wm6QsAGrGI9jrSLYvstYgpSSAkoVGKh90bTgG1zX6UruuFe
-	CTCKtlreNhjAY6M7cVuyaCMQsD6p6bHEdnDeWBJ1jffcnRN4z87R4+v0CkTUBPgzUxLAJpmx3kw
-	EM1PUMYak2Ub4ro21qVbLIeaykinjLVFLexJL/qMjt8+1MaG1+FeYSh5BHnEHcPr2+vrVp/8p3M
-	sBnVFoaV2LHXoTDj0SYRVgSVvjFj9RFz3MTSY7+JZJnYyVKeLCZiPJnyo3LwDGnZDlCu+R3E/EE
-	7zEZl/TNjrdek3pn7X+EU2Pe8uAkyw1BsNXM2o+x0GbXQ+I+R4kBpscB1zjXmQxgxM7UI49fRiD
-	sizk6+Nz7lgWFNEADLsxae6Rk7U9AZW1SPN8s/vZ2c7xJklsOKPXsavMBy0rXUsMdW+7QEiAJQx
-	sxya9LR3whMOSqmdG9OyVIKrf/2i0d3FGgoUod5cYbKkJ/YE4alKwz5tzKXpJNU+16xaIGvOeNc
-	5DsQCtSnQa+9/ORk9Vo5sMrLkuHC+qB4UeetrmQoBa+jDZmmev1ePQExkDKdr0bCBNUvy9yebHC
-	G+ce4eY/uO6a+Y9UstH8eXlzLegp4iIojMc7PBUqFTA=
-X-Received: by 2002:a17:90b:5903:b0:3ab:1e1c:837f with SMTP id 98e67ed59e1d1-3b8ba80de87mr1749038a91.47.1796983851767;
-        Fri, 11 Dec 2026 02:10:51 -0800 (PST)
-Received: from [192.168.1.34] ([103.215.237.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf504783sm2834467a91.13.2026.12.11.02.10.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:10:51 -0800 (PST)
-Message-ID: <76329912-7dab-433d-8c6c-c38d6be2a162@gmail.com>
-Date: Fri, 11 Dec 2026 15:40:49 +0530
+        d=1e100.net; s=20260707; t=1796985890; x=1797590690;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=L6GUxdexbyvdnxjk4bgrqEkbxhaDKjwopN0fFrG3ex0=;
+        b=kiniO7jF12BQKbu/Kjq/XQTxpzENfhHSS58LTS21rEtlxOxYOhceP0RlI7BPyIG2Rz
+         nP/gDevMkpZzY3fBtWQoLBtFQ/RWHkhqEwKN5VIqW6Yq8RLIO1dmllrhNfSBhNahcrvr
+         1IhTbWmDW62HOXWkv2ECVuwPSzjrtua3wGWG5dGaFtJx4n4wsGcK+AY7GyWYeuD5gz+U
+         zx2uhaZ7Tmgf/jlB2nTyEmQtyW6XIErkkpZUcc/1Vv9ZtYu38iOolGVh327CD2nlmPlX
+         QWOX/b0WHg5/eDhWPoAnlB670pcKZ2SJpwW69r3EWQbyQlDVf+4bjvy9Kx1TUEDIcjO/
+         6dFQ==
+X-Gm-Message-State: APuU4Z9dskPVtLkQUkju2Sm3ScOs6l31CDPKpJ268LTjLCV8j9N67G3A
+	oY7W5rjFIRswlvVJnB8O852OjRgEkq7wfU/zx3WUj9yE1QgfaRYbE9UD0AQUclOklZg=
+X-Gm-Gg: AZFdTZfB7do2d7RIiDVuDsgHJm9DiJADuBJoviMMbkcWGLWn8BRC64LNb2Q2BD9Dm/H
+	JelVb9WP9EvlY3NnFtCNVos+PBbcF0RmxFtMu1LOlkC/2yQKbqmkwdNOeizxHvQW5ItfeybBtL8
+	BrfkrZaIjUTU8AINOK1MlGLz7e9m/bosEN9k5pVFMbRPncUxDJLm3sqNNTBgJXJax0n9Id4a8v0
+	Yl9LkQVOZDCbNTQ+izUois0L0t7qyVHCd3QY1pac2HFitq4MVw1uy7LYg0QMMlBSd2ZKDVXe+EB
+	RRMu8ejU0LAnHb8RBrLxFQbB88/zykGiCv+2mkCLO6N1lPF+EtynUynnobTuGNoqE3P+PU8Vzmi
+	aHdpulV/9twUI8ma9IK5LcdwYqNSOZwaEIIBT3t7BqDj9WiR1tCsGOAmHoa46cROwfe1lBnyYTG
+	sIraBNi0GSeZ88wsQJ5K1eZB9/gOYJMXmjK9GOpFD/HHwuBuCahStKreHb4kTk7MInDmuPDifYA
+	Ed9/rgJUN6Lrs883sWqOi0tl5d/H8RAP8Giq+rKSpwg8jwiOBhXoAvzGQhwrhq3SyhtoFZbymbk
+	l98V0bSHzONI3ScZ7aIcwBmVeA3bjXg=
+X-Received: by 2002:a05:6820:991:b0:71a:f0dc:ed4 with SMTP id 006d021491bc7-71c4cf61b5dmr1621284eaf.55.1796985890328;
+        Fri, 11 Dec 2026 02:44:50 -0800 (PST)
+Received: from [127.0.0.1] ([20.29.63.128])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c502e5010sm1413739eaf.0.2026.12.11.02.44.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:44:48 -0800 (PST)
+Message-Id: <pull.2357.git.1796985887390.gitgitgadget@gmail.com>
+From: "James Sharpe via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 11 Dec 2026 10:44:47 +0000
+Subject: [PATCH] fsmonitor: update Linux watch paths after renames
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -89,29 +93,191 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/6] object-file: move logic related to the loose
- backend
-To: Patrick Steinhardt <ps@pks.im>
-References: <20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im>
- <20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
-Content-Language: en-US
-Cc: git@vger.kernel.org
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+To: git@vger.kernel.org
+Cc: James Sharpe <james.sharpe@datadoghq.com>,
+    "james.sharpe" <james.sharpe@datadoghq.com>
 
-On 12/7/26 12:55, Patrick Steinhardt wrote:
-> Changes in v2:
->    - Restore some comments.
->    - Drop some more unneeded headers.
->    - Link to v1: https://patch.msgid.link/20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im
->
+From: "james.sharpe" <james.sharpe@datadoghq.com>
 
-Per the range-diff, I could confirm my v1 comments have been addressed 
-and the current version looks good to me!
+When a watched directory is renamed within the worktree, rename_dir()
+replaces only that directory's watch. The watches on its descendants
+still have paths under the old name.
 
+The subsequent register_inotify() walk does not repair these paths.
+add_watch() uses IN_MASK_CREATE, so inotify_add_watch() fails with EEXIST
+for each already watched descendant inode. We treat that as success and
+leave the cached paths unchanged. Later modifications and deletions are
+therefore reported under the old prefix, causing clients to miss changes
+at the new paths.
+
+Replace the old prefix in every affected watch path while retaining the
+existing inotify descriptors. Iterate the descriptor map, whose keys stay
+unchanged, and remove and reinsert each reverse entry with its new path
+hash. Keep the replacement paths interned, require a directory boundary
+after the prefix, and update pending nested rename paths while preserving
+their cookies.
+
+Add a Linux regression test that advances the IPC token past a directory
+rename before modifying and deleting files one and two levels below it.
+Check that queries contain the new paths and no stale paths, leave a
+similarly named sibling alone, and remove the renamed directories to
+exercise reverse watch lookup.
+
+Signed-off-by: james.sharpe <james.sharpe@datadoghq.com>
+---
+    fsmonitor: update Linux watch paths after renames
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2357%2Fjsharpe%2Ffsmonitor-linux-rename-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2357/jsharpe/fsmonitor-linux-rename-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2357
+
+ compat/fsmonitor/fsm-listen-linux.c | 55 +++++++++++++++++++++++++----
+ t/t7527-builtin-fsmonitor.sh        | 54 ++++++++++++++++++++++++++++
+ 2 files changed, 103 insertions(+), 6 deletions(-)
+
+diff --git a/compat/fsmonitor/fsm-listen-linux.c b/compat/fsmonitor/fsm-listen-linux.c
+index e3dca14b62..aff23d5632 100644
+--- a/compat/fsmonitor/fsm-listen-linux.c
++++ b/compat/fsmonitor/fsm-listen-linux.c
+@@ -221,11 +221,58 @@ static void add_dir_rename(uint32_t cookie, const char *path,
+ 	hashmap_add(&data->renames, &re->ent);
+ }
+ 
++/*
++ * Inotify watches follow inodes across renames. Update the cached paths for
++ * the whole subtree: add_watch() uses IN_MASK_CREATE, so it leaves existing
++ * watches untouched when inotify_add_watch() fails with EEXIST.
++ */
++static void update_watch_paths(const char *old_path, const char *new_path,
++			       struct fsm_listen_data *data)
++{
++	struct hashmap_iter iter;
++	struct watch_entry k, *w, *rw;
++	struct rename_entry *re;
++	struct strbuf path = STRBUF_INIT;
++	const char *suffix;
++
++	/* The descriptor map can be iterated because its keys do not change. */
++	hashmap_for_each_entry(&data->watches, &iter, w, ent) {
++		if (!skip_prefix(w->dir, old_path, &suffix) ||
++		    (*suffix && *suffix != '/'))
++			continue;
++
++		k.dir = w->dir;
++		hashmap_entry_init(&k.ent, strhash(k.dir));
++		rw = hashmap_remove_entry(&data->revwatches, &k, ent, NULL);
++		if (!rw)
++			BUG("missing reverse watch for '%s'", w->dir);
++
++		strbuf_reset(&path);
++		strbuf_addf(&path, "%s%s", new_path, suffix);
++		w->dir = strintern(path.buf);
++		rw->dir = w->dir;
++		hashmap_entry_init(&rw->ent, strhash(rw->dir));
++		hashmap_add(&data->revwatches, &rw->ent);
++	}
++
++	/* Keep pending nested renames associated with their relocated watches. */
++	hashmap_for_each_entry(&data->renames, &iter, re, ent) {
++		if (!skip_prefix(re->dir, old_path, &suffix) ||
++		    (*suffix && *suffix != '/'))
++			continue;
++
++		strbuf_reset(&path);
++		strbuf_addf(&path, "%s%s", new_path, suffix);
++		re->dir = strintern(path.buf);
++	}
++	strbuf_release(&path);
++}
++
+ /*
+  * Handle directory renames
+  *
+  * Once an IN_MOVED_TO event is received, lookup the rename tracking information
+- * via the event cookie and use this information to update the watch.
++ * via the event cookie and use it to update the watches for the whole subtree.
+  */
+ static void rename_dir(uint32_t cookie, const char *path,
+ 		       struct fsm_listen_data *data)
+@@ -243,11 +290,7 @@ static void rename_dir(uint32_t cookie, const char *path,
+ 		w = hashmap_get_entry(&data->revwatches, &k, ent, NULL);
+ 		if (w) {
+ 			w->cookie = 0; /* rename handled */
+-			remove_watch(w, data);
+-			if (add_watch(path, data))
+-				trace_printf_key(&trace_fsmonitor,
+-						 "failed to add watch for renamed dir '%s'",
+-						 path);
++			update_watch_paths(re->dir, path, data);
+ 		} else {
+ 			/* Directory was moved out of watch tree */
+ 			trace_printf_key(&trace_fsmonitor,
+diff --git a/t/t7527-builtin-fsmonitor.sh b/t/t7527-builtin-fsmonitor.sh
+index 86195770e9..1dc75fe6ac 100755
+--- a/t/t7527-builtin-fsmonitor.sh
++++ b/t/t7527-builtin-fsmonitor.sh
+@@ -551,6 +551,60 @@ test_expect_success 'rename directory' '
+ 	retry_grep "^event: dirrenamed/*$"  .git/trace
+ '
+ 
++test_lazy_prereq INOTIFY 'test "$FSMONITOR_DAEMON_BACKEND" = linux'
++
++test_expect_success INOTIFY 'changes below a renamed directory use the new path' '
++	test_when_finished "stop_daemon_delete_repo test_rename" &&
++
++	git init test_rename &&
++	mkdir -p test_rename/d/sub/deep test_rename/d-other/sub &&
++	echo x >test_rename/d/sub/f.txt &&
++	echo x >test_rename/d/sub/deep/f.txt &&
++	echo x >test_rename/d-other/sub/f.txt &&
++	start_daemon -C test_rename &&
++
++	test-tool -C test_rename fsmonitor-client query --token 0 >actual.raw &&
++	tr "\\000" "\\n" <actual.raw >actual &&
++	token=$(head -n 1 actual) &&
++
++	mv test_rename/d test_rename/d2 &&
++	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
++	tr "\\000" "\\n" <actual.raw >actual &&
++	test_grep "^d2/sub/f.txt$" actual &&
++	test_grep "^d2/sub/deep/f.txt$" actual &&
++	test_grep ! "^d/sub/" actual &&
++	token=$(head -n 1 actual) &&
++
++	# Advance the token past the rename so its recursive scan cannot
++	# hide stale watch paths in subsequent events.
++	echo y >>test_rename/d2/sub/f.txt &&
++	echo y >>test_rename/d2/sub/deep/f.txt &&
++	echo y >>test_rename/d-other/sub/f.txt &&
++	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
++	tr "\\000" "\\n" <actual.raw >actual &&
++	test_grep "^d2/sub/f.txt$" actual &&
++	test_grep "^d2/sub/deep/f.txt$" actual &&
++	test_grep "^d-other/sub/f.txt$" actual &&
++	test_grep ! "^d/sub/" actual &&
++	token=$(head -n 1 actual) &&
++
++	rm test_rename/d2/sub/f.txt test_rename/d2/sub/deep/f.txt &&
++	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
++	tr "\\000" "\\n" <actual.raw >actual &&
++	test_grep "^d2/sub/f.txt$" actual &&
++	test_grep "^d2/sub/deep/f.txt$" actual &&
++	test_grep ! "^d/sub/" actual &&
++	token=$(head -n 1 actual) &&
++
++	# Removing the relocated watches also exercises the reverse map.
++	rmdir test_rename/d2/sub/deep test_rename/d2/sub test_rename/d2 &&
++	test-tool -C test_rename fsmonitor-client query --token "$token" >actual.raw &&
++	tr "\\000" "\\n" <actual.raw >actual &&
++	test_grep "^d2/sub/deep$" actual &&
++	test_grep ! "^d/sub/" actual &&
++	test_grep ! "^/$" actual
++'
++
+ test_expect_success 'file changes to directory' '
+ 	test_when_finished clean_up_repo_and_stop_daemon &&
+ 
+
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
 -- 
-Sivaraam
-
+gitgitgadget
