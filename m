@@ -1,110 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025833;
-	b=ZVQqMvasjnIIbKCnvGe2gIMCEyeJGAubC8Y4Mf5Ozm8IzdYsH1AmvhBebnHe0vu1mqOX
-	 M53vrb5OnxTUrOvhFGz0l7xL4dqtlCNMyvFn6+NrggLwoVrJeWjc9oLCeTmItMXfRNLWA
-	 guoYpIOueZZ0vS/d0X5nTJ0ibAZiXIGV4//eLOAPVteMO+Du+4hk9ltyppIPa0ZYpymcX
-	 +cHX6xVY7/XlNjvOEgClQuOrzKcoBIllkpWpeuQY0K4D4Fk2OW3Rv2J6SeM70BQ3F07R8
-	 IQlMMxPIRiPc6/iNoFS49n3hdSq6pjT3A7u16Wo3iBiz7TiE6lc95Fs9wSjkdOS8CIA==
+	t=1797025838;
+	b=ZcViZ4DCoBf9H5oWfjwCM5deM5Ok2Fnv3HK9coTRFTOWvvxUVh+E7AuFJ64wIdFJ+Mew
+	 /MoxBwDk4eGRgX04Z6fLyNFQIqLyq4q19iXRipQAOQjkFpuT7bSJrb3fSMbsHBKN41SVa
+	 Q8OV2f9wlas7R72bmc9GwSmRJdai3MmDOBcvICI9MRWAxclblfqdZXSEZVjJbea7eGlrj
+	 vNDMZnPE6DLru0b/O40jYSlC/6ECn6Al2mHXGXl0SZKzHQSBcxQFxMAq1TQpKST56KIMB
+	 JqWACHNCRQ/qMgj2QXBfHHhiYyEeCHx5uJ50+zpYTiG/o2ySt3VinfeqyzyGr2z3vlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025838;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
 	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=nP3v9l0v1etNmGMVBxe9akMlCDNIYuos2xehCyq8olg=;
-	b=zoGBhZuOLnM8IbFTM27yiv+zSxGsG0I1AZgQ8hi/TVXn/8TjlJ2nyEb7ODcrnPeCD+wo
-	 x2pAevSGSZexD/0gdVQJAGxPGNdWea8LN2ASWJ/zwh2akO8kpJrr6CCgqCW1w0yQ9T7bB
-	 j5fcIAZYMOUaFGfj+0bEUFvAQCFZ8CVecMfygB0CDwfCbDDITGVo/qo6DJZjNHuWbiEQu
-	 gc7EaZKKc1gZ32iO5GOXRysFE7+S9lEzzV899FhqSIuYhOcD/e4cafP27i/7s/4ct989p
-	 R+F1z2Mo4h7cHOvn28YeDDmpqO7RKCWTVK10/rZEMsO9rlu6Oi4g7u9eEb/vj6cTT/g==
+	bh=hng2MrHqJpONwoVIWmmcV0/b4F6RaG0rnWqNuiAQ2P4=;
+	b=WyKblskOJrvfXZVwsXU6YfQJlCMQy2eiIIuuyz3JIPB8oMMG4XZLWPAJFDWgXnPp9vBJ
+	 inoWBxnMVSp21NgXDlRU784/tcokFhTwJMg3QF2SxPNA/4lpwCUC4lWXqiyBf0jfWccsX
+	 0fZpwNuDqRLbZHqjffS+Z5qEfKa5/ISjVii/FC+m1yuC2Z+qvICDBFkEZgEAdc2dgeFcj
+	 QIJ2ZiHUu0umzkHBxlF8a3ecwnEn/GbF9Xb3oODCZ1+R+s73vtA6JsS0pqSvDYCbv9GSn
+	 8i8hxnxa5QjZjcQKTDp9W+HE7uLnH4lYZyyE38UMqeg9XuV+FNte9GH2+SlqZIfbARA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wolfgangfaust.com;
 	spf=pass smtp.mailfrom=wolfgangfaust.com;
-	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Z1b+8+qm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EH2fL58z;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Erfw2itF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KGLpanue;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45876606A325
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 21:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45876606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEEA606A335
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 21:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEEA606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Z1b+8+qm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EH2fL58z
+	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Erfw2itF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KGLpanue
 Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6A1FA1400167
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 16:50:32 -0500 (EST)
+	by mailfout.phl.internal (Postfix) with ESMTP id 7B7A6EC01B1
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 16:50:37 -0500 (EST)
 Received: from stl-imap-03 ([10.204.2.94])
-  by stl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 16:50:32 -0500
+  by stl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 16:50:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	wolfgangfaust.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797025831; x=1797112231; bh=nP3v9l0v1e
-	tNmGMVBxe9akMlCDNIYuos2xehCyq8olg=; b=Z1b+8+qmkh7WdCZEwYeIOGLEbs
-	ulDrR0IXsTOI7tnFCoGM1DdPuPCqBucWRviScsFTf7ZzuHnWwvn3+y/aN0cOx1xM
-	dwbvc4/R+rh+zf0xz+uMRQy1ijq26Qja+MW7nUuDOaLpvb0VROzDLsQt9cs/AP8N
-	DE+n0SUm9+6rvr8c83Qv8oeUuDW8GVzfVuM2nQpRCBRaVKnE38yeEbbCuxEktf0h
-	SRn/hluGAKt7k7NKWKMSu08IOIaw/gxZw5JuDpVSLVd5n7Usm/d5Zb4buLI1pNmw
-	T9AHJ3oLjxCyPTG41QkXW8BRmdXgbBfHKTxOOB1qBhc8g4PlhFxBdYOp8BwQ==
+	:subject:to:to; s=fm1; t=1797025836; x=1797112236; bh=hng2MrHqJp
+	ONwoVIWmmcV0/b4F6RaG0rnWqNuiAQ2P4=; b=Erfw2itFyAblbzigz0WZN+IY4h
+	M0re7z6v3mC200VaNUUsPnexHDzIgGzpo4rrAwyEMh4eEwB9u5yHpisJ3pqjhOwv
+	IjxFjOwPP3en1E10ce/ej/noMaaqFD9L7gQ+AP+bpC3psmk3pbAx/1uz93K+G4ZM
+	tLMjIlY8HkMwyhhNEzUSg6ViPljR22BS/PlLwMMyosYfAQ8yPrGewR+RqnzAHL4A
+	HnZATyJSF1a4Wb3EpJ26CFAe8WuBMS6RNwGm+mlmYwogfhYqUbm+jAmOefvnwzI6
+	c1adECvMmnK6FXUbkvJYgrgmptZ9WUke/TjC/3AI4ik1gZxJ2WSu2m5507Zg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797025831; x=
-	1797112231; bh=nP3v9l0v1etNmGMVBxe9akMlCDNIYuos2xehCyq8olg=; b=E
-	H2fL58zplSmvu/ayayjRpskq/sklHxuzX/CJTjIqXHPHU2K1h2idTzKrvX3gB5B7
-	N7SuDMTFkg0m+EFdgcIsVWzu4mfEi4FC8M2B2Z5kRB9M5WHJ+6uUt3Nt1uQKNS1w
-	YWIAeOZnCxpaWzAQx9yOGeJO1B6SHxOMDwOkqsV4gu7z1IgNQM7sC0u7SkPOWmSh
-	pJyioKXVUUecWtC3GzstaiU3YA+A9MNeLfbr6MIoVXpk4QlPUdlyPEl++a5Q6xiN
-	fgtYr9Mrw97IWAFlCteMFej9j9q4lxLykwrrUFytALki09EZ+XM2pUo/NytmdqU/
-	Wes02mM3KQzh+ounm1odw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797025836; x=
+	1797112236; bh=hng2MrHqJpONwoVIWmmcV0/b4F6RaG0rnWqNuiAQ2P4=; b=K
+	GLpanueNFDTxzhJvqcWLvGkS/xjCSqWWMpel3pDsgyQYV1nm/6r1TGSLJW3ZSUUe
+	XngVqk++9HLNLyubcR3PDOcf+44BQXKL3LOig6ddEeScNrPOU1/8oPHKKha3XAQL
+	6eiw7ue600hpJ1/wY9JAbiZizIW8t3uM1EGgnl8iy/R0cEekEtyg7x5Xhefdgu3g
+	AoO3/44LE2HKOHQCU58UVpPH/CnZhcdgvpiPlqmvIlNxgpOCsUYhttPVuNNt22Rk
+	TbCAqiIL36HzLOQBaIHwo1aIIhAPjuyb8eUoNlFm9/tkA6y7hxXB548vpnMqLFEC
+	maCR+XP7NwQgI4hyqghiw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=wolfgangfaust.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797025831; d=wolfgangfaust.com;
+DKIM2-Signature: i=1; m=1; t=1797025836; d=wolfgangfaust.com;
 	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:SFuHKeQQ7WliGPBpyWbSNbrcqNYBtKz3bhHQ12tmSIHEXuf
-	RmiFlYLG7S9iHH+WztzncdTqE3PcZt3eTY76bsqT5Dg+m9nqXde14mTFwoQ0tjVl
-	POTIuBy2JYFugSOHDroX0g2FItC7vh9BbEoyR/HD8zsalyFuyE79Yhy8S6uQllzj
-	y3zRSocLcM91kjQBbeyMrTZrVk3r2bOK+yDe48mYLl33tuI0996V+vksog2mYuIV
-	Gd8YJe2UTZPW2Ys7doj9LNTIwyyHRVAsZAAVP1W4Jm56zhvOg/RUikMMCC1fO+WP
-	kbv51Yu9YyKUcMGcJqYF9vVXaYwK0q9JF55pSbg==;
+	s=fm1:rsa-sha256:PeAy+N6XUXDVTLf5usCHvlVjpgAJ0+dyJZ+Q0pMjSXgmWD0
+	YDrt/CimzeuhYq3jf60GIaUbseHi/mAj7tPurbh8DRR4JUJfGEb+7lnBYYa/0ISI
+	umQtmEwrP6L221OQPHOD8beKJDeEzs9e3TDJEmDk5HyOyWeqIL+xWr/EHUu/WNef
+	O1VV+aV1ALJ2dzE/3mL3lK4rCHJHOa9a/0qHe4JdDG0e42vizu/lcUIUBXNa3xmY
+	bIeKtiAjaNrP1f52dAnjoB+Pi9diBqRCw+Jmc4xgXzlKcRCDUT92L+eGESYvqrH3
+	011mfj/xT0AF6Vsv/GUCww389/7wTZsdfiwkbiQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IUzq0NcD10YUOR2oLNPpIbXCVAftlM91vPeip/puxP0=:fRBpfyNzsEWpvY6U9Nn4TWGtUmHErhd/3cWpKCrfYTE=;
-X-ME-Sender: <xms:J3Aca35H1uN8phFhJJnReq4VnGVCKlorV2wp0-HBJYSamc6cTui87g>
-    <xme:J3Aca3t4Lo7Y-En2XsTR91GKU2TuDPzyMz_0Wuu1vKPIOixOv3-MLdDWMYgqoQJJb
-    InQjc1hed0LE158f4VkMheZxiOVwBO2uAeJixHJJNOZcOsH5mVh2F6B>
-X-ME-Proxy-Cause: dmFkZTEVqX8kIAGkzR2WESwOY2WZrO1t4HnpV+hk86O11a0dr7Y5U+DUdm8tmnfql4RKv4
-    diWi4c0RGknUFZe+aQdSldyOHgyJbFliMleV6sj9Zt2qRg1kLOFIoAZffrhD+mY9ahph3i
-    v6GM1aT3lDHLaGSSM2kIB2jfBuhi2ytbTyE6c32W+sEMPMpGJ2VFbLFmIJWOeJNg2x9Lt1
-    vWakVPrpoLrqviha94ZyDg/vFHBQaS5eBO+qrtNqvqgUJk8eoA2WPmxbAYr8ZOzypC4yKK
-    Ra1/gv4NwRfB5w2Arsvppn3T7qXK/SoqFtEm8nb953yoRC4q0JcGTF4n7NDOi+7hjFHXNZ
-    iKy8DUkiVhooCDgABxswZnj++ypz88ep9gvmcKFRjA2C20JhFk2XpuKqx02Kra928d79Zh
-    LK1+MrKMBxoShfoaXhiz8Rw6ORGnbefTWDR9GA7mftFpRSGdWIgONCXu1sUHaUNyWvxyV/
-    uG0/bDdBOR9YTvk5oAweyedg+6Ya5XUm3zNdPvdAzUZYN9KCDsGoXaJwcKDRAuYUZIF3oH
-    KzxJ+yI2eipwV3P4SsIftZJHJGG+wuCn7pxLP2LLTVjruUC1TSQ/pwIOrGHiA/glMUBuNQ
-    JqalNjK6D7YhPnmAqnGS6vvwnPcXy8usYMXi4auz7nZUdTiaQLs+xj4ozwYg
-X-ME-Proxy: <xmx:J3AcawNOm4q884icFjTCf5yjNashC2cbQzxyzurv5KWatK0ftksdsA>
-    <xmx:J3Acaw8H5IUZ-burm0cN3C8JmzECcY-3f-kEfYldTVc_JVojw5Mb7w>
-    <xmx:J3Aca94JgYxRVqSBdiQtYPIwINrqeKCnuVx3d9mfEIV5uf33fcYBjA>
-    <xmx:J3Aca26lLj-dYhmWAXha3g6z77Yr5QbIH0jMFP30i12VJq2l_2ILsw>
-    <xmx:J3Aca9re73MRIGI9KoCCvQJ-eTJHLNGWckX70LXkpXfKSr1Z03EeaSfZ>
+Message-Instance: m=1; h=sha256:SUPTNpi7XhNQdwOvsVKUs/7ZvRB6aiPrGlkk39cPFyk=:X+FTSaOUjtMDPRImfauhkAKP5wTVzUgsY6tDFAbyKXY=;
+X-ME-Sender: <xms:LHAcazBAkrXyWSQwhkxQBem4L0X_KL2Ev0eDC_697qBPn-UbSuApJA>
+    <xme:LHAca0VIv1xh3lt9WN0nTHQ0wZrklH1g9OKOn5agJKr4rkr14V_ZHNHYthA3qg1Bh
+    Hxm23kryFjNWNzFbMQ7briphq2ux7FECE1odt7AtxyKX4Cl2_lmF4I>
+X-ME-Proxy-Cause: dmFkZTEuZLynZjAqExFR9emsxOojrNprL35SfOJ97VdO97iPv32dEEYQZOJw7T2bLHZZcU
+    uVg4RxYO+5571sQrCW0aJDtBUHYcNrbe5VhcG6G+QOz9VzAmWrWQh512YVKXt/k+m+TwpG
+    ClnibgY+UWX5Zwcl49RrNBZn7rWkGGPMHdU5OSHPysyHXbENod0f8JaHZkY0gfSK3IDYt/
+    kKxLU2IFg+6EbeV1PZ/k1v7y9AQDPLBh3TUhbZnjSEdwB8zAFgSt+SG/R3tP0TsW1QYjfn
+    E4p2WZnlW1b1d/9S0gjuZjjZgP2uotbbONChhk/FtmBN3D/e+o39lCe/gf1EiZyCpHZVnj
+    I7NU5WW2CdlUhaBt8O04MLQT/CxET46pATS8hYc2Rb8T08LQe9PyJpPrEsj0iT0QR2s+60
+    UDTd6MKVYZ/2ILzreXL8xdLgeHm+DJAuUExG1U6Rju9sw3eUasIgW5/wUht0+UDaUzlQDC
+    /OCGZmaKg1m49183g5/NyXGePGqYO9Fu22NxLmsbnoVcRSj/mS2ya8nheI7ahVxv2xvVgH
+    VzbPc8ssYHkZIedQC4X35KfHnV8dvouGet0ee5cYlphw4c1S87e7mIoIoZj6xwZolt3C2W
+    7gUR9Vp5dRiofAqUg0fqHHZJ5Xj9ITxFwxI6Oq3PtSi+YeAN+LcXLe37zjTg
+X-ME-Proxy: <xmx:LHAca-uS-mSXmbkGO04UCUfohkGbdnytufFeZ2jyLBkuuwB3UrwB-A>
+    <xmx:LHAca8wfQT1WjXkvzMSpJh1FeBeYGdolR2MECtfjydWmjuwg4llxyQ>
+    <xmx:LHAcaxCh0TUZBcd9sgGNTq7fUVQSWIYY6qH-AYVf_8bO4lNRYX5fvw>
+    <xmx:LHAca6cS5ipekKZpU7ePF72vy6UXjoXMfjONyzhfzJJMqbaBMzvfuA>
+    <xmx:LHAca0ZHOl2BD_yrD3IlfyY4T-wkD1JKWYWcP26aSUNgrLjHgvZDwUO9>
 Feedback-ID: ifd814412:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 4BC5F1FC0092; Fri, 11 Dec 2026 16:50:31 -0500 (EST)
+	id 932451FC0092; Fri, 11 Dec 2026 16:50:36 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -115,55 +115,78 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:50:30 -0800
+Date: Fri, 11 Dec 2026 13:50:35 -0800
 From: "Wolfgang Faust" <contrib-git@wolfgangfaust.com>
 To: git@vger.kernel.org
 Cc: "Johannes Sixt" <j6t@kdbg.org>, "Junio C Hamano" <gitster@pobox.com>,
  "Birger Skogeng Pedersen" <birger.sp@gmail.com>,
  "Pratyush Yadav" <me@yadavpratyush.com>,
- "Marc Branchaud" <marcnarc@xiplink.com>, "Patrick Steinhardt" <ps@pks.im>,
- "Derrick Stolee" <stolee@gmail.com>
-Message-Id: <d56c2778-8bc1-4951-8a9f-4c42ed5bb0af@slotsi03m44>
+ "Marc Branchaud" <marcnarc@xiplink.com>
+Message-Id: <5dcabeec-52d3-4ae0-becb-b719a5db42db@slotsi03m44>
 In-Reply-To: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
 References: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
-Subject: [PATCH v2 0/3] run auto maintenance in git-gui
+Subject: [PATCH v2 2/3] git-gui: remove hint_gc dialog
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Replace git-gui's "loose objects" prompt with automatic maintenance after
-each commit, as `git commit` does.
+Now that git-gui runs auto maintenance on commit, large piles of loose
+objects are no longer a concern so we don't need to bother the user
+about them.
 
-Patches 1-2 touch only git-gui/. Patch 3 updates Documentation/ and is
-only accurate once the git-gui changes are in git.git.
+Signed-off-by: Wolfgang Faust <contrib-git@wolfgangfaust.com>
+---
+ git-gui/git-gui.sh       |  3 ---
+ git-gui/lib/database.tcl | 26 --------------------------
+ 2 files changed, 29 deletions(-)
 
-Changes since v1:
-
- - gui.GCWarning=false disables running maintenance after a commit.
- - The maintenance.auto / gc.auto handling mirrors
-   prepare_auto_maintenance() in run-command.c, including the gc.auto
-   fallback added since the first revision of this patch (in 29364f1624
-   'run-command: honor "gc.auto" for auto-maintenance', 2026-05-13).
-   (Unlike run_auto_maintenance(), this always detaches instead of
-   honoring maintenance.autoDetach, since I can't think of a
-   circumstance where the GUI should block.)
- - Patches to git-gui avoid touching the rest of the tree.
- - Dropped translation file cleanup.
- - Dropped "remove Compress Database feature", since it's kind of
-   irrelevant to the actual fix.
- - Dropped the scalar patch. Scalar still sets gui.GCWarning=false,
-   which is redundant with gc.auto=0 after this series, but harmless.
-
-Wolfgang Faust (3):
-  git-gui: run auto maintenance on commit
-  git-gui: remove hint_gc dialog
-  doc: document gui.GCWarning behavior change
-
- Documentation/config/gui.adoc | 11 ++++++++---
- git-gui/git-gui.sh            |  3 ---
- git-gui/lib/commit.tcl        | 31 +++++++++++++++++++++++++++++++
- git-gui/lib/database.tcl      | 26 --------------------------
- 4 files changed, 39 insertions(+), 32 deletions(-)
-
+diff --git a/git-gui/git-gui.sh b/git-gui/git-gui.sh
+index 15dd2b3a84..7013668dbb 100755
+--- a/git-gui/git-gui.sh
++++ b/git-gui/git-gui.sh
+@@ -4010,9 +4010,6 @@ after 1 {
+ 		$ui_comm configure -state disabled -background gray
+ 	}
+ }
+-if {[is_enabled multicommit] && ![is_config_false gui.gcwarning]} {
+-	after 1000 hint_gc
+-}
+ if {[is_enabled retcode]} {
+ 	bind . <Destroy> {+terminate_me %W}
+ }
+diff --git a/git-gui/lib/database.tcl b/git-gui/lib/database.tcl
+index 78732d8651..9b4cc98df5 100644
+--- a/git-gui/lib/database.tcl
++++ b/git-gui/lib/database.tcl
+@@ -86,29 +86,3 @@ proc do_fsck_objects {} {
+ 	lappend cmd --strict
+ 	console::exec $w $cmd
+ }
+-
+-proc hint_gc {} {
+-	set ndirs 1
+-	set limit 8
+-	if {[is_Windows]} {
+-		set ndirs 4
+-		set limit 1
+-	}
+-
+-	set count [llength [glob \
+-		-nocomplain \
+-		-- \
+-		[gitdir objects 4\[0-[expr {$ndirs-1}]\]/*]]]
+-
+-	if {$count >= $limit * $ndirs} {
+-		set objects_current [expr {$count * 256/$ndirs}]
+-		if {[ask_popup \
+-			[mc "This repository currently has approximately %i loose objects.
+-
+-To maintain optimal performance it is strongly recommended that you compress the database.
+-
+-Compress the database now?" $objects_current]] eq yes} {
+-			do_gc
+-		}
+-	}
+-}
 -- 
 2.52.0
 
