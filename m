@@ -1,125 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008092;
-	b=xkNiO88lud4hFX77MN/G1JVFMLB3tM35klf0zCVLM3ZjWJtzKvzBbFUA+fOBH9jRMqQl
-	 hiTLPeKXz6N7YOqTXmbbAN8pdGDANdoPgFlAVF4QRIESm33lHN6vyl/22SUZyotSiWOB7
-	 qnYbSUjI0hlGy/MCebS/ScIZ0hsGJeWicGXWLRr1T3jGUnmhIP0JtE7acQNz554739qzC
-	 UioMQjbLYWL7CaY2KSu9oXClkQ6ZbEka2YY2K+VWjg0su4domMhK0tfMzCcKaQh8QjtfR
-	 XQDot8zCo5vB+gsmlrVGxx656iGMo2fg4mYvJ8OZ7o7P9a2hOcf42+V5ChZs4UGfdQg==
+	t=1797008825;
+	b=cH40rFELvvtrEiUE0ifrs/g37tLPrRnBuC396c70y64QcUPd/bq/5YnoD4aHMk0iERse
+	 mN0Jldn8KGWbDP91Fm91xGQ/5Vqbq6wLhK3KiTw95c5fSHsWXQ7UVhQX6ahAa6qTCJ5Va
+	 WqwbwEPGrLVzUBL0xNZRFmyvxTHc5nkLMbOXa9FRq97tIBOBYGOpoK1ch8B0eoCaOAa/g
+	 V/U0caqwl+JudwE9/ghhPNDP+CzzrUXMHROP1g5vnE8mKMf2pyTcOKKnb9knfKbU5D9fp
+	 8I+umdUQZXrq0kTaPCFM3iWdJhDUzg9xTxnuDKiqJvrjYtxFD5KyxFO1Zhc9UVWpuQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008092;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=Thop1x/X4Vty2sz8QVKyHBDSy2BrpBiBxvQcpsrU+5E=;
-	b=fwxH2I6kDGYqmoIQSKO5X8yvKAXjyP3mMXCTtHsLk463vdrONoxg9qKxs+cgTbc3nkvU
-	 gYKwa/PqYSzfYMr427gYxa/WlXK9G6QLuJtyBWRcjd4Uo/Rky5sZ8QUpmWQOmaBc96e7k
-	 9Zb22/HB44Eg4Kh2WwxLLNipgVSJWWkDOZgUrJfBmftX14a7JV+9hqWM+IZB9iWE1TnAh
-	 tu1IgBLLiO3RHnbmcKjgPsS3WORTEebhoUgyJGUYnm6tLE3YzhcoK4NBQvX90HxmT1GlQ
-	 0DP7pxFsyeUoJDlsUeJEJVOiThQFkxX47ZqVW0qz2lp80XQ/aIeeMyZUoSSuUYgTs4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008825;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Virus-Scanned;
+	bh=Q4nXzsuhg28CA0qijQj9IfC1V3fhBZQW95eZNZVFZi0=;
+	b=Av9wsZNtIQ6QqUOU7zBN+qsejXsNjcO5hQsPRN/T1Fvl70ANhuqTotbPoKvRWOgBos89
+	 7jOlt4IK4CtYqNvEo7qPl82J4MBIT6vKDY22lkLuee4/YhjMgjQ34/oSLs0U/IPLabdzM
+	 kvsGmXoPCOOvn5eJCfiuDfyOUy37gyNvXqfeVK/pH9BtUVsO5j2vVVhFljsCmC7ZjZoE6
+	 8cj0sux78jMrIMSuQaXjpPWmPElOJpTTDQEwXgEtnUK/199sSmDMzDS+5YNHCTYBUpiNF
+	 /3nFVIJopeLY5BwzY0qudU7UYfhT1bj3hUaDLpudkoN8Gojk66RFCyop1qnsrZkBSDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UILYyyM5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="2I9X/3Tc";
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dmarc=pass header.from=philflow.io;
+	spf=pass smtp.mailfrom=philflow.io;
+	dkim=pass header.d=philflow.io header.i=@philflow.io header.a=rsa-sha256 header.s=default2509 header.b=pec7bLjt;
+	arc=none smtp.remote-ip=188.40.28.162
+Received: from www262.your-server.de (www262.your-server.de [188.40.28.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCD4606A327
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 16:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCD4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDA1606A327
+	for <git@vger.kernel.org>; Fri, 11 Dec 2026 17:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDA1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=philflow.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=philflow.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UILYyyM5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2I9X/3Tc
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 66E17EC02E7
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 11:54:51 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Fri, 11 Dec 2026 11:54:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797008091; x=1797094491; bh=Thop1x/X4V
-	ty2sz8QVKyHBDSy2BrpBiBxvQcpsrU+5E=; b=UILYyyM5nQxmr1kNY8zvWKQXO5
-	CX9CwBQ9lKIRffZ8OcIkTx/lIHMtIFBH5nO5kEvh4nQrhA4Qnn1b2eSlPsnozFXj
-	KF9YoPCVQRVyp3OtjBsu2nbQjtLGHhEIHlCejuva7fsfLpJPbeWYC/8Onz1fC6IR
-	xGgkHY6d5nHPrkx9ZcbcRb3VvQg5Y6KjOp+T4oJiMFdqP5Q/nejyaiefv20lSvh4
-	+na5rffXr7B0er1abnR7zXhdL0gKYBexT3nQwFPqpMjjZ7FhFQXkkYExspY8on7V
-	OkNXxVUSNZpq3rc8oBeXrWeMgZ57kWyjb0wi9wgokWFjW+jpmSYVIxTdCG6w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797008091; x=1797094491; bh=Thop1x/X4Vty2sz8QVKyHBDSy2BrpBiBxvQ
-	cpsrU+5E=; b=2I9X/3TcBcxXLeVTx7DpYZ9OsgBsVBNLWZZtmmNcNoIjQ3zjxNz
-	QfCWgj9Ec1IAvkj18up897YQ5lh4ENDlAhvfK8d2DCBK8n40oUdeOTwXmxsHkvZX
-	+fKhN12nWLYwj76adoAQ078mN+DftxdcdRek18Ry+3vWfi/VS5C1Wq6rJIbCU5ud
-	xMsw1XuvRVXe+UF/dQb77J7QSDXD9DJeC0d9EBAKHYCQi8Q1PfVkj90/i0WqbUf8
-	1VHHaJVBXCMBske07I5wTsGYP1rLiwbqdr1nC5Zkxn0kkiwfxspOPZaDAWxYTb8E
-	0I9Fb3V5ViDnmeVcRhJifn112MVUBEVkMJA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797008091; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:pUyDdXxq2WuUAqLIK7wWd9LF6vQeHK3mchLTNuOHHkbVA8R
-	6gt9KkztOQptn2jP3MBZZTQKJOVk/VxFMPkxXh+a1mVkJ4RbJfxDRKu9U1jlTFoS
-	PR9Ay2dtvMmxUsP7jpA4yC1cNZTvTBO4yCmnu1nGcQToHjz6kQYg9vidkuFmtL4J
-	sJpcXsaPc6pFlAQEVrw69z0gtau9O6f532501ACd6ElfK2/w2ClVLYPeZLSX3TuC
-	G3t61SmqgA79tjC09ZOo8aZNhn2e51cjCvg94uRD3m/8stDo7/Wa2jwMQiESfr0H
-	OJVpSp62MDJdAff2vNEsTbCfrnV5NGY6QlXsWGQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:7YeuioUzkeVtNEYocNsr+g0c1tWyuxdl1b3MiAf7AH4=:dRt2DwY47NOA+2Jkt4CNBTZcNLidPsVwDl7yog2aA4U=;
-X-ME-Sender: <xms:2yoca68OwIOcijOX1hKLJPOoMrFQ1yxwJ2nEKAzwcZv_9HAZMuSQxQ>
-    <xme:2yoca89-GfDepXEQ_jwoqxKtdSoCCrsLnIRuhp9VCNfJPXhOFBGiymWZM8uyGi3y1
-    pKXbgitwROpSDM9PbBuuZrH88mDcUmy0JvBFPhlyaRymZjM6KE_JLw>
-X-ME-Received: <xmr:2yocayTU4HYGvUlnrnFrreXkLzVSWPucsXZ0JU9TWpR1kOSP5llrm5_n2XCxVJMIR0kk-rAFUpmRT6NYcQFasfOArYnzUSwxcCDC>
-X-ME-Proxy-Cause: dmFkZTFaSgrlauvnBUiwynCruM1zWZ0HYcNgRtGHUnfUD2+aAMcXvqOw9YGhs4/VWQ+kwL
-    sB+0Tzh37/oM+s6fzcRqV1gQ/lf27hwNjaSDdqmjAQGuh4yg9RwpjRFuRMcjPs4AhV9ryG
-    TWzSURC+eoaTZ/+OSBd8xCGlh/oVa/5HGGns/oyuHusvKVEcWK6Ag0cY31fvOEPN1n1zEq
-    ymUmKfadJbyneg2e6ELVQvzNHPCbS2ZA9pin4urJeUOx4czZeZyXHDrmHiAfQv5Qruaprd
-    DWEjjDJyUfb3QoiRmWH8/Q7dazSrAr4w0FtsmYGkd5zamvsbVF2qtOeTjSVhI0ndBuB6T3
-    zVukmVtxbQ+GjK4/F8Haa0i/aHCQMSqjCMs8vHMfnMbwp+cB4D3OZkD9PsG4goLZE0l4EA
-    P0cE7v3wvL7wwJcoo1cJEIOFTgIt7xn6/mXgXR2Dfb13BFRE1DAEiNIE9UMZYA+TgkmKnj
-    SvxNz94MPWkNpqyPtoaPVSxm5wzweKaR322zoK3A1DPX3YgzENC0piHyxHMAooDd5sKL9a
-    hun15byWn0aaA9S0RuMwODWv07WfJze+uCHEUi5MIGBQzxc/W1CvAEXhtlZFoiLYoBav6S
-    5mgd6GRQB0MWSMT1/OALzf7qAFfWCok+jIOzmX21pdaL799wEHYeJt5VktFQ
-X-ME-Proxy: <xmx:2yoca4cZMvT8r8h2U7bngGMxizHLMo0eXttkBi_GKFB1Ga_HH3xHUw>
-    <xmx:2yoca-D8bN5-q8o0zSQfP59y1zusoLpdODdZMWMLGI-9AWknGr46gQ>
-    <xmx:2yocaylLZlAD-3Bq7l94qib2vqFQex4pPkLhXNULDbIjbV0M3-VaPg>
-    <xmx:2yocaxcyu24dqV_mLXgQbzuCzsMOFFiiVUiQp1z4yubvX6Bnmzh9cQ>
-    <xmx:2yoca-nU3skOlwSHUt1EdUxINgTJKF0ax7ttt1oFXdp_YOlTL7iri5-W>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 11:54:50 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Kristofer Karlsson <krka@spotify.com>,  Harald
- Nordgren <haraldnordgren@gmail.com>,  Elia Pinto
- <gitter.spiros@gmail.com>,  Alessio Attilio
- <attilio.alessio@protonmail.com>
-Subject: Re: [PATCH v4 3/3] grep: keep tree name length as size_t
-In-Reply-To: <163aca9f0c914b9539bd43f2fef298744a4a82d9.1796918733.git.gitgitgadget@gmail.com>
-	(Alessio Attilio via GitGitGadget's message of "Thu, 10 Dec 2026
-	16:05:33 +0000")
-References: <pull.2514.git.git.1796150994354.gitgitgadget@gmail.com>
-	<pull.2514.v4.git.git.1796918733.gitgitgadget@gmail.com>
-	<163aca9f0c914b9539bd43f2fef298744a4a82d9.1796918733.git.gitgitgadget@gmail.com>
-Date: Sat, 12 Dec 2026 01:54:49 +0900
-Message-ID: <xmqqbj6rahba.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=philflow.io header.i=@philflow.io header.a=rsa-sha256 header.s=default2509 header.b=pec7bLjt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=philflow.io
+	; s=default2509; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=Q4nXzsuhg28CA0qijQj9IfC1V3fhBZQW95eZNZVFZi0=; b=pec7bLjtlLFKPf/5Hnbk4vNhfL
+	JOurrH4EQ5gfNmAAMS2gLm5lpJQa4zprMh75eUheDqMb2SveV5yh+7Wjny3CzhvDAqgga5lCedlUM
+	OOUcvmYtbdPcWZxIbvnyVMbKQocoBmz4dErvr7g7Gwgcmd6+bahFArPIU7rIpgeesVQ7HUeTxIAWl
+	7qvD6sB6c/WCYQ0FHqtwfqLW1i9kx1hjEP7unS5SdtgI271uuIGtbVQ/S8Pjdi+8UzD8bqvOrJuU0
+	cldr1nNgcgcfYm973uK5zRtUbKW28pYV43Pi2fjgo774l5O87APp01SxpfY91bZytTU84x3QFcO6E
+	miyVhUrw==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www262.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <tech@philflow.io>)
+	id 1xc459-000HGG-1x;
+	Fri, 11 Dec 2026 18:06:55 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <tech@philflow.io>)
+	id 1xc459-000NV7-2N;
+	Fri, 11 Dec 2026 18:06:55 +0100
+From: =?UTF-8?q?Philipp=20L=C3=BCtje?= <tech@philflow.io>
+To: git@vger.kernel.org
+Cc: Derrick Stolee <stolee@gmail.com>,
+	Taylor Blau <me@ttaylorr.com>,
+	Junio C Hamano <gitster@pobox.com>
+Subject: [PATCH] commit-graph: do not expire graphs after a failed write
+Date: Fri, 11 Dec 2026 18:06:54 +0100
+Message-ID: <20261211170654.2433303-1-tech@philflow.io>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,62 +73,172 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
-"Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Since 8d84097f96 (commit-graph: expire commit-graph files, 2019-06-18),
+write_commit_graph() calls mark_commit_graphs() and
+expire_commit_graphs() even when write_commit_graph_file() failed.
+The expiry deletes old ".graph" files that are not listed in
+commit_graph_filenames_after[], but that list is only complete after a
+successful write. In split mode the entry for the new top layer is set
+only after the base graph has been renamed into place. When that
+rename fails ("failed to rename base commit-graph file"), the entry is
+still NULL, and the first old ".graph" file that no earlier entry
+matches is compared against it:
 
-> From: Alessio Attilio <attilio.alessio@protonmail.com>
->
-> grep_tree(), collect_blob_oids_for_tree() and grep_oid() still took
-> the base path length (tn_len / tree_name_len) as int, truncating
-> base->len when a directory name is 2^31 bytes or more. Take them as
-> size_t, matching strbuf's length type, so recursion into such trees
-> uses the correct prefix length.
+  #0  strcmp (l=0x0, ...)
+  #1  expire_commit_graphs () at commit-graph.c:2493
+  #2  write_commit_graph () at commit-graph.c:2666
 
-In builtin/grep.c, tn_len and tree_name_len hold the length of the
-tree-ish or submodule prefix before the tree-relative path (for example
-"HEAD:" or the superproject prefix set by grep_submodule()), rather than
-the base path length accumulated while recursing into subdirectories
-(which is old_baselen, widened in patch 1/3).
+(line numbers from v2.52.1). Since the process dies, its tempfiles are
+never cleaned up. "commit-graph-chain.lock" stays behind and every
+later split write dies on it; with fetch.writeCommitGraph that is every
+later "git fetch", until someone removes the lock by hand. We ran into
+this on a Forgejo server, which always fetches with
+fetch.writeCommitGraph=true. There the rename most likely failed with
+ENOENT because a concurrent fetch into the same repository had already
+moved the single-file graph into the chain.
 
-During normal subdirectory recursion inside grep_tree() and
-collect_blob_oids_for_tree(), tn_len stays constant; the truncation
-happens in grep_submodule() when a submodule lives inside a directory of
-2^31 bytes or more and grep_submodule() passes base.len as tn_len to
-grep_tree().
+Even when no entry is NULL, expiring after a failed write is wrong: the
+chain file on disk has not been replaced, so it can still name layers
+that are not on the "after" list.
 
-Also, the proposed log message forgets to name grep_source_name() and
-collect_blob_oids_for_treeish(), which are widened here too.
+Skip marking and expiring when the write failed. That also keeps a
+failed write without --split from deleting the chain file, which
+expire_commit_graphs() otherwise does in that mode.
 
-> @@ -439,7 +439,7 @@ static void run_pager(struct grep_opt *opt, const char *prefix)
->  static int grep_cache(struct grep_opt *opt,
->  		      const struct pathspec *pathspec, int cached);
->  static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
-> -		     struct tree_desc *tree, struct strbuf *base, int tn_len,
-> +		     struct tree_desc *tree, struct strbuf *base, size_t tn_len,
->  		     int check_attr);
+Without --split, num_commit_graphs_after is 1 while the filename arrays
+are never allocated, and so far only expire_commit_graphs() set the
+count back to 0 before the cleanup loop. Check the array before freeing
+its entries, so the early exit does not dereference NULL; the new test
+in t5318 covers that path.
 
-All callers of grep_tree(), collect_blob_oids_for_tree(), grep_oid(),
-and grep_source_name() pass 0 or a size_t length, and every consumer
-adds the offset to a pointer or passes it to strbuf_add() or
-strbuf_insert().  This part is clean.
+Signed-off-by: Philipp Lütje <tech@philflow.io>
+---
+This is based on maint (v2.56.1). It also applies to master, where the
+trailing context reads "if (ctx.opts->flags & COMMIT_GRAPH_WRITE_SPLIT)"
+instead of "if (ctx.split)"; the resolved version passes t5318 and t5324
+on master too.
 
-As a separate note (not introduced by this patch), inside grep_tree()
-there is still
+The t5318 test passes with and without this patch. It fails (SIGSEGV
+in the cleanup loop) when only the "goto cleanup" part is applied,
+which is why the guard is there.
 
-    int name_base_len = 0;
-    if (repo->submodule_prefix) {
-            strbuf_addstr(&name, repo->submodule_prefix);
-            name_base_len = name.len;
-    }
+ commit-graph.c                | 20 +++++++++++++++++---
+ t/t5318-commit-graph.sh       | 16 ++++++++++++++++
+ t/t5324-split-commit-graph.sh | 33 +++++++++++++++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 3 deletions(-)
 
-Because grep_submodule() initializes '.submodule_prefix' from the
-submodule's path in the superproject tree, a submodule nested under a
-2^31-byte directory would still truncate name_base_len and hit
-BUG("strbuf_setlen() beyond buffer") at strbuf_setlen(&name,
-name_base_len).
+diff --git a/commit-graph.c b/commit-graph.c
+index 983c11ce85..b05a552b89 100644
+--- a/commit-graph.c
++++ b/commit-graph.c
+@@ -2707,6 +2707,14 @@ int write_commit_graph(struct odb_source *source,
+ 	if (ctx.changed_paths)
+ 		deinit_bloom_filters();
+ 
++	/*
++	 * After a failed write the "after" state describes a chain that
++	 * was never completed, and its final slot may still be NULL.
++	 * Expiring against it could delete layers that are still in use.
++	 */
++	if (res)
++		goto cleanup;
++
+ 	if (ctx.split)
+ 		mark_commit_graphs(&ctx);
+ 
+@@ -2732,9 +2740,15 @@ int write_commit_graph(struct odb_source *source,
+ 		free(ctx.commit_graph_filenames_before[i]);
+ 	free(ctx.commit_graph_filenames_before);
+ 
+-	for (i = 0; i < ctx.num_commit_graphs_after; i++) {
+-		free(ctx.commit_graph_filenames_after[i]);
+-		free(ctx.commit_graph_hash_after[i]);
++	/*
++	 * Without --split, num_commit_graphs_after is 1 but the arrays are
++	 * never allocated; on success expire_commit_graphs() resets it to 0.
++	 */
++	if (ctx.commit_graph_filenames_after) {
++		for (i = 0; i < ctx.num_commit_graphs_after; i++) {
++			free(ctx.commit_graph_filenames_after[i]);
++			free(ctx.commit_graph_hash_after[i]);
++		}
+ 	}
+ 	free(ctx.commit_graph_filenames_after);
+ 	free(ctx.commit_graph_hash_after);
+diff --git a/t/t5318-commit-graph.sh b/t/t5318-commit-graph.sh
+index 6cecfbeaa1..c2f1384e2b 100755
+--- a/t/t5318-commit-graph.sh
++++ b/t/t5318-commit-graph.sh
+@@ -1010,4 +1010,20 @@ test_expect_success 'config commitGraph.changedPaths acts like --changed-paths'
+ 	)
+ '
+ 
++test_expect_success 'failed write does not crash' '
++	git init failed-write &&
++	test_when_finished "rm -rf failed-write" &&
++	(
++		cd failed-write &&
++		test_commit A &&
++
++		# A file where the info directory belongs makes the write
++		# fail before any graph is written.
++		rm -r .git/objects/info &&
++		>.git/objects/info &&
++		test_must_fail git commit-graph write --reachable 2>err &&
++		test_grep "unable to create leading directories" err
++	)
++'
++
+ test_done
+diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
+index bf7ba0e558..9596e592c4 100755
+--- a/t/t5324-split-commit-graph.sh
++++ b/t/t5324-split-commit-graph.sh
+@@ -765,4 +765,37 @@ test_expect_success 'temporary graph layer is discarded upon failure' '
+ 	)
+ '
+ 
++test_expect_success 'failed split write does not expire graphs' '
++	git init failed-split-write &&
++	test_when_finished "rm -rf failed-split-write" &&
++	(
++		cd failed-split-write &&
++
++		test_commit A &&
++		test_commit B &&
++		test_commit C &&
++		git commit-graph write --reachable &&
++
++		# Turning the single-file graph into the base of a chain
++		# renames it to "graph-<hash>.graph". A non-empty directory
++		# of that name makes the rename fail after the new layer
++		# has been written.
++		base_hash=$(tail -c $(test_oid rawsz) $infodir/commit-graph |
++			    test-tool hexdump | tr -d " \n") &&
++		mkdir -p $graphdir/graph-$base_hash.graph/blocker &&
++
++		# An old graph file that an expiry pass would look at.
++		stale=$graphdir/graph-$(test_oid zero).graph &&
++		>$stale &&
++		test-tool chmtime =-3600 $stale &&
++
++		test_commit D &&
++		test_must_fail git commit-graph write --reachable --split 2>err &&
++		test_grep "failed to rename base commit-graph file" err &&
++		test_path_is_missing $graphdir/commit-graph-chain.lock &&
++		test_path_is_file $stale &&
++		test_path_is_file $infodir/commit-graph
++	)
++'
++
+ test_done
 
-It can be widened as a follow-up if needed, or fixed as part of this
-effort.
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+-- 
+2.56.1
 
-Thanks.
+
