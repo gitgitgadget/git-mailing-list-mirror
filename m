@@ -1,69 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.102.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028911;
-	b=BBhs5LXkxCf0flOjZf6UhyMsZA9lY1T6vT1LIuBBBglOr8gdlUDWcvbO0bb0e2S/EQpv
-	 F80ExhYSsgyv1xh45HWUClYcEcHJBREQqyDR2ixYvlsp3tD28FsBsjG/lbl9ie/9q8AFx
-	 2aF8C1Qwx9d8bCZvX2+S2shMmL3SM8MwaA5jPlDtxTL9NVlpJMJuSXJr2h+Q6pyuWZpxc
-	 wbgXexx1mMcDnlhUfKVlzDTultLYJCm77Mxh5PL32X3o34iKbDpxxVt2O0tXBy5MJ8tQ3
-	 YgvAjkQtclswn4B3BqKfpwtA+vO9fem4EGbM06bb4qbL8YSyJG/HkMiPttK629Bq18A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028911;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=orLCUIei1Jz1fdsrNXUHj2NB3xGHzuVZvvyD9ckFUls=;
-	b=f8R30GRMiJznJkMI5lgZMyc7MZyIBLwlCMIxqUkzi6htx8UvmtxWIoy/Fda755yINGMd
-	 Mpz01sVlYJ3kpTgGwQQ2T2KdIoevqXOccSNkNlMS5hYrHPUS8+RN7/tIm37LoeABZBrtj
-	 QmjSad3f6p9tsdgnv/RnNa9QyTasAgQXwGwAturU19mJEJwyGk4lOyGClaoj36WH24RfG
-	 CaU79BLnxrtoYmfxHeRqpj/2ZSwY9PLIMi84NHnTFBMlJJfQl7hz2wGW56MLsf61VM84r
-	 v+xKcyTJAwfW5gpoemMvCIcO1ix4UegwO1X21ahQQDmIku89C4oLDttBzP5BHKVUfYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crustytoothpaste.net;
-	spf=pass smtp.mailfrom=crustytoothpaste.net;
-	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b="hLVFB/js";
-	arc=none smtp.remote-ip=172.105.102.174
-Received: from injection.crustytoothpaste.net (injection.crustytoothpaste.net [172.105.102.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797039494;
+	b=hVkxu6T24+x3/LJZSMxUB6IAk13DZ88NgWeYVO4jDQzPIYgXzYDqKZQj9fQLZ61VRVTv
+	 HIhtfSaeHUhWQ2NhyqltV6BsE2nJ7azSMrgTzrD7z8rZ2Pf/HqEb5QS549TANNNITxCo3
+	 zcA4g3c2VortqxgSBkvyQiHyhe8JKgcG1Wb/KxlnKwggsWd+/nYsNTfxzswYw31rFFz0i
+	 bfkMV5akNcibowxXUUQzzJQJeD9P4h2ViwDjDaate2DZ04zlDEzIbU3g5YXbywIDRUFhx
+	 VmQAFPeq1GTZ8UK/yE9PXzkPS74O6fKVRV2klnN6u7kvEiTADzK+dFbn0DopigLfFgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039494;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+i3iXTXhN0sA3rHIaNF1/p1Unjy/bsiO/utHsW8IwFk=;
+	b=qGXSNdB4MGJQZN/SjgpIDRrqZPx+lmmWJagn/kOE2VQAF+VGRFogaIB6vhcCVeIpiWZX
+	 bFSKFg4GDuGbJ38ChaXbvLcPnlJxMEL6nUNWYsS+0JfLZPgykqVd4AnzdOMbL8oTKq3nH
+	 qOqhb1ysYNegzdbExAxH3ykmETRSuVkzZWJe9SA3qYodL27miqIQCe6k6N3E4MzqEmwzl
+	 xbfo7j1+CC4WV2UFmCDTmBBcnw9iP2GiMSlHQ8HjWWHVOf7w9wUww0qFJOJR8yP+eYW4H
+	 5wRcUpjqL+rRqaN3JNNbTQcsxDfG5HFZE0pEvbR2wSSidGSkEJbrALugeL04//1hdLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHLFxvy6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C96606A31D
-	for <git@vger.kernel.org>; Fri, 11 Dec 2026 22:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D0F606A325
+	for <git@vger.kernel.org>; Sat, 12 Dec 2026 01:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D0F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=hLVFB/js
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
-	s=default; t=1797028904;
-	bh=K2EkmEeXkEQFWQVDS+a7lBU9vCJLBXpDEWJH7OmBPnw=;
-	h=Date:From:To:Cc:Subject:References:Content-Type:
-	 Content-Disposition:In-Reply-To:From:Reply-To:Subject:Date:To:CC:
-	 Resent-Date:Resent-From:Resent-To:Resent-Cc:In-Reply-To:References:
-	 Content-Type:Content-Disposition;
-	b=hLVFB/jsq9rRwGIi6yxCo2hRHUDNT07QDhNoJTXJHrNI2CTeQTkEeV/4EzlL3OgFT
-	 aRj5PLFKFEb/M945zRDQH0QSue+bPZlIVMItpLVe455px40ltRrkABqt9cXqRrXx0f
-	 hE2l5AL7j7doRuMf7qFKCtaYcrpd6WDpYO3cQZJYF4yLgM9BoVVjrXXGsH9xmPI8GI
-	 PeX7zA34VihDOrtnHhVGyUGQNrdRFpILFKxo6Rr9sE1YwoFhB4LLIIWtBa0iqVwzID
-	 8TlrU7onW6QHbnj5GwbxzSAPE9H1Zpo1xcFnnTNB9AltPDC+1td0c3eTr5VQgjjlN2
-	 aje/tRvEAAa/pIp4pobhxADVsuI+AvelxXWhOmaJPn+/BZFfa8biHapfTmBsJCl99g
-	 wRtU5cMlLsBss49S4SN3IvXlqULoQHYspwCy59r6veoFUjpP7u125vSA1RIeBDkHnE
-	 RLsc8GGQsDT2V+b+fr36JQTPvoQkkPEBQNIW2zpQ+q8t22tAABt
-Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:d5c3:5461:1d09:4d18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp384r1 server-signature ECDSA (secp384r1) server-digest SHA384)
-	(No client certificate requested)
-	by injection.crustytoothpaste.net (Postfix) with ESMTPSA id 254D3407C2;
-	Fri, 11 Dec 2026 22:41:44 +0000 (UTC)
-Date: Fri, 11 Dec 2026 22:41:42 +0000
-From: "brian m. carlson" <sandals@crustytoothpaste.net>
-To: Jonatan Holmgren <jonatan@jontes.page>
-Cc: "git@vger.kernel.org" <git@vger.kernel.org>
-Subject: Re: [RFC] Downloading files/directories from remotes
-Message-ID: <axx8Jniez7SqDXHT@fruit.crustytoothpaste.net>
-Mail-Followup-To: "brian m. carlson" <sandals@crustytoothpaste.net>,
-	Jonatan Holmgren <jonatan@jontes.page>,
-	"git@vger.kernel.org" <git@vger.kernel.org>
-References: <f9a23991-c3e9-4310-8ae2-4457beca6c23@jontes.page>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHLFxvy6
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921e7e4b493so20984566d6.1
+        for <git@vger.kernel.org>; Fri, 11 Dec 2026 17:38:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797039493; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tf7l0YQVgmaYI3bOjjLjIinQ+507pGX5d9euJmBMHz0InjOcq4bO2Oln7Gr6H/U5cP
+         6UwKbJhDH245BREDCoRf5EBd0jl+2paAsczjXYdXIY32+2BbMQaXt6m7NTams24LTO8P
+         zoPljohg0HjSR4MRKb4mDxxvnwLO3uV7WZ124AAFs/6diCObeFl7Uh3wfdYpgg6r1jT0
+         cp9qKqZz+H5fwyEp39ElSODV94dPZgg3rhxj0pXPT/7OqKFginC8s8dV/lTcgbTS9tum
+         afnM6lBZqk3/KXC1/P13dEfl7eM/e8L/UGOdsOlCio1a0HgO1geuZvzKsgZP968341Qk
+         ZhMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+i3iXTXhN0sA3rHIaNF1/p1Unjy/bsiO/utHsW8IwFk=;
+        fh=4M3rUcLFuUxleRrtNsLrBovaJ7l5iFp8ZEpwPw5O0/4=;
+        b=TJN0xXUne286UctroX0iyAkML9OJuJMrZiLm5D4svhn0Hr92zvMEpce8raRxzyHeGk
+         kE1TL05VP1E3tC+Tdc6xRTziqvkQ7CvNafSCZde90FHCNTqAMhUWFL76lLYy1AvM05nQ
+         Q8LR6tT0fx+7GJx5rcMSLtk6mdKPM4f34JSisFK5wU03H1nxOykC97DqkpB4M07k5O7N
+         OHCkA5rQ3Ww7SvSsr1WS97pQsYI9jv8P3NRT7DczRCRfRf0lo7DoNSIF6ScuLvBwjDek
+         fnNyQKx7dgVdtyVX4BmwKa+UQ1pC9njs2gf7mbmqLEGPutemE65Dgb95SNX8Ej4eE4AY
+         hHRQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797039493; x=1797644293; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+i3iXTXhN0sA3rHIaNF1/p1Unjy/bsiO/utHsW8IwFk=;
+        b=eHLFxvy6UDSXQtMIex+rmxaNfotgKvMfKnUNv07etD+cmE7A0yd2DKkSjjKB9GHHkH
+         WbKGcVRoD+qRzkc6RBlHgoL/T80oa8uYw5gXfcWohOtv+LPVw/rzfey6xDhI5DYmtA0M
+         4ajmNFKXSSBPb8AUyyNslpHh1bI39PO8vin58A4y9KhDhf1vlj0+lP0IkW8uNiTV9QDu
+         jhkTyOOQcQbD0/arZfJXqW9FRVvF6+NRaTJz1mvpd//9W7Cj05SkApYfKKvHAyBjn/mY
+         W1KjHv+I0T1CxTzW8ana7uHPMuPJXjFTf7iFMX7AY9aWlGj9feT0ckZLr2e2SykaGT4T
+         VfUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797039493; x=1797644293;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+i3iXTXhN0sA3rHIaNF1/p1Unjy/bsiO/utHsW8IwFk=;
+        b=CBlp04kEN5XFL6BjH21wVrxTO7kELPeG1Zp239UFmCdbViWk/09vIEtpxb1DmY3plO
+         d6rF3uZs6DfqjAJMjCuhCaUVfW6OknX5qH83aMeMN9ZKYhSfh4LXWzaUwQ3Km7DQH7r1
+         W6COi0YRaVBQkZGK40bVbguHtsnKG+67UdgKMdqKK2L0FFxuXz7UIo+9gO9shWCQafO6
+         vh5VqPhERfWx73DisnRiOiPW/4Ic4fd1+73OdqSSVAKD/tkodlurvTCw4pAngOVp4wL7
+         ItLPjYi8r+RRa1YyN2znjBXsSoejiH0DlWFeEktUCmlhrMdW5jgO6bgtCuZw2aPPdiqp
+         C29g==
+X-Forwarded-Encrypted: i=1; AL+hErEkeL1q+FksgKyedVPAWq40iOdz8tWReujMQSdwu6jrwqgtTyt/pUeTQ6Z/KQQl+nm7EPA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/mvjLgknZm/Jzplhhd7MZmrq0q6VTWQMDAO6U4mlpsLkVWuxb
+	2JMtA9XLFJ+xl8Ykazv//n72IvMTVzjOq9FAGVsMQ7+GZma28ZTI/cLKjHODkWojyxwvbagaylG
+	rWdei0GDHqYqMw7X5NaaWDCxa9JHPOUc=
+X-Gm-Gg: AZFdTZfF2A8s7Qph5sfWF+rRUNR5Kmps6QZwAxw50FfOU3lUU1pea3Gzn/ZblxnV34Y
+	moDjUWVTPI718nQfJNQ3e+wqYYkk9vKIxWiQfXGFx0naH/htNv2TFyE3/PZBdsKhYSc8DGDquEY
+	XVx1XFiimiVKGe0Gn+etXWo295o+yLHLVvJktBFV129jb9wLY3KRFpVGttU1s9c/ah3x3lNvwfC
+	jChXfBL3Qq7uMp9U+JN58QRd80bJPaVoX+DuONDgErf8zrSNPeJs8hyqadfLoS6oGQave0uDrL/
+	VRTcJJ8EnztgyapRHTCD00ocAdjdzRluN5BRR/HutKcP5Mme9fjSFX5GHG8yv3cPV8pCgmGOwTN
+	CcgaOtKFLrSSLlqq0nH7VoXuGghwyl2Wk7j5bFiGS1FO/RG23sfoTSU94FYnBVzgUb09Bm+4/HI
+	2M4ros+duSXVygKEbpzNnckRRo17sq3el+TFzgl8NKP9xE78A=
+X-Received: by 2002:a05:6214:5b89:b0:91e:ac55:fe72 with SMTP id
+ 6a1803df08f44-923e54eb668mr60798816d6.36.1797039492858; Fri, 11 Dec 2026
+ 17:38:12 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -73,63 +105,134 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="KAyXfK2dIncqEMEI"
-Content-Disposition: inline
-In-Reply-To: <f9a23991-c3e9-4310-8ae2-4457beca6c23@jontes.page>
-User-Agent: Mutt/2.4.1 (2026-07-04)
-
---KAyXfK2dIncqEMEI
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <pull.2340.git.1795989773.gitgitgadget@gmail.com>
+ <pull.2340.v2.git.1796939511.gitgitgadget@gmail.com> <57be79b11349aab385eac8e6d8762d017cffe763.1796939511.git.gitgitgadget@gmail.com>
+ <xmqqpkv8fps4.fsf@gitster.g> <xmqqh5gkfotk.fsf@gitster.g> <xmqqcxr8fffs.fsf@gitster.g>
+In-Reply-To: <xmqqcxr8fffs.fsf@gitster.g>
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Date: Sat, 12 Dec 2026 10:38:00 +0900
+X-Gm-Features: Aa3M54pUHCo6TO5ut8YO9_N9u3R4ykiDnQ9JPiNGqSJBblTp99-kttU3Ltl4NEU
+Message-ID: <CAF5D8-tmo4RtqEQe9+bcZxQqSrgcoaeHEjBzggkuif65++rg_w@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] submodule add: reject "." as submodule name
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Ben Knoble <ben.knoble@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-11 at 21:46:29, Jonatan Holmgren wrote:
-> Hi again,
->=20
-> I'd like to propose an easier way to download individual files or
-> directories from a remote without creating a local repository. The UX cou=
-ld
-> look something like this:
-> `git download git@remote.example:repo.git HEAD Documentation/` [1]
->=20
-> The motivation is to support developers interested in obtaining a subset =
-of
-> a repository's contents rather than working with the repo itself. Examples
-> include config file examples, docs, etc.
->=20
-> Currently this can be achieved with:
-> `git archive --remote=3D<someremote> HEAD <somepath> | tar -xf -`
->=20
-> However this requires the remote to support git-upload-archive, which is =
-not
-> widely available.
+On Fri, Dec 11, 2026 at 4:24=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
+>
+> Junio C Hamano <gitster@pobox.com> writes:
+>
+> >> Based on the above two observations, I have to wonder if 'git submodul=
+e
+> >> add' that errors out when told to use "." as the submodule name is wha=
+t
+> >> should be fixed.  Do we understand the mechanics of how naming a
+> >> submodule, say, "," (a comma) works OK whereas it would fail if you us=
+ed
+> >> "." (a dot) instead of the comma?
+> >
+> > To answer my own question, without extensions.submodulePathConfig, the
+> > gitdir used by submodule <name> is the .git/modules/<name> directory.
+> > And <name> being a "." would not work well, as the whole point of using
+> > a directory <name> under .git/modules/ is to isolate the data for that
+> > submodule from everything else.  Using "." would not give you your own
+> > directory.
+> >
+> >     Side note.  Does it mean that you'd be screwing yourself if you nam=
+e
+> >     submodule "foo" and another "foo/objects"?
+> >
+> > But when extensions.submodulePathConfig is in use, the storey should be
+> > different, no?  The whole point of submodule.<name>.gitdir is to
+> > decouple the <name> from its on-disk path under .git/modules/ directory=
+,
+> > to get you out of this class of problems.
+>
+> I am not familiar with the submodule code, but it appears that there is
+> validate_submodule_legacy_git_dir() that is to deal with a very similar
+> situation where you have two submodules with "overlapping" names, like a
+> 'hippo' submodule and a 'hippo/hook' submodule (they do not have to be
+> located at overlapping paths in the superproject, of course.  Otherwise
+> you would be making 'hippo/hook' a nested submodule in the 'hippo'
+> submodule).  In a world without extensions.submodulePathConfig, a
+> submodule whose name is "." would overlap with every other submodule,
+> so erroring out the same way, possibly from the same place, might be
+> reasonable.  The "validate" helper may also want to give advice to
+> enable the extension?  I haven't thought through the ramifications of
+> doing so, so I am throwing it out just as something to think about.
 
-I definitely agree that this is not widely supported.  But I don't
-believe a new approach would be any more widely supported.  Forges which
-don't support git-upload-archive are not likely to add this new feature.
+My analysis of the problem was insufficient.
+The behavior differs depending on whether the `.git/modules` directory
+already exists or not.
 
-I'll tell you why it is not supported, though: caching.  Using the
-forge-specific interfaces over HTTPS allows caching of repeatedly
-requested files and archives, requests for which tend to be extremely
-voluminous.  HTTPS also allows things like conditional requests and 304
-Not Modified responses.  304 responses are a substantial portion of all
-responses and sending them saves both sides a bunch of bandwidth.
---=20
-brian m. carlson (they/them)
-Toronto, Ontario, CA
-Speaking for myself only
+1. If there is no `.git/modules`, 'git submodule add' creates `.git/modules=
+`
+then tries to clone the submodule into itself and fails
 
---KAyXfK2dIncqEMEI
-Content-Type: application/pgp-signature; name=signature.asc
+    Cloning into '/private/tmp/example-submodule/example-submodule'...
+    fatal: /repo/.git/modules/. already exists
+    fatal: clone of 'https://remote.url.of.sub' into submodule path
+'/repo/sub' failed
 
------BEGIN PGP SIGNATURE-----
+and leaves an empty `.git/modules` directory.
 
-wr0EABYKAG8FgmscfCYJEHwMSWKIh6KBRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
-LnNlcXVvaWEtcGdwLm9yZyOM7ZoVoIcZ5mq/Oc7kDq+ySjMSTzy1L9fSWanNEU8v
-FiEECCzmip28ZfuD0cORfAxJYoiHooEAAAcpAP9jyKmyU6f/GZHS7pPTtc5H3grj
-ccw2a15cggicXH4bnwD6AkSX3XBJpePB7uETg3UaOLxbSJ3FOvlWox/taOAqswE=
-=hBAq
------END PGP SIGNATURE-----
+2. If there is `.git/modules` already, 'git submodule add' fails
 
---KAyXfK2dIncqEMEI--
+    fatal: not a git repository: '.git/modules/.'
+    fatal: A git directory for '.' is found locally with remote(s):
+    If you want to reuse this local git directory instead of cloning again =
+from
+      https://remote.url.of.sub
+    use the '--force' option. If the local git directory is not the correct=
+ repo
+    or you are unsure what this means choose another name with the
+'--name' option.
+
+In both cases, `validate_submodule_git_dir()` is called beforehand. Therefo=
+re,
+if `submodulePathConfig` is not enabled, it would be appropriate to trigger=
+ an
+error within `validate_submodule_legacy_git_dir()`, which is called
+from that function.
+
+
+After thinking it over, I've decided not to pursue this change.
+
+When `extensions.submodulePathConfig` is disabled, rejecting "." in
+`validate_submodule_legacy_git_dir()` would produce a misleading error mess=
+age.
+The existing error message says that the submodule's git directory is
+inside another
+submodule's git directory, which is not the actual problem in this case.
+
+When `extensions.submodulePathConfig` is enabled, supporting this change wo=
+uld
+also require handling "." specially in
+`create_default_gitdir_config()` so that the git
+directory path does not use "." as a directory name, while preserving
+the original
+submodule name for the configuration key.
+
+Rejecting "." in `check_submodule_name()` (as in v1 and v2) would also prev=
+ent
+users from working around the issue by explicitly configuring
+`submodule...gitdir`.
+
+Considering these issues, I felt that the changes needed to handle those ca=
+ses
+would be too big for the problem being addressed. The current behavior can =
+leave
+an unused `submodule...gitdir` entry or an empty `.git/modules` directory, =
+but
+neither causes significant harm.
+
+I'll drop the second commit and keep only the first one, which fixes
+an issue observed
+when using Git with sharkdp/bat.
+
+Thanks,
+--
+Yoichi NAKAYAMA
