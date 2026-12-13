@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797117178;
-	b=tdt90V5PA3dDGN/Ka7srsea4+dkMaZeGumrsnE9aee8EXq2inaFlKIuioGY4CKp6hp9l
-	 uBaC+8nOVJDSWtT3TfB0l/buFD+isO0mGoatKThd6yfchs5H65dC/aCMnNnZLmkXtDPJs
-	 b85uUyFHJYD1omjMiAyPPGHcqAckk48ZEzWDEBWudQBnxx7JVeyOKLbT33+Imf4yb/6CB
-	 vIgVs1SumOdPEqZqvzt64aF73QC7SzGgbBtx6+2q9As7cwu0H1a2Acc2KHH0gAskkWagV
-	 mc2dChUSPeh6larO95iYOWKWTdflaFc6zZKfB1a4r5r2VAHQu7tIJBc6mZSUiLPPHmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117178;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797146122;
+	b=UcB2uvVjyG/Jm1vXbKfsNzIlHyprIOloETRWtlG1emS86LCoM+NMqlVnMhnH34PeVvb4
+	 puG4/dw2DTmBN4rGaZ5COwWWvbsuEPA9sizuyeJPmGja8qy8zmALbXrRExiGoDhgy0LwN
+	 GcCgT7L2VwL0NMfa2gG3gFDZMlffWY/pcwHHiRpt21kQ24AydEigj8vj7P/oqzaSYalUd
+	 ywQH3dAIx1vNnaAdR92P87cqog1Ip6GE9r/FpMZ0hFlXJZNUTTF2UlnD+81CgEZBcnfLD
+	 0PEpZKUukYTh68zC5l0J+oFd0ZB0IE3qH0FALTjXPSuBZhV0ag79Q4EfWTWpGXFxzQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797146122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oLWk6pgoTgng04TA97T9ezcBcFptmXh9dkTayAJvUBk=;
-	b=gxeyNzZGoLRhD4HvfYMGJ5Bi8g2tPQGMsnVP/eZzqOS7Ddp/B/KgSLDuijhY/MfDrqYK
-	 kfpl1iiUVn6cGNONfwPAWofPMP3fbSRHIAPKY7yGZzo8YRytB37zykKRC/hnr8AUFL1sG
-	 tVjouBq+//+lsnsRRY6ea96nhjmTgj7iE1rw9ChOZd9bs39CDS3IAsLwnO5LphNJ9pkGL
-	 xwKHJMpdRdIaIrHFPM/g1+deWzWyPAmHCDiypN49/IE6C4JKfYc49SrL96F/3LIQtFFUp
-	 WnJi0cVagRfWgh94CsM91Pn/Zl/5BQUfVdbtKSz11W5DJnFKYyA8p9uwIG8l9rUP3FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
+	b=J4B1vqh1+xu/8zyvJ5DmDm/UbcqVyThoy90VYCFCfZFkzPsiLbuHg88hPIECXicPM8UE
+	 Oh6dEZOZkfz/UuY2Yy7sEo/t358KwhyeMI99lQtaVveDrNQWNBha7ogLYMUXDZ11+mUwX
+	 rcUjUhETrnRuEld5SBUKt8IAPAy1ObOymREKY2NB6UeXusUv28SA3mhG5sO9jc8fOt8of
+	 fzoMC44xmq5SmIr//cCOq8vp53d51FS0j9li6EQEK7TpbtmtzTOZk+LvpTjuRN7oiaFce
+	 j7+oWKpfMWTJXa3qYZly3H5Pw/DsX8s+/OUysdDF0hgSgRZ2ebV4bbkMeUjU3cQlcIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jttzL5NZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.53
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7MCfYmd;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C931D606A31A
-	for <git@vger.kernel.org>; Sat, 12 Dec 2026 23:12:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C931D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC244606A31D
+	for <git@vger.kernel.org>; Sun, 13 Dec 2026 07:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC244606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jttzL5NZ
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9906870a9baso1058875241.0
-        for <git@vger.kernel.org>; Sat, 12 Dec 2026 15:12:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797117177; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eq3RVi1RxlTGm49Ug7XhiFeIr5JHe6EvsF/hq5vg1GAp3p6JGrLAfhSipPF9/V02L6
-         6CC82I99+tZWmM5xLfgdskQ/r6UsWTqKffAIIGpYT4O9zVabH1Rc+5YwtDkHGj8jFPtM
-         Y+LLHmpWDpM3UP6H+4IK2Fid3zgsg6kh7m+1PMs8wmV0UcSgmf5eBJwbkMeoyKHDYv2z
-         2BoPI7/5O/r9j/oLF0+ml73MgVMqb6LGlxvjlrSA/N2sfIShn7fst6mVj3TLhArpKOmZ
-         sY65QrbTPuc5erZd8ovhZONopxUEJwkOy3CAqtzFhNlLbO+OiEsNWHOJzcORp7jCrFrF
-         Tf5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oLWk6pgoTgng04TA97T9ezcBcFptmXh9dkTayAJvUBk=;
-        fh=1/3dtt18tXnIvB8syWQ2wTvDn6umrk66dlnjmb+I9bo=;
-        b=VxYVrYOTYnx8QzMJP4ClDYBYfMfP7HYsN1B19hdGOLgSWkAMTmzFlZK+iLDHafagT9
-         Xh9dUNMB38ST2YnM/6uU7cSMkQYS4RCDviNWVll2MnLADT0KIoj+7gs/qgrg30o/CZ2X
-         mj7hac7b3LJGMUXkUZWPaymVUAvUphH/ixNaBpN5LmUuyglR/SmVxnV93K/FKqEJ21H+
-         dp0V2e8lZ1fBhnGDfufljqiBM0FuAM+rwwCgwL6SvhkG2vfggTTAKusWrCaX7EfGEYfx
-         oXHTT1kcKyPq3Mlz/Et0fZw00D/opn9SoeavgkliSrJdPt+ESWp/VaJ1tfP3vSiPu66B
-         fSkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7MCfYmd
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b546061d58so5541732c88.1
+        for <git@vger.kernel.org>; Sat, 12 Dec 2026 23:15:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797117177; x=1797721977; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oLWk6pgoTgng04TA97T9ezcBcFptmXh9dkTayAJvUBk=;
-        b=jttzL5NZM8ksa45ZYRNjM5CK3gkHGxUNK80bc6v9TBV8HaV136sUfO9dIaXzSe6tKF
-         +uyArBe3spQyZLjFjBM0R/Rnvudq4JkPagICdQGQJy2iWkE0MwfxDDg+mV4wDcu1y/7V
-         uYQUDAqupUxFyhb/pWpw3yCm+YSOVShKAqE4kAxVEJ80B1i02VBoMPNfpS4HETdBLO3H
-         uVg8jfNmSQ11VUwTMJ2dMjkOhOqG+s5qr/s8CgrhKvpwQTYYJYLYMp0llKzvLpKFgkhI
-         ixp0QoVFPjNYMiK79oqMiLNzCUItSRHIkjgef8vYCWn1cAsvkFkMRAmbLF8TXRDm7P4V
-         +HXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797117177; x=1797721977;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797146121; x=1797750921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oLWk6pgoTgng04TA97T9ezcBcFptmXh9dkTayAJvUBk=;
-        b=BQJA+VUda3/8l+Aqa8OEOB1wZO8DEislGcIF8a6+/Qd0sB2Dv4wHnfkZwLkP+3Z5gG
-         nO+Gn9l3kk3K5NLdwq1MFOanJ71hAzOLfBtz6iXYPSlDpwDQ9BEC5U+pa2JBIdOwiPv0
-         w8x0yJ1Ej5Ca5oeomDn3Xi6cAbqR2DHPw+zumfc8Dt4eQy2iyOtn5KwwLpPLgzB+L6mL
-         tavwa1NfXsrP5sgYX6rpbzWXHdW+VH4Win0+g7oVIwzczK3G5WzHn2iOJuMve4jzwkW6
-         GRqJYT/pG9+qCdWSsQtf94/qduNI11m2o3s9JaIH/JtR9xlhQ+P/cWzqdxEZ/5xNdThM
-         bORw==
-X-Gm-Message-State: AB4q+uEz246+D1+FiBfMN6DfCVCa8AOzsKze0pxssXLLcGMI2dEI5Yiu
-	vNW5vrNlWcKSmcqfZaktAL+mO23WTTPuJwCTDukL2C1OxRNKbLLp7OhI7tTfRiUQ7Wm0Dgs/uts
-	PwUXkIgBx0kQ+9Kjz9xvsl6bXOkYXiz4=
-X-Gm-Gg: AZFdTZc9XHGgseYy8sfWMV3ugs/iRoFzdYtkq3S0y4ntnIxW2ftAClZpDpCwWlPPMGV
-	NPI7r6AuzjKvUcJ2u/+WrD3ryW+nMFoaasXq/5jybx4QODNKW0+TZv9hgocDTSwQpqEL/BRY/Mp
-	fela3mChdgAIBldz38ZdWHeViqnHCrle7Ck9Pv5MR0SYxSzdcova4uHVjQHrtX/0I2k2u8iROj6
-	1av3rVYjfFZ3OXuU8uCHL6XuMN8+v3Lda+L64OLcVdW5sOo8Gx6KHp9eqxSQjNpIxnKpKehtqhL
-	HTLpHxYznhwqh4DqsF3WXiud3WF3mP9QdgbZqKMJ6YLZ/DuHWjSGiPAdI6sm0+X/fKIEqpiEwT9
-	Uv4kt4v6IsDQiPowkipdaxvL57RmCE8k6UmKuIrNF/Ew0UfiNJk//mzkopA/86OE3uMKxr/vHSu
-	pAyrPOaqskbft8hhjZ8pPUrRitcQmMGNbeDnCASNykNP9by90=
-X-Received: by 2002:a05:6102:579b:b0:7d0:65f5:2bac with SMTP id
- ada2fe7eead31-7db88dc8a6emr2288625137.35.1797117176689; Sat, 12 Dec 2026
- 15:12:56 -0800 (PST)
+        bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
+        b=V7MCfYmdtMpQiXeZcbyZKiRX3q9ivczt1hPYEX4QWmd3mBFEOI8ANMXhBx8aYFNzMT
+         sRxIeCWUVta73s2JEEdSqnPVN3AMCOI+aVLK8mweKvhcW+8hheaVJ0qUWdPC/fnzOuGQ
+         ZsX6baQvY6hIkBLmrgYs1NjDgycysl7UXRga2TQC2+WglR+BPiXzXAA5Nw7IKFhn9Pw8
+         z5Ys2OFww1K7XB6dbvdztFOg/OXJ0+4LD3vADqTAwT61OueFPP/wJ1yyQf/xU7IP0Vxq
+         tTts4y6cESHbH7k5N5YjoLO9ihS8PvoNRCI7/IoyCjw74Qx+K7iSM6GM65dh+eyBsCbm
+         Henw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797146121; x=1797750921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
+        b=po1lyp047MgNLjCgnm2pjqXsYIHJH031rS+SP07DLp1fqgYqRsgEhsZNFS/bdQd0hL
+         uP+A8Egxtg+IoQsLkTpi+0bdFrFXlzK250cNjcBkbngAHAW3b3XTHxFXNQrnO7q9RGSK
+         1pp802ujH7pAVKcOnKfGYlMZP4E3Vi0AU3cfCyHRIUvKqmhYGeu8utZB64UVOZREJGpe
+         V7YGTuJX2IeLL28ILMsHfosJcvmv/0X4q1TV+tqoJqBDV8y/y/0Zs4+wwI49xE7Eb5v0
+         sU5+xuWw+2zbEwJtnhRubOcpSxQfFn4/axK/a7nUhdozz+se29EtJagQgqoYZC8XHlDO
+         segw==
+X-Forwarded-Encrypted: i=1; AL+hErGEZkAYKX7HW1r6MLXB0npM06tpqhxZPye2pJrRFRz1wuKFfFlLYlRkitgRtiepxJtx5R0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nJx2J3nOe3Z0sYGQPlLfp9v2iS9EYYpweuWxns7TXM5EgAXYo
+	8iXfeDLhQ17i5S+RZ0L9VE/MDsGq4eZ9yhxRr3qngyoczhhbK0dizvk2
+X-Gm-Gg: AZFdTZeDoAuLnXRlxE3k+SDRHwO/KEUbGhDQrQb2+mbWcyh5/jGd47qQsG2s83do2UH
+	HK3jDGdtxkvXpT7sJlQpoVejb/d2HwlqNyjeX9XzXfWbJ6D22VLh78hn2HJ+oPBZ9olD5PL6VPj
+	zjUOrLIG0tOMBXcdimJsvftZc3Fv94KzPcFeNGu14mi1qiq8QT1VOx0qhZB+EljI2V32lWxNMLH
+	56cGyePME6XSm8EiHxzuXQYahqXcO7KdF/kVIIVPisgBmxe2pCdX4mIwbIyBZ4TAPfkQkZ5pBCl
+	LRDOgF7zUfdiOtGnBmDFfFdYOGj6vnIXEVv+SvzTWPcu0sqXE7lLBn2zCwS2cRHOFLD6ZXlUKke
+	wkSAqs8c+Chb3ITTimGwJmm++h5BP8XYPelXLq+a1JPYRLKiWaQYn0bm3x9Q1PkI+UFDfIijV6Z
+	725qJORp58C0H12H9rdeUf62pWhvuHGYDgJrB6kI0zSh/jpvq2QboCQoCR2EkVvVozovTKiN7Kf
+	zt0sZcYzXCxpKkK1oMbZe9BA9k+20AUlF3u9XAGhVjVL4yriHJ2NfENNSGoV5Sp6gNfLp1nD34p
+	TiVtlprOPqaUNbS844vLpgH4CUB7Vx1OL0FHIUY09Aw+so2THiUQHMQtq5ekJ0MxEq8DSDzQU1b
+	V1f6KiodSfj6x
+X-Received: by 2002:a05:7022:b047:10b0:1b5:c1c7:6a41 with SMTP id a92af1059eb24-1b6252bbb7dmr2096354c88.23.1797146120804;
+        Sat, 12 Dec 2026 23:15:20 -0800 (PST)
+Received: from ?IPV6:2401:4900:ca76:3a18:e25c:d264:aa46:feb2? ([2401:4900:ca76:3a18:e25c:d264:aa46:feb2])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62b65aac5sm6936877c88.13.2026.12.12.23.15.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 23:15:20 -0800 (PST)
+Message-ID: <59ddd5ff-5830-493f-a996-637394ce1959@gmail.com>
+Date: Sun, 13 Dec 2026 12:45:16 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,57 +93,115 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <xmqqzeuchdu4.fsf@gitster.g>
-In-Reply-To: <xmqqzeuchdu4.fsf@gitster.g>
-From: Karthik Nayak <karthik.188@gmail.com>
-Date: Sun, 13 Dec 2026 00:12:30 +0100
-X-Gm-Features: Aa3M54oqFzywHfdyxIvLZ0YokRVCSl1R8RdgkE9PKqXUTBBuxRo5H3hrAGUtneY
-Message-ID: <CAOLa=ZS1jnEfGD6NCVYmAFpAk2nCNJaRcC-B_DaLb1VtObYhQA@mail.gmail.com>
-Subject: Re: What's cooking in git.git (Dec 2026, #02)
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] pack-objects: handle missing objects when excluding
+ promisor objects
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Daniel Zoghalchali <daniel@latchkey.dev>,
+ "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>,
+ Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org,
+ Alessio Attilio <attilio.alessio@protonmail.com>
+References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
+ <20261207-b4-pks-pack-objects-repack-links-with-missing-objects-v3-1-24e4fda3fa90@pks.im>
+Content-Language: en-US
+From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+In-Reply-To: <20261207-b4-pks-pack-objects-repack-links-with-missing-objects-v3-1-24e4fda3fa90@pks.im>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 1:15=E2=80=AFAM Junio C Hamano <gitster@pobox.com> =
-wrote:
-> * kn/fast-import-tests (2026-11-12) 20 commits
->  - t93xx: drop the series letter from the moved test names
->  - t9300: move self-contained tests into dedicated files
->  - t9300: make the get-mark and encoding tests self-contained
->  - t9300: make the stream tests self-contained
->  - t9300: make the feature and option tests self-contained
->  - t9300: make the cat-blob tests self-contained
->  - t9300: make the series Y tests self-contained
->  - t9300: make the marks tests self-contained
->  - t9300: make the pack edges test self-contained
->  - t9300: make the date format tests self-contained
->  - t9300: make the ref update tests self-contained
->  - t9300: make the big blob tests self-contained
->  - t9300: make the series O tests self-contained
->  - t9300: make the series P tests self-contained
->  - t9300: make the series Q tests self-contained
->  - t9300: make the series V tests self-contained
->  - t9300: make the series S tests self-contained
->  - t9300: make the series T tests self-contained
->  - t9300: make the series B tests self-contained
->  - t9300: move 'fastimport.unpackLimit' to the required test
->  - Merge branches 'cc/early-scan-options' and 'tj/drop-no-parseopt' into =
-kn/fast-import-tests
->
->  The 't9300-fast-import.sh' test script has been refactored to make
->  individual tests self-contained, encapsulating setup and state into
->  subshells. The tests have also been split into several new test files
->  to improve parallel execution and maintainability.
->
->  Needs review.
->  source: <20261112-kn-fast-import-tests-1-v2-0-b8c3a0ab27e8@gmail.com>
+On 12/7/26 12:07, Patrick Steinhardt wrote:
+> Instead, we can simply observe the fact that a missing object cannot be
+> a local non-promisor object by definition, and hence there is nothing
+> for us to pack in that case. So instead of calling `BUG()`, we should
+> rather just skip such objects. And coincidentally, that's also what
+> `repack_local_links()` (which invokes git-pack-objects(1) with
+> "--exclude-promisor-objects-best-effort") already does.
+> 
+> While at it, also pass `OBJECT_INFO_SKIP_FETCH_OBJECT` to not backfill
+> such missing objects. This flag is redundant in practice as we already
+> set `repo->fetch_if_missing = 0` when excluding promisor objects, but it
+> helps to clarify that we are indeed happy with missing objects.
+> 
 
-I'd asked folks at GitLab to review this, but it seems like they've
-been busy. I'm currently on PTO so
-haven't been able to follow up. Feel free to drop this, I will send in
-a new version when I'm back to
-work.
+Thank you for the rather detailed commit message explaining the change!
 
-Thanks,
-Karthik
+> diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
+> index ca3a891dfbc..33dfd7962e5 100644
+> --- a/builtin/pack-objects.c
+> +++ b/builtin/pack-objects.c
+> @@ -5084,8 +5084,17 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
+>   		.source_infop = &source_info,
+>   	};
+>   
+> -	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info, 0))
+> -		BUG("should_include_obj should only be called on existing objects");
+> +	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
+> +					  OBJECT_INFO_SKIP_FETCH_OBJECT)) {
+
+The return value of odb_read_object_info_extended() is a value of 'enum 
+odb_read_status'. Since the enum has two non-zero possibilities, 
+ODB_READ_ERROR and ODB_READ_NOT_FOUND, I wonder if we want to 'return 0' 
+only for the ODB_READ_NOT_FOUND case?
+
+I could understand the previous code didn't distinguish amongst them 
+either but it was failing with 'BUG:' message. So, I wanted to double 
+check we're not accidentally skipping for corrupt cases also.
+
+Correct me in case I misunderstood something.
+
+> +		/*
+> +		 * When an object cannot be found we treat it the same as a
+> +		 * promisor object and exclude it from the pack. It's likely to
+> +		 * be present in the promisor remote, and we cannot pack a
+> +		 * missing object anyway.
+> +		 */
+> +		return 0;
+> +	}
+> +
+>   	return source_info.source->type != ODB_SOURCE_PACKED || !source_info.u.packed.pack->pack_promisor;
+>   }
+>   
+> diff --git a/t/t5616-partial-clone.sh b/t/t5616-partial-clone.sh
+> index 7cc6f58a31f..97a72e161ce 100755
+> --- a/t/t5616-partial-clone.sh
+> +++ b/t/t5616-partial-clone.sh
+> @@ -747,6 +747,61 @@ test_expect_success 'after fetching descendants of non-promisor commits, gc work
+>   	git -C partial gc --prune=now
+ >
+ > [ ... snip ...]
+> +
+> +test_expect_success 'repacking local links tolerates missing trees of promisor commits' '
+> +	test_when_finished "rm -rf source target" &&
+> +
+> +	git init source &&
+> +	test_commit_bulk -C source 4 &&
+> +	git -C source config set uploadpack.allowFilter true &&
+> +	git -C source config set uploadpack.allowAnySHA1InWant true &&
+> +	COMMIT=$(git -C source rev-parse main~1) &&
+> +
+> +	# Fetch a single commit as a non-promisor object, then unshallow it
+> +	# with a filter that omits trees. The commits below the former
+> +	# shallow boundary are now promisor objects whose trees are missing.
+> +	git init target &&
+> +	git -C target remote add origin "file://$(pwd)/source" &&
+
+Nit: I wonder if it is worth extracting the above setup steps into a 
+helper function since both tests use the same steps.
+
+> +	git -C target fetch --no-tags --depth=1 origin "+$COMMIT:refs/remotes/origin/main" &&
+> +	git -C target fetch --no-tags --filter=tree:0 --unshallow origin "+$COMMIT:refs/remotes/origin/main" &&
+> +	test_path_is_missing target/.git/shallow &&
+> +
+> +	# Fetching a descendant of the local non-promisor commit causes
+> +	# index-pack to repack that commit into a promisor pack. The revision
+> +	# walk must not die when it reaches the missing trees of the promisor
+> +	# commits below it.
+> +	git -C target fetch --no-tags --filter=tree:0 origin +refs/heads/main:refs/remotes/origin/main &&
+> +	git -C target rev-parse --verify refs/remotes/origin/main &&
+
+Do we want to verify the lookup against the source repo just like the 
+looped test above this did?
+
+-- 
+Sivaraam
+
