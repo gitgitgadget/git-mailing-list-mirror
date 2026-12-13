@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146122;
-	b=UcB2uvVjyG/Jm1vXbKfsNzIlHyprIOloETRWtlG1emS86LCoM+NMqlVnMhnH34PeVvb4
-	 puG4/dw2DTmBN4rGaZ5COwWWvbsuEPA9sizuyeJPmGja8qy8zmALbXrRExiGoDhgy0LwN
-	 GcCgT7L2VwL0NMfa2gG3gFDZMlffWY/pcwHHiRpt21kQ24AydEigj8vj7P/oqzaSYalUd
-	 ywQH3dAIx1vNnaAdR92P87cqog1Ip6GE9r/FpMZ0hFlXJZNUTTF2UlnD+81CgEZBcnfLD
-	 0PEpZKUukYTh68zC5l0J+oFd0ZB0IE3qH0FALTjXPSuBZhV0ag79Q4EfWTWpGXFxzQg==
+	t=1797163320;
+	b=TWfbBuYeIrJ6SzZyZeOJpmHeabrXtBUlDWqy2sbIlWP5Y3B0dHo+anXIcm5WKiQNsMiI
+	 yEo4rq0E4cXtVOoHqGk0sPu1zYvARlBYRPC2mikxyOdhivRZv8xpao8hy02Y0GwvmMPaX
+	 0QcCbjvVGg03LQNHdClXrgjlcv/vnWZbM6n7gf/DrFlmpdbHqEAU9QPz4i+RC78Pc39bU
+	 CRNH6x8ZP+8r8quLsKgDaa9CI0t3vM7hEhmDZJURnQedfyFUqirShtDKFlas3Or9zCOCl
+	 M/h5tNs56xzkxJsIB3k6FRvFFYOR/9dkZXqgIw90ck06gtyh58iSkOZmrc24xj4RTnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
-	b=J4B1vqh1+xu/8zyvJ5DmDm/UbcqVyThoy90VYCFCfZFkzPsiLbuHg88hPIECXicPM8UE
-	 Oh6dEZOZkfz/UuY2Yy7sEo/t358KwhyeMI99lQtaVveDrNQWNBha7ogLYMUXDZ11+mUwX
-	 rcUjUhETrnRuEld5SBUKt8IAPAy1ObOymREKY2NB6UeXusUv28SA3mhG5sO9jc8fOt8of
-	 fzoMC44xmq5SmIr//cCOq8vp53d51FS0j9li6EQEK7TpbtmtzTOZk+LvpTjuRN7oiaFce
-	 j7+oWKpfMWTJXa3qYZly3H5Pw/DsX8s+/OUysdDF0hgSgRZ2ebV4bbkMeUjU3cQlcIg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NyNdCx7J8yn3flL+6ONIwD4NrLD48bM9veioSK21OUE=;
+	b=2IgRXx2K25RhQo7lDyNXq51iXOVxyxAvDZoENyw/0i+J8gF3nuNWi74/cn0dFpLLj9BJ
+	 6rb54MWDd/voYn4/AptBNHK0Tw01Xqq0wmQ/zysOr96xWS69pzu1MmUSaa5TqzbSlcBql
+	 M80NSB6QvRWMuwv6yvaQFKp/EgJQS+owRLD1KW3wsKFe3w6WLBHOjplY7f2+z2xQIgVSx
+	 yO0Pm7kYX/Pru0tRO0KdNd6h9bINzshUeaeZe2ZEeHvK6Izf8JDcAXONQTOwrS8kP5a0Y
+	 8doRnMW7SHqgoDP1Wf+dPtyl+KQn76PP2eL2BglEVTrFfm5kVDWlC7abQDcNbsuWRrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7MCfYmd;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQbbhgo1;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC244606A31D
-	for <git@vger.kernel.org>; Sun, 13 Dec 2026 07:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC244606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51560606A31D
+	for <git@vger.kernel.org>; Sun, 13 Dec 2026 12:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51560606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7MCfYmd
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b546061d58so5541732c88.1
-        for <git@vger.kernel.org>; Sat, 12 Dec 2026 23:15:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQbbhgo1
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db23d8892so1972065d50.2
+        for <git@vger.kernel.org>; Sun, 13 Dec 2026 04:02:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797146121; x=1797750921; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
-        b=V7MCfYmdtMpQiXeZcbyZKiRX3q9ivczt1hPYEX4QWmd3mBFEOI8ANMXhBx8aYFNzMT
-         sRxIeCWUVta73s2JEEdSqnPVN3AMCOI+aVLK8mweKvhcW+8hheaVJ0qUWdPC/fnzOuGQ
-         ZsX6baQvY6hIkBLmrgYs1NjDgycysl7UXRga2TQC2+WglR+BPiXzXAA5Nw7IKFhn9Pw8
-         z5Ys2OFww1K7XB6dbvdztFOg/OXJ0+4LD3vADqTAwT61OueFPP/wJ1yyQf/xU7IP0Vxq
-         tTts4y6cESHbH7k5N5YjoLO9ihS8PvoNRCI7/IoyCjw74Qx+K7iSM6GM65dh+eyBsCbm
-         Henw==
+        d=gmail.com; s=20260707; t=1797163319; x=1797768119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NyNdCx7J8yn3flL+6ONIwD4NrLD48bM9veioSK21OUE=;
+        b=ZQbbhgo1aGHbQ6mHRLT8ectFqwbAdHfz4ezX7glJTW0PnwrclavAtX0OFJD+Br6Vu/
+         vCfRhjftiNJe9pGkDZWsLpAO7e9zy/g80lfC4Pqv6Du2VRugFRjLtFzbbgHFI8G9SNBs
+         YZfB8QYzvKWBqM0W6w9YkHJ+5T9lnhBBc1MBrYXEViTUt9J2ghGYVJV09xeZ8JED9Bu2
+         0N4A3gsfY7Vlrf9caaElEqt6CJOh6jvZZGBdVZEJ0Fcr+Vf77hr6CKLH+ml7OlWyoSxa
+         tm/HeQeVA7fgyY2EcT2XHXTUPc/n96nZdScNFA/j22y8zQN8GZSiUG4iuTTKskgL1Rm5
+         U+cA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797146121; x=1797750921;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797163319; x=1797768119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NzShk/HU1bpOoQAWKMaKP0NjgTelP9SPQfxaSXRHtc4=;
-        b=po1lyp047MgNLjCgnm2pjqXsYIHJH031rS+SP07DLp1fqgYqRsgEhsZNFS/bdQd0hL
-         uP+A8Egxtg+IoQsLkTpi+0bdFrFXlzK250cNjcBkbngAHAW3b3XTHxFXNQrnO7q9RGSK
-         1pp802ujH7pAVKcOnKfGYlMZP4E3Vi0AU3cfCyHRIUvKqmhYGeu8utZB64UVOZREJGpe
-         V7YGTuJX2IeLL28ILMsHfosJcvmv/0X4q1TV+tqoJqBDV8y/y/0Zs4+wwI49xE7Eb5v0
-         sU5+xuWw+2zbEwJtnhRubOcpSxQfFn4/axK/a7nUhdozz+se29EtJagQgqoYZC8XHlDO
-         segw==
-X-Forwarded-Encrypted: i=1; AL+hErGEZkAYKX7HW1r6MLXB0npM06tpqhxZPye2pJrRFRz1wuKFfFlLYlRkitgRtiepxJtx5R0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nJx2J3nOe3Z0sYGQPlLfp9v2iS9EYYpweuWxns7TXM5EgAXYo
-	8iXfeDLhQ17i5S+RZ0L9VE/MDsGq4eZ9yhxRr3qngyoczhhbK0dizvk2
-X-Gm-Gg: AZFdTZeDoAuLnXRlxE3k+SDRHwO/KEUbGhDQrQb2+mbWcyh5/jGd47qQsG2s83do2UH
-	HK3jDGdtxkvXpT7sJlQpoVejb/d2HwlqNyjeX9XzXfWbJ6D22VLh78hn2HJ+oPBZ9olD5PL6VPj
-	zjUOrLIG0tOMBXcdimJsvftZc3Fv94KzPcFeNGu14mi1qiq8QT1VOx0qhZB+EljI2V32lWxNMLH
-	56cGyePME6XSm8EiHxzuXQYahqXcO7KdF/kVIIVPisgBmxe2pCdX4mIwbIyBZ4TAPfkQkZ5pBCl
-	LRDOgF7zUfdiOtGnBmDFfFdYOGj6vnIXEVv+SvzTWPcu0sqXE7lLBn2zCwS2cRHOFLD6ZXlUKke
-	wkSAqs8c+Chb3ITTimGwJmm++h5BP8XYPelXLq+a1JPYRLKiWaQYn0bm3x9Q1PkI+UFDfIijV6Z
-	725qJORp58C0H12H9rdeUf62pWhvuHGYDgJrB6kI0zSh/jpvq2QboCQoCR2EkVvVozovTKiN7Kf
-	zt0sZcYzXCxpKkK1oMbZe9BA9k+20AUlF3u9XAGhVjVL4yriHJ2NfENNSGoV5Sp6gNfLp1nD34p
-	TiVtlprOPqaUNbS844vLpgH4CUB7Vx1OL0FHIUY09Aw+so2THiUQHMQtq5ekJ0MxEq8DSDzQU1b
-	V1f6KiodSfj6x
-X-Received: by 2002:a05:7022:b047:10b0:1b5:c1c7:6a41 with SMTP id a92af1059eb24-1b6252bbb7dmr2096354c88.23.1797146120804;
-        Sat, 12 Dec 2026 23:15:20 -0800 (PST)
-Received: from ?IPV6:2401:4900:ca76:3a18:e25c:d264:aa46:feb2? ([2401:4900:ca76:3a18:e25c:d264:aa46:feb2])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62b65aac5sm6936877c88.13.2026.12.12.23.15.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 23:15:20 -0800 (PST)
-Message-ID: <59ddd5ff-5830-493f-a996-637394ce1959@gmail.com>
-Date: Sun, 13 Dec 2026 12:45:16 +0530
+        bh=NyNdCx7J8yn3flL+6ONIwD4NrLD48bM9veioSK21OUE=;
+        b=OR3VWCx3nn5WqzB6ok6XQHJs4ddmsEI9Jo907Y/5760XEV+1sayXXOChhpJZ7rN4Le
+         ul5hIZl+4VIXYugA0ffmOCFM2hcakF35gVqHhk5ZnFvKHcVoiqqBSFbVWDy8U5NMNptP
+         do/PBxA79USEr9qofNgkfvkoc9mXNoANXO/VFddtpk61HdAwT4lmbdPk7f2gDhTSAjtG
+         KZLz8Ka3vTohHtBK6DIlFCVTCJF8fqIY5BCE5caYbpSjqzN/3zwrw2E4FjblyqwdCB9d
+         uJBue4P+O4lVoJOf97zUs8heuuvDXVcRVAWYq3s/vmX+yaii/QBybmwlfhkJYDPafZa8
+         fDhw==
+X-Gm-Message-State: AB4q+uFSD2pRKUFpoFn79mQKMaoJniG1JxJYwQTgVoGuCnHACodKFkSY
+	07A+Qd5QIbO/dn/Z98lQ1LYR3dz7qOUMotBvBYAOQHRu6dpYuf3ptGY1kHEoHF0W
+X-Gm-Gg: AZFdTZfBU7TQOHRyJN7bqsOwvNzbblTvy4xh8wRfmX4aL5rbPUdVpGSBknTlPGzkYzd
+	+RH/diC1BxWEUxAs0lS0RaWKnX1jv6MIwEEN7Qe6wOMERnaBgUQd7Rngy0OMFoThL1qZOPw+qXb
+	AtDvgXreQc3tyFsJz5yScEiG162FQ3qopI/8hfVQCPfX6xB/RQ94TAQrLKDwkRQAQMDbnIayk0A
+	PxHngvVpwXoXgmpzJlT6V590ra3FdXumcHWc9YF+NkiJTFfdxI6DlDo9dn0QvTR/S1jCabpfWtI
+	kaBL0Vjvt9RLiB2GVLbCGMDQtzRUvNnlH9JNGuKIU9iCM9dGFpH1+Og+2cYvnAbnCL/HEoUQJLY
+	N+q4pNfPsXtNXFA4ahW+E9XmfZYYDhtR6XwDm8XKVBGSDAJOLTZXfZp2lmZv7njKV/XOK0mm7Up
+	cdUW5f6Ctzc5dIyDCULbG9TeVuRJGYB9eCDAvoraGPGXrbmkuC3xHKGuPxJXBQCn4/QD/hiUrGi
+	rM6QNqV/z/2pMNyeEVy/RY0LjWIGbegKJPhKaODK8XAyBEm/+0GmZVO7oATEWDF6zMNVulD9ZJR
+	IaWShzLCOL4sA313tOKfA20KES3xHPS/Sd0LgooCLFcwR/yqOXYOrw3dAQAM891qBYxyryGIWD1
+	sjS/lvy8UhgBVEA0EbQVUkOgNVV3YIQvqZ0+IPrI=
+X-Received: by 2002:a05:690e:13cf:b0:67b:dc7f:beec with SMTP id 956f58d0204a3-680644e9e20mr1444521d50.75.1797163319036;
+        Sun, 13 Dec 2026 04:01:59 -0800 (PST)
+Received: from jim-pc.. (107-207-214-179.lightspeed.lsvlky.sbcglobal.net. [107.207.214.179])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6806965d9e8sm1471864d50.10.2026.12.13.04.01.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:01:58 -0800 (PST)
+From: jim <jim.carreer@gmail.com>
+To: git@vger.kernel.org
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
+	=?UTF-8?q?Mantas=20Mikul=C4=97nas?= <grawity@gmail.com>,
+	Thomas Bachem <mail@thomasbachem.com>,
+	jim <jim.carreer@gmail.com>
+Subject: [PATCH] sideband: sanitize split lines as a whole
+Date: Sun, 13 Dec 2026 07:01:49 -0500
+Message-ID: <20261213120151.202114-1-jim.carreer@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,115 +95,315 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] pack-objects: handle missing objects when excluding
- promisor objects
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Zoghalchali <daniel@latchkey.dev>,
- "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>,
- Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org,
- Alessio Attilio <attilio.alessio@protonmail.com>
-References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
- <20261207-b4-pks-pack-objects-repack-links-with-missing-objects-v3-1-24e4fda3fa90@pks.im>
-Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-In-Reply-To: <20261207-b4-pks-pack-objects-repack-links-with-missing-objects-v3-1-24e4fda3fa90@pks.im>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/7/26 12:07, Patrick Steinhardt wrote:
-> Instead, we can simply observe the fact that a missing object cannot be
-> a local non-promisor object by definition, and hence there is nothing
-> for us to pack in that case. So instead of calling `BUG()`, we should
-> rather just skip such objects. And coincidentally, that's also what
-> `repack_local_links()` (which invokes git-pack-objects(1) with
-> "--exclude-promisor-objects-best-effort") already does.
-> 
-> While at it, also pass `OBJECT_INFO_SKIP_FETCH_OBJECT` to not backfill
-> such missing objects. This flag is redundant in practice as we already
-> set `repo->fetch_if_missing = 0` when excluding promisor objects, but it
-> helps to clarify that we are indeed happy with missing objects.
-> 
+The sender of sideband messages cuts its output into packets without
+regard for their content; receive-pack, for instance, relays hook
+output in 128-byte reads. demultiplex_sideband() sanitizes each packet
+on its own, so an ANSI color sequence that straddles a packet boundary
+is not recognized: the ESC at the end of the first packet is shown as
+"^[", and the rest of the sequence as plain text.
 
-Thank you for the rather detailed commit message explaining the change!
+The start of a line that is not yet terminated is already held back in
+"scratch" until the rest of the line arrives, but in sanitized form.
+Keep it raw instead, and sanitize the whole line once it is terminated,
+or before anything else shows "scratch" (a remote error, a flush or
+EOF). A line that is complete within one packet is still sanitized in
+place, without copying.
 
-> diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
-> index ca3a891dfbc..33dfd7962e5 100644
-> --- a/builtin/pack-objects.c
-> +++ b/builtin/pack-objects.c
-> @@ -5084,8 +5084,17 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
->   		.source_infop = &source_info,
->   	};
->   
-> -	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info, 0))
-> -		BUG("should_include_obj should only be called on existing objects");
-> +	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
-> +					  OBJECT_INFO_SKIP_FETCH_OBJECT)) {
+Since a line can now be longer than a packet, which the "int n" taken
+by the helpers relied on it not to be, take its length as size_t
+instead, as 59a255aef0 (sideband: do not read beyond the end of input,
+2018-08-18) already suggested, and drop the comment that explained why
+int was enough.
 
-The return value of odb_read_object_info_extended() is a value of 'enum 
-odb_read_status'. Since the enum has two non-zero possibilities, 
-ODB_READ_ERROR and ODB_READ_NOT_FOUND, I wonder if we want to 'return 0' 
-only for the ODB_READ_NOT_FOUND case?
+Keyword highlighting sees whole lines too: a keyword at the start of a
+packet that continues a line is no longer highlighted, and a keyword
+split across packets now is.
 
-I could understand the previous code didn't distinguish amongst them 
-either but it was failing with 'BUG:' message. So, I wanted to double 
-check we're not accidentally skipping for corrupt cases also.
+Assisted-by: Claude Opus 5.5
+Signed-off-by: jim <jim.carreer@gmail.com>
+---
+ sideband.c                          | 84 +++++++++++++++++++----------
+ t/t0070-fundamental.sh              | 66 +++++++++++++++++++++++
+ t/t5409-colorize-remote-messages.sh | 12 +++++
+ 3 files changed, 133 insertions(+), 29 deletions(-)
 
-Correct me in case I misunderstood something.
-
-> +		/*
-> +		 * When an object cannot be found we treat it the same as a
-> +		 * promisor object and exclude it from the pack. It's likely to
-> +		 * be present in the promisor remote, and we cannot pack a
-> +		 * missing object anyway.
-> +		 */
-> +		return 0;
-> +	}
-> +
->   	return source_info.source->type != ODB_SOURCE_PACKED || !source_info.u.packed.pack->pack_promisor;
->   }
->   
-> diff --git a/t/t5616-partial-clone.sh b/t/t5616-partial-clone.sh
-> index 7cc6f58a31f..97a72e161ce 100755
-> --- a/t/t5616-partial-clone.sh
-> +++ b/t/t5616-partial-clone.sh
-> @@ -747,6 +747,61 @@ test_expect_success 'after fetching descendants of non-promisor commits, gc work
->   	git -C partial gc --prune=now
- >
- > [ ... snip ...]
-> +
-> +test_expect_success 'repacking local links tolerates missing trees of promisor commits' '
-> +	test_when_finished "rm -rf source target" &&
-> +
-> +	git init source &&
-> +	test_commit_bulk -C source 4 &&
-> +	git -C source config set uploadpack.allowFilter true &&
-> +	git -C source config set uploadpack.allowAnySHA1InWant true &&
-> +	COMMIT=$(git -C source rev-parse main~1) &&
-> +
-> +	# Fetch a single commit as a non-promisor object, then unshallow it
-> +	# with a filter that omits trees. The commits below the former
-> +	# shallow boundary are now promisor objects whose trees are missing.
-> +	git init target &&
-> +	git -C target remote add origin "file://$(pwd)/source" &&
-
-Nit: I wonder if it is worth extracting the above setup steps into a 
-helper function since both tests use the same steps.
-
-> +	git -C target fetch --no-tags --depth=1 origin "+$COMMIT:refs/remotes/origin/main" &&
-> +	git -C target fetch --no-tags --filter=tree:0 --unshallow origin "+$COMMIT:refs/remotes/origin/main" &&
-> +	test_path_is_missing target/.git/shallow &&
-> +
-> +	# Fetching a descendant of the local non-promisor commit causes
-> +	# index-pack to repack that commit into a promisor pack. The revision
-> +	# walk must not die when it reaches the missing trees of the promisor
-> +	# commits below it.
-> +	git -C target fetch --no-tags --filter=tree:0 origin +refs/heads/main:refs/remotes/origin/main &&
-> +	git -C target rev-parse --verify refs/remotes/origin/main &&
-
-Do we want to verify the lookup against the source repo just like the 
-looped test above this did?
-
+diff --git a/sideband.c b/sideband.c
+index ed6840bf89..c8a4b33c13 100644
+--- a/sideband.c
++++ b/sideband.c
+@@ -159,9 +159,10 @@ void list_config_color_sideband_slots(struct string_list *list, const char *pref
+ 		list_config_item(list, prefix, keywords[i].keyword);
+ }
+ 
+-static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
++static size_t handle_ansi_sequence(struct strbuf *dest, const char *src,
++				   size_t n)
+ {
+-	int i;
++	size_t i;
+ 
+ 	/*
+ 	 * Valid ANSI color sequences are of the form
+@@ -226,9 +227,9 @@ static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
+ 	return 0;
+ }
+ 
+-static void strbuf_add_sanitized(struct strbuf *dest, const char *src, int n)
++static void strbuf_add_sanitized(struct strbuf *dest, const char *src, size_t n)
+ {
+-	int i;
++	size_t i;
+ 
+ 	if ((allow_control_characters & ALLOW_ALL_CONTROL_CHARACTERS)) {
+ 		strbuf_add(dest, src, n);
+@@ -253,14 +254,11 @@ static void strbuf_add_sanitized(struct strbuf *dest, const char *src, int n)
+ /*
+  * Optionally highlight one keyword in remote output if it appears at the start
+  * of the line. This should be called for a single line only, which is
+- * passed as the first N characters of the SRC array.
+- *
+- * It is fine to use "int n" here instead of "size_t n" as all calls to this
+- * function pass an 'int' parameter. Additionally, the buffer involved in
+- * storing these 'int' values takes input from a packet via the pkt-line
+- * interface, which is capable of transferring only 64kB at a time.
++ * passed as the first N characters of the SRC array. A line may span
++ * several packets, so N is not bounded by the size of a packet.
+  */
+-static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
++static void maybe_colorize_sideband(struct strbuf *dest, const char *src,
++				    size_t n)
+ {
+ 	int i;
+ 
+@@ -277,7 +275,7 @@ static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
+ 
+ 	for (i = 0; i < ARRAY_SIZE(keywords); i++) {
+ 		struct keyword_entry *p = keywords + i;
+-		int len = strlen(p->keyword);
++		size_t len = strlen(p->keyword);
+ 
+ 		if (n < len)
+ 			continue;
+@@ -307,6 +305,24 @@ static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
+ #define ANSI_PREFIX "\033[K"
+ #define DUMB_SUFFIX "        "
+ 
++/*
++ * Between calls of demultiplex_sideband(), "scratch" holds the raw text of
++ * a line that is not yet terminated, as received: an escape sequence may be
++ * split across packets, so it is only judged once the whole line is seen.
++ * Sanitize it (and prepend the prefix) before it is shown in any other way.
++ */
++static void finish_partial_line(struct strbuf *scratch, const char *prefix)
++{
++	struct strbuf raw = STRBUF_INIT;
++
++	if (!scratch->len)
++		return;
++	strbuf_swap(&raw, scratch);
++	strbuf_addstr(scratch, prefix);
++	maybe_colorize_sideband(scratch, raw.buf, raw.len);
++	strbuf_release(&raw);
++}
++
+ int demultiplex_sideband(const char *me, int status,
+ 			 char *buf, int len,
+ 			 int die_on_error,
+@@ -328,6 +344,7 @@ int demultiplex_sideband(const char *me, int status,
+ 	}
+ 
+ 	if (status == PACKET_READ_EOF) {
++		finish_partial_line(scratch, prefix);
+ 		strbuf_addf(scratch,
+ 			    "%s%s: unexpected disconnect while reading sideband packet",
+ 			    scratch->len ? "\n" : "", me);
+@@ -339,6 +356,7 @@ int demultiplex_sideband(const char *me, int status,
+ 		BUG("negative length on non-eof packet read");
+ 
+ 	if (len == 0) {
++		finish_partial_line(scratch, prefix);
+ 		if (status == PACKET_READ_NORMAL) {
+ 			strbuf_addf(scratch,
+ 				    "%s%s: protocol error: missing sideband designator",
+@@ -354,6 +372,9 @@ int demultiplex_sideband(const char *me, int status,
+ 	band = buf[0] & 0xff;
+ 	buf[len] = '\0';
+ 	len--;
++	/* Any band but data and progress shows "scratch" below. */
++	if (band != 1 && band != 2)
++		finish_partial_line(scratch, prefix);
+ 	switch (band) {
+ 	case 3:
+ 		if (die_on_error)
+@@ -373,23 +394,31 @@ int demultiplex_sideband(const char *me, int status,
+ 		 * The output is accumulated in a buffer and
+ 		 * each line is printed to stderr using
+ 		 * write(2) to ensure inter-process atomicity.
++		 *
++		 * A line may span several packets. Its start is kept,
++		 * unprocessed, in "scratch" until its end arrives, so that
++		 * a control sequence split across a packet boundary is
++		 * judged whole instead of being masked as a stray ESC, and
++		 * keywords are only highlighted at the real start of a line.
+ 		 */
+ 		while ((brk = strpbrk(b, "\n\r"))) {
+-			int linelen = brk - b;
++			struct strbuf joined = STRBUF_INIT;
++			const char *line = b;
++			size_t linelen = brk - b;
+ 
+ 			/*
+-			 * For message across packet boundary, there would have
+-			 * a nonempty "scratch" buffer from last call of this
+-			 * function, and there may have a leading CR/LF in "buf".
+-			 * For this case we should add a clear-to-eol suffix to
+-			 * clean leftover letters we previously have written on
+-			 * the same line.
++			 * Only the first line in this packet can have started
++			 * in an earlier one: join it to the start kept in
++			 * "scratch". Any other line is used in place.
+ 			 */
+-			if (scratch->len && !linelen)
+-				strbuf_addstr(scratch, suffix);
++			if (scratch->len) {
++				strbuf_add(scratch, b, linelen);
++				strbuf_swap(&joined, scratch);
++				line = joined.buf;
++				linelen = joined.len;
++			}
+ 
+-			if (!scratch->len)
+-				strbuf_addstr(scratch, prefix);
++			strbuf_addstr(scratch, prefix);
+ 
+ 			/*
+ 			 * A use case that we should not add clear-to-eol suffix
+@@ -403,22 +432,19 @@ int demultiplex_sideband(const char *me, int status,
+ 			 * suffix to this single line break.
+ 			 */
+ 			if (linelen > 0) {
+-				maybe_colorize_sideband(scratch, b, linelen);
++				maybe_colorize_sideband(scratch, line, linelen);
+ 				strbuf_addstr(scratch, suffix);
+ 			}
+ 
+ 			strbuf_addch(scratch, *brk);
+ 			write_in_full(2, scratch->buf, scratch->len);
+ 			strbuf_reset(scratch);
++			strbuf_release(&joined);
+ 
+ 			b = brk + 1;
+ 		}
+ 
+-		if (*b) {
+-			if (!scratch->len)
+-				strbuf_addstr(scratch, prefix);
+-			maybe_colorize_sideband(scratch, b, strlen(b));
+-		}
++		strbuf_addstr(scratch, b);
+ 		return 0;
+ 	case 1:
+ 		*sideband_type = SIDEBAND_PRIMARY;
+diff --git a/t/t0070-fundamental.sh b/t/t0070-fundamental.sh
+index 8f573c2a0e..027ca7ce4f 100755
+--- a/t/t0070-fundamental.sh
++++ b/t/t0070-fundamental.sh
+@@ -36,6 +36,72 @@ test_expect_success 'incomplete sideband messages are reassembled' '
+ 	test_grep "Hello, world" err
+ '
+ 
++test_expect_success 'color sequence split across sideband packets is kept' '
++	test-tool pkt-line pack "$(printf "\002A \033")" \
++		"$(printf "\002[31mB\033[m")$LF" 0000 >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A \033[31mB\033[m        \n" >expect &&
++	test_cmp expect err
++'
++
++test_expect_success 'joined, whole and partial sideband lines in one packet' '
++	test-tool pkt-line pack "$(printf "\002A \033")" \
++		"$(printf "\002[31mB\033[m\nC \033[32mD\033[m\n\nE \033")" \
++		"$(printf "\002[33mF\033[m\r")" 0000 >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A \033[31mB\033[m        \n" >expect &&
++	printf "remote: C \033[32mD\033[m        \n" >>expect &&
++	printf "remote: \n" >>expect &&
++	printf "remote: E \033[33mF\033[m        \r" >>expect &&
++	test_cmp expect err
++'
++
++test_expect_success 'other sequence split across sideband packets is masked' '
++	test-tool pkt-line pack "$(printf "\002A \033")" \
++		"$(printf "\002]0;x\007")$LF" 0000 >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A ^[]0;x^G        \n" >expect &&
++	test_cmp expect err
++'
++
++test_expect_success 'partial sideband line is sanitized before anything else is shown' '
++	test-tool pkt-line pack "$(printf "\002A \033")" \
++		"$(printf "\003boom")" >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A ^[\nremote: boom\n" >expect &&
++	test_cmp expect err &&
++
++	test-tool pkt-line pack "$(printf "\002A \033")" 0000 >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A ^[\n" >expect &&
++	test_cmp expect err &&
++
++	test-tool pkt-line pack "$(printf "\002A \033")" >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: A ^[\nsideband: unexpected disconnect while reading sideband packet\n" >expect &&
++	test_cmp expect err
++'
++
++test_expect_success 'packet reader keeps a color sequence split around payload' '
++	test-tool pkt-line pack "$(printf "\002A \033")" "$(printf "\001data")" \
++		"$(printf "\002[31mB\033[m")$LF" 0000 >input &&
++	test-tool pkt-line unpack-sideband --reader-use-sideband <input >out 2>err &&
++	printf "data" >expect-out &&
++	printf "remote: A \033[31mB\033[m        \n" >expect-err &&
++	test_cmp expect-out out &&
++	test_cmp expect-err err
++'
++
++test_expect_success 'keyword is highlighted only at the start of a line' '
++	test_config_global color.remote always &&
++	test-tool pkt-line pack "$(printf "\002ab")" "$(printf "\002error: x")$LF" \
++		"$(printf "\002err")" "$(printf "\002or: y")$LF" 0000 >input &&
++	test-tool pkt-line receive-sideband <input 2>err &&
++	printf "remote: aberror: x        \n" >expect &&
++	printf "remote: \033[1;31merror\033[m: y        \n" >>expect &&
++	test_cmp expect err
++'
++
+ test_expect_success 'eof on sideband message is reported' '
+ 	printf 1234 >input &&
+ 	test-tool pkt-line receive-sideband <input 2>err &&
+diff --git a/t/t5409-colorize-remote-messages.sh b/t/t5409-colorize-remote-messages.sh
+index 6117579eb1..e6e3d66424 100755
+--- a/t/t5409-colorize-remote-messages.sh
++++ b/t/t5409-colorize-remote-messages.sh
+@@ -215,4 +215,16 @@ test_expect_success 'unrecognized keywords in allowControlCharacters are skipped
+ 	test_grep ! "\\^\\[\\[K" decoded
+ '
+ 
++test_expect_success 'color sequence split by hook output relay' '
++	# receive-pack relays hook output in 128-byte reads: put an
++	# ESC at offset 126, so the sequence spans two packets.
++	test_hook --clobber pre-receive <<-\EOF &&
++	printf "%0126d\\033[31mred\\033[m\\n" 0
++	EOF
++	git --git-dir child/.git push -f origin HEAD:refs/heads/split 2>stderr &&
++	test_decode_color <stderr >decoded &&
++	test_grep "<RED>red<RESET>" decoded &&
++	test_grep ! "\\^\\[" stderr
++'
++
+ test_done
 -- 
-Sivaraam
+2.43.0
 
