@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253789;
-	b=VIaujatOBmQO8KJmGDKfFCteQ9w8VGTqtyqkROUq4Zonf68ikqIR89Om8+RYJ6OqR7y2
-	 18iPgHEbxpTXK/r7qGzk783/aMX9ThZhUdsK/bbNecyJOk2Yrgeybd18PVtFCfxdklp1j
-	 72oBGd3Ihv50JNaph7Qtw9vEBUL/PAMrVXBNA3YpSWUdoZCXwgkwTd7GgwMbxkWfJq6sW
-	 pW/EhvBi4C5EBaW6EsGs6y/HV/UqVdJSTPtjRUqWMkvmoPFIgpMf2IQxUixjdUsJ0EgdL
-	 ZW5Ldh6hcvhJPaP6u5qoXIfCABMQd6KkVhkK355e2lDZvkqXAo9FW+qjPqNOWZ8hkng==
+	t=1797253794;
+	b=0B3bd5d25pAGmA2EAq+G57BOPTdsiXjAmMdcTO192kgRQ0BZ7Umhpg8+uBiwxaAlrV8x
+	 pDGINWQ0T+kB8V99dQjRSKrEoq5N9klWXIJKkeol+VpohlDIEK2D0ulFNNkw4asU9toWU
+	 uLNLGuuCCyHXmYzUwoXwKx+SsssRm4uN72/CAIPOX8+HhvCaa4tABp+P/+4oWetnLgNnE
+	 Vz33q/SBGZsT9fQ2vyInEOrl8X6b+uZ6+a09sf0rWZcgELP3D+Ti0HnKgqKlPXOXWMqBc
+	 iB7b9YdNfVaiz0UVvN1e5c+z0cpUR9pwvLrc11oQd2vx79GGDDX7rlDFEHSd1fVhgyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/axzXgLlLAMHN3trlzmXwskcHvn3Ko7MCqQW36WR8ig=;
-	b=sM0iCssoTbwFvRPN/ypYIYw335zCqtsxkqyXLn2kLlpt2IXYljoKdnXhgz5kgk2rlGks
-	 JNOqOycFoqJNPywAlYLUn+oWOZ/MfPg0zCwRjaJvadlikkC+MaDJ8CjZ2E5N3nKUbmcab
-	 q9nPDD7JZB0sA6aGJfMSNhrtUlmOnCOdK0u9N0WjOwJdGIj4CF+Beu+77+M1Cvys9NeXt
-	 ZLDrI0JiKr2RQbM+B///rnWgfPDyuurBiyAqdGSP+8QVUbyViYu3XoTm3JYREMm6vn4ra
-	 eI5zuOVUgshsce03XKc1YMS7s4HWFU0RpO5a6RYZGFG4v62R7SzVNGzZP6b8dcCF4EA==
+	bh=pIrUuAgjffxgB23dY1zrC/ndxydb9lIGQYal54SORaU=;
+	b=V9vR/d86hVNE6292HRtUDcCvfNiN+ZziZmCHSd88uHdCz+QUm21cS2uijm13M+9qGICo
+	 rmSvf+LNFzDlD3vYjS6n7fTV5BZBYzwQ8ltZI+hL3cNKw63oCX1zuMyc3LJKphYgUY5wL
+	 lDgTabPAMM4VROFnDtvCssMsUu45p3sUkrJ3faYtIiJCKP4JMLtf1H6lWlJ4zeYYcw46y
+	 6bzlsohEC3Jy/8RlVuXaYm2ldA9R5p0pjrvL8uqc4kW4vSmPaCzNqSF5heWd7KOojfI0X
+	 +PUFD8A7LhXXV9bBCHSAxuIsKj31Ct8MBgId7Z+ZaszQNMnMUxACAABIPuN91/BAmtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVzaWxwG;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dY4mljqt;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5A8606A327
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5A8606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A10606A32E
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A10606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVzaWxwG
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4aa5833c263so2549843f8f.2
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:09:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dY4mljqt
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2413990f8f.0
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:09:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253787; x=1797858587; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797253792; x=1797858592; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/axzXgLlLAMHN3trlzmXwskcHvn3Ko7MCqQW36WR8ig=;
-        b=WVzaWxwG168jXqbAfrVQNSOSLnzoPFUximWXPtk4aofu6kzdyUzKGKg+S3GNNg9mfk
-         tbUN2YlZ+5lhbt8lKiWpzxK+J/6FsDMwXW1+yyF6WZdGWRr+1gSL+IXgcPoDw9AvgrFn
-         3rcleCaA480pafPNSIB8nXDEq6s8NpB5p8xQkSic+dcAI1VSguk+8JID6WgaMlNpT2kl
-         OmsYEm+slVtoiaTPbmHVC4iLHuZhC+TaaqgZLfiMQleulmG6WSdbg2CbBJDpiFUBUKHk
-         ca9fGZ98v+Z7233/7NxZilu6mQhC6NuAi5ARag4tvidsD/VwQ6Z5NlxSJ4R269pOC9U/
-         0IaQ==
+        bh=pIrUuAgjffxgB23dY1zrC/ndxydb9lIGQYal54SORaU=;
+        b=dY4mljqtcJrgTRcHsmXepzmO8Hyga6x6oAm/1H1g7IMBu4ILYTU6B5D/oo3+0gB6+G
+         /0ArfVuVuAT6G/HV23KlM2mW0DJ+C4+Mkv+h0joe08/N0p7PTg4h0lsEPvXpEL8+oVFr
+         inIhAtuoaiDkd9Io7TdN++BDh9wWxxHhNhkt+VIkxswXU5XYw+MWns+2mICHfK+NbAvK
+         QXsBb8FQEaFlaS/4roeKVO97ApR/1ys5cvHtin6ypP11qMiIdFw/Jp0uuawVAM3NUJSk
+         0y0C7rcvkHi8Lx7xiSkFnOYIDD7eS3pM8rQxNprxeCbVCcqx4/BmelVcnN+QmrlXrs8j
+         sRaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253787; x=1797858587;
+        d=1e100.net; s=20260707; t=1797253792; x=1797858592;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/axzXgLlLAMHN3trlzmXwskcHvn3Ko7MCqQW36WR8ig=;
-        b=tBqWTOojvMyU6jS0r0d5bXa0yE2ZDbtvvgz8j/xhJw5WzRQpYr3YPIgsW7INYgQVl6
-         QOQJNwmGP4NPKRfbJ7e8gjTlFBclpyJP+dxKy6HVDsk5Fu/8tN/k4PhUBulLY4P9AKTj
-         bNb7uT2YH3K1aaD3O7l2XZ45/yFEJTyeWF/EEuU7i0gN8cniY+mX3tO0zr+upQ7NXRyv
-         djtNv5DXPluAF7CUlFwWKpke8Rmtq+ixpIvHoUvHjy7FlIUM2TEWKejY0TfkKt+1LHQW
-         VGPD4TO2R4cS+vj5fQOJZ10HmfrBM7O8DPJ1oOZ+YtJGiLfj/dVtESDP1jy5l3Jxx4SE
-         7Vqg==
-X-Gm-Message-State: AB4q+uGQgermJQYX8oGo4PQpZET6+RY0tcM+EZMnOt30kKmNp7HAenaH
-	IeTeHSy5XoQzGKl0JMybZ88hOB10Zc9DKLSnMnRzeOwdXu61iu6HIUNpo/1ph5XyLtrIYRja
-X-Gm-Gg: AZFdTZfuxvZXSn/eu6XYypcthQlCj3mEkvlVffIpFUOGuV4tU7Ma9fxwkCU2qv5bSyM
-	kOdeUbglyye+YnIP1cRIYFyrgJhdzxk/x7gRoBeifxw2bM83JDOTTdGpubbJfp5mAF9bmas4xAA
-	XJOvms7p1bKQyPSmMIkfpLkVa3+uPHp54vBuWsDQONI31gpcZWk0Ler8XnxH9YFmvQOAnvs1BoK
-	+ya+rN8anCJFknd4q80S6SGRH0Oymr+PfhY6GonDHf+bi+YS+RjM4h3aX84LC+6G3atXiZbkF3x
-	Q7Qe/gJlf3qIsprNxer8vPrblliD+kBJex0DyOarrMPq8ZPz4cC5owhyMaBvEvC9U6qsTG7qmqz
-	mHgglTsrzZ5RE+J4pnAIOpyygvhOEVJSEWDqcwJBB+p+FwelPcRRpu+jScgNZBkOheKcjyG94wj
-	8EIDmy2jl8bPjNl3SnTzfwewOlSuERMAQZVoWZ2TRuQsUHvenErfmoKOOAzjPq7G9fUe5MKs2gI
-	hDqLwfs4KLK5EV9ARtcvJeRHras5/utYVSC4smk8DWhhWMZHlHyCvN730sIg3bJZqbSx81qw9IJ
-	V0O1sDmrlsrP40usteLYtXQG5r1CLGqZkQA3Muu1v7F7P/ik+Jx5fQVr1Z0VhgfJKqy3beNGxiO
-	8qfLdfgCag3/XarcMp+6tDqQn+QD23eAYzywjIBh3UXUX+zABF16STyrGSqRhVK52jr3p+fUOmP
-	hAKb5BzA5irKe7PZEw9ZPdlizy2U92mw==
-X-Received: by 2002:a05:6000:2910:b0:48f:88ad:7b54 with SMTP id ffacd0b85a97d-4e558240231mr9991246f8f.19.1797253787206;
-        Mon, 14 Dec 2026 05:09:47 -0800 (PST)
+        bh=pIrUuAgjffxgB23dY1zrC/ndxydb9lIGQYal54SORaU=;
+        b=V8kwd+7ADmHUtqkkTa53DoRFlO9bfhf2PpRwwAWYgteCpUV4lVGvjtlU8xUA/hL+wi
+         QG5fBh3sh2F85xf9YSj5Ux7RHAzQTJlsH37UCEIkoxACqpi09eSyO6hGupxhd8pUqf8f
+         Bkxiozuw2pN/bk8l0CuIG6NYRziPpI59WrBd39jxo/Ae2+qqbUg24vw3tF0msWGEafwH
+         WQzeaeAyHlirroaFHB7duC0s3waNQ14kxi676VwSWWOqBAvKxIadVv4Z9WaXRYgs5y8B
+         VfJ5+92DcItjbP1LKJ1+Z4d4KPS1I74dj5wFhigDSvZl/RRMECJBJmUvUtq55azjJQrk
+         0Wkw==
+X-Gm-Message-State: AB4q+uEzqf4NAvQTnZVKerhw6Gog5fJnDGcx4x/wofr8CtRsvmbzdICk
+	G0GZA6uE23cdLITuzSugeY2iF/U2ZjVbqLtL5m07mfLAr0p9Wwvmy7owhpHztNDIeTyp9GN3
+X-Gm-Gg: AZFdTZdQtDLwZkfJeHV1dIeXvs6MUip10J9cHvLb3CGdyORpWtygkWk2X0xKK+OOr1w
+	mdP/koX/iwxAVsHVGwLE+BybToq9nvY6y+2j39wt1dtwnAsNSu79l8ohhIgY5CmvqmBOhyBnESN
+	YJZijTbSXizM+e24R+pfFVE+W+85Cdy19rx9Y3b3ZHk6o/DAg48sWZnMUHCwqyJH2WrBoN4Kduq
+	Bf/6VFJbb74P5cXDqECZoXzAHxL0PRB+Mqxvsop0CSuc/ciU+xEUnksGXbgNJJNC9rpf7QOze9q
+	1kqrDZ5gOaDj0AnCYdtna98nLeznuEaiJR6dsEKWVnaMLfkEZ48FQ6sDYV3Px52c4+vEwWY4+3X
+	lH89txooj2/NiCvXUzRqyAAFazfYzC/oGp6HV0c3iUSMSPl5ddBDDgxCRYBRTMpORcajoH9DEOl
+	Itw8acPD48Jspy7e8a2LbaGPcAH0ZTUGLuOsZi37FDNY0S51UckX7yY9LKnr18vTi/M0LSzGXaB
+	Z71hB9eAzCBgFphrMk6M4Tfz4Ei8o9yiaxo34fFrXvdwLwODmP6MoFccMFV+6e0W5FyPM+gwPYY
+	nS5KmNigDX8ptNC4YN5sT8FbBmfMiJCGTfmbwjEDSI6a4HDgL8YX/eDVO3STarPXMs6S3ii7whm
+	TI0obEL0erm4Bkj2dEVqzQcaP1oogviFcVJVJTkWv+xferLcSszU/I3bahTtVrG8WqAicrGZkTw
+	XVA8kMRxPrkrIwtAE1mA/XfOZCLzWm7Q==
+X-Received: by 2002:a05:6000:184c:b0:493:28c4:331e with SMTP id ffacd0b85a97d-4e4e600ffa8mr14064434f8f.28.1797253792183;
+        Mon, 14 Dec 2026 05:09:52 -0800 (PST)
 Received: from localhost.localdomain ([102.88.166.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.09.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.09.50
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 05:09:46 -0800 (PST)
+        Mon, 14 Dec 2026 05:09:51 -0800 (PST)
 From: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 To: git@vger.kernel.org
 Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
@@ -88,9 +88,9 @@ Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
 	usmanakinyemi202@gmail.com,
 	siddharthasthana31@gmail.com,
 	kaartic.sivaraam@gmail.com
-Subject: [PATCH v8 1/6] notes: add notes_tree_or_default()
-Date: Mon, 14 Dec 2026 14:09:21 +0100
-Message-ID: <20261214130926.116-2-okhuomonajayi54@gmail.com>
+Subject: [PATCH v8 2/6] notes: store the repository in struct notes_tree
+Date: Mon, 14 Dec 2026 14:09:22 +0100
+Message-ID: <20261214130926.116-3-okhuomonajayi54@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
 References: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
@@ -105,103 +105,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Several notes entry points repeat the same check: a NULL tree
-means the default notes tree, and the tree must already be
-initialized.
+A notes tree is always read from one repository, but the tree
+does not record which one. Later code has to fall back to
+the_repository.
 
-Use one helper for that check. init_notes() asserts that the tree is
-not yet initialized, free_notes() only frees what is there, and
-format_note() initializes the tree when it is not, so those three keep
-their own checks.
+Store the repository on the tree. Rename init_notes() to
+notes_tree_init() and load_notes_trees() to notes_tree_load(),
+since every caller changes anyway. notes_tree_init() takes the
+tree first and the repository second, and saves the repository
+in t->repo. notes_tree_load() takes the repository first.
+notes_cache_init() passes the repository it was given. Other
+callers pass the_repository for now.
 
 Signed-off-by: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 ---
- notes.c | 32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ builtin/notes.c |  8 +++++---
+ notes-cache.c   |  3 ++-
+ notes-utils.c   |  3 ++-
+ notes.c         | 30 ++++++++++++++++++------------
+ notes.h         | 15 +++++++++++----
+ 5 files changed, 38 insertions(+), 21 deletions(-)
 
+diff --git a/builtin/notes.c b/builtin/notes.c
+index 9f1f0ec840..725280c785 100644
+--- a/builtin/notes.c
++++ b/builtin/notes.c
+@@ -370,7 +370,8 @@ static int notes_copy_from_stdin(int force, const char *rewrite_cmd)
+ 		if (!c)
+ 			return 0;
+ 	} else {
+-		init_notes(NULL, NULL, NULL, NOTES_INIT_WRITABLE);
++		notes_tree_init(NULL, the_repository, NULL, NULL,
++				NOTES_INIT_WRITABLE);
+ 		t = &default_notes_tree;
+ 	}
+ 
+@@ -420,7 +421,7 @@ static struct notes_tree *init_notes_check(const char *subcommand,
+ {
+ 	struct notes_tree *t;
+ 	const char *ref;
+-	init_notes(NULL, NULL, NULL, flags);
++	notes_tree_init(NULL, the_repository, NULL, NULL, flags);
+ 	t = &default_notes_tree;
+ 
+ 	ref = (flags & NOTES_INIT_WRITABLE) ? t->update_ref : t->ref;
+@@ -841,7 +842,8 @@ static int merge_commit(struct notes_merge_options *o)
+ 	else
+ 		oidclr(&parent_oid, the_repository->hash_algo);
+ 
+-	init_notes(&t, "NOTES_MERGE_PARTIAL", combine_notes_overwrite, 0);
++	notes_tree_init(&t, the_repository, "NOTES_MERGE_PARTIAL",
++			combine_notes_overwrite, 0);
+ 
+ 	o->local_ref = local_ref_to_free =
+ 		refs_resolve_refdup(get_main_ref_store(the_repository),
+diff --git a/notes-cache.c b/notes-cache.c
+index 74cef802bd..b9a2940435 100644
+--- a/notes-cache.c
++++ b/notes-cache.c
+@@ -50,7 +50,8 @@ void notes_cache_init(struct repository *r, struct notes_cache *c,
+ 	strbuf_addf(&ref, "refs/notes/%s", name);
+ 	if (!notes_cache_match_validity(r, ref.buf, validity))
+ 		flags |= NOTES_INIT_EMPTY;
+-	init_notes(&c->tree, ref.buf, combine_notes_overwrite, flags);
++	notes_tree_init(&c->tree, r, ref.buf,
++			combine_notes_overwrite, flags);
+ 	strbuf_release(&ref);
+ }
+ 
+diff --git a/notes-utils.c b/notes-utils.c
+index 5c1c75d5b8..ea43fedd43 100644
+--- a/notes-utils.c
++++ b/notes-utils.c
+@@ -169,7 +169,8 @@ struct notes_rewrite_cfg *init_copy_notes_for_rewrite(const char *cmd)
+ 		free(c);
+ 		return NULL;
+ 	}
+-	c->trees = load_notes_trees(c->refs, NOTES_INIT_WRITABLE);
++	c->trees = notes_tree_load(the_repository, c->refs,
++				   NOTES_INIT_WRITABLE);
+ 	string_list_clear(c->refs, 0);
+ 	free(c->refs);
+ 	return c;
 diff --git a/notes.c b/notes.c
-index ec9c2cb150..a73a51e1a0 100644
+index a73a51e1a0..6bfe80f176 100644
 --- a/notes.c
 +++ b/notes.c
-@@ -1140,14 +1140,20 @@ void load_display_notes(struct display_notes_opt *opt)
+@@ -1012,8 +1012,9 @@ char *default_notes_ref(struct repository *repo)
+ 	return notes_ref;
+ }
+ 
+-void init_notes(struct notes_tree *t, const char *notes_ref,
+-		combine_notes_fn combine_notes, int flags)
++void notes_tree_init(struct notes_tree *t, struct repository *r,
++		     const char *notes_ref, combine_notes_fn combine_notes,
++		     int flags)
+ {
+ 	struct object_id oid, object_oid;
+ 	unsigned short mode;
+@@ -1025,7 +1026,7 @@ void init_notes(struct notes_tree *t, const char *notes_ref,
+ 	assert(!t->initialized);
+ 
+ 	if (!notes_ref)
+-		notes_ref = to_free = default_notes_ref(the_repository);
++		notes_ref = to_free = default_notes_ref(r);
+ 	update_ref_namespace(NAMESPACE_NOTES, xstrdup(notes_ref));
+ 
+ 	if (!combine_notes)
+@@ -1034,6 +1035,7 @@ void init_notes(struct notes_tree *t, const char *notes_ref,
+ 	t->root = (struct int_node *) xcalloc(1, sizeof(struct int_node));
+ 	t->first_non_note = NULL;
+ 	t->prev_non_note = NULL;
++	t->repo = r;
+ 	t->ref = xstrdup(notes_ref);
+ 	t->update_ref = (flags & NOTES_INIT_WRITABLE) ? t->ref : NULL;
+ 	t->combine_notes = combine_notes;
+@@ -1041,15 +1043,15 @@ void init_notes(struct notes_tree *t, const char *notes_ref,
+ 	t->dirty = 0;
+ 
+ 	if (flags & NOTES_INIT_EMPTY ||
+-	    repo_get_oid_treeish(the_repository, notes_ref, &object_oid))
++	    repo_get_oid_treeish(r, notes_ref, &object_oid))
+ 		goto out;
+-	if (flags & NOTES_INIT_WRITABLE && refs_read_ref(get_main_ref_store(the_repository), notes_ref, &object_oid))
++	if (flags & NOTES_INIT_WRITABLE && refs_read_ref(get_main_ref_store(r), notes_ref, &object_oid))
+ 		die("Cannot use notes ref %s", notes_ref);
+-	if (get_tree_entry(the_repository, &object_oid, "", &oid, &mode))
++	if (get_tree_entry(r, &object_oid, "", &oid, &mode))
+ 		die("Failed to read notes tree referenced by %s (%s)",
+ 		    notes_ref, oid_to_hex(&object_oid));
+ 
+-	oidclr(&root_tree.key_oid, the_repository->hash_algo);
++	oidclr(&root_tree.key_oid, r->hash_algo);
+ 	oidcpy(&root_tree.val_oid, &oid);
+ 	load_subtree(t, &root_tree, t->root, 0);
+ 
+@@ -1057,7 +1059,8 @@ void init_notes(struct notes_tree *t, const char *notes_ref,
+ 	free(to_free);
+ }
+ 
+-struct notes_tree **load_notes_trees(struct string_list *refs, int flags)
++struct notes_tree **notes_tree_load(struct repository *r,
++				    struct string_list *refs, int flags)
+ {
+ 	struct string_list_item *item;
+ 	int counter = 0;
+@@ -1065,7 +1068,8 @@ struct notes_tree **load_notes_trees(struct string_list *refs, int flags)
+ 	ALLOC_ARRAY(trees, refs->nr + 1);
+ 	for_each_string_list_item(item, refs) {
+ 		struct notes_tree *t = xcalloc(1, sizeof(struct notes_tree));
+-		init_notes(t, item->string, combine_notes_ignore, flags);
++		notes_tree_init(t, r, item->string,
++				combine_notes_ignore, flags);
+ 		trees[counter++] = t;
+ 	}
+ 	trees[counter] = NULL;
+@@ -1136,7 +1140,8 @@ void load_display_notes(struct display_notes_opt *opt)
+ 						     item->string);
+ 	}
+ 
+-	display_notes_trees = load_notes_trees(&display_notes_refs, 0);
++	display_notes_trees = notes_tree_load(the_repository,
++					      &display_notes_refs, 0);
  	string_list_clear(&display_notes_refs, 0);
  }
  
-+static struct notes_tree *notes_tree_or_default(struct notes_tree *t)
-+{
-+	if (!t)
-+		t = &default_notes_tree;
-+	assert(t->initialized);
-+	return t;
-+}
-+
- int add_note(struct notes_tree *t, const struct object_id *object_oid,
- 		const struct object_id *note_oid, combine_notes_fn combine_notes)
- {
- 	struct leaf_node *l;
+@@ -1266,7 +1271,8 @@ void free_notes(struct notes_tree *t)
+  * Fill the given strbuf with the notes associated with the given object.
+  *
+  * If the given notes_tree structure is not initialized, it will be auto-
+- * initialized to the default value (see documentation for init_notes() above).
++ * initialized to the default value (see documentation for
++ * notes_tree_init() above).
+  * If the given notes_tree is NULL, the internal/default notes_tree will be
+  * used instead.
+  *
+@@ -1286,7 +1292,7 @@ static void format_note(struct notes_tree *t, const struct object_id *object_oid
+ 	if (!t)
+ 		t = &default_notes_tree;
+ 	if (!t->initialized)
+-		init_notes(t, NULL, NULL, 0);
++		notes_tree_init(t, the_repository, NULL, NULL, 0);
  
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 	t->dirty = 1;
- 	if (!combine_notes)
- 		combine_notes = t->combine_notes;
-@@ -1161,9 +1167,7 @@ int remove_note(struct notes_tree *t, const unsigned char *object_sha1)
- {
- 	struct leaf_node l;
+ 	oid = get_note(t, object_oid);
+ 	if (!oid)
+diff --git a/notes.h b/notes.h
+index 6dc6d7b265..f4d1e31cd8 100644
+--- a/notes.h
++++ b/notes.h
+@@ -50,6 +50,7 @@ int combine_notes_cat_sort_uniq(struct object_id *cur_oid,
+  * simultaneously.
+  */
+ extern struct notes_tree {
++	struct repository *repo;
+ 	struct int_node *root;
+ 	struct non_note *first_non_note, *prev_non_note;
+ 	char *ref;
+@@ -63,7 +64,7 @@ extern struct notes_tree {
+  * Return the default notes ref.
+  *
+  * The default notes ref is the notes ref that is used when notes_ref == NULL
+- * is passed to init_notes().
++ * is passed to notes_tree_init().
+  *
+  * This the first of the following to be defined:
+  * 1. The '--ref' option to 'git notes', if given
+@@ -100,15 +101,20 @@ char *default_notes_ref(struct repository *repo);
+  *
+  * If you pass t == NULL, the default internal notes_tree will be initialized.
+  *
++ * 'r' is the repository that this notes_tree belongs to.
++ *
+  * The combine_notes function that is passed becomes the default combine_notes
+  * function for the given notes_tree. If NULL is passed, the default
+  * combine_notes function is combine_notes_concatenate().
+  *
++ * 'flags' is a combination of the NOTES_INIT_* flags above.
++ *
+  * Precondition: The notes_tree structure is zeroed (this can be achieved with
+  * memset(t, 0, sizeof(struct notes_tree)))
+  */
+-void init_notes(struct notes_tree *t, const char *notes_ref,
+-		combine_notes_fn combine_notes, int flags);
++void notes_tree_init(struct notes_tree *t, struct repository *r,
++		     const char *notes_ref, combine_notes_fn combine_notes,
++		     int flags);
  
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 	oidread(&l.key_oid, object_sha1, the_repository->hash_algo);
- 	oidclr(&l.val_oid, the_repository->hash_algo);
- 	note_tree_remove(t, t->root, 0, &l);
-@@ -1178,9 +1182,7 @@ const struct object_id *get_note(struct notes_tree *t,
- {
- 	struct leaf_node *found;
+ /*
+  * Add the given note object to the given notes_tree structure
+@@ -319,7 +325,8 @@ void format_display_notes(const struct object_id *object_oid,
+  * Load the notes tree from each ref listed in 'refs'.  The output is
+  * an array of notes_tree*, terminated by a NULL.
+  */
+-struct notes_tree **load_notes_trees(struct string_list *refs, int flags);
++struct notes_tree **notes_tree_load(struct repository *r,
++				    struct string_list *refs, int flags);
  
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 	found = note_tree_find(t, t->root, 0, oid->hash);
- 	return found ? &found->val_oid : NULL;
- }
-@@ -1188,9 +1190,7 @@ const struct object_id *get_note(struct notes_tree *t,
- int for_each_note(struct notes_tree *t, int flags, each_note_fn fn,
- 		void *cb_data)
- {
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 	return for_each_note_helper(t, t->root, 0, 0, flags, fn, cb_data);
- }
- 
-@@ -1201,9 +1201,7 @@ int write_notes_tree(struct notes_tree *t, struct object_id *result)
- 	int ret;
- 	int flags;
- 
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 
- 	/* Prepare for traversal of current notes tree */
- 	root.next = NULL; /* last forward entry in list is grounded */
-@@ -1229,9 +1227,7 @@ void prune_notes(struct notes_tree *t, int flags)
- {
- 	struct note_delete_list *l = NULL;
- 
--	if (!t)
--		t = &default_notes_tree;
--	assert(t->initialized);
-+	t = notes_tree_or_default(t);
- 
- 	for_each_note(t, 0, prune_notes_helper, &l);
- 
+ /*
+  * Add all refs that match 'glob' to the 'list'.
 -- 
 2.56.0
 
