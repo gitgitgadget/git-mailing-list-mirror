@@ -1,91 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264873;
-	b=u0C66/NeidnVpprUULpZyydyuZ/GGvJU9To9uDjTjeSEIk1o/qqQbNnDDAE+NS98chBc
-	 YkeJApReOw8g7ca+q3JDAc+K2i+2VHAQb0ldmWDKbpIisfQ9Gcf6n0D5mN3ojl5PeTTXJ
-	 9luCeFkJp9wkRHy/XUcTBWscf6tqiaDoQj+QCGlBeDrlt8AJNSipw8g3dJcH7S5PAnUjl
-	 NkZDAIcJfW7ziEGMPLjuel7aID/5OAflun6ZbB2yXhxyLhnIQiSiSqGZdmOS8S0C0uJiZ
-	 cvomGeRU1Ny5cTEkXYVrQsaYeCS419h+XY75Fk/raODhnBY/UgVOL32sMjNryVSMhVw==
+	t=1797264874;
+	b=HECDa67s1xfEvCDhdEJOaCYvgD1kA4zcY/VPoyzfRS2G/Eqg796Gv4fzC1L23VSseLyr
+	 djAq3dK8avQrn85njJDpgOCKEj3HFlCfT8HfhV+1eDAp/FEJouA7CdS3slULE99HrVUKy
+	 0IeZvkofQJpK4U6vMDZwb5q29rd90czAtptgMZGbOxRCwd+s8S4b3RsjSqdyZJG/vWhlM
+	 Oga8BwSY46G7uTYGVadqba6QuA5be3mYKK15XytKUSqOW3L+D26BRsDaqB/M15RtSaqrF
+	 OxZgRoLqvkRPHp3SMsY6xhyilAcF3dBL6LguYzZMrFy6yXrswgIRhasSmI6Y/s4Yu5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=LvwJ1JlZnPVz0HOiIuM1V9sdnu0OY/kPPBzyliVNb8c=;
-	b=ppFYE6sUXs5SSKCgR+V2WEUSG9IC+3CLEBogSK0NEG5iZB5nRXl3e0wB+HkUbVewkM9m
-	 LLsBx4fAdo7jY4INnlZLGMfMK2WS3+C13mW8h+UexMYwz60XeAsboDep/GuDxWTq37hpj
-	 UUNPRzjjxulyebM+ZvKtw/Oon2py5NOyUqKBkfDmjliZgb9O0Wq1uX1PWxSZmGOE1cpzG
-	 9YP2hrOms6uaHO/P7tBg6zq5DssoqYjnyE0laP0ztAkjt8HA/ypBdYnElEZBQ1A3Cw09D
-	 5t/ttibnQzb5OpgnMkt6X3dBwuFD/suBy6No2RmNv+/OEBakE5gfE1F/pfZtGDWJ6cA==
+	bh=13xIctRZeT49dyhzqAf4tq1eh92ZxWgtvBhJ8x/m/2E=;
+	b=g1zXg9YIVTaki82pnvWyvpQ71ItYHBVVHWyhwb1MSSbtXZ0Aubzs0p7meUT5/23u3na9
+	 fh3MNhe4WGpU/tliLXfSZw2ylRRFZAUfvGvNSQw4HsZPeEUwoaXpUC/fjh3UONdNovEuN
+	 h+TwJyCZ2QFVPSLkTB4YnJ/fCHjqi3DTMA6ro2THRgPNPvbCK9SRLuYgvQxW7pPHTAz8o
+	 4FG44vqPGbEH9RaaU/btwFXR+1lwxaytQK+E0Q9Jesklp7bR2KXh8dng6eHVc7W5L8oYR
+	 uSTtxG+bvD4D9CJsCgXUkIQ1cuMN1eyTTlx8udi9BxqIMFPvGVE75tqpH/PDMozeiDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xGoqH2K;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwKHQQm8;
 	arc=none smtp.remote-ip=209.85.216.49
 Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AFF606A32C
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AFF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C42606A33E
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C42606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xGoqH2K
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso149474a91.1
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 08:14:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwKHQQm8
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b92bf1fcc6so62058a91.2
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 08:14:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797264872; x=1797869672; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797264873; x=1797869673; darn=vger.kernel.org;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=LvwJ1JlZnPVz0HOiIuM1V9sdnu0OY/kPPBzyliVNb8c=;
-        b=0xGoqH2KDMHLDu2o2IH4oNS02nPSxs+sdzhuWZfFyumL5FtCaGv0DOK3vsb1R/H1JE
-         uAzt76B+ADZjbBVEyKaiIeFwg1qhYV7ilSWQ2+fhQGSLkAX8qqi60YFYcP+5qy2hoFqn
-         MhPZs7dWwh5oyIvKuvuhg06ujZg6c06QlEiRx4mwB8VIYbetS59u/RkzA3U1/PgXQhPt
-         Ab0sg8xmH3tOfHEQAmlYJ26K8jpvAyYPqvHFNYoofRNMtoVePO3OYAVHx3lSOlMLhl0W
-         MzRuW2DmvYoj/OMZYz4Nv9R3IT9mabchqGehVGTDeFn3v6/3h98tbwgi2BIW9r0oMJwh
-         dIzw==
+        bh=13xIctRZeT49dyhzqAf4tq1eh92ZxWgtvBhJ8x/m/2E=;
+        b=BwKHQQm88bfZ1TqvX0i7B0MpoVs1ET5wmeGUe++Bkp/v/wb5gdVZwf92DU8pT06EDz
+         Xn8u4NaYCaVcBH+Dx+iQUY55QIANMt5RSCXkaHxYpR1gFVfn9NBAyU0D5Y60HlJMyPgs
+         IVsHpm5bSBkvSXVlPxpBXpldCFDndr310xTuVETP9l28LGCeV02p+zdmry+BPdpoQC1d
+         HK6Sf9M5XQtev6jHTm8IF/1338sUf4HhQZzyaRBjeyMc9aJXQJl18ou+JNkNo7HWzGm0
+         HpMolI1BP2iPl6Ep4CQZDwgJchjKQOq7v+XU/sN1b5YBJ0r+DMXjGKZzyGumBDk/6MB2
+         6o3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264872; x=1797869672;
+        d=1e100.net; s=20260707; t=1797264873; x=1797869673;
         h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LvwJ1JlZnPVz0HOiIuM1V9sdnu0OY/kPPBzyliVNb8c=;
-        b=OwHvhPFWGQyjjmaqIBlYyBu96NfdEQ4J8l2dLxWnZv1jaGLVgFvlgmOZ2O2ol9Ae7m
-         yghVXfgKs35I/dR4gKT3eUEl354gZ75op4aSW3ZuNCpsoHjmkyP4htY4NiT2EwhAjply
-         mCyZcG++DXeFgZfEX/1JX0bC+5xGwaiTBlABjrKmSB7eN+r07kJ9nDM8W2MEIc9qvSqQ
-         UnH0Lu8uvVObhLiaWxs3pKQU0TkSFdiU2lMPIkkVacnIkbhK7GmI2lnFl2WlQI6Cs8ki
-         jmPUbZpTFzvKDG14/lx+FxH3t/HGulZX+BFmntHBla4QQJH3P4wNwQBm6MKdIHUfqddM
-         nREQ==
-X-Gm-Message-State: AB4q+uFWqKZz6/o0sEK7fZRvx2TyHs+RVaWe5bhoJMwW0/+sctuaFqW7
-	3yIz6NdJKqZ6CTLDn4TbHoKygHlMPAfrm+uKu7sRytz1Px84E1i2asg+DiA89A==
-X-Gm-Gg: AZFdTZfqqGPkntTytgAWnT3KQOop8Wk32nONoSjtz7ex2BXmBaxf6s/NIqTS54FzvPw
-	l5J8fdpI2KOexAn/5Yihi/O3KoZE/5TNaFOKvPLRcJQmzagiREQ8zdnFURCqvYaUK74k9k6ex1s
-	kw27vEOzxgGy0Kkgyfa54eB7nZyjR5puDINeJA1DUtE8+NS3JlULF8nItZg/HAyFS3wo6lXgufW
-	aO5tm0MGzKCZKyzNyzKl7wljAkduoJC0N/Ob1fZ9fASRp/CwTAcX6aMWvnL6x/8BrTNdv+qWqqz
-	XGeeAHN3XvUqIOkdKO1YK6jhzRlAuDW7y5z2jKkmUqku5qyt2Ro/ZV2/eUadilBoT6M7zjqzSva
-	7Ie47kFQvDIhg0xIy30GG/s11KhclqrwpARcAAdxSV9rLgx45OzoDZoNdFDjybFEF8PXPlN1f9R
-	O6LC/5qr3cGHATZvoY+zrFK6ahAYfghaM9pLE/zUE7t/yVPcZWklQGvyidRSnrvLyIaLRZdmNDH
-	XTEx6O9tDjAvaaClAiEYX/jpADZyj1vKPT335ReqH9Bw6SZe+7Wv9YYWDSWS2rt/66swe9rMyHb
-	qjEIqSx4ZAn15QV+X3M4b8vSYG6ycgMGjsE3mOgIiBp3exlpjdAn2AW8fZL0xot+zwmZ7nAs+ML
-	xTvGoZds=
-X-Received: by 2002:a17:90b:3fc7:b0:3a0:e568:ed63 with SMTP id 98e67ed59e1d1-3b92b2d338bmr375998a91.8.1797264871932;
-        Mon, 14 Dec 2026 08:14:31 -0800 (PST)
+        bh=13xIctRZeT49dyhzqAf4tq1eh92ZxWgtvBhJ8x/m/2E=;
+        b=CDNZ9aUEaGwx/HwP0dzsi/csmbhtOdXECTr0t31qwF8F70e/e0UyGm7Rb1yqWyRdUk
+         /iS98TNVFT645JUEyrnGdVvp5zvyCQVdsfmxMSS9lMcRAsUB7+OjnCmT1bV1J14XlLLf
+         50tBalLHhkzt7OCENbIEY+gwBx9HKt/Z8Ld06C3Vvp0vgnepN//7jpxfjH52NbMjO3NM
+         7szPd+mFJeURqReg3i6dkeZdFi25px9EF4sM0Oev+VOnnj72tElpDbilHixBfPHsNoQ3
+         b2ds6qOUmSLssUj6xcVNFsz7X5hbYhU1fLt1HEWX4+ud6Evn2X88WZ0P9YuDAJD4IJ2L
+         zvdg==
+X-Gm-Message-State: AB4q+uGyxQzHZwf9M5Fl2O1JxR7wtNVpGT4O4h3h+YdU9/pVUXQYVE9s
+	6R51h9JMh14dx2IZK3DW9Xk9MchbmwfIk9ib2EOqxLJHsFi7b4N5KyjPDVfY5Q==
+X-Gm-Gg: AZFdTZcVk+S3plk89AexG+zCv1wSszqILlX2KYo6tMnHP4DxV4djxxjbSrcdgA/E3ru
+	/M6Dd68NFNSubWa52wvghwnv2v3nHgBU13zm7AbkjMQOICqDDdn4VFsk1AZ13ue859WQ99RaO/9
+	5a0CI55M5jQjx0GNAVRD06aL4QTciAG9IZR3O2ghonEoeLG65BOhW+kvyulZleL2w0DhJG3/Yhi
+	WlZ27cv+nVhdYlTbwnjTKK/emRRn1nV0E9QMuy1yGO8Ki8nEhXfud6fPHGqNwjmZjjHyODxyI1F
+	BC9rQlR14sWFJyfq1ennTCqROrAx/+Tg6+Op+8GwzqE55FBinWyq6EhF8jiC+yzdTR2z6BZc6qH
+	bgzRof7cxTb0hci1akUMWIHOHkfRHQmMr/ZSRSIur7si/xoiyCf6iZmx3VuQDiC11MsUxk0s4JX
+	5I4pYSpsEdMPTaisiKRlLG8Ps03fE1DQ79nWPivVNbCFVlgGbcHU/NK+DPx/KCUV+S4Vh4SZoPq
+	HNZ1PkN33a1OfrVFJSDMkgoT0pgHFzgSpvRtziASpd2OilT/dMiO1SM+sxYiual2sPHCXgelW+s
+	j+WC7TGq/dD4fS+GTOJdafvXrU7jF2YFz4OQnjBg3AZ0SP6GnRjipWaAFVAZdRDN9TbS2NF2bh2
+	MxfjTGw==
+X-Received: by 2002:a17:90a:dfce:b0:3b5:4162:368e with SMTP id 98e67ed59e1d1-3b8e9fd4728mr4638308a91.25.1797264872973;
+        Mon, 14 Dec 2026 08:14:32 -0800 (PST)
 Received: from [127.0.0.1] (ec2-3-42-157-91.us-west-2.compute.amazonaws.com. [3.42.157.91])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2e6fsm48160915ad.33.2026.12.14.08.14.31
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff814sm4010607b3a.8.2026.12.14.08.14.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:14:31 -0800 (PST)
-Message-Id: <7c7f66507823dba76ec705bf8d9020cd3608f427.1797264867.git.gitgitgadget@gmail.com>
+        Mon, 14 Dec 2026 08:14:32 -0800 (PST)
+Message-Id: <e835db8482c7dd9527274a1fa9978ce3e98ae3e3.1797264867.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
 References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
 From: "=?UTF-8?q?Patrick=20L=C3=BChne?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 14 Dec 2026 16:14:26 +0000
-Subject: [PATCH 2/3] t5324: demonstrate wrong parent edges after merging
- layers
+Date: Mon, 14 Dec 2026 16:14:27 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?commit-graph:=20don=E2=80=99t=20write=20sta?=
+ =?UTF-8?q?le=20parent=20positions=20when=20merging=20layers?=
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -108,137 +108,89 @@ Cc: Derrick Stolee <stolee@gmail.com>,
 
 From: =?UTF-8?q?Patrick=20L=C3=BChne?= <patrick@luehne.de>
 
-When git commit-graph write --split merges a layer that lists a commit
-whose object cannot be found and retains the base layers below it, the
-write might succeed but silently record a child with an incorrect parent
-in the new layer. git commit-graph verify would then report
+When git commit-graph write --split merges layers, merge_commit_graph()
+only keeps the commits it can look up. If a parent commit temporarily
+cannot be looked up, this can cause it to be dropped while its children
+are kept. If this happens, the dropped parent’s position is cached by
+insert_parent_or_die() when handling the children, but this position is
+relative to the existing chain.
 
-  commit-graph parent for <child> is <other commit> != <parent>
+Later on, write_graph_chunk_data() and write_graph_chunk_extra_edges()
+write the children but fail to find their parent among the commits being
+written. They then read the parent’s cached position using
+find_commit_pos_in_graph(). However, this relative position only still
+refers to the intended commit if the layers of the existing chain up to
+the parent are not being rewritten. Otherwise, this position now belongs
+to the new layer, pointing at a completely different commit than
+intended, and the children are written with that wrong parent.
 
-Later writes reuse the incorrect parent edge, meaning that the mistake
-is carried forward and the new commit graph is broken as well.
+Reject cached positions if they fall outside the layers being retained.
+If this happens, fail with an error without touching the existing chain.
+This makes all three variants of the test added in the previous commit
+succeed.
 
-Such a situation was discussed on the mailing list in 2020 [1], but the
-assumption was that the write would fail either way. However, if the
-merge keeps existing base layers, Git resolves the cached commit graph
-position of a commit in the existing chain against the new chain, where
-it generally points to a completely different commit. In this case, the
-merge does not fail but silently continues and writes a wrong parent
-edge.
-
-We observed this issue at GitHub several times, presumably triggered by
-the race condition described in the previous commit. The wrong parent
-edges sometimes formed cycles, which later crashed the multi-pack-index
-bitmap writer. Wrong parent edges that don’t form a cycle can silently
-give wrong answers to queries such as git branch --contains.
-
-Add three variants of a test that demonstrates the issue and mark them
-as known breakages, which the next commit fixes. The test creates a
-commit graph layer with commits meeting the necessary preconditions (see
-prepare_layer_with_missing_parent()) on top of a base layer, removes the
-object of one of the commits in that layer, and then merges the layer,
-keeping the base layer. It then checks that the write fails, that the
-existing chain is left untouched, and that the child still has its
-correct parents. The three variants of the test cover the removed commit
-being the child’s first, second, or third parent, as the parent edge is
-written by a different code path in each case.
-
-[1] https://lore.kernel.org/git/20200327084248.GA607390@coredump.intra.peff.net/
+With bb5da75d61 (commit: use commit graph in
+`lookup_commit_reference_gently()`, 2026-02-16), merge_commit_graph()
+may keep such a commit in some cases, but the write would later fail
+with a different error (“unable to parse commit”). Even then, this
+doesn’t solve the issue because the commit can still be dropped, causing
+its children to be written with a wrong parent. Specifically, this
+happens if none of the commit’s children has been read from the commit
+graph when merge_commit_graph() reaches it, for example because the
+children are neither ref tips nor parents of new commits.
 
 Signed-off-by: Patrick Lühne <patrick@luehne.de>
 ---
- t/t5324-split-commit-graph.sh | 68 +++++++++++++++++++++++++++++++----
- 1 file changed, 62 insertions(+), 6 deletions(-)
+ commit-graph.c                | 9 ++++++---
+ t/t5324-split-commit-graph.sh | 2 +-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
+diff --git a/commit-graph.c b/commit-graph.c
+index 8089229ac0..b924b80b60 100644
+--- a/commit-graph.c
++++ b/commit-graph.c
+@@ -1250,7 +1250,8 @@ static int write_graph_chunk_data(struct hashfile *f,
+ 				uint32_t pos;
+ 				if (find_commit_pos_in_graph(parent->item,
+ 							     ctx->new_base_graph,
+-							     &pos))
++							     &pos) &&
++				    pos < ctx->new_num_commits_in_base)
+ 					edge_value = pos;
+ 			}
+ 
+@@ -1281,7 +1282,8 @@ static int write_graph_chunk_data(struct hashfile *f,
+ 				uint32_t pos;
+ 				if (find_commit_pos_in_graph(parent->item,
+ 							     ctx->new_base_graph,
+-							     &pos))
++							     &pos) &&
++				    pos < ctx->new_num_commits_in_base)
+ 					edge_value = pos;
+ 			}
+ 
+@@ -1425,7 +1427,8 @@ static int write_graph_chunk_extra_edges(struct hashfile *f,
+ 				uint32_t pos;
+ 				if (find_commit_pos_in_graph(parent->item,
+ 							     ctx->new_base_graph,
+-							     &pos))
++							     &pos) &&
++				    pos < ctx->new_num_commits_in_base)
+ 					edge_value = pos;
+ 			}
+ 
 diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
-index ac0b0de667..dc0e8f6945 100755
+index dc0e8f6945..4ae45e380d 100755
 --- a/t/t5324-split-commit-graph.sh
 +++ b/t/t5324-split-commit-graph.sh
-@@ -766,17 +766,23 @@ test_expect_success 'temporary graph layer is discarded upon failure' '
- '
+@@ -815,7 +815,7 @@ test_expect_success 'merging all layers fails gracefully if a commit is missing'
  
- # Create commit X and its child Y and write them as a new commit-graph
--# layer to trigger the problematic layer merges below. The merge must
--# reach X before Y because reading Y first would cause X to be loaded as
--# well and not dropped. To ensure that, separate Y from the new commits
--# by a child Z, avoid tags, and generate X and Y until the object ID of
--# X sorts before that of Y.
-+# layer to trigger the problematic layer merges below. Any commits passed
-+# as arguments are added as parents of Y before X, making Y a merge
-+# commit. The layer merge must reach X before Y because reading Y first
-+# would cause X to be loaded as well and not dropped. To ensure that,
-+# separate Y from the new commits by a child Z, avoid tags, and generate
-+# X and Y until the object ID of X sorts before that of Y.
- prepare_layer_with_missing_parent () {
-+	local other_parents= &&
-+	for parent in "$@"
-+	do
-+		other_parents="$other_parents -p $parent"
-+	done &&
- 	i=0 &&
- 	while true
- 	do
- 		X=$(git commit-tree -p HEAD -m X$i HEAD^{tree}) &&
--		Y=$(git commit-tree -p $X -m Y$i HEAD^{tree}) || return 1
-+		Y=$(git commit-tree $other_parents -p $X -m Y$i HEAD^{tree}) || return 1
- 		printf "%s\n" $X $Y | sort -c 2>/dev/null && break
- 		i=$((i + 1))
- 	done &&
-@@ -807,4 +813,54 @@ test_expect_success 'merging all layers fails gracefully if a commit is missing'
- 	)
- '
- 
-+test_merge_with_missing_parent () {
-+	local which_parent="$1" other_parents="$2" &&
-+	test_expect_failure "merging a layer does not write a wrong $which_parent if a commit is missing" '
-+		test_when_finished rm -rf merge-missing-parent &&
-+		git init merge-missing-parent &&
-+		(
-+			cd merge-missing-parent &&
-+
-+			# Create a base layer too large to be merged below.
-+			test_commit_bulk 20 &&
-+			git commit-graph write --reachable --split &&
-+
-+			# Write the second layer and keep a copy of the original
-+			# chain and the parents of commit Y to check that the
-+			# failing write leaves them untouched.
-+			git rev-parse $other_parents >expect &&
-+			prepare_layer_with_missing_parent $other_parents &&
-+			echo $X >>expect &&
-+			test_line_count = 2 $graphdir/commit-graph-chain &&
-+			cp $graphdir/commit-graph-chain chain.before &&
-+
-+			# Delete the object of commit X, even though the commit
-+			# graph still points to it.
-+			rm $objdir/$(test_oid_to_path $X) &&
-+
-+			# Add two commits, just enough for the second layer to
-+			# be merged into a new one, not touching the base layer.
-+			test_commit_bulk 2 &&
-+
-+			# Commit X cannot be written as its object is missing,
-+			# so the write must fail instead of silently recording a
-+			# wrong parent for commit Y.
-+			test_must_fail git commit-graph write --reachable --split 2>err &&
-+			test_grep "missing parent $X for commit $Y" err &&
-+			test_path_is_missing $graphdir/commit-graph-chain.lock &&
-+			test_cmp chain.before $graphdir/commit-graph-chain &&
-+
-+			# The commit graph must still declare the original
-+			# parents of commit Y, including commit X.
-+			git log -1 --format=%P $Y >parents &&
-+			tr " " "\\n" <parents >actual &&
-+			test_cmp expect actual
-+		)
-+	'
-+}
-+
-+test_merge_with_missing_parent "first parent" ""
-+test_merge_with_missing_parent "second parent" "HEAD~1"
-+test_merge_with_missing_parent "third parent" "HEAD~1 HEAD~2"
-+
- test_done
+ test_merge_with_missing_parent () {
+ 	local which_parent="$1" other_parents="$2" &&
+-	test_expect_failure "merging a layer does not write a wrong $which_parent if a commit is missing" '
++	test_expect_success "merging a layer does not write a wrong $which_parent if a commit is missing" '
+ 		test_when_finished rm -rf merge-missing-parent &&
+ 		git init merge-missing-parent &&
+ 		(
 -- 
 gitgitgadget
-
