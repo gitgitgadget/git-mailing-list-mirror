@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241517;
-	b=4k2RNjHx/zl8e4S60tVcwe7A+awQ4ic6qSePRtvuBE4oO/R5CDW5Si2qBc7h9xZeDZxk
-	 f30uIT4sSCUz5kdtK8Lb18zW6YYjhArB+Llqf0I//pUAPeRXBFHH3fwh5I8E7UtM8Uw5d
-	 cddtwV3GMYBsRVA1gj3x5GsVQHUd26R8w17ucrGln+MyI5uXd3GnQoaTzs2vrDXUxm1WQ
-	 Sngg5N5IZ+IY5RbpMJc8r6jjn4rWojkjVJJokT9UDCeZNenEMDziIhPcJVMBLNcFZZP8y
-	 3T1WA29g2hO3k58UlUiPVPu7mHOvot1qw80UlpaBnnW12TLHRDJ3T99pnpQmEAfvm5w==
+	t=1797241525;
+	b=qOe/DrFkLKQGn+K0wZP7loggeLmw1uutiZvWfJW7V8JLrYcO4URcMgdkIGZzc+C2I1qd
+	 UaDAJwbX0f/A2ZH3U0AgI0XlP5pMuOuxsR9csUOgiaUlTeAiTAV35UcBNTHYo4KucMBRu
+	 h+vo9lK96Guxm2SCPvgyIkLb1UN5Ypmx4QXTn/ay2dFQ3pU0tp/s0W1j3CI6tGnPd99Y2
+	 39JJBrspZGNr1Tmvo+bsKfU/kKlmzMK0q3gxu2XlQhx4an0Ka7rIuDu7zbpYLTiyb4EKs
+	 Uy1cZM/ChJhppfhU3cAGxtrPDeNNu9pAfOj5p5gZqXs8udx41FgemN6XHCofSjDG7Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241525;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/00sMhYQhtTwTq4u8kE5QwA60vYWHmuF5jNWKziCUJ0=;
-	b=slhS1fmBGZX4SGgtCVCcS8FUmLwnF07JJjdkm8YtXjmDq4w/Tbb8TrayxXYF8k9wmL5G
-	 9r+l3UbsUbMfMrmU4E91Z6q2++SrVaWT/T9sBhCHrg4AFlZoGsdWJxtcX3VFN+AH4esRf
-	 jXMhqJmpSutA1bMugU6cXY4yupeo5tatthyTDHWcPapx/sE8VQd9rMSlkLwnU4msufL3N
-	 JLecxFF0U24E97CzTak03I1ov7h4+5psxw9GicAtQGkD6Tm2SW4y1SxuHqd1gBSY5uF5H
-	 8AQo2Kkig/D2HE7gZFWaKsiGG2cxIGecQ5a3JMgQVPt3mmGyaZyMy8/Vii5wKL1ZcVg==
+	bh=F1TDLX9i4+qYOLKGWKUTEDcaw1D9gVlPHPYTi2eEnKQ=;
+	b=vKe6UIS2yM59ypHgnC5jMzc109ErDrnsR2ofxaGZQyOK8uGFhHbLZHWVs8UzuyYuzobp
+	 5TwEshF3VYPdG4H1GvgwKdIlXySXsbEea6ap3BlERDdTJvDa+TtnuBScCtRb7mF6hpUZ4
+	 WHJY4kdtYXyyCu7d/nSAaFiKVy4bgS8ObPGwoWRqWB0kDKc2vlNPrfER6riwRgbxystbX
+	 bLz4C7taUlenBm0q9Cpj4h3Su+y0mkjmVbTHRgD/QKrE06eMzgiMUriEwYs/ep30Xcy/R
+	 ew/x94JaMf62AY/1Bk+hbyvXzuZHJ/daZaWUaLC2shq+gPkDbbUR7Sydv+3jby+LE6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=hMDGtwie;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OX7hjxKw;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=JExQ6+se;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GcbeA0PV;
 	arc=none smtp.remote-ip=103.168.172.155
 Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE44E606A329
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE44E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B00B606A32C
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B00B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=hMDGtwie;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OX7hjxKw
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=JExQ6+se;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GcbeA0PV
 Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E733514001B5
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 04:45:15 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id D293C14001A8
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 04:45:23 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 04:45:15 -0500
+  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 04:45:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797241515; x=1797327915; bh=/00sMhYQht
-	TwTq4u8kE5QwA60vYWHmuF5jNWKziCUJ0=; b=hMDGtwie9eM+Qm9PHR4COA3sIj
-	GoMKGDihys1Qc8mZywrZhNW4c501TiFwaUD+KgSae/SW9n4CwZEGIvSzKai/H3gy
-	NrFsvknUBEdpmTzgWSNZLxJaFISdF9YdiZyh7nU1AGFrcQ0CTcq05SHnb5K5vsuQ
-	9H1K2hztsezPP87EXIw27GbCro4YMmXAInbIbWj01LnNXrj5OA0PvgmsbHuLQHxH
-	sYgJIWmDh2doqR8Uw5QK08XizMFaSTwbElJcG2k7jQZ+sb21FM1coZQQSzXKlCnK
-	7U4p4YgFZS6Cnk2qR1KOdQZvxx1uOs1J0C0QDr3/NkmC4ni74ubcoybJfwTQ==
+	:subject:to:to; s=fm1; t=1797241523; x=1797327923; bh=F1TDLX9i4+
+	qYOLKGWKUTEDcaw1D9gVlPHPYTi2eEnKQ=; b=JExQ6+se9YldBk9K24sZL0FfR1
+	WV0hhghnJmXzMN4sRYa9G+HDpXS13GOC/W7p+JLZEhzmQxvp55+6FRf6EHV6pfeg
+	wu91FIcHYWrlwYiMg5cdxnv8ZKPX9JTIq91PQmlIVZolriTOZpW0NCmB14kIfCiH
+	bAvdaZc8ZCkP6ZzJqDiFBZUiaBTPwrPcdWtQ2kAn/mfwq+NfncXdsAJQNx3U+vam
+	pMnBN2hivtvb6q7q504x6iw04rLovpHcV4ems0Nzl5Faz04ITE9LNGPoVgIz5E+X
+	BryeEG8xJ0A9xzTOItbknT0kDvfXBVzNLAp3EGIvrsVFtHeQaDdICL7rN+cw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797241515; x=1797327915; bh=/00sMhYQhtTwTq4u8kE5QwA60vYWHmuF5jN
-	WKziCUJ0=; b=OX7hjxKwZG0h7/M6VZkaYSmlnvhOo2zrfxvbYEo4e1/DHQL8JUK
-	HpeEzd5jxSm9flifSEchefwc7zslRYcpONN90OX7MEaUAOc3ftOewdYuo+kgYyy0
-	FSf5wAKun/9QhreHFX3J7nThEPURd8UQt3MKyIxdTBqXnjcpTP70UEISNm1bs9QW
-	rjg3mwldWNGd6HTHDh+vwYaH1r8YdaJTkvNBEDMt4CsokX8R+oBbM8QuknicTr1H
-	V4vsl+gWugihp5ikllZJ0vTbyXy7q+oeUdyvKyBfkh7Y0saSWx2Ic6wxDJwTyKVC
-	PLqmYgRbFLsMRighkgPX3Vtd9n4T5u/MnrA==
+	1797241523; x=1797327923; bh=F1TDLX9i4+qYOLKGWKUTEDcaw1D9gVlPHPY
+	Ti2eEnKQ=; b=GcbeA0PV/ZWFxohBhZ0ROTyJNJEUIyOaJcpal0f6/eynjpDVFwa
+	xPXr0hDMxEe7et+JPNTcckU5MISkxVCoiceTC28dcDAHDp/+GhVHrflIUKcLVHKY
+	19s1O2qOLnMRExm9YihmVwbme4RZZpPvgc4+PwX6J0MSttm7yr1sMGoyFrl4t+va
+	pPxHMM5gSbwLAFckJeFoTvWqLmm8x05ypQyX+Q8t3a8MLKpb/6o3h5KVHej3Vkga
+	nCdTu1rW0sKvzadN3KZ/mc7qdz7fynb/l7KbCTaijS5YM10QFKKK1VkL7t25YPB4
+	H/bsUNfk4Wp+rfUGa5TbnELzCLmMUrSGfBw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797241515; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797241523; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:TpB+V93AHCqqe0gk3B3tZOd+jh/V039ItWit8PNz3Nlornk
-	Wywvf+UOqyc6YCcvN3ncc7y7Zxs5vAMv7zB/L8fgpkEqBR0c45sedqQz6dqarwJs
-	OS61kKPxySZMk/KnMRQWCoNhzSdI04mDVMQNBJMBQphyvY6MNMCs//I1v7b7b+W2
-	o105y8ERdBwC7kEf94BY7Y0Xc3UiEr3UiWIXKAOM1uHlXRuKwcL1EqXqa5i+pDKh
-	fd3CD/WMbJ+jcoWF3Gj5ijSgUs2TG152Vx/3GXCR37RrSxerRXGICM8Mwn4tOawd
-	8rZ53lAEPdDUhk6fAhtSitieQ0BnYlUfXRbgAuA==;
+	s=fm1:rsa-sha256:bb42ZcHmhHjwX78vg3wIVAlUGmsOWxRJ9+yhlWzbtS4FZmT
+	wUTpuOdk8zvPrml02pOkKgY0rMvlSDrcQVSLQfLWCh54UDhu/wOO+Z8PnONuNwlV
+	+NNNAn11DLqcWnbL5Fv55IxiRSpcgenq1ONqmUpA+CprkmMtieVZqNPBh1F9Q+7z
+	D7llwUsTNfX2HB66BIRKIsqIvah2NbxCXlfKkqCCuJF1MOgd5A7FXG77pNUNuuFT
+	bmo1shd2lgUSJfynDxy/DBUPoBjvvZlT7AC8mfrLlbdTYmK1F11JBzjkpqFIxa90
+	OsDsYR8X/uWc757rzorkKlXXLIYxhwfMyU2O49Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:zvcLJiZ2yyAUHlmVyiezJQUOistmTpu/UNlhCF2oLTY=:4n9cK7gJ3droZ35l5srrmlIenF1t5qGjw4qJRKkgwVc=;
-X-ME-Sender: <xms:q7ofa7jgRx8Kw09jzEAEOovamgFJ2lRv3vFem7QrEA1J4Aw8MvBvOA>
-    <xme:q7ofa6ne09G6j73VxK8LlTz-j9tvcLzfSRcQfvlnycb17Qg5qxLogPJnZVw7sLTCm
-    iksTCw2I1oe4CKT6fgzxMmac9LOKjp4N1k_rYRxa8ONczOn5bTIOYg>
-X-ME-Received: <xmr:q7ofa-t4KwoAZ4VbPmG_Gn6J7gBu2vqFSdkZLbsxV-WXJSuR_RgTUg>
-X-ME-Proxy-Cause: dmFkZTGRRzXF4ypVoFrZbntYWotD+lE+cOYf61wiw99GMWnTitzPSUidPJASMoaEd52pyn
-    RhFcGNpuiOIAicQT1xK0J01uB+TgPUlEPIpQjc1aORZY2XZfk5YDNY/leX2A3xeWpOG3NK
-    Oh8xy5R7+AhKcdtBfIubHj4bLRnyUk2zyLIkSrkQQ3rsSujC9HST8e1tabUWMdNuJNc2XA
-    1nzrR5eWupn21Ckbqp4zNKR+KghjpcfsJK3ZzlhuqInCDqMgyN1OYlkENi58cbxRTUGe/c
-    yuIqU29ErCdQN8PeKzYe7uC+wHJs4VWZcb7Y0rbwdkzs3DC8MSJWtOip9s8rq8Z//FscR6
-    IFx81w5z1uHyXX4MVJRyO+1R13BafSy1V408iZWT6LPkbfPV15tAvmSAHMUcHAuo1sPRO7
-    t+ybSreJwOygcibjzpjIZ2cJdAez2qnB/c8IM+iWphxlhd6G0WNYieTYbutaO0rqsc4iqg
-    9V2SNiVjxMVYLcx0+q1K4HrQQU4alOSTC+ADG/MUce+ivYM3ikah6crLfcMTLQH9FpMjhN
-    mULL8DTXcagq11IalZk6bg9kv7iTo8eHsW1rUhLx1j65T0Uebiv3Mfnn24JUlT9fYo7HsI
-    z+sEQxzWInFquRUHorNYYgMMEhcGYh1iXvHlgLX1Zo5xM73tzRivoGXwz3iA
-X-ME-Proxy: <xmx:q7ofa4ZTVrPY27gr_DLQF_KT_MMpEpuIRZich0JmMGPu7bw72Uzn6g>
-    <xmx:q7ofa-Aj1J9EP_yRAeu3X1Z7poWKaceazH7NJSqwZ3S0jOSFYAhFMg>
-    <xmx:q7ofa488sAli8wI-xzFeLAbhOWI8LzBqY4jaAWsIrb3cfREmFDgcWg>
-    <xmx:q7ofayQ_TRVmp5ZCNRCTNHuwDJKxNAAxE9KTLYuky3HRBlfLq0JKKA>
-    <xmx:q7ofa9n3vATRRiLyKBr_ADqqQIc2-7yzyDmFHe1okYSjYNK4haC04eq7>
+Message-Instance: m=1; h=sha256:J9a4iU+Co7xeLM1l9tlzUv34eN0oY34jdqlYbyI+2dg=:HoU1jyAdFy9/0eMZpuaJc6e1gcuUEP+HGTZ9kPHei1g=;
+X-ME-Sender: <xms:s7ofa0ZF_lmOv8k3YqekTGk38Uq4fS1ujSt3hlOp1gdWjcHPt8PgIg>
+    <xme:s7ofax9DvIaFVqsH6W0-_OrehH7N4uWrk6D3j2jPll5rrzplJqR6wlLmpnEIimLmk
+    uqOqmwHz7ktKITkCfPK2mrXYWmhRkZdoMK2OZ429becQZ8xnZ3bMg>
+X-ME-Received: <xmr:s7ofaylDKMwpC_nZZrlrrsW9tx8WIkR7NW03ljMMNU-wAKQEQPFiIw>
+X-ME-Proxy-Cause: dmFkZTGAo6q19I6bgQUlWt7frTU/vyEZgUKwgOmwywKJgDOYAFyvRpoh2a+efyw7UWMkG0
+    yFCLNiGDshiCLMT/tHjuiO42+iaaDkYTyK38PrLiMa9W9JtYGxlQ6O/oR2FPs0by/GQ1M1
+    yjoUKcQ3UL5vPXvUyEryUb/mnkuHDZUGbgVpdOOzKGFuem9Nin3A79Sygk/+bL7pH+bkws
+    Tn6ih17c49MszH3WVy+SD9RYjl2U2JKttjuzazuZttTdq+xVPA0uAoz+KZJI+fhbUIvE1v
+    xHRrG7cTV1fn2ll1xd/TSwyci0kA74jysDmMIyNt1kCqTWUMopoeOzAcaD+TdX4hw4vIH7
+    muIZl1oPzWlPUc9/GLJILawCesIVqEbtFOJlC9rho2sWEsF8vzEwIf5qHAgP4pHh62Kkru
+    0f5Y25m2Q06dXsFVYZPdtop2eiZ9ZyxuB3q6zYwjr3MlSrfP348gFHIIYFF37OHciLXvz9
+    puFBbkTann7Tqn6+0ijfNAMxXqm4fzNnMFc1F9H3HocHyZVs2QdGK56asYHYnzC7gX+530
+    H/yX3S5meJoiNgCjwYio4EIHdKsejFyMRERRSVPzh6LaabTkMs0sAeTyMOfv853WNDkd4n
+    +OV80iuqDaDN09f5wg9DGr7fGq146DQnq+0HHhXxTGetnDnd/Pot0SpUbCMQ
+X-ME-Proxy: <xmx:s7ofa-wj1J7iZosUnkJvnJ3u7jr4fcMqJGaXaoCGYGhcTvLniHUkbQ>
+    <xmx:s7ofa06DqX_0maOJ1ltXWc771UfSq463vE0vqbWIzg_MhRaTpqzSSA>
+    <xmx:s7ofa2WyrmizATWY4i9bqCeZtZuzbpIxnaz4pHQzMaiNQ7O0BefGwQ>
+    <xmx:s7ofa0Kvy1rDZEwy-N4Jku2vzwvjauWxPAGrpCIol234lzGhee_03g>
+    <xmx:s7ofay84ektsxVIxrEflHVuRD31BxPMvMMr9bL0_HkG5yg7kZdgIRoAD>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 04:45:14 -0500 (EST)
+ 14 Dec 2026 04:45:22 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id d553e5ea (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 14 Dec 2026 09:45:12 +0000 (UTC)
-Date: Mon, 14 Dec 2026 10:45:08 +0100
+	by mail (OpenSMTPD) with ESMTPSA id a9910063 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 14 Dec 2026 09:45:21 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:45:15 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Christian Couder <christian.couder@gmail.com>
 Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
@@ -115,12 +115,11 @@ Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
 	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
 	Ben Knoble <ben.knoble@gmail.com>,
 	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v3 05/10] loose: move adding mappings to
- "odb/source-loose.c"
-Message-ID: <ax-6pLqH3qgiQNUB@pks.im>
+Subject: Re: [PATCH v3 06/10] odb: implement interoperability functions
+Message-ID: <ax-6q4mLL-Z5ymhH@pks.im>
 References: <20261023072559.3204273-1-christian.couder@gmail.com>
  <20261211145301.1583113-12-christian.couder@gmail.com>
- <20261211145301.1583113-17-christian.couder@gmail.com>
+ <20261211145301.1583113-18-christian.couder@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -132,48 +131,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211145301.1583113-17-christian.couder@gmail.com>
+In-Reply-To: <20261211145301.1583113-18-christian.couder@gmail.com>
 
-On Fri, Dec 11, 2026 at 03:53:07PM +0100, Christian Couder wrote:
-> diff --git a/odb/source-loose.c b/odb/source-loose.c
-> index e6d908229b..111e7c877e 100644
-> --- a/odb/source-loose.c
-> +++ b/odb/source-loose.c
-> @@ -843,6 +843,35 @@ static int write_loose_object(struct odb_source_loose *loose,
->  	return 0;
+On Fri, Dec 11, 2026 at 03:53:08PM +0100, Christian Couder wrote:
+> diff --git a/odb.h b/odb.h
+> index 857637f980..7f29138fd8 100644
+> --- a/odb.h
+> +++ b/odb.h
+> @@ -650,6 +650,29 @@ static inline int odb_write_object(struct object_database *odb,
+>  
+>  struct odb_stream;
+>  
+> +enum odb_read_oid_map_flags {
+> +	/* Reload this source to obtain any new information. */
+> +	ODB_READ_OID_MAP_RELOAD = (1 << 0),
+> +};
+> +
+> +int odb_read_oid_map(struct object_database *odb,
+> +		     const struct object_id *src,
+> +		     const struct git_hash_algo *to,
+> +		     struct object_id *dest,
+> +		     enum odb_read_oid_map_flags flags);
+> +
+> +enum odb_write_oid_map_flags {
+> +	/*
+> +	 * Serialize this data to disk instead of persisting it only in memory.
+> +	 */
+> +	ODB_WRITE_OID_MAP_WRITE = (1 << 0),
+> +};
+> +
+> +int odb_write_oid_map(struct object_database *odb,
+> +		      const struct object_id *oid,
+> +		      const struct object_id *compat_oid,
+> +		      enum odb_write_oid_map_flags flags);
+
+It's a bit funny to call this `odb_write_oid_map()` when the function by
+default doesn't even write the mapping to disk. Would it make more sense
+to instead call it `odb_add_oid_map()`, which sounds at least a bit more
+agnostic?
+
+Also, an "oid map" to me indicates mappings between multiple pairs of
+object IDs and their compat object IDs. So should these interfaces be
+phrased around adding a single "mapping" instead of adding a full "map"?
+
+So:
+
+  - odb_read_oid_map -> oid_read_oid_mapping
+  - odb_write_oid_map -> oid_add_oid_mapping
+
+The flags would of course be adjusted accordingly.
+
+> diff --git a/odb/source-files.c b/odb/source-files.c
+> index e2b7b3e334..dbd4f98e8f 100644
+> --- a/odb/source-files.c
+> +++ b/odb/source-files.c
+> @@ -1291,6 +1291,51 @@ struct odb_files_dir *odb_source_files_find_dir(struct object_database *odb, con
+>  	return dir;
 >  }
 >  
-> +static int write_one_object(struct odb_source_loose *loose,
-> +			    const struct object_id *oid,
-> +			    const struct object_id *compat_oid)
-
-In "source-loose.c" my first hunch would be that this function actually
-writes an object to disk, but it only writes the mapping. So I think it
-would make sense to also rename the funciton to `write_one_mapping()` or
-something like that.
-
+> +static int odb_source_files_read_oid_map_1(struct odb_source_files *files,
+> +					   const struct object_id *src,
+> +					   const struct git_hash_algo *to,
+> +					   struct object_id *dest,
+> +					   enum odb_read_oid_map_flags flags)
 > +{
-> +	char *path = xstrfmt("%s/loose-object-idx", loose->base.path);
-> +	int ret = loose_object_map_append(loose->base.odb->repo, path,
-> +					  oid, compat_oid);
+> +	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next) {
+> +		int ret;
 > +
-> +	free(path);
-> +	return ret;
+> +		ret = odb_source_read_oid_map(&dir->loose->base, src, to, dest, flags);
+> +		if (ret != -1)
+> +			return ret;
+> +		ret = odb_source_read_oid_map(&dir->packed->base, src, to, dest, flags);
+> +		if (ret != -1)
+> +			return ret;
+> +	}
+> +
+> +	return -1;
 > +}
 > +
-> +static int loose_add_oid_map(struct odb_source_loose *loose,
-> +			     const struct object_id *oid,
-> +			     const struct object_id *compat_oid)
+> +static int odb_source_files_read_oid_map(struct odb_source *source,
+> +					 const struct object_id *src,
+> +					 const struct git_hash_algo *to,
+> +					 struct object_id *dest,
+> +					 enum odb_read_oid_map_flags flags)
 > +{
-> +	/* The map is only allocated when a compatibility algorithm is in use. */
-> +	if (!loose->map)
-> +		return 0;
+> +	struct odb_source_files *files = odb_source_files_downcast(source);
+> +	int ret = odb_source_files_read_oid_map_1(files, src, to, dest, flags);
+> +
+> +	if (ret != -1 || (flags & ODB_READ_OID_MAP_RELOAD))
+> +		return ret;
+> +
+> +	return odb_source_files_read_oid_map_1(files, src, to, dest,
+> +					       flags | ODB_READ_OID_MAP_RELOAD);
+> +}
 
-True. But on the other hand, this function should also only really be
-called when we have a compat object ID in the first place, and that
-should only happen when the compat algorithm is in use, right? Not to
-say that the invariant here is incorrect, but it feels like another case
-where we may want to BUG in case the function is called without a compat
-algorithm.
+I know they exist in a bunch of places, but I'm not a fan at all of
+these `_1` suffixes as they don't really give you any indicator what
+they do differently. How about `read_oid_mapping_without_retry()` or
+something similar?
+
+> diff --git a/odb/source-packed.c b/odb/source-packed.c
+> index 7fcbbb4fe9..3a30db839c 100644
+> --- a/odb/source-packed.c
+> +++ b/odb/source-packed.c
+> @@ -854,6 +854,23 @@ static void odb_source_packed_close(struct odb_source *source)
+>  	packed->midx = NULL;
+>  }
+>  
+> +static int odb_source_packed_read_oid_map(struct odb_source *source UNUSED,
+> +					  const struct object_id *src UNUSED,
+> +					  const struct git_hash_algo *to UNUSED,
+> +					  struct object_id *dest UNUSED,
+> +					  enum odb_read_oid_map_flags flags UNUSED)
+> +{
+> +	return -1;
+> +}
+> +
+> +static int odb_source_packed_write_oid_map(struct odb_source *source UNUSED,
+> +					   const struct object_id *oid UNUSED,
+> +					   const struct object_id *compat_oid UNUSED,
+> +					   enum odb_write_oid_map_flags flags UNUSED)
+> +{
+> +	return error("packed backend cannot write object ID mappings");
+> +}
+> +
+>  static void odb_source_packed_free(struct odb_source *source)
+>  {
+>  	struct odb_source_packed *packed = odb_source_packed_downcast(source);
+
+Instead of returning errors here, would it make more sense to handle
+this on the generic "odb/source.h" level and unconditionally write an
+error in case the loaded source doesn't have the callbacks defined?
 
 Patrick
