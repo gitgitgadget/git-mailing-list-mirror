@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265589;
-	b=l1PLddRmi2BXm3BjSiKXIJFb55I+CithlPJU0dOXFcaji/pbXCaPrgvT/ZR4JvAP5Zsy
-	 ZXsweVoqk0J3TjdTu25FaV04OLluukxVzSJy3nnBZ2Ht7dxWK/VlnpaMBVH6axmOCxA7C
-	 BIf92tdbr2qRm4msb7TCni3n4THXVyp5342SN8pEL+EjeKUVK7p5c/lU0mKzdoVfJO9ho
-	 Nf89snaO3L0cJSKbWXDTZl9ONR7AupbbfFmAwB+PpQRNYMnyBWAVgl3R1ibjOdg6pEe5i
-	 sOOV8s/jtd9FMdiCp/AZNjO/Tep0XIwewqw8Plmz/4TG0yLxRmZ8Z9XC7kMp+RzIIMA==
+	t=1797267071;
+	b=ZpVdvRg3GZr0r6glefVfF7srRvy84M1RZdwMg07ic+05A80KVlLsilRxwlW/rWEIYdG7
+	 nO2K9nvi/+qVed6WTcFY4K6QuzY9RnFjetAq16gtVsp12zhrLtnS51x/1Z5RaRx2Ie1wY
+	 D0Z0IFsEZyUJPWmkXG5j6rMPIU/39lMWlrTPJuQzbjEA6YJWLSdQITdmNnU3B20EhFduX
+	 ImYnXoozDvt0+oXUcP2KAdojR/PD/LgghUTtqCUyZSFrcBdvUV7ellJ7UiBg5M89SR9zZ
+	 rtzcNpG6cin4WBiR/BGvBB6FgHZ+4rpozu0E7nSX3v06PtXv2Tgt8ELsb8GfCLmjXEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267071;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MGXOpryMQa4YE4Xp2vf1V8j2Ik+tlEA+ewI4iBeeEXs=;
-	b=OTUyLU7ZyM8QOoNc40+jfE0yduByFXhkalCCeqTpXrG811EUOy+TD0aeJ5AQjULuPJTc
-	 Ib4cHAi5yw7IVWi3cHPW4TY3QJ1EEh4wtbM0qQo88upkGDW8828iSCkHlelEAMZZE7Ag4
-	 XcIhsVR9cSztB4iV3/L79eLoKabLd2q9GHJGFM2jz2NH/5wu+UPvLHpoBjIZyAboDI0tT
-	 mS9thr88vlP4Moysce3XZijXUszRMvpNr3U8YLz+WaOcF0doSFM6bGH1JFQSf7YF98wKk
-	 TYNXkYNLGo2dPtovnsNUlevZM+MNKk3qFzIm6nMWEkk5Ae1dGs2AApUk3SMzpVCvYhg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=E0N+lPCWgozwO5o8CDAb3/80lem9p2zpFbQxlA+8YxE=;
+	b=qxS/xN4Q06L6rtbPKe7t5xUGXl1BRuh/n+k/zm9N1MPI/Vz8D447cUvPPb/Hn3NfnWhx
+	 wT2fkQbdxqoZR45HfxSEwTlFPQ6uRV2/OWBYOZKdeKmIIOyJ3jhYx1GHdA24Xal1r4SzR
+	 qfg2tP54oedVAODQ0X/GAjL+ejaO/JNi8jch8feTu5rpm1jx9v9fXyz7wtsig/BDd60km
+	 apHs541tcOvSiura+R2ZYkpumqxsP+mKpFcjm/1Qnl7NdZmJyoN/dED/fluinGuHvXj+b
+	 SbA9LVuyWouPBk8Oh5qegTiufJa1sf18hvdpnWTzOhquNI1RhrsiSuYQRV589Ltijrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqxjPwW7;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gIW8w5;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8F2606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:26:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD8F2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08583606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:51:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08583606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqxjPwW7
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f066274caeso22819295ad.2
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 08:26:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gIW8w5
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so11151595e9.1
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 08:51:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797265588; x=1797870388; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797267069; x=1797871869; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MGXOpryMQa4YE4Xp2vf1V8j2Ik+tlEA+ewI4iBeeEXs=;
-        b=SqxjPwW76zEttyyXShNoSVp8M28pE5++us45YqyHcP/Eh7RpOzjQXT/cU9whVqMP1X
-         HXEi5w22t4xuyVL/YTxA3axRk1fEDhkvDp7mPdlzihGwrQKplTh6FaF0NXBeK6xyGcN0
-         HfKCL8CgcpYOziK3HWPmmzSpEwkOElBHQfLp1GKyzSKP9lKimC0JUk6JCWWOTpCEn2u6
-         N9E3/v0lJrh/1LJ0YgBxiMZWe6EZvFZ0CZ6adoaHZdmnyJ0efQCwE6PNq2u9cj0IfUa1
-         5WwApC3zvV+y+Z9P5L5lYwawKkpnva7louy9CW5u8DQyZIsOE0O2Br9TOsonY2D2PJsj
-         zbHA==
+        bh=E0N+lPCWgozwO5o8CDAb3/80lem9p2zpFbQxlA+8YxE=;
+        b=h9gIW8w53OiIMpwiiEUBi9N6tqNBoztfJBCoV/++UnipvOTXxAnGwJGFYf4T4puHE6
+         WCIFq5JRiH4YuDWJBzRQGsSNGAy6ueVyQGwEnAJ7w1iiq6koz7YBjHyvNEaxK/i3rk/j
+         P58oLlSwF0bTTMkUXyqXzxw5IjlfE5o0TURCndT22+9CXSXBCMKwtM7NUDk3owCAGeim
+         sN7Kq0RKhq5f2luB1GczpxOhqfC9w9EygxfRgfQTFWWCvUvXChnCXQRwTeKyWpe+Of/Y
+         FhhNYghy/stEihSqQBdT66RVcwLnM3dx3UcZozOwt79TIBJrMXI8Qr9zGsRVtAKNbqcf
+         QHug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265588; x=1797870388;
+        d=1e100.net; s=20260707; t=1797267069; x=1797871869;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MGXOpryMQa4YE4Xp2vf1V8j2Ik+tlEA+ewI4iBeeEXs=;
-        b=NFNwimhwP+ilGR381vtigDUQF1ODFXPpRakbgkIVna2xQWHDOeFUbfqW5dHb16C/p/
-         ORNIn8f0ZacioWzw0A7j51QPqF0mVxcL9MCzUi8YGqNoQJA+4FGJN4jjBY1vzuoQn2K9
-         3Thi8LqkETx0WoXkmnRQo1aCFp2RVKD86PrKnSOUq8JeZrwqhnDOM9/riZDZydb6wzVU
-         eS7pTFtyX7h4gyg3Wtj59PfVEhOhdjn0y+nJN31maPfmadKvnODaWoUKGM6GExLlD0go
-         PV7Cc6SqV5g5reMK5ho3WHfOhvMEm5goNuJeSNKjI+LwBQxV2ZHRSOkrCYKbHOcDp17J
-         I0Hg==
-X-Forwarded-Encrypted: i=1; AL+hErG4vUshx4yEOc3BX6ALR5319RdkLjTWw8A7how7u4wiOkh0rfmEJD79oJnnma+45S8zAso=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kOWUKQg4RZJ6MhuPEmU5Mj5yi8O0Vq2hw7ED2pEzI7A++Ur1U
-	ruxwy7K1v7wQLvKDSTPJoFmCFHOJ2RDLftGSQwczCUxVS0P6h9HeKZwoPjnyTw==
-X-Gm-Gg: AZFdTZd8qaT0vjAE5mfDYgzoYmmCIeyMHc6znKe+BMnro3h2G1Z10uuSt9WXZAMUaO/
-	f8HmQRzoCeNa9xVBXyFw4SNT/wehswrLjiKANqdm8628vTjqD91+m92mXpJX2mNqUh97wx+4gwm
-	Hp04+ejjyH4PhyjduJbr+JQ9ftp1AkbgCrLoshsF2wnhJx3nLoqHxij3PYnnmoWF4dkWG2qur2q
-	26lkdjQfhscQNaakP8XBsChAT5IcqbTTQJ65XcSvf1jVvkJesSJi9WgREZR3Flu/FbVgXoiBflh
-	deN47gTqWWt+q9w10vTnP0rYqrnuzHE9aPeLAVVxiF8eurDWtR1QiNNeSSJEMLmLVc+J/mqZaoC
-	FD3TnQT7DGk7UojpfbdOrXWaIftpbYIaWZ+wlkNmLE4kAV8qcEXtZ+KUckoCjKLY/NrTWmo46v/
-	MvUTisu4ZNqCG2kYHKN0u0lCU4sMY7/nErnyJZFx9aI1UESbSy3h5SxXq5y0EJrE52eAIe1Ll3+
-	/9Jg/CqPcTEvPHBT7PO9wyCDdkDDha0Y24fal+wB0aL8bAKK6XsYZ/zpPeiInwb70vz78oZHH0f
-	KLeIQvgRQIfoXZnjLxKZgTOHS+Ig8M9TuaLt/xl22siM7KQqnYRrTnIRYcRuy2WrUy20AjOqf4F
-	ABSDXcQ018BjXdZPyM96xkg==
-X-Received: by 2002:a17:903:1844:b0:2f0:4a4f:635 with SMTP id d9443c01a7336-2f4a94f2269mr56136995ad.49.1797265587823;
-        Mon, 14 Dec 2026 08:26:27 -0800 (PST)
-Received: from localhost.localdomain ([223.190.80.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9cf9csm49080765ad.58.2026.12.14.08.26.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 08:26:27 -0800 (PST)
-From: Aniket Gupta <aniketgupta3001@gmail.com>
-To: Elia Pinto <gitter.spiros@gmail.com>
-Cc: Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	git@vger.kernel.org
-Subject: Re: [PATCH] apply: reject binary hunks whose size does not fit in an int
-Date: Mon, 14 Dec 2026 21:56:23 +0530
-Message-ID: <20261214162623.69378-1-aniketgupta3001@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261101172457.399774-1-gitter.spiros@gmail.com>
-References: <20261101172457.399774-1-gitter.spiros@gmail.com>
+        bh=E0N+lPCWgozwO5o8CDAb3/80lem9p2zpFbQxlA+8YxE=;
+        b=Kpw+GyrUoJKxfq82NW1ktkPOIUisN1pdB9TNBt5CY6IWdk2aQuCfv3aJ2zuEN6hDcW
+         mFflXkIKBv9kjdWm8sXv2YbhaveCMI+eQBRzTdNBJqtER7ZPBsPwOYJahV0wa5LbqDtJ
+         3Fas+ac88PWpsfbmeszoVLu6/BSZc86+Rz7wsqxq62QEpsH1LDXv9DoaWe/p0jfVDSey
+         dS9ZrReeGTU0Ltigxs1UqDi+xlFDV0GQKQkfm7CcY3+bywu+D/QHFv7OlwKOReyxmfzd
+         FXoTiTnuzR/t6Vb1OWFx4triGOUpsOL7wh3UlUWFNziAlT1TLrw5LyQ9ePhWaEWK6M3p
+         JVZw==
+X-Gm-Message-State: APuU4Z+i72hb0IEFPDr3K5EUVHqq50cpqweAy1njxLW8YOV/xXldfYpC
+	3oEKA74RIAG2OSJdU3p87yDFYknoJMzFMg1TIwB/uJLjYMQSkBK5o65v5Jk8Hw==
+X-Gm-Gg: AZFdTZcan9JAatZEmdLYCZ0qmiWF8XD0LYh7EMKlqsHaGk7jIz6wp7CWmpVAUddpF5P
+	QMt8c0SlEO6rlfust/n0s9SbvM0kLiWI2+3cEceGPOM1guGxirAE/4T55ZK5i7tsoUChtZlRbvD
+	vIpOL6lwTVPl/mSPU/NntEL1gu+vPG+sUOdp/3WArA9jtkR/p1WrxRkZmQe0pWpZ6kfa243N3Ot
+	JmDiT4U5EYphg9NRmLw3wQXEjn5YgGCUawGmduS9SXrUIp+xjJwvKrapIV8imhZOsVUElUb2G36
+	x4P0dFAkwzQzyKUx/rLxw3556MiU+SWxYxEVVZz0pB2p3nupbNChYuJiGf254SdAGPP0PoY4wPI
+	HWGUfgjAJnRiw3ssMXCHEI/AESdboPSWfPO2vDy95wH30AlY4m6NInqUl47DjvWhS5XSnYDiz93
+	y9dNpYdmh0ZNAnARFFSJTau9gqELfsQtVXJvUcybar7vYp+0JxAJyH7i0294s9+TN0J6mX6MDqd
+	o5h52uuEt1HAiU5uSnkvckCB4Gjm7LgaMli39zTeotustRTBONmPU0AWQLG1I2ugO4nkzZqrDDk
+	ozCBR4YMYFpQATRU4ZQ3CjlQMm/HdjDlwyUKs9RZW9C5nD5mjvPftrAemSOPWC+QF8cP7ThFVIK
+	4fKTAA4WzLDHJ/mT4NCnlwA9jv42PmgX0sts4dzVacVaIR5/X2ZHmHTYlKgU9Y/pfrDLuPGbLY7
+	CrHpO1Aalolz0XlZO9KbHrN7ZLJZynE9gTJAmCl+A=
+X-Received: by 2002:a05:600c:3b18:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bc368dfe08mr130533305e9.32.1797267069064;
+        Mon, 14 Dec 2026 08:51:09 -0800 (PST)
+Received: from christian--20230123--2G7D3 ([62.35.114.108])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm11134385e9.10.2026.12.14.08.51.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:51:08 -0800 (PST)
+From: Christian Couder <christian.couder@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Tanga Joris <tangajoris@gmail.com>,
+	Elia Pinto <gitter.spiros@gmail.com>,
+	Christian Couder <christian.couder@gmail.com>
+Subject: [PATCH v2 0/2] Allow merges with results over 2 GiB on 64-bit Windows
+Date: Mon, 14 Dec 2026 17:50:48 +0100
+Message-ID: <20261214165047.2377520-4-christian.couder@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc0.56.gcff5349da8.dirty
+In-Reply-To: <20261117174353.1158905-5-christian.couder@gmail.com>
+References: <20261117174353.1158905-5-christian.couder@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,15 +103,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Elia,
+## Introduction
 
-Upon applying this on top of master (effcdde351) the new test t4103
-fails. It expects "corrupt binary patch" but git apply says "patch too
-large".
+Two recent series improved how merge results are sized:
 
-This must come from the origlen >= MAX_APPLY_SIZE check a few lines
-above (55c54fd375), which already rejects such sizes first. Did you
-write this against an older tree?
+  - `jk/xdiff-size_t` (merged by 81db32ddce) replaced `mmbuffer_t`
+    with `mmfile_t`, whose size is a `size_t` instead of a `long`.
 
-Thanks,
-Aniket
+  - `kn/safer-mem-arithmetic-in-xdiff` (merged by 1c93cc03ea) computes
+    the merge buffer size as a `size_t` instead of an `int`, with
+    overflow checks.
+
+As the latter targets the `maint` branches, which don't have
+`jk/xdiff-size_t`, it also makes `xdl_do_merge()` fail when the result
+is bigger than `LONG_MAX`, so that it cannot be silently truncated
+when stored into mmbuffer_t's `long` size on LLP64 platforms like
+64-bit Windows.
+
+On `master`, that check is not needed for `mmfile_t` anymore, but as
+Kaartic pointed out when that series was discussed, merge results were
+still passed on to a few functions taking an `unsigned long`. This
+series converts those to `size_t`, and then removes the check.
+
+Patch 1/2 also fixes an existing bug: since c6a4629e32 (odb: use
+size_t for object_info.sizep and the size APIs, 2026-06-15), a
+delete/modify conflict in `git notes merge` on a note of 4 GiB or more
+silently writes a truncated note on LLP64 platforms. That patch could
+be applied on its own.
+
+## Changes compared to v1
+
+Thanks to Patrick and Tanga for reviewing and testing v1.
+
+  - This series is now based on a merge of `master` at effcdde351
+    (Merge branch 'master' of https://github.com/j6t/git-gui,
+    2026-12-09) and `ep/size_t-object-and-buffer-sizes` at fbfee293c9
+    (convert: use size_t for text statistics and ident counts,
+    2026-12-08), which is in `next`.
+
+  - As Patrick suggested, patch 2/3 from v1 has been dropped, as
+    Elia's "odb: use size_t for the length of objects to write"
+    patch in `ep/size_t-object-and-buffer-sizes` makes the same
+    code changes and also adds a test.
+
+  - In patch 2/2, the commit message has been modified to refer to
+    `ep/size_t-object-and-buffer-sizes`.
+
+  - In patch 2/2, the following trailers have been added to the commit
+    message:
+
+    Helped-by: Patrick Steinhardt <ps@pks.im>
+    Tested-by: Tanga Joris <tangajoris@gmail.com>
+
+## Overview of the patches
+
+  - Patch 1/2 changes the size argument of `write_buf_to_worktree()`
+    in "notes-merge.c" from `unsigned long` to `size_t`.
+
+  - Patch 2/2 removes the `size > LONG_MAX` check in `xdl_do_merge()`,
+    lets the `t4300` tests that expect a successful big merge run on
+    LLP64 platforms, and removes the test that expected a failure
+    there.
+
+## Testing
+
+The code paths changed here only behave differently where `long` is 32
+bits and `size_t` is 64 bits, so Linux and macOS CI cannot exercise
+them.
+
+One needs a 64-bit Windows setup to run `t4300` with
+`GIT_TEST_LONG=1`. Beware that it needs enough memory and disk for a
+merge result just over 4 GiB.
+
+After v1 was sent, Tanga Joris ran `t4300` with `GIT_TEST_LONG=1` on
+64-bit Windows, both on GitHub Actions and natively, and the big merge
+tests passed with the series applied. (The only code change since v1
+is that the patch converting odb_write_object() is now Elia's version,
+which has the same code changes.)
+
+## CI
+
+All the tests passed, except for the four macOS jobs that were
+cancelled as no runner picked them up:
+
+https://github.com/chriscool/git/actions/runs/49329247607
+
+Christian Couder (2):
+  notes-merge: use size_t in write_buf_to_worktree()
+  xdiff: drop LONG_MAX check on merge result size
+
+ notes-merge.c         |  2 +-
+ t/t4300-merge-tree.sh | 13 ++-----------
+ xdiff/xmerge.c        |  4 ----
+ 3 files changed, 3 insertions(+), 16 deletions(-)
+
+Range-diff against v1:
+1:  df315af24e = 1:  9f4627f8ae notes-merge: use size_t in write_buf_to_worktree()
+2:  0ea9732e0f < -:  ---------- odb: widen odb_write_object() length to size_t
+3:  e2e4ac70b1 ! 2:  f8c454a397 xdiff: drop LONG_MAX check on merge result size
+    @@ Commit message
+     
+         That size was still passed to odb_write_object() and
+         write_buf_to_worktree() that accepted `unsigned long` arguments, but
+    -    previous commits have changed the types of those arguments to `size_t`.
+    +    the 'ep/size_t-object-and-buffer-sizes' topic and the previous commit
+    +    have changed the types of those arguments to `size_t`.
+         So the `size > LONG_MAX` check in xdl_do_merge() is not preventing any
+         truncation anymore.
+     
+    @@ Commit message
+         b1313872ce (xdiff: check for overflow when computing merge buffer size,
+         2026-10-16).
+     
+    +    Helped-by: Patrick Steinhardt <ps@pks.im>
+    +    Tested-by: Tanga Joris <tangajoris@gmail.com>
+         Signed-off-by: Christian Couder <christian.couder@gmail.com>
+     
+      ## t/t4300-merge-tree.sh ##
+
+base-commit: e027025c9f47b5f99ac9f5d5f6f8ee597759b008
+-- 
+2.56.0
+
