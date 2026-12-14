@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253804;
-	b=gzCl/uqRwmjB/449VzPbzXFPnRvmchcZacXE78pImujMG88XMA0U1zg2ZMrjEr+ezPaD
-	 SmS0/s9Aku6H01rmMqEy49lZ3ha5xD5q4JLDeMHXfoVGGePYeOPqZ5amG5Eoj9udtVrgr
-	 +HAvGtwUIQksGLxHms/DH7seQ3Yy3rSun6tISodLgKR/x6UL3wa+e8JmcKFTy6AhS+O7L
-	 3sspGZDN1ECcMSSjGcTQHiOKQPH1h1q+Tsmvh5vLcmxPgWcUCCz0ygls3pMe83EhzjAm2
-	 g/p6wa8kz6ecFIO/37zwk3mX8XHrBdymWnU7Vx5F7PPcsL5MbIp0Ft6coayvOofwcGg==
+	t=1797253808;
+	b=GOLSM7o+rnBuYSpaaEkWYYkHc3VIqizPr82P9BaIbnqQwn431uhnY/tZqR0CPsBYTy1M
+	 XlIUkq0Ukw4LwCy2ff8V1HYBNEVwog08gVBKupfc234cvfOlP8ALQ5ZAaxatgH/IE8qQM
+	 I2LAzGlLL0bJZUQPkEMT9Q2ShCTcJJoxfFneH1vVsGNHd2jKmpdzcT+xM3Lf7OJcUtqtj
+	 JiYic1qkRwa15GcMFGcAHMvbAh9jwYK/79Ny5ekVLE3owpRlzPaCqV35ngVI0WflXVSj4
+	 35ssFAnGSx3XJk79aGL30Oyf1/1GX2iZdfcJPlQOVHTjWFk5V7dGvPcyocKiSrzaI5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253808;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
-	b=C1zOBifzBF7q9/gIRgNKoF1HC48X8iqd03WA1Qpf3w/nU/roBIcjjCLgY5aAYi0+Vy+5
-	 iK4wXjKmQZ1g3RhhlS2PId8el7cdqCF4Gxd/YjShiOh9DInPjyE3NopQnDrhkUIhAJcfV
-	 5VJ8w26zk8TVb2I62AhafYDPmC4MAA4DCU4RrObN5N/5M1rf52guEBldLYb55ob4UDlQD
-	 KBWdK4GE8BCTgLe9IKfBq76KMImJ4T8JGpGYC7h+UF1V0REG2zpQBlchXAuzquThBEDqv
-	 +to0ryHZqEjB2gwLpsgr3+KoY0S+FLOEFpCx5VKfY7A2h9aKlKWlexqOwi78KaXhHtQ==
+	bh=Ca6iqNDuk02EQZpE6y35+KaNUOvoZaNDmqcH3+rsxzE=;
+	b=3OZ6K7Re06xKDqT4sq47iweTbOJnxChkRhQQI1wj+dOXDj5GuLJJrkJlgr6wDHNx2DRW
+	 JAEkyD4bT8S8DsJmhyaSKaXA6cJz99CJMqgQ62xuJVWYZhpUGEBplkxwgOdUd0bTOTwyR
+	 Q9QgrVr7fFFcvm0Mubdb+wNv5JHmLoXGAGCqm4+oLA2W1Efq03Ho4p/IvOlLea/iz1D9i
+	 rUiQ7YARzQBrTMm3OOeKY3mo1BT1sIiIHK7kzsOGVyTD6hZj9DgszPQSnQ9QaHXDhWfg4
+	 29tWHbP14Z4kDx1Vpn9QouCbMo/wdPyxvsoZDohmrJ5BLpWe+m6qiC0EbNdfHGAnMvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IB0IK3EX;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xC68ip3U;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E011C606A327
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E011C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE9B606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE9B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IB0IK3EX
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so28192885e9.1
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:10:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xC68ip3U
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso24003865e9.2
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:10:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253802; x=1797858602; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797253807; x=1797858607; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
-        b=IB0IK3EXlyXW+im85Azlt1bMz0z4sd10AekhOGz+W6XX2Xuo3ChJeqwfzH5xXFddWs
-         FaxFqgcMVaglKK2nEzsjdjJ5aeimZ6R8oEawBCyy/TGRMc32dJhUEAlLByylVFON3NWn
-         W4b630Gx6ctuCAOMsUFT8dg0BniItDrnLg5r7XWWMl+kQhcMx4GWJYqWwAIlOzIrpnQX
-         Wh1cGg4M/cadQr+IXvO4ueyabHVCIkJr1JIcBUfecJNy1D71qLo3+BSg3mLC6nTH6vw4
-         0IK5nPnPBcvYz4O/5BHwwqMk/0ZsmAoGqOBakExyYkhnmP7dCQU1hXqfZCxyDs3+Hb+s
-         fs2Q==
+        bh=Ca6iqNDuk02EQZpE6y35+KaNUOvoZaNDmqcH3+rsxzE=;
+        b=xC68ip3UXGvTPQyIT2KmTfPgul54oJCUvybMhGUXUG2uJX4Wt6I3ZFqrhpKJEVZsIr
+         QYF9oD4XZtLhLRiWtVFNHH1GY+d0EWKmwQFs1YjX36bwps5/bhnmv/GWdtoiFyJUKXJA
+         M2mm0WclcV5JZU12ibDA0c/U+zl/lmu45TkPg8URchV5UH/K4jX46J/4jMzGr+MVcCgt
+         0WGRGPvw7wmxtWWYf3MmYDgXGereKL7550XPbqdFzYFx7euKQJVp8l1726KUrQlzl55W
+         86zns7dn8i8dSEeSK3ifsTVd3WPT5GK5KjwkIxykaVLrO5nk6j8As88U4zSV1q+lteG4
+         v8Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253802; x=1797858602;
+        d=1e100.net; s=20260707; t=1797253807; x=1797858607;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
-        b=YXkahlN5z+yhZ7/QWf6xQw9Rw3ls5WMdx2aUZpppc6iM0nZTMrJqECtRAGHSrzgkjj
-         L0on+VwJpkQgVWzw/oN5G1IcCgiphb4l8mQvlPKGh6j9PXkCatiZOM6I/p6A54LYuTbF
-         DYvDCI6Ept3cINx9iBsgWoEESrzs8rrCHOq4OlBjUtDtJo7S4yHgnH0rI1GfMNKsAR1d
-         7IP5NfAgveBYXGfmxPjHFoMy+tZCENVGhFAiu2J33UBgFNg0IgZSA+HQ3rGkVNHhqwnd
-         XP/56offClCezlrT8ZKDaKv9vEQFsi/Dx4SyHiJzJhnjPp8GfivGxtjUmsz68XloEt1a
-         b7zA==
-X-Gm-Message-State: APuU4Z8qpKLwdQJ/ax/q5DFstLED/0mPFUOwTuMTWJcptIun2uW2Tz/h
-	BAmlsRGj21uGN310EvSV/F6K/nWUizMTBVP7r5TtxyR+WbCxD4V5ej4yzqyaDAtZzT4iRIwf
-X-Gm-Gg: AZFdTZfqAsci9LGTYaTkJJ1Z28Wulc1AMOo/vJt9Wtas7EVd/TLL3n1ApzlDAIkf1lQ
-	74TKBPZK8e/DibzXuDq9Iwlja/fOzBWtNIDM+6lvt2VmoZKrv/QEaqJiAJhbxMhi3V3Xm5d6j/+
-	rrs4fXMZBAgaeFKkBUkZ/G0ASchy17w1x+S7vE5g/seh9o02wDim4D4RBpC2aT2ugOnpd7s2eL6
-	F2sID2q4PmIs3hr+0emRzyMlf7+Ox63/5nz+TKH4wJbVSU7Ilya9NhYXCpYMxTAxsY0TcmavAoB
-	MsKS9sEVLSiDrwHL3Cmvk5pFQQvgiZ3n+KmIWyVhwDk4PX52E3tO43tn3NHKZC3R5sOzemXtc1C
-	kuhW32rMm/rlSEhynG5c5byqbj8L8mTjDcZXrnq5b58GAqRofg9Z5t8OuY/tcX7ad1WwEiNTsSW
-	vAxx8/CyCQkHys8O5olk+WNP244AD1wa0qpVv25FHui4RJSdxFcpAs61ferGGF0sNo+JZ6f/qDM
-	VIYNtLGQSOT7lQdxuIGd9FnYj2KxeZbNs8YQjiepIzdWO6aW1/KKZYrgQ0HPP3YT1aqixUoM0Gi
-	0BZkQhMuHLln3Bl7lqYN5/MM+mCtS5Xy5HwQW5Y14gQiscDx7D1X8D9MbOwmpytGSJUxu6Pas4e
-	MV/9wN1Zntc9AoAnfGr2AyDXkhAi05AOdxDr9YCXeXS5wCMJZ9xXNqTSTNo6RLsWY07S/HiqWTg
-	POZ2oI53gCRF6WvO1Bf6MOwv4RAaF1iSugyvGTl+/DRe8dIO9k1QI=
-X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr118148155e9.19.1797253802115;
-        Mon, 14 Dec 2026 05:10:02 -0800 (PST)
+        bh=Ca6iqNDuk02EQZpE6y35+KaNUOvoZaNDmqcH3+rsxzE=;
+        b=YoG5rKP1SatmeUfhWndgkpCqfZP78XwtYu5j5PFDDnD2q0ILcAz1WkGGGu2DOOSFsM
+         rzUB6elJ3CGyztv1hnh1vYLznGpL+5Z+2CIwbXyrD9Nt9Lr32SX/h0WinE37vKjKi5Z+
+         +MNU3lTEsNMMTAowsS2vodket2lrXlfcvggB3/g/ym4rMtIp71+rXz1HIQcI1TLMjazm
+         7SBG6KK1vEpClxQ7Lfo+r/E0bXTFPsZdeJj+6Y20sZxCWqh22P7OgmKTWS8DePa+1E6W
+         VM59PU8h6HCkGF5BaVC01NtS8m01yosAm8sJZal/4u2U0ohEbE2c5np3pdcdq2biTman
+         uxow==
+X-Gm-Message-State: APuU4Z9o/AjhjZ4TKgrk8oF0Uk2OwSKi3nbHp4iHfmxWsIk6bmRKMAfT
+	XgFLbkhvyl3mULnydEMVNJRVRdeMquaTTZyE8037dwz3Tn8aDK0MpOS1ILZR9yz0ZaoH5hrF
+X-Gm-Gg: AZFdTZdaRVno4/Am7HwIlbLS32X5beO7rFMbLxCRqy8dOxhb0AQx6tgt7Gya9Ofj+Do
+	6dZ95rn+aO/32V7HxtOmbbl+0VvixneKgX2R13tTjXjTqf46zzXMhx9DCgL60MN6//yhwjHnHvq
+	cNDGZ1xHm5McZ5lLVUpCADgHF+KqNDwokRn1jGYOrdAflJ/T9IHjOhIbC+W0gk4EbBRzluB+L/0
+	NkRJ0z3R6+MJuwWeZ7dD/Wi7lDdhYfEGRZIp+AaiUwqewQf28nUE4simbz130wdU0GQ1cYVzwUc
+	MVbboOxTrBc+3fR2kGrjeeK8WL207oBkqwWNpF8rmxE8HBzFKhE/5BDvQSrSdVapmFfxz/wY+q8
+	uUlsqSXM1lJCJzM4YFPmHRr08v3JQU4I7mGHV3un6Hs0mAUy9HilS/AiWPryqsdQmliJkODRheG
+	jvTOpLkaWnKANrkCZgCUJehkvK//AQGvIfnxYTKZrVW6YtLEBecUn7aKANZd0DKMUPRca/n5YaE
+	o5HSZ4okXDlX2KsKapoNNk9sq/7pMf7kBkufeeKaBKMf92B0YWGqJYEKmIAyz/payJk7D6dj5HA
+	B6XBSVwojKnh4eM0HVxaPib7iFvi9ypRR8VF3/kjuHrmT3g7+LmyJs2N3qBkSyzQv3ITO/MMwsu
+	75J86h+gDUFbUrAzEOJMiC6LiSNfGj78YJTpK3W/ko54d2Fj/PPyZOx37C/juJrqnTSY5ucEBe8
+	uYwDCZX2ftZpzmemTLTBfJ54ABz5F3hg==
+X-Received: by 2002:a05:600c:840d:b0:4bd:8802:2e55 with SMTP id 5b1f17b1804b1-4bd88022f24mr21892505e9.32.1797253804873;
+        Mon, 14 Dec 2026 05:10:04 -0800 (PST)
 Received: from localhost.localdomain ([102.88.166.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.10.00
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.10.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 05:10:01 -0800 (PST)
+        Mon, 14 Dec 2026 05:10:04 -0800 (PST)
 From: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 To: git@vger.kernel.org
 Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
@@ -88,9 +88,9 @@ Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
 	usmanakinyemi202@gmail.com,
 	siddharthasthana31@gmail.com,
 	kaartic.sivaraam@gmail.com
-Subject: [PATCH v8 5/6] notes: pass the repository to the ref glob helpers
-Date: Mon, 14 Dec 2026 14:09:25 +0100
-Message-ID: <20261214130926.116-6-okhuomonajayi54@gmail.com>
+Subject: [PATCH v8 6/6] notes: pass the repository to the combine_notes callbacks
+Date: Mon, 14 Dec 2026 14:09:26 +0100
+Message-ID: <20261214130926.116-7-okhuomonajayi54@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
 References: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
@@ -105,143 +105,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-string_list_add_refs_by_glob() and
-string_list_add_refs_from_colon_sep() walk refs in
-the_repository. The caller already knows which repository
-that is.
+combine_notes_concatenate() and combine_notes_cat_sort_uniq() read
+and write note blobs in the_repository, even when the notes tree
+belongs to another repository. The callbacks are only called from
+note_tree_insert(), which has the tree.
 
-Take the repository as their first argument. Callers pass
-the_repository for now.
+Pass the tree's repository to all combine_notes callbacks.
 
 Signed-off-by: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 ---
- notes-utils.c |  6 ++++--
- notes.c       | 21 +++++++++++++--------
- notes.h       |  6 ++++--
- 3 files changed, 21 insertions(+), 12 deletions(-)
+ notes.c | 31 ++++++++++++++++++-------------
+ notes.h | 23 ++++++++++++++---------
+ 2 files changed, 32 insertions(+), 22 deletions(-)
 
-diff --git a/notes-utils.c b/notes-utils.c
-index ea43fedd43..9f70366aa9 100644
---- a/notes-utils.c
-+++ b/notes-utils.c
-@@ -123,7 +123,8 @@ static int notes_rewrite_config(const char *k, const char *v,
- 		/* note that a refs/ prefix is implied in the
- 		 * underlying for_each_glob_ref */
- 		if (starts_with(v, "refs/notes/"))
--			string_list_add_refs_by_glob(c->refs, v);
-+			string_list_add_refs_by_glob(the_repository,
-+						     c->refs, v);
- 		else
- 			warning(_("Refusing to rewrite notes in %s"
- 				" (outside of refs/notes/)"), v);
-@@ -160,7 +161,8 @@ struct notes_rewrite_cfg *init_copy_notes_for_rewrite(const char *cmd)
- 	}
- 	if (rewrite_refs_env) {
- 		c->refs_from_env = 1;
--		string_list_add_refs_from_colon_sep(c->refs, rewrite_refs_env);
-+		string_list_add_refs_from_colon_sep(the_repository, c->refs,
-+						    rewrite_refs_env);
- 	}
- 	repo_config(the_repository, notes_rewrite_config, c);
- 	if (!c->enabled || !c->refs->nr) {
 diff --git a/notes.c b/notes.c
-index 1cdf09c81c..f327652994 100644
+index f327652994..25e5873ac2 100644
 --- a/notes.c
 +++ b/notes.c
-@@ -958,25 +958,27 @@ static int string_list_add_one_ref(const struct reference *ref, void *cb)
- /*
-  * The list argument must have strdup_strings set on it.
-  */
--void string_list_add_refs_by_glob(struct string_list *list, const char *glob)
-+void string_list_add_refs_by_glob(struct repository *r,
-+				  struct string_list *list, const char *glob)
- {
- 	assert(list->strdup_strings);
- 	if (has_glob_specials(glob)) {
- 		struct refs_for_each_ref_options opts = {
- 			.pattern = glob,
- 		};
--		refs_for_each_ref_ext(get_main_ref_store(the_repository),
-+		refs_for_each_ref_ext(get_main_ref_store(r),
- 				      string_list_add_one_ref, list, &opts);
- 	} else {
- 		struct object_id oid;
--		if (repo_get_oid(the_repository, glob, &oid))
-+		if (repo_get_oid(r, glob, &oid))
- 			warning("notes ref %s is invalid", glob);
- 		if (!unsorted_string_list_has_string(list, glob))
- 			string_list_append(list, glob);
- 	}
+@@ -279,7 +279,7 @@ static int note_tree_insert(struct notes_tree *t, struct int_node *tree,
+ 					return 0;
+ 				}
+ 
+-				ret = combine_notes(&l->val_oid,
++				ret = combine_notes(t->repo, &l->val_oid,
+ 						    &entry->val_oid);
+ 				if (!ret && is_null_oid(&l->val_oid))
+ 					note_tree_remove(t, tree, n, entry);
+@@ -816,7 +816,8 @@ static int prune_notes_helper(const struct object_id *object_oid,
+ 	return 0;
  }
  
--void string_list_add_refs_from_colon_sep(struct string_list *list,
-+void string_list_add_refs_from_colon_sep(struct repository *r,
-+					 struct string_list *list,
- 					 const char *globs)
+-int combine_notes_concatenate(struct object_id *cur_oid,
++int combine_notes_concatenate(struct repository *r,
++			      struct object_id *cur_oid,
+ 			      const struct object_id *new_oid)
  {
- 	struct string_list split = STRING_LIST_INIT_NODUP;
-@@ -987,7 +989,7 @@ void string_list_add_refs_from_colon_sep(struct string_list *list,
- 				     STRING_LIST_SPLIT_NONEMPTY);
+ 	char *cur_msg = NULL, *new_msg = NULL, *buf;
+@@ -827,14 +828,14 @@ int combine_notes_concatenate(struct object_id *cur_oid,
  
- 	for (i = 0; i < split.nr; i++)
--		string_list_add_refs_by_glob(list, split.items[i].string);
-+		string_list_add_refs_by_glob(r, list, split.items[i].string);
- 
- 	string_list_clear(&split, 0);
- 	free(globs_copy);
-@@ -1002,7 +1004,8 @@ static int notes_display_config(const char *k, const char *v,
- 	if (*load_refs && !strcmp(k, "notes.displayref")) {
- 		if (!v)
- 			return config_error_nonbool(k);
--		string_list_add_refs_by_glob(&display_notes_refs, v);
-+		string_list_add_refs_by_glob(the_repository,
-+					     &display_notes_refs, v);
+ 	/* read in both note blob objects */
+ 	if (!is_null_oid(new_oid))
+-		new_msg = odb_read_object(the_repository->objects, new_oid,
++		new_msg = odb_read_object(r->objects, new_oid,
+ 					  &new_type, &new_len);
+ 	if (!new_msg || !new_len || new_type != OBJ_BLOB) {
+ 		free(new_msg);
+ 		return 0;
  	}
+ 	if (!is_null_oid(cur_oid))
+-		cur_msg = odb_read_object(the_repository->objects, cur_oid,
++		cur_msg = odb_read_object(r->objects, cur_oid,
+ 					  &cur_type, &cur_len);
+ 	if (!cur_msg || !cur_len || cur_type != OBJ_BLOB) {
+ 		free(cur_msg);
+@@ -858,20 +859,22 @@ int combine_notes_concatenate(struct object_id *cur_oid,
+ 	free(new_msg);
  
+ 	/* create a new blob object from buf */
+-	ret = odb_write_object(the_repository->objects, buf,
++	ret = odb_write_object(r->objects, buf,
+ 			       buf_len, OBJ_BLOB, cur_oid);
+ 	free(buf);
+ 	return ret;
+ }
+ 
+-int combine_notes_overwrite(struct object_id *cur_oid,
++int combine_notes_overwrite(struct repository *r UNUSED,
++			    struct object_id *cur_oid,
+ 			    const struct object_id *new_oid)
+ {
+ 	oidcpy(cur_oid, new_oid);
  	return 0;
-@@ -1133,7 +1136,8 @@ void load_display_notes(struct display_notes_opt *opt)
- 		string_list_append_nodup(&display_notes_refs, default_notes_ref(the_repository));
- 		display_ref_env = getenv(GIT_NOTES_DISPLAY_REF_ENVIRONMENT);
- 		if (display_ref_env) {
--			string_list_add_refs_from_colon_sep(&display_notes_refs,
-+			string_list_add_refs_from_colon_sep(the_repository,
-+							    &display_notes_refs,
- 							    display_ref_env);
- 			load_config_refs = 0;
- 		} else
-@@ -1145,7 +1149,8 @@ void load_display_notes(struct display_notes_opt *opt)
- 	if (opt) {
- 		struct string_list_item *item;
- 		for_each_string_list_item(item, &opt->extra_notes_refs)
--			string_list_add_refs_by_glob(&display_notes_refs,
-+			string_list_add_refs_by_glob(the_repository,
-+						     &display_notes_refs,
- 						     item->string);
- 	}
+ }
  
+-int combine_notes_ignore(struct object_id *cur_oid UNUSED,
++int combine_notes_ignore(struct repository *r UNUSED,
++			 struct object_id *cur_oid UNUSED,
+ 			 const struct object_id *new_oid UNUSED)
+ {
+ 	return 0;
+@@ -881,7 +884,8 @@ int combine_notes_ignore(struct object_id *cur_oid UNUSED,
+  * Add the lines from the named object to list, with trailing
+  * newlines removed.
+  */
+-static int string_list_add_note_lines(struct string_list *list,
++static int string_list_add_note_lines(struct repository *r,
++				      struct string_list *list,
+ 				      const struct object_id *oid)
+ {
+ 	char *data;
+@@ -892,7 +896,7 @@ static int string_list_add_note_lines(struct string_list *list,
+ 		return 0;
+ 
+ 	/* read_sha1_file NUL-terminates */
+-	data = odb_read_object(the_repository->objects, oid, &t, &len);
++	data = odb_read_object(r->objects, oid, &t, &len);
+ 	if (t != OBJ_BLOB || !data || !len) {
+ 		free(data);
+ 		return t != OBJ_BLOB || !data;
+@@ -918,7 +922,8 @@ static int string_list_join_lines_helper(struct string_list_item *item,
+ 	return 0;
+ }
+ 
+-int combine_notes_cat_sort_uniq(struct object_id *cur_oid,
++int combine_notes_cat_sort_uniq(struct repository *r,
++				struct object_id *cur_oid,
+ 				const struct object_id *new_oid)
+ {
+ 	struct string_list sort_uniq_list = STRING_LIST_INIT_DUP;
+@@ -926,9 +931,9 @@ int combine_notes_cat_sort_uniq(struct object_id *cur_oid,
+ 	int ret = 1;
+ 
+ 	/* read both note blob objects into unique_lines */
+-	if (string_list_add_note_lines(&sort_uniq_list, cur_oid))
++	if (string_list_add_note_lines(r, &sort_uniq_list, cur_oid))
+ 		goto out;
+-	if (string_list_add_note_lines(&sort_uniq_list, new_oid))
++	if (string_list_add_note_lines(r, &sort_uniq_list, new_oid))
+ 		goto out;
+ 	string_list_remove_empty_items(&sort_uniq_list, 0);
+ 	string_list_sort_u(&sort_uniq_list, 0);
+@@ -938,7 +943,7 @@ int combine_notes_cat_sort_uniq(struct object_id *cur_oid,
+ 				 string_list_join_lines_helper, &buf))
+ 		goto out;
+ 
+-	ret = odb_write_object(the_repository->objects, buf.buf,
++	ret = odb_write_object(r->objects, buf.buf,
+ 			       buf.len, OBJ_BLOB, cur_oid);
+ 
+ out:
 diff --git a/notes.h b/notes.h
-index f4d1e31cd8..30adf0c197 100644
+index 30adf0c197..3eb73adf54 100644
 --- a/notes.h
 +++ b/notes.h
-@@ -331,14 +331,16 @@ struct notes_tree **notes_tree_load(struct repository *r,
- /*
-  * Add all refs that match 'glob' to the 'list'.
+@@ -13,10 +13,10 @@ struct strbuf;
+  * When adding a new note annotating the same object as an existing note, it is
+  * up to the caller to decide how to combine the two notes. The decision is
+  * made by passing in a function of the following form. The function accepts
+- * two object_ids -- of the existing note and the new note, respectively. The
+- * function then combines the notes in whatever way it sees fit, and writes the
+- * resulting oid into the first argument (cur_oid). A non-zero return
+- * value indicates failure.
++ * the repository the notes live in and two object_ids -- of the existing
++ * note and the new note, respectively. The function then combines the notes
++ * in whatever way it sees fit, and writes the resulting oid into cur_oid.
++ * A non-zero return value indicates failure.
+  *
+  * The two given object_ids shall both be non-NULL and different from each
+  * other. Either of them (but not both) may be == null_oid, which indicates an
+@@ -27,17 +27,22 @@ struct strbuf;
+  * combine_notes_concatenate(), which appends the contents of the new note to
+  * the contents of the existing note.
   */
--void string_list_add_refs_by_glob(struct string_list *list, const char *glob);
-+void string_list_add_refs_by_glob(struct repository *r,
-+				  struct string_list *list, const char *glob);
+-typedef int (*combine_notes_fn)(struct object_id *cur_oid,
++typedef int (*combine_notes_fn)(struct repository *r,
++				struct object_id *cur_oid,
+ 				const struct object_id *new_oid);
+ 
+ /* Common notes combinators */
+-int combine_notes_concatenate(struct object_id *cur_oid,
++int combine_notes_concatenate(struct repository *r,
++			      struct object_id *cur_oid,
+ 			      const struct object_id *new_oid);
+-int combine_notes_overwrite(struct object_id *cur_oid,
++int combine_notes_overwrite(struct repository *r,
++			    struct object_id *cur_oid,
+ 			    const struct object_id *new_oid);
+-int combine_notes_ignore(struct object_id *cur_oid,
++int combine_notes_ignore(struct repository *r,
++			 struct object_id *cur_oid,
+ 			 const struct object_id *new_oid);
+-int combine_notes_cat_sort_uniq(struct object_id *cur_oid,
++int combine_notes_cat_sort_uniq(struct repository *r,
++				struct object_id *cur_oid,
+ 				const struct object_id *new_oid);
  
  /*
-  * Add all refs from a colon-separated glob list 'globs' to the end of
-  * 'list'.  Empty components are ignored.  This helper is used to
-  * parse GIT_NOTES_DISPLAY_REF style environment variables.
-  */
--void string_list_add_refs_from_colon_sep(struct string_list *list,
-+void string_list_add_refs_from_colon_sep(struct repository *r,
-+					 struct string_list *list,
- 					 const char *globs);
- 
- /* Expand inplace a note ref like "foo" or "notes/foo" into "refs/notes/foo" */
 -- 
 2.56.0
 
