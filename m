@@ -1,117 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257674;
-	b=O9ksecMhjBfJgqsQMgC9b1BpQpJIsdrrm2FAa4uNGV6Ct7vOwgciMMaURi6FE3MWwIQb
-	 9bLZE6UwxJsWZ2nwWNbSaXOSdxHdF1F7QCq5XlyoTAEORGM3hnFS7WCnUxpmi7B7f/9JQ
-	 6YnaBLXhZENee3AlP1RDIxdIK3lGti9DToTuQttDyzI4jyJHzvO86JGFLwm29XJnMiE8Z
-	 P4Dy68kmUZHFA/Kgr1CQdQQvNJ2WmAdCoANPBn9foTfOJTn7lYIZ8xCcQlODPSjux2ZZV
-	 Afcp6Z2XiSgHqIN66POi8lC4WuMoKhXEPeY9RDRBl1W/z1VKSfdBQfQiDUnC/NA/hrw==
+	t=1797258924;
+	b=cw0eI82n8GkPS0HIETlmVhuBLBib4ovftzKYYKKJXBzK17528vI0M3aslrPfQlIZOY/a
+	 uAOWtQ0FI3rKuDAJ29TQ2pc3/yX7qXnOgrxW4dtVU6fBsTFs+16gBlJPvPcIDNVQPwbf+
+	 tMyXtkekuHfngo7sb9r2+NLU6lsX0hFKLxPs1WqIsmhIA43243YfxYLk+ARn1DC6bPPxk
+	 lIXpFWDTONKwqVE+Wqu0Bw/JiulGdTQMr1iQavNQo+yM0RZ5nF+vxEUJJkuFDXXP5uDNx
+	 Jtws+mm/aRA5/Jrt01dEVhGG1fd4xnBs3cYUHUQuOo9Lg1HIcP/n9j8kQuTnnvfXd2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257674;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=ppc4Xe9DhK0Yk5dk7nIa56/syP8D9OSbcpIzSs7gdhk=;
-	b=fBMJABoODuJsMprfCbwQ3ajpy3cNR0TsueMhiJ/Zt8+CdIQuG//DO4u7IcfnbJ3J9+zI
-	 ra0JBt0imuznmrJhboZtPNpvfInVFOoOZzkH8yt4/jpE54XgaEwzfQJoP9vH0Lwqa0oTB
-	 x1Sk3pl2W9xuDiDIotjCsYIKbdYguzUkNXDYJnsRh1GRovwkEVd8KPhxwXQaevHfFeWHw
-	 kmwPyDOARD8vytDTSYmU3arvghBbu+YHiCz2cYOSkElz42eCrGfy5FjFNXARQbXWJ2w6Q
-	 vnNnNZpudmxcFHgddsNz0t6L0vzcfHvTRKC5Q5pilVjffAUWsyktP9MpegSRQya9m5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B7eHcxMqrB3e8n3LLhTn6CenJJw+Zds8gEWs7nQYWtA=;
+	b=q7nzn9UUhuP76bZKpyR3Upk4ws1CnBvjr4XOIcplXaIqrhhpvW9hYknpW7LeqLdhgQnM
+	 PJftYYEDMi1RGFfo6i+/1mduZCODqC1hWi6FnOHB2AEVgRTa3dYnxOWJeQYI//MgBaM0u
+	 3w70R75k2uSjfAjpl/87mLpauiX13yAVQ+L0+qhk6fnQzoC6Dw2qkFWt2jbP9HoQ+xQPD
+	 Dr96sZJ607krBgwN78CHDwYy3czUQ3xJhR5H9kV7oLwy6EJBnTKonTC6qSikMTZTZa6dx
+	 6UeA6rpr+JHQvL5sFij09qb6fJJYBgzHN3qYFrsva+W1MtQUUIuoblnUzC0QwIjPc0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="MWrH/P8A";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c7GGmPGO;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsXtrRQo;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB95606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 14:14:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCB95606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25265606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 14:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25265606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MWrH/P8A;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c7GGmPGO
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0F3F5140026E
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:14:33 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Mon, 14 Dec 2026 09:14:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797257673;
-	 x=1797344073; bh=ppc4Xe9DhK0Yk5dk7nIa56/syP8D9OSbcpIzSs7gdhk=; b=
-	MWrH/P8ASB+AN/XSUYlHbUPYDYM4p+QxLgCaT342ABFSMyG3k+L+BnQeXouOJSdv
-	iDjOo9skQ6Q9jSJ7znkGpHA75Q4uaJ5DqxpgFl/5tZYM+ioV3qAahyjOFBuEJ9Mx
-	646epVSTyWEqzmZzZHqSJtvT0UQ5drvXDeQbuQFqY+LHjsIKLajoqmtntD0ucFrT
-	diWbmMdoMqAANvn1YKkxti8/iIiw6/kiPo3LStFGfEI/VOt3gSBZ5dZjB+u6XNjZ
-	3JToMa5wcs7MWeX6/M1199oc9maPvkV2XeOB0Aqw44+Ciy2NlKpVvsDkVjCpvNAA
-	FYIu3cPTZ5k5bOaSGsx3jQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797257673; x=
-	1797344073; bh=ppc4Xe9DhK0Yk5dk7nIa56/syP8D9OSbcpIzSs7gdhk=; b=c
-	7GGmPGOL3ILuPLgsTSyR2XV75h/NfttZXWKXIwgOkDmQG2SWqVsu/rCitkKYAqwN
-	1cwzVQpjIEvW8B9/Nr3NHqCyMjFusiy65wV95axtfO4F4Guo3BRMBehS/GUka1PX
-	JC42Qlm+N1ldFFluCoLtlb/8E7sfUb8XOlbr5SCyMmlnm0UJyhjSkN9UX+tDYfFR
-	TF9VjOvZrrFXxZx8+xA7HZeNcYsAv7nVzgpRpPWVhcntzlPP13jKr/RLBEgd484E
-	BPA/W5o5nsmhIicAP4hBip85PbnP9QeXK9LjudR6iy32lsliDqdE5TuIb47AF2AD
-	RYf4Y/qQTqwjkPFDrQnag==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797257673; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:jB4jRHaUTfNURcYSaL0GAS+9Obr5PTIZbJfHz7IW16AI3gK
-	+IJ3DIn1Hfj9xlD12D6oLbuU4l/aipbN0UuTfy+NHPopx4JY+lDTGup7a713KSCF
-	e4Zu0PYmks5CRbEp4c7cRfgMq22j5FzsueypY28B1gAr+DQuYGZ/3wSlV0s37XV4
-	cRZw2nb9VFZ3sOQY99UOWFS0EzrCXQXo3gv7gFQ+8O86VnFGFBXbWDKHCPsMsCdT
-	bOOSYwdueB2cEFZOnN0n51mi0cwluKNLo0U/Y240BgjOP+L7xbxCymrVHOaAxQS3
-	kUIhTCY27Aw9Mg0Sz/tgOKwOZA5zIEl16rDDk+A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:KuiM3Os6SLAJhNfQEvljgqTi+M2rMDgrmLsc1AOVScA=:a2uDpXLABVXox9n8AK1KH1RrkwBbFTrxUwvlyq4r2TY=;
-X-ME-Sender: <xms:yPkfawwF0gqnwL8dRfn6-w7_EG7waSnZlyhzjgaylBARNC3w5kyqIg>
-    <xme:yPkfa7vl1gwHh_-bRUv8t9YrcYLWwYc5m6h7C4plJbz7nnzTea-dqaa1HBt68yEs_
-    4aQUmi73MgWF2Ngiye1G2dXatIfGwTD7_YGMYuy340_Eh0wWFmxyWQ>
-X-ME-Received: <xmr:yPkfa_vax7BdannzWaiCTh2R1r-dIZYcGSrsrFJXOPzdgIp9uBUmgQ>
-X-ME-Proxy-Cause: dmFkZTEAYSWvaZuXCJXcDw2sqjNF2vpOd5t+BeHYjmjbDqvSTJumjxZwFPXnCO25lly7sg
-    7c5EDmM8ZQSXeqyYPLU6OwjkvKyi0SoLbXDRnKMhEMUlHXk6Jwyd3qLnFbQNxWMqYKKh1E
-    jLdGArGY1KvnK4SCtRIAS/zc5lPoXMTzHihBlmmk6eNs59gFe2UV6ssWa2IgzFg6lMwC0a
-    4L0XnriCM88sQgaK/hg2Ts7KyDpC9YDog7HJWau8z3QL7iFr1DdAaiZ0O+8tI8hyxm+rDH
-    /0sOfEyPDjCMhGlhVa1o1N12PpaRD8qnDQtR+QGSMHELW6ha3yIOtEKjY3d6hE0SYk7FZ0
-    +dVt1nnWS45JS/C3pab0pStnkx2iTxYRHTSwxyEW74IGX+D5wnAv7rlcarA6//O4SfhjLC
-    Lw714bqUAK3tr5SCNj8+mBGRG3d0fiK0nbaNqCNfp8Y2h5e+koq5Xkt0nbmtkHc/O9dysj
-    tzCnZXWaUizDuCURu7nH1uQTNDj26pH5j1EmVh4dvqIBiLk8dRKHFJp5acTnlT8VT5hE1T
-    cGdQEQ3jj4uD15bPtTOZeCfWFLfUj3YeYIoXGSuilgz50Owg3YAkN6HbAzB3ml6uIB3BRN
-    /crDAAxKeiv5/SBcOZCEOa2Acw9GW53p2GlUd5LiJswJjHL56QLGJ2J4ABwg
-X-ME-Proxy: <xmx:yPkfa4NCBEaz8Z_3zojgzUjhwB1PgDMDkY9RsdDS2rlrZKSiAVaq9Q>
-    <xmx:yPkfa11_t_hAa4a2_qSixolJouVF11CO5xEvOMp1RDlrRUz8-LVAdA>
-    <xmx:yPkfa8NJ3Nx1OxZ3JwdCdkVtila-CUEaZZRyq9dcWOtkzoe_FpLZJQ>
-    <xmx:yPkfa92jp3u94xu1uXDV-VbeqEaacYN5aTjq5oWoKSTMVf3pVmMiAQ>
-    <xmx:yfkfa7vn26mSwOSrj3tdoA1UfynjWVJJghBdt2M3hdDv4kMpvdSXvZRK>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 09:14:32 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id da3d9ebf (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 14 Dec 2026 14:14:31 +0000 (UTC)
-From: Patrick Steinhardt <ps@pks.im>
-Date: Mon, 14 Dec 2026 15:13:57 +0100
-Subject: [PATCH v3 7/7] bundle-uri: respect fsck config when unbundling
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsXtrRQo
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a192844so484276666b.1
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 06:35:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797258922; x=1797863722; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B7eHcxMqrB3e8n3LLhTn6CenJJw+Zds8gEWs7nQYWtA=;
+        b=UsXtrRQoXQcJQUdS1NTF6a855NvYZuqPKaJSVDmocnXCKN22zFMw1U5RjZ+Z6BoeNw
+         KgaGPJ3fASLkB29irH7cPe2RBW9lJCFDetVT42iA5XtzL4KS27VY6mJVSBtIE+Sk3tX5
+         /sAAua8ApZ+8bapeKKBBh+3Bqv6Psqdm1lV5PCEyUCqc8AoXTdKbDScu2QkYgnslHyFS
+         zmCJIm7mL9nI/ZsiDZqRaRf06Df3rzSFm86ut19VOf1nfzO2pFsjSd2bbcrIwNlcK6V5
+         fWbJxIxreH9SfBOU/mDJ2DQ6s0OtM0CM4SHGlt7Fto+5UlkhNe/mN1tIN0Y3N5y+dui3
+         jDsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797258922; x=1797863722;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B7eHcxMqrB3e8n3LLhTn6CenJJw+Zds8gEWs7nQYWtA=;
+        b=o1qJlY5GrUtc2dUYDi4GbuEVG8FBUEIOCnLdDFgbt43TeMBK5oyyahCBriwbMyM9TC
+         Spvn/9TSFOhPFR1MB943TsyUDDEd72t4i+3GntvusFG/828Cr7gJbxcWtJF7pngrLSnJ
+         RC84gErNn49i0ISaeaeWPfG43Up1zcsHZsIZPtz9sO0jhn9IV8znD40eFlDClwe9UHGZ
+         uTQ2oZCIl24mh33dpzPQXxzln33yq4rp3uPeVJ0Gl73wZA04rLoKFxvvVgEAFbL+4aRX
+         3c0v89RcOrxu9I50fMTMVI833Mz6ZfVy9yGZXoRCJN2cPD6coj2znE2Y0ctX6MrXmKRW
+         +elg==
+X-Gm-Message-State: AB4q+uFihMzPxaLwQWj+KTsctzZylW9/QkKXcPst4YGGrO7BAKUQh0ee
+	EL15mTqkjArW4Od3AijjRLQ/O9seOvoe6O51KfgbQ+uEOxzLD1Fh+lBBE6KfOw==
+X-Gm-Gg: AZFdTZdzZYAwGJWOd+U6eTMtuSRhOHNPXNr8hye0G7aFXJZAcye+t3XCSD+u+GhM6yj
+	dUVKf68VFE14sI/gNGyaKY9vSA4DTdETxVvf38y6CAWJy92lFEKzC+MveLIhNsonmYoilUOsclS
+	Kms8dZkxOH7neiH0udLYpu7mBf89AbkW/PWSxjQxNU0Gfx3CE06/b07eNBij2wxnRmWg+1Gektg
+	MkEgncWBbW0jYuxPEoQHdj+mZZcticffYFMz4IP9SXK20BejlhLt/B8ceO8yNPUUMltrfVeA/1P
+	wfghRpo5awPBklfgB4qwH5yzLQROm16wTzV7kSANJ5Xr3A5RlVQxqVRYDoN+2VhWvqobpATaKiT
+	griRmjenXdmiRoPd+IHepL2hP1kRG7+67tmYxuVAcqD0cNAQRO8/g66djhtR2gK2bBQmYqEkr7/
+	JCA8TSXwkA6ZxRJHzMhO7rANiYur6IK7JgMFIo/dou/x471/9lHwA8JVPCqXnr/VPIIw8Daak65
+	HfXl4bpUv2cON4isSv5rp/Tg5HZGPbgSG9O/vbYOsgI3Fek2zl/hnQfZ3ttqUXOPgavJngI9Gff
+	uRHdGSbJOSROeTsC0lZi4Xqe6OkaqA==
+X-Received: by 2002:a17:907:7293:b0:c55:9bf6:d93b with SMTP id a640c23a62f3a-c55ed879787mr440456966b.5.1797258922078;
+        Mon, 14 Dec 2026 06:35:22 -0800 (PST)
+Received: from omris-tuxedo ([217.71.1.73])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788eacsm187437666b.27.2026.12.14.06.35.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:35:21 -0800 (PST)
+From: Omri Sarig <omri.sarig13@gmail.com>
+To: omri.sarig13@gmail.com
+Cc: git@vger.kernel.org,
+	gitster@pobox.com
+Subject: [PATCH v5] doc: update-index: update options and section formatting
+Date: Mon, 14 Dec 2026 15:35:18 +0100
+Message-ID: <20261214143518.27046-1-omri.sarig13@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261122152538.107580-1-omri.sarig13@gmail.com>
+References: <20261122152538.107580-1-omri.sarig13@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -121,85 +96,685 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-pks-fetch-pack-honor-fsck-v3-7-dc9578082a01@pks.im>
-References: <20261214-pks-fetch-pack-honor-fsck-v3-0-dc9578082a01@pks.im>
-In-Reply-To: <20261214-pks-fetch-pack-honor-fsck-v3-0-dc9578082a01@pks.im>
-To: git@vger.kernel.org
-Cc: Justin Tobler <jltobler@gmail.com>, Junio C Hamano <gitster@pobox.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-When fetching bundles via bundle URIs we optionally check the contained
-objects for consistency, depending on whether "fetch.fsckObjects" or
-"transfer.fsckObjects" is set. But similar to preceding commits, we
-don't honor "fetch.fsck.*" when unbundling.
+Replace [verse] with [synopsis] in the SYNOPSIS block.
 
-Fix the bug by propagating the configured fsck message types into the
-options that we pass to `unbundle()`.
+Format commands, functions, configuration variables, paths,
+and literal values in backticks, and shorten listing-block
+delimiters.
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
+Remove unnecessary quoting from headings.
+
+Surround placeholders with angle brackets.
+
+Create links to referred sections, and update the document
+to use the links whenever referring to these sections.
+
+Use "assume unchanged" and "skip-worktree" consistently
+across the document, and always quoted.
+
+Use tabs before option descriptions consistently, never using
+8 spaces.
+
+Signed-off-by: Omri Sarig <omri.sarig13@gmail.com>
 ---
- bundle-uri.c                |  5 +++--
- t/t5558-clone-bundle-uri.sh | 27 +++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+), 2 deletions(-)
 
-diff --git a/bundle-uri.c b/bundle-uri.c
-index c8476f8f32b..287e851be49 100644
---- a/bundle-uri.c
-+++ b/bundle-uri.c
-@@ -421,9 +421,10 @@ static int unbundle_from_file(struct repository *r, const char *file)
- 		.flags = VERIFY_BUNDLE_QUIET,
- 	};
- 
--	/* NEEDSWORK: we currently ignore configured `fsck_msg_types`. */
--	if (fetch_pack_fsck_objects(r, &fsck_msg_types))
-+	if (fetch_pack_fsck_objects(r, &fsck_msg_types)) {
- 		opts.flags |= VERIFY_BUNDLE_FSCK;
-+		opts.fsck_msg_types = fsck_msg_types.buf;
-+	}
- 
- 	bundle_fd = read_bundle_header(file, &header);
- 	if (bundle_fd < 0) {
-diff --git a/t/t5558-clone-bundle-uri.sh b/t/t5558-clone-bundle-uri.sh
-index e86ed7d30ca..8664cf18900 100755
---- a/t/t5558-clone-bundle-uri.sh
-+++ b/t/t5558-clone-bundle-uri.sh
-@@ -90,6 +90,33 @@ test_expect_success 'clone with bundle that has bad object' '
- 	test_grep ! "refs/bundles/heads/" refs
- '
- 
-+test_expect_success 'clone with bundle that has bad object honors fetch.fsck.<msg-id>' '
-+	# Unbundle succeeds when the offending message is ignored.
-+	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=ignore \
-+		clone --bundle-uri="clone-from/bad-object.bundle" \
-+		clone-from clone-bad-object-fsck-ignore 2>err &&
-+	test_grep ! "missingEmail" err &&
-+	git -C clone-bad-object-fsck-ignore for-each-ref --format="%(refname)" >refs &&
-+	test_grep refs/bundles/heads/bad refs &&
-+
-+	# Unbundle succeeds when downgraded to a warning, but still reports it.
-+	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=warn \
-+		clone --bundle-uri="clone-from/bad-object.bundle" \
-+		clone-from clone-bad-object-fsck-warn 2>err &&
-+	test_grep "missingEmail" err &&
-+	git -C clone-bad-object-fsck-warn for-each-ref --format="%(refname)" >refs &&
-+	test_grep refs/bundles/heads/bad refs &&
-+
-+	# Unbundle fails when explicitly configured as an error, but clone
-+	# can still proceed.
-+	git -c fetch.fsckObjects=true -c fetch.fsck.missingEmail=error \
-+		clone --bundle-uri="clone-from/bad-object.bundle" \
-+		clone-from clone-bad-object-fsck-error 2>err &&
-+	test_grep "missingEmail" err &&
-+	git -C clone-bad-object-fsck-error for-each-ref --format="%(refname)" >refs &&
-+	test_grep ! "refs/bundles/heads/" refs
-+'
-+
- test_expect_success 'clone with path bundle and non-default hash' '
- 	test_when_finished "rm -rf clone-path-non-default-hash" &&
- 	GIT_DEFAULT_HASH=sha256 git clone --bundle-uri="clone-from/B.bundle" \
+Changes in V5:
+- Update commit message to (briefly) describe all changes.
+- Update the file options to be using the placeholders syntax
 
--- 
-2.98.0.rc1.299.g237ac43ce3.dirty
+Changes in V4:
+- Fix typo: USING_ASSUME_ANCHANGED_BIT -> USING_ASSUME_UNCHANGED_BIT.
+- Update a few commands that were missing backticks.
+- Update the boolean usage of true to also use backticks consistently.
+- Remove old format quoting from the `ASSUME UNCHANGED` title.
 
+Changes in V3:
+- The original patch was a small commit, targeting 4 missing formatting for
+  options. As per the review comments from Junio, V3 is quite bigger -
+  updating the formatting of the whole document, instead of only these few
+  options.
+  The work done in this patch is based on similar work done on other
+  documentation pages, mainly:
+  1. For the general formatting: e9a99ef2da (doc: convert git-format-patch
+     synopsis and options to new style, 2026-07-23) - as was recommended by
+     Junio.
+  2. For the inter-section linking: 2fc11e3382 (doc: add more AsciiDoc
+     cross-references, 2026-09-25)
+- As part of this change, I've noticed that the "assume unchanged" and
+  "skip-worktree" references across the whole document were inconsistent -
+  sometimes they were in quotes, while other times not, sometimes they were
+  hyphened, while other times had spaces between them.
+  I've updated them to use the form that seemed to be the most used for each,
+  though, now they are not consistent with each other.
+  I also kept them with regular quotes (and not single quotes or backticks).
+  I'm not sure if this is the correct format for them. Let me know what is the
+  right thing here, I'll be happy to change accordingly.
+
+ Documentation/git-update-index.adoc | 250 ++++++++++++++--------------
+ 1 file changed, 128 insertions(+), 122 deletions(-)
+
+diff --git a/Documentation/git-update-index.adoc b/Documentation/git-update-index.adoc
+index 9bea9fab9a..f1d9799f23 100644
+--- a/Documentation/git-update-index.adoc
++++ b/Documentation/git-update-index.adoc
+@@ -8,8 +8,8 @@ git-update-index - Register file contents in the working tree to the index
+ 
+ SYNOPSIS
+ --------
+-[verse]
+-'git update-index'
++[synopsis]
++git update-index
+ 	     [--add] [--remove | --force-remove] [--replace]
+ 	     [--refresh] [-q] [--unmerged] [--ignore-missing]
+ 	     [(--cacheinfo <mode>,<object>,<file>)...]
+@@ -37,57 +37,57 @@ any 'unmerged' or 'needs updating' state is cleared.
+ See also linkgit:git-add[1] for a more user-friendly way to do some of
+ the most common operations on the index.
+ 
+-The way 'git update-index' handles files it is told about can be modified
++The way `git update-index` handles files it is told about can be modified
+ using the various options:
+ 
+ OPTIONS
+ -------
+---add::
++`--add`::
+ 	If a specified file isn't in the index already then it's
+ 	added.
+ 	Default behaviour is to ignore new files.
+ 
+---remove::
++`--remove`::
+ 	If a specified file is in the index but is missing then it's
+ 	removed.
+ 	Default behavior is to ignore removed files.
+ 
+---refresh::
++`--refresh`::
+ 	Looks at the current index and checks to see if merges or
+-	updates are needed by checking stat() information.
++	updates are needed by checking `stat()` information.
+ 
+--q::
+-        Quiet.  If --refresh finds that the index needs an update, the
+-        default behavior is to error out.  This option makes
+-	'git update-index' continue anyway.
++`-q`::
++	Quiet.  If `--refresh` finds that the index needs an update, the
++	default behavior is to error out.  This option makes
++	`git update-index` continue anyway.
+ 
+---ignore-submodules::
++`--ignore-submodules`::
+ 	Do not try to update submodules.  This option is only respected
+-	when passed before --refresh.
++	when passed before `--refresh`.
+ 
+---unmerged::
+-        If --refresh finds unmerged changes in the index, the default
+-	behavior is to error out.  This option makes 'git update-index'
+-        continue anyway.
++`--unmerged`::
++	If `--refresh` finds unmerged changes in the index, the default
++	behavior is to error out.  This option makes `git update-index`
++	continue anyway.
+ 
+---ignore-missing::
+-	Ignores missing files during a --refresh
++`--ignore-missing`::
++	Ignores missing files during a `--refresh`
+ 
+---cacheinfo <mode>,<object>,<path>::
+---cacheinfo <mode> <object> <path>::
++`--cacheinfo <mode>,<object>,<path>`::
++`--cacheinfo <mode> <object> <path>`::
+ 	Directly insert the specified info into the index.  For
+ 	backward compatibility, you can also give these three
+ 	arguments as three separate parameters, but new users are
+ 	encouraged to use a single-parameter form.
+ 
+---index-info::
+-        Read index information from stdin.
++`--index-info`::
++	Read index information from stdin.
+ 
+---chmod=(+|-)x::
+-        Set the execute permissions on the updated files.
++`--chmod=(+|-)x`::
++	Set the execute permissions on the updated files.
+ 
+---assume-unchanged::
+---no-assume-unchanged::
++`--assume-unchanged`::
++`--no-assume-unchanged`::
+ 	When this flag is specified, the object names recorded
+ 	for the paths are not updated.  Instead, this option
+ 	sets/unsets the "assume unchanged" bit for the
+@@ -97,7 +97,7 @@ OPTIONS
+ 	the index.  If you want to change the working tree file,
+ 	you need to unset the bit to tell Git.  This is
+ 	sometimes helpful when working with a big project on a
+-	filesystem that has a very slow lstat(2) system call
++	filesystem that has a very slow `lstat`(2) system call
+ 	(e.g. cifs).
+ +
+ Git will fail (gracefully) in case it needs to modify this file
+@@ -105,65 +105,67 @@ in the index e.g. when merging in a commit;
+ thus, in case the assumed-untracked file is changed upstream,
+ you will need to handle the situation manually.
+ 
+---really-refresh::
++`--really-refresh`::
+ 	Like `--refresh`, but checks stat information unconditionally,
+ 	without regard to the "assume unchanged" setting.
+ 
+---skip-worktree::
+---no-skip-worktree::
++`--skip-worktree`::
++`--no-skip-worktree`::
+ 	When one of these flags is specified, the object names recorded
+ 	for the paths are not updated. Instead, these options
+ 	set and unset the "skip-worktree" bit for the paths. See
+-	section "Skip-worktree bit" below for more information.
++	section <<SKIP_WORKTREE_BIT,Skip-worktree bit>> below for more
++	information.
+ 
+ 
+---ignore-skip-worktree-entries::
+---no-ignore-skip-worktree-entries::
+-	Do not remove skip-worktree (AKA "index-only") entries even when
++`--ignore-skip-worktree-entries`::
++`--no-ignore-skip-worktree-entries`::
++	Do not remove "skip-worktree" (AKA "index-only") entries even when
+ 	the `--remove` option was specified.
+ 
+---fsmonitor-valid::
+---no-fsmonitor-valid::
++`--fsmonitor-valid`::
++`--no-fsmonitor-valid`::
+ 	When one of these flags is specified, the object names recorded
+ 	for the paths are not updated. Instead, these options
+ 	set and unset the "fsmonitor valid" bit for the paths. See
+-	section "File System Monitor" below for more information.
++	section <<FILE_SYSTEM_MONITOR,File System Monitor>> below
++	for more information.
+ 
+--g::
+---again::
+-	Runs 'git update-index' itself on the paths whose index
++`-g`::
++`--again`::
++	Runs `git update-index` itself on the paths whose index
+ 	entries are different from those of the `HEAD` commit.
+ 
+---unresolve::
++`--unresolve`::
+ 	Restores the 'unmerged' or 'needs updating' state of a
+ 	file during a merge if it was cleared by accident.
+ 
+---info-only::
++`--info-only`::
+ 	Do not create objects in the object database for all
+-	<file> arguments that follow this flag; just insert
++	_<file>_ arguments that follow this flag; just insert
+ 	their object IDs into the index.
+ 
+---force-remove::
++`--force-remove`::
+ 	Remove the file from the index even when the working directory
+-	still has such a file. (Implies --remove.)
++	still has such a file. (Implies `--remove`.)
+ 
+---replace::
++`--replace`::
+ 	By default, when a file `path` exists in the index,
+-	'git update-index' refuses an attempt to add `path/file`.
++	`git update-index` refuses an attempt to add `path/file`.
+ 	Similarly if a file `path/file` exists, a file `path`
+-	cannot be added.  With --replace flag, existing entries
++	cannot be added.  With `--replace` flag, existing entries
+ 	that conflict with the entry being added are
+ 	automatically removed with warning messages.
+ 
+---stdin::
++`--stdin`::
+ 	Instead of taking a list of paths from the command line,
+ 	read a list of paths from the standard input.  Paths are
+ 	separated by LF (i.e. one path per line) by default.
+ 
+---verbose::
++`--verbose`::
+ 	Report what is being added and removed from the index.
+ 
+---index-version <n>::
++`--index-version <n>`::
+ 	Write the resulting index out in the named on-disk format version.
+ 	Supported versions are 2, 3, and 4. The current default version is 2
+ 	or 3, depending on whether extra features are used, such as
+@@ -177,19 +179,19 @@ and support for it was added to libgit2 in 2016 and to JGit in 2020.
+ Older versions of this manual page called it "relatively young", but
+ it should be considered mature technology these days.
+ 
+---show-index-version::
++`--show-index-version`::
+ 	Report the index format version used by the on-disk index file.
+ 	See `--index-version` above.
+ 
+--z::
++`-z`::
+ 	Only meaningful with `--stdin` or `--index-info`; paths are
+ 	separated with NUL character instead of LF.
+ 
+---split-index::
+---no-split-index::
++`--split-index`::
++`--no-split-index`::
+ 	Enable or disable split index mode. If split-index mode is
+ 	already enabled and `--split-index` is given again, all
+-	changes in $GIT_DIR/index are pushed back to the shared index
++	changes in `$GIT_DIR/index` are pushed back to the shared index
+ 	file.
+ +
+ These options take effect whatever the value of the `core.splitIndex`
+@@ -198,8 +200,8 @@ emitted when the change goes against the configured value, as the
+ configured value will take effect next time the index is read and this
+ will remove the intended effect of the option.
+ 
+---untracked-cache::
+---no-untracked-cache::
++`--untracked-cache`::
++`--no-untracked-cache`::
+ 	Enable or disable untracked cache feature. Please use
+ 	`--test-untracked-cache` before enabling it.
+ +
+@@ -209,7 +211,7 @@ emitted when the change goes against the configured value, as the
+ configured value will take effect next time the index is read and this
+ will remove the intended effect of the option.
+ 
+---test-untracked-cache::
++`--test-untracked-cache`::
+ 	Only perform tests on the working directory to make sure
+ 	untracked cache can be used. You have to manually enable
+ 	untracked cache using `--untracked-cache` or
+@@ -219,14 +221,14 @@ will remove the intended effect of the option.
+ 	explains what is not working as needed, otherwise the exit
+ 	code is 0 and OK is printed.
+ 
+---force-untracked-cache::
++`--force-untracked-cache`::
+ 	Same as `--untracked-cache`. Provided for backwards
+ 	compatibility with older versions of Git where
+ 	`--untracked-cache` used to imply `--test-untracked-cache` but
+ 	this option would enable the extension unconditionally.
+ 
+---fsmonitor::
+---no-fsmonitor::
++`--fsmonitor`::
++`--no-fsmonitor`::
+ 	Enable or disable files system monitor feature. These options
+ 	take effect whatever the value of the `core.fsmonitor`
+ 	configuration variable (see linkgit:git-config[1]). But a warning
+@@ -234,15 +236,15 @@ will remove the intended effect of the option.
+ 	the configured value will take effect next time the index is
+ 	read and this will remove the intended effect of the option.
+ 
+-\--::
++`--`::
+ 	Do not interpret any more arguments as options.
+ 
+-<file>::
++_<file>_::
+ 	Files to act on.
+-	Note that files beginning with '.' are discarded. This includes
++	Note that files beginning with `.` are discarded. This includes
+ 	`./file` and `dir/./file`. If you don't want this, then use
+ 	cleaner names.
+-	The same applies to directories ending '/' and paths with '//'
++	The same applies to directories ending `/` and paths with `//`
+ 
+ USING --REFRESH
+ ---------------
+@@ -252,7 +254,7 @@ up to date for mode/content changes. But what it *does* do is to
+ can refresh the index for a file that hasn't been changed but where
+ the stat entry is out of date.
+ 
+-For example, you'd want to do this after doing a 'git read-tree', to link
++For example, you'd want to do this after doing a `git read-tree`, to link
+ up the stat index details with the proper files.
+ 
+ USING --CACHEINFO OR --INFO-ONLY
+@@ -263,9 +265,9 @@ merging.
+ 
+ To pretend you have a file at path with mode and sha1, say:
+ 
+-----------------
++----
+ $ git update-index --add --cacheinfo <mode>,<sha1>,<path>
+-----------------
++----
+ 
+ `--info-only` is used to register files without placing them in the object
+ database.  This is useful for status-only repositories.
+@@ -291,7 +293,7 @@ This format is to stuff `git ls-tree` output into the index.
+     . mode         SP sha1 SP stage TAB path
+ +
+ This format is to put higher order stages into the
+-index file and matches 'git ls-files --stage' output.
++index file and matches `git ls-files --stage` output.
+ 
+     . mode         SP sha1          TAB path
+ +
+@@ -304,41 +306,42 @@ then feeding necessary input lines in the third format.
+ 
+ For example, starting with this index:
+ 
+-------------
++----
+ $ git ls-files -s
+ 100644 8a1218a1024a212bb3db30becd860315f9f3ac52 0       frotz
+-------------
++----
+ 
+ you can feed the following input to `--index-info`:
+ 
+-------------
++----
+ $ git update-index --index-info
+ 0 0000000000000000000000000000000000000000	frotz
+ 100644 8a1218a1024a212bb3db30becd860315f9f3ac52 1	frotz
+ 100755 8a1218a1024a212bb3db30becd860315f9f3ac52 2	frotz
+-------------
++----
+ 
+ The first line of the input feeds 0 as the mode to remove the
+ path; the SHA-1 does not matter as long as it is well formatted.
+ Then the second and third line feeds stage 1 and stage 2 entries
+ for that path.  After the above, we would end up with this:
+ 
+-------------
++----
+ $ git ls-files -s
+ 100644 8a1218a1024a212bb3db30becd860315f9f3ac52 1	frotz
+ 100755 8a1218a1024a212bb3db30becd860315f9f3ac52 2	frotz
+-------------
++----
+ 
+ 
+-USING ``ASSUME UNCHANGED'' BIT
+-------------------------------
++[[USING_ASSUME_UNCHANGED_BIT]]
++USING ASSUME UNCHANGED BIT
++--------------------------
+ 
+ Many operations in Git depend on your filesystem to have an
+-efficient `lstat(2)` implementation, so that `st_mtime`
++efficient `lstat`(2) implementation, so that `st_mtime`
+ information for working tree files can be cheaply checked to see
+ if the file contents have changed from the version recorded in
+ the index file.  Unfortunately, some filesystems have
+-inefficient `lstat(2)`.  If your filesystem is one of them, you
++inefficient `lstat`(2).  If your filesystem is one of them, you
+ can set "assume unchanged" bit to paths you have not changed to
+ cause Git not to do this check.  Note that setting this bit on a
+ path does not mean Git will check the contents of the file to
+@@ -353,31 +356,32 @@ have the "assume unchanged" bit set, use `git ls-files -v`
+ (see linkgit:git-ls-files[1]).
+ 
+ The command looks at `core.ignorestat` configuration variable.  When
+-this is true, paths updated with `git update-index paths...` and
++this is `true`, paths updated with `git update-index paths...` and
+ paths updated with other Git commands that update both index and
+-working tree (e.g. 'git apply --index', 'git checkout-index -u',
+-and 'git read-tree -u') are automatically marked as "assume
++working tree (e.g. `git apply --index`, `git checkout-index -u`,
++and `git read-tree -u`) are automatically marked as "assume
+ unchanged".  Note that "assume unchanged" bit is *not* set if
+ `git update-index --refresh` finds the working tree file matches
+ the index (use `git update-index --really-refresh` if you want
+ to mark them as "assume unchanged").
+ 
+-Sometimes users confuse the assume-unchanged bit with the
+-skip-worktree bit.  See the final paragraph in the "Skip-worktree bit"
+-section below for an explanation of the differences.
++Sometimes users confuse the "assume unchanged" bit with the
++"skip-worktree" bit.  See the final paragraph in the
++<<SKIP_WORKTREE_BIT,Skip-worktree bit>> section below for an
++explanation of the differences.
+ 
+ 
+ EXAMPLES
+ --------
+ To update and refresh only the files already checked out:
+ 
+-----------------
++----
+ $ git checkout-index -n -f -a && git update-index --ignore-missing --refresh
+-----------------
++----
+ 
+ On an inefficient filesystem with `core.ignorestat` set::
+ +
+-------------
++----
+ $ git update-index --really-refresh              <1>
+ $ git update-index --no-assume-unchanged foo.c   <2>
+ $ git diff --name-only                           <3>
+@@ -391,23 +395,24 @@ $ git diff --name-only                           <7>
+ $ git update-index --no-assume-unchanged foo.c   <8>
+ $ git diff --name-only                           <9>
+ M foo.c
+-------------
++----
+ +
+-<1> forces lstat(2) to set "assume unchanged" bits for paths that match index.
++<1> forces `lstat`(2) to set "assume unchanged" bits for paths that match index.
+ <2> mark the path to be edited.
+-<3> this does lstat(2) and finds index matches the path.
+-<4> this does lstat(2) and finds index does *not* match the path.
++<3> this does `lstat`(2) and finds index matches the path.
++<4> this does `lstat`(2) and finds index does *not* match the path.
+ <5> registering the new version to index sets "assume unchanged" bit.
+ <6> and it is assumed unchanged.
+ <7> even after you edit it.
+ <8> you can tell about the change after the fact.
+-<9> now it checks with lstat(2) and finds it has been changed.
++<9> now it checks with `lstat`(2) and finds it has been changed.
+ 
+ 
++[[SKIP_WORKTREE_BIT]]
+ SKIP-WORKTREE BIT
+ -----------------
+ 
+-Skip-worktree bit can be defined in one (long) sentence: Tell git to
++"Skip-worktree" bit can be defined in one (long) sentence: Tell git to
+ avoid writing the file to the working directory when reasonably
+ possible, and treat the file as unchanged when it is not
+ present in the working directory.
+@@ -416,17 +421,17 @@ Note that not all git commands will pay attention to this bit, and
+ some only partially support it.
+ 
+ The update-index flags and the read-tree capabilities relating to the
+-skip-worktree bit predated the introduction of the
++"skip-worktree" bit predated the introduction of the
+ linkgit:git-sparse-checkout[1] command, which provides a much easier
+-way to configure and handle the skip-worktree bits.  If you want to
++way to configure and handle the "skip-worktree" bits.  If you want to
+ reduce your working tree to only deal with a subset of the files in
+ the repository, we strongly encourage the use of
+ linkgit:git-sparse-checkout[1] in preference to the low-level
+ update-index and read-tree primitives.
+ 
+-The primary purpose of the skip-worktree bit is to enable sparse
++The primary purpose of the "skip-worktree" bit is to enable sparse
+ checkouts, i.e. to have working directories with only a subset of
+-paths present.  When the skip-worktree bit is set, Git commands (such
++paths present.  When the "skip-worktree" bit is set, Git commands (such
+ as `switch`, `pull`, `merge`) will avoid writing these files.
+ However, these commands will sometimes write these files anyway in
+ important cases such as conflicts during a merge or rebase.  Git
+@@ -435,19 +440,19 @@ intentional deletion; for example `git add -u` will not stage a
+ deletion for these files and `git commit -a` will not make a commit
+ deleting them either.
+ 
+-Although this bit looks similar to assume-unchanged bit, its goal is
+-different.  The assume-unchanged bit is for leaving the file in the
++Although this bit looks similar to "assume unchanged" bit, its goal is
++different.  The "assume unchanged" bit is for leaving the file in the
+ working tree but having Git omit checking it for changes and presuming
+ that the file has not been changed (though if it can determine without
+ stat'ing the file that it has changed, it is free to record the
+-changes).  skip-worktree tells Git to ignore the absence of the file,
++changes).  "skip-worktree" tells Git to ignore the absence of the file,
+ avoid updating it when possible with commands that normally update
+ much of the working directory (e.g. `checkout`, `switch`, `pull`,
+ etc.), and not have its absence be recorded in commits.  Note that in
+ sparse checkouts (setup by `git sparse-checkout` or by configuring
+-core.sparseCheckout to true), if a file is marked as skip-worktree in
++`core.sparseCheckout` to `true`), if a file is marked as "skip-worktree" in
+ the index but is found in the working tree, Git will clear the
+-skip-worktree bit for that file.
++"skip-worktree" bit for that file.
+ 
+ SPLIT INDEX
+ -----------
+@@ -455,19 +460,19 @@ SPLIT INDEX
+ This mode is designed for repositories with very large indexes, and
+ aims at reducing the time it takes to repeatedly write these indexes.
+ 
+-In this mode, the index is split into two files, $GIT_DIR/index and
+-$GIT_DIR/sharedindex.<SHA-1>. Changes are accumulated in
+-$GIT_DIR/index, the split index, while the shared index file contains
++In this mode, the index is split into two files, `$GIT_DIR/index` and
++`$GIT_DIR/sharedindex.<SHA-1>`. Changes are accumulated in
++`$GIT_DIR/index`, the split index, while the shared index file contains
+ all index entries and stays unchanged.
+ 
+ All changes in the split index are pushed back to the shared index
+ file when the number of entries in the split index reaches a level
+-specified by the splitIndex.maxPercentChange config variable (see
++specified by the `splitIndex.maxPercentChange` config variable (see
+ linkgit:git-config[1]).
+ 
+ Each time a new shared index file is created, the old shared index
+ files are deleted if their modification time is older than what is
+-specified by the splitIndex.sharedIndexExpire config variable (see
++specified by the `splitIndex.sharedIndexExpire` config variable (see
+ linkgit:git-config[1]).
+ 
+ To avoid deleting a shared index file that is still used, its
+@@ -513,25 +518,26 @@ showing a core.untrackedCache bug" commit to git.git. A workaround for
+ that is (and this might work for other undiscovered bugs in the
+ future):
+ 
+-----------------
++----
+ $ git -c core.untrackedCache=false status
+-----------------
++----
+ 
+ This bug has also been shown to affect non-symlink cases of replacing
+ a directory with a file when it comes to the internal structures of
+ the untracked cache, but no case has been reported where this resulted in
+-wrong "git status" output.
++wrong `git status` output.
+ 
+ There are also cases where existing indexes written by git versions
+ before 2.17 will reference directories that don't exist anymore,
+ potentially causing many "could not open directory" warnings to be
+-printed on "git status". These are new warnings for existing issues
++printed on `git status`. These are new warnings for existing issues
+ that were previously silently discarded.
+ 
+-As with the bug described above the solution is to one-off do a "git
+-status" run with `core.untrackedCache=false` to flush out the leftover
++As with the bug described above the solution is to one-off do a `git
++status` run with `core.untrackedCache=false` to flush out the leftover
+ bad data.
+ 
++[[FILE_SYSTEM_MONITOR]]
+ FILE SYSTEM MONITOR
+ -------------------
+ 
+@@ -543,7 +549,7 @@ linkgit:git-fsmonitor{litdd}daemon[1]
+ and the
+ "fsmonitor-watchman" section of linkgit:githooks[5]) that can
+ inform it as to what files have been modified. This enables git to avoid
+-having to lstat() every file to find modified files.
++having to `lstat()` every file to find modified files.
+ 
+ When used in conjunction with the untracked cache, it can further improve
+ performance by avoiding the cost of scanning the entire working directory
+@@ -567,19 +573,19 @@ CONFIGURATION
+ 
+ The command honors `core.filemode` configuration variable.  If
+ your repository is on a filesystem whose executable bits are
+-unreliable, this should be set to 'false' (see linkgit:git-config[1]).
++unreliable, this should be set to `false` (see linkgit:git-config[1]).
+ This causes the command to ignore differences in file modes recorded
+ in the index and the file mode on the filesystem if they differ only on
+ executable bit.   On such an unfortunate filesystem, you may
+-need to use 'git update-index --chmod='.
++need to use `git update-index --chmod=`.
+ 
+ Quite similarly, if `core.symlinks` configuration variable is set
+-to 'false' (see linkgit:git-config[1]), symbolic links are checked out
++to `false` (see linkgit:git-config[1]), symbolic links are checked out
+ as plain files, and this command does not modify a recorded file mode
+ from symbolic link to regular file.
+ 
+ The command looks at `core.ignorestat` configuration variable.  See
+-'Using "assume unchanged" bit' section above.
++<<USING_ASSUME_UNCHANGED_BIT,Using "assume unchanged" bit>> section above.
+ 
+ The command also looks at `core.trustctime` configuration variable.
+ It can be useful when the inode change time is regularly modified by
+@@ -593,7 +599,7 @@ linkgit:git-config[1]).
+ NOTES
+ -----
+ 
+-Users often try to use the assume-unchanged and skip-worktree bits
++Users often try to use the "assume unchanged" and "skip-worktree" bits
+ to tell Git to ignore changes to files that are tracked.  This does not
+ work as expected, since Git may still check working tree files against
+ the index when performing certain operations.  In general, Git does not
+
+Range-diff against v4:
+1:  cb4c65e98b ! 1:  dcbc638132 doc: update-index: update options and section formatting
+    @@ Commit message
+     
+         Replace [verse] with [synopsis] in the SYNOPSIS block.
+     
+    -    Backtick-quote all option terms in the OPTIONS section, and
+    -    convert single-quoted commands and tools in prose to
+    -    backtick form.
+    +    Format commands, functions, configuration variables, paths,
+    +    and literal values in backticks, and shorten listing-block
+    +    delimiters.
+    +
+    +    Remove unnecessary quoting from headings.
+    +
+    +    Surround placeholders with angle brackets.
+     
+         Create links to referred sections, and update the document
+         to use the links whenever referring to these sections.
+    @@ Commit message
+         Use "assume unchanged" and "skip-worktree" consistently
+         across the document, and always quoted.
+     
+    -    Use tabs before option description consistently, never using
+    +    Use tabs before option descriptions consistently, never using
+         8 spaces.
+     
+         Signed-off-by: Omri Sarig <omri.sarig13@gmail.com>
+    @@ Documentation/git-update-index.adoc: will remove the intended effect of the opti
+      	Do not interpret any more arguments as options.
+      
+     -<file>::
+    -+`<file>`::
+    ++_<file>_::
+      	Files to act on.
+     -	Note that files beginning with '.' are discarded. This includes
+     +	Note that files beginning with `.` are discarded. This includes
