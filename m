@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262489;
-	b=H7e9bHxZbOarz3WwYoVgY0/vOALIOHKMZ/37qaHw6cfidolNTZ+3vg7GP2KZmTgsew35
-	 6OrgmsDcRYSS07PO5s3Knp1n66qkVgsfxuZIS2idPtR0W5iV/A42on74J+qs6WfHdeN15
-	 lU7Nl4v2SeMbW8mHeA/ioZSL/2efBHma1ABK/cnju3oBmTnHDaALpqOvC3v0erJxx0JuF
-	 y65cNZJdsDmfh7ARkqY/9jEh5u5Xgzn4QctkR8WH35BY1i4TNLSn1u+W5/YPVstBE453H
-	 CPxm+8McWu6HZU6TA0ydjxRY7mFhWiwlGNogmQiGGyRJK5by3RiqKN+kLjRo0Jq3t+w==
+	t=1797264869;
+	b=jII6cBfY/xf/DXoNSTmZ4sR4PNS2M4GNBaoi2lETbzc0VOikaviCsKEcFX/TNkSI7V2Q
+	 jzddYYKI86QSyqTQi6ZugeV+QudI2lD+TyhSH5CLrSO533YlQmPBJqrLEmJKiFI/6ysa9
+	 gmORAEi0DiNJX+wGlLBGo+YFyh9YcC8SA9Ub8JgzlOTNCnd5Z7GmM+h6azxCniNBWwlrB
+	 ElrsWf8kjNjk9wyxqarIiCnZXFythoFGueryfrGh1ggsbyv6edPoH6gSBTL8EDZoAFaWi
+	 h7bcbGZ0AFAE6aFwgopDnLEUU9sQyWq+r8uFbQhGjzqoPfnVqFQNJdkGKLWnLrPd+4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer;
-	bh=3JCYqYAlmOTG0QWm9W69slzD9xFQFOD6bxCqssAdX70=;
-	b=NZgDfOjFvbReTQoesLpVHTGhjGt/sgcx5v5DgaVCa+YERmRiN2Ihsa7kOwXNHahnvk1L
-	 0PWmDS+wQfOOtlF+Wpv+2LvW9uruH2pLoKWLOtZc4xkHx2AI4aZTawnpZ2erSLQzwazlZ
-	 23Krf7a+Nfnq7/RnnutreND0Pm2/DNCgkKRChBd3gNpnJtXFQHkOgyWp5aJgHh3AWV0pQ
-	 WjigvNE3s4AQgDVSAxIthQxxfSPpbu/1RWGXlR6dSTbc7DrfkSQmmfU4znCFuwSgcYWUu
-	 ax1myG6wbHx3gf6OpZsjbm1/Kc9gQCZCIRZSFsSnqD85kWYhv3ghTrNX0bgPBZFw0yg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Fcc:To:
+	 Cc;
+	bh=OQJ2E01YVwLwbAEcg0N/fFxF0u6sUUWvrgRMLNt2hTc=;
+	b=do/UZkZSmGtJxbfzahLZaADEAcsnS6hPLAZVL0SqXflH1fpkaJG3tKVn90fd0xmlHIhk
+	 prwA40gnYzaeuj4/hsQNnY2tq0+WkjtpWQv84Uxl+lTxA8n+biY5p1/BwdjIT7nZtBy04
+	 rk34DtbQd0/DWKFzcKZsJj7dyz87sWeTGa5JOktOAIiHAJlXCDrzyAtQgf/HcuJeVO0W9
+	 A7kjWKRLs9tXn0otpcAYftNf0hXl7kjUP93Xwlh+Q8odaYNb5x2KjfWJZ60SRoLrGwUXD
+	 vKA1oFRrzoembHU/gMu553KY4g2Kr9qRjl3x+IU1eAkCymezVeYehvu944C2LdwUxVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q4ghpb60;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpaYtU6u;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37492606A33B
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 15:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37492606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C346606A329
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:14:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C346606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q4ghpb60
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4f4095a7aso33342127b3.0
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 07:34:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpaYtU6u
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f06ff94acfso17740675ad.0
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 08:14:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797262488; x=1797867288; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3JCYqYAlmOTG0QWm9W69slzD9xFQFOD6bxCqssAdX70=;
-        b=q4ghpb60gvEchyv3Vf8lpVD2m901nP9fbAav7eCnzgjEECLpnhAuZZyjB8GRVpNdlX
-         mOZ7TSBXNb9yWYWGL4EQT746fKeUoWsNkDh5nO04OMZTSBDnT6N2jTG3lVFWajOp5sgD
-         4O31dGFJ51PZ+doe8aKnyG98oGZcL0lNb5ZnIa7xMgZvwrfzOy58z3Q580nRriFfzs2J
-         Oqhm2Btq27LbYlHGWrOVZuiDB/J/tQRGz5Y1MkOgx0zFBeW0/j84GbuTQeRR/OvIgzVg
-         kK9S0r3GT7V4t771qN6G9+fnrgIUmobLlGwZV/lJQyJhWUOdj8MVqSI7TbdGUcqH3o3Z
-         TLyQ==
+        d=gmail.com; s=20260707; t=1797264869; x=1797869669; darn=vger.kernel.org;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OQJ2E01YVwLwbAEcg0N/fFxF0u6sUUWvrgRMLNt2hTc=;
+        b=dpaYtU6utD/YdbnY9s4ju3xhGmsqb3V+7kRqbTqZT0bJV/gRRFKnL1ZJJcONzciJNv
+         Npq8B6nI4ytFIy8h9EnEwwMl5iazJC0sg5jO0xPjLQ3l62vZtl+KoA6GSs68FtgxKzr9
+         5wPUjQD4f+n3R+BoIIZmLSTdJrV2+C+BfNjWKK9SiWmq6KxsLFWdZIuaFp6dphFdtI5y
+         6PdL+tzEYPI1Iw5oN0nGc4II9bz7N+CsExekZEg59LbfKvEttqBWc9csmtIrLBTNJRaa
+         2Rk1RRKiSKaQ9UClcCqc3P2cPvp0PbYueiMd3sAdiB8j6UpwtfBt/J5SuzfXCJ6EaiLt
+         47wA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262488; x=1797867288;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3JCYqYAlmOTG0QWm9W69slzD9xFQFOD6bxCqssAdX70=;
-        b=HDevcD2mdqXAqMlKJl8nVv2lE4lLXVQeAeJsGIKUP1pTtV3kyyNjrBZ35qsjxw0Urb
-         d+HbRIgKKgN2XmVydK8KsGTAZSXpLOmE+YpHNil9FlcGtY2Hg789Oiq4cx+6y6omCbHP
-         baLo8LW9IesOsgNFGPnEotFyErf0gtgdk00F2COWvl4riA6nxafOzfRVdCJnHzNAZ4el
-         ULCGPU9/cH/bmheRzyrwRZ8JM+7owIrV8adaeuDuSvjj6UFT5cSxLn2HiYcuiKjQMvap
-         PVDYnNjkr0OX4fA5nf0QBqm8PFx5FM0DMl8+s+b6NB+xyV25nOCp0nO5pOtRCBd+MLoj
-         6WLg==
-X-Gm-Message-State: AB4q+uETqw+GMixZ5CxT56jqa5hF2XbnBjPbkyci1EAWUdroXR67CRqo
-	2HZZZS1QJd4v6sL9mCnQ23LV/ghkrNNu2g4yveA6fnMJc19Z+ujpLup+
-X-Gm-Gg: AZFdTZfuOP/oIFALRzVAdZhRaKSFalWMgbXzKxR1Cqije2qvuf1XMm6NUccVLc9ldqw
-	rnTQA3a/acVrJ0+SuwhhZFH1hGjo4eFzxOyw7LUgTuLZvrp+2AcIqg9d9GQh0YYfuAsA6O4YZoN
-	BU4vF2h4B+a6N9FK7p4CMnqBs2RjdaUn6aXQMwdeUoVW09tI/lioWo9NNT1hJQnJkVNfs1WDSR9
-	PmhO1q7lg0qoVPDPmrAf2QOeo81cUi3DWXY1dmpLl2XLZzwT0lGvak5DQZ/TRG5RJRn4ubWpMqx
-	Jn7BAKq+CG/YeIetjt5nNyR1L3wcCDUC2Gii/37QlIcCmlcFoSjWDMs33w4CkEMzSRIoNlU8pEp
-	2GX5ytYDhcdwBcQopWgOz7wjIX0HgUg+qKcTr5BqhXWVQX9Ks3J3MvPsrOxGkzcfOicH645HH5e
-	RZCf4OwHyzxRY4UrulMC+WDcIT5T/4JKSkdhMCbY0kRcsXc6Fy4QRtnHugetvoQe066bmvSnKlw
-	jiX5WHeX09WCe+pXQ+Bj9CDNwY+cosWWMALuvvdmhyYlEO2lDVPac9R6MQLjVE5+eizJU7UzghH
-	rplAF9kXCebnwP3b9tqZBissC+dpSA4qlzirIlZzJfAyDbDu9k8NFYci0JhpRvVcYDJZzJdz7zt
-	BXJAswJ8rQuvBjYhGdvAQgFongiQhHl+yaNfFnksa9arskewU3ABHaRj1NnirLObxzK4i7nC0Xj
-	1F
-X-Received: by 2002:a05:690c:7283:b0:8b4:c9b1:ba6b with SMTP id 00721157ae682-8b77273ff85mr39760557b3.23.1797262488170;
-        Mon, 14 Dec 2026 07:34:48 -0800 (PST)
-Received: from smtpclient.apple ([2605:a601:9d46:600:513a:d48b:3a0:7aab])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b6794cfsm26509137b3.6.2026.12.14.07.34.47
+        d=1e100.net; s=20260707; t=1797264869; x=1797869669;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OQJ2E01YVwLwbAEcg0N/fFxF0u6sUUWvrgRMLNt2hTc=;
+        b=m2YYNhipcpDV0ygWtCAgS/C5SPoPVrMQrRkW+9ZZmb2J3cwonLiR8Ah1mN1aPiufMh
+         fjD+0D00G6QAAeCqvbKab9lv2Qi9hyGVi8ibd7sKniIPQtDhqEx5MavbYts6QFSQVVT/
+         FmlxX9vqIvio6P1oitCpG6aTGrvYgFlj1lpL68y+uHzDep8NBSanF3vL8unuDIsQibdB
+         LgQChdJFSL4WielIj1GJ+UOdg+sBhmArQpZQcdjw4sF0HQ/XB2aofSM84Hvzct9sf9Lu
+         whURA+gyYwQAdabJcITc9k+RS9kDbFj5WlX6XzglfURB/JChBva5MEQBsdhQNQmHXkBw
+         gKuw==
+X-Gm-Message-State: APuU4Z91oO3jkmCsntfVwyqiTcgeLu9lPJ6yqDHczUi96GlUZ37uN1Ii
+	/ZHT3DApotWDYI7IuZkkwmmZAXI4Au+oefRvX9l7R1N1iwU/COSE+YVkeTw+Ow==
+X-Gm-Gg: AZFdTZdO/FjIhitW3NsnTmE1C5G03O4gS3IEEkdFydNv6ZMEzPK+VJV4dA1OxG1Vvvq
+	VJ0drzc5DNxB0sMgEiwXxuPGVffK732rW3HkyzK6asV9K1j1osr7k9HJVNxJ4I1QrEfQjJy6eAa
+	55Rtx1c9OzFwpVNFe8c1AUsPWBE94u0lVWK/lNywVqWrZnHLiR/A0K+MZBvR3ArJVKlY9qbR+3W
+	cmNrKq2JaWKz4sXVB5GosPXo/CfOwkSqyJyaQd049bSOrThlyxN8t1Etf6kkimVKf+iFfOKIokT
+	w8KySTIUQpf7i4qnfYY4zcvgHwe+U+w3mXX2+CJ7/OozdaVUMSzxuGBUSR8ldbVr1L5aHykEByz
+	4DJNt7jHemDfhKhYpHG2eGA7cuon8+y/ob7A5IMpf0IjV0bO5k5BkG4V2lcRENm/W5PK6A96Cj+
+	p7wsPRnsHYtHi7NCzomtmzdLNsFzhWEfpAgsRSL/cMRi+ax3hIfDmF1+WDhmHG5M66ICwdZvSrC
+	DqUxPpstN0066ONvDn3iRUVnioOCnZxVdZ2ubbJeuyHXlOBxffVeSl582jsCYALj5jZN9F4GHVI
+	0/m6aKO63XwauvT0cCr0B7Ud8sLxosf+tKmAsbgOa5gXvQWngWVAYUZIl87WIUD8vkzOT5yN30X
+	KsqOYGA==
+X-Received: by 2002:a17:903:19c7:b0:2f1:8f60:3b7f with SMTP id d9443c01a7336-2f49f3891c1mr56099985ad.7.1797264868781;
+        Mon, 14 Dec 2026 08:14:28 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-42-157-91.us-west-2.compute.amazonaws.com. [3.42.157.91])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d6138csm48376385ad.8.2026.12.14.08.14.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:34:47 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Ben Knoble <ben.knoble@gmail.com>
+        Mon, 14 Dec 2026 08:14:28 -0800 (PST)
+Message-Id: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+From: "Patrick =?UTF-8?Q?L=C3=BChne?= via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Mon, 14 Dec 2026 16:14:24 +0000
+Subject: [PATCH 0/3] commit-graph: fail instead of writing wrong parents when merging layers
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,61 +90,55 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 0/4] rm: stage .gitmodules removal on --cached
-Date: Mon, 14 Dec 2026 10:34:37 -0500
-Message-Id: <A1019987-CE3A-444C-B148-DDF150DB5861@gmail.com>
-References: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Attilio Alessio <attilio.alessio@protonmail.com>
-In-Reply-To: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
-To: Alessio Attilio via GitGitGadget <gitgitgadget@gmail.com>
-X-Mailer: iPhone Mail (23H131)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Fcc: Sent
+To: git@vger.kernel.org
+Cc: Derrick Stolee <stolee@gmail.com>,
+    Elijah Newren <newren@gmail.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Taylor Blau <me@ttaylorr.com>,
+    Patrick =?UTF-8?Q?L=C3=BChne?= <patrick@luehne.de>
+
+When git commit-graph write --split merges layers and one of the commits in
+them can’t be looked up, Git currently either aborts with a BUG() or, if
+base layers are retained, silently records a wrong parent edge.
+
+At GitHub, we’ve run into both. The wrong parent edges are particularly
+problematic because later commit graph writes retain them. In some cases
+that we observed, such wrong edges formed cycles, which later made git
+multi-pack-index write --bitmap crash. Wrong edges that don’t form cycles
+can silently cause queries such as git branch --contains to produce wrong
+answers.
+
+This series makes git commit-graph write fail cleanly in both cases.
+
+ * Patch 1 replaces the BUG() with die() to prevent a problematic write from
+   dumping core and leaving commit-graph-chain.lock behind.
+
+ * Patch 2 adds tests that demonstrate the wrong parent edges, one for each
+   code path that writes parent edges, and marks them as known breakages.
+
+ * Patch 3 then fixes these tests by rejecting cached parent positions that
+   point into the layers being rewritten.
+
+The series is based on maint. We’re running these patches in production at
+GitHub.
+
+Patrick Lühne (3):
+  commit-graph: die instead of BUG() on a missing parent
+  t5324: demonstrate wrong parent edges after merging layers
+  commit-graph: don’t write stale parent positions when merging layers
+
+ commit-graph.c                | 15 +++---
+ t/t5324-split-commit-graph.sh | 98 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+), 6 deletions(-)
 
 
-> Le 14 d=C3=A9c. 2026 =C3=A0 05:25, Alessio Attilio via GitGitGadget <gitgi=
-tgadget@gmail.com> a =C3=A9crit :
->=20
-> =EF=BB=BFCurrently, 'git rm --cached ' removes the gitlink from the index b=
-ut leaves
-> '.gitmodules' untouched, because remove_path_from_gitmodules() modifies
-> '.gitmodules' in the working tree.
->=20
-> This series adds remove_path_from_gitmodules_in_index() to rewrite the
-> staged '.gitmodules' blob in the index without modifying the working tree
-> file, wires it into 'git rm --cached', and updates git-rm(1) and the test
-> suite accordingly.
->=20
-
-Short and sweet from a quick read through.
-
-> Alessio Attilio (4):
->  t7610: use update-index instead of rm --cached for submodules
->  submodule: extract get_gitmodules_section_for_path() helper
->  submodule: add remove_path_from_gitmodules_in_index()
-
-I was mildly surprised this 3rd patch used a temp file instead of
-an in-memory buffer, but I don=E2=80=99t know if the config subsystem has
-support for such operations.=20
-
->  rm: stage .gitmodules removal on --cached
->=20
-> Documentation/git-rm.adoc |   3 +-
-> builtin/rm.c              |   9 +++-
-> submodule.c               | 111 ++++++++++++++++++++++++++++++++++----
-> submodule.h               |   2 +
-> t/t3600-rm.sh             |   9 +++-
-> t/t7610-mergetool.sh      |   8 +--
-> 6 files changed, 124 insertions(+), 18 deletions(-)
->=20
->=20
-> base-commit: effcdde351a5f37d13f21ce6d2af9c61f156cfe6
-> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2365%2Fa=
-attilio%2Ffix%2Frm-cached-gitmodules-v1
-> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2365/aattil=
-io/fix/rm-cached-gitmodules-v1
-> Pull-Request: https://github.com/gitgitgadget/git/pull/2365
-> --
-> gitgitgadget
-
-Best,
-Ben=
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2361%2Fpluehne%2Fpluehne%2Fcommit-graph-fail-instead-of-writing-wrong-parents-when-merging-layers-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2361/pluehne/pluehne/commit-graph-fail-instead-of-writing-wrong-parents-when-merging-layers-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2361
+-- 
+gitgitgadget
