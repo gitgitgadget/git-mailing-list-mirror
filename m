@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226297;
-	b=DIuFrOUcmQyxjFEY4vZzo7nEpMAquXDv5i5Cu/tEWGSBgMyQp6YGZTla1YY1G1Ydkapa
-	 N8nM8USuuTToHMxDt7MzzvGLGVhXcheRmmSTNAclbhWgPH8eAigRvQ50Iy+vrZ4CTXEj1
-	 nrHoNmyr42gwDRRyDNYgaOSX5E4aGwmxN2Eo5Fsj+bJb/QtTFJOyq2HHW/SGYBB7fYDE3
-	 Gqs9NzeQvCvplZcVeJ08eHoXcMILGCIZocQDGl7kxwgRI3+aP2rqPUqM5Fz3y6xXR0faz
-	 EZ2sCUFk8MrezovbdVxa4GrZdrsS8QB3bd9NLWqP7FVNb8ZZZcQPKpJ9NtavMk5qNDQ==
+	t=1797227409;
+	b=eovkUaZCl4/nnVGn2rPIdF2xR/c39tZWPBmJKplZEOcoOlfHCUlO93B8/kPPo+Z1m1MH
+	 8sqQBgNTTidjybChNW72DwW9RBAAg9k6lXe23FrlSpGl15eoyyOfVe9hH+QpDSO8n+9Ao
+	 ygsemnWk1iQoChQXmScSsJb5Im8IXlFO/leEB4vn0jHvl6qKOMxS7wsQlOyxbX4J99bTH
+	 spIhotseBYVP9bvpA/XMD9ExgoP5/ynmnq61wviOhiFsNRh+DMvGTZ7dpHf8mR1p+3bPh
+	 ATS8GOaVT4L0jmov4QTure4z0C6a0Fh8HMAYVmmVwKP+H+6ZsbGyiObn4cJ1yOG44pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227409;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=pev+B1iQBUSW1TFGrD8YXLN3UeeTA6Fo/Sp7BdA1ZbI=;
-	b=5WDwWzipIo0h6OgjAYgTLX79hGZIzn8HQmsuK2kT6UMO1MGEtPA/E+do+U9T0b3wfRBY
-	 4n0CZaEY5Y2CLjkU/LN69tLwaUfE8f7r4KTNIQcg1NdcDi4hOcOQWp8qCv/4RkmbP8JQ7
-	 cceTtR9nODIGvjBobUIZRtBQhETNwIyH8VgPElHXXh3vOwEtv2tBj1VjltzuJBRA31Ja3
-	 /yN5z9rLnbYiN+yuIga5/P4NHPPefVL6aQ/ffFwT9ktWwLc9HWEUi3oxdp01Z57Hsb0yv
-	 84YbCxMdaL3SO17kh6rYlr+EP61BauwVUoNcsdYQqoujZ/YGokHO2S+iK/D+zrJuFTA==
+	bh=fkETSPO2ObiZFliaI0y2HGiZpqu75RzUYN6tcwh6UtM=;
+	b=D7HYnD0b3jTrL6LVarjJBW8K739I72KXseQs+FMg8NIb6rsQv1LGFIeAk4CPQ3c6nSTt
+	 5wVku23JNU/dFhgH/kCpsOtBaRoL0LSC+EmCrYDHWt4NxNJe9R/2+WnAWaMb98iRl26Xa
+	 lV61LVslTxqKnua/sHzqJvf5PtBN+wt9w5NNfzmg8OQsj+Vnqj7LQM3l2b72K12GlRpYr
+	 hJ5C09zjrRi9bdJjOkmXl+mMRsdIQUApM61kGmqGR+m95fJ6fL6ZvO/rSzcW9cBEkrIxM
+	 bHD1fPaua1fCWVwKX+u78u24aPsN7t+KASBtPMXc60/SEG2qFuy+v92ELcHf/ejWb2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ElKw0izk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="Umf8Y/EA";
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G96PO6IZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qhRCkTHB;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CA7606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CA7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAAF606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CAAF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ElKw0izk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Umf8Y/EA
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 658621D0006D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 00:31:35 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G96PO6IZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qhRCkTHB
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 3E9BD7A00B0
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 00:50:08 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 00:31:35 -0500
+  by phl-compute-01.internal (MEProxy); Mon, 14 Dec 2026 00:50:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797226295; x=1797312695; bh=pev+B1iQBU
-	SW1TFGrD8YXLN3UeeTA6Fo/Sp7BdA1ZbI=; b=ElKw0izk3Wj5gGZm7a7gvBugcb
-	o4noVythmO91wGW2QmC6D/1uVRHX02tQIqQA1UwgCz01wn54nrhWH1mJfhvOh+kB
-	zzxsZHB9uW98FydG6BZD65fc37CIYjcu4njxLd3lSv1+ROxXAegsO0TunFErEeC4
-	s9J/+267OeC7/zC9ksSKxav4mAtSvCu9GaTjwyUmaUd+C3FouiMvDW8K8A/jZm4K
-	3j34m805dDF8BuksfgzTo4FCGQoLZMOJ+Kh+Si60+rdpZ7JyjowWvjvciCIS0Dda
-	YmUpXTAOIMQjBuwV1tq51pHWQj4Dz309CRv/RKxbFb//uQl/VLmehgt8tZfQ==
+	:subject:to:to; s=fm3; t=1797227407; x=1797313807; bh=fkETSPO2Ob
+	iZFliaI0y2HGiZpqu75RzUYN6tcwh6UtM=; b=G96PO6IZGAvJkc+6bDhlQAm5TF
+	fJ1jTrgFHQOfUCmvVD3t0IPnBdVV1aigaGh2TNVVRVKomygl8hwYXvRTxN28HMOz
+	E+jw3OXqFvhX3pJ7eQhSSBONaDN+nPKndgtJ3lnO5anmpZdLAHs2jEGtZuIPFTcK
+	/Uf3hIcspfXzKteG+EcDocVjcAM5pPxNbzGKEZmiDynTpJBtJT2yxLp3KGrQkHMu
+	ck+kyxefGPte9+wXJT5kIQnPX5tlIt48OiVvIjARxJMqE7U03xJCLzkV11t2hCtL
+	sH4NWmkRj5L+u7O8xM6ZQRkmvjt0CLgzl4hslPVGwzlGr9zFQrLzYPKpWYwg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797226295; x=1797312695; bh=pev+B1iQBUSW1TFGrD8YXLN3UeeTA6Fo/Sp
-	7BdA1ZbI=; b=Umf8Y/EAw5CDm1fSmjR3JOHlb8SkTQIrArX5QKr90Xym68COuHp
-	yqbTFxnxjmAadKa0X0ojHVyQMX9XzNwe6QmwkxIeLm+c2b/HuMVCsMCqx4H/Fttk
-	MEFHNGOt32csKuMbwT+p0WQ6qeZUd+Oqsv6TfJxEPHySZC97Yb1t6cHp0C1DcbNK
-	iXq2nZeMdMTvF8Vw7DzqiuwdlU8U4cNF722qHSI/SMVFeA+bkF5YThnwqdFnNnrq
-	xEV6pFdfKbCkkomRsAFU9dKv3ZZQ7srw7o5gOvFFEbH13CFG3Ltiozuc+KC6l061
-	rQsz+GARL3OUTEWSBBfdC54c6hRrP8mU5jA==
+	1797227407; x=1797313807; bh=fkETSPO2ObiZFliaI0y2HGiZpqu75RzUYN6
+	tcwh6UtM=; b=qhRCkTHB39BfzRw6XhR1sUiNql3zZfTUI6oQCKJRw1MNtxXVskS
+	guWST6aY4mYc0ZxUK290WABKDvKQk2bYqGtPtJLxqzDk9zppoaEdAeQRpzknDcIs
+	GSIu2g/CKUsNqMXLIC6iuDckoR0/7koEUYltivuG6aT51SAAdpONogbYdba/pd2C
+	uis5gV1+yrfQkz6hNzjF+x7UUPpXPzlz5+47wsk9vOAyt+Vi46mzayFLGFDtAi8h
+	1HZFKt2Imvh49WQd9kXdLC0mjITXYRjH4SZGo/T7JSxFMcA2XiutjZOstWLk8F33
+	2Z3xl7CabqAdjEcxY5NCNjRMQsXzKgDnrjQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797226295; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797227407; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:OeWf31Z/ksjdMuilEqmXq8U4db7J3/gChnQhOTXgyNlRsMJ
-	7gCh20MQpAv+Ls/VnP9K7td4gSVBzn0wLQRLjwqq74dF14whZyB8L38Yz0xwvMu2
-	UVk6Y+EQ/3F5PJ3vO45TRReiwA4rIHm1lqhHV38TDTYet1GNWEtX4qbcWkMMIsra
-	25Hzsi14H69Z3xzKZUvm+kkClf/6S5IpLgJSZQyxeEJytsmY3ZSnJtaxUZ824rom
-	t0RIlfdmsTrHWjUuJX+C8MGQC1SgnSnYGp/A81JNFiidnyb11D99o6Tc+G0Oy0c+
-	a61iTL0/3/32I55MBLXNbPn9HVsGTiNK3FchHQA==;
+	s=fm3:rsa-sha256:IxahYxl+Z09twbEPAJzm5YFywxhIrdfrCHfoJ4YYBxCCsUN
+	0u9zq0fE4BVCx6nZCCUPJHigBp/XttGtWXpoM6zG64/kuOESpaX9XTcyyiQy5Tt1
+	ZDLkMUIsdLKyPfEedwP5YVbDJsPkC9ytqu44VsgasJi94wom00NnRGTvrZnz/Tbs
+	fMLKcwHZR7ffsZOhYKAD24KC6xYedYsHzuNtvUT4qUbRAQpMsQVCh+/OvlU0VIQt
+	RzjEL5STrlaulErECMxRvD9Y6eifjMdMJhQoumaoJ2Zn/d4Ks9XNIIyxVRBX5341
+	nNUzEfTfrIDCy4aAAMauGPMyu31EhYgntTbIjvA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:BAH5PASirktqdAkNgelwpM+cvHNjc+Yr0iFYTsyoxGE=:GyUPH1wkIXziXto+yRls/7wF8TBYK/V80INR7Z/Xo6c=;
-X-ME-Sender: <xms:Nn8fa6qpy2N1Ht6zALvfHXRZgbDpsbC1QrwxZ7iFsqrwZlRmaNyRHw>
-    <xme:Nn8fa8U6T0QYYv52wxQ6BU3EL6TAaXHe9e7YS7kOY0Ptxv2W3DCxYnK7Es0WlWpbl
-    oP-UkT35YCk9IJ3wX4eMBFFIAxc8dvLsvEnFgHEbSLWI-jRJngpJw>
-X-ME-Received: <xmr:Nn8fa5Be6JB0W1yuNjpud8PX5Rlm9rIVyyfs1kvVuWj8N5ZYf0Eca6h7AXDAsA-YiJpkQkskPqoeWdstI2RofLwPs1_D1Vy-sw>
-X-ME-Proxy-Cause: dmFkZTFuIet1tuFNpPuIWuDPj88v0MV4kn5lWdhB39PcNbCASDeNCIq9VLT2EnxX/PvhcG
-    pgQIH+ctHETuu9QXV+3UDDMJvW9Uw/jePNATRmQgMVmN7d+yRO/8gJyaY9LayqiAlmK/NF
-    B5cvLSMvp6oFR/mxwHMtebKR34ShDcgMuCUtRwZVWFJHnNVrPhv/fRaTi5NsdPhwJyfyY3
-    4dpSrGn+2Kc/Et6HPyMxYSK59NF3SzwBie6/Zolwh+RVH08+rwlJIhbvn1GesxWs/0Jinq
-    kbXiSN4zgXamBWchoFhEh27F3SATSopjzdjXQ/bjYYrN0VpwIBjfoq6u0CC3TpAKfm3bY6
-    Lytw3uDIjDtqefGsJ6/Jfn0FZCO59JfDhkJSQzzaVa6S4vawuL4kOXrE81XQy3VUUxbCIz
-    blZFiMRQXStFe+a563Y0u99z92RkeAPqunmNrl8o/uyzEjsn5lcISspI9RjXNg/FxW0nTl
-    1ZK5KGcNcOpgaOmOLKtai4az8LlVfQr6x2VQYbewOPjInkrrRo8/HWFlmgcsdh3QdFq3ZU
-    lz0gw33F5+dSv+KM8r3+Xn0Cs20GhqlY5u+uLd4/ikT3d+rrunlE081URintO9mw1sjMFH
-    qXCgHSMHuVjJZkqvS8Oj1O8kZvyPalnaqeccp14jE2csw3dbq/HqghfW+Oww
-X-ME-Proxy: <xmx:Nn8faw0Tk2jkzjgvvxEJ8B2umAFmK2U6xndUtOWgTFh0l-EXfhxlLA>
-    <xmx:Nn8fa72ZLuYg2o15CE0Op-s6L6TNK4BFaRi0xi8TViMYIUG_sVmX3Q>
-    <xmx:Nn8fa1BiYw_pHewfJksQt1vC87I85_HHYxBRc0KShLWopC0g2xG_vQ>
-    <xmx:Nn8fa64ybeeBUcTowJ6Ek__vQbE4Y8klSTqF1_JYWdiBMZWQO_F9bg>
-    <xmx:N38fa9wrzVIpz8fWWjYlMFrjD5Ped3_nHXzaEkMLd488BsX6cvwbWe3e>
+Message-Instance: m=1; h=sha256:SG3yamOd6fRZ5XS07w6Djbj5k2JCNbgGF/gXr8sVaJ4=:Cm1wevN0wXrpB30+8T7ZGDCUbOijArcqa8ydeCTJds4=;
+X-ME-Sender: <xms:j4Mfa5iEU92cYEhKH0zVcEofnxAwyqP4zNVHDOMit2q3RoIUsPhqEQ>
+    <xme:j4Mfa07r_Gx2LfdCLzFnI4dL66pDPp8Pi0f72RbTcoH8toux-U2uQ7GdFETXwmdyJ
+    uvuhMk9zpfYCmgoxUeejn1C3kZ-e8QraRsqFEi1Wif_QbRivVlUPV0>
+X-ME-Received: <xmr:j4MfaxbXEtbp0xIfvKktck4To6EWd1QHGXc4bWNG1cEUCoQEE7RXNuEBYtsjOuiIFRpqTFMNCCT44g26uluZtMtHOgWj0VJPSg>
+X-ME-Proxy-Cause: dmFkZTFLgy/QpG/RzULCTM8bd2l1RmhmkEuKrMZGJUVkVcuoGMRiysfG+/wGObr44TRr0B
+    0RFdOj+xHba52Ct7Ry0afftnydBf4PTQCWsfHSW0J6k2w53Mevj0i9Rcs7w6l0Aaa/tN89
+    PHihfdavU2Ipkp04DiT4e+ctlBzLwIcAhzgiNCMVAC1GM0q54imUhfDbuVwQYo7iVxYlo6
+    b4hieeA8cugcViUYuwf8c3Z9n1touhJTpP1jq/QP8Zm2BSOS3/6FHO9ZbFcw6clHBunAhR
+    1BV+qYJCuIK5tVAcj4HZ2Vyl/+muzPRC+KaXIBu0HOy4IhuqCzkP19e4CX1GDe8+WFvajf
+    pWbqjXqY2+BAEiR5RFLi/FtXBM0+R9V+Eg3AJqOw6NhodAXvgMfwNeMaEXjX1UEnQ1qspe
+    sKPwAFNUsyhY4sNZyglcwa5NowpbAQ3/JGPaiFUpv9T9xLnEChBIq9fqb8G0rjdX3S+7zq
+    N0g3Fu8cP7To2W73X77L+Hc0W6rwm67WwoVbpf2CurgxuAaKZp5Z5DqNLyVmjJkYI28TCf
+    GLPYc78ClKe/QcWzYWIZMpXHATB5tcWYRI5ZwOZMPtsEIDH9X33n+Z2ObGciWvspR1hy10
+    mEUW1dhnk7/m7k1TV7hXJAyOFpzd7ebkV8xfVlaAmR2x3Hg1YI5w1MYMkn5A
+X-ME-Proxy: <xmx:j4Mfa56CLPVpHxEt8Zfq10AA6v69fWwIoB_X5wuoX581q0jeUAByJg>
+    <xmx:j4Mfa0BOCwTOQvDjORjDkPt3GHOKMpkSR2Je9QwfZvh_93AgUrmUAA>
+    <xmx:j4Mfa_cqGoi-AXP6BK23eIXjh8AQrKMAxBR7PzDVDLX7bPwUuCYNRA>
+    <xmx:j4MfazJ9q5lP-jZtB21HhGblKld9n8kqj3hOqiBE9Ax4JdAh01RsPQ>
+    <xmx:j4Mfa-T3m0lqJ-I7pXdm7TRbfspltKmFLlRbao9wWfopc-WPcUxnYnG6>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 00:31:34 -0500 (EST)
+ 14 Dec 2026 00:50:07 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: jim <jim.carreer@gmail.com>
+To: "Matthew John Cheetham via GitGitGadget" <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org,  Johannes Schindelin <johannes.schindelin@gmx.de>,
-  Mantas =?utf-8?Q?Mikul=C4=97nas?= <grawity@gmail.com>,  Thomas Bachem
- <mail@thomasbachem.com>
-Subject: Re: [PATCH] sideband: sanitize split lines as a whole
-In-Reply-To: <20261213120151.202114-1-jim.carreer@gmail.com> (jim's message of
-	"Sun, 13 Dec 2026 07:01:49 -0500")
-References: <20261213120151.202114-1-jim.carreer@gmail.com>
-Date: Mon, 14 Dec 2026 14:31:33 +0900
-Message-ID: <xmqq5wwwfmx6.fsf@gitster.g>
+  Matthew John Cheetham <mjcheetham@outlook.com>
+Subject: Re: [PATCH/RFC 0/3] safe.host: limit the hosts Git connects to
+In-Reply-To: <pull.2329.git.1796901180.gitgitgadget@gmail.com> (Matthew John
+	Cheetham via GitGitGadget's message of "Thu, 10 Dec 2026 11:12:57
+	+0000")
+References: <pull.2329.git.1796901180.gitgitgadget@gmail.com>
+Date: Mon, 14 Dec 2026 14:50:06 +0900
+Message-ID: <xmqqzeu8e7ht.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,177 +127,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-jim <jim.carreer@gmail.com> writes:
+"Matthew John Cheetham via GitGitGadget" <gitgitgadget@gmail.com>
+writes:
 
-Fiist things first.  Please read Documentation/SubmittingPatches,
-especially the part about [[dco]] and [[real-name]] and then answer.
-Do you want to record "Jim Carreer" as the author name and sign the
-patch off under the name?
-
-> The sender of sideband messages cuts its output into packets without
-> regard for their content; receive-pack, for instance, relays hook
-> output in 128-byte reads. demultiplex_sideband() sanitizes each packet
-> on its own, so an ANSI color sequence that straddles a packet boundary
-> is not recognized: the ESC at the end of the first packet is shown as
-> "^[", and the rest of the sequence as plain text.
+> Git gives users a fair amount of control over how it talks to remotes
+> (protocol.allow [1]), but none over where. Once a protocol such as HTTPS or
+> SSH is allowed, a remote URL can point Git at any host, whether it was typed
+> by the user, recorded in .gitmodules, rewritten by url.<base>.insteadOf, or
+> reached by following an HTTP redirect or an http-alternates entry.
 >
-> The start of a line that is not yet terminated is already held back in
-> "scratch" until the rest of the line arrives, but in sanitized form.
-> Keep it raw instead, and sanitize the whole line once it is terminated,
-> or before anything else shows "scratch" (a remote error, a flush or
-> EOF). A line that is complete within one packet is still sanitized in
-> place, without copying.
+> A major motivation is that many attacks on Git clients depend on the victim
+> connecting to a remote the attacker controls, whether to serve a malicious
+> repository or to exploit a bug in how the client handles the server's
+> responses. Usually that is within the user's control; they choose what to
+> clone or fetch, and can inspect a URL before using it. Recursive submodule
+> clones take that choice away, as Git fetches from whatever URLs the
+> superproject's .gitmodules lists, and then from those listed by each
+> submodule in turn, before the user has had any chance to look at them.
 
-The problem is described cleanly and approach make sense.  
+So this is primarily about recursive submodule cloning, in other words,
+the only source of attack vector is .gitmodules?  I just want to
+understand the scope and focus of the hardening being proposed here, as
+the above write-up feels somewhat nebulous.
 
-"in place, without copying" -> "without making an extra copy", probably,
-as a single-packet line is still copied into scratch and then santized,
-right?
+For example, you mentioned url.<base>.insteadOf in the first paragraph
+but as far as I can tell, there is no way for you to be using an
+arbitrary value that is attacker controlled.  The value of the variable
+can only come from ~/.gitconfig, /etc/git/config, or .git/config, and if
+a third party can write an arbitrary setting to any of these files, you
+are already lost.  It is outside our security boundary.
 
-> diff --git a/sideband.c b/sideband.c
-> index ed6840bf89..c8a4b33c13 100644
-> --- a/sideband.c
-> +++ b/sideband.c
-> @@ -159,9 +159,10 @@ void list_config_color_sideband_slots(struct string_list *list, const char *pref
->  		list_config_item(list, prefix, keywords[i].keyword);
->  }
->  
-> -static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
-> +static size_t handle_ansi_sequence(struct strbuf *dest, const char *src,
-> +				   size_t n)
->  {
-> -	int i;
-> +	size_t i;
->  
->  	/*
->  	 * Valid ANSI color sequences are of the form
-> @@ -226,9 +227,9 @@ static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
->  	return 0;
->  }
->  
-> -static void strbuf_add_sanitized(struct strbuf *dest, const char *src, int n)
-> +static void strbuf_add_sanitized(struct strbuf *dest, const char *src, size_t n)
->  {
-> -	int i;
-> +	size_t i;
+I actually was hoping that the contents of .gitmodules are used only
+after the user has vetted them.  Perhaps a configuration variable that
+forbids use of '--recurse-submodules' would be the most secure thing to
+have (halfway kidding)?
 
-Widening these indices and offsets from 'int' to 'size_t' is
-unnecessarily distracting from the primary change of the patch.  I
-wonder it it would become easier to read and review if you split it into
-a separate preliminary patch?
+> This series adds a multi-valued safe.host setting, modelled on
+> safe.directory [5], that lists the hosts Git is allowed to connect to:
+>
+> [safe]
+>     host = github.com
+>     host = gitlab.com
+>     host = https://*.visualstudio.com
+>     host = dev.azure.com
+>     host = http://corp-scm-server:8080
 
-We may read a packet, chomp it at line boundaries and process one at a
-time, but would we accumulate an unbounded number of bytes in the
-reader->scratch buffer with a crafted input that does not complete a
-line, ever?  It sounds more like a worrisome thing in this code path.
-Are we opening ourselves up to a new form of DoS attack?
+Well, in the presence of these hosting sites that house a random
+collection of repositories, it must have been fairly clear to you
+immediately after you wrote the above that safe.host is way too coarse.
+If we were to add some URL-based whitelist, it has to be something that
+allows you to specify only a subset of URLs on a host.  I may trust
+https://github.com/gitster/ and https://github.com/dscho/git, but
+trusting https://github.com/dscho/ may already be too broad---I do not
+control what activities other than Git he will engage in.
 
-> @@ -307,6 +305,24 @@ static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
->  #define ANSI_PREFIX "\033[K"
->  #define DUMB_SUFFIX "        "
->  
-> +/*
-> + * Between calls of demultiplex_sideband(), "scratch" holds the raw text of
-> + * a line that is not yet terminated, as received: an escape sequence may be
-> + * split across packets, so it is only judged once the whole line is seen.
-> + * Sanitize it (and prepend the prefix) before it is shown in any other way.
-> + */
-> +static void finish_partial_line(struct strbuf *scratch, const char *prefix)
-> +{
-> +	struct strbuf raw = STRBUF_INIT;
-> +
-> +	if (!scratch->len)
-> +		return;
-> +	strbuf_swap(&raw, scratch);
-> +	strbuf_addstr(scratch, prefix);
-> +	maybe_colorize_sideband(scratch, raw.buf, raw.len);
-> +	strbuf_release(&raw);
-> +}
+Also, shouldn't this be per project?  That is, I may trust this set of
+URLs to be used to draw submodules from for project A but not the same
+set for project B.  Or is it going too fine-grained?
 
-Because scratch now holds raw band-2 bytes without prefix, any path that
-leaves band 2 needs to sanitize and prefix that buffered text first.  It
-is clever (and correct) to swap scratch into raw to avoid an extra copy
-of the raw prefix while building the sanitized output directly back into
-scratch.
 
-> +
->  int demultiplex_sideband(const char *me, int status,
->  			 char *buf, int len,
->  			 int die_on_error,
-> @@ -328,6 +344,7 @@ int demultiplex_sideband(const char *me, int status,
->  	}
->  
->  	if (status == PACKET_READ_EOF) {
-> +		finish_partial_line(scratch, prefix);
->  		strbuf_addf(scratch,
->  			    "%s%s: unexpected disconnect while reading sideband packet",
->  			    scratch->len ? "\n" : "", me);
+> Open questions
+> ==============
+>
+>  1. Is this something Git itself should do, given that network-level
+>     controls exist? I think the cases above, recursive submodule clones in
+>     particular, make it worthwhile, but I'd like to hear other views.
 
-Calling finish_partial_line() here ...
+Yeah, unless you forbid recursive submodule cloning, you'd need some
+form of safelist before the user initiates the recursive clone.
 
-> @@ -339,6 +356,7 @@ int demultiplex_sideband(const char *me, int status,
->  		BUG("negative length on non-eof packet read");
->  
->  	if (len == 0) {
-> +		finish_partial_line(scratch, prefix);
->  		if (status == PACKET_READ_NORMAL) {
->  			strbuf_addf(scratch,
->  				    "%s%s: protocol error: missing sideband designator",
+>  2. Naming: safe.host is singular, like safe.directory, because each entry
+>     names one host. Would safe.hosts read better, or something else
+>     entirely, e.g. safe.url, given that entries can include a scheme and
+>     port (though not a path)?
 
-... and here makes sure that any buffered line is sanitized before error
-text is appended or we jump to the 'cleanup:' label.
+As I said, host, unless you are trying to control a set of internal
+hosts in corporate environment, is too coarse a unit to control, I would
+think.
 
-And when we jump to 'cleanup:', any leftover bytes in scratch will be
-written out and scratch gets emptied before we return to the caller,
-which expects an empty scratch buffer for the secondary sidebands (only
-to which these coloring concerns apply).
+But this is about naming.  On the command line, when listing things that
+are allowed with one-option-per-thing (in the following example, a THING
+is a URL pattern), we might say
 
-Hmph, so does that mean that the answer to my earlier "are we now
-holding an unbounded number of bytes?" is "not really"?  And if we do
-not exceed 64kB, do we still need to convert 'int' to 'size_t'?
+    $ git clone --recurse-submodules \
+	--allow-submodule-URL=https://github.com/git/\* \
+	--allow-submodule-URL=https://gitlab.com/git/\* \
+	https://github.com/git/new-project
 
-> @@ -354,6 +372,9 @@ int demultiplex_sideband(const char *me, int status,
->  	band = buf[0] & 0xff;
->  	buf[len] = '\0';
->  	len--;
-> +	/* Any band but data and progress shows "scratch" below. */
-> +	if (band != 1 && band != 2)
-> +		finish_partial_line(scratch, prefix);
+and singular would fit there much nicer than plural, as plurality comes
+from actually having more than one such command line option.  As we tend
+to take the corresponding command line option name into account when
+naming a configuration variable, I would imagine they would be
 
-Primary payload is never colorized, error output on band#2 manages the
-scratch buffer itself, so does not need extra flushing here.  Anything
-else, we want to pretend as if we did not do an extra buffering here.
+    [allow]
+	submoduleURL = https://github.com/git/*
+	submoduleURL = https://gitlab.com/git/*
 
->  	switch (band) {
->  	case 3:
->  		if (die_on_error)
-> @@ -373,23 +394,31 @@ int demultiplex_sideband(const char *me, int status,
->  		 * The output is accumulated in a buffer and
->  		 * each line is printed to stderr using
->  		 * write(2) to ensure inter-process atomicity.
-> +		 *
-> +		 * A line may span several packets. Its start is kept,
-> +		 * unprocessed, in "scratch" until its end arrives, so that
-> +		 * a control sequence split across a packet boundary is
-> +		 * judged whole instead of being masked as a stray ESC, and
-> +		 * keywords are only highlighted at the real start of a line.
->  		 */
+or perhaps
 
-This will not help against deliberate attempts to attack, but can't you
-notice the end of an escape sequence, long before we see the end of the
-line, and process it?  That will allow you to discard the accumulated
-earlier parts of the line there.  I would imagine it would take a huge
-refactoring effort and may not be something you want to handle as an
-alternative approach to solve this problem.
+    [submodule]
+	allowURL = https://github.com/git/*
+	allowURL = https://gitlab.com/git/*
+	denyURL  = https://github.com/git/git/
 
-> -		if (*b) {
-> -			if (!scratch->len)
-> -				strbuf_addstr(scratch, prefix);
-> -			maybe_colorize_sideband(scratch, b, strlen(b));
-> -		}
-> +		strbuf_addstr(scratch, b);
-
-Hmph, if scratch is still unallocated and an empty band#2 packet comes,
-this will now make it allocate, which is probably OK, but is a behaviour
-change.
-
+and are represented as singular, multi-valued variables.
