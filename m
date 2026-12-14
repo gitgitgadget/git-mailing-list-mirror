@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244418;
-	b=w3lQQ2Zy0MsRhXeOmjxRyQwbkDOI8KJ8ZZrFWTBVSgISiOR1I6Okhftts7JbLqXHahQj
-	 yYbLtme1Xpc7XjIGMD9nibdt6BJnJ3I3PljcmvCWQEaXOmZ1HDeaPRR232Z/NDvyC97DW
-	 BMsFrmrRB6RAGjBRCSOfJHJo9AjWnVXLvyroX/HK6NawgDboUk/XK5K1DVWO88I778lJA
-	 p2qjcAsyVJzcaQD170mo7cSn3SnGqXuniq72jIevH/+ghsEZ9WBI24PUnVY3VqRYn+BT2
-	 itvCoLpVfFMWYfL2+TnG8UROREj/cl3lksX2o35LMebkYx9VCy6xwy+HXtGgQGkTIQQ==
+	t=1797244419;
+	b=t+1Fo7lgX50OO4HEETEkFlq62den4S8O7rg4sW/QKFd5zyamAUOz5Q9sG59Cd92qYRA5
+	 txm99veZm28J3v3Nlh6t4UJxG0RxLaIrRPJUAKE6QQP2ZakAQiaK+W3G8/CYEx5Iy4QUL
+	 sqcEW9ONqmFguF/P7qf7RlQL94EdCf3hrrCFkcCgMNoLFc1LMheSmlnC85yZPZgYIK8hs
+	 Zv7utbKAOtnBd24m6QCZLoQSb+vvv3MvxKxJ2PpPT4oDCZbFf3L4hDHLZtJ5hk1WewrzT
+	 tSTJ3KnipG7bx9RlofUimd0C5yDg1JebLfyebWUcUK/84mPGFb5eZtegELk7+1JDdoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=1beM5tIdYoYOBGFnl7Wf96ja5cXLMO+65aWOvZjGNK8=;
-	b=PPhlQuppfGUEk7iV6d4D9nGzFjawCxHDKM1ccYsdU88wrgYf7Er/kacQbuw+V7m4femE
-	 PAjFdnpLp60z16SY9BXag3f+cULhPkPjHQWEfkH9OmJrTcc37OpglpC/1+jxcDXmuJ8Y8
-	 PYC/Nzj+KmGRJeVa85BCqXqBz2uRUg6hsUPWq1biOB1Rl3qfDXqboomijxqeRTr7hamEB
-	 HZqlsYXOtmGczlbdx/QdmXixF8iM3LDwmp1yK28FCeVuAJ5hO92WyhvZt+T76t7FK5xCE
-	 RHuQKtA6fqNfwzCeF3cCQxc7URPs7L4IUZbfV/RauKu4HNRwAKm2nAnU4Y1Qc0OXAdg==
+	bh=zrPIWpEbfrm32WRaPpMKPVE7+jefNpuAnl4oyImtE7M=;
+	b=4Uq5gD/nBKY68OGf3X7lEdrHuE99dXdJTTaDw/7LkpEowFIJaWZlVFhATvd4GqiLYyIJ
+	 YkBDQLtC+piTaP2ofCFEVBlPpgzr84jJwMPHXDb4A5tmz090Vt1zJ4mJFD6+Bexi8xwqV
+	 65vJUdygeuPoJq//5eDUjVg1TpyQwMT4I6lcpN81PBf+k+/YMK+BpP+bBV+3we/2ejAl8
+	 iUe3GtxvMMJp2KJWgcNE6obw3ktyxIjEFhIepxLA5d4FVvuTQnamlKBN5Xru97qiN03h7
+	 FcKdOvEcZiF+Jk+FunMOZNW5gI3l4Tb/oBMUtH7S3kgQnPsGPj6J0f9HN8dYXLCVpWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zIHbYjv;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWDOzosx;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC88606A329
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC88606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2C5606A680
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B2C5606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zIHbYjv
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so4323326c88.0
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:33:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWDOzosx
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3874cf7625cso3552206eec.0
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244417; x=1797849217; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797244418; x=1797849218; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=1beM5tIdYoYOBGFnl7Wf96ja5cXLMO+65aWOvZjGNK8=;
-        b=0zIHbYjvBqou/61ykTIw2ln+N8qHqrfYYMDjnwPbUDmVBwFWsrXPQYnM1fEED26CdX
-         9gB9NCyyG5VTWSvIHkn9sdpVHQqy0dBP6cf+/jol0GgwkGVAqZDf/QwbkJ5QylPn1lZe
-         YtKDQaw+u5YSYNXCLEPuc5fzOfyWzoYdwdZbPL8GyjwXuPb4ZRvYbbzZHdBcfX77nz05
-         IzcLzuT/ayKrQFmqhG9F9RmgJut1Gy//kx4XrDC+mz7u56IjsEu0bZCtgJs7S4EPWUzr
-         SK5lsZbtiw5/55ioLPYwiKMdhItbJgfPXtvdrYlfQ95kwVuzfHFr74MkGx3KKtuhDkKb
-         Rz8g==
+        bh=zrPIWpEbfrm32WRaPpMKPVE7+jefNpuAnl4oyImtE7M=;
+        b=qWDOzosxe9uIi5YHsmdLABTqj8h42o+wBxHZTVWRU7Suv6PxFpHL2TAWlY1Voej1uI
+         M1pgYh8Yc82iCg93KdXOH5NCB4Rr2wZDVpJCMlIHzxnom00vb3FiWCkmIYw8w/ENlCNK
+         WrbOPX2crEVmMoRK5SkZc44uzaPAZSYn2spCb+9J5McDaWS2Mv4vzIY6J5eux9wHnBTk
+         HhqWeD+3R1JwMgKFzZ8HarHLF05fFsZeSkBYg2OLJo2Di9IzP1xNUw6McBBcLDClu+XR
+         vdxqkL+8dK9dTu9fTy8bDs6jtyv6GrlajU3Zjc7GcdMo33x1jFzLvmh3zhZ0E2TXdCO2
+         PC5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244417; x=1797849217;
+        d=1e100.net; s=20260707; t=1797244418; x=1797849218;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1beM5tIdYoYOBGFnl7Wf96ja5cXLMO+65aWOvZjGNK8=;
-        b=ezx3nn8sHM+VyW0Tx7BpTAnF+tnwezx84QjJuEvBRPIB/yJqdJBmPTPHAzu8dR0MWA
-         vtOlHEeR+RP/Q6r5MakENOK5wMURUYS4aUF2DCXU/8e3qWAdsr4zjzROAlZQJItxK28S
-         BODRmFEiWtgXXU8ZJIeD7ntTt3KLlzb6qM54dNQ3Osf9RyvBQakW4HkF8W8azFON0Cmu
-         69mz5St8m3p09kMmIlL8MeRmFEogqwKpATdh6kE7giVJBqruFhXHdICAxupEPSRPC/p1
-         ck//q8O8rvvJh7RRM7Hp9f4DlNakuiSTZC98K0q1MhjMYTeBLq0ZzZGBZkCYYWSjy02Z
-         vmzw==
-X-Gm-Message-State: APuU4Z+vlRkfunA4XzmVUeS8hcf0j3UGbTmPBfPyBZH27MSmrn7rQv2G
-	luyPS0OrqHRt4h5cOFzrlFXwqkEiOhitZBRiNi4oVjwdc7GC5yBvSfNGVTgmLw==
-X-Gm-Gg: AZFdTZexV7mZAAcuqKhyzN+F92itrBME4Et643xuON+xca/W9+NiTpXOBK7XRDG3Cpv
-	XGgaOwykl+sMTXiY6mlvT9B5DLdl/Ir5jrZXjs7mTaM9GY4oSUqTYT5GHUiecdES35/7gE2JcNm
-	CaDe+OSLNtRpv+sk6hl1uv0F0EIfSl+iqPeya1pcJizdH/rC4M8l0P3G8juSL1/rHztIxpqpt8m
-	onmaAhDFHWoBeAdCxOc3qpNa7lGaLH0XTU59l26thaXPco3MlJYI1Gk1ZQqvbRX3HJGSL04gt6q
-	ClBtc7vXBQ7jrbTFKsu4NuSIyVw1GcsQfON2fS/lMQ15HQ14oTshecQ9UW3PWrM2bLqNlrNmzI/
-	WMeuhXAfyxj4RHcuDrkBhThy3JlFscHFUaWXqEfjXlIqZ5CaQuho2heaau6FMvG+CNGSZi5jm4b
-	KA1fSjD0nGDfru1amqe4AARmwZCHOB54kvAKU3sAe3OaR3VnTt7dLBhh8UPGtoTDdwz97xyEFl8
-	B3H5fyAcJKJhEnrjxVJod0hu9rUWr3wWBp03j59mGuUmMbhrmwXJCnW0hbbqwQgHoCapAciPJLB
-	O/1ejoOSfu8jcRe7lAdgXgQtOtGLeO4=
-X-Received: by 2002:a05:701b:418d:20b0:1b6:1bbf:9474 with SMTP id a92af1059eb24-1b621b78c42mr4931834c88.25.1797244416798;
-        Mon, 14 Dec 2026 02:33:36 -0800 (PST)
+        bh=zrPIWpEbfrm32WRaPpMKPVE7+jefNpuAnl4oyImtE7M=;
+        b=0GjUVMgo3AmYHxpdVOAzYnvFtSRLPGiQ/fp3/gGsT3i1qWqzzdEUrrFj+WOu4gWEJB
+         2OqdOrlR6Jy39jlCCWKKQRpOpuRipbakyYYOcsj0/6pj6GomqCfKSgDyA3bzhzGirjGw
+         yaAOGYt9JNW32XilD0AP3tw+fVcGIMW5x7Bu6bZUIdKGjF8aVahqSaPf+6YcVHlZf6QB
+         HHmsWnvYBeRPMMA0DYJJWdkNXM/dgpYn1i2+U0FKHyGdUGB6aLV6zu6J7fRLlZ8biRJz
+         tq3sQL4a+gPEBlWx7ivg9gYs5C6TJUtQfikZdOAuJG7XSIqmWwk0WhzHGuqzW42DVt/0
+         z74A==
+X-Gm-Message-State: AB4q+uHUPFPrnrgLJnMpWYxlNPpGRjTH8k8Eb1XLpKkjJ6P22k+va+ye
+	wIdKneCBoR/o32YqSh+Tvh45MfehK7qM47lAkIXUXF8IqQAEXG5tt2s7qlS7ow==
+X-Gm-Gg: AZFdTZcwdv/apKGzHf4WNlk9IS2ZQdZMd+VkjjS47bhp37CQ4DFq7Uh3LwWk2TGhI31
+	2GUGJ+rHBAPVgQeKGuWhoyngIR2nnMPMiRRNdi9GTiIWbrkzNKehJbZrlO4iigFcRTNjpsfqIpW
+	YCTqw5cQF+zoApel7uPgPKGpAZ/0p1iZhOB2ok2qH2SO2XAZupPp0f0XzHitBByjxHPn9Ygl4vi
+	V/w72pnAPFK3jMv2OKj6S7MwYmkNAXnw8lVBuJGCHAXGd+fC8UKmXjSA7fv5dOVuWC4PrCcILSM
+	wnB6ZPUHnecOj/pnMZbeWKYtB/G7Etquh3SPbnsYdzXO75SogJdUEnKv1++XIqZnf2MFggQUqdi
+	EVwhoQNIWf0VnxTmjLUMh8SX7/kE0fIsYp/aJQz1iCqtgwEYA580xDerlHeybyYiGLVoic0hFXf
+	aEJKH07QePJVIrJqQoCEq9lgSdliJYXbgIQWdMNPdO6Nhbf23kXNNC1ZuQIIQJBUocgjwyEQ1fH
+	jICJj207HwMivRUV1mQ4gkWj4YjGhzh/CZnzLo4dpazW5UlV/FDIWByqkmxMNFzCy0/+oYN1qfh
+	ji5+xSqlLNZzDFPmkECsXoI9s6rabcUR
+X-Received: by 2002:a05:7300:8184:b0:386:240c:19d6 with SMTP id 5a478bee46e88-389fc921435mr7136373eec.6.1797244418027;
+        Mon, 14 Dec 2026 02:33:38 -0800 (PST)
 Received: from [127.0.0.1] ([52.157.33.41])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6221374e9sm23585669c88.8.2026.12.14.02.33.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm37559888eec.15.2026.12.14.02.33.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:33:36 -0800 (PST)
-Message-Id: <0a9ef816a324ca4aa4fd16149c4c2833d7fed7d3.1797244413.git.gitgitgadget@gmail.com>
+        Mon, 14 Dec 2026 02:33:37 -0800 (PST)
+Message-Id: <b7a22e3ac0bd6de2eff7934b330761e007bdb46f.1797244413.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
 References: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 14 Dec 2026 10:33:31 +0000
-Subject: [PATCH 2/3] t1450: test rejection of negative largePathname limit
+Date: Mon, 14 Dec 2026 10:33:32 +0000
+Subject: [PATCH 3/3] gitdatamodel: clarify Linux NAME_MAX limit phrasing
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -105,35 +105,29 @@ Cc: Kristofer Karlsson <krka@spotify.com>,
 
 From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-Verify that configuring fsck.largePathname with a negative limit
-(such as "warn:-1") fails with "unable to parse max tree entry len".
+POSIX defines NAME_MAX (with a smaller minimum in _POSIX_NAME_MAX),
+while 255 bytes is Linux's limit. Clarify the wording accordingly.
 
 Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
 ---
- t/t1450-fsck.sh | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ Documentation/gitdatamodel.adoc | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/t/t1450-fsck.sh b/t/t1450-fsck.sh
-index 3e9eb251cb..840fab0427 100755
---- a/t/t1450-fsck.sh
-+++ b/t/t1450-fsck.sh
-@@ -647,6 +647,16 @@ test_expect_success 'fsck notices excessively large tree entry name' '
- 	)
- '
- 
-+test_expect_success 'fsck rejects a negative largePathname limit' '
-+	git init negative-large-name &&
-+	(
-+		cd negative-large-name &&
-+		test_commit a-name &&
-+		test_must_fail git -c fsck.largePathname=warn:-1 fsck 2>out &&
-+		test_grep "unable to parse max tree entry len" out
-+	)
-+'
-+
- while read name path pretty; do
- 	while read mode type; do
- 		: ${pretty:=$path}
+diff --git a/Documentation/gitdatamodel.adoc b/Documentation/gitdatamodel.adoc
+index 713a284d98..1a60f0e69b 100644
+--- a/Documentation/gitdatamodel.adoc
++++ b/Documentation/gitdatamodel.adoc
+@@ -89,8 +89,9 @@ tree::
+    no fixed limit on the filename length, but such names are not portable
+    across all systems: the `largePathname` check of linkgit:git-fsck[1]
+    warns about names longer than 4096 bytes by default, and operating
+-   systems impose lower limits (POSIX `NAME_MAX` is 255 bytes on Linux,
+-   and Windows limits full paths to 260 characters by default).
++   systems impose lower limits (Linux limits a filename to 255 bytes
++   via `NAME_MAX`, and Windows limits full paths to 260 characters by
++   default).
+ 2. The *file type*, which must be one of these five types:
+   - *regular file*
+   - *executable file*
 -- 
 gitgitgadget
-
