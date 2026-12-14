@@ -1,120 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206856;
-	b=3vRYjyiAnOhPAknfb2BtL1yTW1hzPI+6P6E3ZzeJ/R6WouW8xLlVMRivEFt5NLk0W6Es
-	 L9LcueH6UGwEXmxcIoyVV6L2ZcvoXB82I4Fn5kXHtcJDp52cGxJNlz4SIRnadtTogggK2
-	 92qNFAqynV0zftAg57OSEl/aj1aXByYVROucjQp7oKAKykTO7yByGuPMu6clPy3BPAurR
-	 AI5Vefx+yZfjhCIyWSGn2RRNal1hx/HudZ71H51LoBln80S5JmTGRYzFoI6UaaRVgoIh+
-	 wi0zvVqdebXFun9H2IPtuVjaE2kNyQjQEoPN6XxXgXyANJclUAAt+Tgzx7NnaRIuWdA==
+	t=1797208896;
+	b=nuK14ufj0wujRE00xMoplPltX1Gx7QsfvvdMnAlaBEXCVMYNjEme2+KBFpVEqiibLbiX
+	 AmNFoiqZFvv2Gqm64RY1CAIzOq3g5R3hphT3/uU5FFzXhfccikkIPm27lztv/jZl2TZR1
+	 pV0g98tST9ynzdQHOl0htHwHi/qP0jkDdpDL4CdwtX1eofUFO6h4abYD14KfqtUXJgdcj
+	 H1iriJ81MioE9v7BtmTCdY3yYEi4ktKXYqarmU52CjOSL4yqs51KKVZjALk5H/8Si7Ocs
+	 /oB6QQXOLZJkjCrKUnHr6TwCw4+VNIMQwEXg0CUJqpGW8EwJB0duZo+1hMlQOhZbCZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208896;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=/4PsR37ZsJToYQuqEI8H9cYSdF3gnzTE+scA0s9aodg=;
-	b=LOAd8P7tI0S4gXB/cUpkYv50w2YxNxyl870YWHII+SkSWyhlEGMUTOULpjnOD8dr3AFL
-	 XohJhxiKqu/QSy+gdmeiMKrGOPOo0NK0PD3PABN2dqrF00vudTE4+xT6B3Xjhu1xXhzMj
-	 WBpoRPKGJx+1YnEIrqiWQhff5p/T42VjejifXE+OKI7ZWgtq6xqOAo2bSZSc6k2raI2qb
-	 1xP23pwHyk3XDU5zycjkU83sZtzNOYkxbRTeX5Y6/xMdUDq/kju6V3JHQvNu0O47VlvrE
-	 V23vetaMIFJfY8Z/K3JFH/1IV/VGRuB7zcZ9NSCFLqdHkOZvIZElhs3/Ic8rNnQOroA==
+	bh=qUjUh9h6ZudmSFVs3ICAbd7VP3897KxElVoVi17RBC4=;
+	b=jQgG9J97M2WnHSNpl7HNUdRa5xw4UD6qanDfCy/oMYp6nTrYTuI2pOIcbbpbRJaFXgpO
+	 wX07H4FKymDwuuc0QJEpg7981UUWnuI/e1L33Ajc0UFXAsZ7Dekq2TD93uGM8iCsQMBum
+	 4AUwS6kH2M/Ybl9/IqcM56GDKJkhOJciRuKlyULLwP2Zqu1OE6oigw9fL+hrebQQnSy12
+	 nnoS2Warqlyff5d7iXxrnQxnNY6USPHuEFyiyQGYuCqxWR4yIK/hR3dveV88UDgjZ9S8u
+	 JxgMGXIc+5miTxty6lvIn+qk22r55cn3lAK4gsxVmAQJZz20aML1Gq/cPqteKUryCsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EtslO+ot;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oXocSV3W;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fHgu3jEK;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KAqew8uq;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1019606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 00:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1019606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4920606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 00:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4920606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EtslO+ot;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oXocSV3W
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id F3CCE1D00188
-	for <git@vger.kernel.org>; Sun, 13 Dec 2026 19:07:34 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-09.internal (MEProxy); Sun, 13 Dec 2026 19:07:35 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fHgu3jEK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KAqew8uq
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 163017A0029
+	for <git@vger.kernel.org>; Sun, 13 Dec 2026 19:41:35 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Sun, 13 Dec 2026 19:41:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797206854; x=1797293254; bh=/4PsR37ZsJ
-	ToYQuqEI8H9cYSdF3gnzTE+scA0s9aodg=; b=EtslO+otmebRorWWRXguF3avnw
-	4sCpZzNcbzWaI0xqMs4T4YeA26XyWGOqZUEI+hB01n7JAD9S13i+MxvnO83PVUcR
-	RUd9Pa4bo9HxjzC35tcaGEauDufi/R8ofE/M11SZmRr3CnXC5XVkKXPVtDdAkUcY
-	EEtS7hr/JfjCSlBmZnrFMsjXCn7ui/9gDOatwoKecxSpdqjdHJkfTfSSnhMYBa3n
-	0Kf1zqECz0PskWhbGAFXwIf49DPDx4JAEq9KdUfjgdn14ii6SjFGGsCJhEBoFDVR
-	VKtM+B/xHaOCyvqSZCHxvSU0DlsL40QjmYVdyhNNoifMWTSvyDNJFQ1878vQ==
+	:subject:to:to; s=fm3; t=1797208894; x=1797295294; bh=qUjUh9h6Zu
+	dmSFVs3ICAbd7VP3897KxElVoVi17RBC4=; b=fHgu3jEKpaZjzxAUD6DG7+okb7
+	KozLNbydwh67fJE0+ZzVDJV50O6DfN0pdM9PJTW8xw6Ry5IJk3BQGDleqmjrEjHy
+	DDKlCJwqyPHaufgbgPDrMgtCkXvefhCv2Rv//1BtUnAnjtMtu76CIDNE+z2LQLU4
+	ohD2wbNmEz5vHnQFY1J8pYWa5p961z+efLwjJ928+K0y8twyj/2IDc6zfRCJe3s3
+	vHVkCW3qSyu12arcK3qkjDZdO1sGKXGJU2oYE/DxuMDmE5EJS7JZXVJzDQUWLilm
+	USeKGIJvGfuHz2YFE5q5YolA2cTbk+6liqnFt2kSYKyEntODWwLNrZmhk8/Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797206854; x=1797293254; bh=/4PsR37ZsJToYQuqEI8H9cYSdF3gnzTE+sc
-	A0s9aodg=; b=oXocSV3WcOJQrSaeucSnhDKjSVnwB+eXXGjIEjT51+l3gxYgx4B
-	7Yn18w4w3fRNGSf3DdxUjR8jkM2XWO1+44ypC2zJNMWdhI9vhrtyduzH6Kuw3wOs
-	hCCd3MpcVwA+P8rTuVPaLZAFzwSfAacVNOltQ4zOBak2TtBcQviK4WIQ6Uqxb5Lc
-	D4mWwzhYoV3TJp/ulMgM25LckOKjRAadoLwg0cyp0HgEMr8cZWRJskyCIlZEqLZc
-	+Y8SHoaUHjs6oNmdpBxCYeIN60OvpnOR34aTbmYui0l7iYxo8bpeyQn5oeoNN0pw
-	y8q+KAGf3ptbaWC77a9gjSquX3b4yr03TeQ==
+	1797208894; x=1797295294; bh=qUjUh9h6ZudmSFVs3ICAbd7VP3897KxElVo
+	Vi17RBC4=; b=KAqew8uqQs/BUScykF3Bw+g5v17hOJkmluWNB263LJpmzsGf9VZ
+	gdFc6qpcj++8HbYFpDmeWDLwcUGPRmUidDUaJZO8yX++0pRCaNdEEA/I5CkIQXoY
+	WjFGExivB0DhlKN0OixDmge/dMBSwcyGaS53cEgOsCtk95t6FSMR1PsHMbK1vMF1
+	nG/MpRwGZhLh2lCV7K0ahj1IxRkVG88GcE/JfB/yttQVpv+kT5DZfqHDoIE+hgAq
+	LZoo2k9vjPIictEuI/J/qtyFbudETsZFzA8MliZVhgQO34StsFZJTpCRt5ta83T3
+	qyI8QaMaZzO0vEUaNDAzfkK+SezAgFDdWGw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797206854; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797208894; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Q7bHZA+DLknenaz/xFGAm+bRyS8EdepNOZD1R24Y271kPXg
-	sDwEYuIODh9Mp/H/PGeyy9HifnlR7AhRL9EDoQxyXAm0/nSXNARc8AQH4PNfPFxw
-	szDicM4lc5rZYUlqZx7e6t/Gsi4zLoYGft0T8X9EVjV0l8AIhcqVAnztq7e2Fxh0
-	xxYQ+vIppFxRz1+zC/XQfh1rx9Mv76gMen04QCTf0GcuyWly+qsDNAiGYT3nw9VQ
-	Vmh89VpGiPpHb7AByzMeN2IRzoN3UJO7Pmz0HgDyF4GOueU+/u3Kl7pzEnx5CSKT
-	ShMeOEBtdqQ/nOKlda/jvmsQ+CUQXhN25vS6Jow==;
+	s=fm3:rsa-sha256:Cn0uYsrtJU0UNlXxu28hYBCBygUvaoS83nvqKWTBaNhV9os
+	ujKdX6SjMySLEqBYqSmWQxLO88LPwHqBIikH/YAPcEdSN9MxvbsMGhYgSzvjBJuI
+	qHuKhNy/+j2KyWY6JZaGpJLh7DXG3t1Nhv/lqXOs8eftlA8VKkyfIxJbx+AcNHCw
+	MOMM6gvh7II/D3kMUETVp999R7X/QgtzHIyaS+YuAIyoW/r66DHltlBs69PRD/Fe
+	yIFFGxwXDzEyDYKAOG9FeQlZhOAbopVppKN7YAIGRu3bcvRaozuxXW0ELnhKWHWv
+	dT/YJ68zSlqiuYY43BRDCqUw8YuHl5AOLeIW43Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:KPx8QIb74J3PM7gwhkf6IryC1MnqF2Qmd6sXXfC4+SE=:lB8bF+LX6nadYhJwr9q9d63NFKEGMmbFklgCWsiQy4I=;
-X-ME-Sender: <xms:RjMfa326DQL5CYnX0LvlFaME50yf6Kbn8O3FYBNUH1H5F5uWdbUNSw>
-    <xme:RjMfa9F1z-nJ-j9IP-X6UE5gmvy-2KBROI6e4NYejS9tWBAZ3qm-Qw__4r4K54iri
-    R-_3yGRUj0zpTqwVsAKieKaoraRw3s1BUfES42K--5NWgE0R4OZMuE>
-X-ME-Received: <xmr:RjMfa879xDlbie3EboxfpbePt1idSulDTEpxbUD9DXamSdm5SyhItji2f1gh8U4pxYIgwEkbeFgnPfO9FiMhXl2QZfXOzujI4g>
-X-ME-Proxy-Cause: dmFkZTEAm1t/w5EGx8xejDpvNOGwqzoV8Dk/tjcYPgrHuGjrUyPeyfmYUhW/Uc11zMlKLw
-    7YA/+L4YYfDGR8DwV442yOB3tFwm3wHOWb8snLlm57+1WsGfMPJ3jFKE6WjMtjVOYDPDec
-    x1sgsRiifl9s1ke/5n+3+Qshppd0E917rjfn2ic/FcSSLXluuAhxEJ3NPwAQNx9MdUYGuF
-    nV3E1eaafEe//OFgBx222JdKXGyLOf/Q93X4ffSBTpbOmP6jHortK49qCPZro6cd9GHFCS
-    sR+w0RVJ/8/bxIGU6BLRAnwBlozJsvQfYiOE/wVsCO7gefgujMPU8AeMN1Y6WVe6nYNzXP
-    yh7bNAey7ZU5k/CK++WPuSq83uf4Khh17eIeuFzLemm/gSD36s7Snikn9YiJHZAmoy2Ckw
-    gykqltOGrRPQSAPc5BA/x9lkSzo3SKIxvodpJGWBAJtX8dQowKr64uf0RmSeIusGE6bhR9
-    e4LDMBvZz4bbzd6SDWLVvpc4LeW+63HRXU34ytN4sgaS4QPWsUTRhW0iKf0LYXvwN9BxIJ
-    J1Pz9DxJ36e2R0EfS12W9evBFmA9wFwppDmYTRm4g1CtNxn3om8FXUMriFezcl51+puuQR
-    kVZ9FwfL/1JDoHWG+zir2kaAEkh87UObAKmPN2e4/jfN8FzcP9G1zKYqA2sA
-X-ME-Proxy: <xmx:RjMfa7sy7wvdWRcRAz9KuuS4xE2Oo0JX2vs3nrum7cqHeiVnVd-XBA>
-    <xmx:RjMfa17REZipABlLlTcp21QDgz5I-0SnQZcrgdZAO7B6xHlWOxru_Q>
-    <xmx:RjMfa-Xm7paHuQtnf4VCp9zxPcuW8GIVMwhciS_5g_3_JXGtSpDRDg>
-    <xmx:RjMfa_8gMeAU9A6KqUsRAqYrcJ7-m3q11b53LI5kfNnLHJaDMoHXTQ>
-    <xmx:RjMfa4Yx1CJnWT_v64x22Ayk6XFmYz3zMC848GTVTK-7Hbml4nqEuQOc>
+Message-Instance: m=1; h=sha256:F1xPYB4OGoLXWZCIaHoFcuyt9yO2QMN8Jt13q7G6ZC4=:h0LX/9B0+w1/sgNivLlxImvtvq40/3S/22BZhFB0y9o=;
+X-ME-Sender: <xms:Pjsfa9TfcAltqvGIsPVBYOOXCAMVG3Jrd5GIaj4VExT7d7A6IPvHpg>
+    <xme:Pjsfa13AACxZiaTKXiGUY0ZH62hlSzKYw_nNvTi8nmL49tacWBGgrXTo4P-EIA9Lz
+    cGV5NZQ-VVB1T9cfahzppE1gbX_tqZi0qffxRkPX088T1Gl6gXwTEg>
+X-ME-Received: <xmr:Pjsfa5Azbvh6WbfOyPTPjrJxPmtVONT5Szda_vHc1LQdl-W0lPlKTxgQt_RiQLYJL-9XkhG3ymn0dWgloJ2WC9OBispn03b__A>
+X-ME-Proxy-Cause: dmFkZTGa7XE83SUDar+sy+RACPDYRr62eB8gQNwu8E6mPuKg2ykjYG2OlGUb1ROn4UFaB5
+    4OTqU1WLdXcjpDH6UJAt1OWSrxcGtUgSifq7P1AQa5nYkqm3iWL5b1AvFjECshsD55DBvg
+    W8eEVKZVRf0hsw9b8zvytbN7awWdImVdGzSt8sIV5E190Ok+FfWRDNoprYxEH4YIwrw1fT
+    HnppouED5qp0nU7aGrPbl9vaJ7C/gnDnd5bSUbnQZs0ak9qMPK2XMslPrSj5KJMwWTS8fR
+    i630nrhN4rc0lPt7Ba0f76KwNSzxLx1fYksc7MYu9Mcw2NZzinv2JrUGNkYcSYSO7SixNW
+    FW4IFQH29VzTBonIO622W0Vo3HyWuMmxaAANStl+KjuNUnU4gtffnWEzxdAT62wArG2NYO
+    fKHVxcAek7OO38v9A7wy6DwaDzJIC4h3qTR4QJ2jhpKROYba8m0siSwROYtUuD+T7aJoKX
+    pe1JxeIl/KiLsVLHTJNRksnGb5G7+Uoo1Sb8ocqMAsnoTilFrBnzOds24uYLSqNBuhwK2J
+    +ztPL5DIFEyDAleKEDmVOdVaO3zY3NT6HkiIIgtCYFyJbBho5QA5VbCNNYag27NnFo4VC5
+    TKe0Yr1tOA2FY0hFGZmXlSBOfclLB5IFC5sxp9/pU4MQu+/fIGlmu3L3ZYrQ
+X-ME-Proxy: <xmx:Pjsfaxhy6KaoWJbAuB3Ck8_MQ_Q9BK6VVIJbH_lbn___wfmvwJlckw>
+    <xmx:Pjsfa7Oy2A1LP75f0xQXDFfnUuzeL5L2HH-TSUX8E4AA3UtHes7_tg>
+    <xmx:Pjsfax_mjG2qztvcdrg3SQ4ATXb4FQRlvzjJS-Z7xqSCaaDnDrWLeA>
+    <xmx:Pjsfa8clFcU2g7cSiULzHKXyOzN1CJ67ZUn-HAigt-lmKMdny1UQTw>
+    <xmx:Pjsfa46s2osnHghWRydYAhBZ2vrHB3S0rc83-B6ATcAb5oDrrV7L6o-D>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 19:07:34 -0500 (EST)
+ 13 Dec 2026 19:41:34 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,  Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v2 0/6] object-file: move logic related to the loose
- backend
-In-Reply-To: <20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
-	(Patrick Steinhardt's message of "Mon, 07 Dec 2026 08:25:47 +0100")
-References: <20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im>
-	<20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
-Date: Mon, 14 Dec 2026 09:07:32 +0900
-Message-ID: <xmqqmrq8iv23.fsf@gitster.g>
+To: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Siddharth Shrimali
+ <r.siddharth.shrimali@gmail.com>,  Christian Couder
+ <christian.couder@gmail.com>,  Patrick Steinhardt <ps@pks.im>,  Taylor
+ Blau <ttaylorr@openai.com>,  Ravi Mistry <rmistry@google.com>
+Subject: Re: [PATCH v2 6/7] repack-filtered: iterate promisor packs in pack
+ order
+In-Reply-To: <a3e66fc2d38d0405db62fdfcedcbbea01a44a38b.1797014251.git.gitgitgadget@gmail.com>
+	(Ravi Mistry via GitGitGadget's message of "Fri, 11 Dec 2026 18:37:30
+	+0000")
+References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
+	<pull.2352.v2.git.1797014251.gitgitgadget@gmail.com>
+	<a3e66fc2d38d0405db62fdfcedcbbea01a44a38b.1797014251.git.gitgitgadget@gmail.com>
+Date: Mon, 14 Dec 2026 09:41:33 +0900
+Message-ID: <xmqq5wwwithe.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,97 +132,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Patrick Steinhardt <ps@pks.im> writes:
+"Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> this small patch series moves logic that relates to the loose backend
-> from "object-file.c" into "odb/source-loose.c". On the one hand this
-> makes the backend more self-contained. On the other hand, this also lets
-> us quickly identify exactly those code units that still access internal
-> implementation details of the "loose" backend by grepping for those
-> files that include "odb/source-loose.h".
+> From: Ravi Mistry <rmistry@google.com>
 >
-> The second reason is in fact the main driver. I've got two more patch
-> series pending that do the same for the "packed" and "files" backends.
-> With those changes in it becomes trivial to do a quick "reality" check
-> of which subsystems are fully backend agnostic and which ones still need
-> more work.
+> While scanning promisor packs for candidate blobs,
+> enumerate_promisor_blobs() iterates objects in index order and performs
+> a separate object-info lookup across all packs for every entry, silently
+> skipping objects whose type cannot be read.
 >
-> The series is built on top of ebdc087dc99 (The 13th batch, 2026-11-01),
-> but it conflicts with bc/restrict-hex-to-lowercase.
+> Walk promisor packs in pack order instead and request the object type
+> directly from each pack entry. Also fail fast with an error if
+> iteration fails (for example on a corrupt or unreadable pack) instead of
+> silently continuing.
+> ...
+>  static int collect_promisor_blob(const struct object_id *oid,
+> -				 struct object_info *oi UNUSED,
+> +				 struct object_info *oi,
+>  				 void *cb_data)
+>  {
+> -	struct collect_cb_data *data = cb_data;
+> -	struct object_info info = OBJECT_INFO_INIT;
+> -	enum object_type type;
+> -
+> -	info.typep = &type;
+> -
+> -	/*
+> -	 * Use OBJECT_INFO_SKIP_FETCH_OBJECT to avoid triggering a
+> -	 * lazy fetch while collecting promisor blobs.
+> -	 */
+> -	if (odb_read_object_info_extended(data->repo->objects, oid, &info,
+> -			OBJECT_INFO_SKIP_FETCH_OBJECT) < 0)
+> -		return 0;
+> +	struct oidset *set = cb_data;
+>  
+> -	if (type == OBJ_BLOB)
+> -		oidset_insert(data->set, oid);
+> +	if (*oi->typep == OBJ_BLOB)
+> +		oidset_insert(set, oid);
+>  
+>  	return 0;
+>  }
 
-It applied cleanly on a more recent 'master' but had conflicts when
-built on the Nov 1st codebase.  I queued it as ps/odb-loose-cleanups
-based on 566b6997dd (Git 2.98-rc0, 2026-11-30).
+Because enumerate_promisor_blobs() now passes ODB_FOR_EACH_OBJECT_PACK_ORDER
+along with an object_info request whose '.typep' is set and '.sizep' is
+NULL, odb_source_packed_for_each_object_wrapper() calls
+packed_object_info_with_index_pos() directly at the entry's pack offset.
 
-When merged to 'seen', this does conflict with the HEX_KIND_OID thing
-but that is relatively minor.  A much larger conflict was from movement
-of a lot of code from object-file.c to odb/source-loose.c as
-object-file.c had quite a lot of "ulong -> size_t" changes in the
-meantime.
+That reads only the header and walks delta bases for type resolution without
+searching across all packs or resolving delta sizes.
 
-I think I resolved them correctly.  A tip for those who try to recreate
-the merge at home is
+> @@ -135,14 +121,18 @@ int enumerate_promisor_blobs(struct repository *repo,
+>  	 * contains promisor blobs. Direct enumeration via
+>  	 * ODB_FOR_EACH_OBJECT_PROMISOR_ONLY is the correct approach.
+>  	 */
+> -	ret = odb_for_each_object(repo->objects, NULL,
+> -				  collect_promisor_blob, &cb, flags);
+> -	if (ret)
+> +	ret = odb_for_each_object(repo->objects, &req,
+> +				  collect_promisor_blob, &all_promisor_blobs,
+> +				  flags);
+> +	if (ret) {
+> +		if (ret < 0)
+> +			ret = error(_("failed to enumerate promisor objects"));
+>  		goto cleanup;
+> +	}
 
- * A merge like "one side moved with subtle tweaks (like adding 'static'
-   to now-file-local symbols), while the other side fixed the code a
-   lot" will typically appear as
-
-    <<<<<< HEAD
-    The result of "ulong -> size_t" fixes
-    ||||||
-    Common ancestor (before the "ulong -> size_t" fixes)
-    ======
-    >>>>>>
-
-   because the side branch being merged removes the code from the
-   original file.  In this case, object-file.c is that file.
-
- * Store the first part in a temporary file B, the second "common" part
-   in a temporary file A.
-
- * "git diff --no-index A B" >Q1.patch
-
- * Edit Q1.patch and give A and B the real target filename.  In this
-   case, it should read like
-
-        diff --git a/odb/source-loose.c b/odb/source-loose.c
-        index e2203b7..1da7b90 100644
-        --- a/odb/source-loose.c
-        +++ b/odb/source-loose.c
-        @@ -2,7 +2,7 @@
-        ...
-
- * Eyeball the preimage and postimage of Q1.patch, to see if the
-   preimage matches what is in the real target file.  It usually does
-   not due to subtle tweaks (e.g., 'static').  Edit *both* the preimage
-   side and postimage side of the patch in Q1.patch to match what the
-   side branch did.
-
- * Repeat the above to take Q1.patch ... QN.patch as needed.
-
- * Now the "one side changed, other side moved it elsewhere" hunks are
-   no longer needed, so remove them from the original place you saw
-   conflicts in.
-
- * "git apply Q1.patch", etc., which carries over the "ulong -> size_t"
-   fixes originally done on object-file.c to odb/source-loose.c.
-
- * Profit?
-
-Anyway, thanks for putting this series together.  Let's see how it
-plays with the other topics in flight.
-
-Thanks.
-
-
-
-> Changes in v2:
->   - Restore some comments.
->   - Drop some more unneeded headers.
->   - Link to v1: https://patch.msgid.link/20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im
->
-> Thanks!
->
-> Patrick
-
+When packed_to_object_type() hits an unreadable or invalid object type,
+the wrapper marks the bad object and returns -1, aborting
+for_each_object_in_pack() immediately instead of silently skipping the
+entry.  The new test in t7706 corrupting byte 12 (the first packed
+object header) confirms both the error message and exit code 1.
 
