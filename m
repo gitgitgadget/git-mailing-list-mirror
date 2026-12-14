@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253801;
-	b=BA3dNc77qfWuGh27m0kObZhQf+68UAzhRBBtGc3+Y+9iXQl4IRTnrAdjEfe2ohG0FQhF
-	 kH68+dmT8TWNBM1yeFOHqwXNdxMNvl2+pYlGc8bMalt7AG4ZJvl08YsXDdLVNZf1tHG3N
-	 e3qWwVC9HMJnW4OoqcskXyN4tXUgKEph2f3phzvfK8OkPq5bwGCCdKr4XDbs+akwPx5jx
-	 fLlJQAYYTAgCB9Qk57oUosJzfAglWvshGR+sW4k1V9VAcxHxv96IY1dPkccORYEpHUHcG
-	 sLGEYm6bgHFEViGonHA1yhhiJ8aZli6mnfZSd7/bf+7uz8h/uByrjCMMc1xFYsOoDmw==
+	t=1797253804;
+	b=gzCl/uqRwmjB/449VzPbzXFPnRvmchcZacXE78pImujMG88XMA0U1zg2ZMrjEr+ezPaD
+	 SmS0/s9Aku6H01rmMqEy49lZ3ha5xD5q4JLDeMHXfoVGGePYeOPqZ5amG5Eoj9udtVrgr
+	 +HAvGtwUIQksGLxHms/DH7seQ3Yy3rSun6tISodLgKR/x6UL3wa+e8JmcKFTy6AhS+O7L
+	 3sspGZDN1ECcMSSjGcTQHiOKQPH1h1q+Tsmvh5vLcmxPgWcUCCz0ygls3pMe83EhzjAm2
+	 g/p6wa8kz6ecFIO/37zwk3mX8XHrBdymWnU7Vx5F7PPcsL5MbIp0Ft6coayvOofwcGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oa6xM3J1eLFqHBQ0HlYBfX6mC3Yk9nqOwhiBJMLPFN8=;
-	b=kbsfElmd3xeuPEFp0uAM+9s6y1NXibpvYzL8et0zYAoxFa3EZX0DdHUrxULcwCNtip+g
-	 Rth2QaE3jr3OXsRX9jx5Y+xcHtlDRWOvkVaUD9NMxFK4J53TU1CF85+BJCL7EoG45atim
-	 sknnzh87JCZHMlSrmYnaShY7KeXX/y4Ik9dqWd+tReradR972O57Htc3ttW78p5P2MPf/
-	 eMgAHTFzIaUsZpiLhonBoEjcl8gl99nQDHcFgj7Q75YnqoAmBq3FZSiyK6k4boW7wStCb
-	 TdsxPMT5lzXea8MolP5CHNgryF7vAVIitUUKv600nFwtWY8lstrjELmtdoKZAKagwZg==
+	bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
+	b=C1zOBifzBF7q9/gIRgNKoF1HC48X8iqd03WA1Qpf3w/nU/roBIcjjCLgY5aAYi0+Vy+5
+	 iK4wXjKmQZ1g3RhhlS2PId8el7cdqCF4Gxd/YjShiOh9DInPjyE3NopQnDrhkUIhAJcfV
+	 5VJ8w26zk8TVb2I62AhafYDPmC4MAA4DCU4RrObN5N/5M1rf52guEBldLYb55ob4UDlQD
+	 KBWdK4GE8BCTgLe9IKfBq76KMImJ4T8JGpGYC7h+UF1V0REG2zpQBlchXAuzquThBEDqv
+	 +to0ryHZqEjB2gwLpsgr3+KoY0S+FLOEFpCx5VKfY7A2h9aKlKWlexqOwi78KaXhHtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irFzgGfp;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IB0IK3EX;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FAC606A327
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FAC606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E011C606A327
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 13:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E011C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irFzgGfp
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2574811f8f.0
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:10:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IB0IK3EX
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so28192885e9.1
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:10:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253799; x=1797858599; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797253802; x=1797858602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oa6xM3J1eLFqHBQ0HlYBfX6mC3Yk9nqOwhiBJMLPFN8=;
-        b=irFzgGfpFxSrMJFqk8fo56nR9nPkswjjTYMruveMWkuw1nHih74pTjcnqvX1K8Kop+
-         WUUIZMpXsX/JYkp1b/zYSB+G7YS/v3/mIV1NLYTapW2ZYMcGG/RfMtz4RAGeLRuB4xND
-         WxzUH/T79g5Y2yBJBJ0t8x3jkWuE9cb0GS87ss3m19LC10fyZqHgOPwOZf6gUbhK0GlX
-         Hzv/AiXFRLwDA0ySdfilDdZzjwwlIZxSf7bCmj6WbZLQW6CE5BmmqOv3b2Aj2ehL/ohm
-         +nQgiEhcsCgUejJJLgWnm6jnWvg79XQTu192XRl4a8G8T/sSajeB3OQb1r1g6tnhuzBl
-         12Xw==
+        bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
+        b=IB0IK3EXlyXW+im85Azlt1bMz0z4sd10AekhOGz+W6XX2Xuo3ChJeqwfzH5xXFddWs
+         FaxFqgcMVaglKK2nEzsjdjJ5aeimZ6R8oEawBCyy/TGRMc32dJhUEAlLByylVFON3NWn
+         W4b630Gx6ctuCAOMsUFT8dg0BniItDrnLg5r7XWWMl+kQhcMx4GWJYqWwAIlOzIrpnQX
+         Wh1cGg4M/cadQr+IXvO4ueyabHVCIkJr1JIcBUfecJNy1D71qLo3+BSg3mLC6nTH6vw4
+         0IK5nPnPBcvYz4O/5BHwwqMk/0ZsmAoGqOBakExyYkhnmP7dCQU1hXqfZCxyDs3+Hb+s
+         fs2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253799; x=1797858599;
+        d=1e100.net; s=20260707; t=1797253802; x=1797858602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oa6xM3J1eLFqHBQ0HlYBfX6mC3Yk9nqOwhiBJMLPFN8=;
-        b=eDxkhMR2zPgiqVb1Gm3dGTeePvNXVmCo09/zrMZ9UEEVCqU1E7dkuEMPUhcvVRPh+G
-         mQu1Aa8zAQMss9XJ/SzqlujxQ7IX72aEtsK/rNUwzfwsS1z8GsL7cZNXDMHh0WNX68L8
-         5ZcJV4ovVKZtqADdgE44b87Sc4MIne5JoJmDKJI9xTcAv0UIdsW0GNh7t51/Pjf0Oo/+
-         de4BLVwXC/Q/28DE4AJdM/nbbXrCraQhFqPBzF3svySOTwMPnyfmTHrwRP4EDJVZchuR
-         GZitaQQ8T3762AbAag89P6j7Ytjc1x7jH8utMaw92uchO3D2KmMGOsxYfNkFwA6cxN2t
-         EgAQ==
-X-Gm-Message-State: AB4q+uEHt+ilidEpkmWD5eCq340gOA4iqzKgjw92V91qhHGS0Zk3yBSD
-	38hRH7nTqrYgBLqypoPCJjvVMJ5B3kMAcS4y8CpI2eEwUUDhvMBahtiWD6bAUw+IO/cX8PjF
-X-Gm-Gg: AZFdTZcYJUD+XwKKIUMwwy+5NDvxPBV4ybHoQCf2A2uXpaav5fxmZmJSMw6ZDupgB2y
-	x8T5Rf4UtyE2S4KCjXeIVnw/WT4zBtT6IbuM3qXIJt0jJMSzCEhwrE5SM1aEMK2D7N/MIEsy8ut
-	ZaPI1zMW4I60vJoKROFiCsAkI+NZ6ayalOI7VqYuedhp40MxXf1/Sec2sSQOZ5scR0DpUXWC9ly
-	Emv44l52DGHXiVdE6fEvrSW+bw4Zhm+O4rp4cpz0A8iYPgkD2ovjLgv4ZbWFQ9NvKy3M1+1XWDx
-	o++5dWxKOlJ75SbLAQGwtNT6EKTEgyHX/a54/EZ6VOZ5MEhhyhEgCSJVojw7gcJnyVE4mBiHTtE
-	eSzDVQNF3I7r5m1vZZCQQp7NCLKBjQ1ak4Ju8Sytci7f//DBW+jq7rs2a3cKbAjYkK4DefxYTzH
-	UkdNnKs1ZOjW6wTZcO26frbUD4OnUO3WVYAw0gkXk9vatlFnE+Z79CV1QX7CkL9CCbtsqeSuGiY
-	8VoxIAP2nVsz8pbh+4dGPBzWebOL0IZht5N66Oum7ViQ/2gaufoWZmwD9lsMdOvQ9b+8e4SKSwD
-	ZH4/t10O3IG8ztKw7jI5CJjpz50VjmtXXS0+4fqeX2yAtQ5WpbwRQB/iMoytMj6r901I2ADGxYz
-	EDe/6mcSyV43RySvlhPheK+34FhS7gjKvphDfRz1Ody2Flx7e6PHxqNRygVIccsCLI2ZxerO52R
-	MJtVLRmH+EjZfr4Z8W3XvxtiY1wuVc4A==
-X-Received: by 2002:a05:6000:4207:b0:4e5:3ff8:83fd with SMTP id ffacd0b85a97d-4e55a21269amr10025819f8f.28.1797253799217;
-        Mon, 14 Dec 2026 05:09:59 -0800 (PST)
+        bh=k2PEMUormEjGD5YRY8k4J8gwbBReidjiqrhQUhyzUWI=;
+        b=YXkahlN5z+yhZ7/QWf6xQw9Rw3ls5WMdx2aUZpppc6iM0nZTMrJqECtRAGHSrzgkjj
+         L0on+VwJpkQgVWzw/oN5G1IcCgiphb4l8mQvlPKGh6j9PXkCatiZOM6I/p6A54LYuTbF
+         DYvDCI6Ept3cINx9iBsgWoEESrzs8rrCHOq4OlBjUtDtJo7S4yHgnH0rI1GfMNKsAR1d
+         7IP5NfAgveBYXGfmxPjHFoMy+tZCENVGhFAiu2J33UBgFNg0IgZSA+HQ3rGkVNHhqwnd
+         XP/56offClCezlrT8ZKDaKv9vEQFsi/Dx4SyHiJzJhnjPp8GfivGxtjUmsz68XloEt1a
+         b7zA==
+X-Gm-Message-State: APuU4Z8qpKLwdQJ/ax/q5DFstLED/0mPFUOwTuMTWJcptIun2uW2Tz/h
+	BAmlsRGj21uGN310EvSV/F6K/nWUizMTBVP7r5TtxyR+WbCxD4V5ej4yzqyaDAtZzT4iRIwf
+X-Gm-Gg: AZFdTZfqAsci9LGTYaTkJJ1Z28Wulc1AMOo/vJt9Wtas7EVd/TLL3n1ApzlDAIkf1lQ
+	74TKBPZK8e/DibzXuDq9Iwlja/fOzBWtNIDM+6lvt2VmoZKrv/QEaqJiAJhbxMhi3V3Xm5d6j/+
+	rrs4fXMZBAgaeFKkBUkZ/G0ASchy17w1x+S7vE5g/seh9o02wDim4D4RBpC2aT2ugOnpd7s2eL6
+	F2sID2q4PmIs3hr+0emRzyMlf7+Ox63/5nz+TKH4wJbVSU7Ilya9NhYXCpYMxTAxsY0TcmavAoB
+	MsKS9sEVLSiDrwHL3Cmvk5pFQQvgiZ3n+KmIWyVhwDk4PX52E3tO43tn3NHKZC3R5sOzemXtc1C
+	kuhW32rMm/rlSEhynG5c5byqbj8L8mTjDcZXrnq5b58GAqRofg9Z5t8OuY/tcX7ad1WwEiNTsSW
+	vAxx8/CyCQkHys8O5olk+WNP244AD1wa0qpVv25FHui4RJSdxFcpAs61ferGGF0sNo+JZ6f/qDM
+	VIYNtLGQSOT7lQdxuIGd9FnYj2KxeZbNs8YQjiepIzdWO6aW1/KKZYrgQ0HPP3YT1aqixUoM0Gi
+	0BZkQhMuHLln3Bl7lqYN5/MM+mCtS5Xy5HwQW5Y14gQiscDx7D1X8D9MbOwmpytGSJUxu6Pas4e
+	MV/9wN1Zntc9AoAnfGr2AyDXkhAi05AOdxDr9YCXeXS5wCMJZ9xXNqTSTNo6RLsWY07S/HiqWTg
+	POZ2oI53gCRF6WvO1Bf6MOwv4RAaF1iSugyvGTl+/DRe8dIO9k1QI=
+X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr118148155e9.19.1797253802115;
+        Mon, 14 Dec 2026 05:10:02 -0800 (PST)
 Received: from localhost.localdomain ([102.88.166.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.09.57
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm10757784f8f.22.2026.12.14.05.10.00
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 05:09:58 -0800 (PST)
+        Mon, 14 Dec 2026 05:10:01 -0800 (PST)
 From: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 To: git@vger.kernel.org
 Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
@@ -88,9 +88,9 @@ Cc: Okhuomon Ajayi <okhuomonajayi54@gmail.com>,
 	usmanakinyemi202@gmail.com,
 	siddharthasthana31@gmail.com,
 	kaartic.sivaraam@gmail.com
-Subject: [PATCH v8 4/6] notes: use the tree's repository when writing and pruning
-Date: Mon, 14 Dec 2026 14:09:24 +0100
-Message-ID: <20261214130926.116-5-okhuomonajayi54@gmail.com>
+Subject: [PATCH v8 5/6] notes: pass the repository to the ref glob helpers
+Date: Mon, 14 Dec 2026 14:09:25 +0100
+Message-ID: <20261214130926.116-6-okhuomonajayi54@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
 References: <20261127220445.45639-1-okhuomonajayi54@gmail.com>
@@ -105,213 +105,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-write_notes_tree() writes the notes tree into the_repository,
-and prune_notes() looks for missing objects there too. Both
-already have the notes tree.
+string_list_add_refs_by_glob() and
+string_list_add_refs_from_colon_sep() walk refs in
+the_repository. The caller already knows which repository
+that is.
 
-Write through t->repo. tree_write_stack_finish_subtree() takes
-the repository, passed down from the tree. prune_notes() hands
-the repository to its callback in a small struct.
-
-copy_note() also writes through the tree, by calling add_note(),
-so it uses the tree's hash algorithm for its null object ID.
-It now takes a NULL tree the same way as the other entry points,
-through notes_tree_or_default(), before reading the tree's
-repository.
+Take the repository as their first argument. Callers pass
+the_repository for now.
 
 Signed-off-by: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 ---
- notes.c | 71 +++++++++++++++++++++++++++++++++++----------------------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ notes-utils.c |  6 ++++--
+ notes.c       | 21 +++++++++++++--------
+ notes.h       |  6 ++++--
+ 3 files changed, 21 insertions(+), 12 deletions(-)
 
+diff --git a/notes-utils.c b/notes-utils.c
+index ea43fedd43..9f70366aa9 100644
+--- a/notes-utils.c
++++ b/notes-utils.c
+@@ -123,7 +123,8 @@ static int notes_rewrite_config(const char *k, const char *v,
+ 		/* note that a refs/ prefix is implied in the
+ 		 * underlying for_each_glob_ref */
+ 		if (starts_with(v, "refs/notes/"))
+-			string_list_add_refs_by_glob(c->refs, v);
++			string_list_add_refs_by_glob(the_repository,
++						     c->refs, v);
+ 		else
+ 			warning(_("Refusing to rewrite notes in %s"
+ 				" (outside of refs/notes/)"), v);
+@@ -160,7 +161,8 @@ struct notes_rewrite_cfg *init_copy_notes_for_rewrite(const char *cmd)
+ 	}
+ 	if (rewrite_refs_env) {
+ 		c->refs_from_env = 1;
+-		string_list_add_refs_from_colon_sep(c->refs, rewrite_refs_env);
++		string_list_add_refs_from_colon_sep(the_repository, c->refs,
++						    rewrite_refs_env);
+ 	}
+ 	repo_config(the_repository, notes_rewrite_config, c);
+ 	if (!c->enabled || !c->refs->nr) {
 diff --git a/notes.c b/notes.c
-index da63d35935..1cdf09c81c 100644
+index 1cdf09c81c..f327652994 100644
 --- a/notes.c
 +++ b/notes.c
-@@ -673,16 +673,17 @@ static void tree_write_stack_init_subtree(struct tree_write_stack *tws,
- 	tws->path[1] = path[1];
- }
- 
--static int tree_write_stack_finish_subtree(struct tree_write_stack *tws)
-+static int tree_write_stack_finish_subtree(struct repository *r,
-+					   struct tree_write_stack *tws)
+@@ -958,25 +958,27 @@ static int string_list_add_one_ref(const struct reference *ref, void *cb)
+ /*
+  * The list argument must have strdup_strings set on it.
+  */
+-void string_list_add_refs_by_glob(struct string_list *list, const char *glob)
++void string_list_add_refs_by_glob(struct repository *r,
++				  struct string_list *list, const char *glob)
  {
- 	int ret;
- 	struct tree_write_stack *n = tws->next;
- 	struct object_id s;
- 	if (n) {
--		ret = tree_write_stack_finish_subtree(n);
-+		ret = tree_write_stack_finish_subtree(r, n);
- 		if (ret)
- 			return ret;
--		ret = odb_write_object(the_repository->objects, n->buf.buf,
-+		ret = odb_write_object(r->objects, n->buf.buf,
- 				       n->buf.len, OBJ_TREE, &s);
- 		if (ret)
- 			return ret;
-@@ -695,9 +696,10 @@ static int tree_write_stack_finish_subtree(struct tree_write_stack *tws)
- 	return 0;
- }
- 
--static int write_each_note_helper(struct tree_write_stack *tws,
--		const char *path, unsigned int mode,
--		const struct object_id *oid)
-+static int write_each_note_helper(struct repository *r,
-+				  struct tree_write_stack *tws,
-+				  const char *path, unsigned int mode,
-+				  const struct object_id *oid)
- {
- 	size_t path_len = strlen(path);
- 	unsigned int n = 0;
-@@ -711,7 +713,7 @@ static int write_each_note_helper(struct tree_write_stack *tws,
- 	}
- 
- 	/* tws point to last matching tree_write_stack entry */
--	ret = tree_write_stack_finish_subtree(tws);
-+	ret = tree_write_stack_finish_subtree(r, tws);
- 	if (ret)
- 		return ret;
- 
-@@ -733,6 +735,7 @@ static int write_each_note_helper(struct tree_write_stack *tws,
- }
- 
- struct write_each_note_data {
-+	struct repository *repo;
- 	struct tree_write_stack *root;
- 	struct non_note **nn_list;
- 	struct non_note *nn_prev;
-@@ -748,8 +751,8 @@ static int write_each_non_note_until(const char *note_path,
- 		if (note_path && cmp == 0)
- 			; /* do nothing, prefer note to non-note */
- 		else {
--			ret = write_each_note_helper(d->root, n->path, n->mode,
--						     &n->oid);
-+			ret = write_each_note_helper(d->repo, d->root, n->path,
-+						     n->mode, &n->oid);
- 			if (ret)
- 				return ret;
- 		}
-@@ -779,7 +782,8 @@ static int write_each_note(const struct object_id *object_oid UNUSED,
- 
- 	/* Weave non-note entries into note entries */
- 	return  write_each_non_note_until(note_path, d) ||
--		write_each_note_helper(d->root, note_path, mode, note_oid);
-+		write_each_note_helper(d->repo, d->root, note_path, mode,
-+				       note_oid);
- }
- 
- struct note_delete_list {
-@@ -787,23 +791,28 @@ struct note_delete_list {
- 	const unsigned char *sha1;
- };
- 
-+struct prune_notes_data {
-+	struct repository *repo;
-+	struct note_delete_list *list;
-+};
-+
- static int prune_notes_helper(const struct object_id *object_oid,
- 			      const struct object_id *note_oid UNUSED,
- 			      char *note_path UNUSED,
- 			      void *cb_data)
- {
--	struct note_delete_list **l = (struct note_delete_list **) cb_data;
-+	struct prune_notes_data *d = cb_data;
- 	struct note_delete_list *n;
- 
--	if (odb_has_object(the_repository->objects, object_oid,
-+	if (odb_has_object(d->repo->objects, object_oid,
- 			   ODB_HAS_OBJECT_RECHECK_PACKED | ODB_HAS_OBJECT_FETCH_PROMISOR))
- 		return 0; /* nothing to do for this note */
- 
- 	/* failed to find object => prune this note */
- 	n = (struct note_delete_list *) xmalloc(sizeof(*n));
--	n->next = *l;
-+	n->next = d->list;
- 	n->sha1 = object_oid->hash;
--	*l = n;
-+	d->list = n;
- 	return 0;
- }
- 
-@@ -1212,6 +1221,7 @@ int write_notes_tree(struct notes_tree *t, struct object_id *result)
- 	root.next = NULL; /* last forward entry in list is grounded */
- 	strbuf_init(&root.buf, 256 * (32 + the_hash_algo->hexsz)); /* assume 256 entries */
- 	root.path[0] = root.path[1] = '\0';
-+	cb_data.repo = t->repo;
- 	cb_data.root = &root;
- 	cb_data.nn_list = &(t->first_non_note);
- 	cb_data.nn_prev = NULL;
-@@ -1221,8 +1231,8 @@ int write_notes_tree(struct notes_tree *t, struct object_id *result)
- 		FOR_EACH_NOTE_YIELD_SUBTREES;
- 	ret = for_each_note(t, flags, write_each_note, &cb_data) ||
- 	      write_each_non_note_until(NULL, &cb_data) ||
--	      tree_write_stack_finish_subtree(&root) ||
--	      odb_write_object(the_repository->objects, root.buf.buf,
-+	      tree_write_stack_finish_subtree(t->repo, &root) ||
-+	      odb_write_object(t->repo->objects, root.buf.buf,
- 			       root.buf.len, OBJ_TREE, result);
- 	strbuf_release(&root.buf);
- 	return ret;
-@@ -1230,23 +1240,24 @@ int write_notes_tree(struct notes_tree *t, struct object_id *result)
- 
- void prune_notes(struct notes_tree *t, int flags)
- {
--	struct note_delete_list *l = NULL;
-+	struct prune_notes_data d = { 0 };
- 
- 	t = notes_tree_or_default(t);
- 
--	for_each_note(t, 0, prune_notes_helper, &l);
-+	d.repo = t->repo;
-+	for_each_note(t, 0, prune_notes_helper, &d);
- 
--	while (l) {
-+	while (d.list) {
- 		struct note_delete_list *next;
- 
- 		if (flags & NOTES_PRUNE_VERBOSE)
--			printf("%s\n", hash_to_hex(l->sha1));
-+			printf("%s\n", hash_to_hex(d.list->sha1));
- 		if (!(flags & NOTES_PRUNE_DRYRUN))
--			remove_note(t, l->sha1);
-+			remove_note(t, d.list->sha1);
- 
--		next = l->next;
--		free(l);
--		l = next;
-+		next = d.list->next;
-+		free(d.list);
-+		d.list = next;
+ 	assert(list->strdup_strings);
+ 	if (has_glob_specials(glob)) {
+ 		struct refs_for_each_ref_options opts = {
+ 			.pattern = glob,
+ 		};
+-		refs_for_each_ref_ext(get_main_ref_store(the_repository),
++		refs_for_each_ref_ext(get_main_ref_store(r),
+ 				      string_list_add_one_ref, list, &opts);
+ 	} else {
+ 		struct object_id oid;
+-		if (repo_get_oid(the_repository, glob, &oid))
++		if (repo_get_oid(r, glob, &oid))
+ 			warning("notes ref %s is invalid", glob);
+ 		if (!unsorted_string_list_has_string(list, glob))
+ 			string_list_append(list, glob);
  	}
  }
  
-@@ -1355,8 +1366,13 @@ int copy_note(struct notes_tree *t,
- 	      const struct object_id *from_obj, const struct object_id *to_obj,
- 	      int force, combine_notes_fn combine_notes)
+-void string_list_add_refs_from_colon_sep(struct string_list *list,
++void string_list_add_refs_from_colon_sep(struct repository *r,
++					 struct string_list *list,
+ 					 const char *globs)
  {
--	const struct object_id *note = get_note(t, from_obj);
--	const struct object_id *existing_note = get_note(t, to_obj);
-+	const struct object_id *note;
-+	const struct object_id *existing_note;
-+
-+	t = notes_tree_or_default(t);
-+
-+	note = get_note(t, from_obj);
-+	existing_note = get_note(t, to_obj);
+ 	struct string_list split = STRING_LIST_INIT_NODUP;
+@@ -987,7 +989,7 @@ void string_list_add_refs_from_colon_sep(struct string_list *list,
+ 				     STRING_LIST_SPLIT_NONEMPTY);
  
- 	if (!force && existing_note)
- 		return 1;
-@@ -1364,7 +1380,8 @@ int copy_note(struct notes_tree *t,
- 	if (note)
- 		return add_note(t, to_obj, note, combine_notes);
- 	else if (existing_note)
--		return add_note(t, to_obj, null_oid(the_hash_algo), combine_notes);
-+		return add_note(t, to_obj, null_oid(t->repo->hash_algo),
-+				combine_notes);
+ 	for (i = 0; i < split.nr; i++)
+-		string_list_add_refs_by_glob(list, split.items[i].string);
++		string_list_add_refs_by_glob(r, list, split.items[i].string);
+ 
+ 	string_list_clear(&split, 0);
+ 	free(globs_copy);
+@@ -1002,7 +1004,8 @@ static int notes_display_config(const char *k, const char *v,
+ 	if (*load_refs && !strcmp(k, "notes.displayref")) {
+ 		if (!v)
+ 			return config_error_nonbool(k);
+-		string_list_add_refs_by_glob(&display_notes_refs, v);
++		string_list_add_refs_by_glob(the_repository,
++					     &display_notes_refs, v);
+ 	}
  
  	return 0;
- }
+@@ -1133,7 +1136,8 @@ void load_display_notes(struct display_notes_opt *opt)
+ 		string_list_append_nodup(&display_notes_refs, default_notes_ref(the_repository));
+ 		display_ref_env = getenv(GIT_NOTES_DISPLAY_REF_ENVIRONMENT);
+ 		if (display_ref_env) {
+-			string_list_add_refs_from_colon_sep(&display_notes_refs,
++			string_list_add_refs_from_colon_sep(the_repository,
++							    &display_notes_refs,
+ 							    display_ref_env);
+ 			load_config_refs = 0;
+ 		} else
+@@ -1145,7 +1149,8 @@ void load_display_notes(struct display_notes_opt *opt)
+ 	if (opt) {
+ 		struct string_list_item *item;
+ 		for_each_string_list_item(item, &opt->extra_notes_refs)
+-			string_list_add_refs_by_glob(&display_notes_refs,
++			string_list_add_refs_by_glob(the_repository,
++						     &display_notes_refs,
+ 						     item->string);
+ 	}
+ 
+diff --git a/notes.h b/notes.h
+index f4d1e31cd8..30adf0c197 100644
+--- a/notes.h
++++ b/notes.h
+@@ -331,14 +331,16 @@ struct notes_tree **notes_tree_load(struct repository *r,
+ /*
+  * Add all refs that match 'glob' to the 'list'.
+  */
+-void string_list_add_refs_by_glob(struct string_list *list, const char *glob);
++void string_list_add_refs_by_glob(struct repository *r,
++				  struct string_list *list, const char *glob);
+ 
+ /*
+  * Add all refs from a colon-separated glob list 'globs' to the end of
+  * 'list'.  Empty components are ignored.  This helper is used to
+  * parse GIT_NOTES_DISPLAY_REF style environment variables.
+  */
+-void string_list_add_refs_from_colon_sep(struct string_list *list,
++void string_list_add_refs_from_colon_sep(struct repository *r,
++					 struct string_list *list,
+ 					 const char *globs);
+ 
+ /* Expand inplace a note ref like "foo" or "notes/foo" into "refs/notes/foo" */
 -- 
 2.56.0
 
