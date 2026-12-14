@@ -1,126 +1,124 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241567;
-	b=G+UnyS0tx5FMZsALgI6B2LmEKA5j6y+aHOxuyws5D2sbSG4xA6bbIaXYYTwsE1GmZMNy
-	 y2ysUcl9dlKr5hlQP+q0tOIoTA4siXqyqtaZHr89orM3iQh2VxYuWmoCBcp3pA5d8BxnT
-	 ikb0Nvpfjcili2OJTVpXufuW8kGdj1reGa8Kwrsm7JSHu0HzuN4e+i+lrnjLs+ECeG1ZO
-	 bgfgdQ/Ui2RW6NZs1pqJEuIK9cyxYvdVN5bFH+X8P7TGY7QFO1y5pLrb/EUwrerNwWAhN
-	 7RI5V7UojWuJw05PHCVMLjwBdMG1SPUANxBO/ELl2N6QDs72AFKm1C7csdVqqG4AuMg==
+	t=1797242565;
+	b=NhQUcZszWDJgo3/h5/ROtqlKIaXbGhASZpEUJyNS7lLRIMeClcWqftngMY2kiYZFro7F
+	 /XFnMwq44UibqIhD3j/VLUGfbj//vgNpUkIs8C/soOosaIeX/lHU6imL55PQvaoCL/VIa
+	 kTksICeFLFu4ynNG5tNjx9ILWmYrd0Ye5cbuTgLrrX/NjAlCMMAhBU55SDM2wj0SaoxUL
+	 1FWhQakTPzoWkHCRwrJEjb5rloNunP+SR1kLWCNQzhdwvxawczUa49Fa9EwK0aDQxBzVO
+	 v2G6wpgh2argF1InvUa/j4Y5CBhKoZwqeTmFgr5xEc8jP8VZ2Yx16y4iwTH7mHfIL8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242565;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eIsGz4S0pamBrsM7yBO9r/My1j+YOcPXENr8Fe0IwhM=;
-	b=YJJiQXjlpZq/oMA1vEcGIGWqRj0nJt7t950XjS24ujmoU2/Uo1oa0C8IAigbcipbcmkk
-	 J6AYabisU5eYW3AszzEUm5S5cEDA8Uy8mg5uBSs5iK7u9KI5V5nu6CWY6T/uWI96N1sJa
-	 fVglaNSn5SMrervJtl5HeLPVOLlf7o3jYXSWZMibe5n9OVOmfel7Ee2/C0X0Wjp7ZW+/0
-	 MirX+U/r81+epbFD/C6SQDn0ZyPcYpCIrA8akc++OFLRQC5gGCCqjn8un3cZOdQDjS/HN
-	 LR0ryzedCSe40rPwWpUAN2In+hWRnZe8ZVHmzU3Ekt1rQSWlJYL7oUA8IcwyU2gxo5A==
+	bh=B9KkDKlFpx2L3JZO4zBj6kJoQX6gp6xmP30qsuvW0KM=;
+	b=Z49iUipWax9JZH3LM0DqACYc++dNHtXgqk2oqrGpAQVXAIJEi7PQGVSK40p3snIKLQ55
+	 bi/zRv11iO0OLrNkmtF6gipqJtMRbSa7PDoGRJwtrLzv8F2RMaPj/HMkEw22o3ne8J/GG
+	 otGZ4Hu/HNmGh03Vy3xHRV/aD6UX0rTQRy/RtMgm2IVGeW6UxoxPGLxqOXkOcLM5d4l5b
+	 zXEqQxP2/X8tp7cY8n+wYONWnsJIcF4bXbpLXkdycTPRUwSGMAZfGhtAJCWorxq7nfRBw
+	 p1xJSRty5HNm436+qm3YaewNSqiqGT68XVxcWuedL5aUgjQ5gb2+PSVR2GANf84kZiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=UtCbQhKE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YxxlLKZJ;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MI4rNCTB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hiig8d2H;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78960606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78960606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB97606A339
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:02:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB97606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=UtCbQhKE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YxxlLKZJ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id B8468EC0270
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 04:46:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:46:06 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MI4rNCTB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hiig8d2H
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1FDCFEC0227
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:02:44 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 05:02:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797241566; x=1797327966; bh=eIsGz4S0pa
-	mBrsM7yBO9r/My1j+YOcPXENr8Fe0IwhM=; b=UtCbQhKENA99vYXhx58ahMWxyl
-	xd29JI2bCwTIJdL6BA0fwKXk/JJhqreaa4BWZoU3KxRMEjpfzVw/uikQeu40ckDL
-	V0BPAt2C3mkrAhZfOMZ0gjsPK0WrzpypesapVIDOM7DieMMoqDgWBZPuTJYSUwxa
-	vBuoZi+3CTpUIZKMyx3GkZImp1pQMPsu5KbwS3TNRCKH0FCDrVdM0DpkiNQJEt7r
-	ftwfYq4Tjqyz0ScpJ2tWCIVJdCeBSJ+zzKRM1pS0g3+dw3oF8v3T1EiGwQCy/l6L
-	MEBEBNJN8Kg4LzyS6E8IS8/IPt1WBtVntawzyxUiddbSZZr085h54jzAeH8Q==
+	:subject:to:to; s=fm1; t=1797242564; x=1797328964; bh=B9KkDKlFpx
+	2L3JZO4zBj6kJoQX6gp6xmP30qsuvW0KM=; b=MI4rNCTBiXuV8BXpY3sQ53to48
+	S9M1K1b6tSRQPc2cZD39VENGiH3eXRwvJ1jdW58pYO4EXBHHGWVd/mVv/LmJuX8i
+	agtOsF59nSWyFxDpu6sigESvfhyf+aKwTQIaykXSMkbX5LaIVOMfibdInnAT/FXs
+	7OlduaOYXvlJFuHCuKpDLgfzIgVwbvqL2G3+i4U4DzZxK85h/Mo4kqoCdx1RWf1T
+	MvZ/mlBDjzPzoYpqBfv2UqRnvXYeiyBcEBOVtPHkEvLh1lkjLhCWVca4ObgOVMVt
+	u3jfyDwyi/q07AOP6jrNSjPGLNy05Ixv2v/M1noAx0RXaHAAK09oq3/O8n6Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797241566; x=1797327966; bh=eIsGz4S0pamBrsM7yBO9r/My1j+YOcPXENr
-	8Fe0IwhM=; b=YxxlLKZJPPkoNSNnXkMjvYOulsyqz3AuCClWVMMnll6MxNbPEux
-	AdOXXZBODdNJDI+Zrf6vMK3pfMNd4xmZ0C7oYS2aE3xe8iMK3lbDy3impsvnr2zC
-	IdZmncXv/j7SUKEsQwmeoQKRiyfs8E269nJYey3ULJTVfNnWn9vFdKs7FEDOSGFB
-	Y8Y0dR/YuiQaJjx4SsFxilXTpjqWJN0tjOe2TvGgRXkASe7fb8vCTVzqAx7/gkKk
-	nl/2E8JqOUAfpSy2fgmKgYbwD33A6WxK81hksG2T0sybNj1SpOyCU64UxJHSy/e+
-	ocqORBOiqVCOx82m1BpmC+JlA4uTGW9CZZA==
+	1797242564; x=1797328964; bh=B9KkDKlFpx2L3JZO4zBj6kJoQX6gp6xmP30
+	qsuvW0KM=; b=Hiig8d2HQUfu9USBH9ba2Dx3p/iY4JY6zOBStzFCpwTLv4pZsy8
+	HhjmyL6EKk4EDhS+WIjam+657U3f6aZw7CcKKdXK0TjnHb4DTYs3OB2FaW5lK+kp
+	VT+X1fYGP/1+lxwOXjCyhW1canu8fu/E7n6mD1FE0u+E3ecGFVqa5lxc4w28m7rb
+	vB5j1HZcDs4/p8kor+FyER9nvivAK+Hz/2I94HSoThEWj/tqcawydDkMLAz6iihG
+	7HO9LteAWFbavad0Pp3XTJlcrkQpv0hbNqNydalD+ePy7jl7Cd9uYyteXqc5h/NB
+	TSmWAM93x/RjDaUSZrvUub9FMG33eQLi7JA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797241566; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797242564; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:jkEZ0tGjFX9YPFUo6Z4W4P/5XL8YxMNjltwylZZnO02pXJf
-	ob9Q7MprJqrYcU+vzwNplCiWVsqJdVF5jm5QpZqHFjc7dzLy+Mj9dFM5Of2Z14QW
-	cX27XR9G/I5vw7n8x4OGVZJI4JA40R+TaMGQiwWtYIqmaD0Gq7t2ZTyqfn0Cg6eB
-	sG8KVy6lW9OdH+ej7mMj6FijEfX2LLlki8jWswaGsQaacGBWsN1KdmvaAUUTL6n/
-	H4McGK8Ub00zXhii+r2udY5003pJIFCgmW6/C/oPBeeMDl9kzvNeYtMDFUs+Y81g
-	Rcu40+PjIt64HeBw+T166wGQC/SB+8WIhhfhKqA==;
+	s=fm1:rsa-sha256:GhfFheZ6bTTL1W5D4onFqCE2B4PtkbM501lbgddAXwTiniR
+	Doom3zMv+LAsFkeOdew5gLQgW+3+TWDKJWGfHMiFbdlgDUrQ+OOGlisuAm3LWB48
+	CnGnkSKp3DWKWVB9DmaRQH5X6NyjzwdYlqz8hpxIE3pE3Fa9GfjTxdAA+UyPYCcv
+	0O9bSKJrceAvIoiyR2l7uPaxQ3m7hJBxzmpKYzE0i3n9nhgW/ha62mAiqoZrCoQS
+	1emchARxQ5NUkf8mCbKRkXvItcBSUnt9nYmfoYE0e/uqkn1hgojbcjgnKbMdCVP7
+	y0yKQbqJDrAHoOo21RhnRY4objDUv0BNtI4C0HA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:6005bsJPqexZOPIQ58vA/Oi4SjD0uDOQMnRnSthqb6E=:Yx/v6Vs/Ey0nUIFo0p28NwuLt0Hv7W3NwkKr5fKKoyA=;
-X-ME-Sender: <xms:3rofa-QE-nG8nPYZ8TT947pHvem34M95xVa65o02WLU3C1ZwpPBzsQ>
-    <xme:3rofa2XNvJRS9zFLIPhG02XpjX1kyL7xkOhpafTW_od2MXmZk5Hcad3P73yBXh5SY
-    XtCRHeoxOHqVRTcUJsbJbymxDW3ej7EJ3ShVpqX6xOeEOqWVqvB3So>
-X-ME-Received: <xmr:3rofa_cGJmv2wl8BUwFJL3TpkxuDm7jvFkVTzxX8VNzMsRwoNHThMw>
-X-ME-Proxy-Cause: dmFkZTEWoDSNT2QIT7zF0XaEZWqdY5syYPA8ppTacqUjsRDEoVrMGc2Z5ApcLsDvIpL3Jb
-    aTeLjF4qpIPqqZHGnexv9tnby0m7nZj1RC4nRyK9DevT5KvLWTzP30pMohMDmURNUeC7hm
-    aT/zIuBBEpbZ9HbjaCK9SdNb3+aaOgyXDI6G6lvuMAHcaRxvULARK1p2N1pVM7DyyspqKZ
-    60RPdJp8QdDmAqN40RSsD1C4N0MkYQrLV9OIsD0vnLEjTfiE8swLwKnByHOomY7pm1DkeL
-    v3/nXAg96h9TW1sGrdjbb6zHUC5SFI6WoT7FuGaxl4veiqAAqZ4wCqbkctnMKn4OY2Ihfd
-    qblWz5mD0/pSspGYVzajkUqg49ZC08n3Kn7axiJwaMDbqV0zwixYzOox5yAxMWpB9bPLZk
-    DMMaTHlO5+CnJj+9hK0dBxEKdHjQ7H3qKfkRs+3h87/hzybAaaZRSo+tQ36WrXEdqxDsba
-    y9gjTFkcf85jsXj2XBZaUL7rPpOTUa4HEkupNPhy6kH1xju5VCY/TDXNX/WxExXeq1tGdy
-    jz4bbJzyJCbBqALrCC95aG6MkGaPTVPmxzAgWVBikf1pCmNcH4Hulr8MgAU8jNpn5z01rz
-    mNm28wKm4X5tm80T0oxgEP2wUGhhY074xxpXx55TaqNv3sh8MQCVePh7kW/Q
-X-ME-Proxy: <xmx:3rofa6KWs3Ql5uHxhOXhYM2hPoWitf_bfw1QGlXIjs3dqhlMB2jmIw>
-    <xmx:3rofa8zepORHKXHSC7MBJNymH97x9Jb7oScaW9N7kqpGlkFyV6mU0g>
-    <xmx:3rofawvbD9gl92FiMHqdeTPZVigUIueYy8WNk5XgB8I74WVVkbvHGw>
-    <xmx:3rofa_Aht350D1V_OA9tlEA6iwXX3BdEFo6MfcGBq67Y-gHtRt4efQ>
-    <xmx:3rofa1V3m1aLG82Cx-Hp1qNBXXpbVTr273FazOx1I0yPlVwe6Z2X3phT>
+Message-Instance: m=1; h=sha256:uHRHJQWd+zpCvBByYkUdHoeKM1YO07+FnS5FwZD4NZE=:i8PksifXROPP48gyGqGWmpnU5yPPpPbRFOMok1qDpzc=;
+X-ME-Sender: <xms:w74fa0ygiU2kS1u947OQQyerlwrD9vGhf6cktYjMlUZswBF6eWuq5w>
+    <xme:w74fa7_JHk929Ir_dRtYhI03Pg-XPzKLbxKd99T2I_XkxI1KzljPFPjH02pLBXBEf
+    ZVJOJr_YvLKjN_zYMhv7rOVZqkU2x0e9BmRp-kd-9BJNLsDGb4QTOA>
+X-ME-Received: <xmr:w74fawLbNEDWXETh9fHjwWvvK9C5iJMk4HuCQnsp_pdXrwmYbz6x1g>
+X-ME-Proxy-Cause: dmFkZTGSv9YNmScy4F6X0s95EfeRiLtY/1fEoD6ZRLcL5jnpORTxxwmHztFbbTNSaS0BxS
+    B0dc0cSxYQieN0qtGoT4dx7tEvQI5czQ5EMPth9zzJB5PoHMv3NNTj2+G03AelqpeAoHU+
+    Wow9vPkbdNCvFHEWq2TLmePorlc0L5SGFlBlH7jwiyER/gBOIW3bnAS3ixn5lwr4akgRvF
+    P8Z5w3FnTpc1N49iw/aGwnPstemGv1ALgbCwfrD6HTx5r7+00snF1tJfW7DzFzxY9SUnje
+    NcPKO9G4zEMiHksN5YnaujphE4itIxaBzFJ+z3Eh7oowLFTDeQH1KvloTOKiML8Rlsh/Yp
+    ms1b1Maq8xs/z7u0C3aQuysVOEUmCVuYqF3PJs0GYO6huCleou6O0SrQXsA7tD0HJStUor
+    0lePicvDvM40qI4HlUPo+UuZaqpOxkFno1St9g8k1efn11nHHXjMVZ5jWQ1ruHM25zGk8w
+    JYGMzEu9KTvVDzT/clbaJiXtn3UcCQjNooHmdMtV33+BVWQO2chqY5PLFJ2xrr5t3FffRI
+    klryx3KuXAZSSmRNN0foBYYPxbmwydzJ0u9np/BtXb8BNtwOT145cAp8Vmtsreo2t34dlR
+    +W27mZLjWUU/L6gC6+AkO8mfB94HkxuRNDJ9OhvWRxxCE2GB+t4CEm5Yl7bg
+X-ME-Proxy: <xmx:w74fa5d7ClncA4tvqIJAMlrgv6OY-Mh99Xt-m9PdSoAwF4sZmiVdpw>
+    <xmx:w74fa38YKpxUHk0PjnOTKoydJxBW_KiRnXZ8f5QC8h7H2o6OYkn58g>
+    <xmx:w74fa-qmMpYsLQiG4CuT9RBG_ORx-TpHTNcYYU3P6SqU9JAshR-5Gg>
+    <xmx:w74fa0DER08YfcCvs8O7dU-aQnbDUxP0FL2aCRT72NSxfnzssV_7Yg>
+    <xmx:xL4fa6dcYM2_yB4IIOQx5Qs20DA0hEoFzBwsnWRlz6ISfh8UJ-LF-WUL>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 04:46:05 -0500 (EST)
+ 14 Dec 2026 05:02:42 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 124ba50d (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 14 Dec 2026 09:46:03 +0000 (UTC)
-Date: Mon, 14 Dec 2026 10:45:59 +0100
+	by mail (OpenSMTPD) with ESMTPSA id e9b205cb (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 14 Dec 2026 10:02:40 +0000 (UTC)
+Date: Mon, 14 Dec 2026 11:02:33 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Christian Couder <christian.couder@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	"brian m . carlson" <sandals@crustytoothpaste.net>,
-	Elijah Newren <newren@gmail.com>, Jeff King <peff@peff.net>,
-	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	Ben Knoble <ben.knoble@gmail.com>,
-	Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v3 10/10] loose: move loading the loose object map to
- "odb/source-loose.c"
-Message-ID: <ax-61687wITOADnv@pks.im>
-References: <20261023072559.3204273-1-christian.couder@gmail.com>
- <20261211145301.1583113-12-christian.couder@gmail.com>
- <20261211145301.1583113-22-christian.couder@gmail.com>
+To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Cc: Daniel Zoghalchali <daniel@latchkey.dev>,
+	"Mark C. Chu-Carroll" <markchucarroll@fastmail.com>,
+	Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org,
+	Alessio Attilio <attilio.alessio@protonmail.com>
+Subject: Re: [PATCH v3] pack-objects: handle missing objects when excluding
+ promisor objects
+Message-ID: <ax--uWKFpUtFygzw@pks.im>
+References: <20261027-b4-pks-pack-objects-repack-links-with-missing-objects-v1-1-f50f90651274@pks.im>
+ <20261207-b4-pks-pack-objects-repack-links-with-missing-objects-v3-1-24e4fda3fa90@pks.im>
+ <59ddd5ff-5830-493f-a996-637394ce1959@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -132,31 +130,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211145301.1583113-22-christian.couder@gmail.com>
+In-Reply-To: <59ddd5ff-5830-493f-a996-637394ce1959@gmail.com>
 
-On Fri, Dec 11, 2026 at 03:53:12PM +0100, Christian Couder wrote:
-> diff --git a/loose.h b/loose.h
-> index 4b9cb4de71..822b99b051 100644
-> --- a/loose.h
-> +++ b/loose.h
-> @@ -5,7 +5,6 @@
->  
->  struct oidtree;
->  struct repository;
-> -struct odb_source_loose;
->  
->  struct loose_object_map {
->  	const struct git_hash_algo *storage_algo;
-> @@ -30,8 +29,6 @@ int loose_object_map_read(struct loose_object_map *map,
->  			  const char *path,
->  			  struct oidtree *cache);
->  
-> -int loose_object_map_load(struct odb_source_loose *loose);
-> -
->  /*
->   * Look up the mapping of `src` into the algorithm `to`, which must be
->   * either the storage or the compatibility algorithm of the map. If
+On Sun, Dec 13, 2026 at 12:45:16PM +0530, Kaartic Sivaraam wrote:
+> On 12/7/26 12:07, Patrick Steinhardt wrote:
+> > diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
+> > index ca3a891dfbc..33dfd7962e5 100644
+> > --- a/builtin/pack-objects.c
+> > +++ b/builtin/pack-objects.c
+> > @@ -5084,8 +5084,17 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
+> >   		.source_infop = &source_info,
+> >   	};
+> > -	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info, 0))
+> > -		BUG("should_include_obj should only be called on existing objects");
+> > +	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
+> > +					  OBJECT_INFO_SKIP_FETCH_OBJECT)) {
+> 
+> The return value of odb_read_object_info_extended() is a value of 'enum
+> odb_read_status'. Since the enum has two non-zero possibilities,
+> ODB_READ_ERROR and ODB_READ_NOT_FOUND, I wonder if we want to 'return 0'
+> only for the ODB_READ_NOT_FOUND case?
+> 
+> I could understand the previous code didn't distinguish amongst them either
+> but it was failing with 'BUG:' message. So, I wanted to double check we're
+> not accidentally skipping for corrupt cases also.
+> 
+> Correct me in case I misunderstood something.
 
-Nice. I think the end result of this series is a lot cleaner, thanks!
+Hmm, yeah, I guess we can. How about something like this?
+
+diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
+index 33dfd7962e5..44bdd3dcf4b 100644
+--- a/builtin/pack-objects.c
++++ b/builtin/pack-objects.c
+@@ -5084,8 +5084,12 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
+ 		.source_infop = &source_info,
+ 	};
+ 
+-	if (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
+-					  OBJECT_INFO_SKIP_FETCH_OBJECT)) {
++	switch (odb_read_object_info_extended(the_repository->objects, &obj->oid, &info,
++					      OBJECT_INFO_SKIP_FETCH_OBJECT)) {
++	case 0:
++		return source_info.source->type != ODB_SOURCE_PACKED ||
++			!source_info.u.packed.pack->pack_promisor;
++	case ODB_READ_NOT_FOUND:
+ 		/*
+ 		 * When an object cannot be found we treat it the same as a
+ 		 * promisor object and exclude it from the pack. It's likely to
+@@ -5093,9 +5097,9 @@ static int is_not_in_promisor_pack_obj(struct object *obj, void *data UNUSED)
+ 		 * missing object anyway.
+ 		 */
+ 		return 0;
++	default:
++		die(_("could not read object %s"), oid_to_hex(&obj->oid));
+ 	}
+-
+-	return source_info.source->type != ODB_SOURCE_PACKED || !source_info.u.packed.pack->pack_promisor;
+ }
+ 
+ static int is_not_in_promisor_pack(struct commit *commit, void *data) {
+
+> > diff --git a/t/t5616-partial-clone.sh b/t/t5616-partial-clone.sh
+> > index 7cc6f58a31f..97a72e161ce 100755
+> > --- a/t/t5616-partial-clone.sh
+> > +++ b/t/t5616-partial-clone.sh
+> > @@ -747,6 +747,61 @@ test_expect_success 'after fetching descendants of non-promisor commits, gc work
+> >   	git -C partial gc --prune=now
+> >
+> > [ ... snip ...]
+> > +
+> > +test_expect_success 'repacking local links tolerates missing trees of promisor commits' '
+> > +	test_when_finished "rm -rf source target" &&
+> > +
+> > +	git init source &&
+> > +	test_commit_bulk -C source 4 &&
+> > +	git -C source config set uploadpack.allowFilter true &&
+> > +	git -C source config set uploadpack.allowAnySHA1InWant true &&
+> > +	COMMIT=$(git -C source rev-parse main~1) &&
+> > +
+> > +	# Fetch a single commit as a non-promisor object, then unshallow it
+> > +	# with a filter that omits trees. The commits below the former
+> > +	# shallow boundary are now promisor objects whose trees are missing.
+> > +	git init target &&
+> > +	git -C target remote add origin "file://$(pwd)/source" &&
+> 
+> Nit: I wonder if it is worth extracting the above setup steps into a helper
+> function since both tests use the same steps.
+
+Sure, can do.
+
+> > +	git -C target fetch --no-tags --depth=1 origin "+$COMMIT:refs/remotes/origin/main" &&
+> > +	git -C target fetch --no-tags --filter=tree:0 --unshallow origin "+$COMMIT:refs/remotes/origin/main" &&
+> > +	test_path_is_missing target/.git/shallow &&
+> > +
+> > +	# Fetching a descendant of the local non-promisor commit causes
+> > +	# index-pack to repack that commit into a promisor pack. The revision
+> > +	# walk must not die when it reaches the missing trees of the promisor
+> > +	# commits below it.
+> > +	git -C target fetch --no-tags --filter=tree:0 origin +refs/heads/main:refs/remotes/origin/main &&
+> > +	git -C target rev-parse --verify refs/remotes/origin/main &&
+> 
+> Do we want to verify the lookup against the source repo just like the looped
+> test above this did?
+
+Likewise, will do.
 
 Patrick
