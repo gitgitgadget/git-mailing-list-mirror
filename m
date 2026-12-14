@@ -1,86 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239210;
-	b=4f0gy624++qxIlP/+EPOe5wP8iihR5ELRq+09645lg9Q/JTOqPYQz+bm2WfO6M7fK61B
-	 cd7eGrLpyvts1hNiN1C5Q9NqsCwgqyLjOsX7LdeRy3tzKub/6srBRq4m4X9o/Ju8esO7W
-	 z/t48I/0QZRm7vU6I0n4zEY945uHTo8GqiYNzJ3MW9fjnurCWrINML2iOnc8R479HvBc5
-	 uCZBHKP1axDfNBMuysQHDYVVO47vdZgUWriROZ0F3ScyliFEtZLOrDeedXK9Nnm52o6cV
-	 rU/NXRC6ixj/yFeLj5br3SwucPELlRgpUGd39YtAXb1yP8WnZtHTQyjXnhL2chlfF7A==
+	t=1797239257;
+	b=tNgtmGOOywf0iSdwJRDX6MewjnKc3mAWN4PKY8vnNzjmzReRtdqESdnZCORLJrDQFFhy
+	 1WxW5AzvwLti5u1i6k2qMZIIzcCBccO4AU3eaIaZgPoyNOH/O7NfPFCX6g8Lfx00XpOej
+	 huM62/j1hP5fyfxyt5GJNuhW2Y+eO4/1VyJUCGim4cmuiP99PGD5I2wjLQwvoqGM7ruff
+	 bici2FDFTRKTWphw+yEUZPwN9peMPa9S7y5MD71M7xJUyDMSEQu5sNwQnlv5qZEV8Mo5e
+	 gJqBrsbyADLkglYVAPjeS6pQqcuQaUuasSAXEam5Kc4ve8Rv074Ony1uyx31NubRanQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 Cc:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Kt22AXAYpZe3A0voCVaBMx/pawO10p8A32RNHe4MQdM=;
-	b=Jk+QWP56ZGAEE6pN7Zao4v5MRHVwqx81uJiEnM2Np7zrtOAy55/CcEnk7M4wDsmPUzSI
-	 aUX6zHMHqK1UB9MXJe632VJlsGya0YAGpETX9AG8O2q9X8VuN2N2l4eJcr8VKjbzCE5Au
-	 FqhsS7SSsMfRNFFH/JGA7pytqsaANbA9xWULTfXmvoVGbK0LyyZwbWA19r5uHAkZgDLLX
-	 CQQJdaHxvk6SS2T3j9LFGmIWhoc8IBfa/FZgAQPg2Y1KY6tZXXH32Rm6ZCgDekzj4B8dQ
-	 IolIXqPYjZMqpThNEvmddPeysnGeY8Nn4plGG1eVldBUtRO5kiNwWOtnRuEKgZ71qTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239257;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DEH9insenX0lCPVd7iZtl1ShcEMyKwzqrCygzz3Wjmg=;
+	b=wLItQSSb6ZULKURmpUy6XelISPptQXr5yKP12JoKpbCEayKe4v3VywnCbtdgvxAsKV9W
+	 DhMUtQqMLUVbik4VZUzsBRqw/jPpy2Zw6AMuUclff2ADIoYt/ddHWRc8URg7r+9vP1m4D
+	 eAJEYRTEDtUTOdhvv6Ae322h+Trw00SL1PWiJY7Fy26JVDiTo8vdppOinwQA8kbmyXOxo
+	 V9NfnpMX/JGCSxU54Dkp+DnllsTZql7rIWvFr4RpHQzbb3dS6sz9kcUiAC2L2mA2PoHTU
+	 VZk4PScPFufmbDPfjPKjZKoKDG1bD+RQGsFyPjddH2aMzL4tTSi/C7ZUfWgMhJ3jP1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01jO8Wxz;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=aKrfVHHl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BHEMt2lZ;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A595C606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A595C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C6606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B43C6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01jO8Wxz
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1410922b3a.2
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 01:06:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797239209; x=1797844009; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:cc:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kt22AXAYpZe3A0voCVaBMx/pawO10p8A32RNHe4MQdM=;
-        b=01jO8Wxz9eMerenM3DhTYtWrZcwcvJSLC9EqoKUqQWRfYbN3oULWvm8cbMv7uP+EZA
-         iJ6+ilgkcFJjdZdNDt8VPUpUl/0dQaCVNVM/OIobVS0eoUBY38p+EsEJpwFMfwhia8u0
-         jX3+Kz9gSeCrpTCZyZsWcCXZkIbz+SLCw2SX9sI1QZt+tjdFe9T8n2MrCVIjjVKVjVr4
-         l2vEmSzv+N90k++CG2f/6yQWQwk27gJHnUb79XiO11wLokSdbFmBymoZGYppz4mutlMf
-         i0HEcx4KCBpc5k9LKIZXEpLY2Od7YTN6hFTj3JKCFfnD4FnDS3xCNBpqjeOw7S/fBbm7
-         qbEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239209; x=1797844009;
-        h=content-transfer-encoding:content-type:in-reply-to:cc:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kt22AXAYpZe3A0voCVaBMx/pawO10p8A32RNHe4MQdM=;
-        b=DCD4KH8PcjnHxquCBxMWCnP5FdPtBAkXKv6A0DODE+zp1MSTxmks5a2Wy3BTl4K8n+
-         ++oH8JfpwS2nT9L5/GPlHQ4ms1TyJkTD+t1yMguvKq4TCt5PG6yzhxXGkvP/F8PkARuP
-         wNUR6vDJ5+QOohiNC7hkbhJMsBsjtUI3J5WtG1AoXRqtAnhNLaJaS2a0aYoUyUdHdM3b
-         RnBtXsFk5cwoqQwtTqV8sWofSgZ0lDBjuASpsQbNZ+I63QRi+h08+it4mvDn9RAfeYqe
-         vlxmZRKAQi+2JArtFW7jDgIxIyRixWxOi/cEMxeC2tGo5I4e82/TyKRT2AOSKs84TjZe
-         +Sdw==
-X-Gm-Message-State: AB4q+uFTjz3t1uehF1XxQ82NiVxh1FS0qdBEzFNM1J1Sqczmz9HWWJiE
-	1YV5kUJ8oZvuH8PbjLHeg/3Gm3MZgmTMgLSxFtF65aFk9MoTX3cMtEtG
-X-Gm-Gg: AZFdTZfvDIaboCScOYzZl/AQQ2rswZNLZ5EOF5EjBXopB1ZgOmt4/lXAfnEIK627IH0
-	uwonegVxVkyPk3/Mi+smKJTTDOs+TCkLClO3gWmNqVU9xZyyC3QMKan5dqF7D4r4q+fwV9c8hjm
-	at2KZyEdMpJvwZTDjUsgUhU0R0JqQzIeVG59efmf76JTcVtnG1hr2cur2yfHwhZjzNPheLpNOcb
-	et4WUwyvqFZ6ReA9M7TQhQnhRaTqsDss4zHl0yrmIzEaegw8xzjrs8tyOK5aQkyMuy1X2E0APzx
-	TaDiOFoms3RITzm1f66U3YC+bKhdwGYbZPemlD1nrDqYKEDl/bNjA/4kLuDiK00VHdCl+l09Acn
-	VCFNWzTP7PRF2mU0V6dOWch/tqjXJfG+hLFf7pjcUtR7f4PhXppa7QcdOQLS72R89019gbQxGbx
-	4D5LXTCdJXcyONz5uMJONh2KALbPyvwSevKbWZvpVdAzjkR65PDVNS5xLjEMezTFvMvGYaRAkbL
-	vJJIVsqtbzEcaauElMeRKNsnnlLuEg6M/tJSmDBqgqBY2B4n357CdrtYF+jWiHR9QhPixXS6IR8
-	3R3SMMRIm6ezcIVc71dQ4ciUBBI8J4D2aaWpQ+jQvqIUSvACQhuaZjOjccGNkJo5zJVJMAiEGuz
-	6VVZsCbqE6HYTzUF32iI/x4NsoGT3wA==
-X-Received: by 2002:a17:90b:5867:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b8e063a9camr4398312a91.23.1797239208885;
-        Mon, 14 Dec 2026 01:06:48 -0800 (PST)
-Received: from ?IPV6:2406:7400:12b:6815:b25d:aac7:94d7:ebee? ([2406:7400:12b:6815:b25d:aac7:94d7:ebee])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f04asm16137343a91.12.2026.12.14.01.06.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:06:48 -0800 (PST)
-Message-ID: <66fb80ca-c203-460b-b6b6-4b9b44e61a28@gmail.com>
-Date: Mon, 14 Dec 2026 14:36:45 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=aKrfVHHl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BHEMt2lZ
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id E2F5AEC021D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 04:07:35 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 14 Dec 2026 04:07:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797239255; x=1797325655; bh=DEH9insenX
+	0lCPVd7iZtl1ShcEMyKwzqrCygzz3Wjmg=; b=aKrfVHHltimIc1EYGkDu3XKuem
+	4/OvbckAOsheSM6iN02SCPlv+klKQ5J8y/f1V6u1kzUmw3PiA3VwSCT0WMfSQSrz
+	KpbAD/XAkjqXPl57RAoPuD9BtMbGwXfh1Htcgz9ApZV35tOGE9yGn9/N4zFOr8XT
+	80p5sBBVB6dwB1iFe1mKI/zYB6K7UqCBdxFAgbxM2SHKFiOcZZGAsZ7Y5r3ugrYg
+	z+5U/3IPo2TTdQ4Z9PB3iGDddNFsaMCYDSC+IM4qqrPOLLE3A/v64MotzeHc8xJF
+	zFZp7puR6eCjN5lsfNB8+7gGg8SUJJ1m4MM2dkZ+dvCkSwgDlV7dqVT5rgYw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797239255; x=1797325655; bh=DEH9insenX0lCPVd7iZtl1ShcEMyKwzqrCy
+	gzz3Wjmg=; b=BHEMt2lZbdA6C1/o3r58VPelGg2qnWJi7MOLLwh1999XmSnPK8d
+	cgMW1T2LODmjiQvduBZcOAz6rmE5vOe2utAm4sBZpguTjtZIt+9Q/Myk+v6MvFSu
+	3s1Uaugk6M58hWkqWCs2rlqQC4GVMWXP1jsBFDhbA8wsnMfdIuZRmbmL1CHKW7ep
+	Hs1nLDAHJ1eWYdXkh943kJr80l+Sm7Y3A1gBQSGt3aHLIQqEU1v5JVf6nduRGSmm
+	erHwMT9ohHNBWD+aWPW9/unfxCh6lm+/RG633/Rs+Dc5egvL4qHy5/JXN6kGZ4tU
+	O1G7SapbtRarjwtdsQcqeFIgwZXJ6Sa0KeQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797239255; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:FMVlJMES8hTqOTsZcKgI/vIw+O+2Uzx6byO709J7d7asB6C
+	xyKTB2qC960m/eB3AtjEZRgvxQDkga06qROdQfNtM9eq0NdBc4MJBuhgklMxiLds
+	XVIvgHWlcjp/0HV3ZpHiSZ8Lmc/FrERbAwKWc/go3cLBLYQZS4dN1hbtRhSoWvns
+	C9smMBprdw3d0gyGi2iKOXgUnUL1Ml6lGOBxysAFQhBYYsRNqkZz/AQCDSU3oLey
+	LGkQHVLmybAW4Fvnoe5pIIHq7OZnc4Wau5gCD1UJkeH2782NbI0XlzIT+ogO/IOO
+	JZQOqH7OLeQjn7M2/vgivE+5zpfNnGdEwOCUYMw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:9SIgld+DGQrM2rVOZRKKaA7Kg3OwImFglNRRPu9z73Y=:5UrdsKFPewmdjwNQlFk8qJVY4C6WGLEOyrLIvIjCVqc=;
+X-ME-Sender: <xms:17Efa0-mkNWhfRDqxrpUU4swKh3Uxiq-d9BqEcNnTuhYB3ulk-wYbg>
+    <xme:17Efa0LBp2i-QB2tN-CwF4zi3EaWYUXiztYQcWwwlnlFxjsYDCTj1UoHxKJ3UUpq0
+    6BfHAXnwL9Rd8wgiF5u9egDVgST-ky-2RkDmB1stixhJHGNlveMW9k>
+X-ME-Received: <xmr:17Efa3adZOBb15rLE77aTRFdKxkcLdRhgfZtj6soYG-SAIQHqeDz1Q>
+X-ME-Proxy-Cause: dmFkZTE1GQuLupyMSZB8PITZOKAOinyod4HK9uDt5PuSSlRcp8mHiQIOShct8nnvcxFYTQ
+    nUPl5XF/Jv7uqBZyjqnKHrviwvbY8X6IFtjQ0Ti75n/eMCkLp7ZrSS7BeIgk//fRi02qz3
+    V5F9zPI6B3J2GjIs6o+VQLu48aYW2xNEkZD5UcbERHwoIWO3wHwuvzQRS7n98tbSiZPoTA
+    qYMEi9lu9Ti6RnaonCEQzO0Ji/CIB0whWuT/DPrl1Qwm3zplT8na+qPd0YUe8/a6956tE+
+    El1wQpmAI/VLv+FzxSiNgo1qxJw5b4kjOuPsktfmVYb+ALz5FbCMICsERtRWv3KrkbqVo3
+    U8cg66GCebJiTrddaychPjYrsNC6TCbV8OxIahBJiBvD2h/bnFkEgDMYvewZK57QwaF51e
+    B5LztNhnJtOpOiYrS5koof5/eRP70zcJfUYgwRATMjYf01lqvODF5l/y8OYeqF4pH0ZMIm
+    GCxIA/fWbZVlKDnawgX8gtKgVNnLXagUteoco8zDamSw2ukOFGbQWo83C58ASJnuKjiMlM
+    nHlXHC6dztGhh9JXZ08YhVFJNU4uf1RSZZ8RlFrA8zKz3Os+GcL7LYHQPpf7HJJJYw5vT8
+    IFHHXZ7cNFsGEzuagvD7P9J+sgDJfolvVD2WUHHhE1v0vLg1dgeRaRj7sx/Q
+X-ME-Proxy: <xmx:17Efa-KS4VVY0Bma5okAOMjcFCSMo3XS0cHYwfuZ8lonWpYbahpViA>
+    <xmx:17Efa9ARvAn2OpKp8zo4BA9W_L7Ta8uqv4e3vbGTu2O03Rsp6_FSKQ>
+    <xmx:17Efa7r2ZfNJcgnzeepyLpY-1ajcmDBTho6kGThPPNgszvfxQ4WMLg>
+    <xmx:17EfawgzYGuAjv8jnYg7VHUB3vEjrHpul1w3-870kFpfw8w6-hwJ3g>
+    <xmx:17EfawLSGOOCuRUELFa5JaGcKgWV9ngOFS0bq9QCUwGzUDe8P9Nj5uUp>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 04:07:34 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id b1278830 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 14 Dec 2026 09:07:32 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:07:28 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org, Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Subject: Re: [PATCH v2 0/6] object-file: move logic related to the loose
+ backend
+Message-ID: <ax-x0AkqaGf3QXyk@pks.im>
+References: <20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im>
+ <20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
+ <xmqqmrq8iv23.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -90,49 +125,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GSoC] Introduction and microproject: avoid suppressing git's
- exit code in t6407
-To: vansham bhatia <vanshambhatia66@gmail.com>
-References: <CAGA+K6OeyCkTpmXgVjZoUq0M0nK79YxL=X7T21z9T11SYmWHsw@mail.gmail.com>
-Content-Language: en-US
-From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Cc: git@vger.kernel.org
-In-Reply-To: <CAGA+K6OeyCkTpmXgVjZoUq0M0nK79YxL=X7T21z9T11SYmWHsw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <xmqqmrq8iv23.fsf@gitster.g>
 
-Hi Vansham,
-
-On 12/11/26 22:43, vansham bhatia wrote:
-> Hi everyone,
+On Mon, Dec 14, 2026 at 09:07:32AM +0900, Junio C Hamano wrote:
+> Patrick Steinhardt <ps@pks.im> writes:
 > 
-> I'm Vansham Bhatia (he/him). I'm 23 and work as an AI engineer, and
-> I plan to apply to Git for GSoC 2027. I've gone through the GSoC
-> rules and I'm eligible.
+> > this small patch series moves logic that relates to the loose backend
+> > from "object-file.c" into "odb/source-loose.c". On the one hand this
+> > makes the backend more self-contained. On the other hand, this also lets
+> > us quickly identify exactly those code units that still access internal
+> > implementation details of the "loose" backend by grepping for those
+> > files that include "odb/source-loose.h".
+> >
+> > The second reason is in fact the main driver. I've got two more patch
+> > series pending that do the same for the "packed" and "files" backends.
+> > With those changes in it becomes trivial to do a quick "reality" check
+> > of which subsystems are fully backend agnostic and which ones still need
+> > more work.
+> >
+> > The series is built on top of ebdc087dc99 (The 13th batch, 2026-11-01),
+> > but it conflicts with bc/restrict-hex-to-lowercase.
 > 
+> It applied cleanly on a more recent 'master' but had conflicts when
+> built on the Nov 1st codebase.  I queued it as ps/odb-loose-cleanups
+> based on 566b6997dd (Git 2.98-rc0, 2026-11-30).
+> 
+> When merged to 'seen', this does conflict with the HEX_KIND_OID thing
+> but that is relatively minor.  A much larger conflict was from movement
+> of a lot of code from object-file.c to odb/source-loose.c as
+> object-file.c had quite a lot of "ulong -> size_t" changes in the
+> meantime.
+> 
+> I think I resolved them correctly.  A tip for those who try to recreate
+> the merge at home is
 
-Thank you for your interest in Git and for submitting a initial 
-microproject! Just a heads up about the following FAQ from Google about 
-contributors who also have a full-time job [1]:
+I'll keep the base as-is for now in that case, but let me know in case
+you want me to rebase this series. Thanks!
 
- > Are professional engineers eligible?
- >
- > While open to various backgrounds, GSoC targets newcomers.
- > Professionals often find the required time commitment difficult
- > to balance.
-
-The Git project doesn't yet have a final stance on this. We are 
-discussing this here[2].
-
-My current suggestion would be for you to feel free to continue your 
-contributions to Git but be wary of what projects you apply to. It would 
-be better to avoid applying to large projects (350 hours time commitment 
-ones).
-
-[1]: https://developers.google.com/open-source/gsoc/faq?authuser=8
-[2]: https://github.com/git/git.github.io/issues/889
-
--- 
-Sivaraam
-
+Patrick
