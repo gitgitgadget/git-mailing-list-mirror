@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267432;
-	b=4AjQqmdOzFIjVaVmFUUTpsUk8GuJXZOL0+gGudVnEOU2Y3tgifYAdyzndA+ZBHfBg13T
-	 94TV/bpgXoPCloPCSsYnF0AaBNfyP3hpM3+KGGL6yMlWdMoD0sFPPbqNJsB8K9xSQfDfF
-	 /3UVvgL36sbOGfZF/yAHSrJH1MkI6F7bxL3ECr/euqrYxut6ZyBq05kIdkpzf6/iBAgdG
-	 sGKxPQgC6mLymo1xMw6bkOgx7qVVrXNN0Yazw2dBtsOwUXteXf8lsZp/SYh+Dms0zr1Tp
-	 hyG7xrC6f2VByVkZVyqBLw3HyQ8ZXluaMljbqCzX70C8l5H+6FCR8z71cfzojg8E0aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267432;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797267676;
+	b=KMdQJ7Sd0V7A4j4K/ASd7FTifxGHQEhR/SxY/FR4cbK5v9li0lq0rAHO/ot1rHhbT6UL
+	 38fVzlMW4ddUwJpLSMd6DJd3mR3ktOKEZxHfBwympr83AggVFPU7GN7CoVqgvIkaBnyRu
+	 UkNCvD/EnrmWrp4614c4SOjSaktaXY0HO87fukg5Dzek62s2SK7xiSem8PjAIoBPnTqQD
+	 xP2QgTYvckEFYONQ69/shyLPfpUyM/Y5sVB+h+sHYfsw4ksvZokEesAelyMM9s2FOJZZS
+	 OwAcIr3ZSZvusgPgI8m+BVtZfl3HgB6ow5oTJuUQvZPKChROg4FKyB30yokZ+34zzzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=JNv4Qt5AC8/gMxPr9oFeOYlohZDYg2n93USkYzN3OFs=;
-	b=YRjTonkR1pyI+H79V/twmXj49mvG/F5pooVUg4DBBscK5QytRx74eAH3sz+psmWG1rBa
-	 YPR1p0cJ57IHxrjzVrn7SzXUEi1va29Hk1gNlAoN85cBUtrgAxgG7+Buy1RXCP2u6Vz0G
-	 GMxIOR42iwpkRTDZ3PoZb1X1OO8xFnwftBRIpPwNYAppDPk/CfLWJUs+nuRupfV7f4/uW
-	 Chd7blYbXXd1/BnEs/SW+12hEz7nIisL3WVaf+jDwfS8SCMi/6W3A3hNSZ17sFq5oFbE3
-	 wVXF42zPynOGa8gOoUn7mhZ86T7QtwoA2GJXNG9Zxu8ohT1dSG4mTSgTz90ad5QkA+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=yU4ldXQf;
-	arc=none smtp.remote-ip=185.70.43.100
-Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=oQM4ZW111a2xRl/ca/YVk7PI+My8QavjUk67vmLueBE=;
+	b=Sq4jty97/19E7kPkehQ4P7e5LwCgKH4h5nW5FDvAYAqhnMqB4u2TsijDWjFU/52ZzhCT
+	 DqPXKJsr1SQEFJxcrcYtH4E+dXcfOmKkPWDhihZCKTp26vFyzc7KzdOoKr2IwB9Ptv1yB
+	 YNvQi4hgnmDw+QYfvi2+8SBnnLj6AwBSYMZGxIH6MljrPGRd1q4pNTvS4/2Z1pmJYq1AV
+	 kMj3+Susqo9S2BXfU9HKY36juUptC/C5YMYQi9JJymVampnKQYPVNRIPXthVBwGF9W3UK
+	 3GUP77adR03JOO4aQ+Vt+gNr0d6Q66iBzjEiIVtbwAU4apinZK4T4FSeaozlICeHHIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfkznWLC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4C7606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 16:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4C7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB32606A327
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 17:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB32606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=yU4ldXQf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797267418; x=1797526618;
-	bh=JNv4Qt5AC8/gMxPr9oFeOYlohZDYg2n93USkYzN3OFs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=yU4ldXQfY/NkM2UIxhVCSxG/3M4nPo1Yo3dFAvmN6W+KjqH59TiW4QPyjo5nJGUnx
-	 tZSzNDU8bYBG04KwoQHUozWvnVWXJn9mbPkxV8r84ZkHAPeHF/5XFDh8I+YEQXi5zb
-	 KNxH4xu4BQ/RHJS3UGxRQ2AI4M+jumAbr8WI7ThvsRHI1nH+weeXz3ayVEMcsu6j+J
-	 CKlxs1gB2h47/bKKAWGkkHHXd+/kehFl8DQNxWs6JA/FfQ3lVRWtjVEVokuRDozC/t
-	 JZQ9u4IgvYVnFfRSN9nsYG1hmDzFljLjEUwgemyUkHRPaxTYkNg/khCCT8SfI4/ZA6
-	 ni05O7yeuycqw==
-Date: Mon, 14 Dec 2026 16:56:55 +0000
-To: Junio C Hamano <gitster@pobox.com>
-From: ocampeau <ocampeau@proton.me>
-Cc: Patrick Steinhardt <ps@pks.im>, "git@vger.kernel.org" <git@vger.kernel.org>
-Subject: Re: [PATCH] receive-pack: run receive-report hook without a requested report
-Message-ID: <fMcYursXND66YZSQTdHL9PFotm3GA_QxvrQzUlveFvAEHMjGOxI_WwiCuDs2nbC4LBNS_NXaTL2MvQVgQ2tGhWBp7VjDD7CM1g-NxLbf6vU=@proton.me>
-In-Reply-To: <xmqq33s5mjgs.fsf@gitster.g>
-References: <20261207185818.55404-1-ocampeau@proton.me> <xmqq1p7rui2n.fsf@gitster.g> <Ng0pV--YdwmeShxyi2Yx3xlUhnc9vGUMO96EcQA722xOCxCpZ-44nPEWFBCXo5XUjCx1VhVI_NrT4PHwuR27GiXJPSWbsjAphaQLmjv0ohU=@proton.me> <xmqq5wx1oimu.fsf@gitster.g> <axpthk6CQF14p13H@pks.im> <xmqq33s5mjgs.fsf@gitster.g>
-Feedback-ID: 137532455:user:proton
-X-Pm-Message-ID: 500292fb8a8a4830e8265de6280cb709e6427140
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfkznWLC
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf1681so4454123c88.1
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 09:01:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797267675; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bB45dfC4E1+sTcMryTszXSHVaLN7zmhTrmtm8e4lo3gU/OL0XeWBVm1sLI6pbV9EIj
+         z0q3UsKlUmLp1KOw/VBmTk9cD0ta1e3eWu8UUb4VafAlnomePb3P1bv8b8uJt3ValmuO
+         4piNlbH0W+2atZzTzWyozKjGVFV8p7629MNJ45yt40pHambiLmdTp8c2gRkMZhQBFZuH
+         9E2GvAJXqiaRVE0k4FntAH92VWhSEPE9j1hFBTTLgANXtXV0WrUbifaXv2lncxygGKq9
+         ZtLNorOJr2T7kxOn5jurv+OcdTzrSlo89VWeMu6VmnWJFtdIliuhbrM4398rXChG0QhG
+         vYIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oQM4ZW111a2xRl/ca/YVk7PI+My8QavjUk67vmLueBE=;
+        fh=ECo3UcqILjzTXTtliXV4AbsM2LR+UKqfeeNUwWeJi8o=;
+        b=Tw3mQiJN0i6/nvUMJPaGi5C+6mbG9o5148Omx59dPjwONKJrsLjkSGWxwjg/h3xG+6
+         j3gDWVKcEOAxXPWCpmBEdwNQ6xbP9eS5cwSwZyiVqsvzQ2eEoTVc+GNHrZW8ZNmztPLU
+         pW91M9VpTN5l/g47uXmuIT5LM3kTuYAWr7joBy/knfN2WsvipGcKRdjcGL9mY2RgxmrN
+         Rz2a+dFEWpe9v9lPaVsBevPm/aZ8OZAu3VIMBsKbxNtgh+Zv22jklx3Bv07wrxLop2FD
+         Te3P6lUIODlzXDYs1wWGCAvjSbr/0s8QxRbGIdidUKIGV/du+0BSqNFDKfPLazlerZhR
+         BaiA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797267675; x=1797872475; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oQM4ZW111a2xRl/ca/YVk7PI+My8QavjUk67vmLueBE=;
+        b=WfkznWLCq8RjA4MA0SdyF2SpIjN6EPK9F+/9Mx9IEfI/+a/rpjtitlZs3OsBC6AVIq
+         FjOZMo3mAdzaG5lnrlyNuvHMPfLSVLr35MJQ6V/kPfO/AM7ILLD9/SkRhH/1HLsgwaaB
+         jA5yVicm72z5pLgFtyIS0TVncCikEm21XTmC/7QlIV37z5MNmb9n4KyX3J3kiynVVXNP
+         SdjtKwJUzxQ6OdlJDRy0n2BuJ86ZVpRDhWkUFuPod1GI6Ltvyv0VLHa0A8GEuMJs24U3
+         BMfzRfl+g+9RIyTug3PGuAMbNMA1luCgho2LHwXuHSVRe0tMYyyMwD3BQNvBM7inQjMj
+         PRYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267675; x=1797872475;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oQM4ZW111a2xRl/ca/YVk7PI+My8QavjUk67vmLueBE=;
+        b=rC9VTwhWIfMOG4xarWO5ZnY2HRgduHeoHxTTq66VVvXracYMvUrECBR1NiBWRfEJP7
+         TeDzzvZHCA/pIzDXqt6VwYXX0cbC8mK8FCF6Ssb/hk2xilhCDLACYJVKDaJVcXCSBLJh
+         Jv6KdGKMDaxhNhL2kK1oLT0IiXWjRs6YmB0jBXf7UAMSQdTm0oRstg2WDkWdBpqZID4q
+         RpYhLj1Bor5bRWeghPzoAuEaAFJUCRnaXwTP6EzbRabTxzABzZMVpD04aJhSDqS2nsKh
+         9PcOOpXp+15AHp3uaovbqdpP+0+RE7EePeMyHteS6NMG1llsWIj3KzP7k3E8tl/s/+72
+         dkBA==
+X-Gm-Message-State: APuU4Z/0eOsl+JwDh1lcwYX2Ue5K+IoHhUx4IaKPI6tQJpoO/sm92Z53
+	6ZGrACyMxtBRHMNOMJB+PTwwtMxFZV95oiIWvqNLsm6+fPCZ79gINI0sbRbeOQem6HqowH6/QUa
+	4rKVOu1Hw1xb3Eeo+PgDdeMdmAznPWu6HUw==
+X-Gm-Gg: AZFdTZen1l/66oxnytlsJ8Ww4emR2FGJcFqSuh5Iz7ATvn9TfEZDrSvrjarNN6+oyyn
+	yWfNvpwj/bUoa3qtL+Od2O0YcrBMIal8zb23xqBQLu/x0zZXDz2Hg+yifIPZflsbnCCqJfqhbp5
+	Y735XV/TyiYtHRC1OAIkfJfwanVM2GSnMaZI2GFtxvBkX53Uh8dMOHYfaXSTS7dLopjm6/53+S8
+	h/vNRZiWiMy0PA5aStjlOSW55OHbCUQx129cdihnhRkOTTRC50Zl00+OeOXbM2BD8ymTC9pUClZ
+	X0vt62nwMbB+xE6fmdMibcCVaRHeqFNGbdIaIorueTpAaj7axQTKloM3zKmlzjcBJxvzznMkpHm
+	IWPxOdmhGkDl/KaKBvqm8i1BLzsab7TOy0qYm1O4jzrXgT8UC6yZJrPoBMzrgsN9tZ5Ie+xLeE3
+	z+DB2jwcKWiRVpS+X9yzf2Zc50Rh2wVivq4vAoCa3u5JHrqUm4dIS0S+UbgBe8dFJih9c0B1UpP
+	qrSY3jQRdOjs7fr61po1Y+r
+X-Received: by 2002:a05:701b:451c:20b0:1b3:ad63:b9c2 with SMTP id
+ a92af1059eb24-1b621baf188mr5370217c88.22.1797267674807; Mon, 14 Dec 2026
+ 09:01:14 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -64,55 +105,31 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261117174353.1158905-5-christian.couder@gmail.com> <20261214165047.2377520-4-christian.couder@gmail.com>
+In-Reply-To: <20261214165047.2377520-4-christian.couder@gmail.com>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Mon, 14 Dec 2026 18:01:02 +0100
+X-Gm-Features: Aa3M54ot0UaRt0yhcQLGzzdjJVTM-YlqZzWy7u7_o0m5VhEqlOpmCmuu0xaMB_U
+Message-ID: <CAP8UFD0tBAis2C5DSo1HuANotAbRt+HUutO5PCYgknqH_oWdVg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] Allow merges with results over 2 GiB on 64-bit Windows
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>, Patrick Steinhardt <ps@pks.im>, Tanga Joris <tangajoris@gmail.com>, 
+	Elia Pinto <gitter.spiros@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thursday, December 10th, 2026 at 7:03 AM, Junio C Hamano <gitster@pobox.=
-com> wrote:
+On Mon, Dec 14, 2026 at 5:51=E2=80=AFPM Christian Couder
+<christian.couder@gmail.com> wrote:
 
-> Patrick Steinhardt <ps@pks.im> writes:
->=20
-> > So in the end, as far as I can tell, a client that doesn't have this
-> > capability does not have any way to learn whether the push was
-> > successful or not.
->=20
-> OK.  If they just want to do fire-and-forget push, that is their choice.
-> We can argue that the design that allows such a choice in the first
-> place may be a stupid one ;-).  But it still is a choice the client
-> made.
->=20
+> ## Overview of the patches
+>
+>   - Patch 1/2 changes the size argument of `write_buf_to_worktree()`
+>     in "notes-merge.c" from `unsigned long` to `size_t`.
+>
+>   - Patch 2/2 removes the `size > LONG_MAX` check in `xdl_do_merge()`,
+>     lets the `t4300` tests that expect a successful big merge run on
+>     LLP64 platforms, and removes the test that expected a failure
+>     there.
 
-Would adding a new flag when invoking Git on the server side or an
-environment variable be acceptable? That new flag or environment=20
-variable, when set, would require Git to run the receive-report hook=20
-even if the user disabled the report-status capability.=20
-
-I'm circling back to this comment earlier:
-
-From the reply on "2026-12-09  5:41 UTC":
-
-> A separate and new hook would not negatively affect folks who want to
-> push with '--quiet' because they want to skip the overhead of invoking
-> the receive-report hook and having to wait for its completion.
-
-The `receive-report` hook is the only hook that runs after the ref update i=
-s=20
-complete but before the client is told the result. When the default Git cli=
-ent=20
-is used or when a user wants a report, it is the natural place for a server=
-=20
-to finalize a push. Adding a new hook might duplicate the functionality.
-
-However, while this hook might not be necessary for all Git servers, it is
-for some. Hence, adding a flag or environment variable to tell Git if the=
-=20
-hook should run or not regardless of the `report-status` capability would=
-=20
-keep the default behaviour intact, while enabling Git servers that depends=
-=20
-on this hook to still allow it to run when needed.
-
-Unless we want to address the fire-and-forget design first. But I feel
-this might be a concern for another patch series.
-
-
+Actually I just found an issue with this, so I will prepare a fix and
+send a v3 soon...
