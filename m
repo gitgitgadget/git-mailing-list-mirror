@@ -1,120 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244914;
-	b=FIP//xoL6oQwsHZ8N/N+rSr24U0hCiEhwqBfK5/Lhoe2rpW+quBxJedSxgmMvz8ia87m
-	 SW+F5huxWcJg2M01VLrNpPTVTlPoHXpyCXaRvD/vQLEVWD6TKF8LzzTxrPVj3dtOPq/Hz
-	 UzAl26JdiIwVTuEACVFJYE8fVnTky2kX9BlFuksYYTdX8UvoMaNtCXeGYDreKkNFjbDKI
-	 AkpkvQOrocZZ1a+3XZLlg4tjBZza7lXVFIH9dehpny5N34A61bN6iWf06LjvniuQnCwNK
-	 DKjMWD3ws6vo6PQ8c4zXSTEDdgMpM4b7HRs68B9gtc556mCAlb8dmMJi+devz+PksgQ==
+	t=1797248341;
+	b=TTZJAOIzDXDe8FDsY3CUb0hwMnwjRGZ+sBhINGyIYFP27uCyOmVPC0KtDT1h9M/JU7ue
+	 Ye7fqBb8Bs9FyJ7H5SU9A0HQk9lRZimAETkf5QC6yezCK2o07DAYBxAM8NFx33dE6uPgg
+	 fBHxwR4osa4kAZSrRJc8cbVNAHjxN+7K2PsFOJ5nEa5Bwx2qBv4hNYqcRwNcBFKff4gQx
+	 hq/dAXATvDPQKYx/GzVqcGnFuX77OJZaoBTa4y/a8omSs73R4eD6CmyHCtocjelXvAva9
+	 qRw5eXW9k2DKdDw1mNzq7rEgWPSentJvBC4niUpiPgvdUMVTGdHlYs1f0Or9vKiTZqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244914;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IgpR4awwIbgC8aWMyghZaW88kRddLtxZPyaYtn3OBqE=;
-	b=x4hriwWzluSpDW7bKpuLUvNQK7oPCLQTV08xPU/woPbKPfonVXy1qARWv3MtbLVJMZbz
-	 vF/ZXMkrrUSveWARiFkftyI/ZOpC/tbULNPZVFlcmVQdym9PasKjwPpEgznFvH8oTStnX
-	 timPIobgRAC8RJkMAkMhspjhzSCkRPLcFgc/7nc+AaoykzGRJVBZKtDzWtJohSfWd1C2T
-	 WySWXVKySGexzSGFeI0mWr5ZE2w8lrYy4vAPNI16mZuTPf0kZXo9Lpr4i7uR43CEZJO/K
-	 ZQYklW8mxi+pmBf9pw2UHTH0CFsNzCryrSSj7QVCImY4y2ykGG6W0ZY2xMFUYhQ+T/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248341;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qUlMCfVQoxj0Bru6Az5R6H8FXuEfGY8eHeN0v/oylUY=;
+	b=1/wt58Qj+9TYCOpxKS3JUJ6WZLLm9arRZKzGgfl9fN3ECJBNWTcY14Z9b9kVd2Ve8qtE
+	 KeQZeRpxh17m/16OfCXVzFvE7bP3q2I002FwNhDs8zcIgQesr/Nmh01PYidnuVpbKMNXh
+	 ecAwxWwKEwvChTk33pdgp8X5iJVNrCvEIjGCwg+kOnPMUF0nr63Ja3Xsb78iFNSxKmxdd
+	 pnufGW7XZcEUc4DrxUEMDFvHkfIXtAx8K9EvdIBtTXnIQjlfjdTcrjZBQv8r4cwJmisRu
+	 x0SxHPXnTTEKVRedjfc5md4T3CXGPdrkCDVTGMHAiZrVG08m6JDWRcuVvxvxSWwBFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=M1ICrAAe;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YzAFvsVP;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZCeJwbXI;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9324C606A686
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:41:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9324C606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BB0606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 11:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4BB0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=M1ICrAAe;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YzAFvsVP
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id DBC0E14001B5
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 05:41:52 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 05:41:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797244912; x=1797331312; bh=IgpR4awwIb
-	gC8aWMyghZaW88kRddLtxZPyaYtn3OBqE=; b=M1ICrAAeMhQucZOc6wExaz64v2
-	mLUkuitUHmAEa6Iom2E8O8mq0vmeCnqUW0orNKV3Ro79vnRdBVM099hcakjOzUju
-	lwTFWD5Ngsn8yT3RbguEKn4gP07Em+Snt1MAH1UF4qsaBhgt5fV3dD6XnCDmL4Q+
-	bDvCdk7FH0nlx5IR4TMOvzYwfQtFOS1Aa+7OtZt+gp/5+ZOIdCcA1dNZuo1Had89
-	/Jbxfcw/nCGyR60UlMPFtUPT4wz3hNiWkLHa1br8Fcf7s9oeomBvkcKTzDPpJhUj
-	aJfqWgjaTYr82kha7tTySq2YXzhmAKnZ6Y0J720XSMKbGx/f5A5Q8KdKhcrg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797244912; x=1797331312; bh=IgpR4awwIbgC8aWMyghZaW88kRddLtxZPya
-	Ytn3OBqE=; b=YzAFvsVPw4+zMZtdDjEs7a87IuQs3ogfIDwijnJAqrQFYjF+xhp
-	SwWtFaA6Oi3eQaydN10EUsK69MGyXOmHTbdg7IO1+etelF+GhwVX1OAhkfGyP4ag
-	iibAmfnuIdfQSw8litVgSXznvp9BE81z0Xh2kohZNUbelm7rnk7FoeJ3/pb963Kb
-	RIZ/R9gFlpfTd1A8XDi4iLJufSiLbNK7EYHZWY0vFizvqWlgke6mPy+1FqPgeY7Z
-	cl5bFoSU0h7eRQxoB0pSJBMQV9kETyLRCCJsQN10o2FkQZE9mKVDx0jTn0pMiPcg
-	VdHhpYo4rnGws5ah4USj6nUtVXDdOrxIXxQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797244912; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:pjUKeGJzQX5L2ojX1Q21Q1arle84XiiXcLO8HUm1Vz+Bk5g
-	QxDVMR4ZF1IRPmp0GOfT//6Xf78stC6bvd5BlClDYqNd/o6zUOSvXKMZ/nQ7JcFz
-	3T1RcRRvxtTUE1yKTWZovMfXR/+JqRx7w34MX+G4nMP+bu/xKCxefXKn7wCFSH5m
-	QLFzW/G8cy150qUBDpdYL9RExoSXZQv54V3T0OPUmwZo6FU85CS+3OzIMb9IIbIZ
-	crZxUae7EHOO4m1S25xN7VTxs4ZjPfozvhJ8EcTtw0Byi+aFVMJ8xh69pT/wpDnM
-	y3GRUr0G10q2BRYp1EDZqOxiqt4FuZIj1iSDTvA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:llh4aGVwwzhyNuPte+yeXWvzfVkq87i7NzbpuCIWWRU=:bN8KTjh2zL1qwkgPlTVYAT6CwIcptDFkJZxZd3oBYLA=;
-X-ME-Sender: <xms:8Mcfa4vVG6Ela-zQl8hwRup2hqGA7ONts1_SiV1Q79fJfK0rgVUCVw>
-    <xme:8Mcfa7dtbNmMlhwmEn97XGCfAl0mXAh3Ni79FbnMtvoJ1CvVJL_phQbsRdxaUAdA4
-    HvyzYCyZrCPoLNW0JcPt4dqrmggBG6sZTKg9KDGq24PxqOPz_gTGKE>
-X-ME-Received: <xmr:8McfaxYXuggotcuf9dvRaHevz7NZxhzhR7BvyOTBejdx6WQKcmRItg>
-X-ME-Proxy-Cause: dmFkZTGYhgJ2YG4UHRYKwi7SWd7nm7/XbDfRo9RFRgVInyimIanE5ZGfg+cUnWbNA5O9fg
-    OREMa8okjFFo7dfVML2GbtUjn1O3AnQlVuW+z6HgBFSkGG0Bwm+WgBV0xgqyD/zVc0uOAn
-    vB6GAO23bUjR/HXjkYIz3VFUMjazR4MZn+MYJE4SVVx+pouFPmX1i0jssr0OE7ygwr/hLK
-    65W+22jfCJF8ifU9j/rLELLOhb04Dfg73eTcN1Kx+gpug58YJf+8KM8seWDyafcLPmCLWY
-    2za1in4WpZo3eZvRHuACUYmkohBwgmgp0xgEpDefhf/Y2qolPEYQkxK4/vIaJJuFM21ZM0
-    PrFzSdCuOjUlERn4Dk3HqLc03OXc6VSXSAKgZXd/g9U0mAix+CdD83MtQRpHpdpwl0LTLe
-    QH1xlM7kRZ+hHqUvX+EuyH61mb0J2Ulnrfux/ehRm58GXWBt7X3clvEqw3W5ABWsd9NTXi
-    gRhiY6ouJZeTPJxPaQG9yeqd5uKxqhvQZRA16fk5Y/+94eAUXUt2ETiJ/vli+rqhJ1tlAw
-    yQtXFdDVwWYR6j5Wl8D69uylKi57eUjOrqhL4vqDimVBJiHvYYMjWOkFt4l+NuVZsmVN+f
-    L2TiftRtPhDZbwUdDZj3l+mTKKCMgvGbDzbn0uLPRYAXqeqB3RUxc2basPUA
-X-ME-Proxy: <xmx:8Mcfa2XhG2wKMVEWnTfdHhLyWJFCWkUi2B7jzLiRpmTlnewYMf_TQg>
-    <xmx:8Mcfa7gzQl0Y0rHZ_OBoG-6OjLD6loM6M0THzoRfoQjP1gOcE8uWlA>
-    <xmx:8Mcfa8VA3wr10f-HiWdEnclYlCCgvVMLhPijc0wXON_j7VirkR0w1g>
-    <xmx:8Mcfa6NEcJyV3qE6RzS2KQQeG3e-Qj9EBRb2wdot4avp0qO1iTIACQ>
-    <xmx:8Mcfa0GFuWFHbYo7p5um6rLbD0p2B81fTQKg-9xO80X4XDpUdgV9t0rI>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 05:41:52 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 8f382bfd (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 14 Dec 2026 10:41:51 +0000 (UTC)
-Date: Mon, 14 Dec 2026 11:41:47 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH 7/8] builtin/objects: introduce "optimize" subcommand
-Message-ID: <ax_H66ERRaGzorr_@pks.im>
-References: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
- <20261204-pks-objects-builtin-v1-7-155ec19bdbae@pks.im>
- <87o6arrg1r.fsf@dev.null.iotcl.com.invalid>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZCeJwbXI
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1476480b3a.2
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 03:39:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797248340; x=1797853140; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qUlMCfVQoxj0Bru6Az5R6H8FXuEfGY8eHeN0v/oylUY=;
+        b=ZCeJwbXIbPeVmG5A6Pd1efYrTvybuDP54vtnKnVLJQyFow0Y5LSmQuXTwW15mofuMR
+         c+Wm9jyqcJn6JaU7gkfN4BjCBfd0A36mtBk7NfInvlzJeHrkLRBkVbKr/b3Q/sezDncE
+         Tds7wTZRDMlh4duF//QXHEk7ZGwDbjHA3JXqIXxxUKr1YyXdXViEJetvqqRCaRA/lbxX
+         KGuJJqoZVm8Ox/X42d+FZnVP1Ds1ww8xDbZYfjpFOn1OcZdujBOY8k0ufaA5Ww6/w2ID
+         7PUC2JvQDZrJPt19hhwTvwoJLBLXvQyZxajuAi2jyWzqToFqgO4TBvj6jgQW8gfNLQuI
+         SZfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797248340; x=1797853140;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qUlMCfVQoxj0Bru6Az5R6H8FXuEfGY8eHeN0v/oylUY=;
+        b=pHKPSnTg4B9na9KZG7JDYxVaXGsFNOIaZE+sf6ZiM3Iu1DB/txSCN2+zQxJYgHfmC1
+         sVUmh4V1wVguCLIxm7xLTE/+lULZLb/LT1zmqms88FF3BoqI3d7ffJ6FgJNBBj8bZN84
+         7wqGnYS47WUpM85quMs+75UDVBIZ7evdbK05rOVz9iEa397jQS+geJ/iTV2nZKuzik7k
+         Q4cgfLn+RTwaVWJmBuAP1L/7YpkhoBZSIXVJrSkmUp67PY24ciCKP8c4rM6PbRb9B6JN
+         hV9/FomxZ3uyY/opAJPFeo1mI3i0ldgQ6hUlFOWZbHQggCpEVNhr0ZVJKJFS/8LFE8DE
+         5aMg==
+X-Gm-Message-State: AB4q+uEXkbUB4X0TUVcdkPjNd5HB4hxf/J8ULden5cVi+n8j9czcLMST
+	TCJhMB+4qqG4EkKBDAVz7Kl0OVg+xWIaiC1YFN/DZWGlpD+jGXR3UkML
+X-Gm-Gg: AZFdTZflgVeuKQCVGN9tAa995MvyAt5FUrNmo3wQecY4Uzg54h9zaNRgzpsaRTF3dkC
+	Ea0M0JY+JUpwbhlYKnqE7p5nsZQquAYF/pct8w/W3FQLKSHXDfPTdr5JBeXd0lsKBK2Aze8EEuI
+	4oF5mwzeHCpMKLOvj9RTgORQCpAOEDMHSQA3kuNf22ul1CEQZjPqAAuDMx/XI02+S6xH7EgMMiU
+	JiBGNRXE64c/FQTYeg4nUVOxN3hvphW/8jnjrio4LWv19kM7qFq+MezfloADSd7nDjnUeqEThHT
+	8+zLeSwiaWds0D5XUIk1F9A+NbEg0ShcGReDewAxm12IYECTk5zGlXMWwLGml4EXaGdFsmtzdCL
+	Z5oSZ8M2z+FC8+tKlwKTqWM59GICK49pp0DrfNumnwK6yLRgZvPDBENcJW5iNFEawhFN+JRhC80
+	dSnMc1p6dQKQER/PYo5LZ9Y6tOAa0C/0ga738ANXJlhd7fD1+Lw0fuklPeRZq8xV0d/QFxpKSVX
+	3PPi5ANaYwdWRHoUu+gaA63DDQY9g7QM8a8cL6FUpTdjWvk3+64kmQM354phgin2TtXQQ5FUq8l
+	BQGz32vQXEzdXjeVYTsXGdoszhcU130ahprxfRuu7nKaq3DCCsnTSiAlh7cx0Ba78whfIHxdW3q
+	PQBMYiBWG
+X-Received: by 2002:a05:6a00:4b06:b0:893:32df:ebe6 with SMTP id d2e1a72fcca58-8e9850bbb57mr4321833b3a.23.1797248340013;
+        Mon, 14 Dec 2026 03:39:00 -0800 (PST)
+Received: from ?IPV6:2406:7400:12b:6815:b25d:aac7:94d7:ebee? ([2406:7400:12b:6815:b25d:aac7:94d7:ebee])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8eb6338a59csm2343536b3a.51.2026.12.14.03.38.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:38:59 -0800 (PST)
+Message-ID: <33a20e1f-4abd-4f04-96e8-ea5a583b9b5a@gmail.com>
+Date: Mon, 14 Dec 2026 17:08:55 +0530
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,50 +91,144 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87o6arrg1r.fsf@dev.null.iotcl.com.invalid>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6] test-lib: run EXPENSIVE tests one at a time
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Git mailing list <git@vger.kernel.org>,
+ Christian Couder <christian.couder@gmail.com>,
+ Harald Nordgren <haraldnordgren@gmail.com>, Patrick Steinhardt <ps@pks.im>
+References: <20261119-ks-ci-long-test-hang-fix-v1-1-45c2fff6d9f0@gmail.com>
+ <20261204-ks-ci-long-test-hang-fix-v6-1-7f771dd6c9b0@gmail.com>
+ <xmqqo6ayare9.fsf@gitster.g>
+Content-Language: en-US
+From: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+In-Reply-To: <xmqqo6ayare9.fsf@gitster.g>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 04:30:08PM +0100, Toon Claes wrote:
-> Patrick Steinhardt <ps@pks.im> writes:
-> > diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
-> > index 2795cb960c8..d35bbe87d9f 100644
-> > --- a/Documentation/git-objects.adoc
-> > +++ b/Documentation/git-objects.adoc
-> > @@ -54,6 +60,32 @@ It is up to the backend to decide how the unpacked objects are stored.
-> >  OPTIONS
-> >  -------
-> >  
-> > +The following options are understood by the `optimize` subcommand:
-> > +
-> > +`--strategy=(gc|geometric)`::
-> > +	The strategy used to optimize objects. How the strategy is interpreted
-> > +	depends on the object database backend and may change in the future.
-> > +	Defaults to `geometric`.
-> > ++
-> > +--
-> > +`gc`;;
-> > +	Perform the optimization as git-gc(1) would. This strategy typically
-> > +	yields to regular full repacks and is thus generally not recommended.
-> > +`geometric`;;
-> > +	Perform the optimization by maintaining a geometric sequence. This
-> > +	strategy leads to less frequent full repacks while still maintaining a
-> > +	well-optimized database. It is generally recommended over `gc`.
-> > +--
-> > +
-> > +`--auto`::
-> > +	Let the object database backend decide whether and to what extent
-> > +	objects need to be optimized based on the current state. The backend
-> > +	may optimize fewer objects than it would without this option, or not
-> > +	optimize any objects at all.
-> > +
-> > +`--progress`::
-> > +	Report progress on standard error. By default, no progress is reported.
+On 12/7/26 05:33, Junio C Hamano wrote:
+> Kaartic Sivaraam <kaartic.sivaraam@gmail.com> writes:
+>> diff --git a/t/t0000-basic.sh b/t/t0000-basic.sh
+>> ...
+>> +test_expect_success 'subtest: EXPENSIVE lock carrying our own PID is taken over' '
+>> +	write_sub_test_lib_test expensive-lock-own-pid <<-\EOF &&
+>> +	mkdir -p "$TEST_RESULTS_DIR" &&
+>> +	echo $$ >"$TEST_RESULTS_DIR/expensive.lock" &&
+>> +	echo $$ >"$TEST_RESULTS_DIR/pid"
+>> +	test_expect_success EXPENSIVE "takes the lock" "true"
+>> +	test_done
+>> +	EOF
+>> +	run_sub_test_lib_test expensive-lock-own-pid --long &&
+>> +	pid=$(cat expensive-lock-own-pid/test-results/pid) &&
+>> +	check_sub_test_lib_test_err expensive-lock-own-pid \
+>> +		<<-\EOF_OUT 3<<-EOF_ERR &&
+>> +	> ok 1 - takes the lock
+>> +	> # passed all 1 test(s)
+>> +	> 1..1
+>> +	EOF_OUT
+>> +	> # removed stale EXPENSIVE lock left by PID $pid
+>> +	EOF_ERR
+>> +	test_path_is_missing expensive-lock-own-pid/test-results/expensive.lock
+>> +'
 > 
-> Why is the default here "no progress" while the default for 'pack' is
-> 'standard'?
+> Because the subtest helper overrides TEST_OUTPUT_DIRECTORY_OVERRIDE to
+> the subtest's own working directory, these new subtests isolate their
+> expensive.lock from parallel test scripts.  Tricky, but correct.
+> 
+> Is the &&-chain broken at tne end of the second "echo $$", or is this
+> how subtests are to be written?
+>
 
-Good question. Let's be consistent and also default to writing a
-progress meter.
+The && chain isn't broken. Those lines exist at the top-level of the 
+written sub-test just before the test_expect_success line. I could 
+understand why it looks broken, though. I'll try to correct it by making 
+that setup into a separate sub-test.
 
-Patrick
+>> diff --git a/t/test-lib.sh b/t/test-lib.sh
+>> index c56654b7c5..96b0498272 100644
+>> --- a/t/test-lib.sh
+>> +++ b/t/test-lib.sh
+>> @@ -778,12 +778,28 @@ test_missing_prereq=
+>>   
+>>   test_external_has_tap=0
+>>   
+>> +remove_expensive_lock_owned_by_ () {
+>> +	test "$(cat "$expensive_lock_" 2>/dev/null)" = "$1" &&
+>> +	rm -f "$expensive_lock_"
+>> +}
+>> +
+>> +# This function takes care of cleaning up the lock we
+>> +# acquire in acquire_expensive_lock_. It is defined
+>> +# up here as we refer to it in die().
+>> +release_expensive_lock_ () {
+>> +	test -n "$have_expensive_lock_" || return 0
+>> +	remove_expensive_lock_owned_by_ $$
+>> +	have_expensive_lock_=
+>> +}
+>> +
+>>   die () {
+>>   	code=$?
+>>   	# This is responsible for running the atexit commands even when a
+>>   	# test script run with '--immediate' fails, or when the user hits
+>>   	# ctrl-C, i.e. when 'test_done' is not invoked at all.
+>>   	test_atexit_handler || code=$?
+>> +	release_expensive_lock_
+>> +	test -z "$expensive_lock_" || rm -f "$expensive_lock_.$$"
+>>   	if test -n "$GIT_EXIT_OK"
+>>   	then
+>>   		exit $code
+> 
+> Defining release_expensive_lock_() above die() and guarding both the
+> have_expensive_lock_ check and the "$expensive_lock_.$$" cleanup with
+> test -z "$expensive_lock_" makes sure early exits before the lock
+> variables are initialized remain safe.
+> 
+> There is a minor defensive nit on release_expensive_lock_().  Because
+> test-lib.sh enables "set -e" on Bash 5 and newer (and never disables
+> it), an unguarded non-zero exit from remove_expensive_lock_owned_by_()
+> inside die() from the EXIT trap would abort die() before cleaning up
+> "$expensive_lock_.$$" or reporting the unexpected exit (unlike inside
+> test_run_(), where "set -e" is suppressed by the caller's "if").  In
+> normal runs nothing removes another live script's lock, so this is just
+> a minor safety margin, though adding "|| :" after
+> remove_expensive_lock_owned_by_() would close it.
+> 
+
+I'm a bit iffy about adding this since I'm not sure if we can 
+practically reach this as you mention. So, I prefer to get to this if we 
+notice this in practice.
+>>   test_run_ () {
+>>   	test_cleanup=:
+>>   	expecting_failure=$2
+>> @@ -1103,6 +1195,12 @@ test_run_ () {
+>>   		fi
+>>   	fi
+>>   
+> 
+> 
+>> +	case ",$test_prereq," in
+>> +	*,EXPENSIVE,*)
+>> +		acquire_expensive_lock_
+>> +		;;
+>> +	esac
+>> +
+> 
+> As this is a part of the low-level test framework, it probably is OK to
+> open code the above, bit I may have written it using an existing helper,
+> e.g.,
+> 
+> 	if test_declared_prereq EXPENSIVE
+> 	then
+> 		acquire_expensive_lock_
+> 	fi
+> 
+
+
+Sure. I'll adapt the code to use the helper.
+
+Will send both changes as a new patch on top as this one got merged to 
+master.
+
+-- 
+Sivaraam
+
