@@ -1,90 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288741;
-	b=YUF9RwoFA+RSZf9O77sTZ1iJSAMuVtuK0QgEXl5emTJc3hFujrxojUbZASXDMqKFgq/N
-	 DxL8lH4zCM0rvtlemGX7/c9rRcpsc+a+9FPjZzZArQnP47BEYULH8k5VPpWx20yGdOM1H
-	 4IBSBz1m1WuykCweVhw3iyl2JW4OSCI0GBro+bA5+wjbWoGpvhTBf2ozcM1eNYwwXDmGN
-	 BEq9FuQMap/tC0hzMOx3JwH/0Wj/NkvgwXbQheo/p7EqzBH5/0elzy0DSWtw+cWYWl9hh
-	 vg0m+tp4cBqxDHEh0MfRD7KB5Dlf6PZbg9XwwTcA2NzNmMU66jeY/T4t9r9vTWl2s/g==
+	t=1797289297;
+	b=TNEdyy29IC/sfUTkpgAYTXcCw9o7p+LyTRS+yiqVkoBwuWtU/0Ae2U4f6nR7kmo/di+X
+	 uPA9ehSshhp4DL7YFzWKMO6jPnaUkP1pdBf0/LkJK19o9B/T4OHsx4e2npWGIRXFSbRqT
+	 wTZPnNyd6hx/72sw8O/zxT5jfCDLvxe//HiDKRpMMkoAhDdq3KnrV/L/FJ1MbSc/Ji/B+
+	 wulf0nD1SX2z3GcCXi+GJxkC85Hrp+2ACmGVlyflBmiQ4valKYBISjKRck0YDpsvQ1gRJ
+	 12P4PmAkDwXtCU1Zvcax6WfjzdEZ88Nz7jq1ioS7c7T3WSoj4H8mPESOxSxM08OXyew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288741;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=RnpUH930QDa4C5wTgE4y83bXMQa8VeMPABK9pEuFrXw=;
-	b=iQwsKYv3qoPNxu11IxF5BhAa6mldYm04MldDwaO1rQZ2dLzJUV3G9HpkKVHNS1gepyap
-	 SBLiD26WJnnWwt6HDHHLucvAnfSrB5fj9Ke+K4azdv/RpGgT2x+XmB/lSvzFhW8vlB200
-	 avf2QlqQ0Ka8ngffk8kvXoUQ6Y0gGdTrjjU4Wrw96WYSLY2/byKltS263uMMVKKontuFn
-	 Y5Zb/JYZ1sjobCVrOeeXi8iu14hynguE4KZ0zUTpwrwpAo/l/ZOVmYAePGtQeQclI6qEr
-	 I/nsRg3hifZTk6Ll2xkO047S7DE3QgNG5kvFSS+GzFIQqof27r/q1s0/N/+urqHUF2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289297;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=AEne2/Wc/MLX9fjj9JlB3H4Kfmvckej5uFvl/bQWfUs=;
+	b=UPskbQ8RJ4XxQzsk8EodzqfL4zrSQ0EjKYnd4CeAPCOaDo9QRrYLwsdqYj8QHptdYU6o
+	 yjga/UH8wkQvOjmh3sSS8tRpIJCcyEjgd+7GwOlOfTpsUxv7KkjlkatEZKQGcg+QNq+Qe
+	 chFDsvchwhuC0v+hsGRrLA3XK2tDplpXQDTreXKYP74D7Ev16OirPizrfPzFh9TRGzGjD
+	 PvCiKCm1SpNm/F2sSjPTpAOx7DlsPhIJoMM0b6fuTI5DdeMxdNhqqEhW2eacZrPcaZS5i
+	 hD0hlcn/SgBgiWOWW+F9IYlK6dNFoJ0/AFiX3YarPcLo9i78BPHETzYvgfAPBrIv3WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDykfQq3;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=SINSDX5D;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="HAnYUv/V";
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E08606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 22:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E08606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC355606A31D
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 23:01:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC355606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDykfQq3
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0634667aaso3170625ad.0
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 14:52:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797288741; x=1797893541; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RnpUH930QDa4C5wTgE4y83bXMQa8VeMPABK9pEuFrXw=;
-        b=sDykfQq3d/huZdyvPK+SIbAMcsZfZEgHEWxvkMK3EZlXzvfdku4r23sXXJ6DNu9fpt
-         zEhP/wKIW6mXjtl6ru50QaDLVxnnh0nc5gYnrb+I8SvkTZgGxrVcYoTL0L5MSJfjOLzl
-         O8k2j5pb/ReAHJhnSEVH7+UXKr7r6yoP9XNQLsV6QvqVMrJX7se4YhorQ95m+jAqLU8b
-         ZYyMCFWNRmhEVfjc23Ql9JC7L6cQe9a96ICzzfyIklVXRuGSdbK4Ayrax8dGya0RUF91
-         8Y4a9cZ9G3hChz54q9o8rxJ/FZA8phJmCO1Xo9KA9bh0YVUaGnr6XLkcJeyDebBF8C3y
-         3srw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288741; x=1797893541;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RnpUH930QDa4C5wTgE4y83bXMQa8VeMPABK9pEuFrXw=;
-        b=om5OiKxmmCg/7qe7DCtl5SPu/xrm033pS3d8DeSgffPlwjeX0g/vmNPiUGRDjs692J
-         3jUd9BsYmb6Z1zQJasTTvwicLMQhBIxVypPZotKTRh09P8QI/1VBwDFymm9OApjZDipF
-         CAp16ZADvuWD9yYv4Smz5SGm/qLUMtBch/PhstK2nvWKCP5BlAB7qkpNfAWCd5NJlIkN
-         IvORI/d+4qVyTAs6SO2pRgUY82CbDD01SDHL3HzQDLeTU0QXnzE3Iwg8UoEwL2vhDU/Y
-         DkswZ+xVyHrnx00S1bpi7fLWb9Mid1DsuS9+2L1oM5PGoVaHIXSj/uDrsG5fS9rEojDH
-         EGCw==
-X-Gm-Message-State: AB4q+uEI+hW6PpRIK4yh0hhVcyl3fbMLgZA6I5mb061Vm6jKNofPH068
-	OEFLRmlv6aTjGfsObPnvPyM4zT2Ha6DU2QIbijg+GbU+V9pXP/GOzpColWXzVg==
-X-Gm-Gg: AZFdTZcBn2ljZ1Mbvz2nOGXbbHF1HqkZqnVNesMFi/tQKXgWBliac2rY2C0+eaHLAi5
-	09RWkra8K/c2M23LnMD2ZtfzjTWOLWaUUldpYoF6LcyL9EujN2AKxglEuNnyoVg1KrAz2fKv2IR
-	Zwc3PKYzRtLchCEKG34OsySzuka1w98X0ppHK70sk7QejVa8I3Vc2Uz5RoklsF+8bXXGxn12wzF
-	mQTJl306akIyn2QCU+BMx7689q8+zssFbs3SyNSljZov0pAi/9XJQeyg/v7G1eSATh422Ds1uk1
-	vKXAr+tdIMOe6ZoyvIPmi1ErB6tQAMDaa52SY44K747oUgt/HyGxCKKmESZPcB748IWvOJYOqbN
-	jSnJjU6TRnpqjEtlsDOcXcYzCicRaLBgQIgQ6NezsZFPP//Gv6X+22QXAR/jd1AHoiTus0nwas9
-	2gEnj9psIxzC79TIQ65+n0Pz+f0gWgG+rt+IHo4QEoGj7cc+7D72EcSpCvozBatwS9fal0hBKXV
-	YgYo3bZkLrXGQLm8XC5HW2ng/KS2InMdkV33nI649mQwb3212Ov6ChG42BHRJxwkZUna/ZMEcKh
-	w4gbP+0kt4BFP8xNNUXyVBjVa92Lo4YhcVCA+3HrIOESgvAYTxMMiNgmcbXCvnQyrc/LckXLk2E
-	X5VDfE5UZ
-X-Received: by 2002:a17:903:285:b0:2e5:457d:6c20 with SMTP id d9443c01a7336-2f504129e17mr2193855ad.23.1797288740563;
-        Mon, 14 Dec 2026 14:52:20 -0800 (PST)
-Received: from [127.0.0.1] (ec2-3-42-157-140.us-west-2.compute.amazonaws.com. [3.42.157.140])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5085759e3sm601165ad.53.2026.12.14.14.52.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:52:19 -0800 (PST)
-Message-Id: <pull.2362.git.1797288737506.gitgitgadget@gmail.com>
-From: "Nils Andre via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 14 Dec 2026 22:52:17 +0000
-Subject: [PATCH] refspec: index exclusions when filtering a ref map
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=SINSDX5D;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HAnYUv/V
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.phl.internal (Postfix) with ESMTP id 111ACEC039C
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 18:01:35 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-08.internal (MEProxy); Mon, 14 Dec 2026 18:01:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797289295;
+	 x=1797375695; bh=AEne2/Wc/MLX9fjj9JlB3H4Kfmvckej5uFvl/bQWfUs=; b=
+	SINSDX5DGIIijh4IzWBDrtsqyxq+jHUBn/2Z0zfd5/Ny5s6DXq0wIDjpt0M49Qtr
+	V4REQ6Sb+KMFB8RWQ7eSmTkXCNyMGh2WBFj+5ebTUp0NEX+JIzKJm2aJ8MLnmjvy
+	WHgAE5LQf8qQ1LZwA+Uf4moah+XWd2x3o/Bd9W3YYlhOCxodWM5qvppbeQB8DHHn
+	H9hgqLtgK5tO+XJWyfWB3cIPh3px92Z3oGYzV6e6lD/Fx7mPHimOwq+NCgm211g2
+	t1x7kSxJFJKK1KNe3QGf0Kwwuy5OOkYHwSMtnWLo2dJCqVzdYVroo6QVkYEn24qh
+	qf5IZYxDRYXOy14aHCBh4w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797289295; x=
+	1797375695; bh=AEne2/Wc/MLX9fjj9JlB3H4Kfmvckej5uFvl/bQWfUs=; b=H
+	AnYUv/VNQjCC9ZC+jvItFdw1YbV6tvYdvgRMrwHEg9TpIQqOUDrrYvBIjt8wshGo
+	k5R2038OdIsovss2l94wDf32tLo5DZ2HieDdaCEaaolb+wf6YAaSePymWDMsoN6g
+	IfZ+PMS1R280PR5fZapy3hQCuv53WOpUpMgbXvTCEhJABriuSL7qWgDc6MxLBxqC
+	TUanz+JzyjT+5lxLKYXOon1HpH982YCjAD6u1ZK5jaGNUc3z2/Jm8e4yWalKNPDs
+	NJzqlq7IH9AI3vlSXYVwWp0v5NxCNMEWWm4da/1YFWQzh/JTuO1zBAixecYPr9AJ
+	4bt09LsSFwdiZi/O5nVGg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797289295; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:VLkQ/7IbzIKZN4E6hxSUSiquRwRa5dJxgChRDkspCJn+GgW
+	2OINpvQxASzUQAMkwvSwC9vzZFpj8mbV5VLWMeldUL5MQr0HYnT9hYz3shBmUtdU
+	nUO5gwqJsT0dx3RPl4ihcP0P4NlmI49/lxgUypCF9157cNpDGB+m45YMtjw7hEd4
+	ARWnFfSwrDHn5Vlvt1341u0aU0JYVznETTtClj4d3K2JKrvYnRaRheugylJlB+3/
+	u479Yoek/Db77SWuA2W5lg6SVHhzwAXMI3w0xvnHV5MLE5BQ4W/35dgOAZyzOhY+
+	ngeTxr+x3ViWKQQC2fvnf6Sgyog0zg/ESuQeItQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to,
+	user-agent;
+Message-Instance: m=1; h=sha256:mrelWSMoMgGpMZVn8eweewvBtRLGZ/4lj6QXKQK7y9E=:dc0tF8BEOpqamOH2raI9YNJcBqma6EIfdN5CR64UyNY=;
+X-ME-Sender: <xms:TnUga7cg40wQAtsMdTip9a5dlYaImUSAaD0lW1BVgWDSUBY8YrlICA>
+    <xme:TnUga06ZPp7xeixOVi3FHF1f7FVKEGMzSQEyiLaWB0533ObZ4UGFBhpDtIWvCHlkT
+    95xs8-i-7r-SobnzB_o3MZOMWGnMOPKzivUtbGroDgquo2lIPQDdng>
+X-ME-Received: <xmr:TnUga-W0Dt_XsCpBSsgrORiDOxxACVoqxsqICq_TwUmNpClZIdiX4VW1KKe3od1FiJHamQzxWAs3SDFz9pkaZx9fZLZZvNab3g>
+X-ME-Proxy-Cause: dmFkZTEbtdg/NiZlfpXqr2d23KMbfyjLuMCpdBW90uC2bbLrB1HYeSHlihXDAU2gXVom/v
+    aoziOJ2LrU/O5oaFvfRnVI9eIwERFa5mxI41ushU0oAjrwfC/6KeAKDO0nbHcPXF1TRZKm
+    ev4MZtTjUyXLIhjYvfgO+HfQ8kwd9CJuD57yrELKL85fr74O5t9nknWXWeKILVRSYjsIUo
+    Oadd3JIUufrzgcJseJ/mRKa35f2ULcfnkVYXFwIwqfb80sNF8Q9ZzCDcmF0i7aPbasU6x2
+    D1QDDGZOHjrGMPioqaTevqR9ZPX2jW0P4NTJqQHEcd1g8Fd6fr09v4uSmeaUKGSrzqR0Ca
+    OgU03U6g8Jc13gY7ayR/E0Yk3yZ7s2Yw19+m1DcbiMR975FTuOJA74aFnvueGDKOM4VuZr
+    lv/7R4Do2IEDPxXnqW+tl+A0t30jkT3sqOe+IYi3YLA1YnB9pFd57FUDJD9zwh7/Uaey75
+    H05mQrM6Nh4hQhY8wkZBnhQ8bw6MHR6pCjZxf9IyX7TXu6R5u2UcRu9xXUud5nC/xMmfOY
+    rpAyL2YaJj9ztaeZi5Pnm+cfDQ9iC3eh73xyorV8oD94094usjL0W+xTg2UMo9A+cGJsOl
+    n30YmZdznGfBqhmyf3z4COVfpZJ63/e/8igLmRLhoY3naaysqjCDzBxG1aNg
+X-ME-Proxy: <xmx:TnUgaz4z0mx3AtW_EEEwkuF0mG8SpKZ0Tqo6xQmOlidD7Hm79u6Q9A>
+    <xmx:TnUga5pUJ5fqu9d_56vB8_MiY2j0VJ_ae0g8IPrksOLoe-T8jlSmRg>
+    <xmx:TnUga2mA6coNIPv1UPREvu28QD5ZIZUH2rbJdBxvjfusql1g5ofpiA>
+    <xmx:TnUga1N5nqtl2NnKFg6MsBYKn13tpFnxV-CPUearfD--7qjbLqvx8w>
+    <xmx:T3Uga1bQUGDLw2WqnKPH7CNWLStPa5Uf4KYp3H_PHSM4afI8tccMOkDl>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 18:01:34 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Philipp =?utf-8?Q?L=C3=BCtje?= <tech@philflow.io>, Patrick Steinhardt
+ <ps@pks.im>
+Cc: git@vger.kernel.org,  Derrick Stolee <stolee@gmail.com>,  Taylor Blau
+ <me@ttaylorr.com>
+Subject: Re: [PATCH] commit-graph: do not expire graphs after a failed write
+In-Reply-To: <20261211170654.2433303-1-tech@philflow.io> ("Philipp
+ =?utf-8?Q?L=C3=BCtje=22's?=
+	message of "Fri, 11 Dec 2026 18:06:54 +0100")
+References: <20261211170654.2433303-1-tech@philflow.io>
+Date: Tue, 15 Dec 2026 08:01:33 +0900
+Message-ID: <xmqqld5r5uwi.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,404 +129,105 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Nils Andre <nils@nilsand.re>,
-    Nils Andre <nils@nilsand.re>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Nils Andre <nils@nilsand.re>
+Philipp Lütje <tech@philflow.io> writes:
 
-A lazy fetch passes one refspec per object to "git fetch --stdin".
-For each entry in the ref map, apply_negative_refspecs() scans the
-entire list looking for negative refspecs. With N object IDs this tests
-the negative bit N squared times even though none of the items can
-exclude a ref.
+> Since 8d84097f96 (commit-graph: expire commit-graph files, 2019-06-18),
+> write_commit_graph() calls mark_commit_graphs() and
+> expire_commit_graphs() even when write_commit_graph_file() failed.
+> The expiry deletes old ".graph" files that are not listed in
+> commit_graph_filenames_after[], but that list is only complete after a
+> successful write.
 
-Collect the exclusions once and return the map unchanged if there
-are none. An early return alone would leave the quadratic scan in
-place as soon as the caller adds a single exclusion. Look up exact
-exclusions in a strset that borrows the parsed names, and group
-wildcard exclusions by the lengths of their literal prefixes and
-suffixes.
+Good catch.
 
-Each negative pattern has one '*'. Among patterns with three bytes
-before the '*' and two after it, only 'abc*yz' can match 'abcdefxyz'.
-Binary search each group using the corresponding slices of the name.
-Reject groups whose literals would overlap, but allow '*' to match
-an empty string, just as match_refname_with_pattern() does.
+split_graph_merge_strategy() allocates commit_graph_filenames_after[]
+with CALLOC_ARRAY() and copies entries from the corresponding _before[]
+array only up to the number of layers being kept.  When no existing
+layer is merged, the final slot for the new top layer stays NULL until
+write_commit_graph_file() renames the base graph and finalizes the new
+layer's hash.  If write_commit_graph_file() returns -1 before that,
+expire_commit_graphs() compares any unmatched ".graph" file against that
+NULL slot and segfaults in strcmp().
 
-This avoids constructing and hashing a temporary string for each pair
-of lengths. If every pattern has different lengths we still visit
-every group. Only the temporary array is sorted, preserving the order
-of the surviving refs in FETCH_HEAD.
+> ... Since the process dies, its tempfiles are
+> never cleaned up. "commit-graph-chain.lock" stays behind and every
+> later split write dies on it; with fetch.writeCommitGraph that is every
+> later "git fetch", until someone removes the lock by hand. We ran into
+> this on a Forgejo server, which always fetches with
+> fetch.writeCommitGraph=true. There the rename most likely failed with
+> ENOENT because a concurrent fetch into the same repository had already
+> moved the single-file graph into the chain.
 
-Keep the original scan for maps of at most eight refs. Building the
-index for one ref and 20000 exact exclusions increased a local fetch
-from 5.2 to 7.5 ms. Eight is a compromise: pattern matching starts to
-benefit sooner than exact matching. With 20000 exact exclusions and
-16 or 32 refs the index can still cost about 1 ms more than a scan.
+Interesting.  This is surprisingly clearly written for a patch from
+somebody we have never heard from on this list so far.  It is a tad on
+the overly verbose side, though.
 
-Elapsed seconds from t/perf/p5553 on Linux (best of three):
+Because sigchain_push_common() in sigchain.c only registers signal
+cleanup for SIGINT, SIGHUP, SIGTERM, SIGQUIT, and SIGPIPE, dying on
+SIGSEGV bypasses both signal and atexit() tempfile cleanup, leaving
+commit-graph-chain.lock and the temporary graph layer on disk.  With the
+early jump to cleanup, a normal exit runs atexit() and removes the
+lockfile and temporary file as expected.  But not strcmp(NULL, _).
 
-  Fetch                                  before   after
-  40000 object IDs                         0.66    0.04
-  40000 object IDs, one exclusion          0.66    0.04
-  20000 refs, two wildcard exclusions      0.05    0.06
-  20000 refs, 10000 exact exclusions       0.38    0.05
-  20000 refs, 1000 trailing wildcards      0.14    0.04
-  20000 refs, 1000 leading wildcards       0.23    0.06
-  20000 refs, 400 distinct length pairs    0.10    0.08
+> +	/*
+> +	 * After a failed write the "after" state describes a chain that
+> +	 * was never completed, and its final slot may still be NULL.
+> +	 * Expiring against it could delete layers that are still in use.
+> +	 */
+> +	if (res)
+> +		goto cleanup;
+> +
 
-The two-pattern row differs by one timer tick. In 25 alternating runs
-of a separate 20000-ref fixture with the same two patterns, the median
-was 79.4 ms before and 79.7 ms after this change.
+Skipping mark_commit_graphs() and expire_commit_graphs() here also
+covers the two non-crashing failure cases, (1) when layers were planned
+to be merged (so no slot is NULL, yet the on-disk commit-graph-chain was
+never updated to stop referencing them), and (2) when a non-split write
+fails (where expire_commit_graphs() would otherwise unlink
+commit-graph-chain).
 
-Signed-off-by: Nils Andre <nils@nilsand.re>
----
-    refspec: index exclusions when filtering a ref map
+> @@ -2732,9 +2740,15 @@ int write_commit_graph(struct odb_source *source,
+>  		free(ctx.commit_graph_filenames_before[i]);
+>  	free(ctx.commit_graph_filenames_before);
+>  
+> -	for (i = 0; i < ctx.num_commit_graphs_after; i++) {
+> -		free(ctx.commit_graph_filenames_after[i]);
+> -		free(ctx.commit_graph_hash_after[i]);
+> +	/*
+> +	 * Without --split, num_commit_graphs_after is 1 but the arrays are
+> +	 * never allocated; on success expire_commit_graphs() resets it to 0.
+> +	 */
+> +	if (ctx.commit_graph_filenames_after) {
+> +		for (i = 0; i < ctx.num_commit_graphs_after; i++) {
+> +			free(ctx.commit_graph_filenames_after[i]);
+> +			free(ctx.commit_graph_hash_after[i]);
+> +		}
+>  	}
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2362%2FNilsIrl%2Frefspec%2Ffilter-negative-batches-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2362/NilsIrl/refspec/filter-negative-batches-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2362
+In non-split mode, write_commit_graph() sets num_commit_graphs_after to
+1 only to cause write_commit_graph_file() to write 0 base graphs into
+the file header.  Previously expire_commit_graphs() reset that count to
+0, masking the fact that neither commit_graph_filenames_after[] nor
+commit_graph_hash_after[] is allocated.
 
- refspec.c                         | 140 +++++++++++++++++++++++++++++-
- t/perf/p5553-fetch-refspecs.sh    |  81 +++++++++++++++++
- t/t5582-fetch-negative-refspec.sh |  56 ++++++++++++
- 3 files changed, 275 insertions(+), 2 deletions(-)
- create mode 100755 t/perf/p5553-fetch-refspecs.sh
+Because split_graph_merge_strategy() always allocates both arrays
+together and nothing else does, using the null-ness of these arrays
+as the if() condition makes sense.
 
-diff --git a/refspec.c b/refspec.c
-index 7cb479983b..ad8c100525 100644
---- a/refspec.c
-+++ b/refspec.c
-@@ -5,6 +5,7 @@
- #include "hash.h"
- #include "hex.h"
- #include "string-list.h"
-+#include "strmap.h"
- #include "strvec.h"
- #include "refs.h"
- #include "refspec.h"
-@@ -468,21 +469,156 @@ int refspec_find_match(struct refspec *rs, struct refspec_item *query)
- 	return -1;
- }
- 
-+struct negative_pattern {
-+	const char *prefix, *suffix;
-+	size_t prefix_len, suffix_len;
-+	/* Only the first pattern in a group needs its size. */
-+	size_t group_size;
-+};
-+
-+struct negative_refspecs {
-+	struct strset exact;
-+	struct negative_pattern *patterns;
-+	size_t nr;
-+};
-+
-+static int cmp_negative_pattern(const void *va, const void *vb)
-+{
-+	const struct negative_pattern *a = va, *b = vb;
-+	int cmp;
-+
-+	if (a->prefix_len != b->prefix_len)
-+		return a->prefix_len < b->prefix_len ? -1 : 1;
-+	if (a->suffix_len != b->suffix_len)
-+		return a->suffix_len < b->suffix_len ? -1 : 1;
-+	cmp = memcmp(a->prefix, b->prefix, a->prefix_len);
-+	if (cmp)
-+		return cmp;
-+	return memcmp(a->suffix, b->suffix, a->suffix_len);
-+}
-+
-+/*
-+ * A negative pattern has one '*'. Among patterns with the same prefix
-+ * and suffix lengths, only one pair of literals can match a given name.
-+ * Look up that pair directly, without copying any part of the name.
-+ */
-+static bool negative_refspecs_match(struct negative_refspecs *neg,
-+				    const char *name)
-+{
-+	const struct negative_pattern *patterns = neg->patterns;
-+	size_t len;
-+
-+	if (!strset_empty(&neg->exact) && strset_contains(&neg->exact, name))
-+		return true;
-+	if (!neg->nr)
-+		return false;
-+
-+	len = strlen(name);
-+	for (size_t i = 0; i < neg->nr; i += patterns[i].group_size) {
-+		struct negative_pattern key = patterns[i];
-+
-+		/* '*' can match nothing, but the literals cannot overlap. */
-+		if (key.prefix_len + key.suffix_len > len)
-+			continue;
-+		key.prefix = name;
-+		key.suffix = name + len - key.suffix_len;
-+		if (bsearch(&key, &patterns[i], key.group_size,
-+			    sizeof(*patterns), cmp_negative_pattern))
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void negative_refspecs_init(struct negative_refspecs *neg,
-+				   const struct refspec *rs)
-+{
-+	struct negative_pattern *patterns = NULL;
-+	size_t nr = 0, alloc = 0;
-+
-+	/*
-+	 * A lazy fetch may have one positive refspec per object. Collect
-+	 * exclusions once instead of scanning all refspecs for each ref.
-+	 */
-+	for (int i = 0; i < rs->nr; i++) {
-+		const struct refspec_item *item = &rs->items[i];
-+		const char *star;
-+
-+		if (!item->negative)
-+			continue;
-+		if (!item->pattern) {
-+			/* Borrow the names; the refspec outlives the index. */
-+			if (strset_empty(&neg->exact))
-+				strset_init_with_options(&neg->exact, NULL, 0);
-+			strset_add(&neg->exact, item->src);
-+			continue;
-+		}
-+
-+		star = strchr(item->src, '*');
-+		if (!star)
-+			BUG("negative pattern '%s' has no '*'", item->src);
-+		ALLOC_GROW(patterns, nr + 1, alloc);
-+		patterns[nr++] = (struct negative_pattern) {
-+			.prefix = item->src,
-+			.suffix = star + 1,
-+			.prefix_len = star - item->src,
-+			.suffix_len = strlen(star + 1),
-+		};
-+	}
-+
-+	QSORT(patterns, nr, cmp_negative_pattern);
-+	for (size_t i = 0, end; i < nr; i = end) {
-+		end = i + 1;
-+		while (end < nr &&
-+		       patterns[end].prefix_len == patterns[i].prefix_len &&
-+		       patterns[end].suffix_len == patterns[i].suffix_len)
-+			end++;
-+		patterns[i].group_size = end - i;
-+	}
-+	neg->patterns = patterns;
-+	neg->nr = nr;
-+}
-+
-+static bool should_index_negative_refspecs(const struct ref *ref)
-+{
-+	/* For a handful of refs, scanning costs less than building an index. */
-+	for (int i = 0; ref && i < 8; i++)
-+		ref = ref->next;
-+	return !!ref;
-+}
-+
- struct ref *apply_negative_refspecs(struct ref *ref_map, struct refspec *rs)
- {
-+	struct negative_refspecs neg = { .exact = STRSET_INIT };
-+	bool indexed = should_index_negative_refspecs(ref_map);
- 	struct ref **tail;
- 
-+	if (indexed) {
-+		negative_refspecs_init(&neg, rs);
-+		if (!neg.nr && strset_empty(&neg.exact))
-+			return ref_map;
-+	}
-+
- 	for (tail = &ref_map; *tail; ) {
- 		struct ref *ref = *tail;
-+		bool exclude;
- 
--		if (refname_matches_negative_refspec_item(ref->name, rs)) {
-+		if (indexed)
-+			exclude = negative_refspecs_match(&neg, ref->name);
-+		else
-+			exclude = refname_matches_negative_refspec_item(
-+				ref->name, rs);
-+
-+		if (exclude) {
- 			*tail = ref->next;
- 			free(ref->peer_ref);
- 			free(ref);
--		} else
-+		} else {
- 			tail = &ref->next;
-+		}
- 	}
- 
-+	free(neg.patterns);
-+	strset_clear(&neg.exact);
- 	return ref_map;
- }
- 
-diff --git a/t/perf/p5553-fetch-refspecs.sh b/t/perf/p5553-fetch-refspecs.sh
-new file mode 100755
-index 0000000000..4884f877f8
---- /dev/null
-+++ b/t/perf/p5553-fetch-refspecs.sh
-@@ -0,0 +1,81 @@
-+#!/bin/sh
-+
-+test_description='filtering large batches of fetch refspecs'
-+. ./perf-lib.sh
-+
-+test_perf_fresh_repo
-+
-+# Lazy fetches pass one refspec per object. Repeat a local object ID so
-+# the ref map grows without having to create or transfer more objects.
-+test_expect_success 'prepare a batch of object IDs' '
-+	test_commit base &&
-+	oid=$(git rev-parse HEAD) &&
-+	test_seq 40000 | sed "s/.*/$oid/" >oids
-+'
-+
-+test_perf 'fetch 40000 object IDs' '
-+	git fetch -q --dry-run --no-tags --stdin . <oids
-+'
-+
-+test_perf 'fetch 40000 object IDs with one exclusion' '
-+	git fetch -q --dry-run --no-tags --stdin . "^refs/heads/*" <oids
-+'
-+
-+# The exact names and trailing wildcards remove the first half of the
-+# topic branches. The leading wildcards instead match by suffix.
-+test_expect_success 'prepare a remote with 20000 refs' '
-+	branch=refs/heads/team/feature/topic/branch- &&
-+	git clone --bare --ref-format=reftable . server &&
-+	test_seq -f "create $branch%05d HEAD" 0 19999 |
-+	git -C server update-ref --stdin &&
-+	test_seq -f "^$branch%05d" 0 9999 >exact &&
-+	test_seq -f "^$branch%04d*" 0 999 >patterns &&
-+	test_seq -f "^*%04d" 0 999 >suffixes
-+'
-+
-+test_perf 'fetch one ref with 10000 exact exclusions' '
-+	git fetch -q --dry-run --no-tags --stdin server HEAD <exact
-+'
-+
-+test_perf 'fetch 20000 refs with two wildcard exclusions' '
-+	git fetch -q --dry-run --no-tags server \
-+		"refs/heads/team/*:refs/result/*" "^refs/heads/team/*0" \
-+		"^refs/heads/other/*"
-+'
-+
-+test_perf 'fetch 20000 refs with 10000 exact exclusions' '
-+	git fetch -q --dry-run --no-tags --stdin server \
-+		"refs/heads/team/*:refs/result/*" <exact
-+'
-+
-+test_perf 'fetch 20000 refs with 1000 wildcard exclusions' '
-+	git fetch -q --dry-run --no-tags --stdin server \
-+		"refs/heads/team/*:refs/result/*" <patterns
-+'
-+
-+test_perf 'fetch 20000 refs with 1000 suffix exclusions' '
-+	git fetch -q --dry-run --no-tags --stdin server \
-+		"refs/heads/team/*:refs/result/*" <suffixes
-+'
-+
-+# No two patterns share both literal lengths, and none match.
-+test_expect_success 'vary the lengths on either side of the wildcard' '
-+	prefix=x &&
-+	for i in $(test_seq 20)
-+	do
-+		suffix=y &&
-+		for j in $(test_seq 20)
-+		do
-+			echo "^$prefix*$suffix" &&
-+			suffix=${suffix}y || return 1
-+		done &&
-+		prefix=${prefix}x || return 1
-+	done >varied
-+'
-+
-+test_perf 'fetch 20000 refs with 400 different wildcard lengths' '
-+	git fetch -q --dry-run --no-tags --stdin server \
-+		"refs/heads/team/*:refs/result/*" <varied
-+'
-+
-+test_done
-diff --git a/t/t5582-fetch-negative-refspec.sh b/t/t5582-fetch-negative-refspec.sh
-index ae32f8178a..322b30ab65 100755
---- a/t/t5582-fetch-negative-refspec.sh
-+++ b/t/t5582-fetch-negative-refspec.sh
-@@ -104,6 +104,53 @@ test_expect_success "fetch with negative pattern refspec does not expand prefix"
- 	)
- '
- 
-+test_expect_success 'fetch --stdin mixes exact and wildcard exclusions' '
-+	for name in exact exact-more a/one a/keep a/two b/one b/two \
-+		prefix pre/sub/fix xy other-end
-+	do
-+		git -C one update-ref "refs/source/$name" HEAD || return 1
-+	done &&
-+	git -C three fetch --stdin ../one <<-\EOF &&
-+	^refs/source/exact
-+	refs/source/*:refs/result/*
-+	^refs/source/b/*one
-+	^refs/source/a/*two
-+	^refs/source/a/*one
-+	^refs/source/a/*two
-+	^refs/source/pre*fix
-+	^refs/source/xy*y
-+	^*-end
-+	^refs/source/exact
-+	EOF
-+	test_write_lines a/keep b/two exact-more xy >expect &&
-+	git -C three for-each-ref --format="%(refname:strip=2)" \
-+		refs/result/ >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'filtering preserves the order of FETCH_HEAD' '
-+	git -C one rev-parse main alternate >expect &&
-+	git -C three fetch --no-tags ../one refs/heads/main HEAD \
-+		refs/heads/alternate ^@ &&
-+	cut -f1 three/.git/FETCH_HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'a negative pattern can exclude a raw object ID' '
-+	oid=$(git -C one rev-parse main^) &&
-+	git -C one rev-parse main alternate >expect &&
-+	test_seq 10 | sed "s/.*/$oid/" >oids &&
-+	git -C three fetch --no-tags --stdin ../one refs/heads/main \
-+		refs/heads/alternate "^$oid*" <oids &&
-+	cut -f1 three/.git/FETCH_HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'a bare wildcard can exclude all refs' '
-+	git -C three fetch --no-tags ../one "refs/source/*:refs/none/*" "^*" &&
-+	test_must_be_empty three/.git/FETCH_HEAD
-+'
-+
- test_expect_success "fetch with negative refspec avoids duplicate conflict" '
- 	(
- 		cd one &&
-@@ -125,6 +172,15 @@ test_expect_success "fetch with negative refspec avoids duplicate conflict" '
- 	test_cmp expect actual
- '
- 
-+test_expect_success 'push matches negative patterns against destination names' '
-+	git -C one push ../three "refs/heads/dups/*:refs/result-push/*" \
-+		"^refs/result-push/b*" "^refs/heads/dups/a*" &&
-+	test_write_lines a c >expect &&
-+	git -C three for-each-ref --format="%(refname:strip=2)" \
-+		refs/result-push/ >actual &&
-+	test_cmp expect actual
-+'
-+
- test_expect_success "push --prune with negative refspec" '
- 	(
- 		cd two &&
+Having said all that, the in-flight topic ps/odb-pluggable-commit-graphs,
+specifically fab973a910 (commit-graph: derive layer info from the
+passed-in chain, 2026-12-09) at its tip, reshuffles the data structures
+quite a lot and commit_graph_filenames_before[] and _after[] arrays are
+all gone.  Do you want to review that series at
 
-base-commit: effcdde351a5f37d13f21ce6d2af9c61f156cfe6
--- 
-gitgitgadget
+  https://lore.kernel.org/r/20261209-pks-odb-pluggable-commit-graphs-v4-0-1ba9a154d865@pks.im/
+
+to help usher it forward, and if you find the series reasonable, perhaps
+then rebuild this fix on top of the series?  I have a vague hunch that
+these three issues (i.e., feeding NULL to strcmp() leading to SEGV,
+premature deletion of live '.graph' layers (in split mode) or the chain
+(in non-split mode) on write failure, and dereferencing unallocated
+_after[] arrays in the cleanup leading to SEGV) may no longer exist
+there.
