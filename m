@@ -1,86 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244415;
-	b=oQMztLHR5Rnrh43ymtaGShnhDOwvECzRK0Ttw/7efDYB6v65fB5zQB5thmYbqi4iR8+d
-	 YJXQKTOobjgeDBPG6mXrZoNnaPe6hAzz3UlUX5MCOkg0diiBCorqc+gxjEQNBwCSw7Ig3
-	 nGNJdHGXDVd8cGmMkhmlJcuXR5sno0kei4WBje2Pkb632//U7D/cRdvhOiOkOebl+EMCl
-	 oRMdvs/ocgPok78fmj0phamYVi9X5nK9kcRcI4vKfyS+hLG87CnLWpRMu7OHch5570gaV
-	 DcNgsFbrldoFiboBWd0nxD1uWWMNmUrvOA41/vIf8NGRAEGdbdTQiy1+/KoogSDtxFA==
+	t=1797244416;
+	b=Tjk1fta6GHBoHP/lR+XzfQacG4vsFfgcdF13GSL2UpfZQC0csWIlJn5/JlL9ngk9vPYZ
+	 xQbrTMo1dJd4fzcgGA2riCGiGkPUl32Org4Ml6VcRafpc4UqY4pqO0KpGvw1NuprQUgrm
+	 BF9om6Nk99UXWZP6TXSDVrSKZWvVtiHAre8kZrHRHzx6+dTexYZRj9HkpvFLC9nnymNiW
+	 5mKKazUce6EjqCAogY2J0pCovGR5ajzYf/YXY4+dbtBDBZrAkKnMvIiTMqcV+DlYv5CRW
+	 VoaXEGXa8oIV8bF8CGKVQSbziUMy6hp7bXIPata27I0zNy6A66RccwW9dgMVomWhHhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=JwlE9I1Xglh95Krqysv2lkEHpH+vbrzUw2kAtnQdgJk=;
-	b=GfkWAZ1S+nPNL+5g/1/tA0cPC2VsA6pyo5TZ3huHUdfAZTAyHPUzAD/tLioqkRlLIvvH
-	 YWkxNsoKbpAPniRV5Q4SoUzyOLJBKg2y2bj3c9tBatd1R2uLnqejoK1WbBmAoaO3hmWCm
-	 dz0SClzsCB0CQoXk1z/xlxmNAfiTPWNlpNEA+KI++t5bwUxABSx4VNIthV/j+xFyItJrj
-	 klcWcwcXnhp7gyIYjj15e9aWZpMkIPPigykqc2xG2knJ73Da6qNVgpfiz3fkg8g5njdvW
-	 0xliHIelXuITm+LQB9iFzWVTpJfIKBerXhX6IaG08F3AEPw7hdoQD4bQRdCVYBK27Ow==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=lm3ZBS5lnusVS9ArQJfVEUNuM+MpsODAyEM6igOL5Ro=;
+	b=PMhlWkxrx0OkfC26ZWJOW14/HVHgkFJ00EkIuHjJ4Semiw7/IxKcMBoihGqYpKmNFDiT
+	 SAXDF1MR+B0ZR00nQLDLchtBjFkSeMDtpsBsynI3w8o7l6sJNvZZABoNrRHxzq5ReuQRo
+	 KtpeXCmjjbcSgquo7NTCJ4V8EATa2pNQgeOQiTPFaFFfy+xxajC9KuSyLfJqijBQNQpKg
+	 z0HYzH9ujob0o95cl5BnQUkOnyVrCFbSj8CF/0ar/eSmBWQ/BFp+f0LQ0S5jT1qCzgaLW
+	 J4zvhtOZ9HDnrznAEXTQsnNN/BPibk25Vq0GVEDCA7rwX62Peq4+PPAzM7c7PsfNb2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nbcwbY/C";
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R09DDSlQ;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA59A606A32E
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA59A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93202606A338
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93202606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbcwbY/C
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1487048a91.1
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:33:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R09DDSlQ
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2761c69fbso5521071c88.0
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244414; x=1797849214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797244416; x=1797849216; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JwlE9I1Xglh95Krqysv2lkEHpH+vbrzUw2kAtnQdgJk=;
-        b=nbcwbY/C2x4VUO7ykDSwhRmRLOvOeCa0SWWMY7wP1ZWEA+Unz9wn7B7AXWs4z7t9iV
-         jXya1aJGgiFHcZDB4Plgx6+NtMJB6+pStA7OuMHD0PrYWYAa5pXPlpa2+bd9TpPM/HeL
-         m3gczj0KSxW60D7d8xFC/xKJE8blgJSMleplTxkU49rsV2vc+qjwNfvLBjw1kkB19dfX
-         1oYNVjzqT90FIblKol39tvkgWeckgcyU5zyXZ2kXbsdKD3Q2RtF38Ic/4VvMQWKqHapi
-         1ASmsNZlD0NGVkCpUp4hLBDhCdThpvV0iqsldpzFBRl1ndoJ2mo6zlV3dmwDs5/QMC0H
-         A+fA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244414; x=1797849214;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=JwlE9I1Xglh95Krqysv2lkEHpH+vbrzUw2kAtnQdgJk=;
-        b=DLAsM8xeZCv8BF9wXOfkhqqUSLYMx+ulAeEHHB99nGsj9JqcNeb7uIx+xsXEzJQV2D
-         RGao+M2irvO7VgLG18LEEkOKFwaSiu62xng41wAK6loj5UnYf+6XUX0bmSU7ZvHdiP8T
-         7GFt3b6qktfgs/SReS5zLbdIGH/9awlL4OhqU3qZT9mMl0UjLW9V5nC92scqj9gYH62Q
-         zKedeagQIu6zCI/ypiAgY46FLNHUCLBGjVozSAPtlPrX3leTrCzSMsSrg8KIKKJlk+T9
-         JpvlwLR9We4PxfvmrIm/wOQiyx+DImTTV86ae4M9Af7VTpeukSCGWVR3Xs3MXjLdmYve
-         /IXA==
-X-Gm-Message-State: AB4q+uHdt1u8d1nl6OQkFacSkdTwevXQoypIfcz/ibTC/MFn91aZ5JSb
-	NY+Qml+Lok2ArXoqQfZOiFeWSzszFTUFNP39CD3Ip/W0QrXbcGbM8RD21sNJjQ==
-X-Gm-Gg: AZFdTZd0Vll0yISPriyYejdeOEUi0vJXRKuCs5TGYbGek/DU10p4nmZthL5e47Q52m1
-	1ZQnCFrVWy+nokhpW7DgQV0fR47K49jtNygYpPOOQ/5GuSmdcggQ1TAhe+r9/xbJV7lbVx8yQrB
-	fpTHo9sEReILgSzIo4evllQBzsaC61qdgBIqi4GP2gSd+b73IbYGzGk8cWksZHxthYGx5pAUXag
-	Bb2sdEjaCD/BmFUmKVoTg6v1su7g2xzg37wTmtXWeiRMMtiGNEqAOmDmb4uLMZfOFRA7YadxxB0
-	yo3NOuROnM1z8grN7t8G57eXzNA6Ljrsf3I02To8ld0D+fmK3C2PU2AJsesWQcyV7MkpoMLTOtJ
-	a80aa33OyEYEvQXTI967csvWSfOtiqv/arBk/DQ10Fhmc7M5H4OTLSbZ5qIKKy9JKPR52LOhQ6/
-	lpDusdxQuH5xu/46nkFJLkWd658+tWFAiY9DzOwl3ZCpjba78gJOTf7GpAvTrytDJ7h1/udu7JT
-	qf90G28f71jOKrEBvGQml/yD7X9vMabZrEPkIn8rEJ6UjYvd+yXvc+fLzWeiwN48zM7WMf3R1V9
-	fzaepGgoxjxgZ5BD/dPSC9NSCpFAyRo+
-X-Received: by 2002:a17:90b:5547:b0:3b5:c654:bd84 with SMTP id 98e67ed59e1d1-3b8ea02603bmr4111886a91.60.1797244414261;
-        Mon, 14 Dec 2026 02:33:34 -0800 (PST)
+        bh=lm3ZBS5lnusVS9ArQJfVEUNuM+MpsODAyEM6igOL5Ro=;
+        b=R09DDSlQddjGyMUUJRfG1Fo0jzMMSCt4Jvv1RmRXXmxq5v8BLdo0nrmgTZPHShxo1G
+         6aCwOBZnMTVW7JhnU01APCiD0iTDnspxag4iJMfHClO+x4+mbd7tyFqlXzU8PzcE+lru
+         9bAosuHG/EPtzQaJewB4NCH7lWm1V9zxgnChdyVUJmQFdTSvwnT2oMfgfM2kyp5hNyhi
+         iOO382wrBP2xsV5ujfPo/f60RhweRLNCdOdV38h+MCIMj5KwPTxKJAUtTg4p17EkOagt
+         DkVKHy5oaYlR6tr6HOS6I4PT3I/n2TgLFCzvGV97dYRF2K9ULw1G15YcDOShjPnp8xy+
+         XwJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244416; x=1797849216;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lm3ZBS5lnusVS9ArQJfVEUNuM+MpsODAyEM6igOL5Ro=;
+        b=fENm/pyfIiPie8R2fa0butoX9EdtRtXeFTtrjXlLnYfbWD4936SCXhN9tjaelenGQN
+         X4vQAhbQVaBMy4C8SUBVIWw1ZRglj1ThiM7IWcDoEKbTcAjPcDcWev9tUQCQ5kgw54tU
+         Xad2xWdRnFO2MJlCkH3IqNfkZEgpYBHcQj7xWJRewj2oY/ghTUapghd+Q6qFyXiDsrsb
+         LK5nBjPQqNSYlvb0CNtyRC/6i9NNTmYhOhvd0IQarebzj0EAjMMxx8aXNFryqWhjxPEN
+         nS5pUTk9or3R3G6C3StaUL36Wd8jP/KUJ4CboQXHsrsjFmj9Vna5n+E4j0mWYez/rOES
+         nTCw==
+X-Gm-Message-State: APuU4Z+xayWxf3docUv8OuwkeDTjte+MuX4I6oPC5JF53ynGfgUDI4M2
+	aSfymVS8bNjJDjeW5T8+NYCOR6poJZJGguVlcByz8dBbj/NkXJtGPzG0cP8utw==
+X-Gm-Gg: AZFdTZfja9G8NmFhhvLSZKvz5gCSSJJ77b/cVB2BBVCIrQIuDJ3r3MMQvUzQE1YJUfo
+	Uweu/Ho3mcpXzjuJhLHmdCVbwh7u+Grqn2pkn0vVfibMiSgmHPHC9nExIBB1QhPOxXLwmySzex+
+	lkSCOhNWw8bR1pysjoDbo6vc46Sb2wUFWxRm7H9WSWjF4eUdLaphA63l1MZBm5K5cYnkORPI8Rn
+	SgqfaweWuvQ9ECf3asgY4Vdd/i3vZYA41ZgsGwNbA8C+Zyzwid11gTZ+Bag3yRYFWwwH9IZ1dmD
+	XyHfyvxns7tZoHWp/2LmvhrxMplkJDkWUU51ZOEVgMKHWoRibnT0zb4xM7/LoefcUbMLntUe9+H
+	GcpaUgWNRLIMBTWTWh0w+HkaMfM7wNfYcCd+pqSsWN+GaHuXPYYeEW1IgJFuE0UZ3NIzYPsx0g6
+	Xs6771gPt4Ue46R59eFzi5dAOfIo7zze3/+pN86eIEwwEMFJ7uZIYNDnswI2s6xlLHjXTMeTIBm
+	TX2jyG5HGX/JpCQlPC3U0C8lSA90t0uqiP2PsyNIPvdoZUbTqK1f5HuOxbzNlYir9NkJEwIQu/s
+	8xRKkx2lpn+djO/0C7VqgJn0Mm2g9VNh28eirsfc7PuMTrpGBigd
+X-Received: by 2002:a05:701a:6999:20b0:1b2:48db:23dd with SMTP id a92af1059eb24-1b621baeef3mr5326808c88.16.1797244415506;
+        Mon, 14 Dec 2026 02:33:35 -0800 (PST)
 Received: from [127.0.0.1] ([52.157.33.41])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4c2b03sm17659495a91.8.2026.12.14.02.33.33
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm20960198c88.10.2026.12.14.02.33.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:33:33 -0800 (PST)
-Message-Id: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
+        Mon, 14 Dec 2026 02:33:35 -0800 (PST)
+Message-Id: <ceb84834f55a11532a52fd4387ccda5f06a05894.1797244413.git.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
+References: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 14 Dec 2026 10:33:29 +0000
-Subject: [PATCH 0/3] tree-walk-pathlen: follow-up cleanups from v4 review
+Date: Mon, 14 Dec 2026 10:33:30 +0000
+Subject: [PATCH 1/3] grep: keep name_base_len as size_t
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -97,33 +100,49 @@ To: git@vger.kernel.org
 Cc: Kristofer Karlsson <krka@spotify.com>,
     Harald Nordgren <haraldnordgren@gmail.com>,
     Elia Pinto <gitter.spiros@gmail.com>,
+    Alessio Attilio <attilio.alessio@protonmail.com>,
     Alessio Attilio <attilio.alessio@protonmail.com>
 
-Follow-up patches addressing the remaining minor review suggestions on
-aa/tree-walk-pathlen (currently in next):
+From: Alessio Attilio <attilio.alessio@protonmail.com>
 
- * Widen name_base_len to size_t in grep_tree() and grep_cache() in
-   builtin/grep.c.
- * Add a test in t/t1450-fsck.sh verifying that negative fsck.largePathname
-   limits (e.g. warn:-1) are rejected.
- * Clarify the NAME_MAX phrasing in Documentation/gitdatamodel.adoc.
+In grep_tree() and grep_cache(), name_base_len holds the length of
+repo->submodule_prefix (a strbuf length) and is later passed to
+strbuf_setlen(&name, name_base_len).
 
-Based on aa/tree-walk-pathlen (40adc362c9, integrated in next).
+Because grep_submodule() initializes submodule_prefix from the
+submodule's path in the superproject tree, a submodule nested under a
+directory of 2^31 bytes or more would truncate name_base_len to a
+negative int and hit BUG("strbuf_setlen() beyond buffer").
 
-Alessio Attilio (3):
-  grep: keep name_base_len as size_t
-  t1450: test rejection of negative largePathname limit
-  gitdatamodel: clarify Linux NAME_MAX limit phrasing
+Store name_base_len as size_t to match strbuf's length type.
 
- Documentation/gitdatamodel.adoc |  5 +++--
- builtin/grep.c                  |  4 ++--
- t/t1450-fsck.sh                 | 10 ++++++++++
- 3 files changed, 15 insertions(+), 4 deletions(-)
+Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+---
+ builtin/grep.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-base-commit: 40adc362c9c91857e272561ba117e48d9f926c33
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2523%2Faattilio%2Ftopic%2Ftree-walk-pathlen-followup-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2523/aattilio/topic/tree-walk-pathlen-followup-v1
-Pull-Request: https://github.com/git/git/pull/2523
+diff --git a/builtin/grep.c b/builtin/grep.c
+index 765438f444..b89e124c02 100644
+--- a/builtin/grep.c
++++ b/builtin/grep.c
+@@ -537,7 +537,7 @@ static int grep_cache(struct grep_opt *opt,
+ 	int hit = 0;
+ 	int nr;
+ 	struct strbuf name = STRBUF_INIT;
+-	int name_base_len = 0;
++	size_t name_base_len = 0;
+ 	if (repo->submodule_prefix) {
+ 		name_base_len = strlen(repo->submodule_prefix);
+ 		strbuf_addstr(&name, repo->submodule_prefix);
+@@ -620,7 +620,7 @@ static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
+ 	struct name_entry entry;
+ 	size_t old_baselen = base->len;
+ 	struct strbuf name = STRBUF_INIT;
+-	int name_base_len = 0;
++	size_t name_base_len = 0;
+ 	if (repo->submodule_prefix) {
+ 		strbuf_addstr(&name, repo->submodule_prefix);
+ 		name_base_len = name.len;
 -- 
 gitgitgadget
+
