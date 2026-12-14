@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243938;
-	b=D4ZQadlSyUya2/iIdEtTJhbjqPu5sCw87ozNYqP0NOYOq0/UhUieBjH4OF+8XJIpOoIq
-	 KKDuWOCcXaCNzGkiOe9XZ6iJgUY2Vq5GTczMvxJ8g5edmX6cuKChvYMHUv9VHbVyvtfQw
-	 vGaDwwDXgqY79vy+DIOZ1t82vnmqRyn4C6AI27VB+dNxoAqtCw8MpGh2Tp+eSAhmya8QA
-	 rRsaBjyrkjEZGQPC1zXY31NGuXFX1Cle3GW1+h3u8C9neDqzGkF+/vR0aput7c4/Ip/0s
-	 C66DnI2INHzwVdR62fqjOl/EW7yKMH4Pnx3RogvySjM1YQp96HIeLYngBxPhjKceLbw==
+	t=1797243939;
+	b=bGPbLBHz7yLpb+6AZKlNMFQyLQVlAsyHwkD3ZP1mDo3MEdRZkuoyrKk8urtznQjVzIZC
+	 pRqxWDm34rxVdjg+/1E1vbAS2WsknWOhS4pjPuuuXysG41OyBLh0RpqjQtzK6HGRc+Ic1
+	 Q3nnBWHvYRpdwZ4VVB8hmnnw/RojQNXTsoOdUuBN9YwYNsGrWeY4KdIH7rv2hXnrAOEGg
+	 E3O8OxpOYqRqEyw0eu0RwV5U6sjFIOMFDBYmD8ZseERuPPiz/x7e7oTmFqbv/4GwLnfTY
+	 oXUCfoDQRgKKjbdE97FEqGf0zfZEg2YJk8Q7Xkpy6re0d4Lbm4ahyyD4rNTLN6L19Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=03agJdlFH7Xb1isndOSaqXoqY5X58rg2iWw7+eXmtu8=;
-	b=Xrmq04pWP7T7iB3SwY5Pq9lOU4pQQ+7mbkiYT6I90OKgZG1Sct8dwFk5oK9DerbQZ/xu
-	 NRpr3IH3ZLRFygEWx2vXp7+ZNICkU5QZEx4n2xxnhXZUbCGlCDl8VuF5M1omWYBGnrIpJ
-	 DsVyWF/gLVU9nm1ILdbT4vJLK6LenPgOY1xxG9klAeP/ZLx3i4E8OZc9TNMacCz+ybhDG
-	 glYN3APNiuQfjvvl4pHUIXMmfZGGDejN+4J5JmLy9Jtz4nk7+/VWcr4BHAF3ot8KzFzaA
-	 CtLKw4gznceY+OujJ1UqaTJeBieJFI51bOivRh9PwRi8uOSte56E8dBAIZrYCPAmNwg==
+	bh=cijge1BfF8609Cc7bV0TlQDzrJtmzW8hFt+2n5GNXsE=;
+	b=4KmgseOL4k4T5ZH3jSF9NYfGBmlyg1I+D20TFfc4Z7fhO0cOVcmLjrB8RNTa9PJvcon9
+	 eaa9EcTWSfqL40d29USPcB7T08G0Yc7YOf5qhWJ+mkIcMify6UXSFGdrkBiMJbMV/XTMJ
+	 yKy5jrLXsz8I/hsPY4oE6LkkjfmpSr7SyiGuf9LN/9HTxk5pz/0edJzWKLkBX66y9ZLlp
+	 2FHOF3VovRS9CXUyBgwy6SDGk5XkqQRDjzKvc4UrW+qMso346H51DsS0/xOKGbQ/DtPAh
+	 jqOF/blLLi3oOny6elbDzLDzgfT5G4bLWmqZCDVtZjQFecayx9f3Z4HB1TV2srmxMqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPPPgEvr;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf77gjgW;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0D9606A31D
-	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0D9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131EC606A32F
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 10:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 131EC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPPPgEvr
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso1491601a91.3
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:25:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf77gjgW
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0213202fdso17472405ad.3
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 02:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243937; x=1797848737; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797243938; x=1797848738; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=03agJdlFH7Xb1isndOSaqXoqY5X58rg2iWw7+eXmtu8=;
-        b=YPPPgEvr/4+tP6lbpRdOVDHRigdZXzBSYQ+6lBnO16Rei7sCyZHwRhy5s5IwOis3IZ
-         B/ZnT8Nm6zPdN285veaL3yvao6UKAurHgMeEVDYHuUnd6f8yf8xrwchWeiuQcSxD/33S
-         mMFNWGe9xTczj4G5bDBZtHv1mF9TP5cKfekRBatP+wAdQMjN51/cVe1UWmRNavKD37ne
-         m4wB+1ULCZE89jE5z2nWrfXMh/5T4Nouo0mZaaKDnLcIQqoXBhevq6lL0H454syqQoAY
-         vUewOpG3whe9L9wVMLm66Lw6pBdvxvK6bw7KluzlBJvkx6Gzc1SJIJPAGQNfTwSvf39u
-         LNnA==
+        bh=cijge1BfF8609Cc7bV0TlQDzrJtmzW8hFt+2n5GNXsE=;
+        b=Pf77gjgWsVCeMau+s/r3hDtVwCNaR3FhHU8VnoKINPrHQm9ez3w/eCMc+zS2adUoun
+         yGBUyX5BuOuhaNIwtlpvmCO08RQ0wlmd6mDGtVRcPsi+B2GqZsaeV6ydv/KQUWYUYzox
+         hp28MwOwKoXyjs2bbeRpqynuFODTsaD/5lC5yDPYxEPvSyKZU4D4fKskWarxjGhmGn3Z
+         Yxaxuqj5tLuoRM9vN45LiyLicp/rM8j/LCXsTK/okOp3OHx7CMbC40FUFMo29YZ/oHez
+         dAN8H3RkzNUcuzE1OqiM2nlIHNzqqVjzt2+HMA162OliHSgm5E2CFyaLWHggopA05WBT
+         d1Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243937; x=1797848737;
+        d=1e100.net; s=20260707; t=1797243938; x=1797848738;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=03agJdlFH7Xb1isndOSaqXoqY5X58rg2iWw7+eXmtu8=;
-        b=VJNe23xy3ig+O3LLiY5o/eVgdxeQIz3MKVSL0S1w6bWjuyfpYC5KUS6EZY7FyHn2CI
-         1EPhDI3N5ZAlZSzTwHGZ+Nu4PfM/UCv0ExQQ0BV0A+jGVwZrdY6od0k/8Vd7kg3AIKB5
-         V61Awr/6AfmLtYe/xoM4NahrvNF2xRcMtPozIaV1qZYAfQDFqJuxDe3ZkIndghfmK5dX
-         sUH3YTf0wF8qxRvsi0wuu0nQHe9h3L2e9dkcd9QIYVOC/NlIUaxaxeuioPJq9I61N+dW
-         3t0cFnfomu5bvjfa0cl34b0vKt0JkgZ0iz90ZYiwuiPgzO6OLunvxFA/soS+4VfcijC+
-         5mGw==
-X-Gm-Message-State: AB4q+uGuBul6BUqzqXNPXGPUSdBRg9JbEb4HP6luG8fDLGG7fiP5lGCh
-	Ir1RO1Lu7YLW29skY/nEhZG7b+zj7bANDi+y38ZrUsHZWtGYwXwbUTMi2VhG9YQt
-X-Gm-Gg: AZFdTZen1koxnB5Hh2JDkgqCidgv0F9uRxQ96zBl64YgGOrKDJpBoTYXfd9Zzfhf9nc
-	jHqRucn9oznBApsMA6XdoROEfjs9cnuEAncr1bWQlPupqY4Kxlc/dX8YqSYyZytUD/Pzx3viUs6
-	A2l+a63uUIVCzS0SwOqX76FMKVkkeuWSWd4jZDip0MduNbSOZy9sMMd8HXZTRUCVx6uEh6uV4cZ
-	AGOhIArbN/YjCEMbvJz1Asmgp95YwP0kWWgTZkgPTBXFHL+qX737X8yPnDfj7YTQU1d6uBcNixJ
-	flzjFsh1L4XfSsf9MDwgqqnDILra3yxvTs5yqqnqYh5q4JGuNybwuPXCC0YU1Ykd2sb5IMLN0/3
-	z/9TCLwvTL44jq9GOZlcLLgEyaUQSqoTuhx7gHDIfN1LtE3atSeOl55prSiIOf8y+CZCkyDY/+c
-	Wl/oBIM6vI1K7pl8cN6xfQp6SyEQi3f9G2lfX+fh+0RCxcVoL1gngdZLrWQQAJdful6hlQaQQC2
-	w2aw6x07gnAbPsE0QOLUBZDdlKEP700MQzyTlkNYjt3D4X4woWfDOP7AEc5JerjDDS/ibOz24LS
-	c9JYIwWyztS3stXqJb3E4EzHadumfkaC
-X-Received: by 2002:a17:90b:3fcf:b0:3b8:adaf:261f with SMTP id 98e67ed59e1d1-3b8e9d2d277mr4315945a91.2.1797243937020;
-        Mon, 14 Dec 2026 02:25:37 -0800 (PST)
+        bh=cijge1BfF8609Cc7bV0TlQDzrJtmzW8hFt+2n5GNXsE=;
+        b=PY+ofDpub+M4OKzFdHNQWKxYvKqoGGIiL2tqMzRhUjqN0N3yg66BsiHD0HqX5g2Nj/
+         6vCdQBUlOTQoe7lZUviOWxemZjqG5LH9c7v+MBqO8iMKpEg+yLepennC6OoAUE4z6PIe
+         dU39exYII6RPAlXrfNix718THG9DgxjKnawnEkr8RydwP639H2IvHEYC7v8o0/0PuZje
+         34M8vdiRr9pkhhIIcy3q8sD5QEGGurORNzcpSLU1TZpwRkbXmxBSaRcGz6bCqI75f8m1
+         5pRXlpMHgPxRShESFYt9CDf5CVF407sKkkO9gq5DHc1rjWeq/ebRTqNr9iZNTVjxj7nS
+         Mx7w==
+X-Gm-Message-State: AB4q+uFlXDY7Vo2xLAb9zpGnyCnXkmFqnbzOKWFEELqbtu/dXCAzRTTN
+	SuyoQ/CLR5hkiqhyZwV6cMUc7wHTf5OEboy7+2AqSvPM6Y5owQJkx355usNaVpt5
+X-Gm-Gg: AZFdTZeJ0O3lApPYA3S1CljRGjepBj0VttjqU9D4jIL12Ry2VByGi9PK4vU+zVmdS6p
+	NbGeX31TyN6TxkpHXClGMEy2AdAva4pllY9qWP1kLB9Q6R90WfGWNerHr0OuNkjTbb/6iT0Q85K
+	XIke4Zfh/O3ioz8ihjFQo1INSiYGVUUJ/pv8CFPrgeQvkSn2tTVAchJVA/U7/5FIGyXfnX5r3TB
+	sB0JQTh2s+POmEv2+hIjBz/yx2ejxOdJ2navuu40o7XXwqTVVBUo/UuZ3K9UKgZ4lh+fQpceEwp
+	02NaR/Mcs7hmoBz9LIfO0oOT0b6NHs7JviLRiTejVGpbWv0BFnGgFz4GaSG8IUwN/5IH7F1kUrT
+	m2DWim0RChcBD4NwOM1GrOmluGSUqs71sdtILgnqak8RmL3gBkyVCPQH8bY+g4L4B9EUAULlu56
+	nKIUuXEP3zPj8JL9MTlY0FjgnBbofzCnz/Tj8nPLEiGdKLspXIBnyLCbX9+jshh+wxD1VnRyAwb
+	i5xsZE6Pn7zW95+PAXmba9Pj/hwjCqVPEeBbYBA33scSIATeKJnFR/uCJwhG/PF6I4lP1UduqIK
+	6zUldAtKAKxcMcFNaNk6WvmOUIg2E9on
+X-Received: by 2002:a17:902:ecc9:b0:2e9:4b65:369f with SMTP id d9443c01a7336-2f49f5a03c6mr52600205ad.34.1797243938302;
+        Mon, 14 Dec 2026 02:25:38 -0800 (PST)
 Received: from [127.0.0.1] ([52.190.141.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf34407csm16784548a91.4.2026.12.14.02.25.35
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b65fsm39607395ad.20.2026.12.14.02.25.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:25:36 -0800 (PST)
-Message-Id: <7466346f53b3f12095b8bb5f41a3fdff14e754f1.1797243932.git.gitgitgadget@gmail.com>
+        Mon, 14 Dec 2026 02:25:37 -0800 (PST)
+Message-Id: <cd4c0314a4397a04e5e17cc2190e539600230b8b.1797243932.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
 References: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
 From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 14 Dec 2026 10:25:30 +0000
-Subject: [PATCH 2/4] submodule: extract get_gitmodules_section_for_path()
- helper
+Date: Mon, 14 Dec 2026 10:25:31 +0000
+Subject: [PATCH 3/4] submodule: add remove_path_from_gitmodules_in_index()
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -103,71 +102,135 @@ Cc: Alessio Attilio <attilio.alessio@protonmail.com>,
 
 From: Alessio Attilio <attilio.alessio@protonmail.com>
 
-Extract the unmerged check, submodule path lookup, and
-"submodule.<name>" section formatting from remove_path_from_gitmodules()
-into a get_gitmodules_section_for_path() helper.
+remove_path_from_gitmodules() edits .gitmodules directly in the
+working tree, which makes it unsuitable for operations like '--cached'
+that must leave working tree files alone.
 
-This prepares for removing a submodule section from the staged
-.gitmodules blob in the index without duplicating the lookup logic.
+Add remove_path_from_gitmodules_in_index() to read the staged
+.gitmodules blob from the index, strip the submodule section in a
+temporary file under $GIT_DIR, write the updated blob to the object
+database, and update the .gitmodules index entry without touching the
+working tree.
 
 Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
 ---
- submodule.c | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ submodule.c | 81 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ submodule.h |  2 ++
+ 2 files changed, 83 insertions(+)
 
 diff --git a/submodule.c b/submodule.c
-index a74d1925aa..6feb42cbb6 100644
+index 6feb42cbb6..3d36209a8c 100644
 --- a/submodule.c
 +++ b/submodule.c
-@@ -138,6 +138,24 @@ int update_path_in_gitmodules(const char *oldpath, const char *newpath)
- 	return ret;
+@@ -32,7 +32,9 @@
+ #include "read-cache-ll.h"
+ #include "setup.h"
+ #include "advice.h"
++#include "tempfile.h"
+ #include "url.h"
++#include "write-or-die.h"
+ 
+ static int config_update_recurse_submodules = RECURSE_SUBMODULES_OFF;
+ static int initialized_fetch_ref_tips;
+@@ -181,6 +183,85 @@ int remove_path_from_gitmodules(const char *path)
+ 	return 0;
  }
  
-+static int get_gitmodules_section_for_path(struct index_state *istate,
-+					 const char *path,
-+					 struct strbuf *sect)
++/*
++ * Remove the "submodule.<name>" section from the staged .gitmodules in istate
++ * without modifying the working tree. Return 0 if updated, -1 otherwise.
++ */
++int remove_path_from_gitmodules_in_index(struct index_state *istate,
++					 const char *path)
 +{
-+	const struct submodule *submodule;
++	struct strbuf sect = STRBUF_INIT;
++	struct strbuf buf = STRBUF_INIT;
++	const struct cache_entry *ce;
++	struct cache_entry *new_ce;
++	struct tempfile *tmp;
++	enum object_type type;
++	struct object_id new_oid;
++	unsigned long size;
++	void *blob;
++	char *tmp_path;
++	int pos, ret = -1;
 +
 +	if (is_gitmodules_unmerged(istate))
 +		die(_("Cannot change unmerged .gitmodules, resolve merge conflicts first"));
 +
-+	submodule = submodule_from_path(the_repository, null_oid(the_hash_algo), path);
-+	if (!submodule || !submodule->name) {
-+		warning(_("Could not find section in .gitmodules where path=%s"), path);
++	pos = index_name_pos(istate, GITMODULES_FILE, strlen(GITMODULES_FILE));
++	if (pos < 0)
++		return -1;
++
++	if (get_gitmodules_section_for_path(istate, path, &sect) < 0)
++		return -1;
++
++	ce = istate->cache[pos];
++	blob = odb_read_object(the_repository->objects, &ce->oid, &type, &size);
++	if (!blob || type != OBJ_BLOB) {
++		free(blob);
++		strbuf_release(&sect);
 +		return -1;
 +	}
-+	strbuf_addf(sect, "submodule.%s", submodule->name);
-+	return 0;
++
++	tmp_path = repo_git_path(the_repository, "gitmodules_tmp.XXXXXX");
++	tmp = xmks_tempfile(tmp_path);
++	free(tmp_path);
++
++	if (write_in_full(get_tempfile_fd(tmp), blob, size) < 0 ||
++	    close_tempfile_gently(tmp) < 0) {
++		warning(_("Could not remove .gitmodules entry for %s"), path);
++		goto out;
++	}
++
++	if (repo_config_rename_section_in_file(the_repository,
++					       get_tempfile_path(tmp),
++					       sect.buf, NULL) < 0) {
++		warning(_("Could not remove .gitmodules entry for %s"), path);
++		goto out;
++	}
++
++	if (strbuf_read_file(&buf, get_tempfile_path(tmp), 0) < 0 ||
++	    odb_write_object(the_repository->objects, buf.buf, buf.len,
++			     OBJ_BLOB, &new_oid) < 0) {
++		warning(_("Could not remove .gitmodules entry for %s"), path);
++		goto out;
++	}
++
++	new_ce = make_empty_cache_entry(istate, strlen(GITMODULES_FILE));
++	oidcpy(&new_ce->oid, &new_oid);
++	memcpy(new_ce->name, GITMODULES_FILE, strlen(GITMODULES_FILE));
++	new_ce->ce_flags = create_ce_flags(0);
++	new_ce->ce_namelen = strlen(GITMODULES_FILE);
++	new_ce->ce_mode = ce->ce_mode;
++	if (add_index_entry(istate, new_ce, ADD_CACHE_OK_TO_REPLACE))
++		die(_("staging updated .gitmodules failed"));
++
++	ret = 0;
++out:
++	free(blob);
++	strbuf_release(&sect);
++	strbuf_release(&buf);
++	delete_tempfile(&tmp);
++	return ret;
 +}
 +
- /*
-  * Try to remove the "submodule.<name>" section from .gitmodules where the given
-  * path is configured. Return 0 only if a .gitmodules file was found, a section
-@@ -146,21 +164,13 @@ int update_path_in_gitmodules(const char *oldpath, const char *newpath)
- int remove_path_from_gitmodules(const char *path)
+ void stage_updated_gitmodules(struct index_state *istate)
  {
- 	struct strbuf sect = STRBUF_INIT;
--	const struct submodule *submodule;
- 
- 	if (!file_exists(GITMODULES_FILE)) /* Do nothing without .gitmodules */
- 		return -1;
- 
--	if (is_gitmodules_unmerged(the_repository->index))
--		die(_("Cannot change unmerged .gitmodules, resolve merge conflicts first"));
--
--	submodule = submodule_from_path(the_repository, null_oid(the_hash_algo), path);
--	if (!submodule || !submodule->name) {
--		warning(_("Could not find section in .gitmodules where path=%s"), path);
-+	if (get_gitmodules_section_for_path(the_repository->index, path, &sect) < 0)
- 		return -1;
--	}
--	strbuf_addstr(&sect, "submodule.");
--	strbuf_addstr(&sect, submodule->name);
-+
- 	if (repo_config_rename_section_in_file(the_repository, GITMODULES_FILE, sect.buf, NULL) < 0) {
- 		/* Maybe the user already did that, don't error out here */
- 		warning(_("Could not remove .gitmodules entry for %s"), path);
+ 	if (add_file_to_index(istate, GITMODULES_FILE, 0))
+diff --git a/submodule.h b/submodule.h
+index 1a465a1208..c8b84bf6dd 100644
+--- a/submodule.h
++++ b/submodule.h
+@@ -50,6 +50,8 @@ int is_writing_gitmodules_ok(void);
+ int is_staging_gitmodules_ok(struct index_state *istate);
+ int update_path_in_gitmodules(const char *oldpath, const char *newpath);
+ int remove_path_from_gitmodules(const char *path);
++int remove_path_from_gitmodules_in_index(struct index_state *istate,
++					 const char *path);
+ void stage_updated_gitmodules(struct index_state *istate);
+ void set_diffopt_flags_from_submodule_config(struct diff_options *,
+ 					     const char *path);
 -- 
 gitgitgadget
 
