@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339750;
-	b=4m7OqDy6vmRJEgC9saywNim3i4vmVtfnjxb/s5Qorxye/4zPXOM2qeJ7VRrvJcYHWw3E
-	 ce1rQdwbSBzz1iPzeutbebuRiTU2AXoeKAGCuYnoT/86FDyGR0de7XpAtx8fBeGGZtWIo
-	 8j4K3llH1MN8RSO5QNUO3VwDcKvs3pQrqZin5UsSQ+K0k8tjkqkNo5Z8BNjlsqlM1sna8
-	 49G+413ZIR2fP1DpMIHdd/7pj84AA61S4T5+WlceBPnQWCPy6EQho3W3c1efG7z98nBxi
-	 QFNcthKn6s/6eGXEkhiEj+NEvmAbfN67nlSbBWR9Xcsu30ADlC1pTqOnoLzRBD90LcQ==
+	t=1797339930;
+	b=bgwoFdzEOK5gn4rCFYA/Qcaulwf0OOBm0vH/5kuYuep2PFLhwhUdSg7e6KV0HRUKLLOs
+	 OPLpZrDvNmWzchDnoeLWSbttTaN1oQbp2327+f51I35cpCtyimEgQr1f+HZkt35K5O+A1
+	 8s9hdnmG2jXtvbgSVTVhcdk65Y35wC4xW+JTldMH/NKZjEfFMwGPhuJdDsNoWC0fA7TLV
+	 G3iHU1b2LadP0yHvwT53g0m9tASdNrP/kyVBnB3YaUhB8IGVVwsTG73dzyBxDzAwM7YRm
+	 INvWp3izvkhL78bFwRKsmugu3qOjZmyqRd/tF8Nf79BLpQHofrz9bC7UW6F83XdgMUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
-	b=j3+T6l8om2ivDoJbIFg15CFCrib7yD789+NWkofNSurqVAraJCB1IPZ5T6WixNsx8mUO
-	 42VxhClKZdCYLn9qGB6PzacVTKuOXoFHWRb321ckg8VfTUNYlG6Dq7x8s7aBzmcoRLBkv
-	 45EJ8jUXcF1gSz9xKmAhrOAWa7iXmoJMW9ISHDEp5X6MFkK8KviCTWGxeXSIK9Fv7Y8Fo
-	 pithNpQyNVROuzBwTJKGtU15wXOKm2LUc/viynghUqP0keEqukMF0LOYHEBteVEndvglm
-	 nG3WW59lbkQDsfYp3ieEI5PYyaoR1sgu6YUvtH9xktKpneEhZAEx4w4HcRVtw25aR4A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PWo36hDMunuzNn31fG1dLhOSPrY/eg8/JdpGQnds1Vc=;
+	b=IcpmteOZSc7TZMduZ82fqYUjQnyApORPddFgjpsyniORckbGzHl39url+3mYUQOjIkzj
+	 x1vgU5z3UnFmOBOn6uKo76ekOvmqAOilnSS1TiZYqEo0nSU4uwGjuyZrNWBD1y+1jE5AQ
+	 tVJQPRgAr6irYlfnjMqOJNVgSw0z7QsMVzSI4RnaH9yJN82FbFdibZC+D12RglsHzUlG+
+	 417Ev70sAhb5W1yt4knWtqeyfTrL866loLou/F6VH6Jhkaxxi3LztBnHp5qF1n5e8tjMg
+	 zf+JZbzH0rFPSQOrGiiZ++xt7QhXgdJ/iFoNLKFZTImQV30nHZa9i/F8CUyX9llR6wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2BGC0hk;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=di0HVXf2;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E79606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E79606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C07606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C07606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2BGC0hk
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-844a8bf7e25so356537a34.1
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 05:02:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=di0HVXf2
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so6395995e9.1
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 05:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797339749; x=1797944549; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
-        b=h2BGC0hkCAGXDc6yvM9Tuw1fzTyzUhMv/TN9C/YwzAbgD++0cZ0Q9fRgbLfyhA2PYe
-         gUAvzJrfZ+PHRjingoaAqogTGPgdWVWdcGluRtzLB5Kg+WeXsJ0vLkL8DXwsJAbS1TMa
-         mqUGrQe2SH+ibON4z5LY+tXGLoCEE8lnv97+JZK7oyU2WQUubQSoMfMol4uuXBluSGuI
-         uSzJwjmSm/Qnxsqscy+3p+EXU55XYhs+mCegYqiQPyYmEpbgFeMuJSNqqnI2EiCdM33R
-         Nbx5/TpP67zKzbPwSqfAkLe3Fl5E2RNeNcY7YVNlb6XlwDZiZsjPGrOMnC6/Lhax0OAE
-         016g==
+        d=gmail.com; s=20260707; t=1797339928; x=1797944728; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PWo36hDMunuzNn31fG1dLhOSPrY/eg8/JdpGQnds1Vc=;
+        b=di0HVXf2rvRtLotYuZyL/pxo2SvTkTGDlD9y2UkriqbOZ9CFfiXVIGr69Klpg7GAxG
+         tpZkHVzbTwwY2b+wvJsJ+3s7SW1miuBIjo2aLWKzipPkM4j84SshNIkwUMBOuDunVTek
+         hB4i3YAilS+Du0OmaCXlqytNlKoZU2C+cU4O0WCD+Tn4iN0RadL2xoG8vqCgB33p2Vu9
+         /8ZjzocVjj5x+qZpphs3RzOn/2U2e6GqA+zJZ2YuxHf2STZdQesnpftsbI+hvsSR17Dj
+         IhTXM8zlYX0d8u7X4HXbvaykPl0eO+tTtCa5njendpb165JZBlrgUCNcIP5rZBbG7Jzj
+         C41w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339749; x=1797944549;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
-        b=XTs8rPmkGz2P7S4o3eueyZLaE0jffrRj4JeKanrl2wvOtskUpgV2UAW9rtS/zbK7cx
-         QZe2x6HA8LUK40aR7pmcvZtzxeBvSZ52H3NZd34vspaP2d0ZIBuUCvAwfw+UkSxcLwd0
-         u0jT7NAMN3EOJ6cOHlXJCV88qph3NSgbX/nqvW/TwEAjVHcgSTZCvGwgKKN4hqDs5+h2
-         Z60SHoljp/wDTJVSVBHEVUEbePTGxCBDprlPrjqQAzrZy4Uzrrf4XthJoRJ7wzGEMzv4
-         fCASDMliLBjn5umNen8j9SHnBPBluz0iMunQBr44nHkEYOQoQYFav2EM7TrqaTH/BMT5
-         9RaQ==
-X-Gm-Message-State: APuU4Z9LhH0SKyOLQ6O5lBRgwIq3UTmw8MDjDY2q2OhuUKU7q3vpyr7O
-	H5lz7DU+cfwrvJ64gjAYJVgdxSr5UQYDQi845cEVMgN2OkR8I2DICxzLAUykjw==
-X-Gm-Gg: AZFdTZcH2wrOZxLfeDfvWntmDCLMl3SXi9fNkBBXZew71vdg+vRV3NCYlTQsVUJnAhb
-	IQTnWLvpXF8t6Y++uQxgNreNY7XzGFP3eOYS5CDVDQQ5Gtr79QNgciSivLpfsHylZE3LWc5JeTV
-	QSYxY6CBsLcAd/XUx34MvAStXtawMW1YoCxiac5Qn3vckdVW+9LUAWJE5mgFcs7d74ghXZV3Nbo
-	v6LGgZWj4Oli8/iugHbTsq4WhyEV72i9Vl2xLBBOA4YA9AzelGfk7pqnlXLw5sykcsz6ORwBnbI
-	GmtrI4lJDBamaY5ySM/h5SAh2Zm1ZA14iR3hQurl8l0tIAm0pFc2Drj2xNuC3eVRI5DnmXJV6Ro
-	KIC6yLlv0sbMen3sGJgh1KJdW5850kfl6c2ktK7Sq2bACYM3fnMUHKbSv/U4o5Fa9HxunWkUeIM
-	N5yZe5ciwYyrlifxKVk8iyFBpWqbhK75mj3n/slX0yacee7foi5zBQhmN3ucDEhRr86IsDT11n1
-	Np4INH2lB0G3jIEU/Ic+dnPfHrgztD9lrDt+RDIA0Pm7QUGm9wDd3bnxSdyNCo3DVCKdm7E04Pi
-	3kG9OBgJCjruN2dfiYy2eIusmEQNybk=
-X-Received: by 2002:a05:6820:3405:20b0:71b:7a02:9597 with SMTP id 006d021491bc7-71dfa19c4edmr1131439eaf.50.1797339748784;
-        Tue, 15 Dec 2026 05:02:28 -0800 (PST)
-Received: from [127.0.0.1] ([52.173.11.68])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fcesm1794668a34.20.2026.12.15.05.02.28
+        d=1e100.net; s=20260707; t=1797339928; x=1797944728;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PWo36hDMunuzNn31fG1dLhOSPrY/eg8/JdpGQnds1Vc=;
+        b=u12K4/NsFIeBjfA72czfazPGVvU9AG5snvw1KKozc8/MIiw176d/O9vKCCuiQi5Gh4
+         KwhN8LSIBT7vWsJf97kDTUlKTvH48SfegYV19hHNR2QyZG/wTKgtIGLACTCsn2VC9lGq
+         Uqz2C1p2i0s9BpMJs0EnQBp9NXWQvd7i19L8ABcFbf0aCAsEbgzhmYhv+ukXEbB7zkoz
+         NYfI1+VNACEoR7nTQ+Xj80neB9cOWVnni7PCqL1MASIPR+QVKWaNjavomwuvcdhPgkoE
+         iR83h7CmA9f23nBk8FK9AgOTEdaPB9py3ACbNJjiNIoFz3IR9SohZDjXQeTv5JK/EM/c
+         993Q==
+X-Gm-Message-State: AB4q+uHTwGd0Mpk/CVNwXZLHDF5Gt1/JEwd6Y+r0H7XmLX18mcESxwuF
+	rGt6tPe/cDsAocPCXEkOvaJOq4zL9M9gwHLpCAlPW3MewNsWZRZZX4WgC6h+lQ==
+X-Gm-Gg: AZFdTZdsK8EqQ0ycc5RKfzsUrvy4qaZZJtlyjBdCZQdBERQD9u31UmBlZNbsbM6vwfq
+	h870lwcaqEkvcDRsxuFRfjjzp5+PxPUoKcUWehVxapcVhPRvWIoXyaZ660UqK2ODA7MW79hmIh2
+	J630KzCOY/Nsiy1MEuK5S32EKOhk/vEskPh4EctHI3fCi3/LSyYzN2gRbUxI+UvnHD3d+Xyp/Vp
+	X0ZzfvmedZDxPZh7tXfUS2HsoRXdg5ll+dK21wswrLrKaiciFj9N3qoktH/XVeOAVfdii81oOb2
+	MnyfuQx11hbDGNzPFF9ZiO7gC30B9azoQloX5KrTDWRm0944SFQEdqoQlbufn5vWqObyHkwgJAc
+	vuBlv3+8wOoudhwkxdIbGmSl2ZtdhRWU/sI+c68P5K0v13Js74NmhR+t/LN/mcVvxKhQCeKexrj
+	y8yhZhF/XS+ZwsFzjY6jDdKHoS8fPxrBjx9ZHN7j4hHX794GTAX7S1eeRsJaP8gNrzBvy7TtShh
+	8V9zEdYC+vUAp3SNEjFJSqW2JczbO9UmvvpgDMcpcgYrcajZx+YDL4Inp9mKPGGYTszGiEIG8F1
+	mYk+7coK4OX4M32crvcpCbO5UB+3dEqvHuyveKEcc+dWXDvBPE6bbT/iAbWFJlI2vhZF0U+zhF0
+	cgGbtQuTHmjHBTy2/koL/Htjwc0M0GpFVRgr/RMgost1tunBuE+/4uLvA4n95SNVkl4Zd/bP1Tj
+	JZH+8v0rs/ynMoqKxiYfpZ2ail3YaVr82TvymLrn/n6k83kNJavLzPFHHpc5K+ARBVHS/hpjCjb
+	Pj2XjLY/w==
+X-Received: by 2002:a05:600c:4595:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bc3688e1b0mr184389915e9.9.1797339928352;
+        Tue, 15 Dec 2026 05:05:28 -0800 (PST)
+Received: from christian--20230123--2G7D3 ([62.35.114.108])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm69948785e9.13.2026.12.15.05.05.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:02:28 -0800 (PST)
-Message-Id: <pull.2369.v2.git.1797339747609.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
-References: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
-From: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 15 Dec 2026 13:02:27 +0000
-Subject: [PATCH v2] pack-bitmap: drop redundant offset_to_pack_pos() in
- try_partial_reuse()
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Tue, 15 Dec 2026 05:05:27 -0800 (PST)
+From: Christian Couder <christian.couder@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Tanga Joris <tangajoris@gmail.com>,
+	Elia Pinto <gitter.spiros@gmail.com>,
+	Christian Couder <christian.couder@gmail.com>
+Subject: [PATCH v3 0/3] Allow merges with results over 2 GiB on 64-bit Windows
+Date: Tue, 15 Dec 2026 14:05:19 +0100
+Message-ID: <20261215130518.2584405-5-christian.couder@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc0.56.gcff5349da8.dirty
+In-Reply-To: <20261214165047.2377520-4-christian.couder@gmail.com>
+References: <20261214165047.2377520-4-christian.couder@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,135 +102,130 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Daniel Lockyer <hi@daniellockyer.com>,
-    Daniel Lockyer <hi@daniellockyer.com>
+Content-Transfer-Encoding: 8bit
 
-From: Daniel Lockyer <hi@daniellockyer.com>
+## Introduction
 
-Since 519e17ff75 (pack-bitmap: prepare to mark objects from multiple
-packs for reuse, 2023-12-14), try_partial_reuse() calls
-offset_to_pack_pos() on the delta base unconditionally, ignoring its
-return value, before branching on bitmap_is_midx():
+Two recent series improved how merge results are sized:
 
-  - In the MIDX case, base_pos is never read; the base is located via
-    midx_pair_to_pack_pos() instead.
+  - `jk/xdiff-size_t` (merged by 81db32ddce) replaced `mmbuffer_t`
+    with `mmfile_t`, whose size is a `size_t` instead of a `long`.
 
-  - In the single-pack case, the same call is immediately repeated
-    with its return value checked.
+  - `kn/safer-mem-arithmetic-in-xdiff` (merged by 1c93cc03ea) computes
+    the merge buffer size as a `size_t` instead of an `int`, with
+    overflow checks.
 
-This appears to be a leftover from splitting the original checked
-call into the two branches.
+As the latter targets the `maint` branches, which don't have
+`jk/xdiff-size_t`, it also makes `xdl_do_merge()` fail when the result
+is bigger than `LONG_MAX`, so that it cannot be silently truncated
+when stored into mmbuffer_t's `long` size on LLP64 platforms like
+64-bit Windows.
 
-The call's only side effects are lazily loading the pack's reverse
-index, which load_reverse_index() has already done for every relevant
-pack before try_partial_reuse() is reached, and emitting "bad offset
-for revindex" on a corrupt base offset, which the slow path reports
-in more detail anyway.
+On `master`, that check is not needed for `mmfile_t` anymore, but as
+Kaartic pointed out when that series was discussed, merge results were
+still passed on to a few functions taking an `unsigned long`. This
+series converts those to `size_t`, and then removes the check.
 
-Drop the redundant call, which also avoids an extra binary search over
-the pack's reverse index for each delta considered for partial reuse,
-and move the declaration of base_pos into the single-pack branch that
-uses it.
+Patch 1/3 also fixes an existing bug: since c6a4629e32 (odb: use
+size_t for object_info.sizep and the size APIs, 2026-06-15), a
+delete/modify conflict in `git notes merge` on a note of 4 GiB or more
+silently writes a truncated note on LLP64 platforms. That patch could
+be applied on its own.
 
-Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
----
-    pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()
-    
-    Drops a leftover unconditional offset_to_pack_pos() call in
-    try_partial_reuse() introduced by 519e17ff75 (pack-bitmap: prepare to
-    mark objects from multiple packs for reuse, 2023-12-14).
-    
-    In the MIDX branch base_pos is never read; in the single-pack branch the
-    identical call is immediately repeated with its return value checked.
-    load_reverse_index() has already loaded the relevant reverse indexes up
-    front.
-    
-    Changes since v1:
-    
-     * Move the declaration of uint32_t base_pos into the single-pack else
-       branch that uses it (suggested by Patrick Steinhardt).
+## Changes compared to v2
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2369%2Fdaniellockyer%2Fperf%2Fpack-bitmap-dead-revindex-lookup-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2369/daniellockyer/perf/pack-bitmap-dead-revindex-lookup-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2369
+Thanks to Patrick and Tanga for reviewing and testing previous
+versions.
 
-Range-diff vs v1:
+  - Patch 2/3 is new. Without it, removing the `LONG_MAX` check would
+    let `git apply --3way` silently write a truncated file on LLP64
+    platforms when the merge result is 4 GiB or more, as
+    `create_file()` in "apply.c" and the functions it calls used an
+    `unsigned long` for the size of the file to create.
 
- 1:  12c16cf9df ! 1:  63070d7887 pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()
-     @@ Commit message
-          in more detail anyway.
-      
-          Drop the redundant call, which also avoids an extra binary search over
-     -    the pack's reverse index for each delta considered for partial reuse.
-     +    the pack's reverse index for each delta considered for partial reuse,
-     +    and move the declaration of base_pos into the single-pack branch that
-     +    uses it.
-      
-          Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
-      
-       ## pack-bitmap.c ##
-      @@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
-     + 
-     + 	if (type == OBJ_REF_DELTA || type == OBJ_OFS_DELTA) {
-     + 		off_t base_offset;
-     +-		uint32_t base_pos;
-     + 		uint32_t base_bitmap_pos;
-     + 
-     + 		/*
-     +@@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
-       		if (!base_offset)
-       			return 0;
-       
-     @@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
-       		if (bitmap_is_midx(bitmap_git)) {
-       			/*
-       			 * Cross-pack deltas are rejected for now, but could
-     +@@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
-     + 				return 0;
-     + 			}
-     + 		} else {
-     ++			uint32_t base_pos;
-     ++
-     + 			if (offset_to_pack_pos(pack->p, base_offset,
-     + 					       &base_pos) < 0)
-     + 				return 0;
+  - The commit message of patch 3/3 now also mentions `create_file()`
+    in "apply.c", and refers to "the previous two commits".
 
+  - As discussed with Patrick, removing the unneeded loop around
+    `write_in_full()` in "notes-merge.c", and the `ssize_t` return
+    value of `write_in_full()` itself, are left for separate series.
 
- pack-bitmap.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Base
 
-diff --git a/pack-bitmap.c b/pack-bitmap.c
-index d3c7997fb3..171427d36d 100644
---- a/pack-bitmap.c
-+++ b/pack-bitmap.c
-@@ -2299,7 +2299,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
- 
- 	if (type == OBJ_REF_DELTA || type == OBJ_OFS_DELTA) {
- 		off_t base_offset;
--		uint32_t base_pos;
- 		uint32_t base_bitmap_pos;
- 
- 		/*
-@@ -2315,8 +2314,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
- 		if (!base_offset)
- 			return 0;
- 
--		offset_to_pack_pos(pack->p, base_offset, &base_pos);
--
- 		if (bitmap_is_midx(bitmap_git)) {
- 			/*
- 			 * Cross-pack deltas are rejected for now, but could
-@@ -2335,6 +2332,8 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
- 				return 0;
- 			}
- 		} else {
-+			uint32_t base_pos;
-+
- 			if (offset_to_pack_pos(pack->p, base_offset,
- 					       &base_pos) < 0)
- 				return 0;
+This series is still based on a merge of `master` at effcdde351 (Merge
+branch 'master' of https://github.com/j6t/git-gui, 2026-12-09) and
+`ep/size_t-object-and-buffer-sizes` at fbfee293c9 (convert: use size_t
+for text statistics and ident counts, 2026-12-08), which is in `next`.
 
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
+## Overview of the patches
+
+  - Patch 1/3 changes the size argument of `write_buf_to_worktree()`
+    in "notes-merge.c" from `unsigned long` to `size_t`.
+
+  - Patch 2/3 is new in this v3. It makes `create_file()` and the
+    functions it calls in "apply.c" use `size_t` instead of
+    `unsigned long` for the size of the files to be created. This
+    prevents `git apply --3way` from silently writing a truncated
+    file on LLP64 platforms when the merge result is 4 GiB or more.
+
+  - Patch 3/3 removes the `size > LONG_MAX` check in `xdl_do_merge()`,
+    lets the `t4300` tests that expect a successful big merge run on
+    LLP64 platforms, and removes the test that expected a failure
+    there.
+
+## Testing
+
+The code paths changed here only behave differently where `long` is 32
+bits and `size_t` is 64 bits, so Linux and macOS CI cannot exercise
+them.
+
+One needs a 64-bit Windows setup to run `t4300` with
+`GIT_TEST_LONG=1`. Beware that it needs enough memory and disk for a
+merge result just over 4 GiB.
+
+After v1 was sent, Tanga Joris ran `t4300` with `GIT_TEST_LONG=1` on
+64-bit Windows, both on GitHub Actions and natively, and the big merge
+tests passed with the series applied.
+
+## CI
+
+All the tests passed, except for one macOS job that was cancelled as
+no runner picked it up:
+
+https://github.com/chriscool/git/actions/runs/49493945781
+
+Christian Couder (3):
+  notes-merge: use size_t in write_buf_to_worktree()
+  apply: use size_t for the size of files to create
+  xdiff: drop LONG_MAX check on merge result size
+
+ apply.c               |  8 ++++----
+ notes-merge.c         |  2 +-
+ t/t4300-merge-tree.sh | 13 ++-----------
+ xdiff/xmerge.c        |  4 ----
+ 4 files changed, 7 insertions(+), 20 deletions(-)
+
+Range-diff against v2:
+1:  9f4627f8ae = 1:  9f4627f8ae notes-merge: use size_t in write_buf_to_worktree()
+-:  ---------- > 2:  57e96fe55a apply: use size_t for the size of files to create
+2:  f8c454a397 ! 3:  bb5e60883b xdiff: drop LONG_MAX check on merge result size
+    @@ Commit message
+         'jk/xdiff-size_t', 2026-10-15) though, `mmbuffer_t` has been replaced
+         with `mmfile_t`, which uses `size_t` for its `size` member.
+     
+    -    That size was still passed to odb_write_object() and
+    -    write_buf_to_worktree() that accepted `unsigned long` arguments, but
+    -    the 'ep/size_t-object-and-buffer-sizes' topic and the previous commit
+    -    have changed the types of those arguments to `size_t`.
+    +    That size was still passed to odb_write_object(), to
+    +    write_buf_to_worktree() and to create_file() in "apply.c", which used
+    +    `unsigned long` for it, but the 'ep/size_t-object-and-buffer-sizes'
+    +    topic and the previous two commits have changed these to `size_t`.
+         So the `size > LONG_MAX` check in xdl_do_merge() is not preventing any
+         truncation anymore.
+     
+
+base-commit: e027025c9f47b5f99ac9f5d5f6f8ee597759b008
 -- 
-gitgitgadget
+2.56.0
+
