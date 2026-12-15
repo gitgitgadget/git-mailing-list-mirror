@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322228;
-	b=zOHZe91krluMDbmZgORnkllQeRJ/PyCel1foa4b/AMtaUDNsNbxSYPQuwwt09WmNxfHO
-	 6dYYe6M6Advs5lmYDpIIk3P95/QJZmgoKLK3GimnZFfLMPMVwG00M4185fF+exOenWnKb
-	 t4ofaQ8hNIejvyuW/XRqCYKOim3uhKT371UFJBXqutdkPRX8ja/I+DctWO1B9xN98mRK8
-	 44Pp6QnxBuzGW2tlOa1tCZN5cA8JdR2cvYsgD+9tZlmjP1O+ZcL7yxnsYKIELUcJLVkIs
-	 D2HZ4IYw+B2vQuHxwGDrkgozzY5gMXM6G4nmjkp+lYrC5v3lwN7/Hg+X9tXiH/Xb8qA==
+	t=1797322231;
+	b=bHrYux0oEisiXl1MsCEruV27xHw8I+SC0u3ILEjt1Y+x7Mfo39SG0qDREyCKxxMy+npw
+	 3zlnwdEAE2adfHiXxQAb78LwVTY5ZyB04F1js4IpPB6MhqFlarCGI5BZDIKIikABXL1Cy
+	 P+NWZHb0yoXg58mnGsm82jb5hktfGS875BZ+B7Lr2WclZ2bKGDRKfynpA4WOdJgudgh1r
+	 r+f6Cdv1Qm7Mrs9Q/qRIRGJkgmpNd2q7OLIRijGRQvgZAYDZAHKbW+bbZcSAFrWOKhZaa
+	 7MxHM6vSIOPhNak8KSr6aNZL1Docvi93Jmck4rVFSKvqdZ0+QoS2UwmqZmmlXYMv3yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322231;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0IU1MIrGhizzViE6OrknJRsSs6tltGVKrIPQs3GEmw4=;
-	b=U5J2jSBNAty36n7yK3q0gsIZQ00cU+ooczbhS4XrLOg8Lw/mwWgfcv/ojQNjrFs6RyCv
-	 tGrjaIReks6Mna461txanxidVOEHB8P0zV8XF4DOwuCt//kmqxlvPfBoEEpPVKJjQRPyO
-	 U18xyHFK8hUsk3mfDRSA2ft1pPVZL2j8GCX80zW7DaE1+CCjkADa1za/khqpliNwbthQP
-	 M8Z1TNIbgKNWU/6Biam/vlJNTFig/II4f8xiiGEyv0FQEC/CnAtPSG9oNV1rPKqBT5XTz
-	 P1LEY8a9bCjzvEYnSd2Ac6ldHgvHgjc0vZfnr5EjmeQnpBItUQNzvI/RPELpJ3gV+4g==
+	bh=0mBnhZ7IDp212G+KNMBK+MTMsmpVQMLpJx4Ycirjm0M=;
+	b=cMjVzBF6Mkp+waq5i2M4QZuv0pgM58VKfBef+lXsm6vClyYFfc7BPo0PjAxv8ut5er7A
+	 +6/sJo0r5rGg2iJ0cgnkslmObiPoQmosvpPXwSPAcP2SujMGgLIbdYcfnYiGJHIGI2NaV
+	 O6bRj/6NIs1jQ8qmXR35aDIe+o+m75QAzDb53yfX9rCLD7XJxaD+95kFo5lYmokbDXhFg
+	 VkiEUQUw7+QfKTjulDj58oE6/yyKGf/0DqfcmWnlygaNbyaGNQY3fO4+7f0v0xIesBts/
+	 1cJ7g1uW4sec0hqQDhqQevujZtHdHTx7SypjjqST0Wy67z+k0BpWsq8eMSqUivYkT1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlPUFltz;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mc2zsqWd;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46D8606A31F
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 08:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46D8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CF8606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 08:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CF8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlPUFltz
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f11330e550so3325125ad.0
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 00:10:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mc2zsqWd
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso192733a12.3
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 00:10:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322227; x=1797927027; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797322230; x=1797927030; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0IU1MIrGhizzViE6OrknJRsSs6tltGVKrIPQs3GEmw4=;
-        b=AlPUFltzowXMCDmzFG/y8FFjxBPHsg6kkXlpnl36wB/DO7bzp+0RWc8XW4uRMLMQWu
-         Z0rgEr19Zf/3yJlkYlIoc2sy92UcuAhi4IlzY41ZQ6HmH9+fZhNC7d9WKaKM9+XF2AqN
-         DPIGWdaMINRR2aC5KRFlEdcO/SOuQmm13R84dMgBfglCfKMJfSg3wLkpKEJ6L8EcMkUR
-         hs83HVStD1QiJxJJHFIz2N2n8KWH4cNtQMIbHOmWhA26saH6FsZc3otp5ye/9fqi3kge
-         d+FUocZbHcwqIbhG/PVgQM0M8vLC3NVt77xhJDImQLl3seFW1CvqA7I8HSqR5zZXOf2O
-         DDhw==
+        bh=0mBnhZ7IDp212G+KNMBK+MTMsmpVQMLpJx4Ycirjm0M=;
+        b=Mc2zsqWdExxV0eXL+B3geBPPvoXjBsXwV3w7ZrbiRCFdxAUsDIb4yWT/kv78pk0NfL
+         e0tubjCLSOVxV4PvR23DSSu1eWg52f53hxMpKXy8gcJk07rNLyybfimpQvisBFRULceK
+         XCj8xMEF73/cfdHZT8TtSwWJXzSk5ssiN0W+HyVRqKILcUTxtz94+eaTpZi+15S30o4Y
+         wfLax27V+OYT6Tcc+pnXAn5eXYv65bEBSvwQ4VGU/mAPdCenjmWsMDM8fZpw2na85pO9
+         wGbNZDxJMXVO6XSRsqqQdlYACRVeoBolTqKi7CE+yYCfNN7fYW/zkmyhMZshMEuewHZd
+         YHoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322227; x=1797927027;
+        d=1e100.net; s=20260707; t=1797322230; x=1797927030;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0IU1MIrGhizzViE6OrknJRsSs6tltGVKrIPQs3GEmw4=;
-        b=SzkWFhDJ0srr/gVVjLTT2wiWtbabguPY8uF/4IggibAz75/W3jJnlwqLBOnVpbrNV5
-         FfpkUOvNkVoFlamHn5hbY9MOELgAuS2CZtRjv4TBV1+x22nACA7tysTfsEgrvE6fnz0Z
-         QJrBfvqyD7o529aayUB0f5jeH3N+hypKK3udTiQzuJiLr7m3lhgE5SaJr1il6GDvs8uV
-         ffkpNjFlnA9iho9MRhI2K6TL2yNEXesC6mfCCU55+pkrAywXRkMAyUtrmjZNEMPykEsq
-         mrVfzUNfYtp1KE6exTNSVLnYg8rWs7y3hSQuN3Qh6lRSs1P1D/OKAgnCFaQ0YzEk7jeh
-         yS/A==
-X-Gm-Message-State: AB4q+uGBDbOnkPZLgHiQNpy7XczUI5SADG9LJqSbdO3/VKMxVxDitiTV
-	ixLiQ2CSt2p+PKllStsLTHJxtgatULTvfY8lscaR+RsnMbSOKoTS8GCKHa+poEsp
-X-Gm-Gg: AZFdTZfipw9p4cm5O/KIcd2pDiMo9PC0bfRa5hG3fETTaboSEblJ3zJSP8AhgMTMH2+
-	6Oc58Cdw3eTLX4SuouhtmRZD7lbCc1/WBMK73DzGB/6AcoQ7I3KhEyXEtc03CxQpLQhG1JbfnPQ
-	ESCaDms1toHDR7OAEMfZIn5AsE0Tolur/dPTfZi1f3vDtq2cnI9/A1BBFdS7kcp5r8aswj1V7wQ
-	zNrZwcIP4/H0ToS/FheYBVgoi+hHRvSizcCJK4TtUqyodxoCagsY8tOv6a45BUk4yJ6aD/wDFDu
-	ljQdxGoGrFq/PXpcFyVdWnku5W06/0kdgP5sm3PpWHZyyvPmTLUPhXGWT4Mf0KjeScnNOmFi7nb
-	302a7YCMRzG5y3TmlxEaeywEhGEB9GPsY5EG8NA//eJRFdiyfk0CrE+PAno8foAEthFItq7RHq/
-	rqbDGlK+8Ud6NDxo2W+9hPspLanJbvJtOVEkVBFwZK2vKxyR6W5CEAGnIyjFC+0JewXotwfi5Au
-	Z1Qsmpx95q1+hv2A/Hu8KtTBdWRep4Pa1TzVnll6oz468aaMr5xU8+UVtMB50fF/kWvR46tuuYs
-	58Chd+73vCaiGog7VWdE5xRZGmoibKMzcMVb4Vb+ViVy+tpAs5Rk7e38HqRma6I/chsLwZI=
-X-Received: by 2002:a17:902:fc47:b0:2f0:2e6d:f301 with SMTP id d9443c01a7336-2f5045b8e40mr14643555ad.12.1797322227021;
-        Tue, 15 Dec 2026 00:10:27 -0800 (PST)
+        bh=0mBnhZ7IDp212G+KNMBK+MTMsmpVQMLpJx4Ycirjm0M=;
+        b=hP8bNKf6c+EhMldrklCbjNrTeFeviTVxsDu33DJz1zrWPkd39GzVV9UNJUCErjCEy/
+         WgbQo71rhZ5qBDVVIz4MudFeugXFdF9oTgULC4PiieIKQ4KP67gfZHz7/M6rszifuzCy
+         0Q9nh9vL0WYlvx9A22avBCl0XAIOqquB/0ur196UgI+UJUU8CRaBtVdY1jEEkSh1hPH3
+         M8vPNok8a6v+L91aqbXVSrbrP2lVVKqton2yldXGVdCwSdqrR1qUcIqX4C7N10H0Or1Q
+         izfTqCyolE42XFSbi+3j38qTqx9TaBPOV5pgSvdJVCQb0lSd3JINi5M3cv246OCQBeYF
+         iArQ==
+X-Gm-Message-State: APuU4Z/muKLVCNi+yhwq92F+y44V/Cm21Tuv51+pHHXxg4hi2rr3AUQP
+	e7v4xcC6n9Xx7R4z+FyZYFI1ULhLkSa8N1JEb2KZuoBcY/7ITZrUa8Sax1jmBRZw
+X-Gm-Gg: AZFdTZcTrvuF9OdR0LvHdeZ+cUKFuZMb3EHvTBp0gMNY2r+UjRiP57d7X2Gzb8ZyQAG
+	f4hBTC4QqXyQGD1dR93KcYbDPQswV1IBttMvcQbkz0jJnhiUNAqZ+4zaRAVhDw1F9LRL/I0GPHX
+	MzHVnBad93nlN9r/Ri/MM6rogtrKIJsaOQoizSH8a9+ya5epn7aN8b1cuH02SwTRAZ2P02aASIo
+	35usGj+jFuk40X9UaKVkxWWrHtPm0Sj3wsbE/6BXeJQbK2WwDOh+6nG/sKplqlIwLjMNVYUCHeS
+	C81pFTUSfyQqOPUOV96xnzb84MAVdMac5SL17pwpqphFE33FlrRZDGg5RMzanfZFephYXT3/CNm
+	S530s6RUoAvpaWzaVNd7jlaGFAyEa2FKeCK/x4Ap5k9eweiVr/x3IU1yWyidZ7J2J/Ihy4OPwTk
+	XVHD54ZcwuE1uE2PmX/lZ9bxrf/D6pPqKjSLfkdLXgVwLCOHfrX7CEYzRnwxHkXp6X4nHzZ4Wr7
+	5FWVBtteQZMRM84OzJ4jYLRVdxaSTEm6uuprP939/TPtKJ18RRNpSDO5eflaEldSnM/2zO9zdhP
+	LWe4zTzvBWhfHF/cCgw5gLI8FHnbqbsCQfSUq8FwjIgzY9gfkw==
+X-Received: by 2002:a17:902:ea10:b0:2ed:b7e4:f5b with SMTP id d9443c01a7336-2f4a92d7da0mr68818845ad.40.1797322230235;
+        Tue, 15 Dec 2026 00:10:30 -0800 (PST)
 Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm11850075ad.47.2026.12.15.00.10.24
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm11850075ad.47.2026.12.15.00.10.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:10:26 -0800 (PST)
+        Tue, 15 Dec 2026 00:10:29 -0800 (PST)
 From: Abhishek Agarwal <agab0323@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
 	Patrick Steinhardt <ps@pks.im>,
 	Jacob Keller <jacob.keller@gmail.com>,
 	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: [PATCH v4 1/4] parse-options: add OPT__JOBS()
-Date: Tue, 15 Dec 2026 13:39:58 +0530
-Message-ID: <20261215081001.838503-2-agab0323@gmail.com>
+Subject: [PATCH v4 2/4] clone: reject a negative --jobs before cloning
+Date: Tue, 15 Dec 2026 13:39:59 +0530
+Message-ID: <20261215081001.838503-3-agab0323@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261215081001.838503-1-agab0323@gmail.com>
 References: <20261202171328.805150-1-agab0323@gmail.com>
@@ -101,264 +101,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"git clone", "git fetch" and "git submodule update" parse -j/--jobs
-with OPT_INTEGER(). A negative value makes no sense for any of them,
-but only "git submodule update" rejects one, and only after
-parse_options() has returned.
+"git clone --recurse-submodules" uses -1 as the unset sentinel for
+--jobs, so --jobs=-1 is silently ignored and other negative values
+fail in "git submodule update" only after cloning the superproject.
 
-Add OPT__JOBS() so that they can share one check that runs while the
-command line is parsed. It rejects a negative value, so a caller can
-still use a negative initial value to mean that the option was not
-given. --no-jobs means one job. With OPT_INTEGER() it sets 0, which
-these commands take as one job per CPU.
+Parse --jobs with OPT__JOBS() to reject negative values (and unit
+suffixes) up front and make --no-jobs mean one job instead of passing
+--jobs=0 (one job per CPU).  Document --no-jobs in git-clone(1).
 
-The long name is always --jobs. The short name is an argument, so
-that a command where -j already means something else can still use
-the macro. The test helper already uses -j, so it passes 'J'.
-
-The value is read in base 10 and cannot have a unit suffix, as with
-OPT_INTEGER() before 8ff1a34bdf (parse-options: support unit factors
-in `OPT_INTEGER()`, 2025-04-17). For the commands that are converted
-in the following commits, --jobs=010 therefore means 10 jobs again
-instead of 8, and --jobs=0x10 and --jobs=1k are errors again.
-
-Suggested-by: Junio C Hamano <gitster@pobox.com>
-Helped-by: Patrick Steinhardt <ps@pks.im>
+Reported-by: Junio C Hamano <gitster@pobox.com>
 Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
 ---
- .../technical/api-parse-options.adoc          |  8 +++
- parse-options-cb.c                            | 14 +++++
- parse-options.h                               | 10 ++++
- t/helper/test-parse-options.c                 |  3 ++
- t/t0040-parse-options.sh                      | 53 +++++++++++++++++++
- 5 files changed, 88 insertions(+)
+ Documentation/git-clone.adoc |  5 ++++-
+ builtin/clone.c              |  4 ++--
+ t/t7406-submodule-update.sh  | 17 +++++++++++++++++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/technical/api-parse-options.adoc b/Documentation/technical/api-parse-options.adoc
-index c0ebe50e1b..b6c41b3be6 100644
---- a/Documentation/technical/api-parse-options.adoc
-+++ b/Documentation/technical/api-parse-options.adoc
-@@ -248,6 +248,14 @@ with `flags` set to `0`.
- `OPT__FORCE(&int_var, description, flags)`::
- 	Add `-f, --force`.
+diff --git a/Documentation/git-clone.adoc b/Documentation/git-clone.adoc
+index eba60b8333..7a5727e0b1 100644
+--- a/Documentation/git-clone.adoc
++++ b/Documentation/git-clone.adoc
+@@ -15,7 +15,8 @@ git clone [--template=<template-directory>]
+ 	  [--dissociate] [--separate-git-dir <git-dir>]
+ 	  [--depth <depth>] [--[no-]single-branch] [--[no-]tags]
+ 	  [--recurse-submodules[=<pathspec>]] [--[no-]shallow-submodules]
+-	  [--[no-]remote-submodules] [--jobs <n>] [--sparse] [--[no-]reject-shallow]
++	  [--[no-]remote-submodules] [--no-jobs | --jobs <n>]
++	  [--sparse] [--[no-]reject-shallow]
+ 	  [--filter=<filter-spec> [--also-filter-submodules]] [--] <repository>
+ 	  [<directory>]
  
-+`OPT__JOBS(short, &int_var, description)`::
-+	Add `--jobs=<n>` for a number of parallel jobs, with `short`
-+	(usually `'j'`) as its short name. `<n>` must be a non-negative
-+	decimal integer that fits into an `int`, and is put into `int_var`.
-+	`--no-jobs` sets `int_var` to 1. As negative values are rejected,
-+	a negative initial value of `int_var` can be used to tell that the
-+	option was not given.
-+
- `OPT__QUIET(&int_var, description)`::
- 	Add `-q, --quiet`.
+@@ -373,9 +374,11 @@ repository uses a non-default object storage.
  
-diff --git a/parse-options-cb.c b/parse-options-cb.c
-index 976cc86385..a4a724a865 100644
---- a/parse-options-cb.c
-+++ b/parse-options-cb.c
-@@ -47,6 +47,20 @@ int parse_opt_expiry_date_cb(const struct option *opt, const char *arg,
- 	return 0;
- }
+ `-j<n>`::
+ `--jobs=<n>`::
++`--no-jobs`::
+ 	The number of submodules fetched at the same time.
+ 	Defaults to the `submodule.fetchJobs` option.
+ 	A value of 0 will use some reasonable default.
++	`--no-jobs` is the same as `--jobs=1`.
  
-+int parse_opt_jobs_cb(const struct option *opt, const char *arg, int unset)
-+{
-+	int jobs;
-+
-+	if (unset)
-+		jobs = 1;
-+	else if (strtol_i(arg, 10, &jobs))
-+		return error(_("invalid value for '%s': '%s'"), "--jobs", arg);
-+	else if (jobs < 0)
-+		return error(_("'%s' cannot be negative"), "--jobs");
-+	*(int *)opt->value = jobs;
-+	return 0;
-+}
-+
- int parse_opt_color_flag_cb(const struct option *opt, const char *arg,
- 			    int unset)
- {
-diff --git a/parse-options.h b/parse-options.h
-index 63186eb15a..2b95cd4ae7 100644
---- a/parse-options.h
-+++ b/parse-options.h
-@@ -648,6 +648,7 @@ struct option *parse_options_concat(const struct option *a, const struct option
- /*----- some often used options -----*/
- int parse_opt_abbrev_cb(const struct option *, const char *, int);
- int parse_opt_expiry_date_cb(const struct option *, const char *, int);
-+int parse_opt_jobs_cb(const struct option *, const char *, int);
- int parse_opt_color_flag_cb(const struct option *, const char *, int);
- int parse_opt_verbosity_cb(const struct option *, const char *, int);
- /* value is struct oid_array* */
-@@ -695,6 +696,15 @@ int parse_opt_tracking_mode(const struct option *, const char *, int);
- 	.flags = PARSE_OPT_OPTARG, \
- 	.callback = &parse_opt_abbrev_cb, \
- }
-+#define OPT__JOBS(s, v, h) { \
-+	.type = OPTION_CALLBACK, \
-+	.short_name = (s), \
-+	.long_name = "jobs", \
-+	.value = (v), \
-+	.argh = N_("n"), \
-+	.help = (h), \
-+	.callback = parse_opt_jobs_cb, \
-+}
- #define OPT__SUPER_PREFIX(var) \
- 	OPT_STRING_F(0, "super-prefix", (var), N_("prefix"), \
- 		N_("prefixed path to initial superproject"), PARSE_OPT_HIDDEN)
-diff --git a/t/helper/test-parse-options.c b/t/helper/test-parse-options.c
-index 65333da5df..5b688fb592 100644
---- a/t/helper/test-parse-options.c
-+++ b/t/helper/test-parse-options.c
-@@ -7,6 +7,7 @@
- static int boolean = 0;
- static int integer = 0;
- static unsigned long unsigned_integer = 0;
-+static int jobs;
- static timestamp_t timestamp;
- static int abbrev = 7;
- static int verbose = -1; /* unspecified */
-@@ -146,6 +147,7 @@ int cmd__parse_options(int argc, const char **argv)
- 		OPT_INTEGER('j', NULL, &integer, "get a integer, too"),
- 		OPT_UNSIGNED('u', "unsigned", &unsigned_integer, "get an unsigned integer"),
- 		OPT_UNSIGNED(0, "u16", &u16, "get a 16 bit unsigned integer"),
-+		OPT__JOBS('J', &jobs, "get a number of jobs"),
- 		OPT_SET_INT(0, "set23", &integer, "set integer to 23", 23),
- 		OPT_CMDMODE(0, "mode1", &integer, "set integer to 1 (cmdmode option)", 1),
- 		OPT_CMDMODE(0, "mode2", &integer, "set integer to 2 (cmdmode option)", 2),
-@@ -232,6 +234,7 @@ int cmd__parse_options(int argc, const char **argv)
- 	show(&expect, &ret, "i16: %"PRIdMAX, (intmax_t) i16);
- 	show(&expect, &ret, "unsigned: %lu", unsigned_integer);
- 	show(&expect, &ret, "u16: %"PRIuMAX, (uintmax_t) u16);
-+	show(&expect, &ret, "jobs: %d", jobs);
- 	show(&expect, &ret, "timestamp: %"PRItime, timestamp);
- 	show(&expect, &ret, "string: %s", string ? string : "(not set)");
- 	show(&expect, &ret, "abbrev: %d", abbrev);
-diff --git a/t/t0040-parse-options.sh b/t/t0040-parse-options.sh
-index b83e597ff4..7ea01153d2 100755
---- a/t/t0040-parse-options.sh
-+++ b/t/t0040-parse-options.sh
-@@ -26,6 +26,7 @@ usage: test-tool parse-options <options>
-     -j <n>                get a integer, too
-     -u, --unsigned <n>    get an unsigned integer
-     --u16 <n>             get a 16 bit unsigned integer
-+    -J, --[no-]jobs <n>   get a number of jobs
-     --[no-]set23          set integer to 23
-     --mode1               set integer to 1 (cmdmode option)
-     --mode2               set integer to 2 (cmdmode option)
-@@ -160,12 +161,57 @@ test_expect_success 'OPT_UNSIGNED() 3giga' '
- 	check unsigned: 3221225472 -u 3g
+ _<repository>_::
+ 	The (possibly remote) _<repository>_ to clone from.  See the
+diff --git a/builtin/clone.c b/builtin/clone.c
+index 4b9929b980..b4d45e1110 100644
+--- a/builtin/clone.c
++++ b/builtin/clone.c
+@@ -999,8 +999,8 @@ int cmd_clone(int argc,
+ 			.defval = (intptr_t)".",
+ 		},
+ 		OPT_ALIAS(0, "recursive", "recurse-submodules"),
+-		OPT_INTEGER('j', "jobs", &max_jobs,
+-			    N_("number of submodules cloned in parallel")),
++		OPT__JOBS('j', &max_jobs,
++			  N_("number of submodules cloned in parallel")),
+ 		OPT_STRING(0, "template", &option_template, N_("template-directory"),
+ 			   N_("directory from which templates will be used")),
+ 		OPT_STRING_LIST(0, "reference", &option_required_reference, N_("repo"),
+diff --git a/t/t7406-submodule-update.sh b/t/t7406-submodule-update.sh
+index 2b5551044a..be221d0985 100755
+--- a/t/t7406-submodule-update.sh
++++ b/t/t7406-submodule-update.sh
+@@ -1116,6 +1116,23 @@ test_expect_success 'git clone --recurse-submodules --jobs 0 uses the number of
+ 	test_grep "up to $(test-tool online-cpus) tasks" trace-jobs.out
  '
  
-+test_expect_success 'OPT__JOBS() simple' '
-+	check jobs: 8 --jobs=8
++test_expect_success 'git clone --recurse-submodules rejects a negative --jobs' '
++	test_when_finished "rm -rf super6" &&
++	for jobs in -1 -2
++	do
++		test_must_fail git clone --recurse-submodules --jobs $jobs . super6 2>err &&
++		test_grep "${SQ}--jobs${SQ} cannot be negative" err &&
++		test_path_is_missing super6 || return 1
++	done
 +'
 +
-+test_expect_success 'OPT__JOBS() short' '
-+	check jobs: 3 -J 3
++test_expect_success 'git clone --recurse-submodules --no-jobs uses one job' '
++	test_when_finished "rm -rf super7 trace-jobs.out" &&
++	GIT_TRACE="$(pwd)/trace-jobs.out" \
++		git -c submodule.fetchJobs=4 clone --recurse-submodules --no-jobs . super7 &&
++	test_grep "up to 1 tasks" trace-jobs.out
 +'
 +
-+test_expect_success 'OPT__JOBS() zero' '
-+	check jobs: 0 --jobs=0
-+'
-+
-+test_expect_success 'OPT__JOBS() reads the value in base 10' '
-+	check jobs: 10 --jobs=010 &&
-+	test_must_fail test-tool parse-options --jobs=0x10 >out 2>err &&
-+	test_grep "invalid value for ${SQ}--jobs${SQ}: ${SQ}0x10${SQ}" err &&
-+	test_must_be_empty out
-+'
-+
-+test_expect_success 'OPT__JOBS() rejects a unit suffix' '
-+	test_must_fail test-tool parse-options --jobs=2k >out 2>err &&
-+	test_grep "invalid value for ${SQ}--jobs${SQ}: ${SQ}2k${SQ}" err &&
-+	test_must_be_empty out
-+'
-+
-+test_expect_success 'OPT__JOBS() negated' '
-+	check jobs: 1 --jobs=8 --no-jobs
-+'
-+
-+test_expect_success 'OPT__JOBS() rejects a negative value' '
-+	test_must_fail test-tool parse-options --jobs=-1 >out 2>err &&
-+	test_grep "${SQ}--jobs${SQ} cannot be negative" err &&
-+	test_must_be_empty out
-+'
-+
-+test_expect_success 'OPT__JOBS() rejects a value that is not an int' '
-+	test_must_fail test-tool parse-options --jobs=abc >out 2>err &&
-+	test_grep "invalid value for ${SQ}--jobs${SQ}: ${SQ}abc${SQ}" err &&
-+	test_must_be_empty out &&
-+	test_must_fail test-tool parse-options --jobs=3000000000 >out 2>err &&
-+	test_grep "invalid value for ${SQ}--jobs${SQ}: ${SQ}3000000000${SQ}" err &&
-+	test_must_be_empty out
-+'
-+
- cat >expect <<\EOF
- boolean: 2
- integer: 1729
- i16: 0
- unsigned: 16384
- u16: 0
-+jobs: 0
- timestamp: 0
- string: 123
- abbrev: 7
-@@ -188,6 +234,7 @@ integer: 1729
- i16: 9000
- unsigned: 16384
- u16: 32768
-+jobs: 0
- timestamp: 0
- string: 321
- abbrev: 10
-@@ -213,6 +260,7 @@ test_expect_success 'abbreviate to something longer than SHA1 length' '
- 	i16: 0
- 	unsigned: 0
- 	u16: 0
-+	jobs: 0
- 	timestamp: 0
- 	string: (not set)
- 	abbrev: 100
-@@ -289,6 +337,7 @@ integer: 13
- i16: 0
- unsigned: 0
- u16: 0
-+jobs: 0
- timestamp: 0
- string: 123
- abbrev: 7
-@@ -314,6 +363,7 @@ integer: 2
- i16: 0
- unsigned: 0
- u16: 0
-+jobs: 0
- timestamp: 0
- string: (not set)
- abbrev: 7
-@@ -383,6 +433,7 @@ integer: 4
- i16: 0
- unsigned: 0
- u16: 0
-+jobs: 0
- timestamp: 0
- string: (not set)
- abbrev: 7
-@@ -410,6 +461,7 @@ integer: 23
- i16: 0
- unsigned: 0
- u16: 0
-+jobs: 0
- timestamp: 0
- string: (not set)
- abbrev: 7
-@@ -491,6 +543,7 @@ integer: 0
- i16: 0
- unsigned: 0
- u16: 0
-+jobs: 0
- timestamp: 0
- string: (not set)
- abbrev: 7
+ test_expect_success 'submodule update --quiet passes quietness to merge/rebase' '
+ 	(cd super &&
+ 	 test_commit -C rebasing message &&
 -- 
 2.56.0
 
