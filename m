@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.44.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378136;
-	b=RlQg8iJrV+wHm9FLD2+uHNJ0KLNPAoNmMsSzhtSZRxWZDoZzExiv0sOH0Qg+FjxeFUBR
-	 Lqslrf4V/HlxHjD9m3HYFfDWE81bizPY+cLCTK3kaehrHNsvibpx6LnIVPznyaaPDZb2W
-	 m1LRbOAsA9JHqyiut1OapFbZJf1eTdfk8KszKHnC9+34g3K5eD1givcKPSxs446bRaAtH
-	 T9SjxQaqnpjPSEOVZwJUQYVxq5/XQiBEoIIf7zat0rGjALXKhGLZFXn9/814TPxn9YPp7
-	 6EPehbdWd5wyG1jrjfM4q+Kn/kFaIOK08gJAyH7Sdi/d5FqWGbUexVh+re6eThI5vnA==
+	t=1797378181;
+	b=tQRA2beSVzpTehRgMYbdX2/eH7yBcRa+Xs9Cqc2wbBWHaIY+bAcsuR/rQq9BEKNGv39j
+	 QlrunkGJwot8JCtgnkRo4947q5230dGdgVMm86tZLKd0xwbCdGmxQtGbZ6Jf4GLSMZxBF
+	 J04JK68VPKSuG/ybvezBSVQzjTfS5mBsI8MUKIoGE586bxpGAXCbw1znUyH6iCo2sX7qc
+	 o487Awrz1oXF7U2U/wGc8/wKqYt5vi7QyvvXtAzzNtwB/OR4zH1cnlf9CYzCP5KbGGfJR
+	 pYUi5Ypj4ehBLKCEj6I5Kv++oJNEzpg8YCgcFxhTm4uQcYkbi1RakIOTa1HHCCAlRuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378181;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8GafcQmFWHaszKaHVhMgzw5coaPAS5uitG35RO4wu+A=;
-	b=X8o9YiLe4NuemWn1MF7OvSv7D8pP1p3Lg38080/oOmxN6wkyCGInR3SqsS1LdOLJHgjA
-	 tnDGzpR2COIjI5N8sLOqEx73CeWx4x9qjLQ/UTAkTehARhQHrPvvaIr4CfjzZlVamTdEd
-	 4a3Q9YGywsMY7SN1sMj7l9YKKikKXr/ZUw2Ssx1rX5fsyKJ+dPvvcP+gtV+Pqm8XEfgs4
-	 U0n9zA5wtXm8PlQTmLRSGxvMSnA8W/RLd+BpejYrd479pMKghde+OGyUsN8J5EZXqZpk3
-	 5/KZRu5YEXMGPrZ2NS19bUfWMqmX/Fn5k7nX7Ah0mhehVfyTUFeZA5za7kB4Zvhvp5g==
+	bh=ClD7qTxvMlYb6VqUTMZ3wDKygcpcjL7GbRuj35r9DzM=;
+	b=2PkHj8fiir+KrvpP5YB6rdxanjNeTvbMUusWkjdJyvyQGK2PKbuWUnGdPJ+EHCD52WIq
+	 df8Qlr8d8lxzVoN5ZM19YwwDtIGthzhzjphHQ5PUGlO4+Ay/Qwv3uc+I7cYNtuYkUgZlt
+	 H/amnvOclYydcJG2CgCrstXPFgsjofISnQDHtr6C7PimGKnfzP6n/b1asC0axf5qL7K5y
+	 iihWZqiVRI1AsUAvvJLAguGmVRrbyStfO+D/UWPAzhHxSDhahDSnSGGsai6B9m4/9R9CN
+	 GU7lgXfKGfEJnAW/M4LHKzqx7VJyqFLwKZoWLpC38FWK3dITsLdJjr2dQO+7Z5VeH7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=luehne.de;
 	spf=pass smtp.mailfrom=luehne.de;
-	dkim=pass header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=LiTMmMYM;
+	dkim=pass header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=ACmtaxl8;
 	arc=none smtp.remote-ip=188.68.44.187
 Received: from mail.luehne.de (luehne.de [188.68.44.187])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48262606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48262606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1716D606A324
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1716D606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=luehne.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luehne.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=LiTMmMYM
+	dkim=pass (4096-bit key) header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=ACmtaxl8
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=luehne.de;
-	s=luehne.de; t=1797378134;
-	bh=8GafcQmFWHaszKaHVhMgzw5coaPAS5uitG35RO4wu+A=;
+	s=luehne.de; t=1797378179;
+	bh=ClD7qTxvMlYb6VqUTMZ3wDKygcpcjL7GbRuj35r9DzM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LiTMmMYMV4GrzfMEzu7N48dyVvE11VkWTyOqm53LLJJeXnrqsI/Wq30T8W5WAyiEn
-	 Ic9/UoIz/nZt9oLTPcHZqcynxW4T/BBPsINfQVo8jJe7YMA+ChTCHKlviEhUHn+8r8
-	 DP0mJSB26cvdqsy7zmwia21d2ihxbWjAlUtLmYnxUsKu0oRZWgo78A5zjEXWh4x23P
-	 h4zOtjEI96mqjjrCohNrM4Lhmiqw18wWrPTkHTkP0uBQ907NDQFRw+2haxYwr15nAj
-	 qCw4sAJBg/7jiabgwuWtWdJXVdaN218Qtz6KWrURXdGQ2xPPZ0CZI9NGH2+rW6IqTR
-	 1rB6L+zkL3SjJ5K6p93toO+qpBm+HWBVLrGv+o9zNT+8/7I9AbbK+jSvGKXzxFmlPJ
-	 o9zcIaPNeTvlVCD+x88B1Qa/NHQ+Ug5ElERiKOoI4/eVPakQtOHjgr3/7xmGrrgk+Q
-	 r3F0ztZBpeGg3JpHJiLGBmvL2VFLR7XoSHB6x753cpyeFLA+nuIBUpxl3EErQTViix
-	 SsbSdBqnWbZfhPakDPYHuPn6UDeB77mr4qSQyL5xBKxChzzGk+FhKgNJ7bsR7BxzvJ
-	 ndG1hAbnErzvZfJY56cxoBatxuyghkFQkz2VNLiv4FMRM8GX84CO4C6G/dean/lZOz
-	 Cj/VI7J9obSZQKME12jtFsx8=
+	b=ACmtaxl813cCL5h7Cso0bPsY9uRk9f+nk9DueDVZxI235MjAnWYzKXkHMIDFamaaw
+	 AJdJ26yUSyV8cMrabHJd/6t3dVtcR+JEbLBmy7J9LxR7lRaufghsrtUKFYY5FnsFeZ
+	 G08DAfBbLDjBvKFslF2Cg2wF5KqEhgGClGZRCbs0BSj38FUX71ClcJTcc03KsO6H8y
+	 ox9q8A1mibyJsQ2p3QJMUHVQ0pEHNiybhEZUZzw39mmfcCwRfTM7OTbPnUHiLj4HDl
+	 Y6D3tVnsJZh1Ctv8FVsxSiU9fb97iH6snZlBhlUqXC4P47VbFuZY5INfu5kVvxv31L
+	 2Yy0eGX13Enyze0p9+NChzZhxG1Wyc76l3ziWhW4Qi/7SNZHXkjLJ6la5nI/HnjfdV
+	 We+iqoBmr56V1AiArjFKGyHUz2kAoIzAlamgLi37pxcEjtrsq1GH3sS9TpPQiYqPSc
+	 cZab4mjJ6Mn9Lhgli9XOeSdHwEJWZUCgRi2KLs1xX3DVGmt5XZ9geI5B/qd8lpHQOQ
+	 1HtRnW7z+iH4wn//znecdYQKLORGbfdvET20CUTNLKsQuOcixRUTO+fn+eQeLwbuY9
+	 DXikc+rrFzhJ+K4Wi+IKps9Q3s0WlJDdR/zjhpyyyJHnQCBB+U8/4NHo4E0YJwooGU
+	 8sP9wZ2PpOm5Q8EESRZsQAjc=
 Received: from [IPV6:2001:4090:a241:82d6:f79d:dbc3:778d:1e24] (unknown [IPv6:2001:4090:a241:82d6:f79d:dbc3:778d:1e24])
-	by mail.luehne.de (Postfix) with ESMTPSA id 76A001E02E2;
-	Wed, 16 Dec 2026 00:42:14 +0100 (CET)
-Message-ID: <ea784d3b-d5aa-4550-b6fe-544e261a8477@luehne.de>
-Date: Wed, 16 Dec 2026 00:42:13 +0100
+	by mail.luehne.de (Postfix) with ESMTPSA id 708DF1E02E2;
+	Wed, 16 Dec 2026 00:42:59 +0100 (CET)
+Message-ID: <ffcd02a4-35be-4161-be18-c578560988f5@luehne.de>
+Date: Wed, 16 Dec 2026 00:42:58 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -63,16 +63,16 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] t5324: demonstrate wrong parent edges after merging
- layers
+Subject: =?UTF-8?Q?Re=3A_=5BPATCH_3/3=5D_commit-graph=3A_don=E2=80=99t_write?=
+ =?UTF-8?Q?_stale_parent_positions_when_merging_layers?=
 Content-Language: en-US-large
 To: Patrick Steinhardt <ps@pks.im>
 Cc: git@vger.kernel.org, Derrick Stolee <stolee@gmail.com>,
  Elijah Newren <newren@gmail.com>, Taylor Blau <me@ttaylorr.com>,
  =?UTF-8?Q?Patrick_L=C3=BChne_via_GitGitGadget?= <gitgitgadget@gmail.com>
 References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
- <7c7f66507823dba76ec705bf8d9020cd3608f427.1797264867.git.gitgitgadget@gmail.com>
- <ayEFwNmbhxNDbbS0@pks.im>
+ <e835db8482c7dd9527274a1fa9978ce3e98ae3e3.1797264867.git.gitgitgadget@gmail.com>
+ <ayEFx6dMADYsmY0f@pks.im>
 From: =?UTF-8?Q?Patrick_L=C3=BChne?= <patrick@luehne.de>
 Autocrypt: addr=patrick@luehne.de; keydata=
  xsFNBFN+jXYBEAC7t4KcJaHevRGwjyYcfMDCxeePX721SfFehOaDmjq8h0s7H9/lDLFvsk2D
@@ -117,43 +117,47 @@ Autocrypt: addr=patrick@luehne.de; keydata=
  N7ZWESZmred+E7xmY8DP+buNC9x6NiFe/hAkPa8dBHo2mobBTLAjHb5LT9RTVX4MKNVVIMup
  zaVSad8+74kOfo7YkrqxKXzvjtkiDpImwLxX3cirUjlU2IGkeK8/o0Lms7jvc53sfKtugcR3
  fotluUxWCIKxTOAayHOxNeokpyHrNsVIABtD/KWC7L2EpyfapiGCPWkEnf0yJ/zKgex3JiXS pw==
-In-Reply-To: <ayEFwNmbhxNDbbS0@pks.im>
+In-Reply-To: <ayEFx6dMADYsmY0f@pks.im>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 2026-12-15, Patrick Steinhardt wrote:
-> > When git commit-graph write --split merges a layer that lists a commit
+> As far as I understand this is only an issue with commits that cannot be
+> looked up via the ODB, right? If so, dying seems like the best action
+> indeed.
+
+Yes. merge_commit_graph() only drops commits it can’t look up, which
+I’ve seen happen when the commit’s object is temporarily missing.
+
+> What I find curious though is that `find_commit_pos_in_graph()` itself
+> is not even able to verify whether the commit is actually contained in
+> the commit graph. If the function itself were to verify that condition
+> then we could avoid repeating it at every callsite, and it would make
+> the code more robust.
 >
-> Nit: using backticks to quote the whole command would make this a tiny
-> bit easier to read.
+> The root cause here is that the commit graph data slab itself is a
+> global variable, so it doesn't belong to any specific commit graph
+> layer. Ideally though, the slab itself would be part of `struct
+> commit_graph`, and if so we'd always look up the position for the
+> correct graph and never have issues with mismatching cache and commit
+> graph.
+>
+> I'd very much prefer fixing this design issue at its root instead of
+> adding those conditions. But I know that de-globalizing this state is
+> not exactly trivial, so you may want to punt on it.
 
-Understood. I will quote whole commands like these from now on.
+I agree with your line of thought. Making the data slab specific to each
+commit graph would prevent positions from getting mixed up across chains
+in the first place.
 
-> You say that it records an incorrect parent, but you don't mention which
-> parent that would be. Is that deterministic or do we just record random
-> garbage?
+Until someone tackles that larger refactoring, I think this targeted fix
+still has its place.
 
-It’s deterministic. The commit graph stores parents as positions, and
-the children of the dropped parent get the stale position it had in the
-old chain. If that position belongs to a layer that is being rewritten,
-readers later resolve it to whatever commit the new layer now stores
-there or, if the position is beyond the end of the chain, reject it with
-“invalid parent position.” I’ll make this clearer in the commit message.
+> That being said, shouldn't it be possible to move the condition into
+> `find_commit_pos_in_graph()` itself?
 
-> This pattern is nowadays discouraged. It's easy enough to just partially
-> revert a commit, so we tend to introduce tests and the bug fix in the
-> same commit. This also saves you from having to re-state the problem
-> twice.
-
-Sure, I’m happy to squash the two commits. I had kept them separate to
-make it easier to see that the tests fail without the fix and pass with
-it, but I don’t feel strongly about it.
-
-> You only just introduced the helper in the preceding commits, so it's a
-> bit funny that you have to rewrite/reflow most of its documentation now
-> already.
-
-Indeed. I’ll avoid that in the next version.
+Absolutely, and I’m not sure why I didn’t think of that! I’ll address
+this in the next version.
 
 Best wishes,
 Patrick
