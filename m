@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339933;
-	b=KpKpWJVC43+5Dh9XQEvCbkyUp49L4CFFEmX056Z/ukgsVgpEPp8RcriPgAXl6NdxmCx4
-	 RJgPuTFaph+2Nq62/5ormX0vQgm+gue7M8Ih5CoNMFTWnW3xdL0Y142W7ytrD3+JOmtny
-	 KYdkmaAk/+uYziDKMbELNQB7JdMHuvSyAy0yB4w4Mda9/tOLM5BOhGU3Z8q3twlMvsfoU
-	 P6NxjE2N4RgIBjKk/5u951wfCd2E1hqsZl4H4wqNBPhe3oK3zO7ok66nMkbXVPzILE9Ty
-	 1m/MT6cCdlaxvctAkJXQ9pR2Hik4myKmLTahDCMIipR1fXeXXte+FcSegTCdP8WzfTQ==
+	t=1797339934;
+	b=26USKILW1fe53FqsSt+1eIhOnnH5Gzaeuo6xf2BKpG97PkrtfrjjUtEkDU3XCPQx/Jh7
+	 pPtx8cVQ7mVgzqzmq1jtX8ut5d7SQH3WHBLNfL+0HTnMpA8Aabdl5FZ1F4AJ4uV4giHHa
+	 BdUgtJOUXOLgz8YnYmA0o4X3XRW72nEyoJp6jyyVCPkh7mMWrGw/iBP0FdZ4HBm7Xo/Rv
+	 5XSsQ/GKt/1GbkFsOh02xzYj/ktFBpFmOg3wwDt2BK/U6gcd4xH3ICa9+mlr/nKVdfMO1
+	 9KHuAuE4flq0tAM4wlTqv9xFLtJG8Si2eIGEbboHbqprYdim0lKPLGWMOmElfKhP9kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339934;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NGDXj+Y87SB5nJmpj66Y5b180Qs5VmslDl9rFZkLAVU=;
-	b=NtkPIUycTOSMAxgTzQj0kmHJvroB/vvCr3pWOidgCVmo6cynYK6WdeGSI3YYg0RD6uEK
-	 io+Dg8QLeqsl4lL+0BdwiXGN0LQsvihBmos+M/nN+pvFxUsbQ0VN2XcsUGIdyBnvdzUvJ
-	 nonU4QAAhdlGQu/o7wh+fY/oTi4JCJ7JNlGILVoJTY38qTdFMW0Q3R93AXmlDZPw2yZIw
-	 3DU0bkaJqVWLqT9hAj6T0gckJ1RDHloxM4abxOA1CakPIb/XDENDoOJJkzE6b3sqqsjqn
-	 x2qPLu7YfPmzG8tYj1FDiYVWE2tFsARdGIEISvAEHWKhPuRaK+nJUao2BmOgT+WK4RA==
+	bh=XnyCDcDjgRs9IGT1lQH3t0uWuIJJ7pVnvGh/I1izNVc=;
+	b=mvi20vmYBkP8xrO4yNaej0AMhYKEK23kNijH0WBz4c/3wnbSkrKI7YYVMK+r3QSS+/OP
+	 6gWvM5pueCFNGAAnTlJROAuFpRXjJqIIt9FHSJPUAa5U3jA7BzUmFbfxHuSgbms/FN8ww
+	 vaoCO3DRm3Kpl9LsFD/T4RyeUEk16SZyfQW5Mm0C3yEU/Ec+YMqbUAoMMAzQ0tmDYFhN9
+	 J0Dy5EZBaSatuNeAVtIq78Ix1XYfnqb2vGxe9/cX3U5FoJtnVCpbrghzVKIhSuK9eIzlo
+	 WySv3cvhyAdsRXhunbSmq3fzvPfXZeru/zD7l5PQH1qDL4BQSm4myzzT0ZxCp4Od5ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVQIoHKT;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUc79oy6;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152BA606A321
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 152BA606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9119D606A327
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9119D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVQIoHKT
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so5024565e9.3
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 05:05:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUc79oy6
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so4513025e9.3
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 05:05:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797339931; x=1797944731; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797339933; x=1797944733; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NGDXj+Y87SB5nJmpj66Y5b180Qs5VmslDl9rFZkLAVU=;
-        b=UVQIoHKTHvcOk6QSagdZnM1MwpiRBdA+0nRZk2eJkUs4GliiVJNKlfzm57Xm1I3yLq
-         Y9GEZ3Z/gPdh/+l1E0vPuGj8N/zbhYj+u+ociad51wKWZmzJpOCi6xIMwm6h5z5Guw0b
-         hev5uUhq5B05YtjWvrqkKq1MLDJmKcbolpvJIlvfeCbGi6RsEJhpcu9Pt2SIUqzEbN5z
-         rMCaKMhXpzQvnSqY01mKLiz1iidmQhWMyXKt21vppWhTS1eJCpHQmQaI3qvi4nuzZbU4
-         20jUheXBdkmgj3MUFEGD/IatxET8lFTVeH0E+dP+SHIUBDs5T3qQF1XxPaR32BZU2wAO
-         HaYQ==
+        bh=XnyCDcDjgRs9IGT1lQH3t0uWuIJJ7pVnvGh/I1izNVc=;
+        b=tUc79oy61tPDoyXGBl3juQAO+6rapXtaN6xaSw+GPTx3cihbBTkVcx/BLW1/oj0dVb
+         HgqxQC8qVV/hBN8BNlqpL5Zki5ygx9HgsJ3c4OHKaSXosmdbnz4tblmHdg8yy26aT9HT
+         vNEfdGwBpRukYOOglTYw5dehEArf52MsOInuWww9L2vL6nR/vC0+L1G44M8dJd843Kta
+         Qh0bBxkVUrQiHTQt4t0/zn3+Nm9XGp+p3H15Cv4bxYOeV5Ypnpy6z0bN3CgHPShoZ6FH
+         JskD7XBz5Y6V2yhq4t0l3LOxufdJKjfcVolBHMFWwPKrR4u2Lx94as2rXLjQ12wbIm4w
+         8/9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339931; x=1797944731;
+        d=1e100.net; s=20260707; t=1797339933; x=1797944733;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NGDXj+Y87SB5nJmpj66Y5b180Qs5VmslDl9rFZkLAVU=;
-        b=K7h1qtEg019NWYtBVGRCNrUItE0FWwYOFbhklxrJDOXy1Fq8aB92Wu4G1yrDLectjG
-         Zj5loWyXHWPMor3VOeXAXy08H0jxMVTwRDEEJV4LsTUYVyV8AxCez9IQ/U2W8wgU2iGN
-         0ZWUF/6y6XlukBp1mamMSe+bI4AROIIOBIKK5Gb2tWmD64Z9usU9K0qITHToJuRRn4RF
-         9lhXHrJ3X1RR7rl47VeTdHAuNFeWu6wSdWjoKL383fIeVPEDQpvrxdgLv/G0/yCM6qvm
-         00ThMN5XFQzbSq1SURjz/k2j60vxaTvc7hkW+p7knz1WOlb5HdV8mFumsXnzYzY0l85Y
-         ixHw==
-X-Gm-Message-State: AB4q+uH3SGbFcGWFJBpTcLKaBV5lr+mF+m7FZJFFSVdHugn4LE5a4WfW
-	37klhhw4siNiGEtYrciKDl4e3jW46cGl9UmRG9Z4n1D/1q73Zfw3ksl+GazSaw==
-X-Gm-Gg: AZFdTZeRs4+QixvdhQlJQOOTI1rqdHGee4dYLndGBEnwHiryAzyKvkrugl7cygYcQY1
-	JZuAZto/vCCEb2YXHiAfa7YsMdZTGpSxiLd9NZs1ChxmkkLmAfCqLP5neyNn/cXX+RUX2/i3US9
-	lV75JrHxglhRI7jacbqIkjpmOO9vCWrGEwFXRzoEeF487IDQyVCgfHYM9ST/i6tRBVy26nMeTzH
-	LwjzYdPleQmMH/WNoGb2VaUiPunC2nv4D4jaAob1rMgZv0d1nXe7teWAVsrRKEa5OTNW8W3wJw1
-	+10vhD74eznKQO7xBaiY2PASuE1pEig4yr/+Q4BN1gSSyz3AeZsOoRna2mUPAT1nknjh9ng6OgC
-	MfG00f0E3ITW09MizdFR29c1QD+LRljiIbFE7nuzpiHUa2Rwf2lQMhFK4pBl3x7ugkRMcmq1bUV
-	0LP42x0rycedEQsnKEmzV3umFw0+WU8myKfjdfvtmNNUNznm6LiI/e178F0xmV9VuQPpCwzxQHx
-	nctQJ3OTbv8ujuzW/jjljWaS/KwvvEYYIZ0skPDx9aBOrwWRrMaAvj1/4C395S4ybcXWtgInOCN
-	WqJ7VZrM5Tmra8PNddD6v+0uZ/dAXW6i1mq24Hgwt2lwWKonpfLo6nRiGiNWx710wg8VmsHa+ju
-	k6Xs8cBsVoRt8nGvbwiZQnPGuu19ajkIaEbTx6/n2bE7yLcKg+DMvhDE21iWa+1ucZS1RrZLsQ5
-	8N8qnC5dUqoP+K+apwd3Ioe6pUs33Ls7pAqkqSEh+LaU8QP9RRVFfTI+gzbdHd3YJ/K9RsOaAsm
-	PHuRR6Bnts=
-X-Received: by 2002:a05:600c:3b18:b0:4bc:1dce:fa57 with SMTP id 5b1f17b1804b1-4bc368dfd3cmr181682525e9.35.1797339931426;
-        Tue, 15 Dec 2026 05:05:31 -0800 (PST)
+        bh=XnyCDcDjgRs9IGT1lQH3t0uWuIJJ7pVnvGh/I1izNVc=;
+        b=afcvjNKvVz6o30wX0bVP4gUgJuBigBr4VG6iSsNfINYe7Bz7SG/SMMVnYpHWqAYjn6
+         N8h1SyD4vKizCSTcMsV6cwrXBc64bNxSu66eFeGYA0Lo97vuyYRx54ijaqUAg4udhjCU
+         x5CLMcN6jXdr/82WCJL37tLBFX9fMrVdVTHO/0Bo5AasimGTzjvTDEd+4DUAB8rkDfO7
+         MGje5LMzkupGrEpAjSJmhiVn2oidCfVd4DtmaSauwyep/u6NeeQy860tzS+etNtVqd27
+         AXoSZ8rOBKzo0/1M7ugQVbODoEHu2xqBWvu8q1xv5EjEXhFXFcXDoFl2d+52s5egqaB/
+         lQDA==
+X-Gm-Message-State: AB4q+uEAqzA1ELhoqzu9H6Qfi2hsXeISg/ETKIvSJcVKIpZkVZZpSqzP
+	yZ0Aaudy9+xV6DzAPC7W2Tc5u9JuHGPmabALc+9Zaca+SQ+84UZnbgY4qxAmUg==
+X-Gm-Gg: AZFdTZfoC+NyVMxNFeU4vUWkg5GRi0xN+EomwtEeO/xa2p86pXB5VwKqlZG6WPTsmlV
+	Qwvo3pGeOPZQ3hpm4mqQuao5fsn8iMO+hhjsdm3huRocb6VQjTZ2gBONFTCmWJAhFWQQfoWrpEh
+	RGCRcezT49dAvuq5GYIM3rfZQo21mERYWicLksAkL2ZLwlLqS647RqVIz3MEFZCaClCVuIRvATV
+	bbVt1kpR/OEMgJlp5zCpcOXUr9HmTuhjLBZM8KOPX0bLynpqgCDKClTfo+MtMof4/ld5w4cOjRA
+	/7MBPanOab0HBRh+38fUbbswFTgHgfolIpAShtkoZMTqawx00zS8nvrHYpg7l0xc1oPkl8r/RPn
+	S8uQLH8BhriO7S7+CQZLSiUbCM+9itSHxIcsuTGGCYaWGhJa0eD6fe8+OeGkpoEffNcXnZCFHnJ
+	K5XJGG4e9ywhXErPw1nCSLeXtkFK7DR3qf0PUUP7GTHzVqRNDPTHgTwRvajo9muJJWSlQwwzhu4
+	WCN9Zs7NYetW1pszirAVdQ9stCKJRmUdSytRqkH06VFvsnGpLMz1GO8jhzZwVVbU37JPUbWh5cs
+	QQ5VvhO8W1zt9MFKCxpgUPlAWInSkliAbHIVZDltpv6G5nFXYzdmKIF0LkqyKBpM2iudkhpG7fe
+	4n78bYerDRCgIltxXT0ZkdIphRcswfbZAT1MCJ1TELRYks7WXR5g6n9jPY5GtnckvsPChN0eG4h
+	Yi+30WGU2YvPfUnW0HmN9WQvJESo0UJxItTStJTSBlI6ZVjuyZd3njn5fyoLdZHg==
+X-Received: by 2002:a05:600c:314f:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bd8c1962eamr37315325e9.7.1797339932988;
+        Tue, 15 Dec 2026 05:05:32 -0800 (PST)
 Received: from christian--20230123--2G7D3 ([62.35.114.108])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm69948785e9.13.2026.12.15.05.05.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm69948785e9.13.2026.12.15.05.05.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:05:30 -0800 (PST)
+        Tue, 15 Dec 2026 05:05:32 -0800 (PST)
 From: Christian Couder <christian.couder@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
@@ -87,9 +86,9 @@ Cc: Junio C Hamano <gitster@pobox.com>,
 	Tanga Joris <tangajoris@gmail.com>,
 	Elia Pinto <gitter.spiros@gmail.com>,
 	Christian Couder <christian.couder@gmail.com>
-Subject: [PATCH v3 2/3] apply: use size_t for the size of files to create
-Date: Tue, 15 Dec 2026 14:05:21 +0100
-Message-ID: <20261215130518.2584405-7-christian.couder@gmail.com>
+Subject: [PATCH v3 3/3] xdiff: drop LONG_MAX check on merge result size
+Date: Tue, 15 Dec 2026 14:05:22 +0100
+Message-ID: <20261215130518.2584405-8-christian.couder@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc0.56.gcff5349da8.dirty
 In-Reply-To: <20261215130518.2584405-5-christian.couder@gmail.com>
 References: <20261214165047.2377520-4-christian.couder@gmail.com>
@@ -105,69 +104,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-`patch->resultsize` is a `size_t`, but create_file() copies it into
-an `unsigned long` before passing it to create_one_file(),
-try_create_file() and add_index_file(), which all take an `unsigned
-long` size too. On LLP64 platforms like 64-bit Windows, where
-`unsigned long` is 32 bits, a result of 4 GiB or more is then
-silently truncated, both in the worktree and in the blob written to
-the object database.
+Since 288266c11d (xdiff: use size_t for merge buffer size computations,
+2026-10-16), a `size > LONG_MAX` check in xdl_do_merge() makes sure the
+size isn't truncated on LLP64 platforms like 64-bit Windows.
 
-For `git apply --3way` with the built-in merge driver, this cannot
-currently happen, as xdl_do_merge() errors out if the merge result is
-bigger than LONG_MAX. But we want to get rid of that check in a
-following commit, and results from other code paths, like external
-merge drivers, are not limited that way.
+This check was useful because that `size` was assigned to mmbuffer_t's
+size which was a `long`. Since 81db32ddce (Merge branch
+'jk/xdiff-size_t', 2026-10-15) though, `mmbuffer_t` has been replaced
+with `mmfile_t`, which uses `size_t` for its `size` member.
 
-Let's use `size_t` for that size in all these functions. Everything
-they pass it to, odb_write_object(), convert_to_working_tree() and
-write_in_full(), already takes a `size_t`.
+That size was still passed to odb_write_object(), to
+write_buf_to_worktree() and to create_file() in "apply.c", which used
+`unsigned long` for it, but the 'ep/size_t-object-and-buffer-sizes'
+topic and the previous two commits have changed these to `size_t`.
+So the `size > LONG_MAX` check in xdl_do_merge() is not preventing any
+truncation anymore.
 
+Let's then get rid of this `size > LONG_MAX` check and allow sizes as
+big as `size_t` allows, so that merges with results over 2 GiB no
+longer fail on 64-bit Windows.
+
+This also allows us to clean up related tests in "t4300-merge-tree.sh".
+
+Note that overflows in the size computation itself, for example when
+`size_t` is 32 bits, are still caught by the st_add*() calls added by
+b1313872ce (xdiff: check for overflow when computing merge buffer size,
+2026-10-16).
+
+Helped-by: Patrick Steinhardt <ps@pks.im>
+Tested-by: Tanga Joris <tangajoris@gmail.com>
 Signed-off-by: Christian Couder <christian.couder@gmail.com>
 ---
- apply.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ t/t4300-merge-tree.sh | 13 ++-----------
+ xdiff/xmerge.c        |  4 ----
+ 2 files changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/apply.c b/apply.c
-index 627f2fcebe..7be426879e 100644
---- a/apply.c
-+++ b/apply.c
-@@ -4491,7 +4491,7 @@ static int add_index_file(struct apply_state *state,
- 			  const char *path,
- 			  unsigned mode,
- 			  void *buf,
--			  unsigned long size)
-+			  size_t size)
- {
- 	struct stat st;
- 	struct cache_entry *ce;
-@@ -4546,7 +4546,7 @@ static int add_index_file(struct apply_state *state,
-  */
- static int try_create_file(struct apply_state *state, const char *path,
- 			   unsigned int mode, const char *buf,
--			   unsigned long size)
-+			   size_t size)
- {
- 	int fd, res;
- 	struct strbuf nbuf = STRBUF_INIT;
-@@ -4597,7 +4597,7 @@ static int create_one_file(struct apply_state *state,
- 			   char *path,
- 			   unsigned mode,
- 			   const char *buf,
--			   unsigned long size)
-+			   size_t size)
- {
- 	char *newpath = NULL;
- 	int res;
-@@ -4719,7 +4719,7 @@ static int create_file(struct apply_state *state, struct patch *patch)
- {
- 	char *path = patch->new_name;
- 	unsigned mode = patch->new_mode;
--	unsigned long size = patch->resultsize;
-+	size_t size = patch->resultsize;
- 	char *buf = patch->result;
+diff --git a/t/t4300-merge-tree.sh b/t/t4300-merge-tree.sh
+index 41386d6025..54bf6c0327 100755
+--- a/t/t4300-merge-tree.sh
++++ b/t/t4300-merge-tree.sh
+@@ -430,15 +430,13 @@ test_expect_success EXPENSIVE 'setup: base commit with attributes' '
+ 	git commit -a -m side2
+ '
  
- 	if (!mode)
+-# We have LONG_IS_64BIT as a prerequisite since we guard against downcasts
+-# from 64-bit size_t to 32-bit long (for example on Windows)
+-test_expect_success EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT 'no buffer overflow in merge-tree --write-tree' '
++test_expect_success EXPENSIVE,SIZE_T_IS_64BIT 'no buffer overflow in merge-tree --write-tree' '
+ 	test_expect_code 1 git merge-tree --write-tree side1 side2 >out &&
+ 	tree=$(head -n 1 out) &&
+ 	git cat-file -e "$tree^{tree}"
+ '
+ 
+-test_expect_success EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT 'conflicted paths are listed without buffer overflow' '
++test_expect_success EXPENSIVE,SIZE_T_IS_64BIT 'conflicted paths are listed without buffer overflow' '
+ 	test_expect_code 1 git merge-tree --write-tree --name-only \
+ 		side1 side2 >out &&
+ 	sed -n "2,\$p" out | sed "/^\$/,\$d" | sort -u >actual &&
+@@ -449,13 +447,6 @@ test_expect_success EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT 'conflicted paths ar
+ 	test_cmp expect actual
+ '
+ 
+-# Ensure we properly identify a downcast from 64-bit size_t to
+-# 32-bit long on Windows
+-test_expect_success EXPENSIVE,SIZE_T_IS_64BIT,!LONG_IS_64BIT 'merge-tree dies when merge buffer size does not fit long' '
+-	test_must_fail git merge-tree --write-tree side1 side2 2>err &&
+-	test_grep "failure to merge" err
+-'
+-
+ test_expect_success EXPENSIVE,!SIZE_T_IS_64BIT 'merge-tree dies when merge buffer size overflows size_t' '
+ 	test_must_fail git merge-tree --write-tree side1 side2 2>err &&
+ 	test_grep "size_t overflow" err
+diff --git a/xdiff/xmerge.c b/xdiff/xmerge.c
+index 5a78b88fad..2ef9c049e5 100644
+--- a/xdiff/xmerge.c
++++ b/xdiff/xmerge.c
+@@ -669,10 +669,6 @@ static int xdl_do_merge(xdfenv_t *xe1, xdchange_t *xscr1,
+ 						    ancestor_name,
+ 						    favor, changes, NULL, style,
+ 						    marker_size);
+-		if (size > LONG_MAX) {
+-			xdl_cleanup_merge(changes);
+-			return -1;
+-		}
+ 		result->ptr = xdl_malloc(size);
+ 		if (!result->ptr) {
+ 			xdl_cleanup_merge(changes);
 -- 
 2.56.0
 
