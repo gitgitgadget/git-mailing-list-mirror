@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329045;
-	b=5npyrZgPPhO03W5GcSC3ekMf98wvj5aV72IBr9CX/p8MAQSGC3i0X4J5ryoF9RaXUBOp
-	 f0TybfqezMxCEl9hdAZYMOE0HNYufqZF8921yM8Bv7nNzjyDatIatIQ0temEmvj9YFTiu
-	 5vbaOn7omqQ4epfPz7yfBV+n45YhcL5cXm/WY8VRy2G/kF28E74Ehs26kP+HFLlN8qjc3
-	 2AzFybroMA69xEuv5p9ik3h55m3jGNM1xVCfGzfvUJwmM6e5MN0aAeYXQgPg5+f3qssJT
-	 LcsReDnu+kQu1JL80GrEVyRaHRUc6I+QmaIqhia0ZQX7OSI4LnqkNiKE6Rp7pSTN86g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329045;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797330176;
+	b=VThv2TvN+Wo+NOv4tuULBZ7tI+XY2V/yoQMdc5+jbtdgqe8qBeehsvC965rtfQhdqDE7
+	 ypESRliJwcBQOBVd9o5qUn+MMi3cRp907DlQaGQVZ7fZBvhwlNtySqSbScNiG9iAp4G2t
+	 xJGrV/e14E4dAV8pIA1qn3CM5JPPaNoXQVs/rbKbwRtfwGjgwtEkEVCz/uGC0OtRuJNqO
+	 FmWNo9voeQblI1jeim/XgMM65WreG12MLouCrtLwO3vR40O7juhyTqVI86F1Gxm/GfMGd
+	 kZocVzNGPoCyKmUn+JNLd9Q0VpvO/caALL2yDRPwU8hlc9meb/wZhzn+Gw14HNqufLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330176;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/sLqCK6Mcb/nzTM56OxxI6fcgIuW5aUUycYH0QwbONQ=;
-	b=pK5YDN1f1f8x3sJPsAIInNzZFXXvN/RQNgRzjWX9OdiVUUEEGyXs9DT1sx6qNZJ4f461
-	 qCela5OyIB/9VqXnYcjHU26nAtmgHuZjAzR4bI3QKZEIcbD4IMzy+OYvQzlJWjytKlM1i
-	 abjH2q44fKcjk2lSDKBKE3lwCnZbwe9wDVI0RtkZofrXO3La7JwHg+t9q6OItuX59LIjJ
-	 kQkAiA7Joo+Q+yId31YFA6xiL56POQ0J4M7yiJJLkJUdHnh2it0a9hi5+VPPIxAiOLJcC
-	 PU+74VZLDLKo+HBaQdRPfV2ks6aruMvvh38dt4R9QCa+FjH573UpzexAgKE4ZJChW8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CqwFZSeJonIeGPibOh1tOKt3wfVqMMemwP4fPuGd+rY=;
+	b=B2IP59RovqvONgL/7zfBtvjbUT3/RtO9y3GAB7RFSlzIxpIMjvVKu7NpK4IX8QwqG3e4
+	 wHtJcNV0MJoUH5lUYcZOZgoRMz0mrqtYt2+xnA1+Lb9o+NBZO64PSZnxkMNusSs2MjoZF
+	 1fOi+aOe25+4lwQn5nu6mPn8AekQXYOuNOMKNyaLa7jOiYqNVCvFDgH0r+QlVfb8SIuX0
+	 Nh/Y6HaWDP3NN+tkNnd6755JrrDPzIuew0x5GnX5HQZFEsCCXOO6MDpJ/sW3wYrTTZx8W
+	 EihPFVhgs2IGcAiOuruENa24Dcflp9jLT/gzGPXAAO5I9Ed7t2aDA1LNm3gIEdAi8Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNhUN0lF;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UZ6pV/w/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D74606A31F
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 10:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D74606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733FE606A68F
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 10:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 733FE606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNhUN0lF
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5588e01920so165330366b.0
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 02:04:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZ6pV/w/
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso1151009c88.0
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 02:22:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797330175; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Kc9SpktuJxhbAaNaFrSP2oYno1TamPUd1eBsV0mPLLEypEbndhepGyTsc4ST0lvJau
+         g4LF7D+7VZz5Y2H5o9ULpY/vHvNcv9INWJGdYU9v2DNEtj27Nb3Wbqs+6QWVLEYYhhKl
+         HVR6/CJ8L8c6z5qrCzCdzCzVBoi9YT3H11f13pjdNE3MrP+9mXQI7jZ2VPrP6lkFKIQu
+         F2Y8hTLqUFhxbZMlogK5uZKTfm+x+q6mTCgjK663vP1hWRciJimL8seZuXVw3LjpbdzG
+         gumFNebfhSmp8lkqSDLP1aGsSfqoMMnq/ZnU/ErevVQhvj6fRm1MGEE9ehtfcozpur8f
+         DunA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CqwFZSeJonIeGPibOh1tOKt3wfVqMMemwP4fPuGd+rY=;
+        fh=FQcMijnYi2hRIspO7cssGEUXBq6xethFoU7e+3QzbA8=;
+        b=KmlP5x6Up4vkYJV6iGLCnZNXwUG+ni3qwsqJ19r6yjTUg3p8CegNbzcXPLLkxBav7b
+         H6/pRliR1gn9XNC2N+F9MLMnE6YiQFM7XRzv5VITCpNvBVY+ch4NySVOpW34l8t1jLhj
+         dhDlb1ypvIHZ97qhSt+xxX/DXAQerz2DH6/id1QKdql2Y+HquzxyaENWJEwJWpW1tURL
+         tpIiDJ2diu0iKlGD1pUVF1xL6EOclQTwlBBG96GfJeABjYGNC+npw8CIB55xNLAhyhNy
+         PFhp7JlCDbDs5+ocWPi7fVX5/CD/V9pv1mOSTlcTPitM5l7ZI3RFaLJ1aaNxQ6wcoym8
+         9Bgw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797329044; x=1797933844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797330175; x=1797934975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/sLqCK6Mcb/nzTM56OxxI6fcgIuW5aUUycYH0QwbONQ=;
-        b=NNhUN0lFN3UYxrdjIbsoCzz7Eq88fYvaouwO1Z9T6g50RClsC/Sz48SqViTlc4utfV
-         eEdNpumWjMdyOiU8aK/KnsC8uf2i+/gGgT4GUrr1E0wBXpvzWSpz9KBHSNtXxtR77ZRJ
-         l+2GdHNIj0Sv9X1CKQ+UI2VeB+TsJvqOCKdkVNHVg5qbjUIbjK3f2jlepr32eUC92D9V
-         moCXjg5+QxZPIC9gtp40gchYzI1sTvCfA/YMmigG6SR4Fl3R3FMFs5r2klqUnYfZ++0i
-         K64KgLKQg49IVc4eqXi5s9A2IxCRoRa0YTDOLG6nRqdrYv0sagr//25TJMv7hSsWFaKV
-         7yCg==
+        bh=CqwFZSeJonIeGPibOh1tOKt3wfVqMMemwP4fPuGd+rY=;
+        b=UZ6pV/w/uESjzkNBru95MQwPn0p1Pgp49fSd5mj7xc5+/qpqk6jVqoEPDI8Cqri9eW
+         WUPdYOOFKU5bqoCl2xuARRkxaN5Ci7SMF7kgmfeAjOuDN43vZP7cGirneVT9gQqscqJF
+         zn39m6dtIsdNyyNxQBP2eIsDnVVx5/30hVbcepyfv70XHu+8bbysIe6dEGk4lFyI062U
+         djjTnhl+8e391tuSp7bADUuuCxICQfXERKVI6oVpauQXEIl6AhFpHGoozeVvNw+hZ7vb
+         CA2AxfOqfBCNF0tMZj/gBTucpPq/2+zjo89QpygpdH3yTtFhaQsge93Kge4VSMWNCcEp
+         uraA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329044; x=1797933844;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797330175; x=1797934975;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/sLqCK6Mcb/nzTM56OxxI6fcgIuW5aUUycYH0QwbONQ=;
-        b=z07fBhOb6jQSRDJCDlhcu7YUlmQyyt2sA/KqpSPGroxH/Rwzlsfs4SzJp1nHoS/JAf
-         ndVizz/FjIKO+CCBbAhQC+MmxXxdJGFa+Mg+AVn1zG0+XFT6bnb6FkaiCPGVcNEd29sJ
-         EXe4nlvBdQqH6WKRpUx/VXG3sfIK2gM7WlewJr2kozgFKMCFYviy9r1WWkQLFUC7EQ0E
-         DoIOmz4GAlrtYFkz6eookHJJGdppMVVe52N0so7Gd/zBMpCNeGVrFCc4xqMfRqnee5z2
-         h8GntS3RtmANci6iQS/B1H/9lLhZ9Kfg7/RWJsnKuohLZS4W247/Ikz+2CBUrqVhOb/q
-         pPfA==
-X-Forwarded-Encrypted: i=1; AL+hErEzp6GRX/fCJjmh6/ExNpFkLqEswhdkIyrOKILiKlZuofuZBZnLEoyH2UfGmhK6cDSmm60=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtKRQ5AOFCDRHRJaOhAK53+JjGvYMTyDTc0Tww9rABXh1vjFIn
-	XYtsMFzP0xfypG/Fed5jOadUzGPjislHF7CC4WR2UoPsHXb4WxCjRT9/iF8JpgJe
-X-Gm-Gg: AZFdTZcKxCAHBoUqZ+aS5hRhfSWUabcJ7XLrDc3PKnRpdL58vWVg+PS0Ig1+yXHpMcd
-	hh/qiuoFyri73kilBwOF1M/X1yA4rPrN5/K7+ypADt1gTvfUmms3p0R6Dqp56mfknSXIDD2AM9C
-	R0VmVyLhU+XHRQ0XR90rbhrwYgYp3Owtinm9Ofj6fr7XPEKE1IRvVlXUTsuM53zwx1wCBnmF6JS
-	09ZAUB9m+FSAYGO+yVhBBZ6c8bT/bL9XcCzdoJA1KQEwm7vLzwfSIUrXbwfRwvmw21Dyzt/UDlx
-	UWxKjpuPPMOe30yKZDuOpTy4L3fWRBInt/YkuedgNldg/uqG4VLHxJzQGHNPpKxVa5VouR67hN0
-	nK7TwQUxNMVSuNIrR5jCUxaUzUGYVTifqRF7mUJR+7Ne++7u/eXTV6i2IEwyrI7NT3NjlF2R8YD
-	eRoO/rHJ3sjsVRPgH8ngBo867K6ogOQOOJfh3t1hqYHe+yVKmbPXv8JVPh26MDhYuw8LRNoScZV
-	mS+VhS7YjZkiRaB8v1fir3xZyOh9K8GTKVJO+g6pirlgGJSFfGuAE/u+J614RXZ7Yt0JJwjdw40
-	pe3d70Sa/gliYG04Qe/b4/iIVOMXfxtoEMtNCMSWx962uW0vuCsjSOqSFlvyVIouS+uphaY97z9
-	4eSZpF1ctqDfx0AgtpAuF7tk=
-X-Received: by 2002:a17:907:c603:10b0:c52:6c3a:58f2 with SMTP id a640c23a62f3a-c564b2da1d9mr92296566b.7.1797329043512;
-        Tue, 15 Dec 2026 02:04:03 -0800 (PST)
-Received: from Haralds-Air.localdomain (h-85-24-230-197.A753.priv.bahnhof.se. [85.24.230.197])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578d30a7sm39553766b.68.2026.12.15.02.04.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:04:03 -0800 (PST)
-From: Harald Nordgren <haraldnordgren@gmail.com>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
-	Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org,
-	Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
-	Phillip Wood <phillip.wood123@gmail.com>,
-	Jasper Mayone <me@jaspermayone.com>,
-	Tuomas Ahola <taahol@utu.fi>
-Subject: Re: [PATCH v9 2/4] branch: let delete_branches() name where a branch landed
-Date: Tue, 15 Dec 2026 11:04:01 +0100
-Message-ID: <20261215100401.3405-1-haraldnordgren@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.373.g010a217769
-In-Reply-To: <xmqqse05n2oe.fsf@gitster.g>
-References: <pull.2425.git.git.1790667030497.gitgitgadget@gmail.com> <pull.2425.v9.git.git.1795184664.gitgitgadget@gmail.com> <c4513f9ec1315c34b7a75b95bf50bba59043c274.1795184664.git.gitgitgadget@gmail.com> <xmqqeccfpacc.fsf@gitster.g> <CALnO6CB1pj5D=kUi59w_O=kFQmGtAgLxekka_q39Y5ShcNMF3Q@mail.gmail.com> <xmqqse05n2oe.fsf@gitster.g>
+        bh=CqwFZSeJonIeGPibOh1tOKt3wfVqMMemwP4fPuGd+rY=;
+        b=xzsNmpP8S/bIW1080dsSNQO+BTj76z5nbkmMrLDAmEzCTGZ/nvnXBHRwKnNSBWJ4fu
+         DTk63lS1jWFP4V5nmC4HLifxfe4IYisUF0Q4Iyw+XuBgYxYRIzpG3jCbCBfhS2HSibE4
+         uc3sy0F6UQxJ9aFhOTJ1/F+qhfpcv5crtPephvOGT7b59wi+h8VuU57Hup3YTxETFCSr
+         014czEUsG1oLQiAQgH4k9eFXDXheyydb6ycCGAEXNxqhTxrIMQVc7VvM/N4vE8PiGKUO
+         SmzLTyeDhKu8hZvzsV0YqEgtVK0gL3tc+RzsL130Ms2aoB+RuTaW8SMrvn8g+G/0UP9j
+         riyw==
+X-Gm-Message-State: APuU4Z/wHFGf7NMqmjZylJtp9yQeQ+xyjy5V5XCeq/lOV7AzE1ckS+aL
+	Lfv4cYpPJ8ksv/c4pwxIZvELwAsuF+OIDrk5IFN9CnIdtINV77fYVtYuHyEHgr0xRI/AxenO8wU
+	Ej8ffTaajyTN7l/wYmlihiAUnvN2SnYM=
+X-Gm-Gg: AZFdTZexAdd0Z7F+houVtKGL7i7Bri20eZB/gJgrKCf7CTBEjWT31XXvdP8eX+KW2DK
+	au6WesD/2IVs8HkRbNJH0TY2+ie9JedUTn3UU0RiaMStTxaKpqems1eRZBsLAxr/lGiruN2R8Ze
+	LXt0wnnRvSOaHDe6lZhRM/4qPYeqW0uYzGlobIhVHskIpT4qJA8mdh/pJheC1gCoMZAn4/HaeqP
+	YZ8AbODps0hYAguwXqgJ1ZHQN1M9xwh8I1l7KmRn7vwnuGtKn82+3rqHRX9l1fZCWpOsQdyuZ4J
+	sAi3iU49ueFqlMMYu2Q2qSn+sbzpjUj4Jpsh37i6zc/BfkYB/HVn93BodXT78clW8gRrENXDIfJ
+	mGQCbMkvot7ORE+LSuPg4Gq4D4v+uuTMBcCqwulfs26PnRNUIohjPEOw809+60R+r2YfUBK7cU5
+	hPziFwypDtjcXN8yhI9oEjrBXWy5VIue7iUEgcVU6v9mKMinj6Vtqm/wx7KISTN10NFdRLxhw6N
+	Cj3/E5yWa1lXdsh4eGAIoVbYHaN1xyk5I8j5OFLOgzqNgs=
+X-Received: by 2002:a05:7023:882:b0:1b2:48db:23dd with SMTP id
+ a92af1059eb24-1b783bfc712mr2137734c88.16.1797330175351; Tue, 15 Dec 2026
+ 02:22:55 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,21 +105,94 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261117174353.1158905-5-christian.couder@gmail.com>
+ <20261214165047.2377520-4-christian.couder@gmail.com> <20261214165047.2377520-5-christian.couder@gmail.com>
+ <ayDiwS3DFPgRHThg@pks.im>
+In-Reply-To: <ayDiwS3DFPgRHThg@pks.im>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Tue, 15 Dec 2026 11:22:44 +0100
+X-Gm-Features: Aa3M54qfzAf0XwZEQm0CYEaYsJVLC36OsofaracKb835AHhNlM1zL1SaknocKms
+Message-ID: <CAP8UFD1oUANMTodtU7nV+JxnrmTB+tHfEpTz-X-00g+qk5+YVA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] notes-merge: use size_t in write_buf_to_worktree()
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>, 
+	Tanga Joris <tangajoris@gmail.com>, Elia Pinto <gitter.spiros@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> > I see this approach in subsequent versions, but: doesn't this mean we
-> > print "deleted…" before actually carrying out the delete?
-> [...]
-> That certainly is a thought.  As long as we do not die() for reasons
-> that we can anticipate ourselves and end up not removing, I am actually
-> OK if we said "removed" before we remove.
+On Tue, Dec 15, 2026 at 7:48=E2=80=AFAM Patrick Steinhardt <ps@pks.im> wrot=
+e:
+>
+> On Mon, Dec 14, 2026 at 05:50:49PM +0100, Christian Couder wrote:
+> > diff --git a/notes-merge.c b/notes-merge.c
+> > index d361e70a48..4b010bcfc0 100644
+> > --- a/notes-merge.c
+> > +++ b/notes-merge.c
+> > @@ -310,7 +310,7 @@ static void check_notes_merge_worktree(struct notes=
+_merge_options *o)
+> >  }
+> >
+> >  static void write_buf_to_worktree(const struct object_id *obj,
+> > -                               const char *buf, unsigned long size)
+> > +                               const char *buf, size_t size)
+> >  {
+> >       int fd;
+> >       char *path =3D repo_git_path(the_repository, NOTES_MERGE_WORKTREE=
+ "/%s", oid_to_hex(obj));
+>
+> Yup, looks obviously good. We pass the size to `write_in_full()`, which
+> handles `size_t` just fine.
+>
+> What's curious though... why do we even loop around `write_in_full()`
+> here? The whole purpose of the helper is that callers don't have to loop
+> at all.
 
-In v12 the branches are deleted first, and "Deleted branch" is only
-printed for a branch that is gone by then. What comes after the message
-is the removal of the branch's configuration, which is the order the
-code on master already has. So nothing is reported before it has
-happened.
+I agree that the loop around `write_in_full()` is not necessary. Also
+it seems that EPIPE can't happen as we write into a regular file we
+just created.
 
+This was implemented by 809f38c8ab (git notes merge: Manual conflict
+resolution, part 1/2, 2010-11-09) and hasn't changed much since.
 
-Harald
+We can and should likely fix this in a separate patch or series. Maybe
+I could add a NEEDSWORK comment though as part of this series.
+
+> And thinking about that a bit, doesn't this loop in fact cause a bug
+> now that we accept `size_t`? The return value of `write_in_full()` is an
+> `ssize_t`, so in case where the passed-in size is larger than SSIZE_MAX
+
+This series only changes something on platforms where `unsigned long`
+is 32 bits while `size_t` and `ssize_t` are 64 bits, so on LLP64
+(64-bit Windows).
+
+There, sizes that become possible with `size_t` (4 GiB or more),
+instead of `unsigned long`, are far below SSIZE_MAX (2^63 bytes), so
+it's worth allowing them, while a size larger than SSIZE_MAX is just
+impossible.
+
+So I don't think this patch introduces any bugs.
+
+On 32-bit platforms, `unsigned long` and `size_t` are the same, so a
+buffer over 2 GiB can already overflow `total` in write_in_full()
+before this patch. This is a bug in write_in_full() itself, as it
+takes a `size_t count` but returns an `ssize_t`. But again, I think we
+should fix this in a separate patch or series.
+
+> we would overflow and return a negative value. The caller now thinks
+> that we have failed to write the data even though we were successful,
+> and consequently we'd now die. So the bug isn't even caused by the loop
+> itself, but all of this certainly looks quite fishy to me.
+
+It looks fishy to me, but I don't want to get involved in fixing all
+this right now.
+
+> The funny thing is that `write_in_full()` cannot handle that scenario
+> with its current behaviour where it returns the written size, so there
+> may be other callers that have the same issue. Most callers only check
+> for a negative return value though, as there's not much of a point to
+> check whether the number of bytes written matches our exectation anyway.
+> Well, at least when not considering the above bug.
+
+Yeah, it seems to me that write_in_full() should return a regular
+`int` which is just either -1 to mean that an error occurred or 0 to
+mean that `count` bytes were written without error.
