@@ -1,120 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338525;
-	b=RVy4RzqTy+uo9b9H2q/t0xsNutb7rhDwtOniT3enBCSDS3Inl+/KKiTjtPe4arqjtGt2
-	 51ZHMgSmPGstpPVSERiFh8okJpT4C5bGMpgi1pytci+Yq7/EmFcH+q6/7Ic1xIG2LtR9A
-	 E0rFVDcxTJYybkZityDJEJ2972rd48UzLi8nY/UkkqTCwfjwQdR1H4X47Th9Hm93eQ3RN
-	 hTGKcGk8KJvWmhWisUxSarjw4Y7+2PELpBfTfFgvyf5tv/FbgIVTTfELVGoikGBNK8s22
-	 MZIch4+vf+R327AJzg7B82NRprQ9W6wPVQ2y4AdrFSjyFfNRv9IeqsTR8F81wxhBIWw==
+	t=1797338529;
+	b=ttIDY0jN5VY1td3Keicfjg7HbyRaCgkgJnlXbz+QQzyLARpxorNSVy52d7jNj/Fhv38e
+	 Nw7bE4XzmzO5NR772bsYMaeqhAqbRYOQYd5CYjhIMFwyS2ZbypwyVwkQ1Jxx4UFDXr8t7
+	 VRSYvpnSfdOMTCFF8lm1Lcxkd/RPskeE/taUZ++c9jAfpuYD/wWqkfVPQ0drcdU2pouYc
+	 5lNy5UE259mKW7MPll7Iz3Pdk0N3Q7pZi4I6KKUfwte/CES6CaGsPR8Y+Sq3y1ltHAKh0
+	 7malI2a8hTayiOvHCIIK6iPNNuFAhhHTinU9tBOVvou018t+CDUqsiDkPG87AymQWfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338529;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6fEh/G8Uo/lqil6qDjJ5SeUI9QZurMsb+20l65csvHg=;
-	b=YQeqFn9VOVSzuIOaKfJT+JZrMLltRg26Bjr8bD7iyxvDcHLwMJnTGiV5P+yJxFflg7Qa
-	 36yhhHLqlEl5cbXEWuXfeaFhUnUW7dv2XfoFhwdOJvyQNnoK423WrZt1iwFcRV+lN2U5/
-	 y1GdF+mNAdcloLtJLtWOKokRM9z+cZ1yn1UiwoyODR7sYCDcYUBQrSEVZEKbrxZnDe9+v
-	 yo1gMoHqlml+A79p0z+52AOZnOcu9LxlF98Bf2wKE4zrBV0pyVyX0/Mm6hWvu3gcUYQTk
-	 0tSd7t+dVxEZ/Bz2YemRp0GEx9uVT89gODNJvi9Bx7HOJjXsDBMSTO6cvbKf3876CoA==
+	bh=eYsAdyb/OpACeoooIr5Dn/ctvxmVlc34d77LaIzEpFM=;
+	b=kojhrZznVa25c5iAFI/HGihx9VwwNiLraaUeiprx2zS0LWKc0g44PT4CeSScSVuIgVlw
+	 8TFYiO7ct94wz9Da3ZzUJqZkRqzQ0DFAPgABiTXinpTPTxq6CSzeSU+cZK1Ci+0c+si9j
+	 BFG6H1fpqJgzsYVz3NhF/vMwDEfSWeguJDgdU+GSeyRnDdkTUq0e4N9zje4SYONdwOAEv
+	 R19iDRJLAsmx3TS41hK4Sdb9G5Q1mbXenq58Nt2otjuzOtjE6h3YH4xtNaSJRknRMNR/r
+	 fskq+7nfsQhat4fAxqQLa0YfM2ZpDydT1KkeYK3pR1kEn7U9ZHjb0+cIM7rrdL+agfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=driO3FGa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kfZGq8Sm;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=oIQ5Wc6w;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e6rRYikl;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E01E606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 12:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E01E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168B5606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 12:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168B5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=driO3FGa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kfZGq8Sm
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=oIQ5Wc6w;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e6rRYikl
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 9EE7D7A00CA
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 07:42:03 -0500 (EST)
+	by mailfout.stl.internal (Postfix) with ESMTP id 6D5A91D000E2
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 07:42:08 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 07:42:03 -0500
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 07:42:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797338523; x=1797424923; bh=6fEh/G8Uo/
-	lqil6qDjJ5SeUI9QZurMsb+20l65csvHg=; b=driO3FGa9nIIJMZYej19pS5+dF
-	cwaOo6FwMSuPX7LbX5yP7Ubz5Ckb3gWyQmG0B6D+JUaifnWKNCS1DUyUbXEp9Ual
-	+XZXCL330kCMtUgym2YsGMYcvYYLQkjAe30BBITdFB0ge3NdyzOgSQNoud8JgFiN
-	eGRWgF6vOWVeMQNA3WSFWUG+TzYwa9Cg0UZdVhq/lnvB0GAEQwvQbnObqNa8w+Rl
-	JDo3wc4MtvXLSDWbWlKvc09/4zMRW5yksk3OcK0yvbXwBpAUNqbZZnhURe5LL9Dv
-	Ay+tB0Z0SNzMMvt6a1cZHiWr7LfouSnU1wgPUKtsZrvgKX12o2kEyhLQ7W1g==
+	:subject:to:to; s=fm1; t=1797338527; x=1797424927; bh=eYsAdyb/Op
+	ACeoooIr5Dn/ctvxmVlc34d77LaIzEpFM=; b=oIQ5Wc6wxsfsXIpa78WqU9oyrZ
+	rUvCZgJXjxggktPKIQk2y7ji4zpjWs2bCluPlZA7poZJnVyqguZqidq4jD2W+s+K
+	B4KexLGHPPgXM5uUS17+C//mzdavDE8FFvQrJauyFb68w00lPPQdXJpeLGHAShPp
+	DwfSvBnCXRCiXBuyFOgQrMgH66x4PRi22ui0FJ9pD5EEkMhCCfOWXM1vK+drYRRY
+	5C7jUiFOBdzceQErAAXovNMhInEAaXv5iamXUqqSRsXNDbBj6bZYtrDIivn3u+9f
+	KMCgFjUwz9frJqNS+OrX+G8/rkO/n1Tg48Keg2Q2ETfwa9mvp3SmsisEWpcg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797338523; x=1797424923; bh=6fEh/G8Uo/lqil6qDjJ5SeUI9QZurMsb+20
-	l65csvHg=; b=kfZGq8Sm7RunsrN8AipyikUYhM+BhYk143uOdOBGBk0BQbnFzzI
-	layt80Tilsf2fg3m/gZio0sHbu6QiwsFYnLXOLHSlDB/YOCeAX+gBo8kXcLF3CFS
-	Mr5M3cjHpaAotd+NZ14fsDu9PsgfdrZOlEcpm1s7//HRRWfQnkn0MFy5qzBVS9V8
-	NlXafnUmI67vt+g0henlmLrX6lViu8dR8LwGfvHAigzIy0vO14bBZ/xIjl/E9uke
-	1ooghvxWS8P2xZrfy+9GYpakF6NK4Ix81IGVEE0fN8Al2fzz+eK/VD2yI9oCGkYU
-	Dm0pEgrq5cLAEJ/ZatehD29sw9WbT4pOFKA==
+	1797338527; x=1797424927; bh=eYsAdyb/OpACeoooIr5Dn/ctvxmVlc34d77
+	LaIzEpFM=; b=e6rRYikl2gnFx6lWzVY15bSK+kXOSB560UOynsJ/yvYFCDf5Key
+	ByFYw9sUVkRruIicqbz9LIEBII3ym8mwZXblcCoxALfmlkKG+2llLuLlLEQgj6x/
+	PU1CxX9ouLxsrbbhtYkeHPw/YhRDGAcilzS3q8GfIwi5vDaaCvqAeeRSBNOESF4D
+	xeqYlPX8AOroeqqMv2PzSW1vmQ8x9aQgoaLJeccdhB9htTEQnYvowyI91qfxoPvb
+	UFJ/YT5UL6V0ssFJ+QnvYzrueoA53CQmK2Yb1vDGqkhvIl9W04QClQTJb/sjPlSi
+	Xu3KuUV6dlCeJU2N6bDBWddDX1UyiRpuXnQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797338523; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797338527; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:a8oxOOVJAsJaryhCz7RCvea1U4ZGbjUSDpNLo3qB4Uhcyj5
-	/W/CKMhEwe3XuUNB0/XlXXPJLkQSpRRLr0hfYU4FWbkfuJc6bnM290sX3W2HeyzN
-	GeaDWTIqhfBleE0aGmjCBl48GJ31T4NJGgOVFkiea+k4bnQ2hs+m7SMx8rTeIsVt
-	cjQago2Hhg/dPkeXC15cxOjygyMepzJ3Eddt+majXu8J17Z3nBIOv4at8yug0poR
-	u8UDC/dbxs614Z/WJ+sK7l5EHDFsb49YFz4qAaDLDo3U0MkVbITmZ9AkqN52HWze
-	lRvXpsbGlRYEQAhTD9NXIDf0TQN8WSph6vmtd2Q==;
+	s=fm1:rsa-sha256:VTFaFdubO2B30ihgRx3kU0vAMUsvKgmECtD8WzG7Mq4XkvV
+	jA2uNNk42DR67ZW0f07oeDPcHlUARaDRVU0Rprj3AqxkgYrnQO7mnaEBF/BV5oDB
+	BfX6PFThWHwRvg5BeZIJwAKBePJP9wwCcROEirX+t/t6mIzHWbMoE/TinIj4148j
+	T4rFrOFIs6owzra3cfjnQC5nEceklGdl++Q2Z7nMMdMbwcj55t/MQVoVXEJMcLiG
+	YdKfJ7dCalHdnNGt9JZ1g1kiaVurn1m9/F+NGYVtzH0GhEJ2vY+DzszPI58+iiTX
+	UmEyeqmDQQ+AWpPYsU0GDcs4DB3+F+XAh0VXqRg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oyZRQJvx8CpDZnP9DlYxT9sRiEUOLhymCRPOxJnlY5k=:kdYmUR6KJrs9ZQjBZqYCEztnHpRGAN6DuEKEPn+A+n4=;
-X-ME-Sender: <xms:mzUha0-3rXikGtI6OpdErVz409RKmB8ZIqHpiuzcG5yjomZkI_gmOg>
-    <xme:mzUha0L-TaU7CQ7jJWnjYmVfb0QTBjt-grYrns43t97Ng3-whzp0puQxEHtLWqq3Y
-    iG8FzKpat38VpoTUHsHKcO_huA05dzIQJhOXaPeJT4niE2UOdimwKM>
-X-ME-Received: <xmr:mzUha3aW-kkOV9rRmEVcAiljhQo716OAafqMjfiKA6cCeWI0jR9XYwHBLkdDSlWEbH7fNw>
-X-ME-Proxy-Cause: dmFkZTFpQyhKYEszAiYGphv/IQIQl0v7UHum2tptHS2qw2U5W3GMZE1Jar4rTbpi+HoY7H
-    Voa6vwVJ+pDVcMREYMD8SL+mtJ4PK9/nJhW7YjZvHpeChCOonTKxEn04mPPpY+0sfH9zwX
-    nnvq1PfYzXReLXjI10W/IHrR/W9/tkT76k2l3SPAl2gatTOpQi+ev2ZkXYjLqzJee/uSQk
-    AW8HfrTuzI7U19aeC/1At3Pw98/px+Zs4LZYHNM/+7zCBnhANV4E4zGVxssTQl2qtIuKx3
-    MHm4hodicFDTobt6+r74p5jwmauezfeLYfpBWbDeL8BADT9btIJA3LWNXgv3fVVqQBjIG6
-    xfiXXd1ThYfKjpI8AtaSzuS6DyuwgN7nciVS/TYE1Di6v3HKr8XN61nNzcVZmSIq9x2qqF
-    wdhLG8pkpgZd0AAsF9gpGqVTnBy8OwgKVu6sJRZgRtkqZ1VaITudsmjtnMNY7wUkDzc1Mp
-    EjkBv9r4XjY2c68xqcVRARNx5djkJR27V7wLVLWw2BVigqOGlR7jCBCg71Pex4MRFhXNTg
-    hwZ/aYmUQfK5ena1opJR88TcSS8Z6l5WrpFsWUMYWY/0ZYD3UpLGpqf2Bcj8ycycB6SKsD
-    qPqDmSKw2/3e3IP7V70GTnQYW18zAlXlS7AnD25JYdRqLrmcblDhJXm+hXkg
-X-ME-Proxy: <xmx:mzUha-KXcpTYfNFPAaXvRm3JuQDOPd5mIeCTmZXu_638pmWYdr2nnQ>
-    <xmx:mzUha9Ay-ZO29kxz0WR6pHMCS_Ynj4xON2q92o_-YYgJHuPiR-BcQA>
-    <xmx:mzUha7oDEydsixncltvYN1NiuFM3OWhFBO9_Vq9QG8VaZWsQhUGc6w>
-    <xmx:mzUhawi8vOEyzLGfE5LFloe9GiF-nzpMotBnktWKqo_S757VJd3-MA>
-    <xmx:mzUhawJPDbqJ56FGdxVCGsQqol6mg4xZi-ycikHdqsZnexsrvxV198Kd>
+Message-Instance: m=1; h=sha256:X+LsMDYJ3t+VgP5SJGi+bjNuV2GmaFX95a0g/XleC/I=:driVFnk6D6yFb2SVTCuLtVaIRo1ab9yBeR4Dfugre/U=;
+X-ME-Sender: <xms:nzUhaw7l5cx7F2fVsgv_Aafh1VuLKfL9ERBaYUAB808ABRaJdGS7KQ>
+    <xme:nzUha5USZ8giOUDyd-LCYgugSfRPFG1I7ATwwJah1_c01m46VEzf5OQ7WHB87mqRy
+    KhuDmjttVPystEVV1D-u5gEOsQ4RMNCyhxIATtZOCxAly68zSO_hDs>
+X-ME-Received: <xmr:nzUha83Pbnq5kLo6Pjsp51GoXqOPRC7rhEO9coWr2kDM5MqmoK9fTIrM0MA6oArR-VMofQ>
+X-ME-Proxy-Cause: dmFkZTFifSR3Hinq0MD2uxG15lrhXEXxEU6aRGlqz6XnmjG+D+FFsY9wDDvrPjVyYWnC9U
+    z7d7rvUrQyGWTdXhUi79aHFfTiSzbZmBJmobMeexNCdW4YD0wvmtfBrcWubTzjlQBkuPMf
+    DK7YRkUgabFEEsc2vrwd8H/DbPF/ldf9Y496avnK8Nq5mIJn1SFxDIFhGZtmxbsczd7OI/
+    kZnPkw65fM0KqBLg53KNd1tsNxipl6gvZkzKo7TTbSz/BwYSWoS+KJvZVNSBGoLRVFjz+b
+    4Ii78FeZd1XatprCFyZAr8YeHuUkNtVCXqb6pRPtGb3TYTrbhmizpSKpByDfQBCNkzQhGn
+    1XclnPeppP6aZHApUWmgKoM5VYCp+7J3flT5rDC31fBMo/Vp/Pr3trksn+rywrUyWc+xTF
+    nwdgg2ZAsh5vioxA7FeC0XrWdUI4DxsPjjXEThQ1NYW2WZFTgOg5OZmf082xKg1z4CcE26
+    7tYZNjN8HSdf/Kwxay73iYGHyzcpPTz3WvHmicWp5smOMPjCRrNUXBO5GW9HwRx7APqyRQ
+    dYCrKlAfex0a0y9yRYoS1xJ/c/BHqzi91qjMSC0zIer/5EGbY2Ck0p+MqbEv494nJxdefY
+    BvmkdMyI1COEBosAlQM+az3NUYo1QfxT92bkE5/F95F7lwQI7whKR7WhacdA
+X-ME-Proxy: <xmx:nzUha-0rp--f2XsenQ2JQUdy0aerF5jjt4COqHK8tnuRoLLPDeFlqA>
+    <xmx:nzUha38dgqqoEtpSuxjl2_MQCcH9ppSmYrQxyfcPZmVw2ocBTfYgiA>
+    <xmx:nzUhaz0qjN05hsWwVHFpOs0XFEQJuyhskEpckGSJI9vTUdUIys8hxg>
+    <xmx:nzUha8_Tr4b5SSSuA6ZSsjZfelbn_8wJOwrQZJW0_1gMWCNpwc29iA>
+    <xmx:nzUhaxXpeMEXzA2gJp2-JUIDYEy2BrQs_rdJG58U29k_TcEwVolE-C8b>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 07:42:02 -0500 (EST)
+ 15 Dec 2026 07:42:07 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 8fd30748 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 12:41:58 +0000 (UTC)
-Date: Tue, 15 Dec 2026 13:41:53 +0100
+	by mail (OpenSMTPD) with ESMTPSA id ff8a23d9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 12:42:06 +0000 (UTC)
+Date: Tue, 15 Dec 2026 13:42:01 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: nams1570 <amanganapathy@gmail.com>
 Cc: git@vger.kernel.org, gitster@pobox.com
-Subject: Re: [PATCH 1/5] revision: stop on errors from
- handle_revision_pseudo_opt()
-Message-ID: <ayE1kUQFbYU61oyS@pks.im>
+Subject: Re: [PATCH 3/5] revision: report errors from add_reflogs_to_pending()
+Message-ID: <ayE1mZ_wO3PtyS6H@pks.im>
 References: <20261209182341.50308-1-amanganapathy@gmail.com>
- <20261209182341.50308-2-amanganapathy@gmail.com>
+ <20261209182341.50308-4-amanganapathy@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,80 +125,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209182341.50308-2-amanganapathy@gmail.com>
+In-Reply-To: <20261209182341.50308-4-amanganapathy@gmail.com>
 
-On Wed, Dec 09, 2026 at 10:23:37AM -0800, nams1570 wrote:
+On Wed, Dec 09, 2026 at 10:23:39AM -0800, nams1570 wrote:
 > diff --git a/revision.c b/revision.c
-> index 7b64197155..4c35a8d4c9 100644
+> index c8bf2ea64a..372d15a97f 100644
 > --- a/revision.c
 > +++ b/revision.c
-> @@ -3000,14 +3000,18 @@ static void read_revisions_from_stdin(struct rev_info *revs,
+> @@ -1713,9 +1713,10 @@ static int handle_one_reflog(const char *refname_in_wt, void *cb_data)
+>  	return 0;
+>  }
 >  
->  		if (!seen_end_of_options && sb.buf[0] == '-') {
->  			const char *argv[] = { sb.buf, NULL };
-> +			int opts;
-
-Calling this `opts` is somewhat of an odd choice, but we already use
-that name elsewhere.
-
->  			if (!strcmp(sb.buf, "--end-of-options")) {
->  				seen_end_of_options = 1;
->  				continue;
->  			}
+> -static void add_other_reflogs_to_pending(struct all_refs_cb *cb)
+> +static int add_other_reflogs_to_pending(struct all_refs_cb *cb)
+>  {
+>  	struct worktree **worktrees, **p;
+> +	int ret = 0;
 >  
-> -			if (handle_revision_pseudo_opt(revs, argv, &flags) > 0)
-> +			opts = handle_revision_pseudo_opt(revs, argv, &flags);
-> +			if (opts > 0)
->  				continue;
-> +			if (opts < 0)
-> +				exit(128);
+>  	worktrees = get_worktrees(the_repository);
+>  	for (p = worktrees; *p; p++) {
+> @@ -1725,25 +1726,32 @@ static void add_other_reflogs_to_pending(struct all_refs_cb *cb)
+>  			continue;
 >  
->  			die(_("invalid option '%s' in --stdin mode"), sb.buf);
->  		}
-
-So here we already used to die anyway, but the error message doesn't
-make all that much sense given that we would have already printed an
-error in `handle_revision_pseudo_opt()` anyway. Makes sense.
-
-Instead of using `exit(128)` though, let's use `die(NULL)` so that we
-don't have to hard code the exit code.
-
-> @@ -3087,6 +3091,8 @@ int setup_revisions(int argc, const char **argv, struct rev_info *revs, struct s
->  				i += opts - 1;
->  				continue;
->  			}
-> +			if (opts < 0)
-> +				exit(128);
+>  		cb->wt = wt;
+> -		refs_for_each_reflog(get_worktree_ref_store(wt),
+> -				     handle_one_reflog,
+> -				     cb);
+> +		ret = refs_for_each_reflog(get_worktree_ref_store(wt),
+> +					   handle_one_reflog,
+> +					   cb);
+> +		if (ret)
+> +			break;
+>  	}
+>  	free_worktrees(worktrees);
+> +	return ret;
+>  }
 >  
->  			if (!strcmp(arg, "--stdin")) {
->  				if (revs->disable_stdin) {
-
-Okay. I guess here we would have failed in `handle_revision_opt()`
-called further down and thus we'd also have written two error messages?
-
-> diff --git a/t/t6021-rev-list-exclude-hidden.sh b/t/t6021-rev-list-exclude-hidden.sh
-> index 5fe942a293..52c700ec2c 100755
-> --- a/t/t6021-rev-list-exclude-hidden.sh
-> +++ b/t/t6021-rev-list-exclude-hidden.sh
-> @@ -149,12 +149,12 @@ do
->  	for pseudoopt in remotes branches tags
->  	do
->  		test_expect_success "$section: fails with --$pseudoopt" '
-> -			test_must_fail git rev-list --exclude-hidden=$section --$pseudoopt 2>err &&
-> +			test_expect_code 128 git rev-list --exclude-hidden=$section --$pseudoopt 2>err &&
->  			test_grep "error: options .--exclude-hidden. and .--$pseudoopt. cannot be used together" err
->  		'
+> -void add_reflogs_to_pending(struct rev_info *revs, unsigned flags)
+> +int add_reflogs_to_pending(struct rev_info *revs, unsigned flags)
+>  {
+>  	struct all_refs_cb cb;
+> +	int ret;
 >  
->  		test_expect_success "$section: fails with --$pseudoopt=pattern" '
-> -			test_must_fail git rev-list --exclude-hidden=$section --$pseudoopt=pattern 2>err &&
-> +			test_expect_code 128 git rev-list --exclude-hidden=$section --$pseudoopt=pattern 2>err &&
->  			test_grep "error: options .--exclude-hidden. and .--$pseudoopt. cannot be used together" err
->  		'
->  	done
+>  	cb.all_revs = revs;
+>  	cb.all_flags = flags;
+>  	cb.wt = NULL;
+> -	refs_for_each_reflog(get_main_ref_store(the_repository),
+> -			     handle_one_reflog, &cb);
+> +	ret = refs_for_each_reflog(get_main_ref_store(the_repository),
+> +				   handle_one_reflog, &cb);
+> +	if (ret)
+> +		return ret;
+>  
+>  	if (!revs->single_worktree)
+> -		add_other_reflogs_to_pending(&cb);
+> +		ret = add_other_reflogs_to_pending(&cb);
+> +	return ret;
+>  }
+>  
+>  static void add_cache_tree(struct cache_tree *it, struct rev_info *revs,
 
-So yeah, in both cases we did already fail. But if I understand
-correctly, we also used to write multiple error messages before, whereas
-we now only write one. Is that maybe the more interesting change we
-should be testing for?
+These changes of course cause a change in behaviour for any existing
+caller. And I guess that's fine for those callers that get adapted to
+check for the newly introduced return code, because those would get
+adapted to bubble up the error.
+
+For `add_other_reflogs_to_pending()` we only have a single caller, which
+is `add_reflogs_to_pending()` and which you already adapt here. But you
+don't adapt the callers of `add_reflogs_to_pending()`, so those may now
+regress even more compared to the previous status quo because we may now
+process even less references.
+
+> @@ -2951,7 +2959,8 @@ static int handle_revision_pseudo_opt(struct rev_info *revs,
+>  			return error(_("could not read references"));
+>  		clear_ref_exclusions(&revs->ref_excludes);
+>  	} else if (!strcmp(arg, "--reflog")) {
+> -		add_reflogs_to_pending(revs, *flags);
+> +		if (add_reflogs_to_pending(revs, *flags) < 0)
+> +			return error(_("could not read reflogs"));
+>  	} else if (!strcmp(arg, "--indexed-objects")) {
+>  		add_index_objects_to_pending(revs, *flags);
+>  	} else if (!strcmp(arg, "--alternate-refs")) {
+
+But there's only two callers anyway, one of which you adapt here already
+to bubble up the error. But it still leaves "reachable.c", which we need
+to fix.
+
+Given that it's only one more callsite I'd propose to fix it in the same
+commit and then document in the commit message that all all callsites
+are adapted accordingly.
 
 Patrick
