@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339691;
-	b=gC3gMy1+wmmAGaFD0q69mCpTRkgsrpWXBqv7tLsfB7h39niekiWkj2QOn9Q/nfVbbdrD
-	 3Th9LPDe/1U3FStW650ZV/14Nq26m8lkrfpmpvEEqhmeCoNCUa6PlzMChcRb7abB1tI/N
-	 74M7RyuQYbsmPAfDaJ0RtNbKs/g0X6YrOuSoYh5H5sxwSDLl+yJNxKY2FTsqN+xk4lo4d
-	 0PDDLZqPxnmSm4YygqgFULqrW/QrOyLSx1o5DtoX07LrsUBVZHwsVP+DkiFZNqXpYYTU2
-	 x+njc3LJ4prqHTakw6dkAYkmOhMZ47PQRSTYTeALTBZk4DgmPPS8fkg3hxDTdS64BVw==
+	t=1797339750;
+	b=4m7OqDy6vmRJEgC9saywNim3i4vmVtfnjxb/s5Qorxye/4zPXOM2qeJ7VRrvJcYHWw3E
+	 ce1rQdwbSBzz1iPzeutbebuRiTU2AXoeKAGCuYnoT/86FDyGR0de7XpAtx8fBeGGZtWIo
+	 8j4K3llH1MN8RSO5QNUO3VwDcKvs3pQrqZin5UsSQ+K0k8tjkqkNo5Z8BNjlsqlM1sna8
+	 49G+413ZIR2fP1DpMIHdd/7pj84AA61S4T5+WlceBPnQWCPy6EQho3W3c1efG7z98nBxi
+	 QFNcthKn6s/6eGXEkhiEj+NEvmAbfN67nlSbBWR9Xcsu30ADlC1pTqOnoLzRBD90LcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339691;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=;
-	b=HV0tLMEwGfwxhiRX3ep22yFojlNnVpLIc6Q9khFKT+qJQRbP8qwamXSAxBvVOHSf1pnq
-	 SZozjhvM64lHkM22Pa/IfEvn1F91uVWN2kv7fSTs00jkAiSw02labhHClUwFKv99J3jQM
-	 5f1YR/8Ph5mQo1+lzOT0vCyVgcuQL+ZQfe/xLlVGXLCMJ7zCXAtagdVXUr9vCs7Amgs7a
-	 5Bz9hZolz6OxOEGc+PSK8pQO9CSRTscmUTSzISVDrbyLyMQFFZka+HiZPamwe1yAAb/gt
-	 Zo7r12MvOna/oq+1toPRCPBxmwVb4q5cZCKoGlqog025RUT501wzpM/AcGw4xY3DT6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
+	b=j3+T6l8om2ivDoJbIFg15CFCrib7yD789+NWkofNSurqVAraJCB1IPZ5T6WixNsx8mUO
+	 42VxhClKZdCYLn9qGB6PzacVTKuOXoFHWRb321ckg8VfTUNYlG6Dq7x8s7aBzmcoRLBkv
+	 45EJ8jUXcF1gSz9xKmAhrOAWa7iXmoJMW9ISHDEp5X6MFkK8KviCTWGxeXSIK9Fv7Y8Fo
+	 pithNpQyNVROuzBwTJKGtU15wXOKm2LUc/viynghUqP0keEqukMF0LOYHEBteVEndvglm
+	 nG3WW59lbkQDsfYp3ieEI5PYyaoR1sgu6YUvtH9xktKpneEhZAEx4w4HcRVtw25aR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delpeuch.eu;
-	spf=pass smtp.mailfrom=delpeuch.eu;
-	dkim=pass header.d=delpeuch.eu header.i=antonin@delpeuch.eu header.a=rsa-sha256 header.s=s1-ionos header.b="hd/c3Ds0";
-	arc=none smtp.remote-ip=212.227.126.187
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.187])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2BGC0hk;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D25606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D25606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=delpeuch.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delpeuch.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E79606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E79606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delpeuch.eu header.i=antonin@delpeuch.eu header.a=rsa-sha256 header.s=s1-ionos header.b=hd/c3Ds0
-DKIM2-Signature:  i=1; m=1; t=1797339682;
- mf=PGFudG9uaW5AZGVscGV1Y2guZXU+;
- rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
- d=delpeuch.eu;
- s=s1-ionos:rsa-sha256:dx/oBbUuZdtIi0va0WIYkcIyd94o
-   pSXI+KVOginpkR0vvEPbH2fEGxiUNMczw0n08avdGfurdVAiZgW0+c7i2KxFKoG1DazauO/1VK8
-   MCAUj/6NjUVdE6unj8maSOBsxthh62AtVwsPlAn21C+c6YjPSt+1yjYnQ81YtRphtrK5VtZVSxN
-   ymYrB37af5NFSctoroHTLOQc3EqsECA36+ti6jCNLYwDlnaZnArZhjx9ip65s79h5Krnhxsl19j
-   Uwo69kd0SMTLxmEoDIX16J+uM9E9QoY9pg6JJA/rPnltCkICYzxZhk1gIijVefMQPDSYi8gj74l
-   GP+eQXyJVTzj6w==;
-Message-Instance:  m=1;
- h=sha256:
-   mdJ8c8CQEP72Yh03X0K5Pjoa+5VCDsScsGapykWF8Lo=:
-   FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=,
-  sha512:
-   vMxqNWnJD0sXc9L5O6LqhKxWXE+C+XFQtNcfiDT66viZsb2s+HfAAqdnOallTY2zX/8ZZtJ1Mc07EQExQu++ig==:
-   iyOjCr4VzmB/+zyWr9OG2cnmHkRdLTtrWQ7y+2DDJ5TRv8QDlFtKkWx0CHN+zanebuRTcBmf5Zp5OHm8+jJO+A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delpeuch.eu;
-	s=s1-ionos; t=1797339679; x=1797944479; i=antonin@delpeuch.eu;
-	bh=FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=hd/c3Ds0ZYSdYYa+7ypJ1FDwtyTA7KusAVCBAvq8FxFx22ipIPvgE2di8dtdKZIv
-	 U99+xTgmNEf7Lma1RYSqXygrCY5Q4aIxeAKQgvUiKp/pGAZRaCn5zbX5ZCi6gOysH
-	 4SgEZsW/nbj8RKXPnIHqx0H6PHs83gSdalpPYcadsaOdWDW3LIAXuDL+BBu6lJIAM
-	 dcmpBgdwRyChx1Nyy3JVhnste6e8kfyp5XFhHxX1tnPxpyly6u13le7eyBIDqxI8A
-	 CeMKEcF4aapr3FJqhHRgZSUkBbmVPQ+ZE4c4USjUWe2JC8JOr8XG5ALZa9yomMesO
-	 1AmORep586gGape4IQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1MhDEo-1yHieL2smg-00bTiz; Tue, 15
- Dec 2026 14:01:19 +0100
-Message-ID: <8774c474-a465-4bdf-baf8-622f86d14b0f@delpeuch.eu>
-Date: Tue, 15 Dec 2026 14:01:18 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2BGC0hk
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-844a8bf7e25so356537a34.1
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 05:02:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797339749; x=1797944549; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
+        b=h2BGC0hkCAGXDc6yvM9Tuw1fzTyzUhMv/TN9C/YwzAbgD++0cZ0Q9fRgbLfyhA2PYe
+         gUAvzJrfZ+PHRjingoaAqogTGPgdWVWdcGluRtzLB5Kg+WeXsJ0vLkL8DXwsJAbS1TMa
+         mqUGrQe2SH+ibON4z5LY+tXGLoCEE8lnv97+JZK7oyU2WQUubQSoMfMol4uuXBluSGuI
+         uSzJwjmSm/Qnxsqscy+3p+EXU55XYhs+mCegYqiQPyYmEpbgFeMuJSNqqnI2EiCdM33R
+         Nbx5/TpP67zKzbPwSqfAkLe3Fl5E2RNeNcY7YVNlb6XlwDZiZsjPGrOMnC6/Lhax0OAE
+         016g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797339749; x=1797944549;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eQOZMqg/g7RDEorXVhlPbzNHQ9RxNuEPLVuoCeMpRMQ=;
+        b=XTs8rPmkGz2P7S4o3eueyZLaE0jffrRj4JeKanrl2wvOtskUpgV2UAW9rtS/zbK7cx
+         QZe2x6HA8LUK40aR7pmcvZtzxeBvSZ52H3NZd34vspaP2d0ZIBuUCvAwfw+UkSxcLwd0
+         u0jT7NAMN3EOJ6cOHlXJCV88qph3NSgbX/nqvW/TwEAjVHcgSTZCvGwgKKN4hqDs5+h2
+         Z60SHoljp/wDTJVSVBHEVUEbePTGxCBDprlPrjqQAzrZy4Uzrrf4XthJoRJ7wzGEMzv4
+         fCASDMliLBjn5umNen8j9SHnBPBluz0iMunQBr44nHkEYOQoQYFav2EM7TrqaTH/BMT5
+         9RaQ==
+X-Gm-Message-State: APuU4Z9LhH0SKyOLQ6O5lBRgwIq3UTmw8MDjDY2q2OhuUKU7q3vpyr7O
+	H5lz7DU+cfwrvJ64gjAYJVgdxSr5UQYDQi845cEVMgN2OkR8I2DICxzLAUykjw==
+X-Gm-Gg: AZFdTZcH2wrOZxLfeDfvWntmDCLMl3SXi9fNkBBXZew71vdg+vRV3NCYlTQsVUJnAhb
+	IQTnWLvpXF8t6Y++uQxgNreNY7XzGFP3eOYS5CDVDQQ5Gtr79QNgciSivLpfsHylZE3LWc5JeTV
+	QSYxY6CBsLcAd/XUx34MvAStXtawMW1YoCxiac5Qn3vckdVW+9LUAWJE5mgFcs7d74ghXZV3Nbo
+	v6LGgZWj4Oli8/iugHbTsq4WhyEV72i9Vl2xLBBOA4YA9AzelGfk7pqnlXLw5sykcsz6ORwBnbI
+	GmtrI4lJDBamaY5ySM/h5SAh2Zm1ZA14iR3hQurl8l0tIAm0pFc2Drj2xNuC3eVRI5DnmXJV6Ro
+	KIC6yLlv0sbMen3sGJgh1KJdW5850kfl6c2ktK7Sq2bACYM3fnMUHKbSv/U4o5Fa9HxunWkUeIM
+	N5yZe5ciwYyrlifxKVk8iyFBpWqbhK75mj3n/slX0yacee7foi5zBQhmN3ucDEhRr86IsDT11n1
+	Np4INH2lB0G3jIEU/Ic+dnPfHrgztD9lrDt+RDIA0Pm7QUGm9wDd3bnxSdyNCo3DVCKdm7E04Pi
+	3kG9OBgJCjruN2dfiYy2eIusmEQNybk=
+X-Received: by 2002:a05:6820:3405:20b0:71b:7a02:9597 with SMTP id 006d021491bc7-71dfa19c4edmr1131439eaf.50.1797339748784;
+        Tue, 15 Dec 2026 05:02:28 -0800 (PST)
+Received: from [127.0.0.1] ([52.173.11.68])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fcesm1794668a34.20.2026.12.15.05.02.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:02:28 -0800 (PST)
+Message-Id: <pull.2369.v2.git.1797339747609.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
+References: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
+From: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Tue, 15 Dec 2026 13:02:27 +0000
+Subject: [PATCH v2] pack-bitmap: drop redundant offset_to_pack_pos() in
+ try_partial_reuse()
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -79,249 +97,135 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] doc: document the current project governance
-To: Junio C Hamano <gitster@pobox.com>,
- Antonin Delpeuch via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Christian Couder <christian.couder@gmail.com>,
- peff@peff.net
-References: <pull.2479.git.git.1793632435937.gitgitgadget@gmail.com>
- <pull.2479.v2.git.git.1796905715268.gitgitgadget@gmail.com>
- <xmqqecbndis6.fsf@gitster.g>
-Content-Language: en-US
-From: Antonin Delpeuch <antonin@delpeuch.eu>
-Autocrypt: addr=antonin@delpeuch.eu; keydata=
- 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
-In-Reply-To: <xmqqecbndis6.fsf@gitster.g>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------9g5tGqpacUmziL4AdNKd6ppw"
-X-Provags-ID: V03:K1:FdJabL/DzU3qU/VdET/dq/tIXzD1Q5UerOUpeOD1pOjbV1E0qMO
- mVWF9BoAAnG7wJ4/WbJzJNy9TWM2J9e9kUtSBeav9Wa7u8j3uuO2Ecb8fW4dXR3lkvg7cV1
- eJyAT1MUNgJ6lWT7PxIa8w++tWH+dwp9lLU2UbrKPM3/BwbtY2g6T4cQL/6MJcPXkXP2ftb
- nBLZS0UlShaDSTTq0CsRw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:OnkzeE5t9zI=;+YHXmsFwV27gymyed75nAJxvmhs
- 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
- P3fcLEO66A==
+To: git@vger.kernel.org
+Cc: Daniel Lockyer <hi@daniellockyer.com>,
+    Daniel Lockyer <hi@daniellockyer.com>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------9g5tGqpacUmziL4AdNKd6ppw
-Content-Type: multipart/mixed; boundary="------------TxZoaHKtZWiYcckJwBZeRFtT";
- protected-headers="v1"; hp="clear"
-Message-ID: <8774c474-a465-4bdf-baf8-622f86d14b0f@delpeuch.eu>
-Date: Tue, 15 Dec 2026 14:01:18 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] doc: document the current project governance
-To: Junio C Hamano <gitster@pobox.com>,
- Antonin Delpeuch via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Christian Couder <christian.couder@gmail.com>,
- peff@peff.net
-References: <pull.2479.git.git.1793632435937.gitgitgadget@gmail.com>
- <pull.2479.v2.git.git.1796905715268.gitgitgadget@gmail.com>
- <xmqqecbndis6.fsf@gitster.g>
-Content-Language: en-US
-From: Antonin Delpeuch <antonin@delpeuch.eu>
-Autocrypt: addr=antonin@delpeuch.eu; keydata=
- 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
-In-Reply-To: <xmqqecbndis6.fsf@gitster.g>
+From: Daniel Lockyer <hi@daniellockyer.com>
 
---------------TxZoaHKtZWiYcckJwBZeRFtT
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Since 519e17ff75 (pack-bitmap: prepare to mark objects from multiple
+packs for reuse, 2023-12-14), try_partial_reuse() calls
+offset_to_pack_pos() on the delta base unconditionally, ignoring its
+return value, before branching on bitmap_is_midx():
 
-SGkgSnVuaW8sDQoNClRoYW5rcyBhIGxvdCBmb3IgdGhlIGV4Y2VsbGVudCBzdWdnZXN0aW9u
-cywgd2hpY2ggSSB3aWxsIGFsbCBmb2xsb3cgDQooYXNpZGUgZnJvbSB0aGUgc3ludGF4IGZv
-ciBuYW1lZCBmb290bm90ZXMsIHNlZSBiZWxvdykuDQoNCkJlZm9yZSB0aGF0LCBJJ3ZlIHJl
-YWxpemVkIHRoYXQgdGhlIHByb2Nlc3NlcyBmb3IgcmVtb3Zpbmcgc29tZW9uZSBmcm9tIA0K
-dGhlIFBMQyBhcmUgbGlrZWx5IGRlZmluZWQgaW4gdGhlIHNwb25zb3JzaGlwIGFncmVlbWVu
-dCBiZXR3ZWVuIEdpdCBhbmQgDQp0aGUgU0ZDLiBJIHRoaW5rIGl0IHdvdWxkIGJlIHVzZWZ1
-bCB0byBwb2ludCB0byB0aGlzIGFncmVlbWVudCBpbiB0aGlzIA0KZG9jdW1lbnQsIGJ1dCBj
-b3VsZG4ndCBmaW5kIGFuIG9ubGluZSBjb3B5LiBXaGVuIHRoZSBhZ3JlZW1lbnQgd2FzIA0K
-ZHJhZnRlZCwgYSBjb3B5IG9mIHRoZSBkcmFmdCB3YXMgYXZhaWxhYmxlIGF0DQoNCmh0dHA6
-Ly9wZWZmLm5ldC9naXQtc3BvbnNvcnNoaXAtYWdyZWVtZW50LnBkZg0KDQooU2VlIA0KaHR0
-cHM6Ly9sb3JlLmtlcm5lbC5vcmcvZ2l0LzIwMTAxMDIyMTgzMDI3LkdBMTIxMjRAc2lnaWxs
-LmludHJhLnBlZmYubmV0LykNCg0KUGVmZiwgZG8geW91IGhhcHBlbiB0byBoYXZlIGEgY29w
-eSBvZiB0aGlzIGFncmVlbWVudCBzb21ld2hlcmU/IElzIGl0IA0KYXZhaWxhYmxlIG9ubGlu
-ZSBhbmQgaWYgbm90LCBkbyB5b3UgdGhpbmsgaXQgY291bGQgYmUgcHVibGlzaGVkPyBJdCAN
-CndvdWxkIGludHVpdGl2ZWx5IG1ha2Ugc2Vuc2UgZm9yIHRoZSBwcm9qZWN0IHRvIGhvc3Qg
-aXRzIGxhdGVzdCB2ZXJzaW9uIA0Kc29tZXdoZXJlIChwZXJoYXBzIGluIHBsYWluIHRleHQg
-cmF0aGVyIHRoYW4gUERGKS4NCg0KT24gMTEvMTIvMjAyNiAxNDo1NCwgSnVuaW8gQyBIYW1h
-bm8gd3JvdGU6DQo+IFRoZSBuYW1lZCBmb290bm90ZSBzeW50YXggZm9vdG5vdGU6cGxjWy4u
-Ll0gYW5kIGZvb3Rub3RlOnBsY1tdIGlzDQo+IHNwZWNpZmljIHRvIEFzY2lpZG9jdG9yLiAg
-T3VyIERvY3VtZW50YXRpb24vTWFrZWZpbGUgc3RpbGwgZGVmYXVsdHMgdG8NCj4gUHl0aG9u
-IGFzY2lpZG9jLCBhbmQgY2kvdGVzdC1kb2N1bWVudGF0aW9uLnNoIGJ1aWxkcyBhbGwgZG9j
-dW1lbnRhdGlvbg0KPiB3aXRoIGJvdGggYXNjaWlkb2MgYW5kIGFzY2lpZG9jdG9yIChhbmQg
-ZmFpbHMgaWYgZWl0aGVyIGVtaXRzIHdhcm5pbmdzKS4NCj4NCj4gSW4gUHl0aG9uIGFzY2lp
-ZG9jLCByZXVzYWJsZSBmb290bm90ZXMgcmVxdWlyZSBmb290bm90ZXJlZjpbaWQsdGV4dF0g
-YW5kDQo+IGZvb3Rub3RlcmVmOltpZF0gKHR5cGljYWxseSBzdG9yZWQgaW4gYW4gYXR0cmli
-dXRlLCBhcyBkb25lIGZvcg0KPiA6c2VjdXJpdHktbWw6IGFuZCA6Y29udHJpYi1zY3JpcHRz
-OiBpbiBEb2N1bWVudGF0aW9uL1N1Ym1pdHRpbmdQYXRjaGVzDQo+IGFuZCBEb2N1bWVudGF0
-aW9uL015Rmlyc3RDb250cmlidXRpb24uYWRvYyksIHdoaWNoIHdvcmtzIGNsZWFubHkgaW4g
-Ym90aA0KPiBiYWNrZW5kcy4NCg0KSSd2ZSB0cmllZCB0byB1c2UgeW91ciBzeW50YXggYnV0
-IGNvdWxkbid0IGZpbmQgYSB3YXkgdG8gcmV1c2UgdGhlIG5hbWVkIA0KZm9vdG5vdGUgYWZ0
-ZXIgaGF2aW5nIGRlZmluZWQgaXQuIFRoZSBuYW1lZCBmb290bm90ZXMgSSBjb3VsZCBmaW5k
-IGluIA0KdGhlIGV4aXN0aW5nIGRvY3VtZW50YXRpb24gYXJlIGFsbCB1c2VkIG9ubHkgb25j
-ZS4gSSdsbCBqdXN0IGdpdmUgdXAgb24gDQp1c2luZyB0aGUgc2FtZSBmb290bm90ZSB0d2lj
-ZSwgaXQncyBub3QgYSBiaWcgbG9zcy4gSSdsbCBhbHNvIHRha2UgdGhlIA0Kb3Bwb3J0dW5p
-dHkgdG8gbW92ZSB0aGUgZGVmaW5pdGlvbiBvZiB0aGUgZm9vdG5vdGVzIGF3YXkgZnJvbSB0
-aGUgdGV4dCANCndoZXJlIHRoZXkgYXJlIHVzZWQsIHRvIG1ha2UgdGhlIHNvdXJjZSBtb3Jl
-IHJlYWRhYmxlLiBUaGF0IHdpbGwgYWxzbyANCmFsbG93IHVzIHRvIGhhdmUgY29uc2lzdGVu
-dCBzcGFjaW5nIGJldHdlZW4gdGhlIGZvb3Rub3RlIGFuZCB0aGUgdGV4dCBpdCANCnN1cHBv
-cnRzLg0KDQpBbm90aGVyIG5vdGUgYWJvdXQgc3ludGF4OiBHaXRIdWIgdXNlciB0YWFob2wg
-c3VnZ2VzdGVkIG9mZi1saXN0IChvbiB0aGUgDQpHaXRIdWIgUFIpIHRvIHVzZSB0aGUgc3lu
-dGF4IGBsaW5rOkRlY2lzaW9uTWFraW5nLmh0bWxbRGVjaXNpb24tTWFraW5nIA0KaW4gdGhl
-IEdpdCBQcm9qZWN0XWAgd2hlbiBsaW5raW5nIHRvIG90aGVyIGRvY3VtZW50YXRpb24gcGFn
-ZXMuIENhbiBJIA0KaW5kZWVkIHVzZSB0aGlzIHN5bnRheCwgb3IgaXMgaXQgc3VwcG9ydGVk
-IG9ubHkgYnkgb25lIG9mIHRoZSBhc2NpaWRvYyANCnByb2Nlc3NvcnM/IEkgZmluZCBpdCBk
-aWZmaWN1bHQgdG8gZmluZCBkb2N1bWVudGF0aW9uIGFib3V0IHRoZSANCmRpZmZlcmVuY2Vz
-IGJldHdlZW4gdGhvc2UgdmFyaWFudHMuDQoNCmh0dHBzOi8vZ2l0aHViLmNvbS9naXQvZ2l0
-L3B1bGwvMjQ3OSNkaXNjdXNzaW9uX3I0ODg1MDMyMzgxDQoNCkFudG9uaW4NCg0K
+  - In the MIDX case, base_pos is never read; the base is located via
+    midx_pair_to_pack_pos() instead.
 
---------------TxZoaHKtZWiYcckJwBZeRFtT--
+  - In the single-pack case, the same call is immediately repeated
+    with its return value checked.
 
---------------9g5tGqpacUmziL4AdNKd6ppw
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+This appears to be a leftover from splitting the original checked
+call into the two branches.
 
------BEGIN PGP SIGNATURE-----
+The call's only side effects are lazily loading the pack's reverse
+index, which load_reverse_index() has already done for every relevant
+pack before try_partial_reuse() is reached, and emitting "bad offset
+for revindex" on a corrupt base offset, which the slow path reports
+in more detail anyway.
 
-wsF5BAABCAAjFiEEJUVxpLyjfMNrm7SYkiwbZqPT0CIFAmshOh4FAwAAAAAACgkQkiwbZqPT0CLr
-NRAA0KmLaSLkw42pjagTZvEhE33vsf94LSPe7U596wFPEkEkzI1/6x0PUXwMm72kDq+eL7S02s6F
-xpOxhBGvKGpWIVH/rAy/Ik8NsOBKNK7hBcX65adjXhYfdVYk12Y90lm4MJxADUJ292GX7FdzgcmW
-IjzYpLk7ETXHaYt39GxisdWZRzuCPm4a3xsIynENGpfc1eJm3Ri9a/vRMOc+Rg5IsAdLdJZE5WyF
-mHrs4p4hUrhobuJ9qgvF9iH3WzSpet4x5A429JK5g9paZ2JFu9yzTKkos9BQlfLJ3sZZl81CVFCG
-FlJvCGwv8LuPDMLBFRS2jnXTijC+8pXqPeo/OiGzWDBrwK0DJqPe7H04gINzSam2rL6ch/OqYoQL
-m70lZTNMtrSaodLh3Qxcth0CeCjKEI9GcHQJwmeY6b12w2KNFuq5sv99PinV6QD+nyWUmAhpiVTR
-BifUAjJxKv6+HwJvikHmlbLYbRwUqFnQPqWAbcR7YYoEj3tx4EO/qzGY6BHkKzkG9bog3jXK1TMl
-jKfmWruiQeJ3F4R/5NJEZW90uKy2ctJKNFZ9iH3vWiPYBF81H8H0cBXOckcfe3//DkeVN84S6HXg
-17WupccDcIQ8/EgIVltaVuVVJViwebp0KLrXCMcktKxtTRxWBqu9JQLAUel8PHUALWEVlQNLQVGn
-Tac=
-=N/y+
------END PGP SIGNATURE-----
+Drop the redundant call, which also avoids an extra binary search over
+the pack's reverse index for each delta considered for partial reuse,
+and move the declaration of base_pos into the single-pack branch that
+uses it.
 
---------------9g5tGqpacUmziL4AdNKd6ppw--
+Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
+---
+    pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()
+    
+    Drops a leftover unconditional offset_to_pack_pos() call in
+    try_partial_reuse() introduced by 519e17ff75 (pack-bitmap: prepare to
+    mark objects from multiple packs for reuse, 2023-12-14).
+    
+    In the MIDX branch base_pos is never read; in the single-pack branch the
+    identical call is immediately repeated with its return value checked.
+    load_reverse_index() has already loaded the relevant reverse indexes up
+    front.
+    
+    Changes since v1:
+    
+     * Move the declaration of uint32_t base_pos into the single-pack else
+       branch that uses it (suggested by Patrick Steinhardt).
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2369%2Fdaniellockyer%2Fperf%2Fpack-bitmap-dead-revindex-lookup-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2369/daniellockyer/perf/pack-bitmap-dead-revindex-lookup-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2369
+
+Range-diff vs v1:
+
+ 1:  12c16cf9df ! 1:  63070d7887 pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()
+     @@ Commit message
+          in more detail anyway.
+      
+          Drop the redundant call, which also avoids an extra binary search over
+     -    the pack's reverse index for each delta considered for partial reuse.
+     +    the pack's reverse index for each delta considered for partial reuse,
+     +    and move the declaration of base_pos into the single-pack branch that
+     +    uses it.
+      
+          Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
+      
+       ## pack-bitmap.c ##
+      @@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
+     + 
+     + 	if (type == OBJ_REF_DELTA || type == OBJ_OFS_DELTA) {
+     + 		off_t base_offset;
+     +-		uint32_t base_pos;
+     + 		uint32_t base_bitmap_pos;
+     + 
+     + 		/*
+     +@@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
+       		if (!base_offset)
+       			return 0;
+       
+     @@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
+       		if (bitmap_is_midx(bitmap_git)) {
+       			/*
+       			 * Cross-pack deltas are rejected for now, but could
+     +@@ pack-bitmap.c: static int try_partial_reuse(struct bitmap_index *bitmap_git,
+     + 				return 0;
+     + 			}
+     + 		} else {
+     ++			uint32_t base_pos;
+     ++
+     + 			if (offset_to_pack_pos(pack->p, base_offset,
+     + 					       &base_pos) < 0)
+     + 				return 0;
+
+
+ pack-bitmap.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pack-bitmap.c b/pack-bitmap.c
+index d3c7997fb3..171427d36d 100644
+--- a/pack-bitmap.c
++++ b/pack-bitmap.c
+@@ -2299,7 +2299,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
+ 
+ 	if (type == OBJ_REF_DELTA || type == OBJ_OFS_DELTA) {
+ 		off_t base_offset;
+-		uint32_t base_pos;
+ 		uint32_t base_bitmap_pos;
+ 
+ 		/*
+@@ -2315,8 +2314,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
+ 		if (!base_offset)
+ 			return 0;
+ 
+-		offset_to_pack_pos(pack->p, base_offset, &base_pos);
+-
+ 		if (bitmap_is_midx(bitmap_git)) {
+ 			/*
+ 			 * Cross-pack deltas are rejected for now, but could
+@@ -2335,6 +2332,8 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
+ 				return 0;
+ 			}
+ 		} else {
++			uint32_t base_pos;
++
+ 			if (offset_to_pack_pos(pack->p, base_offset,
+ 					       &base_pos) < 0)
+ 				return 0;
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+-- 
+gitgitgadget
