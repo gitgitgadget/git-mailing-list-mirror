@@ -1,121 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.44.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369204;
-	b=CEbt/Xogt9C9xRleP2dwsgEmpLcfi9qNtkl94XV/dsv6BTJdC1UbHtDcuy2IQ4QhWArv
-	 afRzqIRaxXG4IxwOk326uc2Sj1bWFpr1B2m2JvuJvAZrEEHcKN7goc5jazpQhpK8gh3nd
-	 cZZCUENfoGCfxtbuhKv9L42qow8TE+CJLcVe16b0KbGh8NZra9aqWw3ovqHQ1mN1+1A9J
-	 7BSY7nnbXQ/oOQRu/Qj4kmaiXfCHS3XyhXRX9qv/6U5p4JC7ji0wyzx1mNhrfX8ezoig6
-	 EcEVWe/q84J88IpJ/9hfO2OANXV0Om1zn7eEclzie0goCUzSwISl9xU4a3gtI3tu+8w==
+	t=1797377934;
+	b=DHwd4U3ErnSj0KnND02haOM9EX5yV/rr8uHVi1EIumwASyf+bOpsJj/obN2etAX3N+ua
+	 jXn1vJMBTUOx7hWtWkVwwaOE4+iJJ94NeS586QCISIMhyf98aOxwA5/WP4wfO8mslLINy
+	 O9CcoV/Z05fd6XjxEehfR8UpqqXixPjqDjXqeqNImYjFeQDKubnZk7kL01NBZHpAmzGO3
+	 sCEL3v/GxFRvIwKVhJdaoFK1UafUm7yeeNXTYWc6lWE8JmVYUJlTt9wpClc2UEmeYQF3E
+	 U1VDTbgjfirNaQZADrDwAqgJ6bFJSlBKMmyRqPg7JM3GjFVrFanmqTB0LMaF6kIGk9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369204;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=dNTzh7NzioPrcA9s2G3w1BkU4gq7mtDqm4M4SWH9yTE=;
-	b=WOrVkttGeQVPh/zrwJTbQpN0CJ0L7V1JTj7W/zuPHdKWoeMWlM8m+HrXM6gXv9m10gSD
-	 6SCIGR8xRhd4aYMVEZHyfv42+q/JsnsDTTLo73hW+LZl8DckehLTxro2kc8U5dHZLIstC
-	 GDc3jHrDC3MBW2IwioIEIYFlVKVisql64k2NbtEax98L7hCTspVnC2pba4oSiCKEkwC+j
-	 nmQHAO0K2H7uydjpsWaGMLO/RkJbBcqB2aoSp1CDFTiqoWBV/zBLq7D+DRxCCkDfeibws
-	 vw3ZHggiDKxlwvgCQ8uLAx7mphn9FEFAb85ccLy0wpCUj2BofRHF5mczudT34uz2GSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377934;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sfuBtKmEGE7KXuIrpuOe9D7aoxC0mKXrmN5J08vK1XI=;
+	b=gSHBF8uelKKLl/3GpZ+Qv6yJjePdGi5ho0wcldFdJ8HUCo6cSvp3DsgbBbFoRxbiDqdQ
+	 wt4SYmj2jbJMBH5lDs6x89Q1L0oKC/Vju35XptIoPgtVx0IuhCZ86KMlFakCyvPZV1NWl
+	 41C2pLbl9PwvkxNbp5Ht2tMH5ETJcqLUZva/G3o0pgIlInMq+2ulQK/6EtwXNOxV9536h
+	 BeVewRnQEcOqVyUfNG4ssCyToFubiD+7fq0lQmd79WKl2qQh+VMRHEjMo503WVspbg767
+	 Y27J9vTOhFRfYBA8VowVh4ecxIre6gy2+RVWuc4hJiJ27yx8wy7oqd5rt3LxZBjWwnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=DXVC1JC4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HXLOyLTu;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	dmarc=pass header.from=luehne.de;
+	spf=pass smtp.mailfrom=luehne.de;
+	dkim=pass header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=NfagdGlr;
+	arc=none smtp.remote-ip=188.68.44.187
+Received: from mail.luehne.de (luehne.de [188.68.44.187])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CF6606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 21:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57CF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA39606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA39606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=luehne.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luehne.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=DXVC1JC4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HXLOyLTu
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 7E074EC05FE
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:13:23 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 16:13:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797369203; x=1797455603; bh=dNTzh7Nzio
-	PrcA9s2G3w1BkU4gq7mtDqm4M4SWH9yTE=; b=DXVC1JC4TtxZS5uUvSWICMhWBe
-	t4zEfUSJ45NYfKd38IIjz3wOcOX8Y/U46Gf2WIOkV8HJMeUhKA4r79BD6pCK81Cd
-	u/vFzHL2WaTqRB8wpOZjlbAYCvNCCfYh7Ggjgri0fVuu1Ko6MGRGO/5y6uDTM3oW
-	+k4uQ8PTcyYQx2Qq9Eaqzj5GLp56oRkexDIcruAMzE3dhKpRsXbC449k/IN2YF/K
-	V6pSAATJs4UnBIhKnIF78vWRhon61xHFAi1KBDQHp/lcZ3AVtX6j2PzSOr4tsIiB
-	7n5Zg2pV1LtvRAuOnoTdksLaMNbIh2q2JbIx5gtF3xqoMRKpOVZSc/4Z0xqg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797369203; x=1797455603; bh=dNTzh7NzioPrcA9s2G3w1BkU4gq7mtDqm4M
-	4SWH9yTE=; b=HXLOyLTuz3hI9jHouagIofJAJ80tbfNmVBmHM5GsYb5EAi1zCS5
-	rYpJnqC8Gzvp2V3OmCki5zC5XnlPjPqaI5DHYyzSuR3yy4qzqIazQGn9bINsSaZ4
-	t+iSqE+87pgpPOWgEJHeK4oisiRmEzNkb1vAUvXzsHQZCZRqbyqGkDXYsi2YzoW8
-	0VD/OjBo6QY6HzLYE9VZpJTOrR0zCtcpv8iYi6T/KInwZXQ4BYXc683dleokkP/b
-	pdZkWyT43Ic4ExndRHsbpgJf+0bAAaony2PK3LFOYuDeIijG+SAe9Mua42SC0cOz
-	floW2FdMLAWXd44U/ivp9ZOvlOUOo09yPmg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797369203; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:gd0/7lYkIGflva7T7BAwCGPdHQI8VOLaHh1aj/+Rq2Cv7fs
-	LV9aB+iNHe4e7JALodrmhLgKn5BfQ6ylPUrALTS3XFnzf3migzgMFK6Wb5C1/OKt
-	5ZyupnE/wQzW3SY63q0CdvlNQYQe7KkeY6EB8dJkz/ScmMtgVb5klkHCAtBZQPTf
-	2wT7sviIVWKZ+SpIMy9EmNtJraBmU33OTVBrUvUL1JpMAqOTIMN/VCw405KXVU57
-	18eWUh04Oyzyeys8ZbA2dNeL9hUh9d4dq6666TwUCvg0twtOF5/gZiyIR9ltWTAy
-	E2bPRjJziWv9KcoN/THIDfCvn4CrSSJxiOp9sxQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:q5uD6jm+ILyaDLSJ3GyWs0J8DRv4la1PgawQvPpUykk=:5Oo3EnUZRPkIm9n+5noEU3s91U336XIj16RsoatPpUQ=;
-X-ME-Sender: <xms:c60hawfe9uXvgdILeu2Cry6i8cJsy_qs11OIhJRfJ3D9Q_kk7kJQGg>
-    <xme:c60ha5OTOdlkyrQN0sFnMCBciIwXjL2wReMeEnqI0wLd3GjrVT52AK0RHlF1r26ei
-    JOw6V_4_p6UVeqDK-OBT0zrA9srNBsykr6Hn-CmU_7NBLeMakwHkiw>
-X-ME-Received: <xmr:c60ha2j1hytGxFW-jOZu9a7S8wPNSkDLHlfA67kFTgCPaEk9gMNoxKFC9vX2oNA-Rs2CYPF7WEs-IN056P-LhUvsdNY4F0jXvA>
-X-ME-Proxy-Cause: dmFkZTElTmmsGElRsfJbvA7GjM9bzRqZuOeiHWbbT4VG7//ExgRAWBWwuy+M5SCe/pkR7+
-    L9JpsDax1RJWjshrwSwV4eu8W6RJ/CWQ08n6UrzT/qrLYcLUvq3IoMqJJRbnYWUxVZmp/A
-    fAHRo957iSYMYN17bzvPHS4Tmgo5bp3DaknBua7DCXobmpmM5eWIQFjurFpOdecqaHnQD9
-    fS+vBYUvMrWyjBekVTObwDyKUX8Ulc0K2tPhKz1mcbD1F3AGPKcW7vewRHQnAzK82fzqjB
-    j0T/k/4U42L6FLr8OOHRU2fLp7+mQ6EK6G7LxFZHtQqmmPLFhniWthIR2Eq69924a0O3oB
-    yTA4hgRxCVut9BNrUqwHJR5gtPhgzZgUa+BBmxj5GgjM+qasYyYEBIiGU1ewGH4nJmxjzF
-    8w1w01g6P4dyaDaAFUIHfrztC5RNCAdD/DriDM3ECpbAGd+zpqhhLvf4A27/lxhg6teV/U
-    3iZ8uMS8+eDz7bUPcI8KIY5e4SvnNYRSJIHZv1+0/JjN/iicUcQXjrK//joggQYg9yliCg
-    SGaCA5vI0UqKpK6YGbqJ2wI9/Mdp3IJEhfWoaSQeXAwnXTuXISU0wn2IEvfXFuyjOrYruq
-    ez5W+ttLNTOaww75pTDM1U2doNL5MNEG5r9YBOpVsJygcVasfCrfJ19IBTGQ
-X-ME-Proxy: <xmx:c60ha037XvTRCIekBuuvEzOYl3mnMQo8nvdMPfD1cUG-xDblWzfYUQ>
-    <xmx:c60ha4hjdYAG7CTjC3I62Bt67-XBQK5EmM4qq6HGJhT0SaIc1UX8TQ>
-    <xmx:c60ha8feXSlsJJb4RVcPjjcD7OyeNAcNiaBvTn9GIXChHsQLM9tSog>
-    <xmx:c60hazm4fWw3E7Ps6B6vvMcTRSThvF3gJx2E0CS9Eck3Qh4efdNuAA>
-    <xmx:c60haykI5KfF39trzw3Mjq8YSYryPTIiCwWqZoTMuemFuKOa0VEmxs71>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 16:13:22 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Matt Hunter" <m@lfurio.us>
-Cc: "Patrick Steinhardt" <ps@pks.im>,  <git@vger.kernel.org>
-Subject: Re: [PATCH] t/lib-httpd: disable auto-detaching maintenance in CGI
- processes
-In-Reply-To: <DNKQX57BIQE1.20FCNMO9E1O5P@lfurio.us> (Matt Hunter's message of
-	"Mon, 14 Dec 2026 15:42:19 -0500")
-References: <20261211-b4-pks-t-apache-fix-racy-maintenance-v1-1-1dbcd89d3081@pks.im>
-	<DNKQX57BIQE1.20FCNMO9E1O5P@lfurio.us>
-Date: Wed, 16 Dec 2026 06:13:21 +0900
-Message-ID: <xmqqwlpa1c3y.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (4096-bit key, unprotected) header.d=luehne.de header.i=@luehne.de header.a=rsa-sha256 header.s=luehne.de header.b=NfagdGlr
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=luehne.de;
+	s=luehne.de; t=1797377924;
+	bh=WJUAeTp2GhxAI/Ek7kmfsFomP3d9hBM4KbQrx5tCN6s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NfagdGlrF8eqY5A/LBjtnxSROFMYW9jM4MQ360A2v/tOJt0j9S3PrREunSlfiSRfr
+	 qSUvSzYR+yJZrnaNxaJAeHJ/irwJwOMlrjZtlHBD7cxyl3PlW37CRcVlC1g+W68jA6
+	 RJLA14hY0txcDV6tA3iAuDKiqQ59vaX5/2+tWPOJyQgItzhdH66bnr35ievSh+y2Kq
+	 Zv2JvTOd+3D2s15Ev+Qluh+x9P+b1sS637XQ0VnWXj8B0JLhtTWDFkl93ZC8Z9tHLo
+	 i4oQ0djwQeDRkqc3yZVrxeY+95ssxR6f4fPpnJFSKNVmqhwaWjtukDIsURWyqfl1zh
+	 q5jR42Q6HifZCLcpptPJmyXYJFq5j+57DOwH5BDToVslel1Tu1f2iPhJY3PK+kJcHj
+	 RZuQKpREXxpLIhP3BofOtYIn6a1W4xwfMYSRTJw69DMwiGDIF+jFUyfbL5tTUVPNIz
+	 LhoIsX3ts/23v0Hm7QYvQ7j0m2mXqywWVZ8RLgnUSAdjjWKSL6LX5gX9pRozl3mV6H
+	 YD49BReMUs6Lcz1fbxTrELW+nYnD/M7Irot2sjR8PzAEf50ahQHuWDy0zCVIl5xrhx
+	 Ct3ePuSGskPi6NgPxRC7l9AQSCBM6zeUQWOMFalDdQFen/lWEI8ZFeF2AtC9DkudHJ
+	 0Up/ftPFHtkJ1u1xgDhdgXFA=
+Received: from [IPV6:2001:4090:a241:82d6:f79d:dbc3:778d:1e24] (unknown [IPv6:2001:4090:a241:82d6:f79d:dbc3:778d:1e24])
+	by mail.luehne.de (Postfix) with ESMTPSA id 789601E02E2;
+	Wed, 16 Dec 2026 00:38:44 +0100 (CET)
+Message-ID: <0cdf2c62-f2fa-4dfb-9547-304fa11ff49a@luehne.de>
+Date: Wed, 16 Dec 2026 00:38:43 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,20 +62,112 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] commit-graph: die instead of BUG() on a missing
+ parent
+Content-Language: en-US-large
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org, Derrick Stolee <stolee@gmail.com>,
+ Elijah Newren <newren@gmail.com>, Taylor Blau <me@ttaylorr.com>,
+ =?UTF-8?Q?Patrick_L=C3=BChne_via_GitGitGadget?= <gitgitgadget@gmail.com>
+References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+ <394accc4c1d650241e135102814ea8a446733842.1797264867.git.gitgitgadget@gmail.com>
+ <ayEFrQrnNOkaXrqi@pks.im>
+From: =?UTF-8?Q?Patrick_L=C3=BChne?= <patrick@luehne.de>
+Autocrypt: addr=patrick@luehne.de; keydata=
+ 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 pw==
+In-Reply-To: <ayEFrQrnNOkaXrqi@pks.im>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-"Matt Hunter" <m@lfurio.us> writes:
+First of all, thanks for your detailed feedback, Patrick!
 
->> I hit this issue several times today when writing a bunch of tests, so I
->> thought I'd just send this standalone test fix to plug this potential
->> race.
->>
->> I was briefly wondering whether we should extend this to always pass
->> `GIT_TEST_*` so that our other test variables propagate as expected,
->> too. But as far as I can see, Apache does not allow globbing here, so I
->> didn't pursue this any further.
+On 2026-12-15, Patrick Steinhardt wrote:
+> > +		printf "%s\n" $X $Y | sort -c 2>/dev/null && break
+> > +		i=$((i + 1))
 >
-> I spent a little time looking into this too, and came to the same
-> conclusion.
+> I had to check what `sort -c` even does, I don't think we ever used this
+> anywhere else in our codebase. Essentially, what we want to do here is
+> to verify that X sorts lexicographically before Y, and if not we retry
+> and write another pair of commits.
+>
+> Instead of using sort(1), can't we simply use `test "$X" < "$Y"`?
 
-Thanks, both, for writing and reviewing.  Will queue.
+I first thought of ‘test "$X" \< "$Y"’ as well but decided against it
+when I learned that the string comparison operators of test had only
+been standardized in POSIX.1-2024 [1]. Considering that Bash and dash
+have supported them for a long time, it may be fine to just use ‘test’
+here.
+
+As another alternative, I considered ‘expr "x$X" \< "x$Y"’ but didn’t
+like the fact that I had to prefix the operands with a letter to avoid
+them being parsed as integers (unlikely though that is).
+
+I couldn’t find precedent for comparing object IDs lexicographically in
+the codebase, which is why I ultimately settled on ‘sort -c’. I’m happy
+to switch to an alternative though; I don’t have a strong preference
+here.
+
+> > +	done &&
+> > +	git update-ref HEAD $Y &&
+> > +	test_commit --no-tag Z &&
+> > +	git commit-graph write --reachable --split=no-merge
+> > +}
+>
+> The test setup feels rather fragile to me. Do we have a way to
+> explicitly test the property that we're after in the newly written
+> commit graph layer?
+
+I’m not entirely sure if you’re referring to how I set up the
+preconditions or how I check that the newly written commit graph layer
+is correct. Or did the test that follows address the issue already? I’d
+appreciate it if you could clarify.
+
+Best wishes,
+Patrick
+
+
+
+
+[1] https://pubs.opengroup.org/onlinepubs/9799919799/utilities/test.html#tag_20_121_25
