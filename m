@@ -1,122 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350826;
-	b=NYOJlLxaWCdRyY0uJylSz1SnxWd6uMNyP71uyu7DuBf6C7rt2O+CmLD9+1q3PEMfFYJu
-	 9/nfkos1DGSxgJrOkb4OhTA7NyTuo+juT70rI6AH9YDgVGdwvzeO4FvQSX3qvDk/vorQm
-	 leTF+rLFpf0Z7hIKsHVNMTa4Qf0NrZjtTXbb1G68CqpIOVSgQ4FH6za7OGRtuoyIOAcy6
-	 FrLXFnHHh/WMBExG9V9pRhW7A675OS6tIK7Q4qDTt1dFBBtEjwZCMY+NGlLSkc+B1pDRk
-	 EXP4qsf6fvEueymyciUUjs9XL8DTub+aFQfYYNv0KRHcXzD0QGZ9L+N4eo5OjXOi9gw==
+	t=1797353079;
+	b=M09lSeheSkZ2i2q7vlEuwgwYf6RfgvKQxNs96rd90za/QbFgLbVrHFraM49SG7mW7g4x
+	 3mZaa9nk5xQJj1+tifvZgGqeUPemVfrayrhXqTp0YqRitfY/wk48PnCYUvGFUDZFuxlI/
+	 c5NgI7nRSCdeIFEgtxDDdinwy48S+PZlAffwRoZijBD5VDjEsoq50fhArHlBXbuLZYeWU
+	 eqOAWbcCSpc4jJ5Xhuw+WiA5CVNwAhxJclnSoCZL1DIBT+/RJSkB5vFUgvUOHvnQj1WrG
+	 XimExtZHWXXtYh0fGVKShhLA5WrTHWFhpU9XcHmV+43NIWT0CKcNLPqwsGISLZ+n9gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350826;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zVGNdkFlDVHQO8H9qhDvCEAmUXiI/0SIHK8VSjX6PzM=;
-	b=OKyb/oJLg1/kqh0LJK+j3KE2lhWjzdwjHzaeONRkthcvzPoy15Q2BekFhNyNWay/jGO3
-	 2/OfSqSzaZJoLgOKypcV5TAYFzBledXuYsisRVjYmeEcEeWghfByWM2J1F/kJqaw7CsZl
-	 u3rhFY19vni6xn+zhA/1a7lBkopS97A38AkMKYgxZUSEmBkrxf9M154LigqGZk/Qe0shI
-	 UcFEOF+jr/3JusRTOnfpeWSDEzr5EKavV+VcwRuu+a+/tN3UxJVMWgu/NQbnLjTam/7zE
-	 /wqDf38VQKXTF3VkoNM/wD9s1UeZa7a+IsacHCOAQzdqMH7BAaQFDKqmnhb7DzvEgAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353079;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer;
+	bh=ZnEGdZ7fEb+VZnLN3biLRcNA4dzLckPtr1YxHoi7Xl4=;
+	b=DTViPkShT4bxVXMJX6tKD4J1ilJFx7eQF+XmfZFzGdPiPlzW6NX64eSivAKP4tCjZQED
+	 Tg0iVFjaqUTcxsfgdFvwxGkO/iDWrczF1xgPy4pB9OtN//FeIXcXoUrVAj9DjPyp7BHEQ
+	 NHdJ1CapuW9rZ6FhOVEJPKUteG/aOR9XePUg4q9d2/7TimJswGljlmQR4VfPrzv7TngOZ
+	 zdbrtJn00GWKy46xtYm3IPBq7TL1kZoO3eZpF5n9tXgxoYsdnBLXQe9BDCxT/8pg577Ou
+	 kRfLj0O45j5KTfoC8tJ+aLkeY6Y21G+1GuNp/QEdi8nk+ixif+QsCdI9IOuJ+BGdiwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=VVDzLQMN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AbzIWtSk;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=iotcl.com;
+	spf=fail smtp.mailfrom=iotcl.com;
+	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=GdCkhvnc;
+	arc=none smtp.remote-ip=95.215.58.213
+Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DF0606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4DF0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EADA606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:44:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EADA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=VVDzLQMN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AbzIWtSk
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 180FC7A0055
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 11:07:05 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 11:07:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797350824; x=1797437224; bh=zVGNdkFlDV
-	HQO8H9qhDvCEAmUXiI/0SIHK8VSjX6PzM=; b=VVDzLQMNQFvkK1MDhdfYaq0tT9
-	wOw6V6OGFXnHxLc4AgY1YP2H0J0Aan88NDab7oH1sg/2Ae1qleKHjVTbsRtep6Lk
-	MFGlMJMLKSuYdV/z8NkiQ6agWUJs3HMLu4IiqCQbrbEGZzNVMBZh73GcLW43gpTD
-	l46UM9vJO7lWnMArBVsShb7hRQguePwKxiP4L6QPO8mvfyyZFD+CfUtnIgSpd5Au
-	FYC6hEl7/JuwPuf+n8PKAXW94gd2CegM8Nz0KdWaYKsBnB9HPOWUFSfoyZ/7tByX
-	Vwyg27GurNF8EnvT6hqnkLEBIEtqAvYbYluepR1IOLms+UY7PS31RJXjkPvQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797350824; x=1797437224; bh=zVGNdkFlDVHQO8H9qhDvCEAmUXiI/0SIHK8
-	VSjX6PzM=; b=AbzIWtSkLr+JWxSAece5i5Yf0oYjOnvCnkkAAKDZA8VIZbB5YDI
-	4uXdzI7E/lJxjlMckGilA4dS3b6acLORxQ+JA9EAsQAUBKSSTSYpcGJEpt0dllfZ
-	9iUCaMoUrUYuJOSsrEfuUm0510Fidoj/bBd2gLu2CKDsTXabX8p0UR0Gid92OtaW
-	kEDzRzMNbVyzDatjL2iz8EQjOMhhtvmPAfAR9hMMz5ucaTxZZwbngMtmRCl/TrZb
-	Jm5vq1/JIXTMhyY/w16XLsCUD6qKq6cbhBt7oVDCld0NDTsp1AbwtaP/WuW56NEm
-	LwuP0/WDGtdlgH3LZAjCSGxgls9Uh7JSj1Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797350824; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:JbDshzZvNoNQp+8jSxMWsZQyXCi9Sdb3DoL+Bp0UmYDPpvM
-	xU7nSt8AQEAs3c8ruOviyLkRniAB//mWKJ2ozFyY1kNcPAsom/pl5mTPb8XbX3a7
-	dl6kDxXEhFpbTW490hbqbR/PQlL5haH8NCHYru9+E6KFmwCraTMS4uf3zjqImOL1
-	go2sv6K6r+vkKe6z9DFnBxnArZlkqD0APu5NSOV7So9ynUaY6LYdbdqblDTfx4Tm
-	YJGXjc4xKa7ARME/iazjZUsmpPJe/P5HrR2NhZbi4OzrwKAXRkLknObay38y+F/U
-	oCXbTABCRcU6Jx6QRKRTSEMl9kl6gKaGV6irvDQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:w+lCxgwt7uJrHbimKgMpRo0toFBCpNlEVVLrj//fASc=:l2N6OC9g7R1ImMJdzuA46TkKDarGti2LTHL050SGY24=;
-X-ME-Sender: <xms:qGUhaxPhuiRgdRQs4wG-Jc7QLiHRuE6vZh9_6UGJ3fTtFsMWSHFasQ>
-    <xme:qGUha6-ne-QGrlzlpENdNJ4YerGhlCLaxB2Ejy_ht2QFQdab87HonFhgkwK9_pK1r
-    KpE7Xw8cK2Z3LHcXwn-k49WIgZfpH-HX6_rod5GZvT-_qJF-pogSCM>
-X-ME-Received: <xmr:qGUha1StiyZgzFTr5C37i7_YZlmjumJohumWcE66nMuKu3B4X1UY64jP_SgmIUPJgYQUiw>
-X-ME-Proxy-Cause: dmFkZTEKEbi4BAEd0NoP8uA8LxPlLs5NPP0zhD3q9G+iyU3dlakhs/n3s+2T4h4rixs516
-    rAJp3LxByH9tUeEMm7WvSwwa27Gd5ZP0FL1BgccGhBzzmDjHRIqowYUpUulNVQ5PNPFrg6
-    hSH5hUh5QuT2udszgDBY4alHpTyf96wBvGszdXUy5goe0jAbNmQITqAOqyki7fL6uI78WZ
-    BILvpKecbidhnOm4cQxKSKic0HVM2bbopQW8DW+hvrXznYKKW1GqdFWy4CL4Fit+tDIKea
-    tYNL/qkgVKkrOm5FXNEMUmUqq8CkuHCVMj7g06cDl/CgfGIiPksNeRNo/4MQW4ordLPbn3
-    d0r04aqjRS/Z7Sf9xW0W5xD0JJsAJdjPx2HYzG+9PAmGJ/HjCTDjAirflXq0US10+f7cT9
-    RRPbmFdm+xrYW/VymUUmDm9r+2ifXFQ/i8THa21qCrfPJRUdVHQ9hBnrc4I71H63brs/01
-    XZXJogfBhiqxQnQ8LUzGTQTse1dPN+uK5iw1Y8DyYYyBcojZPkw7SAeMOBSykTWoG0xTBu
-    U9I+snLLR2sZJQC3G/KnM9PDs5HszVwlirv+Np8hVFw9KJjN3kQcn1l87XGjKIpZGr1zQl
-    +Z3FxUxi9q+9zRho3kSC1WcdIdUTa4HyDdK7UuJiyusOqjyvh5vomyjV7SEw
-X-ME-Proxy: <xmx:qGUha8lSwmGsXLmq5jyBw1_w-Ti2NrdWMoMNbgxzUdMZHBQCsiSC3w>
-    <xmx:qGUha1QLq4LvWOEBoej2tUYYA6zVSFXsur7klA_Xmcy-U8iHEPqNlw>
-    <xmx:qGUha6OYB-fCN1AvhIom0vFEJgdk31MzKvSJYEkq-AabdTlfdav_ew>
-    <xmx:qGUha-WCjclJActZGWvpPZO6R7_XFiZPhb4kOc_7C27vl-2ocePKVQ>
-    <xmx:qGUhaxiEm0pqG-wdwbhDKmrc0miTg6kpG-JdYzNMN6pVTNjTj7QS9l9V>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 11:07:03 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 9f13bde7 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 16:07:02 +0000 (UTC)
-Date: Tue, 15 Dec 2026 17:06:58 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	"brian m. carlson" <sandals@crustytoothpaste.net>
-Subject: Re: [PATCH v2 7/7] packfile: skip closing packs marked as
- do-not-close
-Message-ID: <ayFloo9wGErLhFGr@pks.im>
-References: <20261202-pks-packfile-global-statistics-v2-0-bb8be4aa552d@pks.im>
- <20261202-pks-packfile-global-statistics-v2-7-bb8be4aa552d@pks.im>
- <877bhar2jg.fsf@dev.null.iotcl.com.invalid>
+	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=GdCkhvnc
+X-Envelope-To: git@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sUHe4XCY0X8EX8Z9/ycEFDptfm8mlVyx/r6qB4vpad8=;
+ c=simple/simple; d=iotcl.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797353076; v=1; x=1797957876;
+ b=GdCkhvncouAslU1P8NuujnPbxupRph86wbvM733RRFbntQJltbZ3i0UVHZB1EfJxhK7vt1mz
+ ZhY40lu6Q131WCQswE7cO4ZxOTHZ9O/Pjaf8A2XUT2i5vTlBW+FUY0BFHYuSynHYGKgmClAEoSy
+ tOtIo5nXRqO6c4E8lpm77AX8=
+X-Envelope-To: git@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 0bf87c7390d79522;
+	Tue, 15 Dec 2026 16:44:35 +0000
+X-Mizu-Trace-ID: 0bf87c7390d79522
+X-Migadu-Flow: FLOW_OUT
+From: Toon Claes <toon@iotcl.com>
+Subject: [PATCH v4 0/2] setup: use SHA-256 when experimental features are
+ enabled
+Date: Tue, 15 Dec 2026 17:44:13 +0100
+Message-Id: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,45 +61,213 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <877bhar2jg.fsf@dev.null.iotcl.com.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43QPQ7CMAwF4KugzBjlp7SEiXsghiZ1qREkkIQKh
+ Hp3UmCoWGB8kv3Zeg8WMRBGtp49WMCeInmXQzGfMdvVbo9ATc5MclkKyQUk7x2QowR4O+fdE7p
+ UHyF2tVyWgJVV3EhshdQsG+eALd1e/nb3zvFqDmjTiI4THcXkw/31QC/GuX9v9QIEINpmVSwLg
+ xo35JM9Lqw/sfFWL6ea+qXJrFVGF5q3plG6+tbUVKt+aQp41pDXalWaVoupNryLCHi55r7Tp51
+ heAIHwo6VjQEAAA==
+X-Change-ID: 20261201-toon-init-experimental-sha256-e7c30b2ef129
+In-Reply-To: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
+References: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
+To: git@vger.kernel.org
+Cc: "brian m. carlson" <sandals@crustytoothpaste.net>, 
+ Patrick Steinhardt <ps@pks.im>, Toon Claes <toon@iotcl.com>, 
+ Junio C Hamano <gitster@pobox.com>
+X-Mailer: b4 0.17-dev-63365
 
-On Tue, Dec 15, 2026 at 04:23:15PM +0100, Toon Claes wrote:
-> Patrick Steinhardt <ps@pks.im> writes:
-> 
-> > When closing a packfile to maintain the maximum number of open packs we
-> > completely ignore the `do_not_close` bit. That bit is only set by
-> > git-fast-import(1), and as that command allocates its packs manually it
-> > wouldn't add those packs to the list of all packfiles, and consequently
-> > we won't ever try to close such a packfile via `close_one_pack()`. But
-> 
-> Well, sorry about that, but it's `close_lru_pack()` now. ;)
+With the release of Git 3.0 being planned, I noticed SHA-256 isn't
+default-selected when "feature.experimental" is set. This series fixes
+that.
 
-Oops, indeed.
+The first patch is new in v3. As Junio pointed out[3], git-init(1) does not
+honor a later "feature.experimental=false" after an earlier "true", so
+`git -c feature.experimental=false init` still creates a reftable
+repository when "feature.experimental" is enabled globally. The second
+patch would make that worse by also switching the hash, so fix that
+first.
 
-> > that feels like coincidence rather than proper design, and the result is
-> > rather fragile.
-> >
-> > Skip over packfiles marked as do-not-close to reduce the fragility. This
-> > should not result in a user-visible change in behaviour.
-> >
-> > An alternative would have been to just drop the bit completely, as
-> > git-fast-import(1) is the only user thereof. But we can't because it
-> > calls `use_pack()` indirectly via `unpack_entry()` on its written packs,
-> > and that function will close a small packfile in case the mmap window
-> > happens to cover the full pack. But we also call this function on the
-> > pack that we're currently writing to, and closing that pack is of course
-> > counterproductive.
-> 
-> Thanks for adding this paragraph.
-> 
-> Overall this series looks good to me, apart from some tiny nitpicks
-> which might be ignorable.
+This follows what Patrick did for the reftable backend in [1], which
+made "feature.experimental" select the reftable format for new
+repositories.
 
-I've fixed the two commit message nits locally, but I'll refrain from
-sending a new version just to fix those.
+This series was built on top of bc/setup-default-hash-algo[2], but that
+topic has landed in 'master' in the mean time.
 
-Thanks for your review!
+[1]: https://lore.kernel.org/git/20250703-pks-reftable-default-backend-v2-0-5a27e72a8c5e@pks.im/
+[2]: https://lore.kernel.org/git/20261124225952.1616547-1-sandals@crustytoothpaste.net/
+[3]: https://lore.kernel.org/git/xmqqjylmc7td.fsf@gitster.g/
 
-Patrick
+Laters,
+Toon
+
+Signed-off-by: Toon Claes <toon@iotcl.com>
+---
+Changes in v4:
+- Document in git-config(1) that setting an option explicitly wins over
+  the default from a `feature.*` setting, no matter the order. And add
+  a test where "init.defaultRefStorageFormat" comes before
+  "feature.experimental".
+- Turn the comment about the experimental defaults into a bulleted
+  list. And write the block in the first patch so the second patch
+  doesn't need to reflow.
+- Link to v3: https://patch.msgid.link/20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com
+
+Changes in v3:
+- New preparatory patch so that a later "feature.experimental=false"
+  overrides an earlier "true". The experimental defaults are now
+  applied after all config has been read.
+- Add a test that "feature.experimental=false" overrides an earlier
+  "true" for the hash.
+- The "features.experimental" typo is now fixed in the first patch,
+  because that is where the comment moves.
+- Link to v2: https://patch.msgid.link/20261203-toon-init-experimental-sha256-v2-1-7b9490fbd397@iotcl.com
+
+Changes in v2:
+- Rebase onto bc/setup-default-hash-algo, so re-initializing an
+  existing repository does not change its object format.
+- Add a test that re-initializing a SHA-1 repository with
+  "feature.experimental" enabled keeps SHA-1.
+- Add a test that cloning a SHA-1 repository with "feature.experimental"
+  enabled results in a SHA-1 clone.
+- Fix the "features.experimental" typo in the comment that is touched.
+- Link to v1: https://patch.msgid.link/20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com
+
+---
+Toon Claes (2):
+      setup: follow last value of "feature.experimental"
+      setup: use SHA-256 when experimental features are enabled
+
+ Documentation/config/feature.adoc |   9 ++++
+ setup.c                           |  29 ++++++++---
+ t/t0001-init.sh                   | 107 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 137 insertions(+), 8 deletions(-)
+
+Range-diff versus v3:
+
+1:  d240792475 < -:  ---------- setup: fix hash algorithm detection
+2:  7a68741a4d ! 1:  e5419e406e setup: follow last value of "feature.experimental"
+    @@ Commit message
+         before, "init.defaultRefStorageFormat" takes precedence, now
+         independent of the order in which both are set.
+     
+    +    To emphasize the precedence of "init.defaultRefStorageFormat", document
+    +    this in git-config(1).
+    +
+         Reported-by: Junio C Hamano <gitster@pobox.com>
+         Signed-off-by: Toon Claes <toon@iotcl.com>
+     
+    + ## Documentation/config/feature.adoc ##
+    +@@ Documentation/config/feature.adoc: feature.*::
+    + 	a group of other config settings. These groups are created by the Git
+    + 	developer community as recommended defaults and are subject to change.
+    + 	In particular, new config options may be added with different defaults.
+    ++	Explicitly setting one of the affected config options takes precedence
+    ++	over the default from a `feature.*` setting, regardless of the order in
+    ++	which they appear in the configuration.
+    + 
+    + feature.experimental::
+    + 	Enable config options that are new to Git, and are being considered for
+    +
+      ## setup.c ##
+     @@ setup.c: struct default_format_config {
+      	char *ref_storage_payload;
+    @@ setup.c: static void repository_format_configure(struct repository_format *repo_
+      	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
+      
+     +	/*
+    -+	 * Enable the reftable format when "feature.experimental" is enabled.
+    -+	 * "init.defaultRefStorageFormat" takes precedence over this setting.
+    -+	 * This is only applied after all config has been read, so that the
+    -+	 * last value of "feature.experimental" wins.
+    ++	 * Apply the defaults of "feature.experimental" only after all config
+    ++	 * has been read, so that the last value of "feature.experimental"
+    ++	 * wins. When enabled, it changes these defaults:
+    ++	 *
+    ++	 *   - The reftable format is used for new repositories, unless
+    ++	 *     "init.defaultRefStorageFormat" is set.
+     +	 */
+    -+	if (cfg.experimental &&
+    -+	    cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+    -+		cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+    ++	if (cfg.experimental) {
+    ++		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+    ++			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+    ++	}
+     +
+      	/*
+      	 * If the user specified a hash algorithm on the command line, then use
+      	 * that.  Otherwise, if the repository exists, use that algorithm; if
+     
+      ## t/t0001-init.sh ##
+    +@@ t/t0001-init.sh: test_expect_success "init.defaultRefStorageFormat overrides feature.experimental
+    + 	test_cmp expect actual
+    + '
+    + 
+    ++test_expect_success "init.defaultRefStorageFormat set before feature.experimental=true still wins" '
+    ++	test_when_finished "rm -rf refformat" &&
+    ++	test_config_global init.defaultRefStorageFormat files &&
+    ++	test_config_global feature.experimental true &&
+    ++	(
+    ++		sane_unset GIT_DEFAULT_REF_STORAGE_FORMAT &&
+    ++		git init refformat
+    ++	) &&
+    ++	echo files >expect &&
+    ++	git -C refformat rev-parse --show-ref-storage-format >actual &&
+    ++	test_cmp expect actual
+    ++'
+    ++
+    + test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimental=true" '
+    + 	test_when_finished "rm -rf refformat" &&
+    + 	test_config_global feature.experimental true &&
+     @@ t/t0001-init.sh: test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimen
+      	test_cmp expect actual
+      '
+3:  2aa9b85361 ! 2:  1bb43baed3 setup: use SHA-256 when experimental features are enabled
+    @@ Documentation/config/feature.adoc: the reftable format for storing references. T
+     
+      ## setup.c ##
+     @@ setup.c: static void repository_format_configure(struct repository_format *repo_fmt,
+    - 	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
+    - 
+    - 	/*
+    --	 * Enable the reftable format when "feature.experimental" is enabled.
+    --	 * "init.defaultRefStorageFormat" takes precedence over this setting.
+    -+	 * Enable the reftable format and the SHA-256 object format when
+    -+	 * "feature.experimental" is enabled. "init.defaultRefStorageFormat"
+    -+	 * and "init.defaultObjectFormat" take precedence over this setting.
+    - 	 * This is only applied after all config has been read, so that the
+    - 	 * last value of "feature.experimental" wins.
+    + 	 *
+    + 	 *   - The reftable format is used for new repositories, unless
+    + 	 *     "init.defaultRefStorageFormat" is set.
+    ++	 *
+    ++	 *   - The SHA-256 object format is used for new repositories, unless
+    ++	 *     "init.defaultObjectFormat" is set.
+      	 */
+    --	if (cfg.experimental &&
+    --	    cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+    --		cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+    -+	if (cfg.experimental) {
+    -+		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+    -+			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+    + 	if (cfg.experimental) {
+    + 		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+    + 			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+     +		if (cfg.hash == GIT_HASH_UNKNOWN)
+     +			cfg.hash = GIT_HASH_SHA256;
+    -+	}
+    + 	}
+      
+      	/*
+    - 	 * If the user specified a hash algorithm on the command line, then use
+     
+      ## t/t0001-init.sh ##
+     @@ t/t0001-init.sh: test_expect_success 'init warns about invalid init.defaultObjectFormat' '
+
+
+---
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+change-id: 20261201-toon-init-experimental-sha256-e7c30b2ef129
+
