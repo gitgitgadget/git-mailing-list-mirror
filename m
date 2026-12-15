@@ -1,90 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325431;
-	b=Ie9G4d9BthNRmOWxGWhdJDzn/yD20yTj20AJXuscgU7eX/F8gfZrwjwmSTvZdQYgDmV6
-	 oi9i1keX7v+MKWiDleYCmyEFGK84hZga81Jyox5J44JtUO1MITQ9SirNKHhhhA1vTYoex
-	 s/083VWWrJphliErGQYO6vMM8i3ze6lySk2EUdaL09FCJnygv8I3G2LhtFQZhbGcC352Q
-	 4aSi4DXiBUYRkHFIurrGLyUqBZCpPlkJ2xln30RHgRwWdCu4BxtWlSEq74u/vAK1uqgm1
-	 nrm90G8OoAX2p6Cp50Estol2IXof1dj86rGYChNJyV4v3LKfrqpntvaU3TMaNxleb6A==
+	t=1797326276;
+	b=liD43X5JLE4tPjp1j3Uj/RC9liBrmVf6VkHwsC3M1Ri9LbZS0o97lWTcC52mp6ncfa/8
+	 UvfPxW4bCAHvhHQ1ZOAiwD8UO2Bq5EbVRR9U64In2Q2lWyoQIqoAFUdz4/ncpn+SCfW5Z
+	 QMsWW+5VZ8P1cInTBfGZ1TrFSBxDOhQOmKqYZdCnJJAxF9kceXgcsF5sFtCFz+50qsv95
+	 h9uFi0rZ41RBFs3bXNlgKrP8hXgTfM42LKEDtiCXnePWFERT6rLUu/Ab+1ojWA6mCxwMg
+	 R8DWtsNcNevwXcu7kMOmCvTKkElzzi84dgGDraeztgyGjURjZMxxIqw2IuzYr5P9iAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=2YCuWdqdlJB5fsithUY1+3P78qo+aS7Sm4lNw4GIpb4=;
-	b=lB9HNYHasy4CFQSgNQFMNxxrEbGfyRcMJF0c9egkTKhmOigtMxwNjVB17kk9o3Fs1R+Y
-	 DymIZK0dwCBrO+Jek6SW+kYmcqNbQbY8y5lQMoUor0WsmaJrCc9kwC2Ka+tRXS+AsVHTe
-	 X/iHnXGM/QaMyeqg0DYV1KpA2s8NGNCcTAHHsxXZ2oxRlzyo91EOqVIVZ9svZJU2p7svw
-	 Rz/p7Ji9BljYu5mE3SDVdOxf7L/cFG7OYtQt8sgA+6zNx38Lw9yN9pT9OijhKGgMP4ifU
-	 rpJDWMN82oW+PLddRd78KRWSnG5csSkf9b7yBJb2k6VIUyWXEhuSFNom2q4X6MkziRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326276;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/CJXN8CBqWGc7pSho/1w0NoiYd7GUoqL0j8CbbRWVIw=;
+	b=wtoS0NSzBWqXmzGpQoLVxN5F7wJtAcaoGEilq9ESohWmF5lL11HVthdtMtVMV6oTpQ5E
+	 mC2IEPeVCBneDIJsorlaUFGyJtNraLFY5wiyYU3ldunc7rBFhU+xeKVcFlzF0rXr4OrZy
+	 tLKRBdoOcLZHJsty1AwQ4yXywQ7CK8W6aGYvXCKto6qBuGrQMJ9cvCjm2EkWyKzDSH2tE
+	 /uhPU6UYXLZCX7PrC4otWLrbPv2S7eQmwgatWmaHJBzB8+pG460abSXoJrYT/3LOpBxbG
+	 HWCRmX7aGrItREP0j6Pkf3TQlRXLNTss8v8l5G2toEUbGunD3fOOAhFXGqUVId/VXDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/t252mM";
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=RaEwrfKN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RXiXj7XP;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438CE606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:03:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 438CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29460606A33A
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29460606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/t252mM
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b5981c4834so5092357b3.2
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 01:03:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797325430; x=1797930230; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2YCuWdqdlJB5fsithUY1+3P78qo+aS7Sm4lNw4GIpb4=;
-        b=k/t252mMMS48rZpfovxq52jPLbPujTVVAJ9Jy6W6A2cAw4bJFk6PSqxkALDr4OP04D
-         tAorno0HWcIPH1hClKAh4GCdecPYGfts/HmoX6rOx+SIHcyRj5+Y0H2flBHUcjxR7I6m
-         F2JRAvdCtEL93VIdWiWRvKzK4nDnNRumfWBvfMNT9ECCOvRrtekhIbTzyahX5WMuJP24
-         PUGVkty+DFcx8gSBnBSoI1o6CA9MBDvNHSHyDRoNShR050GZdrpUUEZncsty5gW7E96d
-         mKQMNrunPb9TYd4Syo2iCi2gxdOPGgQBYEZFrA/lH+UaPjM7luUQXjZwqh8INAcTYY3i
-         0ZEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325430; x=1797930230;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2YCuWdqdlJB5fsithUY1+3P78qo+aS7Sm4lNw4GIpb4=;
-        b=AVTniNNUjod/E83GuXEmtlz8OFImCWnNCrPvzh51mxot2sc1Nb8LwpElk67n5K/8Eq
-         is7/RjiMiAfDR50UIUIS2T9c0FuJI5mxTw0EA8tNIo/aXgr87nILlW3piG+tdhWjOOs4
-         Xs3HlKVx6bd1mmET/DhtAuoEbEYGdsA7IMBLGyQJNcLXnbfEiBPGfnuMIdrJ3kQasCNz
-         FRvRktMib55Hq8oUOx6vde26clCepILdjehXXu9kcvaqe2UUKr8So+2QBZySZY/4if/O
-         sNpKxWl0odKlB/KZstrheQ539uqy6GFjv5ct/8Eqz4M1jpisCa0XloOgDwXWo7LHfG36
-         FPcw==
-X-Gm-Message-State: AB4q+uFOI/LgkX6VXvdhQFAU2+TAmflRC1haQx1paZFHuuxddscnTGGu
-	Lv8Grva5lOcLjEHebe8/RfAcojH70XAHI7fnQkThZEfqO8YEpMFXtaSH+ZzIfzmf
-X-Gm-Gg: AZFdTZdFfcsoTRPG07s0Qstb5RHhwcNk/XN40nQEkTlOyIRbuM+HGHjlmkLgBJLUodk
-	8nkHSMph2Ic4+ja7whSWdDe8QXCQN/mUKV61HwACKdgKnFnKeBUHWrq6lc6ITBVfUW7pQlC0ywe
-	owqlp8XaTPNnKCFn/cLXFfXFsKpAlBOE7b8SHzvLUPCJAXbT3pnYAxuWkPE+gvkult46HfOeQW7
-	qExCdbiObioCJEOyUHwQ77Ic1cfEO0cjIUGj3K+MVDWgtP2i4oYSnJa9Dbmwf7C3Sy3ZHwCpoWb
-	2yu+cSOPG/Hayu5hfobgUZlSIjckTIIlxMyNdY6nNvC4hFmzQXS2DYZEEqgXNQdDyZBY6LOIPig
-	q5zZ+9OCPZhUNukSr86nevYoE5+PefZnzvWYNKGSNqrsrLNQiE40f0XSvVHOD3nyPXZPvQzUYgd
-	QT7AE4+0cvc0WVbpuuhG9K31Vybtmk+NhHkooXpss5GPv7hFrX5wagzK/0mObvgDoTkry4e23zs
-	vz+Y6QZ+UvAxW7+Rr85p1ZoQmPg6XtPKHmtzcujpmMOsGAJQI/WiICQ91cnIDK4kbmg2VLwbNe0
-	3qHTZNyQgRPP3Kwh8tDiWAVjztB8ZoAdvbnElgJtOXWDuK27HXNZKQ==
-X-Received: by 2002:a05:690c:e:b0:8b4:cc58:78da with SMTP id 00721157ae682-8b7774c9d5emr37113037b3.24.1797325430022;
-        Tue, 15 Dec 2026 01:03:50 -0800 (PST)
-Received: from [127.0.0.1] ([51.57.153.172])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm6020137b3.9.2026.12.15.01.03.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:03:48 -0800 (PST)
-Message-Id: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
-From: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 15 Dec 2026 09:03:47 +0000
-Subject: [PATCH] pack-bitmap: drop redundant offset_to_pack_pos() in
- try_partial_reuse()
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=RaEwrfKN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RXiXj7XP
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 26B68EC0074
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:17:55 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 04:17:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797326275;
+	 x=1797412675; bh=/CJXN8CBqWGc7pSho/1w0NoiYd7GUoqL0j8CbbRWVIw=; b=
+	RaEwrfKNW/7tX+VEL8qCOOT2mAi3vssL22bYxsuuh7rsIae/Jttq21/x0J8MjDoa
+	WbvSGQXWFdHYjjo2eIUfWLhvE1HWHqtM3Eea+SxNXkVqkcCirYBuA0rWv1EwmPY4
+	aah5V9QvY9U6JR6E+5+aYV1OgTRnHzZnZE/HXw/hcwgOvosoTD/S20nRWm16aMAE
+	2JdQPBYHozpSE1LGc7hbuTIO71xyE8rwm5tJvT3XmT/soPvuFqIwAVtuf61AsT6p
+	H2XPNbXuhtPtGAlEJ8AXfqVx0xwry7bGGcOUPNsTFEry30bfV2LEGzUvr68KioYL
+	Lf/FDpwfnnS5h0X8yx0B2g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797326275; x=
+	1797412675; bh=/CJXN8CBqWGc7pSho/1w0NoiYd7GUoqL0j8CbbRWVIw=; b=R
+	XiXj7XP1LuGPjuvdxtCn8GEV4+uZSh7ZLK7Kd2hVgcw5c7ZoMyHP3x5He68yyzgS
+	hQej9jq7SCCVRoh4OeWGRgxFiziIng1lF+bYC67BYvb+gmlicBlPg9AAioC9dh7X
+	QHQmwnjn7/qVZHa6jf391Hai6bmYrfoznCH+CuEoxjsNZvelIOlZ9l5lSP3VDSci
+	Ml3j/DbaWw43a3kW0A7WpRbpqFSTrHXgWLuR9wpjSKy/Uc7ADAiZ+LFGoQpdUEzH
+	NZpXiHf9/IKEWfco+RVZ1WlTOwEc+K1MC6iwOs/bMU3WukNPVF4hp8sFMZ26+1oj
+	p4LPUB0mD5UE5hsj9GC4A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797326275; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:c/O4tQr43P6tTCQmr23J8TXE7Mwt/Suw+8nyuJGpJrhgTgB
+	xeAaWSscknTBHgmaupeP4D1m7LB3WRvIL6ZDCA0OHwIM+MsRKtLzX+fibHp63cpH
+	TrZ1JeEYWYVyxOr7wv+tQhuUGNfrgR/KDLjcxnhyBJMeIFDz5QoEWX26YnPvT90z
+	hXOVFGRzSLe7Oy8ZnMG9uJvCeVg8ycR8leW7+ynGi1LbHMNBSL29Uopij6KG/qE+
+	U+ygx+T9f0tLHgNqhqtxwCWUoc5/N4EKZmIkeKixjyY/aA7vLHX7c+9x1DpoO7Yq
+	Zu8z57wq9+IheMM4YO80rSjBY+CPpxvlfh78i6Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:d54j3PQW5NwrpfRrIJtny4npf2YD34y0XAmrZA0wGDo=:B0xnvQfKqu+jcMU32Geps8mML6jcCrIjuv6qpC4L438=;
+X-ME-Sender: <xms:wgUha6bpZVIsKHPKeKOYUjU_dw_MytvyUzQD2eT3NSkI-aRKU8SzAg>
+    <xme:wgUhaxHhyPUn-9aO3HbCEeHIXqkRmrpUm6_VOM26-meW5PmIQvtw2hZQ9feQtzHGd
+    x5nGusJ7AfnNikDwgA7KE1LWhL1Rk6XZWkA9u4q_uSsPqY2s8cAIEA>
+X-ME-Received: <xmr:wgUha-x0LKMHgl1R1E5TRhmGlviAmPIWASSvRRSa20E16Eqjz2V0V2XjV6euh2y0yuDdgA>
+X-ME-Proxy-Cause: dmFkZTFe7Ahpj4Va5uTvmwHNLEkkG5t/gLHDMyTm05GvktMJpvYVDXUB33sih5SZSiA/VU
+    C0+xR4aTm35sYlJ4tjtGDaicYlM5zSNrb4HDxxXu/bfPM3Fa6BRYCl20Hi6bt0/mUJm5lR
+    3Q7xuZaYIMqn9OBS+T6NL3un3HeMJxD4IoNEaWOrPIkuhThbo7/2mwjjcFBGhjOzZHHGk9
+    jdZmYCVAvIHtQ7IcBFWFJ2JCZoJWQM5KhEQkJFJKFo1bhUSs+AXrqA+pEwI/iKgrJggVG3
+    DUoVLhg4LuJsvJY0DgQtgpk3Qm7lGLnArybV94sGPZPrMizoVi89FWpKIGvkln/gl3mUT2
+    KoCbNoQV8RytbNNf46HTUFH84wiYiyNq+N4RySj5PrqZFYm1qUIuA1oHwhtE4x6u0cKg+i
+    ezY+VJM2H+My1rkWVLFp9KLNxvLExJLt0GRJS+D1omE95XGrFIbpkIjUIxkxfBH7QLFgz7
+    KW5twCnNYSkiZIe+2t6nkG1LCmXZ0oDr6ghWG0E7tAQnsa5NRe9uML+3Htw/kdDvUgBHU9
+    +NAEC7wVTvRmkbzW+J5QfxSR8qseRfU6H3GcpaSlil/Sk9ALz7l5ltaNS/c0BAJ6xccPFg
+    JuYCQZGZUTgdEFYt4avtCNWZtsrT4DTgmFNM0LlFuCI/omF+pfc42WfEjanw
+X-ME-Proxy: <xmx:wgUhazlAd8BK03K0IBputM9THOL-i7meu9RUPfIHcC4-RdZGVzSIFw>
+    <xmx:wgUha3ldex90d2MC0eGj4kAF9JwK9UlTtqPnUPjOK-BEYqwTUC3JZg>
+    <xmx:wgUha1yhPeaD0lmjYdEGceuNDD_a2-mNpaHKK-WevyJvTpPfqgFYSg>
+    <xmx:wgUha8rSDv7GNrcKppQe9iKbXc8KjdHeAUcNalWC-v67blMrbgKxIQ>
+    <xmx:wwUha1Mea273jfKpesS0toxP4p-Hzt8dV8nUahQwZFT-7h0dNMbLN_YN>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 04:17:52 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 51f89b1b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 09:17:49 +0000 (UTC)
+Date: Tue, 15 Dec 2026 10:17:47 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Patrick =?utf-8?B?TMO8aG5l?= via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Derrick Stolee <stolee@gmail.com>,
+	Elijah Newren <newren@gmail.com>, Taylor Blau <me@ttaylorr.com>,
+	Patrick =?utf-8?B?TMO8aG5l?= <patrick@luehne.de>
+Subject: Re: [PATCH 1/3] commit-graph: die instead of BUG() on a missing
+ parent
+Message-ID: <ayEFrQrnNOkaXrqi@pks.im>
+References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+ <394accc4c1d650241e135102814ea8a446733842.1797264867.git.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,69 +130,117 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Daniel Lockyer <hi@daniellockyer.com>,
-    Daniel Lockyer <hi@daniellockyer.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <394accc4c1d650241e135102814ea8a446733842.1797264867.git.gitgitgadget@gmail.com>
 
-From: Daniel Lockyer <hi@daniellockyer.com>
+On Mon, Dec 14, 2026 at 04:14:25PM +0000, Patrick Lühne via GitGitGadget wrote:
+[snip]
+> Replace BUG() with die() to fail cleanly and remove the lock, and add a
+> test that merges all layers while a commit in them is missing.
 
-Since 519e17ff75 (pack-bitmap: prepare to mark objects from multiple
-packs for reuse, 2023-12-14), try_partial_reuse() calls
-offset_to_pack_pos() on the delta base unconditionally, ignoring its
-return value, before branching on bitmap_is_midx():
+Yeah, that feels reasonable to me. A condition that can be triggered by
+a corrupt repository is not a bug in our codebase.
 
-  - In the MIDX case, base_pos is never read; the base is located via
-    midx_pair_to_pack_pos() instead.
+> diff --git a/commit-graph.c b/commit-graph.c
+> index 983c11ce85..8089229ac0 100644
+> --- a/commit-graph.c
+> +++ b/commit-graph.c
+> @@ -1255,7 +1255,7 @@ static int write_graph_chunk_data(struct hashfile *f,
+>  			}
+>  
+>  			if (edge_value < 0)
+> -				BUG("missing parent %s for commit %s",
+> +				die(_("missing parent %s for commit %s"),
+>  				    oid_to_hex(&parent->item->object.oid),
+>  				    oid_to_hex(&(*list)->object.oid));
+>  		}
+> @@ -1286,7 +1286,7 @@ static int write_graph_chunk_data(struct hashfile *f,
+>  			}
+>  
+>  			if (edge_value < 0)
+> -				BUG("missing parent %s for commit %s",
+> +				die(_("missing parent %s for commit %s"),
+>  				    oid_to_hex(&parent->item->object.oid),
+>  				    oid_to_hex(&(*list)->object.oid));
+>  		}
+> @@ -1430,7 +1430,7 @@ static int write_graph_chunk_extra_edges(struct hashfile *f,
+>  			}
+>  
+>  			if (edge_value < 0)
+> -				BUG("missing parent %s for commit %s",
+> +				die(_("missing parent %s for commit %s"),
+>  				    oid_to_hex(&parent->item->object.oid),
+>  				    oid_to_hex(&(*list)->object.oid));
+>  			else if (!parent->next)
 
-  - In the single-pack case, the same call is immediately repeated
-    with its return value checked.
+The changes look obviously good to me.
 
-This appears to be a leftover from splitting the original checked
-call into the two branches.
+> diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
+> index bf7ba0e558..ac0b0de667 100755
+> --- a/t/t5324-split-commit-graph.sh
+> +++ b/t/t5324-split-commit-graph.sh
+> @@ -765,4 +765,46 @@ test_expect_success 'temporary graph layer is discarded upon failure' '
+>  	)
+>  '
+>  
+> +# Create commit X and its child Y and write them as a new commit-graph
+> +# layer to trigger the problematic layer merges below. The merge must
+> +# reach X before Y because reading Y first would cause X to be loaded as
+> +# well and not dropped. To ensure that, separate Y from the new commits
+> +# by a child Z, avoid tags, and generate X and Y until the object ID of
+> +# X sorts before that of Y.
+> +prepare_layer_with_missing_parent () {
+> +	i=0 &&
+> +	while true
+> +	do
+> +		X=$(git commit-tree -p HEAD -m X$i HEAD^{tree}) &&
+> +		Y=$(git commit-tree -p $X -m Y$i HEAD^{tree}) || return 1
+> +		printf "%s\n" $X $Y | sort -c 2>/dev/null && break
+> +		i=$((i + 1))
 
-The call's only side effects are lazily loading the pack's reverse
-index, which load_reverse_index() has already done for every relevant
-pack before try_partial_reuse() is reached, and emitting "bad offset
-for revindex" on a corrupt base offset, which the slow path reports
-in more detail anyway.
+I had to check what `sort -c` even does, I don't think we ever used this
+anywhere else in our codebase. Essentially, what we want to do here is
+to verify that X sorts lexicographically before Y, and if not we retry
+and write another pair of commits.
 
-Drop the redundant call, which also avoids an extra binary search over
-the pack's reverse index for each delta considered for partial reuse.
+Instead of using sort(1), can't we simply use `test "$X" < "$Y"`?
 
-Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
----
-    pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()
-    
-    Drops a leftover unconditional offset_to_pack_pos() call in
-    try_partial_reuse() introduced by 519e17ff75 (pack-bitmap: prepare to
-    mark objects from multiple packs for reuse, 2023-12-14).
-    
-    In the MIDX branch base_pos is never read; in the single-pack branch the
-    identical call is immediately repeated with its return value checked.
-    load_reverse_index() has already loaded the relevant reverse indexes up
-    front.
+> +	done &&
+> +	git update-ref HEAD $Y &&
+> +	test_commit --no-tag Z &&
+> +	git commit-graph write --reachable --split=no-merge
+> +}
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2369%2Fdaniellockyer%2Fperf%2Fpack-bitmap-dead-revindex-lookup-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2369/daniellockyer/perf/pack-bitmap-dead-revindex-lookup-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2369
+The test setup feels rather fragile to me. Do we have a way to
+explicitly test the property that we're after in the newly written
+commit graph layer?
 
- pack-bitmap.c | 2 --
- 1 file changed, 2 deletions(-)
+> +test_expect_success 'merging all layers fails gracefully if a commit is missing' '
+> +	git init merge-all-missing-parent &&
+> +	(
+> +		cd merge-all-missing-parent &&
+> +
+> +		test_commit --no-tag A &&
+> +		git commit-graph write --reachable --split &&
+> +		prepare_layer_with_missing_parent &&
+> +
+> +		# Delete the object of commit X, even though the commit graph
+> +		# still points to it.
+> +		rm $objdir/$(test_oid_to_path $X) &&
+> +
+> +		# Add two commits so the second layer gets merged with the base
+> +		# layer, leaving no layer that contains commit X.
+> +		test_commit_bulk 2 &&
+> +		test_must_fail git commit-graph write --reachable --split 2>err &&
+> +		test_grep "missing parent $X for commit $Y" err &&
+> +		test_path_is_missing $graphdir/commit-graph-chain.lock
+> +	)
+> +'
 
-diff --git a/pack-bitmap.c b/pack-bitmap.c
-index d3c7997fb3..522cee160b 100644
---- a/pack-bitmap.c
-+++ b/pack-bitmap.c
-@@ -2315,8 +2315,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
- 		if (!base_offset)
- 			return 0;
- 
--		offset_to_pack_pos(pack->p, base_offset, &base_pos);
--
- 		if (bitmap_is_midx(bitmap_git)) {
- 			/*
- 			 * Cross-pack deltas are rejected for now, but could
+Okay, makes sense. We want to see the expected error, but even more
+importantly we also want to double-check that the lockfile has been
+removed.
 
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
--- 
-gitgitgadget
+Patrick
