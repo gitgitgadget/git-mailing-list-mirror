@@ -1,118 +1,117 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332691;
-	b=UPr7taFka+sVF59sXgkiKMPY2bI0oCDadpl/tYJpnaBODFnVDbpRmVGmCf6otuR7pCJ8
-	 V+M/rSc01L3RvhR+mPOfF4ibjGC8TeZ8hQnnxP6uaunN2aIMykvKqVppmZN3FNRaNuCWf
-	 3OM7ljHx5vD8kOLX1tX/fFOd6w/ZwNZt641ar1QTAWpLQaOr73c3QuPrPxK1LXq3vZ6Rg
-	 /PqEqoZxzfGdVoeUQAW4oAUaPU96/XYHOELyF9HiZyoD4vBuu7/3mIiOiDkStvN8H7XLf
-	 qR2OQKOvlwshoXFuG8Y14PlrH1l7hr2N94Mpdw90HOqa1eCnFr/PA7y55Qnm5xF8SYQ==
+	t=1797332693;
+	b=QZRdVnU6RsOTlugCjJdcUBcJcqFaXv5ZPOA7Ztx77sIaujWM3keVgwiiMbB46qIkEj1b
+	 rfgsztkIWuTmQ/Q9YPujD7gGXdAmkMdqjJR/aoAUJEs4FMutIEJBdIOfvtmK/2Ge3zZSn
+	 OgtJFI3rl+AYeIIv29A0VkHdCVLqNF+vhi0/Pjh357d0KlzmsCMyq6V3f/1wugfB1i/fM
+	 ZYTVlKGzY0YriftfRHxy2/VB5XirG35asSj0BhFgHf6KWD3GGsaoQtlPe0mQNBiJWQpma
+	 /g342MiIjqGwxg3D5ElE49R/DVjb5V4Rq5YSZwHKODszGItdhvsXyrEfOj8q6KQOUFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332693;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer;
-	bh=ZJ8cgmZ9P6shTtU0bW648WkvPJvTui0Py+wMf/9uSd0=;
-	b=ryNK2Ap2lxrE9NIXAS+DETXbWwXPS5p6ATQMKQ0JO6Vn0ysrmte3sHLamIHV5JOHDQvG
-	 WD1rgZsdbzWSahuDpFfr3yFNI8Z/n9l5AQ6g2I+BPoCz5/mgI06VYXXW5hZ/Em7Ac61bD
-	 hDtEgJosIcIna/TpuBPTu9lz9VDXRF69Ykep3B17hENCVdTmkiMOBCxUoXRHRnItOs/mZ
-	 bH0K4SuHoFINsNtYZoqz1ZcLJhIqwYm6FcUKse/tHCCEDv79uojhO/ghizJtXoCM0rqJJ
-	 kS+KC78DV5YdvTC5wFnJZkTFfwcZNmJH1MdW4yO6TcB7RZ+2b9ieea1khPQ23C0VNcw==
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=;
+	b=n8yPUk/A+LOVfaRXwUt5iXgUj37vIRJDBCT4fCd0ROvu7ckPLVuBzEYmWuZ3FCY7k/MH
+	 hyn4YD2VddKEdij5BI73xE06EZof700+FOg9Sw0vFs95p+UMifVBMz67TxPQ9K0g67Lcn
+	 ZJGtVxrmyE+G84iwgjMtiSaUEpyFJEsGLGRNK4bgL/BuxADlk9yM5TCuiOhL6fWg0pTwr
+	 qkZADWPsmBzWSuzai7x/AM9z/gCdwEt5GHoS28KO8gk6B3jnT11hv8hhzZ4PWzzmdXQcG
+	 iOMEuro82BOyEmUADr101Gap5LLO/qYktbV5e1CVNNwG4jbdazcM0OLN/8KjvmtFJ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=T8Glg4CB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bI+v4gK9;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=chsi7cXr;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ebyPzR7P;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A9D606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 11:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A9D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024C4606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 11:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024C4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=T8Glg4CB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bI+v4gK9
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=chsi7cXr;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ebyPzR7P
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 6C70BEC01BF
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:04:49 -0500 (EST)
+	by mailfout.phl.internal (Postfix) with ESMTP id 3824BEC00C7
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:04:52 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 06:04:49 -0500
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 06:04:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797332689;
-	 x=1797419089; bh=ZJ8cgmZ9P6shTtU0bW648WkvPJvTui0Py+wMf/9uSd0=; b=
-	T8Glg4CBT99rwJnFTaaoKoCHTeLy0ba0focr7auIsic+N7pnjymWbpyuAQDADnM+
-	BcYLw51qr28Ra+AqBCetzkwOE5MEhXJbPmy/HPEuZb+2yL/pny6iYz0faLscfjIU
-	7dqInwgZysyjuSSfDwtpCywE9zvvHFhg2jsByzC8L82Vs9Nex4SC60N3ZX33slNT
-	OaaFAni7Qs8wnyqs6voAIKR9SxCSlzowJoqPzpzjEamP4wQSpl9lVIcMVcQxFPa6
-	B2CdFh8prFw5Z890/D1ditqsAq3dZ7jM/zrMJAGCPz4rko/DTSIsbCgFMh3cbIgW
-	zIL7ZSudsad3YmWjTrs49g==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797332692;
+	 x=1797419092; bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=; b=
+	chsi7cXrj+Bmq7vyMEd27KfC9vEVeS4dF0bB5UMt+8H6GDVQximSaUtFabhehPhI
+	ddZvPs+UUfdi1S438ZrGcnanxSITwiQ9Zni+SZc4GkiN5jfllACw/QgWcwOGQRHD
+	bRLzklIpbgiZLdaoWg/F8El/FCqhrZA5NA9ysQsjNH6YUoLqUguv0cfQCFqBBUQ8
+	3bRQ1BjWNfNveWwsyc9tvK8qWkkbQ3ZWOQSpxbGIemVb1MvpAXrbSWGFKgYJTVff
+	RZQNGo8D+CzniKLMJxWYe9re5stuWTzC4ICRXji4H3T6sHkilqCvulXXm4OsFJfZ
+	x3s19exbCv4ONlQXKFIddg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797332689; x=
-	1797419089; bh=ZJ8cgmZ9P6shTtU0bW648WkvPJvTui0Py+wMf/9uSd0=; b=b
-	I+v4gK9bd+yRm517D7cP7t4vpaMXXfL5gqiEt6eunCy58Egm5cVB1Jmi03Lvaf0Q
-	13Xk1llNWyWw0kXbIKUt8evETkGEbRdB8up8ntR0hg+rHHpLsIY8EuSvmxsOekza
-	mYNKpM3Qxyx+m9P9m24jlf+ctcrOqK6iXjk7lvdaUNGTyTrr+9COG/Xbyz0q+FRr
-	L5vIPMU7rDmgMmuOZLaUrVouFa5efK+FBVBn2DBf7EUQIEt9xH+/KkL9RPp6pI3n
-	HF+7GCAENi93x3OgArexjfrxUXG30thOyeYZVxfJKWth9KAK2pYDH83QBLiSS4kX
-	amoY/Lhrq5ASKOeCK9fMw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797332692; x=
+	1797419092; bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=; b=e
+	byPzR7PSxzLYOo8Dfv1G73IrZiWZUUdf51BC/LSnq5+MbPjOiwS7o/MXAWhZMh1h
+	PXVnychY53BvpmEIgKw60LfTyN9SFb4Ls9r/EmSImrQCYgMxMyDrsx17e2zYrZBI
+	SJgZ5RjyYaLDJpCn5CL+0jSo5wID38i5LceWX6p/EeTT4L1NGFhwLsJm15ePe8Ow
+	7zoE2l1pHaNryUbKJW4IH+wGgbE88yOIJvt3oIhTUxzFrdVAGOADjia0L1NRsmdD
+	203oOPivZdLd+ky6zuG4WOv+aQXmz0A1/6ZsP0rQmVAdQi0t1Xekc/fc+9k3lDfP
+	6q+8URYSuCjowTuzv8GCQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797332689; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797332692; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aKh+VHvN83gB688+P9YXAMNh2OCr+pxq0zMcujkmkujRWqa
-	xCCUNmWoSEpPztriRDx+UnUgisAwyoXeiOCz8BETuWMaXhjQUONYOICw9DNzmBWT
-	Y7oyJGdO4fzzYzhvB91xGp6/6UG3FxtLgY/1d0JhpvwHskQaxcv7f2v7UskBYwro
-	reGM2o2KSWz09zaMXLXugmCVVzVuOefxKvh2+iCzH0e5DAnbL4eGccFmITki/dix
-	4khCNYrW3ifkMMrrJ/mnX3OYVmgJ57HnWVvFOvjbIZP0xaNayKY/efBim7iLDcb+
-	1KhUHesauCB6as3omm2AO5/7Slh38mWPULB4F5A==;
+	s=fm1:rsa-sha256:IHs/dXgKmWbSyPEgfKLo0TQl/71onHk0kmxqWXYd2v9B9v1
+	RZdnljMvpRbxZaP9FHrSc9AUFVBKyh1MtKUJeJyJ79vBijialKIv0L/Zn2FLngjh
+	Wz3T7NKHzKaCdg6jq+sEzXW6JORaeWVrX33TrRNUXuvoaAyj0FXoLm28cKSiq+XM
+	d0eiXc/XDo7PQ7WWOy1s6/0JkXvu/uWVqZo3ozKWzWiQA4zngE1mw5YdZP8bRw+d
+	/Bs7dZ+oEK9y7V1BuSdxIqvNnBozk/wtfvZeborAWGQsPDNFfsJ65fH9FqY1Zwxb
+	Oqr9X5h+CbPZThUA0oUKe8JbQvjc3FgxZW0ywgA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:60hgt77Xke3R4as3v9cZEYGOF2JIwnS3Lo2+o4oPunA=:A2K4d01rENvDsfaZ8fd10/+5Eyjmb6II4YwFdPBwYsU=;
-X-ME-Sender: <xms:0R4ha5Rj3P4bp9wFoI_gh9pvVqIphddyPiOXi8YiQ3bjEZMJGLadUw>
-    <xme:0R4ha4z9UIKAClp7I56sfL4GcBl3EZE4GaXg2Xko7agldiMLrtog3hWp4NMF_CqO_
-    yEsKZoHIFIdy-bnLarzkUqYQ10vaeMPcI3J3Ce3r6TZDwsZhYDpDg>
-X-ME-Received: <xmr:0R4ha8eyoJnhVBAqfpp47ylpwj4MlKNYn442c_g-4okpZErGWYZwmzev3Cyl9H89v-5MRg>
-X-ME-Proxy-Cause: dmFkZTE1LmPp4JR8bthr/juN9j8M1GhvbD/G80Lf+0ei5Ia5jpVKAsyLSy7AsinzbJ19XG
-    iVeVvK7ldMkCji9rVCcw/7VYatQrz9tpyqHUiPp/qjqeZxCXyqQnYusaMGhj+owsFoVk9v
-    yww+rzgm+v3wZtqLd3DU/n8tpnk/EHO/V2OeY2FphehTBQXIvPiH6V+kT1uZ+7nFg0VEXV
-    gER9RVaM0vG7WDwNLU+mK1TH6cN2W2jgireFgcbvCJ7rctNVzBkIAQDYfq54ZYlKvoH09+
-    o7g1zR7zb2YUqEtFH+mEpBXQ2YDWNdwvk0O6RpnNpLKyDELh6zV8OelBIFjaHuPR0G4nF4
-    Lro8a3raHwjT94mv0wtC9XlDXhbUwetNh0A/0HKu4kg1uDTtvR4Ln4Msd3G2OZoBDTGc5a
-    +Vm2t+GF5Oqlc62jE9wTd5XQJUXKZCpOpGdJ+KHsN406I9c8YwdS3CJZSf7bLBUdwmffkS
-    K0LRCp9xT4i9AhcSBGWW4H6tgvREMvJSGrKZb7T6YR1z4640yLHAMjO3JTz8GxWHhm7Gwe
-    gmHe0g/ss38abq5TEhKUg5F1wSIOCtIEFWaNV1l0mDfzectO8n6AMT7+oWbaFaIchXJWcG
-    P8S8pSD+bweylLV7u/CINZJmEXf/VRb22cflFg/55bxRsENU/V/T+ptfk3Iw
-X-ME-Proxy: <xmx:0R4ha8IxWVOhmMlujUv_iv3HK-6ilV7ulN5yft7a9ZwDmNAE8Y3BKQ>
-    <xmx:0R4ha1H5TKQK6-z7zt9n9iz3Kki5hlJBqwoEviVoiDs39KjfdmtcIw>
-    <xmx:0R4ha-rYCM-L7IGeYw6K-wFgWpePEexrzGjnkkRChBkUtt5hP_KHyA>
-    <xmx:0R4ha2RK89ihOLWTUVJu0mlSjl9fWhFBMdkwrLyLTysgxtwfWSLYTQ>
-    <xmx:0R4ha8rLLkPvMt4gufECgAKXbvr5dVKq-5h3a-HhfWNla0Gnf3Thzixn>
+Message-Instance: m=1; h=sha256:7CCFRbPDbjosZsuXNhd5uilkkTFEK0PmWsYEF+1EhoI=:5mhhsBmu1dBsX9jzQPs2Ew1SQs4cLt4IaSKDbbQ1KWE=;
+X-ME-Sender: <xms:1B4ha8WWKV0Jqa0pndDJQxByXgUOBL13Yl4QxxAValirg-E7bHr9Xw>
+    <xme:1B4ha2nPWbRV0qYDFBXam1w9el2tcJQSBmmV3iQUus5QGHALJjXRazXBVHbgOYyiW
+    IOUd3qvPA1KKKgpt8ccbMdE_icLqGp4BIK7U8VQFi8LmMX-AO5EbJc>
+X-ME-Received: <xmr:1B4ha-CbqvHps4cf9zI43Vg6QHQVMgnPz9cUH53fSDwztfKwWbaamindY6GSLiQRCfgZ5g>
+X-ME-Proxy-Cause: dmFkZTEhR2hlW/n44BcoyHr0X2bvfCmu9aNjaqyrgmDt1JMjxDC6wc3G5SDkyaGe/vY1UF
+    lD50sJffzP5Ngl9EHAbKb8+gv193rpZEUU7pLcAlyziuhij1d4JxW2sddTm6eA2gmZbiFl
+    iY45Iuc3YobfMFI9nEA6HuaOpBwQZI6qi3c8psfd/Xba3nvPSxrhldfuVE12ysW7x4/iBx
+    rEaXWuaAkzeIeqSZD62xwhP0PbIR+bs76MCAsNvkyqONM+M2Ihdh0Qwnl+UCxGojakaYJB
+    oeO/KcMrtDC9SEZ8e21OVTRRFQzDcDnLs1/TdPcZ4l60inMF9JQOwGUCzBP6SsMDqWvJsZ
+    EThR+N9n+Y7dqrZHF3UVBgUwucFpa1Mx2Vfc+VzPZBo9N3Vr8dQYt/zgD4RdaQXyHmBegv
+    84NK4bnPThRkiqagZSH4nOXrtB7Yu8VBtxOXE8hf5msPtBmTU+zFvmwzKYrvv0bh1Ilz/f
+    6cTXIqw2hTucc7ICgNbjqtfgyGNBSfWEoOomHG9kzfS2Q7dgJeX5aUXTC9RfNsg5M67if9
+    WvNY/oEorNdWd/iCiurnCiDfHdY/txDYxdZVJZQ3eNl1/JODTswmOA5/Il/lAP8vaR3OeD
+    ZxxGUruGf8hFjvXbiS6rwaYjajG6Pl43eyJTNMkYGIzNuqSLCwxEoes5XsJA
+X-ME-Proxy: <xmx:1B4ha2fnCUgI2TOQ-6JI7I3It3USxqOoVfPNlrTIeuZAYtulJbnkZg>
+    <xmx:1B4ha5KO2CA1a8oI59OY4GOG4-u9roH_8d6opMhCXjZBeerbHSNmwg>
+    <xmx:1B4ha5fLezQE5Yh_bqJbsd2_NoU61gKl4v-X8JFnG-HkgIm7NF2Avg>
+    <xmx:1B4haw0MaA4FRJPcmJGNbWnF_gCFt4eKRV4_nsXGzztghT5fbY8-Ng>
+    <xmx:1B4ha3trct6zTwBN22AwvzBCY9Wwf_-gwDaoE19nzb8r7znZ_KgZwnfv>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 06:04:48 -0500 (EST)
+ 15 Dec 2026 06:04:51 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 219b23f6 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 11:04:47 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id b0505065 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 11:04:51 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v2 0/9] Introduce "objects" builtin
-Date: Tue, 15 Dec 2026 12:04:36 +0100
-Message-Id: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
+Date: Tue, 15 Dec 2026 12:04:37 +0100
+Subject: [PATCH v2 1/9] builtin: add new "objects" command
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,20 +123,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jG0oVVc+R+GBaWjjA8gHSAa0
- n+34N7lSc49dwGhwCRwyhYINLNw3yXQuwyatu5uhOwTg861VTovcHgI9u5OzSjoJn6O3OHhaH1
- pC2W8JUjLIdCV31v1Uv1Ypm2zplajZRn78NluZ7V6/x9mhTkqY6hRpfOupnOy9vyCKsb4BciD2
- hfFAAAA
-X-Change-ID: 20261204-pks-objects-builtin-786d96415d6e
-In-Reply-To: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
-References: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
+Message-Id: <20261215-pks-objects-builtin-v2-1-c5b31a759bc2@pks.im>
+References: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
+In-Reply-To: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
 To: git@vger.kernel.org
 Cc: Toon Claes <toon@iotcl.com>
 X-Mailer: b4 0.15.2
 
-Hi,
-
-back when introducing the ref storage extension we also introduced a new
+Back when introducing the ref storage extension we also introduced a new
 "refs" command. The intent of that command is to provide a single entry
 point for everything related to references, but also to provide a home
 to new functionality that is required in the context of pluggable ref
@@ -167,402 +160,178 @@ generically across different backends:
   - Overall, functionality is distributed across probably a dozen
     different commands in general.
 
-So same as with git-refs(1), this series introduces a new git-objects(1)
-command that allows us to give a new home to all of the above use cases.
-It's of course not complete yet, but it's a starting point from where we
-can then iterate, same as we did with git-refs(1).
+So same as with git-refs(1), introduce a new git-objects(1) command that
+allows us to give a new home for all of the above use cases. This makes
+it obvious where to put new functionality, allows us to consolidate
+existing functionality into a single location, and gives us the ability
+to expose existing functionality so that it can be backend-agnostic.
 
-Changes in v2:
-  - Honor default and gc-specific configuration. This required a
-    refactoring first to extract the logic to populate optimize options.
-  - The usual commit message tweaks.
-  - Improve options to not claim that "--shallow-boundary" accepts
-    revisions.
-  - A couple of test fixes to make the new commands more robust in the
-    light of alternative backends. Those test failures were found with
-    our multi-version concurrency control backend.
-  - Report progress by default in `git objects optimize`.
-  - Link to v1: https://patch.msgid.link/20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im
+Note that this is of course only a starting point. It is expected that
+this command will grow subcommands over time.
 
-Thanks!
-
-Patrick
-
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
-Patrick Steinhardt (9):
-      builtin: add new "objects" command
-      odb: convert `generate_pack()` bitfields into flags
-      odb: add ability to pack individual objects
-      builtin/objects: introduce command to pack objects
-      builtin/objects: introduce command to unpack objects
-      odb: rename "incremental" optimization strategy
-      odb: introduce function to initialize optimization options
-      builtin/objects: introduce command to optimize objects
-      builtin/objects: introduce command to verify objects
+ .gitignore                     |  1 +
+ Documentation/git-objects.adoc | 31 +++++++++++++++++++++++++++++++
+ Documentation/meson.build      |  1 +
+ Makefile                       |  1 +
+ builtin.h                      |  1 +
+ builtin/objects.c              | 22 ++++++++++++++++++++++
+ command-list.txt               |  1 +
+ git.c                          |  1 +
+ meson.build                    |  1 +
+ 9 files changed, 60 insertions(+)
 
- .gitignore                     |   1 +
- Documentation/git-objects.adoc | 197 +++++++++++++++++++++
- Documentation/meson.build      |   1 +
- Makefile                       |   1 +
- builtin.h                      |   1 +
- builtin/gc.c                   |  83 ++++-----
- builtin/objects.c              | 388 +++++++++++++++++++++++++++++++++++++++++
- builtin/send-pack.c            |   4 +-
- bundle.c                       |   3 +-
- command-list.txt               |   1 +
- git.c                          |   1 +
- meson.build                    |   1 +
- odb.c                          |  19 ++
- odb.h                          |  60 ++++---
- odb/source-files.c             |  40 +++--
- send-pack.c                    |  16 +-
- send-pack.h                    |   7 +-
- t/meson.build                  |   4 +
- t/t5380-objects-pack.sh        | 254 +++++++++++++++++++++++++++
- t/t5381-objects-unpack.sh      | 239 +++++++++++++++++++++++++
- t/t5382-objects-optimize.sh    | 109 ++++++++++++
- t/t5383-objects-verify.sh      | 130 ++++++++++++++
- transport.c                    |   3 +-
- upload-pack.c                  |  25 ++-
- 24 files changed, 1473 insertions(+), 115 deletions(-)
+diff --git a/.gitignore b/.gitignore
+index 0209bd16f20..43a6da537db 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -118,6 +118,7 @@
+ /git-mv
+ /git-name-rev
+ /git-notes
++/git-objects
+ /git-p4
+ /git-pack-redundant
+ /git-pack-objects
+diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
+new file mode 100644
+index 00000000000..23422b5bd24
+--- /dev/null
++++ b/Documentation/git-objects.adoc
+@@ -0,0 +1,31 @@
++git-objects(1)
++==============
++
++NAME
++----
++git-objects - Low-level access to objects
++
++
++SYNOPSIS
++--------
++[synopsis]
++git objects
++
++DESCRIPTION
++-----------
++
++This command provides low-level access to objects.
++
++COMMANDS
++--------
++
++No commands are supported yet.
++
++OPTIONS
++-------
++
++No options are supported yet.
++
++GIT
++---
++Part of the linkgit:git[1] suite
+diff --git a/Documentation/meson.build b/Documentation/meson.build
+index c7469df1f84..9d5b573db59 100644
+--- a/Documentation/meson.build
++++ b/Documentation/meson.build
+@@ -98,6 +98,7 @@ manpages = {
+   'git-mv.adoc' : 1,
+   'git-name-rev.adoc' : 1,
+   'git-notes.adoc' : 1,
++  'git-objects.adoc' : 1,
+   'git-p4.adoc' : 1,
+   'git-pack-objects.adoc' : 1,
+   'git-pack-refs.adoc' : 1,
+diff --git a/Makefile b/Makefile
+index 4c84eea6e2e..14197f564f5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1467,6 +1467,7 @@ BUILTIN_OBJS += builtin/multi-pack-index.o
+ BUILTIN_OBJS += builtin/mv.o
+ BUILTIN_OBJS += builtin/name-rev.o
+ BUILTIN_OBJS += builtin/notes.o
++BUILTIN_OBJS += builtin/objects.o
+ BUILTIN_OBJS += builtin/pack-objects.o
+ ifndef WITH_BREAKING_CHANGES
+ BUILTIN_OBJS += builtin/pack-redundant.o
+diff --git a/builtin.h b/builtin.h
+index 4e47a4ebd30..954c0f93f76 100644
+--- a/builtin.h
++++ b/builtin.h
+@@ -224,6 +224,7 @@ int cmd_multi_pack_index(int argc, const char **argv, const char *prefix, struct
+ int cmd_mv(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_name_rev(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_notes(int argc, const char **argv, const char *prefix, struct repository *repo);
++int cmd_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_pack_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_pack_redundant(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_patch_id(int argc, const char **argv, const char *prefix, struct repository *repo);
+diff --git a/builtin/objects.c b/builtin/objects.c
+new file mode 100644
+index 00000000000..2af0f65dacc
+--- /dev/null
++++ b/builtin/objects.c
+@@ -0,0 +1,22 @@
++#include "builtin.h"
++#include "parse-options.h"
++
++int cmd_objects(int argc,
++		const char **argv,
++		const char *prefix,
++		struct repository *repo UNUSED)
++{
++	const char * const objects_usage[] = {
++		N_("git objects"),
++		NULL,
++	};
++	struct option opts[] = {
++		OPT_END(),
++	};
++
++	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
++	if (argc)
++		usage(_("too many arguments"));
++
++	return 0;
++}
+diff --git a/command-list.txt b/command-list.txt
+index bc361aac8c1..9101659fe28 100644
+--- a/command-list.txt
++++ b/command-list.txt
+@@ -147,6 +147,7 @@ git-multi-pack-index                    plumbingmanipulators
+ git-mv                                  mainporcelain           worktree
+ git-name-rev                            plumbinginterrogators
+ git-notes                               mainporcelain
++git-objects                             ancillarymanipulators           complete
+ git-p4                                  foreignscminterface
+ git-pack-objects                        plumbingmanipulators
+ git-pack-redundant                      plumbinginterrogators
+diff --git a/git.c b/git.c
+index 2d27ad4175b..29ea07b02a2 100644
+--- a/git.c
++++ b/git.c
+@@ -621,6 +621,7 @@ static struct cmd_struct commands[] = {
+ 	{ "mv", cmd_mv, RUN_SETUP | NEED_WORK_TREE },
+ 	{ "name-rev", cmd_name_rev, RUN_SETUP },
+ 	{ "notes", cmd_notes, RUN_SETUP },
++	{ "objects", cmd_objects, RUN_SETUP },
+ 	{ "pack-objects", cmd_pack_objects, RUN_SETUP },
+ #ifndef WITH_BREAKING_CHANGES
+ 	{ "pack-redundant", cmd_pack_redundant, RUN_SETUP | NO_PARSEOPT | DEPRECATED },
+diff --git a/meson.build b/meson.build
+index b5ac4403c83..6e905349d4d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -678,6 +678,7 @@ builtin_sources = [
+   'builtin/mv.c',
+   'builtin/name-rev.c',
+   'builtin/notes.c',
++  'builtin/objects.c',
+   'builtin/pack-objects.c',
+   'builtin/pack-refs.c',
+   'builtin/patch-id.c',
 
-Range-diff versus v1:
-
- 1:  296735c5a0d =  1:  a42e5754214 builtin: add new "objects" command
- 2:  e05eb6bacfb !  2:  51247114098 odb: convert `generate_pack()` bitfields into flags
-    @@ Commit message
-         A bunch of the options that can be passed to `generate_pack()` are
-         defined as bitfield. This is rather uncustomary, as we usually use a
-         flags enum for such cases. Besides being out of the ordinary though,
-    -    this also makes it impossible to set those opitons via `OPT_*()`
-    +    this also makes it impossible to set those options via `OPT_*()`
-         directly because it's not possible to take the address of such a
-         bitfield.
-     
- 3:  a5f2e915156 !  3:  0196a53157b odb: add ability to pack individual objects
-    @@ Commit message
-         Introduce a new `NO_WALK` flag to plug this gap and implement it for the
-         "files" backend. This flag will be used in a subsequent commit.
-     
-    -    While at it, drop the unneeded empty line that we used to pass to
-    -    git-pack-objects(1) after "--not".
-    +    Note that we also need to change how we handle uninteresting objects:
-    +    we unconditionally write "--not" and an empty line even in the case
-    +    where there are no boundary objects. But with "--no-walk" we now end up
-    +    calling `read_object_list_from_stdin()`, which expects each line to be a
-    +    valid object ID. Consequently, we have to avoid writing those lines in
-    +    that case.
-     
-         Signed-off-by: Patrick Steinhardt <ps@pks.im>
-     
- 4:  88169dcbd6e !  4:  6dfdc4e47e1 builtin/objects: introduce command to pack objects
-    @@ Documentation/git-objects.adoc: NAME
-      [synopsis]
-     -git objects
-     +git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
-    -+		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
-    ++		 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]
-     +		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-      
-      DESCRIPTION
-    @@ Documentation/git-objects.adoc: This command provides low-level access to object
-     +	repository. This option, combined with --thin, can result in a smaller
-     +	pack at the cost of speed.
-     +
-    -+`--shallow-boundary=<rev>`::
-    ++`--shallow-boundary=<object-id>`::
-     +	Denotes the shallow boundary that shall be used when computing object
-     +	reachability. When given, any shallow information of the repository
-     +	itself is ignored in favor of these objects. Can be given multiple
-    @@ builtin/objects.c
-     +
-     +#define OBJECTS_PACK_USAGE \
-     +	N_("git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]\n" \
-    -+	   "                 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]\n" \
-    ++	   "                 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]\n" \
-     +	   "                 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>")
-     +
-     +static void read_pack_boundaries(struct repository *repo,
-    @@ builtin/objects.c
-     +			ODB_GENERATE_PACK_INCLUDE_TAG),
-     +		OPT_BIT(0, "shallow", &pack_opts.flags,
-     +			N_("create packs suitable for shallow fetches"), ODB_GENERATE_PACK_SHALLOW),
-    -+		OPT_CALLBACK(0, "shallow-boundary", &data, N_("rev"),
-    ++		OPT_CALLBACK(0, "shallow-boundary", &data, N_("object-id"),
-     +			     N_("cut off history of the pack at the given shallow boundaries"),
-     +			     parse_shallow_boundary),
-     +		OPT_BIT(0, "thin", &pack_opts.flags,
- 5:  59baac60632 !  5:  84ebae2e841 builtin/objects: introduce command to unpack objects
-    @@ Commit message
-      ## Documentation/git-objects.adoc ##
-     @@ Documentation/git-objects.adoc: SYNOPSIS
-      git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
-    - 		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
-    + 		 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]
-      		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-     +git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]
-      
-    @@ builtin/objects.c
-      #include "parse-options.h"
-      #include "replace-object.h"
-     @@
-    - 	   "                 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]\n" \
-    + 	   "                 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]\n" \
-      	   "                 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>")
-      
-     +#define OBJECTS_UNPACK_USAGE \
-    @@ t/t5381-objects-unpack.sh (new)
-     +		^base
-     +		EOF
-     +
-    -+		git objects pack --thin >../thin.pack <<-\EOF &&
-    ++		# Generate a thin pack. Note that we have to disable the use of
-    ++		# bitmaps, as the bitmap walk never generates thin packs.
-    ++		git -c pack.useBitmaps=false objects pack --thin >../thin.pack <<-\EOF &&
-     +		tip
-     +		^base
-     +		EOF
-    @@ t/t5381-objects-unpack.sh (new)
-     +test_expect_success 'unpack --dry-run does not write objects' '
-     +	test_when_finished "rm -rf repo" &&
-     +	git init repo &&
-    -+	find repo -type f | sort >files.before &&
-    ++	list_all_objects repo >objects.before &&
-     +	git -C repo objects unpack --dry-run <tip.pack &&
-    -+	find repo -type f | sort >files.after &&
-    -+	test_cmp files.before files.after
-    ++	list_all_objects repo >objects.after &&
-    ++	test_cmp objects.before objects.after
-     +'
-     +
-     +test_expect_success 'unpack --dry-run does not change already-existing objects' '
-     +	test_when_finished "rm -rf repo" &&
-     +	git init repo &&
-     +	git -C repo objects unpack <base.pack &&
-    -+	find repo -type f | sort >files.before &&
-    ++	list_all_objects repo >objects.before &&
-     +	git -C repo objects unpack --dry-run <thin.pack &&
-    -+	find repo -type f | sort >files.after &&
-    -+	test_cmp files.before files.after
-    ++	list_all_objects repo >objects.after &&
-    ++	test_cmp objects.before objects.after
-     +'
-     +
-     +test_expect_success 'unpack --dry-run with truncated pack fails' '
- 6:  5a78c4252cc !  6:  511b0afe2c7 odb: rename "incremental" optimization strategy
-    @@ Metadata
-      ## Commit message ##
-         odb: rename "incremental" optimization strategy
-     
-    -    The "incremental" strategy that can be passed to `odb_optimize()` is
-    -    essentially the algorithm used by the old and venerable git-gc(1): we
-    -    pack loose objects into packfiles, and eventually do an all-into-one
-    -    repack when we have accumulated too many packfiles. The name for this
-    -    strategy is misleading in multiple ways though:
-    +    When passing `ODB_OPTIMIZE_INCREMENTAL` to `odb_optimize()` we select
-    +    the strategy used by the old and venerable git-gc(1): we pack loose
-    +    objects into packfiles, and eventually do an all-into-one repack when we
-    +    have accumulated too many packfiles. The name for this strategy is
-    +    misleading in multiple ways though:
-     
-           - There isn't really anything incremental about this strategy, as we
-             perform full repacks very often.
-    @@ Commit message
-     
-         So overall, the status quo is very confusing.
-     
-    -    Rename the strategy to "gc" to create the connection to git-gc(1) and to
-    -    disambiguate it from the "incremental-repack" task. This is purely a
-    -    code refactoring, the change does not have any user-facing consequences.
-    +    Rename `ODB_OPTIMIZE_INCREMENTAL` to `ODB_OPTIMIZE_GC` to clarify this.
-    +    The new name creates the connection to git-gc(1) and disambiguates it
-    +    from the "incremental-repack" task. This is purely a code refactoring,
-    +    the change does not have any user-facing consequences.
-     
-         Signed-off-by: Patrick Steinhardt <ps@pks.im>
-     
- -:  ----------- >  7:  e34864b6577 odb: introduce function to initialize optimization options
- 7:  86bd1a872f7 !  8:  de83f4cc667 builtin/objects: introduce "optimize" subcommand
-    @@ Metadata
-     Author: Patrick Steinhardt <ps@pks.im>
-     
-      ## Commit message ##
-    -    builtin/objects: introduce "optimize" subcommand
-    +    builtin/objects: introduce command to optimize objects
-     
-         Over the last couple years, we have significantly changed how object
-         databases are getting optimized. Historically, this job was the
-    @@ Commit message
-             not want to perform.
-     
-           - The "geometric" strategy can be invoked by executing `git
-    -        maintenance run --task=geometric-repack", but that's not exactly
-    +        maintenance run --task=geometric-repack`, but that's not exactly
-             discoverable.
-     
-         Introduce a new `git objects optimize` subcommand that allows the user
-    @@ Documentation/git-objects.adoc: git-objects - Low-level access to objects
-      SYNOPSIS
-      --------
-      [synopsis]
-    -+git objects optimize [--strategy=<strategy>] [--progress] [--auto]
-    ++git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]
-      git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
-    - 		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
-    + 		 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]
-      		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-     @@ Documentation/git-objects.adoc: This command provides low-level access to objects.
-      COMMANDS
-    @@ Documentation/git-objects.adoc: It is up to the backend to decide how the unpack
-     +--
-     +`gc`;;
-     +	Perform the optimization as git-gc(1) would. This strategy typically
-    -+	yields to regular full repacks and is thus generally not recommended.
-    ++	leads to regular full repacks and is thus generally not recommended.
-     +`geometric`;;
-     +	Perform the optimization by maintaining a geometric sequence. This
-     +	strategy leads to less frequent full repacks while still maintaining a
-    @@ Documentation/git-objects.adoc: It is up to the backend to decide how the unpack
-     +	optimize any objects at all.
-     +
-     +`--progress`::
-    -+	Report progress on standard error. By default, no progress is reported.
-    ++`--no-progress`::
-    ++	Report progress on standard error. By default, progress is reported.
-     +
-      The following options are understood by the `pack` subcommand:
-      
-    @@ builtin/objects.c
-      	N_("git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]")
-      
-     +#define OBJECTS_OPTIMIZE_USAGE \
-    -+	N_("git objects optimize [--strategy=<strategy>] [--progress] [--auto]")
-    ++	N_("git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]")
-     +
-      static void read_pack_boundaries(struct repository *repo,
-      				 struct odb_generate_pack_options *opts)
-    @@ builtin/objects.c: static int cmd_objects_unpack(int argc,
-     +		OBJECTS_OPTIMIZE_USAGE,
-     +		NULL,
-     +	};
-    -+	struct odb_optimize_options optimize_opts = {
-    -+		.strategy = ODB_OPTIMIZE_GEOMETRIC,
-    -+	};
-    ++	struct odb_optimize_options optimize_opts;
-     +	struct option opts[] = {
-     +		OPT_BIT(0, "auto", &optimize_opts.flags,
-     +			N_("only optimize objects as needed"), ODB_OPTIMIZE_AUTO),
-    @@ builtin/objects.c: static int cmd_objects_unpack(int argc,
-     +			       PARSE_OPT_NONEG, parse_optimization_strategy),
-     +		OPT_END(),
-     +	};
-    ++	int ret;
-    ++
-    ++	odb_optimize_options_init(&optimize_opts, repo);
-    ++	optimize_opts.flags = ODB_OPTIMIZE_VERBOSE;
-    ++	optimize_opts.strategy = ODB_OPTIMIZE_GEOMETRIC;
-     +
-     +	argc = parse_options(argc, argv, prefix, opts, objects_optimize_usage, 0);
-     +	if (argc)
-     +		usage(_("command does not accept positional parameters"));
-     +
-     +	if ((optimize_opts.flags & ODB_OPTIMIZE_AUTO) &&
-    -+	    !odb_optimize_required(repo->objects, &optimize_opts))
-    -+		return 0;
-    ++	    !odb_optimize_required(repo->objects, &optimize_opts)) {
-    ++		ret = 0;
-    ++		goto out;
-    ++	}
-    ++
-    ++	ret = odb_optimize(repo->objects, &optimize_opts);
-     +
-    -+	return odb_optimize(repo->objects, &optimize_opts);
-    ++out:
-    ++	odb_optimize_options_release(&optimize_opts);
-    ++	return ret;
-     +}
-     +
-      int cmd_objects(int argc,
-    @@ t/t5382-objects-optimize.sh (new)
-     +	'
-     +done
-     +
-    -+test_expect_success TTY 'optimize is quiet by default' '
-    -+	test_when_finished "rm -rf repo" &&
-    -+	git init repo &&
-    -+	test_commit -C repo A &&
-    ++setup_unoptimized_repo () {
-    ++	test_when_finished rm -rf "$1" &&
-    ++	git init "$1" &&
-    ++	git -C "$1" config set maintenance.auto false &&
-    ++	test_commit -C "$1" A &&
-    ++	test_commit -C "$1" B &&
-    ++	test_commit -C "$1" C
-    ++}
-    ++
-    ++test_expect_success TTY 'optimize shows progress by default' '
-    ++	setup_unoptimized_repo repo &&
-     +	test_terminal env GIT_PROGRESS_DELAY=0 \
-     +		git -C repo objects optimize >out 2>err &&
-     +	test_must_be_empty out &&
-    -+	test_must_be_empty err
-    ++	test_grep "Enumerating objects" err
-     +'
-     +
-    -+test_expect_success TTY 'optimize --progress shows progress' '
-    -+	test_when_finished "rm -rf repo" &&
-    -+	git init repo &&
-    -+	test_commit -C repo A &&
-    ++test_expect_success TTY 'optimize is quiet with --no-progress' '
-    ++	setup_unoptimized_repo repo &&
-     +	test_terminal env GIT_PROGRESS_DELAY=0 \
-    -+		git -C repo objects optimize --progress >out 2>err &&
-    ++		git -C repo objects optimize --no-progress >out 2>err &&
-     +	test_must_be_empty out &&
-    -+	test_grep "Enumerating objects" err
-    ++	test_must_be_empty err
-     +'
-     +
-     +test_done
- 8:  e996f33bdf7 !  9:  21160bae188 builtin/objects: introduce "verify" subcommand
-    @@ Metadata
-     Author: Patrick Steinhardt <ps@pks.im>
-     
-      ## Commit message ##
-    -    builtin/objects: introduce "verify" subcommand
-    +    builtin/objects: introduce command to verify objects
-     
-         git-fsck(1) can be used to verify whether a repository is well-formed.
-         And while it supports several flags that allow the user to specify which
-    @@ Commit message
-     
-      ## Documentation/git-objects.adoc ##
-     @@ Documentation/git-objects.adoc: git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
-    - 		 [--shallow-boundary=<rev>] [--thin] [--delta-base-offset]
-    + 		 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]
-      		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-      git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]
-     +git objects verify [--strict] [--[no-]progress]
-    @@ builtin/objects.c
-      #include "list-objects-filter-options.h"
-     @@
-      #define OBJECTS_OPTIMIZE_USAGE \
-    - 	N_("git objects optimize [--strategy=<strategy>] [--progress] [--auto]")
-    + 	N_("git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]")
-      
-     +#define OBJECTS_VERIFY_USAGE \
-     +	N_("git objects verify [--strict] [--[no-]progress]")
-    @@ builtin/objects.c
-      				 struct odb_generate_pack_options *opts)
-      {
-     @@ builtin/objects.c: static int cmd_objects_optimize(int argc,
-    - 	return odb_optimize(repo->objects, &optimize_opts);
-    + 	return ret;
-      }
-      
-     +static int verify_object_cb(const struct object_id *oid, enum object_type type,
-
----
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
-change-id: 20261204-pks-objects-builtin-786d96415d6e
+-- 
+2.98.0.rc2.307.g244b56dba8.dirty
 
