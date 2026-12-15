@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316492;
-	b=5lSUocRIsDagrZ8b+KmOmfYw8a+SbYsAt314rAZ5rSasCXIvscTud+FToZjHKBJ/TdJP
-	 qKJAuHmlPv5pgA2gihpu7W4iGBEGqj7Fe02P/FxPwIV9yrE2vJ9YtktfJdtBuUg9goody
-	 enX1O9K7jpIq6KX6Xyhms+abD1Sy0SY+xomTReokmdP8fQcKm+yY8N/HkbKbtC1WW9R3W
-	 btAKvpKrhRHfYwSPJEiB8boulCI9V7xwD0U4Kgu6thNrGnuBl5l6EZm0CPBiVmbOyHA12
-	 nf1Gk1X9Ha68Z/mAruaQvySd2a9F0Ce2o1TMipcD8JsfOhAh3X3Laz+qu4jS74jceKQ==
+	t=1797316493;
+	b=sQn2ajuD1QsKufDOsjWWsDHF6hjxBLMOXCke2rr0EldFCxNGLWRFlfuQ0f1x0asOmXQG
+	 ViPG8/DRr9rLVVVphSYYif1ebBsDVJ5ajEdaKRd3Qxs4f63GBMQixTVygJh0iTl9aCR00
+	 u+RVtUWvjAwPRGhRhEhm/t06I3ToHXyGCr+30wjYtUT7eMMkFJoMgK2jJyjigDNy4AtGP
+	 P7IRXptS2dPlor4jZmUfy28NBg5lf0VhTX3E71VBPJJ7ZABJH5JjSevjBYLX42IEsHp/9
+	 JABu8zxqyV8KkSTBYVVq8uHc64jwqQwI5jhRCxQ3rtq9Hibnc0L4FiN59kJsNK1BmVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VWcqmDyWZsYutZQeaXCzOroW+X2Zm4H6vgbwWKPJcTY=;
-	b=JCgOh8K2BdaKGEaHUdSgyMKCvx3kf+j2u3q/cUuY+9cUa61fT11BAi7ywms4bICs6oOY
-	 g2DajxBzdL1ymPTVUDXIcJJsHZb5TGxsl4gzT1dzMThTNa5kavLDNRg/Py6G4vpF+bcj+
-	 PW7nkUKFc71FYv/OVtBkPKpVvpXR1lvmWDOdBbSLxJE0js9SHjDODtD7SRVRM9xiZmgkJ
-	 Ne9TquVozFeJ7FdgL/OLH8u8SElUWABO44Q1svXRp/3L5Y3J8AdIFqu918Vt+eQ1p+nFo
-	 7xwHUTlcdtBTHcMbceGdqT117j8dIWIoVy1WCnuKXjZluVQJd5Da3wXFGyBQbEbK3Og==
+	bh=KrVc93hAwSJgxiLVjNRPAWuw/poiCsRTankvHNllXBc=;
+	b=VqhLarp2uQL6xIpREDyhWBGM9tiuaonSFQaTf/7l/uPje4qGp8b/gsWWLsYgBwflQsfs
+	 HsfBxkjapLq4XdDFEm9jvXyhhOLd+/XxX82sk0IqK84602QAVxE2FIQpoNLQQmIzmQ56q
+	 rAKGPfMU9Gh0Kh25OZu+w8u+ynch2Vit1IWT7JatPGWHy5O0EILldYuToTo7fDKNToDK9
+	 e2bXFlU1v75hjrx19TdpdN40mcpduIuqD+AddKV/S7/JzYe6R/8DA6nImysVGRzdyO2CC
+	 gmAoGN2LxoOVk2zrdSAu5JUQvCgtrmF0FKM9fnuLf+3wzNfCF3RshqxCEa3W9P4v9Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Is6oakYA;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYDHNoZD;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB842606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB842606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AF9606A329
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AF9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Is6oakYA
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a18d15c4cso533179eec.1
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 22:34:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYDHNoZD
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so793243eec.1
+        for <git@vger.kernel.org>; Mon, 14 Dec 2026 22:34:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797316491; x=1797921291; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797316492; x=1797921292; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VWcqmDyWZsYutZQeaXCzOroW+X2Zm4H6vgbwWKPJcTY=;
-        b=Is6oakYAHSZ/HXoUZC5k89l6QHWsD7cPrgrWGQGfOHFunlwIDXQTFV0pDzymyiB/6Y
-         4K2ffx/QBG3cwvrASr/SUIW1Zt3NgfsmwDbjK3qMNvoNbY2Htg5hJYWo1JvLeLYzMKWy
-         wX51tRT40exd8PRT2KwEEvrFcpBIxgQ2t8OOp6iLxTLdQjxtKpUZpPNTiO69++b8VEL4
-         mtBx80ZQL1YznMmz27u1uDRA/dBU/3COzojsQshY92h/qt/lRm0FOl7L9HxbLrfhEzAy
-         SNuVwIHKjSFfGW9FedsTIXZH5hRnfDDH3iOZBIRaTZuz0e+McROjjEZR7PkmDpvNcE48
-         gd4g==
+        bh=KrVc93hAwSJgxiLVjNRPAWuw/poiCsRTankvHNllXBc=;
+        b=LYDHNoZDg5X4B2pDHfaqKeFEnBjel9egdh8SxfPZkLmL1ROG9c4J19RE92iSXJ7qFq
+         q+RaxVqE8t/BMKGBKic/j2d9CBfDTSM1YBYl4sBUVqSdvdZHBfHZ/ZxWa9XAL8Isf5XU
+         ynyPAZzBmxji7+4AasGe0d1Iy7ToOcL6Le9mxeBm7btU5vOqkRAOrVQM98kzcx2q0Qtx
+         eX8LhGMCLM8ZfVNtU+Bn0gEuDfoV6wQTjWMqkjssEBg+oz48yvN0OQ/fH8gRLdRJrPTd
+         0/IZ47R6IrGLLDZzHJkstY1qjyHL0Tch5B6J2etiecvVyD2yij63a/mJ2aaVKqEh1Go3
+         jXBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797316491; x=1797921291;
+        d=1e100.net; s=20260707; t=1797316492; x=1797921292;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VWcqmDyWZsYutZQeaXCzOroW+X2Zm4H6vgbwWKPJcTY=;
-        b=b6VUMhEwMrwaSCgNKJfvM90+6eF0ORlnPMy4h1N7do21byES/l7Tnvvcmh0waNBoNP
-         0Hog2c6XWnEYQakGsOWV/5xpDNWs5sRVwdy1C9ukmFnUKTt5tOMHkV5aeYHbMb0EPQYS
-         vWjeeoGVQR3gb3K3wxR5msZc+kFgkSF4JG857yD3zZGIBU4WKmBhnUubEZJK2Am4QTzd
-         pf3ND35DFIF+W6xfoka2jwg2hltUU6fYzP0NqTg3hFuLArRAWhaSCJz2eTG+46Lb6OFC
-         4gcL5CxU5lw7pNVIxJ+TqUki0lmBrnxTKM/37DwDsHrGhtEsp0NKv5f2aOTsWRWWQXyO
-         sLdw==
-X-Forwarded-Encrypted: i=1; AL+hErEghDOSuj/bPHaJ4fGfJGWY16qido+Sgvw+rrcBv/pvwMBZ7q5HjTB38hJ7XqHbyQcQhA4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjBMZlCQs0LJe5bW5Rty9d2s2OOccHhoqB9EaZ57rTccsE6egi
-	4qjJQ2x48xBM3Tb7xhTtlL4BOK3tQrTbXc5Lu3xchhc4ulltGMVW2Ep0jiQPoA==
-X-Gm-Gg: AZFdTZdPwR1N6ra9Fx9j+y4n7waRYsYxtGAyOcXdQ5gtnjDXO89o4jWEwYKSYiNGq5U
-	ytwqHD/YequbpDQ6r5DlbSrEpcOiV6TeZM7N40JeAKq1nPpwdWelrpE8INSmFeggdxPJ7DWgmYY
-	co4Vn7C/0YnoetLVEXTMSd8eVfPyUl8rjwjFJJHX06EyNniUN4XkqkMCvZ5ASILfuaDW5QfR+9M
-	rdm1Myn8lrZMJHeJ0ezjEw52y0wdBgobgqiIRaQDbkAKHrgI/yF668U6N6o0jJBY/I0/8AWXlqB
-	+CKrXtoWSwf0Y2v5B3Kxu0EkVT7GweuQciH//UnDx5dB7jxGgjZTnJ6zq3/nQR72tL3kjWN41UC
-	Z8JINRm5OOnz8U+puPiIDggSh9OajZNlA038SHwTqYv321DPB7innWYdyvGWYqWfy+l49MRr1Sc
-	3cwjejfzIHcIqXmjRuVJvXGuO39VySkiaCVgJ9T+zORbCpYx8BZ043v0TLgAdLAmdZe44nT7L3V
-	9Fxsgeq5DSbugHeHq2d2+9siZE14C4y+mqzf9AU8h9wYv8Vzf0kvNq2yqBZOhvCcwXSKR3Gl24y
-	ufuPGHw/Pie6ldC3JAEW91RUTNKlaXlVp1PDsBAd7HmzNumaZRq22cxjQ5IswLVWwtajgVDR1Gz
-	kM2Lz9UagWqyRaxuze5cClw3H4kLGP5tDwtUoGOp8AWmSt5+gJFy5u4liyosqZqvCsz+NJ9nIr1
-	NiVHh7Sc2UswHoCipeKze6aHjE9F4y4XLY4Q==
-X-Received: by 2002:a05:693c:87d4:10b0:38a:41c3:a969 with SMTP id 5a478bee46e88-38a41c3ad53mr953418eec.19.1797316490563;
-        Mon, 14 Dec 2026 22:34:50 -0800 (PST)
+        bh=KrVc93hAwSJgxiLVjNRPAWuw/poiCsRTankvHNllXBc=;
+        b=YtfJHkdhtj+gi6n7WiuKtmkC/nvfWxU6jRbIMO4gymlLTht0ZZOWMUi3TXbpfuq1nc
+         PGvbVUHzV7RgvFxsRe+p9NebdhOkAm1WreuTAzM5WxwcTl4Lf46WkuT4VZ/wyh+x0yGk
+         wV4rmn2918Tc2/Rckrz3Yvqu/wYKkhjTFevWKha8sX86vkMzSK6wvHlRlIh7NqCPF7uW
+         opy2k9uf4OUId+rFvuI7ntH6b6inLk5AZIEMW+PICng0asfJWxeZbXEIqW7JHg0fPd9c
+         vDZa+J/EgIHsE6THUiikpSY8vWCInxvS/ozhp7gFVU/nZBiFo/k536y7ilK2USG/Y7Xt
+         zaNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkeumZ+oaTmleLr83HcVSIQSrjXoGU1lMqT3cno3CXLZXHRm5FL5/DeVr4x+Q51qDxids=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QZD2HVHDClGMRbCeSYBfL3LNnrLci7gnlevuinq/V74THLSea
+	/m04m7nsKu9b8fcXzw8AJHWoQ/pXV3wTY/ji5I3tRMH0dNGWJQ+cJcp622vvxA==
+X-Gm-Gg: AZFdTZfoHkZs43BTeAmpiPv/BONXW9CnP5/Tf4Eo6mKwjwZB4pG1ar0giidLA9STDpa
+	+dprj6NXUBPCqY/xYDKNKJnsvR2LJzYK/Z5lAhT721FQQSXsg8VgPKrMP6lKaV3jk5ZKhGb+uYi
+	qYdCqET3h3gqsQCYbp/OWWI6G/LWI3ZgZncUtaLp6VU3Uwpu6awq+0hdJJzgFzcLxnwB+EdYNHf
+	+xx9Eboo/50tpoCldAuDCprDJJJvIArALMlDTlq+h0uLeSo1MAOyLSdhKZCGSsA1nLlwXI/yBQr
+	t2D2tg0I25GTdI29wAJk0kodJyvdAIwMF804qC3L6kSlXTrDhE/NsjiQscfkWBeIp6hEGhSb7yM
+	SWyC6dvCGrvWIgKQi1TG2lcfmKKsqrSBjrRaJ2RKV5P6AxbsQOnspaVsPEN6IK3MrzrS6WmQEPs
+	T4qhwnEewM83+95torf8ucRvcMFtnUBGBhFgteF2welC1gyFvY8Qe2CJ//aov0rhAzha3Qzk6uE
+	q6g8tyde1fP9dRK5AZQnAAcCaIoTE6id2RD4TLlowtz7J51ZMWZtBp8L0YliFNBNh44HO4ieKVT
+	zmkWgKjflQqRMz8ejfi4plYF4kU3wNSPaCkmQ9oyEJkjOZoNkwH6Kr8VOyE6D31DJxu7HhU2Xom
+	7De6qmS/ctuOZq85gAH9Hstp1hkepnl7L2fq6u95cygN6faiQOZWDNSE+WLKjmBlUb+Hf6L000f
+	T8+waNIvyCiDn0GMtl6KTlcToSNjAxHwPl+g==
+X-Received: by 2002:a05:7301:380b:b0:387:4cfc:7ea0 with SMTP id 5a478bee46e88-389fc803ef9mr9785458eec.2.1797316491760;
+        Mon, 14 Dec 2026 22:34:51 -0800 (PST)
 Received: from jiangxin-bandwagon-2.localdomain (172.96.255.155.16clouds.com. [172.96.255.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3a2d9sm2434361eec.19.2026.12.14.22.34.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3a2d9sm2434361eec.19.2026.12.14.22.34.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:34:50 -0800 (PST)
+        Mon, 14 Dec 2026 22:34:51 -0800 (PST)
 From: Jiang Xin <worldhello.net@gmail.com>
 To: Junio C Hamano <gitster@pobox.com>,
 	Git List <git@vger.kernel.org>
 Cc: Jiang Xin <worldhello.net@gmail.com>
-Subject: [PATCH 0/2] ci: speed up setup for l10n checks
-Date: Tue, 15 Dec 2026 14:34:43 +0800
-Message-ID: <cover.1797316198.git.worldhello.net@gmail.com>
+Subject: [PATCH 2/2] ci: speed up gettext setup for l10n checks
+Date: Tue, 15 Dec 2026 14:34:45 +0800
+Message-ID: <c9bfbba17fee6c9e6faf9d478eb30ae62a2f7c02.1797316198.git.worldhello.net@gmail.com>
 X-Mailer: git-send-email 2.51.0.rc2
-In-Reply-To: <cover.1796908142.git.worldhello.net@gmail.com>
-References: <cover.1796908142.git.worldhello.net@gmail.com>
+In-Reply-To: <cover.1797316198.git.worldhello.net@gmail.com>
+References: <cover.1796908142.git.worldhello.net@gmail.com> <cover.1797316198.git.worldhello.net@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,32 +101,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series builds on the l10n CI reporting changes in the parent
-thread.  As with that series, I'll merge these patches directly into
-git-l10n/git-po.  I'm posting them here for review.
+Installing gettext took 34 seconds on Ubuntu 26.04 [1], although
+the package itself took less than a second to download.  Reuse
+msgfmt and msgmerge when available.  Otherwise, download gettext
+and unpack it locally to avoid a system-wide installation.
 
-Setting up the tools can take longer than checking the translations.
-These two patches reduce that overhead without changing the checks.
+Two CI runs checking the same commit (47191454b1) illustrate the
+savings.  With the runner's existing APT index, gettext setup took
+1.7 seconds [2] instead of 34 [1], saving about 32 seconds.
 
-Patch 1 downloads a prebuilt git-po-helper release and verifies its
-SHA-256 checksum.  Skipping Go setup and the build cut the time to
-install git-po-helper from 24 seconds to 1 second.
+If the download fails, refresh the index and retry once.  The index
+refresh took 14.5 seconds in [1].  Assuming the retry takes the same
+1.7 seconds as in [2], this would save about 18 seconds minus the
+time spent on the failed download.
 
-Patch 2 reuses msgfmt and msgmerge if both are available.  Otherwise,
-it unpacks gettext locally, falling back to a regular installation
-if needed.  On Ubuntu 26.04, using the runner's existing APT index
-and unpacking the package cut gettext setup from 34 to 1.7 seconds.
+If the retry, extraction or tool checks fail, fall back to a regular
+installation without refreshing the index twice.  Expect no savings
+in this case, as the failed attempts add to the installation time.
 
-Each patch links to a separate pair of CI runs checking the same
-commit (47191454b1).
+[1] https://github.com/git-l10n/git-po/actions/runs/49436869250
+[2] https://github.com/git-l10n/git-po/actions/runs/49438154210
 
-Jiang Xin (2):
-  ci: install git-po-helper from release assets
-  ci: speed up gettext setup for l10n checks
+Signed-off-by: Jiang Xin <worldhello.net@gmail.com>
+---
+ .github/workflows/l10n.yml | 41 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
- .github/workflows/l10n.yml | 82 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 74 insertions(+), 8 deletions(-)
-
+diff --git a/.github/workflows/l10n.yml b/.github/workflows/l10n.yml
+index 4fa382a501..06ea01064d 100644
+--- a/.github/workflows/l10n.yml
++++ b/.github/workflows/l10n.yml
+@@ -97,7 +97,46 @@ jobs:
+             -- origin "$GITHUB_REF" "$@"
+       - name: Install gettext
+         run: |
+-          sudo apt-get update -q &&
++          if command -v msgfmt >/dev/null && command -v msgmerge >/dev/null
++          then
++            exit 0
++          fi
++
++          # Avoid the cost of updating the package index and running
++          # installation hooks by unpacking gettext directly.
++          dir=$(mktemp -d "$RUNNER_TEMP/gettext.XXXXXX")
++          cd "$dir"
++          updated=false
++          downloaded=true
++          if ! apt-get download gettext
++          then
++            sudo apt-get update -q
++            updated=true
++            apt-get download gettext || downloaded=false
++          fi
++
++          if $downloaded &&
++             dpkg-deb -x gettext_*.deb "$dir" &&
++             multiarch=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
++          then
++            bin="$dir/usr/bin"
++            lib="$dir/usr/lib/$multiarch"
++            lib="$lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
++            if LD_LIBRARY_PATH="$lib" "$bin/msgfmt" --version &&
++               LD_LIBRARY_PATH="$lib" "$bin/msgmerge" --version
++            then
++              echo "$bin" >>"$GITHUB_PATH"
++              echo "LD_LIBRARY_PATH=$lib" >>"$GITHUB_ENV"
++              exit 0
++            fi
++          fi
++
++          # Fall back to a regular installation if we cannot set up
++          # or run the tools from the downloaded package.
++          if ! $updated
++          then
++            sudo apt-get update -q
++          fi
+           sudo apt-get install -q -y gettext
+       - name: Install git-po-helper
+         env:
 -- 
 2.98.0.rc1.341.g74b56ebf34
 
