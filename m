@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353082;
-	b=jgxhn8WaAOBUY+tumcgtVXSvohBn9v4YwtHU5ctVXj7MmI5zSM1C89pdRgX7h71KdUFf
-	 IxVxuc1C7ALBECb6aEiijD8tim2CVhw6awcE5gzAFPXP542HjmN9BilvoXFUoQhynFDx1
-	 XoansJJXXTrukz+I+2UhXshD+PToYJvxnpZvIcWBmUDTi/80dPikIiQ8w4HCG7Pqjz6nM
-	 PPUXuhJMMIusbvJ2V+hNKGYbply01TDr2YmUiyByb/V0o8AI5d5TUx7us2pMT8UdVdreY
-	 fqO/5kPmZq/W7HRm+dUzu9HdUWYP4chse1YAQu/+JOsL1Nw2ZU4P7Ke+izoZ3SGfBpQ==
+	t=1797353185;
+	b=eh7yaTrUmc45OrPm7W0UnEufbiDOAW8VcoT7Z8WFfLXSLnntt5oJwj1l6aGvoMk6qSv+
+	 GorCM/IRiUqOKB88YqVuQpCTeJNSSUDnV80UjR9aM+rfzOnUuw+KMSRJhcI0y3+omzoMZ
+	 5v+iZq+uC2DUUwJD+Pj4CBcZJipJlDBQf4I9T6v+9k5XUKCiFNwW1iVx5dqw7DSpeXK+y
+	 zqSyWGb+W1+JAJ0sNR63CfouW0q7Hu8DAaaUTGEpbIsJgatnKoa30wjTucdAboIrQMdeK
+	 69kmq9rqbTlQxae3YfxoVEK2VqZQ/VDgtIKL548o4EjvdCeNaP96JsdEJFE2sCM3IOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353082;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=YRAAuTJk57S2QvbX0DIRj1qJHwQO6eR1wtubAHAilVM=;
-	b=4CDXCck7fxkgAQfyaJmKmSZGgE7Mx9qpykB5rb7RSigoLsaBq+dFhxSFTx369acUoJrF
-	 A7wNyNaV5EBpGXJV9G8ZHOGMjUpeHC26MXTd7BpNd6y3IttIcUltXnE+3lKgA3aYpHWFi
-	 XEDNUUZixndY7sQzjjSIn0aBCELqtBFcPPDY7T7RZVofrPpia+b3fdAFmBoneiUhviyQ2
-	 RCY/bpE9+xHP0Qerizwbw8sLfxv/mqfswklGyIiYb3GC2AWIBM+BLhp11iO3vqTo4o32j
-	 /mlPVpJl75zRpqbp2B6t9924Zdu0Oa4z20djYyr9s7L7AYw7G2s8HRerIbKrFrmwQMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=72qzPAaFNbd3e3vW+DBEmXOeA7Lpknq00VXXSxrqVsA=;
+	b=NXUF8Z3t06r2NxIA8antBEC42m7vhx0kZiY/LHwoaNO1UCFQRZAfT2OU9ZP25E5rkbtY
+	 8/HZAkDBWyVZbK0MqvpZt8/4oz0R22vKrg4MlkUGvzktJmziILWkIgI9aiR6A1YukVOCG
+	 UjRg4gyzv0pO0XL74ND1HHpK78xI4Epzpd5vwOZyT/PwsQFN4fff91nqEb2wBltHojFU0
+	 60h7zCLUd+WC8zNOiIBkEedWS10YOQb13ZEor62LBaeBWoGteYjNRfz7GnCihbpxukrZU
+	 wmSthBM+TdbpFfD3dX+n4W5dtVUYJXnYo0C7sHHqF/aNapOMfB0pyALxgWTJCLoq1nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iotcl.com;
-	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=rQ+fKu8y;
-	arc=none smtp.remote-ip=95.215.58.217
-Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9pUQKcM;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D92606A32D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:44:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D92606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E21606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=rQ+fKu8y
-X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wI5YwjQuteY40wDsO4FTi0CiWeVEIBpqVANR/fevGl4=;
- c=simple/simple; d=iotcl.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797353079; v=1; x=1797957879;
- b=rQ+fKu8ySafnRbZSN4Zdb7q79IIRDtEav6U4USRmgUSh+oyN7jJaJ2a8MsL0PXoUHHXkQ8WR
- iJHPORvfTsMGNmst7RHDn8SfcjPGQ72XrOSJrtmFlTUdS+rDL4R2lNvAnY/ziCoIDgzRhLxuKGl
- avZHcgsB948YxgZUEhlunRSk=
-X-Envelope-To: git@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 47036869b6826687;
-	Tue, 15 Dec 2026 16:44:39 +0000
-X-Mizu-Trace-ID: 47036869b6826687
-X-Migadu-Flow: FLOW_OUT
-From: Toon Claes <toon@iotcl.com>
-Date: Tue, 15 Dec 2026 17:44:15 +0100
-Subject: [PATCH v4 2/2] setup: use SHA-256 when experimental features are
- enabled
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9pUQKcM
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38431138772so1248964eec.1
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 08:46:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797353184; x=1797957984; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=72qzPAaFNbd3e3vW+DBEmXOeA7Lpknq00VXXSxrqVsA=;
+        b=u9pUQKcMVmuVl0pmeu7xPamCG/BWZUgEOvpZpp1bqgFpcKJ/HBXj26+KwQOVRnnXrn
+         HjLdrsDVgAUxL9K4MTlY+lNjqKvfJLndBJw2btrIy+/LkJejy5Kvi22hijdHjSguet9s
+         vvo35NInCD5rHGb4x1wAwVj1Q9+05ORT3+4vD0PD0vuQEmR8qFOQiKl7C+Wlfp5HNg1O
+         nyx7/Xgnj+1xSDm+WCd1ZxmU30/tkPrPmd2z2UufcQFTEQRAWbe9K3Ccqce0WfnackhP
+         iDwbyFdNO8k5VZfPWWbHGNUE7tp+VlReziS+jg3YikLJEjFdU/P+O80PSBf4EsRKMTe7
+         o69Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353184; x=1797957984;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=72qzPAaFNbd3e3vW+DBEmXOeA7Lpknq00VXXSxrqVsA=;
+        b=p5Z36FlCHRdFDbvojpzEPG7RHJwNWMC9qWZZNBJbgDGOoywo/35IDrsI/3ocTawL3p
+         eFAFzheD/PNO7NAOyYmLJhqofrDdh3Mg0l+4VvWY7vO7nZKAfW6ukTbkuKERDqSYawuK
+         9ln9zOIv9xrsbEIlgHJGNPn0WBnKx0jZzzg33xHfpLcfKaPATE/etOB3sSgbd6a9akPO
+         tADld09xcSmHB60TXb18baeLv0bwaAgcSSjlxuxycMN/IwI7+Kn2XsbIjb7T5FEWVqSK
+         8BpFZ474Ndve3QQQd1TvgsW/52P4uoh/lOCMHHCLqv2xnoNpsVS2VLVqKNCAeqo7L2Vu
+         Su5g==
+X-Gm-Message-State: AB4q+uGMVoOBJcp6bE+Fssp3Gy+610+/xCexIVO2ydKYikLOMe9ekmci
+	yDjUUxqr8XpHvl4/VgLgGrmMM/9jmTP8eJbYoFvosQYrkJSl3v/+mAq1qXBUkg==
+X-Gm-Gg: AZFdTZfMbCGk/e3SSeNjN7IK5XCC7WLMARMnQpmBSeOVWIRDuiUVJSykjx1nONfy47s
+	ul7+rs1uLI1v2E9horaouYlnY2p7pq8XH33Bh2fk3cC/A/m6ozViOIR4Z7WOjlU72NsPirx/hXs
+	iqKqYk2mpkAqt8iD9CSwwFtHvqlhP78EHB5Rf7D52RJoGlS0dJqQawYsijOTuJj3fEGOUeX3GyK
+	zdOF9zKA97dM2udlqkXIqouYCj98yKpH5Zw7Lyx40pNzJMthsOkJ33lDLdxdhpgUEwIJbXyKjN1
+	HP4kxUYBbIRwA72RYscWq1BrAj4tUY/Cjd0u089KV2Hdoz33ho49q8gVrlHMXzeYqIkigGtTcpH
+	XJL3qu4jxIQZHCNkOM2WmmsIjICCGc5KfQ8oAezFHHpHPscNnYX5ez47jAUEY2maMeh5/YLGn4I
+	dAp3/JUP8FVFZ/NNz3P8eJxQmpHPO/d7LVE2bFcAgT/iE0wCSmxXFivAda/RkSBD/HR0z/aLPA0
+	WI5B3yhrDrGrnrMUMMl6so9wxYTYYd07WoRVyZ/u8zjOJ4e/t6bd3/kpzHtLs/hNnxrmFCNciuc
+	S3RQjyDBxfOcahfuT0SxZCPVa6UsEQshK0bcNpa71Vt00K1v65U=
+X-Received: by 2002:a05:7300:7481:b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38a40b0e935mr3679909eec.23.1797353184046;
+        Tue, 15 Dec 2026 08:46:24 -0800 (PST)
+Received: from [127.0.0.1] ([20.169.68.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm5942163eec.10.2026.12.15.08.46.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:46:23 -0800 (PST)
+Message-Id: <pull.2364.git.1797353182653.gitgitgadget@gmail.com>
+From: "Prashant Wadekar via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Tue, 15 Dec 2026 16:46:22 +0000
+Subject: [PATCH] remote-curl: use Q_() for messages with byte counts
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -60,187 +93,62 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-toon-init-experimental-sha256-v4-2-78836556858f@iotcl.com>
-References: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
-In-Reply-To: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
 To: git@vger.kernel.org
-Cc: "brian m. carlson" <sandals@crustytoothpaste.net>, 
- Patrick Steinhardt <ps@pks.im>, Toon Claes <toon@iotcl.com>, 
- Junio C Hamano <gitster@pobox.com>
-X-Mailer: b4 0.17-dev-63365
+Cc: Prashant Wadekar <wadekarprashant733@gmail.com>,
+    Prashant Wadekar <wadekarprashant733@gmail.com>
 
-In 793b14e1c8 (setup: use "reftable" format when experimental features
-are enabled, 2025-07-04), git-init(1) learned to create new repositories
-with the reftable backend when "feature.experimental" is enabled, so
-that users can test the format that is planned to become the default in
-Git 3.0. The SHA-256 object format is also planned to become the default
-in Git 3.0, but "feature.experimental" does not affect the object
-format, so new repositories still use SHA-1.
+From: Prashant Wadekar <wadekarprashant733@gmail.com>
 
-Teach "feature.experimental" to also make SHA-256 the default object
-format for new repositories. As with the ref storage format, this
-default can still be overridden by setting "init.defaultObjectFormat",
-setting the GIT_DEFAULT_HASH environment variable, or passing
-"--object-format=".
+Two error messages in post_rpc() report a number of bytes using _()
+with a fixed plural form ("%d bytes of ..."). This reads wrongly in
+English when the count is 1, and it cannot be translated correctly
+into languages that have more than two plural forms, such as Polish,
+where the noun form depends on the number in ways a single
+translated string cannot express.
 
-Existing repositories must keep their object format. This change
-builds on "setup: fix hash algorithm detection", which makes sure
-re-running git-init(1) in an existing repository does not pick up the
-configured default hash. Without that fix, enabling
-"feature.experimental" and re-initializing a SHA-1 repository writes
-"extensions.objectFormat = sha256" to its config, after which the
-repository is broken:
+Use Q_(), which wraps ngettext(), so that translators can supply the
+correct form for each count. The plural English strings are left
+unchanged.
 
-    $ git init --object-format=sha1 repo
-    $ git -C repo commit --allow-empty -m initial
-    $ git config set --global feature.experimental true
-    $ git init repo
-    $ git -C repo log
-    fatal: your current branch appears to be broken
-
-Add a test for this case. Also add a test that cloning a SHA-1
-repository with "feature.experimental" enabled results in a SHA-1
-clone. The test suite exports GIT_DEFAULT_HASH, which takes precedence
-over the config, so no existing clone test covers this. And add a test
-that a later "feature.experimental=false" overrides an earlier "true"
-for the hash as well.
-
-Signed-off-by: Toon Claes <toon@iotcl.com>
+Signed-off-by: Prashant Wadekar <wadekarprashant733@gmail.com>
 ---
- Documentation/config/feature.adoc |  6 +++
- setup.c                           |  5 +++
- t/t0001-init.sh                   | 78 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 89 insertions(+)
+    remote-curl: use Q_() for messages with byte counts
+    
+    This is my microproject for GSoC. The two strings were found with:
+    
+    git grep -n '_("%d bytes' -- '*.c'
+    
 
-diff --git a/Documentation/config/feature.adoc b/Documentation/config/feature.adoc
-index 9d775bc3a3..14fd84fd73 100644
---- a/Documentation/config/feature.adoc
-+++ b/Documentation/config/feature.adoc
-@@ -33,6 +33,12 @@ the reftable format for storing references. This new format solves issues with
- case-insensitive filesystems, compresses better and performs significantly
- better with many use cases. Refer to Documentation/technical/reftable.adoc for
- more information on this new storage format.
-++
-+* `init.defaultObjectFormat=sha256` causes newly initialized repositories to use
-+the SHA-256 object format. SHA-256 is planned to become the default hash
-+algorithm in Git 3.0. Note that repositories using SHA-256 cannot interoperate
-+with SHA-1 repositories, so some forges and third-party tools may not support
-+them yet.
- 
- feature.manyFiles::
- 	Enable config options that optimize for repos with many files in the
-diff --git a/setup.c b/setup.c
-index 1a5644ba5b..7dc72b98e0 100644
---- a/setup.c
-+++ b/setup.c
-@@ -2891,10 +2891,15 @@ static void repository_format_configure(struct repository_format *repo_fmt,
- 	 *
- 	 *   - The reftable format is used for new repositories, unless
- 	 *     "init.defaultRefStorageFormat" is set.
-+	 *
-+	 *   - The SHA-256 object format is used for new repositories, unless
-+	 *     "init.defaultObjectFormat" is set.
- 	 */
- 	if (cfg.experimental) {
- 		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
- 			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-+		if (cfg.hash == GIT_HASH_UNKNOWN)
-+			cfg.hash = GIT_HASH_SHA256;
- 	}
- 
- 	/*
-diff --git a/t/t0001-init.sh b/t/t0001-init.sh
-index 25179d7980..723234992d 100755
---- a/t/t0001-init.sh
-+++ b/t/t0001-init.sh
-@@ -586,6 +586,84 @@ test_expect_success 'init warns about invalid init.defaultObjectFormat' '
- 	test_cmp expected actual
- '
- 
-+test_expect_success 'init with feature.experimental=true uses sha256' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha256 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'init.defaultObjectFormat overrides feature.experimental=true' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	test_config_global init.defaultObjectFormat sha1 &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'GIT_DEFAULT_HASH overrides feature.experimental=true' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	GIT_DEFAULT_HASH=sha1 git init repo &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'feature.experimental=false overrides earlier feature.experimental=true for hash' '
-+	test_when_finished "rm -rf repo" &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git -c feature.experimental=false init repo
-+	) &&
-+	echo "$GIT_TEST_BUILTIN_HASH" >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 're-init with feature.experimental=true keeps sha1' '
-+	test_when_finished "rm -rf repo" &&
-+	git init --object-format=sha1 repo &&
-+	test_commit -C repo initial &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git init repo
-+	) &&
-+	echo sha1 >expect &&
-+	git -C repo rev-parse --show-object-format >actual &&
-+	test_cmp expect actual &&
-+	git -C repo fsck
-+'
-+
-+test_expect_success 'clone of sha1 repository with feature.experimental=true' '
-+	test_when_finished "rm -rf src dst" &&
-+	git init --object-format=sha1 src &&
-+	test_commit -C src initial &&
-+	test_config_global feature.experimental true &&
-+	(
-+		sane_unset GIT_DEFAULT_HASH &&
-+		git clone --no-local src dst
-+	) &&
-+	echo sha1 >expect &&
-+	git -C dst rev-parse --show-object-format >actual &&
-+	test_cmp expect actual &&
-+	git -C src rev-parse HEAD >expect &&
-+	git -C dst rev-parse HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
- test_expect_success '--object-format overrides GIT_DEFAULT_HASH' '
- 	test_when_finished "rm -rf repo" &&
- 	GIT_DEFAULT_HASH=sha1 git init --object-format=sha256 repo &&
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2364%2FWadekarPrashant%2Fmicroproject-remote-curl-plural-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2364/WadekarPrashant/microproject-remote-curl-plural-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2364
 
+ remote-curl.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/remote-curl.c b/remote-curl.c
+index 7e5917493d..4c85c0418a 100644
+--- a/remote-curl.c
++++ b/remote-curl.c
+@@ -1095,9 +1095,15 @@ retry:
+ 		err = -1;
+ 
+ 	if (rpc_in_data.pktline_state.len_filled)
+-		err = error(_("%d bytes of length header were received"), rpc_in_data.pktline_state.len_filled);
++		err = error(Q_("%d byte of length header was received",
++			       "%d bytes of length header were received",
++			       rpc_in_data.pktline_state.len_filled),
++			    rpc_in_data.pktline_state.len_filled);
+ 	if (rpc_in_data.pktline_state.remaining)
+-		err = error(_("%d bytes of body are still expected"), rpc_in_data.pktline_state.remaining);
++		err = error(Q_("%d byte of body is still expected",
++			       "%d bytes of body are still expected",
++			       rpc_in_data.pktline_state.remaining),
++			    rpc_in_data.pktline_state.remaining);
+ 
+ 	if (stateless_connect)
+ 		packet_response_end(rpc->in);
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
 -- 
-2.56.1.915.g69d5ec7298
-
+gitgitgadget
