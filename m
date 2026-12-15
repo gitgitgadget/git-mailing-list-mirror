@@ -1,129 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339067;
-	b=K6A0FfDi8V47nThACfkJ2iFeuZeYLyKx5b6Bzmy0p0M5RYACNWpUT1RH4LfWWJa7bo5f
-	 m9IR8zp9utvVwIZXaD1rWuq92hwoaTAUSLXOilSnbmwigzn0clfCId/6lJyCC1gOCHS13
-	 zGPI0ylynY58PidP0UQhwekh7KH0yAnL2QxMjIUfboPcD7Q5i1xmUF/pyAR0LPPWmBmdK
-	 tZ5aid2DdH5XqgAsg6SweLOeNW+KY9NvYQFksYrrIat7aOurLlBGW4LppCTEz/ifmOZa8
-	 +aA405M3KKbsVl1SXwKypLITWIp8cTwWDz9nR1xa3DRDJJHBRy6F8RWTX6kkmljOWRg==
+	t=1797339691;
+	b=gC3gMy1+wmmAGaFD0q69mCpTRkgsrpWXBqv7tLsfB7h39niekiWkj2QOn9Q/nfVbbdrD
+	 3Th9LPDe/1U3FStW650ZV/14Nq26m8lkrfpmpvEEqhmeCoNCUa6PlzMChcRb7abB1tI/N
+	 74M7RyuQYbsmPAfDaJ0RtNbKs/g0X6YrOuSoYh5H5sxwSDLl+yJNxKY2FTsqN+xk4lo4d
+	 0PDDLZqPxnmSm4YygqgFULqrW/QrOyLSx1o5DtoX07LrsUBVZHwsVP+DkiFZNqXpYYTU2
+	 x+njc3LJ4prqHTakw6dkAYkmOhMZ47PQRSTYTeALTBZk4DgmPPS8fkg3hxDTdS64BVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339067;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qx1ugSck2jdccT5HLl/0ugK+eEeIQHYBgQ/vPy1sELQ=;
-	b=Ieqnk+xhMN0YnXP9yHoc4zD4INs721IdmOcN9O0ghnvcXXCcs83sYz2QWP0JWposf7bc
-	 AAiP/ErU7bkHE+152MHmp8/1wavyrq7W2/47FmaGOXctSJhGHTL6PDEmpqvpVboNTAgMT
-	 LyO2zBDULO83dh9FtoGgZr0uaXWZZhy+rPiBpWKDOM9flcQ+mHEIxvlkKDXxr2S7xGRAw
-	 CwsCgE0vLuKFhwGaUSXBuP2hEb/MhQH06VkZ0sy/jMV+xLCz2hAcRTT4TuyTez2NIALSj
-	 d6dC12AdqKA+/lHI7YClqCNk2kOf2dxXEIF2ZFrw7/6hUeWnDzv9Mb2dnulAaz1cyOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339691;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=;
+	b=HV0tLMEwGfwxhiRX3ep22yFojlNnVpLIc6Q9khFKT+qJQRbP8qwamXSAxBvVOHSf1pnq
+	 SZozjhvM64lHkM22Pa/IfEvn1F91uVWN2kv7fSTs00jkAiSw02labhHClUwFKv99J3jQM
+	 5f1YR/8Ph5mQo1+lzOT0vCyVgcuQL+ZQfe/xLlVGXLCMJ7zCXAtagdVXUr9vCs7Amgs7a
+	 5Bz9hZolz6OxOEGc+PSK8pQO9CSRTscmUTSzISVDrbyLyMQFFZka+HiZPamwe1yAAb/gt
+	 Zo7r12MvOna/oq+1toPRCPBxmwVb4q5cZCKoGlqog025RUT501wzpM/AcGw4xY3DT6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=nLxNRMrH;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YlsPtwfe;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dmarc=pass header.from=delpeuch.eu;
+	spf=pass smtp.mailfrom=delpeuch.eu;
+	dkim=pass header.d=delpeuch.eu header.i=antonin@delpeuch.eu header.a=rsa-sha256 header.s=s1-ionos header.b="hd/c3Ds0";
+	arc=none smtp.remote-ip=212.227.126.187
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.187])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A632606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 12:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A632606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D25606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 13:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D25606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=delpeuch.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delpeuch.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=nLxNRMrH;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YlsPtwfe
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 6BF8F7A00D3
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 07:51:06 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 07:51:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797339065;
-	 x=1797425465; bh=qx1ugSck2jdccT5HLl/0ugK+eEeIQHYBgQ/vPy1sELQ=; b=
-	nLxNRMrH08HfxUf0dcpHxAs72aqdptlymM1ZPVjdyzEbN6RLhvhp8BOf0Zb+vfcp
-	iqNA7oWF2xXkzV35QJiczfd39CufUeMCWkOAbB2UyLJ/bCM7HItrJer+C6eBjRrB
-	KuIWYoTEAahq13QjDukbxE2ancTm0vGwly3pg9WF5uTSo0m876cS5eDJifa+m6zp
-	IkjBolzRmULkZcly7xySaNTGBro5RUQlIUTmo1xsPEwMo/Wdc3fzeEoW1onjL15Y
-	3N5p8ieQTYpF3AKYorhQgYpoAYPh0t55pjvr1ODmMNvv8EoAE5DrJjKYvHLZH01t
-	8cVepsyhXOX1BMxQM+rmFA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797339065; x=
-	1797425465; bh=qx1ugSck2jdccT5HLl/0ugK+eEeIQHYBgQ/vPy1sELQ=; b=Y
-	lsPtwfe+DRFXziyEqRR7WExCnwRYgu/Tkutua4FxlnhKORPnoorF/D7CgVR0hRZq
-	O54UkN8nroChWjE8cgKm1ngkSbb6ouJVib0zyvW4146DFk58Wb0vNHIyMu7fYiys
-	l+CPZKNCAo7zBVRA//h9x0mZUTMl7gDfxiFXKB2akJN7homHYJ3dzkx3gmu7E0qd
-	ldQ7wvOLenaUJlS5mpa36Djl/jWgVUUPkMDcDiMlZQ4X6p0XF9YDWFOqdrfJgaaT
-	+Zpsp3w47+omKsphYaL/n6z2Bk1uZRq+Nne1ydNaFtthUt2kPkTCKuVqEPfZwn0b
-	wgmDIEjY+MERUh0AkOyog==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797339065; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:WpmCAsafT3aa1Gi9qpJmwbjTZniSsbOO0vZT3+Fmo5AxXN9
-	lI2pyO4j537gQ1mOr/Gr62TxVc7bh9I0zrcJ6ct+yIHoUfNH35VuLdFioREyAnau
-	m6RZLG9f4AGxLRxEaa6/WKqB71/MjiEhKGwWbkZEc7QgQ/BU34Q4B2sLF1IzBhRW
-	/EfOanlFM4rdCysxT0OkKHpf+w0xA0qbn6o4dy5ZrXB7TXAQLZNb5M/RexcOfKhN
-	iboKFVdv2ap2gVjZFJc+nC3rOOMUeRfO5bSWv7wfwdJXKgR0/rAEavd8ukN6Mff4
-	1dFNFSATSRRZIji9yxt5g1jdJl15uuBbQQqQYyA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7mJYn8MKeOdRcDxBqsYzPBcu4BCUWCrpciBNFQWwKWA=:sbSliLU2ntebXtY4pNj7OOuAnI0ylOOeFOB7RXBL0xM=;
-X-ME-Sender: <xms:uTcha2zRxw7QfaoDhzBJ3k6cjSQFwpveY6tqB7n3aMWcdfY1g-c7bg>
-    <xme:uTcha0g3mYdT_pKj4UaWCQiP-EVg_YVRHy002mvPmM4UoiNiyaclVVzxY5bQEP7G5
-    x4_tzxBfp3RTjEwoLpILc-qYYWgeKQZ9lHrlJwJhKHQW-4CehA9Dg>
-X-ME-Received: <xmr:uTcha6kVi7Xfwxxc27looddeme66MRlYgYGwpqYBM6vSRCExlsaWm7vF2GTWcc_qsclOlw>
-X-ME-Proxy-Cause: dmFkZTEQNhIZwi8d8Mn/Y5DJiscF6ctsSlqUc4hrhZaPocbOtkrLWBgz5PVkvRqatxSAYN
-    J/MJ8WotZtxj5zxCfFu1Cw24hqNgX7DoLtHulR363hqrwq3iE0ysz+iSjysn8ldaAroiyW
-    ZDMXIdSNuGSi+kGKUanEi6RNmbXmNXfWW80DM2tOZV1uJ1JGxvB3pwEcOsGcojyeQ7HY3g
-    VSCK2AaC5UXoRjUZbeSQFkXng3poj1hyiIQQ4AjWxqt0fiHrtSmIM7omYomM8NWFLVeY9q
-    U/ldZN7CuKX5YxWsmGcKGws+l5PRQBgh3eiLpG5tVWjFAvU71KPexhB/KpP+eY7GOjKCrR
-    FuvVdHDqtQ8Au7yNtjniZgi5lrFEnyxUIcaS+yZnL7b3g8omacCCKQh2nk0quiXlfxV42r
-    8f+UaoPyKjRCpbKuL6p3HI5FweqUFlLDTRpDA5hOLKA6u0J78YCapXhbPE84Ez9eDl85Mb
-    HGEmR/M1eCMSnl4Qc7VM61FSJ6jD8vOomkSOolkzx96sZLIu/KSqKZrOxdRwtzgynSWGxj
-    rfHsmiTiOk0C9UxmnyrZicGQtRw9cRHp6rcufWtCb/ZEXL0okgzwvQhJpgxgFdX5QLUx7d
-    I6JYMGf0Mmx4TXQqdPjxyTZchsazAo58i4ormFCw3pFbo/F8KwMlas14nRRw
-X-ME-Proxy: <xmx:uTchayh9KVZi_FjueMtoyTFEj7m0E-rVZ1lOrj2RuboN9AC2ynY8Bw>
-    <xmx:uTcha20OsU5v7UABC2wOpqJ5O_v8tlcJez_2fVP6cLdrZrs0UULUhA>
-    <xmx:uTchazJyIrlqJ1DEN5F_x4G_Pak3YLsb-VrUzNOQ2aQp9oQrlokJqQ>
-    <xmx:uTcha-zmNdzfb0jzfyQ-avoWy_M_qIyQQa5XAVI_pPAeuR7hQEJEcw>
-    <xmx:uTcha8ZOMJqSL5bBkrDPtvp8ty1TpnBhxxSB9fOMkmLO6oSg8KjXNOGh>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 07:51:04 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 3b91119b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 12:51:02 +0000 (UTC)
-Date: Tue, 15 Dec 2026 13:50:57 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Patrick =?utf-8?B?TMO8aG5l?= via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org, Derrick Stolee <stolee@gmail.com>,
-	Elijah Newren <newren@gmail.com>, Taylor Blau <me@ttaylorr.com>,
-	Patrick =?utf-8?B?TMO8aG5l?= <patrick@luehne.de>
-Subject: Re: [PATCH 2/3] t5324: demonstrate wrong parent edges after merging
- layers
-Message-ID: <ayE3sYtJUYmd3KV3@pks.im>
-References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
- <7c7f66507823dba76ec705bf8d9020cd3608f427.1797264867.git.gitgitgadget@gmail.com>
- <ayEFwNmbhxNDbbS0@pks.im>
- <xmqqy09q3eab.fsf@gitster.g>
+	dkim=pass (2048-bit key, unprotected) header.d=delpeuch.eu header.i=antonin@delpeuch.eu header.a=rsa-sha256 header.s=s1-ionos header.b=hd/c3Ds0
+DKIM2-Signature:  i=1; m=1; t=1797339682;
+ mf=PGFudG9uaW5AZGVscGV1Y2guZXU+;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=delpeuch.eu;
+ s=s1-ionos:rsa-sha256:dx/oBbUuZdtIi0va0WIYkcIyd94o
+   pSXI+KVOginpkR0vvEPbH2fEGxiUNMczw0n08avdGfurdVAiZgW0+c7i2KxFKoG1DazauO/1VK8
+   MCAUj/6NjUVdE6unj8maSOBsxthh62AtVwsPlAn21C+c6YjPSt+1yjYnQ81YtRphtrK5VtZVSxN
+   ymYrB37af5NFSctoroHTLOQc3EqsECA36+ti6jCNLYwDlnaZnArZhjx9ip65s79h5Krnhxsl19j
+   Uwo69kd0SMTLxmEoDIX16J+uM9E9QoY9pg6JJA/rPnltCkICYzxZhk1gIijVefMQPDSYi8gj74l
+   GP+eQXyJVTzj6w==;
+Message-Instance:  m=1;
+ h=sha256:
+   mdJ8c8CQEP72Yh03X0K5Pjoa+5VCDsScsGapykWF8Lo=:
+   FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=,
+  sha512:
+   vMxqNWnJD0sXc9L5O6LqhKxWXE+C+XFQtNcfiDT66viZsb2s+HfAAqdnOallTY2zX/8ZZtJ1Mc07EQExQu++ig==:
+   iyOjCr4VzmB/+zyWr9OG2cnmHkRdLTtrWQ7y+2DDJ5TRv8QDlFtKkWx0CHN+zanebuRTcBmf5Zp5OHm8+jJO+A==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delpeuch.eu;
+	s=s1-ionos; t=1797339679; x=1797944479; i=antonin@delpeuch.eu;
+	bh=FpW//iitPHzC0SzSDaZP7SPb4ucTmVjcjzAGJvItMj0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=hd/c3Ds0ZYSdYYa+7ypJ1FDwtyTA7KusAVCBAvq8FxFx22ipIPvgE2di8dtdKZIv
+	 U99+xTgmNEf7Lma1RYSqXygrCY5Q4aIxeAKQgvUiKp/pGAZRaCn5zbX5ZCi6gOysH
+	 4SgEZsW/nbj8RKXPnIHqx0H6PHs83gSdalpPYcadsaOdWDW3LIAXuDL+BBu6lJIAM
+	 dcmpBgdwRyChx1Nyy3JVhnste6e8kfyp5XFhHxX1tnPxpyly6u13le7eyBIDqxI8A
+	 CeMKEcF4aapr3FJqhHRgZSUkBbmVPQ+ZE4c4USjUWe2JC8JOr8XG5ALZa9yomMesO
+	 1AmORep586gGape4IQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1MhDEo-1yHieL2smg-00bTiz; Tue, 15
+ Dec 2026 14:01:19 +0100
+Message-ID: <8774c474-a465-4bdf-baf8-622f86d14b0f@delpeuch.eu>
+Date: Tue, 15 Dec 2026 14:01:18 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -133,32 +79,249 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <xmqqy09q3eab.fsf@gitster.g>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] doc: document the current project governance
+To: Junio C Hamano <gitster@pobox.com>,
+ Antonin Delpeuch via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Christian Couder <christian.couder@gmail.com>,
+ peff@peff.net
+References: <pull.2479.git.git.1793632435937.gitgitgadget@gmail.com>
+ <pull.2479.v2.git.git.1796905715268.gitgitgadget@gmail.com>
+ <xmqqecbndis6.fsf@gitster.g>
+Content-Language: en-US
+From: Antonin Delpeuch <antonin@delpeuch.eu>
+Autocrypt: addr=antonin@delpeuch.eu; keydata=
+ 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
+In-Reply-To: <xmqqecbndis6.fsf@gitster.g>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------9g5tGqpacUmziL4AdNKd6ppw"
+X-Provags-ID: V03:K1:FdJabL/DzU3qU/VdET/dq/tIXzD1Q5UerOUpeOD1pOjbV1E0qMO
+ mVWF9BoAAnG7wJ4/WbJzJNy9TWM2J9e9kUtSBeav9Wa7u8j3uuO2Ecb8fW4dXR3lkvg7cV1
+ eJyAT1MUNgJ6lWT7PxIa8w++tWH+dwp9lLU2UbrKPM3/BwbtY2g6T4cQL/6MJcPXkXP2ftb
+ nBLZS0UlShaDSTTq0CsRw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:OnkzeE5t9zI=;+YHXmsFwV27gymyed75nAJxvmhs
+ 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
+ P3fcLEO66A==
 
-On Tue, Dec 15, 2026 at 09:43:24PM +0900, Junio C Hamano wrote:
-> Patrick Steinhardt <ps@pks.im> writes:
-> 
-> > On Mon, Dec 14, 2026 at 04:14:26PM +0000, Patrick Lühne via GitGitGadget wrote:
-> >> From: =?UTF-8?q?Patrick=20L=C3=BChne?= <patrick@luehne.de>
-> >> 
-> >> When git commit-graph write --split merges a layer that lists a commit
-> >
-> > Nit: using backticks to quote the whole command would make this a tiny
-> > bit easier to read.
-> 
-> A pair of some kind of quote surrounding the command line is very much
-> appreciated, but we humans do not read Markdown in bare form, so I do
-> not see the point of using `backticks`.  
-> 
->     When 'git commit-graph write --split' merges a layer that ...
-> 
-> is sufficiently clear, and I suspect a single quote is slightly easier
-> to type than a backquote on various layout of keyboards.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------9g5tGqpacUmziL4AdNKd6ppw
+Content-Type: multipart/mixed; boundary="------------TxZoaHKtZWiYcckJwBZeRFtT";
+ protected-headers="v1"; hp="clear"
+Message-ID: <8774c474-a465-4bdf-baf8-622f86d14b0f@delpeuch.eu>
+Date: Tue, 15 Dec 2026 14:01:18 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] doc: document the current project governance
+To: Junio C Hamano <gitster@pobox.com>,
+ Antonin Delpeuch via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Christian Couder <christian.couder@gmail.com>,
+ peff@peff.net
+References: <pull.2479.git.git.1793632435937.gitgitgadget@gmail.com>
+ <pull.2479.v2.git.git.1796905715268.gitgitgadget@gmail.com>
+ <xmqqecbndis6.fsf@gitster.g>
+Content-Language: en-US
+From: Antonin Delpeuch <antonin@delpeuch.eu>
+Autocrypt: addr=antonin@delpeuch.eu; keydata=
+ xsFNBGgHXTUBEADS18aRO7bimgHS+h0jcyOKhkCbD5z7f2rknttOLYv8hD9ygPENyaD2aQTA
+ pwcVsUTGQSuWUOivL3sPkmXyKO/rwIOvXJ0Y7plfD3zgiCS2LqFivvZ1FHHXWZeDm7z+pJ6X
+ M+pqGY9uvwtlPNyLMaYmkvwJ7CWAL4SfpTJZBjmrRINZuEN5ZHRkpECp4exMC2ZCYv5hg601
+ KzOAramvTcF3U+w5a5MTnBbJFvpLSVqLI8FWQIoJocsH2haOPxSjJnYcF4ifRyUNBX+j3so4
+ YGqrmaiEimzdyK+FBRwym4SsQ8wP1KkG6NqlepCJU7Y02ZG6zbYzcm18HwUBgVMSqjyprrxU
+ PZnzNpEf9pkOcRLnQ35V5PSMRIsPr9HbSEhSHmJ0QiGa1PWOSYePrYfRO0NvThPS+7TwnO9E
+ ncGSolmXCnDGcKEHD7xWg0QLZzRLCfZEoJPDyWFxBGoMOOhO8HVhWRp4OoS8B40nHceheTy0
+ neoJS4PvFf2e4kDolvNsj7+ih83MbGT7d58o2bhPrLjjVTC8MpQv+mD/ItijiUa+Y597HvXf
+ ZY1CUmpxb6pwTBsT0Xroqa66h+qL0ynQ0cSqym5Hnc6P0VbkLzMPUWdRRKtKRpiF3fxj4Npn
+ Wf/X1cBKciyhpV+zpCLnqPeMgNqE77y4bPoeXV16F2JzQBpm7wARAQABzSZBbnRvbmluIERl
+ bHBldWNoIDxhbnRvbmluQGRlbHBldWNoLmV1PsLBjgQTAQoAOBYhBCVFcaS8o3zDa5u0mJIs
+ G2aj09AiBQJoB101AhsDBQsJCAcDBRUKCQgLBRYCAwEAAh4BAheAAAoJEJIsG2aj09AiyvgP
+ /2aJLnQdj+WY3eoW++QE+0IsBBcxSeBFsyuxJ7gVO2hMRWLdjg0aTMR2eRPRTEw0T69EK3ja
+ b7t4ZPO6R7lmfizcVjsH1eimm5KzfsN4K0HbB5e14qXCib8FOXLLXc9e+3PCUXoCSdQrxrtN
+ 8WDXjfwPkM6D14ZVLDKrSs/7BD3oGuTXHI3OlU2/50l3B5dM3LJm1nTDjN0I2JK3gHocSryA
+ 40lh3jfly/iEAFR23WfZ/dX9mpoUW3S89R0MRySbX3Ev1fUesMXcr67bzbIUn+gpCSKbgQkU
+ Ra2dL+O1A3R4O7qqU6AFrReSCI31RIFZOaQ8EW5lPMsbQZnqTecTNHw82COGARnX02hy9zN4
+ iEHHfe1MffYMqYpsbMBVjlZH6fQDcnkf7dazemp6KiFDcpo2LDaLpt0XJxMGUJRqAXh4PNkO
+ C+rYVIPeZAP+Yyu3gn3Y64ACMXJcfwCCvwXi5UyCe0v3Jfpd7lM+5J/wa2CY3iH1fmE3Tpql
+ +qwg9a62iIjntelZjiLEs8MV5G6uy/dk7BrgWtJWMiWp+C/sK4R8T6khXQNRQ/bzf96RloS3
+ M/NXv4y7SxxgVReVM3MzPqtkaN0Ev6Or3GIUcZHYIi5fW022ReLO5d9xCK4z/CIzmO1i2JnZ
+ 0dGU66DmBeirbJbsHjy2EF3yqI9zh+P/Tok3zsFNBGgHXTUBEAD3joToBh12sV/o1XGK2t/b
+ UuhT3MI0Nlm9rm+rnjtJ2+ujiImW/naaANT8XfH55GIizPedhKKJX3JaTczYx8RNmCXR5/Zi
+ uNsfR1GfIJ63kzKfycLm3ElWN64/s43njmRGSx2EAcT/q3GKFldfy07INqH7HnPx+8+IZxZg
+ KQnpCqaRruP44BB0cVNMZtKD6w7ZK5oGOZM9nU5Yc1VtVgA1Lji3Iinq/ktYENhaxzacfWX/
+ 0yP+eFQzzTQm9fdejRkDdJtX+Ni8HYTbtRe1lr4wzkQTbL650HhIWIotwUU68XqIJr6nbVqg
+ TZfdez9LpHURnQb01zDs96YQ2jPl8ux7RnDU2O71tJAUkj9w2VTCdHhbn5w+K9lS4ZSWRR99
+ iUPrIcp1I5szPs6OwQxo0++eQcruX/XUtVXFbLYH1NiarJzSLyzSvyqf9xN1CK3jFpt3Js1+
+ 2e6MAYDmwzyCCjPq2ldfrHnWbAHuGiCqRBjtEcsJ773knoTP4vH9I3IrD+Nysdy0dgwQfjUY
+ bDgSmL5BHzVjwSizdDf5Lp1oEjyFwHz8d8YDv6kgOhrmhx6ExVzoHxm6jpH9TdOLXw0wFpm+
+ /6JqTj2uCnQnIT4lPPqmdy3jP0eFjPV3hKxAyghINxdKmt0ZIXsP3cP44av/BOC578HoT1uJ
+ kED5lA89N653kwARAQABwsF2BBgBCgAgFiEEJUVxpLyjfMNrm7SYkiwbZqPT0CIFAmgHXTUC
+ GwwACgkQkiwbZqPT0CIiVxAAukCIXSvk9E9rcMcnmAwq1GDu3ZufARlQka8vqQnPKZHIsenK
+ hBJ3hetDgBgijspiuSQYyJwOkimA3b8UPJl5gJJ6W1bU8WkHdnylIcTTxVnyo/Mh/YWb3xvO
+ rQ/6MZ2WGMMKwK3E6QW5nyhPvponu6clbut+21i4lrpV2319nF+0Q/pAxOrsLoAGAGyVj5XP
+ XllS1tn8Jn5KqGdlvhNrF2k1hc8i5X/3K/XIVZt9BpkvqQl/dYcpHKF+pL4vnQomRmaggnR5
+ sErTJ+sCgHFCgo9afNrYb+xvTYcI7iFJ4fk/tltPfKkW8Q1JAHaW7aW8UgSMGBpmAq6WLKPw
+ Uh2eTaldJCflI5mjxU/HtYBy+3qcR0z0XWKUev5Qsr5+uhTsZuL33+jLAkaFX/4UPEEDQ7RW
+ gCumBfb2ZbvJn4yLbQuioSx6TEeEHkMKIhiinVOT9U8RghMuXiV/Zh9XJhoNNTqaxfIeCRKh
+ FzGJc/dq4EaIYWri+3w6DQ5Bes5PufGdMucQ2XtuHfPhroHt2nrWtDu58eplp7xt20HEdV1B
+ wb7b+qQ98JZc/ePefFBZOmp4fuk+A7Nfb5EBk5NVBaJPHck5VcUMAeaJ4NA6UdC/uSOE5DHq
+ eGAwlWKyg+U9FtN8jnsH+nKg4yNbAk75s11Bln14ovghyu5L4hAojIYoL6U=
+In-Reply-To: <xmqqecbndis6.fsf@gitster.g>
 
-I don't particularly care whether it's backticks, single quotes or
-double quotes. But having some form of quoting would help :)
+--------------TxZoaHKtZWiYcckJwBZeRFtT
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Patrick
+SGkgSnVuaW8sDQoNClRoYW5rcyBhIGxvdCBmb3IgdGhlIGV4Y2VsbGVudCBzdWdnZXN0aW9u
+cywgd2hpY2ggSSB3aWxsIGFsbCBmb2xsb3cgDQooYXNpZGUgZnJvbSB0aGUgc3ludGF4IGZv
+ciBuYW1lZCBmb290bm90ZXMsIHNlZSBiZWxvdykuDQoNCkJlZm9yZSB0aGF0LCBJJ3ZlIHJl
+YWxpemVkIHRoYXQgdGhlIHByb2Nlc3NlcyBmb3IgcmVtb3Zpbmcgc29tZW9uZSBmcm9tIA0K
+dGhlIFBMQyBhcmUgbGlrZWx5IGRlZmluZWQgaW4gdGhlIHNwb25zb3JzaGlwIGFncmVlbWVu
+dCBiZXR3ZWVuIEdpdCBhbmQgDQp0aGUgU0ZDLiBJIHRoaW5rIGl0IHdvdWxkIGJlIHVzZWZ1
+bCB0byBwb2ludCB0byB0aGlzIGFncmVlbWVudCBpbiB0aGlzIA0KZG9jdW1lbnQsIGJ1dCBj
+b3VsZG4ndCBmaW5kIGFuIG9ubGluZSBjb3B5LiBXaGVuIHRoZSBhZ3JlZW1lbnQgd2FzIA0K
+ZHJhZnRlZCwgYSBjb3B5IG9mIHRoZSBkcmFmdCB3YXMgYXZhaWxhYmxlIGF0DQoNCmh0dHA6
+Ly9wZWZmLm5ldC9naXQtc3BvbnNvcnNoaXAtYWdyZWVtZW50LnBkZg0KDQooU2VlIA0KaHR0
+cHM6Ly9sb3JlLmtlcm5lbC5vcmcvZ2l0LzIwMTAxMDIyMTgzMDI3LkdBMTIxMjRAc2lnaWxs
+LmludHJhLnBlZmYubmV0LykNCg0KUGVmZiwgZG8geW91IGhhcHBlbiB0byBoYXZlIGEgY29w
+eSBvZiB0aGlzIGFncmVlbWVudCBzb21ld2hlcmU/IElzIGl0IA0KYXZhaWxhYmxlIG9ubGlu
+ZSBhbmQgaWYgbm90LCBkbyB5b3UgdGhpbmsgaXQgY291bGQgYmUgcHVibGlzaGVkPyBJdCAN
+CndvdWxkIGludHVpdGl2ZWx5IG1ha2Ugc2Vuc2UgZm9yIHRoZSBwcm9qZWN0IHRvIGhvc3Qg
+aXRzIGxhdGVzdCB2ZXJzaW9uIA0Kc29tZXdoZXJlIChwZXJoYXBzIGluIHBsYWluIHRleHQg
+cmF0aGVyIHRoYW4gUERGKS4NCg0KT24gMTEvMTIvMjAyNiAxNDo1NCwgSnVuaW8gQyBIYW1h
+bm8gd3JvdGU6DQo+IFRoZSBuYW1lZCBmb290bm90ZSBzeW50YXggZm9vdG5vdGU6cGxjWy4u
+Ll0gYW5kIGZvb3Rub3RlOnBsY1tdIGlzDQo+IHNwZWNpZmljIHRvIEFzY2lpZG9jdG9yLiAg
+T3VyIERvY3VtZW50YXRpb24vTWFrZWZpbGUgc3RpbGwgZGVmYXVsdHMgdG8NCj4gUHl0aG9u
+IGFzY2lpZG9jLCBhbmQgY2kvdGVzdC1kb2N1bWVudGF0aW9uLnNoIGJ1aWxkcyBhbGwgZG9j
+dW1lbnRhdGlvbg0KPiB3aXRoIGJvdGggYXNjaWlkb2MgYW5kIGFzY2lpZG9jdG9yIChhbmQg
+ZmFpbHMgaWYgZWl0aGVyIGVtaXRzIHdhcm5pbmdzKS4NCj4NCj4gSW4gUHl0aG9uIGFzY2lp
+ZG9jLCByZXVzYWJsZSBmb290bm90ZXMgcmVxdWlyZSBmb290bm90ZXJlZjpbaWQsdGV4dF0g
+YW5kDQo+IGZvb3Rub3RlcmVmOltpZF0gKHR5cGljYWxseSBzdG9yZWQgaW4gYW4gYXR0cmli
+dXRlLCBhcyBkb25lIGZvcg0KPiA6c2VjdXJpdHktbWw6IGFuZCA6Y29udHJpYi1zY3JpcHRz
+OiBpbiBEb2N1bWVudGF0aW9uL1N1Ym1pdHRpbmdQYXRjaGVzDQo+IGFuZCBEb2N1bWVudGF0
+aW9uL015Rmlyc3RDb250cmlidXRpb24uYWRvYyksIHdoaWNoIHdvcmtzIGNsZWFubHkgaW4g
+Ym90aA0KPiBiYWNrZW5kcy4NCg0KSSd2ZSB0cmllZCB0byB1c2UgeW91ciBzeW50YXggYnV0
+IGNvdWxkbid0IGZpbmQgYSB3YXkgdG8gcmV1c2UgdGhlIG5hbWVkIA0KZm9vdG5vdGUgYWZ0
+ZXIgaGF2aW5nIGRlZmluZWQgaXQuIFRoZSBuYW1lZCBmb290bm90ZXMgSSBjb3VsZCBmaW5k
+IGluIA0KdGhlIGV4aXN0aW5nIGRvY3VtZW50YXRpb24gYXJlIGFsbCB1c2VkIG9ubHkgb25j
+ZS4gSSdsbCBqdXN0IGdpdmUgdXAgb24gDQp1c2luZyB0aGUgc2FtZSBmb290bm90ZSB0d2lj
+ZSwgaXQncyBub3QgYSBiaWcgbG9zcy4gSSdsbCBhbHNvIHRha2UgdGhlIA0Kb3Bwb3J0dW5p
+dHkgdG8gbW92ZSB0aGUgZGVmaW5pdGlvbiBvZiB0aGUgZm9vdG5vdGVzIGF3YXkgZnJvbSB0
+aGUgdGV4dCANCndoZXJlIHRoZXkgYXJlIHVzZWQsIHRvIG1ha2UgdGhlIHNvdXJjZSBtb3Jl
+IHJlYWRhYmxlLiBUaGF0IHdpbGwgYWxzbyANCmFsbG93IHVzIHRvIGhhdmUgY29uc2lzdGVu
+dCBzcGFjaW5nIGJldHdlZW4gdGhlIGZvb3Rub3RlIGFuZCB0aGUgdGV4dCBpdCANCnN1cHBv
+cnRzLg0KDQpBbm90aGVyIG5vdGUgYWJvdXQgc3ludGF4OiBHaXRIdWIgdXNlciB0YWFob2wg
+c3VnZ2VzdGVkIG9mZi1saXN0IChvbiB0aGUgDQpHaXRIdWIgUFIpIHRvIHVzZSB0aGUgc3lu
+dGF4IGBsaW5rOkRlY2lzaW9uTWFraW5nLmh0bWxbRGVjaXNpb24tTWFraW5nIA0KaW4gdGhl
+IEdpdCBQcm9qZWN0XWAgd2hlbiBsaW5raW5nIHRvIG90aGVyIGRvY3VtZW50YXRpb24gcGFn
+ZXMuIENhbiBJIA0KaW5kZWVkIHVzZSB0aGlzIHN5bnRheCwgb3IgaXMgaXQgc3VwcG9ydGVk
+IG9ubHkgYnkgb25lIG9mIHRoZSBhc2NpaWRvYyANCnByb2Nlc3NvcnM/IEkgZmluZCBpdCBk
+aWZmaWN1bHQgdG8gZmluZCBkb2N1bWVudGF0aW9uIGFib3V0IHRoZSANCmRpZmZlcmVuY2Vz
+IGJldHdlZW4gdGhvc2UgdmFyaWFudHMuDQoNCmh0dHBzOi8vZ2l0aHViLmNvbS9naXQvZ2l0
+L3B1bGwvMjQ3OSNkaXNjdXNzaW9uX3I0ODg1MDMyMzgxDQoNCkFudG9uaW4NCg0K
+
+--------------TxZoaHKtZWiYcckJwBZeRFtT--
+
+--------------9g5tGqpacUmziL4AdNKd6ppw
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEJUVxpLyjfMNrm7SYkiwbZqPT0CIFAmshOh4FAwAAAAAACgkQkiwbZqPT0CLr
+NRAA0KmLaSLkw42pjagTZvEhE33vsf94LSPe7U596wFPEkEkzI1/6x0PUXwMm72kDq+eL7S02s6F
+xpOxhBGvKGpWIVH/rAy/Ik8NsOBKNK7hBcX65adjXhYfdVYk12Y90lm4MJxADUJ292GX7FdzgcmW
+IjzYpLk7ETXHaYt39GxisdWZRzuCPm4a3xsIynENGpfc1eJm3Ri9a/vRMOc+Rg5IsAdLdJZE5WyF
+mHrs4p4hUrhobuJ9qgvF9iH3WzSpet4x5A429JK5g9paZ2JFu9yzTKkos9BQlfLJ3sZZl81CVFCG
+FlJvCGwv8LuPDMLBFRS2jnXTijC+8pXqPeo/OiGzWDBrwK0DJqPe7H04gINzSam2rL6ch/OqYoQL
+m70lZTNMtrSaodLh3Qxcth0CeCjKEI9GcHQJwmeY6b12w2KNFuq5sv99PinV6QD+nyWUmAhpiVTR
+BifUAjJxKv6+HwJvikHmlbLYbRwUqFnQPqWAbcR7YYoEj3tx4EO/qzGY6BHkKzkG9bog3jXK1TMl
+jKfmWruiQeJ3F4R/5NJEZW90uKy2ctJKNFZ9iH3vWiPYBF81H8H0cBXOckcfe3//DkeVN84S6HXg
+17WupccDcIQ8/EgIVltaVuVVJViwebp0KLrXCMcktKxtTRxWBqu9JQLAUel8PHUALWEVlQNLQVGn
+Tac=
+=N/y+
+-----END PGP SIGNATURE-----
+
+--------------9g5tGqpacUmziL4AdNKd6ppw--
