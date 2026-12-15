@@ -1,117 +1,117 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332693;
-	b=QZRdVnU6RsOTlugCjJdcUBcJcqFaXv5ZPOA7Ztx77sIaujWM3keVgwiiMbB46qIkEj1b
-	 rfgsztkIWuTmQ/Q9YPujD7gGXdAmkMdqjJR/aoAUJEs4FMutIEJBdIOfvtmK/2Ge3zZSn
-	 OgtJFI3rl+AYeIIv29A0VkHdCVLqNF+vhi0/Pjh357d0KlzmsCMyq6V3f/1wugfB1i/fM
-	 ZYTVlKGzY0YriftfRHxy2/VB5XirG35asSj0BhFgHf6KWD3GGsaoQtlPe0mQNBiJWQpma
-	 /g342MiIjqGwxg3D5ElE49R/DVjb5V4Rq5YSZwHKODszGItdhvsXyrEfOj8q6KQOUFA==
+	t=1797332697;
+	b=WAbduOrljWb1aYjpb/n1ZvTu8Lzw2JEK6leLY7wVgKkTlYz20Zk++txduStQPskXZ4Is
+	 chdNuy/ZOZUM4xWNt/ArwdsjCWdZWaF9YAMamP7D84CF7YcmIxB2LZTFndqQhJaNyuX3d
+	 GJ6iv+1T1dQoBoX4OkK23kD3BawZvgRmxdWcubvbhuxiEzuSBmZA9au4zzMqXQxSUhmFy
+	 qKk0CfYgW+ToAnfdu1Dumn0jz0SibH71TU2+5ZbkUb5Fm462k5UjjWp+k8pByuWNOqKUx
+	 KP+SlRd+uGqOPqMJLdd7te/n/FnqJ3jRFqA3ih5oIsbqkRN8iOyVzpMzsQYk4ybPvsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332697;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=;
-	b=n8yPUk/A+LOVfaRXwUt5iXgUj37vIRJDBCT4fCd0ROvu7ckPLVuBzEYmWuZ3FCY7k/MH
-	 hyn4YD2VddKEdij5BI73xE06EZof700+FOg9Sw0vFs95p+UMifVBMz67TxPQ9K0g67Lcn
-	 ZJGtVxrmyE+G84iwgjMtiSaUEpyFJEsGLGRNK4bgL/BuxADlk9yM5TCuiOhL6fWg0pTwr
-	 qkZADWPsmBzWSuzai7x/AM9z/gCdwEt5GHoS28KO8gk6B3jnT11hv8hhzZ4PWzzmdXQcG
-	 iOMEuro82BOyEmUADr101Gap5LLO/qYktbV5e1CVNNwG4jbdazcM0OLN/8KjvmtFJ7Q==
+	bh=e+V/fHcJPqkyxNFjXI0cpL1hRWU+2ZOSZ81tIlGl2Iw=;
+	b=bAg+O8q/kRG8Et44kQiT4ZtwTfBUWigzn3mhBoRvXEvZYYR+Ysio+yf3Dgdq5jOgRWrT
+	 ddxqEqIYbzBT88oO6acHuHWrkwxqTi69IX4ZHiRE3lVMeZEhQ8LrcdmI6FdkTz5ThDd1q
+	 S6kGpWK1MB4lu4oew8o+QbujRt/Xtpy3dMuDqY6E0e7nXGvs3Y52U3+x8OpE1YOUEtIDv
+	 0vSwGZmtJLo3mRSXVxaHBU1fCvTWHpalP3Ma2NKGVtuXsBaqu1WRJkvtXjiNYGka4lmvw
+	 Ezw8V8fQGTjmMaJyvWwgfI1oe4aQSk9JyWNwO82Muv7o2SHDtuuEpyKaTJhUPIFqYnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=chsi7cXr;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ebyPzR7P;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Rq6vQlh+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AfRGiflK;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024C4606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 11:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024C4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B00606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 11:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B00606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=chsi7cXr;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ebyPzR7P
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Rq6vQlh+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AfRGiflK
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3824BEC00C7
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:04:52 -0500 (EST)
+	by mailfout.phl.internal (Postfix) with ESMTP id EF0C2EC00C0
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 06:04:55 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 06:04:52 -0500
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 06:04:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797332692;
-	 x=1797419092; bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=; b=
-	chsi7cXrj+Bmq7vyMEd27KfC9vEVeS4dF0bB5UMt+8H6GDVQximSaUtFabhehPhI
-	ddZvPs+UUfdi1S438ZrGcnanxSITwiQ9Zni+SZc4GkiN5jfllACw/QgWcwOGQRHD
-	bRLzklIpbgiZLdaoWg/F8El/FCqhrZA5NA9ysQsjNH6YUoLqUguv0cfQCFqBBUQ8
-	3bRQ1BjWNfNveWwsyc9tvK8qWkkbQ3ZWOQSpxbGIemVb1MvpAXrbSWGFKgYJTVff
-	RZQNGo8D+CzniKLMJxWYe9re5stuWTzC4ICRXji4H3T6sHkilqCvulXXm4OsFJfZ
-	x3s19exbCv4ONlQXKFIddg==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797332695;
+	 x=1797419095; bh=e+V/fHcJPqkyxNFjXI0cpL1hRWU+2ZOSZ81tIlGl2Iw=; b=
+	Rq6vQlh+DayY0/RluiNxtp/9kEnKtyQJYr4qiU3GQqZ1P8ybZf+feaDUR6OWa3OG
+	4ijUsOdn5r+wFqyND8dPy6I6iHVkRpA3sxRBM6sa/JG66rxz7qtyI83tqbjHI9nv
+	XC0e8NtVJe0Sry/tb/12iFJeAmmjfrfjLDMedfwsYcpATAQGgFr3SSTj9KAM8X/Q
+	+FcaDH1GqKy+pDbgMS4JdNp6g35oXPrbu+W8nAk6ZylFAz0IYXRwUkMtxmcAWDJ/
+	mgQVSxgorrw7IJhSK0Tof79h754JRQ5GfvcgiL6k0gv3PdssrjRbwvRoAxTV3GQY
+	J5k/6JLAhrgEAc0jHA4uTw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797332692; x=
-	1797419092; bh=kG3csL2Z3Qlk6Wf8z5CJXQeiUQBj35hpPLilw+ibNG8=; b=e
-	byPzR7PSxzLYOo8Dfv1G73IrZiWZUUdf51BC/LSnq5+MbPjOiwS7o/MXAWhZMh1h
-	PXVnychY53BvpmEIgKw60LfTyN9SFb4Ls9r/EmSImrQCYgMxMyDrsx17e2zYrZBI
-	SJgZ5RjyYaLDJpCn5CL+0jSo5wID38i5LceWX6p/EeTT4L1NGFhwLsJm15ePe8Ow
-	7zoE2l1pHaNryUbKJW4IH+wGgbE88yOIJvt3oIhTUxzFrdVAGOADjia0L1NRsmdD
-	203oOPivZdLd+ky6zuG4WOv+aQXmz0A1/6ZsP0rQmVAdQi0t1Xekc/fc+9k3lDfP
-	6q+8URYSuCjowTuzv8GCQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797332695; x=
+	1797419095; bh=e+V/fHcJPqkyxNFjXI0cpL1hRWU+2ZOSZ81tIlGl2Iw=; b=A
+	fRGiflKhMtzBlR8cruvVlBp3eAIYWoeC9d0M1tsxlnFu05QXd+3F+ul3hbvB9Qoe
+	GJo1ISrYZuLCQJUSQaFzG/GghvIPFaFkqGvBVUoSbWZcvkk4YL2wphR9gadVLs5G
+	Irh5okh34/hxkPtB7VOTf63B8CwFLkvb6R3sHevODlUMNdJk0zs7lwvIn8qnPlWF
+	eZ1IDkfTLIV2lTvYNhutVRHhnDqmFe2EWJYlA6ny42mhGuzfw+i9yeqfcJIbbPqP
+	YA5HybvYXAm69PAaKYeQwBI8dlDXK0+pdYoul754fPbG044EWLLO7PZQ8e6q5OR7
+	zoulUMNNrgeRokc/gJR0Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797332692; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797332695; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:IHs/dXgKmWbSyPEgfKLo0TQl/71onHk0kmxqWXYd2v9B9v1
-	RZdnljMvpRbxZaP9FHrSc9AUFVBKyh1MtKUJeJyJ79vBijialKIv0L/Zn2FLngjh
-	Wz3T7NKHzKaCdg6jq+sEzXW6JORaeWVrX33TrRNUXuvoaAyj0FXoLm28cKSiq+XM
-	d0eiXc/XDo7PQ7WWOy1s6/0JkXvu/uWVqZo3ozKWzWiQA4zngE1mw5YdZP8bRw+d
-	/Bs7dZ+oEK9y7V1BuSdxIqvNnBozk/wtfvZeborAWGQsPDNFfsJ65fH9FqY1Zwxb
-	Oqr9X5h+CbPZThUA0oUKe8JbQvjc3FgxZW0ywgA==;
+	s=fm1:rsa-sha256:OXJmMWLTd55XDo6qaT27zce1w0OwwVqZuMI2xeU7yE/9EYY
+	nYJWcdbi9EzJBBIFpQ1Ehf/QynEOhtDMlLqSojClHPaB+NjlF8uKoS5D/XKLbpUx
+	kny4E1kvnbp16m5+0VOQhkhcnhWQgb6Du/NGIIdmeQOHCKdvvlrOA05p2Uo3fO14
+	P5k2Yr9ODBwZ7rN8QqBnHTcqph+zomQ7MddjrspzhvSYGbSwE07r48pBx1HG1gSi
+	beU0LEQGYwProKrrDmDWZASZAnhJwuImV7tn5tWT50P6ER01FHFMeZKaN425xV6g
+	RZb1xPkldgQjOuAPVaO7HgRzujiYlRz+JISxdvw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7CCFRbPDbjosZsuXNhd5uilkkTFEK0PmWsYEF+1EhoI=:5mhhsBmu1dBsX9jzQPs2Ew1SQs4cLt4IaSKDbbQ1KWE=;
-X-ME-Sender: <xms:1B4ha8WWKV0Jqa0pndDJQxByXgUOBL13Yl4QxxAValirg-E7bHr9Xw>
-    <xme:1B4ha2nPWbRV0qYDFBXam1w9el2tcJQSBmmV3iQUus5QGHALJjXRazXBVHbgOYyiW
-    IOUd3qvPA1KKKgpt8ccbMdE_icLqGp4BIK7U8VQFi8LmMX-AO5EbJc>
-X-ME-Received: <xmr:1B4ha-CbqvHps4cf9zI43Vg6QHQVMgnPz9cUH53fSDwztfKwWbaamindY6GSLiQRCfgZ5g>
-X-ME-Proxy-Cause: dmFkZTEhR2hlW/n44BcoyHr0X2bvfCmu9aNjaqyrgmDt1JMjxDC6wc3G5SDkyaGe/vY1UF
-    lD50sJffzP5Ngl9EHAbKb8+gv193rpZEUU7pLcAlyziuhij1d4JxW2sddTm6eA2gmZbiFl
-    iY45Iuc3YobfMFI9nEA6HuaOpBwQZI6qi3c8psfd/Xba3nvPSxrhldfuVE12ysW7x4/iBx
-    rEaXWuaAkzeIeqSZD62xwhP0PbIR+bs76MCAsNvkyqONM+M2Ihdh0Qwnl+UCxGojakaYJB
-    oeO/KcMrtDC9SEZ8e21OVTRRFQzDcDnLs1/TdPcZ4l60inMF9JQOwGUCzBP6SsMDqWvJsZ
-    EThR+N9n+Y7dqrZHF3UVBgUwucFpa1Mx2Vfc+VzPZBo9N3Vr8dQYt/zgD4RdaQXyHmBegv
-    84NK4bnPThRkiqagZSH4nOXrtB7Yu8VBtxOXE8hf5msPtBmTU+zFvmwzKYrvv0bh1Ilz/f
-    6cTXIqw2hTucc7ICgNbjqtfgyGNBSfWEoOomHG9kzfS2Q7dgJeX5aUXTC9RfNsg5M67if9
-    WvNY/oEorNdWd/iCiurnCiDfHdY/txDYxdZVJZQ3eNl1/JODTswmOA5/Il/lAP8vaR3OeD
-    ZxxGUruGf8hFjvXbiS6rwaYjajG6Pl43eyJTNMkYGIzNuqSLCwxEoes5XsJA
-X-ME-Proxy: <xmx:1B4ha2fnCUgI2TOQ-6JI7I3It3USxqOoVfPNlrTIeuZAYtulJbnkZg>
-    <xmx:1B4ha5KO2CA1a8oI59OY4GOG4-u9roH_8d6opMhCXjZBeerbHSNmwg>
-    <xmx:1B4ha5fLezQE5Yh_bqJbsd2_NoU61gKl4v-X8JFnG-HkgIm7NF2Avg>
-    <xmx:1B4haw0MaA4FRJPcmJGNbWnF_gCFt4eKRV4_nsXGzztghT5fbY8-Ng>
-    <xmx:1B4ha3trct6zTwBN22AwvzBCY9Wwf_-gwDaoE19nzb8r7znZ_KgZwnfv>
+Message-Instance: m=1; h=sha256:Zapf7KnG20+O9Iu/zu6u94/1DSZW/98jAL9vnu5w6Cg=:AbBECcLMvarWUR/A+e82K1WPQNvKXhYoHJiogz/fewA=;
+X-ME-Sender: <xms:1x4ha68IFWdBcKTiR8G5mqN5swMvGPbLiPBquO4jl84Q0IfAqFqiSw>
+    <xme:1x4hawuMqWVQXcvWIHi2X56Wgyy4sy9zHCG-H24PtqmMInpWymJrBO5OUhjeLJr9M
+    V-Xzc3Q4SSxXbdSuhu4bWTr2Wv6xajQd5qwkQNkN3RGmaWTeynB4LA>
+X-ME-Received: <xmr:1x4ha9p4b3XFRQXFnTw0ETAXkTIESfdqsdT89kxXf_HVtPZBiuACXI8KlkFo5t9IGbZWjg>
+X-ME-Proxy-Cause: dmFkZTEPXUlmv/X45mAxxlb9GrUJ0/as37B6Bxq7sxpq+OQIQpDRk0XNBkhwt7Fv7nTBmu
+    CZguMekiYWX75U5hnOHROGwvUhUodhcCA50ol5x/VI5KwQ9iUxF6a7mpAPiBkAgMFjs4SZ
+    vEVXCxifiwmkAx5Vn2OU9c7OByJlNyEmGKe3boLh4XncAh+NBjJJyZ+GhATr7nz2/1ZHPX
+    lxaHG7eHM4SZApPVC8qXIkvmQB1F02pUm1QYpEvbtk/ge0+btlvLyYWprCpbqDbl/wBeiz
+    f47g7E4piL2U0nCbFdNCVcozCEYOzcsbSDPtYLfKr/SCZTavbYeoCFrTLh/pbjlXzf4hnM
+    rbgPIXcDbPesv69wiUoH45ohP+vy9TQ1suwewKJUYah69ruEPQm867iigRm1z0KaNWLy/C
+    ppjRkn1LEcBJa6/OOgr7gcD55RmoT5XEG9srrhyJIG98+5mpGPsVqRX/8+HJPX6+UcuiUs
+    /Xb5o9wpEudi1+chOnWs0RbTbcskvo7ljVUlK1MpLsAsF+awUgdEOdu+2Y3un0mbkV/lX4
+    Tp7I4KQ86lKYmMYZti3DrOkIL6svAmo9PNHiRY/HCZJsSOLRFk6r8gC4igOX4TzhUPp124
+    x/tb4CiN6nrEGbnk7ManVjJMDXuq70t9bRKbtOkHKJs7pTRRDJguIx6Ymqng
+X-ME-Proxy: <xmx:1x4ha9mZ3MMenQ7eqD_UycRUI_PJ_mBKeYrsaBSf78YztyfkQ-0Llw>
+    <xmx:1x4haxz1-IL3Hb94kbJufjax684nxKCc4h5n7MhkizOlkG0XFqh4cw>
+    <xmx:1x4ha1lwn0vfN6i2mjelFR5RA2pfmx09v9LYSjO-rgT7iyLVWX330g>
+    <xmx:1x4ha6d-cw3207bAyAeAzYkAWOep5YfDMZx2-vLS5j3OzdIRlJfBKA>
+    <xmx:1x4ha2Uan1z-7diUPdlvjJqFqMSHVjDPoF1LpxJVMoXI6aY7q0p_qBlC>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 06:04:51 -0500 (EST)
+ 15 Dec 2026 06:04:55 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id b0505065 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 11:04:51 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id e9962e01 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 11:04:54 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Tue, 15 Dec 2026 12:04:37 +0100
-Subject: [PATCH v2 1/9] builtin: add new "objects" command
+Date: Tue, 15 Dec 2026 12:04:38 +0100
+Subject: [PATCH v2 2/9] odb: convert `generate_pack()` bitfields into flags
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,214 +123,355 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-pks-objects-builtin-v2-1-c5b31a759bc2@pks.im>
+Message-Id: <20261215-pks-objects-builtin-v2-2-c5b31a759bc2@pks.im>
 References: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
 In-Reply-To: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
 To: git@vger.kernel.org
 Cc: Toon Claes <toon@iotcl.com>
 X-Mailer: b4 0.15.2
 
-Back when introducing the ref storage extension we also introduced a new
-"refs" command. The intent of that command is to provide a single entry
-point for everything related to references, but also to provide a home
-to new functionality that is required in the context of pluggable ref
-storage.
+A bunch of the options that can be passed to `generate_pack()` are
+defined as bitfield. This is rather uncustomary, as we usually use a
+flags enum for such cases. Besides being out of the ordinary though,
+this also makes it impossible to set those options via `OPT_*()`
+directly because it's not possible to take the address of such a
+bitfield.
 
-We have recently introduced an object storage extension that is the
-counterpart for objects. And same as with "refs" we will over time grow
-functionality required to properly manage pluggable object databases in
-cases where we don't yet provide high-level commands that can work
-generically across different backends:
-
-  - Commands like git-pack-objects(1), git-unpack-objects(1),
-    git-repack(1) and git-prune-packed(1) have lots of options that are
-    highly specific to the "files" backend. There is not really much
-    hope to port them over into a world where a generic backend can
-    support them, and raising an error on every option not supported by
-    a backend is not a good user experience.
-
-  - Functionality is only accessible via other commands and either hard
-    to discover (like `git maintenance run --task=geometric`) or not
-    accessible at all as a standalone operation (like git-fsck(1), which
-    also performs lots of other checks).
-
-  - Some functionality simply does not exist yet, like the ability to
-    migrate between two different object storage formats.
-
-  - Overall, functionality is distributed across probably a dozen
-    different commands in general.
-
-So same as with git-refs(1), introduce a new git-objects(1) command that
-allows us to give a new home for all of the above use cases. This makes
-it obvious where to put new functionality, allows us to consolidate
-existing functionality into a single location, and gives us the ability
-to expose existing functionality so that it can be backend-agnostic.
-
-Note that this is of course only a starting point. It is expected that
-this command will grow subcommands over time.
+Convert these fields into an enum-based flag set and adapt callers
+accordingly. This is not expected to result in a change in behaviour.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- .gitignore                     |  1 +
- Documentation/git-objects.adoc | 31 +++++++++++++++++++++++++++++++
- Documentation/meson.build      |  1 +
- Makefile                       |  1 +
- builtin.h                      |  1 +
- builtin/objects.c              | 22 ++++++++++++++++++++++
- command-list.txt               |  1 +
- git.c                          |  1 +
- meson.build                    |  1 +
- 9 files changed, 60 insertions(+)
+ builtin/send-pack.c |  4 +---
+ bundle.c            |  3 +--
+ odb.h               | 38 +++++++++++++++++++++-----------------
+ odb/source-files.c  | 12 ++++++------
+ send-pack.c         | 16 ++++++++--------
+ send-pack.h         |  7 +++----
+ transport.c         |  3 ++-
+ upload-pack.c       | 25 +++++++++++--------------
+ 8 files changed, 53 insertions(+), 55 deletions(-)
 
-diff --git a/.gitignore b/.gitignore
-index 0209bd16f20..43a6da537db 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -118,6 +118,7 @@
- /git-mv
- /git-name-rev
- /git-notes
-+/git-objects
- /git-p4
- /git-pack-redundant
- /git-pack-objects
-diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
-new file mode 100644
-index 00000000000..23422b5bd24
---- /dev/null
-+++ b/Documentation/git-objects.adoc
-@@ -0,0 +1,31 @@
-+git-objects(1)
-+==============
+diff --git a/builtin/send-pack.c b/builtin/send-pack.c
+index 4e6a45ba30b..d99bb66b870 100644
+--- a/builtin/send-pack.c
++++ b/builtin/send-pack.c
+@@ -173,7 +173,6 @@ int cmd_send_pack(int argc,
+ 	unsigned quiet = 0;
+ 	int push_cert = 0;
+ 	struct string_list push_options = STRING_LIST_INIT_NODUP;
+-	unsigned use_thin_pack = 0;
+ 	unsigned atomic = 0;
+ 	unsigned stateless_rpc = 0;
+ 	int flags;
+@@ -199,7 +198,7 @@ int cmd_send_pack(int argc,
+ 				N_("server-specific"),
+ 				N_("option to transmit")),
+ 		OPT_BOOL(0, "progress", &progress, N_("force progress reporting")),
+-		OPT_BOOL(0, "thin", &use_thin_pack, N_("use thin pack")),
++		OPT_BIT(0, "thin", &args.pack_flags, N_("use thin pack"), ODB_GENERATE_PACK_THIN),
+ 		OPT_BOOL(0, "atomic", &atomic, N_("request atomic transaction on remote side")),
+ 		OPT_BOOL(0, "stateless-rpc", &stateless_rpc, N_("use stateless RPC protocol")),
+ 		OPT_BOOL(0, "stdin", &from_stdin, N_("read refs from stdin")),
+@@ -232,7 +231,6 @@ int cmd_send_pack(int argc,
+ 	args.quiet = quiet;
+ 	args.push_cert = push_cert;
+ 	args.progress = progress;
+-	args.use_thin_pack = use_thin_pack;
+ 	args.atomic = atomic;
+ 	args.stateless_rpc = stateless_rpc;
+ 	args.push_options = push_options.nr ? &push_options : NULL;
+diff --git a/bundle.c b/bundle.c
+index 672051287ff..cb94748120f 100644
+--- a/bundle.c
++++ b/bundle.c
+@@ -339,8 +339,7 @@ static int write_pack_data(int bundle_fd, struct rev_info *revs, int progress)
+ 	int ret = 0;
+ 	int i;
+ 
+-	opts.thin = 1;
+-	opts.ofs_delta = 1;
++	opts.flags = ODB_GENERATE_PACK_THIN | ODB_GENERATE_PACK_OFS_DELTA;
+ 	if (progress)
+ 		opts.progress = ODB_GENERATE_PACK_PROGRESS_VERBOSE;
+ 	if (revs->filter.choice)
+diff --git a/odb.h b/odb.h
+index 857637f9805..72d322b3b2f 100644
+--- a/odb.h
++++ b/odb.h
+@@ -654,6 +654,26 @@ int odb_write_object_stream(struct object_database *odb,
+ 			    struct odb_stream *stream,
+ 			    struct object_id *oid);
+ 
++enum odb_generate_pack_flags {
++	/* Allow the pack to contain deltas against unpacked objects. */
++	ODB_GENERATE_PACK_THIN = (1 << 0),
 +
-+NAME
-+----
-+git-objects - Low-level access to objects
++	/* Use offset deltas instead of reference deltas. */
++	ODB_GENERATE_PACK_OFS_DELTA = (1 << 1),
 +
++	/* Include unasked-for annotated tags of packed objects. */
++	ODB_GENERATE_PACK_INCLUDE_TAG = (1 << 2),
 +
-+SYNOPSIS
-+--------
-+[synopsis]
-+git objects
++	/* The generated pack is destined for a shallow consumer. */
++	ODB_GENERATE_PACK_SHALLOW = (1 << 3),
 +
-+DESCRIPTION
-+-----------
++	/* Allow objects that may be missing due to a promisor remote. */
++	ODB_GENERATE_PACK_MISSING_ALLOW_PROMISOR = (1 << 4),
 +
-+This command provides low-level access to objects.
++	/* Do not use bitmap indices when computing reachability. */
++	ODB_GENERATE_PACK_DISABLE_BITMAPS = (1 << 5),
++};
 +
-+COMMANDS
-+--------
-+
-+No commands are supported yet.
-+
-+OPTIONS
-+-------
-+
-+No options are supported yet.
-+
-+GIT
-+---
-+Part of the linkgit:git[1] suite
-diff --git a/Documentation/meson.build b/Documentation/meson.build
-index c7469df1f84..9d5b573db59 100644
---- a/Documentation/meson.build
-+++ b/Documentation/meson.build
-@@ -98,6 +98,7 @@ manpages = {
-   'git-mv.adoc' : 1,
-   'git-name-rev.adoc' : 1,
-   'git-notes.adoc' : 1,
-+  'git-objects.adoc' : 1,
-   'git-p4.adoc' : 1,
-   'git-pack-objects.adoc' : 1,
-   'git-pack-refs.adoc' : 1,
-diff --git a/Makefile b/Makefile
-index 4c84eea6e2e..14197f564f5 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1467,6 +1467,7 @@ BUILTIN_OBJS += builtin/multi-pack-index.o
- BUILTIN_OBJS += builtin/mv.o
- BUILTIN_OBJS += builtin/name-rev.o
- BUILTIN_OBJS += builtin/notes.o
-+BUILTIN_OBJS += builtin/objects.o
- BUILTIN_OBJS += builtin/pack-objects.o
- ifndef WITH_BREAKING_CHANGES
- BUILTIN_OBJS += builtin/pack-redundant.o
-diff --git a/builtin.h b/builtin.h
-index 4e47a4ebd30..954c0f93f76 100644
---- a/builtin.h
-+++ b/builtin.h
-@@ -224,6 +224,7 @@ int cmd_multi_pack_index(int argc, const char **argv, const char *prefix, struct
- int cmd_mv(int argc, const char **argv, const char *prefix, struct repository *repo);
- int cmd_name_rev(int argc, const char **argv, const char *prefix, struct repository *repo);
- int cmd_notes(int argc, const char **argv, const char *prefix, struct repository *repo);
-+int cmd_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
- int cmd_pack_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
- int cmd_pack_redundant(int argc, const char **argv, const char *prefix, struct repository *repo);
- int cmd_patch_id(int argc, const char **argv, const char *prefix, struct repository *repo);
-diff --git a/builtin/objects.c b/builtin/objects.c
-new file mode 100644
-index 00000000000..2af0f65dacc
---- /dev/null
-+++ b/builtin/objects.c
-@@ -0,0 +1,22 @@
-+#include "builtin.h"
-+#include "parse-options.h"
-+
-+int cmd_objects(int argc,
-+		const char **argv,
-+		const char *prefix,
-+		struct repository *repo UNUSED)
-+{
-+	const char * const objects_usage[] = {
-+		N_("git objects"),
-+		NULL,
-+	};
-+	struct option opts[] = {
-+		OPT_END(),
-+	};
-+
-+	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
-+	if (argc)
-+		usage(_("too many arguments"));
-+
-+	return 0;
-+}
-diff --git a/command-list.txt b/command-list.txt
-index bc361aac8c1..9101659fe28 100644
---- a/command-list.txt
-+++ b/command-list.txt
-@@ -147,6 +147,7 @@ git-multi-pack-index                    plumbingmanipulators
- git-mv                                  mainporcelain           worktree
- git-name-rev                            plumbinginterrogators
- git-notes                               mainporcelain
-+git-objects                             ancillarymanipulators           complete
- git-p4                                  foreignscminterface
- git-pack-objects                        plumbingmanipulators
- git-pack-redundant                      plumbinginterrogators
-diff --git a/git.c b/git.c
-index 2d27ad4175b..29ea07b02a2 100644
---- a/git.c
-+++ b/git.c
-@@ -621,6 +621,7 @@ static struct cmd_struct commands[] = {
- 	{ "mv", cmd_mv, RUN_SETUP | NEED_WORK_TREE },
- 	{ "name-rev", cmd_name_rev, RUN_SETUP },
- 	{ "notes", cmd_notes, RUN_SETUP },
-+	{ "objects", cmd_objects, RUN_SETUP },
- 	{ "pack-objects", cmd_pack_objects, RUN_SETUP },
- #ifndef WITH_BREAKING_CHANGES
- 	{ "pack-redundant", cmd_pack_redundant, RUN_SETUP | NO_PARSEOPT | DEPRECATED },
-diff --git a/meson.build b/meson.build
-index b5ac4403c83..6e905349d4d 100644
---- a/meson.build
-+++ b/meson.build
-@@ -678,6 +678,7 @@ builtin_sources = [
-   'builtin/mv.c',
-   'builtin/name-rev.c',
-   'builtin/notes.c',
-+  'builtin/objects.c',
-   'builtin/pack-objects.c',
-   'builtin/pack-refs.c',
-   'builtin/patch-id.c',
+ /*
+  * Options for generating a packfile via `odb_generate_pack()`.
+  */
+@@ -730,23 +750,7 @@ struct odb_generate_pack_options {
+ 		ODB_GENERATE_PACK_PROGRESS_VERBOSE,
+ 	} progress;
+ 
+-	/* Allow the pack to contain deltas against unpacked objects. */
+-	unsigned thin:1;
+-
+-	/* Use offset deltas instead of reference deltas. */
+-	unsigned ofs_delta:1;
+-
+-	/* Include unasked-for annotated tags of packed objects. */
+-	unsigned include_tag:1;
+-
+-	/* The generated pack is destined for a shallow consumer. */
+-	unsigned shallow:1;
+-
+-	/* Allow objects that may be missing due to a promisor remote. */
+-	unsigned missing_allow_promisor:1;
+-
+-	/* Do not use bitmap indices when computing reachability. */
+-	unsigned disable_bitmaps:1;
++	enum odb_generate_pack_flags flags;
+ };
+ 
+ #define ODB_GENERATE_PACK_OPTIONS_INIT { \
+diff --git a/odb/source-files.c b/odb/source-files.c
+index e2b7b3e334b..8b1df3e559f 100644
+--- a/odb/source-files.c
++++ b/odb/source-files.c
+@@ -1153,17 +1153,17 @@ static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
+ 	strvec_push(&cp->args, "pack-objects");
+ 	strvec_push(&cp->args, "--revs");
+ 	strvec_push(&cp->args, "--stdout");
+-	if (opts->thin)
++	if (opts->flags & ODB_GENERATE_PACK_THIN)
+ 		strvec_push(&cp->args, "--thin");
+-	if (opts->shallow)
++	if (opts->flags & ODB_GENERATE_PACK_SHALLOW)
+ 		strvec_push(&cp->args, "--shallow");
+-	if (opts->ofs_delta)
++	if (opts->flags & ODB_GENERATE_PACK_OFS_DELTA)
+ 		strvec_push(&cp->args, "--delta-base-offset");
+-	if (opts->include_tag)
++	if (opts->flags & ODB_GENERATE_PACK_INCLUDE_TAG)
+ 		strvec_push(&cp->args, "--include-tag");
+-	if (opts->missing_allow_promisor)
++	if (opts->flags & ODB_GENERATE_PACK_MISSING_ALLOW_PROMISOR)
+ 		strvec_push(&cp->args, "--missing=allow-promisor");
+-	if (opts->disable_bitmaps)
++	if (opts->flags & ODB_GENERATE_PACK_DISABLE_BITMAPS)
+ 		strvec_push(&cp->args, "--no-use-bitmap-index");
+ 	switch (opts->progress) {
+ 	case ODB_GENERATE_PACK_PROGRESS_NONE:
+diff --git a/send-pack.c b/send-pack.c
+index f20460fbf48..bf006a37f57 100644
+--- a/send-pack.c
++++ b/send-pack.c
+@@ -69,12 +69,11 @@ static int pack_objects(struct repository *r,
+ 
+ 	trace2_region_enter("send_pack", "pack_objects", r);
+ 
+-	opts.thin = args->use_thin_pack;
+-	opts.ofs_delta = args->use_ofs_delta;
++	opts.flags = args->pack_flags;
+ 	if (args->progress)
+ 		opts.progress = ODB_GENERATE_PACK_PROGRESS_VERBOSE;
+-	opts.shallow = is_repository_shallow(r);
+-	opts.disable_bitmaps = args->disable_bitmaps;
++	if (is_repository_shallow(r))
++		opts.flags |= ODB_GENERATE_PACK_SHALLOW;
+ 
+ 	/*
+ 	 * The pack is either written directly to the remote's descriptor, or,
+@@ -523,8 +522,9 @@ int send_pack(struct repository *r,
+ 		trace2_region_leave("send_pack", "push_negotiate", r);
+ 	}
+ 
+-	if (!repo_config_get_bool(r, "push.usebitmaps", &use_bitmaps))
+-		args->disable_bitmaps = !use_bitmaps;
++	if (!repo_config_get_bool(r, "push.usebitmaps", &use_bitmaps) &&
++	    !use_bitmaps)
++		args->pack_flags |= ODB_GENERATE_PACK_DISABLE_BITMAPS;
+ 
+ 	repo_config_get_bool(r, "transfer.advertisesid", &advertise_sid);
+ 
+@@ -536,7 +536,7 @@ int send_pack(struct repository *r,
+ 	if (server_supports("delete-refs"))
+ 		allow_deleting_refs = 1;
+ 	if (server_supports("ofs-delta"))
+-		args->use_ofs_delta = 1;
++		args->pack_flags |= ODB_GENERATE_PACK_OFS_DELTA;
+ 	if (server_supports("side-band-64k"))
+ 		use_sideband = 1;
+ 	if (server_supports("quiet"))
+@@ -546,7 +546,7 @@ int send_pack(struct repository *r,
+ 	if (!server_supports("session-id"))
+ 		advertise_sid = 0;
+ 	if (server_supports("no-thin"))
+-		args->use_thin_pack = 0;
++		args->pack_flags &= ~ODB_GENERATE_PACK_THIN;
+ 	if (server_supports("atomic"))
+ 		atomic_supported = 1;
+ 	if (server_supports("push-options"))
+diff --git a/send-pack.h b/send-pack.h
+index 13850c98bb0..5bff2eca755 100644
+--- a/send-pack.h
++++ b/send-pack.h
+@@ -1,6 +1,7 @@
+ #ifndef SEND_PACK_H
+ #define SEND_PACK_H
+ 
++#include "odb.h"
+ #include "string-list.h"
+ 
+ struct child_process;
+@@ -20,20 +21,18 @@ struct send_pack_args {
+ 	const char *url;
+ 	const struct string_list *negotiation_include;
+ 	const struct string_list *negotiation_restrict;
++	enum odb_generate_pack_flags pack_flags;
+ 	unsigned verbose:1,
+ 		quiet:1,
+ 		porcelain:1,
+ 		progress:1,
+ 		send_mirror:1,
+ 		force_update:1,
+-		use_thin_pack:1,
+-		use_ofs_delta:1,
+ 		dry_run:1,
+ 		/* One of the SEND_PACK_PUSH_CERT_* constants. */
+ 		push_cert:2,
+ 		stateless_rpc:1,
+-		atomic:1,
+-		disable_bitmaps:1;
++		atomic:1;
+ 	const struct string_list *push_options;
+ };
+ 
+diff --git a/transport.c b/transport.c
+index 4491443b28f..7385e2c4258 100644
+--- a/transport.c
++++ b/transport.c
+@@ -957,7 +957,8 @@ static int git_transport_push(struct transport *transport, struct ref *remote_re
+ 	memset(&args, 0, sizeof(args));
+ 	args.send_mirror = !!(flags & TRANSPORT_PUSH_MIRROR);
+ 	args.force_update = !!(flags & TRANSPORT_PUSH_FORCE);
+-	args.use_thin_pack = data->options.thin;
++	if (data->options.thin)
++		args.pack_flags |= ODB_GENERATE_PACK_THIN;
+ 	args.verbose = (transport->verbose > 0);
+ 	args.quiet = (transport->verbose < 0);
+ 	args.progress = transport->progress;
+diff --git a/upload-pack.c b/upload-pack.c
+index 11a8073f116..ee7a0545505 100644
+--- a/upload-pack.c
++++ b/upload-pack.c
+@@ -101,6 +101,7 @@ struct upload_pack_data {
+ 
+ 	struct packet_writer writer;
+ 
++	enum odb_generate_pack_flags pack_flags;
+ 	char *pack_objects_hook;
+ 
+ 	unsigned stateless_rpc : 1;				/* v0 only */
+@@ -108,10 +109,7 @@ struct upload_pack_data {
+ 	unsigned daemon_mode : 1;				/* v0 only */
+ 	unsigned filter_capability_requested : 1;		/* v0 only */
+ 
+-	unsigned use_thin_pack : 1;
+-	unsigned use_ofs_delta : 1;
+ 	unsigned no_progress : 1;
+-	unsigned use_include_tag : 1;
+ 	unsigned wait_for_done : 1;
+ 	unsigned allow_filter : 1;
+ 	unsigned allow_filter_fallback : 1;
+@@ -311,9 +309,10 @@ static void create_pack_file(struct upload_pack_data *pack_data,
+ 	ssize_t sz;
+ 	int i;
+ 
++	opts.flags = pack_data->pack_flags;
+ 	if (pack_data->shallow_nr) {
+ 		for_each_commit_graft(append_one_shallow, &opts.shallows);
+-		opts.shallow = 1;
++		opts.flags |= ODB_GENERATE_PACK_SHALLOW;
+ 	}
+ 	for (i = 0; i < pack_data->want_obj.nr; i++)
+ 		oid_array_append(&opts.wants,
+@@ -325,12 +324,10 @@ static void create_pack_file(struct upload_pack_data *pack_data,
+ 		oid_array_append(&opts.haves,
+ 				 &pack_data->extra_edge_obj.objects[i].item->oid);
+ 
+-	opts.thin = pack_data->use_thin_pack;
+ 	if (!pack_data->no_progress)
+ 		opts.progress = ODB_GENERATE_PACK_PROGRESS_STANDARD;
+-	opts.ofs_delta = pack_data->use_ofs_delta;
+-	opts.include_tag = pack_data->use_include_tag;
+-	opts.missing_allow_promisor = repo_has_accepted_promisor_remote(the_repository);
++	if (repo_has_accepted_promisor_remote(the_repository))
++		opts.flags |= ODB_GENERATE_PACK_MISSING_ALLOW_PROMISOR;
+ 	if (pack_data->filter_options.choice)
+ 		opts.filter_spec = expand_list_objects_filter_spec(&pack_data->filter_options);
+ 	opts.uri_protocols = uri_protocols;
+@@ -1096,9 +1093,9 @@ static void receive_needs(struct upload_pack_data *data,
+ 		if (parse_feature_request(features, "no-done"))
+ 			data->no_done = 1;
+ 		if (parse_feature_request(features, "thin-pack"))
+-			data->use_thin_pack = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_THIN;
+ 		if (parse_feature_request(features, "ofs-delta"))
+-			data->use_ofs_delta = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_OFS_DELTA;
+ 		if (parse_feature_request(features, "side-band-64k"))
+ 			data->use_sideband = LARGE_PACKET_MAX;
+ 		else if (parse_feature_request(features, "side-band"))
+@@ -1106,7 +1103,7 @@ static void receive_needs(struct upload_pack_data *data,
+ 		if (parse_feature_request(features, "no-progress"))
+ 			data->no_progress = 1;
+ 		if (parse_feature_request(features, "include-tag"))
+-			data->use_include_tag = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_INCLUDE_TAG;
+ 		if (data->allow_filter &&
+ 		    parse_feature_request(features, "filter"))
+ 			data->filter_capability_requested = 1;
+@@ -1631,11 +1628,11 @@ static void process_args(struct packet_reader *request,
+ 
+ 		/* process args like thin-pack */
+ 		if (!strcmp(arg, "thin-pack")) {
+-			data->use_thin_pack = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_THIN;
+ 			continue;
+ 		}
+ 		if (!strcmp(arg, "ofs-delta")) {
+-			data->use_ofs_delta = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_OFS_DELTA;
+ 			continue;
+ 		}
+ 		if (!strcmp(arg, "no-progress")) {
+@@ -1643,7 +1640,7 @@ static void process_args(struct packet_reader *request,
+ 			continue;
+ 		}
+ 		if (!strcmp(arg, "include-tag")) {
+-			data->use_include_tag = 1;
++			data->pack_flags |= ODB_GENERATE_PACK_INCLUDE_TAG;
+ 			continue;
+ 		}
+ 		if (!strcmp(arg, "done")) {
 
 -- 
 2.98.0.rc2.307.g244b56dba8.dirty
