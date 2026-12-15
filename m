@@ -1,100 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797327321;
-	b=3i1KFeU6dj4ftpp2881rfWU1cXPDwkedAeOO80hBjsLiUzNPMAH56MzTm1sNpl5focKD
-	 C0moesGSAc3Za/MPFHq74miDi9X0TO5LD4eppEDj+pjv3WI4MfDL6huPBGHMibtX/InxR
-	 46xsSqwjKdQ2vyW8Fa1YmIDP05KRTanEzR8olRCLxTGMzYFNrQYTtaJhMlCLFQYc8d2ff
-	 fcxmbAuUpNsmuLymvm4CcGnto1yzEBDNgfTV6F3CAXyxj6IrPu5Ge/qpUtD/8Cj4YAiyD
-	 19bbNcDGFqhfOXj0t+t/QtUx8/afjNTjU8bSljD+VtxUnBWQvFrB8aWEwMcGM/5oM7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ntu3yHLgP6lBVo2BGmbaghvlAvFjmi1cnostW27JQF0=;
-	b=yZS54mY4HVEsu8Ai4wYO0F5x0zBzBhAd77GdkSzwvZTHf3wtCMZHPvjF6oP6Zz6sna4e
-	 Vu0sMzllJKaoiL/Mv+cVEHn4C7jTg7GRF9XUDR0y0X+zxWU+QTG+7JtbZ5aCX6P8mN4vT
-	 yg2pueBVFcJh76pZYgir196JS9J+eXQZn8fCdYbcTRsZVJTQEU8lw/28LuDYyzglwv978
-	 SG8DVzgDi10ZwZEbbxZJz3lfuRiFTlewuX60LM2p/DOvDtBfKph5f00pD2yUA9SE11/MT
-	 TB9VZSzcSkIYKdgtBgBEib/c3AlRgtYVW6LbgOAExJsdt1QnY+x0iksWZKIMNL0HMtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zxH/dxKx";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797327571;
+	b=qnZKvuM9e54r2viIFmBHZS7cWCX8v5h9SSBar96pmNkl2zh2O+BS2fYpbtQS45+0w+ZD
+	 PBbwztrmeby8FodjjMBFFqrevvtE7bndN7BQDQYKkFd+rg9THdo9W/97Ixak1riyNmYUC
+	 K1l3Kf3i7DP2W+xYWLQjc7bkZeDFc3H+WU5+ImLplIPilGZ/6JKZvbCdT0VutJA5XS7T8
+	 8WECoE4BFXHmM6wVYczvHBBHjq7kLtHzw4j/DnX3yutcS/O/nFFa+qev86KHjF5RHoC7q
+	 MpauPu4V66Dz4I66e+8HnX9gkLHoOtjYN6GjDEYz+p5b6uCOVg/kctuA17wBYlhuszw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327571;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GTvvdhx2g6q3y/JcRp7Xs5w8d4lbZaCSXQKmIC3JNwk=;
+	b=bMdQtlHViyps02/uj17+NkECWlvSDL1zSsUVWMuLvQc5080A1y8SL4Y7TY+7JstyF16I
+	 U7LSkGB8Y9baLhpZjbHfd5B1yBnFI2vrudctGczq2vt8kXY+14CkSiHUJQ2jMPyAjFBqm
+	 EFGPs5eRc+XShoZz3QA65vGfUXtgL79ujWORSOmoD1/7Zax8E25I2nCiERx+4mv/b/nxO
+	 WhHV+y2EzqmDWf4KYT+Au4AskPIEV/983KI8kTXOhLRFYi/NSFnwX3UfWMgI5q5sa7Vc+
+	 K3ZAyksJkyZ5ll8bYBmn0J7nyOwEwV9zWV4hJVPxIxuWgoVW2gU7qoa+647zQnvPvww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="hEKT/5zk";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zzEHg1ZY;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDA2606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDA2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67A6606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C67A6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxH/dxKx
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5588e01920so161431266b.0
-        for <git@vger.kernel.org>; Tue, 15 Dec 2026 01:35:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797327319; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S+cUDQX06OBRj3vNRV2uoOr4A7VA93MFoP0xoWMMnOPEoHmOCddLhx/45i9KjVhEkX
-         aqmq0kjdzngBY5+lIPyywLX8r1BU2sWdC/ydrzVl8Ml/baVGO3sVR/nTgl68dOal9gEU
-         fIpaobT172YC+yS2uBG8iTdS/L16+fsTRFNeSbKRmtb+Z/hLMpe+KL6ijYKTKXL6kR47
-         3dFBeyBnZpFPCqhCY6mM9V8UHXVk4Tv4oNjLdthZJ9fwkMfnbRSIuYNXNA1ymFPPWPFO
-         hv2Qnn/TIp7beHTB5D66SYjGx8K1VumLEvsaR7bbcqxm7v1Cpv7pmxH0AQb9X27arZIE
-         I2bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ntu3yHLgP6lBVo2BGmbaghvlAvFjmi1cnostW27JQF0=;
-        fh=Q3JJxbDNGDVAZjMJ/Aj/st843NCd8XzNyvTNWLF2Oy0=;
-        b=VEfiaToztSHfiTxPsnBpMRRsP4xKLBcLnVsdeaOLd1DNl9r/roQPtFbCiT+5yIADFG
-         wQojS2lwC3IvEHMtTGttgGAaxOVxFFBlbxCu+/W2sMVIQtEybEs+y4ClsJkjQL8aRRma
-         bY0u6cf6/FzW52QsBqkUX2kC3g0vd9mbdxPwMU9qQ6KJfLcK7XhKPplKK9E+ywpPCPur
-         Y2IX+vdL1BpyzneMW8fAEERAr/quP04x1fFKPFoRfA8qpSYSMA2BTk/K5hOFYYWuq/A2
-         bKvyEcJrHW9buljsOBOZ+4jKZDeper35PyvYUJFsN5cHaZHvTsPDencabTjNYG26PRTk
-         oCsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797327319; x=1797932119; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ntu3yHLgP6lBVo2BGmbaghvlAvFjmi1cnostW27JQF0=;
-        b=zxH/dxKx2rmU6tIXPN3rfRV0bfLgLNohMHWjlRgI1BHSP79oVZicfQNY8haryW7rHP
-         Z/Kycu5UL39TNj/7UkVC+l/udbrYPcU29wrwzboVD1UgbtxoKaqAtVsubilYL8jbvvcI
-         c/IFaagOf3mKBoFd8pn2AI7XI4Mlg8llIVuosHmwioaJpHbOd6d9DYO+UHowe3lgPCEC
-         HrP+gqCwUiwJwETM5/bcHUb+QrnHezU1mrou2PSFFhCHAGVo0uyhrm0EyyfnQDjSaVg5
-         Y+zy1JWUZxetlHgRiRCiZw5jJ46zpZ5S9H91TTJl73YG6B4vnRtGajsCk/vn28yS/EL2
-         B8NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797327319; x=1797932119;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ntu3yHLgP6lBVo2BGmbaghvlAvFjmi1cnostW27JQF0=;
-        b=xxUVYvzf/fWvqDcKYwE0bKRRDIBkWsXFt68ug58KFKhhkSBYLCpvFkywHW700fiXlM
-         +bS9sTCw3kFap50+bD6mnsy0PB1mIoL06HVVswu0sP5lkJvOIuH1dDcd+oG/xj4pmdAw
-         LNaFQbVuSjjkShtykWB1yp4FsBG4fGjPdugC4DZuETLPi7YV6zkjba5/O2qikisYlSjW
-         ARm0aIbroCj9jnTTS5h4zICmZobODH7ySKmwvN15R2TWFkcWKkT4tZf979oPLSsVzjdu
-         GyiaaNck1FbPYLIqpCKixA+YAnulFvblCLITc20Id/uPSy8ZkFlyScKCEh14Lm9+uFQc
-         il1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHWjvILvd82Vihp6xwR20w1BhuLDyIaPRx4gIvb4AzLaMXygiteVejpte02QkjDuQPYkNc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmZ2WTrT7Dt/YGzdZqd7LX8utjR9QIIY8wGT+7nKdyG7gvWUM9
-	5wyWFKwblVcrPObhWLDoNchDrPWnJ0hM0L+eh6/E+zuN8CxEgjmnPa/PDG8Vy3co8R6FEBTS9gD
-	qFedkLZHqDmVcDTCVonyGlch1LHWEDPcEgj4U
-X-Gm-Gg: AZFdTZcN4c/apsn9J0/N8g5cD1pC2V4fuKin/D3eEMI7K+ie2+vcBuSNVgItG0S3Xab
-	Ip78K6JT2AKuMw087kh3jiVtibAC+7MYzULE+lgcxRnQGFX/BizfUbI3UjomIngwYmAKGOJfxam
-	eqPLri7Sl+XQk5l6z855btmdEIboJwRLRoMHNBTrY40OklMCOeMDOUw09ZU6/ayua4PG5lmaeE8
-	MJQzgBrWm5yztcI7ZkeZr6kHrWzPBr14G7gugVriLu3mCfCP2RYyfftfC2/NAdVbIq0hH4mgt8y
-	OGt+UN2ksz11wRnnM8NHFi748aUBnQE5E9Tre6b+6MSS4JNdGErmMry2GF91AnnMBQN5Qtn0JyY
-	fBOgge1SjdBXkYc2HstnK7Y79Ytm87Uy1QmHh
-X-Received: by 2002:a17:906:7955:b0:c55:1e95:d68 with SMTP id
- a640c23a62f3a-c564b442bd7mr144134966b.23.1797327318937; Tue, 15 Dec 2026
- 01:35:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=hEKT/5zk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zzEHg1ZY
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id E2FC2EC0188
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:39:29 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 04:39:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797327569; x=1797413969; bh=GTvvdhx2g6
+	q3y/JcRp7Xs5w8d4lbZaCSXQKmIC3JNwk=; b=hEKT/5zkIcbz0Msjk3vxVZMue2
+	i/GeOl++lrYkDDpIS24V9Nb3l19hRugwlOIQOg4wbjxI0wp7+dAVWwLCYlUgYCVc
+	ZCMyXIoNSowUB2QTSqEoC7SgSDt77+z1fI4/AF1Ssqxg8UGiktA988OeRkkkeNrc
+	DRRBQPzfIcDqfyyZBLNDyJeqw0B76ThDvJ+GHpem39TuxXYTrBcECzrDug82alKb
+	7sCRf6G21ChXyqXnomc0aiblwXFq2xI37CjHsfHDQ3GN6RwK9qiqaaiLHxGKHrbw
+	6yCxxJurhix2dmsL/YTnPscns4glxxLH5sN7mNXtq5fYzwK0OiwI35tAq4qg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797327569; x=1797413969; bh=GTvvdhx2g6q3y/JcRp7Xs5w8d4lbZaCSXQK
+	mIC3JNwk=; b=zzEHg1ZYwZ3Sx+GjcbzhXWQfR8/R+OBB3z5YyL8hx+R53KX/BXq
+	sMsekKUfJT/TU5OFLwhhnYQpTrh0LeVna1kRiBqJg1CPtMG4nnWMA+7GyO8UY7T+
+	v56bdyV2wI0nQsRMMoXJCOyepcrDUvK+/wGaVPmbSUG1C3DYSj+VpUA18JSCMEhN
+	3/IL2Vygky+Z3vfrqkczmsG7xY7zg7kdwGzboCnsDRQH28Wqyxu46KIi9BoqFWqt
+	l3kimWKYC6M+JEIA3zIVRi1TG8rVZq9zkggMGF/OKYojSK4NSRfsSFdvmQZvEaOz
+	zlZBBlXecl2goOJWcEzb4TLzzgczPoBT4pg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797327569; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:TOg/wuhVNS877+sjoP7WIRaKdURfpc8nVpvVbypU+uE1DZJ
+	cVOHiolV0wBA1FvdJu3+3fvj51pBFRMOhPYX8GKpHRqGvQILm77d3d2kDlaA5JDY
+	cbGFXb6wjoycQNo2hkr6+1/srU6pNqLcxhVo7zgIBrXfsSU2TRBPuQ9zKug9pjww
+	reH2jjluaZ+5QGIOxQ3WEQN/5AXWE4k94Jzu7H5Qyn6Gt/BxGoMhca1Ro1YaD69m
+	yckFGPDFmaGc8EL7zNHhuzL5sv7hyzSSmlcf5+elDdrGiXdKkhJx0efk9EeCTUH4
+	jX+RZ+4G/E5zGwA133FpiNTqVcSDpq5LEqiaW3g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SHu1qeiGTZ5KWvZSd9hC+Zis+QHScJdDoNT7i7BPB3o=:Jeu6ZYnBYslO2sWJFLYdN4p/W8g4VOITb+gpDVFRWac=;
+X-ME-Sender: <xms:0Qoha0maAA8C1IdrGjWpwmnAXYJFNrBHKmnC_ufdx9vTS9NaQ8YQWg>
+    <xme:0Qoha7Q-_Sj6JCJ__wlMdGU0peJkR1_9rbk9I5IyDE3j6mI_aZturqn8tQyIKJ_ye
+    bMtjj_nkDMsyoSYktwb4tku8m6Qruq_n1QSIc02jocEm-yzagoQIXsh>
+X-ME-Received: <xmr:0QohawBzlxR7VCGAFyROW9xdIBy1T5hbj0kPBM35Lu9ct4CJOIJtO_2S4HKd5vDUJ_sZgw>
+X-ME-Proxy-Cause: dmFkZTESMbT/VsjNdz6Fd6CwF8grwLKSUU23flXQHEBPaKDdxAMqcnlQGEGWxGcCcwxxpf
+    64S5KFZIIs7Q7kHK7xqI2+qfUFIY+TDW3LXDz/hiAghQhYtMroECWuVt5yzNmWMj6o+/s6
+    33OrHn741obBqC2VgScYeEhdp+yy+l3cfaDn17XS4g1eDY+KTrCDcLUch26H6FuCP1VsDh
+    A4MOwNyBtG1501a5lPnnxOQN3uY+OCULCvqIFhoskAtYrvMZ9pitZZ+0e4bwqZtyKHgLc+
+    sWwlHTey1DerEvJ8pP4VzdYNI9cGQlOFa+jcfctdfijCEAdJmMKv2RA0r92cnFX+OkDvYv
+    6X5YL+OmL/9ao1u1vtNhoflU45Ylczcyf+SnyGe4fI70p1Rr6qkBuqpFGn3N9nK0G3R90h
+    lPeSwJAZ0MHkV0UqxkNx2rTqhqV86c4VMIbZCl4IdJFH0OG4nB6fqJ196Dv6vgCV7YJdPz
+    0VdzDOmoBIoGvECNgaGIj+GjVDeCLiRDXH4FTEvjyZS+zU1aEHupBGursMmhFLJVvrFjcU
+    WZelqgt4WZerYvrMPA8pvTkH8pfI5u7uc3PtNCmStDmEtcqG3ZGHnXapm1vWHkdDqr/ZG0
+    fScEzJLZ8Ufx1WWJaaeyZJ2uOLCA2Xl1BYY8vbqaES8yFeBv3xHHhMyIAu6g
+X-ME-Proxy: <xmx:0Qoha6R6mMKIytwMCe3avJ4RrXEidQij9jAD1rMSSOvSgdKvUvqLaQ>
+    <xmx:0Qoha2oLrYqZSp1P7LyNEsuin_r1lBmypqx6xr7lc5X1MMhU8vatIA>
+    <xmx:0Qoha0yZOAANtmk_r7lM8FBo_DYGXwQutIZkglO1Ts6wbHnw5MEj7g>
+    <xmx:0QohazKXtpl_W0vwHLWV8iHIEZcLNNZr-WP8S1zZEiLAl0aN600csw>
+    <xmx:0Qoha_TRdM0vsVGxHFVPxwiyTryMfnbEOnh2wjr9L8oC9jxVzRZd4y9b>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 04:39:28 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id f0eedf36 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 09:39:27 +0000 (UTC)
+Date: Tue, 15 Dec 2026 10:39:22 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Lockyer via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Daniel Lockyer <hi@daniellockyer.com>
+Subject: Re: [PATCH] pack-bitmap: drop redundant offset_to_pack_pos() in
+ try_partial_reuse()
+Message-ID: <ayEKykU8ULiShSFR@pks.im>
+References: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,66 +123,56 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com> <CALnO6CCv6vUGnPYjtW0N_i4E9dCewmBDy59cred7kzdfb=Nu9w@mail.gmail.com>
-In-Reply-To: <CALnO6CCv6vUGnPYjtW0N_i4E9dCewmBDy59cred7kzdfb=Nu9w@mail.gmail.com>
-From: Harald Nordgren <haraldnordgren@gmail.com>
-Date: Tue, 15 Dec 2026 10:34:42 +0100
-X-Gm-Features: Aa3M54pbg-3yJEoBNJ5MjNgER_3ITpuzcZQ30x-pKXBvOR3cVsgOlRjBvKQlwlc
-Message-ID: <CAHwyqnW0Atn6m+xm_KA=Cc32BNdDQ7P356YHRQqiJSwmww5umg@mail.gmail.com>
-Subject: Re: [PATCH] history: squash a branch whose base has moved on
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
-	Phillip Wood <phillip.wood123@gmail.com>, Patrick Steinhardt <ps@pks.im>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <pull.2369.git.1797325427693.gitgitgadget@gmail.com>
 
-> I don't know that I understand why we use --ancestry-path,
-> though (see below) the <base>..<tip> special-casing might have
-> something to do with it? I see Patrick suggested that in the original
-> discussion to avoid commits not descended from <base>, which leads
-> directly to the feedback I gave, I suppose.
->
-> > Treat <base> as the commit where <tip> forked from it, so that both
-> > spellings squash the same commits.
->
-> This part I'm not following so much: are you saying that, given
-> "origin..HEAD" (for example), we should resolve that to the merge-base
-> version instead?
+On Tue, Dec 15, 2026 at 09:03:47AM +0000, Daniel Lockyer via GitGitGadget wrote:
+> From: Daniel Lockyer <hi@daniellockyer.com>
+> 
+> Since 519e17ff75 (pack-bitmap: prepare to mark objects from multiple
+> packs for reuse, 2023-12-14), try_partial_reuse() calls
+> offset_to_pack_pos() on the delta base unconditionally, ignoring its
+> return value, before branching on bitmap_is_midx():
+> 
+>   - In the MIDX case, base_pos is never read; the base is located via
+>     midx_pair_to_pack_pos() instead.
+> 
+>   - In the single-pack case, the same call is immediately repeated
+>     with its return value checked.
+> 
+> This appears to be a leftover from splitting the original checked
+> call into the two branches.
 
---ancestry-path is there so that a range starting at a merge folds
-only the merge and what comes after it, and leaves the commits of the
-merged branch alone. And yes, "origin..HEAD" is now treated like the
-merge-base version. My idea for v2 is to say both in the commit
-message and to add a test for the merge case.
+Indeed.
 
-> I'd be happy to learn what I'm missing! Maybe our implementation is
-> pretty close to the bullets I described above already, in which case
-> with the bugfix + some doc changes we're in better shape. But right
-> now it seems like we're doing a lot of work to treat <base> specially,
-> when I think we should either
->
-> =E2=80=A2 Let folks use (some parts of) the revision range machinery to
-> specify the set of commits however they want, and let Git figure out
-> the what the bottom + parent of new commit is, or
-> =E2=80=A2 Make the interface more explicit, like "git history squash <bas=
-e>
-> <tip>" or something.
+> The call's only side effects are lazily loading the pack's reverse
+> index, which load_reverse_index() has already done for every relevant
+> pack before try_partial_reuse() is reached, and emitting "bad offset
+> for revindex" on a corrupt base offset, which the slow path reports
+> in more detail anyway.
 
-Yes, the code already works like those bullets. It takes whatever
-range you give it, so "^origin HEAD" works the same as "origin..HEAD",
-and there is no need for a separate "<base> <tip>" form.
---ancestry-path is the only extra, for the merge case above. Without
-it some ranges that are accepted today would be refused, so this patch
-keeps it and only changes ranges that used to be empty.
+Right, there's only a single callchain for `try_partial_reuse()`, and
+that callchain already calls `load_reverse_index()` indeed.
 
-> In other words, I think we should try to simplify this paragraph and
-> the implementation (if possible): it shouldn't be necessary to explain
-> that a range r1..r2 works to select the commits on r2 but not r1 ;)
+> diff --git a/pack-bitmap.c b/pack-bitmap.c
+> index d3c7997fb3..522cee160b 100644
+> --- a/pack-bitmap.c
+> +++ b/pack-bitmap.c
+> @@ -2315,8 +2315,6 @@ static int try_partial_reuse(struct bitmap_index *bitmap_git,
+>  		if (!base_offset)
+>  			return 0;
+>  
+> -		offset_to_pack_pos(pack->p, base_offset, &base_pos);
+> -
+>  		if (bitmap_is_midx(bitmap_git)) {
+>  			/*
+>  			 * Cross-pack deltas are rejected for now, but could
 
-Agreed. For v2 my idea is to drop the sentence about <base> being the
-commit below the oldest one and to have "origin/main..HEAD" as just
-one of the examples. We can also reword "Commits above the range" if
-you would rather.
+Yeah, the diff makes sense. But can't we make the diff even more
+obviously correct by also moving the declaration of `uint32_t base_pos`
+into the block that uses it?
 
+Thanks!
 
-Harald
+Patrick
