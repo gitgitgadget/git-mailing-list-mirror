@@ -1,91 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308639;
-	b=pgG/q0s6zU6+F1VUdp1OSvT0G+GMzK7MX2b45+0hIb9tqx0HlYWLnnbUsJhLHIzX795M
-	 FH/nzaVhIcO0cduOMCa2WP8EV7Bse/O7z1yJitiFDgSwfZl7oA/U2VqVGT/2CRE9N9Lbk
-	 L+eGZgDxAjyiVs9HNKSUY8U3Y5vylU483SDvSA24hl0v7R2qluarsAvH4l8HQ32Kkl/DQ
-	 nbnIQnY5qsdTucznz28+jb+p6mGhktVj657dzdv8iHEcTUhdTLn7YcHnLB6o7HvVm4P7O
-	 G27xD9IVCfnK4rD62pwAcg0vlndilTwKjszLn/YzlVXa5u3FlaJgJSOJGpEMEIxbR7Q==
+	t=1797308751;
+	b=hIQxOek1i5aecs5MRuobEezY8c3/YXeQ/6Wmg41UaXuuFbT84RBHtM1rcI+t1lYMhelI
+	 j5lYx3R3vnXgtr8DH634qHLhdWUiYz++xwloIdwKIPe4DxMSLIxdkd+B4Tu0szPcyq5bl
+	 jw4PN5iarzBjGyxCMVPOZVXz9az1TXMIoYI/2720V3gezwe90YKLwM3w3nLRrGp4U4acH
+	 uuTBuKwBxKQt2G6a4nHaTInxT+tFOWUaAn1fGbSkslhvSt/8VkSs7VZQZq9+hIDWncMDZ
+	 VdO3RR7QZ5v4UtNFRdJ3hEmn98DY4VM21ddL8oEHQWmFHuOtkbVfNe99SUErO6nPeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=iORnQ1p9Y1ThZygzCWza52uAbutVvq0fsQuYMCUWfV4=;
-	b=OEQ34BJc/mWJRlpac8QCsMyW2GQ/4XodnEiGa9hkU7LhaaLRMecCz5n7XE24q/sUWjBs
-	 8ikJiwn7IKwB/h7TQtJCJavG/Dj89qwWT88VfvP1TIxxdYALq2JQ1qwMOkxF7CIKa/Wtb
-	 2+cRu34q3qvRaznU1y5NsEv+pijsiOryGXp27t/1JZZwIlz8BP0xDI0WB6ltuDbjtU/uM
-	 btXF2NSUxACe8OEhQ+IZAIi5H7j7sD7mhmdJeSDq2WbHLQ5hoZNGyehsgJSMx6zDQqW/Q
-	 RWsvJ/oGiSGQF+AEq8uIYaFEpAT9Gsq9KZMr4jbEWke9qTYAyQqGe68hFp1Z19FXkOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308751;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=n/Ou693WMipuwM8dUDGrLEug9v3RYeo0XRrzwUlR3F8=;
+	b=MfdcphpNyz7tr6LMDcns52Grmn0QVSpZrBqwp4Bk9RwubK81o2lLi+fui9oB1VKF37Tt
+	 1iSjBHY6Rh1r9/48lkZ9bfPtvwozJMBCwbZqpLuOUrUgarVWbKszxlIgzGvx3L7qTw5Kk
+	 pkLkWFmDaw5d8mbrZalXFVY75r9+npY8VKZM3111euCeSxU7ZtNCmQllOuFbRl26jXc4W
+	 d1mGxnisyY/V5AK6RJtaKNZor4H9kMSQdgZvFFZPALwg7BqwLAAQ6ck/AEuj4uZS7ubbG
+	 rGDSImvGmgvSlC+vFmqhX1OO2039DnmElplqUIYCEk40zWif7vBrwtW7KmVVMs+vsMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIiYx+mW;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=XsPqkMxa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GBdkxUXn;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01068606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01068606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA83606A31D
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA83606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIiYx+mW
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f20b304c0so24418085a.3
-        for <git@vger.kernel.org>; Mon, 14 Dec 2026 20:23:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797308638; x=1797913438; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iORnQ1p9Y1ThZygzCWza52uAbutVvq0fsQuYMCUWfV4=;
-        b=rIiYx+mWEWcT5llg8DMjjs19biQKiYK2sTviDYiOVe/dlJRi82kcw+FdtG2Fa/Bq2L
-         kLJgqCYFpZhfeoKGu0XydwiopDpEAQia0jYWjX9a7PhSb8FKjHtWfREhVcY+8TpD7LSE
-         112c8XpXt/LC9epnqqxG6nbw1iZ2B0cNsqRmGKKitngT801ufrhlRvSa2VcdsVdNBxVn
-         dwhmecZXNQDWqaz6g7+UDFT/ljAajVevRMVXA6iTj63+y1x2K7WB7k9RCrpWOnrJjTZX
-         qFvHTop3qukJ8rxNtL785DoIszMWriW9ql036v0FmYXA6PZOKszKN52D8Cwbnye9WYr2
-         1kbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797308638; x=1797913438;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iORnQ1p9Y1ThZygzCWza52uAbutVvq0fsQuYMCUWfV4=;
-        b=z0u1lq28H0J/mup2RPLaqK5X/X1vqq7S3/0s4s+51Zwe/SWKfN5FiC4IXWY0UFoK15
-         zL40Q1PGqzpeQSRnCx3kYenLyQ26X8eep6UOk/1uGmbQVZD6vJ/LDUzAhMPDZiT0dtMi
-         QV+CknXwIJFBPql/xvx/EoefJgTQOeAjzz09JAWJxUVShriee7sQp8kH2EDDkZmLqZwD
-         y7ka8fptP6vPmYwBV9xr9WnRj00psyCD/MbOPnGNSMz7vftp/Ssg4aDaHxg5Vhi7ntsF
-         6j6j9O1YgfmML98C8ZuzDNqbOLZqWHPrGcHGG48QB3MCbvbDZo4+TrY8RIMsFq0trNMk
-         jEsQ==
-X-Gm-Message-State: APuU4Z9esOwvIJeZvckfW2xfatrTQYbZtpGkfD1uwdEzjAuriET/zfA0
-	Suwh+9resYdi6RMDOzVNJ8J59rdLhdxFmNMbEkgxyV4ooBBZ57A1lkCfZmnRJA==
-X-Gm-Gg: AZFdTZcwhvTUH/AJ3FaghvxZkQAFzWUx8Zegv0GlajZ+6HE7Arc58T+/hZDdEVBw/ul
-	9+LsNHWD5vCRlXOH/rqj4BSyEoM48mjMKFNbzAJI/wj8NFZS2xVRrdEdoD/8B3Tw3vCE9sPqSS1
-	8bbf82D4PAyleVJ8fNZbfRtxRRemWJt7xt/rq332AmIJcdrPCiBT0OWlaSA2CFWRMooz0yrfjmR
-	YIvJ6KJKn4mQ0PNgPJoJnm/xcgAnNypMck9k1igsyH1mpsWOG0ybxnro6Q5TO9dT8L9UDmF92P8
-	UGnlRdP88pA21slNlgDM5af0y4uInRB/zDWtJnj4Pza3KxTsk6OARKnD2HU0g4OS6cZ0fI6XzbK
-	dJwB7xiosKFITwy98anMzKf7daQkXEbZYdM75TtIhuPM6SN6j8YaFCsU1CK41olaXPCLRhSXaMf
-	ha58gz5hIVeM41P7kY5y4OkVZOuI9yHC9JkM2EukSYNu2m77Wsz9MghZX0NNA8+VRx1HR5/sxlO
-	O1DNRE14NAgIM7MQMMH+MeU/grvRsImN3XwnwRWNz4wQkzrqiCB5G+TSNnH09xEJv6VD5cW/UcE
-	5x1GPfYBcm/UAlOeLmUiELI/vNs6rxyxAxNceHMqveM8plSvToTqA5JzCcbBj40/hsPOVVMCbdE
-	=
-X-Received: by 2002:a05:620a:480b:b0:949:caf1:48d2 with SMTP id af79cd13be357-94caea787damr183618485a.45.1797308637818;
-        Mon, 14 Dec 2026 20:23:57 -0800 (PST)
-Received: from [127.0.0.1] (ec2-3-41-210-135.compute-1.amazonaws.com. [3.41.210.135])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2ee068bsm27403185a.13.2026.12.14.20.23.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:23:57 -0800 (PST)
-Message-Id: <pull.2366.git.1797308636915.gitgitgadget@gmail.com>
-From: "Thomas Bachem via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 15 Dec 2026 04:23:56 +0000
-Subject: [PATCH] rebase --continue: do not commit on top of the fake root
- commit
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=XsPqkMxa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GBdkxUXn
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.phl.internal (Postfix) with ESMTP id E6BDAEC024A
+	for <git@vger.kernel.org>; Mon, 14 Dec 2026 23:25:49 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-09.internal (MEProxy); Mon, 14 Dec 2026 23:25:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797308749;
+	 x=1797395149; bh=n/Ou693WMipuwM8dUDGrLEug9v3RYeo0XRrzwUlR3F8=; b=
+	XsPqkMxaEw+AOFqJGRLg3MJwdA95ecYIvcgScgrZNMwK2mp+HiUPKWyZWsSN1Dz9
+	yV1SPL52izE+S9G7A+cQDyIvgZhv/4Y1b5Hm04qnKmODsPEI/ZtNt/XMFfOHBper
+	PJ43BCoYgP972hrr6JEgzGSal0vXSjODHUtttUNBPu5RILQwJhsxYphxjHvEfJi1
+	AHccN8kxZ51E5/QO0e8SPsJJ9m84u1ygmHx3O9JD68Y7vbKQt+G705TRD7UASnMg
+	wJagD6yUYUNFwokLxGD1UMBeUTMKM1/yv8Q2E04vTM77vBd8XuKrBB34qzdfzq/r
+	+1alqm9kHS4v+/jcG674Hg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797308749; x=
+	1797395149; bh=n/Ou693WMipuwM8dUDGrLEug9v3RYeo0XRrzwUlR3F8=; b=G
+	BdkxUXn8DIqB/1Lpu+ZvarblKWKx7F9KuKEmdoJoZfgfp9zbNEJoSnToHYoTInOd
+	B1EXZ7j2LIue7E6Ji+EP4yD6anoMFsHJflzXw7ELtrfm+hOtoVodzHBgpuAEuLk1
+	qy/whbdvFbHp9N3xLy36xWTjurXRYgBjHiEOVSnNDgVZ0YJJmdd7BYEUwBs97ptN
+	+1Q2Mtn/3TGLwj1ZDl1KQIUQorOoGovgiZNRDV2pmXUtsOiAtm9xbPxoapCboLWG
+	a+weMBP59rdLqFrVqLhMz+GJQp4K7eA6246b2NgAb0FFT7SncLtsik378lyExgco
+	uqerVDtxxHG/dSnO7fTPQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797308749; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:nmkiiqQaFnDYW5pD5ve0I6WeWwjrTu2rz41oZIMUf4tH/Ii
+	de1BtSnphhXB/oXImlboIsd84c7f/diPorEvD5hlo3w5Q9LHFwKeQD59Z9MXW5XN
+	pwXP5jIKmQxr5m8Qkuq0C+aCL705Md0no5zVXm4YZ6sstzMQ0gOIeRe534+pcf2n
+	i8UWXI+TCTPUrgogML9Jdw+CC3vayEpI41aRE0VJ0k9J9uIYXqWNb0NrtI2S9zIw
+	A2QkZC8YzKHZ32OsMXtCXrp/Fb017sTfcV5B4ZZhmyDl7Jx3diYEOIHecFpjnZ3v
+	87EW9KGOEvOuodx5ZOZj+1YKEb+g/bfN2UQKIXw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to,
+	user-agent;
+Message-Instance: m=1; h=sha256:JIVd4YCG/IEwO2pmZz0cGkACsM8jGLqNvbru21AYm9Q=:jaWzkgNYnWdrc8w6vWZdVJkRiewEPpnI8e2Di/qpc+Y=;
+X-ME-Sender: <xms:TcEga25ZHuS0y3RUyxONwc3Q7IzVQkb9OqiHZTlJOotPP3T6QFpOcA>
+    <xme:TcEga-_iFcnDUCVmMi8BCGQmdCKHo36CteUnW-S9FP_b6hi9SMGh0b6pbOQlhvUnB
+    vCcU1Xa1PZB41Rdbnu8H1wrmlbW7t0PXGHEjkYhnlGV8h94LKCddw>
+X-ME-Received: <xmr:TcEga7oXFVJNx7xi2qIZvvYXRJPzfSC0ptPi0qnx3TXOYcZubLk5sFVW5lqj9ebT7ApA6SQe64z7NOgM6xzxCY3Ak5bqEKLmlQ>
+X-ME-Proxy-Cause: dmFkZTEtTtQEYDFxGhxyW5QF58h6WryS83viIYJPCmz/RAsSpCfIUDXjRskZRqd/5xEdi8
+    SXk6S99KS7M+6mW7tkRGOqeQW8x3dG0itZcMH1CErdA8ZSptsgzEdpNY+fIf/FPVjXGfgH
+    16wAdSHPL5Ft6ID15hQWa33FwV532YH/l0Q4v10swPuksOF4XHRjHF6CfijW5rqnQKPK0K
+    e3ZJGVWXiQH3ZoMc3sSUt9to2JLEAO8J4vYPE/dbzRBOP6Puq6wTpEL3Gu+laJW1w2tVJD
+    ePJEAjgQDSHks3JY1ww24su6E6j2HvxlGvHVXEtAx4Fu3rqvk1quqwICWGaro9PYpEyle7
+    YosbgTgDo09r4HYCr//llwtkbrqek12u+UtF+WF9A9cqskZ5uJalP4Uiydh5bdpK78jNT5
+    hTY7pMUtePhG4DZUvjFeDNUJKlqBC1LHpPZ3lK/Xl8EQdNBHTvfY0COIuoL8v/YNu/3sD7
+    mOTkP1FAaXrG91zUI4Azq78HHOsDKAqRGiKtyTdZcJCKlwyG0z5SG7Z4RzB9/7yVV6nseZ
+    Gtt0BYXhtLVXdyZuTcoKia3AgVqDJxG17egAzm9pS6GrcipqsWanTad2rMyC+n+F4DB8nY
+    tsJUhydX/70Tc6oCCOGtiA5ufqr9oz2pDfVWqKjAjdC71CjjFnzcMjsWSgTw
+X-ME-Proxy: <xmx:TcEga_pTrYay_Ka8ZEIAg7HQueoe5nxQGxUVqWXSXGnKZ7HsxhSYaQ>
+    <xmx:TcEga-3r9W_c0La6UNbvAnQgcaTCuqompeXfqviWqvTEwplSsRosVA>
+    <xmx:TcEga9Ff4IIGNZNmResKAwY2dNrJwTkzEtYfW1ytt0vMtI75FyZxxw>
+    <xmx:TcEga5HiDWVxLSiTRhQ3MDwknLX8tBL6WomFZHtZWlWbPhMI2Qxc6Q>
+    <xmx:TcEga4eahnRh02XMAO7PGidTmluTvvby1RYRmAG_s1wntVOGQqaHY5ua>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 23:25:49 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Elijah Newren <newren@gmail.com>
+Cc: Derrick Stolee <stolee@gmail.com>,  Patrick =?utf-8?Q?L=C3=BChne?= via
+ GitGitGadget
+ <gitgitgadget@gmail.com>,  git@vger.kernel.org,  Patrick Steinhardt
+ <ps@pks.im>,  Taylor Blau <me@ttaylorr.com>,  Patrick =?utf-8?Q?L=C3=BChn?=
+ =?utf-8?Q?e?=
+ <patrick@luehne.de>
+Subject: Re: [PATCH 0/3] commit-graph: fail instead of writing wrong parents
+ when merging layers
+In-Reply-To: <CABPp-BG=+JYFO8iBc5aRFzY8BFH4C03=YHOnXn80x44M_Gc4sA@mail.gmail.com>
+	(Elijah Newren's message of "Mon, 14 Dec 2026 20:10:31 -0800")
+References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+	<dacc1f49-23f8-4742-bc8e-08a93e89da1f@gmail.com>
+	<CABPp-BG=+JYFO8iBc5aRFzY8BFH4C03=YHOnXn80x44M_Gc4sA@mail.gmail.com>
+Date: Tue, 15 Dec 2026 13:25:47 +0900
+Message-ID: <xmqqy09r41bo.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -95,242 +134,27 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Phillip Wood <phillip.wood@dunelm.org.uk>,
-    Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-    Elijah Newren <newren@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Junio C Hamano <gitster@pobox.com>,
-    Thomas Bachem <mail@thomasbachem.com>,
-    Thomas Bachem <mail@thomasbachem.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Thomas Bachem <mail@thomasbachem.com>
+Elijah Newren <newren@gmail.com> writes:
 
-Without --onto, "git rebase --root" starts on an empty "fake root"
-commit, which the first pick replaces with the new root commit. But
-if that pick stops, for example with a conflict because the todo
-list was reordered, "git rebase --continue" commits on top of the
-fake root. The rebased history then starts with an empty commit that
-has no message. The same happens after "reset [new root]" in
-"git rebase -r".
+>> > The series is based on maint. We’re running these patches in production at
+>> > GitHub.
+>>
+>> I pre-reviewed these patches to help Patrick be ready for this contribution,
+>> and I reread them in my inbox now. I'm happy with these versions, but I look
+>> forward to learning what others see that I didn't catch.
+>
+> Junio: these are _not_ regressions in the 2.98 cycle; they are issues
+> that are at least several months old, and thus can wait until after
+> next week's 2.98 release.  (Which I probably should have told Patrick
+> to point out, but forgot.)
+>
+> I likewise read over these beforehand.  I also showed Patrick the
+> deploy processes for git at GitHub using these patches, which means
+> these patches are receiving lots of testing.  :-)
 
-If that pick is a "reword" and conflicts, "git rebase --continue"
-does amend the fake root, but the new root commit keeps the fake
-root's author and date.
+Thanks, all, for writing and reviewing.
 
-"git commit" cannot create a root commit while HEAD exists, so amend
-the fake root whenever "git rebase --continue" would commit on top
-of it, taking the author and date from the picked commit. Remove the
-special case for "reword", which is no longer needed. Without it, a
-"reword" that conflicts as the first pick stops like a "pick" and no
-longer advises the user to run "git commit --amend".
-
-If the user resolves the conflict and runs "git commit" before
-"git rebase --continue", that commit still ends up on top of the
-fake root. Avoiding that would need "git commit" to know about the
-fake root, or "git rebase --continue" to rewrite the user's commit.
-
-Assisted-by: Claude Opus 5.5
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Thomas Bachem <mail@thomasbachem.com>
----
-    rebase --continue: do not commit on top of the fake root commit
-    
-    This is based on maint, as released versions have the same bug.
-    
-    Elijah's en/no-amend-during-conflicts, which was reverted before 2.56.0,
-    made "git commit --amend" die while a rebase is stopped at a conflict.
-    The amend added here runs in that state, and with the topic re-applied
-    on top of this patch the new tests fail with "cannot amend". A new
-    version of that topic would have to let this amend through.
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2366%2Fthomasbachem%2Frebase-root-continue-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2366/thomasbachem/rebase-root-continue-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2366
-
- sequencer.c                   | 46 +++++++++++++++++++++-----
- t/t3404-rebase-interactive.sh | 61 +++++++++++++++++++++++++++++++++++
- t/t3430-rebase-merges.sh      | 19 +++++++++++
- 3 files changed, 118 insertions(+), 8 deletions(-)
-
-diff --git a/sequencer.c b/sequencer.c
-index 6dae43e4db..40fb2ef0c5 100644
---- a/sequencer.c
-+++ b/sequencer.c
-@@ -1154,8 +1154,19 @@ static int run_git_commit(const char *defmsg,
- 
- 	if (!(flags & VERIFY_MSG))
- 		strvec_push(&cmd.args, "-n");
--	if ((flags & AMEND_MSG))
-+	if ((flags & AMEND_MSG)) {
- 		strvec_push(&cmd.args, "--amend");
-+		if ((flags & CREATE_ROOT_COMMIT)) {
-+			/*
-+			 * We are amending the fake root commit. Take the
-+			 * author from the author script rather than from
-+			 * that commit, and do not report the fake root
-+			 * commit to the post-rewrite hook.
-+			 */
-+			strvec_pushl(&cmd.args, "--reset-author",
-+				     "--no-post-rewrite", NULL);
-+		}
-+	}
- 	if (opts->gpg_sign)
- 		strvec_pushf(&cmd.args, "-S%s", opts->gpg_sign);
- 	else
-@@ -5100,16 +5111,12 @@ static int pick_one_commit(struct repository *r,
- 		struct object_id oid;
- 
- 		/*
--		 * If we are rewording and have either
--		 * fast-forwarded already, or are about to
--		 * create a new root commit, we want to amend,
--		 * otherwise we do not.
-+		 * If we are rewording and have fast-forwarded
-+		 * already, we want to amend, otherwise we do not.
- 		 */
- 		if (item->command == TODO_REWORD &&
- 		    !repo_get_oid(r, "HEAD", &oid) &&
--		    (oideq(&item->commit->object.oid, &oid) ||
--		     (opts->have_squash_onto &&
--		      oideq(&opts->squash_onto, &oid))))
-+		    oideq(&item->commit->object.oid, &oid))
- 			to_amend = 1;
- 
- 		return error_with_patch(r, item->commit, arg, item->arg_len,
-@@ -5551,6 +5558,29 @@ static int commit_staged_changes(struct repository *r,
- 		}
- 	}
- 
-+	if (opts->have_squash_onto) {
-+		struct object_id head;
-+
-+		if (!repo_get_oid(r, "HEAD", &head) &&
-+		    oideq(&head, &opts->squash_onto)) {
-+			/*
-+			 * "git commit" cannot create a root commit while
-+			 * HEAD exists, so amend the fake root commit. It
-+			 * refuses to amend while CHERRY_PICK_HEAD exists,
-+			 * which a pick whose commit failed leaves behind.
-+			 */
-+			if (refs_ref_exists(get_main_ref_store(r),
-+					    "CHERRY_PICK_HEAD") &&
-+			    refs_delete_ref(get_main_ref_store(r), "",
-+					    "CHERRY_PICK_HEAD", NULL,
-+					    REF_NO_DEREF)) {
-+				ret = error(_("could not remove CHERRY_PICK_HEAD"));
-+				goto out;
-+			}
-+			flags |= AMEND_MSG | CREATE_ROOT_COMMIT;
-+		}
-+	}
-+
- 	if (run_git_commit(final_fixup ? NULL : rebase_path_message(),
- 			   reflog_action, opts, flags)) {
- 		ret = error(_("could not commit staged changes."));
-diff --git a/t/t3404-rebase-interactive.sh b/t/t3404-rebase-interactive.sh
-index ff11abb2f2..df5d6daa7f 100755
---- a/t/t3404-rebase-interactive.sh
-+++ b/t/t3404-rebase-interactive.sh
-@@ -1077,6 +1077,67 @@ test_expect_success 'rebase -i --root temporary sentinel commit' '
- 	git rebase --abort
- '
- 
-+test_expect_success 'rebase -i --root when new root conflicts' '
-+	test_when_finished "reset_rebase" &&
-+	git checkout B &&
-+	(
-+		set_fake_editor &&
-+		test_must_fail env FAKE_LINES="2" git rebase -i --root
-+	) &&
-+	git add file1 &&
-+	git rebase --continue &&
-+	git rev-list HEAD >actual &&
-+	test_line_count = 1 actual &&
-+	test_commit_message HEAD -m B &&
-+	git log -1 --format="%an <%ae> %ad" B >expect &&
-+	git log -1 --format="%an <%ae> %ad" HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'rebase -i --root reword when new root conflicts' '
-+	test_when_finished "reset_rebase" &&
-+	git checkout B &&
-+	test_hook post-rewrite <<-\EOF &&
-+	echo "$1" >>post-rewrite.args
-+	EOF
-+	(
-+		set_fake_editor &&
-+		test_must_fail env FAKE_LINES="reword 2" \
-+			git rebase -i --root 2>err &&
-+		test_grep ! "git commit --amend" err &&
-+		git add file1 &&
-+		FAKE_COMMIT_MESSAGE="B changed" git rebase --continue
-+	) &&
-+	git rev-list HEAD >actual &&
-+	test_line_count = 1 actual &&
-+	test_commit_message HEAD -m "B changed" &&
-+	git log -1 --format="%an <%ae> %ad" B >expect &&
-+	git log -1 --format="%an <%ae> %ad" HEAD >actual &&
-+	test_cmp expect actual &&
-+	echo rebase >expect &&
-+	test_cmp expect post-rewrite.args
-+'
-+
-+test_expect_success 'rebase -i --root when commit of new root fails' '
-+	test_when_finished "reset_rebase" &&
-+	git checkout C &&
-+	test_hook prepare-commit-msg <<-\EOF &&
-+	test -f hook-ok
-+	EOF
-+	(
-+		set_fake_editor &&
-+		test_must_fail env FAKE_LINES="3" git rebase -i --root
-+	) &&
-+	>hook-ok &&
-+	git rebase --continue &&
-+	git rev-list HEAD >actual &&
-+	test_line_count = 1 actual &&
-+	test_commit_message HEAD -m C &&
-+	git log -1 --format="%an <%ae> %ad" C >expect &&
-+	git log -1 --format="%an <%ae> %ad" HEAD >actual &&
-+	test_cmp expect actual
-+'
-+
- test_expect_success 'rebase -i --root fixup root commit' '
- 	git checkout B &&
- 	(
-diff --git a/t/t3430-rebase-merges.sh b/t/t3430-rebase-merges.sh
-index 9bd61c58b3..9db5ccbfa5 100755
---- a/t/t3430-rebase-merges.sh
-+++ b/t/t3430-rebase-merges.sh
-@@ -443,6 +443,25 @@ test_expect_success 'a "merge" into a root commit is a fast-forward' '
- 	test_cmp_rev HEAD $head
- '
- 
-+test_expect_success 'a conflicting "pick" on a new root becomes a root commit' '
-+	test_when_finished "git checkout unrelated" &&
-+	test_when_finished "test_might_fail git rebase --abort" &&
-+	git checkout -b conflicting-root A &&
-+	test_commit --no-tag conflicting-A A.t &&
-+	head=$(git rev-parse HEAD) &&
-+	cat >script-from-scratch <<-EOF &&
-+	reset [new root]
-+	pick $head
-+	EOF
-+	test_config sequence.editor \""$PWD"/replace-editor.sh\" &&
-+	test_tick &&
-+	test_must_fail git rebase -i -r HEAD^ &&
-+	git add A.t &&
-+	git rebase --continue &&
-+	git rev-list HEAD >actual &&
-+	test_line_count = 1 actual
-+'
-+
- test_expect_success 'A root commit can be a cousin, treat it that way' '
- 	git checkout --orphan khnum &&
- 	test_commit yama &&
-
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+Queued and it seems to merge cleanly to 'seen'.
