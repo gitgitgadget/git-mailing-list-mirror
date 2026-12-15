@@ -1,126 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326281;
-	b=rAuzvC1T1T4BONybvqf3v8tNovBWKW4XMxJSvjvErC92iU/xV6C9wh1a22D4kgSnYusq
-	 EaoEZTLHc0XUPZ0863O2zHhZMYpLxbapVTHUa9YCrwgCQnczaAcbN39UByGfO+FJx2bS5
-	 phaQnqqzZfuck+uOKUHQG4d2/s1OuMaPHNWjcqGOFTT9GwaqU6PCJ2SElTVaphy1Y0/sc
-	 +r30ODKIUfTtlJcTb+TsZI3iGghuC9SOEdnWi2TgbVZwRYDiH0rDe41IYh8ZqFpBpwwly
-	 pMWso9lTNCxr12igvaTHt3rEEFUkSWKJsRglBjuwWnAaSbcfTbBCmwNRKD0SRJmovYw==
+	t=1797326286;
+	b=McTjLj3IXq2UTTspBcsFhyCL4YtaZa1OQBVlEIWf06fwS4oo83TTSlJ1I7zV275D9Nyp
+	 ZiHjUqNYnz2UkxUNmlfQZDLXbSbGs7wuM0QyewCU/ZGtSXAKkA2GISJhMTQv1zauZLpol
+	 GnENrgBL/HeUzJpOeXk5kiclqYW5T+W8/wzDNZuzPxbnGBomuKFHReVX5ARW5M59oRUzt
+	 octnkpat8A8d0agcKCB74QLYetUh7+wqXeyJKaFQ7U+E0lhSXemgRoeycaXbA7GqhhANM
+	 rFVr6TzJ6o7410S5n5ARhGy7Xnd/a47GU1W5D7Z68yser5UMLocl2kmaWeBz0OgiyCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326286;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Gjq1h4/0MZFdvCVIoVVI4PoRFMGorQNEaZeQNA4pwAA=;
-	b=VQsjH1ednPZJGbfd1Qyar05MQ0mMrSzlIt0gZZYyZbY0HB8nmH1u7zT2UFb2+LBsFqUN
-	 +OJQ/shgVJVSIP3AFe10fzPo/QNFsaV+L24tCTXUlJNVgrtLn85q/ukY1eF2x8Czns93P
-	 Mg2LJHEbAEX43ekL/pkK4Z/0WU91rSh+tzudIcLTjCMtKkCo4qFeQI7w+XrjvMT3T+XNY
-	 K8/rGUjKTnED5OJv8iYEGgAkM5//ZZRZKlTbh5Hx3YMkEMmLkVzXMXElCgdESwqgkteaY
-	 JGN5q/rHybyZGJ4YilPtW13Ytvo9xvPG8yiaXJDbotIgC7CZOHyo6Kb7hQwwBx7xHlQ==
+	bh=FLN+8UksXpCapM4MWNS+aOIOr349az/nINvf7Cc1ATU=;
+	b=ja7xlSCQCkZtuUYHhQFMKFmG/yDlCuYvZj+Q3fKN+hcsYGQ3HcTFaovEsHjbSfe94CM+
+	 eOguP/S9ys/OPsuTgB+BVjiE9DWuxOPJySCL5ULdtEPyiHGkzUF67M0idInuvkL56utBm
+	 CRNdUvDhNZtqSYIydH+bCGwF8u9FcNKhJSyQzVm9i4JkDnEoR9I1eGAINIvteDCHxRgeA
+	 O9Ok3aOo+sCHSsmqm50dsqaDkvwbEy8+SIgmlCXmboHd/en1PjcBEMfdbdGkZwrNon4P6
+	 9OeaVh5nDuuj7qsV5/TBeAiCcAe1aBcRHfC1t8KpeEWF6IEQ3jiC9vsHxH4s8MQ/WdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Clujy5dc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ncjJRnZy;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b="p43I1K/K";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="DyC1F/kv";
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FC4606A33D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FC4606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8BE606A33C
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 09:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8BE606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Clujy5dc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ncjJRnZy
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=p43I1K/K;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DyC1F/kv
 Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id B1108140014E
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:17:59 -0500 (EST)
+	by mailfout.phl.internal (Postfix) with ESMTP id 2EFFFEC0076
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 04:18:05 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 04:17:59 -0500
+  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 04:18:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797326279;
-	 x=1797412679; bh=Gjq1h4/0MZFdvCVIoVVI4PoRFMGorQNEaZeQNA4pwAA=; b=
-	Clujy5dcuYxeNNAGqiaEudxVTcdIkimLrqdgcjl86wbzicQ5uIsQOFPorNDz5o4r
-	HurHW1q/xY3BdTiunf7U3uGUqZ8UguN2g3VwMCwTsRZY5GvN4FbJqHf12mO0Sd+E
-	rwMtRCjZXBJ6WLgc/5CgaDCn5Y3jHsoh7knvCsXQm0ncvJ7fFKyFrYSZhdv0mOP+
-	ANtBma6sYeZJkiGIeD+hQkQZh1wXGbmuqE0ceTe2pYYP4P0/74DK/guOHCm7pZAG
-	yETlox0Sf0gJ16jpjfsheDRD+JTPrgt/S0uv8KH3nSbE+0LLdUU1h0vLQ8/UnZgV
-	LcaGkya4qogCJVRJVe1fTQ==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797326285;
+	 x=1797412685; bh=FLN+8UksXpCapM4MWNS+aOIOr349az/nINvf7Cc1ATU=; b=
+	p43I1K/KvrdB0O+ZpIZjNnV3/AC3avS9tJ/22E9Sw2PwQ7gq16qBxHSxp/FUJ8EV
+	qXdC6jZv+zDVsBee+0wlawI88l1R6SajQkXAOukfPS+xjl1je1gx3QNHtziE3ADE
+	6PxDMfWuwKXBCoLPgnAoUsVJPJaRo7gg05yriZ3hRflumtCxiVZgSrRspEaHsn8G
+	guaM63wmFmMtMw7+GmHHbe80zaK+0MGF6+XZVKdCMTOcYhXDgpaqeSOFTCisrnC8
+	gcAriMUSvZG5oGWdE5Xli7cxfACKbbPWPHgP5pvv9iazvrfv8/AacLI+oyrrdgO+
+	TZchqWSarhX04ch/RWqqSA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797326279; x=
-	1797412679; bh=Gjq1h4/0MZFdvCVIoVVI4PoRFMGorQNEaZeQNA4pwAA=; b=n
-	cjJRnZywDSm/t5P9gG6RzUPyiTTkcBFwYJSLG9X9quxOwj9M9WQd9j38EUaqzsM/
-	V5rnOLRbGAjYqnZF1tNGQaIScHmGtkupBxnLT26yyspdOQX4kDcRWt7I/wlTZ1ic
-	ZUBYACXfg8KXJgNq3k40VPpjgwzydRM53AQJ9A5bFudZqwlSt2qixfvbjR6eUmnh
-	Gs5RO++AeAZjPZ8hSnnevfupsEa13DGRC0uLEWfJw7zv2g4XlQLrhm6FwGdm2W2X
-	0+vfvUheUhdeBE3eoyReJ0R+zz4ZB+bTcu9bPOKWLXv7cBlAhpDzkKWUWVgGaIZd
-	LOx0fNZ8ZHaEA39W/lblQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797326285; x=
+	1797412685; bh=FLN+8UksXpCapM4MWNS+aOIOr349az/nINvf7Cc1ATU=; b=D
+	yC1F/kvRFN77YLaCowp2PdxzRG3RO/+UVv3C+WP9ZIIFtgGUwT9doxf4l4gVFYmv
+	mPLTefYTQlseBzi5h1wzB/NnoRg3qxfGKl2X27L9u/JW2xEEZvrxdmkMuYjMwEAE
+	k/kZUGk4RuRdGIl/6+8wRpjbLvdbYGAk/ShLJB/0E/fQNZmDz9k9U86X7gz//3fM
+	14yM9/Rjbytu7tiQ8NOzhUB8tvvj0epVUflEJuVlSAqQtV+7RX8LJZpdq9IIod9E
+	yVujwk2RwpDLf/ZmnWjNSawDH240QpSZ2julcM5tH5q8fs/qp7Rwr6oXSsuiAPpy
+	HRP8gH4pgaeJxhTBXp8fA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797326279; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797326285; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:LVpdrmm9cw1u5Q9l1SMWuGT8CseY9cdlIsbsRc3fvwBabk0
-	Z9xo/R0PdNcsirf9U7xoparE5zS5T0L8ox2tcM/1A9075Ohgj+28etE3IIYDR5o5
-	ix4MRYGAJPHx34soN6cct8kExig4dQM7FNUYmfMy0QtPMzck7PaOttDdRumasgWp
-	kHi0NLC/yosRpSWRUxERLwy+nfzOr0/v9Rv2p5q6DaDjbqp5YIbToNRTCqxTyhra
-	+G/ngnUpbTHIuN3dA/CByi6O9sUcSBAgl/eYIX/L2C50TtTybzOFk6NKlzPqrz1f
-	mVE9Us5g7RTTOs/Wcsu/TM8hPVy5tuxkRaSC4eA==;
+	s=fm1:rsa-sha256:NHGcNZbjOkLbqqKiqGmNZFB5QTgwZJ5rAC+AL9vVg3pI/7k
+	gDWbYRLzH3xD0BKWe3I7opuAmF8QXNTy24cVZfrKP/kgqzBmYGKb8EaFfvG+kLXk
+	pTfd3qrUHYyegSrO6OV7Kh/F3wq8xwg4ttdopU1yhSRjsTSPIQvWCWyGXW/+eQ/E
+	yqtnDCcR20ehv00s2aEdrhMk/6LOVZjzbVmDZx+BsC3FvUkE9skqZOUzKlJnjPlj
+	wc78We2U9BjwpS7SGyM0UFZJKIrQb1QRt+VtUNCdr49qZaihGv/V9W/JZOlRCfR7
+	XJOj1XeNJP/RvyxTG4+XXYPmFleocnZNH4uk3Rg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=13;
 	hn=cc,content-disposition,content-transfer-encoding,
 	content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:n3eLsghWa9/YkHKnC7om8/6G1n4BgxElQM7E895eAC4=:Ln+RxSGW3FkQQBsldfGFnzCJGHhJR3VIkvguzVU0wfU=;
-X-ME-Sender: <xms:xwUhaygB41Tw9wp8_UQT-HdgLTeF8W8BlWyBTpNO5f1uPAuFSxcjJA>
-    <xme:xwUha2uvAtBjzjTb5QnbHzbmcreFCBE72TI9FtdDYSn8U2bTkclOjgpZFjh0zJLLd
-    Iz_cicZI_L5-H28QpB35tUkBAY3lhEkaJ4BZcr_xPIHAaJQJTvMPHo>
-X-ME-Received: <xmr:xwUhaz4tJsSEQsz0p0tB-5S5CesDlXl23PE0b89PeUmtrkcNoO13IUUqsbZBhpMoZz8nYg>
-X-ME-Proxy-Cause: dmFkZTGRe8mCDnnLa9AP2wiFCTtUafwOXeCpkMnDoEjE3CtSKkW1LuQYf3EX8A58j17Tli
-    UFXeH3mtld6/4c8I0wY2iVlhswtuCNXOFvSiTZY+eFZbkwA9crjvgHOFyIELQ9sjRh+pYl
-    3WY+zNm3zXjbWNOBLsueIjKIh15KDvej0a/YM+cTbqBjMshUpnyS8ZJcXyWUh9repJbZr0
-    D3I/7Gz6h18w18hcXUQJNH+rRZwEjaV0psZjW6x+4LPJnuNSW7FNdKWyjd/TQqCjjytZBd
-    3PZi3IH+x+XHWXpln0lOMooKe3DdLWYyONgmoKRVD93duBPjAq8uz34kt9iLnlX3S1oFQ8
-    BzJLMazzDEYI9qnD7cOeLFOEOw0Xy/x5ZOI/dig/xeLCkupxVliVtElQx/bG0oqbzuO8Lf
-    +Af/SqnvHiKIJIhSBxOh65w0wcdcVmwS0Ymi+i37G4mH+T4M0zbLfMZu0X+03ajoAJ+GVo
-    4CuimSTCVQe0cq55qrfrky3AzNkv48KMXtI9stWt931fbI9XC8biUPGR+gticrc6xc6sfg
-    DtWQAt2m0MUrs58/kHqO9p8zkrqEfSFYpfRiM7bk6v0VRmt5p17TCd632XcPC2zEaJuNBV
-    s7socjpIN2sxnuTUm2RGl7VoGaDmYJ8s8U2F8I4r23cziN7kQuOk44yoVVig
-X-ME-Proxy: <xmx:xwUhayNn_C26f1QWZ26NpRKhdV1jfnu-oTGVuHQ7jE5T6yfihafuQw>
-    <xmx:xwUhaxsr2y2TX2-11fUfTDsSCIcwQJyB_lUu75FcS-aurpiJV9Peaw>
-    <xmx:xwUha1a7HyUXY_ZQqEBOIkILhyCHrdc3zST1oISPHqamU8pY8ujHsA>
-    <xmx:xwUhazx-IqbB7QYEOu51tH3sKJSd3ofFxYRLb4rvqvJdTq65ao3-Ww>
-    <xmx:xwUha0WtQsN6PvJP27B03zyxdAuyzRmDhfdsBC3DEL4vl7ayH6l_UgUF>
+Message-Instance: m=1; h=sha256:ReZMF307PRRpdxWLPFogrjN0Qfc+AqSTjdsMCl+Fx38=:6q25eOdvyklte9PHUzOsQRjZtI3e/s6pufvV5XVtZo0=;
+X-ME-Sender: <xms:zQUhaxsJfeLc-VcDXW1_2a2L-ugiaGdNjwPBcmAYCAl0Qvg9L4eu9g>
+    <xme:zQUha-JjwIt9QQ6nQDtazRPDRqXXC0D-F6C2UUMGJm4ffjQQS3neKiKhexqHhZ1A0
+    79R4TsBlLNtcLLpcGDufQGOklr0ByfCG-FSbBh8Cf3bxx0hx9YniUU>
+X-ME-Received: <xmr:zQUha-ntwrPNsGDQ82_DO-ogVurLAoEbXSg4j-jQI5Als7yonWG9pM8uLL_Q7R3ufco3Lg>
+X-ME-Proxy-Cause: dmFkZTESEiQ6AiuUD8+/ZZYxWZhHuS1RRQKvcFwFmtEsIRbluuQ/h1XTFrEt3ABjkPfYFn
+    ueC+ymiHDBVK5wVa/Z7wSM0Wq63mQzlpUfPKnNT5Mkw+kKRuEv+1VE15q9/JGNRra6lnWO
+    b63veuUk7gz1KyI+cs+iXyz80TdP0/sGPH1/xkhS7F90+uQLWfejp7gqmVdftYrDKofIFk
+    c+gU6pFESy9yhkNW7wNeM3eKYeCIg5HjfQgEoTzKu7dmkLSjm0MmcaET57ipdFIHpB8kZD
+    oWvUeCkzT8pKx+siEydJgGAE4XsdYi82lkdHZ8G8i9jenlt8tiX4Vzb2nbGmA2w4md6qkL
+    Pf5S81vKknSN7NMkZ9+byWah1ympK2WSQWwJ/PXNXnFZhckO1b8KTHkmrgewhn9fzaazo1
+    2m14lsdTuIAuisaHz9jayc1M+L8JAhoO2dzrWfVbTPO5Un7o3TDYyHeMyILvsQBwsK6fd1
+    9avYKBrsNOpV0/T1S56/sBvnEZ4rzhOWg2RIAGuT0Cnq4tDxPwj9FuCP2oi2I0SUEJ4i+W
+    ghwd/3sxpTQli5aE6lojLTpR194P42d5FkUeTxSCiM6LfEqidbHEak3TH7N8ozont+XSdP
+    oD7TiSyhotI6dw0TAQNVFQNbhio4nDcuTyd+e3CkAJfjKXlycCVgItfoc8rQ
+X-ME-Proxy: <xmx:zQUha_IRePDbl9w4fNeY9wu9dPja-z57Qg5PhgjSYMyseMDtqSFCew>
+    <xmx:zQUhaz7fzBAJrUzpczjULs91mMrtJ3yCvCBWF7ta7cOpL2S_73xC0Q>
+    <xmx:zQUhaz3gJFjtz1xWPzqdyp19LkBTTom53jERA6Gyetx-vD8hdgTwig>
+    <xmx:zQUha5e-blUTytNjj5tmnQtdS_1zGGJ7Rb-dmig2Wd7WjEl3S5fJpg>
+    <xmx:zQUha-D2FszlhQ2lPsgEBk0VHTUwdBk1PMhNuZ-COPc2iLk17MhgUk5X>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 04:17:58 -0500 (EST)
+ 15 Dec 2026 04:18:03 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 08584921 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 15 Dec 2026 09:17:56 +0000 (UTC)
-Date: Tue, 15 Dec 2026 10:17:52 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 6d948291 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 15 Dec 2026 09:18:03 +0000 (UTC)
+Date: Tue, 15 Dec 2026 10:17:59 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Patrick =?utf-8?B?TMO8aG5l?= via GitGitGadget <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org, Derrick Stolee <stolee@gmail.com>,
 	Elijah Newren <newren@gmail.com>, Taylor Blau <me@ttaylorr.com>,
 	Patrick =?utf-8?B?TMO8aG5l?= <patrick@luehne.de>
-Subject: Re: [PATCH 2/3] t5324: demonstrate wrong parent edges after merging
- layers
-Message-ID: <ayEFwNmbhxNDbbS0@pks.im>
+Subject: Re: [PATCH 3/3] commit-graph: =?utf-8?Q?do?= =?utf-8?B?buKAmXQ=?=
+ write stale parent positions when merging layers
+Message-ID: <ayEFx6dMADYsmY0f@pks.im>
 References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
- <7c7f66507823dba76ec705bf8d9020cd3608f427.1797264867.git.gitgitgadget@gmail.com>
+ <e835db8482c7dd9527274a1fa9978ce3e98ae3e3.1797264867.git.gitgitgadget@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -133,77 +133,108 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <7c7f66507823dba76ec705bf8d9020cd3608f427.1797264867.git.gitgitgadget@gmail.com>
+In-Reply-To: <e835db8482c7dd9527274a1fa9978ce3e98ae3e3.1797264867.git.gitgitgadget@gmail.com>
 
-On Mon, Dec 14, 2026 at 04:14:26PM +0000, Patrick Lühne via GitGitGadget wrote:
+On Mon, Dec 14, 2026 at 04:14:27PM +0000, Patrick Lühne via GitGitGadget wrote:
 > From: =?UTF-8?q?Patrick=20L=C3=BChne?= <patrick@luehne.de>
 > 
-> When git commit-graph write --split merges a layer that lists a commit
+> When git commit-graph write --split merges layers, merge_commit_graph()
 
-Nit: using backticks to quote the whole command would make this a tiny
-bit easier to read.
+Same remark regarding quoting.
 
-> whose object cannot be found and retains the base layers below it, the
-> write might succeed but silently record a child with an incorrect parent
-> in the new layer. git commit-graph verify would then report
+> only keeps the commits it can look up. If a parent commit temporarily
+> cannot be looked up, this can cause it to be dropped while its children
+> are kept. If this happens, the dropped parent’s position is cached by
+> insert_parent_or_die() when handling the children, but this position is
+> relative to the existing chain.
 > 
->   commit-graph parent for <child> is <other commit> != <parent>
+> Later on, write_graph_chunk_data() and write_graph_chunk_extra_edges()
+> write the children but fail to find their parent among the commits being
+> written. They then read the parent’s cached position using
+> find_commit_pos_in_graph(). However, this relative position only still
+> refers to the intended commit if the layers of the existing chain up to
+> the parent are not being rewritten. Otherwise, this position now belongs
+> to the new layer, pointing at a completely different commit than
+> intended, and the children are written with that wrong parent.
 > 
-> Later writes reuse the incorrect parent edge, meaning that the mistake
-> is carried forward and the new commit graph is broken as well.
+> Reject cached positions if they fall outside the layers being retained.
+> If this happens, fail with an error without touching the existing chain.
+> This makes all three variants of the test added in the previous commit
+> succeed.
 
-You say that it records an incorrect parent, but you don't mention which
-parent that would be. Is that deterministic or do we just record random
-garbage?
+As far as I understand this is only an issue with commits that cannot be
+looked up via the ODB, right? If so, dying seems like the best action
+indeed.
 
-> Such a situation was discussed on the mailing list in 2020 [1], but the
-> assumption was that the write would fail either way. However, if the
-> merge keeps existing base layers, Git resolves the cached commit graph
-> position of a commit in the existing chain against the new chain, where
-> it generally points to a completely different commit. In this case, the
-> merge does not fail but silently continues and writes a wrong parent
-> edge.
-
-Okay, you explain that here, good.
-
-> We observed this issue at GitHub several times, presumably triggered by
-> the race condition described in the previous commit. The wrong parent
-> edges sometimes formed cycles, which later crashed the multi-pack-index
-> bitmap writer. Wrong parent edges that don’t form a cycle can silently
-> give wrong answers to queries such as git branch --contains.
-
-Heh, fun.
-
-> Add three variants of a test that demonstrates the issue and mark them
-> as known breakages, which the next commit fixes.
-
-This pattern is nowadays discouraged. It's easy enough to just partially
-revert a commit, so we tend to introduce tests and the bug fix in the
-same commit. This also saves you from having to re-state the problem
-twice.
-
-> diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
-> index ac0b0de667..dc0e8f6945 100755
-> --- a/t/t5324-split-commit-graph.sh
-> +++ b/t/t5324-split-commit-graph.sh
-> @@ -766,17 +766,23 @@ test_expect_success 'temporary graph layer is discarded upon failure' '
->  '
+> diff --git a/commit-graph.c b/commit-graph.c
+> index 8089229ac0..b924b80b60 100644
+> --- a/commit-graph.c
+> +++ b/commit-graph.c
+> @@ -1250,7 +1250,8 @@ static int write_graph_chunk_data(struct hashfile *f,
+>  				uint32_t pos;
+>  				if (find_commit_pos_in_graph(parent->item,
+>  							     ctx->new_base_graph,
+> -							     &pos))
+> +							     &pos) &&
+> +				    pos < ctx->new_num_commits_in_base)
+>  					edge_value = pos;
+>  			}
 >  
->  # Create commit X and its child Y and write them as a new commit-graph
-> -# layer to trigger the problematic layer merges below. The merge must
-> -# reach X before Y because reading Y first would cause X to be loaded as
-> -# well and not dropped. To ensure that, separate Y from the new commits
-> -# by a child Z, avoid tags, and generate X and Y until the object ID of
-> -# X sorts before that of Y.
-> +# layer to trigger the problematic layer merges below. Any commits passed
-> +# as arguments are added as parents of Y before X, making Y a merge
-> +# commit. The layer merge must reach X before Y because reading Y first
-> +# would cause X to be loaded as well and not dropped. To ensure that,
-> +# separate Y from the new commits by a child Z, avoid tags, and generate
-> +# X and Y until the object ID of X sorts before that of Y.
+> @@ -1281,7 +1282,8 @@ static int write_graph_chunk_data(struct hashfile *f,
+>  				uint32_t pos;
+>  				if (find_commit_pos_in_graph(parent->item,
+>  							     ctx->new_base_graph,
+> -							     &pos))
+> +							     &pos) &&
+> +				    pos < ctx->new_num_commits_in_base)
+>  					edge_value = pos;
+>  			}
+>  
+> @@ -1425,7 +1427,8 @@ static int write_graph_chunk_extra_edges(struct hashfile *f,
+>  				uint32_t pos;
+>  				if (find_commit_pos_in_graph(parent->item,
+>  							     ctx->new_base_graph,
+> -							     &pos))
+> +							     &pos) &&
+> +				    pos < ctx->new_num_commits_in_base)
+>  					edge_value = pos;
+>  			}
 
-You only just introduced the helper in the preceding commits, so it's a
-bit funny that you have to rewrite/reflow most of its documentation now
-already.
+Right, `new_num_commits_in_base` tracks the number of commits in the
+commit graph layers we're basing the new layer onto.
+
+What I find curious though is that `find_commit_pos_in_graph()` itself
+is not even able to verify whether the commit is actually contained in
+the commit graph. If the function itself were to verify that condition
+then we could avoid repeating it at every callsite, and it would make
+the code more robust.
+
+The root cause here is that the commit graph data slab itself is a
+global variable, so it doesn't belong to any specific commit graph
+layer. Ideally though, the slab itself would be part of `struct
+commit_graph`, and if so we'd always look up the position for the
+correct graph and never have issues with mismatching cache and commit
+graph.
+
+I'd very much prefer fixing this design issue at its root instead of
+adding those conditions. But I know that de-globalizing this state is
+not exactly trivial, so you may want to punt on it.
+
+That being said, shouldn't it be possible to move the condition into
+`find_commit_pos_in_graph()` itself?
+
+static int find_commit_pos_in_graph(struct commit *item, struct commit_graph *g, uint32_t *pos)
+{
+	uint32_t graph_pos = commit_graph_position(item);
+	if (graph_pos != COMMIT_NOT_FROM_GRAPH &&
+	    graph_pos < g->num_commits + g->num_commits_in_base) {
+		*pos = graph_pos;
+		return 1;
+	} else {
+		return search_commit_pos_in_graph(&item->object.oid, g, pos);
+	}
+}
+
+Thanks!
 
 Patrick
