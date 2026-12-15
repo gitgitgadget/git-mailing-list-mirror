@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353079;
-	b=M09lSeheSkZ2i2q7vlEuwgwYf6RfgvKQxNs96rd90za/QbFgLbVrHFraM49SG7mW7g4x
-	 3mZaa9nk5xQJj1+tifvZgGqeUPemVfrayrhXqTp0YqRitfY/wk48PnCYUvGFUDZFuxlI/
-	 c5NgI7nRSCdeIFEgtxDDdinwy48S+PZlAffwRoZijBD5VDjEsoq50fhArHlBXbuLZYeWU
-	 eqOAWbcCSpc4jJ5Xhuw+WiA5CVNwAhxJclnSoCZL1DIBT+/RJSkB5vFUgvUOHvnQj1WrG
-	 XimExtZHWXXtYh0fGVKShhLA5WrTHWFhpU9XcHmV+43NIWT0CKcNLPqwsGISLZ+n9gA==
+	t=1797353080;
+	b=snp4+IT8I/Ny1ileLwC8OEeg2uK4ZVVBzxNlfGpmnCjtOdCLylWfIP2+KiMGSA3f87PS
+	 tOBp8hJiBFqFhZDlvs1TyxwmfPedWD8nm1VNGtj8l1WMdCHn6THK0toBn+6QGT/35aL/i
+	 Km8UAfZca0LqG9WRBB7cchyX4JVI0mDx1RkFW7SUVxCYlvDgxCoKmPu695Z70ixZNPUhg
+	 Vygne5w4yfoLgiuKIgy6Nby7QfRc4OsWd/3ksInRBVkivyKdS/I4uFtRoMZx7SLeqM3ws
+	 fbMDId6CadLEw2yFKl4hGsjE3gkII/eohhb8q3luAzsMD2rhP81x8qcxNVLG/06BaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353080;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer;
-	bh=ZnEGdZ7fEb+VZnLN3biLRcNA4dzLckPtr1YxHoi7Xl4=;
-	b=DTViPkShT4bxVXMJX6tKD4J1ilJFx7eQF+XmfZFzGdPiPlzW6NX64eSivAKP4tCjZQED
-	 Tg0iVFjaqUTcxsfgdFvwxGkO/iDWrczF1xgPy4pB9OtN//FeIXcXoUrVAj9DjPyp7BHEQ
-	 NHdJ1CapuW9rZ6FhOVEJPKUteG/aOR9XePUg4q9d2/7TimJswGljlmQR4VfPrzv7TngOZ
-	 zdbrtJn00GWKy46xtYm3IPBq7TL1kZoO3eZpF5n9tXgxoYsdnBLXQe9BDCxT/8pg577Ou
-	 kRfLj0O45j5KTfoC8tJ+aLkeY6Y21G+1GuNp/QEdi8nk+ixif+QsCdI9IOuJ+BGdiwQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=gBzoqBSJpR3ari1Y0EOnuNj0xfQ2DaEo5ujSKv74bhs=;
+	b=0IvSR6niIIlY6p50hQ0mPg7qzvWqsFQ8tL6hTWcENUOWULbwR89EuADVwszpAf5YYW6N
+	 bCyVzgNCgmBfVwMseaJhSg8gWtlG+2GMVC8M8V96VSZhrL8+Xp7pzxFiqyJailmnUlz7W
+	 fAEWGO/Xx/+6w92zhzUb73jqQFQ2KAbUkfvNv3n4vQ15iom2IIlwvr01Cq36ZCRxUfS3E
+	 Luna+BDZHraczuENK+HjIXNxCrf1u/gT+dkHb8FeOaipyyzO0WnPCFgbe+Q0lkT92MrYL
+	 N95oMz1YOD2p7vAqPItRijTgz4B0mqK5Z7qW5Ni1IKHP+42YC9y+Uh2e4BkNS4VAChg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=iotcl.com;
 	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=GdCkhvnc;
-	arc=none smtp.remote-ip=95.215.58.213
-Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
+	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=P+r8+by7;
+	arc=none smtp.remote-ip=95.215.58.215
+Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EADA606A31D
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EADA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F49606A31F
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 16:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F49606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=GdCkhvnc
+	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=P+r8+by7
 X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sUHe4XCY0X8EX8Z9/ycEFDptfm8mlVyx/r6qB4vpad8=;
+DKIM-Signature: a=rsa-sha256; bh=ZEzoRUnA51qSF9qEuRisaugEFtymqjaUCC/1BddFLEE=;
  c=simple/simple; d=iotcl.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797353076; v=1; x=1797957876;
- b=GdCkhvncouAslU1P8NuujnPbxupRph86wbvM733RRFbntQJltbZ3i0UVHZB1EfJxhK7vt1mz
- ZhY40lu6Q131WCQswE7cO4ZxOTHZ9O/Pjaf8A2XUT2i5vTlBW+FUY0BFHYuSynHYGKgmClAEoSy
- tOtIo5nXRqO6c4E8lpm77AX8=
+ t=1797353077; v=1; x=1797957877;
+ b=P+r8+by7zU+unXGgCVXGXz3FwcH1puWcvxxVLF/JQNzP1X2CXdNjh0sTcpDZNmm3GOUfFrEb
+ ZGzG61m/eJNWdSGb8O810J8iGorNfAiACbvCPGyT8wrOne5VhRKKawIgW25BavfqnYX/dSs38FT
+ eM4Q8fyd9lN4vzyDUGAk+KTc=
 X-Envelope-To: git@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 0bf87c7390d79522;
-	Tue, 15 Dec 2026 16:44:35 +0000
-X-Mizu-Trace-ID: 0bf87c7390d79522
+Received: by mta10.migadu.com with ESMTPS id 871dc3b2699ce4f2;
+	Tue, 15 Dec 2026 16:44:37 +0000
+X-Mizu-Trace-ID: 871dc3b2699ce4f2
 X-Migadu-Flow: FLOW_OUT
 From: Toon Claes <toon@iotcl.com>
-Subject: [PATCH v4 0/2] setup: use SHA-256 when experimental features are
- enabled
-Date: Tue, 15 Dec 2026 17:44:13 +0100
-Message-Id: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
+Date: Tue, 15 Dec 2026 17:44:14 +0100
+Subject: [PATCH v4 1/2] setup: follow last value of "feature.experimental"
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -63,211 +61,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43QPQ7CMAwF4KugzBjlp7SEiXsghiZ1qREkkIQKh
- Hp3UmCoWGB8kv3Zeg8WMRBGtp49WMCeInmXQzGfMdvVbo9ATc5MclkKyQUk7x2QowR4O+fdE7p
- UHyF2tVyWgJVV3EhshdQsG+eALd1e/nb3zvFqDmjTiI4THcXkw/31QC/GuX9v9QIEINpmVSwLg
- xo35JM9Lqw/sfFWL6ea+qXJrFVGF5q3plG6+tbUVKt+aQp41pDXalWaVoupNryLCHi55r7Tp51
- heAIHwo6VjQEAAA==
-X-Change-ID: 20261201-toon-init-experimental-sha256-e7c30b2ef129
-In-Reply-To: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
-References: <20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com>
+Message-Id: <20261215-toon-init-experimental-sha256-v4-1-78836556858f@iotcl.com>
+References: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
+In-Reply-To: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
 To: git@vger.kernel.org
 Cc: "brian m. carlson" <sandals@crustytoothpaste.net>, 
  Patrick Steinhardt <ps@pks.im>, Toon Claes <toon@iotcl.com>, 
  Junio C Hamano <gitster@pobox.com>
 X-Mailer: b4 0.17-dev-63365
 
-With the release of Git 3.0 being planned, I noticed SHA-256 isn't
-default-selected when "feature.experimental" is set. This series fixes
-that.
+In 793b14e1c8 (setup: use "reftable" format when experimental features
+are enabled, 2025-07-04), git-init(1) learned to use the reftable
+format for new repositories when "feature.experimental" is enabled.
+This is done in read_default_format_config(), which is called for each
+config entry. As soon as it sees "feature.experimental" set to true, it
+selects the reftable format. When a later entry sets
+"feature.experimental" to false, nothing undoes this:
 
-The first patch is new in v3. As Junio pointed out[3], git-init(1) does not
-honor a later "feature.experimental=false" after an earlier "true", so
-`git -c feature.experimental=false init` still creates a reftable
-repository when "feature.experimental" is enabled globally. The second
-patch would make that worse by also switching the hash, so fix that
-first.
+    $ git config set --global feature.experimental true
+    $ git -c feature.experimental=false init repo
+    $ git -C repo rev-parse --show-ref-storage-format
+    reftable
 
-This follows what Patrick did for the reftable backend in [1], which
-made "feature.experimental" select the reftable format for new
-repositories.
+This is inconsistent with how "feature.experimental" is handled
+elsewhere. In repo-settings.c the last value wins, as is the case for
+config in general, and `git config get feature.experimental` reports
+"false" here as well.
 
-This series was built on top of bc/setup-default-hash-algo[2], but that
-topic has landed in 'master' in the mean time.
+Fix this by only recording the value of "feature.experimental" in the
+config callback, and apply the experimental defaults in
+repository_format_configure() after all config has been read. As
+before, "init.defaultRefStorageFormat" takes precedence, now
+independent of the order in which both are set.
 
-[1]: https://lore.kernel.org/git/20250703-pks-reftable-default-backend-v2-0-5a27e72a8c5e@pks.im/
-[2]: https://lore.kernel.org/git/20261124225952.1616547-1-sandals@crustytoothpaste.net/
-[3]: https://lore.kernel.org/git/xmqqjylmc7td.fsf@gitster.g/
+To emphasize the precedence of "init.defaultRefStorageFormat", document
+this in git-config(1).
 
-Laters,
-Toon
-
+Reported-by: Junio C Hamano <gitster@pobox.com>
 Signed-off-by: Toon Claes <toon@iotcl.com>
 ---
-Changes in v4:
-- Document in git-config(1) that setting an option explicitly wins over
-  the default from a `feature.*` setting, no matter the order. And add
-  a test where "init.defaultRefStorageFormat" comes before
-  "feature.experimental".
-- Turn the comment about the experimental defaults into a bulleted
-  list. And write the block in the first patch so the second patch
-  doesn't need to reflow.
-- Link to v3: https://patch.msgid.link/20261207-toon-init-experimental-sha256-v3-0-7be0a386bf91@iotcl.com
+ Documentation/config/feature.adoc |  3 +++
+ setup.c                           | 24 ++++++++++++++++--------
+ t/t0001-init.sh                   | 29 +++++++++++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- New preparatory patch so that a later "feature.experimental=false"
-  overrides an earlier "true". The experimental defaults are now
-  applied after all config has been read.
-- Add a test that "feature.experimental=false" overrides an earlier
-  "true" for the hash.
-- The "features.experimental" typo is now fixed in the first patch,
-  because that is where the comment moves.
-- Link to v2: https://patch.msgid.link/20261203-toon-init-experimental-sha256-v2-1-7b9490fbd397@iotcl.com
+diff --git a/Documentation/config/feature.adoc b/Documentation/config/feature.adoc
+index e258770591..9d775bc3a3 100644
+--- a/Documentation/config/feature.adoc
++++ b/Documentation/config/feature.adoc
+@@ -3,6 +3,9 @@ feature.*::
+ 	a group of other config settings. These groups are created by the Git
+ 	developer community as recommended defaults and are subject to change.
+ 	In particular, new config options may be added with different defaults.
++	Explicitly setting one of the affected config options takes precedence
++	over the default from a `feature.*` setting, regardless of the order in
++	which they appear in the configuration.
+ 
+ feature.experimental::
+ 	Enable config options that are new to Git, and are being considered for
+diff --git a/setup.c b/setup.c
+index b4862369bc..1a5644ba5b 100644
+--- a/setup.c
++++ b/setup.c
+@@ -2802,6 +2802,7 @@ struct default_format_config {
+ 	char *ref_storage_payload;
+ 	enum object_storage_format object_storage_format;
+ 	char *object_storage_payload;
++	bool experimental;
+ };
+ 
+ static int read_default_format_config(const char *key, const char *value,
+@@ -2849,14 +2850,8 @@ static int read_default_format_config(const char *key, const char *value,
+ 		goto out;
+ 	}
+ 
+-	/*
+-	 * Enable the reftable format when "features.experimental" is enabled.
+-	 * "init.defaultRefStorageFormat" takes precedence over this setting.
+-	 */
+-	if (!strcmp(key, "feature.experimental") &&
+-	    cfg->ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN &&
+-	    git_config_bool(key, value)) {
+-		cfg->ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
++	if (!strcmp(key, "feature.experimental")) {
++		cfg->experimental = git_config_bool(key, value);
+ 		ret = 0;
+ 		goto out;
+ 	}
+@@ -2889,6 +2884,19 @@ static void repository_format_configure(struct repository_format *repo_fmt,
+ 
+ 	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
+ 
++	/*
++	 * Apply the defaults of "feature.experimental" only after all config
++	 * has been read, so that the last value of "feature.experimental"
++	 * wins. When enabled, it changes these defaults:
++	 *
++	 *   - The reftable format is used for new repositories, unless
++	 *     "init.defaultRefStorageFormat" is set.
++	 */
++	if (cfg.experimental) {
++		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
++			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
++	}
++
+ 	/*
+ 	 * If the user specified a hash algorithm on the command line, then use
+ 	 * that.  Otherwise, if the repository exists, use that algorithm; if
+diff --git a/t/t0001-init.sh b/t/t0001-init.sh
+index 55b5a1d247..25179d7980 100755
+--- a/t/t0001-init.sh
++++ b/t/t0001-init.sh
+@@ -874,6 +874,19 @@ test_expect_success "init.defaultRefStorageFormat overrides feature.experimental
+ 	test_cmp expect actual
+ '
+ 
++test_expect_success "init.defaultRefStorageFormat set before feature.experimental=true still wins" '
++	test_when_finished "rm -rf refformat" &&
++	test_config_global init.defaultRefStorageFormat files &&
++	test_config_global feature.experimental true &&
++	(
++		sane_unset GIT_DEFAULT_REF_STORAGE_FORMAT &&
++		git init refformat
++	) &&
++	echo files >expect &&
++	git -C refformat rev-parse --show-ref-storage-format >actual &&
++	test_cmp expect actual
++'
++
+ test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimental=true" '
+ 	test_when_finished "rm -rf refformat" &&
+ 	test_config_global feature.experimental true &&
+@@ -883,6 +896,22 @@ test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimen
+ 	test_cmp expect actual
+ '
+ 
++test_expect_success "feature.experimental=false overrides earlier feature.experimental=true" '
++	test_when_finished "rm -rf default refformat" &&
++	(
++		sane_unset GIT_DEFAULT_REF_STORAGE_FORMAT &&
++		git init default
++	) &&
++	test_config_global feature.experimental true &&
++	(
++		sane_unset GIT_DEFAULT_REF_STORAGE_FORMAT &&
++		git -c feature.experimental=false init refformat
++	) &&
++	git -C default rev-parse --show-ref-storage-format >expect &&
++	git -C refformat rev-parse --show-ref-storage-format >actual &&
++	test_cmp expect actual
++'
++
+ for from_format in $backends
+ do
+ 	test_expect_success "re-init with same format ($from_format)" '
 
-Changes in v2:
-- Rebase onto bc/setup-default-hash-algo, so re-initializing an
-  existing repository does not change its object format.
-- Add a test that re-initializing a SHA-1 repository with
-  "feature.experimental" enabled keeps SHA-1.
-- Add a test that cloning a SHA-1 repository with "feature.experimental"
-  enabled results in a SHA-1 clone.
-- Fix the "features.experimental" typo in the comment that is touched.
-- Link to v1: https://patch.msgid.link/20261201-toon-init-experimental-sha256-v1-1-eecd8454be9e@iotcl.com
-
----
-Toon Claes (2):
-      setup: follow last value of "feature.experimental"
-      setup: use SHA-256 when experimental features are enabled
-
- Documentation/config/feature.adoc |   9 ++++
- setup.c                           |  29 ++++++++---
- t/t0001-init.sh                   | 107 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 137 insertions(+), 8 deletions(-)
-
-Range-diff versus v3:
-
-1:  d240792475 < -:  ---------- setup: fix hash algorithm detection
-2:  7a68741a4d ! 1:  e5419e406e setup: follow last value of "feature.experimental"
-    @@ Commit message
-         before, "init.defaultRefStorageFormat" takes precedence, now
-         independent of the order in which both are set.
-     
-    +    To emphasize the precedence of "init.defaultRefStorageFormat", document
-    +    this in git-config(1).
-    +
-         Reported-by: Junio C Hamano <gitster@pobox.com>
-         Signed-off-by: Toon Claes <toon@iotcl.com>
-     
-    + ## Documentation/config/feature.adoc ##
-    +@@ Documentation/config/feature.adoc: feature.*::
-    + 	a group of other config settings. These groups are created by the Git
-    + 	developer community as recommended defaults and are subject to change.
-    + 	In particular, new config options may be added with different defaults.
-    ++	Explicitly setting one of the affected config options takes precedence
-    ++	over the default from a `feature.*` setting, regardless of the order in
-    ++	which they appear in the configuration.
-    + 
-    + feature.experimental::
-    + 	Enable config options that are new to Git, and are being considered for
-    +
-      ## setup.c ##
-     @@ setup.c: struct default_format_config {
-      	char *ref_storage_payload;
-    @@ setup.c: static void repository_format_configure(struct repository_format *repo_
-      	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
-      
-     +	/*
-    -+	 * Enable the reftable format when "feature.experimental" is enabled.
-    -+	 * "init.defaultRefStorageFormat" takes precedence over this setting.
-    -+	 * This is only applied after all config has been read, so that the
-    -+	 * last value of "feature.experimental" wins.
-    ++	 * Apply the defaults of "feature.experimental" only after all config
-    ++	 * has been read, so that the last value of "feature.experimental"
-    ++	 * wins. When enabled, it changes these defaults:
-    ++	 *
-    ++	 *   - The reftable format is used for new repositories, unless
-    ++	 *     "init.defaultRefStorageFormat" is set.
-     +	 */
-    -+	if (cfg.experimental &&
-    -+	    cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-    -+		cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-    ++	if (cfg.experimental) {
-    ++		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-    ++			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-    ++	}
-     +
-      	/*
-      	 * If the user specified a hash algorithm on the command line, then use
-      	 * that.  Otherwise, if the repository exists, use that algorithm; if
-     
-      ## t/t0001-init.sh ##
-    +@@ t/t0001-init.sh: test_expect_success "init.defaultRefStorageFormat overrides feature.experimental
-    + 	test_cmp expect actual
-    + '
-    + 
-    ++test_expect_success "init.defaultRefStorageFormat set before feature.experimental=true still wins" '
-    ++	test_when_finished "rm -rf refformat" &&
-    ++	test_config_global init.defaultRefStorageFormat files &&
-    ++	test_config_global feature.experimental true &&
-    ++	(
-    ++		sane_unset GIT_DEFAULT_REF_STORAGE_FORMAT &&
-    ++		git init refformat
-    ++	) &&
-    ++	echo files >expect &&
-    ++	git -C refformat rev-parse --show-ref-storage-format >actual &&
-    ++	test_cmp expect actual
-    ++'
-    ++
-    + test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimental=true" '
-    + 	test_when_finished "rm -rf refformat" &&
-    + 	test_config_global feature.experimental true &&
-     @@ t/t0001-init.sh: test_expect_success "GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimen
-      	test_cmp expect actual
-      '
-3:  2aa9b85361 ! 2:  1bb43baed3 setup: use SHA-256 when experimental features are enabled
-    @@ Documentation/config/feature.adoc: the reftable format for storing references. T
-     
-      ## setup.c ##
-     @@ setup.c: static void repository_format_configure(struct repository_format *repo_fmt,
-    - 	config_with_options(read_default_format_config, &cfg, NULL, NULL, &opts);
-    - 
-    - 	/*
-    --	 * Enable the reftable format when "feature.experimental" is enabled.
-    --	 * "init.defaultRefStorageFormat" takes precedence over this setting.
-    -+	 * Enable the reftable format and the SHA-256 object format when
-    -+	 * "feature.experimental" is enabled. "init.defaultRefStorageFormat"
-    -+	 * and "init.defaultObjectFormat" take precedence over this setting.
-    - 	 * This is only applied after all config has been read, so that the
-    - 	 * last value of "feature.experimental" wins.
-    + 	 *
-    + 	 *   - The reftable format is used for new repositories, unless
-    + 	 *     "init.defaultRefStorageFormat" is set.
-    ++	 *
-    ++	 *   - The SHA-256 object format is used for new repositories, unless
-    ++	 *     "init.defaultObjectFormat" is set.
-      	 */
-    --	if (cfg.experimental &&
-    --	    cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-    --		cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-    -+	if (cfg.experimental) {
-    -+		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-    -+			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-    + 	if (cfg.experimental) {
-    + 		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-    + 			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
-     +		if (cfg.hash == GIT_HASH_UNKNOWN)
-     +			cfg.hash = GIT_HASH_SHA256;
-    -+	}
-    + 	}
-      
-      	/*
-    - 	 * If the user specified a hash algorithm on the command line, then use
-     
-      ## t/t0001-init.sh ##
-     @@ t/t0001-init.sh: test_expect_success 'init warns about invalid init.defaultObjectFormat' '
-
-
----
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
-change-id: 20261201-toon-init-experimental-sha256-e7c30b2ef129
+-- 
+2.56.1.915.g69d5ec7298
 
