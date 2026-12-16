@@ -1,122 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409603;
-	b=ZIjn1y0DMAx5CKMmLVlE/lfCPM5OhPLzV2zlOhsssVOT6kdmH55oX9UCfdvxVMFrFLR5
-	 7CGp32cvja6bBdXLSXeVU0sKBbTTg8UPyXJzybr2+SbrR7nXhwADV8B+5wQkzYS5qoGDZ
-	 N8Gq1oDEVj9VoMs/CN8PxfPL3cbKsNmI7EBf56Webalmg9+OkgywgUB2zLlmoMVSTV2Zf
-	 GnImIe1sGG/oJNh5wwxGo9p7vAqc6k2QyuGVpMR03W6Otm4kqy/AYBNwnOlC0eoZ4rawm
-	 R44BI4vB2D5+E5AyzGiscnKt19qG6pSRrxlabqRFEcZgDSppqBYrNMDL75wY6Ln9zpQ==
+	t=1797410210;
+	b=4Q/vZHgTQ01Nywx2ZsfC1YsYKOTm4Jcss5/zPfnOMxbk35yJ6RJCEEpJXna8zqAbr/Ke
+	 b4/laRBnYahbAUVXIFUmLyk51InjNWzdyK+Jvz1w6IDJemAcIMA8Ns1Er3VeJO7J8JvFX
+	 cccdCHEBK2j0lsBl58XzrguJXRbBZ+DlAldhH/QAYt7+j0g1xHafc/2tYgyYDp3TLBf1K
+	 PoQPOi74dZq91zUH/x5gWdmT+VnYoUpqxH+pMCQFh4GKa7fJhOtIs8cY1h4yJKPWMFBpd
+	 /sAWhQVzedQTsYL1StFHrBgMC8yHS4024olvh0pS4FBXWZiS6zk3ySLJYEd+Wb3vBZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410210;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LAEBTK/lT4YuGWt2KqLf8M8mQMflguOdVsAJt5G8dYQ=;
-	b=qa5LbTu2fd+C9THpzCRnz6PnnlCWCcTtRdoKLSi+CiddNH1+B/hJX+4BD5LR5WLsBoNY
-	 /4EcJwzlrDVf8+aPVI9bY4mu15dPaRuZVTl4lwpBzIXNQGL/uOT2r5wtprDEpSRCKBTou
-	 vGyggElq6p+CZ3tN1biId/JtPijxaQ7eHXR4vOfzxThA6xsl/aU7zb9JgmYxG1i+UjomW
-	 yP5CStfvPXxFtCEh+Hh9wE6v/ciV8yXD0gOiu3FIH+iBQ5cKWGlcfpgtd8RWNsP1ZVRSZ
-	 62JerevyhGOuIWDWT/ERGwb8X4EPxOkQLVwBLo/jl3bY8tP4k3lNSBFgI/0ak3DJ8Ew==
+	bh=SoW+w5AscivhOWmYY+xt3/m9+CPUz9PxqfiTzFArbIo=;
+	b=aXl+0UZZDHdvTVzXAKdePVo5Z4qRWlLq8cZVBzqjZwje7ulUta+DbFDVbCrdn7DPEGh+
+	 ycaDnBZTEkvp6qNxLCUQ9zPD4ZY7ybxhRztkljBiDVnNtyhuoo5SjOZCTyxvs2h2HJJeX
+	 OkbD2T9ZHEUrCKsxzWKp/9jMbVZotY8MACPmNYoNYhQFWyvXvl7Cy4f3BNEXH31jwa9h0
+	 zUDL6ZdMuWHbi1+5rI7QdJ41jKeQoOlLv8hsc0QS5InBZ8BuPxtsMxjtEklrIfru8tUH0
+	 K8s7kVAP3E2nmZC2ecFee06oy6UzHdYCWNt7pOXfSYfFKZY/u3GhHcrPCJaGSf6MlPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Ph1v1ovT;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uEIpnKXB;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=qPkYqneB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sbG7JtFv;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7BC606A31F
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7BC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41B3606A31F
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A41B3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Ph1v1ovT;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uEIpnKXB
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E337A140008F
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 03:26:41 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 03:26:41 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=qPkYqneB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sbG7JtFv
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.phl.internal (Postfix) with ESMTP id E71D8EC0179
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 03:36:48 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Wed, 16 Dec 2026 03:36:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797409601; x=1797496001; bh=LAEBTK/lT4
-	YuGWt2KqLf8M8mQMflguOdVsAJt5G8dYQ=; b=Ph1v1ovT+ei0QXdrtGuXYgUNeg
-	V5+g9h0vE2EZPXNUh+vABprQyOiSPCE+7mPatSzriM8LMkgpj9oKjO8+j2b0yjPe
-	ywMhrrhuAP3dLRiPl5fHFroJvaTrFsUTwTbs8cm5qnsh1+w0LTpSY9MDSDuW2ElP
-	LkpI/XJYBeF/pFMo5+jVy4YVjQfSMR+/6k3oSZi6ty9are+Wvll0DZoBqHjbuefh
-	SjzXJylWEmgfv+W691mZE2nacfA1MxmqLwTW1J6NSA+/yuVknx00i1Ikluk32HMb
-	fuFoTRA7/uk8Ac8QRsD323Z/vBusS6/flEuD02sRVkwnVkycQC/bOoWPHP3A==
+	:subject:to:to; s=fm1; t=1797410208; x=1797496608; bh=SoW+w5Asci
+	vhOWmYY+xt3/m9+CPUz9PxqfiTzFArbIo=; b=qPkYqneBVVmAwyAA4wUr7oY/RW
+	d/Em7Yfx4ollE/BnnA3PhTSoeO3vcMB6PqEChLPccbNoJMHJ58WokUQRadf0B4d2
+	MrmGU0k0OlXdZGfhAt54eEiOdrnGslBdz7Bz5lnh9qQmT9oXonW2hOYA5Om61S7a
+	LAV0K2MJsIv5NvT/UlHgDcd9mt2fAF+U++u78BQC+bX5j+nATqK/iT88iVFKHXv8
+	YcfuJIEXLCp3ArACcWbkH/CnVY1taJCKLnXxCursk/3mYFPRp3cs5EK9aGoHEKKV
+	gq1wSfUZS7S7slvBaTK56pj8wYAGonlo/NGRT808U9Qaxd6thMyGOdZJ67Tw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797409601; x=1797496001; bh=LAEBTK/lT4YuGWt2KqLf8M8mQMflguOdVsA
-	Jt5G8dYQ=; b=uEIpnKXBaq9oyzvggkEwU0yM/hq9iplrJLbt6zAgIxF4KgsYxtG
-	AEbqnEOaKqePWSXGSvLAQprufZPrecJmkZpkdpcmSSMg+wvFbbiHzS8N2g8VSAOo
-	mXz3sBqIzQAvS+Ae/4uKiL4NoeVe979H9nL0c7sD4Hjves+R68NCGYpLyYHsXHmx
-	9iftYcIEYiamH2UdcYMTLMr6PXVP8sdESooW4ynUCzp9lWAWGfHTclRZ+IY/Nx5l
-	ijTkQOxqLWiHUnr5QxE4stzXNWOFP3PTsYz75vj6vI/9Kfn+eQtZlayO3ev66vyu
-	xe433g8b7eNwWMxrTSSkX1KZECSPW+jL4xA==
+	1797410208; x=1797496608; bh=SoW+w5AscivhOWmYY+xt3/m9+CPUz9Pxqfi
+	TzFArbIo=; b=sbG7JtFvndULFMEUn2RlvWl3rOjQ5yg88SzsvxKQGEckk8ZLbMe
+	cGBYAwM+mtZLw7e19drJQjqgVnFvDxbX4LPi8++Cb/h3NiH7HI9M15TgelSIHsxz
+	ONAcgDY4DKgDxMqvjhm519qhqC7bjlh7DH8LpwgiFCqAU8twtEaG82FAjlH5/QW/
+	HS8hAXyNWEL+G1fzN8rZ341ivBqGLTTb47tONysUyrT9eDI+90IYSzPPWrochN8E
+	Cr/NgDIvWTSnbjDMbqXmV2OnY822rRtCc/+IbUE0QIR17n46g8hLk3DMy9tuiBOY
+	+LqTXRQId0NOObmToTsPW2Jg19yKpkA3LNw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797409601; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797410208; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:jS+BB5Q0i2pFapzDyi13HG5DjRP34K1inYdmAsSW1i2AXme
-	JEEX/zQGCbHFGWaR3n+V1bxyKz2bsc9uwn6v55fttmF6WT9VmDY1IC49VsahQgRz
-	2ftWYy+HeIM0CfPuQ5MgsjvpOGR2RggSn2NwoDVVPqUflv+bpCd9id+E2VrnsJcY
-	S9pl6DNC25rDgu7X7aJqBd8OIAscBV65TjaZ4Fo5cdOayIbJCxTk9qgnVnMh6zUL
-	IarvEBQonhS9bXhVSg1fpZHrY35TSiCg1MWFyByA++TmFzAmseN8EY07emfQMZTJ
-	3O8hfqVq1b0IrMIAraQsAIuspiiUjURGofql3kg==;
+	s=fm1:rsa-sha256:EapwjkRGywl+kj8SzvRBua5Pf8Ripm8dr8a7+8j3cNKaGNG
+	4ir1kEMe6Tp7aoBrDpaTR+6s76JZAPiLnKgtx/40Nu/ZbWFLJXFHoSIVbg4+A6g8
+	I7L1xiqMXkvpUt1RHDVOQxxZNnkfvDzvfK7hkBUFK7bEhEx0JtorMZSl4MH5/K22
+	e/dvhbBiOmn4a6NPejfp8glCASLHisDGB1W2pVfFY/LQGmXs9u33fBt8g27OA8cw
+	296Yp/C8cwbM7ktTTuaWakwEcPQrDS2IDja7UGt1oLGUynYhRB0w+OkSA4C8+XTm
+	q89dSi2ue0ZA3bt9/zyKSR4u4O1ggYdUONhI3QQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PWr5YeE4n7+PDChGvB70rRcIXlNST4/Hck4SMtVdfNw=:YEY48S23GoRnluts+yjrCnQzwlBfK+xoy2rtWPfDOJE=;
-X-ME-Sender: <xms:QUsiazJ_9u-LokWnz5DkTX1qOBGRo3lTzpm1pqAaVJKuSJULZ0YWKw>
-    <xme:QUsia_luFomeLSBiu2Ef1M_teF5ok7IECDsX-Qv0rQLKM5yr4TrPmU-qp2QaDNHuK
-    AjCkyvr37oo71u1UsS5AvJrRrMtbk8LFbzvosbpdCJulfkIdavhUc8>
-X-ME-Received: <xmr:QUsia8JluqWUEpazh2UaTpcR8WQcUVTVyvMP907M6XN6DijIZ8XMFpvVQElyd2Qw0BXOyk4>
-X-ME-Proxy-Cause: dmFkZTEuuvGdc2kA0H2zOJHIo+ieBSk+iPn7a+IWLZBHHKwZ6WyyPMkgxaSQu+UwimpVxj
-    zOpSvrcN0wy7oZ69oTK8+xYKGmy7zwO5IDvjm6xWM0DT1WM11iAkq04B+NpurFqUpAHP2l
-    8ikWFlFig3s9jbefSQfplVMR/C4sL55OpWKYxZFCzV8Bte+FxU6a7wE2+TSeX1LoQOOKZT
-    zH7iBzTAxTL1H7MZSZF0fv+MhZmqWv2xn/OeCAPWsup5qjmXzTGc+YTgyITwPGOmwOcdzi
-    GgBUEMp2CBp9T0AVLkF3QI0WT3GdcnI4yyk2vv8//ByclPEfiK3sivJJsCoCXQPDVCz9IS
-    vhWxzGPlhcGMsCgMnSlr6jPzrpnB5i12BXsw6zTA+CVQXGJZrA9AnP5e4b4uEMheXPVBfe
-    yKwmVojnPD17IxTgTxlS84oFV2VynMuR9pGhyXFxTeZwaV0I/V0nV2nfI4nz+n19dqdI95
-    zo1TwtGMdePE3Fb4G5Lh8fZpGTg0iROGViw1JgTeCRVEjb8VQ0wPcDKhELUvDI1BaLDm9K
-    edQFb87HsYvRZ+5OByXHA6d+qVHJMUKxdxLehYioJLm7vAeimeKnd5i/FZbTBYa6+IvUNI
-    zpoN84lkN5RfAjJDw+tJllUNleqk3weCI1uc6CZdPNsVxsjSJgk+BkSsOT+Q
-X-ME-Proxy: <xmx:QUsia85uF3kHLW3w8OrwXDMPCRwofkbcarRQr9e7I8CScfvRXhJECg>
-    <xmx:QUsia41gn_V63EBSQTLjFLU_h9zSH89fIzKzY4haCaGO9ypopUEnsA>
-    <xmx:QUsia6dAnxs5A-5HrxRSU9uBNh6O1hCNvLDc672DLrmiJ9HSrACFJg>
-    <xmx:QUsia2eVpkFrXJ3hRq1lReUzlc6mmOTaU0-678SDrZ8bl81l7-BCkw>
-    <xmx:QUsia7nix1VWBcQd27YCqT2kVmBSo-RKzZDa4KVkQ3jaALj8YVFMW_Nm>
+Message-Instance: m=1; h=sha256:l5iUQjXqTWgZGng3nustBWc4ZX4ptxpYbG/9l1YB4zw=:GFtKmwtg1ob7Q6R8rh/+N7gu9h5y9+w7WclDPcPJii4=;
+X-ME-Sender: <xms:oE0ia_P8QusGcCLACmWwysowcCTx0AbezZuDiD6RAxNGGvv3EsoGRw>
+    <xme:oE0iaxb9nfZ8jZaKlWZKp_mcsvRq_cpVsDUVr5JQZh1coj6cIwS7jYcSDaBPvTtz3
+    go0omJZzbMgsajF-LcDzDLMkzpQZiTP1ipdu8hlhHprG39nIryN7g>
+X-ME-Received: <xmr:oE0ia7qObIutKvM8eGN4BmcVHK2iSxYvhF_F-zOlwYjyBtXhV6cZyAAKTpPfWQpVbtbcqOQ>
+X-ME-Proxy-Cause: dmFkZTEeQFER9yGIaNPkkGoCqW5oCuZBrWJRlfDWjyVpTKhjvsQowY0oH/oZj+Pd57pZEF
+    4H1xTZEm5wzHvCTAN182arZJVLT3+dqAR9eidsq17R5dztWCE63D+KqKUhEZJ61Xzr8Mby
+    rQRurcAdA+qYA122psIKPDsDNPLcD7T9ryTYUC1CozvUtvY+6SWk8U57yQBpkNWiLK6PvW
+    lpOudJBQYozX3+IISuz/m7xeuppQ4WETS8FNp5Y0xVeQOmAsoW1cM7uUlT1onF3Dif/mfh
+    AFcU0jmX9TmT1WxIaGx5V5Bl7St7LyLHyvt6qOQyHuH0RXbjQqwI7JC193xlFEFwy+3jPx
+    js193fZmU4kvyd9EjcdzYdHzqY8K+vbS3VGF5YqJ1NrtNlErDEtyS8R58xlPy/w38WeOJx
+    /LnzUu6SKrpBkJeYnJIyYc/5fFhTI5KNAhCqc39iEix0EUsKKZ56/Lq7GvmOn8wtpctifc
+    Hnxe3Zf5GlzxlDg20CUvFh5CeJgV6JK0R5lD9GLGTM/AZmRam3oa97I34O2xKrb408xgin
+    qxIYGaNwjhX54JdrAv5zM+sFq9ptOtAQUQ+zAr1I9nE84Eomx8bKTrNXr22RYYpxDYB2nz
+    ljIpCmW0cWEVtDeCTiTJJ/5Bi5HPXD+pApyBlc+YGHXHYbDxQfYcyJ+FActw
+X-ME-Proxy: <xmx:oE0ia9Zktq3dpaqekT7MWf47QGoW19IQtkKzXbfAtMVVMlBtKjjiCQ>
+    <xmx:oE0ia7Su6sigAdmcO9aOnK__DpfvMV8iNs5t5rAATiM1zEqfUy36_Q>
+    <xmx:oE0ia86bY5XBfNpQ61YgQAeH5QErVJGXTAEOape1SHM7OJvpQube8Q>
+    <xmx:oE0ia4x0H83s9FMnIsTk4Z7RK1sHGzckl_tOBWx2EzpsKpoDGgIDgQ>
+    <xmx:oE0ia3BnAFMh1k-SyY20g2BJ4S67C4YXTze4uW2YRyPOTxp05ZQQGHuG>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 03:26:40 -0500 (EST)
+ 16 Dec 2026 03:36:47 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 67d31839 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 16 Dec 2026 08:26:37 +0000 (UTC)
-Date: Wed, 16 Dec 2026 09:26:30 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 4a69a2b8 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 16 Dec 2026 08:36:46 +0000 (UTC)
+Date: Wed, 16 Dec 2026 09:36:41 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	Jeff King <peff@peff.net>, Karthik Nayak <karthik.188@gmail.com>,
-	=?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?= Bjarmason <avarab@gmail.com>
-Subject: Re: [PATCH v2 2/2] fetch: make --prune-tags clobber changed tags
-Message-ID: <ayJLNq7NctzCbeCt@pks.im>
-References: <pull.2200.git.git.1771187016.gitgitgadget@gmail.com>
- <20261121214633.1523706-1-orgads@gmail.com>
- <20261121214633.1523706-3-orgads@gmail.com>
+To: Christian Hesse <list@eworm.de>
+Cc: Git Mailing List <git@vger.kernel.org>, Christian Hesse <mail@eworm.de>
+Subject: Re: [PATCH 1/1] imap-send: update for openssl 4.x
+Message-ID: <ayJNmZ6m67Vm9WVh@pks.im>
+References: <20261215154057.157561-1-list@eworm.de>
+ <ayIxVhJw0Emy2naH@pks.im>
+ <20261216091737.619bbacd@leda.eworm.net>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,37 +126,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121214633.1523706-3-orgads@gmail.com>
+In-Reply-To: <20261216091737.619bbacd@leda.eworm.net>
 
-On Sat, Nov 21, 2026 at 09:46:33PM +0000, Orgad Shaneh wrote:
-> The docs say --prune-tags will "force-update those tags that differ",
-> and the option help says "clobber changed tags", but it doesn't do
-> that. When a tag changes on the remote, fetch fails with:
-
-Hmm, it indeed does say that in the PRUNING section. But the
-documentation of "--prune-tags" does not mention that at all, and to me
-as a user that would be the first thing I read.
-
->    ! [rejected]        t1         -> t1  (would clobber existing tag)
+On Wed, Dec 16, 2026 at 09:17:37AM +0100, Christian Hesse wrote:
+> Patrick Steinhardt <ps@pks.im> on Wed, 2026/12/16 07:36:
+> > > diff --git a/imap-send.c b/imap-send.c
+> > > index 392c6516d1..e771b2260c 100644
+> > > --- a/imap-send.c
+> > > +++ b/imap-send.c
+> > > @@ -228,7 +228,7 @@ static int host_matches(const char *host, const
+> > > ASN1_STRING *asn1_str) const char *pattern = (const char
+> > > *)ASN1_STRING_get0_data(asn1_str); 
+> > >  	/* embedded NUL characters may open a security hole */
+> > > -	if (memchr(pattern, '\0', ASN1_STRING_length(asn1_str)))
+> > > +	if (memchr(pattern, '\0', ASN1_STRING_get_length(asn1_str)))
+> > >  	    return 0;
+> > >  
+> > >  	if (pattern[0] == '*' && pattern[1] == '.') {
+> > >   
+> > 
+> > According to [3], the new function is only available starting with
+> > OpenSSL 4.1, so this patch would break compatibility with older
+> > versions.
 > 
-> When --prune-tags was added in 97716d217c (fetch: add a --prune-tags
-> option and fetch.pruneTags config, 2018-02-09), fetch always updated
-> changed tags, so the docs were right. Later, 0bc8d71b99 (fetch: stop
-> clobbering existing tags without --force, 2018-08-31) required "+" or
-> --force for that, and --prune-tags was missed: its refspec
-> "refs/tags/*:refs/tags/*" has no "+". That commit doesn't mention
-> --prune-tags at all, so I don't think it was intentional.
+> Ups, I was sure the new function did exist for some time already... Turns out
+> it did not, and I did not double-check, my bad.
+> 
+> How about adding something like this as compatibility code?
+> 
+> /* Introduced in OpenSSL 4.1.0 */
+> #if OPENSSL_VERSION_NUMBER < 0x40100000
+> #define ASN1_STRING_get_length (size_t)ASN1_STRING_length
 
-Hmm. So reading through 0bc8d71b99 doesn't necessarily make me come to
-the conclusion that this was an oversight. It feels rather intentional
-to not clobber existing tags even with "--prune-tags". Based on the
-commit message I would expect that `git fetch --prune-tags --force` is
-needed to both prune local tags that have been deleted in the remote and
-to update them in case they have diverged. And taking a step back, that
-would also match my expectation as a user when reading through the docs
-of "--prune-tags".
+Curious that the old function used to return an int. Anyway, should this
+rather be:
 
-So maybe it's the PRUNING section that is inaccurate and that should be
-fixed to match the status quo?
+#if OPENSSL_VERSION_NUMBER < 0x40100000
+# define ASN1_STRING_get_length(x) ((size_t)ASN1_STRING_length((x)))
+#endif
+
+instead (also note the space before `define`)? The cast makes me
+otherwise a bit uneasy, as it may also cast the function pointer itself
+to `size_t` in case it was used without arguments. I know, that won't
+ever happen, but it's easy enough to avoid.
+
+> #endif
+> 
+> Where should it go?
+
+We only have a single callsite of this function, so I'd just put it
+right above `host_matches()`.
+
+> > The other threads also replaced `SSLv23_method()` with `TLS_method()`
+> > and `SSL_set1_host()` with `SSL_set1_dnsname()`. Is there any specific
+> > reason why you chose just this one deprecated function? I'm fine with it
+> > so that we can finally land _something_, as we can still fix the
+> > remaining parts in subsequent patch series. But it made me wonder.
+> 
+> The one above was the only that popped up in warnings.
+> 
+> I agree that we should replace these calls as well, but looks like they are
+> not officially deprecated in header files.
+
+Okay. In that case let's just focus on `ASN1_STRING_length()` for now so
+that we can finally merge something :)
 
 Patrick
