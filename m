@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430673;
-	b=vyxL5spN2y0PJzARfkOXLmHzUIYPquAn3d4XMpv0I7v9DX6BwivWHpe6fEIA/g9CweJB
-	 9R1/h28ep5293WE2uuBdaSaasYjBeoQmlNzXbjf/3kfCMllY1fTwFVK4qagXttwOJpI0J
-	 THNeU6wSxB8ZWGP/l+wIBX06i4Z41nJmbjg/s75IbKt+hI1N7O/oZJUb//hbTQga+sFuZ
-	 /rtRzx1rGzGdy8m5tWNEIO6pj8EtLIords+mxN+uWDGJRwwaBNUCx74DNHiObgcJvU7Vu
-	 LKrJrx/sISZz80FLLmnO1soTESYwTLMsZ3o7xfwNNTiKQk+wCk68k6gTHc/C7PkYFOg==
+	t=1797430674;
+	b=4tdqls8kIkx+hhjGb3yuT7sMboWj8koJfDh2o8l8RQJxapxsfoqSyG661jwFj3IWezUO
+	 XmCwXrDbXtpz5LBSMLowqd4+VySuou5CE19G3UV2j5iNufMbW7i2siFQFAkD0EKAt+9cx
+	 xb+2CkinV5HLsWlc3OLkaxBDuzWOJyqaIleGHUf5qvcWnZ/dVkp4ZlCzqjhch5PE/PnnG
+	 OvwSm8fAvnWoSuo1RsMmTrWXQiy7fWJ5E20JJKCKdJQdkd6WHymH6i92jQ2xmEwlJNA9h
+	 zFPuW2lhqxcjC/wbgVQehrZgbqB1o/dfYPBKgOTQ8X0VULfWBjHnKPguLOsAUd7XvLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OkOpLiWIL6D/OT4dzC728Wk7NGcIcqe4uyqjMjpCTIw=;
-	b=V8MJ/rBl9/J7VbHHlKMzqDBP0EF/VCgHUIP59egOSQyr9jvzZ50uUm87aA7UW40wem3Z
-	 4VhRQbw7PyeXpxvDZ9gGqOfamcpnfu3CDiPyqePT8u3OTmZRbwls7pUBvZFdI7KHca2Gn
-	 2lo9KKEtEzlMakEta1B5OKINoAXk+HokKsM2uuGjHC/0KCB3ELr0+9RWPtPp5osE2AafE
-	 K/f7GPcgn3y0mG8m+Urgr9iCr3OBaFHaVvNc+fLBklmWKfKbTt2N005BU7oC0frgOqLkl
-	 /C+GvsGUomYOpRJ/czJUpF8Ed9oPb8dnnmPjClZhOKnZrqhdQNLthHu6Ws5lhzVt4/A==
+	bh=i0WrYEGk96gFrHYcqJlIEmBTrInYsOEDhDf8QBdftQY=;
+	b=eE47JiganUsaQipSdPaZKXRd9x960DURJ/meVpv+751C1WxjlKjnWLooXZZknAQbWkFa
+	 iv4OlfVSvC/j1qlaSl6AyZIqhtg8NrQ5g2MlCZrn9eIYpiFXMcVYjnQJpzvtcBTMuqxM6
+	 vyqgKqv4LN4bzCRwsWwYI0ypeMBTKm4jK4uRRPoNMc+cMZJ/v/FJUQuFIoYAPc8BhAxcG
+	 N4oZPc7YBr81ZZhGVo9/FemK+oHYUvrvNGbQyhAUndiQr80b0tZs9JqubufVUiKTzRfVf
+	 7nSkMY/4yqTdayO0+n7khjF+4ro4JyHnsKgeeHkgaLtZxhWZdSVkhwuIm+Q+mwjCUYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+EToNcy;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bs5bVaz9;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B8B606A324
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 14:17:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B8B606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1717606A31D
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 14:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1717606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+EToNcy
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so566425e9.1
-        for <git@vger.kernel.org>; Wed, 16 Dec 2026 06:17:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bs5bVaz9
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1478818f8f.3
+        for <git@vger.kernel.org>; Wed, 16 Dec 2026 06:17:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430671; x=1798035471; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797430672; x=1798035472; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OkOpLiWIL6D/OT4dzC728Wk7NGcIcqe4uyqjMjpCTIw=;
-        b=I+EToNcym4j13MCc9HBbF1wYuR9vYCYV2mW2BYOPnYMLLmZA6z2gDE8zmDIJZSh9rX
-         cBR+Z9HirvCw0t8AqVhcrhqGmQL1rkBIHmHQTIttRWLP2R+VxpxE0EWO0ovbPLQdNeDP
-         IkSpdTfhXn8DQpTemLGyDJWnEBOISDtzRH1oBglhqnIAbB1HEn2noEaVrdmF+h0Jrmwh
-         MaXNLLIGE1+0kYKhILvja5rCGiWFuIVWmQhJNKfjKP5zEWQOSYIEM2cB8u28H83P6KrI
-         7S4qq6jD80BPHxuD2PJg6BePHM6KCgw966uSbFUz5TQy6k0dZrKymAkwibx2xYE5RFjU
-         53mA==
+        bh=i0WrYEGk96gFrHYcqJlIEmBTrInYsOEDhDf8QBdftQY=;
+        b=bs5bVaz96uiJ9ydfEvyd5qoi+Mm9qi35kfyQBmDHMZ6OMMCRGP4LSnUPgrEIWRVdtQ
+         SG8+OmoKyOzXsLvJcN0IwBwpJUByRn7DPXV6uGAbINwp3vUmngDZnK5L8F8JiYTaL10L
+         dhX2AUbmYWoMLSQyegSPx/xlfLxxoox6mJulzX8DjU53LsIpkYorwGeXiTQUEFDUqI4m
+         193qBril8cUqdMwEdDoUxi0HCkwmB2RBVk5qogeo3xfork8VwzRpH7j9kdAkYl7mETmD
+         nepcT0/V86Q0UyaYiqoz1qwhA+J/wUDuf1/zV5fzrtxRihj9SIqJ34DZyfQyiXujUQIr
+         Cwew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430671; x=1798035471;
+        d=1e100.net; s=20260707; t=1797430672; x=1798035472;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OkOpLiWIL6D/OT4dzC728Wk7NGcIcqe4uyqjMjpCTIw=;
-        b=gdS+nA7dbWUxKYV3wyWwk/BdTTnxcOajr8IaQ13KVONQ7kpNVB4Z2XaaA8lYpYkFDN
-         DWJImZFdnqE0fD9DLDBiT26S2UP+cNlJojanWBQuv9U46LPKBJurerxdQ54avbPkYgj7
-         ip+5X4NnOG6Or6wtg6VXEnQXjhqDd3D0P6HHEddzElun871EYWjQF841gzBfCWO3TNfV
-         chicFSEsZW/gvNW7muajkw3SPci57m7aV392VEqLp3bkc+cOOAsFhfVscsU0GLTM/4dh
-         DMWwMSrnaq80OqHcRl9ti4qiegzzth4tmW89y9+elp1UkXszjCj21NVoYNZiFtGmz221
-         5zoQ==
-X-Gm-Message-State: AB4q+uHancO0pkAC6IEzTuNCqByg/5NALzHi1pxiAowRggBrH/AvhaJo
-	jZYLbi1Xwtxn3qtO90IruFixHSPjLz+fR7Z4dANC8amQfrvU+iZ9EWflzpM/apJREp8=
-X-Gm-Gg: AZFdTZfLqXBVOmceEE+jlBWNqfQz+XfIp4CWnkXRgutyDpwalzB+2nwCzJ3OCslAfDs
-	dDemcipEeceeJSWJNwgt58dh9negcVefkv35hp+L1BDTgKUywCZjR6qhENOOKd1UjQLKJPvQoSP
-	WkVWydqLbuYMgsBFhVq9mtYEUjtKrrzx5jausANJA3uicWi5C0f8qfWPvuXIL0HgC48N8fHCCdc
-	4HabU9EV6r6SFa7K/wTSl8Z7BXyOzGD3LdindPxpZhn1OXJgsHJK7EJptUtz06aIhYUw6BDZGKu
-	jufE0ndXtZcg8f6yPPhW+jd87dM/r75qY8MKnbx/Su6irhArCTU+fmxZTi7oanpLWpRcO62q0ur
-	huBjpxgvfQzryEpKqlZ15F6lVBGdO2UVjmQ62ypis5n0Y5FnR6jwDOmXnP6O7KoKxW9VygOkbiZ
-	UNvaZm++FupG4FvlX91IweQwD1c+RyfuaX6i3CAq83QoqJM0jhTpDfXbKmR+1zlQ345xMnCvAnY
-	qk+n3VmX0ERYLfZ9rtczUZm1+KxB1YJrh/8/bs93yndqOunM2sYelwAmRgQkvjmLdE9veDodWnr
-	NHL9dQHfHB08uQ/0csa2//5IJlyKtHTpJbPjgiPn5b6pctcjocqEBMRpVWeM8SG93iXVpfV0/Wo
+        bh=i0WrYEGk96gFrHYcqJlIEmBTrInYsOEDhDf8QBdftQY=;
+        b=SoDXrDkiC+yq08XUFvgYKOsgs+dZoM+aMR3h40ec3j6wzJ+6mf63Z2/4rxihxRxckc
+         Uqqpdf16Mn4GDTJfDexSvxuVeTvrwQGQhHJrZijtJbEoirDiFTe+OejugpwbbcsyCzfl
+         Tnc4Q4eLT51Mv9stRmisW0ubSxiRhiaQKKGirIWiAz8yqzf8H7vw3n9O+OiMBur1Iom9
+         w9PJ5kTqUGxmt3HIFKUZ4k6RdsnUQKW7bNC+62mYPeCiyqNyxwq27K/gW6paNmi82HWq
+         6EWX2nsbOhiWhcw4C63pGyDKCNS7J2NoGkO+sVwQoSlcVntyoSRucB/E1reAsep1/Kao
+         5sbg==
+X-Gm-Message-State: AB4q+uHExV2kFQgOUk8Qgr/AKGCirBCWACUySW5hl6hDdK/wPb0Q8RuK
+	IhevVwcmTjUYOFU8rH3k5KTEG21Xw4pR9jKQXl4IRveaVoQ/k+t4QfQmEsbpmXLZc9U=
+X-Gm-Gg: AZFdTZfCBH026Fb1lzFqC/YS+9d8uSeM51DUNHS1pLwtNvaEU9v5V1Pv/F4d5nl2Qp0
+	BmkS2qMOE8MYgz3ZVg55acvgO5kUEcQkX2ZS0Bl2DYo2Y4pH4FFVFWtEwOH4MhW+JlPppg74Myk
+	AxFcVpWeloEbF3kCV8YhAKGx0sh4w1akursYSSSHCxrsgrxmxDy1VDe+h8Z/j7ICeKMo/oSE5Oj
+	v6eS36uZGwg/VKvw1iI4wD3dteeqmVTGb5ENf/xC7JifoJzzyEr5L81cWxgIV9fHXHtyLEooUyJ
+	AYd5VIp8Zbn8DEZuvnVrSNsITpC006l1UyY8Zsd/A2/jUUxuhRXk54VV7W7ZD/bm7IIbYjilh3a
+	QbBeD8SDTaC2Eklj9rWDtseeE/qhU7K//CuX9i3cSTkXlMiKQSCgEYMg+aDGU0yY4wERNvj0mre
+	mNSohBjE/HBgl7WVMQVkUdrqhSLSUnwoiZlXi3j/7QH/khy0vo7NIrI2sX2MwR/gogNYsCSKpQt
+	I8pbP7xuNS6+9IX7KxQKMoQ8K8dPvLIgpiJr+BJCMoq/0FlMhSeR7gYa+Cg1T8OjV9t67piKx5V
+	LtEHdeYqQ7Zi3jX2R4hVgypHLMCQ3tsQfdMK6Nuo+qSmiO5xbhBytvBoXBsk9kUSUUU0j2P3AHM
 	=
-X-Received: by 2002:a05:600c:4e44:b0:4bd:9136:4190 with SMTP id 5b1f17b1804b1-4bd98fc15f6mr3006225e9.11.1797430671036;
-        Wed, 16 Dec 2026 06:17:51 -0800 (PST)
+X-Received: by 2002:a05:6000:184e:b0:4a4:f208:6a46 with SMTP id ffacd0b85a97d-4ea5ccbf6bamr4988356f8f.13.1797430672156;
+        Wed, 16 Dec 2026 06:17:52 -0800 (PST)
 Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm5578700f8f.42.2026.12.16.06.17.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm5578700f8f.42.2026.12.16.06.17.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:17:50 -0800 (PST)
+        Wed, 16 Dec 2026 06:17:51 -0800 (PST)
 From: Orgad Shaneh <orgads@gmail.com>
 To: git@vger.kernel.org
 Cc: Patrick Steinhardt <ps@pks.im>,
@@ -85,9 +85,9 @@ Cc: Patrick Steinhardt <ps@pks.im>,
 	Jeff King <peff@peff.net>,
 	Karthik Nayak <karthik.188@gmail.com>,
 	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
-Subject: [PATCH v3 1/2] fetch: test that --force clobbers a changed tag
-Date: Wed, 16 Dec 2026 14:17:47 +0000
-Message-ID: <6ee374acd4ddf66ceadf3bf34ddbf45d4cc3feb5.1797430656.git.orgads@gmail.com>
+Subject: [PATCH v3 2/2] fetch: document that --prune-tags needs --force to update tags
+Date: Wed, 16 Dec 2026 14:17:48 +0000
+Message-ID: <ddd16353aa3f67674cbe7d3ed14e9a24e9dcdc8b.1797430656.git.orgads@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797430656.git.orgads@gmail.com>
 References: <20261121214633.1523706-1-orgads@gmail.com> <cover.1797430656.git.orgads@gmail.com>
@@ -102,48 +102,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changed tags can be force-fetched with a "+" refspec or with --force,
-but only the refspec was tested. The test also didn't check that the
-tag was actually updated, only that fetch succeeded.
+The PRUNING section says --prune-tags will "force-update those tags
+that differ", and the -P option help says "clobber changed tags", but
+a changed tag is rejected unless --force is also given:
 
-Add the --force case, and check the tag after each forced fetch.
+   ! [rejected]        t1         -> t1  (would clobber existing tag)
+
+This was true when --prune-tags was added in 97716d217c (fetch: add a
+--prune-tags option and fetch.pruneTags config, 2018-02-09), when all
+fetched tags were clobbered. 0bc8d71b99 (fetch: stop clobbering
+existing tags without --force, 2018-08-31), by the same author, then
+required "+" or --force for any tag update, and meant it for all
+fetches. The docs were not updated.
+
+Fix the docs and the option help to match, and add a test.
 
 Signed-off-by: Orgad Shaneh <orgads@gmail.com>
 ---
- t/t5516-fetch-push.sh | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ Documentation/git-fetch.adoc |  8 ++++----
+ builtin/fetch.c              |  2 +-
+ t/t5516-fetch-push.sh        | 20 ++++++++++++++++++++
+ 3 files changed, 25 insertions(+), 5 deletions(-)
 
+diff --git a/Documentation/git-fetch.adoc b/Documentation/git-fetch.adoc
+index 61fed797af..8dcb814fd4 100644
+--- a/Documentation/git-fetch.adoc
++++ b/Documentation/git-fetch.adoc
+@@ -155,10 +155,10 @@ references from multiple remotes to the same local namespace.
+ 
+ Since keeping up-to-date with both branches and tags on the remote is
+ a common use-case the `--prune-tags` option can be supplied along with
+-`--prune` to prune local tags that don't exist on the remote, and
+-force-update those tags that differ. Tag pruning can also be enabled
+-with `fetch.pruneTags` or `remote.<name>.pruneTags` in the config. See
+-linkgit:git-config[1].
++`--prune` to prune local tags that don't exist on the remote. Tags
++that differ on the remote are not updated unless `--force` is also
++given. Tag pruning can also be enabled with `fetch.pruneTags` or
++`remote.<name>.pruneTags` in the config. See linkgit:git-config[1].
+ 
+ The `--prune-tags` option is equivalent to having
+ `refs/tags/*:refs/tags/*` declared in the refspecs of the remote. This
+diff --git a/builtin/fetch.c b/builtin/fetch.c
+index c646bc6698..77ffb1e814 100644
+--- a/builtin/fetch.c
++++ b/builtin/fetch.c
+@@ -2627,7 +2627,7 @@ int cmd_fetch(int argc,
+ 		OPT_BOOL('p', "prune", &prune,
+ 			 N_("prune remote-tracking branches no longer on remote")),
+ 		OPT_BOOL('P', "prune-tags", &prune_tags,
+-			 N_("prune local tags no longer on remote and clobber changed tags")),
++			 N_("prune local tags no longer on remote")),
+ 		OPT_CALLBACK_F(0, "recurse-submodules", &recurse_submodules_cli, N_("on-demand"),
+ 			    N_("control recursive fetching of submodules"),
+ 			    PARSE_OPT_OPTARG, option_fetch_parse_recurse_submodules),
 diff --git a/t/t5516-fetch-push.sh b/t/t5516-fetch-push.sh
-index 2f46ddc9ba..68e0e2de27 100755
+index 68e0e2de27..fd370e413f 100755
 --- a/t/t5516-fetch-push.sh
 +++ b/t/t5516-fetch-push.sh
-@@ -1160,6 +1160,12 @@ test_force_push_tag () {
- test_force_push_tag "lightweight tag" "-f"
- test_force_push_tag "annotated tag" "-f -a -m'tag message'"
- 
-+check_child1_tag () {
-+	git rev-parse testTag >expect &&
-+	git -C ../child1 rev-parse testTag >actual &&
-+	test_cmp expect actual
-+}
-+
- test_force_fetch_tag () {
- 	tag_type_description=$1
- 	tag_args=$2
-@@ -1177,7 +1183,12 @@ test_force_fetch_tag () {
- 			git commit -m 'file1' &&
- 			git tag $tag_args testTag &&
- 			test_must_fail git -C ../child1 fetch origin tag testTag &&
--			git -C ../child1 fetch origin '+refs/tags/*:refs/tags/*'
-+			git -C ../child1 fetch origin '+refs/tags/*:refs/tags/*' &&
-+			check_child1_tag &&
-+			git tag $tag_args testTag HEAD^ &&
-+			test_must_fail git -C ../child1 fetch origin tag testTag &&
-+			git -C ../child1 fetch --force origin tag testTag &&
-+			check_child1_tag
+@@ -1191,6 +1191,26 @@ test_force_fetch_tag () {
+ 			check_child1_tag
  		)
  	"
++
++	test_expect_success "fetch --prune-tags needs --force to clobber an existing $tag_type_description" "
++		mk_test testrepo heads/main &&
++		mk_child testrepo child1 &&
++		(
++			cd testrepo &&
++			git tag testTag &&
++			git -C ../child1 fetch origin tag testTag &&
++			>file1 &&
++			git add file1 &&
++			git commit -m 'file1' &&
++			git tag $tag_args testTag &&
++			test_must_fail git -C ../child1 fetch --prune --prune-tags origin &&
++			git rev-parse HEAD^ >expect &&
++			git -C ../child1 rev-parse testTag >actual &&
++			test_cmp expect actual &&
++			git -C ../child1 fetch --force --prune --prune-tags origin &&
++			check_child1_tag
++		)
++	"
  }
+ 
+ test_force_fetch_tag "lightweight tag" "-f"
 -- 
 2.53.0
 
