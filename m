@@ -1,118 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402977;
-	b=ZzB24TKtVQxCOMThawislV1kR+CTpAVQSnwjSjdy8XT+IQkm1ZbGE9njJVbMSd1vlRxm
-	 AP3FEIpce+kC/OYEMyKUlf6tvw+aEP2WSHDIy4zMlJM8rWCah+QbJbWid2QVxZw95MhNg
-	 9pzYVFxwFQ0hG1B8YV1hFi3oQj0pj15ZJFlHAfu/2qcDbI5pud2DZp4kAmadKakRSByiy
-	 B1v53SIyucupNznzXHRInIfjJXFj/e9iQqKbPL7+sZ8hdVKWGk2rSVpyz/V0snZjdgl2A
-	 6IEU+zMIulM5/oclzf8pRl959oZ4hF+J2VIJa/Tjp7JQqCPI3Y4MmhY9VyqLWhWtUxQ==
+	t=1797403929;
+	b=Wswx0A6mwAVt1uUXIV8h9QmHpDedQZ3Al1yFGFV4fXCItXme09jSM1SBk1hHOG+VIRKq
+	 mY1Y6cZYIWrifStwsg5AA/+lCwQSZnLnOhJeAF0GjRrjIKBlAGu/KKf6t7N21mRYlDMxY
+	 k4oMbRdhb0RWpETXHdlqwMQ3FgEbTInq35Ib+GK5Ac6oP7ypkkDLMLKciUq64D6FoCect
+	 suWBHPfzvm9pRKq3YtU3fKFBbSdsyj7KMAkIqbacUMT6B5L/yNWag0GKpHtXQDNXrBZx9
+	 hcio2eKBxxlbveAmjOy3LJ2/hziNMiGcHA969c25nsNzk+9j9HS3fdReZr4ISMd+fyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403929;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M2GFj86+6+skPgNkbYsIW3pH12eVVEkuAyOwK3XKjlE=;
-	b=rGhKF53joGAOCQAXZY9FqQY7MJQV0WL8zHCzgqVSEO4rPrr2gwRHHfswa4TEAoUG8i2s
-	 OPXfK9nYIoR/ppRAsIX172h7no046a4CjO9CvD+5IdjjimU+RAfNOc5ATszfcB5i233dH
-	 8FIMl/MYZnkTt8iCQ/WVaLqXUQoEICbbhr+bR0TWwD8HylmDI2DTzSNKsvlpd519G3wyg
-	 IKCnwnIwlflr4uDgeaU/qfpHTQ2f1FixeuTJhmd5pdXpxNpK2ioqnOqIFejsHw8O9/J04
-	 wdYqSt3xW1ZT7Mss1cINK8GwDQMcYw3rKqrKYSmztO1+rr05m/+7NM12759/4zN1bvg==
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=5gB9XOB/H9SPpcgc8QGyhPD8A0mpcWDrQVpuv+hRf+8=;
+	b=eHKK5HlhgaNBQiAg7FD+sx82uuQIeXVj5Lw5mL5DsRbk39Fsj6dUawcj13G6MkJuYryt
+	 G9U1V4KFwfMyYne2Umbx9CQOcYq8ZMsWyxyifwYYhZPiRdxvCJxZfJANMpcxqYKUXm7Af
+	 VblTlCfVLsuMP7nIifcQ0KYwsr7PzrIGwZevVV50WeoS1SkcIg94B151R29ln6G5lyB8n
+	 REW8EIBMT95gFz23ow3ub0LWFGdOTG6M2PwTDydBYzjAVJ9i77M0hwSjoUhwiSMJEveL6
+	 9IRJpyqfzb6qGKqtyBRkyCw4+Y2IqOwKpKW+M63P+rkaIZnYL0BVVvze+rccyciBwAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=UHJuQ1fl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xKFZYtcw;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rA42XMEX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OUr5RwSp;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64290606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 06:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64290606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64183606A31D
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 06:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64183606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=UHJuQ1fl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xKFZYtcw
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 942B1EC024C
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 01:36:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 01:36:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rA42XMEX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OUr5RwSp
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 6EDB97A012B
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 01:52:07 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 01:52:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797402975; x=1797489375; bh=M2GFj86+6+
-	skPgNkbYsIW3pH12eVVEkuAyOwK3XKjlE=; b=UHJuQ1flEdpa36axXWcjRoGdfa
-	oYctHLK9k4gj8jvUzgdJ5q0+fmVJ6s/8WZtvZqQr4fXHMoOhmXOF9c3QOnTYIiKT
-	ejwfxfPXzz/gVam7+lA6KEB3QoR0uSbgvrahW8CB/xM3/thHufRTnR7LapstmT7M
-	XbAZGYsGW73912gUraJP0xJNqtf1j1BDD9FjAPf9beMygm+Zt1n1TameXToOrqRy
-	02VAFsPGhw1bxRpFqC0NguHAhrj2bIsWRekrPKnkAQ1/HjWngSMx8AvEWnKqz9G0
-	N62q8WT967vzpwCIKrPJfMo0bvtFROx1UzX10FFNYLByNZ733EyRqkJYvb+A==
+	:subject:to:to; s=fm3; t=1797403927; x=1797490327; bh=5gB9XOB/H9
+	SPpcgc8QGyhPD8A0mpcWDrQVpuv+hRf+8=; b=rA42XMEX9Uv7irbEve7Ux40ivI
+	2g1BGz7sWwhdBfpVm5SaCs8o9Y5Yfh2/tP+qAXPrtJ0bDuiAxGh5MxBcfnuM9TMP
+	V0eKeli4pkTKE7LN1DMvG3Ik8q53dZzrSkx1qpqoq7jmqdstWjCP+wTvfl6gfTzs
+	t6uTcRYu2LCWb9IGA6Pw4DvpztWuXNkaHcjmM/60tQM3RKJ/fIHehK5Nw2lxU/N1
+	SzTlAGuLND41tMi0SVZPbZeraSyJeftkyTGp8sKIn4JM6duA9rH1fR3Z/CJz3XYr
+	b6lsQL5T+w0h6B+crr9Pxfx6aovS6eTFHOjTBhqfZBR+j0Gj2G77vd9gPBDg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797402975; x=1797489375; bh=M2GFj86+6+skPgNkbYsIW3pH12eVVEkuAyO
-	wK3XKjlE=; b=xKFZYtcwUEjDcVoVUF3wu6W9jAIr/GTjrINgjLUK9sXlBkRwNV6
-	eZAUXYBk1KgNFhTBBRrCWkY3wiAI1MfYxfUfV4lCjsbGimvPrUk60gZNDNGkGeAo
-	KbsUtDfLdo6CgkjvGPHy2xoe9joAp5BPWeTiDU9vq7jM4445/005hvSFZscLYSDp
-	jyXq7zu8Ag7LyfpzMgaqzNrVCsUhZ3kjAoUCoMw7C4Y7VgpWimo0QT/XPlp/qLbN
-	SISvwhojz0HOnMez7VuClLNsJK051mzz7rVQj0h4bh+O1asMYw1WFTj2jjGLiq7C
-	3j1dtbmZd46zBFUaC2kKLea6bOvzFPwPa+Q==
+	1797403927; x=1797490327; bh=5gB9XOB/H9SPpcgc8QGyhPD8A0mpcWDrQVp
+	uv+hRf+8=; b=OUr5RwSpV0CALLQkaali6cDz69Xw9RmS6VS2+E/VJAsDTn6QZ5P
+	8MHz474abj5aC+Ixq2ookh1ubcZ8nGlVZXK+uK3DFbvL1qo2bwNmWMBBihAk414f
+	Q5zglfbtRhvqaGhTSktTrgp/g3J26zUXqONb2WdLrmNLZY4ZDw9mkr2fIqlor/nM
+	ZM0UlMf8Mx2OQh1wqSDsQ/FnVPpmRaJEfSWtzyCcxt2NglL6cwt6OKcOVvht54VB
+	lJkaX/v4u5x7DZzwAHdsTlKwn+zoLBUE/D+AqorgSzYDHUL6D21furY9EE84g2ex
+	jBYKzWSvq++0TnEecb8Bn8p7Vti45fKh1Vw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797402975; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797403927; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:V/8t7ugtz0Uks/qj5uFifw53QuNaL1EbcRkT9g8vtpWoOCx
-	8jHRLDzrDqYYgyJZ+ikn+1ii4kdWYpDOxFcQfqFd9V08PJtMuwYAQ85YzWQeI/kD
-	QH+5L5rt/xEVzmGpR5lTmxrfNEpevQhPqpIqSWH88E/HxVVFGZ0LRNoGbXwVlhSG
-	ROjzQUdYBBT60mDqBMU/sgkOiTYp9ui47O6ENx/YZkK3HdvTQg0st57T63anHNKs
-	fKe82eCPgRR0IdYncmhb2/96+L4dOyzDOWiHx+RCTpnlPX2FxbqFN3gH0pI2S6Ek
-	i7yt9VxC23GqbFKG39UlxJ5OJZNzNCsJy+ZAFjQ==;
+	s=fm3:rsa-sha256:IWdKeIHkPVu6fu6q7VADMopTaXCJqh6yNaC4/geLZOVgQf3
+	S3My29fljWdeL+7hIBEwp/LY+IHB8oZUQUuaRnWEsrakrV0i9ZxiiCTfjOEk2KSe
+	KUf3F6o7zC8p4xtHRaI6GvE0oiiEtbyarFupKAAywBUO8WKCrpWi2/gEJj1E7Rj1
+	jUOChGd9BAFc9v0XIo3JbOHDkrfHvaSFRVQBIDtS7vrO00Y5782hKlAPZvReud+f
+	JWfjAmpR2IKzP6+blcozvxkRRejXexSr3/kZPbgTQ3FnLNYZAP4tV4vjzyA9dP2q
+	CebYxADTgsNTgVZ08ZTWcVRX4DF8FnSgZtcnsxg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ig3ABs2xoLFQG6dXDNr6KCcUWolKmt/ru4DoZVWXcBA=:xVflfncPbLy6hkWH1LGpCRQqbrDYpXFvgWfWyNq1el8=;
-X-ME-Sender: <xms:XzEiazvY8UC5foi65Euktn8XKMNRDq0kWCSJ-w5WbWuuz2n5MyeaIA>
-    <xme:XzEia74KdCE7FY8v4gN9t8MUaqCgr3BInjM9NKvb8FKRe3XX8SlJWjWp7yeHd2VCL
-    Uom_AAeO9DmWO2G6DwWJweDSZgfurjXYRVvBfJnVT1VSFtsDRUu65_7>
-X-ME-Received: <xmr:XzEia0JPtV_ytW9b3J9xgtox3sUCfttTOEEaYe7_kNYZwOC7z7KuDV0Om1FZJXkbnb5Kw6w>
-X-ME-Proxy-Cause: dmFkZTEogmifTVif5jUOew1xwvp6BiRvL5/6wTcTjND8vLjQC94hM3SezHG1MNuxLOcrjC
-    az9R9B9qFexCqFRMUjgowftpA8KNoV6F1OmJSTc0i/K/CYklNX5xMgiwB85LFFKbAFy8Tj
-    hq5jvBMm5NXz1opqq6MNJf12t1oey5/Qq1jTchHbLoHAVCrUWd2uN4UN46oZW+wNH97hu+
-    mBc0GlDkDKdTHLuWKk3WurnrIsQNuL/WhJ8WAf6aLtagXM7ezk5q21iDoQ4bb4X0Jl6Dfw
-    XD07csaysAsnZJjaoVL+L1CHVBoYfwuxut0XC0dFwNtWTPDOsrkp875F1kSQy/0yd+8LSD
-    dcnpY56CFazW7BsVYDXCsKeluZ5HRS60DOdkRpJJcwELNSmsTGgACIP+iyxadaHtGUWutU
-    8ZJZjtGUKbWP1TPtKh+m5JNd9iD4EPkwRiGSkh9ie31A/2K7p2cUrFEgYzU4OmSSAjO7AG
-    o05TwN4bmJvN21x+1rpCXogDou27QjDPP4lLpKcQE7asulKmRhFX8ckq2JLch8U24EhTrT
-    l2ZoKf3biUdJFcZJnsozUoclfXzO/r6RHKnRlKGZlMhjy46xAZCCRqIY5xPg+fylgHrVJl
-    QK8W1/iLr2NyaNSxDpRIYz9JPsIZ6OIu3+5dLO56lPmyqPxJznJ3bSpfNWxw
-X-ME-Proxy: <xmx:XzEia76OCtujuUkKXmXV78jJfKAnZffP0A6midt9TnJdDkctUYsT9A>
-    <xmx:XzEia3z2RoVb251UQslsMI3rxRMomaKO2BNzxKb0vpCk2sbm0h0R5w>
-    <xmx:XzEia_bbi02GhGPb41W9D9UTBgmooIKiZitg1o0gVJuE-xIQNqpexg>
-    <xmx:XzEia5S1xjTDRxWEnqrkCaNr0ru4gOhiMni7gtzZ-Agha10gHApymg>
-    <xmx:XzEia1hwpgOnkdxO7Ru1MJIApxDzOrdAYc0ZkBXZzKALIKEn_htQ14d_>
-Feedback-ID: i197146af:Fastmail
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:Y4BXZd9uKp0TkyjyaVe985Fb5LajQcmh38XyiLIVIH8=:q3OVr3X+GAqHt1w6xvEeOlxaOyzhVnTfmFJ1q6XCNHc=;
+X-ME-Sender: <xms:FjUia2vCgAekZV7IvN3OA8DKV20YdswrR1_LM2GLfVPIP3pTZ6sQow>
+    <xme:FjUiayXQTwCJlY5PEJLQALEWOa-E49mDcg78z5PhBQMHRpf0Nr8sXdaTXAOYgWUs3
+    bve9fMTr6HmdKoMQmQPku0Pkl_yWX7R_jdwcSt_cykF60yOXowkNHQ>
+X-ME-Received: <xmr:FjUia6FwK3LQjZEGfFvE7K2Fs1kBemUK5Bw1YR6mn94w33GyLYBUEaXUzPXobtPEe0KWEyb33KJrgmi3sk3VFYkP5BBNFhGlaw>
+X-ME-Proxy-Cause: dmFkZTGywHYMRu2ARrw/Bhy6SlFLniw9kNrd1SeJ1kYsuMzh3g7JkuWE4LzPdc4I7u9X39
+    cH6l3JV9pRHqWS5ksGDOo+GNsZaQj+ZKJjORQAvBeFWIRRPRIpdnW7PlkcPHB+hwgOaz7s
+    jE2mW5tRz5bqHH6gR2bpZ3DaR+mOxdLnsAkXTWgK0xA2v3mJH38ljI7vE750QkiTjxoonR
+    CSbz8uOKDSRgUr4p2ifYHsD2I1Sf2fGplRuPmD1UrVf0ngoyrHzv/1FKlEpEIwEgxA4/54
+    O9ERjq/Zw62HAIxpHUS/v9x/eje0d9VWsBJoJTO4rW0jkBqD4p6iZMxSkSBB8JbTK5ylog
+    /UO4xeqmnDThB1JzJxyCtrOhoFK2u+3ENRpU1mufeya6qAJfOW2dtjso11+dCAnd6hLh1F
+    grIoqMB/EoKFhPDCZstpzMqVj2UpYab2wHRG8N83otHvlt0A4DX5ILqsU93a2XUszWBzXy
+    6vu9o9WutIr3tEqO+HdQFBzyAclIFQL4F2A+9fWLoFkMQaPy/Ce7YlXJyv9/uRHEMAc//R
+    ZgsoaQEl2as+VqGuwbaCxzDolxJfcPRdguhic57aTiozWizAcsIf0SmGEzzIEQtP2Nk0Rd
+    r6oXc34u0E0yKp3nB2pl3ucahfDzAN6Gbz4/WxUU+oy1cBJ/goI8f6GHY/+g
+X-ME-Proxy: <xmx:FjUia83EvJtYIiYzquZGtNshNe0z_IwtD2Etyg3gR9fBLd_JRivn4w>
+    <xmx:FjUia0O2QVBI-NikHfTd1xHG-3YpUXpECHA0ZKUyaT44vyPs5Rb4Nw>
+    <xmx:FjUiaz4me1n7EyW4SK6v2aK8FPqNWT4bGO0Yg1vcziHUiT6ZEWhC8A>
+    <xmx:FjUia21ELBkIcYLFVjw2zofytrTpe4otCXNa6IYvvbqAB1nOjif4BA>
+    <xmx:FzUiaww6VBBmabwtvsOjyv_NAvYCpSdxTP-KMuOY5j1nYVxsFraUrqX9>
+Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 01:36:14 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id e760f78a (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 16 Dec 2026 06:36:11 +0000 (UTC)
-Date: Wed, 16 Dec 2026 07:36:06 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Christian Hesse <list@eworm.de>
-Cc: Git Mailing List <git@vger.kernel.org>, Christian Hesse <mail@eworm.de>
-Subject: Re: [PATCH 1/1] imap-send: update for openssl 4.x
-Message-ID: <ayIxVhJw0Emy2naH@pks.im>
-References: <20261215154057.157561-1-list@eworm.de>
+ 16 Dec 2026 01:52:06 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Toon Claes <toon@iotcl.com>
+Cc: git@vger.kernel.org,  "brian m. carlson" <sandals@crustytoothpaste.net>,
+  Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v4 1/2] setup: follow last value of "feature.experimental"
+In-Reply-To: <xmqq1p7i2qre.fsf@gitster.g> (Junio C. Hamano's message of "Wed,
+	16 Dec 2026 06:11:33 +0900")
+References: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
+	<20261215-toon-init-experimental-sha256-v4-1-78836556858f@iotcl.com>
+	<xmqq1p7i2qre.fsf@gitster.g>
+Date: Wed, 16 Dec 2026 15:52:04 +0900
+Message-ID: <xmqqy09pzpij.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,52 +126,64 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215154057.157561-1-list@eworm.de>
+Content-Type: text/plain
 
-On Tue, Dec 15, 2026 at 04:40:57PM +0100, Christian Hesse wrote:
-> From: Christian Hesse <mail@eworm.de>
-> 
-> Replace deprecated function ASN1_STRING_length() with
-> ASN1_STRING_get_length().
+Junio C Hamano <gitster@pobox.com> writes:
 
-This rings a bell -- there was already a patch in [1] that aimed to fix
-this. That patch got superseded by [2] seemingly, but that series never
-landed, either.
+>> +	/*
+>> +	 * Apply the defaults of "feature.experimental" only after all config
+>> +	 * has been read, so that the last value of "feature.experimental"
+>> +	 * wins. When enabled, it changes these defaults:
+>> +	 *
+>> +	 *   - The reftable format is used for new repositories, unless
+>> +	 *     "init.defaultRefStorageFormat" is set.
+>> +	 */
+>> +	if (cfg.experimental) {
+>> +		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+>> +			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
+>> +	}
+>
+> OK.  cfg.ref_storage_format immediately records the selection made when
+> init.defaultRefStorageFormat is seen, but is not touched at all at the
+> time when feature.experimental is seen.  After we read everything, we
+> let the setting go through the final tweaking.
+>
+> If cfg.ref_storage_format is still REF_STORAGE_FORMAT_UNKNOWN here, and
+> if we did not see cfg.experimental set, what should happen?  Shouldn't
+> we be flipping cfg.ref_storage_format from UNKNOWN to FILES here?  Or
+> does "ahh, after all these settings dance, still nobody has set the
+> value yet?  then let's use the hardcoded default" happen sometime after
+> this point?
 
-Given that the other efforts were seemingly abandoned I think it's fine
-to give this another try.
+Answering myself, the answer is the latter.
 
-> diff --git a/imap-send.c b/imap-send.c
-> index 392c6516d1..e771b2260c 100644
-> --- a/imap-send.c
-> +++ b/imap-send.c
-> @@ -228,7 +228,7 @@ static int host_matches(const char *host, const ASN1_STRING *asn1_str)
->  	const char *pattern = (const char *)ASN1_STRING_get0_data(asn1_str);
->  
->  	/* embedded NUL characters may open a security hole */
-> -	if (memchr(pattern, '\0', ASN1_STRING_length(asn1_str)))
-> +	if (memchr(pattern, '\0', ASN1_STRING_get_length(asn1_str)))
->  	    return 0;
->  
->  	if (pattern[0] == '*' && pattern[1] == '.') {
-> 
+Because the command line option, environment variables, and
+repo_fmt->version have already been taken care of as the potential
+sources to set the ref_storage_format variable before we even consider
+the value in cfg.ref_storage_format, we could switch the above to
 
-According to [3], the new function is only available starting with
-OpenSSL 4.1, so this patch would break compatibility with older
-versions.
+	if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
+		cfg.ref_storage_format = (cfg.experimental
+				? REF_STORAGE_FORMAT_REFTABLE
+				: REF_STORAGE_FORMAT_DEFAULT);
 
-The other threads also replaced `SSLv23_method()` with `TLS_method()`
-and `SSL_set1_host()` with `SSL_set1_dnsname()`. Is there any specific
-reason why you chose just this one deprecated function? I'm fine with it
-so that we can finally land _something_, as we can still fix the
-remaining parts in subsequent patch series. But it made me wonder.
+without breaking anything (WITH_BREAKING_CHANGES chooses between files
+and reftable appropriately whenever we say FORMAT_DEFAULT).
 
-Thanks!
+But it probably is a more sensible thing to keep the logic as posted,
+because repository_format_configure() has the final "else" clause to
+deal with "oh, nobody still has said anything to decide the format yet?
+then we use the hardcoded default"
 
-Patrick
+	} else if (cfg.ref_storage_format != REF_STORAGE_FORMAT_UNKNOWN) {
+		ref_storage_format = cfg.ref_storage_format;
+		ref_storage_payload = cfg.ref_storage_payload;
+		cfg.ref_storage_payload = NULL;
+	} else {
+		ref_storage_format = REF_STORAGE_FORMAT_DEFAULT;
+	}
 
-[1]: <20261011210928.3900020-1-xfding@google.com>
-[2]: <20260907211210.2621693-1-dev+git@drbeat.li>
-[3]: https://docs.openssl.org/master/man3/ASN1_STRING_length
+So leaving cfg.ref_storage_format UNKNOWN would allow us to add yet
+another "else if" clause before that in the future.  The suggested
+update above that my earlier question implied would close the door to
+doing so.
