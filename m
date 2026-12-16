@@ -1,94 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.26
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797426265;
-	b=u/VPEF0rUNAKP4M3Bm1d5g4Y/4QOpB287vffve5ig3vDIRupSM7MxJDK0VRKYFgnpI6e
-	 PInOKQJYo70X6tTT+bO9zvVsViPU1vbcOdtt/kQHkv8/WL5ztIV78lRGQrGCi6AGzQuAr
-	 JNPzr7rIcImC+zkjaCAgd37WSDgVPA6PtlzNKo7ZmQZONkmXNVmyRM09MlvgXQV96NM0A
-	 ZbEADtXJQG9Cgn2WY3qbFIYfA40FggSfkRn/qcifzsu1dNizNWej87dNZVimrb4XzP/JM
-	 pc3o1gnLTbBvfvMMYokHXgL9/Mh7gpHbksplZrIYiV95oSnRdNPY2bMPcpo5TO5PBZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yc7gl4N1DYkGY1+5IorQS32KnzvhctpgjHDal6pO+kA=;
-	b=tPfO3JXpgtOgF9HPvexPmdyjhWnM1xJfdQ9Kr+7DeHBzXr1nK1p5yqGNenbQZPOTMpMA
-	 DMFhEwz8E+nzcU4q+mz+SM2sSaCJ0TOO4JWE95ihZhKXiKgBdHusGUtRhWgTswvoz/Ly8
-	 /XNtTRUT4PXfQmtwodyn+p2lAOMsA3OhGz+HDrPZmYcc0jyuTwFDcngfOnXb91kdPZ1nF
-	 aUVpE9DvmIAiNgbasKtm3RFq/oY9EPIGsYD7LcGU+hHodtKKAwc7KoCt1qfgbXRHSkDWx
-	 mXSGNHTVR4KfFR5A8uQnLV7MyNuOHoztqy+VybHLyeE3HMKw+zqgXYg1iPlv7mWnG1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=drI9MQ2Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.26
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn19011026.outbound.protection.outlook.com [52.103.32.26])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797427093;
+	b=2E3n+42rS2VOpyR+ezzKX6o7w/plXqat5IxHcbGz6wKQuNla8mYTkxRgA4UYt9A/N48x
+	 olAdIHT3JvJa2cVMZd8Tq7JLgRnpJWDJfw8q/SB5RQlGNDDb6WCvTj7SlZHKVqIOi5Goe
+	 XCm4fqdgOmuh70nTF5KuEf+EDlsg/jI9qN6OEkAYU714lC9GNGwt9V8IsFKFm11MLG+w5
+	 eEzrCDsHFWUcmvWCTi7YYItVXebCiL5Lpz7FlNUWCdg8EI37LPFf0R7aQA4iVFIJ3jbqG
+	 y6mJ7bg3MB8+wC2IJJ0lW5Irwd4gMOhfr0rVEXk0Pa0gElr16akoNGkIuUlgllCKRDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427093;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=4CCl6uLkb94nEu5x6JPx98w6x99Go3v50Z51bAjelMA=;
+	b=gptBfyj+o7VVYaOZ7m4dzwrAGHRMH7mGQ7MtkhSwZrZmM8s7PVn96cDe5JR0qjsXWAyR
+	 7XiRcu7vpDHFrCYbD36o7RXScRFPkZ9bPgBBNDGs4lB1IQvSzyOhVweq/1duyqIDmKIy3
+	 OeoxiCGAXxMvxVBwML+C8OLLYT9N5wfj6OshfNWm8IPB0MDl6dZw+oHP2eyKhVx1UlbE5
+	 eUJCgs+gvs7WnnwICrGWObzgjbeYGbHs+G1ppB0OuGtOKCrzShSi0rdG96qVJ13cJjUFE
+	 pTQCLt3NPHDLvuvaWwR5TWUaibHPeiEuK4MxLMEd8wHZtbA/LrtUzeRC3SESZXtD2WQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=bO3m9t0d;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TTB+ethS;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896F4606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 13:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2638606A321
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 13:18:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2638606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=drI9MQ2Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SpaDYPlEM98EcQDpyKrhXl6I2AzInqIy4WhXDTrnrCD9tsmmtnpYJwtWi0JntpsRw1M3xTKiW7wSEAhaHhtsCvtsM/bMDGcGG3NedTANMOqixOIcLE7WhT19doaFeDeF/4goq04Ojfwx6kFjvlR+lKLBc5k0FVARl3Yrfs72VhKnuU+IivT5cXoqWywmRcAhDRXZJZT1QhOo9gzsT0Zs+KOOTgX0NgdOhl+szDYADgPB9lEwDxWzCEvBWfjkEuNgB6vL9hS09wFg6peOOtfviGLR1FrDTT4Dn9ZiEJf3/iaiSXTRjCtUmKicx31Q8GsrP44Zahw+5Eh816lRlg3QFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yc7gl4N1DYkGY1+5IorQS32KnzvhctpgjHDal6pO+kA=;
- b=zAMdQ1C8P9FCsUmHFg/T+Fn8CEYucWxjoRE5bdJ3HgpQWLnnl3R8IgG9DlYueAC9BgAR9FWRPltZXC/15uq6US8S9E/dlqiaUkXKdylmAMIfF0tnHnXZyXhsI5I04SauyaQ1ieZv+NwcvH5Q5fJQb1Oe8Y5pviVIPMe1MaygG7zt1jX254SxZmVFJc+bcuiZm2tgAdgtBmG2cxmk6D+PE2nCygIwtxlKKdoWtnz5W9VR68tGgZbaJWKl6hjBHrC9V3En0+2glLuS6LsoEahfzcileruahiiwUMD0SrcKqRThxGCB4w20Tegmj5nOuQQQIA1aU+RFj5OhD7g2Qwv26Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yc7gl4N1DYkGY1+5IorQS32KnzvhctpgjHDal6pO+kA=;
- b=drI9MQ2YGUnRppcusAvjDtCYyz6lAteQ/cMm86K6LJvEpNT/xTLorM/g5jHfjSDsWX5JRZAKDPZ/tz9NcD1UFOByzkMcRJbcpo77vBYzNKYdN2UJL5rfHUCv/0tD4XW/7mbzyDOvlMUEySj9Rw5UP53WreSrkGp1k9z/wDLC+ug6xzFnl9kCDPRfIWZt3Gt/b2JGIt4V5JzOk3AlhTVsSTU/UBQ1AnSKcJVOXBt5DlER64rwonxRw28qC12Lr468BgOC0fsaPKooJSAvcKb8Xm2ya4wKGg+wHec/c5SHT9BIyRYsRatO2o1rk91dHcf+sxJIi9r2F7pz6JAjbd/Mzw==
-Received: from VI0PR03MB11634.eurprd03.prod.outlook.com
- (2603:10a6:800:326::21) by MI9PR03MB911412.eurprd03.prod.outlook.com with
- HTTP via P2P; Wed, 16 Dec 2026 13:04:19 +0000
-Received: from VI0PR03MB11634.eurprd03.prod.outlook.com
- ([fe80::5e26:cb8:bbb:cf7a]) by VI0PR03MB11634.eurprd03.prod.outlook.com
- ([fe80::5e26:cb8:bbb:cf7a%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 13:04:19 +0000
-Message-ID:
- <VI0PR03MB1163473F612695606577F2B94C05E2@VI0PR03MB11634.eurprd03.prod.outlook.com>
-Date: Wed, 16 Dec 2026 13:04:17 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH/RFC 0/3] safe.host: limit the hosts Git connects to
-To: Junio C Hamano <gitster@pobox.com>,
- Matthew John Cheetham via GitGitGadget <gitgitgadget@gmail.com>
-Cc: "git@vger.kernel.org" <git@vger.kernel.org>,
- Johannes Schindelin <johannes.schindelin@gmx.de>
-References: <pull.2329.git.1796901180.gitgitgadget@gmail.com>
- <xmqqzeu8e7ht.fsf@gitster.g>
-Content-Language: en-GB
-From: Matthew John Cheetham <mjcheetham@outlook.com>
-In-Reply-To: <xmqqzeu8e7ht.fsf@gitster.g>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO2P123CA0078.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:138::11) To VI0PR03MB11634.eurprd03.prod.outlook.com
- (2603:10a6:800:326::21)
-X-Microsoft-Original-Message-ID:
- <e1e1b4d3-2879-4b7b-941a-c0d2dd2f0268@outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=bO3m9t0d;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TTB+ethS
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 074C7EC02AF
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:18:12 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 08:18:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797427092; x=1797513492; bh=4CCl6uLkb9
+	4nEu5x6JPx98w6x99Go3v50Z51bAjelMA=; b=bO3m9t0dnvv+tMAXnXYQ3sno71
+	CRvOvgg6Bvv1DCeJxu9JyJaCUhRVzXkevkNjzuYa5pQVhKfpKHj0AJnXBGSGvq0d
+	w9pPENSs6hJhtp+TaV35xyLIizNMzeQquzzRFLKYiY/Fa5qT2KL/5cpvun+G6kc/
+	NyZJMSjgKXsg+sGQXH7HXLMAIbSpHhVVDbXLQH3G+zHjEs6VGqse7Lkpds7fqgb6
+	C0CBDHbC5vgY0jl4f6Dv7Yjh5BuzWcSqiTKoDiV6DC8AOInEUsPH5h8FFOBUzi0e
+	agEmUcaty5VNzy4RdQe96h4T2TEJLBoByUszitRRqFg2B1YgFi9hm7PlJxRQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797427092; x=1797513492; bh=4CCl6uLkb94nEu5x6JPx98w6x99Go3v50Z5
+	1bAjelMA=; b=TTB+ethShsUGxEGdfnU9G0D8i5iRdYirCJmkmZ6xkeqPD/5KYvM
+	8mZ9Sj9UULz006QS7dvdLZ6SzP3Ev2jnf6j9AK8QHfRTTDpMNr9+SfplL9JMD3RD
+	g/IXPZsLeBBWKZCC/tuJpRTKMve0DWM30QqkePZh1Qc8SRvhtUVR3l7zW3l2vtBU
+	bx1OAikiXssX6okWqqIVMAoZbfSGFY41qEAOYWxWPvuyWudHajZI7axE5X5cMblS
+	cTGW6T3RwGd8fWfeuON1OJlowd+t3w8wnaqBqVeLibSj+kzNXjEaAW+mYq5BYIjf
+	QiIGx95UfFIfLdfqNWp7FOpgnAezt2E91sA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797427092; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:XH3cR0zqdqhqwSvZWCaHZv/ZKgevqi2ZnCxvKzJQHDpcw+F
+	aNwNIxl5c2Ikeo8GX3xUOjgTKrA2TgEXyHQZAR1YcBFuwHNjv3DBsJruUItqUV6b
+	apPoTPgZAmBf/xP7tJuoOADZqGzYPzoKFjkV3zq9Hh/iC5sZXN+AtZXcD0Yk4EUU
+	9IuTTmuUFEy9mmgdHzQqcsISN8D0irWd1A+MifGI62jlq56uKp96D7fdIAeBZNj+
+	q0mOU+EvIN123hzYAttT8QoMZP6nmgFTiFmdgAsKxfQdv6hl/QZ1QJSvbuWTd8ga
+	pXWQNP/4zSyDMkb1Kksq0B6WOCKYnXkgjl+LjPw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:F55RkqLjoQEF83rH02RApOIbWnBrrVKii3v8B9XdaJM=:39SnYVq7ykbVrKkycketxW52eCdP3+AXy7VnIrIiF+Q=;
+X-ME-Sender: <xms:k48ia6EkevrtQBi74kcC2aS_hc0opYdlC0oXCjztPG6drHYynJDa7w>
+    <xme:k48ia81o90o632-zudrgKcYxZGNJ74RwkvJFM55A5LoTcmwL-wdTv3sRg6-S16EOG
+    Ywj9mt-sVekAGaggYllxANF1SPI2kxdKH-NeeHpX7WvYlaPNTXqpg>
+X-ME-Received: <xmr:k48ia0OKkcu9L3kvOctYnQ026pL3fd3rR7MLPbZr8VYzqL1hQcQO-IJ7zJFj6HfAjbnHy-GnkQJ8-IDjtaXGmkXxGN9-BtUp1A>
+X-ME-Proxy-Cause: dmFkZTFOytCN+ze69N4E6+ZZco6p0HusBCuWD4q0PC3iaxb0PW75dEwA4rZW9N22r2exGz
+    FGRPzZ6J/jDLWjUb3fZn+1sM1BgE5VzB+GA7FixYbhcBU85WXwCIohy+4OFXZ8ZcQEdkwC
+    ODO4fgDD2apV6Yv8m/rdl1UovwQ2eOeLScw+ZCkvW8MuGfQlnRc1tEiGpPOrs33hzbf7Y8
+    cxSkMBQqOHivHBxo2SWmjrK9IExKvqmO10GoU6z+t4Z+em9GgiIPxU+bQcNLEmkauPWOfZ
+    TEWchv04pSGhJB9r9vaEOuCJLeV0F9ZAo9r71xrboprFm+8SAeQsDSTwB30FjRM+Swj7sz
+    SUAzLYlnC02VSvSAjq04vv/tDmHeqxJMkCGKOO75VC/roCnppBRro6zDh8zVGJtcV9JLDG
+    1u3BsZ/QdVYM5CUuQH/QJjCklfOtGgdbOMVdmO2cxRJPkk7dA9i+PM1xjWcTJ1shibNidu
+    8yazBXZf7OLiBsccWt342qt2An/XZ3XilumwmEjE/dT5WxoNl4g6GpM6/KXoFwuzY3tyf5
+    B6lIf4sW1seLkBokzmglwLPyHB33D4RnFlLIa8NZ3iVcx7Gw1vSPckk/XpjNugE2hHL6IY
+    WW6K9/9JRQOakcFkKgf58Xuw5ZhOv5THsH7i/F1cld5m8BH+4rLR9k62eDIg
+X-ME-Proxy: <xmx:k48iaz5q8AIejokk_Eic2OP89G4XqELjk_Q21xjSzCem2JJ2kX9A5A>
+    <xmx:k48ia204Mkv19HhkZaLunhW1yiBcHFxAgpVCyGm4eJ5gIstJh6AdJQ>
+    <xmx:k48ia8w1AaVJkoWVlpUVuGsqSc5I5dFYeQvFVKMR0hWODWeT8w9AlA>
+    <xmx:k48ia4uKrCB9xqXFj2H8hEffw9AJfIhv8-6EC3Qcagw9kgdphZAlnQ>
+    <xmx:lI8ia0JgMDz2pTtJP8JOVP3rPXbyL6oeTeSNOUAN1Ntm_TcxbmGYUvd9>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 08:18:11 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Harald Nordgren <haraldnordgren@gmail.com>
+Cc: git@vger.kernel.org,
+    Phillip Wood <phillip.wood@dunelm.org.uk>,
+    Patrick Steinhardt <ps@pks.im>
+Subject: Re: What's cooking in git.git (Dec 2026, #03)
+In-Reply-To: <CAHwyqnU_8EcCs7Ud_DFEhfDftq5osmz253SqURv07Mzx--4=Eg@mail.gmail.com>
+	(Harald Nordgren's message of "Wed, 16 Dec 2026 09:47:40 +0100")
+References: <xmqqv74v7ntm.fsf@gitster.g>
+	<CAHwyqnVSi1ujmuxyyi0yLuMDEGid=XHmpqj914cq7VdWSY9fYg@mail.gmail.com>
+	<xmqqa4m60ysw.fsf@gitster.g>
+	<CAHwyqnU_8EcCs7Ud_DFEhfDftq5osmz253SqURv07Mzx--4=Eg@mail.gmail.com>
+Date: Wed, 16 Dec 2026 22:18:09 +0900
+Message-ID: <xmqq1p7hz7n2.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,246 +128,52 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: VI0PR03MB11634:EE_|MI9PR03MB911412:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 77ee1dc4-4cb1-4162-98df-937e7aa2ec7c
-request-id: 0b63dd04-cc33-4721-e359-08df5b751879
-X-MS-Office365-Filtering-Correlation-Id: 0b63dd04-cc33-4721-e359-08df5b751879
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|6090799003|5072599009|12121999013|51005399006|37011999003|8060799015|15080799012|41001999006|23021999003|24021099003|25010399006|440099028|3412199025|40105399003|10035399007;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?VUhiQmE0cWk0NGcvT09PWUx6TzB2S3NpZjI0TjArUnV3WTRxL29JTFNCWmpG?=
- =?utf-8?B?eThIODVhTU42ejlKRG5HV1gzSlVJbldvbmtYZWNsSTVEYlN0d2YwaWpKa28r?=
- =?utf-8?B?S1d1dDhWWWtNVXR2WVFmd3ZTQ2poMkpBSWt3M2FNejdjZEZ1WUdaMEhYWUpL?=
- =?utf-8?B?eE1Ta296L3VGM2RVY29qVk15Q0hIR09EVTFEVGM5ZGI1NXdnR0JXcDMzRXRx?=
- =?utf-8?B?UllJZ0RXRVVyOVhTWlhFY1FUTzJZRW5TZ0ZRRDBpbzRQWkw2eWJ1U2RmSjZW?=
- =?utf-8?B?Uy9SSkhMbnlrN2dQQk1yQkw2RFRnT1dvVTZPYWtFdTJKVGs3dVRIdUNidGRs?=
- =?utf-8?B?eDUrWExSalkybC9YbzhYdFhCa3p4VjNET3hmbTVNVWY4VDZObXp4ZndqZk1y?=
- =?utf-8?B?cDlrZi9VVUc0NWprbytCUDU2RnkycFRLc1ZKUHdxMHBUNkJBdzVSbXN3MDYx?=
- =?utf-8?B?WXVjeXBUZ2RDL3B5TmUyQ3FqMkhkaTF4N1d1ZmMwL0Y3U1VXMUE4YTJudWZW?=
- =?utf-8?B?bXNoQUVUbllxNS9hMzJKL1RZZjZnb1lpejhmdTQ1NkhjWFI5SzU3Ym5hTDJy?=
- =?utf-8?B?SzRRV3JQREJFWlRKSjRmWmdKYUVEZzVnUEQ4dGQ3M25QU2NyaUR3QXVxVVp0?=
- =?utf-8?B?SnFZdkRiWFVNbDZFUWlUTkNRcVRldG8yMzM5eFhFOEs0RCtRaHlJcU1rVmNj?=
- =?utf-8?B?WHZqYWdpakJKMlNabnoyVzJoZTdUZmVJMThEWnRTTDQxeHVCQlJ4QUVLYmdE?=
- =?utf-8?B?eW4xbUZyZnptK2d1L1Y5cTNDZ0c1QlFJZUdvbjJjNTZTK2RadlNTa1c2VWx6?=
- =?utf-8?B?czFmejQvMGVXOVIvMkpUU3VwZjJBeW9TTVVnTGtrS1VYU0FycFFuZjVKNkd1?=
- =?utf-8?B?NEpad1I5ZWxvZEY2NG1EOXRXOGJma0hGeDRhU1BwODJ4eXpMWjZVQUNoRUxu?=
- =?utf-8?B?UkJYVUtIVi9ySUVsVTZMWFZuKzd0cStBMzJ2L2s1aTV2eGZ0bnVRYi9xWk9M?=
- =?utf-8?B?N2VDVHUxcVUrWTFxUXlNS3k1OGF5WTMvZ0VkUzdEVk1RSWRSWEltZ29oSzV0?=
- =?utf-8?B?VTkzY3ppZWhmR0p6U1pkWW9KcXoxYnRQaENybmFIVVpGRE9vQ2U5Y044bmIx?=
- =?utf-8?B?SG9MS1BoNGorenVGNUUxaGg4V3VlQmQzYm5KUUoxRWhpWHNFZHVseVVLYTNr?=
- =?utf-8?B?OThRNDh6YWk5M1BOdjQ3NW1KTDkyQ1hFSWdQbWtQc0liU0VCUkFZZTJ2ZE5i?=
- =?utf-8?B?Q3FXSHVmREZJVk9QcFRZdVNycm5lRVJtMGgvQ3lIL0YvWnIrS250QVlwN0ZP?=
- =?utf-8?B?VUpRQWhiMElGRVhUaHRhcHRkUnlyeG9QSDRYaEdYcWpGMmVINmRuYlREVFBz?=
- =?utf-8?Q?o6TVT+0zkiEIKV5GmtoYXbr+Escz+Fj4=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cUE0cVVDaUpkaGVKTUFHcHlRaG1QanBmR29HaW4vUDVRWTBKYkU0OXd2OXA4?=
- =?utf-8?B?clFtOEU2WU4wWTBybTN6TnF1NEtxZ0RvTzEzMStmWDZ5MGVlRHFlNVkySWM0?=
- =?utf-8?B?L01lcHZNcjV1VjRCM09mVXBFckVzMGFseGlhVXF1QlBDMTAxNkFVaXZlTzU0?=
- =?utf-8?B?ZEdxOUlWWkNXaHBFWFdhTEpHbFE2NWRGV3UxRnFzd1NEUnk3a2djSkNacDBO?=
- =?utf-8?B?SjFNUmVjSjRzbVpZQ3hYcWFvVjB2QlppNTdscTM4ejF4WFVQd2NuWkNaa0ZN?=
- =?utf-8?B?WVgrTm9FdWhKOGNsYlg1ZXVjendzTGppb0ExUjBUcFA3N3F1T2N1aGJ3enFN?=
- =?utf-8?B?VE52MWxYM1psWG5yZWVFaXVYTUJVZ2N0QzZmK1c0VlF4UUttT0hWZ0doczg1?=
- =?utf-8?B?UWh4bjl1RmdmeUt4S3g5L2pTLzFLUVd2bnVJbXhpTjFGYVRpejNjaVBjUWpo?=
- =?utf-8?B?cVplTFlkWWpwdTB5RW5sM2NlT3RqOHU5SlI4NjJ4Yy9vTmxtN01EN3Zkbjk2?=
- =?utf-8?B?eUFtbHRFekZsZ2hHdzI1cGtkbi92ODdmZ0FZc094b2FoWEl0Vk10T2JFR0JI?=
- =?utf-8?B?WGRDWllQc29zYXNCOUVOUERKcjAvbitJNWwwVTVMZEszUXdnUWswNnptR1JX?=
- =?utf-8?B?QTRaaXVLWXZGZzNzZS9uNUtqNk1La1Y2c2w5UWlpaWIzQlZqVkVEOEVBSTYr?=
- =?utf-8?B?SnpDdDJLaENWVmxvdmt3S0hXV2ZHbUhkR25hOGVlYVZqbFk2aFArY0NtTGc4?=
- =?utf-8?B?dDFUTU9TREIvMk9KbXNaaUVJQ09nMVE2RUJPdVRFTWZqRWVRdU1acExseitS?=
- =?utf-8?B?TDVrWXQ1SGFvaytHTFV6Sko0UWwxdjNWVnpDY25TR3JZQW41OWUrRGlzR2Q0?=
- =?utf-8?B?NlNTZDJVOWpNcEk2MXB6R3FMZnFCUURrWi9BY3BsL0Irc0RvWDFEU0NuUHZY?=
- =?utf-8?B?YkIrM20xZWtjbmh4V2RvelpzaGduSHRBK2taaUNWMEdxWlMrWW5QZjNwRHVX?=
- =?utf-8?B?NG1pUzc5enNJWVo0MkQvN0lHdit3REFLUENaeUNnZzgyRmxSWVhRVlgwaUcx?=
- =?utf-8?B?OFV0a2VCc05kTGZsUS8vbmZzL2NjVUk3SXpJa3FlNXNvckxIUnFMSmVlSy95?=
- =?utf-8?B?bDc4d3pDeXdwUVdwRkFzNTZkbGlHOEM2RkJDVitvNVJ1aC81YThia0Fsd1Ex?=
- =?utf-8?B?cmx5cUFCWkUrNUsyTi9LVUpTbDhaQU1LcEZ2WXVLQlRDZStQaXVxeHh2QWpy?=
- =?utf-8?B?alA0WlA1YmcvKzVoSk5BR3JpdnNXeXZIZ2t2M2lCcmNjeUt2R01KNWlOS0NE?=
- =?utf-8?B?YnRXZ3VMYW1JT1NveHBsdzJIVVBkeXlkeGtLbm5Rck5LdzdsTFpVNFQ0N25l?=
- =?utf-8?B?NHV5aVFwTkMxOHE5NlZUSVRTWWgvWHc1NFJRSlhjZUNJU1BQQWh1M3VHc010?=
- =?utf-8?B?bi9nNmJvODdwRkwwKzM4bzdvR0E5KzQyQWdqSG5TVEZHRXFoa2tMV05xNkRh?=
- =?utf-8?B?YTlXYlAvdVp2cUl2MEJXVVJhWmdxZ3FLNVRyQVVwZkRoUTB1aUI3SGQ5amd1?=
- =?utf-8?B?ek1kY1dlaDdUNEp5OUlSU1BsdG94RHdaWUpNYmt0K2k4KzFJcUZvTDBTUk1H?=
- =?utf-8?B?R05UMmVSaDh2YkhKV1J2OWlQaGtITmkvdkZLall2YktNS1pXZHhKWlgzZ1Ey?=
- =?utf-8?B?dnhqM2JkZ1hHWjVtWWxYaURIRHhZR3gveGVpN3I4TDU3WUlGdk5oQWlObURs?=
- =?utf-8?B?TExJWlFtT1hDa2JiRlJBaTh3bGtrTUcwSko1ZEo1ZHZ6V1lrelc3SCtrM0Fx?=
- =?utf-8?B?ODEvUU1IdlVNZ1MzLzV2a1QrS1J3NWM5MUMwWHYzMTgyb1pMakJ2MUFXaUNV?=
- =?utf-8?Q?4O0TzSvxa4MRM?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b63dd04-cc33-4721-e359-08df5b751879
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR03MB11634.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:04:19.6340
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR03MB911412
+Content-Type: text/plain
 
-On 14/12/2026 05:50, Junio C Hamano wrote:
+Harald Nordgren <haraldnordgren@gmail.com> writes:
 
-> "Matthew John Cheetham via GitGitGadget" <gitgitgadget@gmail.com>
-> writes:
-> 
->> Git gives users a fair amount of control over how it talks to remotes
->> (protocol.allow [1]), but none over where. Once a protocol such as HTTPS or
->> SSH is allowed, a remote URL can point Git at any host, whether it was typed
->> by the user, recorded in .gitmodules, rewritten by url.<base>.insteadOf, or
->> reached by following an HTTP redirect or an http-alternates entry.
->>
->> A major motivation is that many attacks on Git clients depend on the victim
->> connecting to a remote the attacker controls, whether to serve a malicious
->> repository or to exploit a bug in how the client handles the server's
->> responses. Usually that is within the user's control; they choose what to
->> clone or fetch, and can inspect a URL before using it. Recursive submodule
->> clones take that choice away, as Git fetches from whatever URLs the
->> superproject's .gitmodules lists, and then from those listed by each
->> submodule in turn, before the user has had any chance to look at them.
-> 
-> So this is primarily about recursive submodule cloning, in other words,
-> the only source of attack vector is .gitmodules?  I just want to
-> understand the scope and focus of the hardening being proposed here, as
-> the above write-up feels somewhat nebulous.
+> To me it's a bit of a mystery why we are reviewing before it's decided
+> if the feature is worth having. Reasons I could think of why:
 
-First off, thanks for taking a look! Recursive clones are the clearest
-case where Git uses URLs the user has not individually chosen.
+Thanks.  That is a very good way to frame the problem.
 
-I should have separated two questions:
+> - It's fun to review?
+> - It itches to point out something sub-optimal someone is doing?
+> - Fear that it might later get merged in its current state?
 
-   1. which repositories may be fetched, and
-   2. which hostnames Git's built-in transports may contact.
+For me, it mostly used to be the last one, and still is to some degree.
+Many topics on the list have much lower design quality than in the past,
+yet look passable.  Seeing so many patches numbs the reader's mind, and
+I fear overlooking rare good ones or something obvious to others about
+why a patch is a good idea.  In such a case, I can only respond with a
+review and often say "assuming that the goal of this patch is a good
+one, which its documentation and proposed log message fail to convince
+me of, the implementation seems to be consistent with it (or fails to
+achieve it in this and that way)".  Such a respohnse is already a
+review.
 
-This RFC series tries to address the latter.
+> For me it's implicit that reviewing something is the indicator that
+> the reviewer sees value and wants to help drive it across the finish
+> line. But I have learned over time that this is not the case here.
+>
+> We are saying that reviews are the scarce resource, and yet it gets
+> spent on topics that the reviewer sees no value in. And that
+> contributes to the aforementioned scarcity.
 
-Besides .gitmodules, HTTP redirects and http-alternates can send Git to
-a different host after the initial URL has been chosen.
+I as a reviewer often do not see value at all (yet) when I send a review
+message.  What I see is a possibility of missing a potentially valuable
+topic, and I am merely trying to gauge if it is worth helping.  Reviewer
+resource is spent already by doing so, and in many cases wasted before I
+start to help move it forward.
 
-> For example, you mentioned url.<base>.insteadOf in the first paragraph
-> but as far as I can tell, there is no way for you to be using an
-> arbitrary value that is attacker controlled.  The value of the variable
-> can only come from ~/.gitconfig, /etc/git/config, or .git/config, and if
-> a third party can write an arbitrary setting to any of these files, you
-> are already lost.  It is outside our security boundary.
+Thanks.
 
-Fair point. url.*.insteadOf does change the effective URL, but its value
-is not supplied by the cloned repo so this isn't really in scope here.
-I can drop this from the motivation but still check the resulting URL.
+P.S.
 
-> I actually was hoping that the contents of .gitmodules are used only
-> after the user has vetted them.  Perhaps a configuration variable that
-> forbids use of '--recurse-submodules' would be the most secure thing to
-> have (halfway kidding)?
-
-Haha! :-)
-
-Recursive cloning remains useful, but this series does not make it safe
-in general for an untrusted superproject. 'safe.host=github.com' would
-not stop a submodule pointing to an attacker's repository on GitHub.
-It addresses the narrower case of Git following a URL to a hostname the
-user has not allowed, e.g. attacker.example.com
-
->> This series adds a multi-valued safe.host setting, modelled on
->> safe.directory [5], that lists the hosts Git is allowed to connect to:
->>
->> [safe]
->>      host = github.com
->>      host = gitlab.com
->>      host = https://*.visualstudio.com
->>      host = dev.azure.com
->>      host = http://corp-scm-server:8080
-> 
-> Well, in the presence of these hosting sites that house a random
-> collection of repositories, it must have been fairly clear to you
-> immediately after you wrote the above that safe.host is way too coarse.
-> If we were to add some URL-based whitelist, it has to be something that
-> allows you to specify only a subset of URLs on a host.  I may trust
-> https://github.com/gitster/ and https://github.com/dscho/git, but
-> trusting https://github.com/dscho/ may already be too broad---I do not
-> control what activities other than Git he will engage in.
-
-Right. I agree that trusting github.com does not vet all repositories
-hosted there, nor should it. The intent is to prevent Git from silently
-using URLs that name hosts outside of the user's allowed set.
-
-As presented, my safe.host idea is not about trusting a repository's
-shape or contents, but instead the host/server itself. "I trust that
-GitHub maintains a non-malicious server, but they may still host repos
-I do not trust."
-
-A broader 'safe.url' option that the user could then use to express the
-trust decisions like 'dscho/git = allow; dscho/* = deny' would require
-detailed design around path matching etc. Do you see value in the more
-simple 'safe.host' idea today or should this be dropped in favour of
-something bigger?
-
-> Also, shouldn't this be per project?  That is, I may trust this set of
-> URLs to be used to draw submodules from for project A but not the same
-> set for project B.  Or is it going too fine-grained?
-
-For a project-specific submodule policy, the decision needs to be
-available before the recursive clone and must not come from the
-untrusted project itself.
-
-As proposed, a caller can scope safe.host to one recursive clone with
-git -c safe.host=github.com clone --recurse-submodules ...
-This restricts specific hostnames, not individual repos.
-
-> 
->> Open questions
->> ==============
->>
->>   1. Is this something Git itself should do, given that network-level
->>      controls exist? I think the cases above, recursive submodule clones in
->>      particular, make it worthwhile, but I'd like to hear other views.
-> 
-> Yeah, unless you forbid recursive submodule cloning, you'd need some
-> form of safelist before the user initiates the recursive clone.
-> 
->>   2. Naming: safe.host is singular, like safe.directory, because each entry
->>      names one host. Would safe.hosts read better, or something else
->>      entirely, e.g. safe.url, given that entries can include a scheme and
->>      port (though not a path)?
-> 
-> As I said, host, unless you are trying to control a set of internal
-> hosts in corporate environment, is too coarse a unit to control, I would
-> think.
-> 
-> But this is about naming.  On the command line, when listing things that
-> are allowed with one-option-per-thing (in the following example, a THING
-> is a URL pattern), we might say
-> 
->      $ git clone --recurse-submodules \
-> 	--allow-submodule-URL=https://github.com/git/\* \
-> 	--allow-submodule-URL=https://gitlab.com/git/\* \
-> 	https://github.com/git/new-project
-> 
-> and singular would fit there much nicer than plural, as plurality comes
-> from actually having more than one such command line option.  As we tend
-> to take the corresponding command line option name into account when
-> naming a configuration variable, I would imagine they would be
-> 
->      [allow]
-> 	submoduleURL = https://github.com/git/*
-> 	submoduleURL = https://gitlab.com/git/*
-> 
-> or perhaps
-> 
->      [submodule]
-> 	allowURL = https://github.com/git/*
-> 	allowURL = https://gitlab.com/git/*
-> 	denyURL  = https://github.com/git/git/
-> 
-> and are represented as singular, multi-valued variables.
-
-
-I can revise the cover letter/commit messages to make the distinction
-clear and up-front that this is not about trusting repository data, but
-about establishing a client-server connection allowlist.
-
-Thanks,
-Matthew
-
+Phillip Cc'ed as he discouraged me from picking up only topics that have
+not received positive human reviews, which has somewhat contributed to
+the proliferation of unreviewed topics listed in the "What's cooking"
+report.  Patrick Cc'ed as he helps greatly by giving a lot of reviews to
+promising topics (there are many others who help by reviewing, but his
+contribution is visibly the largest).
 
