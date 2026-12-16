@@ -1,124 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407565;
-	b=eJzsLg3iXavbe9zboDLlrYQTNBaO2r3X6udekg2KWp7+PYW/yP/QM+lbJbNKQcISIzAa
-	 fP2heIQ/f6YOy9nj3itiY36abCDyAOhT3cb1rOuTglJWLmc1OURKdj+RsHN99K3ciMn8F
-	 TZ+otKXluFLXE4ABusKq6CtW9WkiolpHssD/uQAJEzlfYfrtjgc5hvjVZpglx59OuF1qR
-	 a4Uxn3VNmmG/lE7gLAU/xEXsxDoEHzFNlVYeW0Su0IL0zMOEEUNvk6kQ6JIOC9DdXnCl1
-	 ww3G6el9Mp8gOjVeFj0lkhLBsgkxWJonjuF/5abMoTlDP7HterSCwPsImPnzc1VNQEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407565;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FqNm1GQ6PAFRYDqIRosMmgWp/aamdV9zNtwDgVwAWiw=;
-	b=GKa8mJv1dcGH82t9UYCKZh/TH81L8uKmTcCly4539QQaM9jhExyZJzoiz29fHuFW+h6v
-	 6EgvCbCCf9IxJGJwigL/KNhMyR9K7n7ZyzSSuUSf/gslOH1HxjC9wxQtEIpVB9CmrnNss
-	 Es4CuQB+B1nKpbtZKZkGFydTwhoO4sbPdVNNwRGrjttO0Akytvo6b1mg40RcCtinA7aRA
-	 UoDpvTgJqEKcSeUpn5MXdEkiQw7hIdAgsBrmlIP1Gp2gL6cdhfIIYpfDRDlmrICvDBNHy
-	 jx41/CCXCtZ744RMX3i3a6pzcvjjlN9MX2Q2uPaLSjrZFBAuklgVHeora94gLzGlo7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=AkQBIbO6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2bcLm+HE;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797407859;
+	b=Btjhe1eFIaubxE1rvW2i0cfIxFghW2aUeyc2dEyLo+LnXa0Mz81zbPKlKzAiYXqPTDj5
+	 8KC3u+A26VRDRm/WBJ5MPL3COJ6Rq9Kw/Htrr6TpMLbsNUARX8OqafXL2Fdo9Z84LP2Hk
+	 5Lbfvdx3TbMq0qFnJy4LF3GvzkUiD6e8ZJ1STssHEUc/j+/+nnuQUglCN1VruJZxX2U3B
+	 b2Nc7Bsk5YCfaZKoUI3ofSq0MOgIKgXcthBCgOIOvVdpakfMdi1j/QEpSxIAWIdcsJILv
+	 SAPUd5Imj1IrXBHhqI7pPkcVCm6n0jJxgccQtmGjnLlNe3DUUANhwNJf26X7/QQJ2RA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MhDoaaIql1XSV+20amYN6j6JRCGBcgBVIh5ekHKkR1w=;
+	b=rrHl9Mmry3G4h7L6LnLYv3v9eGJrHUD6N3FTxerm6MfZYwS3zdK65NFQEnIjrHyAYJv1
+	 Xip3AYIjjnsLdebqZKpnFXVodZQWaqq0RDu3KkTDuP6DPUedKkUCmNWC3km4USNL7FmWW
+	 o3TuvsYWb3ZzhgQhO319EcK5iGjCoisn7K/Z/NJE5nvUs5xCF+sjwZkhj9jyHH26XYIK7
+	 iWJuZWGObCjZqlqORrYl8w2QO150tOX/kP3J1UhVkoWJ58M7eV8bubbRDpITmLSvPYv+l
+	 FV1r33tkOKuCVeHRmYwsA0/eIqP+qNrPAfM3aXQ8zRLz+Lrs+rlZ1dZl6O2W4gBfIOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8G3rC1W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D2E606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 07:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08D2E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99956606A31D
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 07:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99956606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=AkQBIbO6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2bcLm+HE
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 56CD614000F7
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 02:52:44 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 02:52:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797407564;
-	 x=1797493964; bh=FqNm1GQ6PAFRYDqIRosMmgWp/aamdV9zNtwDgVwAWiw=; b=
-	AkQBIbO6ss11D8bxWZK0A3QWXziZf9ETjByT/WIznnd8rwOGnazhXB/EAWc7b+lJ
-	S9iBMMd9xUDUCoSspAeus/7mpZcFCa5v3ZbOSVEP+NI+1f5Gsy5MxVsGHEs/sUKV
-	JK0Avnr5WLQWBjXDB9QIZdI3SKCRq2+eX1gogLGEZDpTlpYo7pY86x9ZAqOH1Jhn
-	ixQrxHk5TMfMMk0RPUw/403MbemWd2yrh8RkB3wdIo+Wy0u+Hl4dXCcYeXfxL5bB
-	j5ZAynQ1LpwhQn9mtZsJ0LTqjoSGuQ/WU29Ti7gWqd7CaAWzTCztG3xftk2ERtlD
-	jHjCnP/01wldTg36D3vJlQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797407564; x=
-	1797493964; bh=FqNm1GQ6PAFRYDqIRosMmgWp/aamdV9zNtwDgVwAWiw=; b=2
-	bcLm+HEX0SoOj35ytZPPDnLfOrRSQnRQD4QMWvIZyaoIhJkJPQEZgyJpVNs4D9aL
-	xQY/w7yKbg5Bq61/3bi3AGCtQKUTybAJHiAx9Jf7i1b6JHEuSYPCHT4maihRYEjl
-	F6PDFSY6uXDQCzYE7hr8xfQ6Z54O2Bqde8EBIrfM100f7tVWSTIw/gawFEY174nY
-	3pprCIP494xi+8afV1g35WN0A1nX4vlxW5K/5dA7YdRayBuigeMXt0ufuAw0CeR2
-	qYAnfe7somW0oJs49ZLB9wzzTmjRgaVfqsjHLwGND3f0J6KKkXdb2XpRFX5PkUqt
-	N2ALUZF61T4tNUKSiXY0g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797407564; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:hcJqRK1NQPtgPo3royCDzD4b8QK0RS5R+YpS+TsaYBrQSgo
-	6bONCAxf+izDdox81X1tmGH6AGP8WqOLiu42uTYlb4xW/0wSYpc5kTTbhyxoTkKQ
-	NTjEm8arj9SfS5E/x3/uZRei7kFlfhdqyXDwmar7d6G5CzRdam5g/FfwH8/sySZE
-	b8W7+3WlHj5xqtQnqh5ipNjFw9PYstfceTCBF2ysvbHMMI2uUBZW9iEMaauUhTa+
-	S1W2PwxEE4D+vDdOxmMTXmkx7rQATZ7HzNCIRWZnPvXPaapIkxgdz8+qQhIc1/Qd
-	Us+ms/sJ0n+uSG56CEw/7M37NqsRruiaOVTnvqg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:RU8u+CxVvT4caBoKBaw0yqNoAOwvYuB+Fm2cUbcYUSE=:be0Ai7FldCMIUwNCFOL982BMrjAFvxNU/XMONqbcFS0=;
-X-ME-Sender: <xms:TEMiax2rXvqnr1ZJwjyYp2bUta75ZL-KqcpCSlvTAUzK3WSuohprJg>
-    <xme:TEMia_jgmD5qxbwmOQA6RczwLT49U8HGYm7ZR983-8wZCj5j3OPgaQwp5gfn6FHmc
-    UWVWqKMsP1RVXiM1_eGcJ3W4VdvpXgRvVTOs7TumViQMjOYKsYKKA>
-X-ME-Received: <xmr:TEMia_ShVKpt9eE6kgAB2wNsSBdn68E8zaqK56CwJv3xm-JQmfC2ZC6Epf4PKu7ttiLffpM>
-X-ME-Proxy-Cause: dmFkZTFGnK8c403sIyZmY4DUb5GlkjzF9Rylr5ShayAEa52WCocz2ySX3l9YkVAqpJfHif
-    UQNLFNPaX4OuWIG8NAysPap8r0Hr1ZEQYDYs7HGcCU39nN8hKh+mfrJ+BRldxtC0ynpZaw
-    BLQ5SgzQkqwZiWxUhCIHVV2U2XcFSOLbrs9qxrPPyUXpQw3purFnBO7dLe8X74UEs2DMUT
-    IgvZ+/CkBANSKhxPZGOK3f/D6V/4jo3K8WPdNAW3FhYidxZwD0M4qyivNYEgQCl/batIdv
-    SdaFXEkqGp3kMke+iOs+yZfYuDimgZCcepTQxlacBkigkm2maGwLaHoLEhIsB99wUP0DrF
-    xFM3bEbttierU1ZgMVzxIGKktZ02KBWdAW8S9SFOW4r4TYulfpw45GWZLe9HolWxO/DLip
-    BlEKAlWFKpbALX9U2rLAggpBcYJ2Sv4Tus9rSEvOVJsS5bWzcxfGY7KHVc5QLDHoCHef8D
-    FlMGXWWs33dfbOgeIo5wlFemewBciuCwKRa/kCRdbLcEZmaP0Tf0kGzYlYBnb8CsTctmYZ
-    rIwLihVez8+wYYCfZx6d/zbDvZy//C3IAxR8/mVBzBkkFZ+f90Cq7dddzKn1eixiw+1FJ6
-    1seYBbrZpisjK7+/JgbyxtnYvbdm3KSGdAV8yPGriqQdKT1AYL4Rt3JNTrwg
-X-ME-Proxy: <xmx:TEMia4iwRF1g1FZMFv7k8RazE69vEHn_7Tk-ai9GWsp_awuxyoxWsg>
-    <xmx:TEMia37VmoTg5casiTVoErgu8R7HG4uNX-rYqeN1bp6I6JDbdiRSgA>
-    <xmx:TEMia9CbdbDReRulBn_LKl94EYZpyoKVeNym6AW8fUUMRh5uBOto0w>
-    <xmx:TEMia2ZBoz0XdTp3BQtE6dcxBdJQPAziCT2eJmEpDFo3bkDaz5h5cg>
-    <xmx:TEMiazhxVIiNF2JBN91JpjtPneStiFfCGe9VTNfrn7ew7JJYxBceDx98>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 02:52:43 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 7daf608f (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 16 Dec 2026 07:52:41 +0000 (UTC)
-Date: Wed, 16 Dec 2026 08:52:37 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Daniel Lockyer via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Daniel Lockyer <hi@daniellockyer.com>
-Subject: Re: [PATCH 2/2] diff-delta: extend candidate matches 8 bytes at a
- time
-Message-ID: <ayJDRaOOxBMbu3_S@pks.im>
-References: <pull.2367.git.1797326987.gitgitgadget@gmail.com>
- <b13e7a2bfabe8b31a34ea4d4f8c4e126242bed5f.1797326987.git.gitgitgadget@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8G3rC1W
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso3076381eec.0
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:57:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797407858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RWlKnsejbuA9bMSUokCq3aPAJ6GvhMSvPpclC75GkFptUw7pHVDlpsk7ZLWe+rAqH9
+         eQUKf/iHgCwQVtoFgeeKI3CZ6tr/uz6LuUwNvOw5ydBcXKy9mu7yDvdm1NvTDAGL49RR
+         W1lb7/DbHLWzBtfaBTsLcMYM9mHkL8TviiR18DXyjugiI4mB6E9JcRIi9vOecVO+A7hM
+         Z8Py7ovfsltnpriWuwND2AENmLPV25RsOr/NSvxlNFFzAWxRY750RF/FbDdcLbbOSjfH
+         X2o/+UZwmiR6a1fUC0TU7SD6rzchaoR+ga0hjcfTRlPaJm/K/MUH7i7denpfwP68ZEmX
+         lduQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MhDoaaIql1XSV+20amYN6j6JRCGBcgBVIh5ekHKkR1w=;
+        fh=rc3rHBAz3WtYeFqpRF0HHh9xbjtmVGxwFn1uLnVoMic=;
+        b=Z1MCwAM8xCLS/Iu6uDTdzPi5a/nV/dL9WcGW1x2Sb4HK2vIQLkBrF3VMMdGPQF4QAW
+         qI/hTu9HdwHbA2DwrrSnCkx4moDJhD5l8Z3GRvaJu941uaJWUcNe0P9cptOLG+CLjjgy
+         gF0kqm/O5J9HX/nlNganbRaGo0NqxzZDlQQEyoI2nESJlgu7Wcp/xdPJy1EiDIhWhSTQ
+         aLTtZk7R64kjFEdtgIaaDVwQMPZkl/nut9XRTmyURQUzGMRnHlXxI/MrB+XIq9OkLoh5
+         8VTnx7PtyK7a4gx5SheWgR4CSUvC+AnK5DsqHT4+9G+8wEjjthKkV3JUK+Wgel+ly/+c
+         G4xA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797407858; x=1798012658; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MhDoaaIql1XSV+20amYN6j6JRCGBcgBVIh5ekHKkR1w=;
+        b=i8G3rC1W1o/QLLSONQqV175JY3gbiVtR01JgHPa4GYESCymui4EwnQ30Ncdjg05L7v
+         7IP7O13c8JFko9A9C+yiKR+c/y+xhFVxxsXOivYK61a/vBU7jPvEObCQWutOBG99Jyup
+         v87+D2+mKBk6oda3z8JEy7o7pKFMaqGB72+0q7ynkDd8wjud1skaOt1hWQf9i3Cp6I7K
+         lFM31KBFuhHoe6YfJINqasaYg20W2/G5H97DLp6sLERBMeKpHoYL8JlJKEK5Wjd2tplw
+         lslkvET35HvwAll2bnrDg+pXY70xrj6+qxdW48Ghp0WfywC+CaX/htcBULZZYpid7u2Y
+         xYew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407858; x=1798012658;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MhDoaaIql1XSV+20amYN6j6JRCGBcgBVIh5ekHKkR1w=;
+        b=b+DdUWdBo4jn0bn3+jv/VXiVLy9akq2oAIn9Zz8Lr+PaLeaC3ykLGcaYHDn8Cr12dr
+         hWL8eWVg+8MXcUuH1h51XsbMIOyfO4fJX1p98iMFL+tABu7OGppSfUIuzPRaIPdX8otu
+         FSYXHqiWUKSBLcbdHwZg8l65Qg2BXGeCXOb1DO8oiKeMYrT99n8wqMq8Q1jjKbQzeHA7
+         Fjjf6JfVwD7azc4UhnB6MF/7JhFp0ikuaFLO8V3aJTpk1W8mnaZY4fdun8WroGwFDdc+
+         0WivrKlVx3xW4bpQ7VAsay2pWOxF+f0bM20Cd2MwlroyF43ivH5ecazfsVhVpQylw2WP
+         aNVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwKkTct+kLAUo5YdX7R624WkArQwv0sAYj1/TFHVeBmcM8r1WZvJCMM5TPdOdAAS74lrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESfgnfOrW33HMcpCE2QlkWhMgyfJXAjx9Repd9NW9ozAnhRt/e
+	3SHzOr6hzfok7YkOw8kiR0S732qngaLL3Gu2DJvESLDRAhJYEiMp66tOPKFIJ6z6iUIHkOuv+sW
+	zImDsvIhY2hjx18z0ka3xSHcL1w5Ik/bZTFeb
+X-Gm-Gg: AZFdTZd7RbtJ6v8PQ3lxMKdDAYC7QuQfgi6GEH5zdyp1L8S8gaDKxyjIDgAHsPN9I0P
+	zp8yCFXvf1H6Vtgw9ibObJJcCYSdngsCAC3zge1IoNbnRmkF+iLfOpo+N76MZXZxtUhtlWUx6Od
+	Nh3+kvahVOvVAXzFda8MoFN+dlakUCBPJfxXCUDKLtnXqby2NRAzwedcrNFen46HuLXPoJ6kK1+
+	cbO244sl0ki+FfY11V1ZqmkjjYa++zSRq+c9PtQpP3h5s5LrnbE6JFaeQKh8jp+GhO50NszTLYe
+	79ddJW/zm+r8JJTSgijgkvWHt1Fm79Jy3SQO2e3ZBEpDTv68qxNrQmsn+SaPBNoM0v7s832VbQc
+	pdtkxZ4mVC9qISzBZz8ehQLlxLlVdUEohV5Vb5ZpFsKtz4AYqN6SdwMalqi+e0ZqAtZic3x9gtc
+	cuTCSl4MIF9MmM4/CWUnp/5u/DFJLpDmUKwlw0+VnWqIG8E2/Wht9udx9fQTw1tuyIHi7yNvzrv
+	rcELYJFaxDlBVINDp9GZ26UaIpl23Tqi9KQnwyvnq8t5Z0=
+X-Received: by 2002:a05:7300:bc10:b0:389:ad60:9c8e with SMTP id
+ 5a478bee46e88-38a540bcd96mr2752947eec.9.1797407857491; Tue, 15 Dec 2026
+ 23:57:37 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,164 +106,87 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <b13e7a2bfabe8b31a34ea4d4f8c4e126242bed5f.1797326987.git.gitgitgadget@gmail.com>
+References: <pull.2314.git.1794607911.gitgitgadget@gmail.com>
+ <pull.2314.v2.git.1795571091.gitgitgadget@gmail.com> <CAP8UFD1Yn5wDpZDeuNrzprFoACBgCn2o=eFOakyUjntQkEqxSg@mail.gmail.com>
+ <DS1PR12MB999187EE0AE14CA08F2368CB48C14E2@DS1PR12MB999187.namprd12.prod.outlook.com>
+In-Reply-To: <DS1PR12MB999187EE0AE14CA08F2368CB48C14E2@DS1PR12MB999187.namprd12.prod.outlook.com>
+From: Christian Couder <christian.couder@gmail.com>
+Date: Wed, 16 Dec 2026 08:57:25 +0100
+X-Gm-Features: Aa3M54pxCpjHhzvjcssB-TnbU84_fUz9zktBPx0ZDmcLRjA5dXXnTlSSQRafNwg
+Message-ID: <CAP8UFD11nF3BA9UVT0GBucRJ=p_cPRLArgidqhpvvQC+j6Taug@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] repack: write filtered-out objects as loose objects
+To: Adithya Chakilam <achakilam@nvidia.com>
+Cc: Adithya Chakilam via GitGitGadget <gitgitgadget@gmail.com>, "git@vger.kernel.org" <git@vger.kernel.org>, 
+	Martin Fick <mfick@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 09:29:47AM +0000, Daniel Lockyer via GitGitGadget wrote:
-> From: Daniel Lockyer <hi@daniellockyer.com>
-> 
-> In create_delta()'s inner candidate loop, extract match comparison into
-> a static match_length() helper that compares 8 bytes at a time via
-> memcpy() into uint64_t instead of 1 byte per iteration.
-> 
-> When a mismatching 8-byte chunk is found, locate the first differing
-> byte with a single bit-scan instruction via first_diff_byte(), using
-> __builtin_ctzll(diff) >> 3 on little-endian hosts or
-> __builtin_clzll(diff) >> 3 on big-endian hosts (gated by GIT_BYTE_ORDER
-> and defined(__GNUC__) || __has_builtin(...)), falling back to the
-> byte-by-byte tail loop on other compilers. The big-endian path was
-> verified by inspection (not tested on big-endian hardware).
-> 
-> The generated deltas and packfiles are bit-for-bit identical (verified
-> via SHA-256 of pack-objects --no-reuse-delta --threads=1 output).
-> 
-> Benchmarking on git.git (AMD EPYC 9575F, GCC 13.3 -O2, hyperfine
-> 5 runs) on top of the previous commit:
-> - pack-objects --no-reuse-delta --threads=1 (33,440 objects, v2.50.0..HEAD):
->   5.294 s -> 4.708 s (-11.1%; -23.3% / 1.30x vs master)
+On Mon, Nov 30, 2026 at 7:33=E2=80=AFAM Adithya Chakilam <achakilam@nvidia.=
+com> wrote:
+>
+> > > This series adds --filter-to-loose=3Ddir to git repack, allowing filt=
+ered-out
+> > > objects to be written directly as loose objects into another object
+> > > directory.
+> >
+> > What if someone wants to write the filtered-out objects as loose
+> > objects into the repository's own "<gitdir>/objects/" directory? (Also
+> > it looks like in patch 2, passing the repository's own
+> > "<gitdir>/objects/" directory to `--filter-to-loose` might currently
+> > cause data loss when combined with `-d`.)
+> >
+> > It might be more coherent with how `--filter=3D<filter-spec>` and
+> > `--drop-filtered` work to separate *how* filtered-out objects are
+> > handled from *where* they are written. For example, with an option
+> > like `--unpack-filtered` (or `--loosen-filtered`) alongside
+> > `--filter=3D<filter-spec>` defaulting to "<gitdir>/objects/".
+> >
+> > One issue with reusing `--filter-to` for the external destination is
+> > that, despite the documentation calling it `--filter-to=3D<dir>`, it
+> > currently takes a pack path prefix (e.g. ".../objects/pack/pack")
+> > rather than an object directory. So its meaning might differ between
+> > pack mode and loose mode. Still this seems worth thinking through
+> > before going for `--filter-to-loose=3D<dir>`.
+>
+> I like splitting how from where. My use case is writing the
+> filtered-out objects as loose objects into a different object
+> directory (one an alternate or a large-object promisor can read), not
+> only into <gitdir>/objects/.
+>
+> With something like --loosen-filtered, how should that directory be
+> given ? It seems fine for --filter-to=3D<dir> to mean a pack prefix
+> normally and an object directory with --loosen-filtered, as long as
+> we document it ? Or would you rather have an optional argument, e.g.
+> --loosen-filtered[=3D<directory>], defaulting to <gitdir>/objects/ ?
 
-This result I can actually verify on my machine. Nice!
+Sorry for the late answer.
 
-> diff --git a/diff-delta.c b/diff-delta.c
-> index 08017bb703..c1cb49ef69 100644
-> --- a/diff-delta.c
-> +++ b/diff-delta.c
-> @@ -316,6 +316,47 @@ size_t sizeof_delta_index(struct delta_index *index)
->   */
->  #define MAX_OP_SIZE	(5 + 5 + 1 + RABIN_WINDOW + 7)
->  
-> +#if GIT_BYTE_ORDER == GIT_LITTLE_ENDIAN && \
-> +    (defined(__GNUC__) || __has_builtin(__builtin_ctzll))
-> +static unsigned int first_diff_byte(uint64_t diff)
-> +{
-> +	return __builtin_ctzll(diff) >> 3;
-> +}
-> +#define HAVE_FIRST_DIFF_BYTE 1
-> +#elif GIT_BYTE_ORDER == GIT_BIG_ENDIAN && \
-> +      (defined(__GNUC__) || __has_builtin(__builtin_clzll))
-> +static unsigned int first_diff_byte(uint64_t diff)
-> +{
-> +	return __builtin_clzll(diff) >> 3;
-> +}
-> +#define HAVE_FIRST_DIFF_BYTE 1
-> +#endif
-> +
-> +static size_t match_length(const unsigned char *src,
-> +			   const unsigned char *ref,
-> +			   size_t max_len)
-> +{
-> +	size_t matched = 0;
-> +
-> +	while (max_len - matched >= sizeof(uint64_t)) {
-> +		uint64_t a, b;
-> +
-> +		memcpy(&a, src + matched, sizeof(a));
-> +		memcpy(&b, ref + matched, sizeof(b));
-> +		if (a != b) {
-> +#ifdef HAVE_FIRST_DIFF_BYTE
-> +			return matched + first_diff_byte(a ^ b);
-> +#else
-> +			break;
-> +#endif
-> +		}
-> +		matched += sizeof(uint64_t);
-> +	}
-> +	while (matched < max_len && src[matched] == ref[matched])
-> +		matched++;
-> +	return matched;
-> +}
+Yeah, I think the cleanest would be for `--filter-to=3D<dir>` to mean a
+pack prefix normally and an object directory with `--loosen-filtered`.
 
-I feel like this helper is unnecessarily complex for what it does. Can't
-we just take a variant that doesn't use builtins at all, like this one?
+I don't like `--loosen-filtered[=3D<directory>]` because I think it
+would be best to keep the following design:
 
-static size_t match_length(const unsigned char *src,
-			   const unsigned char *ref,
-			   size_t len)
-{
-	const size_t BLOCKSIZE = 8;
-	size_t n = 0;
+ - `--filter=3D<filter-spec>` always specifies the filter,
+ - `--drop-filtered` and `--loosen-filtered` specifies how
+filtered-out objects are handled (defaulting to "pack"),
+ - `--filter-to=3D...` specifies where the filtered out objects go
+(otherwise they go to the default location)
 
-	while (len - n >= BLOCKSIZE && !memcmp(src + n, ref + n, BLOCKSIZE))
-		n += BLOCKSIZE;
-	while (n < len && src[n] == ref[n])
-		n++;
+Note that `--filter-to=3D...` could be improved so that it could also
+accept a <dir> in the default mode. (The same should likely be done to
+`--expire-to=3D...` in the same series, along with improving the docs
+for both these options.)
 
-	return n;
-}
+> Also, My idea was not to support the repository's own object directory,
+> to avoid handling all the cases that come up with -d. Is it okay to
+> leave that for later ?
 
-The funny thing is that it's actually _faster_ compared to your version,
-even if only marginably so:
+I am fine with that as long as:
 
-  Benchmark 1: master (10 runs)
-                  mean     ±       σ          min     …     max
-    Wall Time    5.501 s   ±   0.060 s      5.436 s   …   5.583 s
-    Memory       405.5 MiB ±     0.2 MiB    405.1 MiB …   405.8 MiB
+-  it's properly documented in the code, commit message, etc, and
+- `--loosen-filtered` without `--filter-to` die()s with a message like
+"--loosen-filtered into the repo's own objects/ directory is not
+implemented yet. Please use `--filter-to=3D<dir>`."
 
-  Benchmark 2: builtins (10 runs)
-                  mean     ±       σ          min     …     max
-    Wall Time    4.825 s   ±   0.072 s      4.737 s   …   4.924 s            -12.3%
-    Memory       401.0 MiB ±     0.2 MiB    400.5 MiB …   401.3 MiB           -1.1%
-
-  Benchmark 3: memcmp (10 runs)
-                  mean     ±       σ          min     …     max
-    Wall Time    4.816 s   ±   0.094 s      4.721 s   …   4.919 s            -12.5%
-    Memory       401.3 MiB ±     0.2 MiB    400.8 MiB …   401.6 MiB           -1.0%
-
-The difference may be in the noise though, but that means I would
-strongly favor the less complex version because it's more maintainable.
-
-We can also play around with different blocksizes. If we pick for
-example a block size of 16 instead of 8 then we may use SSE2 on x86_64.
-Using "-march=x86-64-v2":
-
-  Benchmark 1: block size 8 (10 runs)
-                  mean     ±       σ          min     …     max
-    Wall Time    4.787 s   ±   0.006 s      4.780 s   …   4.802 s
-    Memory       402.2 MiB ±     0.1 MiB    402.1 MiB …   402.4 MiB
-
-  Benchmark 2: block size 16 (10 runs)
-                  mean     ±       σ          min     …     max
-    Wall Time    4.719 s   ±   0.033 s      4.680 s   …   4.766 s             -1.4%
-    Memory       401.1 MiB ±     0.2 MiB    400.8 MiB …   401.3 MiB           -0.3%
-
-There's certainly diminishing returns here though.
-
-> @@ -382,6 +423,7 @@ create_delta(const struct delta_index *index,
->  				const unsigned char *ref = entry->ptr;
->  				const unsigned char *src = data;
->  				unsigned int ref_size = ref_top - ref;
-> +				size_t matched;
->  				if (entry->val != val)
->  					continue;
->  				if (ref_size > top - src)
-> @@ -390,11 +432,10 @@ create_delta(const struct delta_index *index,
->  					break;
->  				if (ref[msize] != src[msize])
->  					continue;
-> -				while (ref_size-- && *src++ == *ref)
-> -					ref++;
-> -				if (msize < ref - entry->ptr) {
-> +				matched = match_length(src, ref, ref_size);
-> +				if (msize < matched) {
->  					/* this is our best match so far */
-> -					msize = ref - entry->ptr;
-> +					msize = matched;
->  					moff = entry->ptr - ref_data;
->  					if (msize >= 4096) /* good enough */
->  						break;
-
-The change itself makes sense, thanks!
-
-Patrick
+Thanks.
