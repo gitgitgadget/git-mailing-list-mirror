@@ -1,66 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440439;
-	b=tL3SwGrARze6jwBPx9YAq5TioU6ToBXgSi5iuuaa7H8dkpeQhpA5OHm0FoKxdDga4TaN
-	 WkAh7GrINHFVTyIX4swP77u9d8lfGOX8Q2F9YIJ52WoulmTcZaeRcxOGq2PrxatCvfFva
-	 v2o9X80x7Q1NCAVQU0I9mWBCLmucHvGUFwvPO5iLJY9AnrIDZ80g5/nltWFlvcGt+Ytqr
-	 /29tPac1m8MU6jZ8Xl6gVgMzXqqmumW5RZteaLiaVibVzeAlgNjW5qxTRj4IqP6FKcKy/
-	 m3oq0oDHOv4az+wpswVr2o8pEZRRxWwYkDUMZlVFXQahUk5iX4qHtc1ilXaACCUfIIw==
+	t=1797440847;
+	b=IB47DDRA5gfWOZ6deyM7GlkFdtUGxl/LndDIIk9KssBkR0peEqpGcAqiAeBMDGGnVe/V
+	 oD0lnUWc+YnZ4eXGH8X3rOeiWp6hkXsXp6WIz9/C72zW/NRcuKjYRWPAVKaEVifccQ9CT
+	 aaxKltvqQtTDHF0xNNxsza7B0TkqcBO8p/he13r5pZ5w4KnBTzk9uZT+LdAms0thBxeXP
+	 CJ4MNqtjPKDMgrEZiH1uO+AkoaoSvy7rIQebK5HQ0lhQrXkA548fTWpQZV83axVlTsZeE
+	 vv7TzEftz4k53mHZG60BytC0rjfiPLQUDDYyu6RskTAw/ly+cb07M35z4Izxw4vKAUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440439;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=qrQtTWgW3t+S1PkifcdI5zGcmp0suOgVy0rT+AkFwG4=;
-	b=HRe0xMshkOcsYqG9mJfi2TuLRu79nfjG1ZDe9NqyHSkPVG7+cidUP7uan28gTov46LgB
-	 2ai18ic5AASbhmar11Zq3FqCvxwhyqRZfdfflHjgImMUTzdZwaWc6WyDt7155+LD1ldNO
-	 2ZAOfbbNn8LZ3u2d1zQoC1tjCiVm0jXUcf36qtAppijm11SXEHqc2IJGHzDUE2AouefR/
-	 6liJvzr8lwQ4KSOXfXK/ZC0CJaokI9hVa7ZmIFksMpWc2h09O8kHoiHfG2n1VMyqyooHG
-	 7WlzowvtZQS53vWlOUg4JogFMiT8pDSDStM96B1zztFkFxLvKtt2NEs+aYzoM2mIHUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ifDqGmWo6FXikwmEiGu5RfgW13uaUgqnpaL9hfTSAzw=;
+	b=yGL5q5SUPO/RJw3Q9VFlgEd2hB4GdQ/qFMWbYgyeId89gzZZx7St+uWgWb8zUgC4hucs
+	 2FyiPF5pC8ABSaJGZ84uzu+Q8HEmbNxijkuu7BXaFHRKwz5MlMvQC0wDf84ROTOio+Qhu
+	 32iPIRI4E3K8/vI/BXFkghf0LOMKigHGdRubqcOxbihxHOjgTm6YRECDNrcJ09utd8LfI
+	 UvVff4buMJAamzUJz9w9su5+DCaSU3nf+wisM7QgprdE7+vhgp9K1w/AfH3btppL13zTy
+	 XZrV3GAY+VrqWGQWfX4ikLeSxKc2J4f2+FDYpURT3L6cplicEXVkO26yROGVmx5GucA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=synthetic-insights.ai;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=synthetic-insights.ai header.i=@synthetic-insights.ai header.a=rsa-sha256 header.s=3kaf64mqehxlww5fsncpkb74qwhmqguv header.b=YvwnZPEa;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=aenb2WLh;
-	arc=none smtp.remote-ip=54.240.8.30
-Received: from a8-30.smtp-out.amazonses.com (a8-30.smtp-out.amazonses.com [54.240.8.30])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ba4NS4kb;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4144606A320
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 17:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4144606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synthetic-insights.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EB8606A31D
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 17:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=synthetic-insights.ai header.i=@synthetic-insights.ai header.a=rsa-sha256 header.s=3kaf64mqehxlww5fsncpkb74qwhmqguv header.b=YvwnZPEa;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=aenb2WLh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=3kaf64mqehxlww5fsncpkb74qwhmqguv; d=synthetic-insights.ai;
-	t=1797440437;
-	h=From:To:Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=STrvLugWu5/60PMSiX2qUYQJ+W5VK4PES6dN5PHLGcY=;
-	b=YvwnZPEajLOOWwY9nwoosn3bXAlh/JXaplzs+zb5zY14fK7u18ZE9RCWTKifPgo2
-	OYH7E6/itmAHxinT1VFdFYI+Gpp9KShm2A4I97fQlB+qbsX60qsJP7cvn+6g3P/Kt7x
-	M42pNVbbT2J1FR2HU9bZleyK/J/K2s+grj9d2GHcvTj1w8eiwgyPRMD8yWAf7XQU55S
-	wL/XQqbX+5U+EyDkpgDhM8XTXSp1tcvYqyePgQCMmGYj8XDoWOznfJFpk5UEh8L/8vZ
-	AA2rEot7AjIQmmX14xsdj7NZ3I5e6anKhurH8BfuVBKydJjjDRshUxLRhkuPXEIZ7cK
-	DdP8ZBoY4A==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797440437;
-	h=From:To:Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Feedback-ID;
-	bh=STrvLugWu5/60PMSiX2qUYQJ+W5VK4PES6dN5PHLGcY=;
-	b=aenb2WLhSyVlcO+2i/W6VAI79+dHimdZo+qk8sAGUWmOyBz+VydEalg69px3NGMT
-	5NSofR9qOOV1GXEIaamV2N5Z5O4CKoMlZNoUF8MZ9akTu7Ebn1PVEBfbiq4S5T+ijkE
-	S4dFtmlGSVBR7zTdGiZqmGsb8VXbBs6ZaMIqE574=
-From: "Brian R. Miller" <brian@synthetic-insights.ai>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ba4NS4kb
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f47a86637fso13039465ad.1
+        for <git@vger.kernel.org>; Wed, 16 Dec 2026 09:07:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797440847; x=1798045647; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ifDqGmWo6FXikwmEiGu5RfgW13uaUgqnpaL9hfTSAzw=;
+        b=ba4NS4kbrS4JxklZnjxtdL3StCqi5A82c8uVtfIIIRPkx/TKA1kYuN18KZkZmLZE4j
+         0//tZAU4qENfVFy9hB/Gmemiyf7VuNbQzhjCVFDpL0hBQcMm9Jm+ON5caQAueaeVjbO1
+         ODWBZAmU/CSMAuNQotMGhbKvIJEPsvW3DfiPdysQl84I5q8QHnB/PRBKikd4TTbjar8F
+         HWXRRfZN3z1wrD152xKgLag23+9nS/iKHJ1Tkz/UgTgp51kiiYY4NJH3ws4juCtPWpUH
+         q0s6wK2bODRTnMUTLORJHrCPI3O5reBGdJf0O1WkAn+BLJY3fBWJ86C3UXklg0Dr7tdQ
+         /dPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797440847; x=1798045647;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ifDqGmWo6FXikwmEiGu5RfgW13uaUgqnpaL9hfTSAzw=;
+        b=QSJA/Ekzij9OrSmxojXjcPmEGr7oZyJOvkb9Wv7sjp2xl5D625O3aKFK4OZseJhVmA
+         KHG24EOuEnedZEX8+x80QcvUa1VTFXVr3RFuTn/ngb8F/cBm4Ks3y+mfuAa7XkvqqaJE
+         uc6mG1kBBoLq0ADLBDOAtSHqm4cCxkr4rSGOVSeSLP8ZVbGqhprOt01Z2SaRQL5kUHkG
+         LUkMqIqq4RczC+ALL8iVaxgEweRSi9ENB3oqG1G6eFMLscCqCxzHj/avK6Q5sxfBDVfy
+         Y99TUKIV/kYd2oV62uZlAWp+KBJoilX5edB9Gavtrqz/QmpoVB+6kYWDpbS+ABPjP6Cc
+         WjGw==
+X-Gm-Message-State: AB4q+uGougbJ8YI3eSASGZtBJM2Cu5oGNM9WiVdHUL1G3skSazMzMF5f
+	GF0/Xqo4QrTZ6hQrfDsYgOlhryZ4lr4uef1To+Tx+sZh3CI58KGsbZyidh5+f7koULo=
+X-Gm-Gg: AZFdTZcuFKkBvEeANsNAKV9XHKvkxvCy5/wXyxbb8mKMaU1a/hDKjWjfr5e0R3qk+O/
+	180YbZI3+bj9MzIZU9dQQI3j1sdTxb4YZKwVeklw1CrGdhWhMr0u8xwM9Hg/8Em/OihkyZ4MvFW
+	bG8rr0m3hw+lLVRBBoyYO4vNaf4JxkKEmb6oLDWMg35rgwUkUzf/8xNW1Ol+kLZVeVs3wnMQoFT
+	x6XAmuol2mCng1XD3QsBbfyKCl2wKTnIF+cOekMsVKolFmeR6QnM+aFCpsUIWHUGZ2aHQ9k+RDU
+	kJ9m10Tt5TtvngL+wuuZ2GI3Dm2MqQLLpZF9At/whsjoQL3YYDMoz4mFtpwsQSkQ+FLdzA7L5C7
+	NLmNnG+9ngzt9vEkkMyusYg49BxIiN0O/pw9p/6W3zApeS232NpSDt4u5jL/bbBHse/n9fz44ij
+	yiPvL8aHBmDCd0NtuDLxaR0SorbC6P2+b3TlD0MFAglwEhBQKOaQRbHRtz0GTO11xfRTd3Vp44z
+	8GOFKysaKgKueVrJBg3bkgeBSD56V/1T5AY3QSXGhqVmA0taZTGe2o1xqTxE7yOC4Iu4SMfPo8P
+	nqwV6NnIhjhHqVVgFh0gBMbIMphuMOjUgf+dX/wsY5Cdtu6Sa3AzR+rRIfwwpGNVJahvUVDzwNJ
+	DpOT3K5uQgS2SJK6y4qIv33tjsjFuwhm/CONxpSq/w5lWJ7eIrOPJiBgd45r4hHHnOhfa0sA1VY
+	YEChnzpUV9b6MnJXwEETHrsObqGstOEzNJ
+X-Received: by 2002:a17:903:388b:b0:2e9:4b65:369f with SMTP id d9443c01a7336-2f51f635587mr30372695ad.34.1797440846499;
+        Wed, 16 Dec 2026 09:07:26 -0800 (PST)
+Received: from localhost.localdomain ([2406:7400:12b:de0b:7c69:cc67:7bb4:f319])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc6a8esm52757145ad.61.2026.12.16.09.07.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 09:07:26 -0800 (PST)
+From: Manthan Gupta <manthangupta109@gmail.com>
 To: git@vger.kernel.org
-Subject: [BUG] gc deletes reachable objects from a partial clone that also
- fetches from a non-promisor remote
-Date: Wed, 16 Dec 2026 17:00:37 +0000
-Message-ID: <010001a27fcc7ced-7c4b7b51-efc2-4d0d-8dab-b7ffccef3048-000000@email.amazonses.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: Manthan Gupta <manthangupta109@gmail.com>,
+	jltobler@gmail.com,
+	lists@haller-berlin.de,
+	ps@pks.im,
+	peff@peff.net,
+	newren@gmail.com,
+	"Claude Opus 5.5" <noreply@anthropic.com>
+Subject: [PATCH] object-file: recreate vanished leading directory when finalizing
+Date: Wed, 16 Dec 2026 22:36:28 +0530
+Message-ID: <20261216170706.15260-1-manthangupta109@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <ayK-AT03u-AHzfsG@denethor>
+References: <ayK-AT03u-AHzfsG@denethor>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -70,120 +103,274 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Feedback-ID: ::1.us-east-1.e9g4Lq0INaoaosqD3SPJ+9pXP4tW3YnEwVNo6br8QdA=:AmazonSES
-X-SES-Outgoing: 2026.12.16-54.240.8.30
+Content-Transfer-Encoding: 8bit
 
-git version 2.54.0 (also read against the v2.54.0 source)
+When receive-pack migrates quarantined loose objects, migrate_one()
+creates the destination fan-out directory "objects/xx" (or finds it
+present) and then calls finalize_object_file_flags() for each object
+in it. If a concurrent git-prune-packed(1) finds "objects/xx" empty in
+between, it removes it, and both link(2) and rename(2) fail with
+ENOENT:
 
-In a partial clone, `git gc` (repack -a -d --cruft with the default gc.pruneE=
-xpire, then prune) deletes objects
-that are still reachable from refs. We hit it twice in one day on two machine=
-s. One lost two reachable commits,
-and gc then failed with "unable to parse commit". The other would have lost 5=
-,171 reachable blobs, as measured
-on a copy.
+    error: unable to write file ./objects/e2/2d7e6b...: No such file or directory
+    error: unable to migrate temporary objects
+     ! [remote rejected] HEAD -> main (unable to migrate objects to permanent storage)
 
-Why it happens. repack keeps (1) the objects stored in .promisor packs and (2=
-) what `pack-objects --all
---reflog --indexed-objects --exclude-promisor-objects` reaches. That walk mar=
-ks every promisor object
-UNINTERESTING, so it stops at them. A non-promisor object that is reachable o=
-nly through a promisor commit or
-tree is in neither set: it goes to the cruft pack and expires. index-pack --p=
-romisor is meant to prevent this
-(record_outgoing_links / repack_local_links). It does not, in two cases.
+A correct push is thus rejected, and the client has to retry. The
+same applies to any other user of tmp_objdir_migrate(), as Justin
+Tobler pointed out.
 
-1. No fault needed (reproducer below).
-   - maybe_record_name_entry() records only subtree links, never a tree's blo=
-b entries. The comment there says
-     the blob case has "not been observed yet".
-   - repack_local_links() skips a link whenever the first copy odb_read_objec=
-t_info_extended() finds is in a
-     promisor pack.
-   - A lazy fetch uses noop negotiation, so its pack carries promisor copies =
-of every commit and tree in the
-     closure of what was asked for, including ones the repository already hol=
-ds from a non-promisor remote.
-     That pack is the newest, so every link resolves to it and is skipped.
-   - The older plain copies are then shadowed: gc's walk stops at the promiso=
-r copies, and the blobs under them,
-     which no promisor pack holds, expire.
-   - In our case a plain pack of 41,420 objects lost 5,170 reachable blobs th=
-is way after a burst of ordinary
-     lazy fetches.
+This is easy to hit on a busy server: receive-pack itself starts
+auto-maintenance after each push, which repacks and runs prune-packed,
+and that removes every fan-out directory whose objects got packed.
+4e00f13e7e (odb/files: be less aggressive with geometric repacking,
+2026-08-11) made it rarer by repacking less often, but the race remains.
+The regular loose object writer has a similar problem, which that commit
+describes; there the window is narrower because the temporary file is
+created inside the destination directory.
 
-2. The fetch dies after index-pack's final() has renamed the pack into place =
-with its .promisor file, but before
-   repack_local_links() has finished.
-   - Two ways this happens: index-pack's stdout reader is gone when final() r=
-eports (SIGPIPE), or the process
-     group is killed by a timeout. A stale "fetch-pack <pid> on <host>" .keep=
- file is the trace it leaves.
-   - The local objects that the new promisor objects link to stay non-promiso=
-r.
-   - A later ordinary fetch finds everything local and only moves refs.
-   - The next gc then drops the non-promisor ancestors of any promisor commit=
- it walks, ref tips included.
-   - We reproduced this with real SIGKILLs during repack_local_links (3/3 run=
-s lose the commit; 2/2 controls keep
-     it).
+Teach finalize_object_file_flags() to handle ENOENT like the vanished
+destination file case added in d7fcbe2c56 (object-file: retry linking
+file into place when occluding file vanishes, 2025-01-06): if the source
+file still exists, recreate the directory that is to contain the
+destination and retry, bounded by the same retry counter. Only the last
+path component is recreated, with the same permissions as other object
+directories, so a missing object database or a missing source is still
+reported as an error. Report the errno of the failed link(2) or
+rename(2) rather than one from the recovery attempt.
 
-Reproducer for case 1 (about 3 s; file:// remotes in a temp dir):
+The tests use a new "test-tool object-file finalize" to start from the
+state the race leaves behind, a missing destination directory, without
+needing to win it.
 
-    #!/bin/bash
-    set -e; W=3D$(mktemp -d); cd "$W"; export HOME=3D$W GIT_CONFIG_NOSYSTEM=
-=3D1
-    git config --global init.defaultBranch main; git config --global protocol=
-.file.allow always
-    git config --global maintenance.auto false; git config --global gc.auto 0
-    git config --global user.name t; git config --global user.email t@t
-    git init -q up; (cd up; echo 1 > f1; git add -A; git commit -qm base)
-    git clone -q --bare up origin.git
-    git -C origin.git config uploadpack.allowFilter true
-    git -C origin.git config uploadpack.allowAnySHA1InWant true
-    git clone -q --filter=3Dtree:0 "file://$W/origin.git" clone
-    git -C clone config fetch.unpackLimit 1
-    (cd up; git checkout -q -b b; mkdir dc; echo b2 > dc/b2; echo c > fc; git=
- add -A; git commit -qm C
-     git push -q ../origin.git b)
-    git clone -q --bare up hub.git                              # a plain (no=
-n-promisor) mirror
-    (cd up; echo d > fc; git add -A; git commit -qm D; git push -q ../origin.=
-git b)
-    D=3D$(git -C up rev-parse b); B2=3D$(git -C up rev-parse b~1:dc/b2)
-    git -C clone remote add hub "file://$W/hub.git"; git -C clone fetch -q hu=
-b   # C, trees, blobs: plain pack
-    find clone/.git/objects/pack -type f -exec touch -t "$(date -v-1d +%Y%m%d=
-%H%M)" {} +   # the plain pack is older
-    git -C clone cat-file -t "$D" >/dev/null                    # an ordinary=
- lazy fetch
-    find clone/.git/objects -type f -exec touch -t "$(date -v-21d +%Y%m%d%H%M=
-)" {} +       # older than 2 weeks
-    git -C clone cat-file -e "$B2" && echo "before gc: dc/b2 present, reachab=
-le from hub/b"
-    git -C clone gc -q
-    GIT_NO_LAZY_FETCH=3D1 git -C clone cat-file -e "$B2" 2>/dev/null && echo =
-kept || echo "LOST reachable blob dc/b2"
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Manthan Gupta <manthangupta109@gmail.com>
+---
+ Makefile                    |  1 +
+ object-file.c               | 40 +++++++++++++++++++++-
+ t/helper/meson.build        |  1 +
+ t/helper/test-object-file.c | 26 ++++++++++++++
+ t/helper/test-tool.c        |  1 +
+ t/helper/test-tool.h        |  1 +
+ t/t5547-push-quarantine.sh  | 67 +++++++++++++++++++++++++++++++++++++
+ 7 files changed, 136 insertions(+), 1 deletion(-)
+ create mode 100644 t/helper/test-object-file.c
 
-(On GNU date use `date -d '1 day ago'` / `date -d '21 days ago'`.) With gc.pr=
-uneExpire=3Dnever nothing is lost.
-Without the lazy fetch nothing is lost. Without the 1-day touch, the outcome =
-depends on whether the two packs'
-mtimes tie.
+diff --git a/Makefile b/Makefile
+index db8f7f5c60..d934a0b020 100644
+--- a/Makefile
++++ b/Makefile
+@@ -840,6 +840,7 @@ TEST_BUILTINS_OBJS += test-match-trees.o
+ TEST_BUILTINS_OBJS += test-mergesort.o
+ TEST_BUILTINS_OBJS += test-mktemp.o
+ TEST_BUILTINS_OBJS += test-name-hash.o
++TEST_BUILTINS_OBJS += test-object-file.o
+ TEST_BUILTINS_OBJS += test-online-cpus.o
+ TEST_BUILTINS_OBJS += test-pack-deltas.o
+ TEST_BUILTINS_OBJS += test-pack-mtimes.o
+diff --git a/object-file.c b/object-file.c
+index 4c3e9d960e..e07cfb7316 100644
+--- a/object-file.c
++++ b/object-file.c
+@@ -380,6 +380,41 @@ static int check_collision(const char *source, const char *dest)
+ 	return ret;
+ }
+ 
++/*
++ * Called when moving `tmpfile` to `filename` failed with ENOENT. The
++ * directory that is to contain `filename` may have been removed by a
++ * concurrent process even if our caller created it just before: both
++ * git-prune-packed(1) and git-prune(1) remove fan-out directories of the
++ * object database once they are empty. Recreate that directory so that the
++ * caller can retry.
++ *
++ * Only the last path component is recreated. Returns 0 if the directory
++ * exists afterwards and `tmpfile` still exists, so that retrying may
++ * succeed, or -1 otherwise (e.g. because it is `tmpfile` that is missing).
++ */
++static int recreate_vanished_directory(struct repository *repo,
++				       const char *tmpfile, const char *filename)
++{
++	struct strbuf dir = STRBUF_INIT;
++	const char *slash = find_last_dir_sep(filename);
++	struct stat st;
++	int ret = -1;
++
++	if (!slash || lstat(tmpfile, &st) < 0)
++		return -1;
++
++	strbuf_add(&dir, filename, slash - filename);
++	if (mkdir(dir.buf, 0777) && errno != EEXIST)
++		goto out;
++	if (adjust_shared_perm(repo, dir.buf))
++		goto out;
++	ret = 0;
++
++out:
++	strbuf_release(&dir);
++	return ret;
++}
++
+ /*
+  * Move the just written object into its final resting place.
+  */
+@@ -430,8 +465,11 @@ int finalize_object_file_flags(struct repository *repo,
+ 			ret = errno;
+ 	}
+ 	if (ret) {
++		if (ret == ENOENT && retries++ <= 5 &&
++		    !recreate_vanished_directory(repo, tmpfile, filename))
++			goto retry;
+ 		if (ret != EEXIST) {
+-			int saved_errno = errno;
++			int saved_errno = ret;
+ 			unlink_or_warn(tmpfile);
+ 			errno = saved_errno;
+ 			return error_errno(_("unable to write file %s"), filename);
+diff --git a/t/helper/meson.build b/t/helper/meson.build
+index 5ce0251b45..6c24253ea1 100644
+--- a/t/helper/meson.build
++++ b/t/helper/meson.build
+@@ -37,6 +37,7 @@ test_tool_sources = [
+   'test-mergesort.c',
+   'test-mktemp.c',
+   'test-name-hash.c',
++  'test-object-file.c',
+   'test-online-cpus.c',
+   'test-pack-deltas.c',
+   'test-pack-mtimes.c',
+diff --git a/t/helper/test-object-file.c b/t/helper/test-object-file.c
+new file mode 100644
+index 0000000000..a82d3601f9
+--- /dev/null
++++ b/t/helper/test-object-file.c
+@@ -0,0 +1,26 @@
++#define USE_THE_REPOSITORY_VARIABLE
++
++#include "test-tool.h"
++#include "config.h"
++#include "environment.h"
++#include "object-file.h"
++#include "repository.h"
++#include "setup.h"
++
++/*
++ * test-tool object-file finalize <tmpfile> <filename>
++ *
++ * Move <tmpfile> to <filename> with finalize_object_file(), so that tests
++ * can control the state of the destination directory, e.g. to simulate an
++ * object fan-out directory that a concurrent git-prune-packed(1) removed
++ * after the caller had created it.
++ */
++int cmd__object_file(int argc, const char **argv)
++{
++	if (argc == 4 && !strcmp(argv[1], "finalize")) {
++		setup_git_directory(the_repository);
++		repo_config(the_repository, git_default_config, NULL);
++		return !!finalize_object_file(the_repository, argv[2], argv[3]);
++	}
++	die("usage: test-tool object-file finalize <tmpfile> <filename>");
++}
+diff --git a/t/helper/test-tool.c b/t/helper/test-tool.c
+index a12a7120d4..1f53c25e60 100644
+--- a/t/helper/test-tool.c
++++ b/t/helper/test-tool.c
+@@ -48,6 +48,7 @@ static struct test_cmd cmds[] = {
+ 	{ "mergesort", cmd__mergesort },
+ 	{ "mktemp", cmd__mktemp },
+ 	{ "name-hash", cmd__name_hash },
++	{ "object-file", cmd__object_file },
+ 	{ "online-cpus", cmd__online_cpus },
+ 	{ "pack-deltas", cmd__pack_deltas },
+ 	{ "pack-mtimes", cmd__pack_mtimes },
+diff --git a/t/helper/test-tool.h b/t/helper/test-tool.h
+index 32ba51e394..32a575d345 100644
+--- a/t/helper/test-tool.h
++++ b/t/helper/test-tool.h
+@@ -41,6 +41,7 @@ int cmd__match_trees(int argc, const char **argv);
+ int cmd__mergesort(int argc, const char **argv);
+ int cmd__mktemp(int argc, const char **argv);
+ int cmd__name_hash(int argc, const char **argv);
++int cmd__object_file(int argc, const char **argv);
+ int cmd__online_cpus(int argc, const char **argv);
+ int cmd__pack_deltas(int argc, const char **argv);
+ int cmd__pack_mtimes(int argc, const char **argv);
+diff --git a/t/t5547-push-quarantine.sh b/t/t5547-push-quarantine.sh
+index 3426aec531..273d8c70a4 100755
+--- a/t/t5547-push-quarantine.sh
++++ b/t/t5547-push-quarantine.sh
+@@ -163,4 +163,71 @@ test_expect_success 'rev-list --alternate-refs in a hook skips own refs' '
+ 	test_must_be_empty hook-alternate-refs
+ '
+ 
++# Migrating quarantined objects creates the fan-out directory "objects/xx"
++# and then links each object into it. A concurrent git-prune-packed(1), e.g.
++# run by auto-maintenance after another push, may remove that directory in
++# between if it is empty. The tests below start from the state that race
++# leaves behind: the object is about to be moved, but its destination
++# directory is gone.
++test_expect_success 'setup vanished fan-out directory' '
++	git init --bare vanish.git &&
++	mkdir vanish.git/objects/tmp_objdir-test-x &&
++	echo object-content >vanish-content
++'
++
++for mode in link rename
++do
++	test_expect_success "finalize recreates vanished fan-out directory ($mode)" '
++		test_when_finished "rm -rf vanish.git/objects/ab" &&
++		obj=objects/ab/cdef0123456789abcdef0123456789abcdef01 &&
++		src=objects/tmp_objdir-test-x/obj &&
++		cp vanish-content vanish.git/$src &&
++		test_path_is_missing vanish.git/objects/ab &&
++		test_config -C vanish.git core.createObject $mode &&
++		(
++			cd vanish.git &&
++			test-tool object-file finalize $src $obj
++		) &&
++		test_cmp vanish-content vanish.git/$obj &&
++		test_path_is_missing vanish.git/$src
++	'
++done
++
++test_expect_success 'finalize fails if the source vanished, without creating directories' '
++	(
++		cd vanish.git &&
++		test_must_fail test-tool object-file finalize \
++			objects/tmp_objdir-test-x/missing \
++			objects/cd/ef0123456789abcdef0123456789abcdef0123 2>err &&
++		test_grep "unable to write file.*No such file or directory" err
++	) &&
++	test_path_is_missing vanish.git/objects/cd
++'
++
++test_expect_success 'finalize does not recreate more than the last directory' '
++	cp vanish-content vanish.git/objects/tmp_objdir-test-x/obj &&
++	(
++		cd vanish.git &&
++		test_must_fail test-tool object-file finalize \
++			objects/tmp_objdir-test-x/obj objects/no-such-dir/ab/cdef 2>err &&
++		test_grep "unable to write file.*No such file or directory" err
++	) &&
++	test_path_is_missing vanish.git/objects/no-such-dir
++'
++
++test_expect_success POSIXPERM 'recreated fan-out directory honors core.sharedRepository' '
++	test_when_finished "rm -rf vanish.git/objects/ef" &&
++	cp vanish-content vanish.git/objects/tmp_objdir-test-x/obj &&
++	test_config -C vanish.git core.sharedRepository group &&
++	(
++		cd vanish.git &&
++		test-tool object-file finalize objects/tmp_objdir-test-x/obj \
++			objects/ef/0123456789abcdef0123456789abcdef012345
++	) &&
++	# group permission bits only; the rest depends on the umask
++	echo rwx >expect &&
++	test_modebits vanish.git/objects/ef | cut -c5-7 >actual &&
++	test_cmp expect actual
++'
++
+ test_done
+-- 
+2.55.0
 
-Possible fixes, for discussion:
-- repack_local_links(): treat a link as protected only if no non-promisor cop=
-y exists, rather than judging by the
-  first copy found. Record blob entries too, at least when the blob is presen=
-t locally.
-- index-pack: run repack_local_links() before final() installs the .promisor =
-file (or install both together), so
-  a fetch that dies cannot leave the incoming pack promisor and its local lin=
-ks unprotected.
-- Or in repack: have the reachable pass continue through present promisor obj=
-ects to collect the non-promisor
-  objects below them, rather than stopping there.
-
-Our workaround: gc.pruneExpire=3Dnever, plus a check that repacks any reachab=
-le non-promisor object gc would drop
-into a new .promisor pack. We can share the check.
