@@ -1,120 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386450;
-	b=P/AV1ItPKtFC7+YHzzT9MbI+y4AzAClIC0U7wdpRbmx4XugUeSbJwjUHHALwKC6+sKXB
-	 SAaF5HX/9bfr3PmG9zi1eSodyAhSZs7OLyzt0qI7Wc271gS5WfELrrBVAvQJThU7riOcI
-	 PPjQJvQtGmiWdKcX5UctlyxTjcpBLBabVJlEqokJZny5Lmwq+ie8yq/QN5rG5IYiljBip
-	 CmXFsyZVnuazoCuo3/Ir4knlv8cPAodkshBlw+zdq+kiprlTrvRs0qCT1ZAmuTuCWJoZl
-	 U1gF84qh2mkwFmhz1cjkxKVWf+r9ooGpmqkF31I/NI3P4EqXHHRJHV5NcRTCWdMu8Vw==
+	t=1797397093;
+	b=anzS0XKrJaxljvF3rpjN7lEtNVpANcQ+MZzcHtEs85hUv1+0OwZ7X5BYFI3ZApvxJUCK
+	 ZM6Ie2BU9JzMiS2ZWiD5Qf7Gt9RK69AEpzlQ+Dav4xm8sO2p4USRWn21V32rCfTVzok3w
+	 nX15d7Asm1A8wqk6i+emnBdARlyMFHKBV7zV3DXwqhND2CbdjOyhXxQRQJr/UyjCAStlu
+	 wyCEq/5HI6RbDkxRg+SKwBwkMlZeTGQoHYuMbTXftd3TsDfc2TO973erfsTUaxyrsKK1y
+	 dEBtwjfZfK+qzmiBJLBVLygeHex1Zu9ap2oD6ELYieYsCc1pfY+u7MP4G94vb2upQGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397093;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=br3j2heGfNbEEeGSplRgfUr70/zAv+PwdNRdwQOiuxA=;
-	b=f9VaR3rc4WjfSPvwtp6ncNnUmQ1hWQI8kRsNybLbXFX7RxROSXz9LxsMorADXja6p5UY
-	 j+mR7Ve5+0yKZthbgTonb+09rH/J9qV7Lj62aOay/6j4HfyoEkydDhCM106cf0mUvDcT/
-	 781X2s4A1/ZNUjnEIAay6RkD/4d4xzmjBvJX2RXdrckDxdvwtFcwRCWA5GpfD8sFDmvH2
-	 UWevRyHdwntKo55Hk2oXfRaGSzJXlJKV/Zt6szvC6Y58V4KBYM3c8UedwwbRK4kXuV/Bf
-	 PAb67kDgOlroVgKncnh9H+BQjro9mid1qAguiN2o91ORdMNe/z7ByU35CPZEjvhsTLQ==
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=VruU4ydvWKb2n51ATLNzG0IZ8UtPZhkuBnaAnQyF4v0=;
+	b=k3EvEK3SYeB9DzV/sWFT18MpnyBaLCz3NbkQu67qsY43lDOYAR/4RypwGFEYtWzjOcXR
+	 2tCYtKvfE8YLG3LZOmgGiO3SLFIqW9AuoeZwnCj/aCi9EY2cAy41P7Qi32uUynCVVlp1J
+	 crNP+n6lpxTXW7jFz0znCZaltzVfularTGEyOALZskQ3V9sUCu2Xh4KBK+pvP31mcX3Jr
+	 x1oNyVcJHMi/aBXw+bHDwShky+sAv2ivEPzxSO4H9QqfRy5mhjieFf6ueoufhWaimLRdk
+	 /O4pg9B0oVYgxjmuMzKvH8MW4WGoImSVg1EK7kYMxxdgbyC3N6px7oSKxaZg6tvdZvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="C2bZq+9/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZHmHWNpP;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dmarc=pass header.from=wolfgangfaust.com;
+	spf=pass smtp.mailfrom=wolfgangfaust.com;
+	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=n3VUtwu6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O1xNHmpw;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0CE606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 02:00:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B88606A336
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 04:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B88606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=C2bZq+9/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZHmHWNpP
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 5BC5C140020E
-	for <git@vger.kernel.org>; Tue, 15 Dec 2026 21:00:49 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-05.internal (MEProxy); Tue, 15 Dec 2026 21:00:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797386449; x=1797472849; bh=br3j2heGfN
-	bEEeGSplRgfUr70/zAv+PwdNRdwQOiuxA=; b=C2bZq+9//OmwTGc1pjMZxzeMPK
-	TXaw6kTkAg9CgWdenADJte/qxkpsCDGti5LTAmQLJzKGeOMOQQrkqiEhy2JGv0Di
-	9UbaZtoClNL3tK5A6Mjk3QKhjSwSZuInc7gB0853WsUfxIL8I6MEAZYmkTM03w+H
-	ikFXQZr9fQLyDV7yE3RA924iY5YZriTORqTVBtSamIF6Ud0oaEBnXW707dX6MA+1
-	YOD/+ZOBQtKVFqG8HOXI3ItIAlae7wtE6VfG1RUW0GNo9sMiHzCzoYBoGhoF+t6H
-	HfVz7Mqp7fnzdWcdSYkIh2dP2vZFWotreaFMTlmuwffbOIr4ME5OmtxU71Ig==
+	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=n3VUtwu6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O1xNHmpw
+Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 9A93F140008F
+	for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:58:11 -0500 (EST)
+Received: from stl-imap-03 ([10.204.2.94])
+  by stl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 23:58:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797386449; x=1797472849; bh=br3j2heGfNbEEeGSplRgfUr70/zAv+PwdNR
-	dwQOiuxA=; b=ZHmHWNpPz/uLlwAgIf71jMQu/1avozFMnkhhhNql61bZfGAEjX+
-	j3EHq0+z5PvWpfVya4cJ7XQZ2iu/mn4j7Yusfh6PlK9+IT2KdjHhTNlONf7r2tGT
-	xU3lA1TWIqPm78Blpz0jWSSihUoihIZstsbSXWXat/eH0xC+QGxhFNF9GWImz1R8
-	tU43IOmWa1zIaPBAR8N+BsHjsubZyIgieL0waU1wnPMoD52gbHoqMUr3kvac9DwG
-	fqYUhBR0VHS9D0PBYfokl1IXIXFVYfUZ8w2RmjzCRRLXm4tJvsverdub3HfWF17X
-	LIPObaBKb1HWl/LsB6LJACxOR5RRLOWG8Bg==
+	wolfgangfaust.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797397091; x=1797483491; bh=VruU4ydvWK
+	b2n51ATLNzG0IZ8UtPZhkuBnaAnQyF4v0=; b=n3VUtwu6v3ZybrA1aUsLE64qng
+	EiDvJV+xfs1yPH/pMCzjEVSdq+i5noTZ0UgSi73P6cg6qoMhr3SxHQDpilO3HJMa
+	G6pOsUOtz+FxlJrK25CjxgWIq0M4K+G6Vd5VRll2Xw9eevwWifOlg/VXrhUWwkql
+	90WdGhElFeH3jpBDEqjjA8e5cJTGxCDhBnEOKPxPiHVniskFiAprXdgPZXYftEzt
+	YJEhpO+EBp2NYR0TEtAlt/e/gyhszfofKzDlieeejNXVdubLddiMKbG/NWOdnvjW
+	VtHa7m60E9kF/1RdM4HKD34369964KKGgXlEN6czMDxDZBQ+S5VLccOYkXjw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797397091; x=
+	1797483491; bh=VruU4ydvWKb2n51ATLNzG0IZ8UtPZhkuBnaAnQyF4v0=; b=O
+	1xNHmpwntMNRQHd+9pJmv7sFnIB2FhtNDINux9ZsjX19ET12lJ6cXUXchQrliwO6
+	zB3Px0Z1hAeJrTG4wnEjdFNT3Z/zEGhK9+Qmr2SoCm99Ki9+7qXoXAyfZiivAD8w
+	hXqshYFPpD8fofbW4dw/5jy/DMmjqt5gAovNu4CnDLKeMiZQBtWo2irdzfLkwK5v
+	Zm2U1S2PPRJTcrJo5pEiUlKIvpIjB5EJ3ypbkWXRf90NKf1CKJcuqy6ItqbsZrbV
+	0Tb0M7AuJrJu46AQG5u8pr6Adiof8o4u2cSBxafTHN2pUAHU+1H545d8sQU64alY
+	IxT7x0rVGYvZf4agMe72Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797386449; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	action=sign d=wolfgangfaust.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797397091; d=wolfgangfaust.com;
+	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:d4NYfelE2Ai6Auq/hy7KI5K3IotYV1R6EVW/qo1LmOaYdtL
-	+GPH8eRehaK3cgTIQ1ch1cQRJgEbbpOP0m1zYaGlEtk1BrmQFTOzn/Q41GcXS0jJ
-	r/SAS5QwD1EYUwm2LIy4qJkGvJy09vJgUTwOVkxs9xG3I6UNkhdAnGV9UWyqiM8e
-	DJtrYVWZOs/2SU9G8pfGa5MlZrR3JZeVnY/gA1VxBaslKZoVNDCHBguR5mviDw/k
-	4hzR4wTO4bqNk3g0KO9uJTgri7qYMBhGgs9/Tu/lRoAO0eV26hoa7DlHCf+itik8
-	ZH+ZZItrPjDvQivcGIsi7E7EMu0iusyuMnAi69A==;
+	s=fm1:rsa-sha256:EFQXTqaAUdIsLBx/0I74t+cQjan1fmzih8ajmGo1QkGFU2X
+	QvUYIZDv8ckchrMhXUEE8J57J7SeeQfcR98dE/S1Jk9/7hGFjTEt+vhMtxzW29A8
+	7+gqI5n/aTUy05ZUas/gg7acXX+N7t3ms3bgn+hyB4wdPliDf5Z3roiRTzPzBJ6C
+	rx/ZEQeFILxjzG/XmsgNFcnlzx+1kqgLRnWWK1A9mvU9SCTDN0PMAcpuTz3nw7bG
+	+om/+tPp+UN+fWIJLlEx+Ccy+5HBZfVBYxvEQHVdTYdaRHsZ2Qygv4C+m8RiJPeA
+	sp65+t/0YdfYbxRi9o5Opmb5jwsfGBgll8JcbFQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:EOHTz2pL5JHjlDOq+uL/VY8MJOKt0bbv3EhDzfIMFDM=:2bu3OgjX3uMm4hNaCTmr8iqXwHSsCBAS76mM97CQ4QI=;
-X-ME-Sender: <xms:0fAhaxhgL3GtnkK900GtfYrTYhFqoXS5zM5VV5wuvFhO7pKQNulygQ>
-    <xme:0fAha9dxc9mNiV3hy0HgRsLX7201LyH77oK4DcPyToqR_JtNcN7QEC-sP2EbddCnX
-    Uf3UX0fyvb5ggqf1OPzKmYMCcUoJYc6iSq_h0TFaauWH1dTZlfpLuk>
-X-ME-Received: <xmr:0fAha-eqIOcgJxeI6uCtHXeo98Bu3u-cDIuIsk5BRTvNmS3qOuNN5Ceo6bIN-EcqwuyJWJrBy-q9nq7DLzvxBXIDl14xR1HUIA>
-X-ME-Proxy-Cause: dmFkZTEggsAe0sQ6OeXx6p/Ueh27qcz16KPCczus4O7tTvAL0v3oipExgFbdiMIx2O5qD7
-    X4QfOw5avKhdSy/o1urDcQXeGxrpneT1jRExzj+GH41zjEPbC/6jXQq2k8dE46KppaJB/e
-    k1ADT+eWHJnDSGBhYfvLfHUwm39y+/isPesEC7ppspnEixsRjoguzFNbRwTIukEQ33DHld
-    Uty9iPEoA/jCO2X2ro/6GZCaRvl6TAs+FeMXCQXkObTdMdKCiwBMt/XtCJBA2TqNuJmNtz
-    EJQTkMehDmIcV84Ix/oqiFI3CWnp66+om+p4c5uVnY9mSMNHHAU7un0brw7o42/DB6MKrM
-    8tUKgSpYFNU6zFYD+QeuE+Q366AQpqZ9o0IX3o3V1qViJRvQbkVesd0jWo+WRqQLA+tblm
-    EiBrIh2XZZs2Zwx/kHtiux8azf2bbBwRbQYe2naMQM03ilQzFB2TgJtLIirGS1tbprlhkZ
-    rVwquSMumodE5UMAuDN+FI5mXQlUW5kX8kTGFlPoO2Ba+uXpZPKqOmF9atrOEIjaiVinpq
-    8qyDl5csEHcqKRMwu11kHPJx+Mv/1NNX5wTwFg9qsOipBXxNtzb5wVSXI6wEQ515vclJzr
-    S8zT7hAEk6fPYkAOAHva5R0RkbJy424VjsVoY7HHlCNIpM6+4w2F2L3CeabA
-X-ME-Proxy: <xmx:0fAha__RMorfs28zlVp2Y-pXbwxFzp4RJXk8XSLQseqLvxLcNiO4tg>
-    <xmx:0fAhayn_w6OAGC8O3w7ZS-FCHFH_EfAc4zFcBDsZZBuOrpYIm95LCQ>
-    <xmx:0fAha5_7D6TTAnqevRkoSQ6wrUk9VZL-GZnvYowAIvMvbt7oIzcYag>
-    <xmx:0fAha4kGRn1D7onomhhxx2BcrOdyVxuKPUhN4mOkSDWoZQejWdwfBA>
-    <xmx:0fAha9cues2vGA7ZTivQc1M5k6bD6vq_bZlJ3oSdHdN-1mNVx9Bt9H86>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 21:00:48 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Harald Nordgren <haraldnordgren@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: What's cooking in git.git (Dec 2026, #03)
-In-Reply-To: <CAHwyqnVSi1ujmuxyyi0yLuMDEGid=XHmpqj914cq7VdWSY9fYg@mail.gmail.com>
-	(Harald Nordgren's message of "Tue, 15 Dec 2026 09:58:30 +0100")
-References: <xmqqv74v7ntm.fsf@gitster.g>
-	<CAHwyqnVSi1ujmuxyyi0yLuMDEGid=XHmpqj914cq7VdWSY9fYg@mail.gmail.com>
-Date: Wed, 16 Dec 2026 11:00:47 +0900
-Message-ID: <xmqqa4m60ysw.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1N7OJr0fhcoiD1hSDGVxK/3Sbk36VC7vh2g5II6yCtg=:s2WFop/du5Fk10NfM9KHRGZ10Jwj+7MRgvKHbkjb/Y8=;
+X-ME-Sender: <xms:Yhoia6Avcailvqv5GGEAAPmn9fQN3tk2bURLnz2TRy8l5M5A2njhlQ>
+    <xme:Yhoia_XaCexUoCY2Rtb5SxTt7vT1Oz_3bA_ypfBS2IE1BpyOi4qEuW9JZohMSnsB5
+    li2MDdkYeTN-4sqkm6LyeKAkXVRrSAasxFggS5x8pLX5gutUebsB8I>
+X-ME-Proxy-Cause: dmFkZTFBXdR8OQPrBXis8DULzsLsoapCk4CMlPwS6xtkHRT0CTKoWZ0zHAiVeYPzmBD7FZ
+    gERTtMk8mwTv59lf4MBEAHo8H9UdkRfA2xe01a6tgiGy/mYg9iN+rS0hpNPWuquF2/XJtL
+    zVAt6EhV33lbR+nH0/yFmAJuAAQYJRf+B6pn9D47K4DiNSxF1vw1gJkBgWLoStFpi5GpC3
+    aL1tAZAhour/qbuITYDDaDWLJ5Gd1sB57LG2SrR5D9hkCYmEbKMpKlJ0tJ+mJrfZemRk0i
+    YcXpYsm4t1r3EGa/24A+ONpp5yIjKXZx7RLCS2fbkNU8ziGD7BmD6/8LqtDKepwUPhE8kG
+    T1Ohjr9LWSnRABcq9ozwGW6BL4heSWMvCeddUq8qJcUuBhFtN9f80WGKd8FTzmsOVpQhQ8
+    zaxCWnMEfc86gGsbpIYN5kpZUhKR3Z4kRrJqtP95010/3ElvDIZ/RXk56uGaAf72hYNk7E
+    xxK6Rx+OPAlezEtYMVNkJUTEfxwqQvT4dY7xVtms3O+YyUrS12jJRemdYlthA5/VfI8M6w
+    eVqCC6VNMgNuxTBFfJrf4jCWmXF9eFAjqjU8y+6NA+MukRQEeYGhpYB/BZNYTGFzmLXKsR
+    +//2Kzke9AIq3I45/RPdpgEDfPqCZ8iQDbuCiAMyvdWw2/+29Liz+lP/LTaw
+X-ME-Proxy: <xmx:Yhoia8u-5jbGdLS2fBXjDdthT0AxDCznQSmQgvtqvWsFzcDpcFi3pQ>
+    <xmx:Yhoia3bnp8Rl0EvJZTaZu0Htq1I7nxLslC-LnVb2b8xmH9aAFXoPtw>
+    <xmx:Yhoia_UOADTZfeQceI3Ijc3jCz6K5YSvRka1WYc21uugWI0x7tWHbA>
+    <xmx:Yhoia75n6g6O5_4CXzcB-WJ-irWx1e8Pmm7Sl9h8HAmHnJABArpwjA>
+    <xmx:Yxoia8FRU0WHWHTzHW8m7CDD2wp1R0PBWf8i5zaEYGK2lJCSpVJuCP-I>
+Feedback-ID: ifd814412:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 938A11FC0092; Tue, 15 Dec 2026 23:58:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,61 +115,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 15 Dec 2026 20:58:10 -0800
+From: "Wolfgang Faust" <contrib-git@wolfgangfaust.com>
+To: git@vger.kernel.org
+Cc: ps@pks.im
+Message-Id: <eedebc2f-cde0-4eb9-902e-e75f81ae0da8@slotsi03m44>
+In-Reply-To: <7f4a7cfc-efbe-4652-8421-8db6dc4f6023@slotsi03m44>
+References: <7f4a7cfc-efbe-4652-8421-8db6dc4f6023@slotsi03m44>
+Subject: [PATCH v2] doc: document gc.auto fallback for maintenance.auto
 Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Harald Nordgren <haraldnordgren@gmail.com> writes:
+29364f1624 (run-command: honor "gc.auto" for auto-maintenance,
+2026-05-13) made auto-maintenance fall back to "gc.auto" when
+"maintenance.auto" is unset, in the same way "maintenance.autoDetach"
+falls back to "gc.autoDetach". The autoDetach fallback is mentioned in
+the documentation; describe the auto fallback the same way.
 
->> * hn/reflog-operations (2026-11-07) 2 commits
->>  - pretty: add %gb to name the branch of each reflog entry
->>  - reflog: name the strings that mark switches, renames and rebase steps
->>
->>  The 'git reflog' and 'git log -g' commands have learned the '%gb'
->>  format placeholder, which decorates each reflog entry with the name of
->>  the branch HEAD was on when the entry was recorded, parsing the
->>  historical branch name even during a rebase.
->>
->>  Needs review.
->>  source: <pull.2448.v5.git.git.1794052536.gitgitgadget@gmail.com>
->
-> Let's abandon this. I don't see myself actually using it in this format.
->
->> * hn/status-compare-branches-default (2026-10-25) 1 commit
->>  - status: compare against both upstream and push branch by default
->>
->>  The default behavior of 'git status' has been updated to compare
->>  the current branch against both its upstream and push tracking
->>  counterparts.  This makes it easier for users with triangular
->>  workflows to see all relevant comparisons without needing to
->>  configure 'status.compareBranches'.
->>
->>  Needs review.
->>  cf. <CALnO6CBD2aGg_wDZZsT-mWJ99MXYUycx32JfsK8zJXfcmjTBDw@mail.gmail.com>
->>  source: <pull.2458.v3.git.git.1792925493844.gitgitgadget@gmail.com>
->
-> Let's abandon this, there is no support except from me and Ben Knoble.
+Signed-off-by: Wolfgang Faust <contrib-git@wolfgangfaust.com>
+---
+ Documentation/config/maintenance.adoc | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Considering how much reviewer bandwidth was already invested in these
-topics, it feels rather rude to unilaterally retract a topic like this,
-but that is a sunk-cost fallacy.  The lack of review is a sign that
-other people are not all that interested in these topics, either, so it
-is unlikely that anybody would step up to take them over, so I would
-drop these from my tree.
+diff --git a/Documentation/config/maintenance.adoc b/Documentation/config/maintenance.adoc
+index 165102518c..c505bc67f5 100644
+--- a/Documentation/config/maintenance.adoc
++++ b/Documentation/config/maintenance.adoc
+@@ -2,6 +2,10 @@ maintenance.auto::
+ 	This boolean config option controls whether some commands run
+ 	`git maintenance run --auto` after doing their normal work. Defaults
+ 	to true.
+++
++If unset, the value of `gc.auto` is used as a fallback: setting it to
++zero or a negative value disables automatic maintenance, while any positive
++value leaves it enabled.
+ 
+ maintenance.autoDetach::
+ 	Many Git commands trigger automatic maintenance after they have
+-- 
+2.52.0
 
-Is there something we can do better from now on?
-
-We want to see topics that attract no interest abandoned at a much
-earlier stage.  An author assisted by AI/LLM can however keep rerolling
-a topic with apparent enthusiasm indefinitely to keep it on the "What's
-cooking" report, once it hits 'seen'.
-
-I have been trying to tighten the threshold to queue a topic to 'seen'
-and list it in the "What's cooking" report since this barrage of AI/LLM
-assisted patches started to surge.  Perhaps we need to be even stricter?
-
-Another thing all of us probably should do is to question the intent of
-each topic we review even more.  A patch series that perfectly
-implements a feature nobody wants may have no grammos or typos in its
-proposed log messages, may not break any existing tests, or may add new
-tests that it itself passes.  These are important things for reviewers
-to ensure, but the effort to do so is wasted if the feature it adds is
-what nobody wants.  I am not sure how to solidly encourage this.
