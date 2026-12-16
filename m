@@ -1,65 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.70.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421452;
-	b=N2vjRChwskL1EC0J+FkNa8Ct9CaLU2A4RSqBvN5wsUvTKhLpMyQiphFDD8uD0vuCPULw
-	 1QOlkNZM8py0bkDxYpiVQl50BhiG8J6nkRypHvDdHAMLCMx92C0d0mUZTP5ixRsS22akP
-	 cCYW8hpWLqMNPc3ZyeVd9Upxio8e/a0BKaediY8Sulq1WYNFLaDGuZ4/wIbIUGP8yoBkg
-	 ZEnkkNTAttgr4D4R1z1OiiwANvnEb+d4V8sjk89I4FsJxPBwdaS8+eQMVZbtDXjQ8w5fw
-	 Wr+nlTdHZYzA2NywwY6C4rVyfzxC9MQnvxlXUin78+WVNp9QDSLKzavz334o/euuM/w==
+	t=1797422641;
+	b=323KxW+ugKr3g+Cdtva868fLwiP4oCuWFkr2FYiefm5ESPS7p9K1LuYS+cLlgPWsx3KY
+	 rAy9llFw+69M1sCUw0tphRhyDTcJPpGoFFEmUQ2GoONq3GYjkHPbYjq9TSVhryUj0MDP8
+	 DBc47AMZekaozO8oXgc+W8KeUuRxICYqIK0iFauhbDV98vfA0WjzxmELQ4H98BfSJRDUU
+	 TCIzzqei0Tlltz4IgKd4H+l+66lCQmaMPJS1SPkBsliqWJb971YFXotB1PNpJLjqSUYCS
+	 o0ukvSPNz6X+hnJV1IdO714AHdS6s9xmFlVvs5V2PKNBXnYfW7gCTPM8P0TlbH9HYwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421452;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Action:X-Spamd-Result:X-Spamd-Bar:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status;
-	bh=tQ34MY4wvqWMfy+Ip1ggHWiPwquBDl5wEbvMSD81opk=;
-	b=o1e/QzHcUVsk1ou0bKeKQcThRqQWj1ezhlAg+TfSQf5o7sv7svX4OIXGaVJ+30Yqds9q
-	 U/hSsGrooDAm4vSAaKgVMSMx8hBUiTIczfP3XtliIiEaC1av4vlcJzaEaZUIdhx3Qc1fW
-	 YY2in9bG8LNxfsX6tGLASD2TMvM+D99SxDrTez5w67f3bD5oIkaDmGdf9Rs1TTddgiq8W
-	 9YARDTkn2yQm+EOssGYmOQ5E7qB2u6jZ0LgdGJVPgRwxe++R6zvDAZgiFrvdlnlda7u1v
-	 8ToE4PJDmBLKA4Y5EfuJw3hdqL1dCSKMaYgxpqdK7DtRPWJLmvFfqsfrC3dnr3G0Nyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422641;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wduMbElz0MOqYyhEy3t8hmYyYAffqUdXllKbIM1ro1c=;
+	b=pm1qZidE1m37pIYkU0LO82fRs0fjmpRjx3jujqUYNXgTQcgHXI6AI3g4KKJLkNZ/7z8D
+	 5yWdipezJqg8up0l/STWl0ElErjTskdi4x3aZ69EjQJ9guVGD/hYrH63hht7mHn59VnQ4
+	 PcaMbsBoQ1H2Mw1KiQ7jRiQbYabMUbWu6sc6l7CZSc1kliYWqQiptORcPZ9rKsuvL7sqU
+	 WRCvJcFFZ1z7TVigDeHhNOEN3LAqB4URkk0DD03cmTJNbfWYLFQ8kG6Ya3haIXlilAz2d
+	 x3f4QQBpUrSqv9NA8/jP0u16elb0+AQDRdDaF8e9jMNGDBVrv1CgzTPwipR/WRrO57g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eworm.de;
-	spf=pass smtp.mailfrom=leda.eworm.de;
-	dkim=pass header.d=eworm.de header.i=@eworm.de header.a=rsa-sha256 header.s=mail header.b=vjyZBiKk;
-	arc=none smtp.remote-ip=46.4.70.188
-Received: from mx.mylinuxtime.de (mx.mylinuxtime.de [46.4.70.188])
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=J35X9rmw;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cwHHe1H2;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9731606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 11:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9731606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=eworm.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leda.eworm.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17DD606A31D
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 12:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=eworm.de header.i=@eworm.de header.a=rsa-sha256 header.s=mail header.b=vjyZBiKk
-DKIM-Filter: OpenDKIM Filter v2.11.0-Beta2-372-gf9a1c0bf-dirty mx.mylinuxtime.de via mx 4C0A32E5DA4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
-	t=1797421449; bh=PrJhfB/KPZVjPZ2DAqQIUJLwbGix2EJinVHjqDzNGEE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vjyZBiKkgrjAF22X9RwMlKoZbn1MS5OR9BfA7FoR45EVZwv9rtSly0eyBeFOGP6Da
-	 EbH/zLe5hhAfmfclrgbWvMFSowR2O82J6W1AIMq7/iUgqGjQllCq0wFao+2DshATUE
-	 AXDxyYgzvi0uQ8UiBWAjZYCj3tUDlv2mqG99W/Cg=
-Received: from leda.eworm.de (unknown [176.119.150.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384)
-	(No client certificate requested)
-	by mx.mylinuxtime.de (Postfix) with ESMTPSA id 4C0A32E5DA4;
-	Wed, 16 Dec 2026 12:44:09 +0100 (CET)
-Authentication-Results: mx.mylinuxtime.de;
-	auth=pass smtp.auth=smtp-only@eworm.de smtp.mailfrom=eworm@leda.eworm.de
-Received: by leda.eworm.de (Postfix, from userid 1000)
-	id 1E592180619; Wed, 16 Dec 2026 12:44:09 +0100 (CET)
-From: Christian Hesse <list@eworm.de>
-To: Git Mailing List <git@vger.kernel.org>
-Cc: Christian Hesse <mail@eworm.de>
-Subject: [PATCH v2 1/1] imap-send: update for openssl 4.x
-Date: Wed, 16 Dec 2026 12:43:59 +0100
-Message-ID: <20261216114407.134036-1-list@eworm.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayJNmZ6m67Vm9WVh@pks.im>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=J35X9rmw;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cwHHe1H2
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 0BCC51D0015F
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 07:03:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 07:04:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797422639; x=1797509039; bh=wduMbElz0M
+	OqYyhEy3t8hmYyYAffqUdXllKbIM1ro1c=; b=J35X9rmwmeH/izZdMo9tbzB+Mc
+	FezjEV4tojw6QaZun5JZg574bAFslwu4mhofMZOfZEwsn11qB45WQIQMOiblGSf1
+	A0LqLCuGJem7S4WLeA97BMPcU/eM92C2p8HedimrjajDm3Wgb4Tr0LNW3oDKUJDC
+	v6pZVCLDG6Xe+0CJbktCxWqtOwDxm9zxWKZcVymVqA4Rjrs09+pfqA6Az1nZAhkg
+	ThjCCDJGWPV4j1LwHuVUbwxOKNL2uh7uSg+s7zoa34tQ+PZoa/6ODa5m5xp0Psp/
+	7ngQuU6zviO++C9lBBQ08/t9FbXqv4OLLpAlBupbP41204XfBcK1Bqanb3zg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797422639; x=1797509039; bh=wduMbElz0MOqYyhEy3t8hmYyYAffqUdXllK
+	bIM1ro1c=; b=cwHHe1H2dzo0gu/ZMWV8PEFfEkUEpnpoRvoMKEXsOequ3Xlzk2s
+	IfNNvgfj48Y073eFyqwrbb+rEGDu/Gq44BZz7aEQr03S+iAcbrtQe6DeYVpcCEs1
+	L8PBY5ocbwa4KloSXYd4+4slVpm6DEZgUvOc2RN1qB8yi4bx7dAK+/KiYYRjNSWO
+	9OO+mEq+2o3qRQH/2+ArQA285TW2/LEu7QxDSmPKlx5ZnB+JullrJo6l//zBeNiR
+	GLlSCt5XysZxdsyXWGvGaWp/reMrMoia2L4uJB9DbuunSLhAwcnfHxNbbuQT4NZj
+	gaaJUJf8gaVTeZO/xXqa6fLeFpcui8141HQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797422639; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:V/2eWDNESys8Qs28w+YgQWKzCbOd9/nj2WLiFwrubcexZbj
+	MEVLjUQdnFpPpJnyXVeveJl8hGKFP907PFHe+f6B+YjAhUGo0RA9eJL5Ip+HqznT
+	ZXBW53Bfnf4/PrhJpglHazRhQ1POdzt1DXc+XxFhEJxIOMYcsX5GAMhxt84eZ0uc
+	gVrPXqUI7FyabwtOH7qSQXybhSRHOYcFg1id8yPBL3sltfUoBYtjIBKxFXECDWNJ
+	JneZWWGENkNSD2fY7YS+s4nPchJ41RWERitwnmHjxd8RHqeArYs3GCrNgEyypxlJ
+	3MkmtCEdJaucdDcVxRNIhYp5QOX0jbIjG2CULUw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:0FzQ1plW18cZsjvIztJ4Zuv0RXrFHL0+RakwL7APfeo=:HV7h5YUWF2BBkriEiqSLme4CC2gGWY971O6QSWeqUhs=;
+X-ME-Sender: <xms:L34ia5iG3g227rxMD7xNnrHWvK2Uk7DH_v3MhsWLMm9ltVkkKJRbIA>
+    <xme:L34ia1fWnWqzJPqZc3NalnJHZaz_alWaAsEnsnzrdyk0ukiBFmD8SOF0JdhaGaRgw
+    nyppqbBAZc0JTpdUcXU9iolZGbsTflcczhxmSSHGz63dJCZMBgPzeI>
+X-ME-Received: <xmr:L34ia2d1eHJunjG0I7eRhdRGx1koIZxVM0-g79nztfTeoc50I63vDPE_bT220iyhScEjRLU>
+X-ME-Proxy-Cause: dmFkZTEekTZiDLwVEoOort2JrRp3kjKxAa7uZjT8vi0PuU5l8VPN/ovs1NSRvCxW/Gf3Ne
+    7X8mQ5nqD02PcqWrWpnBM+K9Xv4IdHwLYDhaWWrk6Pr3Dk7noldrmPW0knxjlWrDZMAJdM
+    ieGBbQsWz5dI6jvdZLfGVKo3EqGyTmh18jk9Njtvq4o/uVOjn/rMR3J11789T/TOPCBwl4
+    K7ZTRJTyILfvneZbwt8GWbX9nHM398XmoCsYq0g+ljs6ZNitPLyUp7ceweC4Bwl6cS0gIu
+    yE8YCLmEb9hp4IdVMIwxEveKyEFIQ3WPCiaVAiLOLLv4r/iP1Ur0PUogjHRzEjGgA8vsdm
+    X3/iYvxngG3dUOX/nVUjEoHjmezbkk/7tXi/0n67vNypM3Kq4Agq+uaXQU2v4vxRPdZere
+    /SXsS2ZO2wccFjatpnXp0UYhn+rUmIb3DsTOX4bh33bZsUYuHCCnlxHosDAbrB0G+vmvWE
+    1UD56Qtopc67bhBqobkw0ppaX9odSHopHZT/q5NEv+VF3/CyrsOu9S21F6WZlMX3jp0GUE
+    rSN7SjAn2+dEuIdtiXMcVhaWwgdlrsI+sdwA3GJ2ZUHZ2mhLA+f+rtNN7tbgj4wsJ5yC7f
+    frcWhJK2d+i1A4G53xH4fA/jAXbYWQl4oi85O3XuPl6XaxRWaN5zQhLUcIDg
+X-ME-Proxy: <xmx:L34ia38Kg2zPey-MKjHWmA8EnrQZfjd7MnKrhjgyBu1qsDC4mw-bQw>
+    <xmx:L34ia6kNryhuXQBgVB5E-2bZIBfr9uL1EdE-gIdheQn_UiZBZ1YKOw>
+    <xmx:L34iax8oLMkEycr25mUgBb22Nnr3oS2I27IlNRlkx-seZvRLbttoYg>
+    <xmx:L34iawn5P6BIUPvnLIUaZGWsk_f2SyqzsvUZX39TZv-O2fjhr40Z0w>
+    <xmx:L34ia3m9_q58ZTrWYgiT3GKsQV_FNr_OBxdKSJDkF0iAC7WiUe0v_hUt>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 07:03:58 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id ac991db9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 16 Dec 2026 12:03:56 +0000 (UTC)
+Date: Wed, 16 Dec 2026 13:03:52 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Christian Hesse <list@eworm.de>
+Cc: Git Mailing List <git@vger.kernel.org>, Christian Hesse <mail@eworm.de>
+Subject: Re: [PATCH v2 1/1] imap-send: update for openssl 4.x
+Message-ID: <ayJ-KK7QlCB8UYFg@pks.im>
 References: <ayJNmZ6m67Vm9WVh@pks.im>
+ <20261216114407.134036-1-list@eworm.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -69,46 +123,50 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [0.00 / 15.00];
-	LOCAL_OUTBOUND(0.00)[]
-X-Spamd-Bar: /
-X-Rspamd-Server: mx
-X-Rspamd-Queue-Id: 4C0A32E5DA4
-X-Stat-Signature: t5cqxtq9wj9qanehogzn77ycibr8izzn
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216114407.134036-1-list@eworm.de>
 
-From: Christian Hesse <mail@eworm.de>
+On Wed, Dec 16, 2026 at 12:43:59PM +0100, Christian Hesse wrote:
+> From: Christian Hesse <mail@eworm.de>
+> 
+> Replace deprecated function ASN1_STRING_length() with
+> ASN1_STRING_get_length().
+> 
+> As the old one is gone already we add a define for compatibility.
 
-Replace deprecated function ASN1_STRING_length() with
-ASN1_STRING_get_length().
+The commit message could have been a tiny bit more detailed, but okay.
 
-As the old one is gone already we add a define for compatibility.
+> diff --git a/imap-send.c b/imap-send.c
+> index 392c6516d1..05623ca7bb 100644
+> --- a/imap-send.c
+> +++ b/imap-send.c
+> @@ -223,12 +223,16 @@ static int ssl_socket_connect(struct imap_socket *sock UNUSED,
+>  
+>  #else
+>  
+> +#if OPENSSL_VERSION_NUMBER < 0x40100000
+> +# define ASN1_STRING_get_length(x) ((size_t)ASN1_STRING_length((x)))
+> +#endif
 
-Signed-off-by: Christian Hesse <mail@eworm.de>
----
- imap-send.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I noticed that elsewhere we use `#if (OPENSSL_VERSION_NUMBER < 0x40100000)`
+with braces. I guess it would have been nice to follow that pattern for
+the sake of consistency, but I don't think it's required in any way.
 
-diff --git a/imap-send.c b/imap-send.c
-index 392c6516d1..05623ca7bb 100644
---- a/imap-send.c
-+++ b/imap-send.c
-@@ -223,12 +223,16 @@ static int ssl_socket_connect(struct imap_socket *sock UNUSED,
- 
- #else
- 
-+#if OPENSSL_VERSION_NUMBER < 0x40100000
-+# define ASN1_STRING_get_length(x) ((size_t)ASN1_STRING_length((x)))
-+#endif
-+
- static int host_matches(const char *host, const ASN1_STRING *asn1_str)
- {
- 	const char *pattern = (const char *)ASN1_STRING_get0_data(asn1_str);
- 
- 	/* embedded NUL characters may open a security hole */
--	if (memchr(pattern, '\0', ASN1_STRING_length(asn1_str)))
-+	if (memchr(pattern, '\0', ASN1_STRING_get_length(asn1_str)))
- 	    return 0;
- 
- 	if (pattern[0] == '*' && pattern[1] == '.') {
+>  static int host_matches(const char *host, const ASN1_STRING *asn1_str)
+>  {
+>  	const char *pattern = (const char *)ASN1_STRING_get0_data(asn1_str);
+>  
+>  	/* embedded NUL characters may open a security hole */
+> -	if (memchr(pattern, '\0', ASN1_STRING_length(asn1_str)))
+> +	if (memchr(pattern, '\0', ASN1_STRING_get_length(asn1_str)))
+>  	    return 0;
+>  
+>  	if (pattern[0] == '*' && pattern[1] == '.') {
+
+The diff looks good to me. I don't necessarily think that the nits need
+to be addressed, so from my perspective this is good enough.
+
+Thanks!
+
+Patrick
