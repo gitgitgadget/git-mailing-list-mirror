@@ -1,120 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410210;
-	b=4Q/vZHgTQ01Nywx2ZsfC1YsYKOTm4Jcss5/zPfnOMxbk35yJ6RJCEEpJXna8zqAbr/Ke
-	 b4/laRBnYahbAUVXIFUmLyk51InjNWzdyK+Jvz1w6IDJemAcIMA8Ns1Er3VeJO7J8JvFX
-	 cccdCHEBK2j0lsBl58XzrguJXRbBZ+DlAldhH/QAYt7+j0g1xHafc/2tYgyYDp3TLBf1K
-	 PoQPOi74dZq91zUH/x5gWdmT+VnYoUpqxH+pMCQFh4GKa7fJhOtIs8cY1h4yJKPWMFBpd
-	 /sAWhQVzedQTsYL1StFHrBgMC8yHS4024olvh0pS4FBXWZiS6zk3ySLJYEd+Wb3vBZg==
+	t=1797410536;
+	b=Bz1H1v0k1ezIX9T0PD8RWcITRvxUCzrFCAGG13omV7yjWJy6pb2Z3QoZf/rbAOS+vS0m
+	 NBZUkyLnJo1ScoTzakcwIY/WQztxAbmvWRizkcCtI+b979oWiL8PJsnkVddr6RkRJXcwM
+	 YA5DV5cq69LQmGkA9XXRKORuCOb4cTbZ2pixYdR3Qg7DKbB/DJNldlJnSKiAjvZPJAoR/
+	 dyAVVrVl2ao45ydfhfO4HVpkquZ3qBg+ZR7zTggo2EYl1GYDUdBMjPt3/r9V2y3XCDq7I
+	 AMi1MRCw4GyHXbCGX2IS9gTtxHc2taeI2SBVQUrtXh4lXi5sr+lIY/FIJV2XUGuTlhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410536;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SoW+w5AscivhOWmYY+xt3/m9+CPUz9PxqfiTzFArbIo=;
-	b=aXl+0UZZDHdvTVzXAKdePVo5Z4qRWlLq8cZVBzqjZwje7ulUta+DbFDVbCrdn7DPEGh+
-	 ycaDnBZTEkvp6qNxLCUQ9zPD4ZY7ybxhRztkljBiDVnNtyhuoo5SjOZCTyxvs2h2HJJeX
-	 OkbD2T9ZHEUrCKsxzWKp/9jMbVZotY8MACPmNYoNYhQFWyvXvl7Cy4f3BNEXH31jwa9h0
-	 zUDL6ZdMuWHbi1+5rI7QdJ41jKeQoOlLv8hsc0QS5InBZ8BuPxtsMxjtEklrIfru8tUH0
-	 K8s7kVAP3E2nmZC2ecFee06oy6UzHdYCWNt7pOXfSYfFKZY/u3GhHcrPCJaGSf6MlPw==
+	bh=vjtb0+9uapJZoC+B01G+qNIlwUuZNeEDkQ/ejieWsCU=;
+	b=POmcsi+iWhHiKbXCM8N13HFLBw7A0SgCNefrzthAZB1HkPPTxu5yggW1psR8i6nhScCT
+	 0tHftNvYI4E1j1DAZhkVcuMSlLnW4thZKqnLaePcelyHLEzy2Csv1eAf2RH7DIim84+Rq
+	 8Ipa0e66grBh8U7MIlTv38iT32FR0vF/XKP8SVNCwTAOVxyAMiHOtT+cPFasvF+7hjvA3
+	 HvwXpyq/uWd9n/FUTKg1+upCL46h8UFux0Vt1aYlWFH0PxcYATGn+6fHq2d/BMu49dhoL
+	 TNAPM0kYk8YfY4E1G8qFoIM/RnQ8IrFZHv0F5dFgcl6191hRZNySfnp6UDlfZev5hfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=qPkYqneB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sbG7JtFv;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MsHs4nu6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NHQHBUsR;
 	arc=none smtp.remote-ip=103.168.172.145
 Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41B3606A31F
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A41B3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539BB606A32C
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539BB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=qPkYqneB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sbG7JtFv
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.phl.internal (Postfix) with ESMTP id E71D8EC0179
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 03:36:48 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=MsHs4nu6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NHQHBUsR
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8DC3FEC012B
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 03:42:15 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Wed, 16 Dec 2026 03:36:48 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 03:42:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797410208; x=1797496608; bh=SoW+w5Asci
-	vhOWmYY+xt3/m9+CPUz9PxqfiTzFArbIo=; b=qPkYqneBVVmAwyAA4wUr7oY/RW
-	d/Em7Yfx4ollE/BnnA3PhTSoeO3vcMB6PqEChLPccbNoJMHJ58WokUQRadf0B4d2
-	MrmGU0k0OlXdZGfhAt54eEiOdrnGslBdz7Bz5lnh9qQmT9oXonW2hOYA5Om61S7a
-	LAV0K2MJsIv5NvT/UlHgDcd9mt2fAF+U++u78BQC+bX5j+nATqK/iT88iVFKHXv8
-	YcfuJIEXLCp3ArACcWbkH/CnVY1taJCKLnXxCursk/3mYFPRp3cs5EK9aGoHEKKV
-	gq1wSfUZS7S7slvBaTK56pj8wYAGonlo/NGRT808U9Qaxd6thMyGOdZJ67Tw==
+	:subject:to:to; s=fm1; t=1797410535; x=1797496935; bh=vjtb0+9uap
+	JZoC+B01G+qNIlwUuZNeEDkQ/ejieWsCU=; b=MsHs4nu6SlZa+Fko+nHw6+3Ud7
+	c9WelvFOzudVQ6Mw74f1FvSsmXiJ93H+MpDZ7aBW08eubKa1qOjuienwBKD3lZWK
+	qDiX/19UmohYpBjTeVUa73Wj1zGwxwdJc4RkLLi2dIVllqk8G4A3R+apmWygXV25
+	HE0z0uWygoX/GEy8LIOXPtDYsCUo7Rc4LJo6Gy4ChrH2XGswvHQG7t8P/xu/yDfK
+	dY8ydE9OqKXHySKrsCWPOZHyDUIOPZbsNpFulpZAor0SWpUEyzjbM/qGC31AyhKM
+	tk5bElEf+VjHp70UI5Pev8RkUEUbEoJaFYWbKZChPOqXjxb60JURe33wo2uw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797410208; x=1797496608; bh=SoW+w5AscivhOWmYY+xt3/m9+CPUz9Pxqfi
-	TzFArbIo=; b=sbG7JtFvndULFMEUn2RlvWl3rOjQ5yg88SzsvxKQGEckk8ZLbMe
-	cGBYAwM+mtZLw7e19drJQjqgVnFvDxbX4LPi8++Cb/h3NiH7HI9M15TgelSIHsxz
-	ONAcgDY4DKgDxMqvjhm519qhqC7bjlh7DH8LpwgiFCqAU8twtEaG82FAjlH5/QW/
-	HS8hAXyNWEL+G1fzN8rZ341ivBqGLTTb47tONysUyrT9eDI+90IYSzPPWrochN8E
-	Cr/NgDIvWTSnbjDMbqXmV2OnY822rRtCc/+IbUE0QIR17n46g8hLk3DMy9tuiBOY
-	+LqTXRQId0NOObmToTsPW2Jg19yKpkA3LNw==
+	1797410535; x=1797496935; bh=vjtb0+9uapJZoC+B01G+qNIlwUuZNeEDkQ/
+	ejieWsCU=; b=NHQHBUsRsgCiu/YXIW3Zx0d0R3aGN1LyNyHUsiHKdc2qoI29tRb
+	RqXUV5eHmYqomB0Cm6XeMCHPLLYlNmlxOPk3V/K70i3jceYV5a+wsEXetXEnT8Y5
+	WJZ0n+fVZ2/M4y+RfR57+WpaxljlMIhiMRs9Xc7pX51U5NjKKS9+iAlLINJCJ8eF
+	YjFKQr7rfEy7KveVz4N0eI4ZqCcKT7/yCwZYTWw45xR0Fl5k7dFKlDJioBnx2j2y
+	93VIpvlTrlXlcn86jVUYuaKFuW3+VIyZ9pn+ARfoRNp3zyGuPBRZj1mHQyb0qhcq
+	9jCXDQaaN2sOmiqnSQRMt2M1cBy50auP0AQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797410208; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797410535; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:EapwjkRGywl+kj8SzvRBua5Pf8Ripm8dr8a7+8j3cNKaGNG
-	4ir1kEMe6Tp7aoBrDpaTR+6s76JZAPiLnKgtx/40Nu/ZbWFLJXFHoSIVbg4+A6g8
-	I7L1xiqMXkvpUt1RHDVOQxxZNnkfvDzvfK7hkBUFK7bEhEx0JtorMZSl4MH5/K22
-	e/dvhbBiOmn4a6NPejfp8glCASLHisDGB1W2pVfFY/LQGmXs9u33fBt8g27OA8cw
-	296Yp/C8cwbM7ktTTuaWakwEcPQrDS2IDja7UGt1oLGUynYhRB0w+OkSA4C8+XTm
-	q89dSi2ue0ZA3bt9/zyKSR4u4O1ggYdUONhI3QQ==;
+	s=fm1:rsa-sha256:CKm4WuiuDPljIyjBM//jyQvgV0B8teDMTXwilgBFWIg0pPz
+	zxfTEaV1coQVk0wh+8rgVJ89/do1vT5vp3nM0dAFYmYsY7FyuZTYb3A8naXa/ewh
+	PMKJtMBX0ddyLvRQMP5Vw6524w2DeC47bI+UR8OxPwXjWQBfQntDRile1cbQVM94
+	TeM8sGoYkNoeljEMW8zWutjAjjCWal+3NTLo0pxT/wlB5/RbfS7g00gwULwz/eoU
+	hauKW6sQ0DEUzswe93NpY+rNgjDhGeFeEO85gpbjufo+7boEh9GOW7T8UEUL1qcW
+	TLDqNH0UcNEWXRBT0fk/kcX3OrdAbKx5Ny7ePxw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-disposition,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:l5iUQjXqTWgZGng3nustBWc4ZX4ptxpYbG/9l1YB4zw=:GFtKmwtg1ob7Q6R8rh/+N7gu9h5y9+w7WclDPcPJii4=;
-X-ME-Sender: <xms:oE0ia_P8QusGcCLACmWwysowcCTx0AbezZuDiD6RAxNGGvv3EsoGRw>
-    <xme:oE0iaxb9nfZ8jZaKlWZKp_mcsvRq_cpVsDUVr5JQZh1coj6cIwS7jYcSDaBPvTtz3
-    go0omJZzbMgsajF-LcDzDLMkzpQZiTP1ipdu8hlhHprG39nIryN7g>
-X-ME-Received: <xmr:oE0ia7qObIutKvM8eGN4BmcVHK2iSxYvhF_F-zOlwYjyBtXhV6cZyAAKTpPfWQpVbtbcqOQ>
-X-ME-Proxy-Cause: dmFkZTEeQFER9yGIaNPkkGoCqW5oCuZBrWJRlfDWjyVpTKhjvsQowY0oH/oZj+Pd57pZEF
-    4H1xTZEm5wzHvCTAN182arZJVLT3+dqAR9eidsq17R5dztWCE63D+KqKUhEZJ61Xzr8Mby
-    rQRurcAdA+qYA122psIKPDsDNPLcD7T9ryTYUC1CozvUtvY+6SWk8U57yQBpkNWiLK6PvW
-    lpOudJBQYozX3+IISuz/m7xeuppQ4WETS8FNp5Y0xVeQOmAsoW1cM7uUlT1onF3Dif/mfh
-    AFcU0jmX9TmT1WxIaGx5V5Bl7St7LyLHyvt6qOQyHuH0RXbjQqwI7JC193xlFEFwy+3jPx
-    js193fZmU4kvyd9EjcdzYdHzqY8K+vbS3VGF5YqJ1NrtNlErDEtyS8R58xlPy/w38WeOJx
-    /LnzUu6SKrpBkJeYnJIyYc/5fFhTI5KNAhCqc39iEix0EUsKKZ56/Lq7GvmOn8wtpctifc
-    Hnxe3Zf5GlzxlDg20CUvFh5CeJgV6JK0R5lD9GLGTM/AZmRam3oa97I34O2xKrb408xgin
-    qxIYGaNwjhX54JdrAv5zM+sFq9ptOtAQUQ+zAr1I9nE84Eomx8bKTrNXr22RYYpxDYB2nz
-    ljIpCmW0cWEVtDeCTiTJJ/5Bi5HPXD+pApyBlc+YGHXHYbDxQfYcyJ+FActw
-X-ME-Proxy: <xmx:oE0ia9Zktq3dpaqekT7MWf47QGoW19IQtkKzXbfAtMVVMlBtKjjiCQ>
-    <xmx:oE0ia7Su6sigAdmcO9aOnK__DpfvMV8iNs5t5rAATiM1zEqfUy36_Q>
-    <xmx:oE0ia86bY5XBfNpQ61YgQAeH5QErVJGXTAEOape1SHM7OJvpQube8Q>
-    <xmx:oE0ia4x0H83s9FMnIsTk4Z7RK1sHGzckl_tOBWx2EzpsKpoDGgIDgQ>
-    <xmx:oE0ia3BnAFMh1k-SyY20g2BJ4S67C4YXTze4uW2YRyPOTxp05ZQQGHuG>
+Message-Instance: m=1; h=sha256:PV/n4Fc2v03cv+bdTHVf56OaenYQP8FPQU0zl0s8Kus=:tRtesh/LENzu7n0nzGnpyxqH/HC2uZd4OEQLxBGY4So=;
+X-ME-Sender: <xms:504ia6aEBO6cV-EbQPioUtkFXOVwgwnEs0dQsfHKhs-O4q-zI794hw>
+    <xme:504iazY-tXyyIbb0kaFEbbUBnt1seUKve2rNkyK4D51vMvp7qDwaGJZARJ5xMCZRW
+    q6xD2YrCH9crXozSssFAt8Vpxd47Sax0hnkMB_fziHkFp17etzhvn8>
+X-ME-Received: <xmr:504iayn3IFED0G2Iu8s4qJ81VKJ22ck--uMG1oYjkjBhfV_DmUFqZgmbhH4KPZccbN0VED4>
+X-ME-Proxy-Cause: dmFkZTE2M7oec8sG+35GSzChl7m05TAbiQaN5qJjnBaZQ8SESZi5j2a57PBTUDiwRE95HJ
+    E48OnUpFd6+TOl/g9UK0x3We3j//0hmffxpuCYzuJa6OFeav6zUTdySfIZRIIjXMf8/jH1
+    y6ZSlz74M/Cqr1lkMzVj737dDMdQLnEPTxjeB7IH19IGPU//qR8XKPhkBmjQqcyq7fBVJo
+    UKKaqyHgWPbPY4zpbpP5UuiVswPJ2CLHXGhGp5ybsFryMCwH13L8wEux6CiwieXb7HObf+
+    KGHP2iAHI5kpmS5XTFG3D9YgrlFHlKdZi/kjzlbnCu7idJxvQaVzYo8AfV7jR6F0ukdxnK
+    ECQJWQa+4gfkt9LdzNdQEeyWh752/0veYn2WReUaRRb232Y9H8YbKqpabdiRO8Ue49Xrt1
+    NSblXbW0uiVqMLCddL6XFzBTgCNFpUF5OYJeMr4AvU8pJo6ZQZIRM5TE3KMJRW3rZai2vh
+    caM0DcPA57Bl4DGIXVjCyTRjV6rSDysMmZklnxID1qx97J0xVAkj3hkQRLi1xWXQaXfdRI
+    w1KM7+RSYyantf42uO11b9HfovhezwQlNm5QHSFwb/Mk/Ff0ieoK65CxCZzenI3RgttF9i
+    flKO4QJNIpGnlbPjDJrFBz6ya/Hofi2LvCstiTFbxmxTJgFycVIQGxlztb4g
+X-ME-Proxy: <xmx:504ia3xbvri1Mri4RsXE6oPjSSek-S4BIS9xs_dsoL-jdi12dAVchA>
+    <xmx:504ia4PZVHd8lNIbiB3GpJIMJBvhVdwSdNOT4aBk2wUUuHzqrRew2w>
+    <xmx:504iazQ66MZgrYClDNWSQ9ITv0SJO6aYK_QuyOTjc3QAJyTwSQ7KBw>
+    <xmx:504ia-YysPBze4-mYQklo2dBwLWk1zFsty9hqvheZOOegvbPpYsqwg>
+    <xmx:504ia9zdprrYqwcIoInnCt0q8h1P5oyJ1fCzqD13o27nD6Yv8MMGug-1>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 03:36:47 -0500 (EST)
+ 16 Dec 2026 03:42:14 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 4a69a2b8 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 16 Dec 2026 08:36:46 +0000 (UTC)
-Date: Wed, 16 Dec 2026 09:36:41 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 46175714 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 16 Dec 2026 08:42:13 +0000 (UTC)
+Date: Wed, 16 Dec 2026 09:42:07 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Christian Hesse <list@eworm.de>
-Cc: Git Mailing List <git@vger.kernel.org>, Christian Hesse <mail@eworm.de>
-Subject: Re: [PATCH 1/1] imap-send: update for openssl 4.x
-Message-ID: <ayJNmZ6m67Vm9WVh@pks.im>
-References: <20261215154057.157561-1-list@eworm.de>
- <ayIxVhJw0Emy2naH@pks.im>
- <20261216091737.619bbacd@leda.eworm.net>
+To: Wolfgang Faust <contrib-git@wolfgangfaust.com>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH v2] doc: document gc.auto fallback for maintenance.auto
+Message-ID: <ayJO3_q6dfaVtBwp@pks.im>
+References: <7f4a7cfc-efbe-4652-8421-8db6dc4f6023@slotsi03m44>
+ <eedebc2f-cde0-4eb9-902e-e75f81ae0da8@slotsi03m44>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,69 +125,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216091737.619bbacd@leda.eworm.net>
+In-Reply-To: <eedebc2f-cde0-4eb9-902e-e75f81ae0da8@slotsi03m44>
 
-On Wed, Dec 16, 2026 at 09:17:37AM +0100, Christian Hesse wrote:
-> Patrick Steinhardt <ps@pks.im> on Wed, 2026/12/16 07:36:
-> > > diff --git a/imap-send.c b/imap-send.c
-> > > index 392c6516d1..e771b2260c 100644
-> > > --- a/imap-send.c
-> > > +++ b/imap-send.c
-> > > @@ -228,7 +228,7 @@ static int host_matches(const char *host, const
-> > > ASN1_STRING *asn1_str) const char *pattern = (const char
-> > > *)ASN1_STRING_get0_data(asn1_str); 
-> > >  	/* embedded NUL characters may open a security hole */
-> > > -	if (memchr(pattern, '\0', ASN1_STRING_length(asn1_str)))
-> > > +	if (memchr(pattern, '\0', ASN1_STRING_get_length(asn1_str)))
-> > >  	    return 0;
-> > >  
-> > >  	if (pattern[0] == '*' && pattern[1] == '.') {
-> > >   
-> > 
-> > According to [3], the new function is only available starting with
-> > OpenSSL 4.1, so this patch would break compatibility with older
-> > versions.
-> 
-> Ups, I was sure the new function did exist for some time already... Turns out
-> it did not, and I did not double-check, my bad.
-> 
-> How about adding something like this as compatibility code?
-> 
-> /* Introduced in OpenSSL 4.1.0 */
-> #if OPENSSL_VERSION_NUMBER < 0x40100000
-> #define ASN1_STRING_get_length (size_t)ASN1_STRING_length
+On Tue, Dec 15, 2026 at 08:58:10PM -0800, Wolfgang Faust wrote:
 
-Curious that the old function used to return an int. Anyway, should this
-rather be:
+Please make sure to reply to review feedback directly so that it becomes
+easy to see whether you're going to address the feedback. And it ensures
+human interactions on the mailing list, which is something that we value
+quite a bit nowadays.
 
-#if OPENSSL_VERSION_NUMBER < 0x40100000
-# define ASN1_STRING_get_length(x) ((size_t)ASN1_STRING_length((x)))
-#endif
+Also, it would have been great to add a range-diff so that I can see
+what has changed compared to the previous version. Like this I have to
+manually compare the two versions to figure out what's changed.
 
-instead (also note the space before `define`)? The cast makes me
-otherwise a bit uneasy, as it may also cast the function pointer itself
-to `size_t` in case it was used without arguments. I know, that won't
-ever happen, but it's easy enough to avoid.
+> diff --git a/Documentation/config/maintenance.adoc b/Documentation/config/maintenance.adoc
+> index 165102518c..c505bc67f5 100644
+> --- a/Documentation/config/maintenance.adoc
+> +++ b/Documentation/config/maintenance.adoc
+> @@ -2,6 +2,10 @@ maintenance.auto::
+>  	This boolean config option controls whether some commands run
+>  	`git maintenance run --auto` after doing their normal work. Defaults
+>  	to true.
+> ++
+> +If unset, the value of `gc.auto` is used as a fallback: setting it to
+> +zero or a negative value disables automatic maintenance, while any positive
+> +value leaves it enabled.
 
-> #endif
-> 
-> Where should it go?
+Okay, so the only change here is that you now explicitly say "automatic
+maintenance" instead of just "maintenance". With that change I'm happy
+with this version.
 
-We only have a single callsite of this function, so I'd just put it
-right above `host_matches()`.
-
-> > The other threads also replaced `SSLv23_method()` with `TLS_method()`
-> > and `SSL_set1_host()` with `SSL_set1_dnsname()`. Is there any specific
-> > reason why you chose just this one deprecated function? I'm fine with it
-> > so that we can finally land _something_, as we can still fix the
-> > remaining parts in subsequent patch series. But it made me wonder.
-> 
-> The one above was the only that popped up in warnings.
-> 
-> I agree that we should replace these calls as well, but looks like they are
-> not officially deprecated in header files.
-
-Okay. In that case let's just focus on `ASN1_STRING_length()` for now so
-that we can finally merge something :)
+Thanks!
 
 Patrick
