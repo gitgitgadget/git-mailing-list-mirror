@@ -1,101 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409238;
-	b=NTtkjN5SZxFlbwJuzbh4cjcWuBVp0wYQxqN7boawUl52nongZfa21apD31LTirulJXB6
-	 XKJHP8ew1u0DMevMqq2MXPehkr8/6U9jOjkGrngCO/ZlUTqVJZYtwVdaWaqhGjwNNIaXM
-	 qouzyuSNGaZMqFW/zvG5y0/3p4Kn5VZv2irnpeUtTyFh5uLuMFgrisX7Gt7OvasDKPIlp
-	 w14UsDA/EIJtCz41wdcCuxddV853Vmltpz4lorSSDrGGgJgFxVcIQzhwEDIIwj/oa12GV
-	 lcDiGJpvu08jR5xnDFn6NkAcomqvC2RdAL55vpD7whhW8TXx/xRZdedwj/OwsFFKGRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Joa6uqCYesCk8xDateZ2YOCXYbzf+lEtGg4/jj1udi4=;
-	b=dE/8fycSK3+0gBp1+HB225y5hUxWpBvBq1cnQQ5mr7f+R0u27F3Ba/CD0/pHbu+eClDd
-	 1zCj/BWb78lAgULMzv5W1n4QCpWudJzDuFX6pRmuiUVzfOF96P/JmUothEwhhzqS4LiZK
-	 ui0G4RAJupXxASqv31QMUTMN3CMoB1zoV4E04wu6BcjuU5/7PO0M/jcU1sACoYrLxfF72
-	 z1x67xXS2aJ8HaXnzVc26NA+LtNrEnc/6nX7cpytTiM50D+V3tyGzGBdTUyl65t3XSp2L
-	 tNAUlvxVh2rwt+pyfXeHGFEs8C9KhNBFZBWZq24xVsUvtcb2LmdSOvL0+T71yHTCVJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTcrAzQU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797409603;
+	b=ZIjn1y0DMAx5CKMmLVlE/lfCPM5OhPLzV2zlOhsssVOT6kdmH55oX9UCfdvxVMFrFLR5
+	 7CGp32cvja6bBdXLSXeVU0sKBbTTg8UPyXJzybr2+SbrR7nXhwADV8B+5wQkzYS5qoGDZ
+	 N8Gq1oDEVj9VoMs/CN8PxfPL3cbKsNmI7EBf56Webalmg9+OkgywgUB2zLlmoMVSTV2Zf
+	 GnImIe1sGG/oJNh5wwxGo9p7vAqc6k2QyuGVpMR03W6Otm4kqy/AYBNwnOlC0eoZ4rawm
+	 R44BI4vB2D5+E5AyzGiscnKt19qG6pSRrxlabqRFEcZgDSppqBYrNMDL75wY6Ln9zpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409603;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LAEBTK/lT4YuGWt2KqLf8M8mQMflguOdVsAJt5G8dYQ=;
+	b=qa5LbTu2fd+C9THpzCRnz6PnnlCWCcTtRdoKLSi+CiddNH1+B/hJX+4BD5LR5WLsBoNY
+	 /4EcJwzlrDVf8+aPVI9bY4mu15dPaRuZVTl4lwpBzIXNQGL/uOT2r5wtprDEpSRCKBTou
+	 vGyggElq6p+CZ3tN1biId/JtPijxaQ7eHXR4vOfzxThA6xsl/aU7zb9JgmYxG1i+UjomW
+	 yP5CStfvPXxFtCEh+Hh9wE6v/ciV8yXD0gOiu3FIH+iBQ5cKWGlcfpgtd8RWNsP1ZVRSZ
+	 62JerevyhGOuIWDWT/ERGwb8X4EPxOkQLVwBLo/jl3bY8tP4k3lNSBFgI/0ak3DJ8Ew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Ph1v1ovT;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uEIpnKXB;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D696606A31F
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D696606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7BC606A31F
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 08:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTcrAzQU
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1598285c88.0
-        for <git@vger.kernel.org>; Wed, 16 Dec 2026 00:20:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797409237; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XUiKuJ/kC0xWLFSSDvRSO5rrxBvbkDPwYlF1XtQFHSCeXPAfiN/GRLWYdWTrpqLf3B
-         jL72nN2//Ybr96csIpOhjcOsGfKF5W7/dxWccE2if6LVDwaxPgZ4E8YdVkJCI4uodLn6
-         QkLFoVLxnMWckJSVn0/yyRO2UobwB5QcPiWd//H62JgvELygra9rQ3Lk3SoCuZ2F7A2k
-         nmsZn8stDW3lk/ke34B6CVdWBlcAP7g76FYLfYtRHwsOZ/GKCRuIvAUW0OHfm+Uowjd1
-         eMeX5haB2GHgFhr6AiklfpqD0kJXrPQIa7p4KK9VJw7zvwmNOP5x5P/ak4f42mzgeYTU
-         h0Qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Joa6uqCYesCk8xDateZ2YOCXYbzf+lEtGg4/jj1udi4=;
-        fh=knvAd/zmT8UvpRYiOErMVdIFiCceR9khTwadte1I0qI=;
-        b=AF+i12qKZ7/a7rcD7lIkw2bk67fHTb+Wu14aauGWcx1RFCSRENnORnzr6Ell2Qt2KQ
-         8u+0tQqoL3JD7/w3boi5X/iZJbYH/4Kf0FL0S4D7mBLZC+/NlcYBGvyOb9qkg/mfHFU/
-         hsrZ90yGeeirDIRip+95Tl7j5yma7IUkskNIlmv1q5I1BDIyg+NmjxDkhBKSLFxCzHUL
-         5ItNKQyjuSDfFyR3XZTUWobw50yQVAfJFtDoIMA59pkaHq2LRiW4XO05X/x6JxlEZ7AY
-         MB4t6LLNjI34a5wZUE0Bv17wcQUEXkDzqfJb2tpBa+BHOlkD9z9kTPVv0ygCXHH6BvTO
-         87jA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797409237; x=1798014037; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Joa6uqCYesCk8xDateZ2YOCXYbzf+lEtGg4/jj1udi4=;
-        b=FTcrAzQUWwueemaoNzQObNDl1EOP14E4IwCU5aV3uld3Vg/p2zxCckLQ0z9Fa32Dxc
-         3B7/U9vLVAr69ysyyqwP4Qxn4cNn++v8LUzRKD5+XGnyUeK2D2i1fXFoiDa06NSwhDtd
-         NgSmo0jHffEIXqk8ZEvWaWdprwA2N0y9Wt4WQADIGICbiq3UYEuPebd6qY2ahpb8tEv3
-         beFp/0i1++8gb2gnf46uG9MRJIIyspq+CNy8+stsBrTQX5R34N4a8SmWIlVU1MTop6Yv
-         tnKlipB4pfmixN6umLvX0xopBCmFEDKaWVxpb3W0exwnBaTt5klZZ4iNr1gpXQD709Ng
-         fKOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409237; x=1798014037;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Joa6uqCYesCk8xDateZ2YOCXYbzf+lEtGg4/jj1udi4=;
-        b=BUlGNFZF1QTcRMC5XdKaFatQ5VgN5GilMUIcLL0CT4CYIIZaiHv7ukjPrgQiEBPfQu
-         O95olh9KFM42XXK2dI9z3/n2RNR+oc9HyK/eUwCcRmVaqqGOEgTRDI5hQETl9l6O/X16
-         9H38jQHKEsJsmqRubtIeY151jN25D+AMMsx48WuZp2yyCvEtp3T+VZ5zGdEYDrYPj5jx
-         xEqVN0G9BNjzQCOLYvHO0B2p+BuerLPm+XQCBCWrcC5EXlBITTCuqdUfGSkESxHzdqgX
-         T6OwmJ6CQq8KAioICx6cCpeOAquMM6OhIAVdQQArhogGWPsWpaSC0G5a8HxloI0UHEH/
-         O7fw==
-X-Gm-Message-State: AB4q+uEAEZbYs6CJavqt0PSc9bpxGKnAsCk/5/eCeg6VFK0JNde1AStp
-	nnVBgTaoyi6K7uZaQvZznw4/GLsX8tSjCLSBNOYIRhPteTYfGO1RYwUYpytfeCf7ScOPe669aKv
-	U3s/e3T1Deq79eM5zhCBVePQg1H870Ig=
-X-Gm-Gg: AZFdTZesopGe5EmU056yvobw9qGctlptMGQknlju1DnxEcMJF+ZZ/kmQ4DCakO6Dnh+
-	rb9Vi2lSDM+L6YuLiyDRfcVtSUgkVdIjBBxCWH6x0g0HO8yXMoVSksgroFYTdVnpEPPibBrKSNw
-	WNx8o0YzMlV1TubwMY261NygFqWO2nfc6uDGAM7k6Q+9MK7ZHYlk93Cw8POxKc+Ly9Ruxrqo1wX
-	B9tGwMlCsCU9TjkRjHmat0rZrh3TElA/I//bKt2T43i+Hj/oys5cf0Fjf8tfaDkpeeVXCpkFmT1
-	pCBVxHRjzJkugx0Zfse2zm5KBkVgRaPYsnSuO4zZ2vk/B6PI0lZEKH5DtCQjR/uXV4N2w0wk8h4
-	Zt694ZTT/WAbVEsMISEuf5A3pOg0pxuF3DD2676jT1RI3YZ2DskpQ5688uWk0Xsmoi/7wfeY04k
-	0O/kQkpxg24iHDIhlwwKugPmGIlUOoPaP/1jEnfEAmM1aR2DtKKN7qjiW126w/8t4KHNoTCxjxk
-	biS68b17gxr0OzFbuLBdMTnyk9dGg7mxd9z6KT7RXx15g==
-X-Received: by 2002:a05:701a:6981:20b0:1b3:8814:8383 with SMTP id
- a92af1059eb24-1b857c08696mr2011543c88.9.1797409236935; Wed, 16 Dec 2026
- 00:20:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Ph1v1ovT;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uEIpnKXB
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E337A140008F
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 03:26:41 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 03:26:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797409601; x=1797496001; bh=LAEBTK/lT4
+	YuGWt2KqLf8M8mQMflguOdVsAJt5G8dYQ=; b=Ph1v1ovT+ei0QXdrtGuXYgUNeg
+	V5+g9h0vE2EZPXNUh+vABprQyOiSPCE+7mPatSzriM8LMkgpj9oKjO8+j2b0yjPe
+	ywMhrrhuAP3dLRiPl5fHFroJvaTrFsUTwTbs8cm5qnsh1+w0LTpSY9MDSDuW2ElP
+	LkpI/XJYBeF/pFMo5+jVy4YVjQfSMR+/6k3oSZi6ty9are+Wvll0DZoBqHjbuefh
+	SjzXJylWEmgfv+W691mZE2nacfA1MxmqLwTW1J6NSA+/yuVknx00i1Ikluk32HMb
+	fuFoTRA7/uk8Ac8QRsD323Z/vBusS6/flEuD02sRVkwnVkycQC/bOoWPHP3A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797409601; x=1797496001; bh=LAEBTK/lT4YuGWt2KqLf8M8mQMflguOdVsA
+	Jt5G8dYQ=; b=uEIpnKXBaq9oyzvggkEwU0yM/hq9iplrJLbt6zAgIxF4KgsYxtG
+	AEbqnEOaKqePWSXGSvLAQprufZPrecJmkZpkdpcmSSMg+wvFbbiHzS8N2g8VSAOo
+	mXz3sBqIzQAvS+Ae/4uKiL4NoeVe979H9nL0c7sD4Hjves+R68NCGYpLyYHsXHmx
+	9iftYcIEYiamH2UdcYMTLMr6PXVP8sdESooW4ynUCzp9lWAWGfHTclRZ+IY/Nx5l
+	ijTkQOxqLWiHUnr5QxE4stzXNWOFP3PTsYz75vj6vI/9Kfn+eQtZlayO3ev66vyu
+	xe433g8b7eNwWMxrTSSkX1KZECSPW+jL4xA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797409601; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:jS+BB5Q0i2pFapzDyi13HG5DjRP34K1inYdmAsSW1i2AXme
+	JEEX/zQGCbHFGWaR3n+V1bxyKz2bsc9uwn6v55fttmF6WT9VmDY1IC49VsahQgRz
+	2ftWYy+HeIM0CfPuQ5MgsjvpOGR2RggSn2NwoDVVPqUflv+bpCd9id+E2VrnsJcY
+	S9pl6DNC25rDgu7X7aJqBd8OIAscBV65TjaZ4Fo5cdOayIbJCxTk9qgnVnMh6zUL
+	IarvEBQonhS9bXhVSg1fpZHrY35TSiCg1MWFyByA++TmFzAmseN8EY07emfQMZTJ
+	3O8hfqVq1b0IrMIAraQsAIuspiiUjURGofql3kg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:PWr5YeE4n7+PDChGvB70rRcIXlNST4/Hck4SMtVdfNw=:YEY48S23GoRnluts+yjrCnQzwlBfK+xoy2rtWPfDOJE=;
+X-ME-Sender: <xms:QUsiazJ_9u-LokWnz5DkTX1qOBGRo3lTzpm1pqAaVJKuSJULZ0YWKw>
+    <xme:QUsia_luFomeLSBiu2Ef1M_teF5ok7IECDsX-Qv0rQLKM5yr4TrPmU-qp2QaDNHuK
+    AjCkyvr37oo71u1UsS5AvJrRrMtbk8LFbzvosbpdCJulfkIdavhUc8>
+X-ME-Received: <xmr:QUsia8JluqWUEpazh2UaTpcR8WQcUVTVyvMP907M6XN6DijIZ8XMFpvVQElyd2Qw0BXOyk4>
+X-ME-Proxy-Cause: dmFkZTEuuvGdc2kA0H2zOJHIo+ieBSk+iPn7a+IWLZBHHKwZ6WyyPMkgxaSQu+UwimpVxj
+    zOpSvrcN0wy7oZ69oTK8+xYKGmy7zwO5IDvjm6xWM0DT1WM11iAkq04B+NpurFqUpAHP2l
+    8ikWFlFig3s9jbefSQfplVMR/C4sL55OpWKYxZFCzV8Bte+FxU6a7wE2+TSeX1LoQOOKZT
+    zH7iBzTAxTL1H7MZSZF0fv+MhZmqWv2xn/OeCAPWsup5qjmXzTGc+YTgyITwPGOmwOcdzi
+    GgBUEMp2CBp9T0AVLkF3QI0WT3GdcnI4yyk2vv8//ByclPEfiK3sivJJsCoCXQPDVCz9IS
+    vhWxzGPlhcGMsCgMnSlr6jPzrpnB5i12BXsw6zTA+CVQXGJZrA9AnP5e4b4uEMheXPVBfe
+    yKwmVojnPD17IxTgTxlS84oFV2VynMuR9pGhyXFxTeZwaV0I/V0nV2nfI4nz+n19dqdI95
+    zo1TwtGMdePE3Fb4G5Lh8fZpGTg0iROGViw1JgTeCRVEjb8VQ0wPcDKhELUvDI1BaLDm9K
+    edQFb87HsYvRZ+5OByXHA6d+qVHJMUKxdxLehYioJLm7vAeimeKnd5i/FZbTBYa6+IvUNI
+    zpoN84lkN5RfAjJDw+tJllUNleqk3weCI1uc6CZdPNsVxsjSJgk+BkSsOT+Q
+X-ME-Proxy: <xmx:QUsia85uF3kHLW3w8OrwXDMPCRwofkbcarRQr9e7I8CScfvRXhJECg>
+    <xmx:QUsia41gn_V63EBSQTLjFLU_h9zSH89fIzKzY4haCaGO9ypopUEnsA>
+    <xmx:QUsia6dAnxs5A-5HrxRSU9uBNh6O1hCNvLDc672DLrmiJ9HSrACFJg>
+    <xmx:QUsia2eVpkFrXJ3hRq1lReUzlc6mmOTaU0-678SDrZ8bl81l7-BCkw>
+    <xmx:QUsia7nix1VWBcQd27YCqT2kVmBSo-RKzZDa4KVkQ3jaALj8YVFMW_Nm>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 03:26:40 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 67d31839 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 16 Dec 2026 08:26:37 +0000 (UTC)
+Date: Wed, 16 Dec 2026 09:26:30 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Orgad Shaneh <orgads@gmail.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
+	Jeff King <peff@peff.net>, Karthik Nayak <karthik.188@gmail.com>,
+	=?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?= Bjarmason <avarab@gmail.com>
+Subject: Re: [PATCH v2 2/2] fetch: make --prune-tags clobber changed tags
+Message-ID: <ayJLNq7NctzCbeCt@pks.im>
+References: <pull.2200.git.git.1771187016.gitgitgadget@gmail.com>
+ <20261121214633.1523706-1-orgads@gmail.com>
+ <20261121214633.1523706-3-orgads@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,80 +126,39 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGWgyh8cywUwqhDfCXhrD-R63vKxVgpJm-PmXQXT59wqSVHR8w@mail.gmail.com>
-In-Reply-To: <CAGWgyh8cywUwqhDfCXhrD-R63vKxVgpJm-PmXQXT59wqSVHR8w@mail.gmail.com>
-From: Christian Couder <christian.couder@gmail.com>
-Date: Wed, 16 Dec 2026 09:20:25 +0100
-X-Gm-Features: Aa3M54q6Wn6HCs367sNzkEJXAEoG2PvIBQLk2dzmMvYwv6tJCXVGp8BVJIfLE9I
-Message-ID: <CAP8UFD1u7BfcFPrj7s9kkYBy4N+iggRPprmL5_q5oy7HHYOK6w@mail.gmail.com>
-Subject: Re: [RFC] repack: design choices for skipping index-referenced blobs
- in --drop-filtered
-To: Siddharth Shrimali <r.siddharth.shrimali@gmail.com>
-Cc: git@vger.kernel.org, Siddharth Asthana <siddharthasthana31@gmail.com>, 
-	Samuel Bronson <naesten@gmail.com>, kongfankaikai <kongfankaikai@foxmail.com>, 
-	Patrick Steinhardt <ps@pks.im>, Ravi Mistry <rmistry@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261121214633.1523706-3-orgads@gmail.com>
 
-Hi Siddharth and all,
+On Sat, Nov 21, 2026 at 09:46:33PM +0000, Orgad Shaneh wrote:
+> The docs say --prune-tags will "force-update those tags that differ",
+> and the option help says "clobber changed tags", but it doesn't do
+> that. When a tag changes on the remote, fetch fails with:
 
-On Sun, Dec 6, 2026 at 9:56=E2=80=AFAM Siddharth Shrimali
-<r.siddharth.shrimali@gmail.com> wrote:
->
-> Hello everyone,
->
-> this is a follow up on the earlier discussions around `git repack
-> --drop-filtered`
-> aborting when a drop candidate is referenced by the current index:
->
->     fatal: cannot drop '<path>' (<oid>): it is referenced by the current =
-index
+Hmm, it indeed does say that in the PRUNING section. But the
+documentation of "--prune-tags" does not mention that at all, and to me
+as a user that would be the first thing I read.
 
-Sorry for the late reply and thanks for following up on this.
+>    ! [rejected]        t1         -> t1  (would clobber existing tag)
+> 
+> When --prune-tags was added in 97716d217c (fetch: add a --prune-tags
+> option and fetch.pruneTags config, 2018-02-09), fetch always updated
+> changed tags, so the docs were right. Later, 0bc8d71b99 (fetch: stop
+> clobbering existing tags without --force, 2018-08-31) required "+" or
+> --force for that, and --prune-tags was missed: its refspec
+> "refs/tags/*:refs/tags/*" has no "+". That commit doesn't mention
+> --prune-tags at all, so I don't think it was intentional.
 
-> Samuel [1] and kongfankaikai [2] both ran into this. the die() happens
-> only after the whole promisor blob enumeration has finished.
+Hmm. So reading through 0bc8d71b99 doesn't necessarily make me come to
+the conclusion that this was an oversight. It feels rather intentional
+to not clobber existing tags even with "--prune-tags". Based on the
+commit message I would expect that `git fetch --prune-tags --force` is
+needed to both prune local tags that have been deleted in the remote and
+to update them in case they have diverged. And taking a step back, that
+would also match my expectation as a user when reading through the docs
+of "--prune-tags".
 
-First I think it's great that people are trying this, even if they
-have issues with it.
+So maybe it's the PRUNING section that is inaccurate and that should be
+fixed to match the status quo?
 
-> A dropped blob referenced by the index would just be lazily fetched
-> back by the next command that needs it, so I think the right behaviour
-> is to keep those blobs and drop the rest.
->
-> Before I work on a patch, I would like to discuss about a few details:
->
-> 1. What should --dry-run report?
->    a. leave the index-referenced blobs out, so --dry-run
->        prints exactly what a real run would delete
->    b. keep them in the output in some form (for example on stderr),
->        so the user can see which candidates were skipped. this is
->        what i suggested in [3]
->
-> 2. How should the skipped blobs be reported?
->    one warning per blob is the most informative, but with
->    --filter=3Dblob:limit=3D0 that means one line for every tracked file.
->    A single summary line avoids flooding stderr, though it omits
->    the individual file paths.
->
-> Samuel also mentioned abount adding progress output to the
-> enumeration step. I think this is a separate topic, but I would like to
-> hear on this as well.
-
-It looks like Ravi Mistry has started working on all this in
-rm/repack-drop-filtered series:
-
-https://lore.kernel.org/git/pull.2352.v2.git.1797014251.gitgitgadget@gmail.=
-com/
-
-You might especially want to take a look at "[PATCH v2 5/7] repack:
-preserve HEAD and worktree blobs with --drop-filtered":
-
-https://lore.kernel.org/git/a260b34bfe4b1c8b1a66fe725d5abceaaa96a92c.179701=
-4251.git.gitgitgadget@gmail.com/
-
-So I don't think it's worth working on a separate patch for this.
-Instead it would be very helpful if you could review Ravi's series,
-especially patch 5/7, as you know this code well.
-
-Thanks!
+Patrick
