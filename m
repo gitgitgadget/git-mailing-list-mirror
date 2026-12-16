@@ -1,122 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403929;
-	b=Wswx0A6mwAVt1uUXIV8h9QmHpDedQZ3Al1yFGFV4fXCItXme09jSM1SBk1hHOG+VIRKq
-	 mY1Y6cZYIWrifStwsg5AA/+lCwQSZnLnOhJeAF0GjRrjIKBlAGu/KKf6t7N21mRYlDMxY
-	 k4oMbRdhb0RWpETXHdlqwMQ3FgEbTInq35Ib+GK5Ac6oP7ypkkDLMLKciUq64D6FoCect
-	 suWBHPfzvm9pRKq3YtU3fKFBbSdsyj7KMAkIqbacUMT6B5L/yNWag0GKpHtXQDNXrBZx9
-	 hcio2eKBxxlbveAmjOy3LJ2/hziNMiGcHA969c25nsNzk+9j9HS3fdReZr4ISMd+fyg==
+	t=1797406863;
+	b=R9knU4pGNGYwQ6FLPdLXWE8W1woZGSbpvxsO9DMJl+qpubxOPw1f6VqNhYjyxjjc/orf
+	 2x62XUffpbypqw0s+KnzWprzo00qN8H7QZYg2YEyCJoMzh7NBdpP1qxZdWxzLoTyoIosC
+	 bRFu9wFrYGS0y7q3IcRMMq8xkx51n19Y/6YoAYu2rj1rBDYiORdjhzzg1pC89Nm2MZuC4
+	 hyaYyoWEKb2drGRO0rJb24tA/5r3rY0/AIpImx3x+VNyBnwVnhbNlgJIBISdRsr1Y10mJ
+	 K+vwGvziNDVgmVxm2elI2PKkGNc3FR6KeY5b3yL01uM0j5E5n56KkK9B7zbO5COSnnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403929;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=5gB9XOB/H9SPpcgc8QGyhPD8A0mpcWDrQVpuv+hRf+8=;
-	b=eHKK5HlhgaNBQiAg7FD+sx82uuQIeXVj5Lw5mL5DsRbk39Fsj6dUawcj13G6MkJuYryt
-	 G9U1V4KFwfMyYne2Umbx9CQOcYq8ZMsWyxyifwYYhZPiRdxvCJxZfJANMpcxqYKUXm7Af
-	 VblTlCfVLsuMP7nIifcQ0KYwsr7PzrIGwZevVV50WeoS1SkcIg94B151R29ln6G5lyB8n
-	 REW8EIBMT95gFz23ow3ub0LWFGdOTG6M2PwTDydBYzjAVJ9i77M0hwSjoUhwiSMJEveL6
-	 9IRJpyqfzb6qGKqtyBRkyCw4+Y2IqOwKpKW+M63P+rkaIZnYL0BVVvze+rccyciBwAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YPE6AGnAbNAYoaVblwXMgQs/vu+gtltXItbNyg7iMmM=;
+	b=C6/CUMbrFlkgdKrbhSpRSWoSlN6xPNtkCTTPsqpCn38oZihyV8Yb9MYt7I2MP8OkwNkH
+	 3MyvLNLOHlvxjCnReQUduPQ3Z19iZZfpwhjVoH4bd1ht7f+zqghNCzLWMqHHj0invI016
+	 vg7/JWgOFXdGaTWmD1Q9xqR4guMlbbEq0iXBMeLcAU18cChTqLuaSnx9ba77PiQFCcEcy
+	 hUrgSFSAqtMwQYVQWexUysINqq+lkUjcKf96KzN50IVXRLTIFbsizwpbhhfIPCJ350Aa9
+	 EPvGwPP/vecHNSAuqPeTyiuBeFNG/wDKnecSGvR7ijj1YBrb+1mGSeJW2ZHquwp4R8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rA42XMEX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OUr5RwSp;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qgfS+g/S";
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64183606A31D
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 06:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64183606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B182606A33A
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 07:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B182606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rA42XMEX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OUr5RwSp
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 6EDB97A012B
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 01:52:07 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 01:52:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797403927; x=1797490327; bh=5gB9XOB/H9
-	SPpcgc8QGyhPD8A0mpcWDrQVpuv+hRf+8=; b=rA42XMEX9Uv7irbEve7Ux40ivI
-	2g1BGz7sWwhdBfpVm5SaCs8o9Y5Yfh2/tP+qAXPrtJ0bDuiAxGh5MxBcfnuM9TMP
-	V0eKeli4pkTKE7LN1DMvG3Ik8q53dZzrSkx1qpqoq7jmqdstWjCP+wTvfl6gfTzs
-	t6uTcRYu2LCWb9IGA6Pw4DvpztWuXNkaHcjmM/60tQM3RKJ/fIHehK5Nw2lxU/N1
-	SzTlAGuLND41tMi0SVZPbZeraSyJeftkyTGp8sKIn4JM6duA9rH1fR3Z/CJz3XYr
-	b6lsQL5T+w0h6B+crr9Pxfx6aovS6eTFHOjTBhqfZBR+j0Gj2G77vd9gPBDg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797403927; x=1797490327; bh=5gB9XOB/H9SPpcgc8QGyhPD8A0mpcWDrQVp
-	uv+hRf+8=; b=OUr5RwSpV0CALLQkaali6cDz69Xw9RmS6VS2+E/VJAsDTn6QZ5P
-	8MHz474abj5aC+Ixq2ookh1ubcZ8nGlVZXK+uK3DFbvL1qo2bwNmWMBBihAk414f
-	Q5zglfbtRhvqaGhTSktTrgp/g3J26zUXqONb2WdLrmNLZY4ZDw9mkr2fIqlor/nM
-	ZM0UlMf8Mx2OQh1wqSDsQ/FnVPpmRaJEfSWtzyCcxt2NglL6cwt6OKcOVvht54VB
-	lJkaX/v4u5x7DZzwAHdsTlKwn+zoLBUE/D+AqorgSzYDHUL6D21furY9EE84g2ex
-	jBYKzWSvq++0TnEecb8Bn8p7Vti45fKh1Vw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797403927; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:IWdKeIHkPVu6fu6q7VADMopTaXCJqh6yNaC4/geLZOVgQf3
-	S3My29fljWdeL+7hIBEwp/LY+IHB8oZUQUuaRnWEsrakrV0i9ZxiiCTfjOEk2KSe
-	KUf3F6o7zC8p4xtHRaI6GvE0oiiEtbyarFupKAAywBUO8WKCrpWi2/gEJj1E7Rj1
-	jUOChGd9BAFc9v0XIo3JbOHDkrfHvaSFRVQBIDtS7vrO00Y5782hKlAPZvReud+f
-	JWfjAmpR2IKzP6+blcozvxkRRejXexSr3/kZPbgTQ3FnLNYZAP4tV4vjzyA9dP2q
-	CebYxADTgsNTgVZ08ZTWcVRX4DF8FnSgZtcnsxg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Y4BXZd9uKp0TkyjyaVe985Fb5LajQcmh38XyiLIVIH8=:q3OVr3X+GAqHt1w6xvEeOlxaOyzhVnTfmFJ1q6XCNHc=;
-X-ME-Sender: <xms:FjUia2vCgAekZV7IvN3OA8DKV20YdswrR1_LM2GLfVPIP3pTZ6sQow>
-    <xme:FjUiayXQTwCJlY5PEJLQALEWOa-E49mDcg78z5PhBQMHRpf0Nr8sXdaTXAOYgWUs3
-    bve9fMTr6HmdKoMQmQPku0Pkl_yWX7R_jdwcSt_cykF60yOXowkNHQ>
-X-ME-Received: <xmr:FjUia6FwK3LQjZEGfFvE7K2Fs1kBemUK5Bw1YR6mn94w33GyLYBUEaXUzPXobtPEe0KWEyb33KJrgmi3sk3VFYkP5BBNFhGlaw>
-X-ME-Proxy-Cause: dmFkZTGywHYMRu2ARrw/Bhy6SlFLniw9kNrd1SeJ1kYsuMzh3g7JkuWE4LzPdc4I7u9X39
-    cH6l3JV9pRHqWS5ksGDOo+GNsZaQj+ZKJjORQAvBeFWIRRPRIpdnW7PlkcPHB+hwgOaz7s
-    jE2mW5tRz5bqHH6gR2bpZ3DaR+mOxdLnsAkXTWgK0xA2v3mJH38ljI7vE750QkiTjxoonR
-    CSbz8uOKDSRgUr4p2ifYHsD2I1Sf2fGplRuPmD1UrVf0ngoyrHzv/1FKlEpEIwEgxA4/54
-    O9ERjq/Zw62HAIxpHUS/v9x/eje0d9VWsBJoJTO4rW0jkBqD4p6iZMxSkSBB8JbTK5ylog
-    /UO4xeqmnDThB1JzJxyCtrOhoFK2u+3ENRpU1mufeya6qAJfOW2dtjso11+dCAnd6hLh1F
-    grIoqMB/EoKFhPDCZstpzMqVj2UpYab2wHRG8N83otHvlt0A4DX5ILqsU93a2XUszWBzXy
-    6vu9o9WutIr3tEqO+HdQFBzyAclIFQL4F2A+9fWLoFkMQaPy/Ce7YlXJyv9/uRHEMAc//R
-    ZgsoaQEl2as+VqGuwbaCxzDolxJfcPRdguhic57aTiozWizAcsIf0SmGEzzIEQtP2Nk0Rd
-    r6oXc34u0E0yKp3nB2pl3ucahfDzAN6Gbz4/WxUU+oy1cBJ/goI8f6GHY/+g
-X-ME-Proxy: <xmx:FjUia83EvJtYIiYzquZGtNshNe0z_IwtD2Etyg3gR9fBLd_JRivn4w>
-    <xmx:FjUia0O2QVBI-NikHfTd1xHG-3YpUXpECHA0ZKUyaT44vyPs5Rb4Nw>
-    <xmx:FjUiaz4me1n7EyW4SK6v2aK8FPqNWT4bGO0Yg1vcziHUiT6ZEWhC8A>
-    <xmx:FjUia21ELBkIcYLFVjw2zofytrTpe4otCXNa6IYvvbqAB1nOjif4BA>
-    <xmx:FzUiaww6VBBmabwtvsOjyv_NAvYCpSdxTP-KMuOY5j1nYVxsFraUrqX9>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 01:52:06 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Toon Claes <toon@iotcl.com>
-Cc: git@vger.kernel.org,  "brian m. carlson" <sandals@crustytoothpaste.net>,
-  Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v4 1/2] setup: follow last value of "feature.experimental"
-In-Reply-To: <xmqq1p7i2qre.fsf@gitster.g> (Junio C. Hamano's message of "Wed,
-	16 Dec 2026 06:11:33 +0900")
-References: <20261215-toon-init-experimental-sha256-v4-0-78836556858f@iotcl.com>
-	<20261215-toon-init-experimental-sha256-v4-1-78836556858f@iotcl.com>
-	<xmqq1p7i2qre.fsf@gitster.g>
-Date: Wed, 16 Dec 2026 15:52:04 +0900
-Message-ID: <xmqqy09pzpij.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qgfS+g/S
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so779252b3a.1
+        for <git@vger.kernel.org>; Tue, 15 Dec 2026 23:41:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797406862; x=1798011662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YPE6AGnAbNAYoaVblwXMgQs/vu+gtltXItbNyg7iMmM=;
+        b=qgfS+g/SMha1HmhGuK9+52BRmygwdkf+x8QETdyMu8DingkLgwF9saYGyBpHYn/EeB
+         50VBtkeYG33bv0CIu9hxHIIKxhrSoYRTqYxs7KL7NGc2H6e+lWKKbNDKVpX1zc08SNRq
+         tG6rKJTOUShYhTVvcGr8qO5tn+FK8OXsLAd7ub5P/XcvJ34C9z20dr+JbNT+ZSR6CURS
+         HjIHsw60LaERNBTUzDBF85RptOFdoPPUf+m4w7oqxZ/5EeJfmqFdFWZd5yfcRNcWPb4u
+         OaW0t7y5dZ/miLot9U0XOaDq9cmew/Rn4XT8hzDKFgUXU83qzOQqSLc++9vBuNOnfo7F
+         66Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797406862; x=1798011662;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YPE6AGnAbNAYoaVblwXMgQs/vu+gtltXItbNyg7iMmM=;
+        b=dJDojhsFDSJ5JJgiepcaKD7rB0MHZR5P2E0whi7jcWcvRw7UBmrdV5xQy9/1fV2Xgz
+         GDQTWPe7hN59lflermk9+wxNpcnVpjfty5ffHMlukWZtbtXKaLX+argW3/EfEdBJkMFt
+         aSOznUilU4hupxMT8f2VyHKz2NktQy4kyGXyDzuBlHZEQG1CIOypBmvfvi6lor5DXggh
+         ZntfDs+EKrpNyX3vht80fjj+Yf9XqxRgbmsLQ3h/9lCDKeRv/iKrL8DKXRqfM+YYs66j
+         IQ+2nvrJnCY0sAx4H/nlhPnoFfCjp1G9cVYrZZxJICYMZOFjTQEw4K4iToARVR9PnEpZ
+         4RZg==
+X-Gm-Message-State: AB4q+uHOXgdgQb6TvuZi3zDlWNQu9wXNvU0n1x0qPVj1w7afyY+/5ouI
+	5vL456jizIX+jopIoRmE6vslYnVAEWposgMpj0xjDKibatkP6fMEsqKU0PWm3/vq
+X-Gm-Gg: AZFdTZdugpIug0v0l6peX98qHidweMuC3bd7MvCQeTe1Xrvic/otOF2L5A8CLom/Eu2
+	RvtrcW2R8uVh+94UPl959PEZt/fhfsopykhGlcE4HX6gqtMjm1li9wvW3SWfApoTZX/lqtq/C4s
+	bYUcbDiBnfl4IPyW4QjoQ2PCwIUREBDLUcnNOCdDJmmJ2GN4cMJhO1yOfGz7JEbGwf9QblB7v4c
+	59TadOi/AbvQYAiZ/JmBLDwHYVYc8gRVjjglpQ5Dd8u8fxi7CuenWl3XgZaB/EkF7cqhmCnlgQh
+	PlVKZXTOkMDgraf2neWUDN2rANxVA60aCugTp7WK7sI86dkz3AQM+KvggkMFZppINIEsaXRI7Ks
+	jLvynZEpgyeWA6rdyUMQJrgJDdjYih8kUFt9mXhVOHZwsFQygf6qlNiYBKiFZ6VkH2sullLEc/g
+	RuFoek12x3bvDEcwWGHUN8DEYBV/oCM0B8qi+2OuZ8MQGrAOjKtm6W4W1ob4GkegMIEc4HYXllw
+	GKr3P0oRpnJR8+M2bVF0MpI7ZrZwHCAacWpvFfLUmYqvkGP3tM8/4GfwAj59jgTcBYyxKg489IB
+	6FdsO9s/zqD3ZFn6hc+6P5G8YcCOCwecr39Hcobz4Wcn8wTJAqqoGYEEbvApFVGN/3GDOI7TsW+
+	Kh0nVpCc6YoOZeTytNGRKieyYjH0Yn/wqzx2uQ6Nby3kS/0bE/wkU+V6auor58NIIimt9o9Mbmr
+	vPhxwR/UNghxDkHagcmZrIcO2D20IKsth4v0PGcWyN/ot7dw==
+X-Received: by 2002:a05:6a00:9296:b0:8e9:301c:89c9 with SMTP id d2e1a72fcca58-8f0892b9510mr1365997b3a.7.1797406862355;
+        Tue, 15 Dec 2026 23:41:02 -0800 (PST)
+Received: from localhost.localdomain ([122.172.84.245])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703f22sm4183367b3a.18.2026.12.15.23.40.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 23:41:02 -0800 (PST)
+From: Manthan Gupta <manthangupta109@gmail.com>
+To: git@vger.kernel.org
+Cc: Stefan Haller <lists@haller-berlin.de>,
+	Patrick Steinhardt <ps@pks.im>,
+	Jeff King <peff@peff.net>,
+	Elijah Newren <newren@gmail.com>,
+	Justin Tobler <jltobler@gmail.com>
+Subject: [RESEND] [BUG] push rejected with "unable to migrate objects to permanent storage" when prune-packed races quarantine migration
+Date: Wed, 16 Dec 2026 13:10:56 +0530
+Message-ID: <20261216074056.95818-1-manthangupta109@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,64 +97,102 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Junio C Hamano <gitster@pobox.com> writes:
+Hi all,
 
->> +	/*
->> +	 * Apply the defaults of "feature.experimental" only after all config
->> +	 * has been read, so that the last value of "feature.experimental"
->> +	 * wins. When enabled, it changes these defaults:
->> +	 *
->> +	 *   - The reftable format is used for new repositories, unless
->> +	 *     "init.defaultRefStorageFormat" is set.
->> +	 */
->> +	if (cfg.experimental) {
->> +		if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
->> +			cfg.ref_storage_format = REF_STORAGE_FORMAT_REFTABLE;
->> +	}
->
-> OK.  cfg.ref_storage_format immediately records the selection made when
-> init.defaultRefStorageFormat is seen, but is not touched at all at the
-> time when feature.experimental is seen.  After we read everything, we
-> let the setting go through the final tweaking.
->
-> If cfg.ref_storage_format is still REF_STORAGE_FORMAT_UNKNOWN here, and
-> if we did not see cfg.experimental set, what should happen?  Shouldn't
-> we be flipping cfg.ref_storage_format from UNKNOWN to FILES here?  Or
-> does "ahh, after all these settings dance, still nobody has set the
-> value yet?  then let's use the hardcoded default" happen sometime after
-> this point?
+(Resending as plain text. My first copy was rejected by the list and
+the script in it got mangled, sorry for the noise.)
 
-Answering myself, the answer is the latter.
+I ran into the push side of the race Stefan reported in August [1].
+Several clients push small commits to one bare repository, every push
+goes to its own new branch, and once in a while a push gets rejected:
 
-Because the command line option, environment variables, and
-repo_fmt->version have already been taken care of as the potential
-sources to set the ref_storage_format variable before we even consider
-the value in cfg.ref_storage_format, we could switch the above to
+    error: unable to write file ./objects/81/53a6ae...: No such file or directory
+    error: unable to migrate temporary objects
+     ! [remote rejected] ... (unable to migrate objects to permanent storage)
 
-	if (cfg.ref_storage_format == REF_STORAGE_FORMAT_UNKNOWN)
-		cfg.ref_storage_format = (cfg.experimental
-				? REF_STORAGE_FORMAT_REFTABLE
-				: REF_STORAGE_FORMAT_DEFAULT);
+Nothing is corrupted and fsck stays clean. The client just has to push
+again.
 
-without breaking anything (WITH_BREAKING_CHANGES chooses between files
-and reftable appropriately whenever we say FORMAT_DEFAULT).
+Here's what happens. A push below receive.unpackLimit lands as loose
+objects in the quarantine directory. When receive-pack moves them over,
+migrate_one() in tmp-objdir.c does mkdir("objects/xx") (EEXIST is fine)
+and then calls finalize_object_file_flags() for each object in it. If
+prune-packed, run by the auto-maintenance that receive-pack kicked off
+after an earlier push, finds "objects/xx" empty in between, it removes
+it. link() and the rename() fallback then both fail with ENOENT.
+create_tmpfile() at least retries once. This path doesn't retry at all.
 
-But it probably is a more sensible thing to keep the logic as posted,
-because repository_format_configure() has the final "else" clause to
-deal with "oh, nobody still has said anything to decide the format yet?
-then we use the hardcoded default"
+To make sure that's really the interleaving, I paused receive-pack
+right before its first link() out of the quarantine (an LD_PRELOAD
+shim), ran "git prune-packed" in the receiving repository, and let it
+continue:
 
-	} else if (cfg.ref_storage_format != REF_STORAGE_FORMAT_UNKNOWN) {
-		ref_storage_format = cfg.ref_storage_format;
-		ref_storage_payload = cfg.ref_storage_payload;
-		cfg.ref_storage_payload = NULL;
-	} else {
-		ref_storage_format = REF_STORAGE_FORMAT_DEFAULT;
-	}
+    receive-pack:  mkdir("objects/e2") = 0
+    prune-packed:  rmdir("objects/e2") = 0
+    receive-pack:  link(<quarantine>/e2/2d7e..., objects/e2/2d7e...) = -1 ENOENT
+    receive-pack:  rename(same) = -1 ENOENT
+     ! [remote rejected] HEAD -> main (unable to migrate objects to permanent storage)
 
-So leaving cfg.ref_storage_format UNKNOWN would allow us to add yet
-another "else if" clause before that in the future.  The suggested
-update above that my earlier question implied would close the door to
-doing so.
+It fails every time, on master (effcdde351) and on v2.55.0, on macOS
+and on Linux.
+
+The script below shows it without the shim. It sets
+maintenance.geometric-repack.auto=100, which was the default in v2.54
+and v2.55 before 4e00f13e7e. With 40 writers making 6,000 pushes,
+master rejected 7 and 4 pushes in two runs on my machine. With stock
+master settings it's much rarer: 1 rejected push in 20,000 in longer
+runs, against 18 in 20,000 with stock v2.55.0. So 4e00f13e7e made it
+rare again, but it can still happen.
+
+-- 8< --
+#!/bin/sh
+# usage: sh f2-repro.sh [writers] [pushes-per-writer]
+N=${1:-40} I=${2:-150}
+rm -rf f2-repro && mkdir f2-repro && cd f2-repro || exit 1
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+git init -q --bare server.git
+# the default before 4e00f13e7e (v2.54, v2.55); remove to test stock master
+git -C server.git config maintenance.geometric-repack.auto 100
+w=0
+while [ $w -lt $N ]; do
+	w=$((w + 1))
+	(
+		git init -q --bare c$w
+		i=0
+		while [ $i -lt $I ]; do
+			i=$((i + 1))
+			b=$(echo "$w $i" | git -C c$w hash-object -w --stdin)
+			t=$(printf '100644 blob %s\tf\n' $b | git -C c$w mktree)
+			c=$(echo "$w $i" | git -C c$w -c user.name=r -c user.email=r@example.com commit-tree $t)
+			git -C c$w push -q ../server.git $c:refs/heads/w$w-$i 2>c$w.err ||
+				{ echo fail >>fails; cat c$w.err >>errors.log; }
+		done
+	) &
+done
+wait
+echo "failed pushes: $(cat fails 2>/dev/null | wc -l) of $((N * I))"
+echo "of which 'unable to migrate': $(cat errors.log 2>/dev/null | grep -c 'unable to migrate objects')"
+-- 8< --
+
+A workaround is receive.unpackLimit=1. Every push is then
+kept as a pack, so there are no loose objects to migrate.
+
+I have a patch for this. It teaches finalize_object_file_flags() to
+handle ENOENT the same way d7fcbe2c56 handles a vanished destination
+file: if the source is still there, recreate the leading directory
+(with adjust_shared_perm()) and retry, within the existing retry limit.
+With it I saw no failures in 165,000 pushes on each of macOS and Linux,
+and the test suite passes. Happy to send it if that sounds like the
+right direction.
+
+Elijah's idea of keeping the shard directories in prune-packed/prune
+would also close the create_tmpfile() window. I don't think it's enough
+on its own though, since an older Git or some other tool can still
+prune the same repository. The writer needs the retry either way.
+
+Thanks,
+Manthan
+
+[1] https://lore.kernel.org/git/4f6a96ac-d993-4872-b3c4-30d899f61ca9@haller-berlin.de/
