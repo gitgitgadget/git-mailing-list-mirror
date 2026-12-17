@@ -1,118 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520005;
-	b=OThAbPAJ8Jn7GDib+wDZbD8QNYKfonQSMP3QoA4Nh5AWJlAbzawgi5U+O7BwHPpoGbV8
-	 ACuDVBSQlxvX7k66mDC13waME3yOKShQUfCa8AdvYDwYQOHGk/hLgzjq1wSuOxiAMZyoE
-	 Qd7CO23EW3qu93JfF5oqwYS+FzoTDOYlMNdtSuYJL+3rdwZhNem4zbBYU1vt9tScRx2dN
-	 E5SFE7etgjIOCPNcumId+AKVjSVL6uwIukOthezjd4+6+o/oNCaSQi33GKWqjCKCj73Mh
-	 RWb3Hoj/UKXwtq/pi8gzeP+vljH/x7jwgoovE+AfqcTmX/Ejt6qIUoTk5tD2z5NddqA==
+	t=1797520985;
+	b=1YNCUPfyZuQ3at5Ci5Xd4TChscGXs6iz7ZtZAzcI20Q8ZlL2uKg8e7DJt3Khcf2NdZuz
+	 fvp+6a9jk5axAPgMmSw+K1PskxcWyoRZJrWskAb1ihpfScGWp/pfmtsZ/D0JkyeSpAYbF
+	 AEyoM+GxprDeFM+xKfcBer0E+ONdowZzI4yyVezuOq/ATx6ZW9afCKxZZZEfrfSO+OMrm
+	 +neLLWGoVukiWal7lVofMgUSiUF07v8ULc6+NelEzX3z6KnZ3glu2W8MxZMo6Cb+QXPYj
+	 Y9D/jEuyPAqJFR3lh3vlqSAy6VoXashgqKzStQsOUSc1fJKyKlGhBQ9RdKx54cwHj5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520985;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7jF/pmVSk6dKyWL12Yw5Ncq58ltuGSnbcdyH0fWSEY0=;
-	b=R/j4IpWNHEb/ju46CEVRVCk3IGggYRVt7aNoBJfhTFnXqzxvh3cTZXKyWkg+ua5Zz/AF
-	 JwknEhl9Eu3z9GmLux0PYKV1YnN7x5+2dkt8Xj2u4SgD1Smuy8D/g/52/MYdicmWDy1Py
-	 Xb2j+3J6dd5j5mPUAcScq03k3CQszgMFqu5hc4JYfTq8ASSfMzUY/rJ4P4ULTi+2UolFg
-	 R7dKVS7lx6ysrPQWR7PrzHBnIuGLO1tyPNxCsTJYM7u+DGcRwMwY6r4XkkUXO7GNVJOqe
-	 iRFoIW0M8EerIT1RF73qwEg0grCmHLuQIrtjs1HLTXDiDC46KQjlEzq5zgIzfth2xsg==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=;
+	b=fsKi88bco6pPRFE8mReAAdcxGGOPG/c7IECXqwR3JPlwKLZslkM8rVFkM8roUb9+099E
+	 NjeIW96xBwk3XGhx7Tu2O6PDtAIJJW+hOKrNX1EjMY8b6hS3BdJgfw6m5u4VIEiE2UQV2
+	 bQrbcCX0DMjnk4PJP1c7DeMOEyAwhtCAZlztuBNto7yTjEFd64nNAoWWRDmk5y6OZMAkS
+	 RPR+djZzS+0XXa3M/ccpIAaQ3dqjk7JlceS1oplqVPyiV0sc+/KXPazPIGhBTzRGimz+q
+	 gI8cNZnQq0vxtO/KiYTo+w8ZzyCLPuQG2SnMEcfKBIg+voHbce2DLE87n3EjXqYViHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=N3iJGoyk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c9LThLJE;
-	arc=none smtp.remote-ip=202.12.124.148
-Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=CmaB0OYP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UzBEbWU0;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3253606A31D
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3253606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18D5606A31D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:23:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18D5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=N3iJGoyk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c9LThLJE
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id DBBA81D00137
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 10:06:43 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 10:06:43 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=CmaB0OYP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UzBEbWU0
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id E33747A0113
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 10:23:03 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 10:23:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797520003; x=1797606403; bh=7jF/pmVSk6
-	dKyWL12Yw5Ncq58ltuGSnbcdyH0fWSEY0=; b=N3iJGoykKPQkpkfdm3b8NZw/PA
-	TkZvdXMuONTeNJZwmy1HXdcygIp8JgGfd32FxgCi07wLX9PpFowl3Z2Ys5WeecU0
-	+2uNXa121r/Yi/rD3UuvQ+m3sMtPxxyJMdfp2k6bhOEdIAcu3qIynLvJ3oF6oU3k
-	OYHF2XfmlQHI6+7296FLqiGe47RIIXpFgX0au3TssFpK/xDEVjMF0eFZpPaUvD2c
-	kOVnpgwY0/EOv6k2WR19+Dopx1HKzDsILUMQCtlaC/epTjIP0l7WaCvyFzho6rWU
-	r0B1pWrEaAiqreqtumALQhx5DpL/nvsXgwkq4IEEhD9xS4Z8aMZn6QeqcWwg==
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520983;
+	 x=1797607383; bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=; b=
+	CmaB0OYPF59B9dvPycaRCaJVhAbfZQ+MxAonM5wFLhTRGAdPGNIMHzKIkxhq4La/
+	Ru7Vixq6qpeMQH2p8hw+YyOxNT23GOSPHbWAWe/kjcP1sPPQRl49gDtjJ8saf99w
+	w9i62eEDn46gDryqNbGI0+m5PUXCW+LefDWRByS2z/esQ4BhXvBK7w7uNDkKqa3d
+	Kb8JDDObhS/hrBL6PbBOSWXyc7Mehkn6tFReF3/RHvdojwIZA+KrKuvOiW50XCFV
+	1aPc6Zdgy9xz2SMN1zyGhvyjzuXCEJbHvHk9eUp/dHP+sfVU14fxuBb7Dlja5bup
+	1I+kE08t8KG5PDsowJ6kWQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797520003; x=1797606403; bh=7jF/pmVSk6dKyWL12Yw5Ncq58ltuGSnbcdy
-	H0fWSEY0=; b=c9LThLJEKyHP5VCCHt3JwYG4KF6q7Ompf61AFJ6bob9kwQ5ZMWS
-	5BE7ImLEzLOadxFBBMNvx05IZYlZYCueIOckTSCVXpz/kUEKKVuX5brEF6u2MDZi
-	SOJJZq3PzBenHlsfWjjKCJEkkqUgA0/7IK7yngWORf64rBOvRKcmxf6ocQ7igNb8
-	KmEQULkK7DlEXrk7If5926Tuf4HzQ4y7OCFQX+Oa/4yVnuhVMZmibc9oxQSDidn4
-	FHFtgtGTB8aqe94d1XpvOMFgWhOFCLzBd2rbdG81NmeZjqJTo8tK0hBCwig2FfkI
-	fXz2vYc5sh5ehA1Nv1MTwcYHh8trbqtt9ZQ==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520983; x=
+	1797607383; bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=; b=U
+	zBEbWU0mV/NPmTKDG9XO0yZj10FfoCtEBClgbLaSSeUcdKAHss3ns8wKoHnW4WTj
+	drRgOnXQo4iPbbkgOAQWTpCWv+Z6QI6vw4ANlOTIYE+cz4qa2ZiYpGanI760UFQv
+	pM1nV7QK+rifdOEJ3WOuimTuccz2LW3g1y9oEHQl5788BAqYMoIcXU4Xh9kSHgY/
+	RGOxTDbev5utN+Id5uKwecTpIfFh+BMyI5uicc3RciSPElXpz5CzPQBrBBqtx9u3
+	A4qfnoJReCDI7UTEoLOqdubuYZOphbJv0RJxco17W28W31RTCT0F2UJoGH2Vg4Ui
+	uyy44A8duFQUveYM3Ftew==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797520003; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797520983; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:cW0lWhs+dOc70oj/4jBmvpaYNztsGGenDqC/JmUrvmr9/XG
-	pQNviXYuHtZEmyXzusOdgTl6bH95cPzGq6SVrOvIxgWUO4VLJb4MqW8oxSg3Zsf/
-	4G6qB5CITVh7TEVZNuZ2tC1zIT3OoyNV0q6TusPb/IIVYSX21qDSmcA3BItVLcTz
-	kBq3yyiZoE/VcJGkrReMCP+oVZEXXdLtxNN6Wh0vVBnxW3M01DpoFobmTKSHe0nV
-	Vp3sBkvRWzSOxxF/pJM2mjqyowLDyjqQQkyBLn9NH9Zik5K/LZPduLbMGPUDcJRd
-	6/Cynx3MFSYrLtdBW1MxizQFKj1yyl8f+lqZSwg==;
+	s=fm1:rsa-sha256:fxqcwSI11wKMBz9TdFTN1PXDndCKL7cVkokHkFeAzBHDViJ
+	cE++Xmh4DBM5d2hUuWWAzwCNmS/lbUqxNZrnY5huqZHjo/dpaZLP+JmgoW6PQcW/
+	/R8qVerl01SVwgmuKyPKtnRWYmiC/s+OT/3kuQQSgY7xEPjXSYTpN+Xswfx7U4BL
+	x2DabVil3XqA92wG8PjwdAvQebII2kIKxKzqREtiVT0hE7H4vsEPZXkBYPGm6mof
+	ADZ2tCM6ZfOuHCuqv0QjA6oiQZLwh+FOyMFaKpmDMtpB3x5yI4VQ+Jb1uzF2LLLq
+	Uiy9KFrRF9U2Qhj7LnPQY5HOA5XWnn7wqO9117Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qSv639ewy0R5YEBQ7J4fgjvyhjjlbGAmwT0TAjwvpCg=:7jF/pmVSk6dKyWL12Yw5Ncq58ltuGSnbcdyH0fWSEY0=;
-X-ME-Sender: <xms:g_oja7AMSoI7DFROpzHJqThd5HKzNr8qfWi-X6lKCsxEGCWXJ3HSdg>
-    <xme:g_oja3gmwStsp1YU_V61O6dESNAcUCn-3SY7pfVRp971GwfEycQ7DYhKLGxbWay40
-    v2-RnEU7wJqq01EwF8hC8DkA-T0H91efiOOKw098G5fDSM6Zo4-9g>
-X-ME-Received: <xmr:g_oja0MntuT89o6SeXR7WBaqj7WRM--98Ipd45EwOEucdZGcffv-Hsy_Ecz4K0AUo9qCrVc>
-X-ME-Proxy-Cause: dmFkZTFwCCjAJCdQUaXZ3BD18LQ876RMv5HDHBDO12FjcteUFDBvlA+8zQQQh07HS/Nq4t
-    /PAII8/XhasKR99n3xOG/N/fXzN/LRNCUkPKZWaX3AMZ7rLcHSw+aXsCObB/+D2ebA+wLE
-    x5DwhRRadNT8y1wVZUC2ZyQEwQUKa3EJlM9/63Ih3g2RlYAAuTM5iGTjl8SB2ob6fUBb4x
-    648jNx9ahvkvTQ1qlNOxwtQScqF4pOWDosF63sGYxBR4bPnBSoWDccDHRLhzPPxziRy7yj
-    CGOyc/pSP8N8kQV+CmURVnUW94ZqKjGS8j0n+ebFej/iwJ5mF3QeO/Kh44ZMFK5iaT7WDw
-    LO8EMi54u5CxsZRUFOc7eV311dK1PFWEkGgOrDIf0d2LJpz7XtRTmhVwPjWfmoMEG24nLi
-    RPVEpnXvqtyqha5Nn4Bv7flnT4awvGS4rhiY4zJ6vvzzMsQ8xNRQo3SgffYCQHos6PLYmj
-    zatnlf8ETNdby/+im6uQOqLinHXCoRpJ4FlIRy7hMdaljKtK5yRBmos/gR0Zv1y6HzLlty
-    MJCovnj3xGzI5N59yVRXwD/Zf18koNft9ZKrX4oXhA3HtG8Wvb2M3msGYL05isHM0lATe3
-    7mJweV3WLed//hCmc4s9mTGFP2EYby8h5PI1w6JmFdjBar1fnFxmgP2nISOg
-X-ME-Proxy: <xmx:g_oja44yc3ycXr7vQW3IoK1pGv6aqYQwwhI_KHRCeF-CYoZLQPb0mw>
-    <xmx:g_ojay2YJiW2ute8PvkNw-2f0B37vL2kfHiWbDd7XqG3GbYg_OkuBA>
-    <xmx:g_oja5YkO2sXY1dXjcyv4SiTFioC_mh7gpOFV3xcj8GOLeyun9-V2Q>
-    <xmx:g_oja6AK6nTuma9z7p0SxPDePRkZABWo_Iu5A0xXL5Eoc-j2DMdITg>
-    <xmx:g_oja9NFp2VOR06-47DmySFZngG0AjJaNIq8ay_Mv68pw4__KAtnBnkN>
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ROLGQfWxpMEy3kShEAMTKAuFRDZMpNzBepuX3V6bSjY=:+T4dPfpbqjO+1ytJtjf8OKQPIwNL31JX2KlVJFKHHM0=;
+X-ME-Sender: <xms:V_4ja8uG_5EOa-mf02rNcQLoQXy2GiNG8a7K83pXI_v2sGsVLZB3pw>
+    <xme:V_4ja_dlnuJl40OQhNGsOV3Aqmm6V76mHXz-4P6r7YeSQzJOS817elJIc-ziRm_cT
+    sGMZXCx4Z0a1qmx6LXp7lCuN4JMjRvQzgA6H5diQwthxu0y7ufdxQ>
+X-ME-Received: <xmr:V_4ja1ZKCjN_4mARs6-_fAMqm-BN8NqMTy-L-j-U8OsEiD38D8IamVLA-8D4zFDNR5gcB8Y>
+X-ME-Proxy-Cause: dmFkZTFsA9FlxKLv4DbKjIaOUxpQCJbRxlpSXDkK7eHR20cInAVw2oZyRXVu5MXpfV2EGm
+    Qnunv7OVs4+IwU/B8iXP0gBMBCmTh2Kg/YMuEB4rS+7nHDSDC0pt0bRlbOQ6fWIPKZuFqv
+    wtOlesI9qobeeeF7mKn8UMV7/ur721T2uJKazotKbCinzc4GbOSf31QAiCadMRs1Nuwo0C
+    lIVB8S6U9n/y9MKVL/hSXXpBA1SkzFU1eWVBgXlrlToR8apvfZ2tw1TkaG9WHHewW+3pB0
+    pexiDF7m47hlP09q/Gl0o/xs1M/FkdZH55nhcHS/cku8ehVi8GyJKbrxEZR2JqPCbKzIkI
+    WKNSek6JeZydFA9m2d9UDiLQ/h0uw1XGizf1TDlyT8IvonwirHViZs8qD7fu/AoOVG4lIN
+    jExTi4svlCR5YJ2+IVb/i1z8llSbMSY1C/83cHDCf+rI5oA0vCPg5rlxwK10vIPfVaQaCM
+    12xult73DaUXtvAU4GvHw7aNCeM4UVOliJLuaDiX+NqbqiUHHy3AgXJJ96USjBPj+JnyKL
+    H5rnIfqxZ2n1FXbxQVxnxgV2IUmhhUgHPsdWyk6Z2QvxpsD2LKAmVf/D01rVaDubI6cAMu
+    YC/vqhxz+FQqWQztCTELCBskGZSKxlGLPmueYeJcTIms2Wje5o7eclhuV8wQ
+X-ME-Proxy: <xmx:V_4ja6UzTT39JCv69YCfG_VdTvv0MnQN5hy0eJ_TGsAFGabiWzn3MA>
+    <xmx:V_4ja_i4JxJ8R6SXpdym4I2Rhs5v78B56epVVOsFog8CRBiUU_2W6Q>
+    <xmx:V_4jawV9UJ0_xfeoHIw_OtwzkxTIBXkanhb2cH35fhEqrWjpOFygOg>
+    <xmx:V_4ja-NryL1QWaLFFj1CTj1MRkqKmN1Hc5pTYWQ_0haA1dgC1-XLUg>
+    <xmx:V_4ja4HWjiY2TzhPmB1LCFxGXLwyqeHhh5E_cV54KptmK-q5K8gApT7Q>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 10:06:42 -0500 (EST)
+ 17 Dec 2026 10:23:02 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 15004e9c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 17 Dec 2026 15:06:41 +0000 (UTC)
-Date: Thu, 17 Dec 2026 16:06:36 +0100
+	by mail (OpenSMTPD) with ESMTPSA id 1b91dc6b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 17 Dec 2026 15:23:01 +0000 (UTC)
+Date: Thu, 17 Dec 2026 16:22:57 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Karthik Nayak <karthik@nayak.im>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH] mailmap: change primary address for Karthik Nayak
-Message-ID: <ayP6fAKKKWDEj9D0@pks.im>
-References: <20261216-mailmap-email-v1-1-d423aec5127c@nayak.im>
+To: =?utf-8?B?UmVuw6k=?= Scharfe <l.s.r@web.de>
+Cc: Git List <git@vger.kernel.org>
+Subject: Re: [PATCH] archive: separate --no-add-file and --no-add-virtual-file
+Message-ID: <ayP-UZy8JfErKHVb@pks.im>
+References: <25761d5e-b8ac-404b-9c50-763595c17522@web.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -122,14 +126,121 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-mailmap-email-v1-1-d423aec5127c@nayak.im>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <25761d5e-b8ac-404b-9c50-763595c17522@web.de>
 
-On Wed, Dec 16, 2026 at 02:34:25PM +0100, Karthik Nayak wrote:
-> Switching to my own domain, so map the new email.
+On Sun, Nov 22, 2026 at 12:59:40PM +0100, René Scharfe wrote:
+> The options --add-file and --add-virtual-file of git archive add
+> different types of files.
 
-Karthik also mentioned this to me via other channels, so I can confirm
-that this is legit. Thanks!
+Right. I had to look this up because the commit message didn't mention
+it, but it seems like "--add-file=" adds an untracked file that exists
+in the filesystem, whereas "--add-virtual-file=" adds a file at a
+specific path with the provided string.
+
+> They register them in the same string-list
+> variable though.  Their negative forms clear the whole shared list,
+> which is surprising.  Make them remove only the entries added by their
+> respective positive form instead.
+
+So the issue is that "git archive --add-virtual-file=foo:bar
+--add-file=baz --no-add-file" would also clear "foo:bar"? That's indeed
+not the most straight-forward behaviour.
+
+Taking a step back though, isn't it already surprising that
+"--no-add-file" and "--no-add-virtual-file" even work at all? That
+behaviour certainly doesn't seem to be documented anywhere, so maybe a
+simpler fix would be to disallow the negative form altogether?
+
+We do have a handful of tests exercising the current behaviour, but that
+may not be good enough of a reason by itself.
+
+> diff --git a/archive.c b/archive.c
+> index 59790be986..33bd2c3d5c 100644
+> --- a/archive.c
+> +++ b/archive.c
+> @@ -559,6 +559,14 @@ static void extra_file_info_clear(void *util, const char *str UNUSED)
+>  	free(info);
+>  }
+>  
+> +static int keep_file(struct string_list_item *item, void *cb_data)
+> +{
+> +	struct extra_file_info *info = item->util;
+> +	bool is_regular_file = !info->content;
+> +	bool keep_regular_file = !!cb_data;
+> +	return is_regular_file == keep_regular_file;
+> +}
+> +
+>  static int add_file_cb(const struct option *opt, const char *arg, int unset)
+>  {
+>  	struct archiver_args *args = opt->value;
+> @@ -569,8 +577,10 @@ static int add_file_cb(const struct option *opt, const char *arg, int unset)
+>  	struct extra_file_info *info;
+>  
+>  	if (unset) {
+> -		string_list_clear_func(&args->extra_files,
+> -				       extra_file_info_clear);
+> +		bool keep_regular_file = !!strcmp(opt->long_name, "add-file");
+> +		filter_string_list_func(&args->extra_files,
+> +					extra_file_info_clear, keep_file,
+> +					keep_regular_file ? (void *)1 : NULL);
+>  		return 0;
+>  	}
+>  
+
+The implementation looks easy enough though.
+
+> diff --git a/string-list.c b/string-list.c
+> index d260b873c8..b469ba9576 100644
+> --- a/string-list.c
+> +++ b/string-list.c
+> @@ -151,6 +151,24 @@ void filter_string_list(struct string_list *list, int free_util,
+>  	list->nr = dst;
+>  }
+>  
+> +void filter_string_list_func(struct string_list *list,
+> +			     string_list_clear_func_t clearfunc,
+> +			     string_list_each_func_t want, void *cb_data)
+> +{
+> +	size_t dst = 0;
+> +	for (size_t src = 0; src < list->nr; src++) {
+> +		if (want(&list->items[src], cb_data)) {
+> +			list->items[dst++] = list->items[src];
+> +		} else {
+> +			clearfunc(list->items[src].util,
+> +				  list->items[src].string);
+> +			if (list->strdup_strings)
+> +				free(list->items[src].string);
+
+Should we also zero out `list->items[src]` so that it doesn't retain the
+dangling pointer?
+
+> diff --git a/string-list.h b/string-list.h
+> index b86ee7c099..b08282b78f 100644
+> --- a/string-list.h
+> +++ b/string-list.h
+> @@ -134,6 +134,16 @@ typedef void (*string_list_clear_func_t)(void *p, const char *str);
+>  /** Call a custom clear function on each util pointer */
+>  void string_list_clear_func(struct string_list *list, string_list_clear_func_t clearfunc);
+>  
+> +/**
+> + * Apply `want` to each item in `list`, retaining only the ones for which
+> + * the function returns true.  Call `clearfunc` on the util members of
+> + * any items that have to be deleted.  Preserve the order of the items
+> + * that are retained.
+> + */
+> +void filter_string_list_func(struct string_list *list,
+> +			     string_list_clear_func_t clearfunc,
+> +			     string_list_each_func_t want, void *cb_data);
+> +
+
+Given our naming best practices, this should probably be called
+`string_list_filter_func()` instead. I know that the other function that
+doesn't take a function is misnamed, too. But I think we should not make
+the situation worse.
+
+Thanks!
 
 Patrick
