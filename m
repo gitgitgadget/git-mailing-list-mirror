@@ -1,99 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514505;
-	b=dSfQrfBued/P4zlb82qW8vvABxySS2OGixTMYeYdGvk8sH54GQDCQqrTopRL7ke2MxNs
-	 tAGjV/qGkIdSuePfMMxfHACrIXO5EArocXXrtRqQxdhOIInvbs7XewetXuQirGTrJbsa0
-	 B6om7zLgpV6o1y7ffzJeHOVAJXCE65fzyLgpkKi0d/pqVCE5HcVzQM8Z11BK9xPoHkZGi
-	 bMnJ0vy+MPrB0hmyZUsd0K5aaPts3t2s2ccSRyAnxhwSUutJ9vd++HMO0FUHIa0dM+CP7
-	 U5bf1555j4MUhprdXCmuWZtgTLJN3Eg4n7zaw8Yrj7VYZeu39IzHi0V4iZvWdinR+IQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=4aewd2YQykWozCBFDeA7NUJGqERzUFLVHQiMWUoIgxc=;
-	b=tlkaGsbqTy08P1cNhxxykMGUWwBR6gHhL7NrEPsGZRBT1/yqywC9ERpyb7PlCELgpTXV
-	 X75BNp9pCBPci5TSkAHFF0WFv1crPBD+1OV+jL3MltfZvF45VpjrBlEI1xdvF9hEmlN2o
-	 tB1YkJUB+c8Bt0ungDDi7lAMMoB4UlkrocDYzCJCZNyRO1azxfFuAX7qRfvawNJ2H1T2d
-	 hikA8e+27pl6dO6v4ELatPvehxHNliy8eGbSY+wwU8ojPPxgNS3jSdcV2WVkK1has5uEr
-	 CL8VXgAumvWsmwpRwHFKs1OHHzu12Fdx8t1yw2aXW5Ji5Wj9OF5+dN8Zy+m5DJxe7RQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WekSwHSS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514584;
+	b=yDAI0q4mdUKoJLvV97NfQBlpt4mcjg04dKJG+ffqD17TiCmPbkep0bkFdfB2UFP1g+5E
+	 VrpNP8E2O56hhEPtaKQBe0i1CQhQU6N+P5xQcz2k5+T/WZo3pNxZrKgiicJCzGPwGISS5
+	 w1eWVy+jszKO34bv/sH9Jg0V0Ee/bVbv5hCJSdNFGYVDqsxBU7LvtrCX1P/5JbORTiU/7
+	 8lw5SquB7byxqcGMlRAkVjrH91nk/mIUnxIoc3TAfEEGCY3BE0MNXIf48bgLLI+sI+/CS
+	 9INiQRsa80pueuMUVVvU3jFS6owAn82wLlYNH/62qqk2zj8OLh0HW0E6DHWL3Yjl2bg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514584;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lV4chQwEGJxjh0qyBCaVL7nt0O9bLn+3TQcZ21HQp+M=;
+	b=siPt1tuwHAo7lYWik0d0mImAYFH2Q/2r4kDC1TIL7ZAKaIJYA4uDKBklqcwzHOkjQIz9
+	 YoeA2u4gOmRHB5YlwW6RkRfyW1CSYLXwlpqRt8Ti50/x1Powm9XmC/uISV9WCElRZVJFZ
+	 n3axmA5+zr8S54O/uPZgmTgVNBoKmsNMIUm5BGpjsFQNDPEJt0ADzMoQEcXXdUOGkdchB
+	 v99TVblisPTJ62kyfuRrOWLQi5RSpKwCWTKBKdCSpslX/alsl4X10CMKoLqoIcr7ekzZQ
+	 +Mo60tlY1x+hChYWsbKdVXaTRjb2pt8t438h8LsKlIfoE26BOuzBDikp3zypmZFgGfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Whh5Lgr2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cClOcu9q;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D6D606A31D
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F3F606A31D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 13:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WekSwHSS
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so1009479a12.3
-        for <git@vger.kernel.org>; Thu, 17 Dec 2026 05:35:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797514503; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PO+U7LwmCm5bexb/QH0xiJTvMs/495AGQLGD1awlIFiBMyukwEzhUniZEPxE8Qyu2Z
-         iXZpXP+ltUyBbpFJPRHkJG2NPtr+HsJG551N8JH0tH5bqc1NO9dBva00F41vyk2xUzC/
-         bQwvsh2T2/XPhnnAzw4/8FQrIKNw9CwBALCo7mocI5ri32I146bkbZTunKVcBWIO8hzB
-         uxledzQOuFxWxcWRqfFTXPdXNqISw3tbLuK3KMTXGvxTHhZKsKcum9sNXQFhg5AbXHEX
-         JBMjPZ9rwGBUgGPfKqCvLtp3hjdILvsYduHst9x/z5DJxUGn1V21Ool8GF4KOsF27IO3
-         8lqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=4aewd2YQykWozCBFDeA7NUJGqERzUFLVHQiMWUoIgxc=;
-        fh=NOp3yqDBZX6IsuYtHYd5GxlNEkU5itaIqqrx9+f14d0=;
-        b=NyhcvYMPHlk4ibPuykJDycBwwBtpXcYrhjxEvjcDG3qzOMlmHnb0oQCoqaXlFvMhKt
-         WJ8WvJdEg6M1b7HKHZEDPMhNwIoYMzgCishQWLlllQRFWK8VY2dn75hcokLFMUsPsg2a
-         7v/xlhBzcdlm1y39KkhmAGLd0OlQbkhsxmruounemqB/eUGwnJOAYdhseAxbzjrsuJrL
-         BzLkf9e+T7jFZ/oBywtX8/vIlFBL2yvuennU99Q0Y0bqgW+l8NDOGZNOqdmYSWDqOeaj
-         U6RvK0YBmevLghH04ooXZLMJB5FfhQmfCfeKDblFWj9ks3MMOgjajyJVxLqVBHSwRxeQ
-         925Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797514503; x=1798119303; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4aewd2YQykWozCBFDeA7NUJGqERzUFLVHQiMWUoIgxc=;
-        b=WekSwHSSI+IztZJKsWp3WXLApEfb51tOtBiifqo3pmF6SAbi+HZvnmoe4QxLLnipat
-         XZ192H8GPZnA18O+nfnIujVi/4qshE7TDKTZrEu+4r8qd/FHn+OVReTqj8DnQVUvM1Ab
-         /OGjMIma67w7p4dmDctkJldLvyhs9lkGRacrad+WIVdQPAvIUncvOTP0LtB0D2IbyIoz
-         idrK4lX/ipD0Nb5rvoMngZ+2kpCdV1Dflrw2WA6Q+yF/n6yBsd/yLuLnpu1i7yVqOUiV
-         2thp5iY8xI+bobr7LdRTVtvDdKXINMqedMc0EhZ2MufwH1PhFBUC/yXmHLwlO78g3W7s
-         MIug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514503; x=1798119303;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4aewd2YQykWozCBFDeA7NUJGqERzUFLVHQiMWUoIgxc=;
-        b=VdgjrNrKidkfRnoXCLv/FMCu3XJ0oF0hgOeSxDBk3FIyZyOqMGwjvccqSXdRfUFikN
-         yB4eoORhGbuvAUqRRetUVI2cNPrAlEU6LdMdZaRqA14gKvXbXYZUDEYSqcUw1I5PYzCX
-         YkggEEjCanY0zZ06do5su9eO5I8jlW/5oJ91+i0VVZJj4mtlg05UtLDz3Qe9lc8wySo7
-         /TIp6mizmkRqxIIR2wIliOFVlM8ahV02WesYtpPwt/mXT21YZpiQFL6c68QPfPSWh/IK
-         Bz00n5J88ohM4anSsTi8xEvXeTxLoUqd7MvE9aWgYw4ufevYMPKnD3YxKDuH+AlGvFda
-         PkLg==
-X-Forwarded-Encrypted: i=1; AL+hErHLwa0D8TK1cAo8Upi75zGZNRXE+bdKh69MIKD22uGBnluLzaWaP8SmlxQPRXOqvx8QPcg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHK891FkQFFPJJN6TsvgeBMBD9+jIv73mnDKU3KGIUfXKExk3G
-	t47b/cJknZ8I13KOsdf4hFoYLkIjc2aqa2FgGZKNyo1LFE1PNMuA8o9qTK5cyTRZ2ISfeK99VYT
-	EA61ax5CURT29ZpHU3u6Cszz5FxhomGY=
-X-Gm-Gg: AZFdTZfGf9HIQzZHnE0spJU5fCJRrd5rIh0hxvOQ5p9BNKhA3Qrppl3asu58kYsB6b1
-	fEG+Q2shU5qahriDFZzj6FMO+NTHk0m1Wt+cyAz+hBKIUFTqUhX/Q48e0oBwiBT8JAE2jCSHur5
-	jZYtROYLLIntCYCzXwNclQfubVAeVbq7A3Vfanza1cbzxtbj3LjeAxBnM5Nr4Bch1JBf70oPl7U
-	Rcs7TBzDVAaId4BBw/Urg0I0M7AI7E3TMZKXb+vO3SnBm1EGS29WsEVOPlO/clnXeciIuZsNJ43
-	QQgO2Fgp7A1OWZ2Ni1aIJa67wovQyUukyfaziuNZeRzmIPBbLY204BX4z/IINWht3WUXlSfDou+
-	DCG4drGaCNn5gXLbcimdwnITmdVtz8HRzl9xqVbdDmKKph28JpQQJdfzKKQ==
-X-Received: by 2002:a05:6402:27cc:b0:6b8:f674:e099 with SMTP id
- 4fb4d7f45d1cf-6cb36925711mr1147087a12.34.1797514503443; Thu, 17 Dec 2026
- 05:35:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=Whh5Lgr2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cClOcu9q
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id BD79B7A0142
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 08:36:23 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 08:36:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797514583; x=1797600983; bh=lV4chQwEGJ
+	xjh0qyBCaVL7nt0O9bLn+3TQcZ21HQp+M=; b=Whh5Lgr2ta6wz+FeGQGXXSN9AU
+	eFYQlivyJWarEnY5fKNxauIxeJ76mAS2KOQ7VXXP/Hc5IQA/EAWhVxT7LisPQQIF
+	xRwe2d1SZrPmi4kmkCgWSi890KIXm2prNADH//nEXNIoJFwB56KTM+Iq+o64Mw34
+	vzW9wI/QRSGborRt4MByPjmNldnCPvrZQZ2ZuHB0/mP1tIyUpz0ZddapMu7SiWm/
+	r0+rBFZNpJrL4rUNXzj43JkZXZ+4oZjZQuNLHqgr2vAP/oC0BMhvhMUTO71tOuO0
+	psGBOHYp7YmMMrnCZT4obJKhaZnufkrNY6rCCM0QZeBobiHZA7jkHPFEk02w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797514583; x=1797600983; bh=lV4chQwEGJxjh0qyBCaVL7nt0O9bLn+3TQc
+	Z21HQp+M=; b=cClOcu9qKsxT527EHuJtKZYch/zTPKUdugG8TZolnrm+Zl3Y9E9
+	BQmyODgMxg7tn7FHL+1Okax28ja+FNEG0onPM6Y6qY0++8w3DBMEMOx7UHbe/4qg
+	SsVeVOSqp0Zm9jQZtWmFyY0Og5EepaCiuqizDmVZ74hRZOlDbukoAE/g0d2lYZyT
+	At9Zo+MJDG8j3nkYEgTUH0tf2n7nSmXh+5DlkzwIsbp3X/SS+6gvQkwrgdEtbRKW
+	CXFQBU3AM9OmOFcyOI0dhsFNU9FLlehZT9bwa+F/96VN4lw3qU/070XjQUAxj0RZ
+	YManAkdc9pdVSNWMM9yi/UrSNUs/I0QIXIg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797514583; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:TTI7W2/wIfvw2XF14v7uFqu3Xxmw1Kf+zysaVRafMqOd30R
+	y+IaL7tM150/IBIvcYGcVAzZ0EPGoG6Xh67t1UbklzTkSjcXqGcJPNltfkipI39J
+	31YmW1j7oAI+d0qDoAr8Qzfh+56tpm+Q04k8X0lm7gQDCVq2QFceI1XUyAcxA1gz
+	XgQ5OUVWXGD1cf3pVnshCxT250+bkhYDd9lGmLZMa6U6vYjNj0/PUrIxJ/H91Yhf
+	bQupD0+y3WKUtyzZs20ppWvw6ljcETpnrepTOylXGNDdvUR1u6iZGMxvRFF6CoQY
+	3N+uI/lMKYiIDJWSQwnh16FD+R+w1+mXYCGXa6Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ry8J1Kt2i+xj9S8h2viv4q3f7/4W8lofWXhIlRigMok=:N+bipw3llvJqtcJMAuY/NFzzRBfBNlDuDRRIjpm8F10=;
+X-ME-Sender: <xms:V-Uja0hsV3fjpWgHAGBf306fbPOoXr8Nbkv5ucBxLH1PcuM36MyyhQ>
+    <xme:V-Uja0fCs08CEhd1jhJ2qHzO_y98HxSL3UInLy9Jh_nHo9q1ZBqdrbzdhpmy28IEY
+    Wqs7-9mext3GC9ZzaHFZDHseSIrMAcP7tMLyNZrC-FICH5Nm03tHg>
+X-ME-Received: <xmr:V-Uja5eKB1CyOpyuzc6fOjB2T1bUx4TpCuPVAeHxetsv4SYMOekXNZqbQzEdvSZEa8y8l6U>
+X-ME-Proxy-Cause: dmFkZTEJkhfoZ8qxIlG/oTWKpZ/aLFcNDvHv9kzptAq4QY0qzEeSX9jbPW25Y4QEsh+boi
+    pKwKL9azScuRaeZqUKVKFZzrwxx7cqrJIhXatf4lSi4yNKxsol2KcYPGNnoqLYJvwZL9Nr
+    TYvOsVEW+/fwG8GOqhSzLD2P1C6zCDtBf1LOvFKeconmkk/UO9CN8Z5Exu6FFf+3zdk9DL
+    qUPutrEt5liTRBJvI25zN3Gw1QuXKKB3r+M/n5IaMBb64+hjsX3G/1fuI4Vns2PG/Rv3fg
+    Eg6XznPvMqxaVZailgQFv1Gct0JfT8ybQsTmTLZH/Ab3CaCYDYjME9O+WC3Qmd6jrh37iY
+    yVdySBmdaTH/A7yxKI2wYR6mTIR8b8Z1j7Y8YuiEq/N9A2MObupkNJuPnwxy6JIOTpWcGv
+    q0CWRPCfQrFvzxaBTqoy/kmInTJ5Ng9QMm/+6eqqAPhoJrfDQLtPDurBoLVRCIgiE1M4Ae
+    nM6VW91HJuPHt7BykkF98H+U/gmiXNK+Pmwthb98gtfFo/pLVBPQZZSGIHMzIxlmbf2oAQ
+    zQNBUefeYU9YxHJNgC69UxAY4wDIP4RtqMznyAcUBb/yxnG8qVVVrzjPsQtV76oHAaQn4H
+    84Pj5RIOyfFAsJIKMCl2iKKm7tfeu3mm2XAGK3B+1JLWa0v76VnrYTNOkAHQ
+X-ME-Proxy: <xmx:V-Uja-8vuHfdlEMG0B8WCt8dip8LU2IIMHzxYzwxh3sdhNckYQUclw>
+    <xmx:V-Uja1meMlEO24-_b8kDidajBDSVPJp5Mo_y4vhA3gNC0p2U1TJ0ng>
+    <xmx:V-Ujaw_jbj_lU3znbizknPyU06-QSkFoM5caMjsFET-PgbMP8BTGrg>
+    <xmx:V-Ujazkx3WPGnifh_7SiqsvwXYwjdrW99FZh64_UaR8uDRxmBBg3CQ>
+    <xmx:V-Uja0drqQI1wzRfmIRyziSZtnr6rIvtoHnGA1_1Rbw4CpOd2xKUkwDt>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 08:36:22 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 6b4bcbb3 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Thu, 17 Dec 2026 13:36:20 +0000 (UTC)
+Date: Thu, 17 Dec 2026 14:36:16 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Lockyer <hi@daniellockyer.com>
+Cc: Daniel Lockyer via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org
+Subject: Re: [PATCH 1/2] diff-delta: skip candidates that cannot improve best
+ match
+Message-ID: <ayPlUCYGjLzdT9Lj@pks.im>
+References: <pull.2367.git.1797326987.gitgitgadget@gmail.com>
+ <06a46fcb03c6210bd8346638c64dc6588ecb1881.1797326987.git.gitgitgadget@gmail.com>
+ <ayJDJ5b88rbuTmni@pks.im>
+ <b9333dbc-4501-4c16-a31d-9758fe926bf3@slotai13m14>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,25 +127,32 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <xmqqv74v7ntm.fsf@gitster.g> <CAHwyqnVSi1ujmuxyyi0yLuMDEGid=XHmpqj914cq7VdWSY9fYg@mail.gmail.com>
- <xmqqa4m60ysw.fsf@gitster.g> <CAHwyqnU_8EcCs7Ud_DFEhfDftq5osmz253SqURv07Mzx--4=Eg@mail.gmail.com>
- <xmqq1p7hz7n2.fsf@gitster.g> <ayPjsodTr1U1yBEJ@pks.im>
-In-Reply-To: <ayPjsodTr1U1yBEJ@pks.im>
-From: Harald Nordgren <haraldnordgren@gmail.com>
-Date: Thu, 17 Dec 2026 14:34:26 +0100
-X-Gm-Features: Aa3M54q6vKTDZYnQokWajLP3jk10AzNJmUdjkt3YK3ECsmnDSKcgHZREjY6WOP4
-Message-ID: <CAHwyqnVu62xUbgzAvkqWnVab_SsjFuVHDtbwadG-Qm50fz=pbA@mail.gmail.com>
-Subject: Re: What's cooking in git.git (Dec 2026, #03)
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org, 
-	Phillip Wood <phillip.wood@dunelm.org.uk>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b9333dbc-4501-4c16-a31d-9758fe926bf3@slotai13m14>
 
-> I have an "AGENTS.md" file that I want to send to the mailing list soon
-> for discussion, where I hope that it'll help a bit to contain the damage
-> that AI is doing to our community.
+On Thu, Dec 17, 2026 at 11:56:54AM +0100, Daniel Lockyer wrote:
+> On Wed, 16 Dec 2026 at 08:52, Patrick Steinhardt <ps@pks.im> wrote:
+> > Hmm, I can't reproduce this result. The proposed change _is_ faster, but only marginably so:
+> 
+> Great catch!
+> 
+> I checked again and I could reproduce it, but I did some digging and
+> discovered it's because of my local version of GCC (13.3, default in
+> Ubuntu 24.04). If I update to v15.2 (latest major), I don't see the
+> original performance issue and therefore we don't need this patch
+> 
+> I don't know if there are specific requirements around GCC here, but
+> I'll drop this first patch in the upcoming revision
+> 
+> I'll also improve my local testing setup to test on an array of OS and
+> compiler versions
 
-This is a good idea! Let's do this.
+Benchmarking is hard :) There's just too many variables: repo state, the
+exact version of all tools involved, the CPU scheduler, the time of day,
+the temperature in the room, whether you look funny at your computer or
+not...
 
+In any case, I'm also in favor of dropping this patch, thanks!
 
-Harald
+Patrick
