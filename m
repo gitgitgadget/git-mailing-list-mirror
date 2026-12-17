@@ -1,124 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550122;
-	b=d7iszTzJWunkRX2qQWfR/Ej/8eIaHBwj9yDs9nXN7uPx2ALOEvMwIDGMo5MOoFcEkGYC
-	 gw0KpVRJ7N6xhRQTJIxRz5pw+t4faGeV6M+CUMXGE0X8wcqpjSetXAayIMcCIkI2nj+5Q
-	 mqn5PkODhq0IukfBI6eQMv4DnygJj9zuPK4dubSFs8oDQvZGyI7RUcweRh0dR4kVl0VDK
-	 ieUM+usM+s+gMsfU1iW54VAeOPaNYBfjQ5Ypje8DCANc+blZEXPDlcVm3H5wdfhz3uv9P
-	 LL7yTcVEZfg8M920PdYbxWcXXUMr5mAcM+3p0mvsaNfydbMpZ6Qe2W0Y2Ps/ARef3Hg==
+	t=1797551265;
+	b=u+ZXZOxwCyBxfXP74mTQirHWYxkRnRrucx9O1BUVDKvxzjYmC/MoyJNMLcQQnZMzi+1n
+	 rWvC/uZMMoSyxSezdhAJzPLE3NNAYM/qjyA6QwHN4SDYfISWMJE7vbQ+y+Dz3b/kTcnEe
+	 0gGU7H0MDiPZp3XLsRy9zk0Isv4WdTy0l8O9CJZExHDaltu1kojYf4P5MYFlm15ayTkby
+	 nCxjJFjMTYaR1NXUQXQw+pMHw4DeKAPipxpYoJZabnqIcH2qY2xZpMiKj9xlTibfK4Tvv
+	 SNZhFyrOuPY3wCgoZN5rTB66QO/eTr1JY4iD8QOXno6mg8nnrPaQlxQxM1k712OBKcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550122;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=Rtvh+BrhzPrRhHtwr1tPcKYPlIlFRMe7DUCIAqW4E0A=;
-	b=BQo7jyeEEpBKQzGvhWekmVTKjI/LOjEKLb5YbGHdRYsS0cV3JkbD1kZ4Yp1SYNIDNtOx
-	 EIQ9vDsIxgbvx3amy6eTJrV/M1f0zS+5GDhPFbxN9+yk2FAa6OLkaG4+aJa4elWjT0FFH
-	 wMS1hSjnmKoQfkFLfAe7pjoxV2iHhaBDNIUDHTM+6ciVD+M+vo1MGQ/SFABIeHzCwOkKN
-	 6gbcgIpxpc6GvoUFY0lkwGVcksyxI0axoLOQ0ptxjqvT+oNOKc2grXfG8I3IwjDfQHe3/
-	 2vFFYQYUQgnhwe9AmFmOdUk2FudIlQ8IiBUbGzNWC2iHTYOSSJg8xTmyp7pX5C9UNJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=OYlIJ9RyI7S59bi0px9HYT89Vt1prnVoC2GQNDSBxzw=;
+	b=o0nnB+CJWFTEjUhCdN91LBfUI/pLbeZ2b5uk+Rm4EX9fo05lX4BByqW9GlwwY5GJOGyq
+	 exhikb8Pm89MN5Z6boO1SjNG1hqGiRuVZr9AnQZxTN4TNwMWe4CbbRzi9oJ+BnN2M80yv
+	 NnGp/HOqN28CZgkUnUYZpYs325MjDX38uZIGAQ0KSMtQ9VJiH+FHyjUihNTD1UFywWxHh
+	 UuHE+II72X09q7waEEyzzPoVlYxmM0uIJetFUdN0bEOrPWdw4o19gc5A7rbz4eCNOB7SQ
+	 IF1uHVOy+Q5RkGi/EBzsrH7ertUQrLet5cFRKkJSy52/pgWijvXdFMl6xS3Cd+3sHag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RH00KhEf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="m77/kTm0";
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J66vefiQ;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304C1606A323
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 23:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304C1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB853606A31D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 23:47:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB853606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RH00KhEf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=m77/kTm0
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 704371D0014F
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 18:28:41 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-05.internal (MEProxy); Thu, 17 Dec 2026 18:28:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797550120; x=1797636520; bh=Rtvh+BrhzP
-	rRhHtwr1tPcKYPlIlFRMe7DUCIAqW4E0A=; b=RH00KhEfPWZzrnpjafYKzGLykz
-	uO4H3e/nAcHunu0atx8JlaBLCz0pooLtv/R/jrR5bPYx/euFJUQ9AN3LUAZ1Qclx
-	v5/hq0P4a0AuKpabAdxIMcgaEOTml1pDOmHIyhbLk62EXgr8nujqIQ7B//ju+kfC
-	R9UjkgVcj8x+E9f29csuTHGxk0270vt5sArtdHrwfVN/AspLm+Q7e2lBQSRl5FkJ
-	yQS0/Yj7pJr3R3hslIRvcWfuGIiNvao/LLzQWjH5za0JDJxETSGW1VqAc9RGhufY
-	K3dOnXKEHuGDxJ+5k5RbKr1mtfHPTtYtERO/bEwJLv5c2JdjIGJyBPlkEaew==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797550120; x=1797636520; bh=Rtvh+BrhzPrRhHtwr1tPcKYPlIlFRMe7DUC
-	IAqW4E0A=; b=m77/kTm0EOOoTgJ/Tyl1IneDIf7tZ+4saABIEnIKWOcvJV5IQUw
-	qEwQ3Od8ZNPYpY5xLuDaljfmSBXjxSSlJsbXJCaIV70Yj95FUHpDBZnEt34lZMoe
-	92Kb0LDTEkF63VWl5zi9ShWybaxUcYQ//aQ5+YWJez/XFc69MsxLQlSYeKEVw3Oh
-	SZ3kFV3BdCB+Qu7MpFBimORDtB5Xqk+BM2QanZrdqArXXfWUXHz8lGu8nKdlIkXO
-	Zg/KfBKe+BWmU1wW3NWl6xg9kQpGLXD90pdmrrEoqkUKfc9FL4ttSjf1knjrh750
-	+1ds7eIQngxmtwbdGvdW7F438dKgz5tHe2Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797550120; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Eu0PtdBNrXgMY46fRxk1Nf8OHN6dsr9UitbfGFD7K5RfkD4
-	I0g/cYrDOMsGNVBKANdOMF8GtK/VCJOoTYzT5NU2OKR1eM9TQ3lWxDARc8h9VqZ9
-	R0PdRzPLGKJNQNCLV+8/YGLgkpLOzV7xMgPh6uRs0SoZNyIlAIEZmq6elC4Pg7fM
-	Jr4XAulEfCEanzLcx2FwQmhiFOGxGPZFIP7w4IRKNsU1zo1/EYW4tg2T/MV+98Pp
-	rDDowFf+1sNw672QTOUOU/9xE4PyAwsDZPsY9kNnF7HjUL20rQXBtItGW1K+fmvt
-	lSU9rTzOoVMwJbQsqeyBCJkEknYlYAx0VsaCiiw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:0ajnkGPu4a0JbpiHenK6iiCtxUlXqcw0OmHvrttwbho=:gwVeZtDwRFI744Zi/MEMK1jYia+XwdvfRxqIbMm0SNA=;
-X-ME-Sender: <xms:KHAka5XOFzGvj0QNJSv1OgLeQHAkpTmJlGNOK8Ydh8YMyYzUi4bzUA>
-    <xme:KHAka73X5vB1oQr-sVW-Gzx2Dm2lBg45-7u1OE6yzRLrW8ci2RcNRzZTDpaaPMa1m
-    E6yTg72HYxZmRfRKQJSLjD6mpRQpSbbaU5A3E_DqWVynXMU80ba18w>
-X-ME-Received: <xmr:KHAka3qFnau9CMZMQG6Jg1zu-NuSZ5nP6-H4rFSffC93_jYIYydhLFXg8YG-bgNztEeg8V3T836YLoPQo4GqsOFx9WRYHqebpw>
-X-ME-Proxy-Cause: dmFkZTGrlvsFZt2oaxMvXjgNsHr01x6pJAlRjjXgeJhl7kNlWKnNbLUzwvp952MAgUaObI
-    +TPP4bBaLU6AyvW+vhAuctYxsUoIL9xWoSi2Ts+TcZN4tTVmbK9WFsDqFe7ZZ4rpFfG/0g
-    uyluHEDIH9WXOcblKeR277WIYC8UMTf8fUgy3W9OSRpF5nSFS1jrziBCg8A+v9jeBg38SH
-    3i3G7UFg8BjfLi4O/jtgCo3KWFnUd5on61TFrIeC8+ROtcO8p5K0vE7m5fDml29QJ9iqi9
-    q70FJh4EWs/j00KcUDBM42sLXByfbHBZGkmM6xS8zpJWRvj5zFrY/+I0pm88yWc21/UIri
-    O0MeAqlXZmb4o1Vy3zql+lUvGM0hswTR3kLYg62V3DhU0EgwWTuZQKnqESAcDrvyLmk5YZ
-    jG2AkVbGenpOEt7145LZLfIehEMCkuS1WjBOaedKiwMmhslBxDVPk1G2XIP4Ls6RnkYEYk
-    W/qQhEhnHKXmB27QObkGfuicsVHWTC+vu80mIU0ky9IDVuY4zhIFRsZfMlqfhY9fUO86cc
-    zGYCkiJV3uGDzv1orZ+DRvvs7kUA3yPqmmZVO+eu6hnfAo1tILPWlhmaqDpE++3CjzjdJB
-    YhCKCU4FjHgYPZvbGXrSqzRDzy+dlAdLItzH03M3lUMGfzgsCFu+aHeoh13g
-X-ME-Proxy: <xmx:KHAkayXfJP-lkqKTybQNBjEKsQ6QlUSYIS9OOBol00hqF11dU5InnA>
-    <xmx:KHAkayYV_9YQ1S_fdKZCNZZZIgvwOEWwxH_SkkLqbzzK_B7oMtJLwg>
-    <xmx:KHAka_eE8XxVocbUkuAZrUbSNucNwpJvDRxpvozzXaFIGyxIrBBH1g>
-    <xmx:KHAka83i2Wm2EttU5TPltmkHllkUdxCgmTuJzPJ_zG-NMfdhNSYFLg>
-    <xmx:KHAkaw5iOEyeQkOotZBdUWHrWC9TCZhyr6ioVIJlTDOMdW5kEHakKSx2>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 18:28:40 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Orgad Shaneh <orgads@gmail.com>,  git@vger.kernel.org,  Jeff King
- <peff@peff.net>,  Karthik Nayak <karthik.188@gmail.com>,  =?utf-8?B?w4Z2?=
- =?utf-8?B?YXIgQXJuZmrDtnLDsA==?=
- Bjarmason <avarab@gmail.com>
-Subject: Re: [PATCH v4 0/2] fetch: document that --prune-tags needs --force
- to update tags
-In-Reply-To: <ayP4_h5Xfm-2gKv7@pks.im> (Patrick Steinhardt's message of "Thu,
-	17 Dec 2026 16:00:29 +0100")
-References: <cover.1797430656.git.orgads@gmail.com>
-	<cover.1797497491.git.orgads@gmail.com> <ayP4_h5Xfm-2gKv7@pks.im>
-Date: Fri, 18 Dec 2026 08:28:38 +0900
-Message-ID: <xmqqwlp7qyft.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J66vefiQ
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-560211b9935so13526681cf.2
+        for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:47:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797551264; x=1798156064; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OYlIJ9RyI7S59bi0px9HYT89Vt1prnVoC2GQNDSBxzw=;
+        b=J66vefiQtNv6y4HJFS7GxZDmPos2tJB5zNPuc8EprNtCAsxIpXr3Pxq/ycCXqzQS1t
+         SVq8CkJ+Iw9ZZ8bFiqrzhZUFEMqhH7yB6lnAXBTnO/rdHjeyGH8ofgvDT0m1xze9XQ2v
+         u5Rp4bv8LQ11nO1RL07OXAAVXVoFejfmNKNVMVytSkuXN0Kob4U2MLsSOpqb9IoqK0cT
+         x4tXJ8IHHEhCD9y/PrIw1E5IEJ/sC0dZZNpAFTSNiz+vXHv8nnRCgm6dhHBQtHrPkl3L
+         ebbFg0PZWYvyIN7Fu+E57if906Pjy/CJbt6fR+T6CQ4MzbnkQtOpbz3MWfs2sW7YvTwR
+         U0Rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797551264; x=1798156064;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OYlIJ9RyI7S59bi0px9HYT89Vt1prnVoC2GQNDSBxzw=;
+        b=PsSSBX/SqwK8uPX/3H0t8WimWcPOAyPBewZPSrGT9dSVzkRq/a/t3b93BGbzMw0PDl
+         gQhnIISngzkWNQwLXZkoK6vdN9+MXcOxVkNUgESO7w87+SVWIpy+IxmVImEz5QoLzfr1
+         yFunZhJX8ZxwWXaWW9lt3dC18esZcSjxmO3XBJ2vtPYMTiTjzuCVdQOt1XOiQcUm2IX3
+         b9NrqlFh73r3XWH8v7qvDdfRy8uZcGisUgw59kboH/XZzEsk/OnK6DfLV8QV4mEs3gka
+         jfA/ZLXcYje/qHfkCxtWZbgHv8/5E46RuSMRYtCybRnSCyg8e7F1++EZXsVzJUfWcch5
+         7D2Q==
+X-Gm-Message-State: AB4q+uHMZ6RI9Ho78rak0rlY33SbIU7cPKUDzj9FL8a+ZozikQPVQ7hJ
+	D8SDmKaCBduIUMcLvCV2Upl+AdQh+Xp+JoJrZQZyx8ZXB1awypUqO+pzyedsYg==
+X-Gm-Gg: AZFdTZdnLhDS61fucwri/V0I7wbr1QEV4Wa8Mqk0bg23Wr1OB77Qti9NjBKUJhUkuyQ
+	e5p6VjVo9QXQTzakbuDXDhZnBxH0g6BWfTrD86RT6PqEN5pICbt6zhkapk/TDugyJpNpOurBbcL
+	fUlpLovEjaqdVPrUWMTIK5MxDPpO+rmk//OKaHSfDcSUt92P7TUtib/Cmiwlr7w1++X1Q8BMQ9g
+	wxTGTYAaBzWImUs71e6ozGU94xjsIdRVLBVcfbW/3b/gaBA2ZIXWwQoEPYXcQ5gUTKaiYAFEHRj
+	/7HV2cfFnxI2VcCvFKfBbAsiZ84aL3MOjo+YtJsoHxdgNQMblkPLoa4ZaSbctn2aI0toxPVBflh
+	HcJY7jIIBqixZ4MrYzE4KzokdyPbOMrbfTPfZguIn4hL8x1YBr9/gfBcoTj73A64gjB2f0m2joa
+	TTnNG9mnmcuxDcGEg2EUYRuAs6EP4qHfhtP5TKFW1j2J96XvUaR8zx3mfmLDA4p4Y2nSoE+tAYW
+	pfIU/0XgzRGqPtyHuKs9Etmq/dcTq0MEKuPuw0Sm6X/TKsI99LGegvlCwhVK8EBtlSwCvar0oNZ
+	CWOEqoRitjVtV6FBA8J4XJ2hCno/MsHfwrjs8N+RLsmXHbwmDzB2vynR7wB3eggPM/+nmxJqJpk
+	4M99ZVqPqLJDq2fp6iybd/g==
+X-Received: by 2002:a05:622a:164e:b0:55d:2c25:9c79 with SMTP id d75a77b69052e-56050ac09a5mr51683251cf.50.1797551263829;
+        Thu, 17 Dec 2026 15:47:43 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-41-210-122.compute-1.amazonaws.com. [3.41.210.122])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd83f4sm57003481cf.1.2026.12.17.15.47.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 15:47:42 -0800 (PST)
+Message-Id: <pull.2360.git.1797551262279.gitgitgadget@gmail.com>
+From: "Brett Wilson via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Thu, 17 Dec 2026 23:47:42 +0000
+Subject: [PATCH] diff-lib: fix sparse-index dir/file conflicts
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,41 +94,82 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Brett Wilson <brettw@openai.com>,
+    Brett Wilson <brettw@openai.com>
 
-Patrick Steinhardt <ps@pks.im> writes:
+From: Brett Wilson <brettw@openai.com>
 
-> On Thu, Dec 17, 2026 at 08:51:43AM +0000, Orgad Shaneh wrote:
->> Changes since v3:
->> 
->> * Renamed check_child1_tag to child1_tag_matches_testrepo.
->> 
->> * fetch.pruneTags in config/fetch.adoc said it keeps a 1=1 mapping to
->>   upstream refs. Added a sentence that changed tags still need
->>   --force.
->
-> Please make sure to also respond to review feedback individually before
-> you send out the next version. You may refer to MyFirstContribution.adoc
-> in the section "Responding to Reviews", where this is documented.
->
-> Patrick
+When a tree contains a file where the sparse index has a directory,
+unpack_trees() can pass both entries to oneway_diff(). Treating the
+pair as a modification trips the assertion in show_modified() that
+both entries agree on whether they are sparse directories.
 
-Not just "respond", but these older iterations must be concluded by a
-discussion between the author and the reviewers to achieve a shared
-understanding on what the final iteration should look like, before a new
-iteration is sent.
+Process the file as a deletion and the sparse directory as an
+addition. This lets each path go through its own pathspec check and
+uses the existing logic to show additions for the individual files.
 
-If reviewers were giving prompts to authors who are acting as their
-agents to change this and that, it might be OK to just give a next
-iteration.
+An alternative would be to change compare_entry() to avoid pairing these
+entries in the first place. But other callbacks like twoway_merge()
+explicitly handle these pairs to resolve dir/file conflicts during
+checkout.
 
-But that is not how humans work. These days too many people and AI
-agents are more eager than honoring such a simple and basic way of
-working together.
+Signed-off-by: Brett Wilson <brettw@openai.com>
+---
+    diff-lib: fix sparse-index dir/file conflicts
 
-Thanks for the reminder.  It seems that we should stress it by repeating
-it any time we see such a reroll without conversation.
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2360%2Fopenai%2Fbw%2Fdiff-sparse-directory-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2360/openai/bw/diff-sparse-directory-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2360
 
+ diff-lib.c                               | 16 ++++++++++++++++
+ t/t1092-sparse-checkout-compatibility.sh |  5 +++++
+ 2 files changed, 21 insertions(+)
 
+diff --git a/diff-lib.c b/diff-lib.c
+index b644154397..647c701658 100644
+--- a/diff-lib.c
++++ b/diff-lib.c
+@@ -535,6 +535,22 @@ static int oneway_diff(const struct cache_entry * const *src,
+ 	if (!idx && !tree)
+ 		BUG("oneway_diff with neither idx nor tree");
+ 
++	/*
++	 * Unpack-trees can pair a file in the tree with a sparse directory
++	 * in the index. Diff the two paths separately so each gets its own
++	 * pathspec check and the directory is shown as individual additions.
++	 *
++	 * Note that in the reverse case (dir in tree), unpack_trees() already
++	 * handles the conflict via df_conflict_entry.
++	 */
++	if (idx && tree && S_ISSPARSEDIR(idx->ce_mode) &&
++	    !S_ISSPARSEDIR(tree->ce_mode)) {
++		const struct cache_entry *deleted[] = { NULL, tree };
++		if (oneway_diff(deleted, o))
++			return -1;
++		tree = NULL;
++	}
++
+ 	if (revs->diffopt.prefix &&
+ 	    strncmp((idx ? idx : tree)->name, revs->diffopt.prefix,
+ 		    revs->diffopt.prefix_length))
+diff --git a/t/t1092-sparse-checkout-compatibility.sh b/t/t1092-sparse-checkout-compatibility.sh
+index 5d81ec54c2..b5f83ebd33 100755
+--- a/t/t1092-sparse-checkout-compatibility.sh
++++ b/t/t1092-sparse-checkout-compatibility.sh
+@@ -638,6 +638,11 @@ test_expect_success 'diff with renames and conflicts' '
+ test_expect_success 'diff with directory/file conflicts' '
+ 	init_repos &&
+ 
++	# Compare a file in the tree with a sparse directory in the index.
++	test_all_match git diff df-conflict-1 &&
++	test_all_match git diff --cached df-conflict-2 &&
++	test_all_match git diff df-conflict-1 -- ":(exclude)folder1/" &&
++
+ 	for branch in rename-out-to-out \
+ 		      rename-out-to-in \
+ 		      rename-in-to-out \
 
-
+base-commit: effcdde351a5f37d13f21ce6d2af9c61f156cfe6
+-- 
+gitgitgadget
