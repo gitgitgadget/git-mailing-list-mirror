@@ -1,122 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520985;
-	b=1YNCUPfyZuQ3at5Ci5Xd4TChscGXs6iz7ZtZAzcI20Q8ZlL2uKg8e7DJt3Khcf2NdZuz
-	 fvp+6a9jk5axAPgMmSw+K1PskxcWyoRZJrWskAb1ihpfScGWp/pfmtsZ/D0JkyeSpAYbF
-	 AEyoM+GxprDeFM+xKfcBer0E+ONdowZzI4yyVezuOq/ATx6ZW9afCKxZZZEfrfSO+OMrm
-	 +neLLWGoVukiWal7lVofMgUSiUF07v8ULc6+NelEzX3z6KnZ3glu2W8MxZMo6Cb+QXPYj
-	 Y9D/jEuyPAqJFR3lh3vlqSAy6VoXashgqKzStQsOUSc1fJKyKlGhBQ9RdKx54cwHj5g==
+	t=1797521672;
+	b=BpMGIXEDqLTCkx6IvNGzsYv0aBu5KlBVuBg2mmSPiRZLN4VcbPIiKO7/JD+Lc6lb7+Y4
+	 XhZy9Ul73hdB/fbetpuKMivomiB2+ccdWqIDQfWOWqVPAKPIHS/LHuun8U/2voE9Iifcw
+	 /mGkaI6P77nmg+a89gZtII6q1J5Z3zQ6UlNckTYkuUj3NfpWpGBh1eLSM/L3sfoWbXTT3
+	 R2qBFNVMeXTLdG8KeRh7817NE4dZek+NtOPvqZ/VyD8CEHog8YwaHTRARl1YP7ONylrWG
+	 RZ4J4s+fdcqcqI9h6FYxCTqvzHjts09NR8kOretpjTwaJ9Go6EPg0cg6fwo6NmgJPRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520985;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=;
-	b=fsKi88bco6pPRFE8mReAAdcxGGOPG/c7IECXqwR3JPlwKLZslkM8rVFkM8roUb9+099E
-	 NjeIW96xBwk3XGhx7Tu2O6PDtAIJJW+hOKrNX1EjMY8b6hS3BdJgfw6m5u4VIEiE2UQV2
-	 bQrbcCX0DMjnk4PJP1c7DeMOEyAwhtCAZlztuBNto7yTjEFd64nNAoWWRDmk5y6OZMAkS
-	 RPR+djZzS+0XXa3M/ccpIAaQ3dqjk7JlceS1oplqVPyiV0sc+/KXPazPIGhBTzRGimz+q
-	 gI8cNZnQq0vxtO/KiYTo+w8ZzyCLPuQG2SnMEcfKBIg+voHbce2DLE87n3EjXqYViHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521672;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=Sfjmcg/PLytKUA1Ix/8diG+cOK8VMlFVpZUbxj5eFM4=;
+	b=znw8lRTXKO2mxADoSCZ6w+nJfNpDreLusRyJ3heXcc0/frzW4uL5hqPssI0ZokvdR9ON
+	 S4sYI2SPDz5nGz7/tXG7ZqlQotqNe2RY2DT/ekZ9xeIY8emr+tcunGTEnAwQyA61B11Up
+	 OCpgLujxeeRf81cbgf7+95jPhNKxRoBScA7KhYJBFCPCV8MGl3vAcElIsXbtbnBKfjXER
+	 Egy21kzXwZNIb/DfCW39r/g7RqyPlmC9wQDL+yJ4q3zxUSH71l1CDaGTb3BKR/C8xFflM
+	 v9atk58Slb2Wsm9WyNpExQevpc9jUWPTIQfe4cTbcsRI32TlnpLM/Pfr0kUVlwGiElw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=CmaB0OYP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UzBEbWU0;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxizUbc6;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18D5606A31D
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:23:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165E2606A32D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=CmaB0OYP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UzBEbWU0
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id E33747A0113
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 10:23:03 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 10:23:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520983;
-	 x=1797607383; bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=; b=
-	CmaB0OYPF59B9dvPycaRCaJVhAbfZQ+MxAonM5wFLhTRGAdPGNIMHzKIkxhq4La/
-	Ru7Vixq6qpeMQH2p8hw+YyOxNT23GOSPHbWAWe/kjcP1sPPQRl49gDtjJ8saf99w
-	w9i62eEDn46gDryqNbGI0+m5PUXCW+LefDWRByS2z/esQ4BhXvBK7w7uNDkKqa3d
-	Kb8JDDObhS/hrBL6PbBOSWXyc7Mehkn6tFReF3/RHvdojwIZA+KrKuvOiW50XCFV
-	1aPc6Zdgy9xz2SMN1zyGhvyjzuXCEJbHvHk9eUp/dHP+sfVU14fxuBb7Dlja5bup
-	1I+kE08t8KG5PDsowJ6kWQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520983; x=
-	1797607383; bh=Vxo8pIB46dGJSuk7vB7TkbK+J/zL1pHevtuD8uJkw3w=; b=U
-	zBEbWU0mV/NPmTKDG9XO0yZj10FfoCtEBClgbLaSSeUcdKAHss3ns8wKoHnW4WTj
-	drRgOnXQo4iPbbkgOAQWTpCWv+Z6QI6vw4ANlOTIYE+cz4qa2ZiYpGanI760UFQv
-	pM1nV7QK+rifdOEJ3WOuimTuccz2LW3g1y9oEHQl5788BAqYMoIcXU4Xh9kSHgY/
-	RGOxTDbev5utN+Id5uKwecTpIfFh+BMyI5uicc3RciSPElXpz5CzPQBrBBqtx9u3
-	A4qfnoJReCDI7UTEoLOqdubuYZOphbJv0RJxco17W28W31RTCT0F2UJoGH2Vg4Ui
-	uyy44A8duFQUveYM3Ftew==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797520983; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:fxqcwSI11wKMBz9TdFTN1PXDndCKL7cVkokHkFeAzBHDViJ
-	cE++Xmh4DBM5d2hUuWWAzwCNmS/lbUqxNZrnY5huqZHjo/dpaZLP+JmgoW6PQcW/
-	/R8qVerl01SVwgmuKyPKtnRWYmiC/s+OT/3kuQQSgY7xEPjXSYTpN+Xswfx7U4BL
-	x2DabVil3XqA92wG8PjwdAvQebII2kIKxKzqREtiVT0hE7H4vsEPZXkBYPGm6mof
-	ADZ2tCM6ZfOuHCuqv0QjA6oiQZLwh+FOyMFaKpmDMtpB3x5yI4VQ+Jb1uzF2LLLq
-	Uiy9KFrRF9U2Qhj7LnPQY5HOA5XWnn7wqO9117Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ROLGQfWxpMEy3kShEAMTKAuFRDZMpNzBepuX3V6bSjY=:+T4dPfpbqjO+1ytJtjf8OKQPIwNL31JX2KlVJFKHHM0=;
-X-ME-Sender: <xms:V_4ja8uG_5EOa-mf02rNcQLoQXy2GiNG8a7K83pXI_v2sGsVLZB3pw>
-    <xme:V_4ja_dlnuJl40OQhNGsOV3Aqmm6V76mHXz-4P6r7YeSQzJOS817elJIc-ziRm_cT
-    sGMZXCx4Z0a1qmx6LXp7lCuN4JMjRvQzgA6H5diQwthxu0y7ufdxQ>
-X-ME-Received: <xmr:V_4ja1ZKCjN_4mARs6-_fAMqm-BN8NqMTy-L-j-U8OsEiD38D8IamVLA-8D4zFDNR5gcB8Y>
-X-ME-Proxy-Cause: dmFkZTFsA9FlxKLv4DbKjIaOUxpQCJbRxlpSXDkK7eHR20cInAVw2oZyRXVu5MXpfV2EGm
-    Qnunv7OVs4+IwU/B8iXP0gBMBCmTh2Kg/YMuEB4rS+7nHDSDC0pt0bRlbOQ6fWIPKZuFqv
-    wtOlesI9qobeeeF7mKn8UMV7/ur721T2uJKazotKbCinzc4GbOSf31QAiCadMRs1Nuwo0C
-    lIVB8S6U9n/y9MKVL/hSXXpBA1SkzFU1eWVBgXlrlToR8apvfZ2tw1TkaG9WHHewW+3pB0
-    pexiDF7m47hlP09q/Gl0o/xs1M/FkdZH55nhcHS/cku8ehVi8GyJKbrxEZR2JqPCbKzIkI
-    WKNSek6JeZydFA9m2d9UDiLQ/h0uw1XGizf1TDlyT8IvonwirHViZs8qD7fu/AoOVG4lIN
-    jExTi4svlCR5YJ2+IVb/i1z8llSbMSY1C/83cHDCf+rI5oA0vCPg5rlxwK10vIPfVaQaCM
-    12xult73DaUXtvAU4GvHw7aNCeM4UVOliJLuaDiX+NqbqiUHHy3AgXJJ96USjBPj+JnyKL
-    H5rnIfqxZ2n1FXbxQVxnxgV2IUmhhUgHPsdWyk6Z2QvxpsD2LKAmVf/D01rVaDubI6cAMu
-    YC/vqhxz+FQqWQztCTELCBskGZSKxlGLPmueYeJcTIms2Wje5o7eclhuV8wQ
-X-ME-Proxy: <xmx:V_4ja6UzTT39JCv69YCfG_VdTvv0MnQN5hy0eJ_TGsAFGabiWzn3MA>
-    <xmx:V_4ja_i4JxJ8R6SXpdym4I2Rhs5v78B56epVVOsFog8CRBiUU_2W6Q>
-    <xmx:V_4jawV9UJ0_xfeoHIw_OtwzkxTIBXkanhb2cH35fhEqrWjpOFygOg>
-    <xmx:V_4ja-NryL1QWaLFFj1CTj1MRkqKmN1Hc5pTYWQ_0haA1dgC1-XLUg>
-    <xmx:V_4ja4HWjiY2TzhPmB1LCFxGXLwyqeHhh5E_cV54KptmK-q5K8gApT7Q>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 10:23:02 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 1b91dc6b (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 17 Dec 2026 15:23:01 +0000 (UTC)
-Date: Thu, 17 Dec 2026 16:22:57 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: =?utf-8?B?UmVuw6k=?= Scharfe <l.s.r@web.de>
-Cc: Git List <git@vger.kernel.org>
-Subject: Re: [PATCH] archive: separate --no-add-file and --no-add-virtual-file
-Message-ID: <ayP-UZy8JfErKHVb@pks.im>
-References: <25761d5e-b8ac-404b-9c50-763595c17522@web.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxizUbc6
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-864d8135184so471479a34.2
+        for <git@vger.kernel.org>; Thu, 17 Dec 2026 07:34:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521671; x=1798126471; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Sfjmcg/PLytKUA1Ix/8diG+cOK8VMlFVpZUbxj5eFM4=;
+        b=xxizUbc6Ld8EOlfxQv/Ci6EF9RgCXsp4IXplv9cJwTw8NOVBxk1zRgaiWzDmGebqy8
+         MhKp2PQd1+2J87dMXhm2kcrXVvVVx7KOXn9aH3pXfATkW/9Fo6gKJ/wu4tqJgepQJYbv
+         qvQzF/A4lBDoMKGZVeAVNRQBZGOIwpFo9uOwVG/0nuRr2PxJMAFQvvHLGCdqmP1CIKbI
+         D+B2MBv0lfM4hNUd+kWvPLTJNIzWedu3UqGZwbuxdt7aN6VVGflDbOjvzXcQI7n+hrMU
+         h0KcDUH6W22K+aNTddwNidAZEWEoQKh9cwhgXd5A1vIAYzkTj4kaJ1nqBM/hyRkbAHwx
+         e4YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521671; x=1798126471;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sfjmcg/PLytKUA1Ix/8diG+cOK8VMlFVpZUbxj5eFM4=;
+        b=iPFneIF/X8F6SBvJa3lXsYbhiHzkViKejJLGkeKt1UNfQJe65M99+sJixaczX2bOgP
+         iPkD3w989NqOJlWOqzrt7J93mwgxw7DvR1XsrTb5TS4pjld5u5yyzy8No+Y3Nk1lx9oC
+         AxniGCk0nOUsICSzQ5YLYrjV9bc4mB1md21yjefvKiY49vnjA2r3ZXpDpq9XHlPitxAa
+         xUys0J0trkdDjBTY6R0JIxuPV/j6ilJrHEWGA59dXHlp758U+wK+r+3MsBwto2hbuphU
+         lSWZDHMUFOglmwYwgG7qcNEdXIFsKBUvJ3pscDVDPzWGlPXGBQ8zAunOG8lwxbKAC/UC
+         Kwxw==
+X-Gm-Message-State: AB4q+uH54bpcbCJVVEcc6gk12lCNvZ8PEJrG76ttf4IjdWQxt/G+W+gF
+	M7aO78axa3oZBQ1/Dp+NjWBfnoVf9D2lY3jtnaqxRjzSO9+xTsqOdUP5
+X-Gm-Gg: AZFdTZfcaKQDf+Dm8PR/3ah+n1jv5Yym05kKj1i7aQNrUfTIg1SexNg4JP9bUHJElQK
+	IBqwvOVu5UcSqYBgeGhfVwzwxwbmcCmFZNApVksf6Xoy5YoAQrsL+KHGzzkBdVnTxz7hD9EG3X0
+	ChnG2Jmphj7mjEKqjoA+Z9sEZBgNLLFc/Ed3/tizvI2QWyuG/h/Z7/OagHQ7Vbi3mtHKJ6g0sBn
+	Elhc9HJMiGRPrm79zHi4qjYVF8oTsGDykB1wkzEsdHvm9lIJoeHCA0rfO6ztP58RPhptqnNitya
+	oa1ubAIdQsENZ0MeVJQj3XfnGLr5cFeKhlPuwI5ypLcSI37gV063ANv2UPKsZRVTFl3iGlTXRdF
+	XmqImKWYBdnRJQdeunoyVSsIMOazDmsDJwmEjCmiUN11n7WevD/YEG4Heqz2UmDw8VUNVpy5orh
+	Z843dkNXmIGXSgOKNbyx7I/U2QpKQAHVEzkQlQT9DuTC+PU7g/2yFmSyYx5Q3F8kp8vRy++Xthm
+	lv4N0hp+4E9cRDTJIIsUdO81fk+JF/I64Dg58mxKUbr
+X-Received: by 2002:a05:6830:2e10:b0:866:13c6:1fb3 with SMTP id 46e09a7af769-8663041e788mr1540294a34.17.1797521670877;
+        Thu, 17 Dec 2026 07:34:30 -0800 (PST)
+Received: from [127.0.0.1] ([20.84.151.162])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm5972287a34.0.2026.12.17.07.34.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:34:30 -0800 (PST)
+Message-Id: <pull.2225.v4.git.1797521669.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2225.git.1789269613.gitgitgadget@gmail.com>
+References: <pull.2225.git.1789269613.gitgitgadget@gmail.com>
+From: "Yoichi NAKAYAMA via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Thu, 17 Dec 2026 15:34:24 +0000
+Subject: [PATCH v4 0/5] worktree repair: avoid breaking unrelated .git file and gitdir
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,121 +95,133 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <25761d5e-b8ac-404b-9c50-763595c17522@web.de>
+To: git@vger.kernel.org
+Cc: Eric Sunshine <sunshine@sunshineco.com>,
+    Caleb White <cdwhite3@pm.me>,
+    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
+    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
 
-On Sun, Nov 22, 2026 at 12:59:40PM +0100, René Scharfe wrote:
-> The options --add-file and --add-virtual-file of git archive add
-> different types of files.
+git worktree repair does not sufficiently validate the cross-references
+between a linked working tree and its administrative data before repairing
+them. This can cause the repair to modify the wrong .git file or gitdir in
+certain situations.
 
-Right. I had to look this up because the commit message didn't mention
-it, but it seems like "--add-file=" adds an untracked file that exists
-in the filesystem, whereas "--add-virtual-file=" adds a file at a
-specific path with the provided string.
+This patch series addresses these issues by validating the worktree ID and
+the inferred gitdir path before modifying the cross-references.
 
-> They register them in the same string-list
-> variable though.  Their negative forms clear the whole shared list,
-> which is surprising.  Make them remove only the entries added by their
-> respective positive form instead.
+I have rebased this series onto Git 2.98-rc2 and made a few refinements
+after another self-review. Could someone please take another look?
 
-So the issue is that "git archive --add-virtual-file=foo:bar
---add-file=baz --no-add-file" would also clear "foo:bar"? That's indeed
-not the most straight-forward behaviour.
 
-Taking a step back though, isn't it already surprising that
-"--no-add-file" and "--no-add-virtual-file" even work at all? That
-behaviour certainly doesn't seem to be documented anywhere, so maybe a
-simpler fix would be to disallow the negative form altogether?
+Changes in v4
+=============
 
-We do have a handful of tests exercising the current behaviour, but that
-may not be good enough of a reason by itself.
+ * Rebased onto Git 2.98-rc2.
+ * Simplified the comment for infer_backlink() to describe what the function
+   actually does.
+ * Consolidated the error handling when no backlink can be inferred, while
+   preserving the existing error conditions and distinct error messages.
+ * Simplified the explanation of why the inferred backlink takes precedence
+   over the backlink from the .git file.
 
-> diff --git a/archive.c b/archive.c
-> index 59790be986..33bd2c3d5c 100644
-> --- a/archive.c
-> +++ b/archive.c
-> @@ -559,6 +559,14 @@ static void extra_file_info_clear(void *util, const char *str UNUSED)
->  	free(info);
->  }
->  
-> +static int keep_file(struct string_list_item *item, void *cb_data)
-> +{
-> +	struct extra_file_info *info = item->util;
-> +	bool is_regular_file = !info->content;
-> +	bool keep_regular_file = !!cb_data;
-> +	return is_regular_file == keep_regular_file;
-> +}
-> +
->  static int add_file_cb(const struct option *opt, const char *arg, int unset)
->  {
->  	struct archiver_args *args = opt->value;
-> @@ -569,8 +577,10 @@ static int add_file_cb(const struct option *opt, const char *arg, int unset)
->  	struct extra_file_info *info;
->  
->  	if (unset) {
-> -		string_list_clear_func(&args->extra_files,
-> -				       extra_file_info_clear);
-> +		bool keep_regular_file = !!strcmp(opt->long_name, "add-file");
-> +		filter_string_list_func(&args->extra_files,
-> +					extra_file_info_clear, keep_file,
-> +					keep_regular_file ? (void *)1 : NULL);
->  		return 0;
->  	}
->  
+The first four commits are unchanged.
 
-The implementation looks easy enough though.
+Yoichi NAKAYAMA (5):
+  worktree repair: align .git file handling with repair_gitfile()
+  worktree repair: centralize inferred backlink selection
+  worktree repair: use read_gitfile_raw() in infer_backlink()
+  worktree repair: reduce .git file reads
+  worktree repair: avoid breaking unrelated .git file and gitdir
 
-> diff --git a/string-list.c b/string-list.c
-> index d260b873c8..b469ba9576 100644
-> --- a/string-list.c
-> +++ b/string-list.c
-> @@ -151,6 +151,24 @@ void filter_string_list(struct string_list *list, int free_util,
->  	list->nr = dst;
->  }
->  
-> +void filter_string_list_func(struct string_list *list,
-> +			     string_list_clear_func_t clearfunc,
-> +			     string_list_each_func_t want, void *cb_data)
-> +{
-> +	size_t dst = 0;
-> +	for (size_t src = 0; src < list->nr; src++) {
-> +		if (want(&list->items[src], cb_data)) {
-> +			list->items[dst++] = list->items[src];
-> +		} else {
-> +			clearfunc(list->items[src].util,
-> +				  list->items[src].string);
-> +			if (list->strdup_strings)
-> +				free(list->items[src].string);
+ t/t2406-worktree-repair.sh |  57 +++++++++++--
+ worktree.c                 | 160 ++++++++++++++++++++++---------------
+ 2 files changed, 148 insertions(+), 69 deletions(-)
 
-Should we also zero out `list->items[src]` so that it doesn't retain the
-dangling pointer?
 
-> diff --git a/string-list.h b/string-list.h
-> index b86ee7c099..b08282b78f 100644
-> --- a/string-list.h
-> +++ b/string-list.h
-> @@ -134,6 +134,16 @@ typedef void (*string_list_clear_func_t)(void *p, const char *str);
->  /** Call a custom clear function on each util pointer */
->  void string_list_clear_func(struct string_list *list, string_list_clear_func_t clearfunc);
->  
-> +/**
-> + * Apply `want` to each item in `list`, retaining only the ones for which
-> + * the function returns true.  Call `clearfunc` on the util members of
-> + * any items that have to be deleted.  Preserve the order of the items
-> + * that are retained.
-> + */
-> +void filter_string_list_func(struct string_list *list,
-> +			     string_list_clear_func_t clearfunc,
-> +			     string_list_each_func_t want, void *cb_data);
-> +
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2225%2Fyoichi%2Fworktree-repair-keep-unrelated-gitfile-v4
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2225/yoichi/worktree-repair-keep-unrelated-gitfile-v4
+Pull-Request: https://github.com/gitgitgadget/git/pull/2225
 
-Given our naming best practices, this should probably be called
-`string_list_filter_func()` instead. I know that the other function that
-doesn't take a function is misnamed, too. But I think we should not make
-the situation worse.
+Range-diff vs v3:
 
-Thanks!
+ 1:  e336afa029 = 1:  c234a53ab0 worktree repair: align .git file handling with repair_gitfile()
+ 2:  86021f31af = 2:  5c2bcc2cfb worktree repair: centralize inferred backlink selection
+ 3:  7087e829bb = 3:  273103386c worktree repair: use read_gitfile_raw() in infer_backlink()
+ 4:  e35285a4ea = 4:  08dd4a70de worktree repair: reduce .git file reads
+ 5:  f1d5c7b5f7 ! 5:  39b747bd81 worktree repair: avoid breaking unrelated .git file and gitdir
+     @@ worktree.c: done:
+       }
+       
+       static void repair_noop(int iserr UNUSED,
+     +@@ worktree.c: static int is_main_worktree_path(struct repository *repo, const char *path)
+     + }
+     + 
+     + /*
+     +- * If both the main worktree and linked worktree have been moved, then the
+     +- * gitfile /path/to/worktree/.git won't point into the repository, thus we
+     +- * won't know which <repo>/worktrees/<id>/gitdir to repair. However, we may
+     +- * be able to infer the gitdir by manually reading /path/to/worktree/.git,
+     +- * extracting the <id>, and checking if <repo>/worktrees/<id> exists.
+     ++ * Try to infer the backlink by extracting the worktree ID from
+     ++ * the .git file and checking whether the corresponding worktree's
+     ++ * Git directory exists in this repository.
+     +  *
+     +  * Returns -1 on failure and strbuf.len on success.
+     +  */
+      @@ worktree.c: static ssize_t infer_backlink(struct repository *repo,
+       			      const char *dotgit_contents,
+       			      struct strbuf *inferred)
+     @@ worktree.c: static ssize_t infer_backlink(struct repository *repo,
+       }
+       
+      @@ worktree.c: void repair_worktree_at_path(struct repository *repo,
+     + 		strbuf_realpath_forgiving(&backlink, backlink.buf, 0);
+     + 	}
+     + 
+     +-	if (!is_git_directory(backlink.buf) && !inferred_backlink.len) {
+     ++	if (!inferred_backlink.len) {
+     + 		fn(1, dotgit.buf,
+     ++		   is_git_directory(backlink.buf) ?
+     ++		   _("unable to locate repository; .git file is not for a linked worktree") :
+     + 		   _("unable to locate repository; .git file does not reference a repository"),
+       		   cb_data);
+       		goto done;
+       	}
+     -+	if (!inferred_backlink.len) {
+     -+		fn(1, dotgit.buf,
+     -+		   _("unable to locate repository; .git file is not for a linked worktree"),
+     -+		   cb_data);
+     -+		goto done;
+     -+	}
+       
+       	/*
+     - 	 * If we got this far, either the worktree's .git file pointed at a
+     -@@ worktree.c: void repair_worktree_at_path(struct repository *repo,
+     - 	 * in the *original* repository, not in the "copy" repository).
+     - 	 * Therefore, we prioritize inferred_backlink over backlink.
+     +-	 * If we got this far, either the worktree's .git file pointed at a
+     +-	 * valid repository (i.e. is_git_directory() returned true) or
+     +-	 * the .git file did not point at a repository but we were able to
+     +-	 * infer a suitable new value for the .git file by locating a
+     +-	 * .git/worktrees/<id> in *this* repository corresponding to the <id>
+     +-	 * recorded in the worktree's .git file.
+     +-	 *
+     +-	 * Even if the worktree's .git file pointed at a valid repository,
+     +-	 * it doesn't always mean that the backlink is correct. For example,
+     +-	 * the user might have *copied* the main and linked worktrees to a
+     +-	 * new location as a unit rather than *moving* them (the copied
+     +-	 * worktree's .git file actually points at the .git/worktrees/<id>
+     +-	 * in the *original* repository, not in the "copy" repository).
+     +-	 * Therefore, we prioritize inferred_backlink over backlink.
+     ++	 * Even if the worktree's .git file points to a valid repository,
+     ++	 * the backlink may still be wrong. For example, when the main
+     ++	 * and linked worktrees are copied together, the copied worktree's
+     ++	 * .git file still points to the original repository. Therefore,
+     ++	 * prefer inferred_backlink over backlink.
+       	 */
+      -	if (inferred_backlink.len && fspathcmp(backlink.buf, inferred_backlink.buf))
+      +	if (fspathcmp(backlink.buf, inferred_backlink.buf))
 
-Patrick
+-- 
+gitgitgadget
