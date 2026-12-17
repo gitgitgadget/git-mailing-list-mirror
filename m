@@ -1,51 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525165;
-	b=ZYZYPmJbR9JOgXkN+XmzXc0kb3RmwrhEUG6Eq45D3YIktRkBlge6Bf3pI3V653tcGD9+
-	 IAf1+OT46iScP/Z/dMpm/CLGXcFeG8fGXPbS6bM/i1H8Pcj/HHg66FljECDxqu049294i
-	 gbIp3EJJg6jg+vmHVLTy+fgSB+B6Zi6n0vn1BCEHe37R4XPDpUzcE29st5RJVrv5XrPCx
-	 +889Y9JLsLR7B+564YGqmt8uulDqdUykP6M37Crr6CaJb6Tz8VIxhV4uOTB+v6o5tMUq1
-	 UgQ0iXt8auaKdPENx+bkkyCDBpzUMjDMNDwgeAqdjTiIp01zrD1UbtUwekz6BV5BPYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525165;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-MIME-Autoconverted;
-	bh=zi8QpFhjazw5bzKm0LbETpToc7bq4LahadwvWVQDFCc=;
-	b=A2EH6EEiEamk8jVBwDL9KVvhA953rlthxoMf4Z1Mn1rbKfuszKuijRkQErJP7pqOdY47
-	 8TOtXGDp4p2iLGQKaaPUIwnPcO1VFge1EE+FenluBkL4sBVlXOsWbKn7LO7VakjG1pwsY
-	 gNDcR+PGDe3ASCzxKxxfR1v6RyDIFdj0kjBUwAjRVZxieRKQe9QCCwsUd8kb+8w1FE8vI
-	 DsGY15YjCcY7E6nW/4pWjCAx+nGi+3qL7G9luOG25Z1rez5yeMelyIV1XFuIXJXiFwbmg
-	 pj+MrhiXcmBvelDgcG25K1nA8IXhYtnMXn66f/DLTBFXeFssPwzA9X81UXIckIU1TLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=malon.dev;
-	spf=pass smtp.mailfrom=malon.dev;
-	dkim=pass header.d=malon.dev header.i=@malon.dev header.a=rsa-sha256 header.s=purelymail3 header.b="LWFiCdJ/";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=qLR2oxnD;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527256;
+	b=G+b3TobGT22J8x5lmKy4CrGXPRVuTaH7u1thZgT5o6AWbKRJPAphERO1owSV1QwK/Y09
+	 +hcKiBnOPud6lJxpKeZiIZnmF9QSv+nuRZlVb1k8KVCDL96WvEHXu+Uhg0ABLhpf7tIR0
+	 dcajqRObYRk7dBkFkQq9kph53c+KKHSY4oKefTRe0RXSlxD0Opth5tR+C7OOgGYRpIzl9
+	 2Y1j6fYRlyfr/Yg/xCD/m82R8/bOp51i2kG2YdVXWlEEgBPQczBZYTB15Qqd+65TQUybS
+	 mTfc7jFJ0S06frI553Mzry6qzE8+KBGhEfTuKTuz34dxCsd0rT0w5Y+3lqQA5poWVpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
+	b=j/1DGMNrw2jFj0uloBqoZsGdiEu6sBmNVf22eczFvBkzunlnikylx19Pdep75mP3JsBv
+	 URKAJ2S9tnGy/mZYFyZqZms+YjU8KTxeUH+ttjr9z3oBHk7MgvB4T/8S4cDs3oikVJrXD
+	 4p6EvL0Z1OHR1Oi3wDMu7QobwQv6YxTrJxzTj8hCtTi7wsH4F6lIJVL7PtgVwZjivex94
+	 bWudHFWeeuO+2orFOML5kc7lZ8qJc11mD/LfSbJ4KYLEMOJR7Z91lTLNkS+NaCJaNvLST
+	 lA6K5M5cMzNvaHLos+fVJlCSZ0+f4TBsXQeIYie89DxJJCJRUwg18fScad8DdC3wtfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llRVNRZv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22747606A31D
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 16:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22747606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=malon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=malon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9473606A339
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 17:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9473606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=malon.dev header.i=@malon.dev header.a=rsa-sha256 header.s=purelymail3 header.b=LWFiCdJ/;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=qLR2oxnD
-DKIM-Signature: a=rsa-sha256; b=LWFiCdJ/ASrUZtgaTH2BQCl8Hfj00QDT7HLWd99xPjzmUIk6w4+be7nRJGiGJVGITTz9ScLDCaz1pO2YZR+lpH9T6iJd37ocSwtqirIF6rOhy1BvmzpXTLAAmR1dDHHOUS0PJ9MvXFqLiYbS/NbiFigkOrzfsMpMJp+l9PPkTeG41tSmxEph4L+NspjczYFCSvOkTasIv0+/F1V7VBXuy5Ej/3WHzJ+vhl+TEmIANowJSWWLstOiaVHx5awn0gszwgSgXuA7RmcqEGPzMUXHHsAre3C33Iz5AYkiWM5ipV7o7M8i2IrxmRQOt3U92T/QV/ie5vd1cpbvNw4p1nxiLg==; s=purelymail3; d=malon.dev; v=1; bh=0Looe4v2XDwnGZp8xJyVwOCdjwL/Zphg9byygICI+Mg=; h=Received:Message-ID:Date:Subject:To:From;
-DKIM-Signature: a=rsa-sha256; b=qLR2oxnD0F9qQdOIFJfrslirjPAWBYxnJyF/ZYlavZ9l8sZrpLCqUJ7kfCFfi+g2RBWWwrvm6lqC+a9pfPdjVMPT2vXy6iq1zUX5vkAPDAEsHCnD0LaG5qIhGvptxZhdCuggYpdpbqccQBtFt+rAJjXg14qL1qA8Dqp+fv7drRTF+5dGxVmrPbvG2qQHIwZhxoRVBPKVih0GRfpNDPNTZfX5jbwef4ks15svqKuyx1alu0CwoMIq9pLRnS2DPXsletxn4AVlXzXMSL6Uq68W/SAYNgeNVtm96fx9Nko3G9gABrw7xHOSQoT4Tad7AHv9ds26vXDb35aR1xdgZ5GNQQ==; s=purelymail3; d=purelymail.com; v=1; bh=0Looe4v2XDwnGZp8xJyVwOCdjwL/Zphg9byygICI+Mg=; h=Feedback-ID:Received:Message-ID:Date:Subject:To:From;
-Feedback-ID: 599969:32685:null:purelymail
-X-Pm-Original-To: git@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1976869512;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 17 Dec 2026 16:32:41 +0000 (UTC)
-Message-ID: <bcd4ce6a-701f-4435-9391-c2dbd7d960e4@malon.dev>
-Date: Fri, 18 Dec 2026 00:32:35 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llRVNRZv
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ad5f20016so692406eaf.1
+        for <git@vger.kernel.org>; Thu, 17 Dec 2026 09:07:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797527255; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EY4tmB7jF1+iUwlk0a335+Nl7s3qlPs+ZL4ZLiq9MBkZeQapoIiYQm0ByOgYQAnxTi
+         Srr/5c0PFTtFOi/I0DNDrCfvAeg9bnOcluRivBy6TRKfvBbcllmtUkhIL18tGytxRXQA
+         3QkSr5OqHHEbT6Nfp2Y/cjWlFvxfIDYDDmde/JcZHpCe7TnYuAM27R6ldGPFCM05dM8C
+         QaCuKdDyF9mhqMi3s2CeiXJz686bk2noE3tnaBUij4tRx9Pa1EqgaDr2O2UgXeZOW27B
+         Et+/99VFrHSXJcQsGIiHjOROzCqWdsu7wx6rH7wChcQPSOiwNpyrLy7/mTMtaVfU5hB7
+         72TQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=mjWpU/ioZQdX/nMgz4ovp/GgoPARf6fbGv+ZOkF9rjDpz4xwRIYsnb0bPW4bM1mN6e
+         C/iKeMFTyaUYkMcnOkH4ORoj4U0x+TvHENzFSm+PIv4Kz9VmILL3OMDB78QuM98aVLlS
+         1WBEfn4XuBbjnb7TQpUermK9jt5RiHwJwd7rK+ivCU4baxIe4nsoirEN8qlBM1zTi6zF
+         Zv7oW9+kE2fIneTaeIxX1w+s7U6EDX5LTOlgSvTGdkeZk0uADoOUeVyTA6XG8Y5QZfze
+         1Zzy3E3Veetlf4joB7iwwKsuRN299Z17v8oKow37WbumnojbiFFFNXl9JrCAhcS4cEd4
+         Dn2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527255; x=1798132055; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
+        b=llRVNRZvLa3qHhrZHBMcZe0Sy9QWNRtJLFtDsFI+2KtzihYCKYP8eykxHuMY43MOQk
+         tt/zipZbu6LrwPROQKVNlKiAMzG9Xix3gdKi9RxBLMHXGiGfE8OqP3JEoHVwx73ou5SL
+         tiSL1HQyjZXG/ShCCpmpq6ZRY57mK/jC/lzv7bWAIF05FJu++ABhiF/1Fk5/N56ayKvG
+         lqTS/TL8LcgY1EYxo3O+08Vg2l1puZ5BhLf+UwiEizm3qfJQLHO66H3/Ck5aqndWm1Nz
+         46hdUDqjrERcrvgsAsR16t5PcWeA5Z3jECN076eZ0O7R8bIYXmUhrHgB0R4vrKBWHy7R
+         WErw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527255; x=1798132055;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
+        b=bJ3Fy37vN8yD6j5WNwJZwDemv/X19p7lhLdRJUUi81SSHnGcQu9edlhd0UVI994EgU
+         fqBgjKHVdySai//FvyzgzQDc/tVLIAFXxfIEev/1s/oR20ZRcXI3KHiqGeeassliPVDm
+         JvAmUfMmkYbni1uOb8bsgUQqfrkdg9jhtpokMpNpWiLW1ThROPphtWyptOzyT43pfwAg
+         ZK1gl2+3zVMGKpg6xuuYjA3pXg5dQwJxEiGDoFc0DgWScLfvGEsI0YuxbifDJad6NSNM
+         qQp47MPjf0vD9tOdDQRWWUqOlof81Qht39QU/6A6lL+fa/gUUBFgZKl/h0CbHdNZ7UYy
+         dV4A==
+X-Gm-Message-State: AB4q+uGPs5Q9jkef8FiNJa8+X/4u0xj43ZQVSEnatYXgE5PQMIaNYwds
+	NbZCEbqr242w3aqhK1RnGF+D7g4GVodszqv2XRwx8a/bZiveAIJlV678VMDaI6+ASyXCRYQHZjs
+	CmlQu9/5Xho2lBGg6YVOb9Ksmcb5nTNRzpMR6
+X-Gm-Gg: AZFdTZcrAFTBKOw2xeHm0NFwnE7jy55aBpiRYIUmrfytuM4rwvpNPYJSgxQXMt5/yza
+	6JXZ5x477HsHcuK3k4HAaJsn9UuccZTRNUZPWmYDiwhQmXF47VPU4zNQ2jIM2p1mundiR8kBS8g
+	nN4UvWdQ7BCGG+6CN56b6FLSgHqe7Ol7HzfQ7ESsJ4bHEtw/qF9enseAHtpnHlRSw6nHtN+Ybfs
+	zFiJ4kKogGMKAjd2WHtBi9Zrhs2qS21KzmARwpzrsxio3zFYa5KQGWO5CPSP7pYDImsOnBlxdsc
+	g1bcroatfVsYmpDpRlgwFcBs+GmNvfTuarKjrVDlMIdPi0si1NVQsEFtckUGPsEL7txkvqWPX7B
+	qHXcVF/LNkEcl/3S+0xMMUS0NVg/0niBMwX5IH3rGuNm+20PXN40TDvRbLLCLXAVgYq11UPg+Ea
+	hz0zGlQSHrXW6JDM6MyR4EyFN1MYQ1D2RNOhi8HRkkmJD83VMEIxpaYffJeKCFDJzMc6QkwQ==
+X-Received: by 2002:a05:6820:1986:b0:71a:cf71:ead2 with SMTP id
+ 006d021491bc7-725d8136f04mr1540134eaf.42.1797527254680; Thu, 17 Dec 2026
+ 09:07:34 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -55,55 +100,27 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?Q?Re=3A_Google_Summer_of_Code_2026_project_enquiry_?=
- =?UTF-8?B?4oCTIEdpdA==?=
-To: kartikeyporwal1106@gmail.com, git@vger.kernel.org
-References: <CAGdiOZgyXy24EdM8upuDw920Q3=kiqqVXseyQzDuS7DiVXS6fA@mail.gmail.com>
-Content-Language: en-US
-From: Tian Yuchen <cat@malon.dev>
-In-Reply-To: <CAGdiOZgyXy24EdM8upuDw920Q3=kiqqVXseyQzDuS7DiVXS6fA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+From: Ritesh Pandit <riteshpandit1708@gmail.com>
+Date: Thu, 17 Dec 2026 22:37:23 +0530
+X-Gm-Features: Aa3M54qCp4oF1V_uQO_TI2riAckJXxXqxcpNA7RSnJAqVd3yLurhbzPYHMnUMMo
+Message-ID: <CAEMJv2oFo8-pAL+OTCtHjX3Dot_v0U9zedOxGJbW354TJonyZA@mail.gmail.com>
+Subject: [Newcomer] Microproject: avoid suppressing git's exit code in t6137
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 16/12/26 10:43 PM, kartikeyporwal1106@gmail.com wrote:
-> Hello Git team,
-> I am Kartikey Porwal, a student interested in contributing to Git
-> through Google Summer of Code 2026.
-> I am particularly interested in version control, dvcs, and I have been
-> reviewing the technologies listed for your projects, including shell
-> script, git, c language.
-> I saw that your project ideas are available at Ideas.
-> I will review the contributor guide at Guide and follow the
-> contribution process described there.
-> I noted that project discussions take place via Mailing list (Chat). I
-> will use that channel for project-specific questions.
-> If you have a project that would be a good fit for a new contributor,
-> I would appreciate any advice on an initial issue or preparation task.
-> I understand that participation and selection follow the official GSoC
-> process.
-> Thank you for your time.
-> Best regards,
-> Kartikey Porwal
-> Integrated B.Tech=E2=80=93M.Tech, Computer Science and Engineering (Cyber=
- Security)
-> National Forensic Science University
+Hi,
 
-Hi Kartikey,
+I'm Ritesh, and I'm new to contributing to Git. I'd like to take the
+"avoid suppressing git's exit code in test scripts" microproject for
+t/t6137-pathspec-wildcards-literal.sh.
 
-If you want to participate in GSoC, it's important to read through this=20
-page!
+The script has six places where the output of "git ls-files" or "git
+ls-tree" is piped into "sort", so a failure in git would go unnoticed.
+I plan to write git's output to a file first and sort that
+file instead, as in c6f44e1da5 (t9813: avoid using pipes).
 
-     https://git.github.io/
+I searched the archive and did not find anyone working on this file.
+Please let me know if someone already is.
 
-More specifically, why not try working on a Microproject?
-
-   https://git.github.io/SoC-2026-Microprojects/
-
-They=E2=80=99re relatively simple and straightforward, and also a great way=
- to=20
-get a feel for how the Git community works.
-
-Have fun!
-Regards, yuchen
+Thanks,
+Ritesh Pandit
