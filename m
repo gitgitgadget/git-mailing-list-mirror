@@ -1,111 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505040;
-	b=cLeEVdp/qFKYay9ANK9geuiSjK4UMdc4mNJF9+Bmf5r1R+uFlzpJKYVGAECbnaQvTu0W
-	 qoE0MJYHVX3DnhKg+D3iL01Mw5SPUYaHSSsJLRTviTmOy1CrMGwSj4eS47YDwAr1TNzN/
-	 LGLYhAjwED+tBjEjW+OU+G8tOYg2OM8/lc1Q7WzIXgoGllJzwtYTQptdF9RUmfWevSaFZ
-	 ZnHXxijkCB8V9tep0Wyz/pZslQGBlHip8I1f3M3OfYTSbzlsNIAdDp19OfXiIrdBtHsq7
-	 fiDn12nlLlXAYtxbv1mp4AMwVLaFsnYrLaITTy/p5+IRa5PoC88mk4uWNgBVoi2T1pg==
+	t=1797511179;
+	b=GGqs8lRQWXvdxAjyBat80X3J/bmrzPbDt3hZmsnnMuj4ITpGb7Lsd9IaDxzblZuiHJj9
+	 qY4FA4Rr3jpqbemfa3tUYyhT3YXQRxOFlTSji1Tz4G+wZtZ8qzSHriQiMoNYgaGC80Qu/
+	 25f4n2RPg4CYFEfvCclGjRItDQP1jY9vS/FVg+t31JKzyMBX89OSzA8eJ62az0TFKm9zI
+	 095WOtLbw7q3wI0pi4t0SYSgOfN9l0Hy6fFCGMNSms6oL9m0lKE17g2eF4UshUUsvA31r
+	 3JYMGATksqFDjibTV2HWGffnHDjI7mnxFu8uWDI1kDI/B5ACSZqnoTdY6LcvbcmUM3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505040;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zbASdXkSVDmqpgOU42JKe9ZdsjdBjRur8f1UqDA1yiE=;
-	b=Zmwigzzj/kz3S0zHjVVtk1PFCuT/P2bDaWtbtA1qqc/qT5Ti3nG6hFAiWZtUHVINUnlZ
-	 GCjkR4o73CHL00OUu2U1roJ6d0cD7GCKFpoiccn7WM1rrkYJdsqO0AhbFlLnboGwSenV3
-	 ZFK4ZMo35Q6R3ymqU05D4KA05ia0M7vEu1l7jZRN746TPCgSWfz8MzFCaZob97moFuGhI
-	 upoy2Q5seiGi/Qeotb6t0f9BBnUmOqbLoba0ZoFQ7IXMvlRguCiNsUXJlgoRlQ39GKBRQ
-	 cj14xTb+cg/pRuraHWQ5g/JcK9umR9IzoOnl2LhY2Lz2ZeMOiT00VqG4RSnpaLf+Hmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=xRovQL5igBVDu0qoWmtl5a49iQ9eEOtILA080Bn6QUg=;
+	b=VIEK2Q90PpHSpl+Ol6TtUDtiWCzp529Adamz9xKYceihlHOX/26/6YDUoMUbwJODFiFc
+	 i8Ux521kG676dsB84xRo7UDQUtEVi7qw47RQft+n3FdlUhVhTcYX842dm3L333+rFUd0e
+	 7ztSdvDhcIBi9//2ESQZ1UbcLl3GaUNODv4Bs05ehVcmAOw6d9T91GoO+qIhrbtrq1FwL
+	 7HWg2y7HuTxNCdxMYQKJFkxCzLXXP2Dnk5a00P2TA4hcI5Afy7iDSJXkqvIS2vd1z0be1
+	 VJD4xISqOKeMzXFMjXXg0n97uNp+Q7KbYmXYzlu2LpfS+AQU7dB6tXdtZY5rMRp/CPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=daniellockyer.com;
-	spf=pass smtp.mailfrom=daniellockyer.com;
-	dkim=pass header.d=daniellockyer.com header.i=@daniellockyer.com header.a=rsa-sha256 header.s=fm1 header.b=W1c0f9lS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX2OgI6n;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7fzyxm3;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A86606A32F
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 10:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A86606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daniellockyer.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daniellockyer.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9AF606A32D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 12:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=daniellockyer.com header.i=@daniellockyer.com header.a=rsa-sha256 header.s=fm1 header.b=W1c0f9lS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX2OgI6n
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DE3047A00DF
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 05:57:18 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 05:57:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	daniellockyer.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797505036; x=1797591436; bh=zbASdXkSVD
-	mqpgOU42JKe9ZdsjdBjRur8f1UqDA1yiE=; b=W1c0f9lS9+E6iZfZTX8JTkVMte
-	oGuL9gqlrTh6387jJuNUfTGVewexcUGY27hhq5ZjEJUhs2NLuJqx9pda1uS5gPij
-	qc/PQvX+bwnpbJmCJ2/sD7uayzOPp8239Zzr2Qz9tshM+E2tQA8COwn5jJQb5FQM
-	Y7a1bWRt54AdazLD1duxz181Rf3tIKvfAVOaffi4iQB1136DUnzWJjnTJ4m+t4KV
-	AYnnjQr7DO3PGTzAwAXAdd9tjik+q/TIsXWX50Q90U7pu71bFrBxMdJk3s9WKSAK
-	B6wiiMqAaHdUsm52q/KSHqITQueGSbilr4nXSvTJnGiYdmRcW6ckbNWet4ug==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797505036; x=
-	1797591436; bh=zbASdXkSVDmqpgOU42JKe9ZdsjdBjRur8f1UqDA1yiE=; b=H
-	X2OgI6nSO+Vm2ji7rWnYOK0oT6ZgEBTxJzJCj1aYkhtzeaTBpvhnop5/Ww7dbt1Y
-	crZwBGEzNvnRB6B36KRpjr23FG0GrQFKQ7TH02EbQqjPqIom1rfoUnBXADRZ3WmD
-	HAada3Kn4rcePIQWnQs+ah2czvXIqMIuYGZomZub/mG2CAKHqfu3YgmHDZXfzjpG
-	V0DpEo6ANmibojezkG/TbrTRVjAk1F/0GT/+nLljJrV9Xu+PKGKB4r1EUfvCKHkg
-	ld7DrS25J8QHKoJLUXUkZ2St1J1ceOF1aswX5aUIP0neFq4nqBR4+I4rLI1KeGtl
-	J+0vvxcEx+l8IvnYsTopg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=daniellockyer.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797505036; d=daniellockyer.com;
-	mf=PGhpQGRhbmllbGxvY2t5ZXIuY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:SGWtCDHrn/WgXEmLDHGnc2x0d7wod6K5e9fU8f3RPg9ZYH5
-	bO5UgIxVzCC4TfS99dbDBAVNnJOS7MP7OSKQ4Gog8jfL4YYhb1q0SkE/hQPYenm5
-	xegkWTUhhqver7K3+TnxIUjwW1SnikrIpHiAmzG+cpyCAGW1OA8puVsnh/KsuEf8
-	dj4cwWYK0/EiCxMOpzgVc1TNNzq5g+9Jr4nZhJRUvXtSBuMiEwCUDcNLRFquo08u
-	PByADfbAwWcesahz0X0KThDptUWbZdJxEywX5X1RommqXOyokC1rj+wdSRuFx5Ug
-	9//HgVs8Mr6dtL0EHvi0m9/lWAOdPpw3JilQJXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:YM0ZN/DbYD6XwS24fGcSfrbFAzztVs9ZRxFcALVRqsA=:zbASdXkSVDmqpgOU42JKe9ZdsjdBjRur8f1UqDA1yiE=;
-X-ME-Sender: <xms:CsAjaxqyqCnWjpifr6hFdogdrKNNrP8gqOsAcG1mjB-iMv1Olhvs7g>
-    <xme:CsAja-cEXuQWWtpM9LUzDjAAmkqvaXsYwHQ-oL7yszGlpCBBArwc5_8U-juH5PHdw
-    38tfO9h55eK7njANigzbh2l5ARW50u2iz9O3PJ4BekB5WDuFi3DQks>
-X-ME-Proxy-Cause: dmFkZTFC8yKhYEWt2p/Mqjle+VOvGZprwnKGamCbLrxpRu9p9F6ui+/erHnvlhkd4E4amV
-    RqmGCkZ4khF8v26CeB/LwV0YFwz8y9urQTDmAeDP/uLvvwrXGV/hsMHPXyfsNhnRkmN90p
-    8nX54tpm7UwPVWCxgiHF0+IAbbiaVYTuqCwWiWUMiO69GELjQy8n8DyN+96tzzt8vj3c0H
-    uauPY4KkgelAujymkhZFIeqQk278cOFUoeB5qE7ZZFz/2JGCAQ6r91ycUqayXoWEsv5f5q
-    7ySOS9cR1ZnBTQQKYLlKbcyunEU7ULxWPn1WMqQ3kltDaEybmee98Irfanq4FDNym4IJVW
-    OGhZUenRdMp1Pj7BGgHc9oLId4ehI2vpchWO1u7TVIAOL8QpRUjfWk0WgPrDBiTGGcRPdg
-    K1CcKFla9D4AoqEbm+fAqe3kknqb55/MUZE2pSE/QyU7Qw2ZHAmi6Mfyx9XRzsDd8Zbclu
-    bkMCsCOjK15SFBYc8Upo5+RvK09E95B3CduoffqC6Ln0uJsMWOjfftKTsBQSD51vfYB1ul
-    ghWt/j/RVmc+9geQarFpsfahDNPRXv141s/ZlVUjtTwxUCSGVe/X6ly1RozlNKRtVsG9YY
-    LdwrxfoSasH6JPd+zpY6c6w4LBGwRQFW6/u7XW5KBbgmA+D3p8ml7qYVwdCg
-X-ME-Proxy: <xmx:C8AjayGFiZdefu-BnhXwKq9Jsy_CuoMgRvYFB9cfbyiJOmYLxCedBw>
-    <xmx:C8Aja7HYX1ScebGHDm08RIrvKJAyk2nfTCNT-7V3u5pDLQJJ0VzDgg>
-    <xmx:C8Aja_PEC7XodyWeCLyIeqHrQy2hRzaD0hSgjcj-a2Jo5WC2OlB_dg>
-    <xmx:C8Aja6Guiv1jZMK6hHeMbk854G4lSzupDtGJvlRDJg_J6B9F7T2EqA>
-    <xmx:DMAja_hHFstO5EaqZVP9J4bbvvijxSr1wNGBbGeCL2JCQcQOCuOWqHYa>
-Feedback-ID: ifdd14462:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7FE66F8009E; Thu, 17 Dec 2026 05:57:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7fzyxm3
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-924480e90edso5656066d6.2
+        for <git@vger.kernel.org>; Thu, 17 Dec 2026 04:39:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797511178; x=1798115978; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xRovQL5igBVDu0qoWmtl5a49iQ9eEOtILA080Bn6QUg=;
+        b=B7fzyxm3Xe4zKbcZ6OHvynwLGGTXaTVtNi8EOoZey4cIjje1mC/7Xx+01lEagnTKfZ
+         0jj+L0DZhiz8dJczKsCRCWk+svCVtiwemKwCGsLRyrGOJGHQ0mH6C96Wx0CzOA7EyYOH
+         BmAx2x6nYPnJPut4GutQ4nmKugUG3+cT8tgH9m3fiE16gg/2XwSPvXvg30Ow5XZjJxp3
+         9dGxdy0ZLzTxSBzTFAy/VIdhcBHNwcySlWfoxeW4NSZhgYxSN5Gvp5FJ1yHIrjQoebqH
+         BMebAfNWbvPC4hvsTPuYtLz6AfBHFl3ouiNCEZ0cVVsMMWnsSLPA6j6eOpgc5fZ5gKtP
+         Cjtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797511178; x=1798115978;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xRovQL5igBVDu0qoWmtl5a49iQ9eEOtILA080Bn6QUg=;
+        b=uJUYru6l7pJtsC56eDyO4ghW8adnne8JwP1hBJBOq5WBB2HmMebeOFwN9P3wWjmeo2
+         xyD8DsIQwEnPGUtE3cMUy2wnldUvGVD1ed6qGBsl/c95e4oLLewzwUksla3dHCfejebA
+         JHLL1D9l7RKCnM9wx35x6BkcDlfoiy9ciyaueNP/+wMYEAR7kzSDqMHf2mZBiv/PkJrC
+         WkrTacFgAZTh1DtRbmk9Qt+IumzV0Ko4FU6+t+FQrhl/JjeYaNAMozz/f7iEyT0ToEM7
+         aEOmfkwHwR89h9Q+gCkXNPvgX82lCs39JLPZHJUXD3NKlEcf1XQnD4ApfD6GLgB4Rueu
+         ZOUw==
+X-Gm-Message-State: AB4q+uFALOL/hiL3Z4l32mGGn00VYg5OUs7QK74A9v/86Hj5VpJKqVP4
+	Y4G3sSp5uP/iGBQuWrcju25HNnWW3P6DISNuXZpUKC+BodlOhdKYg6HH7GxKrj80
+X-Gm-Gg: AZFdTZea4Nk9Qr4YSrhtNeqznv3QCf4Vw5QjdCi7WkroPb9fXr2G2WPufegS3Tej18v
+	7lZH3LwOZsWQZeoGRO7rJM9r7fAtIYqeNCwzYNMxmShx23o2H6qoucWbI2kWXAnJo6NVFlFrPiE
+	hkAaWGaKxeq4cYgRvl3Y32QKa5IoT9RmL/SGriv/75KY7PEQ+H1IRBnG3S5FevPrVcS089g6nzu
+	RknSXp3pUIdPdDFAxBMFeQMgYGgshpcU59IrCCYiYwI/UGUXBJSoxsKfq4Csr3OzenmX5CFaQAk
+	Nqgh1bJ9M3Lk6Qy3nDNM/tljzKHDHZdw4BsmTTc64rFqRiep2lJh0mvoTxNchzwcSrnyFBZ2f5N
+	KXY+JNBAPmdJrQSqdx5Ikdkk5eNemDtnoiQkMKJjYswmiSDRCK7w/xgGzrhzsQnlFSKgfw4OZed
+	ZnvghEPF4djtOQ9G3qXNaY7jJo/wNoTGr8If9VcfN1PteRVu/4l70xoHoPYcpC3mwhRzb7fWd2A
+	C+E3RnRuwttqsnDWNKfE+KZZxQ5WeJ5vieoeVhgKPIWJz+G9tvg9qGUZ4rJI+k1o+KT51rEnQvH
+	w5OXcDaEjkAbPV7UavfUeDh0bsl4HLDauOVuyvy9CYCaX/c+nasVxw==
+X-Received: by 2002:a05:6214:3101:b0:924:32ad:d43f with SMTP id 6a1803df08f44-924532adee2mr30363736d6.7.1797511178186;
+        Thu, 17 Dec 2026 04:39:38 -0800 (PST)
+Received: from [127.0.0.1] ([48.217.155.30])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fd35fsm43559286d6.23.2026.12.17.04.39.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:39:37 -0800 (PST)
+Message-Id: <pull.2503.v3.git.git.1797511177067.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2503.git.git.1795354765127.gitgitgadget@gmail.com>
+References: <pull.2503.git.git.1795354765127.gitgitgadget@gmail.com>
+From: "Ophir Bleicher via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Thu, 17 Dec 2026 12:39:37 +0000
+Subject: [PATCH v3] difftool: handle invalid paths without crashing
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -115,31 +96,126 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aec8Gc9upCVs
-Date: Thu, 17 Dec 2026 11:56:54 +0100
-From: "Daniel Lockyer" <hi@daniellockyer.com>
-To: "Patrick Steinhardt" <ps@pks.im>,
- "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org
-Message-Id: <b9333dbc-4501-4c16-a31d-9758fe926bf3@slotai13m14>
-In-Reply-To: <ayJDJ5b88rbuTmni@pks.im>
-References: <pull.2367.git.1797326987.gitgitgadget@gmail.com>
- <06a46fcb03c6210bd8346638c64dc6588ecb1881.1797326987.git.gitgitgadget@gmail.com>
- <ayJDJ5b88rbuTmni@pks.im>
-Subject: Re: [PATCH 1/2] diff-delta: skip candidates that cannot improve best match
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+To: git@vger.kernel.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+    Junio C Hamano <gitster@pobox.com>,
+    Ophir Bleicher <ophirble@gmail.com>,
+    Ophir Bleicher <ophirble@gmail.com>
 
-On Wed, 16 Dec 2026 at 08:52, Patrick Steinhardt <ps@pks.im> wrote:
-> Hmm, I can't reproduce this result. The proposed change _is_ faster, but only marginably so:
+From: Ophir Bleicher <ophirble@gmail.com>
 
-Great catch!
+An invalid path can cause make_transient_cache_entry() in
+builtin/difftool.c to dereference a NULL pointer, resulting in a
+segmentation fault:
 
-I checked again and I could reproduce it, but I did some digging and discovered it's because of my local version of GCC (13.3, default in Ubuntu 24.04). If I update to v15.2 (latest major), I don't see the original performance issue and therefore we don't need this patch
+$ blob=$(printf '%s\n' DEADBLOB | git hash-object -w --stdin)
+$ tree=$(printf "100644 blob %s\t.git\n" "$blob" | git mktree)
+$ commit=$(git commit-tree -m BADCOMMIT "$tree")
+$ git difftool --dir-diff --no-symlinks --extcmd true "$commit" HEAD
+error: invalid path '.git'
+Segmentation fault (core dumped) git difftool ...
 
-I don't know if there are specific requirements around GCC here, but I'll drop this first patch in the upcoming revision
+Check the cache entry returned by make_transient_cache_entry()
+before trying to use it to check out the path. A failing
+make_transient_cache_entry() has already emitted "invalid path '%s'"
+when it returns a NULL to the caller, so all we need to do is to
+return -1 to our caller to abort the command.
 
-I'll also improve my local testing setup to test on an array of OS and compiler versions
+Signed-off-by: Ophir Bleicher <ophirble@gmail.com>
+---
+    difftool: handle invalid paths without crashing
+    
+    An invalid path can cause make_transient_cache_entry() in
+    builtin/difftool.c to dereference a NULL pointer, resulting in a
+    segmentation fault:
+    
+    $ blob=$(printf '%s\n' DEADBLOB | git hash-object -w --stdin) $
+    tree=$(printf "100644 blob %s\t.git\n" "$blob" | git mktree) $
+    commit=$(git commit-tree -m BADCOMMIT "$tree") $ git difftool --dir-diff
+    --no-symlinks --extcmd true "$commit" HEAD error: invalid path '.git'
+    Segmentation fault (core dumped) git difftool ...
+    
+    Check the cache entry returned by make_transient_cache_entry() before
+    trying to use it to check out the path. A failing
+    make_transient_cache_entry() has already emitted "invalid path '%s'"
+    when it returns a NULL to the caller, so all we need to do is to return
+    -1 to our caller to abort the command.
+    
+    Signed-off-by: Ophir Bleicher ophirble@gmail.com
+    
+    Changes since v2:
+    
+     * Updated commit message
+     * Emitted the unnecessary commit creation in the regression tests
 
-Thanks,
-Daniel
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2503%2FOphirBleicher%2Fbug-difftool-v3
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2503/OphirBleicher/bug-difftool-v3
+Pull-Request: https://github.com/git/git/pull/2503
+
+Range-diff vs v2:
+
+ 1:  0a29a3cdf3 ! 1:  ccb50b2d1e difftool: handle invalid paths without crashing
+     @@ Commit message
+          error: invalid path '.git'
+          Segmentation fault (core dumped) git difftool ...
+      
+     -    Check the cache entry returned by make_transient_cache_entry() in
+     -    builtin/difftool.c.
+     +    Check the cache entry returned by make_transient_cache_entry()
+     +    before trying to use it to check out the path. A failing
+     +    make_transient_cache_entry() has already emitted "invalid path '%s'"
+     +    when it returns a NULL to the caller, so all we need to do is to
+     +    return -1 to our caller to abort the command.
+      
+          Signed-off-by: Ophir Bleicher <ophirble@gmail.com>
+      
+     @@ t/t7800-difftool.sh: test_expect_success 'difftool --rotate/skip-to error condit
+      +test_expect_success 'difftool handles invalid .git path' '
+      +	blob=$(echo DEADBLOB | git hash-object -w --stdin) &&
+      +	tree=$(printf "100644 blob %s\t.git\n" "$blob" | git mktree) &&
+     -+	commit=$(git commit-tree -m BADCOMMIT "$tree") &&
+     -+	test_expect_code 1 git difftool --dir-diff --no-symlinks --extcmd true "$commit" HEAD 2>err &&
+     ++	test_expect_code 1 git difftool --dir-diff --no-symlinks --extcmd true "$tree" HEAD 2>err &&
+      +	test_grep "invalid path" err
+      +'
+      +
+
+
+ builtin/difftool.c  | 2 ++
+ t/t7800-difftool.sh | 8 ++++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/builtin/difftool.c b/builtin/difftool.c
+index bc7b2ea443..8208ade472 100644
+--- a/builtin/difftool.c
++++ b/builtin/difftool.c
+@@ -336,6 +336,8 @@ static int checkout_path(unsigned mode, struct object_id *oid,
+ 	int ret;
+ 
+ 	ce = make_transient_cache_entry(mode, oid, path, 0, NULL);
++	if (!ce)
++		return -1;
+ 	ret = checkout_entry(ce, state, NULL, NULL);
+ 
+ 	discard_cache_entry(ce);
+diff --git a/t/t7800-difftool.sh b/t/t7800-difftool.sh
+index 0079aa9da4..a1b093a385 100755
+--- a/t/t7800-difftool.sh
++++ b/t/t7800-difftool.sh
+@@ -929,4 +929,12 @@ test_expect_success 'difftool --rotate/skip-to error condition' '
+ 	test_must_fail git difftool --no-prompt --extcmd=cat --rotate-to="3" HEAD^ &&
+ 	test_must_fail git difftool --no-prompt --extcmd=cat --skip-to="3" HEAD^
+ '
++
++test_expect_success 'difftool handles invalid .git path' '
++	blob=$(echo DEADBLOB | git hash-object -w --stdin) &&
++	tree=$(printf "100644 blob %s\t.git\n" "$blob" | git mktree) &&
++	test_expect_code 1 git difftool --dir-diff --no-symlinks --extcmd true "$tree" HEAD 2>err &&
++	test_grep "invalid path" err
++'
++
+ test_done
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+-- 
+gitgitgadget
