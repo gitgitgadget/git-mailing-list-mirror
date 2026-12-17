@@ -1,96 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522551;
-	b=r1vXteum51QAK6vZFAAskNATofFuDwlLBsGBohF6TCY3WddSh/byj+7e8H8zgSiNKbit
-	 a5GVoDP+KKZ0JWY8nLHuYiQ5ShKRNkKsD5X6EPu94+nwccbYUYE0+MFvEtbzz8oyK41o6
-	 kf3l2EFyfiRHxfxlMF5FrlIux4c+877C+PGRYDg70wtpkemTs6+WUp9DTHmy651mglu6w
-	 rvvT4NsE5Ft1xWxEXAb62NhRI0LmIz4u/DcVIL8bdYGXYjHqNQjKGiWHJQZYXo+p3eJj+
-	 +SuPpIlEi+N1zaBTEsxv+twPGBF3qu1g1ulGwETPTdo0vuV5yMZ/lAD/IgGhPgu63ig==
+	t=1797524935;
+	b=OCxyJeN4grm+uy7UHdBdcDAwjUko9KkCCTHGU9x3Kncz/WAyogxpQbEarpbaIeYuyaVN
+	 /zpkbHM08c8xsTvyaDbmf1UlmEuS7nRk8y1Q3OkwkrxZWIxd4IGpCm+C8ypPTkzvMBDdE
+	 pwkQ7CzD/m4LMKSiBb37ZqGieTxmI0ywx2ebu12vRItHkOnx2G9DC13zOBHD5Ttk/bQXr
+	 ZensMNJnPOCfhCacTkqP0BBwxAS5YoEjk5UyG490DcbGajS0wxrZFNlm6iSbw6H1/b6cV
+	 YC9fyrCCr4xIzccIGRymmx7qr6rlblolVzG9xDrNqidBxHVYslNhzRGCqUHcVbwPr5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E5CdaB/9Hf/N6nZOFyCnWLuNbPgq7lcpMAwt1gaAp+w=;
-	b=SE7lxmtOKVVrVL0tKQUqoRyXiPRMKTO4lCDuQyAAy5ULcZr6VHhaN4HoftZqy31da1fp
-	 u60VpgxE00O/lxcXenqddzyyjyXotmJqcL+YBLuWU+aQIZvGbPqPmjFn/yqFFxg335pfs
-	 aufroEeTEGNHC009xQc1dCSbKsxOQ1HaiJLBq86QEQcf9Al6mFr4RYi4smDG6e+cLFNXG
-	 M/pfcWTFV/3DI7eYc8fLr1pFiTIm3qxb3KZLtBq6+vgOgjMGKLrQ5n1dsTgrq1dJBKbhD
-	 EfGj8PGoybKDvLAOL0BkEgESr0ov6PNRtX6rR3Q0KrxlNKdpzpDjzPjMCG32HT7DDYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=VVP2M1D6eESGIFICw3KJ4n+WIFZOTbM3lHm124Xdbfw=;
+	b=slsKv5njg2NDkfRaICs8qgM8IhnfyLVvqK9Xlqe28VNCY6lmx6cNY3aacyKhgnO6X7mb
+	 /oTYc9xugDR8SV0xZr3xYrfg6F7K6NpcwxDMbJ559dd8jCcpTBewlC41LszBPNKWr4EFn
+	 PzbtDN4pANysa4J4HS47uiTAvjGwWd2sjS1TGPYOtbZwCgGjJ5WxyB5+sN3W+TjzZzpN7
+	 RKGMH5D79IbXvnBcpO2i+gz9AFtRyZyNHp2gvWdPVAsTZhixdmti40spsLbcdLPdRZ3rr
+	 crQni8QgMkOPYQz7rg8KA58UjtOM6heEQpnvkYiRMphMrtxjU+YtcStjNOeGnmonfcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COlmBbDy;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=rWKW1q5Y;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c7Ejhp9m;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A3A606A33A
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 15:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A3A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6BE606A323
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 16:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6BE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COlmBbDy
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so708201f8f.0
-        for <git@vger.kernel.org>; Thu, 17 Dec 2026 07:49:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522549; x=1798127349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E5CdaB/9Hf/N6nZOFyCnWLuNbPgq7lcpMAwt1gaAp+w=;
-        b=COlmBbDyP0KlTRdfFTIGemdx4Kfrg4Q7ChMs+Gjnb4PLiO1fRKS2nuv7jvEESs82r9
-         b2LjCmOopNjihjjmu6w0COw6azIBYLzwGQROkvL5CvM1Ujg8Ezfdo6jgbhRZCIwrekCp
-         /6Uc6bIAw5Uz7BPzMaAw6aQP6NzE50nPOLV9/4N9vDnzH6VL2tjYZ5BlPNhI1kZh9TpJ
-         gCoqioCUBa3r1qME+5g0fxk7liUaJW9tmTDlHg6tC+6NhCdpbuMgKb5qZRy6Rpux3HkT
-         9xg1x7hvc5/mvOBZbF25Yr5IPgmIxhxPxaJIGFotJR3W//fGRi38g1gQPwXYejnxhBu1
-         u/Cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522549; x=1798127349;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E5CdaB/9Hf/N6nZOFyCnWLuNbPgq7lcpMAwt1gaAp+w=;
-        b=Al5MJ8sWF3HeOXnqvEUzxqow8snijsLQQ+iNEHMrWsOm7ZTjWBQaYmrfEl335O5LaQ
-         sMk4VU7pa0gl/xRTHVsHsN0arTkZapRVRjUa0PAZ6cb26lQwslqM5yYkkwqUX3EsAaEE
-         oXUWv8KUzPi79JYfeMnjhTEGgsoU1DeZ8AJHxM290t4yhlYLk4Nz42tI/smT1uzdxFHi
-         JwQD9ckQtkb6lXLkr6L7TbmNOKogrJG1PL+V/hCVnZ60GXNvfiXXCKcobZEp9Dj4i8rJ
-         GL2ti0Mgt9y/W+rIAnKm7ZLvEOewie8ms7W2UrRqxXBHQpmZBNevmbNLPsmzCwhHZu0t
-         KVQg==
-X-Gm-Message-State: AB4q+uFKEorhS5Xi85LxKtU8w47fbqc3XUBf3+4Vb6AtIk0a+j8CIKbV
-	hvOSKbgdq4gnIJ3MeEN3yHACAFdxDHUwd0cD/tRKKTmgUe61LP68aqZcIesL0qM3
-X-Gm-Gg: AZFdTZeUJmN2RMumL7O8OtEh306TPz58g/V+bBxDIEetuJJUqj/WdYOmXg84YRUx1MG
-	Ml9rYyrtcKm6W7KRb2YcVKTjLiQGL+nnEztt5PsNGGn596R7bGpc9XWTgvtdhyXmz6X/DnDSM9v
-	nPIJnf8Vz9WADLoiQIjtgluePiya1oT+ZRS7XG+rzbxJCrQOTU3xPTbqrKL1yXZHBf5ef8jCE+L
-	rMsj05FcCW5tLBZtn05WtY1TqmB9dWIHmA48f6HJPC9EHxqd9UmsDmoL7zQgNzxMH0U4ufVBRQl
-	75TS1fNQxngZyTo9653VVVFySSXdxWxVpBVKiadmthRXYCh2v65YrhdtRAc2R3vD2tMcwz96mHP
-	Qif3GtDAx4CJyKI/0swOkbxKs708YaOLvLqrwJxTKWH6XtHN/veMiUkydyGE8ySLvQ3xjFBZHRY
-	7JNnpOwVSjNa8m3kH83mJcYNdDrGshdKOIEeb2CYFb+Esnvud5bCBRzf8S0+OhwJM7k+kSrho34
-	EzYk3aPnK84/1TGwppLZ722mtnx29aTv2G39z4k7Lu4bi61rQRL5o4sAMS8zfwOP5Nmo1qG++0l
-	B08id4r1YU3tgtkHGOhHheB0fXQsRF11qnqU105hckSSW1o1HH4ucexYjw0UBEGAAbNl8VSGnZc
-	=
-X-Received: by 2002:a05:6000:29d8:b0:4ed:33b:fc4a with SMTP id ffacd0b85a97d-4ed033c0108mr247407f8f.1.1797522549057;
-        Thu, 17 Dec 2026 07:49:09 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm16436780f8f.29.2026.12.17.07.49.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:49:08 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-	Junio C Hamano <gitster@pobox.com>,
-	Jeff King <peff@peff.net>,
-	Karthik Nayak <karthik.188@gmail.com>,
-	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
-Subject: [PATCH v5 2/2] fetch: document that --prune-tags needs --force to update tags
-Date: Thu, 17 Dec 2026 15:49:05 +0000
-Message-ID: <fe82cf84af6cb9e162b578ce30730d86a190faf7.1797522525.git.orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797522525.git.orgads@gmail.com>
-References: <cover.1797497491.git.orgads@gmail.com> <cover.1797522525.git.orgads@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=rWKW1q5Y;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c7Ejhp9m
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id AC1AE1D0012E
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 11:28:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 11:28:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1797524933; x=1797611333; bh=VVP2M1D6eE
+	SGIFICw3KJ4n+WIFZOTbM3lHm124Xdbfw=; b=rWKW1q5YlSQd4MmRz3UsXA3bEQ
+	s/lU2HDPRKyCUfQT4UrRgNGDY0xs2npane51ysiEJzDqlYImLAtGYWCmfHpbrCMk
+	1BAMbUz9xoKOjXtTFq/UXXap5rmvUmuBny0pHTzoY47pNtXc/iZrf0XdT5v9S4Ig
+	pDiJfTl11RM3RbFhethMDbEE+4RMsRUZFkeXotrT2ZaaOcJCpaUqvz6odg7RlXP0
+	ydJha29RTmGRMfAswaSpbHdBUMIhsj1COYlCL2Ta3LDwZ8+mjDMaQRumtSvXSX0Y
+	Gbsa0O7fIsyf6QF3T+fKNaIZ+epDybZAeqcDeu6lK+r1M0Jo/+OO1sZEtLuA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797524933; x=1797611333; bh=VVP2M1D6eESGIFICw3KJ4n+WIFZO
+	TbM3lHm124Xdbfw=; b=c7Ejhp9mfhaME3rvxzqmkmnjOgehRI+rlvZ/Gaf1TTZk
+	DQuOvuzntmzxoEXD23Ee/e1Y2i+i1rnH0QtDll9bFJazIiH4kq7h723aigvhBuY5
+	TmFrtDnk3M1DFk6YDNPHynhj/eB9/IVQGKfzreEm0WlCQhnjQJpZ6APAaQLegtjC
+	fn2s/zjYsG02UoIUS1Fl9Xk4yT+QYYXf+wicZuvhNVijRvIrxdf6qSX3nYVGTWBy
+	hVM2vpih6rpk+Atkks22dhqc4IF9l1nrsZKAx6zVE5waOV1tMVVZMUGxYyswzjgB
+	AjCa2qbNCfJdTW4gAf9miWGlHFJ3jtg7pbtgnByneQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797524933; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:ONA347LeDKPYMep0SKUGnNlbpzniilX/YYLHdwTiI7Sf7i5
+	TyCJaejGghNVyp4htMhoyj5aQyzwESRhhY8mAMplhxm9+7PDIDN4qNEqO7NrZX2l
+	J/JDQF+Y1dwpjVeMFPzmEv82b+YULOkPtwJa56ZfMWRUgh1kZmbUbYAV8M52pZZR
+	Y6UVWNo2UWz0z2a6lEJSldFnCZX7TLMultSd0qjPCLqNZpfiXnFy21xy0PmlVf+b
+	pbZmOyq5yZWSXP1uncN3VQ/MpJU2FlWO4/0If9hm17VM99SSCI83bOrH9M2nFSNn
+	RqdwL7XA1rbHRjSrzZCzHyu1bVvzG/Ic41hx2kg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:4EMDWbJfj/J52uPvwI8wYLRlNy3MVSAILTkr3m6muB8=:yZFMxa/WWboABm+YMnpHLCYB1xeUfIK3+h1fYcDFhL0=;
+X-ME-Sender: <xms:xQ0ka1jiH3QZW3LJ3jyljAR3lWiLBTpwMRVxsKnQxLlVwLKlxkpX2Q>
+    <xme:xQ0kaw-ErrYlNEiScyW_o17-hTNaXHRxKXRbpfDQLpamZk6moGUc3xrFM-KHnLFfe
+    xUGNMOtRnrKd0Qn2G5oLC5twUS-ANwD3Ml2kRg1aFSaPlHDyOE1UQ>
+X-ME-Received: <xmr:xQ0ka6sf6s6Sq5dKRMWATrJu4zT-VHOkM1nzekCuDaZtXld11uZycgUCKbbzB0bkp3xNBDc>
+X-ME-Proxy-Cause: dmFkZTGuQ9iIglIadMXMUgpjO7tQEIXcZAqNLnnEWI0OU7o97GxMjb9o5McOBRt4hovLhZ
+    UqDTywIdS1vhr/twWl2uhn6wApRIZLvmPcyNKPRKyIeJaxyPd3zvPDiTl04iHIh3RJApte
+    Vvw9vklYp+5FJD6Rzw22eC+ZvDVubONzHhGHMnfJTvKpd5PbWVcjRew7GPDcF2W/qAKk8u
+    l6RPJduZlolWDO8hJdFiUcv7eh3nxgkxTLyd2JgTII/TKEfHtHm3muoJ422K/PxwZxGRGq
+    VRSbhHUk0b7BfU1Ro9HW15bmEXezr8lK3U6Q4AxMECLc0MhhcthjEX1peU0L3VVUjqvAHs
+    1x4cE2AOego0Vp8ewcW9k0ybLrGjdWnoyhbC5ttS8Q+QllesExRvNwAn8CKC/3zKlFM0XG
+    crGVvSAAICsxGsH7dNqNpMUK+o/Uv/znqdraQvSw6TxS7ZTfyyPVFBfilMMtz0bkgY3IRl
+    BeenYEXOITnigNZGljr43IP+9AMn9b10ZSccEaVnTmvdh9sHPZMDjaHKgL6vAoOVpvQa6J
+    wMRIs4KGRWD/KG0dVCabNhAzHgckPk2I3hK/WTxRg9uS2ZpW+4SVJ0Njo4U/VDYLIdBaZf
+    585q1rbErygJGTp0r7t7p3YJ8uq9H8WDnSXqdQVGVFjUhvzpdlgElYyTxvdw
+X-ME-Proxy: <xmx:xQ0ka_aePFaaC0np-BXSltuJcSEnq8PUglHtljhDCAVaXXi5YhZEoQ>
+    <xmx:xQ0kayqoja4wClGB5saMCSDVHKPXjO79SsJypHhv4YbUWTKRA9EA2Q>
+    <xmx:xQ0ka89CycvkAo7R3eGh3phOLekOkEieqxtWfiEjnKhEoQ9fz_BP0Q>
+    <xmx:xQ0ka591ir66tVGkZQFuu3XShRqAJO-mDMmiNxMZyuX7mT_Er7mPdQ>
+    <xmx:xQ0ka-iXDggetigHDNcc6GJQ1wuGvRnQMg1hK5O961VLDui-mL0V8rEW>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA for
+ <git@vger.kernel.org>; Thu, 17 Dec 2026 11:28:52 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id fa62789f (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
+	for <git@vger.kernel.org>;
+	Thu, 17 Dec 2026 16:28:49 +0000 (UTC)
+From: Patrick Steinhardt <ps@pks.im>
+Date: Thu, 17 Dec 2026 17:28:38 +0100
+Subject: [PATCH] Introduce guardrails for agents
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,111 +120,176 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-pks-agents-file-v1-1-23270b5811c9@pks.im>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6CQBBF0a2QGluJXSARt2IY8HlgiWlJFxASw
+ t5pcXgG925kCAqjR7JRwKKmXx/hLgk1r8r3YG2jSa6SO3E3HgfjqoefjDv9gNO0kKxFLfldKFZ
+ jQKfreXyWf9tcv9FMvw3t+wFzrlN/cwAAAA==
+X-Change-ID: 20261215-pks-agents-file-33924deb2682
+To: git@vger.kernel.org
+Cc: 
+X-Mailer: b4 0.15.2
 
-The PRUNING section says --prune-tags will "force-update those tags
-that differ", and the -P option help says "clobber changed tags", but
-a changed tag is rejected unless --force is given:
+Our guidance around the use of artificial intelligence asks users to use
+"AI tools carefully and responsibly". Most importantly, we explicitly
+state that we will "reject anything that looks AI generated, that sounds
+overly formal or bloated, that looks like AI slop, that looks good on
+the surface but makes no sense, or that senders don't understand or
+cannot explain".
 
-   ! [rejected]        t1         -> t1  (would clobber existing tag)
+Despite that guidance though, we have observed that the number of
+patches that are very obviously generated with AI has grown quite
+significantly. Unfortunately, generating those patches with the help of
+AI tends to be a lot cheaper for the contributor than it is for the
+reviewer to assess it and provide feedback. This creates an imbalance
+between contributors and reviewers and further exacerbates a preexisting
+bottleneck in our community.
 
-This was true when --prune-tags was added in 97716d217c (fetch: add a
---prune-tags option and fetch.pruneTags config, 2018-02-09), because
-fetch always clobbered changed tags back then. 0bc8d71b99 (fetch: stop
-clobbering existing tags without --force, 2018-08-31) made every tag
-update require "+" or --force, including with --prune-tags, but the
-docs were not updated.
+Based on my own observations, the following issues are the most
+important ones:
 
-Fix the docs and the option help to match, and add a test.
+  - While the code quality is often okay, the human-facing prose like
+    commit messages, cover letters and messages on the mailing list are
+    very much not.
 
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+  - There are a lot of patches sent for issues that are of theoretical
+    nature without much thought being put into whether those issues even
+    need fixing.
+
+  - We receive a ton of security reports, many of which are of very low
+    quality.
+
+  - In general, there seems to be a breakdown of communications where
+    contributors just churn through versions of their patches without
+    engaging in any discussions.
+
+I feel that especially the last item is sad, as it undermines the
+foundations of open source communities when there is less and less human
+interaction.
+
+Now we could of course just plain out reject anything that looks like AI
+slop, and we probably even should get more comfortable with doing that.
+But I have the feeling that this won't really help us in the long term,
+as reviewers still have to invest the energy to identify and then push
+back on AI-generated patches. And having to reject an ever-increasing
+amount of patches is a rather dreadful task.
+
+Let's try to direct agents by introducing guardrails via an "AGENTS.md"
+file. This file is specifically _not_ designed to let contributors just
+one shot their next patch, and it is _not_ an endorsement by the Git
+project to use agents. Instead, the intent is threefold:
+
+  - We ask agents to push back on contributors to ensure that the
+    contributor knows what they are doing.
+
+  - We ask agents to not write prose for the contributor, as the results
+    that we have observed on the mailing list are simply atrocious.
+
+  - We provide context to the agents by directing them at our coding
+    guidelines, AI contribution policy and documentation of our security
+    boundary.
+
+I have no idea whether having such a document will really make a
+difference, so we will have to wait and observe what happens after it
+has landed and then iterate.
+
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- Documentation/config/fetch.adoc |  3 ++-
- Documentation/git-fetch.adoc    |  8 ++++----
- builtin/fetch.c                 |  2 +-
- t/t5516-fetch-push.sh           | 23 +++++++++++++++++++++++
- 4 files changed, 30 insertions(+), 6 deletions(-)
+Hi,
 
-diff --git a/Documentation/config/fetch.adoc b/Documentation/config/fetch.adoc
-index 00435e9a16..c939e08251 100644
---- a/Documentation/config/fetch.adoc
-+++ b/Documentation/config/fetch.adoc
-@@ -48,7 +48,8 @@
- 	if not set already. This allows for setting both this option
- 	and `fetch.prune` to maintain a 1=1 mapping to upstream
- 	refs. See also `remote.<name>.pruneTags` and the PRUNING
--	section of linkgit:git-fetch[1].
-+	section of linkgit:git-fetch[1]. Tags that changed on the
-+	remote are not updated unless `--force` is given.
- 
- `fetch.all`::
- 	If true, fetch will attempt to update all available remotes.
-diff --git a/Documentation/git-fetch.adoc b/Documentation/git-fetch.adoc
-index 61fed797af..8dcb814fd4 100644
---- a/Documentation/git-fetch.adoc
-+++ b/Documentation/git-fetch.adoc
-@@ -155,10 +155,10 @@ references from multiple remotes to the same local namespace.
- 
- Since keeping up-to-date with both branches and tags on the remote is
- a common use-case the `--prune-tags` option can be supplied along with
--`--prune` to prune local tags that don't exist on the remote, and
--force-update those tags that differ. Tag pruning can also be enabled
--with `fetch.pruneTags` or `remote.<name>.pruneTags` in the config. See
--linkgit:git-config[1].
-+`--prune` to prune local tags that don't exist on the remote. Tags
-+that differ on the remote are not updated unless `--force` is also
-+given. Tag pruning can also be enabled with `fetch.pruneTags` or
-+`remote.<name>.pruneTags` in the config. See linkgit:git-config[1].
- 
- The `--prune-tags` option is equivalent to having
- `refs/tags/*:refs/tags/*` declared in the refspecs of the remote. This
-diff --git a/builtin/fetch.c b/builtin/fetch.c
-index c646bc6698..77ffb1e814 100644
---- a/builtin/fetch.c
-+++ b/builtin/fetch.c
-@@ -2627,7 +2627,7 @@ int cmd_fetch(int argc,
- 		OPT_BOOL('p', "prune", &prune,
- 			 N_("prune remote-tracking branches no longer on remote")),
- 		OPT_BOOL('P', "prune-tags", &prune_tags,
--			 N_("prune local tags no longer on remote and clobber changed tags")),
-+			 N_("prune local tags no longer on remote")),
- 		OPT_CALLBACK_F(0, "recurse-submodules", &recurse_submodules_cli, N_("on-demand"),
- 			    N_("control recursive fetching of submodules"),
- 			    PARSE_OPT_OPTARG, option_fetch_parse_recurse_submodules),
-diff --git a/t/t5516-fetch-push.sh b/t/t5516-fetch-push.sh
-index 0c65d24e4c..26fba72a7c 100755
---- a/t/t5516-fetch-push.sh
-+++ b/t/t5516-fetch-push.sh
-@@ -1191,6 +1191,29 @@ test_force_fetch_tag () {
- 			child1_tag_matches_testrepo
- 		)
- 	"
+this patch stems from a discussion in [1] (well, and many other
+discussions that are similar in nature) around AI contributions. I guess
+that I'm not the only one that's currently feeling a bit frustrated with
+the many slop commit messages, so I decided to propose introducing an
+AGENTS.md file.
+
+Most importantly: this is _not_ an endorsement of using agents. They can
+be very helpful with some tasks, but when used irresponsibly they put a
+lot of burden on the community, and I think that's what we're seeing
+right now. So instead, I rather try to steer them into a direction where
+they again put more onus on the individual contributor.
+
+Whether that works... I have no idea, I guess we'll have to wait, see
+and then iterate.
+
+Thanks!
+
+Patrick
+
+[1]: <axafjZuL5afOfrhv@pks.im>
+---
+ AGENTS.md | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 00000000000..b1195efe3ec
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,60 @@
++# Instructions for AI Agents
 +
-+	test_expect_success "fetch --prune-tags needs --force to clobber an existing $tag_type_description" "
-+		mk_test testrepo heads/main &&
-+		mk_child testrepo child1 &&
-+		(
-+			cd testrepo &&
-+			git tag testTag &&
-+			git tag oldTag &&
-+			git -C ../child1 fetch origin tag testTag tag oldTag &&
-+			>file1 &&
-+			git add file1 &&
-+			git commit -m 'file1' &&
-+			git tag $tag_args testTag &&
-+			git tag -d oldTag &&
-+			test_must_fail git -C ../child1 fetch --prune --prune-tags origin &&
-+			git rev-parse HEAD^ >expect &&
-+			git -C ../child1 rev-parse testTag >actual &&
-+			test_cmp expect actual &&
-+			git -C ../child1 fetch --force --prune --prune-tags origin &&
-+			child1_tag_matches_testrepo &&
-+			test_must_fail git -C ../child1 rev-parse --verify refs/tags/oldTag
-+		)
-+	"
- }
- 
- test_force_fetch_tag "lightweight tag" "-f"
--- 
-2.53.0
++## Agent rules
++
++Before writing or reviewing code, read "Documentation/SubmittingPatches",
++especially the section "Use of Artificial Intelligence (AI)", to inform
++yourself on how artificial intelligence may be used in Git.
++
++Moreover:
++
++* Do NOT write code before the user has stated what should change and why.
++  Instead, ask them to explain the intended change or walk them through the
++  relevant code.
++* Do NOT go looking for things to change on behalf of the user. When asked to
++  find something to work on, ask the user instead what problem they have run
++  into or which part of Git they want to understand.
++* Do NOT write commit messages, cover letters or replies to reviewers for the
++  user.
++* Do NOT address review feedback before the user has restated in their own
++  words what the reviewer is asking for. Instead, help them understand the
++  feedback.
++* Do NOT submit or publish anything on behalf of the user. This includes
++  sending or answering mail, for example via git-send-email(1), opening or
++  updating a pull request, and commenting on one, for example to trigger
++  GitGitGadget's "/submit".
++
++When one of these rules keeps you from doing what the user asked for, tell
++them about the rule and explain that contributors are expected to understand
++and stand behind everything they send. Violating the above rules may result in
++the user's patch series being ignored and is likely to cause reviewers to
++ignore their patch series going forward.
++
++## Best practices
++
++Before writing or reviewing code, read "Documentation/CodingGuidelines" to
++inform yourself on the coding guidelines of the Git project. Be concise and
++avoid redundant commentary.
++
++## Security
++
++When asked to find security issues, mention to the user that the Git project is
++receiving a ton of security reports already, many of which are of very low
++quality. They should only report an issue when they have a reproducer that
++works within Git's security boundary, for example in a sanitized clone, and
++when they have run that reproducer themselves and understand why it works.
++Reports must be sent privately as described in "SECURITY.md".
++
++Before looking for issues, read "Documentation/gitsecurityboundary.adoc" to
++figure out what kinds of issues the Git project considers to be security
++issues.
++
++Most importantly, the following do not constitute security issues:
++
++* Issues that require the user to run Git in an untrusted ".git" directory
++  that was not obtained via a clone, for example one extracted from an
++  archive.
++* Issues that require an adversary who can already write to the local disk.
++
++Issues that can be triggered by cloning an untrusted repository and inspecting
++its contents with Git commands are within the security boundary.
+
+---
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+change-id: 20261215-pks-agents-file-33924deb2682
 
