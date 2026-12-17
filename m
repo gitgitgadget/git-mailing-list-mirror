@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527256;
-	b=G+b3TobGT22J8x5lmKy4CrGXPRVuTaH7u1thZgT5o6AWbKRJPAphERO1owSV1QwK/Y09
-	 +hcKiBnOPud6lJxpKeZiIZnmF9QSv+nuRZlVb1k8KVCDL96WvEHXu+Uhg0ABLhpf7tIR0
-	 dcajqRObYRk7dBkFkQq9kph53c+KKHSY4oKefTRe0RXSlxD0Opth5tR+C7OOgGYRpIzl9
-	 2Y1j6fYRlyfr/Yg/xCD/m82R8/bOp51i2kG2YdVXWlEEgBPQczBZYTB15Qqd+65TQUybS
-	 mTfc7jFJ0S06frI553Mzry6qzE8+KBGhEfTuKTuz34dxCsd0rT0w5Y+3lqQA5poWVpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527256;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533165;
+	b=Jay85cLcD6T6JgwpjObnNWG6zwIw7p4bskgYBA8GqWtc/NaeQfjME3HMnmH3QwkO12YI
+	 oY6NRBW5Aw1VVByKdqasI6T3UDAc2KNfmeWscatUAzNJBtNchnNZCs3L/aJi1sSbVZZh4
+	 sPwsqljEKCCqr7KHlqV2qjo3eKo6/V+5Z1irlK5nl3Sf3j9dpOLmILuw/q6itdB60tRGC
+	 SvWJFUyzb9z/BjvetzjASU7bLcKWnXzJDm62NPw+/CBReK42GlmvfO6gMRGfC+SgkifW8
+	 7NHmSH77hH2/Yx7aWixfPfcxybjWcBejJcjdc/BXaiB7uyXXUKwVx0FLT1ot47rOljQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533165;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
-	b=j/1DGMNrw2jFj0uloBqoZsGdiEu6sBmNVf22eczFvBkzunlnikylx19Pdep75mP3JsBv
-	 URKAJ2S9tnGy/mZYFyZqZms+YjU8KTxeUH+ttjr9z3oBHk7MgvB4T/8S4cDs3oikVJrXD
-	 4p6EvL0Z1OHR1Oi3wDMu7QobwQv6YxTrJxzTj8hCtTi7wsH4F6lIJVL7PtgVwZjivex94
-	 bWudHFWeeuO+2orFOML5kc7lZ8qJc11mD/LfSbJ4KYLEMOJR7Z91lTLNkS+NaCJaNvLST
-	 lA6K5M5cMzNvaHLos+fVJlCSZ0+f4TBsXQeIYie89DxJJCJRUwg18fScad8DdC3wtfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=VV7JEZ67cl4t95Ad40nsvaBT96dugRTc4ImloN56FQU=;
+	b=32mn+3JkfwXucdrDaVCW3T3HnWZSIwoSUL9uxg9AGiGJBVAOsTZXB61Yc9SVOvCElWh7
+	 7GTl7HOW0NQTrZVkbqhYooB1RyHJo3+Xtm5Zu/FqGjtZrDHvFSpjCRKDQqlg4wT9v7PKG
+	 wyEPrav7hDhXr5+X2d3zDmlR0J1LDt2vAJO6Ybzl/9hRbg0+WDdPZuk49iqcHWTqabUF4
+	 vZiHURaaXWzEkOtl8AoGALukBQ6TQWeWQXCdJC01QTGex0YHIHotrCqv6d0DkYULhGVyr
+	 a8CqHm8gaQbnFTm8Y3BlpRJzCuufbueYIVYtn35zA+2jjPxE7Jjtx8vCaoiMBkOuXGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llRVNRZv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5MyTiO7;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9473606A339
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 17:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9473606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028AC606A323
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 18:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028AC606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llRVNRZv
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ad5f20016so692406eaf.1
-        for <git@vger.kernel.org>; Thu, 17 Dec 2026 09:07:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797527255; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EY4tmB7jF1+iUwlk0a335+Nl7s3qlPs+ZL4ZLiq9MBkZeQapoIiYQm0ByOgYQAnxTi
-         Srr/5c0PFTtFOi/I0DNDrCfvAeg9bnOcluRivBy6TRKfvBbcllmtUkhIL18tGytxRXQA
-         3QkSr5OqHHEbT6Nfp2Y/cjWlFvxfIDYDDmde/JcZHpCe7TnYuAM27R6ldGPFCM05dM8C
-         QaCuKdDyF9mhqMi3s2CeiXJz686bk2noE3tnaBUij4tRx9Pa1EqgaDr2O2UgXeZOW27B
-         Et+/99VFrHSXJcQsGIiHjOROzCqWdsu7wx6rH7wChcQPSOiwNpyrLy7/mTMtaVfU5hB7
-         72TQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
-        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
-        b=mjWpU/ioZQdX/nMgz4ovp/GgoPARf6fbGv+ZOkF9rjDpz4xwRIYsnb0bPW4bM1mN6e
-         C/iKeMFTyaUYkMcnOkH4ORoj4U0x+TvHENzFSm+PIv4Kz9VmILL3OMDB78QuM98aVLlS
-         1WBEfn4XuBbjnb7TQpUermK9jt5RiHwJwd7rK+ivCU4baxIe4nsoirEN8qlBM1zTi6zF
-         Zv7oW9+kE2fIneTaeIxX1w+s7U6EDX5LTOlgSvTGdkeZk0uADoOUeVyTA6XG8Y5QZfze
-         1Zzy3E3Veetlf4joB7iwwKsuRN299Z17v8oKow37WbumnojbiFFFNXl9JrCAhcS4cEd4
-         Dn2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5MyTiO7
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b95ca1837dso451732a91.3
+        for <git@vger.kernel.org>; Thu, 17 Dec 2026 10:46:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527255; x=1798132055; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
-        b=llRVNRZvLa3qHhrZHBMcZe0Sy9QWNRtJLFtDsFI+2KtzihYCKYP8eykxHuMY43MOQk
-         tt/zipZbu6LrwPROQKVNlKiAMzG9Xix3gdKi9RxBLMHXGiGfE8OqP3JEoHVwx73ou5SL
-         tiSL1HQyjZXG/ShCCpmpq6ZRY57mK/jC/lzv7bWAIF05FJu++ABhiF/1Fk5/N56ayKvG
-         lqTS/TL8LcgY1EYxo3O+08Vg2l1puZ5BhLf+UwiEizm3qfJQLHO66H3/Ck5aqndWm1Nz
-         46hdUDqjrERcrvgsAsR16t5PcWeA5Z3jECN076eZ0O7R8bIYXmUhrHgB0R4vrKBWHy7R
-         WErw==
+        d=gmail.com; s=20260707; t=1797533164; x=1798137964; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VV7JEZ67cl4t95Ad40nsvaBT96dugRTc4ImloN56FQU=;
+        b=H5MyTiO7y9zqiOJuG+nYeB/SEN8LN4ocGiubJvjTRrLU13qMEsYFL7NOTDHNtjBAXF
+         E4Kz1lShFMw9HXQ4jkDabLkfbhRpAlZkzSr37KV32Hg3ZHtbWZiwMctzqOrm0OypBeR9
+         Rd25VtdE2aqKS3QcumaxgAn3BMXX1og2LcFegOFD7M1SEd21iAvPAFRGsPaUCiyv5KB5
+         BKbZNa2W2RTkkO7i5En4mOkruyr4A79pOziKvZ9eHLqkMUwBOxsb4EAeEiKcAoZSNPBt
+         7Akrwuy4qC1V7VD3FZHP/R05ui3zib4yuYhUC4PELmT/HUU8X860TUtKX0l/nEuo9Uuj
+         8ajw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527255; x=1798132055;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RyjCRE5GgviUMJldyyKW43/xX5Yq4anP/BQTDvqz+Ck=;
-        b=bJ3Fy37vN8yD6j5WNwJZwDemv/X19p7lhLdRJUUi81SSHnGcQu9edlhd0UVI994EgU
-         fqBgjKHVdySai//FvyzgzQDc/tVLIAFXxfIEev/1s/oR20ZRcXI3KHiqGeeassliPVDm
-         JvAmUfMmkYbni1uOb8bsgUQqfrkdg9jhtpokMpNpWiLW1ThROPphtWyptOzyT43pfwAg
-         ZK1gl2+3zVMGKpg6xuuYjA3pXg5dQwJxEiGDoFc0DgWScLfvGEsI0YuxbifDJad6NSNM
-         qQp47MPjf0vD9tOdDQRWWUqOlof81Qht39QU/6A6lL+fa/gUUBFgZKl/h0CbHdNZ7UYy
-         dV4A==
-X-Gm-Message-State: AB4q+uGPs5Q9jkef8FiNJa8+X/4u0xj43ZQVSEnatYXgE5PQMIaNYwds
-	NbZCEbqr242w3aqhK1RnGF+D7g4GVodszqv2XRwx8a/bZiveAIJlV678VMDaI6+ASyXCRYQHZjs
-	CmlQu9/5Xho2lBGg6YVOb9Ksmcb5nTNRzpMR6
-X-Gm-Gg: AZFdTZcrAFTBKOw2xeHm0NFwnE7jy55aBpiRYIUmrfytuM4rwvpNPYJSgxQXMt5/yza
-	6JXZ5x477HsHcuK3k4HAaJsn9UuccZTRNUZPWmYDiwhQmXF47VPU4zNQ2jIM2p1mundiR8kBS8g
-	nN4UvWdQ7BCGG+6CN56b6FLSgHqe7Ol7HzfQ7ESsJ4bHEtw/qF9enseAHtpnHlRSw6nHtN+Ybfs
-	zFiJ4kKogGMKAjd2WHtBi9Zrhs2qS21KzmARwpzrsxio3zFYa5KQGWO5CPSP7pYDImsOnBlxdsc
-	g1bcroatfVsYmpDpRlgwFcBs+GmNvfTuarKjrVDlMIdPi0si1NVQsEFtckUGPsEL7txkvqWPX7B
-	qHXcVF/LNkEcl/3S+0xMMUS0NVg/0niBMwX5IH3rGuNm+20PXN40TDvRbLLCLXAVgYq11UPg+Ea
-	hz0zGlQSHrXW6JDM6MyR4EyFN1MYQ1D2RNOhi8HRkkmJD83VMEIxpaYffJeKCFDJzMc6QkwQ==
-X-Received: by 2002:a05:6820:1986:b0:71a:cf71:ead2 with SMTP id
- 006d021491bc7-725d8136f04mr1540134eaf.42.1797527254680; Thu, 17 Dec 2026
- 09:07:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797533164; x=1798137964;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VV7JEZ67cl4t95Ad40nsvaBT96dugRTc4ImloN56FQU=;
+        b=q8F49CmMAza6EF0/jkGCWU63tYNnD7f6XnNSxexwmAQJWeDmZpUZsR0Kqa/4y9a6lf
+         77pgIdLDjJiwkphmj66Vd8wbNGtIM49ivfpy1oVL4vWbXEeCk7ZbBxUxbXeXtLhnNnrx
+         eUYXqKsSx5zy78BN9bT/wkzOTCYi+gfCQbr2Kfxz6NU2A5seOO3rUqHMr0ZwfNJYIRo1
+         a18A+5CdETWVgjdRogzKDi8zLqClvirbeKOqyO/Gr58yuX09cfwAe+VYQ8aBgCsoCYm8
+         +g3GPOP0/tE1uRirVu1ZkE5KSDjYRvBjuEEsuG2Rr4a4SOj51+MHtnZS+jDYTR63HBbu
+         zhaA==
+X-Gm-Message-State: AB4q+uFzjia+G2Yz6dyKzwfd+xWEs8Bt8ifE4MB1/bvwss0SpS/urAXT
+	v2nLoAGp3ugl0wm3+5kzAQWzZpShpKGDPznfjACEGU/EyGaxftaCd1f15hPVYQ==
+X-Gm-Gg: AZFdTZcj2lmYydN9sQmu2rjQQrveO4Iin42SimFfn8jrrRcjOY3voVopZm0YDtzwMd3
+	VzikgGAYIPWLcatWUig/ZsoxqFoQeRYmgbRTlj0SAVOr97MxrhyAA14zmbfm++oWDBUrfueL4QX
+	byDmWRLdkSo+5b1AJK1c/m2IqiXwhsTy01hB9a3Lohc68NNSex1/dN208YCE+t/CMFR4Tl8BFZ2
+	8/9jqoKQPOC4DtKx/O0gKHJWzKhuXov/p1Btig63FcOHv7AXfRTtbK6ykVNyEIBoFHr4qb23ZgT
+	ZnhnM8bTA4YECI9t4RBiHdr5mxm27EPjqBWa0PeNYyII5TsqhJKqGWyjDHWDjmK3KN/miIHgU/L
+	bgXeAFPoAM40YZH/xiG7fyT6SFRm4siScnOEbpLv/27f+eNea70OZJGzHP6wY9ZOVAF0hM1dpXX
+	4vRtreN2xBfnkJAtsNNTe2qCDOnmQbMRmTdzKI6nyiRx57S2ItbyYotT9jgpfsPvSLwoIPcZ8Vo
+	0vaO/+4NJ9PBl2oN0DaZ5MArkcv20yfEs11DYCq+eu4XreLhVyjAdTzfh6KebejKE+vamMI4E6W
+	jMq8XFNr+4YLQ5QAtXq5l0o0H2U4Jbrh6U21Z6yQ0TWX7FzTlTBhOa4hp+scRUUtQoX4K9mxKwQ
+	4AnmgtTCXboo3HaovverWdZMavHudAY0KHJ0yLJp4dGgxngt2sGUo
+X-Received: by 2002:a17:90b:530b:b0:3b8:b805:a867 with SMTP id 98e67ed59e1d1-3b9702dcb15mr2074271a91.49.1797533164040;
+        Thu, 17 Dec 2026 10:46:04 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-42-157-129.us-west-2.compute.amazonaws.com. [3.42.157.129])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b95e13sm17288228a91.5.2026.12.17.10.46.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:46:02 -0800 (PST)
+Message-Id: <pull.2526.git.git.1797533161741.gitgitgadget@gmail.com>
+From: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Thu, 17 Dec 2026 18:46:01 +0000
+Subject: [PATCH] config: allow inline conditional values
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,27 +94,394 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Ritesh Pandit <riteshpandit1708@gmail.com>
-Date: Thu, 17 Dec 2026 22:37:23 +0530
-X-Gm-Features: Aa3M54qCp4oF1V_uQO_TI2riAckJXxXqxcpNA7RSnJAqVd3yLurhbzPYHMnUMMo
-Message-ID: <CAEMJv2oFo8-pAL+OTCtHjX3Dot_v0U9zedOxGJbW354TJonyZA@mail.gmail.com>
-Subject: [Newcomer] Microproject: avoid suppressing git's exit code in t6137
 To: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Cc: Ben Knoble <ben.knoble@gmail.com>,
+    Junio C Hamano <gitster@pobox.com>,
+    Alessio Attilio <aattilio@ik.me>,
+    Alessio Attilio <attilio.alessio@protonmail.com>,
+    Alessio Attilio <aattilio@ik.me>
 
-Hi,
+From: Alessio Attilio <aattilio@ik.me>
 
-I'm Ritesh, and I'm new to contributing to Git. I'd like to take the
-"avoid suppressing git's exit code in test scripts" microproject for
-t/t6137-pathspec-wildcards-literal.sh.
+Keep project identity rules and values inside gitconfig itself.
 
-The script has six places where the output of "git ls-files" or "git
-ls-tree" is piped into "sort", so a failure in git would go unnoticed.
-I plan to write git's output to a file first and sort that
-file instead, as in c6f44e1da5 (t9813: avoid using pipes).
+Today, includeIf selects repositories by directory and remote URL,
+but loads matching values from another file. This makes gitconfig
+a wrapper around per-project configuration stored elsewhere on disk.
+Let includeIf assign a fully qualified variable inline at the
+condition's position in the config stream, preserving the existing
+matching rules and the existing last-config-wins ordering semantics.
 
-I searched the archive and did not find anyone working on this file.
-Please let me know if someone already is.
+Find the assignment separator by scanning candidate keys from left
+to right and requiring balanced quotes in subsection names. This
+keeps an '=' in a subsection from being mistaken for the separator.
+Validate candidates quietly, then canonicalize the match with
+git_config_parse_key() to avoid diagnostics for rejected candidates.
+Values continue through normal config-file parsing unchanged here.
+Reject inline include directives; preserve the callback context and
+existing restrictions on remote URL values in hasconfig conditions.
 
-Thanks,
-Ritesh Pandit
+Signed-off-by: Alessio Attilio <aattilio@ik.me>
+---
+    config: allow inline conditional values
+    
+    This patch lets an includeIf section set ordinary configuration
+    variables inline.
+    
+    includeIf can select settings by repository, but it can only read the
+    selected values from another file. This splits a short conditional
+    setting between its rule in gitconfig and its value elsewhere. This
+    patch keeps both in gitconfig, at the rule's position in the normal
+    configuration stream.
+    
+    The implementation uses Git's existing value parser and callback path.
+    It validates candidate key boundaries, including = in quoted subsection
+    names and values. For a subsection name containing =, escape its quotes
+    in the config value (\"). Existing ordering and the
+    hasconfig:remote.*.url restriction are preserved. Inline include
+    directives are rejected; use the dedicated path variable for files.
+    
+    For example:
+    
+    [includeIf "gitdir:~/work/**"]
+    	config = user.name=Jane Doe
+    	config = user.email=jane@work.example
+    	config = sendemail.from=jane@work.example
+    
+    
+    The same syntax works with remote URL conditions. These are
+    repository-specific git-send-email defaults, not a separate From address
+    for every patch in a series.
+    
+    I have withdrawn and discarded my earlier identity-specific series:
+    https://lore.kernel.org/git/303A4301-81CE-4B74-AEF1-2364541F66D3@gmail.com/T/
+    
+    I could not follow the submission guidelines with b4, so I recreated the
+    series with GitGitGadget.
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2526%2Faattilio%2Finline-conditional-config-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2526/aattilio/inline-conditional-config-v1
+Pull-Request: https://github.com/git/git/pull/2526
+
+ Documentation/config/includeif.adoc |  25 +++++
+ config.c                            |  97 +++++++++++++++++--
+ t/t1300-config.sh                   | 140 +++++++++++++++++++++++++++-
+ 3 files changed, 252 insertions(+), 10 deletions(-)
+
+diff --git a/Documentation/config/includeif.adoc b/Documentation/config/includeif.adoc
+index 82fe431c34..a392d9b13e 100644
+--- a/Documentation/config/includeif.adoc
++++ b/Documentation/config/includeif.adoc
+@@ -4,3 +4,28 @@ includeIf.<condition>.path::
+ 	the "CONFIGURATION FILE" section in the main
+ 	linkgit:git-config[1] documentation,
+ 	specifically the "Includes" and "Conditional Includes" subsections.
++
++includeIf.<condition>.config::
++	A `config` variable in an `includeIf` section can set an ordinary
++	configuration variable when the condition matches. Its value has the
++	form `<name>=<value>`, where `<name>` is a fully qualified
++	configuration variable. An `=` inside a quoted subsection name is
++	part of `<name>`. Since config values are parsed first, escape the
++	quotes around such a subsection, as in
++	`branch.\"foo=bar\".remote=upstream`. A boolean variable may also be
++	specified without `=<value>`, which sets it to true. Inline
++	`include.path` and `includeIf.*` directives are rejected; use the
++	dedicated `path` variable to include another file. For example:
+++
++----
++[includeIf "hasconfig:remote.*.url:git@github.com:work/**"]
++	config = user.name=Jane Doe
++	config = user.email=jane@work.example
++----
+++
++	As with `path`, the condition is evaluated using the rules described
++	in linkgit:git-config[1]. Each matching `config` variable is
++	processed at its position in the config file, so the usual ordering
++	and precedence rules apply. The restrictions on configuring
++	`remote.*.url` from a file included by
++	`includeIf.hasconfig:remote.*.url:` also apply to inline values.
+diff --git a/config.c b/config.c
+index 89326f3b33..951023e957 100644
+--- a/config.c
++++ b/config.c
+@@ -373,7 +373,7 @@ static int forbid_remote_url(const char *var, const char *value UNUSED,
+ 			      &key) &&
+ 	    remote_name &&
+ 	    !strcmp(key, "url"))
+-		die(_("remote URLs cannot be configured in file directly or indirectly included by includeIf.hasconfig:remote.*.url"));
++		die(_("remote URLs cannot be configured in content included by includeIf.hasconfig:remote.*.url"));
+ 	return 0;
+ }
+ 
+@@ -434,6 +434,82 @@ static int include_condition_is_true(const struct key_value_info *kvi,
+ 	return 0;
+ }
+ 
++static int inline_config_key_is_valid(const char *key)
++{
++	const char *p;
++	int quoted = 0;
++
++	for (p = key; *p; p++) {
++		if (quoted && *p == '\\' && p[1]) {
++			p++;
++			continue;
++		}
++		if (*p == '"')
++			quoted = !quoted;
++		else if (*p == '=' && !quoted)
++			return 0;
++	}
++
++	return !quoted && git_config_key_is_valid(key);
++}
++
++static int handle_inline_config(const char *value,
++				const struct config_context *ctx,
++				struct config_include_data *inc)
++{
++	struct key_value_info kvi = *ctx->kvi;
++	struct config_context inline_ctx = {
++		.kvi = &kvi,
++	};
++	const char *inline_value = NULL;
++	config_fn_t fn = inc->fn;
++	char *key, *canonical_key;
++	const char *equals;
++	int ret;
++
++	if (!value)
++		return config_error_nonbool("includeIf.config");
++
++	if (inc->opts->unconditional_remote_url)
++		fn = forbid_remote_url;
++	/*
++	 * Look for the first separator after a valid key. An '=' may appear
++	 * inside a quoted subsection name, e.g. branch."foo=bar".remote.
++	 */
++	equals = strchr(value, '=');
++	while (equals) {
++		key = xstrndup(value, equals - value);
++		if (inline_config_key_is_valid(key)) {
++			ret = git_config_parse_key(key, &canonical_key, NULL);
++			inline_value = equals + 1;
++			break;
++		}
++		free(key);
++		equals = strchr(equals + 1, '=');
++	}
++	if (!equals) {
++		key = xstrdup(value);
++		ret = git_config_parse_key(key, &canonical_key, NULL);
++		if (!ret && !inline_config_key_is_valid(key)) {
++			free(canonical_key);
++			ret = error(_("invalid inline configuration key: %s"), key);
++		}
++	}
++	if (!ret) {
++		if (!strcmp(canonical_key, "include.path") ||
++		    starts_with(canonical_key, "includeif.")) {
++			free(canonical_key);
++			free(key);
++			return error(_("include directives cannot be set with "
++				"includeIf.config"));
++		}
++		ret = fn(canonical_key, inline_value, &inline_ctx, inc->data);
++		free(canonical_key);
++	}
++	free(key);
++	return ret;
++}
++
+ static int git_config_include(const char *var, const char *value,
+ 			      const struct config_context *ctx,
+ 			      void *data)
+@@ -455,14 +531,17 @@ static int git_config_include(const char *var, const char *value,
+ 		ret = handle_path_include(ctx->kvi, value, inc);
+ 
+ 	if (!parse_config_key(var, "includeif", &cond, &cond_len, &key) &&
+-	    cond && include_condition_is_true(ctx->kvi, inc, cond, cond_len) &&
+-	    !strcmp(key, "path")) {
+-		config_fn_t old_fn = inc->fn;
+-
+-		if (inc->opts->unconditional_remote_url)
+-			inc->fn = forbid_remote_url;
+-		ret = handle_path_include(ctx->kvi, value, inc);
+-		inc->fn = old_fn;
++	    cond && include_condition_is_true(ctx->kvi, inc, cond, cond_len)) {
++		if (!strcmp(key, "config"))
++			ret = handle_inline_config(value, ctx, inc);
++		else if (!strcmp(key, "path")) {
++			config_fn_t old_fn = inc->fn;
++
++			if (inc->opts->unconditional_remote_url)
++				inc->fn = forbid_remote_url;
++			ret = handle_path_include(ctx->kvi, value, inc);
++			inc->fn = old_fn;
++		}
+ 	}
+ 
+ 	return ret;
+diff --git a/t/t1300-config.sh b/t/t1300-config.sh
+index e7b5bde7af..9a9b77f77b 100755
+--- a/t/t1300-config.sh
++++ b/t/t1300-config.sh
+@@ -2961,6 +2961,129 @@ test_expect_success 'includeIf.hasconfig:remote.*.url respects last-config-wins'
+ 	test_cmp expect-main-config actual
+ '
+ 
++test_expect_success 'includeIf.hasconfig:remote.*.url supports inline variables' '
++	git init hasremoteurlTest &&
++	test_when_finished "rm -rf hasremoteurlTest" &&
++
++	cat >>hasremoteurlTest/.git/config <<-EOF &&
++	[remote "foo"]
++		url = git@github.com:work/project.git
++	[user]
++		email = default@example.com
++	[includeIf "hasconfig:remote.*.url:git@github.com:work/**"]
++		config = user.name=Jane Doe
++		config = user.email=jane@work.example
++	[includeIf "hasconfig:remote.*.url:git@github.com:other/**"]
++		config = user.email=nobody@example.com
++	EOF
++
++	echo Jane Doe >expect-name &&
++	echo jane@work.example >expect-email &&
++	git -C hasremoteurlTest config --get user.name >actual &&
++	test_cmp expect-name actual &&
++	git -C hasremoteurlTest config --get user.email >actual &&
++	test_cmp expect-email actual
++'
++
++test_expect_success 'includeIf.gitdir supports inline variables' '
++	git init hasgitdirTest &&
++	test_when_finished "rm -rf hasgitdirTest" &&
++
++	cat >>hasgitdirTest/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/hasgitdirTest/.git"]
++		config = user.email=work@example.com
++	EOF
++
++	echo work@example.com >expect-email &&
++	git -C hasgitdirTest config --get user.email >actual &&
++	test_cmp expect-email actual
++'
++
++test_expect_success 'includeIf.config supports equals in names and values' '
++	git init inline-equals-test &&
++	test_when_finished "rm -rf inline-equals-test" &&
++
++	cat >>inline-equals-test/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/inline-equals-test/.git"]
++		config = branch.\"foo=bar\".remote=upstream
++		config = user.name=Jane.Doe=work
++	EOF
++
++	echo upstream >expect &&
++	git -C inline-equals-test config --get "branch.\"foo=bar\".remote" >actual &&
++	test_cmp expect actual &&
++
++	echo Jane.Doe=work >expect &&
++	git -C inline-equals-test config --get user.name >actual 2>err &&
++	test_must_be_empty err &&
++	test_cmp expect actual
++'
++
++test_expect_success 'includeIf.config preserves value quoting and escapes' '
++	git init inline-value-test &&
++	test_when_finished "rm -rf inline-value-test" &&
++
++	cat >>inline-value-test/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/inline-value-test/.git"]
++		config = user.inline=
++		config = user.inline="  padded value  "
++		config = user.inline="said \"hello\""
++		config = user.inline="one\\\\two"
++		config = user.inline="a # b"
++		config = user.inline="line1\nline2"
++	EOF
++
++	printf "%s\\0" "" "  padded value  " "said \"hello\"" \
++		"one\\two" "a # b" >expect &&
++	printf "line1\\nline2\\0" >>expect &&
++	git -C inline-value-test config --null --get-all user.inline >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'includeIf.config supports valueless boolean variables' '
++	git init inline-bool-test &&
++	test_when_finished "rm -rf inline-bool-test" &&
++
++	cat >>inline-bool-test/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/inline-bool-test/.git"]
++		config = user.useConfigOnly
++		config = branch.\"foo=bar\".remote
++	EOF
++
++	echo true >expect &&
++	git -C inline-bool-test config --bool --get user.useConfigOnly >actual &&
++	test_cmp expect actual &&
++	git -C inline-bool-test config --bool --get \
++		"branch.\"foo=bar\".remote" >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success 'includeIf.config rejects unbalanced subsection quotes' '
++	git init inline-malformed-key-test &&
++	test_when_finished "rm -rf inline-malformed-key-test" &&
++
++	cat >>inline-malformed-key-test/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/inline-malformed-key-test/.git"]
++		config = branch.\"foo=bar.remote
++	EOF
++
++	test_must_fail git -C inline-malformed-key-test config --list 2>err &&
++	test_grep "invalid inline configuration key" err
++'
++
++test_expect_success 'includeIf.config refuses inline include directives' '
++	git init inline-include-test &&
++	test_when_finished "rm -rf inline-include-test" &&
++
++	cat >>inline-include-test/.git/config <<-EOF &&
++	[includeIf "gitdir:$(pwd)/inline-include-test/.git"]
++		config = include.path=other-config
++	EOF
++
++	test_must_fail git -C inline-include-test config --list 2>err &&
++	test_grep "include directives cannot be set with includeIf.config" err
++'
++
+ test_expect_success 'includeIf.hasconfig:remote.*.url globs' '
+ 	git init hasremoteurlTest &&
+ 	test_when_finished "rm -rf hasremoteurlTest" &&
+@@ -3014,7 +3137,22 @@ test_expect_success 'includeIf.hasconfig:remote.*.url forbids remote url in such
+ 
+ 	# test with any Git command
+ 	test_must_fail git -C hasremoteurlTest status 2>err &&
+-	test_grep "fatal: remote URLs cannot be configured in file directly or indirectly included by includeIf.hasconfig:remote.*.url" err
++	test_grep "fatal: remote URLs cannot be configured in content included by includeIf.hasconfig:remote.*.url" err
++'
++
++test_expect_success 'includeIf.hasconfig:remote.*.url forbids inline remote URLs' '
++	git init hasremoteurlTest &&
++	test_when_finished "rm -rf hasremoteurlTest" &&
++
++	cat >>hasremoteurlTest/.git/config <<-EOF &&
++	[remote "foo"]
++		url = foourl
++	[includeIf "hasconfig:remote.*.url:foourl"]
++		config = remote.bar.url=barurl
++	EOF
++
++	test_must_fail git -C hasremoteurlTest status 2>err &&
++	test_grep "fatal: remote URLs cannot be configured in content included by includeIf.hasconfig:remote.*.url" err
+ '
+ 
+ test_expect_success 'includeIf.hasconfig:remote.*.url skips a url without a value' '
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+-- 
+gitgitgadget
