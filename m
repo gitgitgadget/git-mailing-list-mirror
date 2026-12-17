@@ -1,124 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478295;
-	b=T8r1fNoqA+9zJNPrk++R0W5F6qvUJfbNFNIoxH6I4xTSFe/bSTCtZWpgcL0OZp82RBH2
-	 Hy2KWBApwtLF3CpYcsDI3JV28JMSMmcJw21tuL5IqQriY0qXgb/VlYtQHlybyfTH9UgqU
-	 CUk3B/4Wpj3weDCdzbmsUcIXoBMG52ZFlKr2gdVUR6EPwFjXRsZheYrm7VPlAyUzrfGUB
-	 FNlWzRQoPOAXuRKeATig6nfsJetHlSJtB8l9Tjo0DIgmm3R1NjIR7KyLCzHBuRJIMsnu0
-	 Xc1jlwkB1Bf6PAaHuHo8pc9LukIjjRJEcke7r5LuNiD1MAhqANpzNwynsSVE+yFbEzw==
+	t=1797480310;
+	b=5fpY9GCBDuI6jGRGmhRDNo+9L8mBOagsQlFdlieI0+AN2213v4iBfVgrzZncu7v5l677
+	 c9uCE6HBx3xMrSFJHOi4XeS14Al6dNGPZiUkR4QzvVnbUevVu3R5jpHxsIWCSQICevfEs
+	 cNlowK0YemiBIsHIdO6tlhNyOwN7uaPFMqtKI3GZUlmYsK4h4s7XeSDeC6LkBog5rmFLb
+	 PWkJeedJxRRbSZxv8KoOUdNc3Ca1AuEYKyjndwcGU5/KWoBbPZTmCLQKWI8nEwYXVrH8R
+	 7UdZEeMRTFN2/jtwaUgP++XgVYE6YpvluuTqHZ9BGpKHKOrFufLqhzZleejZwD9IClw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480310;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=qtZa4UNYsylVuPAHjmvjxl5N32gInkVpVpjsAiPvmTk=;
-	b=QBMFgVNtoKKI7xuoq6X1D0UFTpGYpSDEKYjA2faFQcR+yNAInzsud4/FX56V6qAW857/
-	 9tLtWeDCMdx9jue9+phF8v0DPo3vonisz+hDOeZO5K1MOek9xmAXXe/mIpqcdp8mxjukn
-	 vVtm7kJt9/VEcEiepbOhF0SPvHNd//5GVZJwAPLeuVL/9+2JM60xNw7jRXODjVR+gYUaW
-	 iX9/oVxaalB2RFCnNB+qWdLGaIDGjHCVB1DJuR3WskjHk9Q4KCfsmGB7Whhn4s5So4jxQ
-	 JUnG2R2PXzEyH5V5Edh9tNsA5rnLALK2fr3Kl2D6OqKMmjrMeD1qJMcJfFrfpIPiTKw==
+	bh=vWyC03sYOIWS+R48Z3aSom0GK0/hYU9mk2H5P/FunoI=;
+	b=xCbV48pGcX3SOh27auTOpzU6z0Q+i5dD5ClDL6XukgofFPm3sF29y+XObVXIdn4gmTuU
+	 0ttMvuq6Xr+NfOpLHeM0QSInWZ03FQCSPdYIudHdqzXMDrbymlSqTanxliO7cgBD9ig+M
+	 PPIjqSmKHaO9WxV3vkpRyK+vt38GCOLu25NGOrfYwLnx75CbHi5mHlS7/p/MDclttfMj5
+	 si6BlkDObJT6Sufm1KQKEIh+a6Rm6TrDSVG0T4lOqyaREby6aigD4SzddMq5iijHe9Uks
+	 vM2WrhtwXflDzd8Omb3D3e27BtKcomj+0GqgrsAH71gLrpHd8Vsay5qqfHze2FUr5tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=g5mzCp7u;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ifg8n0G9;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=M6vQ1ofY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lUCCrz3r;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA90606A32E
-	for <git@vger.kernel.org>; Thu, 17 Dec 2026 03:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA90606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1030B606A31D
+	for <git@vger.kernel.org>; Thu, 17 Dec 2026 04:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1030B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=g5mzCp7u;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ifg8n0G9
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=M6vQ1ofY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lUCCrz3r
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D2E2A7A0101
-	for <git@vger.kernel.org>; Wed, 16 Dec 2026 22:31:34 -0500 (EST)
+	by mailfout.stl.internal (Postfix) with ESMTP id 3601A1D000DA
+	for <git@vger.kernel.org>; Wed, 16 Dec 2026 23:05:09 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 22:31:34 -0500
+  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 23:05:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797478294; x=1797564694; bh=qtZa4UNYsy
-	lVuPAHjmvjxl5N32gInkVpVpjsAiPvmTk=; b=g5mzCp7uzjGLlaGvExU4I7ZPh8
-	ZaRf4zzz1PnQpHeIdggbK/LFTMApBKFr5936ss6KFGR2yyHB93quBDYp3fYOb/9T
-	jMkH1j7WF1VWm63u4cUpl1IxaQSGFZKsBOjVKMHW60nhWd3zFGcsE1POTBA1am/J
-	OnsKYkVrhIMDyTXbKvFXAoeAWf1Cxq7AvXdnDNEG3Re/Xo8sFIPj9SdYwksBjGym
-	J135yzyYgZbsrkU7h/ThT8/UL4fJbddrDs7+ZKVYV/tj/p9eBXbHJti2lc4SXQnx
-	Cp+aEgDZdAlGsoOSE/MwR34eaoZckoOtEbaffg5EHlGOxsMtsqVz+l3Kxk9w==
+	:subject:to:to; s=fm3; t=1797480308; x=1797566708; bh=vWyC03sYOI
+	WS+R48Z3aSom0GK0/hYU9mk2H5P/FunoI=; b=M6vQ1ofY3g5TIeVhyqLJKeVJcC
+	Oo91xTG3Ip9NPDmJiLCbtGtT1FjQhn5Dyia/bSvdPQzn1hb5JpHxlUvAdb7GQvEF
+	7TqGDu9RFtCdSLmdneNUUcKXshZZTWxBX2Y1Mwp/JB3f/dgns2VzpqTi0ddzLJ02
+	brx6vaKW8SQc3YAwSanMtT+OerWfm83N2QHsPNBhuftXDwLf58/o31t6y4RIOllL
+	AVK90+V1fllXeHaadRTZlWg959DG0m3BIZOeL4dqquyyjxHVVMXmBR+/sYi4lJAn
+	0f85d9b6IURPIubUhSgDeFiG+31CPKo1o0ZiEp2tUGxMv3FBbiTWnThWHlRA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797478294; x=1797564694; bh=qtZa4UNYsylVuPAHjmvjxl5N32gInkVpVpj
-	sAiPvmTk=; b=Ifg8n0G9fQ2uhnHZhKdSBuFXR7i1BOp7dAj3o3R1FetMIgvo2sV
-	9cK8feIJ5j2lCgacSuBXbBtj7zCZxF8pNgcQcT+dCestJqq8Q/IYYjfSwXgdPWkt
-	nikvFwA9V9th2wl0MN/sdgjDmHlU+PN6yChFCGUKKVR8U/t78l9XvbfPDefyst3e
-	nTT/Cb7cv+EsMtnZAuABdnndEcZ+rEgtFbeVEO+P1AL51qbLsmKhC3PkEr/4T5Fd
-	Q/hDmXdIhz9kQREO6c6XmD4usNjb4BBt1I2Ir3EBPtxwG7UmHakxHxLY8jxApnRf
-	A8nELILUqEmJsaJJLiQl5wu84bcwP3Jkbbg==
+	1797480308; x=1797566708; bh=vWyC03sYOIWS+R48Z3aSom0GK0/hYU9mk2H
+	5P/FunoI=; b=lUCCrz3r73AoFHPRwUXChLsvDIEo3SSy3pCLgrGT8DB5isvW6A9
+	YDZlFvyxWbCZcbz9XuC5AZzOM3NX0BB20K3mmI6P/OIXGubekNw/TMPWLdDtC16J
+	pTIQjplNR7BxqgqYMvJCXhtWoDteIPqsMwCAdtCDaL3SZSXjKYKOUrlEa96NYF55
+	Hc1p3TWL1iD3NvJ78NYWJiShh3ejWR3SP/4nAq3bnQxAMdBbU0+DTgsyB+Hxpbks
+	gN2+RbNnQZN3BA4N3i6OFizLWmnVAy3j6HqHAQQ1Q6KdNWmLMNW1HnmD8RrCVPpn
+	tRFNlu1rQyvqtYVA3qybW0DNE6RlPnIggQg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797478294; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797480308; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:KinXdpWC4vIb6E/+QSVCK5HLryWrOKpvYfEgk/nDLZfcadU
-	KsuMUo1AuPPVUaPjm+dUiBgbGdoHIdGMr5qE0SgckxEnFDkkjapGOidyHWBWIfuW
-	5pYLr6ijDF2aR45h+avMJy6louoqNqV3fniQgo4PmnB/c9LRACLQLGa+2Wy+NyrC
-	npRv0eBXGoGhFlO7LPpCbDpn5dRpt6cdySdagSgMfCuHMlYpu5GnKCHVWGe3ewRm
-	LEhZa0RyJpgpBMRorX//RvJFKqj5TCOkriu/0igr+JOpak6Rodkk49FPd89RgdJk
-	u6bFV2iML0y2lKAQ++C1VR2KyBIzjFntqeh87Ww==;
+	s=fm3:rsa-sha256:fxbkBCOZg0qOtnwyEXwP7mct+Ai8lc7ukMH8o5DYgbhMEr/
+	r6SqDCF7uPHqwhlQzc4frrcr9PHW4qQtaZhr4wdSXAuWcDSqBukXI1ufRnDHgHv4
+	fQpR58SHjyAWqd0BGGORvxJVV+Xcs6b1OA9c9oiMo/bt010kxOw4ujCZwIA/5eX/
+	z2SdmjMGSyArZFAycrhsSEXYfV7WIgPbX56XmsqT9wHSznTDqkSh4ZC1PVWoYBAy
+	aC2Gamqnu2MPX+G7FvetbaiYSQvEXTbPdIFBcur+D8ZrJ4B1ENxBmx2v8xP5n89d
+	Ee4n97f3JKOQz5Sv3T22s2WwNYVCQx5Cp+u7VEQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Aik/lyRP/E+x+c2efJP1JhphMq+FHvM2Ltw49QMYAxk=:lwwHgdXXiu3TKbxDSow6SJX6mnlKk2v751ahlP/n0/Q=;
-X-ME-Sender: <xms:llcjayhAgFkoByUcA-8ihmLVU9lgpGHUpbCHo-_sMKyFsjR3LnP1Nw>
-    <xme:llcja1RF7Sh0ef78eCgAIFXjYdynTf0TOzcYMDYyeTt5stLLhET7H61-S_geM_B5d
-    F5IKXNPKHuw8ZeZrcTS0t2avm1MDlYcaiLB6iqBOWv2Caw_U6juP44>
-X-ME-Received: <xmr:llcja8XYA0aJu7ZDH7R0keI9H0poF0sVIWQMKTIm1inbMiVCCzeFJJXSMUL00abOTnil--1ubYD3t8rUyb90NZmjALwhYPmNPw>
-X-ME-Proxy-Cause: dmFkZTGvFiCcD911Y0oIj+3ZwykbFIcLG1pslwikYLlizXMAFWD2WyIdKNa0Ny+Ki00oIl
-    favo7W6akhFc9uSmorc1nufZJ2sqKE15nw1CpoqhmzwRiljn0SKFCh9PVZHLyRkNHhDK5z
-    hr79TjLnBDFYK1GPwVEr2TlLkJ2gotvEF/if1tM1PQzxM82scJtRqVqqRy5uCM3f6ixvad
-    YXBXj/hqOwUT3Ll6drwtAS7apo2v0aJ6oBKnzigeU9L+RJqt9HHU7QZ3kHrFdT+kpBfUHA
-    BH/p8YEGk0vDm1fh81+1fKsbyBwN+Tbm+Yd+8RcCHiZOL2cKocajAKx/7enE2QZ1zk1lqk
-    CL2A1iePB0rQYcnK1w2htjd1oBJbHZtQj2ixUFYOyI8b5F5eVS4kFGhzPYOFMX5FZEBQAd
-    PufjCSwkFqWuQDGBvEnY69CfP2RhTzLKjqqHDtRl73g60v3tXeEY+PpmRu4iDOTg6yvbh0
-    QfSmOmxdTLehZcITl7nadfpMC47vUTRhEARx86Cg+QZqjhf7qt6Zwxlrp1FJpPN/C0LIDP
-    lFNnXrQXoIecZyveSLBKImMzEqnjzgn/0tijCOvzgj6yRu892YDUoDpyin2bwPWXGMmecR
-    CTrKga6hFborHb8F7TKZipsOyT/WnamVDGc4mcB7yq5kwXoY5XLR7gBF8WDw
-X-ME-Proxy: <xmx:llcjaxS4r377BY5O1Oowx0h8VfNf9iMARhRUiT_nT7KKB1Zuh3r-5g>
-    <xmx:llcja-ksWCJq8zmXpYPtZvCaWIvCpKyWy6hxfEXyvE_cWmGFPrW-tg>
-    <xmx:llcja_7U_Z6nrMqqQ4KXypCUGAEoctJWNdaX8ULpWIPbOqvRKYFxhQ>
-    <xmx:llcja8g_ctE1xc7qXA5pbRDofNrvfk4UQEvqGTAuFH9eq_Y6abq_1Q>
-    <xmx:llcja7XSPwFFZ4jprjGp_TbkkLQGP9-4nZSIKW7EsdIt3ecolrUL6Vbh>
+Message-Instance: m=1; h=sha256:0OV7M5YKlpLn3NUvhTAJJa6vTMICLEDDCphq0CPN7qQ=:cS44x1cV34N/gEzI9yf7dI5YpKnHlLPlMBOLg2bmBjY=;
+X-ME-Sender: <xms:dF8jawOahMkPZ-QIRECcpIMqjd5ZAscOjK6sU-gNa02wxfd0PFru2w>
+    <xme:dF8ja5NJZoPs85x_RptXghiGrJT8Bm6HkWkdCM7Gq8Or_nYq5QvL8CkkwM-c02xqX
+    _MegN-t3ENBnR-MXN46LJbC-ByeO9ACn9X9zpbjbzK6u-HrY0Ca4A>
+X-ME-Received: <xmr:dF8ja5hBbxEWPigkhSAM6b_p_sJSz904EIXUCpJNy-J67AfW-3KuKqNi2v4Hm03E_xLPxAe1mmLq3ZtWbhNQIxU45HJYm7dKVQ>
+X-ME-Proxy-Cause: dmFkZTEJMTKqRqAy2+Ha86Ldrs/tNKuXxaihEPvc7LG73AONNoeFH3GdCfcQ7jAyQW+CkF
+    rc3fU4KmfbWbHIRHbrWUzf5BT4AhH7pkBa87y+6Vx4aZalHvrKCa5ZSX9HVNjrHf11C770
+    LBePwm0qzn5lduY6qNdBtiPK8eT9+3zPSrmZ+Qu4+yS3SgjJSx9HuT52pImmK+y2pSPi+j
+    N7PL7LUEsa6ueY89EKeCBLB6ASyh4Mdn7wPm/Kub0NqvdIHx8chwmJ967QWFpPadhlqPaU
+    N3rRDz8DRDbxqjqUIndaxWIVxBwyL1ismX0aWj0pMowXVf2MctD5GwCSc4wfWgvBEfK+c1
+    Eb4JAbMzxneYMx+mbzslp6v4oSStv/4QIn5/g5BHo8hcsVSBOp/mcCGsIKPlRV1uuY/fk0
+    SqGwqFV+aWaaKUtILunadtnBUziNodGRl1fi4d376i0QcoZ5KhuyKAqSBFya05eUwIzTR+
+    j2RSfWiGH3WAAa6Jh8BZqLega0QONg3d22dlcCwDlVB9GgYNwTBYqaNzS4HAKfxCVdNpDZ
+    JVLWYgsNvj5ChQZIoKgriPwNYDYVy+IwU+Hg23Ck5vvaawNK1RxKA7RgzqDncTZdsRx263
+    YHR01yQ32tX70pEexgPcEQmnfK+Db829nE4vF0DKS3FJnqBjrfp6qo2N9V2A
+X-ME-Proxy: <xmx:dF8ja-vrHDir_L-w6jMDrhu_c_XYVi1kYusvs6sNlEi71PaELzbs3Q>
+    <xmx:dF8ja3Rpnm5MoUC359qNIA4mztWS-wgklawEiNK5fKcVEtSmfhVAVA>
+    <xmx:dF8jay1-bo2cdYW3226a2MRzLBd58Yh1gfUS_kuHlh146XTGqSx8aw>
+    <xmx:dF8ja8uCvkhtR3rb6a0-px9_oNTbCtynWYe0KqEIm16yoLEYDzcm1g>
+    <xmx:dF8ja-0YGcaFWEPIf0ZeDcj9-p0fQ1tXMB3rsHLVsS96bZgzy_MnlIGd>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 22:31:33 -0500 (EST)
+ 16 Dec 2026 23:05:08 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: git@vger.kernel.org,  Patrick Steinhardt <ps@pks.im>,  Jeff King
- <peff@peff.net>,  Karthik Nayak <karthik.188@gmail.com>,  =?utf-8?B?w4Z2?=
- =?utf-8?B?YXIgQXJuZmrDtnLDsA==?=
- Bjarmason <avarab@gmail.com>
-Subject: Re: [PATCH v3 2/2] fetch: document that --prune-tags needs --force
- to update tags
-In-Reply-To: <ddd16353aa3f67674cbe7d3ed14e9a24e9dcdc8b.1797430656.git.orgads@gmail.com>
-	(Orgad Shaneh's message of "Wed, 16 Dec 2026 14:17:48 +0000")
-References: <20261121214633.1523706-1-orgads@gmail.com>
-	<cover.1797430656.git.orgads@gmail.com>
-	<ddd16353aa3f67674cbe7d3ed14e9a24e9dcdc8b.1797430656.git.orgads@gmail.com>
-Date: Thu, 17 Dec 2026 12:31:33 +0900
-Message-ID: <xmqqh5gcvazu.fsf@gitster.g>
+To: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Kristofer Karlsson <krka@spotify.com>,  Harald
+ Nordgren <haraldnordgren@gmail.com>,  Elia Pinto
+ <gitter.spiros@gmail.com>,  Alessio Attilio
+ <attilio.alessio@protonmail.com>
+Subject: Re: [PATCH 1/3] grep: keep name_base_len as size_t
+In-Reply-To: <ceb84834f55a11532a52fd4387ccda5f06a05894.1797244413.git.gitgitgadget@gmail.com>
+	(Alessio Attilio via GitGitGadget's message of "Mon, 14 Dec 2026
+	10:33:30 +0000")
+References: <pull.2523.git.git.1797244412.gitgitgadget@gmail.com>
+	<ceb84834f55a11532a52fd4387ccda5f06a05894.1797244413.git.gitgitgadget@gmail.com>
+Date: Thu, 17 Dec 2026 13:05:06 +0900
+Message-ID: <xmqqbj6kv9fx.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,39 +130,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Orgad Shaneh <orgads@gmail.com> writes:
+"Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
->  Since keeping up-to-date with both branches and tags on the remote is
->  a common use-case the `--prune-tags` option can be supplied along with
-> -`--prune` to prune local tags that don't exist on the remote, and
-> -force-update those tags that differ. Tag pruning can also be enabled
-> -with `fetch.pruneTags` or `remote.<name>.pruneTags` in the config. See
-> -linkgit:git-config[1].
-> +`--prune` to prune local tags that don't exist on the remote. Tags
-> +that differ on the remote are not updated unless `--force` is also
-> +given. Tag pruning can also be enabled with `fetch.pruneTags` or
-> +`remote.<name>.pruneTags` in the config. See linkgit:git-config[1].
+> From: Alessio Attilio <attilio.alessio@protonmail.com>
+>
+> In grep_tree() and grep_cache(), name_base_len holds the length of
+> repo->submodule_prefix (a strbuf length) and is later passed to
+> strbuf_setlen(&name, name_base_len).
 
-This removes the contradiction with the very next paragraph in the
-PRUNING section, which already states that --prune-tags is equivalent
-to having refs/tags/*:refs/tags/* (without '+') in the remote's
-refspecs.
+One small detail in the phrasing here.  The '.submodule_prefix' member
+of struct repository is a plain NUL-terminated string (char *), rather
+than a struct strbuf.  In grep_cache(), name_base_len is computed with
+strlen(repo->submodule_prefix) before strbuf_addstr() copies it into
+name, while in grep_tree(), strbuf_addstr() runs first and
+name_base_len records name.len.
 
-Please double check the description of fetch.pruneTags in
-Documentation/config/fetch.adoc and it is consistent with what we are
-fixing here.  I _think_ it is OK, but I wasn't ery careful.
+> diff --git a/builtin/grep.c b/builtin/grep.c
+> index 765438f444..b89e124c02 100644
+> --- a/builtin/grep.c
+> +++ b/builtin/grep.c
+> @@ -537,7 +537,7 @@ static int grep_cache(struct grep_opt *opt,
+>  	int hit = 0;
+>  	int nr;
+>  	struct strbuf name = STRBUF_INIT;
+> -	int name_base_len = 0;
+> +	size_t name_base_len = 0;
+>  	if (repo->submodule_prefix) {
+>  		name_base_len = strlen(repo->submodule_prefix);
+>  		strbuf_addstr(&name, repo->submodule_prefix);
+> @@ -620,7 +620,7 @@ static int grep_tree(struct grep_opt *opt, const struct pathspec *pathspec,
+>  	struct name_entry entry;
+>  	size_t old_baselen = base->len;
+>  	struct strbuf name = STRBUF_INIT;
+> -	int name_base_len = 0;
+> +	size_t name_base_len = 0;
+>  	if (repo->submodule_prefix) {
+>  		strbuf_addstr(&name, repo->submodule_prefix);
+>  		name_base_len = name.len;
 
->  The `--prune-tags` option is equivalent to having
->  `refs/tags/*:refs/tags/*` declared in the refspecs of the remote. This
-> diff --git a/builtin/fetch.c b/builtin/fetch.c
-> index c646bc6698..77ffb1e814 100644
-> --- a/builtin/fetch.c
-> +++ b/builtin/fetch.c
-> @@ -2627,7 +2627,7 @@ int cmd_fetch(int argc,
->  		OPT_BOOL('p', "prune", &prune,
->  			 N_("prune remote-tracking branches no longer on remote")),
->  		OPT_BOOL('P', "prune-tags", &prune_tags,
-> -			 N_("prune local tags no longer on remote and clobber changed tags")),
-> +			 N_("prune local tags no longer on remote")),
-
-Makes sense.
+Among the callers appearing in rest of builtin/grep.c and siblings,
+grep_object() still keeps the CLI tree-ish argument length in an int
+len, and match_pathspec() takes an int namelen.  Neither is related to
+tree-entry nor to submodule-prefix handling.
