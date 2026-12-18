@@ -1,93 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630296;
-	b=1Tze90oiKNeCgYOPPXCcKWtFwoDpVp3LTBumNbcrLEdwGrKtGcIiuFraFCNNInN7Hx/j
-	 JUg/eOKQptDCZwIz9nZt3akkCSBuZruANGpphQRGsBsdSU0VHTqmFDCGMcNgcoL+9jXsP
-	 TiDCMsPMt+8RgZlrF1KM8YiZVlE5E//Tvi94Ugg5ivnOkpWNnaSnY+NXXdqix1JszsbR7
-	 exO3+ff25fgQ8Ieposg6uWHhn0mOOcwrYAm8M8eHBAzdGxDOwYt/1FHvma8vJcGl4NI96
-	 wYm3zk/SsZlA7N0i7ZoNW4CWAqUVHOez/oZ/JfJai/bx5k8W05kyYW4+9OYOT4FDb1A==
+	t=1797630474;
+	b=PdSrZQU6C1X0IosYXS0qxgaRrhAnoDgZeAiBLMT2wAH4aSdVBQQBEO9E50GwRnZpHPw2
+	 /4rQg3bTw0aI38968zhgDdbFrJNCZUXU4v7eyZDBLf7zVPhx8Wo7UgT6POcNy9h9QZaje
+	 s1UdEsp3zk6K8E2tUxXK5iceaC8wlw3l3oyjzwMBr8VJg4W6NernnVSs7cMwNzEr1Kids
+	 csicv2qyjxRm3pQw8j9E0cjM6FCHJAIw5k+4YnzXFe4zNK4cpgh3X6CGal2+yeG1udsBf
+	 f86Dhq/X8PucESu1wBMlv1XL/85KQZAW4ZNRbl1iH0wFUkqLHmRJU4/kNUM0PMqH2/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=hk+LDOY5rLcAR6aGG4Au3/4oIeIAAZ+Z3qEZtRfC2uI=;
-	b=qQR5U6D9QHxSRqg6aM18N5bjbHPxTztF1pnk/u2+CKAxB/5EiYPZ2FDvoq6W0qt42vT5
-	 tLNvVq+5yYIpbLRZxxOuS7T4+AhjHnpok/S8GNPSfnOVPyst/xuoqA95wgDHa5Vsip72E
-	 t2Bik076m+JGNCCTVgiGCEJFzZGIRyRLm0kunLLCaPmMwgMZpRM7Fyrp35dWeLjleSs0a
-	 Vr2y5B1THfx/U8NDBz9ENBwyQarUDjCIZpWtCBlOSebCWfsDURWxubOZq5vjEgStS63N5
-	 Gcz0SdBZbJbeoPcekBJaXmtWzO/m26zQttjVHlnTnMbgc/8WETvXx+JzH6D7IFVvf8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630474;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=XstVkBnn+8IMT3sHhwqQyNgV87D1jQ5eSBZjPmw6v6I=;
+	b=hDqsaNK0dlmERBv4aYbaGAFsJDLvoxzVhhMfQwDmdtq64pG0Vrc2OgpYQLY0/+7ZIqMH
+	 TVxDlm+25hOvP9LbubDkZB4Lozyu2H2a0iCJYCI91+fsYHrPCXY3tyx3MYFUle8i0WkDc
+	 vGawrJRk0n3kh2hLFfkqqQXbGx1eVuqq2uNmvOjMBe0Sk7s1ssKbNmENb9Odsso5WDchs
+	 wn1kHrWr+/cNQ+bL4ChIjaEb66YjDJQsf94R167vh23c+ib1iwGP6gMiGXxMiABDRr0nJ
+	 Kg9QBeb4rXRgjJdSxFlRLpdWkiJ0b73L5A+vJgfsMIOGraayPFPFxQ6B+Qk7ARnJ+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FKYNL1nx;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=pG11gtVa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pTw2yPht;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA41606A339
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 21:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA41606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C77B606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 21:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C77B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FKYNL1nx
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9243e459b1aso14684046d6.1
-        for <git@vger.kernel.org>; Fri, 18 Dec 2026 13:44:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797630293; x=1798235093; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hk+LDOY5rLcAR6aGG4Au3/4oIeIAAZ+Z3qEZtRfC2uI=;
-        b=FKYNL1nxW9Vsy+GIrATOE/picHeo0L2vrj654tKWLho+tQeudZhPJWodusEViWttgB
-         B9Qsv8d59ao+KT/ibjTk2cArE+jA9GymEz9Ax+onTzu8c21ipfInhoacMfURFkptlgfo
-         KT9MYyC5e0Km3kN4c94C667aRmKkCJDY4Row+gkt+KsXIrcDfqabeVmfIrwq5nCejSBg
-         CGIQ2OHe1m4owsYUzUVT+dmIH7H7K6bKTidxbEeUmcYUl2Jq9gUKiWuR9SDBEN4A79vl
-         12xwocdCcSs6RUO3bntRceGS4OdWlQlUUwKf2DoEjL02EJ7hB3AIfHle9Pqgk16vPhzF
-         VZGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630293; x=1798235093;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hk+LDOY5rLcAR6aGG4Au3/4oIeIAAZ+Z3qEZtRfC2uI=;
-        b=JszssEW1/oex6eHN2E33nXnzXf+EZ5/eEMyb0fA4oB4V3ELL1qSgDqE+E7jU6APnz3
-         yi25+/Ib4WvsHlM6O8eRst6z9AAQFRo/6YwdEs1iJiOZ46rqehLJ6Ddeu6JvLBwr15vv
-         S+J9dd6ehYJhRbW4MeTAJFTNl/gPnsJ3MKZ89sRQ98Vkrxwuq+I+uOqv/VsBzAEdb9Mu
-         ujCXBTgZl5Mn1yFOD+66PuICCJ/9M/JJMgfsvGakW0qgKLsC7zxYkQ07m8MZmLbJhuRB
-         n75ozkO3gl+uTGIjuWR9Jmn2P/x6HBpLczdY1YwnbbAaP8cuxzIZUnYYkfZrobZDt0dR
-         5vew==
-X-Gm-Message-State: AB4q+uGIJiHhkJzY6XfW+Nv8xtJXjDj3iihmR31xvBrTqWu/bgN0XE4U
-	yfrvKIgGxtod86ZVxf3WrXbJBBqzii6kuzomTiLAp13cYXTIFx0FdbHfhTtu1A==
-X-Gm-Gg: AZFdTZcywLWH34vhuPwc6R30HT3f4Jgi4AKWqs+OOgC2XFUm/dcgBGmxBfkA/isnlDf
-	rVWeIpinz5rLYGVGJ/nbTjISvCUuCB7gNBiPD7I+BKeO5Fe7gxsc0VPkFmUVMsjrpl/I5ZK4Lef
-	Pzb3lO/1w5NKPiQGBgDYvr57cCYY4iz4VwcR69mOToqrCvvQ/P7hZjLYes8fympww2HFOoPiJVD
-	77mZmHK0VV5d3ENV4UaXusRFT0dgSZC/N/AJ1WCru+xuJBh7BPndZJr1UHscGVh3ekKIYroICYL
-	6Dt/7/l79pWJFTxn3c5lwjFeMT31qhPmydbFklqtwvB24Dmbk5S628dANb+1QwTRKGz50g+n2Ty
-	akcxYdqSgcSIE811iRQH10ObGkNl8lMLJp/BosJAKHPb/QVFcuCnj5NHaCiB8pGpu1wG1zQxGEe
-	PIl28dJ/38upO3RCgN5a9zBCT7BPjXezL0pFASuGAQufPoT76WPwj1utEsagfKO1jymxPdqKJm6
-	V1JghU7NwUqqJrjMjHZpHi485RdLQSKenMBaSd83eGD8b1/YHmgN00SGre0IqwiMQvMJu/1hi2o
-	QDzIclCWlgy1DX4FP8w8qBYRYDUXR6t+Sl4IlowhapYutt9WkLJM8pVUcuDZOxUFqzSEVdGwBWd
-	mPg==
-X-Received: by 2002:a05:6214:411e:b0:91e:9295:a94c with SMTP id 6a1803df08f44-924699956d0mr22691776d6.24.1797630292837;
-        Fri, 18 Dec 2026 13:44:52 -0800 (PST)
-Received: from [127.0.0.1] ([172.174.109.249])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d172asm79779656d6.7.2026.12.18.13.44.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:44:52 -0800 (PST)
-Message-Id: <pull.2307.v3.git.1797630291814.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2307.git.1794259990263.gitgitgadget@gmail.com>
-References: <pull.2307.git.1794259990263.gitgitgadget@gmail.com>
-From: "Julia Evans via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 18 Dec 2026 21:44:51 +0000
-Subject: [PATCH v3] doc: add tutorial on branches for beginners
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=pG11gtVa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pTw2yPht
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 45BF77A0130
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 16:47:53 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Fri, 18 Dec 2026 16:47:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797630472; x=1797716872; bh=XstVkBnn+8
+	IMT3sHhwqQyNgV87D1jQ5eSBZjPmw6v6I=; b=pG11gtVap9JRpxsEyNVRrQkg3d
+	YCrNf1ue9bil9uvpnx6fYN/ZH/3cfhiqn1LVH8uvVbtprjLnanEd6h9DdL2YAEdf
+	7D4oGFEHhRL0e4Bx9idMVA0roNDTqIuXehj8Y88FlMe6jDzIwpUiFvuJOqcMxxxm
+	Pp4zRs4ljEowMtSdNpann7cCg8f58akRGRJwwrr7ivxF5DffVzKU5hX521iLTymh
+	FmqitaG9K5Hx1hSVjhC1mqY8fRq8G6Mzyo0Tb/UGK11Wau7E7s4Yznj27BQvY6Ns
+	9R2ucOvwlS6Vflpcqd4PowvF8l8NY3niybH9dqfUalPZQRJtvWJswGIxByQA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797630472; x=1797716872; bh=XstVkBnn+8IMT3sHhwqQyNgV87D1jQ5eSBZ
+	jPmw6v6I=; b=pTw2yPhtXFIv+Pag3Aov/MmHDmmrsMP3Fd5L+oVa3jLJTsy7Y+6
+	rdRdmudzpipPu7q8/E/xhpGQHQxxYAet8uRNUUdMsbjkt0butfENhyGg81QOkZE0
+	t5QKJ8tYiOHmCfu9tnmQyZE4V8DlgoX7tNmG7Jfdp0sinMTE7SxayvCAcffkpUhP
+	6JGpwEdirG0zYqN5oR39ue3JI3w89wQuyJbfbBSBPWi4iCwWCM1I6wycOq6bgG7l
+	pWYQgZ39KsPdkiS3+TVBREHp5bXG3mUUrau5YlmDw0XNalaHA+8NlKe9iBUxQ6Tt
+	6/HHILNKllOPmCdxUluZkMG+Rl/RV6hSEcQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797630472; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:ef7M0Dtgwh/2AP8BJtvD5fKDcJLVbNhvS3SacNmfiuM9a9H
+	eDryCOoaZ0S6Ynv71+9eNzcxYCYBI23KeCFadkHtWKNdTrcaRda8u68bBjyg+JJT
+	TpeQOGyc0m+nFBX42Qpqhw8f2/KhcN0KpBnKmgFUyOhPW+1g6YH46zqpU5lUwMZh
+	DvXj6YEjia8ClWHHnh2UvfHHjYY8Fm8DZtylD0mptoUni7/UF2o1uOjiFOyYJwt4
+	Y9lgt+uvbEK44K2TePQtZOZ66wCMjbPj6wn2rK5WuA94nNQY6utOH6D9wfQrZM07
+	Z3Sj8dANs37l5YMqHqo2s3DY0XHrXewdER0ZHhQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:8QTAiIC8hksCTRM38mUim+WMRSKNgm5tAXyFJX6ypbY=:SyQ/zudSL8sIcFSrGIERs8F9WyTUSDghwYXvFJvl1jM=;
+X-ME-Sender: <xms:CKola-JwzqB8sEpbaT7xaIiXDMTHunOvuEfTt9Nxc1L16BDmWI0y9w>
+    <xme:CKola9AC1hi0TIScEC26zBLg0-9zDlPbHvRgohmfcgGW1WowgHmQMBCSozyEw5yqv
+    -CFc3lQRooTTw_vQmBpXndXXwJvS-DyY3J0HiwwvN1Hjs_eTcMadAM>
+X-ME-Received: <xmr:CKola3CleHT6WWGXoiqz4ZO14Hbh4_0LU8bsSrunnz2Mz-WRALXP_nC2GkfmY6HjB7ulH7zhDMiUQq5PVxh01MuzvF9DWjyGog>
+X-ME-Proxy-Cause: dmFkZTEQ49+Tasqx5ZQmW9cuqGDWMLNwyrdtTbkPC7hnt0SMz+44dNqldyva6igx0I7Mo2
+    MMxjjX+vIXRQF+fKjwwJNCVMj7ZFcjawUuSwUKbHIPdO5TtsHhw6nVwsOpY5ZdxVzPQ2h/
+    2A42/FbWPnxoKSQksgPchZp/qCUIqJkNOa7EqiHxEis7JnvuSaecpz5nOT32I0poOfxdeE
+    1YLdNovyE2VHkUgPkcN9PDAqtbe9EURjOEpAan0ZYDbqKbYgX133lHtAyZE3H3i9Z/jT0Z
+    gCcTIE7YJSI5KgZrGig/SFhooTm9EEAE6bxkediXmbEHAdY5kt7/Nqku2eWFHllPGOYLVP
+    urQPsElFXE7WeQwi8n0WKfx8kY33ws8CpbL2SgrMijAG2W6u3u7Nyfm/acg15VlKtG6+3b
+    fd2Lz6JJo4TSnkgKTEQ4aw6jAUjMUofU+HaxhHl1Uot4CPNSxIm4m/gI0C6Ejty0XFmSa8
+    aRHtL87Jhzht4ReKzYzCiBJBTjQXyvbvFjTzRABLUTrQpjHQmEPFl+uS6u4WNdeOaDHv7C
+    iYg1PFt3kd9xpMjgy84woN8uE6IgR1yYrehvYQSox0IT4kMtfbs53ayrJPFkfXrRUtREEC
+    uDgmDQ6xyniuNw+54syGlaZfrL4ZE+NKMzTs1HmuYuIJnjW8xhNU5ugiAonQ
+X-ME-Proxy: <xmx:CKola_A64iSxfvkAc4rEidpiqaawevqoorvNWzujttzdmfx3hqQHVA>
+    <xmx:CKolayp1nJ9ppZBHJR8phGG0LB4FA_I8f4BV5DePWGCR6XE87t4F_Q>
+    <xmx:CKola5n4lfl5IGTIEwnFI2UY684Tl_aodMo5fGBMzMBlfaRUneL3JQ>
+    <xmx:CKolayyXeTObHmt3OZNdo8woP9IYgBpcq3utHNBSRB34v19Ne3snhA>
+    <xmx:CKolayajjRKiKqVqktl5otDACmMPi9sWeBw8KlY_i1MVqKBMMX8423ju>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 16:47:52 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Miklos Vajna <vmiklos@collabora.com>
+Cc: szeder.dev@gmail.com,  ps@pks.im,  git@vger.kernel.org
+Subject: Re: [PATCH v2] log: fix -m --follow=merges losing the history of
+ later parents
+In-Reply-To: <ayWfKQ3s99bHtJGo@collabora.com> (Miklos Vajna's message of "Fri,
+	18 Dec 2026 22:01:29 +0100")
+References: <ayWfKQ3s99bHtJGo@collabora.com>
+Date: Sat, 19 Dec 2026 06:47:50 +0900
+Message-ID: <xmqqjyl6p8ft.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,1248 +124,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Julia Evans <julia@jvns.ca>,
-    Julia Evans <julia@jvns.ca>
+Content-Type: text/plain
 
-From: Julia Evans <julia@jvns.ca>
+Miklos Vajna <vmiklos@collabora.com> writes:
 
-Because Git's branches are so flexible and the meaning of a branch is
-only what people assign to it, it's important to talk about some of the
-social context about branches. Do this in two ways:
+>> Checking whether pathspec_single_path(&opt->diffopt.pathspec) differs
+>> from path before calling set_pathspec_to_single_path() would avoid
+>> clearing and re-parsing the pathspec unnecessarily.  I think it is
+>> already done in log_tree_commit() when recalling from the slab?
+>
+> Indeed. I've moved this check to set_pathspec_to_single_path() so all
+> callers benefit.
 
-1. Introduce some imaginary characters who are learning branches for the
-   first time and examples of workflows they might use. Test readers
-   said this was helpful because it helped them see different ways
-   they might use branches.
-2. Explain the importance of a "main" or "master" branch in many
-   projects, and give a few examples of how projects might use it.
+Nice.  This explanation and the actual change since the previous lound
+is probably a strong sign that I am talking to a human? ;-)  Non-humans
+I have seen tend to duplicate the same logic elsewhere for some reason.
 
-On `git log`:
+>> As an aside outside the scope of -m, in the earlier merge handling of
+>> log_tree_diff(), we have do_remerge_diff() call
+>> 
+>>     if (opt->remerge_diff) {
+>>             ...
+>>             return do_remerge_diff(opt, parents, oid);
+>>     }
+>> 
+>> which passes &opt->diffopt directly to diff_tree_oid() and returns
+>> before the loop.  If --remerge-diff is combined with --follow=merges and
+>> try_to_follow_renames() triggers against the remerged tree,
+>> opt->diffopt.pathspec would still be mutated before log_tree_commit()
+>> calls propagate_follow_pathspec_to_parent(), no?
+>
+> Yes, I can reproduce this: with a merge that also renames the file,
+> --remerge-diff sees a rename from the remerged tree and then the history
+> of the parent that doesn't have that path is lost. I can look into this
+> separately, once this topic is in a good shape.
 
-- Use the output of `git log --graph` to visualize branches instead of
-  a more abstract ASCII diagram, since it serves a double purpose of
-  teaching people how to read `git log`'s output.
-  But also mention that folks may prefer to use a GUI to visualize
-  branches.
-- Include two sections to explain the output of `git log`, since several
-  test readers found it very hard to understand. In that explanation,
-  only explain `HEAD` fairly briefly and instead keep the focus on the
-  idea of a "current branch", since that's the term Git's UI normally
-  uses.
+That is a good plan, I would say.
 
-On the conceptual introduction at the beginning:
+So unless others object, I'll mark the topic as ready for 'next'.
 
-- One of the biggest issues with explaining branches is that there are 3
-  ways in Git to think of branches and it's not straightforward to
-  explain how to reconcile them:
-  1. just the commits that "branch off"
-  2. the latest commit on the branch
-  3. the full history since the beginning of time
-  Handle this by starting with the "tree" metaphor where branches
-  "branch off" a central trunk (way 1), since this makes sense with how
-  people actually want to use branches. Point out some issues with the
-  tree metaphor and talk about how it relates to the way Git represents
-  branches (way 2).
-- Avoid using computer science jargon, because it's a major barrier to
-  folks without a CS background. It's not useful or realistic to teach
-  most beginners the term "directed acyclic graph" just so they can
-  learn branches. Mention the term "directed acyclic graph" briefly in a
-  note for folks who are already familiar with that term and link folks
-  to the data model if they'd like more information.
-- Include some basic facts about commits. Folks seemed to find this
-  helpful, one person said they didn't realize it would be so hard to
-  change their email address later.
-
-To keep it readable:
-- Don't assume that the reader has read `gittutorial`, and instead
-  refer back to it explicitly if it's relevant.
-- Always include the output for every command. Test readers said
-  this was helpful.
-
-Other choices about material that is/isn't included:
-
-- `git-prompt.sh` (yes): Mention how important it is to be aware
-  what branch you're on, and suggest using `git-prompt.sh`. Link to
-  git-prompt.sh on GitHub since several test readers couldn't find it on
-  their machine. The test readers liked this.
-- fast-forward merges (yes): Explain the difference between a fast-forward
-  merge and a merge commit by giving examples of what each one looks
-  like.
-- upstreams/rebase (no): Don't explain what an upstream is or introduce
-  rebase, since we're already introducing a lot of concepts. Instead
-  include a "Where to learn more" section with some pointers to where to
-  continue learning.
-- GUIs (yes): Some readers wanted a suggestion for what GUI to use. It's
-  very hard to suggest an appropriate GUI because there are so many and
-  so many of them are not open source, but give a couple of suggestions
-  of open source tools that seem to be popular with the community. Also
-  mention that many non-open-source IDEs have built-in Git integrations
-  for folks who are already using those tools who might not be aware,
-  since they're a popular way to use Git.
-
-Co-Authored-By: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
-Signed-off-by: Marie Claire LeBlanc Flanagan <hello@marieflanagan.com>
-Signed-off-by: Julia Evans <julia@jvns.ca>
----
-    doc: add tutorial on branches for beginners
-    
-    This was reviewed by 17 test readers who overall said it helped them
-    understand branches. We addressed the feedback from the test readers to
-    improve it before submitting it here.
-    
-    I think it would be good to add a little table of contents to
-    gittutorial.adoc to match this one's TOC as well. I'm not sure what the
-    best way to do that is since my understanding is that rebasing on the
-    latest master causes problems.
-    
-    Changes in v2:
-    
-     * Use a $ for the commands for consistency (thanks to Junio)
-     * Add more details in the example workflows to make sure they make
-       sense logically (thanks to Junio)
-     * Make sure the characters are alphabetized in the section order and in
-       sentences. Rename Emilia -> Anita, Abdul -> Bruno, Betsy -> Carmen,
-       Carmen and Daniela -> Daniela and Emilia. Keep the genders the same
-       so we don't have to change all the pronouns. (thanks to Junio)
-     * Deal with the poorly structured sections that Ben pointed at the end
-       as follows:
-       * Add a summary at the beginning to explain the overall structure
-       * Move "3 ways to think about a branch" to the middle, right after
-         creating the branch we're using as an example
-       * Move the merge conflicts section to a note at the end of Step 13
-       * Rename some of the headings to more clearly explain the structure
-         (around "the step by step tutorial" and "Examples of using branches
-         to collaborate")
-     * Delete the "We normally start from main because if you create a
-       branch called two..." explanation and instead just say that we want
-       to keep branches independent (thanks to Ben)
-     * One test reader said that in "3 ways to think about a branch", it was
-       confusing to them than #1 and #3 were the same (just one commit). Add
-       an extra commit to the add-fruits branch so that the branch has 2
-       commits, to make it more clear what a branch with multiple commits on
-       it looks like.
-    
-    Changes in v3:
-    
-     * Rebased on master & updated gittutorial.adoc to include a table of
-       contents for the series that mentions the branches tutorial
-    
-    I didn't include the syntax git switch -c <new-branch> origin because I
-    think it would be more confusing.
-    
-    Note: I used this script
-    https://gist.github.com/jvns/bcd36fdd42952b9ec9a67ec139dba13e to create
-    the example repository used in this document and to copy and paste the
-    example output from. Not sure if we should store the contents of that
-    script somewhere: it's very annoying to update the examples without it.
-    I also realized there's an issue with that script where, because it
-    hardcodes GIT_COMMITTER_DATE, all the commits happen at the same time,
-    which makes the order of git log a bit weird. I manually adjusted Step
-    12 to account for that.
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2307%2Fjvns%2Ftutorial-branches-v3
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2307/jvns/tutorial-branches-v3
-Pull-Request: https://github.com/gitgitgadget/git/pull/2307
-
-Range-diff vs v2:
-
- 1:  d6824feca4 ! 1:  a219d00429 doc: add tutorial on branches for beginners
-     @@ Commit message
-          Signed-off-by: Julia Evans <julia@jvns.ca>
-      
-       ## Documentation/Makefile ##
-     -@@ Documentation/Makefile: MAN7_TXT += gitremote-helpers.adoc
-     - MAN7_TXT += gitrevisions.adoc
-     +@@ Documentation/Makefile: MAN7_TXT += gitrevisions.adoc
-     + MAN7_TXT += gitsecurityboundary.adoc
-       MAN7_TXT += gitsubmodules.adoc
-       MAN7_TXT += gittutorial-2.adoc
-      +MAN7_TXT += gittutorial-branches.adoc
-     @@ Documentation/gittutorial-branches.adoc (new)
-      +DESCRIPTION
-      +-----------
-      +
-     -+This is part of a 2-part series on Git for beginners:
-     ++This is part of series introducing Git for beginners:
-      +
-      +- Part 1 (linkgit:gittutorial[7]): Introduction to commits and `git push`
-     -+- Part 2 (you are here): Introduction to branches
-     ++- Part 2 (this document): Introduction to branches
-      +
-      +This tutorial contains:
-      +
-     @@ Documentation/gittutorial-branches.adoc (new)
-      +---
-      +Part of the linkgit:git[1] suite
-      
-     + ## Documentation/gittutorial.adoc ##
-     +@@ Documentation/gittutorial.adoc: gittutorial - Introduction to Git for beginners
-     + DESCRIPTION
-     + -----------
-     + 
-     ++This is part of a series introducing Git for beginners:
-     ++
-     ++- Part 1 (this document): Introduction to commits and `git push`
-     ++- Part 2 (linkgit:gittutorial-branches[7]): Introduction to branches
-     ++
-     + Git is a program that lets you collaborate with others on code, back up
-     + your code, roll back to an earlier version of your project, track how
-     + your project has changed over time, and much more.
-     +
-       ## Documentation/meson.build ##
-      @@ Documentation/meson.build: manpages = {
-     -   'gitrevisions.adoc' : 7,
-     +   'gitsecurityboundary.adoc' : 7,
-         'gitsubmodules.adoc' : 7,
-         'gittutorial-2.adoc' : 7,
-      +  'gittutorial-branches.adoc' : 7,
-     @@ Documentation/meson.build: manpages = {
-       }
-      
-       ## command-list.txt ##
-     -@@ command-list.txt: gitrepository-layout                    userinterfaces
-     - gitrevisions                            userinterfaces
-     +@@ command-list.txt: gitrevisions                            userinterfaces
-     + gitsecurityboundary                     guide
-       gitsubmodules                           guide
-       gittutorial                             guide
-      +gittutorial-branches                    guide
-
-
- Documentation/Makefile                  |   1 +
- Documentation/gittutorial-branches.adoc | 964 ++++++++++++++++++++++++
- Documentation/gittutorial.adoc          |   5 +
- Documentation/meson.build               |   1 +
- command-list.txt                        |   1 +
- 5 files changed, 972 insertions(+)
- create mode 100644 Documentation/gittutorial-branches.adoc
-
-diff --git a/Documentation/Makefile b/Documentation/Makefile
-index 11208591d0..8d73320d78 100644
---- a/Documentation/Makefile
-+++ b/Documentation/Makefile
-@@ -66,6 +66,7 @@ MAN7_TXT += gitrevisions.adoc
- MAN7_TXT += gitsecurityboundary.adoc
- MAN7_TXT += gitsubmodules.adoc
- MAN7_TXT += gittutorial-2.adoc
-+MAN7_TXT += gittutorial-branches.adoc
- MAN7_TXT += gittutorial.adoc
- MAN7_TXT += gitworkflows.adoc
- 
-diff --git a/Documentation/gittutorial-branches.adoc b/Documentation/gittutorial-branches.adoc
-new file mode 100644
-index 0000000000..704d211ccb
---- /dev/null
-+++ b/Documentation/gittutorial-branches.adoc
-@@ -0,0 +1,964 @@
-+gittutorial-branches(7)
-+=======================
-+
-+NAME
-+----
-+gittutorial-branches - How to use branches
-+
-+DESCRIPTION
-+-----------
-+
-+This is part of series introducing Git for beginners:
-+
-+- Part 1 (linkgit:gittutorial[7]): Introduction to commits and `git push`
-+- Part 2 (this document): Introduction to branches
-+
-+This tutorial contains:
-+
-+1. <<intro,An introduction to branches>>
-+2. <<tutorial,A step-by-step practical tutorial>>
-+3. <<workflows,Example collaboration workflows>>
-+4. <<tip,Tips, GUI tools, and where to learn more>>
-+
-+
-+Meet some example Git users
-+---------------------------
-+
-+To start, we're going to introduce a few imaginary people who are learning
-+to use Git branches for the first time. This is because people use
-+branches differently in different situations, so it might be useful for
-+you to think about which is closest to your situation.
-+
-+1. Anita is using Git on her own to write her PhD thesis with LaTeX.
-+2. Bruno is making his first contribution to Python, a large open
-+   source project.
-+3. Carmen is a Go developer for a social media website which has 100
-+   other software developers. All of her changes need to be reviewed by a
-+   coworker before they're released.
-+4. Daniela and Emilia are building a website for their local cat
-+   shelter. They're the only two people on the project.
-+
-+[[intro]]
-+Why use branches?
-+-----------------
-+
-+Branches are a tool to organize your work and collaborate. For example,
-+if you're working on a website, you might be working on multiple
-+unrelated changes at the same time, like:
-+
-+* an update to the FAQ
-+* making the website faster
-+* adding a translation into Bengali
-+
-+With branches, you can work on each change at its own pace without them
-+interfering with each other.
-+
-+The "tree" mental model of branches
-+-----------------------------------
-+
-+A useful mental model for Git branches is a tree where the "trunk"
-+is the main branch, and there are other branches branching "off" of
-+main.
-+
-+Each of the branches branching off has only a few commits of their own.
-+When you finish working on a branch, you can merge its commits back into
-+the main branch. This is where the metaphor starts to break down: in a
-+real tree, branches that branch off from the trunk don't merge back in
-+later, but in Git they can.
-+
-+For example, here's an ASCII art diagram of a Git repository. The most
-+recent commits are at the top. The main branch is in the center and the
-+others come off the sides.
-+
-+---------
-+  \ |
-+   \| /
-+    |/
-+    |
-+    |
-+    |
-+---------
-+
-+This mental model doesn't represent every single thing you can do with
-+Git branches, but you can go a long way with it.
-+
-+[NOTE]
-+When the Git documentation uses the word "tree", it means something more
-+like "directory tree of files", which is a completely different concept.
-+If you want some jargon: the computer science term for "a tree where the
-+branches can come back together" is "directed acyclic graph".
-+
-+The main branch
-+---------------
-+
-+When you run `git init`, Git creates a default branch. Usually this is
-+called `main` or `master`. Git mostly doesn't treat this branch in any
-+special way (you could even delete that branch if you really want!),
-+but for most people using Git this branch does have a special meaning.
-+For example:
-+
-+* In an open source project like Python, the "main" branch might have
-+  changes that the maintainers have approved to be in a future release
-+* A website's "main" branch might be deployed to the server every time
-+  it's updated
-+* A PhD student's "main" branch might have the latest version of their
-+  PhD thesis
-+
-+When joining a new project, it's important to understand how that
-+project uses its main branch.
-+
-+In this tutorial we'll call this branch `main`.
-+
-+Some important facts about Git commits
-+--------------------------------------
-+
-+Before explaining how branches work, here are some important facts about
-+Git commits.
-+
-+**Every commit has an ID**. The ID is made of the numbers 0-9 and letters
-+a-f, for example `501584c1bf29ab88e815c09ffb99c887da81241c`. You can
-+find the current commit's ID by running `git log`: it's on the first
-+line. In this tutorial you're going to see a lot of "short" commit IDs
-+(for example `501584c`), which are the first 7 characters or so of the
-+commit ID.
-+
-+**Commits never change**. If you have a commit ID, then the files,
-+author, and history of that commit with that ID will never change in any
-+way. This is one of Git's biggest strengths, but it also has drawbacks.
-+It guarantees that if you have a commit's ID then you can always get
-+back its exact contents, but it also makes it difficult to change old
-+commits. For example, if someone changes their email address and wants
-+to update it on their old commits, it can be very disruptive. You'd need
-+to replace all the old commits with new commits with a different email
-+address.
-+
-+**Every commit has a parent** (except the first commit).
-+This means that if you have a commit ID, you can follow the pointers to
-+the commit's parent(s) to get the whole history of the project up to that
-+point.
-+
-+See linkgit:gitdatamodel[7] for more about how Git represents commits.
-+
-+
-+How Git represents branches
-+---------------------------
-+
-+Even though the way people think about the "main" branch and other
-+branches is quite different (one is the "trunk", the others "branch off"
-+of main), Git represents all branches in the same way.
-+
-+Git stores branches as a name and a commit ID. They're stored in the
-+`.git` directory in your local Git repository, for example:
-+
-+----
-+main: 37634fd
-+add-fruits: cd4bb48
-+----
-+
-+At first, this might seem totally unrelated to the "tree" mental model
-+we talked about before. But because every commit has a reference to its
-+parent, Git can follow the links from a commit to its parent to get the
-+structure (the "tree") of the whole repository.
-+
-+For example, in this ASCII diagram, the commit below a commit is its
-+parent:
-+
-+-------
-+  * cd4bb48 (latest 'add-fruits' commit) Add fruit list
-+ /
-+* 37634fd (latest 'main' commit) Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+-------
-+
-+Branches are very cheap to create: when you create a new branch, Git
-+just needs to store one commit ID. But this also means that we don't
-+always know the history of how a branch evolved over time. For example
-+`Another update to README.md` could originally have been created on a
-+different branch that was deleted after merging it into `main`.
-+
-+[[tutorial]]
-+Step-by-step tutorial
-+---------------------
-+
-+Now let's talk about how to actually use branches.
-+
-+This tutorial is from the point of view of someone who's using branches
-+to organize their own work, because it's simpler. There are some
-+examples at the end of how this might change if you're using Git to
-+collaborate, like one of the example users at the beginning.
-+
-+Step 1: Create an empty repository with two commits
-+---------------------------------------------------
-+
-+Before we start working with branches, we need a Git repository to work
-+with.
-+
-+First, create an empty directory, move into it, and start a new Git repository:
-+
-+----
-+$ mkdir myproject
-+$ cd myproject
-+$ git init
-+----
-+
-+Then open your text editor and create a file called `README.md`, with
-+these contents:
-+
-+-----
-+This is an example file.
-+It has two lines.
-+-----
-+
-+Then add the file and commit it, by running these commands:
-+
-+----
-+$ git add README.md
-+$ git commit -m "Initial commit"
-+----
-+
-+Next, edit README.md and make another commit, like this:
-+
-+----
-+$ git commit -am "Update README.md"
-+----
-+
-+`git commit -am` commits the current version of all files that Git is
-+tracking.
-+
-+Now we're set up and we can start creating branches.
-+
-+Step 2: Find your current branch
-+--------------------------------
-+
-+In Git, you normally have a "current branch". You can see your current
-+branch by running `git status`. It's usually on the first line, like this:
-+
-+----
-+$ git status
-+
-+On branch main
-+----
-+
-+Step 3: Look at the commits on your current branch
-+--------------------------------------------------
-+
-+Run this command to get a list of all commits on your current
-+branch.
-+
-+
-+----
-+$ git log --oneline
-+----
-+
-+The output should look something like this, though with
-+different commit IDs:
-+
-+----
-+e9c0b17 (HEAD -> main) Update README.md
-+2e018a5 Initial commit
-+----
-+
-+In this tutorial, we're going to use `git log --oneline` over and over
-+again to visualize our branch. If you have a Git GUI installed, its
-+visualization might be easier to read.
-+See <<guis,GUI tools>> for a list of GUIs.
-+
-+[[read_oneline]]
-+How to read `git log --oneline`'s output
-+----------------------------------------
-+
-+In `git log`'s output, the latest commit is at the top.
-+Here's an example of what the output might look like:
-+
-+----
-+e9c0b17 (HEAD -> main) Update README.md
-+2e018a5 Initial commit
-+----
-+
-+Each line has 3 parts:
-+
-+1. The commit ID (like `e9c0b17`)
-+2. Optional extra info (like `(HEAD -> main)`). Git calls this a "decoration".
-+3. The commit message (like `Update README.md`)
-+
-+We're only going to talk about 2 kinds of decorations here:
-+`(main)` and `(HEAD -> main)`. Here's how to read each of them:
-+
-+- `e9c0b17 (main)` means that `e9c0b17` is the latest commit
-+  on the `main` branch.
-+- `e9c0b17 (HEAD -> main)` means that `e9c0b17` is the latest commit on
-+  the `main` branch, AND that `main` is the current branch.
-+
-+[NOTE]
-+`HEAD` is a special file in the `.git` directory where Git stores the
-+name of your current branch. So you can read `HEAD -> main` as "current
-+branch is main".
-+
-+Step 4: Make another commit
-+---------------------------
-+
-+When you make a new commit, Git updates your current branch to point
-+at that commit. Right now, `git log --oneline` looks like this, because
-+we've made 2 commits:
-+
-+----
-+e9c0b17 (HEAD -> main) Update README.md
-+2e018a5 Initial commit
-+----
-+
-+Now make a third commit, by editing `README.md` again, and running this command:
-+
-+----
-+$ git commit -am "Another update to README.md"
-+----
-+
-+Now run `git log --oneline` again to see how our branch looks now.
-+
-+----
-+37634fd (HEAD -> main) Another update to README.md
-+e9c0b17 Update README.md
-+2e018a5 Initial commit
-+----
-+
-+This shows us that the latest commit on the `main` branch is now
-+"Another update to README.md".
-+
-+Step 5: Create a branch
-+-----------------------
-+
-+Here's how to create a new branch and make a commit on it. We're going
-+to create a branch called `add-fruits` that adds a list of fruits.
-+
-+First, create the branch and switch to it, by running this command:
-+
-+----
-+$ git switch -c add-fruits
-+----
-+
-+The `-c` flag stands for "create". You should see the output:
-+
-+----
-+Switched to a new branch 'add-fruits'
-+----
-+
-+Now, in your text editor, create a new file called `fruits.txt` with
-+some fruits in it. Then add it and commit, like this:
-+
-+----
-+$ git add fruits.txt
-+$ git commit -m "Add fruit list"
-+----
-+
-+Now edit `fruits.txt` again and commit it again, so that we can see what
-+it looks like when you make 2 commits on a branch.
-+
-+----
-+$ git add fruits.txt
-+$ git commit -m "Update fruit list"
-+----
-+
-+Run `git log --oneline` again to get a list of all the commits on the
-+current branch.
-+
-+----
-+36d0cbf (HEAD -> add-fruits) Update fruit list
-+cd4bb48 Add fruit list
-+37634fd (main) Another update to README.md
-+e9c0b17 Update README.md
-+2e018a5 Initial commit
-+----
-+
-+See <<read_oneline,How to read `git log --oneline`'s output>> above for
-+an explanation of how to interpret this output.
-+
-+To summarize, this tells us that there have been 2 commits
-+("Add fruit list" and "Update fruit list") since our `add-fruits` branch
-+split off from the `main` branch.
-+
-+3 ways to think about a branch
-+------------------------------
-+
-+In Git there are always 3 ways to think about a branch, and different
-+commands will treat a branch in different ways. For example, let's look
-+at the 3 ways to think about this `add-fruits` branch.
-+
-+-----
-+* 36d0cbf (HEAD -> add-fruits) Update fruit list
-+* cd4bb48 Add fruit list
-+* 37634fd (main) Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+-----
-+
-+We can think of the `add-fruits` branch as:
-+
-+1. Just the 2 commits that "branched off" of the `main` branch
-+   (`cd4bb48` and `36d0cbf`).
-+2. The full history of the branch since the beginning of the repository,
-+   including all the commits on `main` (5 commits in this case).
-+   For example, `git log add-fruits` will show you the full history.
-+3. Just the latest commit on that branch (`36d0cbf`).
-+   For example, `git show add-fruits` will show you the latest commit.
-+
-+Step 6: Get a list of all branches
-+----------------------------------
-+
-+You can get a list of all branches by running this command:
-+
-+----
-+$ git branch
-+----
-+
-+The output should look like this:
-+
-+----
-+* add-fruits
-+  main
-+----
-+
-+This says that you have 2 branches (`main` and `add-fruits`). The one
-+with the `*` next to it is the current branch.
-+
-+Step 7: Switch branches
-+-----------------------
-+
-+Change your current branch to `main` by running:
-+
-+----
-+$ git switch main
-+----
-+
-+This command:
-+
-+1. Updates the files in your working directory to match the `main` branch.
-+   For example, if `main` is at the commit `aa33bb`, then `git switch main`
-+   will give you the files from the commit `aa33bb`.
-+2. Sets your current branch to `main`, so that any new commits
-+   you make will be on that branch
-+
-+
-+Run `ls`. You should see that the new `fruits.txt` file you created is gone:
-+
-+-----
-+$ git switch main
-+$ ls
-+README.md
-+-----
-+
-+Of course, `fruits.txt` is not actually gone: it's stored in the `.git`
-+directory and we can switch back to the `add-fruits` branch to get it
-+back.
-+
-+Run `git switch add-fruits` to switch back to the `add-fruits`
-+branch, and run `ls` again. The `fruits.txt` file should reappear:
-+
-+-----
-+$ git switch add-fruits
-+$ ls
-+fruits.txt
-+README.md
-+-----
-+
-+[NOTE]
-+Older Git tutorials used `git checkout` to switch branches.
-+`git switch` is a newer command which is easier to learn because it
-+only has one job.
-+
-+Step 8: Create another branch
-+-----------------------------
-+
-+Now create a second branch called `add-animals`. We're creating two
-+branches to show what the process of working on multiple changes at the
-+same time looks like.
-+
-+You'll usually want to start all new branches from the `main` branch
-+to keep your branches independent from each other. Right now
-+we're on the `add-fruits` branch, so we need to switch back to the
-+`main` branch:
-+
-+-----
-+$ git switch main
-+-----
-+
-+Then create a branch called `add-animals`.
-+
-+-----
-+$ git switch -c add-animals
-+-----
-+
-+Now create a file named `animals.txt` with some animal names in it, add
-+it, and commit it.
-+
-+-----
-+$ git add animals.txt
-+$ git commit -m "Add animal list"
-+-----
-+
-+Step 9: Look at our branches and commits
-+----------------------------------------
-+
-+In Git it's extremely useful to be able to visualize your branches.
-+There are many GUIs built by the community which can do this, but in
-+this tutorial we're going to use the command line because it's the only
-+interface we can guarantee everyone reading the tutorial has.
-+
-+Run this command to show all branches and commits:
-+
-+-----
-+$ git log --oneline --graph --all
-+-----
-+
-+The output should look like this:
-+
-+-----
-+* 1ceb7b4 (HEAD -> add-animals) Add animal list
-+| * 36d0cbf (add-fruits) Update fruit list
-+| * cd4bb48 Add fruit list
-+|/
-+* 37634fd (main) Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+-----
-+
-+How to read `git log --graph`'s output
-+--------------------------------------
-+
-+`git log --oneline --graph --all` prints out a text-based visualization
-+of all your Git branches and their history.
-+
-+This isn't the best visualization, but to use branches well you need
-+some way to get this information, and it's the only visualization the
-+command line Git interface has. Almost every Git GUI will have another
-+visualization you can use.
-+
-+Here's some example output:
-+
-+-----
-+* 1ceb7b4 (HEAD -> add-animals) Add animal list
-+| * 36d0cbf (add-fruits) Update fruit list
-+| * cd4bb48 Add fruit list
-+|/
-+* 37634fd (main) Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+-----
-+
-+How to read this:
-+
-+* Every `*` is a commit
-+* As usual with `git log`, the latest commit is at the top
-+* The `|` and `/` are ASCII art lines that Git uses to show
-+  what the parents of a commit are. Here they're showing that `37634fd`
-+  is the parent of both `cd4bb48` and `1ceb7b4`.
-+
-+See <<read_oneline,How to read `git log --oneline`'s output>> above for
-+how to read the decorations like `(main)` or `(HEAD -> add-animals)`.
-+
-+Overall this shows that the `add-animals` branch has added 1 commit and
-+`add-fruits` has added 2 commits since they split off from the `main`
-+branch.
-+
-+Step 10: Merge the `add-animals` branch into `main`
-+---------------------------------------------------
-+
-+Now imagine that you're done with your work on the `add-animals` branch, and
-+you're ready to bring that work onto your `main` branch.
-+
-+Right now `add-animals` is one commit "ahead" of the `main` branch.
-+To bring all the work in `add-animals` into `main`, we can just move
-+`main` forward to match the `add-animals` branch.
-+
-+This is the simplest possible situation when trying to bring the work
-+from one branch into another branch, and Git calls it a **fast-forward
-+merge**.
-+
-+Merge `add-animals` into the main branch by running these two commands:
-+
-+----
-+$ git switch main
-+$ git merge add-animals
-+----
-+
-+The output should look like this:
-+
-+----
-+Updating 37634fd..1ceb7b4
-+Fast-forward
-+ animals.txt | 1 +
-+ 1 file changed, 1 insertion(+)
-+ create mode 100644 animals.txt
-+----
-+
-+The `Fast-forward` output means that this was a fast-forward merge.
-+
-+Step 11: Delete the `add-animals` branch
-+----------------------------------------
-+
-+Now that you've integrated the `add-animals` branch into `main`, you can
-+safely delete it. Delete the branch by running this command. `-d` stands
-+for "delete":
-+
-+-----
-+$ git branch -d add-animals
-+-----
-+
-+Running this is safe: it'll refuse to delete any branch that hasn't
-+already been integrated into the current branch.
-+
-+It's useful to delete branches after they've been merged because it
-+stops them from cluttering up your branch list (from `git branch`).
-+
-+Step 12: Look at our branches and commits again
-+-----------------------------------------------
-+
-+Now that we've made some changes, run this command to show all branches
-+and commits again:
-+
-+-----
-+$ git log --oneline --graph --all
-+-----
-+
-+The output should look like this:
-+
-+-----
-+* 1ceb7b4 (HEAD -> main) Add animal list
-+| * 36d0cbf (add-fruits) Update fruit list
-+| * cd4bb48 Add fruit list
-+|/
-+* 37634fd Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+-----
-+
-+Step 13: Merge the `add-fruits` branch into `main`
-+--------------------------------------------------
-+
-+The output from the last step shows that we still have an `add-fruits`
-+branch that's branched off a previous version of the `main` branch.
-+
-+In this situation where `main` and `add-fruits` both have new commits,
-+we say that the two branches have "diverged". Having diverged branches
-+is very common when working together on a team, because usually on a
-+large team many people are making commits at the same time.
-+
-+If two branches have diverged, you still use the command `git merge`
-+to combine them, but it does something different from our previous merge
-+in Step 10.
-+
-+Now run `git merge` to see what happens:
-+
-+----
-+$ git merge --no-edit add-fruits
-+----
-+
-+The `--no-edit` option tells `git merge` to use the default commit
-+message. Normally `git merge` will open a text editor to ask you to
-+write a commit message, but we're skipping that step here.
-+
-+You should see the output:
-+
-+----
-+Merge made by the 'ort' strategy.
-+ fruits.txt | 1 +
-+ 1 file changed, 1 insertion(+)
-+ create mode 100644 fruits.txt
-+----
-+
-+Once the branch is merged, delete it by running:
-+
-+----
-+$ git branch -d add-fruits
-+----
-+
-+To see what `git merge` did, run `git log --oneline --graph` again.
-+
-+----
-+*   576d053 (HEAD -> main) Merge branch 'add-fruits'
-+|\
-+| * 36d0cbf Update fruit list
-+| * cd4bb48 Add fruit list
-+* | 1ceb7b4 Add animal list
-+|/
-+* 37634fd Another update to README.md
-+* e9c0b17 Update README.md
-+* 2e018a5 Initial commit
-+----
-+
-+Here you can see that it created a new commit `576d053`. This commit
-+looks different from the other commits because it has two parents:
-+`36d0cbf` ("Update fruit list") and `1ceb7b4` ("Add animal list"). This kind
-+of commit with two parents is called a "merge commit".
-+
-+[NOTE]
-+If you merge two branches which both edited the same lines of the
-+same files, Git will ask you to decide how to handle it. This is
-+called a "merge conflict". See linkgit:gitmergeconflicts[7]
-+(`git help mergeconflicts`) for a guide to handling merge conflicts.
-+
-+[[workflows]]
-+Examples of using branches to collaborate
-+-----------------------------------------
-+
-+There are lots of ways to use branches to collaborate with other people.
-+We don't have space for a full guide to collaborating with Git here, but
-+we'll give a quick introduction to `git pull` and examples of
-+how each of our characters from the beginning might use branches.
-+
-+In these examples we're going to use `git push`, `git pull`, `git
-+clone`, and `git remote add`. For a basic introduction to `git push` and
-+`git remote add`, see Step 14 of linkgit:gittutorial[7].
-+
-+Intro to `git pull`
-+-------------------
-+
-+Here's the simplest way to use `git pull`.
-+
-+When you use `git clone` to clone a repository, it checks out a branch
-+by default. The branch it checks out is usually the "main" branch.
-+This is the one exception to "Git mostly doesn't treat the main branch
-+in any special way". Technically the repository's owner can set the
-+default branch to anything, but normally they'll set it to the main
-+branch.
-+
-+-------
-+$ git clone https://example.com/example.git
-+-------
-+
-+After cloning a repository, you can run `git pull` while on the main
-+branch to update it with the latest version, like this:
-+
-+-------
-+$ git switch main
-+$ git pull
-+-------
-+
-+This is all you need to know about `git pull` to understand these
-+examples.
-+
-+Example: Anita the PhD student
-+------------------------------
-+
-+Anita is writing her PhD thesis. She follows the steps from
-+linkgit:gittutorial[7] to set up a Git repository on the Internet so
-+that she can back up her work.
-+
-+To back up her work after making a commit, she runs:
-+
-+----
-+$ git push origin main
-+----
-+
-+Sometimes, she creates a branch to make an experimental change she's not
-+sure that she's going to keep, like `rewrite-chapter-5`.
-+
-+She does this by running:
-+
-+----
-+$ git switch -c rewrite-chapter-5
-+----
-+
-+Then she makes an experimental change, like rewriting Chapter 5 and commits it.
-+If she decides that the change should be merged, she merges
-+it into `main` like this:
-+
-+----
-+$ git switch main
-+$ git merge rewrite-chapter-5
-+----
-+
-+Or if she decides the rewrite of chapter 5 was a bad idea, she can
-+switch back to `main` and delete the branch:
-+
-+----
-+$ git switch main
-+$ git branch -D rewrite-chapter-5
-+----
-+
-+Example: Bruno the open source contributor
-+------------------------------------------
-+
-+Bruno is contributing to an open source project for the first time.
-+
-+First, he finds the official Git repository for the project and clones
-+it, like this:
-+
-+----
-+$ git clone https://example.com/project/project
-+----
-+
-+He doesn't have permission to push changes directly to that
-+project, so he creates his own copy of the repository at
-+https://example.com/bruno/project.
-+
-+Then he adds that repository as a second remote, like this:
-+
-+----
-+$ git remote add bruno https://example.com/bruno/project
-+----
-+
-+Before starting work on his branch, he makes sure that he has the
-+latest version of the `main` branch using `git pull`, like this:
-+
-+----
-+$ git switch main
-+$ git pull
-+----
-+
-+Then he creates a new branch, like this:
-+
-+----
-+$ git switch -c new-feature
-+----
-+
-+Once he's done with his branch, he pushes the branch to his Git
-+repository, like this:
-+
-+----
-+$ git push bruno new-feature
-+----
-+
-+Then he goes through the open source project's process to submit his
-+branch for review.
-+
-+Example: Carmen the corporate employee
-+--------------------------------------
-+
-+On her first day of work, she clones the company's Git repository by
-+running:
-+
-+----
-+$ git clone git@example.com:company/project
-+----
-+
-+She has access to push new branches to this repository with her work,
-+but their system doesn't allow pushing to the `main` branch directly.
-+
-+Before starting work on her new feature, she makes sure that she has the
-+latest version of the `main` branch using `git pull`, like this:
-+
-+----
-+$ git switch main
-+$ git pull
-+----
-+
-+Then she creates a new branch, like this:
-+
-+----
-+$ git switch -c new-feature
-+----
-+
-+Once she's done with her branch, she pushes the branch to the company
-+Git repository, like this:
-+
-+----
-+$ git push origin new-feature
-+----
-+
-+Then she goes through her company's process for getting branches merged.
-+
-+Example: Daniela and Emilia with the cat shelter website
-+--------------------------------------------------------
-+
-+Daniela and Emilia create a Git repository for their cat shelter website.
-+
-+They both clone it onto their computer like this:
-+
-+----
-+$ git clone git@example.com:cat-shelter/kitties.git
-+----
-+
-+They decide to work together by just pushing all of their commits to the
-+`main` branch, without using any other branches.
-+
-+When Emilia wants to do work, she first runs `git pull` on the main
-+branch, like this:
-+
-+----
-+$ git pull
-+----
-+
-+She also checks in with Daniela to make sure they won't be working on
-+the same files. Then she works on her changes and commits them.
-+Then, before pushing her changes, she runs this command to merge any
-+changes Daniela has made.
-+
-+----
-+$ git pull --no-rebase
-+----
-+
-+We don't have space for a full introduction to linkgit:git-pull[1]
-+here, but `git pull` fetches Daniela's changes and merges them into the
-+current branch. The `--no-rebase` flag tells Git to use `git merge` to
-+do the merge.
-+
-+Then she pushes her changes with:
-+
-+----
-+$ git push
-+----
-+
-+[[tip]]
-+Tip: put your current branch in your shell prompt
-+-------------------------------------------------
-+
-+Accidentally doing a Git operation on the wrong branch can be really
-+annoying to undo. Because of this, it's extremely useful in Git to
-+always know what your current branch is.
-+
-+To help with this, Git comes with a shell script called `git-prompt.sh`
-+that has instructions for how to make sure your current Git branch is
-+always in your shell prompt. If it's not already on your machine, you can
-+find it in the https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh[official Git repository here].
-+There are also many shell plugins to do this.
-+
-+For example, if you're on the `main` branch, this can make your shell
-+prompt look like this:
-+
-+----
-+[user@host myproject (main)]$
-+----
-+
-+[[guis]]
-+GUI tools
-+---------
-+
-+Here are a few open source GUI tools. All of them work on Linux, Mac,
-+and Windows unless otherwise mentioned:
-+
-+- `gitk` and `git gui` both come with Git. `git gui` focuses on making
-+  commits and `gitk` visualizes the project's history.
-+  See linkgit:gitk[1] and linkgit:git-gui[1] for more info, and
-+  https://git-scm.com/install/ for install instructions.
-+- TortoiseGit (https://tortoisegit.org/) for Windows
-+- GitUp (https://gitup.co/) for Mac
-+
-+Interactive terminal UIs:
-+
-+- LazyGit (https://github.com/jesseduffield/lazygit)
-+- tig (https://jonas.github.io/tig/)
-+
-+Many text editors have Git integrations, for example:
-+
-+- Magit (https://magit.vc/) for Emacs
-+- Fugitive (https://github.com/tpope/vim-fugitive) for Vim
-+- Many IDEs (VS Code, Eclipse, JetBrains, etc) have built-in Git
-+  integrations. This can be a good option if you're already using one
-+  of them.
-+
-+Where to learn more
-+-------------------
-+
-+- When merging two branches, there can be a conflict if both sides
-+  edited the same lines of a file. linkgit:gitmergeconflicts[7]
-+  (or `git help mergeconflicts`) is a guide to handling merge conflicts.
-+- The UPSTREAM BRANCHES section in linkgit:git-pull[1] explains how to
-+  configure where `git push` or `git pull` will push or pull from.
-+- Some teams prefer to use linkgit:git-rebase[1] and a fast-forward
-+  merge to combine branches instead of using merge commits.
-+- linkgit:gitdatamodel[7] explains how Git represents branches and
-+  commits.
-+
-+GIT
-+---
-+Part of the linkgit:git[1] suite
-diff --git a/Documentation/gittutorial.adoc b/Documentation/gittutorial.adoc
-index 18b2d28d84..b145123357 100644
---- a/Documentation/gittutorial.adoc
-+++ b/Documentation/gittutorial.adoc
-@@ -8,6 +8,11 @@ gittutorial - Introduction to Git for beginners
- DESCRIPTION
- -----------
- 
-+This is part of a series introducing Git for beginners:
-+
-+- Part 1 (this document): Introduction to commits and `git push`
-+- Part 2 (linkgit:gittutorial-branches[7]): Introduction to branches
-+
- Git is a program that lets you collaborate with others on code, back up
- your code, roll back to an earlier version of your project, track how
- your project has changed over time, and much more.
-diff --git a/Documentation/meson.build b/Documentation/meson.build
-index c7469df1f8..f331e99546 100644
---- a/Documentation/meson.build
-+++ b/Documentation/meson.build
-@@ -209,6 +209,7 @@ manpages = {
-   'gitsecurityboundary.adoc' : 7,
-   'gitsubmodules.adoc' : 7,
-   'gittutorial-2.adoc' : 7,
-+  'gittutorial-branches.adoc' : 7,
-   'gittutorial.adoc' : 7,
-   'gitworkflows.adoc' : 7,
- }
-diff --git a/command-list.txt b/command-list.txt
-index bc361aac8c..6f4a6d2de3 100644
---- a/command-list.txt
-+++ b/command-list.txt
-@@ -246,6 +246,7 @@ gitrevisions                            userinterfaces
- gitsecurityboundary                     guide
- gitsubmodules                           guide
- gittutorial                             guide
-+gittutorial-branches                    guide
- gitweb                                  ancillaryinterrogators
- gitworkflows                            guide
- scalar                                  mainporcelain
-
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
--- 
-gitgitgadget
+Thanks.
