@@ -1,123 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582442;
-	b=RPQeY2hoUY9qR7KbAhVB/GpejAZ+0EnmgtS2BxUxtMi6K/vCx3CSXiTZ9qJazpDRxkTL
-	 PUXwHNmkmSSzRupot/uHu9y9t9SslvHWoEEA4uuwt1usiZWiWiRQPlx0ApLTKSAl/KenN
-	 BTa78IU5gQxtm9+5G/TXOCgyhn8gSej8Nef6USZkfYIir7SUfBdPD68FtztmKjZ/5Ol7D
-	 Uigwk38B9hehEcVbs7TJnb7W+4bwwHypGzowN2k4ipxDHgTlemw5z8IylMnJBY8q2yzUL
-	 UpIA/86wFQpwhbzgVfyADAf3N9iR8e4EqTvTpmtvdhubGpU9x6nB2ktFMXR5h/SnXaw==
+	t=1797582482;
+	b=LJwq9lf5KCMXfedpgRfWfLcdc5v877olrfGFGbCK8GG7lQ5cMNhMmQjSOvqg+8tRTCU/
+	 hP/+XbIFH8yZ4Esv/VkK/f9NVC50e8e0qvJzVH2LCKXkEzF0tSF50b9BCbSN3WO9X/5Cp
+	 d3OfSdWTSkUIIAm0Sh9DR7jFOnYscnozdOhTKxF9DIr3y2rb6mVeSv4MZtz3VpDQu+YRI
+	 HVvAyxxjIoJG7yo+oMXp8hQ7W1h+CV77hsZRbEGgaaAHJNC54lKAv7LJMy2iShSm4m4+G
+	 /TdkOKT0seZsF2f9gzWyiC/hCtX/1331kjN635vlw9JLF1RhmwpyzkPmqFhYbkC1l3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582442;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t80OgeSe7tfDT4ZuSK1IVWfpNzWtsRhGIZHSeZhnCEk=;
-	b=KtTW3MNp01AjBajRD0qAiot8E0DdolSO3e+9dKQaAElIzBwsZiBIXWsuWpeaf1BhpFsh
-	 C/OnyJFPqXAXtLlIgdSbfxK6KQjLDQ2v/9vD6Hu/sXM41hbb1Yo77/PKX6U8MDKAkT9Tt
-	 fAW4yQyX8m4e1pjaqBbjAIyDZgsYT/TUtufT3VvCZ3rsH+lYL2X8PZ4f1dawmWKPXBD/p
-	 kD3CyN5ohojrKdxsGpSmyK97Ni8O1RvGLxz1o+FEOUX1gRxU/FGhYwJa8n5ckfaZm7q3+
-	 bFlSkUxvwswYvU31w+D09mwgmlfDAvTG54ylak+UCcvqdHi7TMY6FFX4OOA/qxGO2GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
+	b=niUOIvMGT75XS7AwOGK1Z1HWnaTxiEpJxYjQy4qv2SzVN75ClvnjZeakOQsWZpHJfUcl
+	 wtzoSbioIImvMpRFQcvbXgrYp+spSAeJkfQVshjPLb767FMQY8/QIfucRPoiUqYeRN57m
+	 qJNdBkFfU+EoNROm9Vss1LwFHVpJxYht9eTgnB0oAomp2FI6g60tbchDMGBqb+ZtO2wFL
+	 3iJqJOHiksy44Y2NYzVkUtxaC0ButQyz4nopegro0IgTKogcwbxvdxqwyDaXB34wcHXBr
+	 2MbbE4L6KOVsXGBXkoURwS96k5HbjU4Pyx0V1BMAVFxxy+P7/dPMRD24xeCvp+JRpMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pks.im;
-	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=fF2mx4qS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XGZtYitZ;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwP7hC55;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C71A606A32F
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C71A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3117A606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3117A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=fF2mx4qS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XGZtYitZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3A3C3EC023C
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 03:27:21 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 03:27:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797582441; x=1797668841; bh=t80OgeSe7t
-	fDT4ZuSK1IVWfpNzWtsRhGIZHSeZhnCEk=; b=fF2mx4qSBFCwf+d5PxEB/dR3jc
-	mBxqOpdQxSnQs3edC5dQrm54YduOnNuxP/thDFyvLdySopMcZhXkU2MiK0h398KQ
-	qm2n/whTNeh35clqMgLq0ZiUfi0o3duGjFdjq2rYTt5S3nLxSlCoT40drGW3fH/T
-	HIX8FIwlvNewiR/e12nFbpxUH2GNOxgz4umPSiULZeTAk01I2ZAv3D+pyhM/Yzmo
-	M7pGWgT2T6LqPFeNgohveUp74UPL325vi+yYlxZpMOcSN4YQTZFQSvadzQlwyqVC
-	DmBOA2186o+WxihNk1JYmmV8Cq2kTKsGDzihNe9BAHp60CHn+1nbTSGyGi3A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797582441; x=1797668841; bh=t80OgeSe7tfDT4ZuSK1IVWfpNzWtsRhGIZH
-	SeZhnCEk=; b=XGZtYitZYjU69VtBFSeDnu8o5T0Zx+/I4/pD2OQBhTcPW/6d/AJ
-	VdVedEtsliQC4I4lr17U96z4QkR4F4N96g6yk/J8SzWDR32vuZhkLSnqO3eOIC3n
-	FOKBSKgPZsCSAqATF4ph099YkGgTrp+/Az3O4tKnQbRb8IvaWSXa+usuTBfy/wRi
-	c+jta/Yaz5MHta0oX1q/z2oI/4fLcCtqjP1uzFjis5HImu4QJQ+a43j1sprOkEcu
-	YailE3zHH+4JlY3imuI42Be4M+bO8GM3V4Bgu91GPJszky7vtDY+lm6rgz9UJc1j
-	DfZTmC4v3nBqrrDp2XEOnwimtpKOOS+UHbw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582441; d=pks.im; mf=PHBzQHBrcy5pbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Gk7GM5uXI6zV30AmVKjahMsHUQxFdIW1FF2a3NcTffqASXg
-	oOFKf/+fNuRVRo9MwjFrerAsqrny5B5omOu+FZPG/MMPH5zR+CksvB686/BLUjjk
-	vleseLgB3jc6RuutmtO21CmqsiWoLA1qaF+ccDl62wiGjvvT9gqYu2r5oFW5gUyW
-	6G8ezobgd+qROXFEk56Qyl4Cq/GtSFbKRFBoYIbqIpWATHw37VExDg5wBE49izoR
-	w2v59U3MrtFYIY3hRsk3tWL+bkAjSrf8Uo9gWvp2+ZgLSI1st5Zn3CK0wEq0Na8D
-	uLGhVChTSZzuXF8cUvS5CDN3HcJZJekoLNYozzg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:c0p8humahLgy3pTz0q33c8uHNyh8Tlc4fdbSDihvtnA=:Om4ai5OMwDrEI9Kqpqy8hMcS8VQMpsVNksU+DNAUVrg=;
-X-ME-Sender: <xms:ae4ka_NBoV3BKRmeeG5b0btRHSxdcFTo6hAOru_2QMsVt-FrI_I8nw>
-    <xme:ae4ka9qnXjwfgt_fmFbSG_ffafnMfrYEOHQ2dvUZ5bFmcp2DupyaWjK35ZLB3qikA
-    pKBz6eKBoEjUWeVppW_vV3yV95Nf0as8gtqv6HifrKmG4WhF7M-7RU>
-X-ME-Received: <xmr:ae4ka4Gu1tBxtP1lZ9izfkeUjvL3RrwdpBUGUHGYBnNXgCX7lavSdXXaXK8B5Guel91Y8g>
-X-ME-Proxy-Cause: dmFkZTEGUkbSZIMiABvf9ba34oQHWnWd8JJ8TdHMpJDN/Nbn/4ptM+V/I7eBwKQdLoK5ye
-    Nen1RqrRtnEhhXuFLqYSATvI44R8Th4XmdFUfsLO/A0wU96naXp1Z+ahKEAe58kakJ3lr6
-    WdTRjbr/gH5ATFOBehbUkwOoHPEd48dFkNkkl7YNYkZ062cpNiCJx6casBpdw6mekJlT+S
-    3uf3IBTHUuQHDgD5CANLV8n17iSIMN6DNx2pb8TDObljHjr5q3ayIC54AjtSX1GqMcF8pY
-    x18k66vnfeefPFewlA056hl1z1anSsqS2EVnx9ggnKKmGbNYOgF7i+twLdqPxTs47QdvVI
-    mq663ATLjPEpFVPnmPRbZ2JTyqYZnP20o1RjiD/c9iIWrSBnu49NcLO3V+syOfb6iRZbsB
-    2uLL8XJyXJbtE05pVWuYEjfoWQnhXt+UWGNiceQl9ONv1iQ9AfGr6z44fN2JBfLds9vvzj
-    CfPJuHOikGm9npUQ7kSMufh066uzn8dBGi+WvU4YaMmyrEQAjWLQZkDKjyLszm1D9K90Te
-    MKyjqUUTDG4ftxZ4SdWmXlyW6vQjgMW/EJZILv8qguK4U1JWoyzyrucYRlyvfpSlH5kvKr
-    tZ+BoQ94Dw7qOva8DcOlqqd+nOveFlJDiDVVXnKC+Z+2dgPOS3s8A+DER59g
-X-ME-Proxy: <xmx:ae4ka6qiCW0ONDGilX0KJ9VGo4iDDNkmSAVDxx152Vomm-KmGYK1qw>
-    <xmx:ae4ka5bNbNxcEFbXecrkHtG9dyeynjcrp4qIPjWZd2SjSOKXJB_Q3A>
-    <xmx:ae4ka7VrgMT-cVjPk4rVq7Wzr-GGWUW_kuZDYODpD8DeIuPr06OJ_g>
-    <xmx:ae4ka6_wVlrqZa-sEkT_COWI0-xFpToczQYwbCP5pgCP9hrBKit_FA>
-    <xmx:ae4kaz_GUY45WwS27fGh7ZYig4LTvdfGVltE6cXQ3AgiIw6kpuPz6ia2>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 03:27:19 -0500 (EST)
-Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 893d6d89 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Fri, 18 Dec 2026 08:27:17 +0000 (UTC)
-Date: Fri, 18 Dec 2026 09:27:12 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>,
-	Jeff King <peff@peff.net>, Karthik Nayak <karthik.188@gmail.com>,
-	=?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?= Bjarmason <avarab@gmail.com>
-Subject: Re: [PATCH v5 2/2] fetch: document that --prune-tags needs --force
- to update tags
-Message-ID: <ayTuYKp0upwa_Klf@pks.im>
-References: <cover.1797497491.git.orgads@gmail.com>
- <cover.1797522525.git.orgads@gmail.com>
- <fe82cf84af6cb9e162b578ce30730d86a190faf7.1797522525.git.orgads@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwP7hC55
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94cae523e11so167277885a.0
+        for <git@vger.kernel.org>; Fri, 18 Dec 2026 00:28:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797582481; x=1798187281; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
+        b=zwP7hC55QElrwhO3VO2WVjJJ5SvEWL1RHh1yiqC17IJvIi8jubIOakYtL9JOwQlKjQ
+         f7cgLI3iY3gnjjKu0btQGjKUvAaZhPyc0BSVX7sai+nupBacCApMGblsU9sEGw9qFGrK
+         pQKNVd6z877GS7rpYLTB1xcjfIVAZvVqy/yQaeTZIEgjDlxvstk4cKeT+4CF6Llx1AYA
+         +UJ0SeXPIHSMe7qEBbNP9rmiZ07+uC8Pih2hakUpOB7JcJFctM89BUbdxLdRxH9BVYzj
+         zw5kDCY/7KXRB4/hQu/oSVzNL1ggs96yJze5HSy41y2TttLFn8UlzNVKVlDRbo/HHI1g
+         ykeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582481; x=1798187281;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
+        b=X/e75Znj4xygkygZhYafDjPylGTRcLRoL8MH1BkSlUDq/SLpN2q1PH1iES75Oi/t0T
+         D/7fkvAgTNWPRmVKhZdVtQAKcbIDz0CaUOf6uSXsTts3TrVWD22R0FfU68s4AjuTfYuO
+         5nt7G2bYKO/dt4UvTyZQdvxp7tFvN0V1r6I/EhkpEtrouTjoJAhQQrhQYEJJsPLdOaCh
+         7SXL8oF+pYSNnMoOkGoqCEwpcTexCmqO2ZfuXskjEUu3RVKtTyo6iPu/nP430r+8q6g8
+         A/yW/Mbjpa56MFf/uXiu+cFNMZFurHhJpv8lsLr/klUGj1G/4azlYkwh38tBQ+PAn4W+
+         sojg==
+X-Gm-Message-State: AB4q+uErOjwFYSLMt8/JNZ3u4vLh3q4HBRVmDrv9F7jWPGQs0lyF1R6S
+	xaS9JsfZL83t+NNJFAqun8A8ogZGQd3H5CLK68U8c1an+tq1rx2vwR+yDIOgyoIq
+X-Gm-Gg: AZFdTZca+zJBISzXWfo8lknHYJhAQ4uT6D9I16F7qRWmNtOW18vQef+lqvXhQxRDkPy
+	x+MWTqEy0s1ifP+cT5cKpzLPoEjnffDKieAJLhKwMMki2V17WIqUfh4cUGYMhgx0sDMr2R8/8Sw
+	7dz5fpUCkY1bVOSTt2vhxhQBV+XrBJ/HW9WHcfjIYdcNv2r8rTVgPhcR4QMNSsXTIvyORD4oIp4
+	T/pvogGU3YX9ditR8i7KSaFJ2oIMRqUGBZk6KnhPgfocgEEUI551iDLwPMU29VUrNAD8OTMb3O2
+	CosIapEUcukraon0UrT/raueEgSWsOkgBFm/4EPMQ3pEyGPHgGDGHPCeOtfIR452QBsqcofXnVJ
+	Z90/6jDrANth4rJxm+RO151bOBzT9gm/vh3LHJRkf0vvH3uFxwI19U/pbBHZiQFFs3CEd8ic2Ne
+	cQovSWHrcIqQVvEyLZsT6a7LML8aSXIL33WlQg0Qoq/jZIXTS6rae/jMI2TE4E4TtoDgK1uYcFs
+	cwzB4LUUBzj2I7Gh4MsLmxH5lg9jqWSDdbOj3EpVjyThUZeMv4yeat9jgu7OnQ6rUKAmnSJ4rEs
+	SWqemjrgFDkED3RkmXmkNfOdmhEZJtVv9sxCwCioNC69ffunB7tW
+X-Received: by 2002:a05:620a:2258:20b0:943:faab:aabe with SMTP id af79cd13be357-94f12c9f254mr645689585a.62.1797582480987;
+        Fri, 18 Dec 2026 00:28:00 -0800 (PST)
+Received: from [127.0.0.1] ([48.217.61.24])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e650327sm604163685a.24.2026.12.18.00.28.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:28:00 -0800 (PST)
+Message-Id: <pull.2515.v2.git.git.1797582480052.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
+References: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
+From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 18 Dec 2026 08:28:00 +0000
+Subject: [PATCH v2] history: squash a branch whose base has moved on
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,66 +96,334 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fe82cf84af6cb9e162b578ce30730d86a190faf7.1797522525.git.orgads@gmail.com>
+To: git@vger.kernel.org
+Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
+    Phillip Wood <phillip.wood123@gmail.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Harald Nordgren <haraldnordgren@gmail.com>,
+    Harald Nordgren <haraldnordgren@gmail.com>
 
-On Thu, Dec 17, 2026 at 03:49:05PM +0000, Orgad Shaneh wrote:
-> diff --git a/Documentation/config/fetch.adoc b/Documentation/config/fetch.adoc
-> index 00435e9a16..c939e08251 100644
-> --- a/Documentation/config/fetch.adoc
-> +++ b/Documentation/config/fetch.adoc
-> @@ -48,7 +48,8 @@
->  	if not set already. This allows for setting both this option
->  	and `fetch.prune` to maintain a 1=1 mapping to upstream
->  	refs. See also `remote.<name>.pruneTags` and the PRUNING
-> -	section of linkgit:git-fetch[1].
-> +	section of linkgit:git-fetch[1]. Tags that changed on the
-> +	remote are not updated unless `--force` is given.
+From: Harald Nordgren <haraldnordgren@gmail.com>
 
-Yeah, this reads better now.
+"git history squash origin/main..HEAD" fails with "the revision range
+is empty" once a fetch has brought new commits into origin/main, even
+though "git rev-list origin/main..HEAD" still lists the commits on the
+branch. The squash only goes through when the range is spelled as
+"$(git merge-base origin/main HEAD)..HEAD".
 
-> diff --git a/t/t5516-fetch-push.sh b/t/t5516-fetch-push.sh
-> index 0c65d24e4c..26fba72a7c 100755
-> --- a/t/t5516-fetch-push.sh
-> +++ b/t/t5516-fetch-push.sh
-> @@ -1191,6 +1191,29 @@ test_force_fetch_tag () {
->  			child1_tag_matches_testrepo
->  		)
->  	"
-> +
-> +	test_expect_success "fetch --prune-tags needs --force to clobber an existing $tag_type_description" "
-> +		mk_test testrepo heads/main &&
-> +		mk_child testrepo child1 &&
-> +		(
-> +			cd testrepo &&
-> +			git tag testTag &&
-> +			git tag oldTag &&
-> +			git -C ../child1 fetch origin tag testTag tag oldTag &&
-> +			>file1 &&
-> +			git add file1 &&
-> +			git commit -m 'file1' &&
-> +			git tag $tag_args testTag &&
-> +			git tag -d oldTag &&
-> +			test_must_fail git -C ../child1 fetch --prune --prune-tags origin &&
-> +			git rev-parse HEAD^ >expect &&
-> +			git -C ../child1 rev-parse testTag >actual &&
-> +			test_cmp expect actual &&
-> +			git -C ../child1 fetch --force --prune --prune-tags origin &&
-> +			child1_tag_matches_testrepo &&
-> +			test_must_fail git -C ../child1 rev-parse --verify refs/tags/oldTag
-> +		)
-> +	"
->  }
+The range is walked with --ancestry-path so that
+"git history squash <merge>^.." folds the merge and what was built on
+it into one merge commit, without selecting the commits of the branch
+that was merged. That keeps only the descendants of <base>, and a
+branch that forked from an ancestor of <base> has none.
 
-Okay, here we now also verify that the old tag gets deleted. I assume
-that it would have already been deleted after the first fetch though,
-right? So we don't really exercise whether we both force-update and
-prune tags in the same go.
+Keep the descendants of the merge base of <base> and <tip>, which is
+where the branch forked. "origin/main..HEAD" then squashes the same
+commits as the merge-base spelling. When <base> is an ancestor of
+<tip> it is the merge base, so such a range is squashed as before.
 
-I think we're getting into diminishing returns though, I guess this is
-good enough already. So I'm okay with the series as-is already.
+Reported-by: D. Ben Knoble <ben.knoble@gmail.com>
+Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+---
+    history: squash a branch whose base has moved on
+    
+    Fix git history squash origin/main..HEAD failing with "the revision
+    range is empty" after a fetch has moved origin/main past the commit the
+    branch forked from.
+    
+    Reported in
+    https://lore.kernel.org/git/CALnO6CCOyVX_Setv4fy3sUnccQn889dHhUa=NyoOLyXbe768XA@mail.gmail.com/
+    
+    Changes in v2:
+    
+     * Added a test for a range whose oldest commit merges a branch that
+       forked earlier.
+     * Simplified the doc paragraph. It no longer describes <base> as the
+       commit below the oldest one, and origin/main..HEAD is one of the
+       examples.
+     * Reworded the commit message to say why the range is walked with
+       --ancestry-path and which commits the fix keeps.
 
-Thanks!
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2515%2FHaraldNordgren%2Fhistory-squash-diverged-base-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2515/HaraldNordgren/history-squash-diverged-base-v2
+Pull-Request: https://github.com/git/git/pull/2515
 
-Patrick
+Range-diff vs v1:
+
+ 1:  6bb52b8171 ! 1:  ba627af8cb history: squash a branch whose base has moved on
+     @@ Commit message
+          branch. The squash only goes through when the range is spelled as
+          "$(git merge-base origin/main HEAD)..HEAD".
+      
+     -    The range is walked with --ancestry-path, which keeps only the
+     -    descendants of <base> so that a side branch that forked before <base>
+     -    and was merged later is left out. Commits on a branch that forked from
+     -    an ancestor of <base> are not its descendants, so none of them are
+     -    kept.
+     +    The range is walked with --ancestry-path so that
+     +    "git history squash <merge>^.." folds the merge and what was built on
+     +    it into one merge commit, without selecting the commits of the branch
+     +    that was merged. That keeps only the descendants of <base>, and a
+     +    branch that forked from an ancestor of <base> has none.
+      
+     -    Treat <base> as the commit where <tip> forked from it, so that both
+     -    spellings squash the same commits. A <base> that is an ancestor of
+     -    <tip> is its own fork point and such a range is squashed as before.
+     +    Keep the descendants of the merge base of <base> and <tip>, which is
+     +    where the branch forked. "origin/main..HEAD" then squashes the same
+     +    commits as the merge-base spelling. When <base> is an ancestor of
+     +    <tip> it is the merge base, so such a range is squashed as before.
+      
+          Reported-by: D. Ben Knoble <ben.knoble@gmail.com>
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+       ## Documentation/git-history.adoc ##
+     -@@ Documentation/git-history.adoc: The range is given in the usual `<base>..<tip>` form, where _<base>_ is
+     - the commit just below the oldest commit to squash. For example, `git
+     - history squash HEAD~3..HEAD` folds the three most recent commits into
+     - one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
+     +@@ Documentation/git-history.adoc: one of the commits becoming empty.
+     + 	collapses into a single commit. Commits above the range are replayed
+     + 	on top of the result.
+     + +
+     +-The range is given in the usual `<base>..<tip>` form, where _<base>_ is
+     +-the commit just below the oldest commit to squash. For example, `git
+     +-history squash HEAD~3..HEAD` folds the three most recent commits into
+     +-one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
+      -while leaving the two newest commits in place. Several revisions may be
+     -+while leaving the two newest commits in place. _<base>_ may also be a
+     -+branch that has gained commits since _<tip>_ forked from it, so `git
+     -+history squash origin/main..HEAD` folds the commits made since the fork
+     -+even after a fetch has updated `origin/main`. Several revisions may be
+     - given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
+     - already on `topic`. Rev-list options may also be given, but any that would
+     - change how the range is walked are overridden with a warning.
+     +-given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
+     +-already on `topic`. Rev-list options may also be given, but any that would
+     +-change how the range is walked are overridden with a warning.
+     ++_<revision-range>_ selects the commits to squash and has to exclude at
+     ++least one commit, as in `<base>..<tip>`. For example, `git history squash
+     ++HEAD~3..HEAD` folds the three most recent commits into one, `git history
+     ++squash HEAD~5..HEAD~2` squashes an interior range while leaving the two
+     ++newest commits in place, and `git history squash origin/main..HEAD` folds
+     ++the commits of the current branch that are not in `origin/main`. Several
+     ++revisions may be given, for example `HEAD~3..HEAD ^topic` to additionally
+     ++exclude what is already on `topic`. Rev-list options may also be given,
+     ++but any that would change how the range is walked are overridden with a
+     ++warning.
+     + +
+     + An editor opens pre-filled with the messages of all the folded commits so you
+     + can combine them. With `--no-edit`, the oldest commit's message is preserved
+      
+       ## builtin/history.c ##
+      @@ builtin/history.c: static int build_squash_message(struct repository *repo,
+     @@ t/t3455-history-squash.sh: test_expect_success 'squashes when the base is the ro
+       test_expect_success 'squashing a mix of fixups' '
+       	git reset --hard three &&
+       	echo fix >file &&
+     +@@ t/t3455-history-squash.sh: test_expect_success 'folds a range whose base is a merge commit' '
+     + 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
+     + '
+     + 
+     ++test_expect_success 'folds a range whose oldest commit merges an earlier fork' '
+     ++	git reset --hard start &&
+     ++	main=$(git symbolic-ref --short HEAD) &&
+     ++	git checkout -b oldmerge-side &&
+     ++	test_commit --no-tag oldmerge-side side x &&
+     ++	side=$(git rev-parse HEAD) &&
+     ++	git checkout "$main" &&
+     ++	test_commit --no-tag oldmerge-main file b &&
+     ++	base=$(git rev-parse HEAD) &&
+     ++	git merge --no-ff -m "merge oldmerge-side" oldmerge-side &&
+     ++	git branch -D oldmerge-side &&
+     ++	test_commit --no-tag oldmerge-tail file c &&
+     ++	tip_tree=$(git rev-parse HEAD^{tree}) &&
+     ++
+     ++	git history squash --no-edit "$base.." &&
+     ++
+     ++	test_cmp_rev "$base" HEAD^1 &&
+     ++	test_cmp_rev "$side" HEAD^2 &&
+     ++	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
+     ++'
+     ++
+     + test_expect_success 'folds a range with two interior merges' '
+     + 	git reset --hard start &&
+     + 	main=$(git symbolic-ref --short HEAD) &&
+
+
+ Documentation/git-history.adoc | 18 ++++++------
+ builtin/history.c              | 50 +++++++++++++++++++++++++++++++---
+ t/t3455-history-squash.sh      | 47 ++++++++++++++++++++++++++++++++
+ 3 files changed, 103 insertions(+), 12 deletions(-)
+
+diff --git a/Documentation/git-history.adoc b/Documentation/git-history.adoc
+index 1fcc30150a..9ce4af919f 100644
+--- a/Documentation/git-history.adoc
++++ b/Documentation/git-history.adoc
+@@ -124,14 +124,16 @@ one of the commits becoming empty.
+ 	collapses into a single commit. Commits above the range are replayed
+ 	on top of the result.
+ +
+-The range is given in the usual `<base>..<tip>` form, where _<base>_ is
+-the commit just below the oldest commit to squash. For example, `git
+-history squash HEAD~3..HEAD` folds the three most recent commits into
+-one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
+-while leaving the two newest commits in place. Several revisions may be
+-given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
+-already on `topic`. Rev-list options may also be given, but any that would
+-change how the range is walked are overridden with a warning.
++_<revision-range>_ selects the commits to squash and has to exclude at
++least one commit, as in `<base>..<tip>`. For example, `git history squash
++HEAD~3..HEAD` folds the three most recent commits into one, `git history
++squash HEAD~5..HEAD~2` squashes an interior range while leaving the two
++newest commits in place, and `git history squash origin/main..HEAD` folds
++the commits of the current branch that are not in `origin/main`. Several
++revisions may be given, for example `HEAD~3..HEAD ^topic` to additionally
++exclude what is already on `topic`. Rev-list options may also be given,
++but any that would change how the range is walked are overridden with a
++warning.
+ +
+ An editor opens pre-filled with the messages of all the folded commits so you
+ can combine them. With `--no-edit`, the oldest commit's message is preserved
+diff --git a/builtin/history.c b/builtin/history.c
+index 43ba76f5a1..c848526368 100644
+--- a/builtin/history.c
++++ b/builtin/history.c
+@@ -1318,10 +1318,42 @@ static int build_squash_message(struct repository *repo,
+ 				const struct strbuf *todo_buf,
+ 				struct strbuf *out);
+ 
++/*
++ * The walk keeps only the descendants of its bottom commits, and <base> has
++ * none in the range when the tip forked from one of its ancestors. Also walk
++ * from the merge bases of <base> and each tip so that such a range is not
++ * empty.
++ */
++static int add_merge_base_bottoms(struct repository *repo,
++				  struct rev_info *revs,
++				  struct commit *base)
++{
++	for (size_t i = 0; i < revs->cmdline.nr; i++) {
++		struct rev_cmdline_entry *arg = &revs->cmdline.rev[i];
++		struct commit_list *merge_bases = NULL;
++		struct commit *tip;
++
++		if (arg->flags & UNINTERESTING)
++			continue;
++		tip = lookup_commit_reference_gently(repo, &arg->item->oid, 1);
++		if (!tip)
++			continue;
++		if (repo_get_merge_bases(repo, base, tip, &merge_bases) < 0)
++			return -1;
++		for (struct commit_list *p = merge_bases; p; p = p->next)
++			commit_list_insert(p->item,
++					   &revs->ancestry_path_bottoms);
++		commit_list_free(merge_bases);
++	}
++	return 0;
++}
++
+ static int setup_squash_revisions(struct repository *repo,
+ 				  int argc, const char **argv,
+ 				  struct rev_info *revs)
+ {
++	bool has_base = false;
++
+ 	repo_init_revisions(repo, revs, NULL);
+ 	revs->reverse = 1;
+ 	revs->topo_order = 1;
+@@ -1357,11 +1389,21 @@ static int setup_squash_revisions(struct repository *repo,
+ 	 * something, as in "<base>..<tip>". A revision range with no such
+ 	 * bottom commit cannot be squashed.
+ 	 */
+-	for (size_t i = 0; i < revs->cmdline.nr; i++)
+-		if (revs->cmdline.rev[i].flags & BOTTOM)
+-			return 0;
++	for (size_t i = 0; i < revs->cmdline.nr; i++) {
++		struct rev_cmdline_entry *arg = &revs->cmdline.rev[i];
++		struct commit *base;
+ 
+-	return error(_("not a '<base>..<tip>' revision range"));
++		if (!(arg->flags & BOTTOM))
++			continue;
++		has_base = true;
++		base = lookup_commit_reference_gently(repo, &arg->item->oid, 1);
++		if (base && add_merge_base_bottoms(repo, revs, base) < 0)
++			return -1;
++	}
++	if (!has_base)
++		return error(_("not a '<base>..<tip>' revision range"));
++
++	return 0;
+ }
+ 
+ /*
+diff --git a/t/t3455-history-squash.sh b/t/t3455-history-squash.sh
+index 237afdfa26..c52fe92854 100755
+--- a/t/t3455-history-squash.sh
++++ b/t/t3455-history-squash.sh
+@@ -264,6 +264,32 @@ test_expect_success 'squashes when the base is the root commit' '
+ 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
+ '
+ 
++test_expect_success 'squashes onto the fork point when the base has moved on' '
++	test_when_finished "rm -rf upstream downstream" &&
++	git init upstream &&
++	(
++		cd upstream &&
++		test_commit base
++	) &&
++	git clone --single-branch upstream downstream &&
++	(
++		cd upstream &&
++		test_commit upstream-moved
++	) &&
++	(
++		cd downstream &&
++		test_commit one &&
++		test_commit two &&
++		git fetch &&
++		git history squash --no-edit origin..HEAD &&
++		check_log_subjects HEAD <<-\EOF &&
++		one
++		base
++		EOF
++		test_cmp_rev two^{tree} HEAD^{tree}
++	)
++'
++
+ test_expect_success 'squashing a mix of fixups' '
+ 	git reset --hard three &&
+ 	echo fix >file &&
+@@ -814,6 +840,27 @@ test_expect_success 'folds a range whose base is a merge commit' '
+ 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
+ '
+ 
++test_expect_success 'folds a range whose oldest commit merges an earlier fork' '
++	git reset --hard start &&
++	main=$(git symbolic-ref --short HEAD) &&
++	git checkout -b oldmerge-side &&
++	test_commit --no-tag oldmerge-side side x &&
++	side=$(git rev-parse HEAD) &&
++	git checkout "$main" &&
++	test_commit --no-tag oldmerge-main file b &&
++	base=$(git rev-parse HEAD) &&
++	git merge --no-ff -m "merge oldmerge-side" oldmerge-side &&
++	git branch -D oldmerge-side &&
++	test_commit --no-tag oldmerge-tail file c &&
++	tip_tree=$(git rev-parse HEAD^{tree}) &&
++
++	git history squash --no-edit "$base.." &&
++
++	test_cmp_rev "$base" HEAD^1 &&
++	test_cmp_rev "$side" HEAD^2 &&
++	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
++'
++
+ test_expect_success 'folds a range with two interior merges' '
+ 	git reset --hard start &&
+ 	main=$(git symbolic-ref --short HEAD) &&
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+-- 
+gitgitgadget
