@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582482;
-	b=LJwq9lf5KCMXfedpgRfWfLcdc5v877olrfGFGbCK8GG7lQ5cMNhMmQjSOvqg+8tRTCU/
-	 hP/+XbIFH8yZ4Esv/VkK/f9NVC50e8e0qvJzVH2LCKXkEzF0tSF50b9BCbSN3WO9X/5Cp
-	 d3OfSdWTSkUIIAm0Sh9DR7jFOnYscnozdOhTKxF9DIr3y2rb6mVeSv4MZtz3VpDQu+YRI
-	 HVvAyxxjIoJG7yo+oMXp8hQ7W1h+CV77hsZRbEGgaaAHJNC54lKAv7LJMy2iShSm4m4+G
-	 /TdkOKT0seZsF2f9gzWyiC/hCtX/1331kjN635vlw9JLF1RhmwpyzkPmqFhYbkC1l3Q==
+	t=1797582507;
+	b=dPGVhEZ2kd+kLZzqGGUoybviTTygDJ/B9cAT4dn62PAOv0jva1uwud5/Is1VwP7F/HdH
+	 n+63fgWLTsa2mjiENk8peVPyAsaMU/5oabquI7d00oRJ4rFBxxvpkMImmhfEBfGnYZbo0
+	 66U/EEHKCQkB1L2jB9p6wx+7sVYGaTBBYbfHYmiyMQJ0gjpvsfRDHuPZt7lqw4ieOJ1d0
+	 V8DvwNFphXW41neVYhJcr8FWD1AEmipbTHyD6AJPWUasVKqKzrh7LRyv8zktmeU1xc5NV
+	 1jwga99eLARRANEBuz+8BXCTKgSkrNXUpz8LkKaFa/x7e8ErWGt1JARGKygWIUfNQSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
-	b=niUOIvMGT75XS7AwOGK1Z1HWnaTxiEpJxYjQy4qv2SzVN75ClvnjZeakOQsWZpHJfUcl
-	 wtzoSbioIImvMpRFQcvbXgrYp+spSAeJkfQVshjPLb767FMQY8/QIfucRPoiUqYeRN57m
-	 qJNdBkFfU+EoNROm9Vss1LwFHVpJxYht9eTgnB0oAomp2FI6g60tbchDMGBqb+ZtO2wFL
-	 3iJqJOHiksy44Y2NYzVkUtxaC0ButQyz4nopegro0IgTKogcwbxvdxqwyDaXB34wcHXBr
-	 2MbbE4L6KOVsXGBXkoURwS96k5HbjU4Pyx0V1BMAVFxxy+P7/dPMRD24xeCvp+JRpMg==
+	bh=XP4ePD3v3qWeP2xF1qV+RpZOzT2UqR3pYkdbLYFX/f8=;
+	b=Mcx72SzuYQSquCcc3cWIkL0ymXgP4bqLwSCtrGzkvq043sc0+Fv4t6BZ9eVU3ztz6Hne
+	 LSLwBS/spDSkb3S4kVpT3EdpkG662pbeFeY63lteFJp7YQ2SHH7e0frGPEjOGJTlDNzJG
+	 efjSWy6Cpnp5YunVHuhIwMpOVpQpAGrwjMPGcgZAq51uvkl6/gZkWZwy32qmV91tc+6GA
+	 HIjhbJ8vWQHA/1l2SXlZWeJMpKiyGrkaINR0U6AbQx1rp4FydKQ2q7aVPFXBYjl5YE+/4
+	 eLYVuduwSirTdutIgIB7ZmZzYWhY6uW8n2m1OlYV84fNny73ixH3BjQD+lUxmkmL8Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwP7hC55;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jVUuJZlC;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3117A606A32D
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3117A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BDB606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:28:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BDB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwP7hC55
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94cae523e11so167277885a.0
-        for <git@vger.kernel.org>; Fri, 18 Dec 2026 00:28:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jVUuJZlC
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1183231b3a.0
+        for <git@vger.kernel.org>; Fri, 18 Dec 2026 00:28:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582481; x=1798187281; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797582506; x=1798187306; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
-        b=zwP7hC55QElrwhO3VO2WVjJJ5SvEWL1RHh1yiqC17IJvIi8jubIOakYtL9JOwQlKjQ
-         f7cgLI3iY3gnjjKu0btQGjKUvAaZhPyc0BSVX7sai+nupBacCApMGblsU9sEGw9qFGrK
-         pQKNVd6z877GS7rpYLTB1xcjfIVAZvVqy/yQaeTZIEgjDlxvstk4cKeT+4CF6Llx1AYA
-         +UJ0SeXPIHSMe7qEBbNP9rmiZ07+uC8Pih2hakUpOB7JcJFctM89BUbdxLdRxH9BVYzj
-         zw5kDCY/7KXRB4/hQu/oSVzNL1ggs96yJze5HSy41y2TttLFn8UlzNVKVlDRbo/HHI1g
-         ykeg==
+        bh=XP4ePD3v3qWeP2xF1qV+RpZOzT2UqR3pYkdbLYFX/f8=;
+        b=jVUuJZlChI0C5ns8j62tlTlUjYuKp0MNK72dYtMT3J8YQVa6jbBIOCw8v+KuXu2ZSh
+         VFb37xFlirL6XCpoybqDH217z9fNAf4ONF5BquYCGEv3y7XeOLky9zIlP/BXMpTyWc/6
+         Bi2ulOcNZXWYZrF8nL/uhWuIgtIH5iCD8Ny0uzK2dyQWQ29G7pjjqivi/kG+vfToVGSa
+         VDiddADCnE2CQpW3FM22H8y4SFc7j7ewW1wVs/e7cshXAWxfBVFr003iLjn06rEIRcK2
+         utj6LzrVND2M8wVRlHR3cDiR7d3Q6IoU00h+aBHzQLFS3Iyyqj1cydpZm3ssScNF3rbS
+         xiIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582481; x=1798187281;
+        d=1e100.net; s=20260707; t=1797582506; x=1798187306;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7+ey97H/dcDhcI6GpuT+xwA0grNHycN7JnwArqovVxw=;
-        b=X/e75Znj4xygkygZhYafDjPylGTRcLRoL8MH1BkSlUDq/SLpN2q1PH1iES75Oi/t0T
-         D/7fkvAgTNWPRmVKhZdVtQAKcbIDz0CaUOf6uSXsTts3TrVWD22R0FfU68s4AjuTfYuO
-         5nt7G2bYKO/dt4UvTyZQdvxp7tFvN0V1r6I/EhkpEtrouTjoJAhQQrhQYEJJsPLdOaCh
-         7SXL8oF+pYSNnMoOkGoqCEwpcTexCmqO2ZfuXskjEUu3RVKtTyo6iPu/nP430r+8q6g8
-         A/yW/Mbjpa56MFf/uXiu+cFNMZFurHhJpv8lsLr/klUGj1G/4azlYkwh38tBQ+PAn4W+
-         sojg==
-X-Gm-Message-State: AB4q+uErOjwFYSLMt8/JNZ3u4vLh3q4HBRVmDrv9F7jWPGQs0lyF1R6S
-	xaS9JsfZL83t+NNJFAqun8A8ogZGQd3H5CLK68U8c1an+tq1rx2vwR+yDIOgyoIq
-X-Gm-Gg: AZFdTZca+zJBISzXWfo8lknHYJhAQ4uT6D9I16F7qRWmNtOW18vQef+lqvXhQxRDkPy
-	x+MWTqEy0s1ifP+cT5cKpzLPoEjnffDKieAJLhKwMMki2V17WIqUfh4cUGYMhgx0sDMr2R8/8Sw
-	7dz5fpUCkY1bVOSTt2vhxhQBV+XrBJ/HW9WHcfjIYdcNv2r8rTVgPhcR4QMNSsXTIvyORD4oIp4
-	T/pvogGU3YX9ditR8i7KSaFJ2oIMRqUGBZk6KnhPgfocgEEUI551iDLwPMU29VUrNAD8OTMb3O2
-	CosIapEUcukraon0UrT/raueEgSWsOkgBFm/4EPMQ3pEyGPHgGDGHPCeOtfIR452QBsqcofXnVJ
-	Z90/6jDrANth4rJxm+RO151bOBzT9gm/vh3LHJRkf0vvH3uFxwI19U/pbBHZiQFFs3CEd8ic2Ne
-	cQovSWHrcIqQVvEyLZsT6a7LML8aSXIL33WlQg0Qoq/jZIXTS6rae/jMI2TE4E4TtoDgK1uYcFs
-	cwzB4LUUBzj2I7Gh4MsLmxH5lg9jqWSDdbOj3EpVjyThUZeMv4yeat9jgu7OnQ6rUKAmnSJ4rEs
-	SWqemjrgFDkED3RkmXmkNfOdmhEZJtVv9sxCwCioNC69ffunB7tW
-X-Received: by 2002:a05:620a:2258:20b0:943:faab:aabe with SMTP id af79cd13be357-94f12c9f254mr645689585a.62.1797582480987;
-        Fri, 18 Dec 2026 00:28:00 -0800 (PST)
-Received: from [127.0.0.1] ([48.217.61.24])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e650327sm604163685a.24.2026.12.18.00.28.00
+        bh=XP4ePD3v3qWeP2xF1qV+RpZOzT2UqR3pYkdbLYFX/f8=;
+        b=E6NK674T64wVrS5vRZ7g4eRJWcjUQC0JQxggOZsEH++8Vlby9OuFLum8D2RwPt2Wo1
+         md+GKUfMBDs2Cz0OLPnqUVBxsaPe0TG4doaohbadje+VLi6uTzkCmywdthNrnNW/HV47
+         xVTMxKTwo/hZL1voj9odS4xBi+zAcjjNZYqxJO6Kk7eHZ4TWK8X4ZvFzvOSBH7VHhvdN
+         nD2dyGpvsYDl2HiWhZCS0Ekoa2i6nshj+w3sk+RBgmiPBhj1nlc8pd3iH6HtPTQnh08o
+         bZtdPDH2/LlawzSrapLxHQiLwqi83Oo/mMArcaLr3ZoxmiYA55HYyqCjT2ICknQM16C9
+         usAQ==
+X-Gm-Message-State: AB4q+uHnhMgzqOTmIYWMiiBfC8jGTHtm/r/j6W7G3a4+8TC/U2RrR+Jp
+	6r8cYCZlhBJWOznDy5H4zrIuOwGLnOAksKs8t0D5yH70DHBdWqZl0VEk/MbCcA==
+X-Gm-Gg: AZFdTZej1APwV0ZgCeWYXoayty/3m4bmiqgxDDEHhwpulHpIsnI0kjxRqQ3gYI25oCO
+	QWInbo2XpYGQaFi7fe2lDGlOKvBjh5Ss7uZrz2J0lFpnHRjOVv0njKjYyo6I3j7yU4SHkRobRme
+	J217DvF+CGdWw8f6ELHz9+EeYRasOFc1q3Wnvd0rEs92AqXTGytyl8MaXl7DLv9szezYpJuBldb
+	3ADV34KfFu0iV3m0Sm5rQzAltZ07VRVg85kyg/fluv7nqfy7w5DiuZ5EMxjpPQ58FKENiU0Tlpt
+	h5ALK+MM778ehiHw0BBh4vYXiW1bEGDMoQCVIWbLeWsTF/UG77qvlzoUGbhTEx1dQmpJEq8IMkt
+	77B39zrygSn+sXLva3dRQ/iO4ZSVr6HNqUhSQ9s0iEcP68ni3FsnYc3u/DAc7NMaxlbsOY/4vl2
+	rgGdHClsT9M+EjVMCfdi5+HpPIg6QrZ/b9kNgaAPpSJG6YygabUnz+Ehiw9dj6RIUrg9zrNCpKD
+	HcAAtnVtQsF6xwY93PXlImriCkcK3HQ1TLMEkGb/Ltfx/7eDe4IRUtQnFrsRcVhBqEA8gcZDdm+
+	Xhq0sQYd2sCI/ImWOoTjOiDhi5PJy55WXMpOgnRvsPkhpXnAyeMNO77/Gtk2XZqQJCPoljDZD6B
+	0dr8L46UpZ4EpTgigPlV/EFGTV0URjg==
+X-Received: by 2002:a17:90b:380b:b0:3b9:48f7:6c0d with SMTP id 98e67ed59e1d1-3b96f55b2b9mr3486588a91.4.1797582505853;
+        Fri, 18 Dec 2026 00:28:25 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-42-157-139.us-west-2.compute.amazonaws.com. [3.42.157.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm20224511a91.17.2026.12.18.00.28.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:28:00 -0800 (PST)
-Message-Id: <pull.2515.v2.git.git.1797582480052.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
-References: <pull.2515.git.git.1796377873326.gitgitgadget@gmail.com>
+        Fri, 18 Dec 2026 00:28:25 -0800 (PST)
+Message-Id: <pull.2429.v2.git.git.1797582504.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2429.git.git.1795632934.gitgitgadget@gmail.com>
+References: <pull.2429.git.git.1795632934.gitgitgadget@gmail.com>
 From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 18 Dec 2026 08:28:00 +0000
-Subject: [PATCH v2] history: squash a branch whose base has moved on
+Date: Fri, 18 Dec 2026 08:28:21 +0000
+Subject: [PATCH v2 0/3] remote: reject invalid branch names
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -97,333 +98,139 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 To: git@vger.kernel.org
-Cc: "D. Ben Knoble" <ben.knoble@gmail.com>,
-    Phillip Wood <phillip.wood123@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Harald Nordgren <haraldnordgren@gmail.com>,
-    Harald Nordgren <haraldnordgren@gmail.com>
+Cc: Harald Nordgren <haraldnordgren@gmail.com>
 
-From: Harald Nordgren <haraldnordgren@gmail.com>
+git remote add -t and git remote set-branches accept any string as a branch
+name. A name that is not a valid ref, such as @{u}, is written into
+remote.<name>.fetch, and after that git fetch, git remote and even git
+status die with "invalid refspec". git remote add -m has the same gap and
+leaves refs/remotes/<name>/HEAD pointing at a ref that can never exist.
 
-"git history squash origin/main..HEAD" fails with "the revision range
-is empty" once a fetch has brought new commits into origin/main, even
-though "git rev-list origin/main..HEAD" still lists the commits on the
-branch. The squash only goes through when the range is spelled as
-"$(git merge-base origin/main HEAD)..HEAD".
+Reject such names before any configuration is written.
 
-The range is walked with --ancestry-path so that
-"git history squash <merge>^.." folds the merge and what was built on
-it into one merge commit, without selecting the commits of the branch
-that was merged. That keeps only the descendants of <base>, and a
-branch that forked from an ancestor of <base> has none.
+Changes in v2:
 
-Keep the descendants of the merge base of <base> and <tip>, which is
-where the branch forked. "origin/main..HEAD" then squashes the same
-commits as the merge-base spelling. When <base> is an ancestor of
-<tip> it is the merge base, so such a range is squashed as before.
+ * Reject git remote add -m HEAD.
+ * Write the commit messages in the present tense.
+ * Describe what git remote add -m does today with a bad name. It only
+   fetches with -f, and it succeeds and leaves refs/remotes/<name>/HEAD
+   unresolvable.
+ * Drop "typo" from the commit messages. A mistyped name that is still a
+   valid ref is accepted.
 
-Reported-by: D. Ben Knoble <ben.knoble@gmail.com>
-Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
----
-    history: squash a branch whose base has moved on
-    
-    Fix git history squash origin/main..HEAD failing with "the revision
-    range is empty" after a fetch has moved origin/main past the commit the
-    branch forked from.
-    
-    Reported in
-    https://lore.kernel.org/git/CALnO6CCOyVX_Setv4fy3sUnccQn889dHhUa=NyoOLyXbe768XA@mail.gmail.com/
-    
-    Changes in v2:
-    
-     * Added a test for a range whose oldest commit merges a branch that
-       forked earlier.
-     * Simplified the doc paragraph. It no longer describes <base> as the
-       commit below the oldest one, and origin/main..HEAD is one of the
-       examples.
-     * Reworded the commit message to say why the range is walked with
-       --ancestry-path and which commits the fix keeps.
+Harald Nordgren (3):
+  remote: reject invalid branch names in add -t
+  remote: reject invalid branch names in set-branches
+  remote: reject invalid branch names in add -m
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2515%2FHaraldNordgren%2Fhistory-squash-diverged-base-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2515/HaraldNordgren/history-squash-diverged-base-v2
-Pull-Request: https://github.com/git/git/pull/2515
+ builtin/remote.c  | 28 ++++++++++++++++++++++++++++
+ t/t5505-remote.sh | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2429%2FHaraldNordgren%2Fremote-add-branch-validate-name-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2429/HaraldNordgren/remote-add-branch-validate-name-v2
+Pull-Request: https://github.com/git/git/pull/2429
 
 Range-diff vs v1:
 
- 1:  6bb52b8171 ! 1:  ba627af8cb history: squash a branch whose base has moved on
-     @@ Commit message
-          branch. The squash only goes through when the range is spelled as
-          "$(git merge-base origin/main HEAD)..HEAD".
+ 1:  b829c46707 ! 1:  116af30178 remote: reject invalid branch names in add -t
+     @@ Metadata
+       ## Commit message ##
+          remote: reject invalid branch names in add -t
       
-     -    The range is walked with --ancestry-path, which keeps only the
-     -    descendants of <base> so that a side branch that forked before <base>
-     -    and was merged later is left out. Commits on a branch that forked from
-     -    an ancestor of <base> are not its descendants, so none of them are
-     -    kept.
-     +    The range is walked with --ancestry-path so that
-     +    "git history squash <merge>^.." folds the merge and what was built on
-     +    it into one merge commit, without selecting the commits of the branch
-     +    that was merged. That keeps only the descendants of <base>, and a
-     +    branch that forked from an ancestor of <base> has none.
+     -    A typo in "git remote add -t", or a shell that expands something
+     -    unexpected like @{u}, silently produced a fetch refspec that could
+     -    never match anything, or in some cases outright invalid syntax. Every
+     -    later fetch from that remote then failed with a confusing error and
+     -    nothing pointed back at the original mistake.
+     +    After "git remote add -t @{u} <name> <url>", commands such as
+     +    "git fetch", "git remote" and even "git status" die with "invalid
+     +    refspec", also when they are about another remote. The name is not a
+     +    valid ref, but "git remote add" writes it into remote.<name>.fetch
+     +    anyway and reports success, so nothing points back at the command
+     +    that caused the problem.
       
-     -    Treat <base> as the commit where <tip> forked from it, so that both
-     -    spellings squash the same commits. A <base> that is an ancestor of
-     -    <tip> is its own fork point and such a range is squashed as before.
-     +    Keep the descendants of the merge base of <base> and <tip>, which is
-     +    where the branch forked. "origin/main..HEAD" then squashes the same
-     +    commits as the merge-base spelling. When <base> is an ancestor of
-     +    <tip> it is the merge base, so such a range is squashed as before.
+     -    Check each branch name given to -t before anything is written, so the
+     -    command fails without creating the remote at all.
+     +    Check each branch name given to -t before anything is written, so
+     +    that the command fails without creating the remote.
       
-          Reported-by: D. Ben Knoble <ben.knoble@gmail.com>
           Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
       
-       ## Documentation/git-history.adoc ##
-     -@@ Documentation/git-history.adoc: The range is given in the usual `<base>..<tip>` form, where _<base>_ is
-     - the commit just below the oldest commit to squash. For example, `git
-     - history squash HEAD~3..HEAD` folds the three most recent commits into
-     - one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
-     +@@ Documentation/git-history.adoc: one of the commits becoming empty.
-     + 	collapses into a single commit. Commits above the range are replayed
-     + 	on top of the result.
-     + +
-     +-The range is given in the usual `<base>..<tip>` form, where _<base>_ is
-     +-the commit just below the oldest commit to squash. For example, `git
-     +-history squash HEAD~3..HEAD` folds the three most recent commits into
-     +-one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
-      -while leaving the two newest commits in place. Several revisions may be
-     -+while leaving the two newest commits in place. _<base>_ may also be a
-     -+branch that has gained commits since _<tip>_ forked from it, so `git
-     -+history squash origin/main..HEAD` folds the commits made since the fork
-     -+even after a fetch has updated `origin/main`. Several revisions may be
-     - given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
-     - already on `topic`. Rev-list options may also be given, but any that would
-     - change how the range is walked are overridden with a warning.
-     +-given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
-     +-already on `topic`. Rev-list options may also be given, but any that would
-     +-change how the range is walked are overridden with a warning.
-     ++_<revision-range>_ selects the commits to squash and has to exclude at
-     ++least one commit, as in `<base>..<tip>`. For example, `git history squash
-     ++HEAD~3..HEAD` folds the three most recent commits into one, `git history
-     ++squash HEAD~5..HEAD~2` squashes an interior range while leaving the two
-     ++newest commits in place, and `git history squash origin/main..HEAD` folds
-     ++the commits of the current branch that are not in `origin/main`. Several
-     ++revisions may be given, for example `HEAD~3..HEAD ^topic` to additionally
-     ++exclude what is already on `topic`. Rev-list options may also be given,
-     ++but any that would change how the range is walked are overridden with a
-     ++warning.
-     + +
-     + An editor opens pre-filled with the messages of all the folded commits so you
-     + can combine them. With `--no-edit`, the oldest commit's message is preserved
+ 2:  5140655d23 ! 2:  0daad0f56d remote: reject invalid branch names in set-branches
+     @@ Metadata
+       ## Commit message ##
+          remote: reject invalid branch names in set-branches
       
-       ## builtin/history.c ##
-      @@ builtin/history.c: static int build_squash_message(struct repository *repo,
-     @@ t/t3455-history-squash.sh: test_expect_success 'squashes when the base is the ro
-       test_expect_success 'squashing a mix of fixups' '
-       	git reset --hard three &&
-       	echo fix >file &&
-     +@@ t/t3455-history-squash.sh: test_expect_success 'folds a range whose base is a merge commit' '
-     + 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
-     + '
-     + 
-     ++test_expect_success 'folds a range whose oldest commit merges an earlier fork' '
-     ++	git reset --hard start &&
-     ++	main=$(git symbolic-ref --short HEAD) &&
-     ++	git checkout -b oldmerge-side &&
-     ++	test_commit --no-tag oldmerge-side side x &&
-     ++	side=$(git rev-parse HEAD) &&
-     ++	git checkout "$main" &&
-     ++	test_commit --no-tag oldmerge-main file b &&
-     ++	base=$(git rev-parse HEAD) &&
-     ++	git merge --no-ff -m "merge oldmerge-side" oldmerge-side &&
-     ++	git branch -D oldmerge-side &&
-     ++	test_commit --no-tag oldmerge-tail file c &&
-     ++	tip_tree=$(git rev-parse HEAD^{tree}) &&
+     -    Giving "git remote set-branches" a name like @{u} wrote a fetch
+     -    refspec that could never match anything. Worse, without --add the
+     -    existing remote.<name>.fetch entries were thrown away first, so a
+     -    single typo left the remote with a broken configuration and no
+     -    indication of what went wrong.
+     +    "git remote set-branches <name> @{u}" reports success and writes an
+     +    invalid refspec into remote.<name>.fetch. Without --add it also
+     +    replaces the refspecs that were there before. Every command that
+     +    reads the remote configuration then dies with "invalid refspec",
+     +    including "git remote set-branches" itself, so the remote cannot be
+     +    repaired with the command that broke it.
+      
+     -    Check every branch name before touching the configuration, so a bad
+     -    name leaves the existing fetch refspecs as they were.
+     +    Check every branch name before touching the configuration, so that a
+     +    bad name leaves the existing fetch refspecs as they are.
+      
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+ 3:  bc1e30f6d0 ! 3:  1a34c7fe8e remote: reject invalid branch names in add -m
+     @@ Metadata
+       ## Commit message ##
+          remote: reject invalid branch names in add -m
+      
+     -    "git remote add -m" only looked at its argument after the remote had
+     -    been created and fetched from. A bad name such as @{u} therefore got
+     -    as far as a network fetch before failing with "Could not setup
+     -    master", leaving a half configured remote behind.
+     +    "git remote add -m <branch>" does not check <branch>. It creates the
+     +    remote, fetches from it when -f is given, and then points
+     +    refs/remotes/<name>/HEAD at whatever was named. With a name that is
+     +    not a valid ref, such as @{u}, the command reports success and leaves
+     +    a symbolic ref that can never resolve. With "-m HEAD" the symbolic
+     +    ref points at itself. In both cases every later "git fetch <name>"
+     +    reports "cannot lock ref 'refs/remotes/<name>/HEAD'".
+      
+     -    Check the name up front, so the command fails before any remote is
+     -    created.
+     +    Check the name up front and refuse HEAD, so that the command fails
+     +    before any remote is created.
+      
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+     @@ builtin/remote.c: static int add(int argc, const char **argv, const char *prefix
+      +		struct strbuf ref = STRBUF_INIT;
+      +
+      +		strbuf_addf(&ref, "refs/heads/%s", master);
+     -+		if (check_refname_format(ref.buf, 0))
+     ++		if (!strcmp(master, "HEAD") ||
+     ++		    check_refname_format(ref.buf, 0))
+      +			die(_("'%s' is not a valid branch name"), master);
+      +		strbuf_release(&ref);
+      +	}
+     @@ t/t5505-remote.sh: test_expect_success 'add -t with an invalid branch name' '
+      +	test_cmp expect actual &&
+      +	test_must_fail git config get remote.badmaster.url
+      +'
      ++
-     ++	git history squash --no-edit "$base.." &&
-     ++
-     ++	test_cmp_rev "$base" HEAD^1 &&
-     ++	test_cmp_rev "$side" HEAD^2 &&
-     ++	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
+     ++test_expect_success 'add -m with HEAD as the branch name' '
+     ++	echo "fatal: '\''HEAD'\'' is not a valid branch name" >expect &&
+     ++	test_must_fail git remote add -m HEAD badmaster bar 2>actual &&
+     ++	test_cmp expect actual &&
+     ++	test_must_fail git config get remote.badmaster.url
      ++'
-     ++
-     + test_expect_success 'folds a range with two interior merges' '
-     + 	git reset --hard start &&
-     + 	main=$(git symbolic-ref --short HEAD) &&
+      +
+       test_expect_success 'without subcommand' '
+       	echo origin >expect &&
 
-
- Documentation/git-history.adoc | 18 ++++++------
- builtin/history.c              | 50 +++++++++++++++++++++++++++++++---
- t/t3455-history-squash.sh      | 47 ++++++++++++++++++++++++++++++++
- 3 files changed, 103 insertions(+), 12 deletions(-)
-
-diff --git a/Documentation/git-history.adoc b/Documentation/git-history.adoc
-index 1fcc30150a..9ce4af919f 100644
---- a/Documentation/git-history.adoc
-+++ b/Documentation/git-history.adoc
-@@ -124,14 +124,16 @@ one of the commits becoming empty.
- 	collapses into a single commit. Commits above the range are replayed
- 	on top of the result.
- +
--The range is given in the usual `<base>..<tip>` form, where _<base>_ is
--the commit just below the oldest commit to squash. For example, `git
--history squash HEAD~3..HEAD` folds the three most recent commits into
--one, and `git history squash HEAD~5..HEAD~2` squashes an interior range
--while leaving the two newest commits in place. Several revisions may be
--given, for example `HEAD~3..HEAD ^topic` to additionally exclude what is
--already on `topic`. Rev-list options may also be given, but any that would
--change how the range is walked are overridden with a warning.
-+_<revision-range>_ selects the commits to squash and has to exclude at
-+least one commit, as in `<base>..<tip>`. For example, `git history squash
-+HEAD~3..HEAD` folds the three most recent commits into one, `git history
-+squash HEAD~5..HEAD~2` squashes an interior range while leaving the two
-+newest commits in place, and `git history squash origin/main..HEAD` folds
-+the commits of the current branch that are not in `origin/main`. Several
-+revisions may be given, for example `HEAD~3..HEAD ^topic` to additionally
-+exclude what is already on `topic`. Rev-list options may also be given,
-+but any that would change how the range is walked are overridden with a
-+warning.
- +
- An editor opens pre-filled with the messages of all the folded commits so you
- can combine them. With `--no-edit`, the oldest commit's message is preserved
-diff --git a/builtin/history.c b/builtin/history.c
-index 43ba76f5a1..c848526368 100644
---- a/builtin/history.c
-+++ b/builtin/history.c
-@@ -1318,10 +1318,42 @@ static int build_squash_message(struct repository *repo,
- 				const struct strbuf *todo_buf,
- 				struct strbuf *out);
- 
-+/*
-+ * The walk keeps only the descendants of its bottom commits, and <base> has
-+ * none in the range when the tip forked from one of its ancestors. Also walk
-+ * from the merge bases of <base> and each tip so that such a range is not
-+ * empty.
-+ */
-+static int add_merge_base_bottoms(struct repository *repo,
-+				  struct rev_info *revs,
-+				  struct commit *base)
-+{
-+	for (size_t i = 0; i < revs->cmdline.nr; i++) {
-+		struct rev_cmdline_entry *arg = &revs->cmdline.rev[i];
-+		struct commit_list *merge_bases = NULL;
-+		struct commit *tip;
-+
-+		if (arg->flags & UNINTERESTING)
-+			continue;
-+		tip = lookup_commit_reference_gently(repo, &arg->item->oid, 1);
-+		if (!tip)
-+			continue;
-+		if (repo_get_merge_bases(repo, base, tip, &merge_bases) < 0)
-+			return -1;
-+		for (struct commit_list *p = merge_bases; p; p = p->next)
-+			commit_list_insert(p->item,
-+					   &revs->ancestry_path_bottoms);
-+		commit_list_free(merge_bases);
-+	}
-+	return 0;
-+}
-+
- static int setup_squash_revisions(struct repository *repo,
- 				  int argc, const char **argv,
- 				  struct rev_info *revs)
- {
-+	bool has_base = false;
-+
- 	repo_init_revisions(repo, revs, NULL);
- 	revs->reverse = 1;
- 	revs->topo_order = 1;
-@@ -1357,11 +1389,21 @@ static int setup_squash_revisions(struct repository *repo,
- 	 * something, as in "<base>..<tip>". A revision range with no such
- 	 * bottom commit cannot be squashed.
- 	 */
--	for (size_t i = 0; i < revs->cmdline.nr; i++)
--		if (revs->cmdline.rev[i].flags & BOTTOM)
--			return 0;
-+	for (size_t i = 0; i < revs->cmdline.nr; i++) {
-+		struct rev_cmdline_entry *arg = &revs->cmdline.rev[i];
-+		struct commit *base;
- 
--	return error(_("not a '<base>..<tip>' revision range"));
-+		if (!(arg->flags & BOTTOM))
-+			continue;
-+		has_base = true;
-+		base = lookup_commit_reference_gently(repo, &arg->item->oid, 1);
-+		if (base && add_merge_base_bottoms(repo, revs, base) < 0)
-+			return -1;
-+	}
-+	if (!has_base)
-+		return error(_("not a '<base>..<tip>' revision range"));
-+
-+	return 0;
- }
- 
- /*
-diff --git a/t/t3455-history-squash.sh b/t/t3455-history-squash.sh
-index 237afdfa26..c52fe92854 100755
---- a/t/t3455-history-squash.sh
-+++ b/t/t3455-history-squash.sh
-@@ -264,6 +264,32 @@ test_expect_success 'squashes when the base is the root commit' '
- 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
- '
- 
-+test_expect_success 'squashes onto the fork point when the base has moved on' '
-+	test_when_finished "rm -rf upstream downstream" &&
-+	git init upstream &&
-+	(
-+		cd upstream &&
-+		test_commit base
-+	) &&
-+	git clone --single-branch upstream downstream &&
-+	(
-+		cd upstream &&
-+		test_commit upstream-moved
-+	) &&
-+	(
-+		cd downstream &&
-+		test_commit one &&
-+		test_commit two &&
-+		git fetch &&
-+		git history squash --no-edit origin..HEAD &&
-+		check_log_subjects HEAD <<-\EOF &&
-+		one
-+		base
-+		EOF
-+		test_cmp_rev two^{tree} HEAD^{tree}
-+	)
-+'
-+
- test_expect_success 'squashing a mix of fixups' '
- 	git reset --hard three &&
- 	echo fix >file &&
-@@ -814,6 +840,27 @@ test_expect_success 'folds a range whose base is a merge commit' '
- 	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
- '
- 
-+test_expect_success 'folds a range whose oldest commit merges an earlier fork' '
-+	git reset --hard start &&
-+	main=$(git symbolic-ref --short HEAD) &&
-+	git checkout -b oldmerge-side &&
-+	test_commit --no-tag oldmerge-side side x &&
-+	side=$(git rev-parse HEAD) &&
-+	git checkout "$main" &&
-+	test_commit --no-tag oldmerge-main file b &&
-+	base=$(git rev-parse HEAD) &&
-+	git merge --no-ff -m "merge oldmerge-side" oldmerge-side &&
-+	git branch -D oldmerge-side &&
-+	test_commit --no-tag oldmerge-tail file c &&
-+	tip_tree=$(git rev-parse HEAD^{tree}) &&
-+
-+	git history squash --no-edit "$base.." &&
-+
-+	test_cmp_rev "$base" HEAD^1 &&
-+	test_cmp_rev "$side" HEAD^2 &&
-+	test "$tip_tree" = "$(git rev-parse HEAD^{tree})"
-+'
-+
- test_expect_success 'folds a range with two interior merges' '
- 	git reset --hard start &&
- 	main=$(git symbolic-ref --short HEAD) &&
-
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
 -- 
 gitgitgadget
