@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614750;
-	b=dNTdvYSV5ZqBqqsBNuZIfwT3FsD3Mk/DCI1IrnXkEmC+PagAgEmb6XYVLkzDRF5kG7Hw
-	 DyqkLk0+gPfT6eGYkeK+ESbmx/Nql/6aojBB95WqHxPVx5F6WMH9HHAnfzgFRIgGaeyv4
-	 8sacfpbcylt3nuTKRUjLt3zmfi4sxpBoBX5M0uFIsrJ33q0u7OiF5kKCiWJA8exkv8At+
-	 0GoNuofxgLe3k/i0l89AXucZXlVlPkamMMJTmmBwjBYhWiOKY6k0ggfBLj68822ArgHjf
-	 LQyQHxq41+IL0v+N6mc69kJwb+vjPIN3KxnhX0qEURNzprs9IpQCq1iDFmtMtaRvgmg==
+	t=1797615169;
+	b=kAa5vPvGJtJ4650pjMqzHfyOnP2wMgvRAxHlrOhlxWJi/wX7vaZZtRK8Gwe+v0QMjxoM
+	 vlJBgCug61Y7Rv8LWS5wtqVk5MjCKFWQkmFHfS4lcap9bLL9/8V9ewYxkX/R8qq0qeRoT
+	 0AiIXpn/diZOKP6s4B4BK0q04kbFzDCp9jVlZNwfzesZEMdQ43tXlrmRbFT/Mv97rPQ0K
+	 OvcnmNLJDB5MlKOLy0T2CkFdaIAIBq+rx9zCjwDH9LOQRRWw6anPCiAsrOa07nZ16F//m
+	 ORghqaN079M8k4PvNabeFuImy/9Q0C4Il/m8oAPVEL7z+HvWC33/1pbNasvph55VRzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614750;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dDzuTmHy80pKdesvRqoVt2mm0ACk3sC6Hzp3GhgCMLY=;
-	b=yewMUj62BdGRzPG7IE0PwDllAA2VU9QSx6g5dPHfZXptl3+sa52Lq83tUUccVWkuSDgz
-	 /GmSWAtGd+C0S9+AR1eQqJuF9h9kBvMEtPPNX81l+cjEE0TShktvOFL4k32UT4jfAIJMw
-	 L0uBQWBBvyrpw/alKBvPshfp/6skDZ663NOQhGvT3Fdzc4XypnumAND8ufQbwrmMMn6Q3
-	 RyVBgsI0lV3g+Iwc1pV4YQoIcPQovb6Av88yKy5ZIiIDuW+lVj7zrpfj+wt2AGOSH/hZY
-	 eTyZaejA2dV/Cy5qkb+u0hT+ISZM3OyMRoOle0JgZQqoI3VLv4IBqKPFbXX+UjdYPFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615169;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cNSvMgFmeMzpuB9w2FIgU9j9kB8YdH6dyk5fnolltTI=;
+	b=Vl3ylKUm453hQC3+HOlnSE9rVaPSSnsd80XXr3cvuhTbhNiffuZfDs9vjjZ+EPKVZ+uh
+	 4QToaJceBrksD2xIO5sjXEyNDoidwvbOVH4BLDLL14zk+eKIgj0h9lidiDaK8u31/PKJx
+	 tjNXkS/XK4A4G+B8jlQNZOR7dqdAS9+jBN9aQHrDjRDqMUQZ90AYIF+diJuRNQPZM5nba
+	 Y9dzQuehFlUpyhEBlU1BgpdejfSf3fNdRiiGi+QOLf20T2k4zhtEm0DcHmdijq608L78j
+	 krdXIZwb02fAZw+6aamgbIysYOvbac12UxKY61G5zVI4bdjsuSf7rqwR0ydBOeyBNiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=nAB9NEje;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mit.edu;
+	spf=pass smtp.mailfrom=mit.edu;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=mCav91Kk;
+	arc=none smtp.remote-ip=18.9.28.11
+Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CBC606A32D
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 17:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CBC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607D8606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 17:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 607D8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=nAB9NEje
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797614736; x=1797873936;
-	bh=dDzuTmHy80pKdesvRqoVt2mm0ACk3sC6Hzp3GhgCMLY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=nAB9NEjedAIpz7tQJf8fFPONYAN9rYfXQZYPfIxun2S9vCQJsgBNWh3yAFw1POWpB
-	 BbodYHp79aLd5Z6zcsruBs5yDb2Gav3pjzBlCE8wCWKN3c2tDonozIrIiP9mLYH/w4
-	 ixyAIEvkjrhUEOhDKAuemxscjSpRHhkeW3eLI6Bix3ryr63npaSMAm0h9NbFGfkcjw
-	 MootrVvx7TkXSzZndtLrDJTKYxeASh+U24rMBQa5kXO9VioMdg8RHpCftWvIGuVvZT
-	 PVVyjvnLe9VZa1LdVSS8zvYr58odSIU5d9W1RnyvfC0IPfXx7epcQHyNPZEPVII5R5
-	 v53V1NHlj2Xhg==
-Date: Fri, 18 Dec 2026 17:25:28 +0000
-To: Junio C Hamano <gitster@pobox.com>
-From: ygm <ygm03@protonmail.com>
-Cc: unlinkedbyte via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, M Hickford <mirth.hickford@gmail.com>
-Subject: Re: [PATCH] credential-cache: do not return expired credentials
-Message-ID: <2j_1Ic6m08MFJn5FbrxrnH7Ky7sN0N6obz_ETQZ2RMaIaRVHZGcUEOj6uaVCvHGkno5miguP5NerYQ3YWGBMz0VvzP6snPw1zh_uawUi1cE=@protonmail.com>
-In-Reply-To: <xmqqh5gcttfe.fsf@gitster.g>
-References: <pull.2522.git.git.1797274999747.gitgitgadget@gmail.com> <xmqqh5gcttfe.fsf@gitster.g>
-Feedback-ID: 177953386:user:proton
-X-Pm-Message-ID: 4afa45de647b029f64fa852c210f07238f1ae9a1
+	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=mCav91Kk
+Received: from macsyma.thunk.org (pool-173-48-114-195.bstnma.fios.verizon.net [173.48.114.195])
+	(authenticated bits=0)
+        (User authenticated as tytso@ATHENA.MIT.EDU)
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6BIHWaGD031023
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 12:32:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+	t=1797615158; bh=cNSvMgFmeMzpuB9w2FIgU9j9kB8YdH6dyk5fnolltTI=;
+	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
+	b=mCav91Kk360QE6bq+xHeMzKd36bs5RCwk9gK2rBLqbp2a0Cs78NCd84Nn2Pkok8vm
+	 R0rwwxSG6jQXVhIO2E5nwaMkl7hlb0CnA+37cpuCEOMkuDQRZPcBr5SUaKxQLqXzoG
+	 VGQfG6fAr5uitm3QOFRZ11Phpcb+YoLBSv0KbagLORgZ2kz0SPIJ+w93TZWkFKHWe5
+	 WO03L6tLaZvhsc/DyTS/sSn5w6gXggxh6ZgbXDjFYBotMTSD28uWudyzESGwsK8qch
+	 6VSpFe4aNuzSo+3X6fL82/nTAMNdSfYMAJzcLesS4NgDDHY3ILssh5m1pLgm/uorzI
+	 vVemTYZSJ144A==
+Received: by macsyma.thunk.org (Postfix, from userid 15806)
+	id 35FD82DEC991; Fri, 18 Dec 2026 12:32:36 -0500 (EST)
+Date: Fri, 18 Dec 2026 12:32:36 -0500
+From: "Theodore Tso" <tytso@mit.edu>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH] Introduce guardrails for agents
+Message-ID: <ayVr0njYSN8fzM9-@mit.edu>
+References: <20261217-pks-agents-file-v1-1-23270b5811c9@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -64,50 +65,59 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-pks-agents-file-v1-1-23270b5811c9@pks.im>
 
-Junio C Hamano <gitster@pobox.com> writes:
+On Thu, Dec 17, 2026 at 05:28:38PM -0500, Patrick Steinhardt wrote:
+>   - While the code quality is often okay, the human-facing prose like
+>     commit messages, cover letters and messages on the mailing list are
+>     very much not.
+> 
+> ...
+>   - We ask agents to not write prose for the contributor, as the results
+>     that we have observed on the mailing list are simply atrocious.
 
->> git-credential-cache keeps credentials in memory for a limited window
->> and relies on the daemon to forget them once that window passes. Each
->
-> The above can be read as if we have a window of a limited number of
-> slots and as newly used ones are added the old ones are retired
-> automatically, but if that is the case, phrasing like "window with a
-> limited number of slots" would make it clear.  Or are you saying that
-> each item is remembered "for a limited time duration" and the daemon is
-> expected to forget it once the time window closes?
->
-> Can we make it more clear what "window" "passing" mechanism this talks
-> about?
+I think we're all still figuring out how to get the agent to write
+commit messages that are sane.  Sasha has proposed the following for
+the kernel:
 
-Yes, by "window" I meant a window of time, since each entry is remembered
-for --timeout seconds after it is stored, and the daemon is expected to
-forget it once that time has passed. I'll reword it in v2 as:
+   https://patch.msgid.link/20261020161642.3713052-6-sashal@kernel.org
 
-    git-credential-cache keeps each credential in memory for a limited
-    window of time and relies on the daemon to forget it once that time
-    has passed.
+I'm still trying to come up with instructions myself, but after
+getting tired of hand-editing 50 commit descriptions significantly, I
+cleaned up one, and asked it to rewrite all of the commit descriptions
+to that level of granularity, and then also admonished it with some
+very concrete requests.  After the nightly memory "dreaming", the AI
+put the following in my personal memory/preferences.md automatically:
 
-> Hmph, it somehow feels wasteful when we notice there is such a clock
-> discrepanthy that comes from hibernation, we just passibly skip these
-> stale entries we found, without expiring all of them for real.  After
-> this loop in lookup_credential() runs, those skipped entries whose
-> expiration timestamp is in the past are still kept in entries[] array,
-> instead of getting removed, right?
+  * Keep commit descriptions concise and omit implementation details
+    easily inferred by reading the code; put explanations in code
+    comments where needed to understand the source code rather than
+    duplicating them in commit messages.  #direct #time:2026-12-15
+    #conv:52ea8da8-4d05-4280-a526-159729f52893
 
-Right. They stay in entries[] until the next iteration of
-serve_cache_loop(), where check_expirations() removes them, as you
-worked out further down. I'll mention that in the commit message too.
+   * When amending existing commits, start from the existing commit
+     description and edit it only where there are inaccuracies or
+     changes needed to reflect the code changes. #direct
+     #time:2026-12-15 #conv:52ea8da8-4d05-4280-a526-159729f52893
 
->>     gitster@pobox.com
->
-> Hmph, I have nothing to do this patch ;-).
+I won't say that it's perfect, but something like this will probably
+end up in my projects' AGENTS.md file.  It's definitely made a
+difference.
 
-Sorry about that! git-contacts suggested you and M Hickford, and I
-split the Cc: line in the PR description, so your address ended up in
-the notes instead of in the Cc: header.
+Folks might want to give it a try --- and of course heavily doing an
+edit pass before sending commits out for review or to a pull request.  :-)
 
-Thanks for the review. I'll send a v2 with the reworded commit message.
+     	  	 	 	     	 - Ted
+
+P.S.  This is also a recent preference that will probably end up in my
+personal AGENTS.md so it applies for all code harnesses (e.g.,
+OpenCode, Claude Code, etc., not just Antigravity.)
+
+   * When asking the user to make a decision, present a self-contained
+     decision brief with the context of the question and the
+     trade-offs between the potential options, without requiring the
+     user to cross-reference other sections or documents. #direct
+     #time:2026-12-16 #conv:075fbd16-2fba-4885-8dfb-76b084ebcc7f
 
