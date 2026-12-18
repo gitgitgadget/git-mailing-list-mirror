@@ -1,124 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621299;
-	b=gye9HrWP/gn5ERLCieYIkVJnkJq7SVqDbCAvKR4L1WavbkzwGcQWEMzpmd+jE86aHvGy
-	 kdVZtCdKs4aLAbjHrGmQLugpCDBM9RVxW+35YaH5HFJKqKmt298kQEw4bjOKp9LM2X+V/
-	 j5roSwfRr3cofLuNK1oOZoxr5K9G1h3Frq09nsHiucMkX6vCYTbmarqowazIjzrY91/Ln
-	 Mlnew4aTPegz4TtpO0z8+bCd7W+A6szJr7J8rG4ZzlpMsc4ptGshQD/UYZKuyhBojioKw
-	 38Cb0+Fs4h3voazK+ThFzH33uaxaeLJy+gnDbaOeJ5sdA8mhEAUVj4cEi6n8d6pf6ig==
+	t=1797623299;
+	b=VzdhyGRC/6QNBaxTpTNbph2tdX6JN5the4MOaQvbW9eKONBBmSAtnPdye9OKToa+1Lqy
+	 hg8hEny6LI7p+Up2Vz+Vwc8tL1FzyT0V3Cc2UjfWkM8OYybMdxGDDQaWk+UgELjsApkoN
+	 5k0mtQXtnhQbkq/bpYmvcsmmTuVF4bURSs52H330eMTo4aCg29NtDZdpyWHv6r5vy0r6H
+	 qh1ch3GrmY3Jf4nUe+iHcSmDIxGDgHGrN6XVii3CTvsSf+MGbbDmgaLJIbTN2T4ZxJs27
+	 Dwkikd2di8LOEeEUtC+05aL5knJ645ek5LJV0f6JUwnTT/7qG6NMSOx4UXHh9QlOM2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621299;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=kCxKoWZ1zje3N6gQx6imz7vaGWTus+QiVsaElY/3A10=;
-	b=zonKzMoG7b8gOMJO40bA4kvrrIWniD3D+LVTUiq0XhgfEOmWCQfB30qMpPnqBX/FL8AP
-	 vU6n99GxdYtbFYIvkpzlaQbUPW9mKDFu0NGSfFt13sSnlp5uzBOGnlYjXEiWkosH4wwHH
-	 MwgibKPeNW/KBQdea6rxKNqbdZud/Mcs0NbyWapr3dTK15eDq/pcbg3uIKiKaR6GhK5rB
-	 CiYMphY0MysFKTQxjxAVzb6P3lpQIRSGS+wDXMHqg4Nt1o8uk0mUGTuzTJy0tfBK2SzbL
-	 DJJuUJHo170TcZl7h8d+u+Vqzy3ANqnN3m8+Jm0TM9FA/rE687sLNOgwtplhQ2x6SEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623299;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Fcc:To:Cc;
+	bh=eanhE0MR8YMe3yTyM1KsF+YxPA26lZ+/KLWtocVQ7xU=;
+	b=GiRAo3SFOt8nBowH5UUso1sa/t8lZjqLg9bkBtIPtQdaNnownZcEmzuzBRGkHL/bGe5g
+	 i9hDGniE1qViRCkUYhnNvaLG/CMbfkornu8dJo6PC7O9ISJZvI5fAIPg8BqIlPPph1smR
+	 pmC5Lq8kC5+QFOsKUJmCidK5u5uxpvHjCIKNzYHM2MlrxshttsUxOrLaDR4ofmEZgAOnU
+	 C/7KXX17KoKqkv2eXMppy5TbS0MSUT0BRWs60Qcuz7ZdWYIkqeDGV3xhvGWZpMnG8Qsut
+	 dzQwshHaoL8sTkZEtvsg25DZuteu/ZKgBXzu1IFDEXk+19bFiIJzcQtCWa7oxR1F88w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ZQnhqqxW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v5F6Kbzy;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3EMB1O8;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B699606A688
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 19:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B699606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFB5606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 19:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFB5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ZQnhqqxW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v5F6Kbzy
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 538D61D0016E
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 14:14:52 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Fri, 18 Dec 2026 14:14:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797621291; x=
-	1797707691; bh=kCxKoWZ1zje3N6gQx6imz7vaGWTus+QiVsaElY/3A10=; b=Z
-	QnhqqxWL1BN8ndExZIkCehI1vLIXxPZGUcK0yEOkC2nvzOT8rEDa9cA60JJVgZHM
-	zrXN7NfvWvYOkHM9+Q3RJEvZEe857m/hSlom2I+FYIYtwPWr4cTFThgUY8e5lP94
-	pIQ9ELrOlXVkk7DpMVe40Q9NXD53mar5ihzEvIj61p/wiszy8F153Ay7IBCaNNl4
-	sigOJB2dHdhhpTR+18SVOqlkezOgUIdoiWCQ/WDO/C9HheO90YOiWw6NFlI+rxwb
-	C0sDg476/7BKwuOgoeq6NcWDARdWfw+HzMkhQPdYS4dojLjPkJ4QjytnnkySv1YB
-	/jRxFpHSnXnUGY/WEOMXQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797621291; x=1797707691; bh=k
-	CxKoWZ1zje3N6gQx6imz7vaGWTus+QiVsaElY/3A10=; b=v5F6Kbzy3QaYHxjBz
-	KlvjCYl16I3lMkgxBqb6417cVPOw/hWy6sl9T3MKKE+0wu5OdnR6rMbixi4ynliX
-	OrHfwIVnN5ObAflrJ9IZJHH1ZC+xNh0v5hUzcoCaDDwxay9eu34H+CqAB4eVPDBi
-	h6mpMkWcLn3mz2b0//RM6Bmv2J8UdUP69koQFg7+uqx3TI8kk1KKrSoMVcieFgyZ
-	3/EaLRq+YFUV8aS0FL1+pKyLGWltZNGjQs9u6BM4LTmXMMIXlxtRQ/CXx3WXyjfD
-	Cm2h4yf7FMCL1pO4oopog+pUIvK0/Pe8IT6ZXVY8b8e1lQYvKiJjIAIjeR6fzjyY
-	Qz18g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797621291; d=fastmail.com;
-	mf=PG1hcmtjaHVjYXJyb2xsQGZhc3RtYWlsLmNvbT4=;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aJiLRW2ccPaL81zccdGvIlN5YMsSqlycKrVRz+Q8hkLxJLz
-	QJ5GMqPMYh3GluwmxyE3kHhvCI83vc5OM99tZcy9wv7FJrTlbndgE6xqyf7P8b/C
-	CupxT914stp7MSpPMdOWR2zAb/FplLlstvf990M/LctuPyiEu9KHUV4wjrGHyOvJ
-	nyt1ys2qG636ncmypzblt2IQgEaY6n42xMQe6uIu77jkFH8Qxp5AhWY5TVxx/C4l
-	uack37rWYPORG08VxhEqgWwMn1r03LcSxg/1LemvGjkdDBjTM8EoJwQRwcL/jGoo
-	0o7yfUEHo0lP8o5/fqxBv9awIjfX0x20IJ2PO5Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:t6d3KDrdMkxlU7+IsoL4aSfAWlfjiDsX0wWB0B8mijM=:eV/NeAKI/15IxJMxkMIaQmPTkoqLHPGsIhxLvUO+sSU=;
-X-ME-Sender: <xms:K4Yla_bmKHP67CZWDyCiFkBiFc5M1BRInSvD241VNGZr4yUZfbV8_Q>
-    <xme:K4Yla1RB4CEG1PuMnqS7Pio_lF4fpjYYl1gXYq4bSkkMZw6Av_bwDmnxxqFa0bmZ5
-    BJccFzTpZFJQjX2jzjG5_6MnyS6QU2BAPAcnetkRndBuq48GK8rs2UF>
-X-ME-Received: <xmr:K4Yla6Tbr5uv_A9MiA8d5XR5enoaSMGmIq0TY7n4dvHAn7WiyN4E4h6r6gib6JetvNeroCFsqAMqI3yhD0AUpFELgJQPY9Hizql_eNIjHwtk>
-X-ME-Proxy-Cause: dmFkZTFP8BChVENWEF2LkWMjSUN/sOX3Ya38C7nUiLRxdpypNzsc//4zwRNCk9wSCIntyh
-    1DvW6eK4widBZGiHiT1VE1ExtNB+/6d0phF/1hgy30oK84MMJl/bNygN94Mg62zpLjF7UD
-    uXQAO0H1xwMaaWDXPgaoF9fC0sDK8D31+EEri/UVul3iuMA5cVTtZmbDjV2fwaXgJ7HtKe
-    v0W/h25JDV0LbB/lGccfI48TL0AMJHBPUHnsqzaNJ9ucBzIiq+1d8dgm/qdDQHtTEkaRxe
-    lHOJzgdkQ4sV2uBamc6k/Zl+C95QR62IA8TTA5bNAfUAJrjq8Fq8jQC2lCKOQpq44X2slp
-    Q/uBfukZTKVZrzs5GZ1fSEpUS4JB2xQteQ8etTNN4+oCIOoSgPFCtoMPfO2x7FI2rm/5Q+
-    LIGEr4Ij/n/0GLFHKSD07SUJSN44rX/gcdRRSvr+y1gi3BOgLByCtNUNkSTMh1PziZoFKZ
-    s5lczIjhqnxon+PELzumxctZPTr7ZJ0IjjI83ZqpJkNQRGXy8H9aBr5LIMylQy1sUs3s35
-    rkDmzOja/s4+PkrfzPyUQ2DW7tZXvenIr/gHofeiQ+WxdbXSvOypLPEZwdslzAJBU2Qqnr
-    Vp8yZB+KQ/y9zNU2UW9GQgF7u89Q+XbWF7rb9gTSMeri5i8ycTTNHybAK8Dg
-X-ME-Proxy: <xmx:K4YlaxQHB4KFArc1BgeTSMmMWox70D1uYy8-t94qOhvv9YK8V_ir9w>
-    <xmx:K4Yla36438AGG2RpQGChfZAZpX4vKc8cPsoCuQ-fsfwdRJw6LSURRw>
-    <xmx:K4Yla10bJ3v-1e2ejIHFsb1nWYDhWTACAhbUMbKOpldPFNVZBSvSOQ>
-    <xmx:K4Yla6B8MciICDJMP53ZqI5E7pIUklnwS7_oboDIEPIfpgcjUMDS6Q>
-    <xmx:K4Yla3RDnFxWI49Yx_jqi8LNRuFd3zfJHRNFK2g6ASYdaeHQqUcXse10>
-Feedback-ID: id2564aa6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 14:14:51 -0500 (EST)
-From: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
-To: gitster@pobox.com,
-	git@vger.kernel.org
-Cc: jltobler@gmail.com,
-	ps@pks.im,
-	"Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
-Subject: [PATCH v11 1/1] repo: add filtering options to "repo structure"
-Date: Fri, 18 Dec 2026 14:14:46 -0500
-Message-ID: <20261218191446.181355-2-markchucarroll@fastmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218191446.181355-1-markchucarroll@fastmail.com>
-References: <20261130204858.3538546-1-markchucarroll@fastmail.com>
- <20261218191446.181355-1-markchucarroll@fastmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3EMB1O8
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1202981a91.1
+        for <git@vger.kernel.org>; Fri, 18 Dec 2026 11:48:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797623298; x=1798228098; darn=vger.kernel.org;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eanhE0MR8YMe3yTyM1KsF+YxPA26lZ+/KLWtocVQ7xU=;
+        b=E3EMB1O8fmpyHTMC2bdG6BHD8LcUCPpEZ6txxx89QGu1r/aj9kgDoDvGvGySSNiCAR
+         oO62oBp7r9/W8SMnW6MfvMRh7H0TWmaCO7M6oRlw0/A2tVMptr1VVdpfV3ha5luKqh59
+         wbu9dGi9RL/fDTAivO7thmmXUUD5B8UGmlTkUHOBBLSYH/6jrq1RSpgm3yyXG8FMdA1f
+         g77KnFZ46bx2jctJ/dvWP5euvK5lB6lYU0l3o9EQsmokAXZrPIfWp98i38OTrWKcyf6/
+         xwrAu5546B9yOppchQk4oUfPY56oQrxKDrFbTN4ju6jm6/1o6XC+/rMwkfgcD2sTbLn+
+         eZvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623298; x=1798228098;
+        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eanhE0MR8YMe3yTyM1KsF+YxPA26lZ+/KLWtocVQ7xU=;
+        b=GcBMNgOJxK/3dETsv556qKQB8Ukkdi0wAST0s4hYqxxu9eem2//x9KeF4k6otmlSxS
+         qDs4bG1O0SjPK+j+5I+dFA2O5U1J5UtHBFv89Rcmy4EqWtCazkkZRItmwR/cy96HZOuu
+         HONFXhZ1gylVc6nwQ69cgUpypUHa5/ZgMaUEAYLj/g/3UgKbe55+DTudNrHo2T06FhU9
+         AkDBQKIATEuufbSWiqa71FWBFPW3YhfqJQW6PjAC2ZaGnmeyiebSf5yH1wnHYEtInCY0
+         0uq6hHUVE6jBh0SoF15jxes8jxSbv+57lojhthd2RzOa+hoO9gdOjA+AZCJ1DzF/IbJD
+         7cAA==
+X-Gm-Message-State: AB4q+uHzUj3CeHZ5N+zr7uK++Xzz14BrRe2vdALsJ5coHsLJgQArxZWb
+	pj1HopBv/bSns5s7ROBxrLw51nb72HdlUO3nawEHTAIb4P6h1ephzOH5fDUtpw==
+X-Gm-Gg: AZFdTZeS52Qw8i9D8qrQeVfLT7vHz4pYs2Ql3eTX9dB95t8wDwpWAkHzEEqWmo4UAXI
+	1Ip2N8gHF2Ptm7dM1YSNB+kzj7es8eEBejhKLHZCEaJLZ47ZKgGAdn0zjlTE2JWWPJzC85GYy24
+	UL18Tb4b/3iW3Fyv46kTUExAXEwDUYwz1DoD357yFOfIJA+D/9UN8W67V4DHjaUmiWEmRsdCcz1
+	bVTOU8ZXv2l8DJxn9B4qPNfiUpN3JgyPVQqle5B9HwsGXZPnw8+K2H+3fRAUFfnbNjIR9obfpkV
+	OaPLD88sRt5N/KYpBdGU1JufIEMdvGbVBjMT0p2vMtVY897T6ntG8VcLRyXqpTmo8OmmRIbMni7
+	ferVUgGOQrAeSjHfXjFKsREd2+E3LT0vMqmIeGoo1hvM+v0HDKwrknQAkWb2bmn9osTH1pQwFYI
+	y2U6ddfqhMc/d6bBT0M/59Ry2nk1hfDhi9bcYHePq1ciuZw8kIgtVRUuUAqZ0Es31w5dckqvCZN
+	wPEId2WR5SYh4we6cfec1anMCzTQVqLHMI2zPdFeAU/z3hHc5EV6LrZmHQvlfAsdw/2WYfMAd5m
+	uqo3zG4+S3KjD5pUjK9J+UIFKl8tJMYP6Sr7q1FZWZ9U6UFof0ZwXO8DTbT+V0UuP0KdmeLi1CV
+	BQsS4slZcFAOfAd6AE5yZHuxTbmc4Mq8oEqnrNrr06TRWCNop
+X-Received: by 2002:a17:90b:4d0b:b0:3b8:7384:e2c9 with SMTP id 98e67ed59e1d1-3b9701df0e4mr4980218a91.54.1797623297673;
+        Fri, 18 Dec 2026 11:48:17 -0800 (PST)
+Received: from [127.0.0.1] (ec2-3-42-157-45.us-west-2.compute.amazonaws.com. [3.42.157.45])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a691f610sm865301a91.0.2026.12.18.11.48.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:48:17 -0800 (PST)
+Message-Id: <pull.2361.v2.git.1797623296.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
+From: "Patrick =?UTF-8?Q?L=C3=BChne?= via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 18 Dec 2026 19:48:14 +0000
+Subject: [PATCH v2 0/2] commit-graph: fail instead of writing wrong parents when merging layers
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,536 +94,221 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Fcc: Sent
+To: git@vger.kernel.org
+Cc: Derrick Stolee <stolee@gmail.com>,
+    Elijah Newren <newren@gmail.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Taylor Blau <me@ttaylorr.com>,
+    Patrick =?UTF-8?Q?L=C3=BChne?= <patrick@luehne.de>
 
-The current implementation of "git repo stucture" provides summary
-information about everything in the repository - all of the
-branches, remotes, tags, stashes, and notes. But sometimes
-to properly diagnose a problem, it's useful to be able to
-filter this information to get focused data about the specific
-part of the repo that's exhibiting a problem.
+When ‘git commit-graph write --split’ merges layers and one of the commits
+in them can’t be looked up, Git currently either aborts with a BUG() or, if
+base layers are retained, silently records a wrong parent edge.
 
-Update "git repo structure" to use rev expressions
-to filter the set of objects to be processed.
+At GitHub, we’ve run into both. The wrong parent edges are particularly
+problematic because later commit graph writes retain them. In some cases
+that we observed, such wrong edges formed cycles, which later made ‘git
+multi-pack-index write --bitmap’ crash. Wrong edges that don’t form cycles
+can silently cause queries such as ‘git branch --contains’ to produce wrong
+answers.
 
-This implementation makes an awkward trade-off involving
-"setup_revisions" which results in doing the ref-walk twice when
-revisions are specified on the command line. In order to accept
-the standard revs parameters, it uses `setup_revisions`, which does a
-ref walk and populates the pending objects list that will be used by
-"repo structure". But this ref walk doesn't count refs in the way that
-"repo structure" requires, and because "setup_revisions" doesn't support
-a custom callback for its ref-walk, that's not changeable.
+This series makes ‘git commit-graph write’ fail cleanly in both cases.
 
-So in the cases where a user specifies revs, "repo structure" does
-an initial ref-walk as part of "setup_revisions", and then a second
-ref-walk in "count_references" in repo.c to count by reference type.
-Further, if the user doesn't specify a revs parameter, "setup_revisions"
-is not called, so the "count_references" walk needs to add objects
-to the pending list. A parameter is added to "count_references"
-to allow it to distinguish the cases where the pending
-list is already populated from the case where it needs to
-populate it.
+ * Patch 1 replaces the BUG() with die() to prevent a problematic write from
+   dumping core and leaving commit-graph-chain.lock behind.
 
-Signed-off-by: Mark C. Chu-Carroll <markchucarroll@fastmail.com>
----
- Documentation/git-repo.adoc |  31 ++++-
- builtin/repo.c              |  50 +++++--
- t/t1901-repo-structure.sh   | 268 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 333 insertions(+), 16 deletions(-)
+ * Patch 2 rejects cached parent positions that point into the layers being
+   rewritten so that the write fails instead of recording a wrong parent
+   edge. It also adds a test for each code path that writes parent edges.
 
-diff --git a/Documentation/git-repo.adoc b/Documentation/git-repo.adoc
-index ed7d80c690..819202dc4e 100644
---- a/Documentation/git-repo.adoc
-+++ b/Documentation/git-repo.adoc
-@@ -10,7 +10,7 @@ SYNOPSIS
- [synopsis]
- git repo info [--format=(lines|nul) | -z] [--all | <key>...]
- git repo info --keys [--format=(lines|nul) | -z]
--git repo structure [--format=(table|lines|nul) | -z]
-+git repo structure [--format=(table|lines|nul) | -z] [<revs>...]
- 
- DESCRIPTION
- -----------
-@@ -56,7 +56,7 @@ supported:
- `nul`:::
- 	Similar to `lines`, but using a _NUL_ character after each value.
- 
--`structure [--format=(table|lines|nul) | -z]`::
-+`structure [--format=(table|lines|nul) | -z] [<revs>...]`::
- 	Retrieve statistics about the current repository structure. The
- 	following kinds of information are reported:
- +
-@@ -66,6 +66,11 @@ supported:
- * Total disk size of reachable objects by type
- * Largest reachable objects in the repository by type
- +
-+The set of objects counted can be filtered by specifying a collection
-+of revisions to select which objects will be counted. These parameters
-+follow the same syntax as the parameters to similar commands like
-+`git log`. Defaults to all objects reachable from a reference.
-++
- The output format can be chosen through the flag `--format`. Three formats are
- supported:
- +
-@@ -141,6 +146,28 @@ using the `nul` format:
- git repo info --format=nul layout.bare layout.shallow
- ------------
- 
-+* Generates information about storage usage in the repository:
-++
-+------------
-+git repo structure
-+------------
-++
-+
-+* Generates information about storage usage in the repository omitting
-+the branch "foo":
-++
-+------------
-+git repo structure --all ^foo
-+------------
-++
-+* Generates information about repository objects reachable from
-+the references "x" and "y", but omitting anything that can
-+only be reached on a path including "xchild":
-++
-+------------
-+git repo structure x y ^xchild
-+------------
-++
- SEE ALSO
- --------
- linkgit:git-rev-parse[1]
-diff --git a/builtin/repo.c b/builtin/repo.c
-index 84e012f83f..1a5b9ea9b5 100644
---- a/builtin/repo.c
-+++ b/builtin/repo.c
-@@ -27,7 +27,7 @@
- 	"git repo info --keys [--format=(lines|nul) | -z]"
- 
- #define REPO_STRUCTURE_USAGE \
--	"git repo structure [--format=(table|lines|nul) | -z]"
-+	"git repo structure [--format=(table|lines|nul) | -z] [<revs>...]"
- 
- static const char *const repo_usage[] = {
- 	REPO_INFO_USAGE,
-@@ -740,6 +740,7 @@ struct count_references_data {
- 	struct ref_stats *stats;
- 	struct rev_info *revs;
- 	struct progress *progress;
-+	bool add_to_pending;
- };
- 
- static int count_references(const struct reference *ref, void *cb_data)
-@@ -766,10 +767,12 @@ static int count_references(const struct reference *ref, void *cb_data)
- 	}
- 
- 	/*
--	 * While iterating through references for counting, also add OIDs in
-+	 * While iterating through references for counting, if we didn't already
-+	 * populate the pending list in setup_revisions, also add OIDs in
- 	 * preparation for the path walk.
- 	 */
--	add_pending_oid(data->revs, NULL, ref->oid, 0);
-+	if (data->add_to_pending)
-+		add_pending_oid(data->revs, NULL, ref->oid, 0);
- 
- 	ref_count = get_total_reference_count(stats);
- 	display_progress(data->progress, ref_count);
-@@ -780,11 +783,13 @@ static int count_references(const struct reference *ref, void *cb_data)
- static void structure_count_references(struct ref_stats *stats,
- 				       struct rev_info *revs,
- 				       struct repository *repo,
--				       int show_progress)
-+				       int show_progress,
-+				       bool add_to_pending)
- {
- 	struct count_references_data data = {
- 		.stats = stats,
- 		.revs = revs,
-+		.add_to_pending = add_to_pending
- 	};
- 
- 	if (show_progress)
-@@ -823,9 +828,7 @@ static size_t count_tree_entries(struct object *obj)
- 
- 	return count;
- }
--
- static int count_objects(const char *path UNUSED, struct oid_array *oids,
--			 enum object_type type, void *cb_data)
- {
- 	struct count_objects_data *data = cb_data;
- 	struct object_stats *stats = data->stats;
-@@ -841,6 +844,14 @@ static int count_objects(const char *path UNUSED, struct oid_array *oids,
- 		off_t disk;
- 		int eaten;
- 
-+		/*
-+		 * The path walk also reports objects that have been excluded
-+		 * via negative revisions. Those are not part of the requested set
-+		 * of objects, and thus must not be counted.
-+		 */
-+		 obj = lookup_object(data->odb->repo, &oids->oid[i]);
-+		 if (obj && (obj->flags & UNINTERESTING)) 
-+		 	continue;
- 		oi.sizep = &inflated_st;
- 		oi.disk_sizep = &disk;
- 		oi.contentp = &content;
-@@ -915,6 +926,7 @@ static void structure_count_objects(struct object_stats *stats,
- 	info.revs = revs;
- 	info.path_fn = count_objects;
- 	info.path_fn_data = &data;
-+	info.prune_all_uninteresting = 1;
- 
- 	if (show_progress)
- 		data.progress = start_delayed_progress(repo, _("Counting objects"), 0);
-@@ -927,6 +939,7 @@ static void structure_count_objects(struct object_stats *stats,
- static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 			      struct repository *repo)
- {
-+	int ret = 0;
- 	struct stats_table table = {
- 		.rows = STRING_LIST_INIT_DUP,
- 		.annotations = STRING_LIST_INIT_DUP,
-@@ -935,6 +948,7 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 	struct repo_structure stats = { 0 };
- 	struct rev_info revs;
- 	int show_progress = -1;
-+	bool included_revision_args = false;
- 	struct option options[] = {
- 		OPT_CALLBACK_F(0, "format", &format, N_("format"),
- 			       N_("output format"),
-@@ -947,16 +961,23 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 		OPT_END()
- 	};
- 
--	argc = parse_options(argc, argv, prefix, options, repo_structure_usage, 0);
--	if (argc)
--		usage(_("too many arguments"));
--
--	repo_init_revisions(repo, &revs, prefix);
--
-+	argc = parse_options(argc, argv, prefix, options, repo_structure_usage,
-+			     PARSE_OPT_KEEP_ARGV0 | PARSE_OPT_KEEP_UNKNOWN_OPT |
-+			     PARSE_OPT_KEEP_DASHDASH);
- 	if (show_progress < 0)
- 		show_progress = isatty(2);
- 
--	structure_count_references(&stats.refs, &revs, repo, show_progress);
-+	repo_init_revisions(repo, &revs, prefix);
-+	if (argc > 1) {
-+		argc = setup_revisions(argc, argv, &revs, NULL);
-+		included_revision_args = revs.rev_input_given;
-+		if (argc > 1) {
-+			ret = error(_("unrecognized argument: %s"), argv[1]);
-+			goto out;
-+		}
-+	}
-+
-+	structure_count_references(&stats.refs, &revs, repo, show_progress, !included_revision_args);
- 	structure_count_objects(&stats.objects, &revs, repo, show_progress);
- 
- 	switch (format) {
-@@ -975,9 +996,10 @@ static int cmd_repo_structure(int argc, const char **argv, const char *prefix,
- 	}
- 
- 	stats_table_clear(&table);
-+out:
- 	release_revisions(&revs);
- 
--	return 0;
-+	return ret;
- }
- 
- int cmd_repo(int argc, const char **argv, const char *prefix,
-diff --git a/t/t1901-repo-structure.sh b/t/t1901-repo-structure.sh
-index 02cc2b594a..40256cc0a6 100755
---- a/t/t1901-repo-structure.sh
-+++ b/t/t1901-repo-structure.sh
-@@ -21,6 +21,19 @@ object_type_disk_usage() {
- 	fi
- }
- 
-+filtered_object_type_disk_usage() {
-+	objtype=$1
-+	shift
-+	if test "$objtype" = "all"
-+	then
-+		git rev-list --objects --disk-usage "$@" \
-+			--filter-provided-objects
-+	else
-+		git rev-list --objects --disk-usage "$@" \
-+			--filter=object:type=$objtype  --filter-provided-objects
-+	fi
-+}
-+
- test_expect_success 'empty repository' '
- 	test_when_finished "rm -rf repo" &&
- 	git init repo &&
-@@ -144,6 +157,261 @@ test_expect_success SHA1 'repository with references and objects' '
- 	)
- '
- 
-+test_expect_success SHA1 'repository with branches' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+		git repo structure --format=lines >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		cat >expect <<-EOF &&
-+		objects.commits.count=1046
-+		objects.trees.count=1006
-+		objects.blobs.count=1006
-+		objects.tags.count=1
-+		objects.commits.inflated_size=231976
-+		objects.trees.inflated_size=16578431
-+		objects.blobs.inflated_size=11962
-+		objects.tags.inflated_size=132
-+		objects.commits.disk_size=$(object_type_disk_usage commit)
-+		objects.trees.disk_size=$(object_type_disk_usage tree)
-+		objects.blobs.disk_size=$(object_type_disk_usage blob)
-+		objects.tags.disk_size=$(object_type_disk_usage tag)
-+		objects.commits.max_size=223
-+		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
-+		objects.trees.max_size=33063
-+		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=132
-+		objects.tags.max_size_oid=4dae4f5954f5e6feb3577cfb1b181daa3fd3afd2
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=df6400c01440c329f1011669c4c26cc0c7852887
-+		objects.trees.max_entries=1005
-+		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		EOF
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by a positive rev' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=1025
-+		objects.trees.count=1005
-+		objects.blobs.count=1005
-+		objects.tags.count=0
-+		objects.commits.inflated_size=227371
-+		objects.trees.inflated_size=16578363
-+		objects.blobs.inflated_size=11958
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=$(filtered_object_type_disk_usage commit grobble)
-+		objects.trees.disk_size=$(filtered_object_type_disk_usage tree grobble)
-+		objects.blobs.disk_size=$(filtered_object_type_disk_usage blob grobble)
-+		objects.tags.disk_size=$(filtered_object_type_disk_usage tag grobble)
-+		objects.commits.max_size=223
-+		objects.commits.max_size_oid=0dc91eb18580102a3a216c8bfecedeba2b9f9b9a
-+		objects.trees.max_size=33063
-+		objects.trees.max_size_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_entries=1005
-+		objects.trees.max_entries_oid=60665251ab71dbd8c18d9bf2174f4ee0d58aa06c
-+		EOF
-+		git repo structure --format=lines grobble >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		test_cmp expect actual.objects  &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by both positive and negative revs' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=20
-+		objects.trees.count=0
-+		objects.blobs.count=0
-+		objects.tags.count=0
-+		objects.commits.inflated_size=4411
-+		objects.trees.inflated_size=0
-+		objects.blobs.inflated_size=0
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=$(filtered_object_type_disk_usage commit grobble ^master)
-+		objects.trees.disk_size=$(filtered_object_type_disk_usage tree grobble ^master)
-+		objects.blobs.disk_size=$(filtered_object_type_disk_usage blob grobble ^master)
-+		objects.tags.disk_size=$(filtered_object_type_disk_usage tag grobble ^master)
-+		objects.commits.max_size=221
-+		objects.commits.max_size_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_size=0
-+		objects.trees.max_size_oid=0000000000000000000000000000000000000000
-+		objects.blobs.max_size=0
-+		objects.blobs.max_size_oid=0000000000000000000000000000000000000000
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_entries=0
-+		objects.trees.max_entries_oid=0000000000000000000000000000000000000000
-+		EOF
-+		git repo structure --format=lines grobble ^master >actual 2>err &&
-+		test_grep "^objects" actual  >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by both positive and negative revs (interesting commits)' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		cat >twiddle <<-EOF &&
-+		just some random text
-+		for fun and jollies.
-+		EOF
-+		# in addition to the bulk commits, also make sure that
-+		# a change alters trees and adds a new blob.
-+		git add twiddle &&
-+		git notes add -m bar &&
-+		git commit -a -m "twiddle" &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=21
-+		objects.trees.count=1
-+		objects.blobs.count=1
-+		objects.tags.count=0
-+		objects.commits.inflated_size=4630
-+		objects.trees.inflated_size=33098
-+		objects.blobs.inflated_size=43
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=$(filtered_object_type_disk_usage commit grobble ^master)
-+		objects.trees.disk_size=$(filtered_object_type_disk_usage tree grobble ^master)
-+		objects.blobs.disk_size=$(filtered_object_type_disk_usage blob grobble ^master)
-+		objects.tags.disk_size=$(filtered_object_type_disk_usage tag grobble ^master)
-+		objects.commits.max_size=221
-+		objects.commits.max_size_oid=c1d3cb6c863e93a546c657ccecdf0f643d2e18af
-+		objects.trees.max_size=33098
-+		objects.trees.max_size_oid=7e4d08bccb51b574f7c7c87c841863477f5e7fd6
-+		objects.blobs.max_size=43
-+		objects.blobs.max_size_oid=ced3e939b0fe277c0c168bf182f0c15787a98054
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=1
-+		objects.commits.max_parents_oid=2b39f7ebdcdc5bc2e89a69cf257a10f9e7e67442
-+		objects.trees.max_entries=1006
-+		objects.trees.max_entries_oid=7e4d08bccb51b574f7c7c87c841863477f5e7fd6
-+		EOF
-+		git repo structure --format=lines grobble ^master >actual 2>err &&
-+		test_grep "^objects" actual  >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
-+test_expect_success SHA1 'filter by object type' '
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+		test_commit_bulk 1005 &&
-+		git tag -a foo -m bar &&
-+
-+		oid="$(git rev-parse HEAD)" &&
-+		git update-ref refs/remotes/origin/foo "$oid" &&
-+		git checkout -b grobble &&
-+		test_commit_bulk --ref=refs/heads/grobble 20 &&
-+		git checkout master &&
-+		test_commit_bulk 20 &&
-+		# Also creates a commit, tree, and blob.
-+		git notes add -m foo &&
-+
-+		cat >expect <<-EOF &&
-+		objects.commits.count=0
-+		objects.trees.count=0
-+		objects.blobs.count=1006
-+		objects.tags.count=0
-+		objects.commits.inflated_size=0
-+		objects.trees.inflated_size=0
-+		objects.blobs.inflated_size=11962
-+		objects.tags.inflated_size=0
-+		objects.commits.disk_size=0
-+		objects.trees.disk_size=0
-+		objects.blobs.disk_size=$(object_type_disk_usage blob)
-+		objects.tags.disk_size=0
-+		objects.commits.max_size=0
-+		objects.commits.max_size_oid=0000000000000000000000000000000000000000
-+		objects.trees.max_size=0
-+		objects.trees.max_size_oid=0000000000000000000000000000000000000000
-+		objects.blobs.max_size=13
-+		objects.blobs.max_size_oid=97d808e45116bf02103490294d3d46dad7a2ac62
-+		objects.tags.max_size=0
-+		objects.tags.max_size_oid=0000000000000000000000000000000000000000
-+		objects.commits.max_parents=0
-+		objects.commits.max_parents_oid=0000000000000000000000000000000000000000
-+		objects.trees.max_entries=0
-+		objects.trees.max_entries_oid=0000000000000000000000000000000000000000
-+		EOF
-+		git repo structure --format=lines --objects --all --filter=object:type=blob >actual 2>err &&
-+		test_grep "^objects" actual >actual.objects &&
-+		test_cmp expect actual.objects &&
-+		test_must_be_empty err
-+	)
-+'
-+
- test_expect_success SHA1 'lines and nul format' '
- 	test_when_finished "rm -rf repo" &&
- 	git init repo &&
+This series is based on maint, but these issues are not regressions in the
+Git 2.98 cycle. Both have been around since 2019, so this series isn’t
+urgent. We’ve been running v1 of these patches in production at GitHub.
+
+Changes since v1:
+
+ * Moved the check for stale parent positions into
+   find_commit_pos_in_graph(), which now searches for the commit by its
+   object ID if the cached position is outside the given graph (suggested by
+   Patrick Steinhardt).
+
+ * Squashed the tests into the fix (suggested by Patrick Steinhardt).
+
+ * Added a NEEDSWORK comment about making the commit graph data slab part of
+   struct commit_graph (suggested by Patrick Steinhardt).
+
+ * Added the new sentence to the comment on
+   prepare_layer_with_missing_parent() instead of rewriting the comment
+   (pointed out by Patrick Steinhardt and Junio).
+
+ * Explained which wrong parent edges get written (asked by Patrick
+   Steinhardt).
+
+ * Quoted commands in the commit messages (suggested by Patrick Steinhardt
+   and Junio).
+
+Patrick Lühne (2):
+  commit-graph: die instead of BUG() on a missing parent
+  commit-graph: don’t write stale parent positions when merging layers
+
+ commit-graph.c                |  15 +++--
+ t/t5324-split-commit-graph.sh | 100 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 111 insertions(+), 4 deletions(-)
+
+
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2361%2Fpluehne%2Fpluehne%2Fcommit-graph-fail-instead-of-writing-wrong-parents-when-merging-layers-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2361/pluehne/pluehne/commit-graph-fail-instead-of-writing-wrong-parents-when-merging-layers-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2361
+
+Range-diff vs v1:
+
+ 1:  394accc4c1 ! 1:  95bb56b425 commit-graph: die instead of BUG() on a missing parent
+     @@ Commit message
+          cannot find the parent of its children and runs into this BUG()
+          (addressed in this commit) or records an incorrect parent edge, which
+          results in crashes and wrong results in later Git operations (addressed
+     -    in the next two commits).
+     +    in the next commit).
+      
+          We also observe this BUG() when a commit is briefly unreadable while
+          close_reachable() collects the commits to be written (for example
+ 2:  7c7f665078 ! 2:  54848ca4ce t5324: demonstrate wrong parent edges after merging layers
+     @@ Metadata
+      Author: Patrick Lühne <patrick@luehne.de>
+      
+       ## Commit message ##
+     -    t5324: demonstrate wrong parent edges after merging layers
+     +    commit-graph: don’t write stale parent positions when merging layers
+      
+     -    When git commit-graph write --split merges a layer that lists a commit
+     +    When ‘git commit-graph write --split’ merges a layer that lists a commit
+          whose object cannot be found and retains the base layers below it, the
+          write might succeed but silently record a child with an incorrect parent
+     -    in the new layer. git commit-graph verify would then report
+     +    in the new layer. ‘git commit-graph verify’ would then report
+      
+            commit-graph parent for <child> is <other commit> != <parent>
+      
+     @@ Commit message
+          the race condition described in the previous commit. The wrong parent
+          edges sometimes formed cycles, which later crashed the multi-pack-index
+          bitmap writer. Wrong parent edges that don’t form a cycle can silently
+     -    give wrong answers to queries such as git branch --contains.
+     +    give wrong answers to queries such as ‘git branch --contains’.
+      
+     -    Add three variants of a test that demonstrates the issue and mark them
+     -    as known breakages, which the next commit fixes. The test creates a
+     +    When ‘git commit-graph write --split’ merges layers,
+     +    merge_commit_graph() only keeps the commits it can look up. If a parent
+     +    commit temporarily cannot be looked up, this can cause it to be dropped
+     +    while its children are kept. If this happens, the dropped parent’s
+     +    position is cached by insert_parent_or_die() when handling the children,
+     +    but this position is relative to the existing chain.
+     +
+     +    Later on, write_graph_chunk_data() and write_graph_chunk_extra_edges()
+     +    write the children but fail to find their parent among the commits being
+     +    written. They then read the parent’s cached position using
+     +    find_commit_pos_in_graph(). However, this relative position only still
+     +    refers to the intended commit if the layers of the existing chain up to
+     +    the parent are not being rewritten. Otherwise, the position now points
+     +    at whatever commit the new layer stores there, and the children are
+     +    written with that wrong parent. If the position is past the end of the
+     +    new chain, readers reject it as invalid instead.
+     +
+     +    Do not return cached positions from find_commit_pos_in_graph() if they
+     +    fall outside the layers being retained, and search for the commit by its
+     +    object ID instead. This search fails for the dropped parent, making the
+     +    write fail cleanly with an error without touching the existing chain.
+     +
+     +    The other callers of find_commit_pos_in_graph() are unaffected, as valid
+     +    cached positions always fall within the given graph.
+     +
+     +    With bb5da75d61 (commit: use commit graph in
+     +    `lookup_commit_reference_gently()`, 2026-02-16), merge_commit_graph()
+     +    may keep such a commit in some cases, but the write would later fail
+     +    with a different error (“unable to parse commit”). Even then, this
+     +    doesn’t solve the issue because the commit can still be dropped, causing
+     +    its children to be written with a wrong parent. Specifically, this
+     +    happens if none of the commit’s children has been read from the commit
+     +    graph when merge_commit_graph() reaches it, for example because the
+     +    children are neither ref tips nor parents of new commits.
+     +
+     +    The root cause is that the commit graph data slab is global, so cached
+     +    positions aren’t tied to the chain they were read from. As fixing that
+     +    requires a larger refactoring, leave a NEEDSWORK comment about it above
+     +    find_commit_pos_in_graph().
+     +
+     +    Add three variants of a test for this scenario. The test creates a
+          commit graph layer with commits meeting the necessary preconditions (see
+          prepare_layer_with_missing_parent()) on top of a base layer, removes the
+          object of one of the commits in that layer, and then merges the layer,
+     @@ Commit message
+      
+          [1] https://lore.kernel.org/git/20200327084248.GA607390@coredump.intra.peff.net/
+      
+     +    Helped-by: Patrick Steinhardt <ps@pks.im>
+          Signed-off-by: Patrick Lühne <patrick@luehne.de>
+      
+     + ## commit-graph.c ##
+     +@@ commit-graph.c: static int search_commit_pos_in_graph(const struct object_id *id, struct commit_
+     + 	return 0;
+     + }
+     + 
+     ++/*
+     ++ * NEEDSWORK: The commit graph data slab is global, so a cached position
+     ++ * is not tied to the commit graph it was read from. Making the slab part
+     ++ * of struct commit_graph would prevent positions from being resolved
+     ++ * against the wrong chain and make the range check below unnecessary.
+     ++ */
+     + static int find_commit_pos_in_graph(struct commit *item, struct commit_graph *g, uint32_t *pos)
+     + {
+     + 	uint32_t graph_pos = commit_graph_position(item);
+     +-	if (graph_pos != COMMIT_NOT_FROM_GRAPH) {
+     ++	if (graph_pos != COMMIT_NOT_FROM_GRAPH &&
+     ++	    graph_pos < g->num_commits + g->num_commits_in_base) {
+     + 		*pos = graph_pos;
+     + 		return 1;
+     + 	} else {
+     +
+       ## t/t5324-split-commit-graph.sh ##
+      @@ t/t5324-split-commit-graph.sh: test_expect_success 'temporary graph layer is discarded upon failure' '
+     - '
+     - 
+     - # Create commit X and its child Y and write them as a new commit-graph
+     --# layer to trigger the problematic layer merges below. The merge must
+     --# reach X before Y because reading Y first would cause X to be loaded as
+     --# well and not dropped. To ensure that, separate Y from the new commits
+     --# by a child Z, avoid tags, and generate X and Y until the object ID of
+     --# X sorts before that of Y.
+     -+# layer to trigger the problematic layer merges below. Any commits passed
+     -+# as arguments are added as parents of Y before X, making Y a merge
+     -+# commit. The layer merge must reach X before Y because reading Y first
+     -+# would cause X to be loaded as well and not dropped. To ensure that,
+     -+# separate Y from the new commits by a child Z, avoid tags, and generate
+     -+# X and Y until the object ID of X sorts before that of Y.
+     + # well and not dropped. To ensure that, separate Y from the new commits
+     + # by a child Z, avoid tags, and generate X and Y until the object ID of
+     + # X sorts before that of Y.
+     ++#
+     ++# Any commits passed as arguments are added as parents of Y before X,
+     ++# making Y a merge commit.
+       prepare_layer_with_missing_parent () {
+      +	local other_parents= &&
+      +	for parent in "$@"
+     @@ t/t5324-split-commit-graph.sh: test_expect_success 'merging all layers fails gra
+       
+      +test_merge_with_missing_parent () {
+      +	local which_parent="$1" other_parents="$2" &&
+     -+	test_expect_failure "merging a layer does not write a wrong $which_parent if a commit is missing" '
+     ++	test_expect_success "merging a layer does not write a wrong $which_parent if a commit is missing" '
+      +		test_when_finished rm -rf merge-missing-parent &&
+      +		git init merge-missing-parent &&
+      +		(
+ 3:  e835db8482 < -:  ---------- commit-graph: don’t write stale parent positions when merging layers
+
 -- 
-2.53.0
-
+gitgitgadget
