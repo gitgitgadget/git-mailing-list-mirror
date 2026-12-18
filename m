@@ -1,69 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604343;
-	b=b7HIPVxmqT3M3Lr4vVK4Khh2WokfsBZq4GXKMtZBczkNbveO1AAFXYrS8dWwr+0tey1H
-	 NrhuFccFdPclIj4zC+6reyVexcb4oSx10dJoVzFqsVZgepfomJVo/qJ3/G/SAQfH6Q5ux
-	 U1shhY0I48BTKypFjYC9MxQl+QJGwMMdCvvoLYRtmGfSF/RvEwy1dn5ceqaZmREJAqJLF
-	 SPC0L/YUlTeM8r3auspLcO6AB/iBdcOsJZg+WB1pKLkPOwsjRusrSOwVWJlsa3OQrLEwU
-	 NteFjwxMSnlRkmNm8l5VVj8JKgpWU+gAHjchDdt2iPyF+DpY6JPIEFo294ycn3U32lQ==
+	t=1797605397;
+	b=HY3fewwjGcA7JERr1FBxkcSSZcrFke5ahV9UhIKK4pZPagSSsytPxyheqxuEuEemphxW
+	 0GRQPHZZgm1LDc/c4OhgtsunYVyCT9PN2KZva2l6YEChbf2cslndq6Al9bhgoCFNL7DEp
+	 +wT+hteyzxxBLDqdBrbrXu9AxNU2tRTymtvy/npUtx87SGy1Esod0rVKhhE1C1XlYAf8r
+	 5ITRr1OLEjCcLSzmrEE0LlXSob4dMvLHT47+OlWiUYkfIRRjyy5fJ/ZTAiSQFP32T1bOH
+	 KQxyXNRtTuUcTNknklnQoWEPi6E+TN3UeCcR6Qm50ZZHN4qtt0+urSNrKv/zayaolWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604343;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Subject:Message-ID:
-	 Date:From:To:Cc:Reply-To:X-WS-Location:References:In-Reply-To:
-	 X-Mailer:X-WS-User-Origin:X-WS-User-Mbox:X-WS-LOCALE:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
-	 X-Infomaniak-Routing;
-	bh=nyIV+2ptk08G0GZDm/+O+WtrAPZGO9G91oIEiT2tOhU=;
-	b=tmVzLlIBKBpznpXGE8dTGmKlNQCs4XEqYHX5PKctZTLaupZIXM7JZ3boPvTl6ieJBMYB
-	 q8oKLvBjh7X8NNbJ5x//ERq0/KTDkpctzV4wYnpyD6SMuH+HVjLcMinnvYpUuWlS/Rnm3
-	 0s4BzR05ZHI5VVK/j3iI1mM07I9/yjnvwkMFqyfegimSXjVVgl6jMtwlfxZtOm+UexKL7
-	 Tau4ZK55uoz3lK+XBDuRGkblF59HnNRl+Qb63lVzbhVqc4iWBqcRfrDONlOAxuKZHPtYO
-	 dBZ34vaSXRPxDUQQnc9rbZfypP/1Ou5f3Pa2XGtnMLYUM8X7dBNMnyqpmFXw+o36bSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605397;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=/kIa6nACOdOF8H5VwOxUD1fykA5gDp1S8/o0AW8/W7g=;
+	b=bhXaL/IHqs36tIp0td2ITT0Hw/u4f73MOrYoh5+IhT6AKEsBGvKOXgPHatjNQMBHxEWQ
+	 G/e50giPwzWsIXf780zfbOgobFPWqZd9quJFYJ1fBbHxN1rsnObz1qmIS+GJa55FontSu
+	 Aqb/6ca8wTraIB2DXZx/I3PpfLNpjPlz1L4UMDRlVH8wm5jmfnlJv4P4C/hWFc3b9+QI9
+	 MIyW+95s34ZeI8ZAPKkA1QbjhJ7aCytmCnVobZKWfQvFUDQI0Yae96y50KSdLIc+crpHI
+	 PaOf4Jjxn1XP4NeeC1F46Dpo3TlDRjas7QfRU33PMMq7P7xfIArEPHSIwB8DKKoRZOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ik.me;
-	spf=pass smtp.mailfrom=ik.me;
-	dkim=pass header.d=ik.me header.i=@ik.me header.a=rsa-sha256 header.s=20200325 header.b=IW7tTWSp;
-	arc=none smtp.remote-ip=45.157.188.14
-Received: from smtp-bc0e.mail.infomaniak.ch (smtp-bc0e.mail.infomaniak.ch [45.157.188.14])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="Zp4/j3YF";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sEZ3jwPV;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0DB606A331
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 14:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0DB606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ik.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ik.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0C9606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 14:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0C9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ik.me header.i=@ik.me header.a=rsa-sha256 header.s=20200325 header.b=IW7tTWSp
-Received: from smtp-3-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246b])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jrVV50JRqz28TJ;
-	Fri, 18 Dec 2026 15:32:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ik.me; s=20200325;
-	t=1797604332; bh=nyIV+2ptk08G0GZDm/+O+WtrAPZGO9G91oIEiT2tOhU=;
-	h=Subject:Date:From:To:Cc:Reply-To:References:In-Reply-To:From;
-	b=IW7tTWSpzSfxUIfFH1Y68kEaOYg+QxyU94wf5rj87dMOyewpkUCwsaPafRclNpSh5
-	 JlfabR+nrxvf7TM+qqsLxMLFwWhhOo3GvgkbwUFgLVfdnZi7CxFM2Zd/Fnm6o85tqz
-	 GESRmYoCcNxDz4Pe2+FsyOqTZtjkmTSBWWOwnu3U=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jrVV35XM9zw2y;
-	Fri, 18 Dec 2026 15:32:11 +0100 (CET)
-Subject: Re: [PATCH] config: allow inline conditional values
-Message-ID: <b0c698d5-b181-4850-b8fe-8c32781e9618@mail.infomaniak.com>
-Date: Fri, 18 Dec 2026 15:32:11 +0100
-From: Alessio Attilio <aattilio@ik.me>
-To: Matt Hunter <m@lfurio.us>
-Cc: Ben Knoble <ben.knoble@gmail.com>, Alessio Attilio via GitGitGadget
- <gitgitgadget@gmail.com>, git@vger.kernel.org, Junio C Hamano
- <gitster@pobox.com>, Attilio Alessio <attilio.alessio@protonmail.com>
-Reply-To: Alessio Attilio <aattilio@ik.me>
-X-WS-Location: eJxzKUpMKykGAAfpAmU-
-References: <pull.2526.git.git.1797533161741.gitgitgadget@gmail.com>
- <9919BDA3-9A71-4366-A1B3-A06BDDB03772@gmail.com>
- <DNNPM9KENUWV.377YZK2R1KW0H@lfurio.us>
-In-Reply-To: <DNNPM9KENUWV.377YZK2R1KW0H@lfurio.us>
-X-Mailer: Infomaniak Workspace (1.3.1420)
-X-WS-User-Origin: eyJpdiI6ImYxcGhhU0ZHT213QXVyeUdqcG9jSUE9PSIsInZhbHVlIjoiL3pPMDZVVGdQTXVick1pQ2R4b2c3QT09IiwibWFjIjoiMjIyMzVhMDJmNzJkYzVhYzc3NGNkZWUxNzkwNmU3MTgwNTIxYWZkMWVlOTgwOTVkYjM5ZTQyN2E5MGM5MDhiOSIsInRhZyI6IiJ9
-X-WS-User-Mbox: eyJpdiI6InZHK0gxODB3c3ZQbXUvZHpTNTM3S3c9PSIsInZhbHVlIjoiSTJxWUJxK2ZxOGthOXFBYkUrRm43UT09IiwibWFjIjoiNThkNmNjZWI1ODU3ZDU3MmZjNGJiNzcyYzgyNjJjMDg0ODdmYjFlZDUxYjM2ZjVhYjgzNjE2OTY5OWI5MjhhNyIsInRhZyI6IiJ9
-X-WS-LOCALE: en_GB
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Zp4/j3YF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sEZ3jwPV
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 11A4DEC023D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 09:49:56 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-05.internal (MEProxy); Fri, 18 Dec 2026 09:49:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797605395; x=1797691795; bh=/kIa6nACOd
+	OF8H5VwOxUD1fykA5gDp1S8/o0AW8/W7g=; b=Zp4/j3YF4Cz7sLmwytTEpuQVFZ
+	c5XRVZgphmJfewfkA9AOTpCCWQZukaHCo5Zv7c30LYetXKVATkstUgD1WE3r+8sC
+	J0MVy97nm0APo1skpmFHbHAcyEHh9G86sLvseAAZncsxxWD3vr5X5F0kbBqMgtmb
+	I1KLOsqE3JD9uC9z77cDGh4Cj0GIkhB51TQMKosxrs1B7DNQUpsRTGz8QfGnY1N7
+	Q1srZI+PLlm7Eej6qZ13N6LBRJsgGmzx2MMIxvxT0HJ8Im/R+ViuwpTfjpMu16Av
+	u8NEvmpmtCFuwC+OP2lHBF6fU20MizQ2t4I22zFAsK1j2zI1Gu/a9u9tgtoA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797605395; x=1797691795; bh=/kIa6nACOdOF8H5VwOxUD1fykA5gDp1S8/o
+	0AW8/W7g=; b=sEZ3jwPVya8eWdNEZcoVeJfXs/rUiwy2Oz3qENpCQXveHcUQ3DX
+	lxjdEAeEtXBmqTNCNTgKB3ydT6GEbX/Z0h45Y1JObBOqyikxGyzPbYZIOw7lezff
+	EB6GI6aGv61qdpdNwwSQQiS96TWanSStTmrzdPLGYGkQjSM4bxr8PYvIaN5BP7Bg
+	GZkqVSSTLoFyCEP0ALpEZp8E+SbWoPPs4rg8CLgIV4D2tAm/qRJ7fcwS9LqiiED7
+	MncXuCQSV6YEd/A0C8SUDb4jrk+Elt91MHd0e/ikQSSYfXhDCDeUIf1/ZMCWjaDf
+	afsTZ+xCF8UnE1qlJGDexQmRg93qqq+8h5w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797605395; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:CRT94Gb8gUEHtTrQqzxIuvBmnQEHsRPOnOnt9ujBZ9ULRpX
+	BqMyfir6KKu1/If+hUrEXjyeo6wzFXaMB5YRxEoeUxJ65oCfCfp5aUdi3ACF52rL
+	okQBYEqfQ+j8Uad8zDk9cTXdFspr3VO+P9bbEby20tsNboL9FxJ7OmcktANbB0/m
+	LhkNKQaRoEmlAiQrgqYoyjl/N6vqI1ADWbwKfB6oTNPr8VCQw8O3MgDeSpNKiGoX
+	jCCNsG8h1tw1v/nzAfPpPWOakxB3JnTa2PGTqKo9fM9UKEDQpWS2otx4I4vk6L8X
+	bVlm69qZaOT0530h0PQhyhg2QPcOAmYkJYCWitA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:623EdZTUPtDS2ULO/phdZVproOeDHREYxDbN/mqAnEA=:YDL+QbywtBXWpRhkTqzCCGyglUYsXpw4DYG0Oteg1nE=;
+X-ME-Sender: <xms:E0glawvpY_Fx2v7ZHPtDNvU1aP9jBhwLqj4vBB6UqKRqzfR2oY8ZHg>
+    <xme:E0gla4-uII7WdoeItgKrQg2Cag2Hat0bHU_xbCplhoaF6mefq1xzgtfzsJEySh3on
+    9-7rIOL7F1nANQRYKv6fkbGZwAq4CQbOqaFSFYTAjp6xHRMz4gyQQM>
+X-ME-Received: <xmr:E0glayP3M1QIHXOJzuYdXe_PvfPvJMHJYBzQfmje8opsQYqPZub7q1wHwcDe8MSMqIrgwlBvqo1I6N7dk8yFEBEd-0gQsATt_g>
+X-ME-Proxy-Cause: dmFkZTEaTpXaaVS6oVwZP/ZUr5gkPqBwSBw55uZ7aXDAQRVL4dCH4LxFUk/5xr7j1PGnmy
+    WtSxKae0kF16J4UEc/Jit70O+rMyQTDXjUcw7u7R5LXbx6UsDswL9QhaynyDdeXfwCSr5b
+    1rtM4A9yqLj8PlJV90/K/ArCRSdrMZO2VZurtRrpgqI+OES4b0iEak/CN37ekkcNHUlAZz
+    7GZEF1CsAwTt0V1078LMqCPqCdnDleWuhTXGEvKQwJRgyX8YlFlEuDcd2SO+aaIaZ0T8JR
+    KssQ1cKTy56SljWO0T4QHdnTOGjSqX10BjxAIQskTjuqnIeLXYvlShA6k0MJEz6H5aBEUp
+    19NNu/v8b7rfdHAl7fMFvsvQWM8kkLmV60UPc/lxbaOGoA+DkGMY3wUe88pJo0+u8CW6cL
+    ILL/eKD7F9PaUC6/0llEwsUuN7HnOZ99EdECq5HD4grfP1luDVcqepcs59HiBHmGNhIyzw
+    jEsaUz4b9n4HVinMq4jJpGM8c6JUgfFImTK9oMgiSbXWsgxDDzHTVEWb+3hZDTQZA5bQhs
+    99zIYO733Syv0o/VWOKBEdCtu4sB54aW9PxFCs7UzrRyI9oKwk3Jj6/pt1PBc3BMZRIU6g
+    fKId8coX86n3mbiXpO4jLj77ExnB5ZDJ8zGhEUwzgNq9ZtibqUUD1nT/drFg
+X-ME-Proxy: <xmx:E0gla-Fog-3wOHTogJE3OEAh7KbdKQBr0hu5k-pCrnCEknOwDkCFcA>
+    <xmx:E0gla4QnlgINi7G-x4kwhf7hUtibinP7f24_DA7PYE1JD-YFceIjYA>
+    <xmx:E0glazuzWD3AdgHcQDJmTPKaEyhpQx4nFzSubePuuqpJ7KAF330APg>
+    <xmx:E0gla4KToCulWeJrgF2YEUwyB0z3N643OYaE9EsnTN7xnEwf9d1Kcg>
+    <xmx:E0glawRRLWKJzEp_KEdjpNzP_lBxH4Vw_eW6DTjV5hX5tWAwLSYTc5ZJ>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 09:49:55 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Matt Hunter" <m@lfurio.us>
+Cc: "Prashant Wadekar via GitGitGadget" <gitgitgadget@gmail.com>,
+  <git@vger.kernel.org>,  "Prashant Wadekar" <wadekarprashant733@gmail.com>
+Subject: Re: [PATCH] remote-curl: use Q_() for messages with byte counts
+In-Reply-To: <DNNS2RI3OOS2.13M5NG1W030S8@lfurio.us> (Matt Hunter's message of
+	"Fri, 18 Dec 2026 05:14:40 -0500")
+References: <pull.2364.git.1797353182653.gitgitgadget@gmail.com>
+	<DNNS2RI3OOS2.13M5NG1W030S8@lfurio.us>
+Date: Fri, 18 Dec 2026 23:49:53 +0900
+Message-ID: <xmqqtskaprse.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -73,118 +125,27 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Feedback-ID: :79bf26a4ee2068c:ham:8f527eb4d72d9df
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain
 
-Ben Knoble <ben.knoble@gmail.com> writes:
+"Matt Hunter" <m@lfurio.us> writes:
 
-> I do not recall seeing any replies to the feedback on that series;
-> it is a good idea to discuss further before sending out more patches.
-
-You're right.  I abandoned the earlier series without closing out its
-review thread and sent this one before we had agreed on an approach.
-Point taken on Junio's reminder about
-MyFirstContribution.adoc:[[reviewing]] as well; I have now replied on
-that older thread to close it out, and I won't send further patches
-unless we agree on a direction first.
-
-> at the condition's position in the config stream,
+>> Use Q_(), which wraps ngettext(), so that translators can supply the
+>> correct form for each count. The plural English strings are left
+>> unchanged.
+>>
+>> Signed-off-by: Prashant Wadekar <wadekarprashant733@gmail.com>
+>> ---
+>>     remote-curl: use Q_() for messages with byte counts
+>>     
+>>     This is my microproject for GSoC. The two strings were found with:
+>>     
+>>     git grep -n '_("%d bytes' -- '*.c'
 >
-> Huh?
-[...]
-> This particular paragraph is probably less helpful than the notes
-> below, which give an example...
-
-That wording was clunky: I only meant the same place in the file where
-includeIf.<condition>.path would be evaluated, and the paragraph about
-key scanning belonged nowhere near the top of the commit message.
-
-Junio C Hamano <gitster@pobox.com> writes:
-
-> What relevance do "project identity rules" have to this patch?  Is the
-> new mechanism introduced usable only to set project identity rules and
-> no other configuration variables?
->
-> What is the point of mentioning "directory and remote URL" here?
-
-Both are fair points.  I blurred my own motivation with the mechanism
-itself and needlessly narrowed what includeIf already supports, instead
-of keeping the message focused on what the patch changes and giving a
-short example.
-
-> Being able to include the same contents stored in another file by
-> multiple "includeIf" sections is a _feature_.  If you write them inline
-> under one condition, you cannot share them under multiple conditions
-> without copying and pasting, which anybody sane would want to avoid.
-
-Of course; I didn't mean to replace includeIf.<condition>.path, which
-remains the right tool whenever settings are shared across conditions.
-The only goal here was avoiding small single-use config files for a
-couple of per-repository overrides like user.name and user.email.
-
-> It is not like this allows "last one wins" location, either.  The
-> contents of the included file would be seen at the same location as
-> these "config =3D var=3Dval" entries are seen, no?
-
-Yes, the ordering is identical to includeIf.<condition>.path.  I only
-meant to say that existing precedence rules stay unchanged.
-
-> Quoted subsection names containing '=3D' (such as config =3D
-> branch.\"foo=3Dbar\".remote=3Dupstream) retain literal " characters after
-> git_config_parse_key(), producing branch."foo=3Dbar".remote instead of
-> branch.foo=3Dbar.remote.  I did not check but does it allow you to
-> express the valueless truth?
->
-> Real Git lookups (git config --get branch.foo=3Dbar.remote,
-> remote.c:handle_config()) fail to match it, and the new tests only pass
-> by querying "branch.\"foo=3Dbar\".remote" with literal quotes.
->
-> Also, subsections containing an odd number of literal " characters
-> (e.g., branch.a\"b.remote) are rejected as unbalanced.
-
-I double-checked all three in the patch:
-
-- Because the outer config parser already unescapes \" into ",
-  git_config_parse_key() sees literal '"' characters in the subsection
-  and preserves them verbatim (so branch."foo=3Dbar".remote never matches
-  branch.foo=3Dbar.remote).  My test hid that by querying with literal
-  quotes.
-- For the same reason, an odd number of '"' characters in the parsed
-  key leaves 'quoted' set in inline_config_key_is_valid(), so valid
-  keys like branch.a\"b.remote are rejected.
-- Omitting '=3D' leaves inline_value as NULL, so valueless true works for
-  plain keys like user.useConfigOnly (while quoted subsections hit the
-  same literal-quote bug above).  A bare 'config' with no value at all
-  is rejected by config_error_nonbool().
-
-All of these come from packing key=3Dvalue inside a config value string
-and layering a second parser on top of Git's own.  I don't think
-patching around those bugs is the right move, so I'm dropping the
-includeIf.<condition>.config approach.
-
-Matt Hunter <m@lfurio.us> writes:
-
->     [if "gitdir:~/work/**"]
->         user.name =3D Jane Doe
->         user.email =3D jane@work.example
->         sendemail.from =3D jane@work.example
+> Fyi: I tried using `git grep -n '[^Q]_(".*%d '` which finds many more
+> results.  Several of which (but not all) could also use the touch up given
+> by this patch.
 > ...
-> But I find myself agreeing with Junio [1], and am not sure that the
-> complexity invited by this is worth the payoff.  Especially if the
-> motivation is no more than simplifying the use of multiple identities
-> and keeping a self-contained .gitconfig
 >
-> (Any other specific motivations are not obvious to me from the patch)
+> These two fixups look good to me!
 
-There isn't a broader motivation beyond keeping simple one-off
-overrides in a single file.  A block syntax like [if "<condition>"]
-(or Ben's inlineIncludeIf idea) would avoid the secondary key=3Dvalue
-parser, but putting dotted variable names directly inside a section
-body would still relax Git's config syntax and break older Git
-versions and third-party parsers.
-
-Unless someone sees a stronger use case that warrants that syntax
-change, I'm happy to drop this topic and stick with
-includeIf.<condition>.path.
+Thanks for writing and reviewing.  Queued.
