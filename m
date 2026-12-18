@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623301;
-	b=xd8lE4mWTtwh9YHTA+D+ba92RFwxN0yTXDEgRPyvc4qIeJrw/85mEoDScphx39zyzS4Q
-	 t8Ahylyowa9AQeRTGCJne7jv5tZRqJ3MqCFBzhVXuBNYsjK3pIegQXVb5e7yKQDVyZEKX
-	 Njo+Q0Z026XEZKxNwPwlzyTk7CuNGkcqCdlDR1CMk9nXIaVUgIRMsIuJzhhLPuyfSy21a
-	 TibsDQAH63oqmEqKWoGBRFlf4BAgSPYvFeIrXzCjzrNlwXtkJrZD3WENSV2Svm2Jwu8b6
-	 b0uCI72z46ZeUCQfAUUgMnQbFIReW1ZCuQhgxPMv0RrRn9mZt4NFYvvSA976mtP8/Xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=+pWtd8YHCDVvXyzcryI/e0uAnUVnRwARW2uPNHa2oGQ=;
-	b=1WpnMeZhdZGHWYSdd+XLWuZ/kY7+WJyTzcL76OSOVPS+XqSSBjBO4Rzmttcx2TkIPWux
-	 v2DoKteqdf6X+kDf2LSMd9GCS12jJt/R94TNuHo8dg3IaIzB84B3vL6+BoHiY6/tKtMwr
-	 xm7631slh9n87PVo/xKx+SGLiaHj9CQIw6XmwXlXg8S0K63CvaPT+tLFia0cI7D7BY8Pu
-	 vP8qqbxtWA3AForeDkQ/aDusA8Vmm1r71hBAausiVJI+1C561CTTTQjg9WXMtpSbnzQc9
-	 /1ZDGpxVzpMSEOEXJ3qGYfuoeVXNp5SAHWCYm8OlnoDfYfcXBSb8+NhhcwV5Dev52AQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qj/O8N+l";
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797627703;
+	b=HDAaqu2k5PMoweJtyN3RxxIC8BotRaXac8v4tYLxzhUi9dIBN246FqZFenGExsAF+q6m
+	 NxIZ9uP5Zlmuq4Q8qE8jYdw/guT/ni6hvA6u6VDPLncH6JYux8qjFFu/s+RJt6xuIJnhx
+	 IaBEW5tntXciLHzjicUghYHQ89tMNxA10miL3LWplw6qcxY9OH2y/G+/TI3xX+k+XzpqS
+	 pYOyduGPZbpVuZti4yT40ueCGPyDseKBT0Cc5Kc1BwOGj6iC2iEW72EacwKn6jgWnWbQP
+	 pVgvT2c+GrQX8NOLPTJcERikAmYsedKJoh0qNt8uQTXkJ4mXC+98P2TeA6JqtQYwdzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627703;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
+	 X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=OXwcjyST8aVuLEVPxU9l3aKt/COvP267kYCJZuMX0MM=;
+	b=cUqKAFv6dt4REEoXll57Q70TNnWM/kt3hXIU4rEjIFMlVkdK6pErzqkItrrCUUJtoJS9
+	 C/JDcX8UhvGG5v4k2cARHhC7wgm1hmMer3udFjMjy3yMDAL+r7AypO2YhJEttD4FY+Cwt
+	 uo8/hg+nkxXfU3s4YeW2q9JASu4VEoc0PFtGt1s2nKvCX6NTUNoqxrbwUz36LXDD5fY8W
+	 CHuDPKp86ssYZDpSEclPIZ7qWmTGUc5qJosLMlRIcYTpD3h3V7knj7CmnMr6nUxjOkD/3
+	 jGlEhzm1Mx9M5DF9RLz1uv2HOt/M7Mg4Ilr5+QeA9eRr6UD3yL1MUGqaJUkxvkdlAOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZtaTbV68;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77D3606A333
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 19:48:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77D3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA89606A32D
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 21:01:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA89606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qj/O8N+l
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so1700832a12.1
-        for <git@vger.kernel.org>; Fri, 18 Dec 2026 11:48:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797623300; x=1798228100; darn=vger.kernel.org;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+pWtd8YHCDVvXyzcryI/e0uAnUVnRwARW2uPNHa2oGQ=;
-        b=qj/O8N+lby753E67amtbGSZUh9D2vnbqDvWO8XXTSGLK9CnuHenhSYSy3mDwozymwg
-         6JBnxAWNuJMxgXHXnLilOHJOFiV2LJmJYa+rZXA+/6VEJBXgGrLEeP0r8JI6sLBZsZBM
-         LbmgHuN2HwJJD9qYou5UJYUJH6pwIXd2kNikohSGb6lDJzAXRWOqV04zTKv9uJyqjpmU
-         UhHYFJWTzR6E+SkdHCjpYpoHTYPl5ntjj7oGYQK1TQcgEdozoStUpBtco08FDbmDwUgN
-         lyfaNfp5Ua2UYS3tN2+tFnjt2lBFbHpqd8sOcAbtqolPygy8qK9OnYu5HjIPO3Sq5hx9
-         hXIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623300; x=1798228100;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+pWtd8YHCDVvXyzcryI/e0uAnUVnRwARW2uPNHa2oGQ=;
-        b=V6c9lvDji4jc7AE1b2HsrbinTaUSs3Z8GxAMFV7RMO5EWNpvIkEUj5mQrFdvKVKEkg
-         0s4UthtaIC6/0xDVUjEhWBo0gqQF96aXQBOojFPmVZI3rvX5aSK4A4VHNGhV8Pg+1er2
-         j0UDNTQvo2ookmBPcil2TKbM4nTmVLTw0joLHvVtaV06hj1iAN4v9QK8t3C35nhx9eaW
-         GoqFTyoVWcILBsRV5tPfwSQdlD2wbl/gEycAzaEFGjlYJjoL0evInUaw//4J+CzaHUM2
-         9jlq6YUpl8uAMtjABkDUGqzUyr0w9v3hUuNNxdY5OkHpVTj7BSIlslDD80vHZA3GD3Qd
-         9j2w==
-X-Gm-Message-State: AB4q+uHfToGjCp2nqpPVExvPFoD77cpNHoGaPxhVrY2ddxxBytvuTLfk
-	9qmkoOir2QD6ziQLKjCxN0AJPxpsDUVwE2bFFvOkMTt2LMOsWFzI9THoFV1jrA==
-X-Gm-Gg: AZFdTZe5OsRfHW25oXtisz/krTs8GKtbdL6NvyIF/086E48dA9WbNO28DbX2In/fQud
-	P2fr4Bct+cohsGj1E5bcevt/9yHWGmCdOzObSiotOS+w05bjy5+keoz/YWVjkP0TRvAIwc/wk0J
-	clI0bfI3KN9WYfZHhqTiDeR1vDByzJRJwxo8GcXFp6J/TnmeIqcnspphL1ORiv3NwOXk8akYF+c
-	D4NECiZT0XZ//DBjKaSltIaOkj1/XHzyxDxT992Y/QPwxEaGPALk1NDjjewWHtMMmZqF5QhTEiK
-	ApSvvYW3uWUNtM8Qz6AstQd0O5LgOmNsQArUeIh/RTa7w4IbFcyLqKkY5Q69EoOrv4EKt5BZy3h
-	xFaKtCvHO1VgBRRHK0TIBZyc+uqJUWrISeb4HOVnWzUunuZ0+LnjVFBxm0rlrSpWMOQZiqe5lnT
-	Pf7st/QNERbOBAkRPpt9ueN7/nTlq169YbP7NjJVUfkjO07idgVjLcU8NVbDQYj6WUCghGDVOFO
-	VZRf1jMPm6tRkUblKoOZHaI6dyZfnzZV7sgQNsp//yb4xYf2XZTrF//vziKVImGHeTD8f9iFOYp
-	cC54b62nSdDE55cBX2+wpgIJaiiiTkbrnyCOPpXYjp646z/AP9mK2qpvzo9GqBIk7Md/bgZJr2e
-	ViU2WsPNQZMmFroxA3BHgFJG4Q0gBvTianRihS0UEclscJE8g
-X-Received: by 2002:a05:6a20:c902:b0:3fa:313e:aeff with SMTP id adf61e73a8af0-429ea78b1eemr6768355637.61.1797623299934;
-        Fri, 18 Dec 2026 11:48:19 -0800 (PST)
-Received: from [127.0.0.1] (ec2-3-42-157-45.us-west-2.compute.amazonaws.com. [3.42.157.45])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf7899dsm9311438a12.17.2026.12.18.11.48.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:48:19 -0800 (PST)
-Message-Id: <54848ca4cef2e6f38182b51111e5ca4ca076ba77.1797623296.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2361.v2.git.1797623296.gitgitgadget@gmail.com>
-References: <pull.2361.git.1797264867.gitgitgadget@gmail.com>
-	<pull.2361.v2.git.1797623296.gitgitgadget@gmail.com>
-From: "=?UTF-8?q?Patrick=20L=C3=BChne?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 18 Dec 2026 19:48:16 +0000
-Subject: [PATCH v2 2/2] =?UTF-8?q?commit-graph:=20don=E2=80=99t=20write=20?=
- =?UTF-8?q?stale=20parent=20positions=20when=20merging=20layers?=
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZtaTbV68
+ARC-Seal: i=1; a=rsa-sha256; t=1797627695; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KqtNP6sH+4FfPeRtdBn9q5bRFLmyPL25OiclzI/KWWkf314d+x04/nLz0oEBNGqhCLm+BVdc06a4jpYmKAngN+IC2GIH0OcLjCYgKuFoBheMTQ7RdG3A58SrL2iui3fg+44v4aVZ1Uh2KYalwxJfWAwglk+gdZpSQsJpm8i7oTk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797627695; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=OXwcjyST8aVuLEVPxU9l3aKt/COvP267kYCJZuMX0MM=; 
+	b=JUYpAnYIHB30ztZLUptchH5Yu8pJwgGdc2b63TKomTI0X+japeLFx2sTmBTUwTU8+itw6sCB10YYpmQ3x9/hppLpAiGH9uf9GkmarW0x9kPeuji5/zT9xST0dUuEahOtNvwUyWGbiMWLy0vwCIooxtvsgTz0b9KWQiIMPt00ZFU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=vmiklos@collabora.com;
+	dmarc=pass header.from=<vmiklos@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=ZtaTbV68kZWfeyYXH+t12DOkgc1GNeqxSTMWC0WHiqAE3UJ2iZk8A9C6PdvYSF5tzHjZ8dnSv/ifT8HY2GYl3wqi1yDA57SOJE4gxGvYZKiTgSZf+CVZQwE4GuvKiOzH1CaOHA6tAJYO+w4nTYeax+RFRpK8jz0Q9Pu5nu9SA5k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=OXwcjyST8aVuLEVPxU9l3aKt/COvP267kYCJZuMX0MM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797627693953131.81618028595824;
+	Fri, 18 Dec 2026 13:01:33 -0800 (PST)
+Date: Fri, 18 Dec 2026 22:01:29 +0100
+From: Miklos Vajna <vmiklos@collabora.com>
+To: gitster@pobox.com
+Cc: szeder.dev@gmail.com, ps@pks.im, git@vger.kernel.org
+Subject: [PATCH v2] log: fix -m --follow=merges losing the history of later
+ parents
+Message-ID: <ayWfKQ3s99bHtJGo@collabora.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,205 +64,250 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Fcc: Sent
-To: git@vger.kernel.org
-Cc: Derrick Stolee <stolee@gmail.com>,
-    Elijah Newren <newren@gmail.com>,
-    Patrick Steinhardt <ps@pks.im>,
-    Taylor Blau <me@ttaylorr.com>,
-    Patrick =?UTF-8?Q?L=C3=BChne?= <patrick@luehne.de>,
-    =?UTF-8?q?Patrick=20L=C3=BChne?= <patrick@luehne.de>
+In-Reply-To: <xmqq7bh7qwap.fsf@gitster.g>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.605.65
+X-ZohoMailClient: External
 
-From: Patrick Lühne <patrick@luehne.de>
+With 'git log -m --follow=merges', a merge is diffed against each of its
+parents, with rename following. Take the diamond case of t4219: the two
+sides of a fork rename path0 to path1 and to path2, and the merge
+renames the file to path. Here 'git log -m --follow=merges path'
+doesn't show "A: add path0", "C: modify path0 on lower" and "Y: rename
+path0 to path2".
 
-When ‘git commit-graph write --split’ merges a layer that lists a commit
-whose object cannot be found and retains the base layers below it, the
-write might succeed but silently record a child with an incorrect parent
-in the new layer. ‘git commit-graph verify’ would then report
+The problem is that the parent loop in log_tree_diff() doesn't restore
+the followed path between parents. When the diff against the first
+parent finds a rename, the followed path is updated, and this has two
+effects. First, the second parent is diffed with the already renamed
+path, not with the path of the merge. Second, the path that
+propagate_follow_pathspec_to_parent() records for each parent also
+starts from that updated path, so history is lost on the side of the
+second parent. Without -m, merges are not diffed, so the followed path
+is not updated there.
 
-  commit-graph parent for <child> is <other commit> != <parent>
+Fix the problem by saving the path of the merge before the parent loop,
+and restoring it before diffing each parent and after the loop. Do this
+only for merges: for a commit with a single parent, the renamed path is
+what --follow needs to continue with. Also do this only with
+--follow=merges: plain --follow doesn't record a path for each parent,
+so restoring the path of the merge would follow it into parents that
+don't have it. Add a test for this, which shows the full history of the
+diamond case with -m. While at it, make set_pathspec_to_single_path()
+return early when the pathspec already has the path, to avoid clearing
+and re-parsing it without a reason.
 
-Later writes reuse the incorrect parent edge, meaning that the mistake
-is carried forward and the new commit graph is broken as well.
-
-Such a situation was discussed on the mailing list in 2020 [1], but the
-assumption was that the write would fail either way. However, if the
-merge keeps existing base layers, Git resolves the cached commit graph
-position of a commit in the existing chain against the new chain, where
-it generally points to a completely different commit. In this case, the
-merge does not fail but silently continues and writes a wrong parent
-edge.
-
-We observed this issue at GitHub several times, presumably triggered by
-the race condition described in the previous commit. The wrong parent
-edges sometimes formed cycles, which later crashed the multi-pack-index
-bitmap writer. Wrong parent edges that don’t form a cycle can silently
-give wrong answers to queries such as ‘git branch --contains’.
-
-When ‘git commit-graph write --split’ merges layers,
-merge_commit_graph() only keeps the commits it can look up. If a parent
-commit temporarily cannot be looked up, this can cause it to be dropped
-while its children are kept. If this happens, the dropped parent’s
-position is cached by insert_parent_or_die() when handling the children,
-but this position is relative to the existing chain.
-
-Later on, write_graph_chunk_data() and write_graph_chunk_extra_edges()
-write the children but fail to find their parent among the commits being
-written. They then read the parent’s cached position using
-find_commit_pos_in_graph(). However, this relative position only still
-refers to the intended commit if the layers of the existing chain up to
-the parent are not being rewritten. Otherwise, the position now points
-at whatever commit the new layer stores there, and the children are
-written with that wrong parent. If the position is past the end of the
-new chain, readers reject it as invalid instead.
-
-Do not return cached positions from find_commit_pos_in_graph() if they
-fall outside the layers being retained, and search for the commit by its
-object ID instead. This search fails for the dropped parent, making the
-write fail cleanly with an error without touching the existing chain.
-
-The other callers of find_commit_pos_in_graph() are unaffected, as valid
-cached positions always fall within the given graph.
-
-With bb5da75d61 (commit: use commit graph in
-`lookup_commit_reference_gently()`, 2026-02-16), merge_commit_graph()
-may keep such a commit in some cases, but the write would later fail
-with a different error (“unable to parse commit”). Even then, this
-doesn’t solve the issue because the commit can still be dropped, causing
-its children to be written with a wrong parent. Specifically, this
-happens if none of the commit’s children has been read from the commit
-graph when merge_commit_graph() reaches it, for example because the
-children are neither ref tips nor parents of new commits.
-
-The root cause is that the commit graph data slab is global, so cached
-positions aren’t tied to the chain they were read from. As fixing that
-requires a larger refactoring, leave a NEEDSWORK comment about it above
-find_commit_pos_in_graph().
-
-Add three variants of a test for this scenario. The test creates a
-commit graph layer with commits meeting the necessary preconditions (see
-prepare_layer_with_missing_parent()) on top of a base layer, removes the
-object of one of the commits in that layer, and then merges the layer,
-keeping the base layer. It then checks that the write fails, that the
-existing chain is left untouched, and that the child still has its
-correct parents. The three variants of the test cover the removed commit
-being the child’s first, second, or third parent, as the parent edge is
-written by a different code path in each case.
-
-[1] https://lore.kernel.org/git/20200327084248.GA607390@coredump.intra.peff.net/
-
-Helped-by: Patrick Steinhardt <ps@pks.im>
-Signed-off-by: Patrick Lühne <patrick@luehne.de>
+Signed-off-by: Miklos Vajna <vmiklos@collabora.com>
 ---
- commit-graph.c                |  9 +++++-
- t/t5324-split-commit-graph.sh | 60 ++++++++++++++++++++++++++++++++++-
- 2 files changed, 67 insertions(+), 2 deletions(-)
 
-diff --git a/commit-graph.c b/commit-graph.c
-index 8089229ac0..995cd6eeb5 100644
---- a/commit-graph.c
-+++ b/commit-graph.c
-@@ -994,10 +994,17 @@ static int search_commit_pos_in_graph(const struct object_id *id, struct commit_
- 	return 0;
+Hi Junio,
+
+On Fri, Dec 18, 2026 at 09:14:54AM +0900, Junio C Hamano <gitster@pobox.com> wrote:
+> A natural and naïve reaction to the above is how we would still follow
+> renames, if the effect each parent made to the diff pathspec during the
+> loop completely gone by restoring.  I think the mechanism why it works
+> correctly is that propagate_follow_pathspec_to_parent() keeps track of
+> the set of paths necessary to do so separately from the diff pathspec
+> used in the parent loop.  Am I reading this correctly?
+
+Yes, exactly. propagate_follow_pathspec_to_parent() runs its own diff
+with a separate diff_options, taking the path from the merge commit, and
+remembers the result for each parent.  Then recall_follow_pathspec() at
+the start of log_tree_commit() reads the remembered path and sets
+opt->diffopt.pathspec.
+
+> When follow_renames is set, diff_setup_done() enforces a single pathspec
+> with at most FROMTOP or LITERAL magic, so pathspec_single_path() returns
+> the followed path and xstrdup_or_null() safely handles the NULL fallback
+> if opt->diffopt.pathspec were ever empty.
+> 
+> On the first iteration of the loop, opt->diffopt.pathspec already equals
+> path, and on merges where no rename is detected, it still equals path
+> afterwards.
+> 
+> Checking whether pathspec_single_path(&opt->diffopt.pathspec) differs
+> from path before calling set_pathspec_to_single_path() would avoid
+> clearing and re-parsing the pathspec unnecessarily.  I think it is
+> already done in log_tree_commit() when recalling from the slab?
+
+Indeed. I've moved this check to set_pathspec_to_single_path() so all
+callers benefit.
+
+> As an aside outside the scope of -m, in the earlier merge handling of
+> log_tree_diff(), we have do_remerge_diff() call
+> 
+>     if (opt->remerge_diff) {
+>             ...
+>             return do_remerge_diff(opt, parents, oid);
+>     }
+> 
+> which passes &opt->diffopt directly to diff_tree_oid() and returns
+> before the loop.  If --remerge-diff is combined with --follow=merges and
+> try_to_follow_renames() triggers against the remerged tree,
+> opt->diffopt.pathspec would still be mutated before log_tree_commit()
+> calls propagate_follow_pathspec_to_parent(), no?
+
+Yes, I can reproduce this: with a merge that also renames the file,
+--remerge-diff sees a rename from the remerged tree and then the history
+of the parent that doesn't have that path is lost. I can look into this
+separately, once this topic is in a good shape.
+
+Thanks,
+
+Miklos
+
+ log-tree.c                  | 26 +++++++++++++++++++++-----
+ t/t4219-log-follow-merge.sh | 16 ++++++++++++++++
+ 2 files changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/log-tree.c b/log-tree.c
+index 6fca377ed1..c273588524 100644
+--- a/log-tree.c
++++ b/log-tree.c
+@@ -1102,6 +1102,11 @@ static const char *pathspec_single_path(const struct pathspec *ps)
+ static void set_pathspec_to_single_path(struct pathspec *ps, const char *path)
+ {
+ 	const char *paths[2] = { path, NULL };
++	const char *current = pathspec_single_path(ps);
++
++	/* Avoid clearing and re-parsing the pathspec if it doesn't change */
++	if (current && !strcmp(current, path))
++		return;
+ 
+ 	clear_pathspec(ps);
+ 	parse_pathspec(ps,
+@@ -1191,6 +1196,7 @@ static int log_tree_diff(struct rev_info *opt, struct commit *commit, struct log
+ 	struct object_id *oid;
+ 	int is_merge;
+ 	int all_need_diff = opt->diff || opt->diffopt.flags.exit_with_status;
++	char *path = NULL;
+ 
+ 	if (!all_need_diff && !opt->merges_need_diff)
+ 		return 0;
+@@ -1242,10 +1248,19 @@ static int log_tree_diff(struct rev_info *opt, struct commit *commit, struct log
+ 			return 0;
+ 	}
+ 
++	if (is_merge && opt->diffopt.flags.follow_renames &&
++	    opt->diffopt.flags.follow_merges)
++		path = xstrdup_or_null(
++			pathspec_single_path(&opt->diffopt.pathspec));
++
+ 	showed_log = 0;
+ 	for (;;) {
+ 		struct commit *parent = parents->item;
+ 
++		/* Diff each parent with the path of the merge */
++		if (path)
++			set_pathspec_to_single_path(&opt->diffopt.pathspec,
++						    path);
+ 		parse_commit_or_die(parent);
+ 		diff_tree_oid(get_commit_tree_oid(parent),
+ 			      oid, "", &opt->diffopt);
+@@ -1260,6 +1275,10 @@ static int log_tree_diff(struct rev_info *opt, struct commit *commit, struct log
+ 		log->parent = parents->item;
+ 		opt->loginfo = log;
+ 	}
++	/* Propagate to parents starting from the path of the merge, too */
++	if (path)
++		set_pathspec_to_single_path(&opt->diffopt.pathspec, path);
++	free(path);
+ 	return showed_log;
  }
  
-+/*
-+ * NEEDSWORK: The commit graph data slab is global, so a cached position
-+ * is not tied to the commit graph it was read from. Making the slab part
-+ * of struct commit_graph would prevent positions from being resolved
-+ * against the wrong chain and make the range check below unnecessary.
-+ */
- static int find_commit_pos_in_graph(struct commit *item, struct commit_graph *g, uint32_t *pos)
- {
- 	uint32_t graph_pos = commit_graph_position(item);
--	if (graph_pos != COMMIT_NOT_FROM_GRAPH) {
-+	if (graph_pos != COMMIT_NOT_FROM_GRAPH &&
-+	    graph_pos < g->num_commits + g->num_commits_in_base) {
- 		*pos = graph_pos;
- 		return 1;
- 	} else {
-diff --git a/t/t5324-split-commit-graph.sh b/t/t5324-split-commit-graph.sh
-index ac0b0de667..198f6d9c87 100755
---- a/t/t5324-split-commit-graph.sh
-+++ b/t/t5324-split-commit-graph.sh
-@@ -771,12 +771,20 @@ test_expect_success 'temporary graph layer is discarded upon failure' '
- # well and not dropped. To ensure that, separate Y from the new commits
- # by a child Z, avoid tags, and generate X and Y until the object ID of
- # X sorts before that of Y.
-+#
-+# Any commits passed as arguments are added as parents of Y before X,
-+# making Y a merge commit.
- prepare_layer_with_missing_parent () {
-+	local other_parents= &&
-+	for parent in "$@"
-+	do
-+		other_parents="$other_parents -p $parent"
-+	done &&
- 	i=0 &&
- 	while true
- 	do
- 		X=$(git commit-tree -p HEAD -m X$i HEAD^{tree}) &&
--		Y=$(git commit-tree -p $X -m Y$i HEAD^{tree}) || return 1
-+		Y=$(git commit-tree $other_parents -p $X -m Y$i HEAD^{tree}) || return 1
- 		printf "%s\n" $X $Y | sort -c 2>/dev/null && break
- 		i=$((i + 1))
- 	done &&
-@@ -807,4 +815,54 @@ test_expect_success 'merging all layers fails gracefully if a commit is missing'
- 	)
+@@ -1279,11 +1298,8 @@ int log_tree_commit(struct rev_info *opt, struct commit *commit)
+ 	if (opt->diffopt.flags.follow_renames &&
+ 	    opt->diffopt.flags.follow_merges) {
+ 		const char *stored = recall_follow_pathspec(opt, commit);
+-		if (stored) {
+-			const char *current = pathspec_single_path(&opt->diffopt.pathspec);
+-			if (!current || strcmp(current, stored))
+-				set_pathspec_to_single_path(&opt->diffopt.pathspec, stored);
+-		}
++		if (stored)
++			set_pathspec_to_single_path(&opt->diffopt.pathspec, stored);
+ 	}
+ 
+ 	if (opt->track_linear && !opt->linear && !opt->reverse_output_stage)
+diff --git a/t/t4219-log-follow-merge.sh b/t/t4219-log-follow-merge.sh
+index 3f8a0009dd..0e55ed1467 100755
+--- a/t/t4219-log-follow-merge.sh
++++ b/t/t4219-log-follow-merge.sh
+@@ -149,4 +149,20 @@ test_expect_success '--follow=merges follows renames through a fork in a single
+ 	test_cmp expect actual.sorted
  '
  
-+test_merge_with_missing_parent () {
-+	local which_parent="$1" other_parents="$2" &&
-+	test_expect_success "merging a layer does not write a wrong $which_parent if a commit is missing" '
-+		test_when_finished rm -rf merge-missing-parent &&
-+		git init merge-missing-parent &&
-+		(
-+			cd merge-missing-parent &&
-+
-+			# Create a base layer too large to be merged below.
-+			test_commit_bulk 20 &&
-+			git commit-graph write --reachable --split &&
-+
-+			# Write the second layer and keep a copy of the original
-+			# chain and the parents of commit Y to check that the
-+			# failing write leaves them untouched.
-+			git rev-parse $other_parents >expect &&
-+			prepare_layer_with_missing_parent $other_parents &&
-+			echo $X >>expect &&
-+			test_line_count = 2 $graphdir/commit-graph-chain &&
-+			cp $graphdir/commit-graph-chain chain.before &&
-+
-+			# Delete the object of commit X, even though the commit
-+			# graph still points to it.
-+			rm $objdir/$(test_oid_to_path $X) &&
-+
-+			# Add two commits, just enough for the second layer to
-+			# be merged into a new one, not touching the base layer.
-+			test_commit_bulk 2 &&
-+
-+			# Commit X cannot be written as its object is missing,
-+			# so the write must fail instead of silently recording a
-+			# wrong parent for commit Y.
-+			test_must_fail git commit-graph write --reachable --split 2>err &&
-+			test_grep "missing parent $X for commit $Y" err &&
-+			test_path_is_missing $graphdir/commit-graph-chain.lock &&
-+			test_cmp chain.before $graphdir/commit-graph-chain &&
-+
-+			# The commit graph must still declare the original
-+			# parents of commit Y, including commit X.
-+			git log -1 --format=%P $Y >parents &&
-+			tr " " "\\n" <parents >actual &&
-+			test_cmp expect actual
-+		)
-+	'
-+}
-+
-+test_merge_with_missing_parent "first parent" ""
-+test_merge_with_missing_parent "second parent" "HEAD~1"
-+test_merge_with_missing_parent "third parent" "HEAD~1 HEAD~2"
++test_expect_success '--follow=merges follows renames through a fork with -m' '
++	git -C diamond log --follow=merges -m --pretty=tformat:%s path >log &&
++	grep "^[A-Z]: " log | sort >actual &&
++	cat >expect <<-\EOF &&
++	A: add path0
++	B: modify path0 on upper
++	C: modify path0 on lower
++	M: merge with rename to path
++	M: merge with rename to path
++	X: rename path0 to path1
++	Y: rename path0 to path2
++	Z: modify path
++	EOF
++	test_cmp expect actual
++'
 +
  test_done
+
+Range-diff against v1:
+1:  254408cf23 ! 1:  ef231b3b55 log: fix -m --follow=merges losing the history of later parents
+    @@ Commit message
+         --follow=merges: plain --follow doesn't record a path for each parent,
+         so restoring the path of the merge would follow it into parents that
+         don't have it. Add a test for this, which shows the full history of the
+    -    diamond case with -m.
+    +    diamond case with -m. While at it, make set_pathspec_to_single_path()
+    +    return early when the pathspec already has the path, to avoid clearing
+    +    and re-parsing it without a reason.
+     
+         Signed-off-by: Miklos Vajna <vmiklos@collabora.com>
+     
+      ## log-tree.c ##
+    +@@ log-tree.c: static const char *pathspec_single_path(const struct pathspec *ps)
+    + static void set_pathspec_to_single_path(struct pathspec *ps, const char *path)
+    + {
+    + 	const char *paths[2] = { path, NULL };
+    ++	const char *current = pathspec_single_path(ps);
+    ++
+    ++	/* Avoid clearing and re-parsing the pathspec if it doesn't change */
+    ++	if (current && !strcmp(current, path))
+    ++		return;
+    + 
+    + 	clear_pathspec(ps);
+    + 	parse_pathspec(ps,
+     @@ log-tree.c: static int log_tree_diff(struct rev_info *opt, struct commit *commit, struct log
+      	struct object_id *oid;
+      	int is_merge;
+    @@ log-tree.c: static int log_tree_diff(struct rev_info *opt, struct commit *commit
+      	return showed_log;
+      }
+      
+    +@@ log-tree.c: int log_tree_commit(struct rev_info *opt, struct commit *commit)
+    + 	if (opt->diffopt.flags.follow_renames &&
+    + 	    opt->diffopt.flags.follow_merges) {
+    + 		const char *stored = recall_follow_pathspec(opt, commit);
+    +-		if (stored) {
+    +-			const char *current = pathspec_single_path(&opt->diffopt.pathspec);
+    +-			if (!current || strcmp(current, stored))
+    +-				set_pathspec_to_single_path(&opt->diffopt.pathspec, stored);
+    +-		}
+    ++		if (stored)
+    ++			set_pathspec_to_single_path(&opt->diffopt.pathspec, stored);
+    + 	}
+    + 
+    + 	if (opt->track_linear && !opt->linear && !opt->reverse_output_stage)
+     
+      ## t/t4219-log-follow-merge.sh ##
+     @@ t/t4219-log-follow-merge.sh: test_expect_success '--follow=merges follows renames through a fork in a single
 -- 
-gitgitgadget
+2.53.1
+
