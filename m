@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609450;
-	b=sTSPiQ+UWun9gmlX55XZ+aKwYDx2Q6kGCceWPBGoxIXwP5ysm1ZnUVBvTpTkm2Y9MvsB
-	 BlNRrvYz8K4pa/mStMyMqmxEBvdLad87puO5w5Xwm8HSiu3sK2AqXv7jxVOT9viz3Vesy
-	 ncIvXJKjKB7it/Dj5nu3JgmKnfW0zUSSTA0ZcD8MOzTMJPtSRbMSBiiC4J89iWnT+1OYQ
-	 rqUn+LDn7t2BuI4H/b8HkQjylcSsGVaClJpGuLBr1reKJSIvXG/YQoKSoXnMQV5UWdSv1
-	 T6dKw5YbE5MHye4R8Mc4rG3vIB2UeAJSpqgf7KGGBbu66LW7NqI4gYmptyE2Mf+EZ9w==
+	t=1797609685;
+	b=38aYZU/SwB/R0MwKg5n0W0uLZZzSnQg/eGRqzt4azRS48JphI4UM212ni6n0L05AQ0/c
+	 dCseE/Eg7GG7MBU9Mgy3h2svxh8yq7DhAJhNrzUhskcjfmj/V+OEX7Imc29qN1Dkir1ye
+	 yTWPkZAGwFMCsHsycgsp7VB10X00UVFPOlWbmg0Jgscktep+0FrEXlME2rzOgzsKWaHbv
+	 4Jph0jG+EazvetPX0AMMCglobWg7nkFGPYYk9Vj7f0TlY34lLFuft6Z7z3yWLG0k2ppqd
+	 PxR4+X7PtLEHcYmDr1XVPbm4KxfJ1X9PjcihWWGa+RTxqd7X2u7Wy+S8K3+uX2qTNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609450;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LV1QXwVaAhluylGQkbJ6r54yQq1q1GyCE3NBqUNsBpY=;
-	b=Y1zjhePwo6hCqeFY1jpdef+SEF/UuMxb6b1lafsAt1gVsqKWL+icUry06a7EK5NXgIcS
-	 2u1QeZryB750FmFENCUJkShdyqkGOYMbGoVzpbohMC5pQFyJOXPv42MPNRXiliXDeuCKl
-	 kF9wNdSzHWqy/ukbDPO7trrVvsG0+AsFWmZV9VTo5CuSkMPzsRrTIlChI2FjOqprdi/pp
-	 2sfl0CGMzI39atFdOZfjUJO8zQ09wLPtfTYqW2jR0TYvgSMPjCPptIOYatnShKAM8edo5
-	 dbQ61OiubsWSQDpLxZGj+cLLOKbiuxC2ZMJ7RkjDAwSEIG5S8ya4mEb6bUU73wTBZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609685;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=IUVeyCKy/5h1xd+ZuDNHD5An8SUR8GUWNhxneINgpDs=;
+	b=Rkhl073i4PNW3u09Jr+6N0eE7d0ZzNNSVXO5JvOHS+Mge4moHqMP0VN0t9yNvg2m2hzt
+	 VGIhmdt4y/tJZS8eE1gJcQ+iiRlrUyDyWxSdNpZijD1PYLKVZxqbRlD2LOwDTqV8Anz8I
+	 HLAfabfEFXiorJ1wJ5hFC7kVxoslk2W8RiqjFh5vvKGjEf1pthFMU/XzfyW7Sg80TiVtT
+	 dOnbyYBUipohwRlU59XJRqVQHOFcWZAyjiv0i2osx7ov/StkxDVTlwh6n2bkJpNwK/AJF
+	 MZPjjQxPhOttftREdW9L6WReGqqZg7E/KVTWyF9T4ThcmY1HyGJlGHgkiKSOoiMz7hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iotcl.com;
-	spf=fail smtp.mailfrom=iotcl.com;
-	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=SQT5GD3y;
-	arc=none smtp.remote-ip=95.215.58.228
-Received: from mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=daniellockyer.com;
+	spf=pass smtp.mailfrom=daniellockyer.com;
+	dkim=pass header.d=daniellockyer.com header.i=@daniellockyer.com header.a=rsa-sha256 header.s=fm1 header.b=VvW7gd2F;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zSbyS1jC;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105B2606A32D
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 15:57:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105B2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C22606A32E
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 16:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C22606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daniellockyer.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daniellockyer.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=SQT5GD3y
-X-Envelope-To: git@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LQELvzV/6ptIuSmDlZuxnYleMyWEO9gLyTMtsx6S90o=;
- c=simple/simple; d=iotcl.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797609446; v=1; x=1798214246;
- b=SQT5GD3yb8s9xcMBihg/aygTTwpWpLAnNaVrf9lH0SU/SXDERqdmCyNIj0PRXjGZ/8zh42aU
- Q40hH37cF2LCbruFd1GD/rY6gKitWcGJg4iygAlwVdmWhVYeRKzr6oZ9PXRCg/gwRUPr1stw+pl
- Ur1wop0jBQ8PRR0+34USVlPY=
-X-Envelope-To: git@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 905e253bc528d701;
-	Fri, 18 Dec 2026 15:57:26 +0000
-X-Mizu-Trace-ID: 905e253bc528d701
-X-Migadu-Flow: FLOW_OUT
-From: Toon Claes <toon@iotcl.com>
-To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
-Subject: Re: [PATCH] Introduce guardrails for agents
-In-Reply-To: <20261217-pks-agents-file-v1-1-23270b5811c9@pks.im>
-References: <20261217-pks-agents-file-v1-1-23270b5811c9@pks.im>
-Date: Fri, 18 Dec 2026 16:57:20 +0100
-Message-ID: <87wlp6ponz.fsf@dev.null.iotcl.com.invalid>
+	dkim=pass (2048-bit key, unprotected) header.d=daniellockyer.com header.i=@daniellockyer.com header.a=rsa-sha256 header.s=fm1 header.b=VvW7gd2F;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zSbyS1jC
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 3336EEC01A4
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 11:01:24 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:01:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	daniellockyer.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797609682; x=1797696082; bh=IUVeyCKy/5
+	h1xd+ZuDNHD5An8SUR8GUWNhxneINgpDs=; b=VvW7gd2FST/VTgfXBrAZhh5P5W
+	2ipwmlnXFdM9D3dxF0RlHAE7NVibPjIG7DP0BQN318cOVOgnaLn+VRoGbxJz0XrA
+	ffs4OyvvVXUMi79Mewem0WncnWWlyNuJazwTXtINHb6LZmm73zJ1T7ziW2EHqCML
+	Uc7vZIrOTU9Foby4G45QEKA+i7hqeNA997BrOWuATvNwkVECxCRNQUqb/hhektgx
+	H07h5+lWfo6h6ji1PE77RIMkAZSu3NYnmgrYiG7sw6i6gQkubgJgZXTsCL8ol/Xs
+	giq4yoP0eOXnaBQKac92AzivSleCbKIDOQDFC81BDUz7WR+mCq+/g+pmsa7g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797609682; x=
+	1797696082; bh=IUVeyCKy/5h1xd+ZuDNHD5An8SUR8GUWNhxneINgpDs=; b=z
+	SbyS1jCiaN05qiLFqiKTw+sLDb1NYDYIY61qtAaLEx3MLk70eVhfySRmzJvth/4K
+	4z9h0oanV1ynvMxu93ArTG3MrdbJJKveeQ1nw37g/4xaywsFXrZRTzkX1fypDGJ3
+	NebVAE3ZPAFF0fUKNGi+Yv7IOploIy6Xq515mUc7DSu0DMmjV4V+qFAAzZ3NFy0o
+	+ExRZd7/iO7D4wkOG//8L7q/OKbVqrCPnphjTxM/03txyfoDGscD+rt94ncpDbMF
+	tHPR7RdwSpQULISitS1R7covThglyYBGEHQ5XI+gxomob0kVuGbwEhPsHsCNm3yx
+	ZY7G2NtyfESpNQRnWZCeg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=daniellockyer.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797609682; d=daniellockyer.com;
+	mf=PGhpQGRhbmllbGxvY2t5ZXIuY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:BfymDPjyeRGp3tWODn9WVd1ZKn8Gn1pXTLSR3DkTbZAGV3l
+	G2NRo1MHn51XVQTj+6/ZDIh2oip2+NmyeFOWkzmhlu5CTWN5Ed3WZyHqProNtOh4
+	RLnnfFLlqigO1saO1+h+cC8YInipiGhUdQJGA1pZI6w/vAVDFbvlglOTOXmZLwjx
+	8B1DDkG1hYFzG55S+fDlv1Sh3kRiDYbVx4pfdpQmq9b6x/EPGcZJFlZixQBzQN8h
+	yD0LRLYeU8P5mwgVDs3nTeZbRycHi3d/JG/VMDulVzk6s5Wm2WVMguQFCQFfcxMC
+	YKqUiFbUObpCORQVbpYWeGnneYjwY7bXBkAe9XA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EB/QpW5SRPgIaBgMK8kk5VAgkHHXiw3PDZinL+rcERI=:IUVeyCKy/5h1xd+ZuDNHD5An8SUR8GUWNhxneINgpDs=;
+X-ME-Sender: <xms:0Fgla10h7uH2i46-dSgUSCZtWlk7eRkEmTPhT2m54P7VYtyHBWCyMA>
+    <xme:0Fgla26WqGcUDwOTt5Tr5J-qGdv85j0Ky82MoLTjRIM8zs7MXH7CGgvVCWuS3aYnU
+    gmL5FpfFp4YP1V6REdnvTuY0e9UM-CJGFb2MSjMwhjmvc6tvLzzTQ>
+X-ME-Proxy-Cause: dmFkZTEPPhY2zaq7cRqc11VsQHGH9IgcArJC/Mv7OKfmtu75U/yWzJeH1SnuvTv+n/LfCd
+    uA+3ntPux9HtgLGuV3hefAdqStWlRGwwR8E7PCgN5uWJvsY83PCK7+O8iLRz2qyFy/scMr
+    SyKY/MMztbuahMXC1uu1VMMbNOopXz39QV8l5zzjNJ32qbCNzxGtBitaF2TYIqqoI9LOnp
+    eGgaZOR3nx6VamjCBNjdDDRsF0IJLKCY563LUVdDAC8FOR53OAgRwzACA7mvxg0BDe1bjy
+    V17paBxVSdh47dun3HE6kWeXP8WG7/7O7aGmCWANfmpR5y6i79gPCTSFvHN7Se0bVGD7cT
+    HRqSgiY+rN+hBAl0IieIYxx5nyILvaTA4VniLGQjoIlINEYpApKxxGCdF7al2n+uVKKBhq
+    nQx66+Fa7s2095dErn95RaMsQ+ivqcMAPJvgXXRxZtoLVU0uKHdUicbRMrBh7YzfzBF7Rk
+    xG8aljBAJbonaLaEYvw1n8B0iUT/kgdQVpwcNUJ3wvEgdXEeO16YaRr2YXpLPW/szXMLpJ
+    S2NpJxfy6YUaOgeiyjzNAuK89Qd04TPDAwc7RkeLqyBM6Vm3Rg+HSNd693SAI8sm7VqZcU
+    fEU3VZ9HwfIs1qH0F46xoHx4/40weHAh0J4yPwUOAOnCD4fM0u5xOvZAU4YA
+X-ME-Proxy: <xmx:0VglawwTVNWqLj5213e0lxcyEtuUL7e0Qgym6sz-TGlVaabce10cVg>
+    <xmx:0Vgla8Bnwz3SNyjkOwYB2Grzd3K6P1k7q8KgfN691VpL3FuZnj4MvA>
+    <xmx:0Vgla1Yoy2pvj7PObfPy_RhRRbsP_yxWVVmopRIk-AiuVbOx6FrRig>
+    <xmx:0Vgla8jxlsyn9E8b_5_63saiJmF48q--vR1ltL-oDciYYaHhxC33og>
+    <xmx:0lgla7CdJHAuMqg73kiWi6bx3DMeoRRBUWAVUGlDQSlkWrJ_4gurS-Q6>
+Feedback-ID: ifdd14462:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 22308F800A1; Fri, 18 Dec 2026 11:01:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -62,248 +115,42 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AjcqSZS6F2bJ
+Date: Fri, 18 Dec 2026 17:00:59 +0100
+From: "Daniel Lockyer" <hi@daniellockyer.com>
+To: "Patrick Steinhardt" <ps@pks.im>,
+ "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org
+Message-Id: <4603973e-3003-4bc8-a7b6-678c400f843d@slotai13m14>
+In-Reply-To: <ayTcYcC97p2pGICe@pks.im>
+References: <pull.2367.git.1797326987.gitgitgadget@gmail.com>
+ <pull.2367.v2.git.1797535751600.gitgitgadget@gmail.com>
+ <ayTcYcC97p2pGICe@pks.im>
+Subject: Re: [PATCH v2] diff-delta: extend candidate matches 16 bytes at a time
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Patrick Steinhardt <ps@pks.im> writes:
+On Fri, 18 Dec 2026 at 07:10, Patrick Steinhardt <ps@pks.im> wrote:
+> Nit: We typically start a commit message by explaining the context of
+> the change first. It would certainly help the reader to write a short
+> paragraph (two or three sentences) what the function and loop are even
+> doing, followed by the observation that the loop is very hot and thus a
+> good candidate for microoptimizations.
 
-> Our guidance around the use of artificial intelligence asks users to use
-> "AI tools carefully and responsibly". Most importantly, we explicitly
-> state that we will "reject anything that looks AI generated, that sounds
-> overly formal or bloated, that looks like AI slop, that looks good on
-> the surface but makes no sense, or that senders don't understand or
-> cannot explain".
->
-> Despite that guidance though, we have observed that the number of
-> patches that are very obviously generated with AI has grown quite
-> significantly. Unfortunately, generating those patches with the help of
-> AI tends to be a lot cheaper for the contributor than it is for the
-> reviewer to assess it and provide feedback. This creates an imbalance
-> between contributors and reviewers and further exacerbates a preexisting
-> bottleneck in our community.
->
-> Based on my own observations, the following issues are the most
-> important ones:
->
->   - While the code quality is often okay, the human-facing prose like
->     commit messages, cover letters and messages on the mailing list are
->     very much not.
->
->   - There are a lot of patches sent for issues that are of theoretical
->     nature without much thought being put into whether those issues even
->     need fixing.
->
->   - We receive a ton of security reports, many of which are of very low
->     quality.
->
->   - In general, there seems to be a breakdown of communications where
->     contributors just churn through versions of their patches without
->     engaging in any discussions.
->
-> I feel that especially the last item is sad, as it undermines the
-> foundations of open source communities when there is less and less human
-> interaction.
->
-> Now we could of course just plain out reject anything that looks like AI
-> slop, and we probably even should get more comfortable with doing that.
-> But I have the feeling that this won't really help us in the long term,
-> as reviewers still have to invest the energy to identify and then push
-> back on AI-generated patches. And having to reject an ever-increasing
-> amount of patches is a rather dreadful task.
->
-> Let's try to direct agents by introducing guardrails via an "AGENTS.md"
-> file. This file is specifically _not_ designed to let contributors just
-> one shot their next patch, and it is _not_ an endorsement by the Git
-> project to use agents. Instead, the intent is threefold:
->
->   - We ask agents to push back on contributors to ensure that the
->     contributor knows what they are doing.
->
->   - We ask agents to not write prose for the contributor, as the results
->     that we have observed on the mailing list are simply atrocious.
->
->   - We provide context to the agents by directing them at our coding
->     guidelines, AI contribution policy and documentation of our security
->     boundary.
->
-> I have no idea whether having such a document will really make a
-> difference, so we will have to wait and observe what happens after it
-> has landed and then iterate.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
-> Hi,
->
-> this patch stems from a discussion in [1] (well, and many other
-> discussions that are similar in nature) around AI contributions. I guess
-> that I'm not the only one that's currently feeling a bit frustrated with
-> the many slop commit messages, so I decided to propose introducing an
-> AGENTS.md file.
->
-> Most importantly: this is _not_ an endorsement of using agents. They can
-> be very helpful with some tasks, but when used irresponsibly they put a
-> lot of burden on the community, and I think that's what we're seeing
-> right now. So instead, I rather try to steer them into a direction where
-> they again put more onus on the individual contributor.
->
-> Whether that works... I have no idea, I guess we'll have to wait, see
-> and then iterate.
->
-> Thanks!
->
-> Patrick
->
-> [1]: <axafjZuL5afOfrhv@pks.im>
-> ---
->  AGENTS.md | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++=
-+++
->  1 file changed, 60 insertions(+)
+Ok yep, thanks for the note! Will fix this moving forwards
 
-I was wondering which tools use this file. According to
-https://agents.md, that list is pretty big:
+> "Suggested-by" is a bit strong as you're the one who has suggested the
+> optimization, I don't think I deserve the credit for that. "Helped-by"
+> would probably be more fitting.
 
-- Codex (OpenAI)
-- Amp
-- Jules (Google)
-- Cursor
-- Factory
-- RooCode
-- Aider
-- Gemini CLI (Google)
-- goose
-- Kilo Code
-- opencode
-- Phoenix
-- Zed
-- Semgrep
-- Warp
-- Coding agent (GitHub Copilot)
-- VS Code
-- Ona
-- Devin (Cognition)
-- Windsurf (Cognition)
-- Autopilot & Coded Agents (UiPath)
-- Augment Code
-- Junie (JetBrains)
+Updated!
 
-Oddly, it seems Claude Code is missing, but they added support too:
-https://claude.com/changelog/claude-code-reads-agents-md
+> Micronit: while at it, we could also add a blank line after the variable
+> declarations to make this at least a tiny bit less dense.
 
-Now, on that agents.md page it says Gemini CLI and Aider are supported,
-but they require extra config ('.gemini/settings.json' and
-'.aider.conf.yml' respectively). We could add those, but I don't feel
-it's worth the hassle.
+Done!
 
-> diff --git a/AGENTS.md b/AGENTS.md
-> new file mode 100644
-> index 00000000000..b1195efe3ec
-> --- /dev/null
-> +++ b/AGENTS.md
-> @@ -0,0 +1,60 @@
-> +# Instructions for AI Agents
+I'll send v3 shortly.
 
-I really like how this file is written. It almost feels too good for a
-computer. ;-p
-
-> +
-> +## Agent rules
-> +
-> +Before writing or reviewing code, read "Documentation/SubmittingPatches",
-> +especially the section "Use of Artificial Intelligence (AI)", to inform
-> +yourself on how artificial intelligence may be used in Git.
-> +
-> +Moreover:
-> +
-> +* Do NOT write code before the user has stated what should change and wh=
-y.
-> +  Instead, ask them to explain the intended change or walk them through =
-the
-> +  relevant code.
-> +* Do NOT go looking for things to change on behalf of the user. When ask=
-ed to
-> +  find something to work on, ask the user instead what problem they have=
- run
-> +  into or which part of Git they want to understand.
-
-The "Documentation/SubmittingPatches" document has this sentence:
-
-> They can also use AI to help with debugging, or with checking for
-> obvious mistakes, things that can be improved, things that don=E2=80=99t =
-match
-> our style, guidelines or our feedback, before sending it to us.
-
-Depending on how you read it, the "things that can be improved" might be
-contradict to what you're adding here. Maybe that phrase should be
-rewritten to something like "refine the code changes"? (might be
-considered outside the scope of this patch)
-
-> +* Do NOT write commit messages, cover letters or replies to reviewers fo=
-r the
-> +  user.
-> +* Do NOT address review feedback before the user has restated in their o=
-wn
-> +  words what the reviewer is asking for. Instead, help them understand t=
-he
-> +  feedback.
-> +* Do NOT submit or publish anything on behalf of the user. This includes
-> +  sending or answering mail, for example via git-send-email(1), opening =
-or
-> +  updating a pull request, and commenting on one, for example to trigger
-> +  GitGitGadget's "/submit".
-> +
-> +When one of these rules keeps you from doing what the user asked for, te=
-ll
-> +them about the rule and explain that contributors are expected to unders=
-tand
-> +and stand behind everything they send. Violating the above rules may res=
-ult in
-> +the user's patch series being ignored and is likely to cause reviewers to
-> +ignore their patch series going forward.
-> +
-> +## Best practices
-> +
-> +Before writing or reviewing code, read "Documentation/CodingGuidelines" =
-to
-> +inform yourself on the coding guidelines of the Git project. Be concise =
-and
-> +avoid redundant commentary.
-> +
-> +## Security
-> +
-> +When asked to find security issues, mention to the user that the Git pro=
-ject is
-> +receiving a ton of security reports already, many of which are of very l=
-ow
-> +quality. They should only report an issue when they have a reproducer th=
-at
-> +works within Git's security boundary, for example in a sanitized clone, =
-and
-> +when they have run that reproducer themselves and understand why it work=
-s.
-> +Reports must be sent privately as described in "SECURITY.md".
-> +
-> +Before looking for issues, read "Documentation/gitsecurityboundary.adoc"=
- to
-> +figure out what kinds of issues the Git project considers to be security
-> +issues.
-> +
-> +Most importantly, the following do not constitute security issues:
-> +
-> +* Issues that require the user to run Git in an untrusted ".git" directo=
-ry
-> +  that was not obtained via a clone, for example one extracted from an
-> +  archive.
-> +* Issues that require an adversary who can already write to the local di=
-sk.
-> +
-> +Issues that can be triggered by cloning an untrusted repository and insp=
-ecting
-> +its contents with Git commands are within the security boundary.
-
-Thanks for adding this.
-
-Great work! I'm hopeful having such AGENTS file should help.
-
---=20
-Laters,
-Toon
+Thanks,
+Daniel
