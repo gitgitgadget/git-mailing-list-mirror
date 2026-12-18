@@ -1,94 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582510;
-	b=rW54WO56WgXVt75OA+pqtIfIPVxooD1YiZaXrm1ZCXwmOUlZ7waj4dLqsj2hFcEQl4Io
-	 OQicMO52nncqL9W3m+p4N7O8tFx56yH2x7ro/nsCJkp/QIicCxHbNE7+AG5IzGPttTHOz
-	 wIrydr6vbVvD1hm5iEw7LO66l35pZ/gk51pyOoCBpNs2bvjzrWJCBY4LuxlxaMkGhOdcI
-	 urVjilEVZ5YyFizcP4OG6lYfXBl9x/YXYh6yKexUtxg/rDJ0ZmcT+UNiroKPAkCQONp+N
-	 aM4H7XN0IC2ndAt3L4SjBGzEDZ8dWr6tWJl/aAXHZYDeStobWVNgbolxrlW3tCxPGbg==
+	t=1797582856;
+	b=UcQvX6//a4TOQMN+WeD58Gfky8qSgLKlQFgpjIgCNVNEFuHQiL/KVU08KxyUh1SXf+gd
+	 mq/E1IC1u3tkOzFCdHgZfIPfJt7ZvbbmzfW47SeJR0YWvI1fypbSPWxhK/YUSTgznR0NE
+	 A4Ez65wfgr8ZdixmkARpHJ1GRCvKU2okDLchFuOJdsGinfa3ekSm5227u3Q3hahMzkkiP
+	 GcqL2DaADm/cy5NFDYCtJwP0tPFSRboXFxGEHaVZMfB7QktPC6ixw5xg5/fV8FEVM+gXf
+	 N4LzHrucofHhMhnWjgUYWS29caG7N6EwzpgeWXo2m0S4YeDynrH1eCA20W4BbxmLKUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=XtMxWBC+0I5WgM5hG61h4tKJMKcxgSVRqFgIcl1BJqo=;
-	b=dMNOWM0KnrfzD3VcB5PT74hbVJV/yhcWSO2BEY696B8Q9bQzsYFMNHyehT7KWNwVq4zg
-	 6xWEupOkd1NhgU35grZv8pUFTUnh3WD93k+ztuBAVrINnuDHhgPu7apfhcbf4XJU+K2Hq
-	 0KRzh2MZDeMk7MAwNswy66Bbw2uy29tkMTneGcCLF8Oc3QawH0YsOZQcWs9j673+6j9Fd
-	 OT5T3d+ZBPgTMhQUNyeZnlN8nI7zvUoNPxhlZpA9zdGYVw++yKblio8i93IAfOg6yakjX
-	 yot8OHUgn2aIj6oiAf6tm0ChyvBckZBX7I1s/QV5mzqBiPQC6JWnMdy9HgkZnZvCD3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582856;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer;
+	bh=KIOERpUOgTOmngJt0NCdafzk3JigHSNssZ3D+6n1yKc=;
+	b=lq49Ra4gLhzuhtI9kiqsLUX3iLedhk9uamNxFl8C6jRJ55B4V3RFRd5shKh6EgwPVikX
+	 fodxI92o9npSVdjbKE0o47IL+599l2k2bEUULptolfttWdyb0YL8vOWQn6jL9eYrepKmv
+	 EckVu7jT+VcU5Jle2GD1OVXXfhqQjUe7YpZf5ydRYY79skaSN3AVKXOvr8t4xoLBj4J9F
+	 ZgGOF/o5osHB6fMNFn0mh+O8ty0vlKKx6F/3wvxtTE8eHWNQR+FUQd2mJd+hUi/9T1Zn2
+	 /VlY4x5jcr7bL4twboCr3o7LPMMJ+NigFY9m2nKKtQKd7xyoY/UD1wBXAu/M8r5nZ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eOIUt2pS;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=bbb+SBmm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=loCv1MYC;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B100B606A32E
-	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B100B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48BA606A32F
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 08:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A48BA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eOIUt2pS
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so307044a12.0
-        for <git@vger.kernel.org>; Fri, 18 Dec 2026 00:28:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582509; x=1798187309; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XtMxWBC+0I5WgM5hG61h4tKJMKcxgSVRqFgIcl1BJqo=;
-        b=eOIUt2pSB35hzHBvlZlqv6Xp0Dt9Thc3XccRbTMNI72xEs/j4+qecCGQNQvLBvq1+e
-         Hc5dQxPA4T29EnZ0WG5PKASpnOtkIm3+cPLg3PTdWCmjXBHbbTKO0+49Yq3/DinJl3Bj
-         PB+VNXNLG06mzagzyUA/1wtpAjDfKd4SUQ2A2RPlRji9jpd/JqWlkkHb1+g2aR9lnIKG
-         AneVyN9p77pRF73AOb9edNpF7dfLD65TP9AZ6Y8dVurdHMYpQz8+brxxOn77oW6UtmMM
-         rEP9iJRV9Y80hYEfjFmrxOQzHDLkJZmaONdMF3V/Ws2QZ6EnTbLJOwEX/Obr0uO2u2H6
-         +SJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582509; x=1798187309;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XtMxWBC+0I5WgM5hG61h4tKJMKcxgSVRqFgIcl1BJqo=;
-        b=hn+TgFFJViIlu036XZRTXBwGDctG7DD14TcGVfMVP+utPXnIUWlVCTuPsE/Rl30+6P
-         U9wbjTxovXWrvKJOBymzA4F/Et8ZSLdbseV7kW6GdU9Ovv2AU2Vb4qFpuxQcc8u9UkIC
-         pIs/adkdg5Q3x9BbPZQpBIJAbTZMXl6iZ3ETuJhYH0noHHYJ7mTiP+BwE2vMl/6oPkBP
-         9aLqdRdXz0AAmtCV9BR4J6ybQmHlJDfBS9ISPC72t66/tb1BFSI84raGwbcb/DjtXEKv
-         EYLeC2Ecwh9oeNd1KdHhPRJ4eaZWS0+/Pc6RhvJSK4ACPHkpPIfV61x+Xcpk0fsw+pEd
-         uG6Q==
-X-Gm-Message-State: AB4q+uExAfnXOQxDiOvJIUnzShy2xnYLyhdHMd44JmM4elWmr11Qob/J
-	mrFGDV7EQcHamzBq4iTIgbqmA1cCBF+M5JNlLoIIQmT+Eu9wjT/9PDfifeaxvw==
-X-Gm-Gg: AZFdTZeJrIRTPhlpEInRpk5K1tHiR83WfN7foevXIj1ZCytRSqPazFjxWBC3IUWCsDy
-	aiPiXsUML5KwGALCUKxhkH977OzQ7eaV+/zhdbDdO+GwKmrA3tzzeHfkuAudIoR2l1ySs3g+bio
-	FLgOLwH7JbR/9Q48CELyhg/+Tu/UAwsr48gQ7L0fK1ZMNhqG9LnJL6y2S8OG52YHXN2baGa/jyF
-	J8mCKa/kH2y6ffF4X9XQVKQfThGDfYaPPjqSY1HjvPstvl002F+2S7/zIOgxDGP4n5xcj2cbyCh
-	vJZChC03cvNCUHBGaDa6AwW90pMcE6cbRb45IdZoUj492Nt269kXlX4nh+JVhpw+3+vgLdyWOyy
-	NYkewIw9ovVkAR1Wo53O3FUoPzbnU95Feb47WdBgQaKPahG1/87JsLK7imNwmzNCcEXDIe88GtB
-	NcXIjDw5miVHKMIj+YkLaGveHhsOybNvBIXazoOCwEmSs1GZnCCf9VX4bYohf2mVPg5kiogdebr
-	njxSqrL9ETjof8snr24zvPGYIvAF7kbEJ8jHMmxPWGQhrv7d0D2OO77JqBXgDstxjZ2s5ZfQ8EC
-	JoGNa9mwdBR+l0QmR14aUFVuEvF8SdHhnMTw3mB4NgdiSDjQIi/v5VWplQQwqvr8vvYIqGAKbdE
-	zbo6c4kHlFRsebpsIFOf1yNVv7iipEOk=
-X-Received: by 2002:a17:90b:2fcd:b0:3b8:b72a:f171 with SMTP id 98e67ed59e1d1-3b97012e1damr2531291a91.16.1797582508859;
-        Fri, 18 Dec 2026 00:28:28 -0800 (PST)
-Received: from [127.0.0.1] (ec2-3-42-157-139.us-west-2.compute.amazonaws.com. [3.42.157.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm20224820a91.17.2026.12.18.00.28.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:28:28 -0800 (PST)
-Message-Id: <1a34c7fe8e02e19ddf6470b71be00b83a3f4456a.1797582504.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2429.v2.git.git.1797582504.gitgitgadget@gmail.com>
-References: <pull.2429.git.git.1795632934.gitgitgadget@gmail.com>
-	<pull.2429.v2.git.git.1797582504.gitgitgadget@gmail.com>
-From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 18 Dec 2026 08:28:24 +0000
-Subject: [PATCH v2 3/3] remote: reject invalid branch names in add -m
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=bbb+SBmm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=loCv1MYC
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id DC44AEC0278
+	for <git@vger.kernel.org>; Fri, 18 Dec 2026 03:34:14 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 03:34:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797582854;
+	 x=1797669254; bh=KIOERpUOgTOmngJt0NCdafzk3JigHSNssZ3D+6n1yKc=; b=
+	bbb+SBmmFGlAqekYEGwPjSR3s8K+VUZN7HfV7yYpNg3EKJhwzNun9TclOh5D03Rh
+	8YvghTSyCofdsqK9/YfIZRkvHM4/4JwZUJmYLLETLdm5iJ9J6C1iYMnnWpXIRg29
+	AFuFxSpQXjVj08aOexvKysFIwXQEv31SFqC2lj0F1ShkL4XWJDtgQ3Qjl0i8p2N8
+	149zy5g5Hq8D3+W4j6ms3tNa3bhIn8vEKnTNYXzlEqez1E6L5nCEG3k4IlewFaxs
+	0fYjZhGp1c1OgsC7fiHcDviXkH5y0XzmqnLG8AiU+znQjTZ8hz2WSyYqsRGuuFMr
+	wMlKKItNsAqaNuBI5EcNYA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582854; x=
+	1797669254; bh=KIOERpUOgTOmngJt0NCdafzk3JigHSNssZ3D+6n1yKc=; b=l
+	oCv1MYC/z67fyyE3mE6JsPsiCzumzy7Q5a7JTjLUUlu9vYGC6zBwbT/KE0W0wRMp
+	hqHVL+VNR0qDxiPdJW/Xxrv/wi25BFRAVjAWk2pOj5mkc7oRdm201XZvcoU4oTMU
+	FST8rR2dUR5TzNWci4l0mtXsLkSki+vUiBJ1Z8argy1Xc/hXBnnWJOhhFFjMXqZb
+	biOILN+2PBY7sKkUGW8nO3Tv4mqKbxM+8KW1IW0VxhlkGcIk+GjExQk/yZWT/+H7
+	pl954ik2aeRYljAvXcitb1BvI3KDhrumUI9DdLc1YzGHOrjFvv49czgpXKqlyOwr
+	h0ndcdHxN7ProFfrnKmDg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797582854; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:BsjRWJcr4bmzxg4hUStc6pYPAd3KgW7OM7GLNajDeD4ds9o
+	jR84JoaURotzb0spJoMAFAdFOgZGYPl+Nhu0WEMsqPm4ZGqX+TiVBkR9nCsnlUGy
+	0QZbrItNPfRvu739LzO9E35gMHadjqaT/d35IMevMuy+0JRMNntTUgEFAOWD9evr
+	Q3eMZQvr28+2aASg5m50P7sW1y4uAb64Mwkob7XYzpJAx2h+szl+IkJmgMdx5xP2
+	9vnPG9dUmhw8nXTLiPwHNlGVyXQYStMEWXlv7DfA7hNuRHyAqLs3QnHxJmFkhnbm
+	yBzIBbfrsYIsIgO4h78qOz9AC8GV4PZandFLCMQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:7tp8IUbOOF86IFhrJ/Lxz9X0UNMSyY1ImmY5ZrPhRnc=:E9Qw2QBv8EZ1wfYPmXpxegwZN0uQ5XzTxbRAxcN425E=;
+X-ME-Sender: <xms:BvAka9uEo6mGkF7ZSdm-y1EUnQvXeLfK7yh3y6yueuc809gqbVmt_A>
+    <xme:BvAka9cTD-sRH1q8jD9l0nnN8ErVpW9wm4_sIaDDGgtaNCh2-tuzh5SGqNcHxgw6t
+    WDN0EBb4a1XjTUf5lw-lwGII3vZzRfDrgTiQRCzr-Z09EaYgcnObTcX>
+X-ME-Received: <xmr:BvAka1yqXMva6LP_lusMvIDWdeaz6q_8fbdX4z_pK4VLjHsCFXOlish92i9uABAbbRrthQ>
+X-ME-Proxy-Cause: dmFkZTGj8ZHeGfMzftEdTNxDkRPXo9a7mXfbwFQjChLoq0bbCXR+qTmRdqoGg4ji01icF5
+    aP10wzKjslw4uuWSn++2KDdr2MBxtaU3la+5km4ad+Fz2G9qN5HB3lCqGh+5i1xDJdMWsE
+    DwAoqdzZH7Rke5EtcWxHPtDENpf9TT7PmnezD4PEd95BdjuFLg5AiTQsl4V6hzoN1rV4HH
+    dRidNpp86+uOV0ZnV+MnqL+PMlp9EXWiYD2cvsCxisMGngYBwGliI81rmenEmVgZuYciTo
+    XbSGbiYWerwXocUwIb3ITmG/9nrPIRqua0Ckojk/pDhuLBmFTnggxdRyU0NYgINdq+9+D+
+    6b//Vc+JDP0hq1xY40lVy5GruVTgZAG2NB3cbyDhGbO9a8uaeeSNQBD5A5A2FHUoRI01QE
+    3Ez2CqU+gySt2vf78/RO/zP3dzC7juu/tu8DG6ZglcCmb6l9NXL0p2Ti6oTHhQyzQZLKRA
+    wOhdSX5PyscqMYfHjEtloGlZ+VKsYPDj4NdTNSXqmzZrA4knDLpO3b0hAaA5+1rekzvNg5
+    lOyqYXqi623sxgAu9KmBlGZj9Oitw3FYcDuXGPqR7PniGNhb53T2muba5Q4bI38lHk3wlF
+    wRfFCzNcKIgu/2hugnWXUgiYncDR8AqThcHHZ6HfkhoUrcYAoNj4V/ZwmFSw
+X-ME-Proxy: <xmx:BvAkazE_c4W63h2HG_PHRu9TetovU4JjElricALJpv3Ejj-Mmbsu-A>
+    <xmx:BvAka5wjRckw2pKERnZlS3Jg8XSn_E8-BcgWg7S2VLqTEqUIiU4vzw>
+    <xmx:BvAka0uf1Dp9X56hcvnnNeHiiSfYNnY2d8-qmxjyzh6LGnvmYZLYPA>
+    <xmx:BvAka21ItH6NvJ2fW6HGT3QGoV_3fcd1hlZp5fhKaeuj3H1aRx6rUw>
+    <xmx:BvAka2ACH3hPlwfom6VKBAuw9m6Voo5xRdcwOJK_GE5f2OUStJCIBoAx>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 03:34:13 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id f93be829 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Fri, 18 Dec 2026 08:34:12 +0000 (UTC)
+From: Patrick Steinhardt <ps@pks.im>
+Subject: [PATCH v3 0/7] packfile: some lifecycle improvements
+Date: Fri, 18 Dec 2026 09:34:02 +0100
+Message-Id: <20261218-pks-packfile-global-statistics-v3-0-73a9df1f9d33@pks.im>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,73 +122,126 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr2K6toYpoODKexgXbRlgBIG0tdEQ7
+ m6LiS51M8lP/n9vZmbREFp23MzMoCdL4xBCut0w3cqhQU5VyEwkYg8gEj51lk9SdzX1yJt+VLL
+ n1klH1pG2vBSyVFgeJEDNAmQyWNNjFZwv72zv6oraRWpstGE5muf6gYfY+1vmgSccgk8VqYIsr
+ 09hsKMbiyYvvqxwfrJEYClVKMykzHNRfVjLsrwAomfvficBAAA=
+X-Change-ID: 20261120-pks-packfile-global-statistics-92a9be97a11f
+In-Reply-To: <20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im>
+References: <20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im>
 To: git@vger.kernel.org
-Cc: Harald Nordgren <haraldnordgren@gmail.com>,
-    Harald Nordgren <haraldnordgren@gmail.com>
+Cc: Junio C Hamano <gitster@pobox.com>, Toon Claes <toon@iotcl.com>, 
+ "brian m. carlson" <sandals@crustytoothpaste.net>
+X-Mailer: b4 0.15.2
 
-From: Harald Nordgren <haraldnordgren@gmail.com>
+Hi,
 
-"git remote add -m <branch>" does not check <branch>. It creates the
-remote, fetches from it when -f is given, and then points
-refs/remotes/<name>/HEAD at whatever was named. With a name that is
-not a valid ref, such as @{u}, the command reports success and leaves
-a symbolic ref that can never resolve. With "-m HEAD" the symbolic
-ref points at itself. In both cases every later "git fetch <name>"
-reports "cannot lock ref 'refs/remotes/<name>/HEAD'".
+this small patch series polishes our lifecycle handling of packfiles a
+bit. The original motivation of this patch series is really only the
+last patch, which fixes how we handle process-wide limitations. But I
+took the chance to also polish this subsystem a bit, as a lot of its
+parts feel rather dated nowadays.
 
-Check the name up front and refuse HEAD, so that the command fails
-before any remote is created.
+There's a minor semantic merge conflict with "seen" that can be sovled
+like this:
 
-Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+diff --git a/odb/source-packed.c b/odb/source-packed.c
+index 77f8227ae52..e24f6cc7ef9 100644
+--- a/odb/source-packed.c
++++ b/odb/source-packed.c
+@@ -898,7 +898,7 @@ static int odb_source_packed_map_oid(struct odb_source *source,
+ 						       &hash_algos[src->algo] :
+ 						       repo->hash_algo;
+ 
+-		if (open_pack_index(p) || !p->num_objects)
++		if (packfile_open_index(p) || !p->num_objects)
+ 			continue;
+ 		/* Only v3 indices store object IDs in both algorithms. */
+ 		if (p->index_version < 3)
+
+Changes in v3:
+  - Address some commit message nits.
+  - Link to v2: https://patch.msgid.link/20261202-pks-packfile-global-statistics-v2-0-bb8be4aa552d@pks.im
+
+Changes in v2:
+  - The usual commit message tweaks
+  - Drop a useless forward declaration.
+  - Add another patch that fixes accounting of open file descriptors
+    when fstat(3p) fails.
+  - Make `packfile_free()` NULL-safe.
+  - Rename `unuse_one_window()` and `close_one_pack()` to
+    `unuse_lru_window()` and `close_lru_pack()`.
+  - Link to v1: https://patch.msgid.link/20261120-pks-packfile-global-statistics-v1-0-19beb83b145f@pks.im
+
+Thanks!
+
+Patrick
+
 ---
- builtin/remote.c  |  9 +++++++++
- t/t5505-remote.sh | 14 ++++++++++++++
- 2 files changed, 23 insertions(+)
+Patrick Steinhardt (7):
+      builtin/fast-import: stop reporting packfile statistics
+      packfile: rename lifecycle functions
+      packfile: inline `open_packed_git_1()`
+      packfile: fix open file descriptor counter when fstat(3p) fails
+      packfile: introduce function to free a packfile
+      packfile: maintain process-wide limits globally
+      packfile: skip closing packs marked as do-not-close
 
-diff --git a/builtin/remote.c b/builtin/remote.c
-index 7cc478dde8..620227049b 100644
---- a/builtin/remote.c
-+++ b/builtin/remote.c
-@@ -226,6 +226,15 @@ static int add(int argc, const char **argv, const char *prefix,
- 		die(_("specifying branches to track makes sense only with fetch mirrors"));
- 	for (size_t i = 0; i < track.nr; i++)
- 		validate_tracked_branchname(track.items[i].string, mirror);
-+	if (master) {
-+		struct strbuf ref = STRBUF_INIT;
-+
-+		strbuf_addf(&ref, "refs/heads/%s", master);
-+		if (!strcmp(master, "HEAD") ||
-+		    check_refname_format(ref.buf, 0))
-+			die(_("'%s' is not a valid branch name"), master);
-+		strbuf_release(&ref);
-+	}
- 
- 	name = argv[0];
- 	url = argv[1];
-diff --git a/t/t5505-remote.sh b/t/t5505-remote.sh
-index 2bd8709cb8..6abed1ddf0 100755
---- a/t/t5505-remote.sh
-+++ b/t/t5505-remote.sh
-@@ -280,6 +280,20 @@ test_expect_success 'add -t with an invalid branch name' '
- 	test_must_fail git config get remote.badtrack.url
- '
- 
-+test_expect_success 'add -m with an invalid branch name' '
-+	echo "fatal: '\''@{u}'\'' is not a valid branch name" >expect &&
-+	test_must_fail git remote add -m "@{u}" badmaster bar 2>actual &&
-+	test_cmp expect actual &&
-+	test_must_fail git config get remote.badmaster.url
-+'
-+
-+test_expect_success 'add -m with HEAD as the branch name' '
-+	echo "fatal: '\''HEAD'\'' is not a valid branch name" >expect &&
-+	test_must_fail git remote add -m HEAD badmaster bar 2>actual &&
-+	test_cmp expect actual &&
-+	test_must_fail git config get remote.badmaster.url
-+'
-+
- test_expect_success 'without subcommand' '
- 	echo origin >expect &&
- 	git -C test remote >actual &&
--- 
-gitgitgadget
+ Documentation/git-fast-import.adoc |   5 +-
+ builtin/count-objects.c            |   2 +-
+ builtin/fast-import.c              |  10 +-
+ builtin/index-pack.c               |  16 +--
+ builtin/pack-objects.c             |   2 +-
+ builtin/pack-redundant.c           |   2 +-
+ commit-graph.c                     |  12 +-
+ connected.c                        |   9 +-
+ http-push.c                        |   2 +-
+ http-walker.c                      |   8 +-
+ http.c                             |   4 +-
+ midx-write.c                       |  22 ++--
+ midx.c                             |   6 +-
+ odb/source-packed.c                |  14 +--
+ pack-check.c                       |   2 +-
+ pack-mtimes.c                      |   2 +-
+ pack-revindex.c                    |   4 +-
+ packfile.c                         | 240 ++++++++++++++++++-------------------
+ packfile.h                         |  28 ++---
+ repack-geometry.c                  |   2 +-
+ repack-midx.c                      |   2 +-
+ t/helper/test-bitmap.c             |   2 +-
+ 22 files changed, 186 insertions(+), 210 deletions(-)
+
+Range-diff versus v2:
+
+1:  e7832dda77f = 1:  8508d1bad5a builtin/fast-import: stop reporting packfile statistics
+2:  43ecb48e716 = 2:  612b8767f33 packfile: rename lifecycle functions
+3:  5dcddc10f1b = 3:  d9909bffcd5 packfile: inline `open_packed_git_1()`
+4:  b69cb8d6fc3 ! 4:  7103792f0bf packfile: fix open file descriptor counter when fstat(3p) fails
+    @@ Metadata
+      ## Commit message ##
+         packfile: fix open file descriptor counter when fstat(3p) fails
+     
+    -    We keep a counter file descriptors held open for packfiles so that we
+    +    We keep a counter of file descriptors held open for packfiles so that we
+         can close packfiles when we are at the verge of exceeding the maximum
+         number of open file descriptors.
+     
+5:  030a5fdc0b1 = 5:  be22bd2781a packfile: introduce function to free a packfile
+6:  613f15ad8c7 = 6:  9fdc22ce5ec packfile: maintain process-wide limits globally
+7:  c78a66f9757 ! 7:  1d44c02dfd5 packfile: skip closing packs marked as do-not-close
+    @@ Commit message
+         completely ignore the `do_not_close` bit. That bit is only set by
+         git-fast-import(1), and as that command allocates its packs manually it
+         wouldn't add those packs to the list of all packfiles, and consequently
+    -    we won't ever try to close such a packfile via `close_one_pack()`. But
+    +    we won't ever try to close such a packfile via `close_lru_pack()`. But
+         that feels like coincidence rather than proper design, and the result is
+         rather fragile.
+     
+
+---
+base-commit: f7de81456940dd6f3274e461149bba12965de609
+change-id: 20261120-pks-packfile-global-statistics-92a9be97a11f
+
