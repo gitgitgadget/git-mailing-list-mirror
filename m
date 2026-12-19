@@ -1,88 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797709851;
-	b=FVGhzW21BCxQf30rth5MwzoZ6j15FbKPU8H2JBaKb2PX7OrmvMY1reva3Ms4uxN/svhT
-	 KnKX3R6zFj3a+BN4ppe7/dB8yRBPMqbam6pzPR5PFNkhzPTpmqhk0oPhDFIdwZE0o5kH1
-	 CeougqEajbdTajU0ajda8gN/tfJcEJfN920EoKJ29tpv1jey1QKweqOID7iZuT8zs84vD
-	 QO0AqoxIFydem8ZOWQwDlOCcJav2njzPjVvcSDBu5YYrulDT9rpIkJnZXs1TqV5k1BE1S
-	 MQa/wdD2PXt8lAZ16gnf3veaQEwp6k4SpguGsvTf429lfpt+08BDi0YukFsaMOXT86Q==
+	t=1797712797;
+	b=Xmr+aNPf0va9MprwsyBmdqcQonwEdtX5Fcc5kxIgfP5gVx0jDGg3nknwMk0jyBQGA+WD
+	 IwG6uhLRn0NcfLk2b7Ua4dudIFAcJa5wRdJGI/Fvrl/9XkIeYlgpVWh6QZn3Ocn2MIkHd
+	 c7HJOagAExBpwcJxRcdF3HoaKWUHT0VYxjUeEyDMQ4fK0UkrJR4FZMiedotri/JqKpiSX
+	 aGszZNGznWpcNUiQzwfIIwjSpmFU0CAk/wsgIw5/v6cgAxX+tttJvUJJhQlH7PFNQv0OO
+	 d1obI1o9HwuybhT35WJ8ttvpdNBs6r+Bu4VSOZk8ssTgWwChNlpnbLp01xJUVyinnCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797709851;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=d45gJcbhVuqB8pD88CXoM6gbU2uBG1zVooMUh+WnlsE=;
-	b=Q1S/nH5UppCHXv57fjKE9f12is1pnUeB/LQNCOp9PUxXFzroAQXeqk0d3sFcDLfcjzV3
-	 FndPdvkvEO6dOZzYoNcMsKDHW7nQIwDZsckHgMRF3CO1clELGoqjUnIiMITc61E1pt14b
-	 PrmRNloUnC6MD72FfwOh9PEyjmka3YRTq89bohZo/Vn1pHt6TSbptQflcvckcsdq7/imu
-	 b98NZ7sMNmMmzPW61wHGK7WwlF/xx4B117cAJivwZHfhHIKN8SSeD341m78PiJGoRiffm
-	 LV82WiSBlM3Bt0XjJMeinvrD75mUMT1uE+foPdYD3hSSErlt07R5mvSSB3aeS2cb1CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712797;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=vo65vsC7p62/BGQEFk/9RzJG7tVasYQJ1ZAGLoaqANo=;
+	b=bPHd0r6Iy79E9/dfqAWajy6tlG0D+Jbq6HbMmZ96ibRtkyEu7/E+czvcOYx4BEoFbew/
+	 JrOrZhgOqJbX1yFU5HMpA8z0cNRUGjxmMI4Z4tF/RzFeGubbDjSM6LoxW/aAq/hWoASaG
+	 wwk/A7xNdJIVbBGm2nrf9eeBn24Y+/DjWt/YgMylBmgYHwyWZ4r0+2i9I/o7LlvjHt1pu
+	 w4OjmP5deMiMx+JDQOkEyr9pWVyQgBF7MIuEaHqvOuBVWDgPHbsFPjmDbI5i0IQlNnEXM
+	 4LHGJCGCYjL9hb1KLAue058fQ4hAXrLQ9P+AQeqi1c2ww0EPN+3/L/qyJF0X5H7ogag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA1yx03S;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ex0hK+Y5;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YYfSCVfl;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1875F606A32F
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 19:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1875F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F483606A32F
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F483606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA1yx03S
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f22973cad1so1029124b3a.2
-        for <git@vger.kernel.org>; Sat, 19 Dec 2026 11:50:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797709850; x=1798314650; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d45gJcbhVuqB8pD88CXoM6gbU2uBG1zVooMUh+WnlsE=;
-        b=HA1yx03S4wVA26/MfPlFWPG8dKhrkQYf5/pOZ8erKMWu/gyg0PsiSHiqpEAfNcQdQD
-         WEtMjqK8Or+xRMAvl6sozPfqYdQYx0eLD3FY1YP8kbw7kimZLJr0W0UFVjiUG16Mp8UN
-         xtwA1y7eUGKvi/Uw4w1JhzTlNMSpE0t7XQFTIJwbRSOGfMZTdQHOjAf11uXux36Duamy
-         KNEjbQ0IZ4I6TNJUwm44YqF6qX3NNJxKPKMvwHyyyMIMLkIB9/27m9912jHArAUlYPOJ
-         7nTalWlnZj3mL+Oq/9Ewvz3tFNJCMUULhxM5B6KCSTRmzJ0+OVgA05tSOvUb4qpa1yBL
-         avig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797709850; x=1798314650;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d45gJcbhVuqB8pD88CXoM6gbU2uBG1zVooMUh+WnlsE=;
-        b=anFvkOH4dRye2ToVEvTmAJf3KcSyPIKM1LyEj1Pzrv2YJ270HhUsTC+3gORdtCL9Nr
-         3XsMpsc8pRVnp3NEeiod0lcS08uoCCZD57EdBoMSOdIvomyKx3xNBUJKkLtV4vcV2Sxj
-         16kdxtIo0dNZ1nKJpHQjPc+ro1wmevrF0uSeVYwY6aZBikW1A7+AChXnyZtM7WGQFzSr
-         KbYGLuTO9siza8+vlBChgWPs7XZIkpYpWjPPh1XEYyzniSmHO8F+4q9OenaAbl7R/Qur
-         ZNHDnmR7mTWvVFt3lf0z0vjxKV6Tt1FI9WQp/zxz+WgNJe/+wyU0EOs2B6mDmfo9WZsD
-         lGkA==
-X-Gm-Message-State: AB4q+uGBnwywc8rHBQstq8hWHWV1orLEUGlkqba69oEo9kU4QCZgBq6q
-	NZl5shKwtT9ueKEaLTLK/LOo+ZNchf/pjCRqC2lFMRo6cZf9vFhCREXdDrGGvA==
-X-Gm-Gg: AZFdTZeL+2mKSLX6dHBQPotKHYfGM0SG5jBBCeSOLY7LbPV65JOZGlew1dB1xdZ+6H0
-	vljhauBLtiQ3+3QzaerHypP3PhPm83VL2wCD61po43v21LzT2FftdEAkNXKgVBlb0waWDXLAZoE
-	1l8EXWqSodQTExUqVLGD1mwawk+mSZOtHaMiyVmTXvrl0V540R6DpZz0f0s5Pp1uhQ/O4gKSXkr
-	g6nk5hu0IOQCUtfU/VgmMjslO/ZE6VWVm0VDd0XBa5G5Faz1GFY0cMbkwl4h5dNGidSM0bD42cF
-	T3OmX0xvcLep5QKMT3SSZ422D+a/2SSspyPx4aLnAyToOhZ2xzA0Pulf2Cw+/LwcITk8dRnR0Oh
-	CC2gcqSwX3ePurMxWf7RsVwfOlDVA2TdNQ5ittS/CP8f/63dVVUgETknDY3Oi+hyH/2uXwUPPUO
-	M5UTreu9UsO3LZDP3a2lgMIHo5BQh2KIIxv7mJ/K7M58BJGls9uMhCK2NfihG+SwK0BwNdxehWH
-	k7UMGz654yNTysz9zM4I065E7ymcAoCfU+vZqNWWAMwELdAY6eM23eaN0wPBANETXg/C3wYNBet
-	QX7J2SwcdBux5AgDV8O5NMNIJucVv25Wu6dnW08x36dUame46YzlaULugPw9sb4K0N0cKXtd3fB
-	8fdmgCSknWfsi
-X-Received: by 2002:aa7:8881:0:b0:8e1:af82:d3c4 with SMTP id d2e1a72fcca58-8f2460d5907mr1819407b3a.21.1797709849806;
-        Sat, 19 Dec 2026 11:50:49 -0800 (PST)
-Received: from fedora ([2409:40c2:1230:f1f4:25be:db37:b9e5:7bdf])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm1829366b3a.37.2026.12.19.11.50.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:50:49 -0800 (PST)
-From: Ritesh Pandit <riteshpandit1708@gmail.com>
-To: git@vger.kernel.org
-Cc: Ritesh Pandit <riteshpandit1708@gmail.com>
-Subject: [Newcomer PATCH] t6137: avoid suppressing git's exit code
-Date: Sun, 20 Dec 2026 01:20:14 +0530
-Message-ID: <20261219195014.13676-1-riteshpandit1708@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ex0hK+Y5;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YYfSCVfl
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 22B8B1400236
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 15:39:56 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Sat, 19 Dec 2026 15:39:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797712796; x=1797799196; bh=vo65vsC7p6
+	2/BGQEFk/9RzJG7tVasYQJ1ZAGLoaqANo=; b=ex0hK+Y5itrwPhGhq6+Rul0yVY
+	VK9lOLJz0k0nBivAl4vnVQjfbJC3Ag1FOrT0NJ/2TbkLBx8EDpXOzHIuMhdZALFD
+	5gxglq5ZgxasidepqwfdsthvauYvFQARajrTacENmr/5Ro/cSp/MMI3RqqZGfUWj
+	4n2S2KvfJ9fZwmF721dOoLVfx+zncCfmJgIDa+6jaedlA7T9QNJnEC3rGkUDd8q5
+	m7hqB9LNdFIKabE0YPUJ960PCGsPzyk3eVJb9oM1C609mWup1vTUNHOHYk/1zkk5
+	fds6uPbRSG2GtT17zsMpqNQwNK/qn7eN4Poc3FYUMHQQ+JyDqaOvBE4R8ClQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797712796; x=1797799196; bh=vo65vsC7p62/BGQEFk/9RzJG7tVasYQJ1ZA
+	GLoaqANo=; b=YYfSCVflL5GLKsBWwfgV9VKW+nZvA4yX6udYpqne3gloruP3cU7
+	pWUSNYBJZjrHM/IHu4PM/5sEsrtvOYqSwdKBaRmlG6+VuR5SU5YF8GbwReBAeqmh
+	OohlxQ103s8RZ8Z4CvnaWiZoVJj999ne/XOORPzLb7UFHeOS9lSI/2LRdQkhkkAT
+	Bqay0qrosv+v/BtKjHef9LFpLTt7VNDOGfbiAKvv7J+CLOiwCWgaqnpV0OpuaVmD
+	XJF16cGZIt7WeS6ss1vz+IXvXb687oF0vznrrfO4fTmCtBLLqlM9kVKYvOTf8GdJ
+	ffm1/qhdrs3cU3kVl+E0zkGeQi9kwXpS4fQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797712796; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:HiAaJdX5jhPZ6Cw7QYA0zQQDXUrnPMXcpacOvKOqJ9hAvCr
+	VLKOezBeGoV+phD+RS1OFdJYdUDGeyslLT3SgxeyhiLglmfs3sc7WHfrnYGUXFK+
+	pyF3PwKVv/RV5ZtkXbaxjnzVY9IieGIcfuiTEFarQQ+PK4kiiRZGEdZ9Qimpn5b2
+	K4QRkPyG3wdZ3jeu8zEXQ/wHLew/La3at4OsrbZsyX3/ZA4xx6MnTLySnUDhsr/Z
+	JagVsdqO0Y52lUCZJ4jxjxyrjv5nab2njN/rOQOWSD0UycaqqqvnvUtZB0pRpWCt
+	NbxuBcd8qOicdiOjnF9cnL55kOyMGKDgDlOKaIQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:63SsHyDYTWFPuINXp9s67jtKo8mzDbF6jEtEXOE3Rpo=:yBx9OAoOTjlvkNOyzNuXq1uBfqTajuyRYwg1D3I1FEM=;
+X-ME-Sender: <xms:m-sma3Zyr2WjhyNeRJAyiyf6SYTaLOqV-Jla-VQsXWTBciZ9VEVGqg>
+    <xme:m-sma9aAgCiyPtDa58wA60d2gkIFYvA0rhLetUWbcVI_VKBWpkatn8btpZSqAdi89
+    8PVuODfkdm0UOPVbFDFLFlEl_7hnfuBnwFARONyM2EUFeKnAtlMtRg>
+X-ME-Received: <xmr:m-sma-8sqXkeeNIRQN2G_01uMJwzTgoHV8zzxhYqrxy_V073thOWtV7k9486AdrAmeb-72lrhZKSPuuJdPPfCs0mDfXUh7q08Q>
+X-ME-Proxy-Cause: dmFkZTFUn9a5qTI0UksG9O63wnZOxIFmDy3Mwi/lJX/zJiEtMZ5tBJ4e1GNphkBha6c030
+    /TIfN7DxpdKwOajk39cNvbrEipxnKqOEn9H9fOAPMPNN1iEAm8BSEFdLVyB1AQUspSCbD8
+    FCgGAAmHXjlmsClo0Sehw6NXcqrdUuEryme9DGPE+v9Wi5yfcERXfE7zeApMWhWZlx/7kJ
+    2j6SEbk0aKhHiy9b8zL4fjEyRnvzWFmpp+JvtF62Pxfa9BiAcCDnAVR24wj17dXkHXsA7Q
+    1nH4Fdn8CvTWID9KWoaZdPGhLr/AuVau4A3KVxKUv7BtlG605zLN260QOehR3YToieAFeo
+    +BKo9kvbG4edMQMl1WXzHwLgjhnN2pf4EUkg67jtvw9h3X2CbcdLsk6UIOmNshcVC28YkT
+    2TIwzH97qEQcOspPo7LvImvk6oIASBpeyd7JIf28yeeLb9hn/aInADFCdyYrDHndLDUzO5
+    gaVJ1gU5GzXQrmY19DwOcn+qC0MfpUgOUtp9vAnB6NlA6aa9e1HqH92k+tnTDmlzFojpc1
+    kPJOT/XStooWpUUSeki/EN/b5sC+RsVM4MBZ6z5ShjVufjMJOJzFsnYtYlUF8vL9luXE+L
+    HwH/mhpzKKW+OR1SfmiAXSf0NSBbQPAS2qeLk49VKa43R4o+eUldrBVIDvqQ
+X-ME-Proxy: <xmx:m-sma8jp2lIfcYmnqGBbmcK-lG4On86nr1wpHfvSVh_6q5bSaZ7HTQ>
+    <xmx:m-sma-dv4JbIIlScMVVVI60gtivLWiXZJ_ljWUXmb5x1eXDTqUNAwA>
+    <xmx:m-smazp9o6v1TawWjXDp8WMgnKvypTUQQ3U7CTUdZyomeib8Gkg7ow>
+    <xmx:m-smazCBgTwDV0oZ2BgGLysJyCb-IrjWTSNscL-zNICRy6gM2q5WEw>
+    <xmx:nOsma46_AmTOpfiv8roi9NbzLcAE9EAr_LJFX8s_7FiUd7Duj1zomPqO>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 19 Dec 2026 15:39:55 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: git@vger.kernel.org,  Toon Claes <toon@iotcl.com>
+Subject: Re: [PATCH v2 9/9] builtin/objects: introduce command to verify
+ objects
+In-Reply-To: <20261215-pks-objects-builtin-v2-9-c5b31a759bc2@pks.im> (Patrick
+	Steinhardt's message of "Tue, 15 Dec 2026 12:04:45 +0100")
+References: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
+	<20261215-pks-objects-builtin-v2-9-c5b31a759bc2@pks.im>
+Date: Sun, 20 Dec 2026 05:39:53 +0900
+Message-ID: <xmqqwlp5gg2u.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,88 +125,74 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-When "git ls-files" or "git ls-tree" is on the left-hand side of a
-pipe, the shell only reports the exit status of "sort" on the right.
-If git crashes or fails, the test would not notice and might still
-pass.
+Patrick Steinhardt <ps@pks.im> writes:
 
-Write the output of git to a file first and sort that file instead,
-so that a failure of git makes the test fail.
+> git-fsck(1) can be used to verify whether a repository is well-formed.
+> And while it supports several flags that allow the user to specify which
+> parts should or should not be checked, it does not have a way to very
+> specifically only verify one data structure. Doing so can be helpful in
+> several contexts though, which is why we have introduced commands that
+> allow us to verify specific parts of a repository, only, This comes in
 
-Signed-off-by: Ritesh Pandit <riteshpandit1708@gmail.com>
----
-This is my microproject. I announced it here:
-https://lore.kernel.org/git/CAEMJv2oFo8-pAL+OTCtHjX3Dot_v0U9zedOxGJbW354TJonyZA@mail.gmail.com/
+You meant "verify only specific parts of a repository." probably?  At
+least end the sentence with a full-stop, not a comma.
 
- t/t6137-pathspec-wildcards-literal.sh | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+> the form of "verify" subcommands for git-refs(1), git-commit-graph(1)
+> and other commands.
 
-diff --git a/t/t6137-pathspec-wildcards-literal.sh b/t/t6137-pathspec-wildcards-literal.sh
-index 17a03085ef..1e75a511d0 100755
---- a/t/t6137-pathspec-wildcards-literal.sh
-+++ b/t/t6137-pathspec-wildcards-literal.sh
-@@ -88,7 +88,8 @@ test_expect_success 'add wildcard ?' '
- 		?
- 		a
- 		EOF
--		git ls-files | sort >actual &&
-+		git ls-files >output &&
-+		sort output >actual &&
- 		test_cmp expect actual
- 	)
- '
-@@ -103,7 +104,8 @@ test_expect_success 'add wildcard [abc]' '
- 		[abc]
- 		a
- 		EOF
--		git ls-files | sort >actual &&
-+		git ls-files >output &&
-+		sort output >actual &&
- 		test_cmp expect actual
- 	)
- '
-@@ -120,7 +122,8 @@ test_expect_success 'add wildcard f*' '
- 		f?z
- 		foo*bar
- 		EOF
--		git ls-files | sort >actual &&
-+		git ls-files >output &&
-+		sort output >actual &&
- 		test_cmp expect actual
- 	)
- '
-@@ -151,7 +154,8 @@ test_expect_success 'add wildcard f**' '
- 		f?z
- 		foo*bar
- 		EOF
--		git ls-files | sort >actual &&
-+		git ls-files >output &&
-+		sort output >actual &&
- 		test_cmp expect actual
- 	)
- '
-@@ -373,7 +377,8 @@ test_expect_success 'commit: wildcard ?' '
- 		?
- 		a
- 		EOF
--		git ls-tree -r --name-only HEAD | sort >actual &&
-+		git ls-tree -r --name-only HEAD >output &&
-+		sort output >actual &&
- 		sort expect >expect.sorted &&
- 		test_cmp expect.sorted actual
- 	)
-@@ -405,7 +410,8 @@ test_expect_success 'commit: wildcard hello?world' '
- 		hello?world
- 		hello_world
- 		EOF
--		git ls-tree -r --name-only HEAD | sort >actual &&
-+		git ls-tree -r --name-only HEAD >output &&
-+		sort output >actual &&
- 		sort expect >expect.sorted &&
- 		test_cmp expect.sorted actual
- 	)
---
-2.56.1
+> +static int cmd_objects_verify(int argc,
+> +			      const char **argv,
+> +			      const char *prefix,
+> +			      struct repository *repo)
+> +{
+> +	const char * const objects_verify_usage[] = {
+> +		OBJECTS_VERIFY_USAGE,
+> +		NULL,
+> +	};
+> +	struct fsck_options object_opts;
+> +	struct odb_fsck_options fsck_opts = {
+> +		.flags = ODB_FSCK_FULL | ODB_FSCK_PROGRESS,
+> +		.object_cb = verify_object_cb,
+> +		.object_payload = &object_opts,
+> +	};
+> +	struct option opts[] = {
+> +		OPT_BOOL(0, "strict", &object_opts.strict, N_("enable stricter checking")),
+> +		OPT_BIT(0, "progress", &fsck_opts.flags,
+> +			N_("show a progress meter"), ODB_FSCK_PROGRESS),
+> +		OPT_END(),
+> +	};
+> +	int ret;
+> +
+> +	fsck_options_init(&object_opts, repo, FSCK_OPTIONS_DEFAULT);
+> +
+> +	argc = parse_options(argc, argv, prefix, opts, objects_verify_usage, 0);
+> +	if (argc)
+> +		usage(_("command does not accept positional parameters"));
+> +
+> +	repo_config(repo, git_fsck_config, &object_opts);
+> +
+> +	ret = odb_fsck(repo->objects, &fsck_opts);
+> +	if (fsck_finish(&object_opts))
+> +		ret = -1;
+
+Shouldn't cmd_objects_verify() call disable_replace_refs() and set
+repo->fetch_if_missing = 0, just like cmd_fsck() in builtin/fsck.c does,
+or do we specifically want this to work differently from fsck?
+
+During odb_fsck(), a .gitmodules or .gitattributes blob can be visited
+before any tree that references it.  As fsck_blob() does not see the
+blob in '.gitmodules_found' or '.gitattributes_found' yet, fsck_tree()
+queues it for fsck_finish().  When fsck_finish() runs fsck_blobs(), it
+calls odb_read_object(), which passes OBJECT_INFO_LOOKUP_REPLACE to
+do_oid_object_info_extended().  We end up checking the replacement,
+never checking the true object, and miss breakage in the replaced
+object, no?
+
+Wouldn't it cause another problem to leave repo->fetch_if_missing
+enabled in a partial clone, too?  The call to odb_read_object() in
+fsck_blobs() does not use OBJECT_INFO_SKIP_FETCH_OBJECT, either, so
+it would trigger a lazy-fetch which may fail.  cmd_fsck() disables
+the lazy fetching and cleanly skips instead, right?
 
