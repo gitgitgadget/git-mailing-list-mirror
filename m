@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712797;
-	b=Xmr+aNPf0va9MprwsyBmdqcQonwEdtX5Fcc5kxIgfP5gVx0jDGg3nknwMk0jyBQGA+WD
-	 IwG6uhLRn0NcfLk2b7Ua4dudIFAcJa5wRdJGI/Fvrl/9XkIeYlgpVWh6QZn3Ocn2MIkHd
-	 c7HJOagAExBpwcJxRcdF3HoaKWUHT0VYxjUeEyDMQ4fK0UkrJR4FZMiedotri/JqKpiSX
-	 aGszZNGznWpcNUiQzwfIIwjSpmFU0CAk/wsgIw5/v6cgAxX+tttJvUJJhQlH7PFNQv0OO
-	 d1obI1o9HwuybhT35WJ8ttvpdNBs6r+Bu4VSOZk8ssTgWwChNlpnbLp01xJUVyinnCw==
+	t=1797713997;
+	b=Qnhvut72kqZ7toaGwFIrhT87Iocu2lBDECViRBpcVFMo5HS3dH2PbEnDGY4MEHQD1ga7
+	 dUErqwu0H+ixkCTxzO34m8CX1hoeyi4BbozscnJ/QrLkvnYSmunjaUS0bp5TMLATMKFIN
+	 8kRjGqAKm7KVbzgUNu6Oe6lxkPN0diz7U4foOC1l4rnmTu6e0xdDwVeisi4kjke7cqE1I
+	 Qw8Fq09A2r5rL9xmDBwRlXvkFu3EY2H3bA44Cmi/Dlsq200MTLHQeVsWpdjZlE09U3HVc
+	 ncnc12rS8X7SWNxASf3IYf4td07oDTtfgXZEGecCmrwE0hVfZ5OEDO4Px9ymlnYP5PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713997;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=vo65vsC7p62/BGQEFk/9RzJG7tVasYQJ1ZAGLoaqANo=;
-	b=bPHd0r6Iy79E9/dfqAWajy6tlG0D+Jbq6HbMmZ96ibRtkyEu7/E+czvcOYx4BEoFbew/
-	 JrOrZhgOqJbX1yFU5HMpA8z0cNRUGjxmMI4Z4tF/RzFeGubbDjSM6LoxW/aAq/hWoASaG
-	 wwk/A7xNdJIVbBGm2nrf9eeBn24Y+/DjWt/YgMylBmgYHwyWZ4r0+2i9I/o7LlvjHt1pu
-	 w4OjmP5deMiMx+JDQOkEyr9pWVyQgBF7MIuEaHqvOuBVWDgPHbsFPjmDbI5i0IQlNnEXM
-	 4LHGJCGCYjL9hb1KLAue058fQ4hAXrLQ9P+AQeqi1c2ww0EPN+3/L/qyJF0X5H7ogag==
+	bh=LJ8HSAUfd9baazw1DYW3NRtJhPkBa/oTFTpwGKpTZDA=;
+	b=jAF6Gc8vJhzUIUtwpDlICyZZwEzOwI6uhK5lnLq+T5kWKdrPa+WwsZ8SET5K2goWmCGT
+	 QJJrwedM3QYx4j2b5ODyiEkj+NaEOLIor3VH8qKPIqgisfwlWFTTxx3euBDFTyTSVN8Qm
+	 Oc8siVrbxYZKDKoNWzyerFF0rL8cYDUDnCoIIGv6uuEPycPQ/eURjBrnJx6D8hFCE8vDB
+	 C2NQ/SWYpQogRiWpgJ1r6qJORoy54WO8pA+SKM9HRItrfoSqr7hE8aQ/FkQQv8YbC5tBo
+	 +9qoxHgA6Q1LJQwezxCBsM6054x0/C5JMOXtjgZXQY6aYHoQTWNa8XgkY82NLnkXBVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ex0hK+Y5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YYfSCVfl;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=BRZYbpKz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pv0UAq1p;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F483606A32F
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F483606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92189606A32F
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92189606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ex0hK+Y5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YYfSCVfl
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 22B8B1400236
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 15:39:56 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=BRZYbpKz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pv0UAq1p
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.phl.internal (Postfix) with ESMTP id C9CA2EC02E0
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 15:59:55 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Sat, 19 Dec 2026 15:39:56 -0500
+  by phl-compute-08.internal (MEProxy); Sat, 19 Dec 2026 15:59:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797712796; x=1797799196; bh=vo65vsC7p6
-	2/BGQEFk/9RzJG7tVasYQJ1ZAGLoaqANo=; b=ex0hK+Y5itrwPhGhq6+Rul0yVY
-	VK9lOLJz0k0nBivAl4vnVQjfbJC3Ag1FOrT0NJ/2TbkLBx8EDpXOzHIuMhdZALFD
-	5gxglq5ZgxasidepqwfdsthvauYvFQARajrTacENmr/5Ro/cSp/MMI3RqqZGfUWj
-	4n2S2KvfJ9fZwmF721dOoLVfx+zncCfmJgIDa+6jaedlA7T9QNJnEC3rGkUDd8q5
-	m7hqB9LNdFIKabE0YPUJ960PCGsPzyk3eVJb9oM1C609mWup1vTUNHOHYk/1zkk5
-	fds6uPbRSG2GtT17zsMpqNQwNK/qn7eN4Poc3FYUMHQQ+JyDqaOvBE4R8ClQ==
+	:subject:to:to; s=fm3; t=1797713995; x=1797800395; bh=LJ8HSAUfd9
+	baazw1DYW3NRtJhPkBa/oTFTpwGKpTZDA=; b=BRZYbpKzlDPSq/WMguzQa8nc9o
+	0X3LfhnUFKYSB2Tvtv5mZ27LORj1KEt/QCpljg9zScasT3onRiFiMks5DGBoYMwZ
+	XDkjEJZojbSWpp40Ezy8vqmnINqVQ+NYNj7qXulBL+FVptSUbfZfFmNo/eEbOVQE
+	0rQ+NR+qKcvYZgG8D5x7xVWIMB6zID01p3S4NuqfdhSCs8M8/Y+/FI/9E6eeaeTF
+	fvSbYUGO4pJG/4USiVdphkhYbsoiZ+OFNLl+iPG8DdhcdfmtzhDqBYbrpVVupckL
+	+a1IiVBvv7U6laVEECb8Rjw9Rh9hjIL/qlCPMc49A/ZfcflQKHfteg/RVW2Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797712796; x=1797799196; bh=vo65vsC7p62/BGQEFk/9RzJG7tVasYQJ1ZA
-	GLoaqANo=; b=YYfSCVflL5GLKsBWwfgV9VKW+nZvA4yX6udYpqne3gloruP3cU7
-	pWUSNYBJZjrHM/IHu4PM/5sEsrtvOYqSwdKBaRmlG6+VuR5SU5YF8GbwReBAeqmh
-	OohlxQ103s8RZ8Z4CvnaWiZoVJj999ne/XOORPzLb7UFHeOS9lSI/2LRdQkhkkAT
-	Bqay0qrosv+v/BtKjHef9LFpLTt7VNDOGfbiAKvv7J+CLOiwCWgaqnpV0OpuaVmD
-	XJF16cGZIt7WeS6ss1vz+IXvXb687oF0vznrrfO4fTmCtBLLqlM9kVKYvOTf8GdJ
-	ffm1/qhdrs3cU3kVl+E0zkGeQi9kwXpS4fQ==
+	1797713995; x=1797800395; bh=LJ8HSAUfd9baazw1DYW3NRtJhPkBa/oTFTp
+	wGKpTZDA=; b=Pv0UAq1pOTODQCRx4que2E/eKz96XsvfoYexAdZBw8YMfX4e/mZ
+	pXY0lFLpkcz25GZoBz5ycbx6vh0gQKFoqDmtQQTv0XhbEXLbT/qlPbJmCZGdhC/B
+	5ScQTDeP8NBkMfjaIRPHK3VXVLgEA6HXb/lAy4nVQRf6n1dP/C7lvbVGOkLfaXTL
+	N49npx5UyZIOadrcPCnIljI3rNlLtX0Z1LoB1kgytYIT2Kz57BVmwC6GJmObw+/J
+	3DKBjq+TU9TUzlNkgsa7oy14TG4DW7h+DJNUfa2tXUZz63P1Y58UZOeKkDp9zKHm
+	1pzZYSoYcL4nmE7x+a8RNl6Z+8ZiSwRaNhQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797712796; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797713995; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:HiAaJdX5jhPZ6Cw7QYA0zQQDXUrnPMXcpacOvKOqJ9hAvCr
-	VLKOezBeGoV+phD+RS1OFdJYdUDGeyslLT3SgxeyhiLglmfs3sc7WHfrnYGUXFK+
-	pyF3PwKVv/RV5ZtkXbaxjnzVY9IieGIcfuiTEFarQQ+PK4kiiRZGEdZ9Qimpn5b2
-	K4QRkPyG3wdZ3jeu8zEXQ/wHLew/La3at4OsrbZsyX3/ZA4xx6MnTLySnUDhsr/Z
-	JagVsdqO0Y52lUCZJ4jxjxyrjv5nab2njN/rOQOWSD0UycaqqqvnvUtZB0pRpWCt
-	NbxuBcd8qOicdiOjnF9cnL55kOyMGKDgDlOKaIQ==;
+	s=fm3:rsa-sha256:PjA73/DO7WPB1WIkjB9AVdRwYTnzejXe1Blq7m1BXnU8OiO
+	pyi6nQRtjHTblBtq+FR9G9hPu5NtlVWWRRLhMixke9nT2SaaBDDITTVjmFNff2U+
+	yvGFLM6+y+cmxNWresDJvX3vcA7Cg9GKfJHczHTQMZlxzhgCEK1JdzyHZJBElZyf
+	FPyalHIx6SEBpiZtgINpdMoUmt2fnCO1xrD39QEhLY4J38wFW+2gm9bcSs7EjjwB
+	GhX9IS8Q9OBQJa/RpHOO5Odzn2FFhBmGJJGpYW7z9GS9qvV/lz+u8jATuXC5c7YZ
+	n2LukrwhbcHmPbQ4/SCnZPZ7BbZAfe2nB6X00GQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:63SsHyDYTWFPuINXp9s67jtKo8mzDbF6jEtEXOE3Rpo=:yBx9OAoOTjlvkNOyzNuXq1uBfqTajuyRYwg1D3I1FEM=;
-X-ME-Sender: <xms:m-sma3Zyr2WjhyNeRJAyiyf6SYTaLOqV-Jla-VQsXWTBciZ9VEVGqg>
-    <xme:m-sma9aAgCiyPtDa58wA60d2gkIFYvA0rhLetUWbcVI_VKBWpkatn8btpZSqAdi89
-    8PVuODfkdm0UOPVbFDFLFlEl_7hnfuBnwFARONyM2EUFeKnAtlMtRg>
-X-ME-Received: <xmr:m-sma-8sqXkeeNIRQN2G_01uMJwzTgoHV8zzxhYqrxy_V073thOWtV7k9486AdrAmeb-72lrhZKSPuuJdPPfCs0mDfXUh7q08Q>
-X-ME-Proxy-Cause: dmFkZTFUn9a5qTI0UksG9O63wnZOxIFmDy3Mwi/lJX/zJiEtMZ5tBJ4e1GNphkBha6c030
-    /TIfN7DxpdKwOajk39cNvbrEipxnKqOEn9H9fOAPMPNN1iEAm8BSEFdLVyB1AQUspSCbD8
-    FCgGAAmHXjlmsClo0Sehw6NXcqrdUuEryme9DGPE+v9Wi5yfcERXfE7zeApMWhWZlx/7kJ
-    2j6SEbk0aKhHiy9b8zL4fjEyRnvzWFmpp+JvtF62Pxfa9BiAcCDnAVR24wj17dXkHXsA7Q
-    1nH4Fdn8CvTWID9KWoaZdPGhLr/AuVau4A3KVxKUv7BtlG605zLN260QOehR3YToieAFeo
-    +BKo9kvbG4edMQMl1WXzHwLgjhnN2pf4EUkg67jtvw9h3X2CbcdLsk6UIOmNshcVC28YkT
-    2TIwzH97qEQcOspPo7LvImvk6oIASBpeyd7JIf28yeeLb9hn/aInADFCdyYrDHndLDUzO5
-    gaVJ1gU5GzXQrmY19DwOcn+qC0MfpUgOUtp9vAnB6NlA6aa9e1HqH92k+tnTDmlzFojpc1
-    kPJOT/XStooWpUUSeki/EN/b5sC+RsVM4MBZ6z5ShjVufjMJOJzFsnYtYlUF8vL9luXE+L
-    HwH/mhpzKKW+OR1SfmiAXSf0NSBbQPAS2qeLk49VKa43R4o+eUldrBVIDvqQ
-X-ME-Proxy: <xmx:m-sma8jp2lIfcYmnqGBbmcK-lG4On86nr1wpHfvSVh_6q5bSaZ7HTQ>
-    <xmx:m-sma-dv4JbIIlScMVVVI60gtivLWiXZJ_ljWUXmb5x1eXDTqUNAwA>
-    <xmx:m-smazp9o6v1TawWjXDp8WMgnKvypTUQQ3U7CTUdZyomeib8Gkg7ow>
-    <xmx:m-smazCBgTwDV0oZ2BgGLysJyCb-IrjWTSNscL-zNICRy6gM2q5WEw>
-    <xmx:nOsma46_AmTOpfiv8roi9NbzLcAE9EAr_LJFX8s_7FiUd7Duj1zomPqO>
+Message-Instance: m=1; h=sha256:R8Oym0A34v6i2UJ3qkr6UPyYLDE7h/EmA3hi7YaBVKc=:UlLnnuKT0oPeSEbVmdWTxVc45DeRxnU1tepnHEZ85X4=;
+X-ME-Sender: <xms:S_Ama14lf4b8gBdaVAE5JO9oly8VVWygp02DuZQD4GEm4yF-1SUdkg>
+    <xme:S_Ama6VULyjSQxWfc0uQ0Lc4bXiqU-wlfSa7N_XBzGy8PU-Un-McOsRMsElBLj1q9
+    _NU4r0mnZbGuLlacfvmOO0SMI6dgveUNJV8iNKfMgR3-ixAbIuJvA>
+X-ME-Received: <xmr:S_Ama51QzfQZnHgWBjTRyCb5s0mAnK7bF-rxAdAX4c5r5-A4EHN2sHJyX3YHCOD7sXJhAM38bNiBRT-q_kMiZFtFvX94xlvb3Q>
+X-ME-Proxy-Cause: dmFkZTFynQKGb+IwXRj9Ah/kEt+3mKWaiSvTQIXgRuaWqJNwLHEsxIwdyac8RTJP/WiJ2M
+    W/SaHR0kweLLesjkkTEt3RK0kvjWrOb/CqE5l+oXMkv0ct2k8kD6aYYvWfPfCb//pDr4PM
+    lb2jqqhK/gX5xQo/jBxnfK9dRuLpdTH3DDj17yKIwvnWpK2WK28dKfDNhbX6l40+t6Xt/6
+    wmyM5UjJzlqUV3jjNH5uku0Jvv8Hydu0I5Am6qrkj+MWjhb84MBOtyi+Na6H0yBY5u5j6p
+    H+MrCTVjJ6IUQ+oI2siJ5NkZ/oWcoOyrM//F+Tk9iRfS0tuRPk2kcYikqkGG2DZVwTqzVQ
+    spCKDCDtBkDVOup1p3kb88sE27ajv5F9GIDBoHpCTlkgfFsDztxpbjUyl99MnKJ4YR+o+w
+    KXVjaUXzomGFs7ODKYh93h+nx1YgxD0CeS+JNoqiQg4Fk53dbC5XF5vmb03c88lsKIgVFw
+    PVXUdOw9As16YchSBNcKo08LnUcurMcsoea501hjXWBXfV/P5HmsKQMpkBJ+jqGuXTeSIn
+    2m4pcmd8k8be6Dpg+9K+WX22MndVwmmM5QFhrsJvpsD3V4bDbZ03gtTGsBgzX9+aPVkqQT
+    28X+lK5WvKwdgWV1ItGUEPhlIecbUVZw0r04gJ3QqsMhewPgzctD4iZhc6vA
+X-ME-Proxy: <xmx:S_Ama33kXhFGApv5KysyzEIaARG9USGgK77WgfcC94McZIdi6_5-Hw>
+    <xmx:S_Ama88STRoU2q_z96jP3Ndq6U5sqZ1RV3hmygl5K9-Zc3QU0_N1wA>
+    <xmx:S_Ama019HFXNvlspG6FdReEUcb4-Ei_9CO502P9ST6b32nTiDbM-Tw>
+    <xmx:S_Ama5-Rg4zfAsYFTMx0LoVjMKfPqHCwMfcJIRqmA_CgVyzsK4nxMw>
+    <xmx:S_Amayf5ciVifaGfrXp0620uxotjsYeruAdTiesradPrMvZmHPz4z8WX>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 19 Dec 2026 15:39:55 -0500 (EST)
+ 19 Dec 2026 15:59:55 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,  Toon Claes <toon@iotcl.com>
-Subject: Re: [PATCH v2 9/9] builtin/objects: introduce command to verify
- objects
-In-Reply-To: <20261215-pks-objects-builtin-v2-9-c5b31a759bc2@pks.im> (Patrick
-	Steinhardt's message of "Tue, 15 Dec 2026 12:04:45 +0100")
-References: <20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im>
-	<20261215-pks-objects-builtin-v2-9-c5b31a759bc2@pks.im>
-Date: Sun, 20 Dec 2026 05:39:53 +0900
-Message-ID: <xmqqwlp5gg2u.fsf@gitster.g>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH 2/2] builtin/index-pack: make deferred object checks
+ backend-agnostic
+In-Reply-To: <20261217-pks-index-pack-fix-deferred-checks-v1-2-ccdca1b1d3a6@pks.im>
+	(Patrick Steinhardt's message of "Thu, 17 Dec 2026 13:42:52 +0100")
+References: <20261217-pks-index-pack-fix-deferred-checks-v1-0-ccdca1b1d3a6@pks.im>
+	<20261217-pks-index-pack-fix-deferred-checks-v1-2-ccdca1b1d3a6@pks.im>
+Date: Sun, 20 Dec 2026 05:59:53 +0900
+Message-ID: <xmqqsdztgf5i.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -129,70 +129,52 @@ Content-Type: text/plain
 
 Patrick Steinhardt <ps@pks.im> writes:
 
-> git-fsck(1) can be used to verify whether a repository is well-formed.
-> And while it supports several flags that allow the user to specify which
-> parts should or should not be checked, it does not have a way to very
-> specifically only verify one data structure. Doing so can be helpful in
-> several contexts though, which is why we have introduced commands that
-> allow us to verify specific parts of a repository, only, This comes in
+> As explained in the preceding commit, with "git index-pack --strict" we
+> have to defer some of the object checks until after the packfile has
+> been fully processed, and these deferred checks require that we can read
+> those objects from the packfile that we have just processed. But as the
+> packfile may exist outside of a repository, we manually load it.
+>
+> With the "--verify" flag that now happens by creating an ad-hoc "packed"
+> backend into which we load the pack and which we then pass to the fsck
+> subsystem. But with "--strict" we instead assume that the object
+> database is backed by the "files" backend and then load the pack into it
+> directly, which will of course fail when using an alternative backend.
+>
+> Fix this issue by using the same mechanism as with "--verify".
+>
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  builtin/index-pack.c | 6 +-----
+>  1 file changed, 1 insertion(+), 5 deletions(-)
+>
+> diff --git a/builtin/index-pack.c b/builtin/index-pack.c
+> index 7e13ad2cc03..81253b3b7d4 100644
+> --- a/builtin/index-pack.c
+> +++ b/builtin/index-pack.c
+> @@ -1658,11 +1658,7 @@ static void final(const char *final_pack_name, const char *curr_pack_name,
+>  	rename_tmp_packfile(&final_index_name, curr_index_name, &index_name,
+>  			    hash, "idx", 1);
+>  
+> -	if (do_fsck_object && startup_info->have_repository) {
+> -		struct odb_source_files *files =
+> -			odb_source_files_downcast(the_repository->objects->source);
+> -		packfile_store_load_pack(files->dirs->packed, final_index_name, 0);
+> -	}
+> +	setup_packfile_for_queued_checks(final_index_name);
 
-You meant "verify only specific parts of a repository." probably?  At
-least end the sentence with a full-stop, not a comma.
+Just before this hunk in final(), rename_tmp_packfile() sets
+final_index_name (when it started out NULL, into the local index_name
+strbuf, which stays alive until the end of final()), and
+packfile_store_load_pack() copies the path into the new packed_git
+structure via add_packed_git().
 
-> the form of "verify" subcommands for git-refs(1), git-commit-graph(1)
-> and other commands.
+Replacing the downcast removes the only remaining odb_source_files
+dependency in builtin/index-pack.c, and freeing the ad-hoc source
+after fsck_finish() in cmd_index_pack() also avoids leaving a pack
+stored outside objects/pack/ registered in the repository's packfile
+store.  Checking repack_local_links(), which runs later in
+cmd_index_pack(), confirms it never relied on final() pre-loading
+the pack when do_fsck_object was set.
 
-> +static int cmd_objects_verify(int argc,
-> +			      const char **argv,
-> +			      const char *prefix,
-> +			      struct repository *repo)
-> +{
-> +	const char * const objects_verify_usage[] = {
-> +		OBJECTS_VERIFY_USAGE,
-> +		NULL,
-> +	};
-> +	struct fsck_options object_opts;
-> +	struct odb_fsck_options fsck_opts = {
-> +		.flags = ODB_FSCK_FULL | ODB_FSCK_PROGRESS,
-> +		.object_cb = verify_object_cb,
-> +		.object_payload = &object_opts,
-> +	};
-> +	struct option opts[] = {
-> +		OPT_BOOL(0, "strict", &object_opts.strict, N_("enable stricter checking")),
-> +		OPT_BIT(0, "progress", &fsck_opts.flags,
-> +			N_("show a progress meter"), ODB_FSCK_PROGRESS),
-> +		OPT_END(),
-> +	};
-> +	int ret;
-> +
-> +	fsck_options_init(&object_opts, repo, FSCK_OPTIONS_DEFAULT);
-> +
-> +	argc = parse_options(argc, argv, prefix, opts, objects_verify_usage, 0);
-> +	if (argc)
-> +		usage(_("command does not accept positional parameters"));
-> +
-> +	repo_config(repo, git_fsck_config, &object_opts);
-> +
-> +	ret = odb_fsck(repo->objects, &fsck_opts);
-> +	if (fsck_finish(&object_opts))
-> +		ret = -1;
-
-Shouldn't cmd_objects_verify() call disable_replace_refs() and set
-repo->fetch_if_missing = 0, just like cmd_fsck() in builtin/fsck.c does,
-or do we specifically want this to work differently from fsck?
-
-During odb_fsck(), a .gitmodules or .gitattributes blob can be visited
-before any tree that references it.  As fsck_blob() does not see the
-blob in '.gitmodules_found' or '.gitattributes_found' yet, fsck_tree()
-queues it for fsck_finish().  When fsck_finish() runs fsck_blobs(), it
-calls odb_read_object(), which passes OBJECT_INFO_LOOKUP_REPLACE to
-do_oid_object_info_extended().  We end up checking the replacement,
-never checking the true object, and miss breakage in the replaced
-object, no?
-
-Wouldn't it cause another problem to leave repo->fetch_if_missing
-enabled in a partial clone, too?  The call to odb_read_object() in
-fsck_blobs() does not use OBJECT_INFO_SKIP_FETCH_OBJECT, either, so
-it would trigger a lazy-fetch which may fail.  cmd_fsck() disables
-the lazy fetching and cleanly skips instead, right?
-
+Nicely done.
