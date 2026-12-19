@@ -1,92 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797717343;
-	b=ObdLU3RPqMh0iAoTc9jyXJaiQM9gXxtPzPc70dbIqAIV0KD6aMLc8hA+W8EQlmw55eEL
-	 mNl1CzakPN9tK3BsK2zNVdLxJ1oUhg+xSTeo1ertIVj/p+uwRKwINO7fN+kkYN8X2oOaq
-	 S4ku+ImPR6U7gOrLYa7arK3WSEIOigOPjgnAtW+BYOqIZid7EH2YZw2CpFcJJDjHtgDwD
-	 elsOWHHGiEbzLqmDyBnX/x6A3DEcgZ4bu/nqsGTETdbtuxEwOMcAi4oz+dZeZAQB3vxrh
-	 hr0K1ndY7rxTLFDZDeY6A/FF077FH8vXZLCNLuYFaroYxmrrvt7iODA+aeKdg75VDOg==
+	t=1797724273;
+	b=n9hTUlIDQ3mn0CuWs+zrR9d5w233Ob4StWXko2YCaEUoWomndk7uNCGrFJgvSSZlcRCK
+	 Mn5CKNkVs7kmQV6jgK2z64pIFqTlKQMHP9Hz5ZaSa/JYNQkJhRk91fFPESPCT8RI33Pkj
+	 IjtCMX7x+trfSUX6zNqLtLAE5sfvU+SaWVzAduzbRk8Xlsi8ILkgby38vDO/nHE2lrQZR
+	 FNGMHN2RW4tKY0SBZ1C0fkCw1BAKDJCQKxo6QwLNh7wFDUvS4IE49pFGpChXL8k7BgNAG
+	 vHQ4hVFFKoDghK7sighwWuhOpPVTlO63e5+qW8T0QB7jzwB9H0l/7nmyFAfZm+QMuHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797717343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=3g1rCfDs2gey6ovrWbMTZe/lctFAI7mIyjXg+UWmP7c=;
-	b=yOBb/xoLHYPf3Gl2t/ExnoJFbm0fH/GrrtNDhSflLdQVhth9pI/yGzSVSUYIfc6FTkcu
-	 PVAzCyL58UtKDNBipiCIgIuo/KJ/SmPegxIci38ZH0eD/h/1DEd6e0L1KVwRqgxw+deA3
-	 elsvqymdMsuWUFI+SrcCZVvzTWQfMl8KHSmegGMYOykoDjYk8uXLEPjrEQV3Ee2227CiQ
-	 kVG646MgLJxfsQllTCCyYabfWsyDGOs7Pcxo/iK6izN8GQ7LX9K7yQVqBp84VTNuGiFeI
-	 +oC0mRTURfyNfQRmHdAUx+Epn3V5CClB54NzALf1zOKL1WOnpW1yjH8/5dTZNmf+O1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724273;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=tA8KNWyDUZ7qJsVbwlCzZd3SBtZLYwc2oBHCmtzJs7s=;
+	b=KBjyK9SKDkvQWeJAW24ZpqcIzulxtt9aZmLyQQBHonNdDLlJAnIyB3lBEDP6z+WF9fBh
+	 l2QpFaRwE5xAX6ZHU2pkCPxGAxxGSQHxXsm/pS23+vaP3u3awVhRrG4uIqvltcQLV8ioi
+	 d9TXSbVsC2JHBVHUWS8fu+Fhh2MM9AJnR2tY8RbjUd+3a9knBESQWjUryI/ElxnWZ74Vs
+	 8hh5rUxXEn0LguPCkT1yKYFWmk72YvfD+nVPb0GGi+TlE+GQG1ssH7cb3k387pYhyIl3t
+	 MmPdfolQxuT/BBKJlmJyQU/CQ8nqUsSfv57LVG4xIG6/xGl8wxHVgrXEUdz+MGwjuJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3y8WmuT;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=okt3FV5u;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BUYHis4y;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B36606A32F
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 21:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B36606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64561606A32F
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 23:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64561606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3y8WmuT
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-924848e9a9dso120606d6.0
-        for <git@vger.kernel.org>; Sat, 19 Dec 2026 13:55:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797717341; x=1798322141; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3g1rCfDs2gey6ovrWbMTZe/lctFAI7mIyjXg+UWmP7c=;
-        b=Y3y8WmuTMqyP/sz9evjmGIp2KyosZla2BjPX9PUFyBcgO960QfdpIvqZU1lQHI47Mf
-         SW1Nw5PqRs+frPJTekb6zW+IqadVKYZ40zAll2WRLuz0k2/d+L6tfKqTVQrEWijACql0
-         /hGig4Ze56Lipy5ktUlqdbTylI5dU9XOsgVo/WAmo92KJLAk7WkPagxDtXgHFtZKXSMz
-         PED5yOhID0Gyf/eBuC4xsewy5sa3UA6D8jV2HGSnWJ9D2SKgboKbxkGyU/qo2YKZcYRX
-         nx8dprKBcVgLGzHaD7P/Jlfy4cMgn2M5xvc1fRrx24QrwFlOnovxBw98Mpv9201fjOBT
-         vH8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797717341; x=1798322141;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3g1rCfDs2gey6ovrWbMTZe/lctFAI7mIyjXg+UWmP7c=;
-        b=vn/HBiikx2UzUjR9wlJYpmiA9o7hbDCyRMRLXp2l+ZziVXw2oeE5DNynvWMne1h3Au
-         ad35Nikz4nmj9XUVTjFRj59K2iUR7pDxWVCZFhYlwLxxqQEui7t/8DqEXZrOn9IDfleY
-         HynLXtV3cmRFvRcTr1L9wCD/tFDll31i+AjX02zR2m9iCQfQ9g2AvaK6kkl4KMgrDVKO
-         EIvI4EI1qXlYbtpOdLJkVYExohJXGWxvcMMj2UmS4bCGFiTJ5eu2NOfL089PsnJUMSdh
-         fji2C04ZfhdYx1Z6+sXED8BI2VPd51MrxClzijjnbeQPf6w+EE00pRnvQCv2r4OsOf/S
-         Re4A==
-X-Gm-Message-State: AB4q+uEEgt8smnY+8FqwzdjCm0o47iMUL1sUklE/sYm0p8BQsN8QedzV
-	7lGokYcTOxDVg0MY+d+MCc+Le2cGtOrDUZQzE9HBcP4wa1p/mxT8aBafix+umg==
-X-Gm-Gg: AZFdTZei0oDgwtZgyjL9+GqMGGuGbkIjErHzyxVfzUsErH3RM9X9u+8cAwu6QAAd5yV
-	H8Fg052QaU7EBFdKe62g0Bl25XD41gG06HneQPjf8zqqoXRPpCanvfHKnxxUSqFALhCEYRbVISH
-	b6ZUAPSIpMuuf4LnKJSqeDFUPxGzASG52tetGBFHUKTRLuUkd3omY6ASq6hbLidZNy6xfR7JlYT
-	A6ZdmTi2r6O67p2CACGxvDlLAoc/adDNreK6lO9ZVTWcbKPOLGsllEhpvyhytyTrhCMJ3PINmBj
-	fiSfwUGbGz+IcOljJtDClMRtJzL3RbNEuvnosreLejI9vJByX90NO8mKLNwZbymdYcB/Me9qVyb
-	FssnkgOsbeRbx0KqTxnxzEtILFQraffyrbPDpu3EvrV5uNZJD6VlUaanaTsm5hpI7H3ktkB/E5n
-	3aGCL5uO4LLDwrAebk2ep+IOUjD5YNoK9lxHVU/RNk9Hl5UxLwWevXr8y/COLrGrvIYjNGSvPHE
-	+ODWrVZQQUOqkrNm7DjJ6gKCGiW26IkXS39YUz7BswvivlWZLO5yWFl1WLRAYqlR2DFV4usmXI7
-	ulRURmIft+uzMQkoRAVHPip2+SeDaGZdo0oIXdPUPJvPL+RdUgwkjUIV
-X-Received: by 2002:a05:6214:850e:20b0:924:77ff:1bbf with SMTP id 6a1803df08f44-92477ff216cmr27383446d6.1.1797717341449;
-        Sat, 19 Dec 2026 13:55:41 -0800 (PST)
-Received: from [127.0.0.1] ([135.232.125.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2206bsm20126256d6.22.2026.12.19.13.55.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:55:40 -0800 (PST)
-Message-Id: <pull.2522.v3.git.git.1797717339639.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2522.git.git.1797274999747.gitgitgadget@gmail.com>
-References: <pull.2522.git.git.1797274999747.gitgitgadget@gmail.com>
-From: "unlinkedbyte via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 19 Dec 2026 21:55:39 +0000
-Subject: [PATCH v3] credential-cache: do not return expired credentials
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=okt3FV5u;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BUYHis4y
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5F8E3EC03A4
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 18:51:11 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-05.internal (MEProxy); Sat, 19 Dec 2026 18:51:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797724271; x=1797810671; bh=tA8KNWyDUZ
+	7qJsVbwlCzZd3SBtZLYwc2oBHCmtzJs7s=; b=okt3FV5uaJIvjtyImQpydIRZFb
+	+AaMN4OrGaTSI4iZ1TIMkytDoRxFT6f8uhPZN/yL83G5wz0M2djIAELYy/tMboRk
+	RSBz0HBy54aP/G1s3XEStEj1fLPJHIKVgBxR3nanQKNEiT7u6Zn3iZJDSuPLX4LK
+	k0/ZDOd3WDT5GjlrcihVoeFriOH7UJuSkJMGkpJt5hEPf1GqV87EDWrqh/h0ovCn
+	4i9O1/H2eWrFfPFlZy+DdsWzkBAlV3VocZMSbtqjWiJABMXshKGBi6QPMt/vQb0k
+	muOEUVyGb1Bl2Kdfs8puwMQExtwsXClJ7l6FDmxD/b30ThrBv5loAxW3XjxQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797724271; x=1797810671; bh=tA8KNWyDUZ7qJsVbwlCzZd3SBtZLYwc2oBH
+	CmtzJs7s=; b=BUYHis4yNCZHtmp6KNVyTsd6h2/R1+tMohMP7HHDWMmdRJeirjd
+	3rPROCMXEZKcDIhFb8SWukrmTXpohuZJlWrHiGnW0EC9rXQJCN2id5GV/TR52vos
+	VCUzeUPZupF+GQwTZPH+yqpp8DagOE3I7R185gpIj2/afjEz4AsnbFq3Qp/IQMvp
+	zh4/zMHXf6+2SMi9u/mAgE/G/FrkoTTTBH5yZos6/f9bqCwPzlVtOKgxrieOHH5E
+	04crG7r/SzobLHHtkCkLI78rJsjgoYbi4lVhp1orepFAu/F+JwraqgWdLBwiaXhM
+	Ig47eaQJ/XTZwAfs6JQaOL8bjNShXkLp1jQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797724271; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:f5i925EKyIr/gYnlvBETCR0bmhmKLf4bjkCXMpnFsoNaFTc
+	414BLmDSvx+i6use1cxGINYMfDeVQaWDcUbPBw9hBgeL8xW9JqY0UoXo7gxkcZKC
+	Y/sxuc5PgJfB64RlVjgCIYqkwtJ7h2dzblMkjLBvOd8Egsh+G+bGw2i4+UekKC4s
+	OkYmWYEJAW5zQ9kCG3Lj6D0o1aINc0511LEL/9mdy76psSkP/UkCzmXSo/OCAxm2
+	DUa6/IYqb8T1oFPTjcB9sxyL6BoTpoI98paCg/33gU35TgAofPtx917P3G16blQ9
+	T/q0VtS3+DKJJOAXU6PSC7lu9Mi6//rKqQdtSQQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:1FIaB1KOdBz8/3j5LKeq2c2m2LiEE3iifhaHwJPFV54=:ej7ZBSacZtKO4P0tVGuY751/jcLrTiXNWgqSpfOtTd8=;
+X-ME-Sender: <xms:bxgna3_d8mAFwbyRtTQSOG62xc1q5zBPaonyOI0lALU1TH9GhE3xgQ>
+    <xme:bxgna6spqzCRyvXpkmHbXKIVDryouRL-plaLWTE1-crVWdSJU8VNJIzjfRZoQTMA9
+    nzJ0m0-bJerEMn7xHwlJPKeVfHpRXz9bD08mDJsFwAxjlkXZeBTaQ>
+X-ME-Received: <xmr:bxgna6Bt3qF3ArEy2dlWow3J0IQ0GOS29Tim7QpCUb2oMk4oFzQIyQhlmt7GC-3BELTnk1DhT4yNL8ydFwpKJF0Oz_IJbZfDHA>
+X-ME-Proxy-Cause: dmFkZTGWZvepWrWWLEuBrI9k53p4z8ENN1hNP862zoWjkrcu3EcnETmMfK0YiIvjXNcP5d
+    ukymVEl4xiJQcdZOsZelsVrQGvsgw63ulKUJsqbC7utUHQ8cSm5dSRPngS5Wr+4DAJCPGj
+    A7IiYwGhUvRm78gATfHJhJsDUwCXChpsRoW7AQOi7boVr4fL64VuBQeqalN11284gbPaRt
+    jB9YYMPsIynm7/cRXR60KfWQI2zclkcWhfsHBV8Y9je2B6jIClCm2O6OOlTSQFIehtCs+H
+    VBcQiqjD2tB5t3p5YcoeGYn46KifAzl8dKE7GipUkx2gpQc4P9Jlg9FhOuVo0ilfN9GBB3
+    Ec2TsNPpwt/WlrzoNiapUuK1jblfKh0yE0wJYBN3eR+Cv+rjlLlt7QFrsNUkbv7RMDf+mg
+    K0i3iyyj4GxvhXiyTnnlCKmc3V9xSzvMfSwrSmtsPg2hledZW6n+r1l2MJeABtHDa3IYv+
+    EN6qO+lqcEp5gNcFwD54hltsG0Gnu9s8hDOEHnAbJkLxmbTNVVpG6oq7W01WVcyZxuj8OS
+    FIRGEZFN7FjTFB804TjdD+JAW1rNdicf1XsrFTgusYywek7pquJU5xydWbRawNizx1qSEF
+    6yy9mXLKZOLLt9WEXPV0gMttoCn5oGKP/NCs+MXdP4WLK94vkfuEeIK7uqvQ
+X-ME-Proxy: <xmx:bxgnayV70mpAWOVcVmxYgUEyfr5kFpPQBMvrvzXB5-C2N5O5s-ydvQ>
+    <xmx:bxgna4Dint8TfVEDSi36BTp1o84lPtxFWmITG7mTSknT0SZ3rcFtlA>
+    <xmx:bxgna1--uxIAW1JqtIYYD9gKRcPVoB9Q_KWLTbweBJS2c7dAFhun7g>
+    <xmx:bxgna_F7eBBuVGE65EgGYTMYsWWYOVwADGZncne6AFhGr3ynWhicCQ>
+    <xmx:bxgna9_wE1GBICBD7zmvx_2osq1oPpgzc62vj_RpoxjHbdG1oszqYZjT>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 19 Dec 2026 18:51:10 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Jeff King <peff@peff.net>
+Cc: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>,  Git mailing list
+ <git@vger.kernel.org>
+Subject: Re: [PATCH 1/2] t0000: move EXPENSIVE lock setup into its own test
+In-Reply-To: <20261219055915.GA1759170@coredump.intra.peff.net> (Jeff King's
+	message of "Sat, 19 Dec 2026 00:59:15 -0500")
+References: <20261218-ks-expensive-lock-setup-test-v1-0-1e93d4638f24@gmail.com>
+	<20261218-ks-expensive-lock-setup-test-v1-1-1e93d4638f24@gmail.com>
+	<xmqqld5lltg6.fsf@gitster.g>
+	<20261219055915.GA1759170@coredump.intra.peff.net>
+Date: Sun, 20 Dec 2026 08:51:09 +0900
+Message-ID: <xmqqmrq0hlsi.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -96,98 +127,42 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: M Hickford <mirth.hickford@gmail.com>,
-    Junio C Hamano <gitster@pobox.com>,
-    unlinkedbyte <ygm03@protonmail.com>,
-    Pol Acedo Montagut <ygm03@protonmail.com>
+Content-Type: text/plain
 
-From: Pol Acedo Montagut <ygm03@protonmail.com>
+Jeff King <peff@peff.net> writes:
 
-git-credential-cache keeps each credential in memory for a limited
-window of time and relies on the daemon to forget it once that time
-has passed. Each entry's expiration time is computed from the wall
-clock, but poll() (which acts as the expiry timer) measures its
-timeout against the monotonic clock. On Linux, that clock does not
-advance while the machine is suspended, so a suspend/resume cycle
-pauses the expiry countdown, and a credential that should have been
-dropped while the machine slept survives.
+> On Sat, Dec 19, 2026 at 02:39:53PM +0900, Junio C Hamano wrote:
+>
+>> > -	mkdir -p "$TEST_RESULTS_DIR" &&
+>> > -	echo $$ >"$TEST_RESULTS_DIR/expensive.lock" &&
+>> > -	echo $$ >"$TEST_RESULTS_DIR/pid"
+>> > +	test_expect_success "setup" "
+>> > +		mkdir -p \"$TEST_RESULTS_DIR\" &&
+>> > +		echo $$ >\"$TEST_RESULTS_DIR/expensive.lock\" &&
+>> > +		echo $$ >\"$TEST_RESULTS_DIR/pid\"
+>> > +	"
+>> >  	test_expect_success EXPENSIVE "takes the lock" "true"
+>> >  	test_done
+>> >  	EOF
+>> 
+>> This is tricky to read, as we usually strongly discourage enclosing the
+>> executable body of test_expect_* blocks inside anything but a pair of
+>> single quotes, as the variable expansion has surprising effect.
+>> 
+>> Because the outer heredoc uses <<-\EOF, nothing is expanded when the
+>> subtest script is written.  When the subtest runs, test-lib.sh
+>> initializes TEST_RESULTS_DIR first, and then the shell expands
+>> $TEST_RESULTS_DIR and $$ while parsing the double-quoted body passed to
+>> test_expect_success, preserving the inner quotes via \"...\" when
+>> test_eval_() later evaluates it.  That matches the quoting pattern used
+>> by the neighboring expensive-lock-dead and expensive-lock-exit subtests.
+>
+> If TEST_RESULTS_DIR has any metachars in it, that can cause a problem.
 
-After resume, a new connection wakes poll() before its timeout runs
-out, the daemon serves that client before calling check_expirations()
-again, and lookup_credential() only checks whether an entry matches,
-not whether it has expired. A cached credential can, therefore, stay
-available well past the timeout the user configured.
+Ahh, of couse you're right.  That is exactly the "surprising effect" we
+need to watch out for ;-).
 
-Make lookup_credential() skip expired entries, using the same
-comparison as check_expirations(), so that lookups check every entry
-against the current wall-clock time and do not return one that is no
-longer valid. The skipped entries are removed by check_expirations()
-on the next iteration of serve_cache_loop(), right after the current
-client has been served.
+And the here-doc feature you added to test_expect_* helpers shines in
+these cases where it is awkward to use single quotes.
 
-Signed-off-by: Pol Acedo Montagut <ygm03@protonmail.com>
----
-    credential-cache: do not return expired credentials
-    
-    Changes since v2:
-    
-     * Signed off with my real name, as per the [[dco]] and [[real-name]]
-       sections of Documentation/SubmittingPatches.
-    
-    Changes since v1:
-    
-     * Reworded the first paragraph of the commit message to make it clear
-       that the "window" is a window of time, as Junio suggested.
-     * Mentioned in the commit message that the skipped entries are removed
-       by check_expirations() on the next iteration of serve_cache_loop().
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2522%2Funlinkedbyte%2Fcredential-cache-expiry-v3
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2522/unlinkedbyte/credential-cache-expiry-v3
-Pull-Request: https://github.com/git/git/pull/2522
-
-Range-diff vs v2:
-
- 1:  dce2e652ab ! 1:  8383b328e8 credential-cache: do not return expired credentials
-     @@
-       ## Metadata ##
-     -Author: unlinkedbyte <ygm03@protonmail.com>
-     +Author: Pol Acedo Montagut <ygm03@protonmail.com>
-      
-       ## Commit message ##
-          credential-cache: do not return expired credentials
-     @@ Commit message
-          on the next iteration of serve_cache_loop(), right after the current
-          client has been served.
-      
-     -    Signed-off-by: unlinkedbyte <ygm03@protonmail.com>
-     +    Signed-off-by: Pol Acedo Montagut <ygm03@protonmail.com>
-      
-       ## builtin/credential-cache--daemon.c ##
-      @@ builtin/credential-cache--daemon.c: static void cache_credential(struct credential *c, int timeout)
-
-
- builtin/credential-cache--daemon.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/builtin/credential-cache--daemon.c b/builtin/credential-cache--daemon.c
-index 65cc619bec..4e37260cfb 100644
---- a/builtin/credential-cache--daemon.c
-+++ b/builtin/credential-cache--daemon.c
-@@ -35,9 +35,12 @@ static void cache_credential(struct credential *c, int timeout)
- 
- static struct credential_cache_entry *lookup_credential(const struct credential *c)
- {
-+	timestamp_t now = time(NULL);
- 	int i;
- 	for (i = 0; i < entries_nr; i++) {
- 		struct credential *e = &entries[i].item;
-+		if (entries[i].expiration <= now)
-+			continue;
- 		if (credential_match(c, e, 0))
- 			return &entries[i];
- 	}
-
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-gitgitgadget
+Thanks for correcting.
