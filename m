@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675101;
-	b=MGggAjN3MYTxpDJpyIkdvgx8TnfDjwND+2vu5ggbbULV5XuTmO+3Aktryf7Qw+R5DKYi
-	 Ccp+lBmoqxrsoVNUqsn9nYERak+XjLMn2JmaNOzOCOIHD8+k6IdRsSu7y2+WNttIk+nG7
-	 g9tIOrHBgul2YMrdDJISsd2nBBz68Czr6E9F/hLm+EDiHrki+eCHPsF72Ls4bQ0NsCB2G
-	 EIIF+64is8RMcOPGRaI6BBQDu6A3IaAhLyRAMXGLhrBhC7IAMDdYIF7ppGPu7IfJaSbI7
-	 eCjRj83smYTL2mD4d2nTmx509NxPytOQ+bIBVfZoG2wu+1XuNXvXAk+TqNKTgQotrtQ==
+	t=1797682447;
+	b=uPus1b2pAMJKN0byE9+e9KatcYDSLzqLm2YsARtZUp4c30O8lTVTleK/bi8UfW6dsJ3p
+	 SnDhTxSpDNoms9XSxNOmsdLY/reWult8ivXJzeD+tE5wzzCsAz3R5dIbJOAmMc6hqfqpJ
+	 m4tJoGiZQ8f9j+Z09+STVjJK0vhoZiM+mbLD4LzzorkZgVewfvvSUnB+0eEgPm9ydAEit
+	 jc5yR8xVUd87EXfN8xOKPbpBsvPZwR7AM5t5l7M/xqBPcpdpNIFgskoI49KooozVBzidR
+	 N/4078YmUzlxi9lWmOXXQdkmE/Z5nsgRRVacTjjjvNXzcG+alDDlKoTjXWfFqqrKVPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
-	b=fVLYPNJaltWZ2uiIEj4gaw9hWHfO8uuqtYmEfkBo47oidCg/h2GLL2LN5lA6RNppG8tJ
-	 etPkXlIaIlBWGgEkATLXcl4txNRFB4SgculDZX3DXDAFpZIBssemU6r9fJNYhZyuLGsYI
-	 NUYQ9DHkzbLfdqumrfdgAYpUvTM+e5btlCj0AO1K8qco7Us6HtlB1ceCIWjUbJHCLO7Ns
-	 Lj/zlwNjXcMbqWH3hbvogo0652dmtp2J7/tg/plTEbXednlpyUMgPRAQ6b3RR38nprP4x
-	 LEnSMfuepMCjgfytG5ihmrA7p418TZ8pH81Md+nxY3Tp9z4CicGvRezQBfvauV1ZL0Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ssKmkdxzUfBM5Wk/loOkjaTJ5YgbvkyXxpE7tjjzoks=;
+	b=JsBvg4Xh56Pkh4eRJ9eILPRA9k3T2Jf/hSl2gzeJs4jogXdBL6U4VkFnFpk4i7V9krSa
+	 OH2aEAbfCGr8IhlsKUbglKlv5tUKGaFJgB0WW907jXDyDgK/3xxaA7NpLZ/KpcRvIVlTL
+	 6zyLwsGZ/9O/AGxglRByOverGxrJ5ezYHLTubUp8KM80P2eqvOF5DgF+XoP/fd2fkDdrU
+	 nSMBFJAyVDec+9Z0EoyhhPzBTiAgTUqxGorKoXvtm1ZhbnUvjvkdZR4q65cnW4H/fXjbh
+	 ZO6U2RgMzN0zw+AUWZT6Xlb1l7yjg3ZnXNijH2UuoJYmvRDXDo/w04o6UKgQnS1PopQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jOom/lEa";
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCr6iBkU;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03E3606A32F
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 10:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03E3606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639BD606A32F
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 12:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639BD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jOom/lEa
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5602618c178so29506781cf.1
-        for <git@vger.kernel.org>; Sat, 19 Dec 2026 02:11:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCr6iBkU
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b7d6fd7eb6so26353027b3.0
+        for <git@vger.kernel.org>; Sat, 19 Dec 2026 04:14:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675099; x=1798279899; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
-        b=jOom/lEancvjAaNXH8WkwgkJTZbKmWcX7wxfmBLq0m3c+xyA5pFL+3mWOp9WxjDZaH
-         uMAAtmbtwKBPX9vh4uCXWSQIFWMJHJwQxAUk4Z7rwCBJ0L1fUp71sTo0uAdSAowB9GoV
-         P+5aGZ7gl4jU6U2pTg/gAavlgj1t7erUyWwotPZDszlq12mGmVuTHPBM5IJcOAxO2x9g
-         s+oCSNNKraaAkfKxvrO3gbzlXCJLlbGoiAwY5hiVvmhi+c4F1QWWhq3FhEW04hb3oOHb
-         45gWFgIGBPBoPEbmuM0tJOs864NEIJCxkA9D3DIVBs4OGYLEbXfP9xO6r+LgU30OIDsF
-         JQNA==
+        d=gmail.com; s=20260707; t=1797682446; x=1798287246; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ssKmkdxzUfBM5Wk/loOkjaTJ5YgbvkyXxpE7tjjzoks=;
+        b=lCr6iBkUQp+Kv8iGYXlSZS/8maSshf0EZ/mG0o8V6ctaZV2hYYaFxkk2L3CEUv6AeN
+         kape02a30tjoKrVJWubf8AQ9xV1A5dhUB4VuXos/xn7cbhx8ZpIFyJZk4zvRHk4E39cR
+         qSZmKfIqeLBXAfJG8XQDazanuT+1h9Yc65JLUSjFKA3IAM6pVuiB0vqdxl5BewYlaAEU
+         2YhuFs3kOngusiIvTUNlP2FwJQyPA+g445naecCNyoUUwUnOYa8GV6QpXpr02N1YLeEp
+         DYB90IEScNxXmZicSffpeqpvNFK8oVuQnHN6K7UKo9lVt6for59vJpNaSpp087E1ny9t
+         Opcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675099; x=1798279899;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
-        b=pEjiEB/cf4iSJ6P0GArNF6x9KDv4WhMxrI6JxN/qlueWYp9OxLfhYgRgrtQGkoNTeY
-         E7Sb/I4gxKlICwNDC41oZmMvXQ700sMIPe+rQyXHOqaUe6mtnApt8uDZ7eCzLU/7HgEk
-         mg/1E25QWfvesKzlXqiAwAjHLbdFq5R5YYXF6Vcr9JpIOmzLqsUBy/Mv4l1dPx3/+q9y
-         C6NIgcX+cSrsqGE3lo+QB5InUgeUcgJiD5ZCJNSpVM/d6uN4A2oKiM4+Ihb29WY65n4L
-         ZX22xjbd+0FTZUGtl/bOWaYkB0S/Tio8busW0eL31tkraPcPWoy38Lv2Xjk52LSrS+8z
-         6mmw==
-X-Gm-Message-State: AB4q+uG0UVIuR6MDuOOmuOQtJ+Vw8PLVwIhMN6JxgimMrvx4S8XGBIPc
-	YKvA+6cbDvQb7MtNd8X2Kn2sqfQIBQcNNHYoYIb27xVqo/G56HzmIUUnb4spyA==
-X-Gm-Gg: AZFdTZf4LdnbQbqlL/orHLZXgME6las7nQgsdxYl0JPWIFo+nXMwgvrq5QZP1MsG0Ss
-	hTzz1Yv15/tBXb53XD1D5maps+1g19IU92w0fFn8xCCk12DUp2Ee0RofCDnz01ItR2+8PAI6Gk4
-	6+2V2sOjw8fbo2Q1hyAFSSoPfLtcpx2yBtiYFH7I3rBCi5nkRzmNi5Sj5UR9QjZ+tRnIfvNOB/G
-	HqkaMFA91W9aKOyrJrWQ3Pj2Cr37CxQjXIBqLrrwA3BbzF472eZ09nMgattBrhtyDiMei1PUkkl
-	zOOxJQgKQdZHX8FkJN1VzaaDL547bteDWGFZflWWRfv52TwiG+yAiYjWMGofeumHyexNPaTK0tF
-	IbD4DAki7x97r8M4JcqmhVHTL/3mHlHmWv49kjiRcaJF8AvmzC6tGlzS1a/nteobBkI+vfly9XP
-	P0Nh9I27uZQBWo+Yps/KSZulg1X3TCfaT8IzMV7U8ouojEfHTrsxfUR8JjPW3CHMaN34+/D5A1Q
-	IYPFLIdhB8D/36XiY8IA1aq6qRbad40eW9rrD6wIw3Zbr4V2WBZaNaeHyF1Khr/OCmarqLxZF4Y
-	ilOL+EpBLxow7wPLvOMDs9MJqxr1oDIjO5lubJGhRBZh+/qlsVIC
-X-Received: by 2002:ac8:5987:0:b0:55f:6777:8814 with SMTP id d75a77b69052e-5606a48419bmr21889711cf.11.1797675099483;
-        Sat, 19 Dec 2026 02:11:39 -0800 (PST)
-Received: from [127.0.0.1] ([20.81.183.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef227cdsm9125156d6.16.2026.12.19.02.11.38
+        d=1e100.net; s=20260707; t=1797682446; x=1798287246;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ssKmkdxzUfBM5Wk/loOkjaTJ5YgbvkyXxpE7tjjzoks=;
+        b=PzYnEAt4hIwFJ126uqgFAd07S3HVuH+tKoxftYBlOYkg5lrYSdd84tWSpkTrFyyqZD
+         YopsM8Bk41fGDZ3GcObVgkmcMxY5kzgxwJiJteu6WhAULTkmQu7tQ7qtJ/Ng7zJo/Q7h
+         x8tAVUNSlaT/xV7yu4JsP9MScOvWN2oEL5CerXqB3tL1UaMsb8CylObzMG6ypFgFSGfu
+         pjQ44Av4CEz8ozXxF6YGctoIuPhy0+9W7p3aG2ADKg06TryJK+9jvrw5q7FaCBU3sV3J
+         84JVzAfyiPg4radZEjqOe/FQ7jOYarEZu25254azFuiYbptmagsQCJN1SIvKTIWWcd+Q
+         Yr3w==
+X-Gm-Message-State: AB4q+uFsvpP6w5ZgCwJus4zdsRHeGlNxc34OIMp6D74tSWzVXTYC2oVz
+	51I81NOpR58MmRyTZqD64aZXfvD+alkAulQdJt6va0fhKs/aJjT2dulBJRM2FZHi
+X-Gm-Gg: AZFdTZfaEXasciRYZHCWIoa7hCXxGtCdKk1iXgJFHLa/DQN5Mjp67tK2o8QeXUZP61r
+	SlTz1fbLZ3CScmfQrzi4GD9vxJmAv+q2cknYde6tJyjl2evWURsk+mgDi8FJoGOTdbyv8qXJC10
+	tFJt0V1hY/Awmlu7XqnTJiAIcqvzvb0Zgnu07WJWjW4x+YTCHY5WeGlgsiPvZK2QhLHSup1eQvv
+	hkTHlnDaJzc7+DJUFq2nNEwpzyAxrqpn89t2NMgIgCs8Ni48exeEllVpUXb42TldUP5VFuvBPAt
+	Hih8d624dzqDCknLUtt+iIdRVRscwenWx5DdVdYcgAsjDgih+jnEfyp4wcJ+HPbnIzzBWp1zDup
+	xPbYloQjBiKBcGBLd5KyY42QjRU7ltXATNHDOdCVdiYTJ+msikGD1rh0zMZ2IzNoRUuDfdm2KZV
+	3sbsu0zArq43r1WoH8a/LuQGpCvtbiv4ejPjt2pixH7bbZmS8G/599TbK7uSarhUQMigGLXWVpN
+	hNRZ9S6j+XhuSrfxlCaGqc2BHL1G+waiscSWIfvEFrMtjFn2xA4DUcWn7jEIyVgcuGP6kBLBONB
+	etXrv2CPzSo1zz1eKpvfJIQeCo3vKHQ0A6ScBL3AofLLpq0/sdQYxpnDxrf7dnqbJRJ4e/wXSCO
+	1KGHvflIrWyZEAzyrkka/8ZPHYRGnaXNq5weBw4Hf34OJMk4DlP/E+fJacQ0veGEo8Afm24yiqH
+	w5+qzdHTY=
+X-Received: by 2002:a05:690c:79c:b0:8b1:2db3:b845 with SMTP id 00721157ae682-8b8e4d863famr4383297b3.14.1797682446274;
+        Sat, 19 Dec 2026 04:14:06 -0800 (PST)
+Received: from jim-pc.. (107-207-214-179.lightspeed.lsvlky.sbcglobal.net. [107.207.214.179])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e31feaecsm7813307b3.45.2026.12.19.04.14.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:11:39 -0800 (PST)
-Message-Id: <pull.2377.git.1797675098571.gitgitgadget@gmail.com>
-From: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sat, 19 Dec 2026 10:11:38 +0000
-Subject: [PATCH] grep: avoid hanging on trailing whitespace with -W
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Sat, 19 Dec 2026 04:14:05 -0800 (PST)
+From: Jim Carreer <jim.carreer@gmail.com>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	johannes.schindelin@gmx.de,
+	grawity@gmail.com,
+	mail@thomasbachem.com,
+	Jim Carreer <jim.carreer@gmail.com>
+Subject: [PATCH v2 0/2] sideband: sanitize split lines as a whole
+Date: Sat, 19 Dec 2026 07:13:27 -0500
+Message-ID: <20261219121330.366956-1-jim.carreer@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213120151.202114-1-jim.carreer@gmail.com>
+References: <20261213120151.202114-1-jim.carreer@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,86 +101,176 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Daniel Lockyer <hi@daniellockyer.com>,
-    Daniel Lockyer <hi@daniellockyer.com>
+Content-Transfer-Encoding: 8bit
 
-From: Daniel Lockyer <hi@daniellockyer.com>
+Restating the original problem: I push to a server whose hook prints
+colored output, and kept seeing a stray "^[[0m" in it. The color
+sequence was split between two packets, and we sanitize each packet
+on its own. This series sanitizes whole lines instead.
 
-When showing function context, grep peeks past empty lines to see
-whether they belong to the current function. If the last line contains
-only whitespace and has no terminating newline, this can hang:
+Changes since v1:
 
-    printf 'match\n ' >sample
-    git grep --no-index -W match -- sample
+ - moved int -> size_t to its own patch (1/2)
+ - kept the "if (*b)" check, so an empty packet does not allocate
+ - clearer comment on the band check
+ - fixed my name and sign-off
 
-In this case end_of_line() has already reached the end of the buffer
-and left zero bytes to scan. The peek loop still advances past the
-presumed newline. Each subsequent call to end_of_line() returns its
-input pointer, so is_empty_line() keeps seeing an empty line and the
-loop keeps advancing beyond the buffer.
+Junio asked about unbounded memory use. It still seems like a remote 
+that never sends a newline can already make us buffer without limit. 
+With some more local testing though I think a bit more memory could be 
+used when the line ends and we hold both the raw and the sanitized
+copy, I'm not excatly sure if its worth putting a limit in?
 
-The loop also fails to decrement peek_left when stepping over a
-newline. With a blank line before the unterminated whitespace, this
-can make the scan include the terminating NUL and show the trailing
-lines as function context.
+Jim Carreer (2):
+  sideband: use size_t for text lengths
+  sideband: sanitize split lines as a whole
 
-Stop at the end of the buffer and account for each newline we skip,
-just as the main loop does. Test both cases.
+ sideband.c                          | 86 +++++++++++++++++++----------
+ t/t0070-fundamental.sh              | 66 ++++++++++++++++++++++
+ t/t5409-colorize-remote-messages.sh | 12 ++++
+ 3 files changed, 136 insertions(+), 28 deletions(-)
 
-Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
----
-    grep: avoid hanging on trailing whitespace with -W
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2377%2Fdaniellockyer%2Ffix%2Fgrep-function-context-eof-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2377/daniellockyer/fix/grep-function-context-eof-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2377
-
- grep.c          |  7 ++++++-
- t/t7810-grep.sh | 11 +++++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/grep.c b/grep.c
-index f9a26e30b6..a272cce30f 100644
---- a/grep.c
-+++ b/grep.c
-@@ -1747,7 +1747,12 @@ static int grep_source_1(struct grep_opt *opt, struct grep_source *gs, int colle
- 			 */
- 			peek_bol = bol;
- 			while (is_empty_line(peek_bol, peek_eol)) {
--				peek_bol = peek_eol + 1;
-+				peek_bol = peek_eol;
-+				if (!peek_left)
-+					break;
-+				/* Consume the newline left by end_of_line(). */
-+				peek_bol++;
-+				peek_left--;
- 				peek_eol = end_of_line(peek_bol, &peek_left);
- 			}
- 
-diff --git a/t/t7810-grep.sh b/t/t7810-grep.sh
-index d323927e54..de9a0d69c0 100755
---- a/t/t7810-grep.sh
-+++ b/t/t7810-grep.sh
-@@ -1093,6 +1093,17 @@ test_expect_success 'grep -W shows no trailing empty lines' '
- 	test_cmp expected actual
- '
- 
-+test_expect_success 'grep -W skips trailing whitespace without a final newline' '
-+	test_when_finished "rm -f trailing" &&
-+	echo match >expect &&
-+	printf "match\n " >trailing &&
-+	git grep --no-index -h -W match -- trailing >actual &&
-+	test_cmp expect actual &&
-+	printf "match\n\n " >trailing &&
-+	git grep --no-index -h -W match -- trailing >actual &&
-+	test_cmp expect actual
-+'
-+
- test_expect_success 'grep -W with userdiff' '
- 	test_when_finished "rm -f .gitattributes" &&
- 	git config diff.custom.xfuncname "^function .*$" &&
-
-base-commit: 2b8f67cf026274450a444a363100d33b45040298
--- 
-gitgitgadget
+Range-diff against v1:
+-:  ---------- > 1:  99a6d9f050 sideband: use size_t for text lengths
+1:  3a442b58bf ! 2:  5eda617c60 sideband: sanitize split lines as a whole
+    @@
+      ## Metadata ##
+    -Author: jim <jim.carreer@gmail.com>
+    +Author: Jim Carreer <jim.carreer@gmail.com>
+     
+      ## Commit message ##
+         sideband: sanitize split lines as a whole
+     
+    -    The sender of sideband messages cuts its output into packets without
+    -    regard for their content; receive-pack, for instance, relays hook
+    -    output in 128-byte reads. demultiplex_sideband() sanitizes each packet
+    -    on its own, so an ANSI color sequence that straddles a packet boundary
+    -    is not recognized: the ESC at the end of the first packet is shown as
+    -    "^[", and the rest of the sequence as plain text.
+    +    Sideband messages are sanitized one packet at a time. When a color
+    +    sequence is split between two packets, neither half is recognized, and
+    +    the user sees "^[" followed by the rest of the sequence. Hook output is
+    +    prone to this, because receive-pack relays it in 128-byte reads.
+     
+    -    The start of a line that is not yet terminated is already held back in
+    -    "scratch" until the rest of the line arrives, but in sanitized form.
+    -    Keep it raw instead, and sanitize the whole line once it is terminated,
+    -    or before anything else shows "scratch" (a remote error, a flush or
+    -    EOF). A line that is complete within one packet is still sanitized in
+    -    place, without copying.
+    +    We already hold back an unfinished line in "scratch", but sanitize it
+    +    first. Hold back the raw text instead, and sanitize the line once it is
+    +    complete, or has to be shown anyway (remote error, flush or EOF). Lines
+    +    that arrive in one packet are still sanitized without making an extra
+    +    copy.
+     
+    -    Since a line can now be longer than a packet, which the "int n" taken
+    -    by the helpers relied on it not to be, take its length as size_t
+    -    instead, as 59a255aef0 (sideband: do not read beyond the end of input,
+    -    2018-08-18) already suggested, and drop the comment that explained why
+    -    int was enough.
+    -
+    -    Keyword highlighting sees whole lines too: a keyword at the start of a
+    -    packet that continues a line is no longer highlighted, and a keyword
+    -    split across packets now is.
+    +    This also means that keywords like "error" are highlighted only at the
+    +    real start of a line, even when they are split between packets.
+     
+         Assisted-by: Claude Opus 5.5
+    -    Signed-off-by: jim <jim.carreer@gmail.com>
+    +    Signed-off-by: Jim Carreer <jim.carreer@gmail.com>
+     
+      ## sideband.c ##
+    -@@ sideband.c: void list_config_color_sideband_slots(struct string_list *list, const char *pref
+    - 		list_config_item(list, prefix, keywords[i].keyword);
+    - }
+    - 
+    --static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
+    -+static size_t handle_ansi_sequence(struct strbuf *dest, const char *src,
+    -+				   size_t n)
+    - {
+    --	int i;
+    -+	size_t i;
+    - 
+    - 	/*
+    - 	 * Valid ANSI color sequences are of the form
+    -@@ sideband.c: static int handle_ansi_sequence(struct strbuf *dest, const char *src, int n)
+    - 	return 0;
+    - }
+    - 
+    --static void strbuf_add_sanitized(struct strbuf *dest, const char *src, int n)
+    -+static void strbuf_add_sanitized(struct strbuf *dest, const char *src, size_t n)
+    - {
+    --	int i;
+    -+	size_t i;
+    - 
+    - 	if ((allow_control_characters & ALLOW_ALL_CONTROL_CHARACTERS)) {
+    - 		strbuf_add(dest, src, n);
+    -@@ sideband.c: static void strbuf_add_sanitized(struct strbuf *dest, const char *src, int n)
+    - /*
+    -  * Optionally highlight one keyword in remote output if it appears at the start
+    -  * of the line. This should be called for a single line only, which is
+    -- * passed as the first N characters of the SRC array.
+    -- *
+    -- * It is fine to use "int n" here instead of "size_t n" as all calls to this
+    -- * function pass an 'int' parameter. Additionally, the buffer involved in
+    -- * storing these 'int' values takes input from a packet via the pkt-line
+    -- * interface, which is capable of transferring only 64kB at a time.
+    -+ * passed as the first N characters of the SRC array. A line may span
+    -+ * several packets, so N is not bounded by the size of a packet.
+    -  */
+    --static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
+    -+static void maybe_colorize_sideband(struct strbuf *dest, const char *src,
+    -+				    size_t n)
+    - {
+    - 	int i;
+    - 
+    -@@ sideband.c: static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
+    - 
+    - 	for (i = 0; i < ARRAY_SIZE(keywords); i++) {
+    - 		struct keyword_entry *p = keywords + i;
+    --		int len = strlen(p->keyword);
+    -+		size_t len = strlen(p->keyword);
+    - 
+    - 		if (n < len)
+    - 			continue;
+    -@@ sideband.c: static void maybe_colorize_sideband(struct strbuf *dest, const char *src, int n)
+    +@@ sideband.c: static void maybe_colorize_sideband(struct strbuf *dest, const char *src,
+      #define ANSI_PREFIX "\033[K"
+      #define DUMB_SUFFIX "        "
+      
+    @@ sideband.c: int demultiplex_sideband(const char *me, int status,
+      	band = buf[0] & 0xff;
+      	buf[len] = '\0';
+      	len--;
+    -+	/* Any band but data and progress shows "scratch" below. */
+    ++	/*
+    ++	 * Data (band 1) is never colorized and progress (band 2) manages
+    ++	 * "scratch" itself; for any other band, act as if the line had not
+    ++	 * been held back.
+    ++	 */
+     +	if (band != 1 && band != 2)
+     +		finish_partial_line(scratch, prefix);
+      	switch (band) {
+    @@ sideband.c: int demultiplex_sideband(const char *me, int status,
+     +		 * keywords are only highlighted at the real start of a line.
+      		 */
+      		while ((brk = strpbrk(b, "\n\r"))) {
+    --			int linelen = brk - b;
+     +			struct strbuf joined = STRBUF_INIT;
+     +			const char *line = b;
+    -+			size_t linelen = brk - b;
+    + 			size_t linelen = brk - b;
+      
+      			/*
+     -			 * For message across packet boundary, there would have
+    @@ sideband.c: int demultiplex_sideband(const char *me, int status,
+     -				strbuf_addstr(scratch, prefix);
+     -			maybe_colorize_sideband(scratch, b, strlen(b));
+     -		}
+    -+		strbuf_addstr(scratch, b);
+    ++		if (*b)
+    ++			strbuf_addstr(scratch, b);
+      		return 0;
+      	case 1:
+      		*sideband_type = SIDEBAND_PRIMARY;
