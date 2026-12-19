@@ -1,121 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797671757;
-	b=oyXG+XWFuYH+EchMA5LALOjnLOGpI6YCWlUr6ae6puSRag4iNMk7ZvYxZmp6KbbT5P0K
-	 Yo1slvHChFdqSrDAcDGbMqfDYSsVMY2j1NkfelltY9kEJ1qdHQIOmrChbiwtCkcRKJNrR
-	 1CFVtjwvkIpFDCPKm+F1v/3Kw+UqsW/SUQYotsN4s7K+d+y7Dhctjes10E8QFRVTrCTj3
-	 k4nRLqUIkFmm7OpFEmWsMcoit3Qf8fKS2BIO6qRc0aN2Tch6YgSnIEiZg6jBBBSiZs5dn
-	 zX10je3xH8Mvoe3k7nEftpdr5dG4aXSFZES8jH0Sk/HQVTzaNMl0GQqS1+IFXxkKs6Q==
+	t=1797675101;
+	b=MGggAjN3MYTxpDJpyIkdvgx8TnfDjwND+2vu5ggbbULV5XuTmO+3Aktryf7Qw+R5DKYi
+	 Ccp+lBmoqxrsoVNUqsn9nYERak+XjLMn2JmaNOzOCOIHD8+k6IdRsSu7y2+WNttIk+nG7
+	 g9tIOrHBgul2YMrdDJISsd2nBBz68Czr6E9F/hLm+EDiHrki+eCHPsF72Ls4bQ0NsCB2G
+	 EIIF+64is8RMcOPGRaI6BBQDu6A3IaAhLyRAMXGLhrBhC7IAMDdYIF7ppGPu7IfJaSbI7
+	 eCjRj83smYTL2mD4d2nTmx509NxPytOQ+bIBVfZoG2wu+1XuNXvXAk+TqNKTgQotrtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671757;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=Gqq9oqA2Vl1JVX9y3V41RvzWgtuLTO/6IlSZiIv04Ho=;
-	b=mkGxuglFLDhKqbxV+NaO5g4iHCTxylAbtfN0ljtYLX13rBALZ5r0hcOlXJeQTIf49n3n
-	 fDNeEnyOKzGlKWSX6PBDFZKOLhjCEtBwbsB4zmOo6NamCqejG0AAKBDgBExzjDXSgmS8X
-	 k9Ixwln/nWKDHkUUe1u+jK36lbtU+oaVbMT0HSsrjeuyx8BhSgyPWAMEamPRxpX9kVb6E
-	 Pm/id205oynNs/XprGSMaWLQBrIwhgQOmzshhYNKnJ9+A1l8mHpViflRqfcEjA2uf4Y12
-	 Mqs4BPYT2AdrQidfS5m8pirngzVx7D7nKTbH9wxutzgyqJretkWF3NNMlit+pYU8J2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
+	b=fVLYPNJaltWZ2uiIEj4gaw9hWHfO8uuqtYmEfkBo47oidCg/h2GLL2LN5lA6RNppG8tJ
+	 etPkXlIaIlBWGgEkATLXcl4txNRFB4SgculDZX3DXDAFpZIBssemU6r9fJNYhZyuLGsYI
+	 NUYQ9DHkzbLfdqumrfdgAYpUvTM+e5btlCj0AO1K8qco7Us6HtlB1ceCIWjUbJHCLO7Ns
+	 Lj/zlwNjXcMbqWH3hbvogo0652dmtp2J7/tg/plTEbXednlpyUMgPRAQ6b3RR38nprP4x
+	 LEnSMfuepMCjgfytG5ihmrA7p418TZ8pH81Md+nxY3Tp9z4CicGvRezQBfvauV1ZL0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=pM2VCacl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="o4vH/5hB";
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jOom/lEa";
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B2B606A32F
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 09:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B2B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03E3606A32F
+	for <git@vger.kernel.org>; Sat, 19 Dec 2026 10:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03E3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=pM2VCacl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=o4vH/5hB
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0AF18EC0216
-	for <git@vger.kernel.org>; Sat, 19 Dec 2026 04:15:56 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Sat, 19 Dec 2026 04:15:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797671756; x=1797758156; bh=Gqq9oqA2Vl
-	1JVX9y3V41RvzWgtuLTO/6IlSZiIv04Ho=; b=pM2VCacl/llcq8EvsxLSFiTvM1
-	RDvCAvznnH/orAqG4cEXYpVFxMSnNJ7O+YfgcWG5yWiMCxHq0WlBq/6KncdmhvZf
-	22QPXEg1ViHTVacSeflTNLlHCl1jpRGZauT15r0ATeCJuKjNZqpKS0gtiCWfXjo0
-	mssr/kMDvv2mrM8ktrKV08TR7wX/vKh2vTJLlZOZTrtckZsqyj6/WThmNJL2fmys
-	TEvYb7PpScas6bcYwxbApR34Ri6pWbOFstLSwmfEFRxC2fr7IiKXVqlSwytIJUYX
-	EkRhEH1GBOEEc2oqhzSmXwGcBE7pNyIC6XMWQTd8GX7eSoOlONniw6hVVWXQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797671756; x=1797758156; bh=Gqq9oqA2Vl1JVX9y3V41RvzWgtuLTO/6IlS
-	ZiIv04Ho=; b=o4vH/5hB/9lx2A0puAuMeoOHHc244aBoN4hFhJzQzrHJhk2epjq
-	oQmmWfcn57BQUAGTImv6OGqWOML0QP8U4tyMyUgacmb2eZCok35uQwEnf9CzFE/z
-	y8gXD6fZ8K8bustgYWt/VvIR5QGQKN2xbGjASsYWsQ6K/eEVFH6Pz1akZSdkCkNN
-	p4BUYNzBgy+i8jJEBrvQ4+TtN+vCUvo7CbAf+d2rgJlca8kwI9XT1INcy2oBIraU
-	7Uk7Zze5GDGoOhJIjbRBQTOgxlpOEM6fn/11wsLg+p5eDikD6jCcXzG80YsJbS/G
-	yvA5teNYCAf9otExCEsA4Jp/5kzToYSFwkA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797671756; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:WjMGAMOoI3jv4bqpiyMlvPJw1CWdcdmxNmmvYAo+Ot/wijA
-	b/MSMD5m8UeQizl0N+ZL4Pi1dhY3XBzn2wy+QQkykhlTST1o+IXQDMZMjYOxzrjK
-	IkKDHRpPAQRKacR5WfSlCK0xxSh799l4Me+fLo3ttCDIOiM9SjDt+2lm9L6wDER0
-	iAb2sNB9FIinNLJ1gC7SY4aIvvfFijoxUnada2VsaJ6s1ShZD+9htFvVk5+SERM3
-	x591NC+mGUDKcOZVUQfQdxwcIRSsGMEhfdfbUxf1cOSYZqP4+fjz5+Qq8NAhc7ms
-	rTRHuMhD85zWt+5qjfEttNzgn62SvSgHyL5yw9w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:UbGCvTnZWxx5FdmH+dniS2EQtiLtDpMCdNxDe9oGYRs=:Gqq9oqA2Vl1JVX9y3V41RvzWgtuLTO/6IlSZiIv04Ho=;
-X-ME-Sender: <xms:S0sma3xpfAiKZ9pYcWX2xG6UC4lOaCcaMWIbLGR7cXZ1nxCi3RQDlg>
-    <xme:S0sma2QSPY0ejkxwoV_nhE3MUv1HnbLLVXkztQWoWK3ieQUxzmq7MgQgdZ1iqENy_
-    0SVjld41aKmwSBdmbEese-WxnzGDV2rD1WkV-sWe5B-If035WccCVc>
-X-ME-Received: <xmr:S0sma2W6oBsTxKFEE2TOzYnqgpwJBKDD3Bj8NdxIIqeA4xZSykiNVe2YFPCksAbZLmenP2ifLSh9W7N32b7J1m-BHTk2cFxsCQ>
-X-ME-Proxy-Cause: dmFkZTEFUYb08bo16Lvv+zuppgZhbumApZsTcxwQUYG9mJ473wVW++Oq9CWOQoG7l9CsJS
-    VO8Lobx6lyJBeHWXSt9sueKn/uINqi3mGt8vRsd+ZsrpVUTVGzvUTzWRq8UzNFvnduW1Ws
-    n+y14eVobvTeRcrLnOS8VccKKO8RiO0ua4LvEsSbssmnotBNBYQpixcZA+MNvoUbkpAlvP
-    Z9cCZubqkLKsbti32IbsxyCvh2pPxF9QVe7iSUOaw3+xTmBb/27tAj5xsNEZFyMMW66IK3
-    B7Y1afv29da87OXwaOevFt6JtPIrPwgOPA1OuzJZs//0cfgk65xsGqhyd4RHiGlmaRAYf8
-    jrfc/M1lLRRkEhl7ACYYblDTNcPYFoo0gA1jw2R5zXTT8N0QyfaVDULXdZ71FL7ZeZjm2u
-    d07o8/0hyJ/RxIZf+FvvwVGdwjOT1JFDo1B3kWRzqKxGfyVg1h5zZFEnQb8S5KgC8NyF02
-    VMtnPZQy1ZcklFZoLGh9DxbnXLkLRaM+YZkee0UfT7pj7oTrkVWGfEC0/oRU2Lr7JGSp5F
-    FvBz2yQpbofUqW/2+UgF0mVeybiD/K06MJi01I48CeH3nkhi2K9KeugKnnt88kOsIAQPiQ
-    oD8+eeMMmDujt189CxVulhqjjsXXopBtQa0JE2IPn8TnNXOo2XfRy0bkGFJQ
-X-ME-Proxy: <xmx:S0smawYpIm9nEsiE6hfJug0V7vSvunlU64QRzHrNvqLq9nNkXwZpEg>
-    <xmx:S0sma00RMLUT6OrVfC0O5KetT8CtDTYwQL3gi0kQX2xxXEHNAgWt5w>
-    <xmx:S0sma6jZlFx3BFbopwK9eEl34mF1Ym1SyR0SOX2FATTGeLKI3C0Knw>
-    <xmx:S0smawawuAUPqBOijR9gUqRiuCM_lgbvrOKwoVfG2QCydvB3z1HKjA>
-    <xmx:TEsma77byvUZjtwpYNoAYb1vf96Stal-RFVEVhKCeLkhf4L9Z5NWDyCe>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 19 Dec 2026 04:15:55 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Matt Hunter <m@lfurio.us>,  git@vger.kernel.org
-Subject: Re: [PATCH] t/lib-httpd: disable auto-detaching maintenance in CGI
- processes
-In-Reply-To: <ayDddGzAXwV_YtJ2@pks.im> (Patrick Steinhardt's message of "Tue,
-	15 Dec 2026 07:25:56 +0100")
-References: <20261211-b4-pks-t-apache-fix-racy-maintenance-v1-1-1dbcd89d3081@pks.im>
-	<DNKQX57BIQE1.20FCNMO9E1O5P@lfurio.us> <ayDddGzAXwV_YtJ2@pks.im>
-Date: Sat, 19 Dec 2026 18:15:54 +0900
-Message-ID: <xmqqwlp5k4vp.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jOom/lEa
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5602618c178so29506781cf.1
+        for <git@vger.kernel.org>; Sat, 19 Dec 2026 02:11:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797675099; x=1798279899; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
+        b=jOom/lEancvjAaNXH8WkwgkJTZbKmWcX7wxfmBLq0m3c+xyA5pFL+3mWOp9WxjDZaH
+         uMAAtmbtwKBPX9vh4uCXWSQIFWMJHJwQxAUk4Z7rwCBJ0L1fUp71sTo0uAdSAowB9GoV
+         P+5aGZ7gl4jU6U2pTg/gAavlgj1t7erUyWwotPZDszlq12mGmVuTHPBM5IJcOAxO2x9g
+         s+oCSNNKraaAkfKxvrO3gbzlXCJLlbGoiAwY5hiVvmhi+c4F1QWWhq3FhEW04hb3oOHb
+         45gWFgIGBPBoPEbmuM0tJOs864NEIJCxkA9D3DIVBs4OGYLEbXfP9xO6r+LgU30OIDsF
+         JQNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797675099; x=1798279899;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gkpOOMPrjKJPlxi4SBxnyMrAVL3zjuBLP/7jmqN934U=;
+        b=pEjiEB/cf4iSJ6P0GArNF6x9KDv4WhMxrI6JxN/qlueWYp9OxLfhYgRgrtQGkoNTeY
+         E7Sb/I4gxKlICwNDC41oZmMvXQ700sMIPe+rQyXHOqaUe6mtnApt8uDZ7eCzLU/7HgEk
+         mg/1E25QWfvesKzlXqiAwAjHLbdFq5R5YYXF6Vcr9JpIOmzLqsUBy/Mv4l1dPx3/+q9y
+         C6NIgcX+cSrsqGE3lo+QB5InUgeUcgJiD5ZCJNSpVM/d6uN4A2oKiM4+Ihb29WY65n4L
+         ZX22xjbd+0FTZUGtl/bOWaYkB0S/Tio8busW0eL31tkraPcPWoy38Lv2Xjk52LSrS+8z
+         6mmw==
+X-Gm-Message-State: AB4q+uG0UVIuR6MDuOOmuOQtJ+Vw8PLVwIhMN6JxgimMrvx4S8XGBIPc
+	YKvA+6cbDvQb7MtNd8X2Kn2sqfQIBQcNNHYoYIb27xVqo/G56HzmIUUnb4spyA==
+X-Gm-Gg: AZFdTZf4LdnbQbqlL/orHLZXgME6las7nQgsdxYl0JPWIFo+nXMwgvrq5QZP1MsG0Ss
+	hTzz1Yv15/tBXb53XD1D5maps+1g19IU92w0fFn8xCCk12DUp2Ee0RofCDnz01ItR2+8PAI6Gk4
+	6+2V2sOjw8fbo2Q1hyAFSSoPfLtcpx2yBtiYFH7I3rBCi5nkRzmNi5Sj5UR9QjZ+tRnIfvNOB/G
+	HqkaMFA91W9aKOyrJrWQ3Pj2Cr37CxQjXIBqLrrwA3BbzF472eZ09nMgattBrhtyDiMei1PUkkl
+	zOOxJQgKQdZHX8FkJN1VzaaDL547bteDWGFZflWWRfv52TwiG+yAiYjWMGofeumHyexNPaTK0tF
+	IbD4DAki7x97r8M4JcqmhVHTL/3mHlHmWv49kjiRcaJF8AvmzC6tGlzS1a/nteobBkI+vfly9XP
+	P0Nh9I27uZQBWo+Yps/KSZulg1X3TCfaT8IzMV7U8ouojEfHTrsxfUR8JjPW3CHMaN34+/D5A1Q
+	IYPFLIdhB8D/36XiY8IA1aq6qRbad40eW9rrD6wIw3Zbr4V2WBZaNaeHyF1Khr/OCmarqLxZF4Y
+	ilOL+EpBLxow7wPLvOMDs9MJqxr1oDIjO5lubJGhRBZh+/qlsVIC
+X-Received: by 2002:ac8:5987:0:b0:55f:6777:8814 with SMTP id d75a77b69052e-5606a48419bmr21889711cf.11.1797675099483;
+        Sat, 19 Dec 2026 02:11:39 -0800 (PST)
+Received: from [127.0.0.1] ([20.81.183.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef227cdsm9125156d6.16.2026.12.19.02.11.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 02:11:39 -0800 (PST)
+Message-Id: <pull.2377.git.1797675098571.gitgitgadget@gmail.com>
+From: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Sat, 19 Dec 2026 10:11:38 +0000
+Subject: [PATCH] grep: avoid hanging on trailing whitespace with -W
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,19 +93,86 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Daniel Lockyer <hi@daniellockyer.com>,
+    Daniel Lockyer <hi@daniellockyer.com>
 
-Patrick Steinhardt <ps@pks.im> writes:
+From: Daniel Lockyer <hi@daniellockyer.com>
 
-> Ah, right. Fixed locally, but I'll refrain from sending out a new
-> version just to fix this one typo.
-> ...
->> I spent a little time looking into this too, and came to the same
->> conclusion.
->
-> Thanks for your review!
+When showing function context, grep peeks past empty lines to see
+whether they belong to the current function. If the last line contains
+only whitespace and has no terminating newline, this can hang:
 
-Now we have seen no activity on this topic for a few days, let me
-locally fix the typo and mark the topic for 'next'.
+    printf 'match\n ' >sample
+    git grep --no-index -W match -- sample
 
-Thanks, all.
+In this case end_of_line() has already reached the end of the buffer
+and left zero bytes to scan. The peek loop still advances past the
+presumed newline. Each subsequent call to end_of_line() returns its
+input pointer, so is_empty_line() keeps seeing an empty line and the
+loop keeps advancing beyond the buffer.
+
+The loop also fails to decrement peek_left when stepping over a
+newline. With a blank line before the unterminated whitespace, this
+can make the scan include the terminating NUL and show the trailing
+lines as function context.
+
+Stop at the end of the buffer and account for each newline we skip,
+just as the main loop does. Test both cases.
+
+Signed-off-by: Daniel Lockyer <hi@daniellockyer.com>
+---
+    grep: avoid hanging on trailing whitespace with -W
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2377%2Fdaniellockyer%2Ffix%2Fgrep-function-context-eof-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2377/daniellockyer/fix/grep-function-context-eof-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2377
+
+ grep.c          |  7 ++++++-
+ t/t7810-grep.sh | 11 +++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/grep.c b/grep.c
+index f9a26e30b6..a272cce30f 100644
+--- a/grep.c
++++ b/grep.c
+@@ -1747,7 +1747,12 @@ static int grep_source_1(struct grep_opt *opt, struct grep_source *gs, int colle
+ 			 */
+ 			peek_bol = bol;
+ 			while (is_empty_line(peek_bol, peek_eol)) {
+-				peek_bol = peek_eol + 1;
++				peek_bol = peek_eol;
++				if (!peek_left)
++					break;
++				/* Consume the newline left by end_of_line(). */
++				peek_bol++;
++				peek_left--;
+ 				peek_eol = end_of_line(peek_bol, &peek_left);
+ 			}
+ 
+diff --git a/t/t7810-grep.sh b/t/t7810-grep.sh
+index d323927e54..de9a0d69c0 100755
+--- a/t/t7810-grep.sh
++++ b/t/t7810-grep.sh
+@@ -1093,6 +1093,17 @@ test_expect_success 'grep -W shows no trailing empty lines' '
+ 	test_cmp expected actual
+ '
+ 
++test_expect_success 'grep -W skips trailing whitespace without a final newline' '
++	test_when_finished "rm -f trailing" &&
++	echo match >expect &&
++	printf "match\n " >trailing &&
++	git grep --no-index -h -W match -- trailing >actual &&
++	test_cmp expect actual &&
++	printf "match\n\n " >trailing &&
++	git grep --no-index -h -W match -- trailing >actual &&
++	test_cmp expect actual
++'
++
+ test_expect_success 'grep -W with userdiff' '
+ 	test_when_finished "rm -f .gitattributes" &&
+ 	git config diff.custom.xfuncname "^function .*$" &&
+
+base-commit: 2b8f67cf026274450a444a363100d33b45040298
+-- 
+gitgitgadget
