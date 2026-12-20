@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797740140;
-	b=GKACFqBSH/XQZv2fL45Hu1uzM/icPgLzjXRa3E45RKwO49FkTOpvHgp4+CGC/IjaSaJa
-	 s/WuAgWfNRuA6G8vlHho2N1agmh256/jRIx3koQa0CqfIuxnHPqv5LwFrPL/qLcq7Zosj
-	 xp5CzU04XkyUyOx8PxLOK7heOq8RmoYsNeS3+K2XclYgukQEefbxyBwyP8+LU7FETJNb+
-	 hGOA/nzIksGfmtxiwdND6f8NQVgsMa+Sr9ahW6fPbOcmj5R//ZfNDg31Un3r48kMu9W0z
-	 /C1I7WvVekc2ItOrJtgwuFz9LL2SBdrnClgLP1SgV3ClAVkWUS6iJWvbO82EZ5gXwQw==
+	t=1797740142;
+	b=dMNtc06R2G9GpcdnBTNLgxjstfLohSnNYBD8bOxeBRjYlseOA1XkaY7cwC4mrH6BJ+Sy
+	 fA0TMtoxf520NAGLitBDXpneOLiLJeK8snOfvMw1POdCxRQLCo/GFyVhojxTdy9SQ+PsB
+	 F069GDRdryWwCrPkUSjQ3UA1j45fkz9m/RK2PUawTM/fH89VpdGcyBKlL0yUja28wtOcw
+	 fTrLwn/QOg7QhIjlCoQhr6OFHpTf+hfS3FqLOwbwuEaV0+08BpkUeF1K4QcTQdB6DGC7T
+	 Ga/ShvW5bh6alNr9lrR/rNGyklGciS1pdIsnxkzLt7c9DHhLquy9uAW+BQR3FbQCd5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797740140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797740142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=QN9x9jZSts0jG5JOQaDFG88CwhCPI6QwF0lgXsPoqaI=;
-	b=Om0mmdCxJLOGn+a23CL6Qv/cGtQC011yX8KaXZo8KiE83FBn0cLfMBmh3RE0d0iKo0vh
-	 7DG/7t35f49S0WFtQrdXsKDe+Nqpkz0WtRU9PeHFHpPpgSOyCu5SjnCOZYlJOrjLMKlJp
-	 HgvYf4Jm5y0eY/u++UWBQfSSsVnkGqQIy2MQPZK+W1+ALcBvYH/vPB2X0J4K9TGPxsIEe
-	 RwiLea5YCwlNV4IWGlNgeRejqnrny+sRMwt6hQW2fH0En1rl7NDoiWYNd5NwnEYVi3brD
-	 uMop3c1oV++tylEGHzwfYNO/Xzw8K+S8dDDpKL4ee/d150TQER1pC0Lz3ZVe/QQ9GQA==
+	bh=WTYNxWfYrYSE1Bomzi5qKtWZB0ejGv9w0kstiN4KAmk=;
+	b=KDExF4Bb7/Jq7q3Mf5vdKTW/JxpSxyz2pFa6b2mX1dnoka5EBD85cbQGwru7zvyH8820
+	 EAxhIrqI9SSEec0Y+oQYa/2zOxKJxNMnZlTOKus1tjrfIOQ++Owj8dckI2J4mWupVqT/h
+	 hIuifyvnpPZk/AZnooxkkQRhMU/vTb3YYTwFstxz7Ue3TPJ2VL3B3eRZ7BLHHW5LfpV5w
+	 Y6GrfC4qx5OksWXCABkbVH1DOm95SPR5OKAN2KoVuZhKqDl4Xm9dNWtn6RFqzXh898WGI
+	 kJSxclJM78+3lq48gJulCxHPxIyDJl4Q2sR2RPZsf5cAT4JYSIsZ2j9Ew1oxZ1XlwnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeM9Rs5O;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzMpSVq7;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20255606A31A
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 04:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20255606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78195606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 04:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78195606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeM9Rs5O
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680a8ef2164so3399342d50.2
-        for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:15:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzMpSVq7
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db8985419so2969968d50.1
+        for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:15:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797740139; x=1798344939; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797740141; x=1798344941; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=QN9x9jZSts0jG5JOQaDFG88CwhCPI6QwF0lgXsPoqaI=;
-        b=FeM9Rs5OXQmrWe1enF0ILekd+nGilvFeaZY1DFpsS/pSZvap4T/M1ao9+pNH2ByMEY
-         /vsA+JxQw+jNsq09WGASrmX0DJnucOgIv71fdNWH6siOcY0AYiqDxXarhae/bf+ZUiq0
-         tHzsfocAK9KyFgVAoz1OVYwjIGNYDH4M3dQ+pyII455ORlgTdk29/PPjMiAx98aaVqwn
-         bjTF27RBs+ot6vaMfFHI3+NS90O5ElIOm6Iulb8ELcyv1MxVuwnKHCJaJDn9bkkH6JEm
-         6tzDzBE1fQj8vN6wymPNX4R3ql/6HJNyyyRkFMNeSmMvBVc4SbJpnTLrxtxijpCqErJd
-         FQhw==
+        bh=WTYNxWfYrYSE1Bomzi5qKtWZB0ejGv9w0kstiN4KAmk=;
+        b=YzMpSVq7d930t3Vv4KhJVBGJsdkB8UKFiBvU2TrZpHa4qO9W/ZpyaEklUtPX/t/FIX
+         Qk1oIWBrzyOWq57lW1dH/3QnAgtM2txruIyJAE31bZqvpwBwtU7wJEiLBhTd6Rovd30D
+         I5VHaxm6Xz44xuQfnpQ3aKy3/TgLSLEIIqsCaYyWeXwMK5xx0axRgWm1/xR79JJCH51H
+         1KIAw02/vMQdbiiYmPQXMSr5FRl796SYXHq/ARjNed084FYqqNvIEKh97ut9e/Df2I2S
+         c7PpyFRmfu76RKcffqDqEkZkkpxlg+UtsuGrkFHCfysI4JE8b7sefaBRkDMXFVq0QCIQ
+         SMug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797740139; x=1798344939;
+        d=1e100.net; s=20260707; t=1797740141; x=1798344941;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QN9x9jZSts0jG5JOQaDFG88CwhCPI6QwF0lgXsPoqaI=;
-        b=QrTlZ9gd6lERQ7Nr+3cc6v/+I5VLrU7E0FDZUH2tI077yCcdWJpRCtzGnluFHiHJWF
-         YDZp2Yo8YFWMyfvXT3SsP07vZf4SUpn+dI44L1IdOzksqz7YR4roetMRknBXZdQdxAId
-         zVxtpmY4tb8THazcRUJ8oUoXEJG9VOCrxLxIgSdCh6QATXZlLF4sggpo983zjgUN4vmY
-         midhMSu8xo8a1vR87fGoj5sVxU7r0pcceSXo000RVIUfOltgBa9EZlujFEIu6ujdxCHu
-         Tz+Ev+5FjLrJvX+5bg/cUJcHk/opByE+YddOckCj3jZO1iwXuzWI3lqm7/G3vJNjIxKK
-         3G4Q==
-X-Gm-Message-State: AB4q+uHtxSIYExD/Kqif9rIE0BmGT8leBcJnR7Cjezq+IU8Ypugydp5e
-	Eu0wAz7/bUycCi5QF4YemI0sedbVPZErhCai2li0EB5BeCRfcUFRiIDHNblo4OFO
-X-Gm-Gg: AZFdTZd9r7JqqGVUEgv0bmx+jmSbgTWrkUcvRi7LE/Lf1RuZF9zQV0Vc3Zg7fl7hzj/
-	YW9rahKDaMakAcZ3YDvFVjn15TE8RTCK0Z2uVrxjNzXL/CpmBH38xeOYGknDninajGVZq4MdVSK
-	urYhwpE/Svsd+nx2P0bScUsDiZYTTilB7BxEugC/fhjUB9wH6tILSFRwSN936p5nB4qMJf3X69w
-	jztSv/JJY0X47q/E3L7Fl4TEuL/SaajLT7rxo+blh7TMSkMkwmPJat4aarDPCCOaagldAE2ux4Z
-	WEjYYShnfbQVkf1P9kWkIfSMtifEp4HXej6BXO9dhtyKFIfuh/3gtq1rIqSpJyhzKtwQgoN/3mb
-	386agwwblxARZru02Ub5U75H7/bq8LMwTftK0cO6+zelyWg36gwVaHzc6MgT98dh3biVBqj999Z
-	O2yWYkeTAHxHCPGGWzo7hdrmrenolO461JI9Cx6HJpH41p9Y0YPD73u/gjfaxyyNjigjOhaihtg
-	4gVF3Ws7n26h0KqyJVXClaEh3wgqalaCaUsz08AmJRJ6xX/rI5ypFylH5G8xt4DdP2Owkft6ZWD
-	27gi9DYJJ0joESzMQquH4tJTDfBd1mvdymy54KxLc5SkscxYBvc8IA==
-X-Received: by 2002:a05:690e:4501:20b0:67e:3e6a:5911 with SMTP id 956f58d0204a3-681da8fcc85mr735006d50.73.1797740139197;
-        Sat, 19 Dec 2026 20:15:39 -0800 (PST)
+        bh=WTYNxWfYrYSE1Bomzi5qKtWZB0ejGv9w0kstiN4KAmk=;
+        b=yQsXBdBbj6AMcII1gkjeslwxGtL9rR8jTancRqTxC5+vafbcT7Z2RBtzZVl+Wr6aHL
+         yseB5C18WoSm+dH0vmjm/F/qZa9qZQw8WME6ADbqVuf8UrJjPVyahzDSHQX03lxJTQFr
+         ocKmM8ljFXvh05ZPPyfRfbC0BqbD/2B2jHiMrLWz0KPUP4FUgDVhEu1hjnaPhi8A0LZj
+         VLR82ZwTHjCMLg3Hg2Ism66ycSG93fLsn+eqtpWckKqghDQ8QaeLxejoWcANSBJgx9c1
+         /G72DGItByaf3CKqQcWNm2P0f//hapbA3PuPMyOGCSyU1RgzlX62Xq0W1TXLuUWEtVr5
+         /lWw==
+X-Gm-Message-State: AB4q+uEBnOFBMTKGLqpcw2ILuOsNlyNcisHWkgFPtx+80CbGC5IQLqAq
+	X6MxBwG8I5Bd0M671rtrHs1NDjMPUgUG2wj3OJQ0lMyKXB8WufSSHf6Jbc8fRlyT
+X-Gm-Gg: AZFdTZep/+vEkX/qvZk7McgMfxsVQ9Wyvp8QX+lhvQcKq1F+LFyDjQerdc+46Zrx/jm
+	7QDWNR3AVZxkyK9qB8+C5LHPxWL3xT2Ev8FZBgzheCV43xqH5lFyOzBzCsyy4ja9Dj+V0Lv7F0T
+	2W8/uRq3I7jfHRo1s2PJaaHthO2316uoADiShzZuS4ysWFlpSxfH0aay4/wK6DSM+nUOT8Pe0j7
+	EaJzhKPSHBP/tPSUcMncnbJrD0SlIelm1zfs1yTRc0xo2Qabbg8lO7LZmg3nBCAOYm+Anzl/hKu
+	+CB/fGhxQUgk3WTJ+4iWbmfPCvR1t4lnOf7TKn/CIY4SjGI7lQ7p+h5Hq/pcokopoGyT+qKmSyu
+	Dj87LEkEq1qEthpP1p9NbDOamCqJdJI8UXAdkfglHYUZVsz9HyllfTlzKOUfBnTO6XGUpsh0JN8
+	EGT/nIbNpuLf5AO2nkU9IFT6CBWv16nbaMESGl8UGD48XCkpvlC5KieBjvZ3xByllkHwDzpnibd
+	gwLviXcRFwEv1sJKXsDKQhNMEHpLIwr4tI5XOOdFgU5vib3p+uwfdldejHYMg3dmKRVDS/RKjoQ
+	lCOY6Dj58Ikio3QO21DPsIGvijn+fcKGmk/QUsIKI5+I+N01LgmDjotNifoawGjgpkGIe3mmV/8
+	=
+X-Received: by 2002:a05:690e:130e:b0:681:ef9a:3734 with SMTP id 956f58d0204a3-681ef9a3d0dmr74474d50.89.1797740141579;
+        Sat, 19 Dec 2026 20:15:41 -0800 (PST)
 Received: from [127.0.0.1] ([51.57.145.194])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a6004sm1292747d50.5.2026.12.19.20.15.37
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a6004sm1292772d50.5.2026.12.19.20.15.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 20:15:37 -0800 (PST)
-Message-Id: <4db0a5befd95ad6aa33e88c1352e26de96e78183.1797740129.git.gitgitgadget@gmail.com>
+        Sat, 19 Dec 2026 20:15:40 -0800 (PST)
+Message-Id: <d318a1e1d13e619d7783adb7c707a2e0dafddf9b.1797740129.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2380.git.1797740129.gitgitgadget@gmail.com>
 References: <pull.2380.git.1797740129.gitgitgadget@gmail.com>
 From: "Elijah Newren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sun, 20 Dec 2026 04:15:25 +0000
-Subject: [PATCH 3/7] RelNotes: add missing articles to the 2.98 release notes
+Date: Sun, 20 Dec 2026 04:15:26 +0000
+Subject: [PATCH 4/7] RelNotes: fix a test helper name in the 2.98 release
+ notes
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -102,79 +104,27 @@ Cc: Elijah Newren <newren@gmail.com>,
 
 From: Elijah Newren <newren@gmail.com>
 
-Several entries omit articles before singular nouns or definite
-references. Add them and rewrap the t1501 entry to keep its lines
-readable.
+The t5402 entry refers to test_path_missing, but the helper is named
+test_path_is_missing. Correct the name.
 
 Signed-off-by: Elijah Newren <newren@gmail.com>
 ---
- Documentation/RelNotes/2.98.0.adoc | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ Documentation/RelNotes/2.98.0.adoc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Documentation/RelNotes/2.98.0.adoc b/Documentation/RelNotes/2.98.0.adoc
-index f60e4468de..8d5b6e9b98 100644
+index 8d5b6e9b98..ea83daffc4 100644
 --- a/Documentation/RelNotes/2.98.0.adoc
 +++ b/Documentation/RelNotes/2.98.0.adoc
-@@ -45,7 +45,7 @@ UI, Workflows & Features
-    passed in place of a file.
+@@ -541,7 +541,7 @@ Performance, Internal Implementation, Development Support etc.
+    when attempting to load the missing reverse index.
  
-  * The @{upstream} notation had short-hand @{u} from the beginning,
--   and @{push} learned corresponding @{p} to match.
-+   and @{push} learned the corresponding @{p} to match.
+  * Use of "test -e" and "! test -e" in t5402 have been updated
+-   to use test_path_exists and test_path_missing.
++   to use test_path_exists and test_path_is_missing.
  
-  * The 'format-patch' command has been updated with options to
-    configure notes specifically for range-diff output, allowing them to
-@@ -62,7 +62,7 @@ UI, Workflows & Features
-    introduced to allow 'upload-pack' to lazily fetch missing objects from
-    configured promisor remotes when serving trusted repositories.
- 
-- * Unicode character width table has been updated to match
-+ * The Unicode character width table has been updated to match
-    Unicode 18 announced on 2026-09-16.
- 
-  * When recreating a merge conflict using 'git checkout -m', the
-@@ -123,7 +123,7 @@ UI, Workflows & Features
-    introduced, and other commands that could encounter conflicts have
-    been updated to link to it.
- 
-- * The error message given when pathname is too long has been updated
-+ * The error message given when a pathname is too long has been updated
-    to use the pluralized translation function, Q_().
- 
-  * The obsolete 'gittutorial-2' documentation and all references to it
-@@ -383,8 +383,8 @@ Performance, Internal Implementation, Development Support etc.
-    subcommands, and the 'git refs' command has been updated to use this
-    new feature to categorize its subcommands in its help output.
- 
-- * Fix definition for the "--all" option to use symbolic constant
--   in the options[] array passed to parse_options API.
-+ * Fix the definition for the "--all" option to use a symbolic constant
-+   in the options[] array passed to the parse_options API.
- 
-  * The shell quoting of a lazy prereq script was quoted incorrectly and
-    allowed variables dereferenced at the wrong moment, breaking the
-@@ -684,7 +684,7 @@ Performance, Internal Implementation, Development Support etc.
-  * The GitLab CI and testing frameworks have been optimized to reduce
-    execution time, bypassing some intermediate artifact extraction and
-    redundant processes, and utilizing reftables to speed up tests
--   dealing with large number of references.
-+   dealing with a large number of references.
- 
-  * The test for 'git worktree prune' in 't2401' has been updated to
-    avoid using 'sed' string substitution to mutate worktree paths,
-@@ -1091,9 +1091,9 @@ Fixes since v2.56
-    'git ls-files --format' and the documented behavior.
-    (merge 70da19118c nc/ls-tree-format-z later to maint).
- 
-- * Teach t1501 test script that object names for EMPTY_BLOB and EMPTY_TREE
--   are already available from the test framework and it should not have to
--   define its own.
-+ * Teach the t1501 test script that object names for EMPTY_BLOB and
-+   EMPTY_TREE are already available from the test framework and it should
-+   not have to define its own.
-    (merge f8fde77c97 rs/t1501-use-lib-supplied-empty-object-names later to maint).
- 
-  * When running under '-W', 'git cvsexportcommit' has been updated to chomp
+  * The prune_packed_objects() API and its callbacks have been updated to
+    take a 'struct repository' pointer instead of relying on the global
 -- 
 gitgitgadget
 
