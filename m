@@ -1,90 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801897;
-	b=JSIOlJgv17jtYSeQKsQW1kh7OC7d8fhvZEozUJ0yFNLYjtJmDCQ76trsLe07c4wDAMzY
-	 Aq3pVmOP+5EiTyw7XdvHU57WDWFXeFAUEG2bQ7WS+XH41EzX2JDb6kRsv9BkEvbfRbFU9
-	 5NRiM2DT4jQAwQt8zMHjJWzh70aD2Ui14h2Am10JAGZUuYJdmkpiZg5ASAic2EW56sMws
-	 YN4EDIAQDCQ+G8AZll0nwIqErwqvetDpD1fGf9S4hsqlL87DRl/eSaF6a/FL2GHewDKWH
-	 TxA6qxSRvIJLuqB6M5X92HqPu21VVbhYTNzEfSuyE4FFwCe1D75IRlAXYDPw2J1QK3A==
+	t=1797803287;
+	b=K5BXeXx+DkdRkZMwhktZBSNu1y7U9qpoL7l/yyBClCmiKyuggecEtM0XvKd+l/Hn4RuC
+	 Ipv87uD8CsXL0Gc0O7KIramr8L1VZKdj4mozCP6eB6yh0WkoNWcAGV5FG/LLQnPHe69Vv
+	 rqwhuxYAMXnxzHUjjqECX8wQnXlfupow6woMEehHBzL8VrSKWV1C3qUrFOz45g0iULp/H
+	 zJEOX2TypDW+fhj7FyAXO8n0Ol6Z9Pcr+DOjTj7Chf0pGe23j/RdmzhqHYf+oLU1aZwka
+	 rfO1315UPaxiavoLZFqEPavLQtYYNq0sUcl2dKZUYjK+GEV18OH1h1cd9w2wnlTUcpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801897;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Fcc:To:Cc;
-	bh=4LdxiTiGrP9F9bSffCsAq+ZImfnQLZcGi5EWtNP4Kjo=;
-	b=rxCJWabUagBKfIZQzFsWvG/y9gQJIT8EN0C9z+OJI2+DmcaO6JMunaEwd0qqb7waZJ0f
-	 zETHXZta02nbYbxgtGnTMo7Wx28UaS7xKHXG+rHM0oyfStNBAst1ZgxQ3l7QiK2muu0Ro
-	 nmo8T/etLkl7edQ0j1hgOarExaCD3SAW6MXhOQn4rBrZJheD9FX84uClWxs5RGKRNOhVY
-	 ZRuE6gUwxNgATGd+j8hrrVVtneS1hMIbxRi/W+3K4cZsYvRNM++0gl1WK2fpP7e4MV7sb
-	 Q7OJlPhKf0YG2tC9NZkWBagwazHIZ50KeQtiDibC5rhcAmSD4qBMBFu7qaarBjeDyow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797803287;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=TlM/yTf1uc3t5gvqo1ZMuVIukprluhIbDnLcHU0LLKk=;
+	b=pbMwfswnbxiyLkuqCMBxudZequJHY9hp0M4oma3od8SnGb0ikHD4xcs3UvK/WRUsiFVT
+	 Q23927u2DUVYX2MOdmuOnx+iySq/ULkYF3Tv3VhxNCaxfiyqSR+meGopC3lSsIb2trBmO
+	 oJgzfKGRJUKEPfEGC2STinLhjTyOFQ903nbQeZ8XjpLG/Gf7jxAhdQbsuCQYaYLS3Y8Oc
+	 PQwauRqMgBkZJS7JkySf+mNApi3davGNYu5YEjbPHcx6CpqU654DjUrChHWEvXb3V3WBk
+	 9TS2huMzryps+GWdm2v52GHxo8sJLWwsyNwS2D82NPSXsJaUGijGu+B1jy4EOKnX6CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TmCu0Gjk;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ohsNc0GQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dbDaHliC;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686AB606A335
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 21:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 686AB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE5D606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 21:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE5D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TmCu0Gjk
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so372758a91.3
-        for <git@vger.kernel.org>; Sun, 20 Dec 2026 13:24:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797801897; x=1798406697; darn=vger.kernel.org;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4LdxiTiGrP9F9bSffCsAq+ZImfnQLZcGi5EWtNP4Kjo=;
-        b=TmCu0Gjkshtksi2rcqwz7v6g1f6C+40wYHcF8nHNiBcPxXHiSeJd9+cBaZhWawwtJk
-         DLhPFjbPj66uapv6tjVQ0NJp+jLW7Ma6bflo4RlquxviGFdklm/vp0NjOgM6uKHJIEyJ
-         NJsUeelomTUAC+cU7s7lLLUeMlT/+yHXD7dyPOKp5miy/djBr4tzEUC3lY12AUcrzniU
-         etejxpzMc4vgbluqEfba4/nFlV0IQE4Bt92jV0nqEvSffpTTizV6jlB7fOaXuJJuCvoF
-         deeQfwJAnR0XUW2eT761orV2fKUeuZ90PuVuJ/krdPQSLEihlEFGW8AFFs4fmD8JpCqT
-         KTdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797801897; x=1798406697;
-        h=cc:to:fcc:content-transfer-encoding:content-type:mime-version
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4LdxiTiGrP9F9bSffCsAq+ZImfnQLZcGi5EWtNP4Kjo=;
-        b=iwxXypbeCrBzfdvRBAsy5Y3pSyMLsbbgYHr+tJ62REnscYWnWLe2XKx52GT84rDnkx
-         U95l2lJplsa4yeFX8B1QVeNLWyMQy/N2zlcSErY8HVL9INGKdE4ljXFoOZQB1OfJUxmH
-         EW4D8qVrFGRK6z+Cjjxl9NNV7OZNqhnN3mV7S832ZBsYvhqKG5kptGSPRNi/NYqx07RO
-         igpKjNYhfIpFkkkANKf4UIY+/Dx/auNZIg2JAAbJ0SUmPLykRlRuAUp07V3pkh+jkqD5
-         P+SbVNLE9NYpU1WmTPVAV8VfPwzlu8e1xYgpCToS8LHf3pkyqE9MFzCU9VHU3lZ2LZzg
-         JF5A==
-X-Gm-Message-State: AB4q+uH5YCMweZdmLWqSji4R3kuk5T3hQHT4Tw+ANVGBFeR8UCIdhQ+/
-	gFav9u8Pc5mn2OgN0cVpZWt6Fk4fdnzkoG7CZiVqK7mqjGM5P8ibe1UF7RgGAw==
-X-Gm-Gg: AZFdTZc136d8PmMqd1gNcxAs7M1KX0KCs2LfpGPsO6csXyaBM37/J3V8iHcIgm/6tMS
-	VkK515Hk3RwkAvcT3deG997inmfxl042CHrtKzWoZqhecSvq7rjslb4k0MAzewITax/Im4JNNdi
-	4X5LPAfNW9YDVqhyIRxEVMz3FxnHn547lugfDI4kVnv+DmY/BHb5Y499kV86+6urHg4Q/TTK92h
-	wECajxc/D+dJxUwO35CyltIL/Aws8xCM9M8ECjf6OKGaY05gsC6sUGXAYTrTVTNxgj8bk3yZuq9
-	tpoEm+Wz5xFDVsD8rCSpSFDF9IKQvqZ60uKil+U47zP1LtFsjrw0gBfSqfhbnlh0JJovBrtyWfy
-	kqAkT5po3XUjgqeP+Q5iiVreBXqGezQIi/LO/yXXd8TKy9XCSDRklnyzD2UyfoSUmfw4qS6q997
-	aiOLwr237zxWDtLX+xZJ38IeVqJgC33/q+v+pmqIn130LqGarIwHoE6+BM3aQ41Tjn7QN1p6N3N
-	SXK9lDfCi20A0ml11Aev1jCAUG8Nnk6+phaGdRTUuBO8wMdpG0VBgq1FE6JEIPYSSFw2B7Y4+Bl
-	J+fDgOw8A297R2mrMQD6Od8MG2yM+zFNH5D1BNIL3BXbwQ3fm8zjHA==
-X-Received: by 2002:a17:90a:ec83:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3b9b421d338mr3971418a91.30.1797801896243;
-        Sun, 20 Dec 2026 13:24:56 -0800 (PST)
-Received: from [127.0.0.1] ([20.80.174.116])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893a2793sm8602835a91.1.2026.12.20.13.24.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:24:55 -0800 (PST)
-Message-Id: <9c8d7c928706b76f9c08910657f763ff447d7eb7.1797801887.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2324.v3.git.1797801887.gitgitgadget@gmail.com>
-References: <pull.2324.git.1795556940.gitgitgadget@gmail.com>
-	<pull.2324.v3.git.1797801887.gitgitgadget@gmail.com>
-From: "=?UTF-8?q?Jean-No=C3=ABl=20Avila?= via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sun, 20 Dec 2026 21:24:47 +0000
-Subject: [PATCH v3 4/4] doc: convert git-fast-export.adoc to synopsis style
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ohsNc0GQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dbDaHliC
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id C15D01D001B1
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 16:48:05 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 16:48:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797803285; x=1797889685; bh=TlM/yTf1uc
+	3t5gvqo1ZMuVIukprluhIbDnLcHU0LLKk=; b=ohsNc0GQXxpv2YyU3tPa3QjF0y
+	MkQ+UMDdVqTx3+h+N30n+8I7UVBUuBIr+dQnA7jt8+EGlxBIQaA8IAm+1JGvkzfC
+	HKwq7YUYT58jN4sjnZX9Qbh5P47NX/23sBJ6IOGSiXnVxZEQVlrZqp/x11jxqXO9
+	Um/8bCRzi3nasuLiXq6ySQwKVNZpg0XCA76dSvvd0PMypTlmxBNnWY6aKwGpAPnf
+	3psRguQb08i6uxAwyUmJh9B302ZFaT8BAspD6zY/9UEZGCbUZJm5IFhdbBjckJ/g
+	7WUNP+VQwVK0b8LoZ5eK623C9YW91GuzRr4y7ERujB24zAMjeL9BLTeMQi0Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797803285; x=1797889685; bh=TlM/yTf1uc3t5gvqo1ZMuVIukprluhIbDnL
+	cHU0LLKk=; b=dbDaHliCzItqBqmDKeYMzmrmbpSjYlrXUWgfvoY0IMu8aAItqMH
+	7rbUuHgP/5EYqjP9V/WvULO8hAIUnqWemYviViU0Z/fZM2/er6jKgCDCofoJcweb
+	SAg/N6kJ1xJL6NNazOaZu6dh4gFomUVSAr8/5W87FABCdSswWCJszP2aAeMRY5WI
+	5WqM46kgsaP2+XhnhUWGV7sbTOQumVMbXRcesLzSB4LB9n4YfNVcYq9iOsVClEHG
+	4/Aixwt18T1uYgFbik7p0IG3WX4cbpSdap2avxW5ksl/Msx+reocbxuKc3EjIVAy
+	t1p998YRIYzpcmXsBvlQU3YP21aZucx7m6A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797803285; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:C/XkX7EZ4y9UMVeNipqhPCbX5SOPkrW7pOLMowRGuO7AXgL
+	lAWcwHJPWQicIkoMks4zYznkYnACsgAUcTqwltQmqkmRH8EV/L3SJVuMvxRFq2Nr
+	8HGAYHK90Aio5XM/nEdraDVM9De1yU7iE+Jw0v34Earek8XkGSR1kF3b24QgP9bx
+	2r/2bCSG/y2EqgomDkoLBLoZTFgv+6937k4Q4Et9rKfsPgU0vGUwYI+B4g9iNxeQ
+	NaKOyayMDaHRwTuGlqqBkaS2EXZbz2TewkUAf5YH7rqcNekfKAl4razYMFaxf4HQ
+	7pv/BVdGh9oa4N/HLXz+dk/ji489DJ/Ii1s9lIQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:9A43/5wAl0TEfyH34WaqxTD6e+W6+FaxQNQIquz0DWM=:Z0QMuP2I7KLqk3Hrs+ueWep84ZfFApzBLO1RSmYVjZI=;
+X-ME-Sender: <xms:FU0oa60TgU2kaSljjGLLdenG2UdrC7jbivYkLVxBoM9KoQbeaLlATg>
+    <xme:FU0oawwQkBiURhmwiO5yEgqXYpd2koe5_ByrFtmYn50vZwbVLMPASw_dY4Nrj5Ccp
+    oUElE-mH57s7sRG99dV9MNqVxWteNerCALChzqCdl7aLY6Ru11rFLU>
+X-ME-Received: <xmr:FU0oa8v3lF8asxDkzE-6TYMPfMlP4I30RDZZ0RLU7Nzmh8Q_iJXHOZsUMKfJKiuPmiTnNkRAgxwYJiDMWy5qUeSJd7DqBiwcpA>
+X-ME-Proxy-Cause: dmFkZTEUI9mvWpVjID7yercstwdi6zB5aQl5oyWf6qQam9VQUmLoCe/19zcS5yVI8QY45S
+    /+/OEAvc6FdwMFt5JIQJnkQJl7XgRHjKVriGJFvIXR3/GCL2fiwjyp5biRmgiM2NrxUDQ4
+    xaodvpUzjGclG7VOT3ocoGkCgxX+XF4OVnwf242SohxqC1Tox9Hf2ItcgDkTOce7bKhSKg
+    bh4vC6qg8wWuGhx+rx/lKwTwVAsldR/WXtLzKCXL6uZ8SKKMCOtzsnWpmqOv9Z2OywYWcY
+    wqNFaD9jZHq+Sefr+j+oz0bE6hzGc5yHXo+xT3QCSR+I2BQ8BgibDjqpTPmNlKHznwWnOe
+    OeYnfCekg1at4rhXAe8tZL2EeSjnBF+CAG0CmjMOJ4RL9FSk+U/wrA4GVmvB5OLO9VC7B7
+    jvozbpXu5e+CCLEaFqqKRHnzgDKqN0KYfP+E0yUXkd9FWlevIVHCqHW3jdZqP22IDSXdmy
+    2NBDneZdyxQF9mLUiPMe0MdR/wq60vYjLBWOMEw9kZ/DxqiPcGVT/4cHB65rfnNBRzp6xh
+    gV4JI4pwuEIpd3bkuAHzCZKIO3HNcLhEDNVXZRIRWrBmyU1ylaTdYgmo4f3RWy12zX0NKa
+    Vymne5Qhb3QWkdwN7U4KoDEs/d8I5Z6znN/inX8S9wWjxlsDvLI+OJMDOZqw
+X-ME-Proxy: <xmx:FU0oayxTH-ZtpgIUlZ9XlLw-7SMbRkvE_VUp-xqyIOII9tlHYnQ4cw>
+    <xmx:FU0oa_DAFVs5Sr0Ezqo9JNhagJlPf8g9JPn38bJJ9IkjSteuXrGejg>
+    <xmx:FU0oawflCuBNA2Xbm_jEVNfOeN5horFCXFGZLfSkwN_I3P2WC5_bpw>
+    <xmx:FU0oa5lE5HBr4FzmaCzqmnpXLiPIEmO5aDRUCla5BuHnTc_Q0xFEpw>
+    <xmx:FU0oazm5JkULqNxtI4ZQP4maK0leYjnUE5Y86fhn2PqZ5R_TvL-Hvo3Z>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 16:48:04 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "brian m. carlson" <sandals@crustytoothpaste.net>
+Cc: <git@vger.kernel.org>,  Elijah Newren <newren@gmail.com>,  Jeff King
+ <peff@peff.net>,  Phillip Wood <phillip.wood123@gmail.com>
+Subject: Re: [PATCH v2 5/7] object-name: use hexval
+In-Reply-To: <20260907195941.1024289-6-sandals@crustytoothpaste.net> (brian
+	m. carlson's message of "Mon, 7 Sep 2026 19:59:38 +0000")
+References: <20260729233215.398654-1-sandals@crustytoothpaste.net>
+	<20260907195941.1024289-1-sandals@crustytoothpaste.net>
+	<20260907195941.1024289-6-sandals@crustytoothpaste.net>
+Date: Mon, 21 Dec 2026 06:48:03 +0900
+Message-ID: <xmqqecbbwrn0.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,393 +126,44 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Fcc: Sent
-To: git@vger.kernel.org
-Cc: =?UTF-8?Q?Jean-No=C3=ABl?= Avila <jn.avila@free.fr>,
-    =?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>
+Content-Type: text/plain
 
-From: Jean-Noël Avila <jn.avila@free.fr>
+"brian m. carlson" <sandals@crustytoothpaste.net> writes:
 
- * convert synopsis section
- * convert options to `` style
- * convert _<placeholder>_ style
- * convert inline list of values to sub definition lists
+> diff --git a/object-name.c b/object-name.c
+> index 4eda8c8eac..8f2da51547 100644
+> --- a/object-name.c
+> +++ b/object-name.c
+> @@ -236,20 +236,13 @@ static int parse_oid_prefix(const char *name, int len,
+>  {
+>  	for (int i = 0; i < len; i++) {
+>  		unsigned char c = name[i];
+> -		unsigned char val;
+> -		if (c >= '0' && c <= '9') {
+> -			val = c - '0';
+> -		} else if (c >= 'a' && c <= 'f') {
+> -			val = c - 'a' + 10;
+> -		} else if (c >= 'A' && c <='F') {
+> -			val = c - 'A' + 10;
+> -			c -= 'A' - 'a';
+> -		} else {
+> +		int val = hexval(c, HEX_KIND_OID);
+> +
+> +		if (val & ~0xff)
+>  			return -1;
+> -		}
+>  
+>  		if (hex_out)
+> -			hex_out[i] = c;
+> +			hex_out[i] = tolower(c);
 
-Signed-off-by: Jean-Noël Avila <jn.avila@free.fr>
----
- Documentation/git-fast-export.adoc | 203 +++++++++++++++--------------
- 1 file changed, 103 insertions(+), 100 deletions(-)
+As the proposed log message says, hexval() returns an unsigned int, but
+'val' here is still declared as 'int'.  On invalid digits hexval()
+returns (unsigned int)-1 (UINT_MAX), so storing it into signed 'int' and
+then computing (val & ~0xff) and (val <<= 4) mixes signed and unsigned
+types unnecessarily.
 
-diff --git a/Documentation/git-fast-export.adoc b/Documentation/git-fast-export.adoc
-index 0c2ce385c4..27fff28d78 100644
---- a/Documentation/git-fast-export.adoc
-+++ b/Documentation/git-fast-export.adoc
-@@ -8,55 +8,57 @@ git-fast-export - Git data exporter
- 
- SYNOPSIS
- --------
--[verse]
--'git fast-export' [<options>] [<revision-range>] [[--] <path>...]
-+[synopsis]
-+git fast-export [<options>] [<revision-range>] [[--] <path>...]
- 
- DESCRIPTION
- -----------
- This program dumps the given revisions in a form suitable to be piped
--into 'git fast-import'.
-+into `git fast-import`.
- 
- You can use it as a human-readable bundle replacement (see
- linkgit:git-bundle[1]), or as a format that can be edited before being
--fed to 'git fast-import' in order to do history rewrites (an ability
--relied on by tools like 'git filter-repo').
-+fed to `git fast-import` in order to do history rewrites (an ability
-+relied on by tools like `git filter-repo`).
- 
- OPTIONS
- -------
----progress=<n>::
--	Insert 'progress' statements every <n> objects, to be shown by
--	'git fast-import' during import.
-+`--progress=<n>`::
-+	Insert `progress` statements every _<n>_ objects, to be shown by
-+	`git fast-import` during import.
- 
----signed-tags=(verbatim|warn-verbatim|warn-strip|strip|abort)::
-+`--signed-tags=(verbatim|warn-verbatim|warn-strip|strip|abort)`::
- 	Specify how to handle signed tags.  Since any transformation
- 	after the export (or during the export, such as excluding
- 	revisions) can change the hashes being signed, the signatures
- 	may become invalid.
- +
--When asking to 'abort' (which is the default), this program will die
--when encountering a signed tag.  With 'strip', the tags will silently
--be made unsigned, with 'warn-strip' they will be made unsigned but a
--warning will be displayed, with 'verbatim', they will be silently
--exported and with 'warn-verbatim' (or 'warn', a deprecated synonym),
--they will be exported, but you will see a warning.  'verbatim' and
--'warn-verbatim' should only be used if you know that no transformation
-+`abort`;; Die when encountering a signed tag. This is the default.
-+`strip`;; Silently make signed tags unsigned.
-+`warn-strip`;; Make signed tags unsigned and display a warning.
-+`verbatim`;; Silently export signed tags.
-+`warn-verbatim` (or `warn`, a deprecated synonym);; Export signed tags and
-+display a warning.
-++
-+Use `verbatim` and `warn-verbatim` only if you know that no transformation
- affecting tags or any commit in their history will be performed by you
--or by fast-export or fast-import, or if you do not care that the
-+or by `git fast-export` or `git fast-import`, or if you do not care that the
- resulting tag will have an invalid signature.
- 
----signed-commits=(verbatim|warn-verbatim|warn-strip|strip|abort)::
-+`--signed-commits=(verbatim|warn-verbatim|warn-strip|strip|abort)`::
- 	Specify how to handle signed commits.  Behaves exactly as
--	'--signed-tags', but for commits.  Default is 'strip', which
-+	`--signed-tags`, but for commits.  Default is `strip`, which
- 	is the same as how earlier versions of this command without
- 	this option behaved.
- +
- When exported, a signature starts with:
- +
-+[synopsis]
- gpgsig <git-hash-algo> <signature-format>
- +
--where <git-hash-algo> is the Git object hash so either "sha1" or
--"sha256", and <signature-format> is the signature type, so "openpgp",
--"x509", "ssh" or "unknown".
-+where _<git-hash-algo>_ is the Git object hash so either `sha1` or
-+`sha256`, and _<signature-format>_ is the signature type, so `openpgp`,
-+`x509`, `ssh` or `unknown`.
- +
- For example, an OpenPGP signature on a SHA-1 commit starts with
- `gpgsig sha1 openpgp`, while an SSH signature on a SHA-256 commit
-@@ -70,19 +72,19 @@ Git hash algorithm in each commit.
- NOTE: This is highly experimental and the format of the data stream may
- change in the future without compatibility guarantees.
- 
----tag-of-filtered-object=(abort|drop|rewrite)::
-+`--tag-of-filtered-object=(abort|drop|rewrite)`::
- 	Specify how to handle tags whose tagged object is filtered out.
- 	Since revisions and files to export can be limited by path,
- 	tagged objects may be filtered completely.
- +
--When asking to 'abort' (which is the default), this program will die
--when encountering such a tag.  With 'drop' it will omit such tags from
--the output.  With 'rewrite', if the tagged object is a commit, it will
--rewrite the tag to tag an ancestor commit (via parent rewriting; see
--linkgit:git-rev-list[1]).
--
---M::
---C::
-+`abort`;; Die when encountering a tag whose tagged object is filtered out.
-+This is the default.
-+`drop`;; Omit filtered tags from the output.
-+`rewrite`;; Rewrite a tag to tag an ancestor commit if the tagged object is a
-+commit (via parent rewriting; see linkgit:git-rev-list[1]).
-+
-+`-M`::
-+`-C`::
- 	Perform move and/or copy detection, as described in the
- 	linkgit:git-diff[1] manual page, and use it to generate
- 	rename and copy commands in the output dump.
-@@ -90,26 +92,26 @@ linkgit:git-rev-list[1]).
- Note that earlier versions of this command did not complain and
- produced incorrect results if you gave these options.
- 
----export-marks=<file>::
--	Dumps the internal marks table to <file> when complete.
-+`--export-marks=<file>`::
-+	Dump the internal marks table to _<file>_ when complete.
- 	Marks are written one per line as `:markid SHA-1`. Only marks
- 	for revisions are dumped; marks for blobs are ignored.
- 	Backends can use this file to validate imports after they
- 	have been completed, or to save the marks table across
--	incremental runs.  As <file> is only opened and truncated
-+	incremental runs.  As _<file>_ is only opened and truncated
- 	at completion, the same path can also be safely given to
--	--import-marks.
-+	`--import-marks`.
- 	The file will not be written if no new object has been
- 	marked/exported.
- 
----import-marks=<file>::
--	Before processing any input, load the marks specified in
--	<file>.  The input file must exist, must be readable, and
--	must use the same format as produced by --export-marks.
-+`--import-marks=<file>`::
-+	Load the marks specified in _<file>_ before processing any input.
-+	The input file must exist, must be readable, and
-+	must use the same format as produced by `--export-marks`.
- 
----mark-tags::
--	In addition to labelling blobs and commits with mark ids, also
--	label tags.  This is useful in conjunction with
-+`--mark-tags`::
-+	Label tags with mark ids in addition to blobs and commits.
-+	This is useful in conjunction with
- 	`--export-marks` and `--import-marks`, and is also useful (and
- 	necessary) for exporting of nested tags.  It does not hurt
- 	other cases and would be the default, but many fast-import
-@@ -117,21 +119,21 @@ produced incorrect results if you gave these options.
- 	identifiers.
- +
- Any commits (or tags) that have already been marked will not be
--exported again.  If the backend uses a similar --import-marks file,
-+exported again.  If the backend uses a similar `--import-marks` file,
- this allows for incremental bidirectional exporting of the repository
- by keeping the marks the same across runs.
- 
----fake-missing-tagger::
--	Some old repositories have tags without a tagger.  The
-+`--fake-missing-tagger`::
-+	Fake a tagger for tags from old repositories that do not have one.  The
- 	fast-import protocol was pretty strict about that, and did not
--	allow that.  So fake a tagger to be able to fast-import the
-+	allow that.  This allows `git fast-import` to import the
- 	output.
- 
----use-done-feature::
--	Start the stream with a 'feature done' stanza, and terminate
--	it with a 'done' command.
-+`--use-done-feature`::
-+	Start the stream with a `feature done` stanza, and terminate
-+	it with a `done` command.
- 
----no-data::
-+`--no-data`::
- 	Skip output of blob objects and instead refer to blobs via
- 	their original SHA-1 hash.  This is useful when rewriting the
- 	directory structure or history of a repository without
-@@ -139,84 +141,85 @@ by keeping the marks the same across runs.
- 	resulting stream can only be used by a repository which
- 	already contains the necessary objects.
- 
----full-tree::
--	This option will cause fast-export to issue a "deleteall"
-+`--full-tree`::
-+	Issue a `deleteall`
- 	directive for each commit followed by a full list of all files
- 	in the commit (as opposed to just listing the files which are
- 	different from the commit's first parent).
- 
----anonymize::
-+`--anonymize`::
- 	Anonymize the contents of the repository while still retaining
- 	the shape of the history and stored tree.  See the section on
--	<<ANONYMIZING,`ANONYMIZING`>> below.
--
----anonymize-map=<from>[:<to>]::
--	Convert token `<from>` to `<to>` in the anonymized output. If
--	`<to>` is omitted, map `<from>` to itself (i.e., do not
--	anonymize it). See the section on <<ANONYMIZING,`ANONYMIZING`>> below.
--
----reference-excluded-parents::
--	By default, running a command such as `git fast-export
--	master~5..master` will not include the commit master{tilde}5
--	and will make master{tilde}4 no longer have master{tilde}5 as
--	a parent (though both the old master{tilde}4 and new
--	master{tilde}4 will have all the same files).  Use
--	--reference-excluded-parents to instead have the stream
--	refer to commits in the excluded range of history by their
--	sha1sum.  Note that the resulting stream can only be used by a
--	repository which already contains the necessary parent
-+	<<ANONYMIZING,'ANONYMIZING'>> below.
-+
-+`--anonymize-map=<from>[:<to>]`::
-+	Convert token _<from>_ to _<to>_ in the anonymized output. If
-+	_<to>_ is omitted, map _<from>_ to itself (i.e., do not
-+	anonymize it). See the section on <<ANONYMIZING,'ANONYMIZING'>> below.
-+
-+`--reference-excluded-parents`::
-+	Have the stream refer to commits in the excluded range of history by their SHA-1 object
-+	name instead of rewriting their parent references. By default, running
-+	a command such as `git fast-export master~5..master` will not include the
-+	commit `master~5`
-+	and will make `master~4` no longer have `master~5` as
-+	a parent (though both the old `master~4` and new
-+	`master~4` will have all the same files). Note that the resulting stream
-+	can only be used by a repository which already contains the necessary parent
- 	commits.
- 
----show-original-ids::
-+`--show-original-ids`::
- 	Add an extra directive to the output for commits and blobs,
- 	`original-oid <SHA1SUM>`.  While such directives will likely be
--	ignored by importers such as git-fast-import, it may be useful
-+	ignored by importers such as `git fast-import`, it may be useful
- 	for intermediary filters (e.g. for rewriting commit messages
- 	which refer to older commits, or for stripping blobs by id).
- 
----reencode=(yes|no|abort)::
--	Specify how to handle `encoding` header in commit objects.  When
--	asking to 'abort' (which is the default), this program will die
--	when encountering such a commit object.  With 'yes', the commit
--	message will be re-encoded into UTF-8.  With 'no', the original
--	encoding will be preserved.
-+`--reencode=(yes|no|abort)`::
-+	Specify how to handle `encoding` header in commit objects. Possible
-+	values are:
-++
-+`abort`;; Die when encountering a commit object with an `encoding` header.
-+This is the default.
-+`yes`;; Re-encode the commit message into UTF-8.
-+`no`;; Preserve the original encoding.
- 
----refspec::
-+`--refspec`::
- 	Apply the specified refspec to each ref exported. Multiple of them can
- 	be specified.
- 
--[<git-rev-list-args>...]::
--	A list of arguments, acceptable to 'git rev-parse' and
--	'git rev-list', that specifies the specific objects and references
-+`<git-rev-list-args>...`::
-+	A list of arguments, acceptable to `git rev-parse` and
-+	`git rev-list`, that specifies the specific objects and references
- 	to export.  For example, `master~10..master` causes the
- 	current master reference to be exported along with all objects
- 	added since its 10th ancestor commit and (unless the
--	--reference-excluded-parents option is specified) all files
--	common to master{tilde}9 and master{tilde}10.
-+	`--reference-excluded-parents` option is specified) all files
-+	common to `master~9` and `master~10`.
- 
- EXAMPLES
- --------
- 
---------------------------------------------------------------------
-+----
- $ git fast-export --all | (cd /empty/repository && git fast-import)
---------------------------------------------------------------------
-+----
- 
- This will export the whole repository and import it into the existing
- empty repository.  Except for reencoding commits that are not in
- UTF-8, it would be a one-to-one mirror.
- 
-------------------------------------------------------
-+----
- $ git fast-export master~5..master |
- 	sed "s|refs/heads/master|refs/heads/other|" |
- 	git fast-import
-------------------------------------------------------
-+----
- 
--This makes a new branch called 'other' from 'master~5..master'
--(i.e. if 'master' has linear history, it will take the last 5 commits).
-+This makes a new branch called `other` from `master~5..master`
-+(i.e. if `master` has linear history, it will take the last 5 commits).
- 
- Note that this assumes that none of the blobs and commit messages
- referenced by that revision range contains the string
--'refs/heads/master'.
-+`refs/heads/master`.
- 
- 
- [[ANONYMIZING]]
-@@ -245,20 +248,20 @@ files will be replaced.
- If you think you have found a git bug, you can start by exporting an
- anonymized stream of the whole repository:
- 
-----------------------------------------------------
-+----
- $ git fast-export --anonymize --all >anon-stream
-----------------------------------------------------
-+----
- 
- Then confirm that the bug persists in a repository created from that
- stream (many bugs will not, as they really do depend on the exact
- repository contents):
- 
-----------------------------------------------------
-+----
- $ git init anon-repo
- $ cd anon-repo
- $ git fast-import <../anon-stream
- $ ... test your bug ...
-----------------------------------------------------
-+----
- 
- If the anonymized repository shows the bug, it may be worth sharing
- `anon-stream` along with a regular bug report. Note that the anonymized
-@@ -266,9 +269,9 @@ stream compresses very well, so gzipping it is encouraged. If you want
- to examine the stream to see that it does not contain any private data,
- you can peruse it directly before sending. You may also want to try:
- 
-----------------------------------------------------
-+----
- $ perl -pe 's/\d+/X/g' <anon-stream | sort -u | less
-----------------------------------------------------
-+----
- 
- which shows all of the unique lines (with numbers converted to "X", to
- collapse "User 0", "User 1", etc into "User X"). This produces a much
-@@ -281,12 +284,12 @@ anonymized. You can ask for a particular token to be left as-is or
- mapped to a new value. For example, if you have a bug which reproduces
- with `git rev-list sensitive -- secret.c`, you can run:
- 
-----------------------------------------------------
-+----
- $ git fast-export --anonymize --all \
-       --anonymize-map=sensitive:foo \
-       --anonymize-map=secret.c:bar.c \
-       >stream
-----------------------------------------------------
-+----
- 
- After importing the stream, you can then run `git rev-list foo -- bar.c`
- in the anonymized repository.
-@@ -303,7 +306,7 @@ final pathname would be `publicdir/bar.c`.
- LIMITATIONS
- -----------
- 
--Since 'git fast-import' cannot tag trees, you will not be
-+Since `git fast-import` cannot tag trees, you will not be
- able to export the linux.git repository completely, as it contains
- a tag referencing a tree instead of a commit.
- 
--- 
-gitgitgadget
+Declaring 'unsigned int val = hexval(c, HEX_KIND_OID);' keeps the code
+aligned with the commit message and avoids signed bitwise operations.
+You already do the same in hex-ll.c:hex_to_bytes(), I think.
+
