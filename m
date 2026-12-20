@@ -1,99 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797800281;
-	b=ULojE3jp8wowpCzMRxvtshoUt8Jc360+UTtGJsIn+3Agq1+IgO6KJcT/PJGB0pWoNGv9
-	 /rtqQTh7my7U5FbrPQcbvjg1Vn1ny/S7CDr7gPuYtAq2nv/pKvjW76WKH52Nj5FRdF3gc
-	 uXQ4M/MEkXSm11ByTjCo5HPgvP8Ei/W6fwESfBoOSSU0Sh8vpGqBllbp+DiOY6nn8lDGv
-	 wIw9tZq3tUz0glIKntfMOJYLItcKskPVtgNnS3F4wjTcbpuCbsY6GA2N+KtZHxGBenjz9
-	 o5U/DZR2bhDqsttAFUuQ/+6gY0xGaTi1Fq0oAab5LccdoYbXMOBG5G0/vsfaEtOev0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797800281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=sJGezMw9kiN0CiDR6JhOVRop7Z2jzOFWywZNk5wWH1Q=;
-	b=HuZP+yh59Twa4FEez6hljL/hn/oSTSWcZJkxrSPnPbLA4v4H/Uz0wfH1OXOwZBmWdT/+
-	 oApCu4PeYSUW458C/+LxDlT2Guv1cS5niZjtzxxJxQGiUL4HnjTT07nEDk5cabB7sRWGt
-	 aHA8rebdY90AO6Zte+ljIfG3ZNFmL41tZOErklDUEqaG1cDEHOcncGGoIJ8HnVObxdnpu
-	 vyIqZgE85f9xVmVaWBhY410MazXppeDCRQw3qOQa6I/PfBW95/xXknHnIgBESnchO0Tf9
-	 JbhcdgDixcAf/RYMVhCRRxwKhnL28eX9c2XpvL42d7mjl7j997ETNeqMNw4rZlseSCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnMCb0E4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.177
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797800886;
+	b=Yq2DrZK7J2IY87yx0yCh22hFcsmdsrb37T9eVtWndJsb0BdPE35wBsGOvSDQnGw+bA/M
+	 aSAaFurjlOBJOn1fEsfMC/i+t55vaJLTwoOLzpAFzsmXauaB74e0dFKw/97Xd5uwwCEEi
+	 xmT9O6vylWsaU90YgO/+oaX1Z7LzNqHFGES3PCOJm/Wwuin8JPQ8ys9tdAm2MxzGX6cmT
+	 edYmnt2Z4r9tIiDsjAslPGnhrW2jOPjDWEXyYBfxbZOgBQUg0dgiWY7Xmy3LYJLS/WBDo
+	 L/eCvd4tUx6Ze8H29xybpNvH5HWnkHAEYZ2P0oKNAANDjgaTV6trRKQn5g47BGjFwqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797800886;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=fjLMr8W5A57P3hhcr9nEOXGNfVQe05HufO5qFAgHDl4=;
+	b=N3xPKsDJ7BldYI4Yks7L6YbozxgjaOu/DtxEr83BKiUBGuMpVBwdJoPKPMyNgJFWHzH5
+	 eWtBEItRvrvrcELsYT78IBblox/dAZrLj5sGPdLbqn48ETsjBg4ZcNF3MUB7eLhRe5fKu
+	 pzRUZHNbWjzqLlCMjXtt75JFgsoqSnnB/sWybUWWiNRfIZD1ZIIOT+q9ZZKN0yDT2p5xV
+	 jALcJ2UEbr1snXlW4smxROq7uTv2eGdZkIWIOrf3daIu/oWnCSu7x3EKqX/W0VOxzrSut
+	 181A1P5o72Hmg0It5E8CHKxDq9B27FO/eFgTHMvLAATiVl7DUsP2viLEdGcZEWMbO+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=USctu6xt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2M2Ps3L8;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786DD606A31A
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 20:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D06A606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 21:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D06A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnMCb0E4
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so2376156e0c.1
-        for <git@vger.kernel.org>; Sun, 20 Dec 2026 12:58:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797800280; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AgMKCdVaDHqnd4zxJNNuLViB5xN9tvrsEWOJ8ypZ62ai0adWQ/qOBBQzkyX8Gs2Zs8
-         d+9pNY1DBj3SQg4K6JvSpYrlDF6i6EhGktnun5rnQd/pYfEjkoCjoqyOQmp71IKd80oy
-         VzKAaa1W8ImIKYKQKtwXBTDg9MP4kxwZWV5iOi+XtVDaNIRh9lsz5X0A1nBzkORghBYT
-         umnzK+ity8cOIxqOOkd5d1vHnTwaooQ4JFqbTv6jKCUEYIL5dVdpE4sUusLTB4y17T2Q
-         QwGl5FmSVZrEiECKEQbnDPmZQ+v0xpeK3NOtcNPNoGOcPmXZIU4/f/lTFu0k7ms9qwZj
-         +rZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=sJGezMw9kiN0CiDR6JhOVRop7Z2jzOFWywZNk5wWH1Q=;
-        fh=1/3dtt18tXnIvB8syWQ2wTvDn6umrk66dlnjmb+I9bo=;
-        b=Ps7mZYuJvYnxBUjbKWwCKzu3Rf3iH/qkdEQWKpd5TKhkmvlFasc2ZV/7vJ8SNHlbDS
-         wNCyZh0YzJwmBkNkneHd5uFCbsI3aX/sTQo3qyRCnfoQUfAP3cJHWV71yrIYwNNSyKNj
-         Pg0gWs5ZUpCOm3BTOL23Zf0d8JHtgua0yuSgyoosRSSz9fHYodglN0n+FgDgXxoY3Yxj
-         aFGHARkJMis3FiamHWtPI8u5hntUQjww7LpD8WNIJ+oHqhaRCp3CFaxmYwrg51A6nXM0
-         RGQPUPzdaFghDXGaQur429lClfn4zvgGN/joqDu0WyxfShR8mMIWQwNJgYTY155Tw2r+
-         9kVA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797800280; x=1798405080; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sJGezMw9kiN0CiDR6JhOVRop7Z2jzOFWywZNk5wWH1Q=;
-        b=mnMCb0E4VwvomElE9l/J1PJvEYX4RxeLAvSpx323kcJR5YruwRS4AHgMBAxsEp/S/Z
-         QF89B2cGSlGH9x+f4v6OmjEQNoIwX1I8zgoBYg6lkc5AmsJ2EKUcyCPYlMMoqXdImDBo
-         +HQlUOi5keuJkNyxfvqmIOTard2GQ7eUwkYcR1KV/SbQQnRwxqV06o6zZvySJH2g/uvG
-         xtmyP2GCq2W770Nh6I2g5bns9LqTCMhn9UmzGa/CkHSC6V3FDm145sfYQQfYz1ZXkRgL
-         EpAgZO921fqmRi5Jvo/EDYwZnEpqT+xnIIeeaMDR3cg6joy66DAwYn3FNcL6Ajb9jin+
-         Ks6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797800280; x=1798405080;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sJGezMw9kiN0CiDR6JhOVRop7Z2jzOFWywZNk5wWH1Q=;
-        b=FNTQfS/wSeIvZIGD18WjnVPqn14rC7LGzycrtIu4e6f6+qrNej9RbpQr6NOa8oV8ix
-         SVkehQP2Y1meca0a2yutxneWFNc+R22Rn+zjtk6kRooMDYl/QC5JWADp9ZsKgJ0gL3OL
-         Jcl/zp6+TpDz1cikh0Ir4RF0dkl/mKs2RQ5IQgaZ8mY+GDcBq7A4SuKAg/QrnK+ki/Bv
-         hwq1vqQMdhZzRcYbF5IQzBKgKtaCXSUEgarUuZVxu9NuKccmmJV5A0C1dU0AuBOL7j4t
-         ufHc5aGe6CAxurPYE4O7zLdtVPT1xVVUzm5QFWGaxwZMHYTB4z3Px4XriCkhYG3K0c0N
-         oFdw==
-X-Gm-Message-State: AB4q+uHFMa5XGS+erXUt+9aNif2zw1hYAWFrMtcUqBRKIOCjGFWD7/F7
-	pw5Ythm145Pv0CikPSDCocKdQLICcDf6qpWsCokGyskN8SOiodcGp7Jy5F0YdMQ4/2qpmiynMXf
-	ekixsdVuL7OPszaM+EepS44JRxKTYZ9vNi0+UPZ7iu4mQ
-X-Gm-Gg: AZFdTZf4wW+bCsJXBpiJw5amCmAcbxMSl2NjTUZTZ/XwYhKJAEDLRywW8FwwBXGUaUn
-	/UmfVmcIO+UZwLxEgRAaVkfNJGkPnbvf1k06Fwf7ZNtUeKykWEgtTrQR3fqnsimiIzFZPjjzdYP
-	e2C4OBYgmkCAChgDdwT8j3pjF2ZcQzlyUsoukVPiaPXUE6bRux/mU+gvxKKl1m5Do36lvyzoQBl
-	/z6BNjcIFbkS2N/eKCdO5huiiM1Q3HdBGeIra2bdKVHPHu3etitbOUKjBhZ9uYKXa4eWkEgYxXt
-	wwcbfHH3KVTQ3AuLiu5kTD4SBP2Xu1s4QU+9LiQ2ui6wtkTqLD0BOrQWbAdE5eXCb71eRgQz1vD
-	S+8+E8n9wZqHDzp9wzybSRonicIU2b6nF1U7RKIz3bkezNOi0kL6R+ytoVXDLYzcXejRT2VwufA
-	XhAA==
-X-Received: by 2002:a05:6122:3293:b0:5f0:4e69:57ef with SMTP id
- 71dfb90a1353d-5f1d8930a5emr1471628e0c.8.1797800280500; Sun, 20 Dec 2026
- 12:58:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=USctu6xt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2M2Ps3L8
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id BA8BF1D00308
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 16:08:05 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 16:08:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797800885; x=1797887285; bh=fjLMr8W5A5
+	7P3hhcr9nEOXGNfVQe05HufO5qFAgHDl4=; b=USctu6xt+lLa34wz76DB65PXHz
+	Z7Vgdm2cXiGQ8jFpw9KNQ24yK7dUh1eU/aLF5Y/kPU5qAjY6PbrwLTukcdZZEGpM
+	BzAm8UDh0Hwvid53uYKzZGS/3tNAGY86GapBgVXn6s/6O6C0F/TW3Uiam+RCkrO7
+	Vj8fauNVNWkW1Q5q7r6SKSBblsJuoFBUFLQPnksqqtfVyeYj4rgsKBepJaeVCUNo
+	IOh7+RbEJAscZXAc9XOkbRvGy+G3sPGNue9Oe58FFlymviYKGzHHeNS4Glr1eQH7
+	OP3yjraqHZS7Sjcyd4irjrbCHfenwpCcuJAFVyvmrt52IFttFrYg1uoig6Hg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797800885; x=1797887285; bh=fjLMr8W5A57P3hhcr9nEOXGNfVQe05HufO5
+	qFAgHDl4=; b=2M2Ps3L84zlopABLL4Bnh53guPwUCEuY3D5aT6wmNkQyUklus5W
+	tLkGG6w189iXa83tT2i1Mzgv43oiDggGpSwhS8oRn0+SzAkHfaPDvjU8bqYFKcAZ
+	tAPZudPiBAgBCkola0H8APpc2bxThpqOIgrcZCTM0i8T43A4rGx8DYZ+v47lxtd1
+	5kCdd7s/m+YmNWaC/M+TzHAA7mAWaa1IJEQ/xd0Gmo9XmBE0ZStC5ofeOWiOW+3c
+	1eTKOCavvT4nO3oQY7QXUciChudHoivjO6aNG5H4UbbgQAoVhX4KUQ1ek2PLsS+l
+	e6d3rRp5hB/ATLx4YryRy+kUZGJDFLqCJag==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797800885; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:tEY6aKH9nsX1Hr6Dq8xQisww2SKrtGQkPbSraYRbZVMSfX3
+	BMnLB0WXDhqCbWgas05z56PoMraWWWzf62aZODo5aS8PfnMOMchpR2XrcaJdyfqW
+	SI3HL5rLlDKS1sV/gE0QgEkXQyE9u3ppMjM7H7uOuEmPwRHRcQLjjJJMD0r3MaCS
+	z0I8h9IFbiEl00buMX7WE5g5vn/D6XEapcMyRj+etbpYb97sCOPvIhnfSG/ejR0W
+	AQS2p58mpkUkVmq9rHgK565n0dXOomSqulDXP7pJdXk/+lNEb0RxWhFqN/vKwWuv
+	H13eZ66WgeClHT+VaHL5dAPXXjVXw7TnCxviBlg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:i9loQPmYTiKIpSFxcDcmHI5ssOi8efmwnTbxssHxIRg=:cBkj7jyfikeXM4QHReLdDjsVF+moljTUPovlDyCuzDc=;
+X-ME-Sender: <xms:tUMoa6OrJBLO1nL_g5kuupx6KXlNoIkZS7e6MHbIupHyt231vqe9bw>
+    <xme:tUMoa8rHhjcaqnWq22BlzKtThRMeyyRC1NfciK0wM7bQY2nSiJiE24TT1led2_MKJ
+    im-SOZkGPfVpFx7-zTf7x_ioCsquifSq0P3Dyk2-PPJbuPN3hWpdWA>
+X-ME-Received: <xmr:tUMoa7Hn3V5yvs-nGyA3jaGUXMa8Mcb8QFVTZ5Q4wD-qRxflh_YjR07yej6BKEOlKti33G2Rsf8zcX9Dt7B4-Rn27jiCM7GTIQ>
+X-ME-Proxy-Cause: dmFkZTEtW09cw2GtGeaKRvVFBS9k6SyWOQRD+WDOmyeV0xNIIttNfMQ/bOYfwq77nRCrrj
+    +qU4WxItkfWKz69btXg8kHSk5Q6PDMAadi30uShT/U54xmE4bPxC4Kq3qp6Y6koW/V12bF
+    6cjnXL2VfnvLWLt1TL4387LNjIOept3qtbyhUNSeVxOwH6fPd282iqJ0pDPW7mdya0RhWH
+    tslkQfAth8cjYgFE4gm4qejCFIeioWMXbGgqaez7qmxNN/xUMVGd2pbw2Ry6l5M8vvQikO
+    VFqwT+5olC9f6Gv3UwhS3MNszNBAKkgLz9oVTFjPgukJMwEnLaSrdhHf1P7IGi3Lq4KPb8
+    pWEoy5RySmFh+WZU9HB+QpJY07MFVkBd12sS3N6LdVI1+PJjmYdgtgcyWGD3dceTwP6IjC
+    /6pJqto2ckHDnahxWpp0BtSWGertn7ekKtrUb9wwT4cgHeVqqtVT3RmVEgZW18a8pbuOg5
+    9TTS+pSqL9dckm+dBsMoXfZRT8gglMxRlQ3W5Tk3Sni2bYJ/LHxJVQ1Kvtg2p2D6krW/At
+    bNDZtaEbRQsIs1NBn4YKy0Lrn25s+O5xubVNBEsMpmzJI9X5n1EUOPydjKUFafzGkRkuul
+    Om29pB3zgnZU3lTU02mUlprwRnJXWDdFR1ql09YDtE8qdlITkw0eHUzUB+Mw
+X-ME-Proxy: <xmx:tUMoaxocvrtNY7iCT-tDae7vKNXjjqgiD9C3bnZGevRmUoIuz-4giA>
+    <xmx:tUMoa0Yin5dg6tjS875Z8qwmO1ERAwLJp3CoJzz-5232u8Vw10vCQg>
+    <xmx:tUMoa6WaRGN6EGrNwINNHQATNhdya9xRpPecHhVyyJ1XdUOOnEPhYA>
+    <xmx:tUMoa9-MSpvx1qB0DzS55zFC3OLRBwwF2vzYIcbLC06IvNLTxnuQ1w>
+    <xmx:tUMoax_qj1q8XA21NiaZK6_T064bo5OH335-NtvTlSXwNMBItnFF0a8Y>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 16:08:04 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "brian m. carlson" <sandals@crustytoothpaste.net>
+Cc: <git@vger.kernel.org>,  Elijah Newren <newren@gmail.com>,  Jeff King
+ <peff@peff.net>,  Phillip Wood <phillip.wood123@gmail.com>
+Subject: Re: [PATCH v2 4/7] hex: label usages of hex parsing for object IDs
+In-Reply-To: <20260907195941.1024289-5-sandals@crustytoothpaste.net> (brian
+	m. carlson's message of "Mon, 7 Sep 2026 19:59:37 +0000")
+References: <20260729233215.398654-1-sandals@crustytoothpaste.net>
+	<20260907195941.1024289-1-sandals@crustytoothpaste.net>
+	<20260907195941.1024289-5-sandals@crustytoothpaste.net>
+Date: Mon, 21 Dec 2026 06:08:03 +0900
+Message-ID: <xmqqik0nwtho.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,27 +126,102 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALYV4wBg7Z23n8r_SSTXC-LUpUo_y0snMvF-3mnP2YaKw4q4bA@mail.gmail.com>
- <xmqqmrpzwvcc.fsf@gitster.g> <CALYV4wB7dZuQYTB9QhEEpmYszNeBq1kCNBS7pE5NNETH=C6b2g@mail.gmail.com>
- <CALYV4wDRZ6hQNtOAuQyzyQoMO_mKs1fkQLG2d9S8BZxN-st1rA@mail.gmail.com>
-In-Reply-To: <CALYV4wDRZ6hQNtOAuQyzyQoMO_mKs1fkQLG2d9S8BZxN-st1rA@mail.gmail.com>
-From: Arya Fardmanesh <aryafardmanesh.1383@gmail.com>
-Date: Mon, 21 Dec 2026 00:27:48 +0330
-X-Gm-Features: Aa3M54qjOWRJwU0g7uxA3n1qRgD8SBXjlZaryXPSMfB_GfPzRiGcqAVB4zUeIxA
-Message-ID: <CALYV4wAa8zCEHYhJdJzwjEXZ9XfugoqRSiUvyaf-D3j_ng_32g@mail.gmail.com>
-Subject: Re: [PATCH] imap-send: use ASN1_STRING_get_length() on OpenSSL 4.1+
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 
-Thank you for letting me know, and sorry for the duplicate work.
+"brian m. carlson" <sandals@crustytoothpaste.net> writes:
 
-I followed the link and saw that the other patch already addresses
-the same issue. Please consider my patch withdrawn. This was my
-first submission to the Git list, so I appreciate you taking the
-time to point me to it and explain the formatting issue as well.
+> In preparation for a future change, label the hex parsing we're doing
+> for object IDs by defining a constant called HEX_KIND_OID.  This is
+> currently the same as HEX_KIND_MIXED, so there is no functional change
+> here.
+>
+> Signed-off-by: brian m. carlson <sandals@crustytoothpaste.net>
+> ---
+>  diagnose.c    | 2 +-
+>  hex-ll.h      | 2 ++
+>  hex.c         | 2 +-
+>  http-push.c   | 4 ++--
+>  notes.c       | 2 +-
+>  object-file.c | 2 +-
+>  6 files changed, 8 insertions(+), 6 deletions(-)
+>
+> diff --git a/diagnose.c b/diagnose.c
+> index fc11cea229..9c652d36a6 100644
+> --- a/diagnose.c
+> +++ b/diagnose.c
+> @@ -112,7 +112,7 @@ static void loose_objs_stats(struct strbuf *buf, const char *path)
+>  	while ((e = readdir_skip_dot_and_dotdot(dir)) != NULL)
+>  		if (get_dtype(e, &count_path, 0) == DT_DIR &&
+>  		    strlen(e->d_name) == 2 &&
+> -		    !hex_to_bytes(&c, e->d_name, 1, HEX_KIND_MIXED)) {
+> +		    !hex_to_bytes(&c, e->d_name, 1, HEX_KIND_OID)) {
+>  			strbuf_setlen(&count_path, base_path_len);
+>  			strbuf_addf(&count_path, "%s/", e->d_name);
+>  			total += (count = count_files(&count_path));
 
-I will search the archive more carefully before starting future work.
+The loose object directory fan-out is of course a prefix of the object
+name and must be spelled in lowercase hex.
 
-Thanks again,
-Arya
+In tmp-objdir.c:is_loose_object_shard(), however, it is still matched
+with isxdigit(name[0]) && isxdigit(name[1]), which would probably need
+to use hexval(..., HEX_KIND_OID) instead.
+
+> diff --git a/notes.c b/notes.c
+> index 99b8b15d81..7e9e3eb2d2 100644
+> --- a/notes.c
+> +++ b/notes.c
+> @@ -443,7 +443,7 @@ static void load_subtree(struct notes_tree *t, struct leaf_node *subtree,
+
+Extending the pre-context with what this patch did not touch, we have this.
+
+		if (path_len == 2 * (hashsz - prefix_len)) {
+			/* This is potentially the remainder of the SHA-1 */
+
+			if (!S_ISREG(entry.mode))
+				/* notes must be blobs */
+				goto handle_non_note;
+
+			if (hex_to_bytes(object_oid.hash + prefix_len, entry.path,
+					 hashsz - prefix_len, HEX_KIND_MIXED))
+				goto handle_non_note; /* entry.path is not a SHA1 */
+
+			memset(object_oid.hash + hashsz, 0, GIT_MAX_RAWSZ - hashsz);
+
+			type = PTR_TYPE_NOTE;
+		} else if (path_len == 2) {
+			/* This is potentially an internal node */
+			size_t len = prefix_len;
+
+			if (!S_ISDIR(entry.mode))
+				/* internal nodes must be trees */
+>  				goto handle_non_note;
+>  
+>  			if (hex_to_bytes(object_oid.hash + len++, entry.path, 1,
+> -					 HEX_KIND_MIXED))
+> +					 HEX_KIND_OID))
+>  				goto handle_non_note; /* entry.path is not a SHA1 */
+>  
+>  			/*
+
+The first part (possibly the remainder of an object name) notices that
+it now has a string that is potentially a full object name in hex, and
+after rejecting a tree entry that is not a blob, it tries to convert
+with _MIXED mode, but isn't it wrong?  The point of this call to
+hex_to_bytes() is to let it notice when we are seeing a confusing
+non-note entry in the notes tree and avoid mistaking it for a note.  A
+proper note entry in the new world order MUST be recording the object
+name in lowercase hex, so parsing with _MIXED would not catch hex in the
+wrong case.
+
+In builtin/index-pack.c:repack_local_links(), the hex_to_bytes() call
+added in [PATCH 3/7] is still HEX_KIND_MIXED.
+
+	while (strbuf_getline_lf(&line, out) != EOF) {
+		unsigned char binary[GIT_MAX_RAWSZ];
+		if (line.len != the_hash_algo->hexsz ||
+		    !hex_to_bytes(binary, line.buf, line.len, HEX_KIND_MIXED))
+			die(_("index-pack: Expecting full hex object ID lines only from pack-objects."));
+
+
+As seen in the die() message, this is cleary parsing object name, so
+shouldn't this step change _MIXED to _OID here?
