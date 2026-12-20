@@ -1,57 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.216.95.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791509;
-	b=zW4zbcYQfE4NrDT3l1nK/0wGuGIb6skmc/I8ktow++NrTudRTc+3bx40G1BxteTevmko
-	 UUUlwfzMqq7yvOMNlDMiYEaC3eEeufOOHlAILViGaDVunC4xP1Le00PKPsQ9REESg5KEO
-	 /SZ7VhyCfrcTkqAMBa+teJkqwI9k8wbLfer7XwokeOyLVPK04GNFCrrw5/toY1pEO4RX4
-	 1JvueOjfuTPxPATbMpG0exVtaEaESXyySS+A7SDaQYgKmufn5n+72Lb8kXuTfE5IoYZZ/
-	 OrfwThHtQ6V0pHrtemK/6Bi1BsGn2MONz83oigvtlc0qeMkR/mZcjyk/10N6Kr22OGQ==
+	t=1797798487;
+	b=O7Kwz1g1+HIUeauEGxVEbOyd1nCLkit7P14CpKyQGdI8yRTkEre0xTB/+7cJHGv61wx3
+	 pQZp/0jhhc7a+4QZ7IMxaZVDLHEx6ee+UrW0S1oQLFGqKEZuR++aoelQleR8CleDGg/fz
+	 ijhYzl2/1hMD8j1Q0Bdo7XTL0zf1enBm4pPk8j6rmKFhPc3iao+gm7byYXlFFOjOP2C3m
+	 N3Xo5KQYrD0IVONDOvONnJX4/IPs8jB2ITbGRLGuc4R4pcSooe8CdH5KotejtwcF2a2Zl
+	 LjQNuLvYgYJpb1LuLcLIuXHV7k6/in3S2yW66OARW3vEVX5iKmZAO/5YNYpp44uPMyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791509;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JPkAPChwcK7OobelaKs5bIipfxvnoeTdR+DD0EgpAx0=;
-	b=O8v+KZWhJwXeM0VysPnxCKTjrj1NpjUeQy+tmfO+N+RwAJVjssjtcuNNDsPbjBcfzshZ
-	 GuMYPumBszxs141qwMQ168w0CNrRWgbfV2Gj8/J8CnxekhCui+4Bna0ViZs86KMmPzfWM
-	 dqb1cPFdzPeVFISX7Td64KrT6RLjLqyUekpp1Z6hNc16iCkViQkvwQ7J5XnBiTQAsCDNI
-	 Mqd7UiG2lCIC+7LeAC/YtXPUVbdpRXZMtx86zP0oSACRR/07fp4O0wVWFwLw8+p9yuIOq
-	 YokScrHIGvCI6vFoEXFbDy4RTbzZbVbONBY7zZjDGgSdXNU2IzAz5TADa9ANqYnQDlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798487;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=BaVLiy9gtbwibTRQtDc8dW85zUajDiUcC6xg01RA7MA=;
+	b=tDuPZSJej2Q7hCxlcUJloYwEzY+dJQfd2RURisFr6BFrVwQkbMxeQXokGywXbTB18Qzh
+	 EDVJcyn/Ys0KhLme0b7ca/PdDtyWkQZKDrRBedcPk/hbPa9jZgjQsvzn0jik8IoUqaT1Q
+	 AEeCAe+3zmNNE5bSqEGWItIcOJi+Uj7GcoQin4a1Bzz5N6gIY8nkBVrAnvp2ycNbcbav8
+	 c7zdZwRUL7xsrmbCCq0vdqQA2V6Ho9Qn/NiLiCz98EUrIvK//GrzX71+iURyQE5yvxvkI
+	 9WCZ6kfiUcVShDT6OKmz235YRvzveUOvMl4zL388GkB/VeXkrfP6nxvguH9xTjf0Ylg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=peff.net;
-	spf=pass smtp.mailfrom=peff.net;
-	dkim=pass header.d=peff.net header.i=@peff.net header.a=rsa-sha256 header.s=20240930 header.b=XPTM0I0B;
-	arc=none smtp.remote-ip=217.216.95.84
-Received: from cloud.peff.net (cloud.peff.net [217.216.95.84])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=AcZRwC6J;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KfTi1FZc;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8620E606A31A
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 18:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8620E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=peff.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=peff.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DA5606A33E
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 20:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DA5606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=peff.net header.i=@peff.net header.a=rsa-sha256 header.s=20240930 header.b=XPTM0I0B
-Received: (qmail 9584 invoked by uid 106); 20 Dec 2026 18:31:47 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=peff.net; h=date:from:to:cc:subject:message-id:references:mime-version:content-type:in-reply-to; s=20240930; bh=4EKWdLluVAHI9v+ML65i2MLWxiRwCX+SaVtX0thqSF4=; b=XPTM0I0BlowBvksZbRPl2Kh08u0FYJ18/nA0EtFm1t1AEYJH7FsUHrAS2S+NUWt92EEBur7iEX33nmtLaGZuVCK/zcuznGViTJsca2juCAWf895HOlFsSSsagA8evP1N7LITLgh8fBX5BK/nn7VesNiLBURDViLk8FILYVJJY46NdT2BA5czzU3af0JU2IoQ0NKygOMEVO4wjyyIBqOGzBkYRWxdpWWRz1PONslagjbHdKSgVATZ4S9DjiFm+ZtSqK4yXltKyjRBh/mhzHibD99fzX1nPt3obYWapAAo6OuFjzEh38ckOm+B+gUdSOZPQc0GlqOlv2uO4Rt5Qi+alg==
-Received: from Unknown (HELO peff.net) (10.0.1.1)
- by cloud.peff.net (qpsmtpd/0.94) with ESMTP; Sun, 20 Dec 2026 18:31:47 +0000
-Authentication-Results: cloud.peff.net; auth=none
-Received: (qmail 90475 invoked by uid 103); 20 Dec 2026 18:31:47 -0000
-Received: from coredump.intra.peff.net (HELO coredump.intra.peff.net) (10.0.0.2)
- by peff.net (qpsmtpd/0.94) with (TLS_AES_256_GCM_SHA384 encrypted) ESMTPS; Sun, 20 Dec 2026 13:31:47 -0500
-Authentication-Results: peff.net; auth=none
-Date: Sun, 20 Dec 2026 13:31:46 -0500
-From: Jeff King <peff@peff.net>
-To: unlinkedbyte via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, M Hickford <mirth.hickford@gmail.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	unlinkedbyte <ygm03@protonmail.com>
-Subject: Re: [PATCH v3] credential-cache: do not return expired credentials
-Message-ID: <20261220183146.GD2782574@coredump.intra.peff.net>
-References: <pull.2522.git.git.1797274999747.gitgitgadget@gmail.com>
- <pull.2522.v3.git.git.1797717339639.gitgitgadget@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=AcZRwC6J;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KfTi1FZc
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 758AA1D00289
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 15:28:05 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Sun, 20 Dec 2026 15:28:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797798485; x=1797884885; bh=BaVLiy9gtb
+	wibTRQtDc8dW85zUajDiUcC6xg01RA7MA=; b=AcZRwC6JOUtWWs9nQYvRoA9J1a
+	AP8WUNpiQyT+vVXcjbd0tOSr8yIx0yRaW0hJFm2x76nl1kRUq+D25gQerBsM8EFx
+	/NBThyFH225RthUWPORSh2JPsLgazuVnrL9IFZZfi3f6VUT4oJOvZKKyZwGRSnka
+	9gQcm/+ZOU9sqjoRPXQZJ7O0jOzeyQuZ1PAHHElfeD3VK6GnhlAQ52Ld1Haw9YwZ
+	XxQUX/YhbfKtlVIOo3I0ot+M1OrZ76pzcu0FuE2OC0dQdB/7mEZK2qV3AWzwABmE
+	VXXE+zprD/zT4po8vb3qZ0tWQVGnNhFRbXG+jKJb350Wv+C8IZ+3ELpmkNIQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797798485; x=1797884885; bh=BaVLiy9gtbwibTRQtDc8dW85zUajDiUcC6x
+	g01RA7MA=; b=KfTi1FZc4EKin/jrMNMGCulBVWtrnSmYOS2Vv0Ufezo2hz/z0JU
+	WL/mEZCs3fb/Y+UyQwrFK3maReuG1NyoFC5ULzkbczU13hlIYXKdU9RCq4PPjMmP
+	MUsu11uoHaOsXKnbw2iIYvttRhKPMPVnObZZ0QS67VaNNNN0M1qs9+xvDF9T46Gf
+	A/2nhEWABYQktu9yHCuYJZi7ppxLy4VkPnGwmk/ggMynzS2NMXO5Wv9mxGOy4Uzh
+	lm8cgyl+KJoHZU7H2gxfogYOzpq35PRjVaZFDd737QRtZq47QrupX7r49DWumOjo
+	4thGIOpkiJj6SMxjcXaSC9XKNwOMt+HYcmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797798485; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Ng64jJcFNPL3kVGEpniBm6dVtmhbyXBg140sktoUyh0130z
+	PAc3uHt+XdfAGSlgzd9dawGuqTbFKwaUrRRAvOZCAsAVBt3iSXUwEGPm17WJgL68
+	AqOElVcpC7rb4f18105s1H7vG2YiB250BsBHoNphBlfeh0BEts/tajE3RNL9ofcQ
+	bwoBX/h/Z9qeba1QsXY7ggCNJXEPAyr7SG0H8s5ho5okVRbXiHpvAkU2J+FaS4UL
+	N3TmAOJvey9p5RdKdzUKirkojb+vlef9hfpQzhdZK+TzvRjfC+c2sovt1jUfa9dq
+	/0gXQJowtkbA2RMIn4LvjC3441zv1bYDs25yqEw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:yqjBHhBfYo7g5KbA2moLNfb1hAwzY5QgG16EUA+5yls=:9q1YoZjRx4n+guZvWWOxEXXAprFxxKrJ7vGPdvIGF+o=;
+X-ME-Sender: <xms:VTooa02TRKxU8NWDQXxkqvwwko36ZNNUhEQ2rhFjgQINkeb1aSOsKg>
+    <xme:VTooa2jdVzh93wZav6T-LzXFMbZX7icx81V68InoRP5oDNf4V37LvU_YPGuAJfMyV
+    A5CX3YpGBExZUZuyDlakmO8E0cJZwVHCV7B2PyU7sW6TYEezSWe6w>
+X-ME-Received: <xmr:VTooa6S9sm7Woq9gihBO_CVrzxAB8AHNfYZ6qlAR7fkA1ZDTju-Qn2xhfUXcavrvWVguegidC88rg3_KYXZrg_UX8Q1Wbl-CEQ>
+X-ME-Proxy-Cause: dmFkZTEwIAg4Fa9Xcse6JbRgi6YDStwB5JmzsFIZPkie5LK0qiBRjlrXs91JpqyyNz8xeg
+    6cdUF/waZ9nNC0yxlU+ATgN9VVPt3o6Clk47Z4TEuFkAvpb7HNgEbRhYLy9QTKSVlmLgE6
+    szDyRE78uUzn4nRyEOIjKWBgRuUtb3RuK2VTab7y8nIyz9AiaD6gMO7xvMASM1F/Y4+iHA
+    sFeLj4za8WD3rNDqHEKEgrs9wNO7bRdoyMucng956wEXa8hKlDOIwPU9/WvkTxYgH38x3P
+    /QmQJjH8NYmgx5KvcDoh9wGDULcIHa3/xsq3FTV715v8CWnEBqC3lpogHsIHSnF3D4P5pU
+    /e1Llur4zSl6bzk1IKkHDDC5Jlol3V3Wchw6X/DqfE/QrWpQ/9h1TRaMHVT6x/gDzpiIcE
+    aaEm4eqsKrfTEuPfN6DldgBtaqq/w0pRjcB8W8c4F5rGOAsdkcPPpDCQGlNBUmGbulHVnB
+    pFl4l2WW9cHD/bEUed2h59+J6zg9H55gCu7AWbtoKrNVNqe+n+7Q5gRXg7kEPb4rcciPo7
+    8CkUcVjesUlTXOmOQTMtrhBkBX+jfn1ARo8jXiadCvge1CPwDwYCHHucVBga99f35Efaol
+    mfxtI8UP6lvGE2ynsbeDaFbokCahu4Yubbi67x5wV550PGxjtU6AvZ2+tOtA
+X-ME-Proxy: <xmx:VTooa3iadqzktk5mzGUfLYAfeZ6ze-awnfQZix7CB_VohMRRgasJSw>
+    <xmx:VTooa64QSd52T3dC29XXJ0G7Xchb4YbXcHZ1F82E8146F29BCPLNdQ>
+    <xmx:VTooa0DvEZkI8Y-20h22QYingVuqIJ_97PukUWByCe0b7ct9irzEog>
+    <xmx:VTooaxZoacZYWNqAenSFCfYabhM5wXPtZ1oNfn28wjTlXDG4N_NEDA>
+    <xmx:VTooa6hZkeUNcb6m4H5_XmaLVJR7EqcRjdpcoLLt8cNeeKEkvNfs4wC5>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 15:28:04 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Arya Fardmanesh <aryafardmanesh.1383@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [PATCH] imap-send: use ASN1_STRING_get_length() on OpenSSL 4.1+
+In-Reply-To: <CALYV4wBg7Z23n8r_SSTXC-LUpUo_y0snMvF-3mnP2YaKw4q4bA@mail.gmail.com>
+	(Arya Fardmanesh's message of "Sat, 19 Dec 2026 21:36:07 +0330")
+References: <CALYV4wBg7Z23n8r_SSTXC-LUpUo_y0snMvF-3mnP2YaKw4q4bA@mail.gmail.com>
+Date: Mon, 21 Dec 2026 05:28:03 +0900
+Message-ID: <xmqqmrpzwvcc.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -61,86 +123,37 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <pull.2522.v3.git.git.1797717339639.gitgitgadget@gmail.com>
+Content-Type: text/plain
 
-On Sat, Dec 19, 2026 at 09:55:39PM +0000, unlinkedbyte via GitGitGadget wrote:
+Arya Fardmanesh <aryafardmanesh.1383@gmail.com> writes:
 
-> git-credential-cache keeps each credential in memory for a limited
-> window of time and relies on the daemon to forget it once that time
-> has passed. Each entry's expiration time is computed from the wall
-> clock, but poll() (which acts as the expiry timer) measures its
-> timeout against the monotonic clock. On Linux, that clock does not
-> advance while the machine is suspended, so a suspend/resume cycle
-> pauses the expiry countdown, and a credential that should have been
-> dropped while the machine slept survives.
-> 
-> After resume, a new connection wakes poll() before its timeout runs
-> out, the daemon serves that client before calling check_expirations()
-> again, and lookup_credential() only checks whether an entry matches,
-> not whether it has expired. A cached credential can, therefore, stay
-> available well past the timeout the user configured.
+Thanks for your interest in contributing to the project, but first check
+if there is already somebody working on it on the list archive before
+writing code.
 
-Interesting. I think this is an indication that poll() is the wrong
-alarm mechanism to use for our expirations (which are wall-clock based).
-But it is probably not worth the effort to try to have a separate timer.
-If we avoid returning an expired entry (as this patch does), the worst
-case is holding it in memory a little longer than expected across a
-suspend/resume.
+  https://lore.kernel.org/git/20261216150613.161763-1-list@eworm.de/
 
-> Make lookup_credential() skip expired entries, using the same
-> comparison as check_expirations(), so that lookups check every entry
-> against the current wall-clock time and do not return one that is no
-> longer valid. The skipped entries are removed by check_expirations()
-> on the next iteration of serve_cache_loop(), right after the current
-> client has been served.
+> From b42b71dfc3213bc34a2c7e3df1e11d4cc29f1182 Mon Sep 17 00:00:00 2001
+> From: Arya Fardmanesh <AryaFardmanesh.1383@gmail.com>
+> Date: Sat, 19 Dec 2026 21:11:46 +0330
+> Subject: [PATCH] imap-send: use ASN1_STRING_get_length() on OpenSSL 4.1+
 
-I think that will give the correct behavior, but my first impulse was:
-should we just check expirations before serving the credentials (after
-waking up)?
+None of the above lines are necessary.  Your next submission should omit
+them.
 
-Something like this (totally untested):
+ - The line that begins with "From " is designed to be used only to
+   separate multiple messages in a single mailbox; not supposed to be a
+   part of any patch e-mail.
 
-diff --git a/builtin/credential-cache--daemon.c b/builtin/credential-cache--daemon.c
-index 65cc619bec..97a3a3521d 100644
---- a/builtin/credential-cache--daemon.c
-+++ b/builtin/credential-cache--daemon.c
-@@ -221,6 +221,7 @@ static int serve_cache_loop(int fd)
- 
- 		in = xfdopen(client, "r");
- 		out = xfdopen(client2, "w");
-+		check_expirations(); /* in case poll() was slow */
- 		serve_one_client(in, out);
- 		fclose(in);
- 		fclose(out);
+ - From: line matches the header your MUA recorded for this e-mail
+   message, so it is redundant.
 
-I guess we'd still need the existing call to remain, though. It computes
-the next wakeup, and we need to take into account any new entries that a
-client gives us. So we'd end up checking expiration twice. Probably not
-a big deal in practice, but I'm not sure if it is more or less ugly than
-having to manually check expiration in lookup_credential().
+ - Date: tells when you _wrote_ the patch, in which we are not
+   interested.  The date that matters is the date general public sees
+   the patch for the first time, which your MUA recorded for this e-mail
+   message on its Date: header, so it is misleading and unnecessary.
 
-> diff --git a/builtin/credential-cache--daemon.c b/builtin/credential-cache--daemon.c
-> index 65cc619bec..4e37260cfb 100644
-> --- a/builtin/credential-cache--daemon.c
-> +++ b/builtin/credential-cache--daemon.c
-> @@ -35,9 +35,12 @@ static void cache_credential(struct credential *c, int timeout)
->  
->  static struct credential_cache_entry *lookup_credential(const struct credential *c)
->  {
-> +	timestamp_t now = time(NULL);
->  	int i;
->  	for (i = 0; i < entries_nr; i++) {
->  		struct credential *e = &entries[i].item;
-> +		if (entries[i].expiration <= now)
-> +			continue;
->  		if (credential_match(c, e, 0))
->  			return &entries[i];
->  	}
+ - Subject: also is what we use from e-mail header, and it is not needed
+   in this case as it is the same.
 
-This looks obviously correct. There's no test, but I can't imagine how
-we would reliably get the wall-clock and monotonic clocks out of sync in
-the test environment.
-
--Peff
+Thanks.
