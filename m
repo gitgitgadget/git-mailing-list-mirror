@@ -1,125 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807998;
-	b=VoT3GYSfNXzH56PA1rPnuAMD7ytYBMJafVfOF+MUZ3tuW+VPPZXWXHM9BRVuhFBtwblk
-	 uCQX5vp5hchHFw6CebEUOyPoWq3vdLpusOR+FhZr8vJDv9Ci97f3b1RoogXt8/Riwwup7
-	 X0bTZe4OP0LgJTn+qmp+TA5YaKJeu5WGvGO3puLxIYw3nN0D16LD4FaPEUFfoPFGvRWrC
-	 IB+nSMxtXAnvMv2lk+r58OQ18f6it3uBZCBEXbe9C9mV2HqxwhRETdTcbRuyzCGQ50x/J
-	 CNbt+dPHVNXd+q38lmtnEDinYz/olFJkYajMJOdBQ5XNwq+L87iPSLybdQ1Bv6xVjvA==
+	t=1797808279;
+	b=liYo05Yd7dA4mRzoFhaGW1ZP5SP7MblrB4cCiYzg1+VgKa/xpnnl1GSI4iq2AqiQjZyC
+	 dt/6vKCjIkJvUfmmRCcPViR6y9Z1BioQSwA2jxV9CINYoexAT9iumLCmzaAeyVCOn+oUi
+	 hrlIGmveudMYoV/SwyNcX3blatsR8A23FLDRVlsnLP8a9vojcJ+m26L8cLQ8Bd+hLg+DN
+	 MaLo8UEurATnGVws+wT3FSqhogMqbRiLVImKrcJZ63qt1HONJDp6irY7pDuXr2S527Khs
+	 lrdhwc5BPhmyxX0aHSwXNdAijv8tHboGhpoHE3LavC/3MhdRfi1FSKykmsc6/irMWPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807998;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=S8/Aag5xmSYzi4ma0U9wU10GXiqMD6dwMFGIPNbfVtU=;
-	b=n59PGdtx6+wh6bV6E1g9E2mf5dFgeo7bBQ5f3+7c/HZk0sYNFz6BmE1ox6eyxRC9lt01
-	 kXAQNeU4PruhpY9viRSThwFrUb/LBtggPNd91vR8ILEh1ux+RcAbL0e6tRd10rx41ophZ
-	 rmxeVvYQTzFQRr9Q3NXVYwL9cu25R5vOhVUPLKyuwe7he3v7VH7pCasBBu84mQkrW+B2z
-	 C/S7tze5ibsfUGxKhz3kmi3uFCNGSypp1RNMcawoGYG7Tte4S7VhVyTG2YxUrbSFyCHu+
-	 h93HgrHzcNB46xae4YnI+BOMU1yPSssW0kOuUxu4Mzijhz68XR0wYWUAK71Q+Wb2t0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WUqivLQTkxBmILp8OMFU2EiUGdgAuVkdnurenla1bYA=;
+	b=udhIpj8GhRqhKTpJR7zXnKzZA/yZoFBlCRoskALAC0u/CUq2RE8yf0w4fnx8d3/XIscQ
+	 6zY4K9TEZLxtL6kYF65aD5nn4OPkSuapPPFZXdI8gG1OSO7k+qusDUA4EZv+1Vi2qyE8E
+	 6JqRPtsUAr7cwoqz6awAJ6CTz1NNnOwdHqjzFqEtCUck+KrVOUhYox6wtBLfVT3yirvi5
+	 0HHNbIYLa/cU2pnCB5vJwMy8JI0leLx3yonwArMZbGiPNi13u4NvtZnwHR7CcnZMJRgaf
+	 jtW/3RZuxSIuxtFh5mCdGSa2w05DCYnohgAdhPhzIyerJVmHIX79RNl6Kx+GLRoPGjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=HINf8ANu;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="LWwNN/fx";
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ex6PUS4w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DDB606A31A
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 23:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DDB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCFB606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 23:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=HINf8ANu;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LWwNN/fx
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id 073221D00145
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 18:06:36 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-09.internal (MEProxy); Sun, 20 Dec 2026 18:06:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797807996; x=1797894396; bh=S8/Aag5xmS
-	Yzi4ma0U9wU10GXiqMD6dwMFGIPNbfVtU=; b=HINf8ANuMeYVDnnyt0idC/2/RD
-	7NNx2Ma7u3yvgQTDhYEDA4SZ6WkDq7D+01jXaZTx8UfkOpHJaPNF9LqlIKa+aGOe
-	i2WhznMGHLWthFwCNNKAcl0j/OVUlgFC5iHnjyNuGMSI+As0hpoZOLu30Jz2CfIT
-	m7M47VsV3PW55MyJW6xsFqL0kfQbvtI59Itu6iCA9oWnDiyfYU38nN4xYi+Qi6bo
-	O64+0yLzNdeVr5ZXrXXjEu/45N8wfBU2HE12KNmD3hekEaRAC2vRlsaRoZ20hNwv
-	gjNp0aRCwUKIVxLqfzPCDkJK06LaNe95d0THzRroZmMjignHP8lJQTdSD+CA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797807996; x=1797894396; bh=S8/Aag5xmSYzi4ma0U9wU10GXiqMD6dwMFG
-	IPNbfVtU=; b=LWwNN/fxIRJ7q5mdjH73GnBP9tInMQGvB4K6LamiVDfy747D6Mt
-	nxAeuk8Q6mm+v1n5VCeCe9bzNLSOH2HdZ3R5LllxV/DWupWWV8zGeEVg0GXwkKP7
-	Q/qOsh+sHHZS8ek8kw8QgC8uTa8ChoA7pfynljA67UK+h5xHtKWfbeuhjtndgMUS
-	5X5ddswm1Ntu4RQtWSfKK/tMWKQKsOzZy8Ow4e3fBLdv4EyXLHyQQRIwWvFFnH4+
-	stYPZvZv9gW9LGqhou+XfeyZ2JBfUvzbsQtxHvCpVZwIE0LHK0RFFURv6FbXr4g7
-	QQofcpSxuKF0NC1suGFKU0Yv2KlPz6vP/UQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797807996; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:lM/7XLh97qCnwMCv6QNmrvdwNag/rbpjJVNPLtEXnJHRV5n
-	kH0DfcohBvft0DZ7cS/uRhNS6ca75zjC9f0vWqSCqDWXzafjzu+RjfirlZWcwo06
-	woMIIczMG2rKCTbym/hf0orMmOLdGPyroAQF+ehivS+acs0DoLf6Aboiv508Vjqv
-	geBsUqSdmHEwJdizKUbRiyNncEOlxJEMzUxLPQBJI/cYjZVzIxB7lNOC8l2B0CtE
-	xqeh4lePrGwEpsU4IqcEi42G2kfJkCPVVfwwF+5UCCedjxAbndqoQFL2cRxGsGpJ
-	33ZaNm5gK1zSU1ReFjwt45kd9FOvuh4IEtCJjiw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:PhzIJccf3ZbCR6yNH1KzS7RKahpD1/GLHkI+o3pLWrA=:BzEARyigCPW1T49AUN+7DNc+TJ0cNKknPzdy7Ys9UHQ=;
-X-ME-Sender: <xms:fF8oaxCO-LjAaQTK1M5z6RkExF_fjs_jL_EKYmqxbFsSNs5_10RT2g>
-    <xme:fF8oa-nXn3aJZ4TLXdi5sUuFJ14FdDyHndI0sNnIhhooQetJE4wamdOq44F5W1xNv
-    Fx0gYR8VHST_amt5uuptG_jJk-LaE2E7NqV34VpOlM5HH0vl3C9jAE8>
-X-ME-Received: <xmr:fF8oaywCY8rqDL0pOOg7F6lzNcEtYgAXEHO7rzEOdUTPV4Pg14VkJP9ugt9WMNgIQgLMlvXk_eg6VrexiDOfbkwVY1GuP7HNCw>
-X-ME-Proxy-Cause: dmFkZTFKGHq6JsspRYV66FwyzHgkP48im5KbfVcC1moZS3Y8jMzhSdpSsSkfc+Ss3SF/Hv
-    c4zE8Rk98X4GQ6bGWCG5gzI7fB0dURhAw8+NV6kcFueXcVDDtOED8fn9nH326CsKKzkviv
-    x1yhCKqr92DSgakS2fy1r4cORemxBxDgz4R6kaa1Dd6WZ3s/sdgQEz3fRqD3QrfKmTaBqS
-    Bi9vEuxOuwC4vqRQ0bGhaKtzCBC1RvbBMnNGrDu27Ss1KFseRV9b7px7AY14setociY4Ek
-    fBCRZCxTVqtY+czhdOGbuSmKQ9xmHJGX+KLwQIclmQfRheI/CpKwMTodADEoHtYco739mJ
-    ofVBSZ/1xm0VMkfU9I2w/n2ONbKumjyzGARFcPcT3j9ndM4XL/0fc34jDTbVld5d7UuO7w
-    YKHRyOJglWeBrAhwE8J23KXBHRemnShyGtRvO/52oYAJTpJEG5HtC2C1rip5Vf3vVYGWZ8
-    9smGaW+FlB5XVHkn2oeelRKpmCpbcYu/YeyzzU2S/bvX7L6oiUpOUgHc7OZLOjU4Zd9AzK
-    DYmL5YiCDKHz3VvsJrtQq8yJKYUzK0rQSCP5QwOuYHUuWuAAIa+daj4pCKw6HUjzUCBqMh
-    vOSWAGi4Ru46UyABJGHhCHEx3FnwMJ97t+dtZSGhwebRppiMbq4ngsx5OTCQ
-X-ME-Proxy: <xmx:fF8oa4SSlL34LPcjHTX1X1h8bchWFnbI2ysr26CltScu012SM_sLcw>
-    <xmx:fF8oa6-I0-VVXmvmD9su99Vf5XsVg9zpTW0rBc7nWt8JxphisoeP9Q>
-    <xmx:fF8oa2tq6ovxqzjSlPchc5LU4TqQYYhJc8M0QZDekOS_5qPYcGO3Bg>
-    <xmx:fF8oayPC0pUf9eITr8SiSbpJdpfTdQLSNrHNIpfjezchvei-YqLl9g>
-    <xmx:fF8oa-v2EYgrImZ3Fui7LRlJaOBuNhrTLWiZpBpdB5m_qwzpZGr8fMe7>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 18:06:35 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Phillip Wood <phillip.wood123@gmail.com>,  "D. Ben
- Knoble" <ben.knoble@gmail.com>,  Matt Hunter <m@lfurio.us>,  Kristoffer
- Haugsbakk <kristofferhaugsbakk@fastmail.com>,  Harald Nordgren
- <haraldnordgren@gmail.com>
-Subject: Re: [PATCH v17 5/7] fetch: add remote.<name>.fetchUpstreams
-In-Reply-To: <a2369c2c56e95d62602bd7d2a17f35c85491f8c9.1796046376.git.gitgitgadget@gmail.com>
-	(Harald Nordgren via GitGitGadget's message of "Mon, 30 Nov 2026
-	13:46:14 +0000")
-References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
-	<pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
-	<a2369c2c56e95d62602bd7d2a17f35c85491f8c9.1796046376.git.gitgitgadget@gmail.com>
-Date: Mon, 21 Dec 2026 08:06:34 +0900
-Message-ID: <xmqq1p7bwo05.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ex6PUS4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B8D1F000D9;
+	Sun, 20 Dec 2026 23:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797808279;
+	bh=WUqivLQTkxBmILp8OMFU2EiUGdgAuVkdnurenla1bYA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ex6PUS4wYuXe1qLDXIWlPeg/LE9u5L8iX2fw6rh5pXVa0MxXtHvTwiw9goGGVNJxw
+	 tMY04zlpdLz+mQJx6ipgrFVGzeMdPJ/Cy9OPIi9TYIBhZxaDfylUGAblATEz37+Gh2
+	 MJMdA4Tkaj34jm0LaW0ft94QICIqWsvt/eKNskJBbD++AH63A6JLO/7F65aUnhVZ/R
+	 lzBmPGubNQnp+52rWej4iKTy6cwaXW7K2LVQnrzW4akWEqaao/smIU/PBwb9jZYzZ1
+	 DFYGemZ8+rtO7SXJpe9JZUsywtp91R16S9MSwPBFFIz/QyUT7BXeHjMnmTdmePw5u4
+	 5Yq0pjwLTgf4g==
+Date: Mon, 21 Dec 2026 00:11:15 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
+Cc: Ben Boeckel <mathstuf@gmail.com>, 
+	Nico Williams <nico@cryptonector.com>, Viktor Dukhovni <viktor@openssl.org>
+Subject: Re: [RFC v3] git-bisect-rebase
+Message-ID: <ayhfyjx1d6emxSlH@devuan>
+References: <asFRVdMTpshsazgM@debian>
+ <asgU5dr0Z3x5jN_f@debian>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,69 +57,406 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="g4q5wzcfjhdpommr"
+Content-Disposition: inline
+In-Reply-To: <asgU5dr0Z3x5jN_f@debian>
 
-"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> Let @{push} use the refmap too, so a branch pushed to such a remote
-> resolves to the remote-tracking branch the push updated, instead of
-> failing with "has no local tracking branch".
+--g4q5wzcfjhdpommr
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org
+Cc: Ben Boeckel <mathstuf@gmail.com>, 
+	Nico Williams <nico@cryptonector.com>, Viktor Dukhovni <viktor@openssl.org>
+Subject: Re: [RFC v3] git-bisect-rebase
+Message-ID: <ayhfyjx1d6emxSlH@devuan>
+References: <asFRVdMTpshsazgM@debian>
+ <asgU5dr0Z3x5jN_f@debian>
+MIME-Version: 1.0
+In-Reply-To: <asgU5dr0Z3x5jN_f@debian>
 
-The remote.<name>.fetchUpstreams implementation in builtin/fetch.c and
-the @{push} intent both look good, though extending @{push} uncovered a
-couple of related refmap lookups in remote.c and builtin/branch.c that
-still ignore remote->refmap.
+Hi!
 
-> +static void add_branch_upstreams(struct ref **head,
-> +				 const struct ref *remote_refs,
-> +				 struct remote *remote,
-> +				 struct ref ***tail)
-> +{
-> +	struct strvec upstreams = STRVEC_INIT;
-> +
-> +	branches_tracking_remote(the_repository, remote, &upstreams);
-> +	for (size_t i = 0; i < upstreams.nr; i++) {
-> +		struct refspec_item refspec = { .src = (char *)upstreams.v[i] };
-> +		struct ref *rm;
-> +
-> +		for (rm = *head; rm; rm = rm->next)
-> +			if (refname_match(upstreams.v[i], rm->name))
-> +				break;
-> +		if (!rm)
-> +			get_fetch_map(remote_refs, &refspec, tail, 1);
-> +	}
+> Date: 2026-10-09 00:18:54+0200
+> From: Alejandro Colomar <alx@kernel.org>
+>
+> Hi!
+>=20
+> I've improved the usability of the script, thinking about two different
+> use cases:
+>=20
+> -  Moving a single branch.
+> -  Moving a tree of branches.
 
-Deduping against '*head' prevents fetching a branch twice when
-multiple local branches track the same upstream or when remote->fetch
-already includes it, passing missing_ok = 1 avoids failing if a tracked
-upstream branch disappeared on the remote, and running
-add_branch_upstreams() before add_merge_config() makes sure only the
-current branch's upstream is marked for merge during "git pull".  Good.
+I have added a new feature to it: '--onto=3Dnewbase', for going backwards.
+I've used it for backporting a patch set to an old release, and it was
+as great as it already was for moving forwards.  I've released this as
+part of man-pages-6.21.
 
-> @@ -2065,6 +2092,8 @@ static char *tracking_for_push_dest(struct repository *repo,
->  
->  	remote = repo_remote_for_push_tracking(repo, remote);
->  	ret = apply_refspecs(&remote->fetch, refname);
-> +	if (!ret)
-> +		ret = apply_refspecs(&remote->refmap, refname);
->  	if (!ret)
->  		return error_buf(err,
->  				 _("push destination '%s' on remote '%s' has no local tracking branch"),
+I'm pretty convinced this needs to be distinct from git-rebase(1), and
+not just a flag for git-rebase(1).
 
-Unlike remote_find_tracking() in [PATCH 3/7], tracking_for_push_dest()
-does not check refname_matches_negative_refspec_item(refname,
-&remote->fetch) after falling back to '&remote->refmap'.  Doesn't it
-cause remote branches that are unwanted may be fetched?
 
-There is also a more serious gap nearby in remote.c.  remote_tracking(),
-used by apply_cas_tracking(), reads only remote->fetch and not refmap.
-When remote.<name>.fetch is empty (as in the fetchRefmap-only setup in
-t/t5586-fetch-refmap.sh, or with "--limited-fetch" in [PATCH 6/7] and
-[PATCH 7/7]), apply_refspecs(&remote->fetch, refname) returns NULL and
-remote_tracking() returns -1.  apply_cas_tracking() then clears
-'.old_oid_expect' to the null OID, and set_ref_status_for_push() rejects
-any "git push --force-with-lease" to an existing remote branch as "stale
-info".
+Have a lovely night!
+Alex
 
-Likewise, builtin/branch.c:branch_pushes_to_upstream() maps the push
-destination only through remote->fetch and not remote->refmap.
+>=20
+> For that, I've implemented --abort/--continue/--quit options, which are
+> similar to the options in git-rebase(1), but different in that they act
+> on the bisect-rebase operation, and not on a single rebase.
+>=20
+> The --continue flag is useful for the case of rebasing a single tree,
+> not having to specify the target and flags each time.
+>=20
+> The --quit flag is useful to maintain the ability to terminate the
+> bisect-rebase at the current point, having advanced the branch by some
+> distance.  This allows changing to other branches (descendants) that
+> will be moved together with the parent, to minimize conflict resolution.
+>=20
+> I wrote in a different subthread the algorithms that would be used for
+> each of these two cases, but I'll paste them again here:
+>=20
+> So, the usual algorithm for moving a tree would be (assuming A is
+> a branch with two descendants, B and C):
+>=20
+>         $ git bisect-rebase master A;
+>         $ git rebase --abort;
+>         $ git bisect-rebase --quit;
+>         $ git bisect-rebase A B;
+>         ## ... until success
+>         $ git bisect-rebase A C;
+>         ## ... until success
+>         $ git tag tmpA;
+>         $ git bisect-rebase master A;
+>         ## resolve conflicts here
+>         $ git rebase --continue;
+>         $ git bisect-rebase --quit;
+>         $ git rebase --onto A tmpA B;
+>         $ git rebase --onto A tmpA C;
+>         $ git tag -d tmpA;
+>         ## ... rinse and repeat (goto first command, until no conflicts)
+>=20
+> And the algorithm for moving a single branch would be simpler:
+>=20
+>         $ git bisect-rebase master X;
+>         ## resolve conflicts here
+>         $ git rebase --continue;
+>         $ git bisect-rebase --continue;
+>         ## ... rinse and repeat (goto first command, until no conflicts)
+>=20
+>=20
+> The script has been split into 3 smaller scripts.  They are all
+> attached, but can be also found in the Linux man-pages repository
+> (alongside their history, which might clarify some design decisions):
+>=20
+> <https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/src/bin=
+/git-bisect-rebase>
+> <https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/src/bin=
+/git-bisect-rebase--callback>
+> <https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/src/bin=
+/git-bisect-rebase--continue>
+>=20
+> Of course, the entry point is git-bisect-rebase, with the other two
+> being internal helpers.
+>=20
+>=20
+> Have a lovely night!
+> Alex
+>=20
+> --=20
+> <https://www.alejandro-colomar.es>
+
+> #!/bin/bash
+> # Copyright 2026, Alejandro Colomar <alx@kernel.org>
+> # SPDX-License-Identifier: GPL-3.0-or-later
+>=20
+> set -Eeufo pipefail;
+> shopt -s lastpipe;
+>=20
+> err()
+> {
+> 	>&2 printf '%s\n' "$(basename "$0"): error: $*";
+> 	exit 1;
+> }
+>=20
+> git rev-parse --git-dir | read -r git_dir;
+> git rev-parse --git-path bisect-rebase | read -r dir;
+>=20
+> while test $# -ge 1; do
+> 	case "$1" in
+> 	--abort)
+> 		test -d "$dir/" || err 'Not in a bisect-rebase operation?';
+> 		set +e;
+> 		git rebase --abort >/dev/null 2>/dev/null;
+> 		git bisect reset >/dev/null 2>/dev/null;
+> 		xargs git checkout <"$dir/head-name";
+> 		xargs git reset --hard <"$dir/orig-head";
+> 		rm -rf "$dir";
+> 		exit 0;
+> 		;;
+> 	--continue)
+> 		test -d "$dir/" || err 'Not in a bisect-rebase operation?';
+> 		if test -d "$git_dir/rebase-merge"; then
+> 			err 'You must finish the current rebase operation.';
+> 		fi;
+> 		git-bisect-rebase--continue;
+> 		exit 0;
+> 		;;
+> 	--quit)
+> 		test -d "$dir/" || err 'Not in a bisect-rebase operation?';
+> 		if test -d "$git_dir/rebase-merge"; then
+> 			err 'You must finish the current rebase operation.';
+> 		fi;
+> 		rm -rf "$dir";
+> 		exit 0;
+> 		;;
+> 	*)
+> 		break;
+> 		;;
+> 	esac;
+> done;
+>=20
+> mkdir "$dir";
+> # shellcheck disable=3DSC2064  # we want expansion now
+> trap "rm -rf '$dir'" EXIT;
+>=20
+> # shellcheck disable=3DSC2312  # False positive: <https://github.com/koal=
+aman/shellcheck/issues/3554>
+> cat <<-'__EOF__' |
+> 	git bisect-rebase [<option> ...] [<upstream> [<branch>]]
+>=20
+> 	Rebase <branch> on top of the first conflicting commit from <upstream>.
+> 	--
+> 	 Mode options
+> 	abort!		Abort the bisect-rebase operation and reset HEAD to the original=
+ <branch>.
+> 	continue!	Restart the bisect-rebase process after having resolved a part=
+icular rebase.
+> 	quit!		Abort the bisect-rebase operation but HEAD is not reset.
+>=20
+> 	 Options
+> 	pre-exec!=3Dcmd	Run <cmd> before every git-rebase(1) operation.
+> 	post-exec!=3Dcmd	Run <cmd> after every git-rebase(1) operation.
+>=20
+> 	 git-rebase(1) options
+> 	x,exec=3Dcmd		See git-rebase(1).
+> 	r,rebase-merges?	^
+> 	apply!*			^
+> 	empty!*=3D		^
+> 	keep-empty*		^
+> 	reapply-cherry-picks*	^
+> 	allow-empty-message*	^
+> 	m,merge!*		^
+> 	s,strategy!*=3D		^
+> 	X,strategy-option!*=3D	^
+> 	rerere-autoupdate*	^
+> 	S,gpg-sign*?		^
+> 	q,quiet!*		^
+> 	v,verbose!*		^
+> 	stat!*			^
+> 	n,no-stat!*		^
+> 	verify*			^
+> 	C!*=3D			^
+> 	no-ff!*			^
+> 	f,force-rebase!*	^
+> 	ignore-whitespace*	^
+> 	update-refs*		^
+>=20
+> 	 git-bisect(1) options
+> 	first-parent!		See git-bisect(1).
+> __EOF__
+> eval "$(git rev-parse --parseopt --stuck-long --keep-dashdash -- "$@" || =
+echo exit $?)";
+>=20
+> touch "$dir/git-bisect-options";
+> touch "$dir/git-rebase-options";
+> while test $# -ge 1; do
+> 	case "$1" in
+> 	--abort | --continue | --quit)
+> 		err "$1 is incompatible with other arguments.";
+> 		;;
+> 	--)
+> 		shift;
+> 		break;
+> 		;;
+> 	--pre-exec=3D*)
+> 		echo "$1" | sed 's/--pre-exec=3D//' >"$dir/pre-exec";
+> 		;;
+> 	--post-exec=3D*)
+> 		echo "$1" | sed 's/--post-exec=3D//' >"$dir/post-exec";
+> 		;;
+> 	--first-parent)
+> 		echo "$1" >>"$dir/git-bisect-options";
+> 		;;
+> 	-*)
+> 		echo "$1" >>"$dir/git-rebase-options";
+> 		;;
+> 	*)
+> 		exit 1;  # Unreachable
+> 		;;
+> 	esac;
+> 	shift;
+> done;
+>=20
+> if test $# -lt 1; then
+> 	git rev-parse '@{u}';
+> else
+> 	git rev-parse --verify "$1";
+> fi >"$dir/onto";
+> test $# -lt 1 || shift;
+>=20
+> if test $# -lt 1; then
+> 	git rev-parse --abbrev-ref HEAD;
+> 	git rev-parse HEAD;
+> else
+> 	git rev-parse --verify --symbolic "$1";
+> 	git rev-parse --verify "$1";
+> fi \
+> | sed '/^HEAD$/d' \
+> | sed '1!d' \
+> >"$dir/head-name";
+> test $# -lt 1 || shift;
+>=20
+> if test $# -gt 0; then
+> 	err 'Too many arguments.';
+> fi;
+>=20
+> git rev-parse HEAD >"$dir/orig-head";
+>=20
+> trap - EXIT;
+>=20
+> git-bisect-rebase--continue;
+> exit 0;
+
+> #!/bin/bash
+> # Copyright 2026, Alejandro Colomar <alx@kernel.org>
+> # SPDX-License-Identifier: GPL-3.0-or-later
+>=20
+> set -Eeufo pipefail;
+> shopt -s lastpipe;
+>=20
+> git rev-parse --git-dir | sed 's,$,/bisect-rebase,' | read -r dir;
+> # shellcheck disable=3DSC2064  # we want expansion now
+> trap "xargs git checkout --detach <'$dir/bisect-head' 2>/dev/null" EXIT;
+> git rev-parse HEAD >"$dir/bisect-head";
+>=20
+> if test -e "$dir/pre-exec"; then
+> 	printf '%s' 'Pre-rebase exec: ';
+> 	if
+> 		bash "$dir/pre-exec";
+> 		x=3D"$?";
+> 		true;
+> 	then
+> 		echo "exit status: $x";
+> 		if test "$x" -ne 0; then
+> 			exit "$x";
+> 		fi;
+> 	fi;
+> fi;
+>=20
+> xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
+> git rev-parse HEAD >"$dir/good-head";
+> printf '%s' 'Rebase: ';
+> cat "$dir/git-rebase-options" "$dir/bisect-head" \
+> | if xargs git rebase >/dev/null 2>/dev/null; then
+> 	echo 'success';
+> else
+> 	echo 'conflict';
+> 	git rebase --abort >/dev/null;
+> 	exit 1;
+> fi;
+>=20
+> if test -e "$dir/post-exec"; then
+> 	printf '%s' 'Post-rebase exec: ';
+> 	if
+> 		bash "$dir/post-exec";
+> 		x=3D"$?";
+> 		true;
+> 	then
+> 		echo "exit status: $x";
+> 		if test "$x" -ne 0; then
+> 			xargs git reset --hard <"$dir/good-head";
+> 			exit "$x";
+> 		fi;
+> 	fi;
+> fi;
+>=20
+> {
+> 	git rev-parse --abbrev-ref HEAD;
+> 	git rev-parse HEAD;
+> } \
+> | sed '/^HEAD$/d' \
+> | sed '1!d' \
+> >"$dir/head-name";
+> exit 0;
+
+> #!/bin/bash
+> # Copyright 2026, Alejandro Colomar <alx@kernel.org>
+> # SPDX-License-Identifier: GPL-3.0-or-later
+>=20
+> set -Eeufo pipefail;
+> shopt -s lastpipe;
+>=20
+> err()
+> {
+> 	>&2 printf '%s\n' "$(basename "$0"): error: $*";
+> 	exit 1;
+> }
+>=20
+> git rev-parse --git-path bisect-rebase | read -r dir;
+>=20
+> # Try the target first.
+> xargs git checkout --detach <"$dir/onto" 2>/dev/null;
+> if git-bisect-rebase--callback; then
+> 	xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
+> 	rm -rf "$dir";
+> 	exit 0;
+> fi;
+>=20
+> # Bisect.
+> xargs git bisect start <"$dir/git-bisect-options" >/dev/null;
+> xargs git bisect bad <"$dir/onto" >/dev/null;
+> cat "$dir/head-name" "$dir/onto" | xargs git merge-base | xargs git bisec=
+t good;
+> git bisect run git-bisect-rebase--callback;
+> git rev-parse bisect/bad >"$dir/bisect-bad";
+> git bisect reset >/dev/null 2>/dev/null;
+>=20
+> # Perform the conflicting rebase
+> xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
+> cat "$dir/git-rebase-options" "$dir/bisect-bad" | xargs git rebase;
+> if test -e "$dir/post-exec"; then
+> 	echo 'Running post-rebase exec.';
+> 	bash "$dir/post-exec";
+> fi;
+
+
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--g4q5wzcfjhdpommr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsoYIYACgkQ64mZXMKQ
+wqkCORAAmCmh4bI19FvRBElNOOVOzt1ukAYEv+Q/NgJQzAU9RJO9ddaBhYT6J+ak
+vnE58+UcfO4t1EFqMLffSm/0OpA+LxJUPOi5FkvnlOKeGPHxBsI0nqQZUpufnj8v
+71zqbBcXykf+10r+pcYs7l4ykH+s0Z97Idqwt6EjhCdYeM7RGEy8KMx3711GVtgJ
+ea8mXR1VFJFiFDlS8l928aWQuMuw1SxVSTM4fdMqORcX2bsBm/rkG4RSg70jXb2D
+Wzfdh9mjxbboiPQxOAZOw3s91NH9HM0YL8GNNLFLKGGEOP0eXQNXCFk3otwgbIfv
+gSfAOmeZD6zvkWElnMD/Sc+Sj3QJEefnXuP3kKBvzLPo6eKwCGnAl4ezr4WmYEYG
+wgG14UYJRrpDS6hgpIZPdjH8lVTe5GIAyeC4Ga+KI9RFxEId+DU5Ad5hMul+HDsk
+PPxNy/uZ9LZl2x0kHSNMqYFwOYTBhbBlirIpVQjwOlc70wsX5AXfstsB9Zle6MO2
+qWc9es0Mv0i7eMcCG417k7ZjRlOoHnOwqx1/tCSQDlRJlNJfZ/nBh6Rt9ar2aBTF
+HTUAGkMQvF4uDYKwvuxVNd5e3Dx/rkofRtcEjCu8aq3zVwjUoUVFt7fDkQiNDKP7
+oUdUjaZPobKWADsC+6GKGmzT4D/a50BTcu5DJr8H3dAeFIhpByY=
+=DqNT
+-----END PGP SIGNATURE-----
+
+--g4q5wzcfjhdpommr--
