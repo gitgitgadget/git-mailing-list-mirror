@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797740150;
-	b=Tboywte6H1gmsGvKzpRVJwvrU6uR5aBm4jt7vM0qnLf/wWs7g8/I9AsgAXvmQPkkT5Eo
-	 56ZVAcnHpIQCc8vL1hgxnsmYUl1ZdVaoegAttjnpEvz2GtTky9ZzOXxrow9GFRMnXq+0W
-	 14+cFCop7vVS9M3x7UMsuhlabxeyQGQ1tc+3YtDxn0pwGawbOYt5YrZopUDRBUHedgk7E
-	 o19yMny9IOtATHip3wYd73VzDrHtoHNcmqsq+/VK7ZRdHMKTjnkw3MIgpZJ9wiXk95eoW
-	 L0Eu7G0504GQANQB7fAcFETRyQRXw+wXUini1knKeRMNQzuBO03Hldl8aWAdyg/EhfA==
+	t=1797740277;
+	b=Nic9PiJLp8m8OMlat8GxDI5PbXU8h75lEPhX/wJQk9+EzANajnxY6g6uYN3BcpETLqOB
+	 gyQuxChGD9El/vn4C1V0mzaZQIgHeoImtIuQVgMlI7HvmxQYz+0wVfNfJ5xQLIA8kITIS
+	 UQn2VvRTLPsWhUH5iM7uWKQKi97a9ersxNCoLHAHqrgEWzPu1CiRFP1dTCG492VH44Frh
+	 47Wuf26FYi+0gSfQNdaFAkBdAGQPwWU0LoGesoxbI0/Z78ZPD3VzF8+mVPxZPTbbzGstT
+	 RWnh1/hCNSjKxlV3sbcrCzfXZGamn63CsfgBUST2zVKYkuHgxBhUe7unwUcuf1IaPrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797740150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797740277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=By92iRwq16R4PBsbmivrN0w9LpIGrmjrwN9MdC9QyhU=;
-	b=CifU6Z9yXyN2MNQDB7chssAvNzV8TbEnl9UqEFFYCrcIYRM7j0g9I33KaGJqfjJsQdlf
-	 2jbk1FAY+Cq6ll0CPgDjaRLM+bGdEMDazdRxyiSVWgT2Cw4cvYIR2ynoJyxR9Vm0o5c1t
-	 7juQev6hIPH5e2CZ+x920zgqUzaPQp6Ysqnw+GR4t1BARNRiBwgRHRGADDyRIrO1pfkXt
-	 0gVrut0CgGNlzW+PFaP0JDrvqTWSZHM912Zlzd6QSTNzP3+gLFGr98v27Hd0tS1uCuEV7
-	 Ai9zD9aoA9z1hhZDe+SU38w2VddWUj0ATjexpTdanhCzJddH+M9eBf5mUsKhdQ1AehQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=80d6a+GWTXIGDKsG9c+VgB7IcDcoUVTSTl2z3hgEjt0=;
+	b=AMdWJbvWwC3Pmjo3WmHGEhOnHAtDbxX4bJ2xLpi+LcWJugi8y+eCyA9iE1HrvEahkavo
+	 XOUFy+0oiDVoYKpa9b3EIE92y6PkeQvDOWuwRsGyzv5c1XfJujyPKgHzfhAoSBYTDpgeo
+	 zFsxBbW82p5FlHuEiM6etrsNGGsLO3pEvpT+oJwPZv+YUVMzGkCaOd/+Bp0LSRzfOZZft
+	 XkUnDt1P1X58EXijsiUEa5H1gkTW/g+6BHBh3R9OvtHETONW5uK/MBS5rz8VpLFdqPA1l
+	 DMGwPYwBUXE3jMR+hXd7ocXacJ3WlrYqw6q3b0LbI8chKBYxoErrJnjbidOgzYOLmKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AjqbUaOa;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cww00jnN;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9936C606A31A
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 04:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9936C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5AC606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 04:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5AC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AjqbUaOa
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8dd5bc35aso10833417b3.0
-        for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:15:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cww00jnN
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3282db206d3so8164078eec.0
+        for <git@vger.kernel.org>; Sat, 19 Dec 2026 20:17:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797740149; x=1798344949; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=By92iRwq16R4PBsbmivrN0w9LpIGrmjrwN9MdC9QyhU=;
-        b=AjqbUaOaIsv5P4ghUG3hKuEr0Kpxbguj6AGQFyLJ6jHGZqVBuj0gd7bxfl9pPl7FZ3
-         vBaXpzdUqJJBjFEB0ev42Xp5gWQqYUTbYT2QOlyeIpVMt5SkSz3jjhVuK55J5NxLFGlM
-         He6U+k8wLh1tOBhrGROmylkkog8Ctc4dkAF+YITGUKzYbvTDh2f4xrWmI9cHrunj4h05
-         ZO+dFZtxbziC1k85R30lAQkg5zet9nQWC3Wq/6f2tOamGm7YVmzgv/jCDgHb7rWEPKEa
-         MBv0W1husAIpTmRHAgtMYqREACI62WWXDjHM7+pJ9a9UxdMG3JnUr5ry77y9pd7gkefi
-         6GtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797740149; x=1798344949;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797740276; x=1798345076; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=By92iRwq16R4PBsbmivrN0w9LpIGrmjrwN9MdC9QyhU=;
-        b=Vdezfw+AeR5VWKmWSsbBWw5KRcOd37MM45A5vBM3iDZkarMEpVTjiK5Lt+i+XzQLSB
-         0klu1yakJyRsQPBItJm3Kb/VfuLDLlsHGF2YCCAzheEjSxoLrM0xA7IPyOZnNmqC4ZBc
-         +YMCCYOBvqIublaZx67M7h/7M6IJD15FLiWohMyBT3nVvVm9U+tmjDYEw76FIDke9MwW
-         /uovshHW3i5i9PVdFsyyF6jlgb22tYVoBC7ITnQPMO3/8TgTqzy3ECXK98QFSEVpcjOZ
-         pCJzocdg22SSGxdM7zIWF695ecX4BpEc0opT3IZzTQTXAL7A5zthbTfDG245sxiqe8wL
-         J1sg==
-X-Gm-Message-State: AB4q+uHfQZ1vG0XalJToJTp56mJGEUh2zcKvjpxDbfBIct9N1d7sBEZO
-	b5r0zhjCw0vdQVW5pY4R7RUkDEUUuXvcFADHH3EgUloeSc5ukBC91NqtpFwbVHK3
-X-Gm-Gg: AZFdTZf1vIpAb4uibfpQTkqT7FPpzWo4MXaP+ggc0TnGDel8LvfKtqqQh3vhwMPcSfZ
-	Wle0S/No8+18K3uLPvhIzmrSOoBfAVcBohg8XK7213ePJfj6h5If7KzzIdgI8d8DrKgYUqYv37K
-	XumMEH6mrIZoS+4LyGJcHiph0qY4ZeAcj4oOGUufgotNvQGkD8pY7mRV8PDcAYK6uZLpv7j113I
-	ALTxQK55us64PCThlvYVaJ7cRT2XVbgo30qhjMia82ZTCcMAhHQf7DJMhmIzIg1wYkwjfxoPaE/
-	nRZZH/+L/cvDX/FIQyOeAy+ouIistoJWq1YOzeeqAWOrHXXwmBYqS7YBpIhAWhL2QvNjjscWY/R
-	nCrnVcujtku8662cNzDYRUOJMfT73xMkXEcBsqx7kEewdL0agE4+SwMqiNRr1y7muLMcowT7MUO
-	AngYS4CZpfjEaluBh+hxy9g6GPfpD8mOVA1rGHKG2t8Q0s66uB4pZghWjcbNaaHB9VkKI08s2vB
-	bwyiT7aoOVoV4hILnpLsJKqKdwnqaWmqsnCqOa8W1pSfc6bGTu4OHHqSyQqzPvCA1s4R/W3JKnS
-	u+IC2tel2CrLG0ZUsz6d8heowE4ehUfF1jWEl0qekdWvYWROgIZklSj3BhOXGiR0r3gfEcm8jZ0
-	=
-X-Received: by 2002:a05:690c:6604:b0:8b4:fd7b:be17 with SMTP id 00721157ae682-8b8e4dca753mr10292007b3.27.1797740148663;
-        Sat, 19 Dec 2026 20:15:48 -0800 (PST)
-Received: from [127.0.0.1] ([51.57.145.194])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e31fc2bdsm16498957b3.44.2026.12.19.20.15.46
+        bh=80d6a+GWTXIGDKsG9c+VgB7IcDcoUVTSTl2z3hgEjt0=;
+        b=Cww00jnN5xtYjHXgNQO8EEPV6f3WOZsd0+ytthscHfxV6hoQuWjsqjIAWrMpEqmnEm
+         vOaJi3IIJDpPg5nuZCjTXPXcMfDjUamrrRaCYE2m571zwGAC1EDkUAipCGuzYu9fwsxs
+         gMyMyaNSKZmcwvAp6GSx9uGshPTToHAybzX711/G+jZmipSqpg3cCsvqfkGwQQcMiQsA
+         WTUwYhBrZN8FZ38+LgdsXYNconazF8K/a+R+vmUdUF9hWagF5kZjeMVFW3OMOjim3Khb
+         weY8gXg0nHygGFdycqg88VIM+5xPqbBtSzoLqfhv7fXnTdGGaU8QN/6ALg7g8JFXg8J4
+         mXhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797740276; x=1798345076;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=80d6a+GWTXIGDKsG9c+VgB7IcDcoUVTSTl2z3hgEjt0=;
+        b=PqwNgAX8jfbiCz6LitJlHGVRQeOJR/Oe3rpPvnzb9gKZfuy5DdWnPHf5DcLGpaHZeU
+         cFFPAGvEcDvXKR03RpIuUK7BKcMGudC48b6+y7CivXVtJ3eZgPTwnHHzt+GfGbv70fy/
+         /YRfJN9kEfKK40bYwUM2yevh+ubXW0YfBZY/nARK1elid0GkFI3Y6DL1PkzHQL7sTx20
+         7VWpPNcGRfkje82KNiB1KN2BI2cE/Xwu0x3kWA/4AF+JRRZ1IoN0gOdBEr1W6iCA/XAF
+         2wPt8i7Q8rzsgSZq3vrGOmrmYcrDqh6MY85Fj7g5vv3h6YZZ/KYFcriIAi/6Ni7OYNnp
+         l5YA==
+X-Gm-Message-State: AB4q+uH6qxsVzrQcfdBDComJbLk7AshoyRA6JXPgaIQSHrbuxOsJLOSF
+	ZD5xp2SAbRKvlusQsq0qQaGAZhKfdTqklBVyF1OybvR1dAoBDZVpr5Uz
+X-Gm-Gg: AZFdTZdruoh6p+ciHzENCTge0LmbH+pD8gnYN/Edc7Six0a/9nMjaduprqrIhUWtcsl
+	BnQWz0LPGVf7KwT93fnkZ3ExGQ9VWPLCK4YI11Lw9DOuJIprOluOGF/IB1Bx22IG1Wq6JyujWmO
+	ed0KGb6X0QRJLYXTlmGXDYWwreNfmnVSKOtsloLw6l9uIVpAQk9smNqgSwy+KVhfCIX9LVp49hn
+	053s7nwBEFY/9CVibszvhD6dKwvqailWqm5mZLdxja3qx00ebPuNK62RLBCI81a5pbQUblhPesu
+	ROyAlZQFB9qO9nodTleujDI0yWZzbZYraXbl5/0wo0oFKOxNB6Q3SI5nm34RYkIGzwkb7ZA8BvK
+	3qpRejtY0yY4P8jnr8HQNjR7j/e/Hj7QArB0YckDhdwdBpvlh68rmpw/JCQbftZc5bsAMcuGjh6
+	brVtQfwRylUAPZlnTxv2+YNXZgjSIaWBR3oAiOz3RYAoGJg64yztB0O2efXUUIgOmGvmXVVmC0e
+	hMd9V1aiTqG6gN+xyOiZR2+J8qEgIdRI7eIvr1yo8x+KjkHhklys/af6wQ1EPUvCTzXWMYHhmBo
+	dG1ElN78bJ0TgE/X4OaHiCvsjcDSPzdj9LYRN9HLtUWsolAZ4jA2pNfFzuQV6EO66lVEozRgEJK
+	V5lFN7whMf0v/BD+13waH1Nd44LrM4IRaIIa3S+xdbBYryMe4sp0T8he1OMR8Ff5oflvDz68QkU
+	GU9sdNFfhcA5F9hwDxiaNqrj2LRagx9i2T4g==
+X-Received: by 2002:a05:7300:50f:b0:38a:45de:f6d6 with SMTP id 5a478bee46e88-38a9a3a4c15mr5248917eec.19.1797740275679;
+        Sat, 19 Dec 2026 20:17:55 -0800 (PST)
+Received: from jiangxin-bandwagon-2.localdomain (172.96.255.155.16clouds.com. [172.96.255.155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm11569087eec.18.2026.12.19.20.17.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 20:15:47 -0800 (PST)
-Message-Id: <0b244f547a5f622f52605c2ccb3c9a414e386bde.1797740129.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2380.git.1797740129.gitgitgadget@gmail.com>
-References: <pull.2380.git.1797740129.gitgitgadget@gmail.com>
-From: "Elijah Newren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Sun, 20 Dec 2026 04:15:29 +0000
-Subject: [PATCH 7/7] RelNotes: miscellaneous wording improvements in the 2.98
- release notes
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Sat, 19 Dec 2026 20:17:55 -0800 (PST)
+From: Jiang Xin <worldhello.net@gmail.com>
+To: Junio C Hamano <gitster@pobox.com>,
+	=?UTF-8?q?Aindri=C3=BA=20Mac=20Giolla=20Eoin?= <aindriu80@gmail.com>,
+	Alexander Shopov <ash@kambanaria.org>,
+	Arkadii Yakovets <ark@cho.red>,
+	Bagas Sanjaya <bagasdotme@gmail.com>,
+	Coline Vitto <mnccrew@hotmail.com>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	Dimitriy Ryazantcev <DJm00n@mail.ru>,
+	Emir SARI <bitigchi@me.com>,
+	Emir SARI <emir_sari@icloud.com>,
+	Igor Giamoniano <igorgphotoarte@gmail.com>,
+	=?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>,
+	Jiang Xin <worldhello.net@gmail.com>,
+	Jordi Mas <jmas@softcatala.org>,
+	Mikel Forcada <mikel.forcada@gmail.com>,
+	Peter Krefting <peter@softwolves.pp.se>,
+	Ralf Thielow <ralf.thielow@gmail.com>,
+	=?UTF-8?q?St=C3=A9fan=20Driaan=20Turvey?= <stefanturvey1912@gmail.com>,
+	=?UTF-8?q?V=C5=A9=20Ti=E1=BA=BFn=20H=C6=B0ng?= <newcomerminecraft@gmail.com>,
+	Yi-Jyun Pan <pan93412@gmail.com>,
+	=?UTF-8?q?=E4=BE=9D=E4=BA=91?= <lilydjwg@gmail.com>
+Cc: Git List <git@vger.kernel.org>
+Subject: [GIT PULL] l10n updates for Git 2.98.0
+Date: Sun, 20 Dec 2026 12:17:41 +0800
+Message-ID: <20261220041749.161693-1-worldhello.net@gmail.com>
+X-Mailer: git-send-email 2.51.0.rc2
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,64 +115,143 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Elijah Newren <newren@gmail.com>,
-    Elijah Newren <newren@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Elijah Newren <newren@gmail.com>
+Hi Junio,
 
-Signed-off-by: Elijah Newren <newren@gmail.com>
----
- Documentation/RelNotes/2.98.0.adoc | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Please pull the following l10n updates for Git 2.98.0.
 
-diff --git a/Documentation/RelNotes/2.98.0.adoc b/Documentation/RelNotes/2.98.0.adoc
-index accc3617a0..41ab0187ab 100644
---- a/Documentation/RelNotes/2.98.0.adoc
-+++ b/Documentation/RelNotes/2.98.0.adoc
-@@ -55,7 +55,7 @@ UI, Workflows & Features
-    has been deferred to when it is actually used, preventing irrelevant
-    warnings during 'git fetch' invocations that do not consult it.
- 
-- * "git status" now suggests to use 'git merge --continue', not 'git commit',
-+ * "git status" now suggests using 'git merge --continue', not 'git commit',
-    when done with conflicts during a 'git merge'.
- 
-  * A new 'uploadpack.lazyFetchTrusted' configuration variable has been
-@@ -383,12 +383,12 @@ Performance, Internal Implementation, Development Support etc.
-    subcommands, and the 'git refs' command has been updated to use this
-    new feature to categorize its subcommands in its help output.
- 
-- * Fix the definition for the "--all" option to use a symbolic constant
-+ * Fix the definition of the "--all" option to use a symbolic constant
-    in the options[] array passed to the parse_options API.
- 
-- * The shell quoting of a lazy prereq script was quoted incorrectly and
--   allowed variables dereferenced at the wrong moment, breaking the
--   curl version detection.
-+ * A lazy prereq script was quoted incorrectly, allowing variables to
-+   be dereferenced at the wrong moment and breaking curl version
-+   detection.
- 
-  * The requirement for a 'SYNOPSIS' section in section 7 manual pages
-    has been relaxed by updating the linter script, and dummy
-@@ -396,7 +396,7 @@ Performance, Internal Implementation, Development Support etc.
-    removed to improve the rendered output.
- 
-  * A test script (t0450) has been updated to use the test_path_is_file
--   and test_path_is_missing helper functions, which provides better
-+   and test_path_is_missing helper functions, providing better
-    diagnostic output on failure.
- 
-  * The routine that rewrites the packed-refs file has been optimized to
-@@ -1003,7 +1003,7 @@ Fixes since v2.56
-  * Various corner cases in the cruft-less MIDX feature have been fixed
-    to ensure reachability closure when writing reachability bitmaps,
-    such as properly retaining cruft packs after incremental repacks or
--   when containing kept packs.
-+   when kept packs are present.
-    (merge 407e999528 tb/repack-cruft-less-midx-corner-cases later to maint).
- 
-  * Error handling in the object file writing paths has been polished to
--- 
-gitgitgadget
+This round adds a Japanese translation (ja) and updates the translations
+for Bulgarian, Catalan, French, Irish, Indonesian, Brazilian Portuguese,
+Swedish, Turkish, Ukrainian, Simplified Chinese, and Traditional Chinese.
+It also clarifies how to limit the gettext clean filter to specific
+paths, speeds up l10n CI setup, and lets maintainers rerun checks by
+applying the l10n-retest label. CI now reports both passing and failing
+checks in pull request comments.
+
+The following changes since commit 2b8f67cf026274450a444a363100d33b45040298:
+
+  Git 2.98-rc2 (2026-12-13 23:19:48 -0800)
+
+are available in the Git repository at:
+
+  git@github.com:git-l10n/git-po.git tags/l10n-2.98.0-v1
+
+for you to fetch changes up to dd0d5a7e10d2bf70e47f972d2bbb5d577effbb7f:
+
+  Merge branch 'ca-20261215_2' of github.com:Softcatala/git-po (2026-12-20 11:54:06 +0800)
+
+----------------------------------------------------------------
+l10n-2.98.0-v1
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEE37vMEzKDqYvVxs51k24VDd1FMtUFAmsnUuYbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEJNuFQ3dRTLVnLoQAK98cHg4xwKn5j82TCoo
+OUwZacKIoTZKEqCgLEOemjP3+wf3ps0Xg3oUYnJQY0O9XQ03VT7LBMxqUjVy24h4
+SsP9uS6YWJMdSMoWUwoc9eVpPL/bSDXdDlJAhDX9H4MxkOVDP1cetkjKls5rppm5
+41FF550Brc+dLpHwK5JlWW6roOfnETpZm3jFkiYOWGbLUQkMkLYdBqcW1NoBVxYt
+7uTeqd0U5J3NdRWlWKQ+e6SocPVCK2LcwmxJSJiQ0F0LFGqMBwtVUrBQa1AKTpdE
+sYBSp6F8zFj9GXDNt1NLWwUQeZQ9wKXeQ/YStVh/sLBM0cDHppwRJB2A5K0QCbA4
+uo4y7OV+bgM+GAjckXB8N9KtnB+jQhi4aW6c4zvKDcqp0jsLACFs/QHk80EPXo5/
+yYjsSOrrwd7qYvdM2ngsCBYb2WkbJsdaKoarAsmShKdLCOjRzZm8h9O0U+5Bd4vD
+ee7S6ZetMRxMiCUDZ4qrqgUJgB/p/kYZoXHQjquidcydkX5lrnXyt2dlcnM8V54B
+GEf6vzBo8WGXc+xmfyW3x7rjWaBvn/OTLFjBeOFWA6P5S/YeRSkif16+G/InH5Sb
+IseHxyIjHVeFa6gN8LKsrnHpiQ5+Usa6jVM2oPhOzq+bE3gIse98dd7vFZWqJHea
+eqd238Oq1L/KYfExzpDlUeWv
+=SBXB
+-----END PGP SIGNATURE-----
+
+----------------------------------------------------------------
+Aindriú Mac Giolla Eoin (1):
+      l10n: ga.po: update for Git 2.98
+
+Alexander Shopov (1):
+      l10n: bg.po: Updated Bulgarian translation (6557t)
+
+Arkadii Yakovets (1):
+      l10n: uk: add 2.98 translation
+
+Bagas Sanjaya (1):
+      l10n: po-id for 2.98
+
+Coline Vitto (2):
+      l10n: add Japanese language support to TEAMS file
+      l10n: add Japanese translation
+
+Daniel Pereira (3):
+      l10n: pt_BR: glossary and quality fixes
+      l10n: pt_BR: update for new messages
+      l10n: pt_BR: update translation for Git 2.98
+
+Emir SARI (1):
+      l10n: tr: Update Turkish translations
+
+Igor Giamoniano (1):
+      l10n: pt_BR: translate remaining 'shallow' terms
+
+Jean-Noël Avila (1):
+      l10n: fr: update translation for v2.98
+
+Jiang Xin (26):
+      ci: isolate l10n concurrency by pull request
+      ci: report each l10n check attempt
+      ci: pass l10n inputs to the shell safely
+      ci: isolate l10n PR comment permissions
+      ci: skip l10n checks for deleted refs
+      ci: set timeouts for l10n checks and PR comments
+      ci: post l10n reports with GitHub CLI
+      ci: install git-po-helper from release assets
+      ci: speed up gettext setup for l10n checks
+      Merge branch 'jx/l10n-ci-reporting'
+      Merge branch 'jx/l10n-ci-speedup'
+      l10n: explain path-scoped gettext clean filters
+      Merge branch 'zh_CN-2.98' of github.com:lilydjwg/git-po
+      Merge branch 'master' of github.com:alshopov/git-po
+      Merge branch 'l10n-ga-2.98' of github.com:aindriu80/git-po
+      Merge branch 'fr_v2.98-rc0' of github.com:jnavila/git
+      Merge branch 'l10n/zh-TW/2026-12-08' of github.com:l10n-tw/git-po
+      Merge branch 'tr-l10n' of github.com:bitigchi/git-po
+      Merge branch 'master' of github.com:nafmo/git-l10n-sv
+      ci: retest PRs with the l10n-retest label
+      Merge branch 'jx/l10n-workflow-dispatch'
+      Merge branch 'master' of github.com:coolvitto/git-po
+      Merge branch 'po-id' of github.com:bagasme/git-po
+      Merge branch 'l10n-ptbr-2.98' of github.com:Daniel-Pereira-Linux/git-po
+      Merge branch '2.98-uk' of github.com:arkid15r/git-ukrainian-l10n
+      Merge branch 'ca-20261215_2' of github.com:Softcatala/git-po
+
+Jordi Mas (1):
+      l10n: Update Catalan translation
+
+Peter Krefting (1):
+      l10n: sv.po: Update Swedish translation
+
+Yi-Jyun Pan (2):
+      ci: report passing l10n checks in PR comments
+      l10n: zh_TW: Update translation for Git 2.98
+
+lilydjwg (2):
+      l10n: zh_CN: updated translation for 2.98
+      l10n: zh_CN: add a new member
+
+ .github/workflows/l10n.yml |   353 +-
+ po/README.md               |    53 +-
+ po/TEAMS                   |     5 +
+ po/bg.po                   |  5200 +++++----
+ po/ca.po                   |  1006 +-
+ po/fr.po                   |   912 +-
+ po/ga.po                   |  1084 +-
+ po/id.po                   |   940 +-
+ po/ja.po                   | 26567 +++++++++++++++++++++++++++++++++++++++++++
+ po/pt_BR.po                |  1364 ++-
+ po/sv.po                   |   762 +-
+ po/tr.po                   |  1954 ++--
+ po/uk.po                   |  1199 +-
+ po/zh_CN.po                |   869 +-
+ po/zh_TW.po                |  4651 +++++---
+ 15 files changed, 39697 insertions(+), 7222 deletions(-)
+ create mode 100644 po/ja.po
+
+--
+Jiang Xin
