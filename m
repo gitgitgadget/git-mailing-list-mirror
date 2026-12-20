@@ -1,59 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.216.95.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807916;
-	b=QO4uqSjhUG6cSnc+VuoDUQ7pR0GebE0T676PO0lFn2+pVbrJnutNBUNHznrmn7C9btA9
-	 qYHxcbOZO4wBqkSLg7dR2P4Dx7B1WWuWZ4oOAN0qN7ghNR+g/D7/vlPnUy/7TlWyIl5y3
-	 UYmAmeBY/0ox+GMTWXTocK749+mWYoePzYbmaA/ua88VTYXsNqd7u636J4SqszVFcysuV
-	 lc7/p+B9pidATZUCybsfjxs3Sr6Eoym8rtdBiKVnQBPFQUJa6cRsN+UKapDCaZBHuKQh5
-	 3Znyr/JvnLQQJrp1JTZtDKe9yinOsqSqimXvRtt3n0BpAI7C/tPHJ8SW/KTXxunpB2w==
+	t=1797807998;
+	b=VoT3GYSfNXzH56PA1rPnuAMD7ytYBMJafVfOF+MUZ3tuW+VPPZXWXHM9BRVuhFBtwblk
+	 uCQX5vp5hchHFw6CebEUOyPoWq3vdLpusOR+FhZr8vJDv9Ci97f3b1RoogXt8/Riwwup7
+	 X0bTZe4OP0LgJTn+qmp+TA5YaKJeu5WGvGO3puLxIYw3nN0D16LD4FaPEUFfoPFGvRWrC
+	 IB+nSMxtXAnvMv2lk+r58OQ18f6it3uBZCBEXbe9C9mV2HqxwhRETdTcbRuyzCGQ50x/J
+	 CNbt+dPHVNXd+q38lmtnEDinYz/olFJkYajMJOdBQ5XNwq+L87iPSLybdQ1Bv6xVjvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807916;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5xc/9QtKYQuPhgg662TwT8BgPDTTg5WWfntz2FE+bpg=;
-	b=rLL7jVhA1+v6C9A8uWDBpElAoDMzm0qdlUHhG/0jkCLJvSBVPv9nHPOMH5HsbEq+V87U
-	 HNAqK9+/XqPOUBGW6E21KNp/23WqLGase5A/Gv8D8cJbZCHzy+XP1IMK50rF9Cz61pKzo
-	 DXPO31c3xjSgekrqpmpJ4aBN7QO1QKO7pLFt3WdeXIr28Wt6OgtaY8gkuP7gOsMbKEllw
-	 TVo5VGOVBsukDtMtDI/LwI8s2LwNZ7Yqu4SBbfa8Uc4m0Y0gJ2zhJ4pHG1MFo7JMlJKYI
-	 WylcsUnPkyljGRDOAWOP3jDqCnzMgexKGlQLzGqSCcXFSjS+88JR/lwcAxGhYcxkntQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807998;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=S8/Aag5xmSYzi4ma0U9wU10GXiqMD6dwMFGIPNbfVtU=;
+	b=n59PGdtx6+wh6bV6E1g9E2mf5dFgeo7bBQ5f3+7c/HZk0sYNFz6BmE1ox6eyxRC9lt01
+	 kXAQNeU4PruhpY9viRSThwFrUb/LBtggPNd91vR8ILEh1ux+RcAbL0e6tRd10rx41ophZ
+	 rmxeVvYQTzFQRr9Q3NXVYwL9cu25R5vOhVUPLKyuwe7he3v7VH7pCasBBu84mQkrW+B2z
+	 C/S7tze5ibsfUGxKhz3kmi3uFCNGSypp1RNMcawoGYG7Tte4S7VhVyTG2YxUrbSFyCHu+
+	 h93HgrHzcNB46xae4YnI+BOMU1yPSssW0kOuUxu4Mzijhz68XR0wYWUAK71Q+Wb2t0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=peff.net;
-	spf=pass smtp.mailfrom=peff.net;
-	dkim=pass header.d=peff.net header.i=@peff.net header.a=rsa-sha256 header.s=20240930 header.b="DH/pnpM0";
-	arc=none smtp.remote-ip=217.216.95.84
-Received: from cloud.peff.net (cloud.peff.net [217.216.95.84])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=HINf8ANu;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="LWwNN/fx";
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEFD606A334
-	for <git@vger.kernel.org>; Sun, 20 Dec 2026 23:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BEFD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=peff.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=peff.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DDB606A31A
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 23:06:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DDB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=peff.net header.i=@peff.net header.a=rsa-sha256 header.s=20240930 header.b=DH/pnpM0
-Received: (qmail 9791 invoked by uid 106); 20 Dec 2026 23:05:13 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=peff.net; h=date:from:to:cc:subject:message-id:references:mime-version:content-type:in-reply-to; s=20240930; bh=t8BxmIDFgE9rZ0Z1f/sw6goEywg9JSUnwVjpMfpCsX8=; b=DH/pnpM0z8XcES+/ALD6DXHZE08/R21f21YUD7GKGLKj7spS1/Yjuu4A6NjBNcfn74L9B9SJgFhoXxxDbhOfME7qrT/0US3Zt8zyORToE1GDUfQmDorfdTMWiu5jQD/MuNrAEEt86lAoFXUwTEJ+vRMpTHVoLB10jJY29U1P3BP13m5lEKiquiWoAj/ApHz5HAhXzK/Svtu+lQXEKNiS3uTek3tLa+ktyhaG088Rvm8RJIMiiXWqP/7Y3PyVCY5qRmarWd2US++BTyvzTsgeE8/FL/14qkaXW9jJrj6ENgUSD7ziSDqW2XIRacyRkMncBlH4T88UcRAcww6jIfYWeg==
-Received: from Unknown (HELO peff.net) (10.0.1.1)
- by cloud.peff.net (qpsmtpd/0.94) with ESMTP; Sun, 20 Dec 2026 23:05:13 +0000
-Authentication-Results: cloud.peff.net; auth=none
-Received: (qmail 93406 invoked by uid 103); 20 Dec 2026 23:05:13 -0000
-Received: from coredump.intra.peff.net (HELO coredump.intra.peff.net) (10.0.0.2)
- by peff.net (qpsmtpd/0.94) with (TLS_AES_256_GCM_SHA384 encrypted) ESMTPS; Sun, 20 Dec 2026 18:05:13 -0500
-Authentication-Results: peff.net; auth=none
-Date: Sun, 20 Dec 2026 18:05:13 -0500
-From: Jeff King <peff@peff.net>
-To: unlinkedbyte <ygm03@protonmail.com>
-Cc: unlinkedbyte via GitGitGadget <gitgitgadget@gmail.com>,
-	git@vger.kernel.org, M Hickford <mirth.hickford@gmail.com>,
-	Junio C Hamano <gitster@pobox.com>
-Subject: Re: [PATCH v3] credential-cache: do not return expired credentials
-Message-ID: <20261220230513.GA2789069@coredump.intra.peff.net>
-References: <pull.2522.git.git.1797274999747.gitgitgadget@gmail.com>
- <pull.2522.v3.git.git.1797717339639.gitgitgadget@gmail.com>
- <20261220183146.GD2782574@coredump.intra.peff.net>
- <VZbmlyXP0ixQqYwEB6re7A8CIRJmLH_0b1HE9ZQ9NwkfpXiD-DDOy0jaVEvn_reiN0CxnHjLDWUjIey1IKlo_4VC4x4EwSbYJNxOFerr11g=@protonmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=HINf8ANu;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LWwNN/fx
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id 073221D00145
+	for <git@vger.kernel.org>; Sun, 20 Dec 2026 18:06:36 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-09.internal (MEProxy); Sun, 20 Dec 2026 18:06:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797807996; x=1797894396; bh=S8/Aag5xmS
+	Yzi4ma0U9wU10GXiqMD6dwMFGIPNbfVtU=; b=HINf8ANuMeYVDnnyt0idC/2/RD
+	7NNx2Ma7u3yvgQTDhYEDA4SZ6WkDq7D+01jXaZTx8UfkOpHJaPNF9LqlIKa+aGOe
+	i2WhznMGHLWthFwCNNKAcl0j/OVUlgFC5iHnjyNuGMSI+As0hpoZOLu30Jz2CfIT
+	m7M47VsV3PW55MyJW6xsFqL0kfQbvtI59Itu6iCA9oWnDiyfYU38nN4xYi+Qi6bo
+	O64+0yLzNdeVr5ZXrXXjEu/45N8wfBU2HE12KNmD3hekEaRAC2vRlsaRoZ20hNwv
+	gjNp0aRCwUKIVxLqfzPCDkJK06LaNe95d0THzRroZmMjignHP8lJQTdSD+CA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797807996; x=1797894396; bh=S8/Aag5xmSYzi4ma0U9wU10GXiqMD6dwMFG
+	IPNbfVtU=; b=LWwNN/fxIRJ7q5mdjH73GnBP9tInMQGvB4K6LamiVDfy747D6Mt
+	nxAeuk8Q6mm+v1n5VCeCe9bzNLSOH2HdZ3R5LllxV/DWupWWV8zGeEVg0GXwkKP7
+	Q/qOsh+sHHZS8ek8kw8QgC8uTa8ChoA7pfynljA67UK+h5xHtKWfbeuhjtndgMUS
+	5X5ddswm1Ntu4RQtWSfKK/tMWKQKsOzZy8Ow4e3fBLdv4EyXLHyQQRIwWvFFnH4+
+	stYPZvZv9gW9LGqhou+XfeyZ2JBfUvzbsQtxHvCpVZwIE0LHK0RFFURv6FbXr4g7
+	QQofcpSxuKF0NC1suGFKU0Yv2KlPz6vP/UQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797807996; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:lM/7XLh97qCnwMCv6QNmrvdwNag/rbpjJVNPLtEXnJHRV5n
+	kH0DfcohBvft0DZ7cS/uRhNS6ca75zjC9f0vWqSCqDWXzafjzu+RjfirlZWcwo06
+	woMIIczMG2rKCTbym/hf0orMmOLdGPyroAQF+ehivS+acs0DoLf6Aboiv508Vjqv
+	geBsUqSdmHEwJdizKUbRiyNncEOlxJEMzUxLPQBJI/cYjZVzIxB7lNOC8l2B0CtE
+	xqeh4lePrGwEpsU4IqcEi42G2kfJkCPVVfwwF+5UCCedjxAbndqoQFL2cRxGsGpJ
+	33ZaNm5gK1zSU1ReFjwt45kd9FOvuh4IEtCJjiw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:PhzIJccf3ZbCR6yNH1KzS7RKahpD1/GLHkI+o3pLWrA=:BzEARyigCPW1T49AUN+7DNc+TJ0cNKknPzdy7Ys9UHQ=;
+X-ME-Sender: <xms:fF8oaxCO-LjAaQTK1M5z6RkExF_fjs_jL_EKYmqxbFsSNs5_10RT2g>
+    <xme:fF8oa-nXn3aJZ4TLXdi5sUuFJ14FdDyHndI0sNnIhhooQetJE4wamdOq44F5W1xNv
+    Fx0gYR8VHST_amt5uuptG_jJk-LaE2E7NqV34VpOlM5HH0vl3C9jAE8>
+X-ME-Received: <xmr:fF8oaywCY8rqDL0pOOg7F6lzNcEtYgAXEHO7rzEOdUTPV4Pg14VkJP9ugt9WMNgIQgLMlvXk_eg6VrexiDOfbkwVY1GuP7HNCw>
+X-ME-Proxy-Cause: dmFkZTFKGHq6JsspRYV66FwyzHgkP48im5KbfVcC1moZS3Y8jMzhSdpSsSkfc+Ss3SF/Hv
+    c4zE8Rk98X4GQ6bGWCG5gzI7fB0dURhAw8+NV6kcFueXcVDDtOED8fn9nH326CsKKzkviv
+    x1yhCKqr92DSgakS2fy1r4cORemxBxDgz4R6kaa1Dd6WZ3s/sdgQEz3fRqD3QrfKmTaBqS
+    Bi9vEuxOuwC4vqRQ0bGhaKtzCBC1RvbBMnNGrDu27Ss1KFseRV9b7px7AY14setociY4Ek
+    fBCRZCxTVqtY+czhdOGbuSmKQ9xmHJGX+KLwQIclmQfRheI/CpKwMTodADEoHtYco739mJ
+    ofVBSZ/1xm0VMkfU9I2w/n2ONbKumjyzGARFcPcT3j9ndM4XL/0fc34jDTbVld5d7UuO7w
+    YKHRyOJglWeBrAhwE8J23KXBHRemnShyGtRvO/52oYAJTpJEG5HtC2C1rip5Vf3vVYGWZ8
+    9smGaW+FlB5XVHkn2oeelRKpmCpbcYu/YeyzzU2S/bvX7L6oiUpOUgHc7OZLOjU4Zd9AzK
+    DYmL5YiCDKHz3VvsJrtQq8yJKYUzK0rQSCP5QwOuYHUuWuAAIa+daj4pCKw6HUjzUCBqMh
+    vOSWAGi4Ru46UyABJGHhCHEx3FnwMJ97t+dtZSGhwebRppiMbq4ngsx5OTCQ
+X-ME-Proxy: <xmx:fF8oa4SSlL34LPcjHTX1X1h8bchWFnbI2ysr26CltScu012SM_sLcw>
+    <xmx:fF8oa6-I0-VVXmvmD9su99Vf5XsVg9zpTW0rBc7nWt8JxphisoeP9Q>
+    <xmx:fF8oa2tq6ovxqzjSlPchc5LU4TqQYYhJc8M0QZDekOS_5qPYcGO3Bg>
+    <xmx:fF8oayPC0pUf9eITr8SiSbpJdpfTdQLSNrHNIpfjezchvei-YqLl9g>
+    <xmx:fF8oa-v2EYgrImZ3Fui7LRlJaOBuNhrTLWiZpBpdB5m_qwzpZGr8fMe7>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 18:06:35 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Phillip Wood <phillip.wood123@gmail.com>,  "D. Ben
+ Knoble" <ben.knoble@gmail.com>,  Matt Hunter <m@lfurio.us>,  Kristoffer
+ Haugsbakk <kristofferhaugsbakk@fastmail.com>,  Harald Nordgren
+ <haraldnordgren@gmail.com>
+Subject: Re: [PATCH v17 5/7] fetch: add remote.<name>.fetchUpstreams
+In-Reply-To: <a2369c2c56e95d62602bd7d2a17f35c85491f8c9.1796046376.git.gitgitgadget@gmail.com>
+	(Harald Nordgren via GitGitGadget's message of "Mon, 30 Nov 2026
+	13:46:14 +0000")
+References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
+	<pull.2412.v17.git.git.1796046376.gitgitgadget@gmail.com>
+	<a2369c2c56e95d62602bd7d2a17f35c85491f8c9.1796046376.git.gitgitgadget@gmail.com>
+Date: Mon, 21 Dec 2026 08:06:34 +0900
+Message-ID: <xmqq1p7bwo05.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -63,63 +129,69 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <VZbmlyXP0ixQqYwEB6re7A8CIRJmLH_0b1HE9ZQ9NwkfpXiD-DDOy0jaVEvn_reiN0CxnHjLDWUjIey1IKlo_4VC4x4EwSbYJNxOFerr11g=@protonmail.com>
+Content-Type: text/plain
 
-On Sun, Dec 20, 2026 at 08:28:05PM +0000, unlinkedbyte wrote:
+"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> Jeff King <peff@peff.net> writes:
-> 
-> > Interesting. I think this is an indication that poll() is the wrong
-> > alarm mechanism to use for our expirations (which are wall-clock based).
-> > But it is probably not worth the effort to try to have a separate timer.
-> > If we avoid returning an expired entry (as this patch does), the worst
-> > case is holding it in memory a little longer than expected across a
-> > suspend/resume.
-> 
-> Agreed! The memory side was on my mind too. I ran some tests over the
-> summer, when I first found this, and again before sending the patch
-> (with a 300-second --timeout and about 50 minutes of suspend, strace
-> showed the daemon still sitting in the same poll() after resume, so
-> the expired entries stayed in memory until that wait ran out or the
-> next request had been served).
-> 
-> When I reported it to the git-security list, I also mentioned that
-> the credentials are freed without being wiped first. That may not be
-> needed, but if you think it is worth it, I could look into it as a
-> separate hardening change.
+> Let @{push} use the refmap too, so a branch pushed to such a remote
+> resolves to the remote-tracking branch the push updated, instead of
+> failing with "has no local tracking branch".
 
-No, I think it is OK as-is. Yes, we may hold the credential in memory a
-bit longer than the user expects. But that is somewhat unavoidable in a
-suspend/resume situation.
+The remote.<name>.fetchUpstreams implementation in builtin/fetch.c and
+the @{push} intent both look good, though extending @{push} uncovered a
+couple of related refmap lookups in remote.c and builtin/branch.c that
+still ignore remote->refmap.
 
-The worst case is something like: you have a 300-second expiration, but
-at second 299 the machine suspends for 12 hours. You expected the
-credential to be long gone, but it's there for another 12 hours, and
-there's nothing we can do! Even if we woke up and expired as soon as the
-resume happens, an adversary that can examine memory could win a race.
+> +static void add_branch_upstreams(struct ref **head,
+> +				 const struct ref *remote_refs,
+> +				 struct remote *remote,
+> +				 struct ref ***tail)
+> +{
+> +	struct strvec upstreams = STRVEC_INIT;
+> +
+> +	branches_tracking_remote(the_repository, remote, &upstreams);
+> +	for (size_t i = 0; i < upstreams.nr; i++) {
+> +		struct refspec_item refspec = { .src = (char *)upstreams.v[i] };
+> +		struct ref *rm;
+> +
+> +		for (rm = *head; rm; rm = rm->next)
+> +			if (refname_match(upstreams.v[i], rm->name))
+> +				break;
+> +		if (!rm)
+> +			get_fetch_map(remote_refs, &refspec, tail, 1);
+> +	}
 
-So shortening that window from "12 hours plus one second" to just "12
-hours" is not really meaningful. Nor is shortening "12 hours plus 299
-seconds". If you want to be careful, the right thing is to expire all
-credentials _before_ suspending. But I doubt that's something we can
-portably hook into. You are probably better off teaching the suspend
-code to issue "git credential-cache exit" before going to sleep.
+Deduping against '*head' prevents fetching a branch twice when
+multiple local branches track the same upstream or when remote->fetch
+already includes it, passing missing_ok = 1 avoids failing if a tracked
+upstream branch disappeared on the remote, and running
+add_branch_upstreams() before add_merge_config() makes sure only the
+current branch's upstream is marked for merge during "git pull".  Good.
 
-> > I think that will give the correct behavior, but my first impulse was:
-> > should we just check expirations before serving the credentials (after
-> > waking up)?
-> 
-> I had also thought about calling check_expirations(), but from
-> inside lookup_credential() instead. Since check_expirations() also
-> takes care of the daemon's own state, I was a bit wary of doing that,
-> so I decided to leave the cleanup to the main loop. We can go with
-> your version if you think it's better.
+> @@ -2065,6 +2092,8 @@ static char *tracking_for_push_dest(struct repository *repo,
+>  
+>  	remote = repo_remote_for_push_tracking(repo, remote);
+>  	ret = apply_refspecs(&remote->fetch, refname);
+> +	if (!ret)
+> +		ret = apply_refspecs(&remote->refmap, refname);
+>  	if (!ret)
+>  		return error_buf(err,
+>  				 _("push destination '%s' on remote '%s' has no local tracking branch"),
 
-Even though my gut feeling is that I would have written it the other
-way, I can't really think of a strong reason to prefer one way over the
-other. So since since you presumably tested what you have here, and it
-looks correct to me, we should probably just go with it.
+Unlike remote_find_tracking() in [PATCH 3/7], tracking_for_push_dest()
+does not check refname_matches_negative_refspec_item(refname,
+&remote->fetch) after falling back to '&remote->refmap'.  Doesn't it
+cause remote branches that are unwanted may be fetched?
 
--Peff
+There is also a more serious gap nearby in remote.c.  remote_tracking(),
+used by apply_cas_tracking(), reads only remote->fetch and not refmap.
+When remote.<name>.fetch is empty (as in the fetchRefmap-only setup in
+t/t5586-fetch-refmap.sh, or with "--limited-fetch" in [PATCH 6/7] and
+[PATCH 7/7]), apply_refspecs(&remote->fetch, refname) returns NULL and
+remote_tracking() returns -1.  apply_cas_tracking() then clears
+'.old_oid_expect' to the null OID, and set_ref_status_for_push() rejects
+any "git push --force-with-lease" to an existing remote branch as "stale
+info".
+
+Likewise, builtin/branch.c:branch_pushes_to_upstream() maps the push
+destination only through remote->fetch and not remote->refmap.
