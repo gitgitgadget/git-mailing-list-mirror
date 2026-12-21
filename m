@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876580;
-	b=xECY6SBGs7APiVOqEKnHUVQ7fuTz/+/E1AyH4w3LmCA5Yv0IAWuu8ZQBPK4ZhtQRxL10
-	 Xx+YRgMUtcCAEERYdvdQse5PWgMHusThlpGg9d693iaPFXdDfQZ+0KbTg4CHjTq/58A/H
-	 RgWv6jMd3WLEd6HSOFaIs7qEGqO1QlNfOdOQ7bie6aK+RyN81Tx4XnhOLZqPx9kKZjUWG
-	 I4UNWSn8Kk9lQ3jzmVz0CrF1HcVvnu6ER/DaFjjz6Pplr4zGOa1rhwz5hI3iUA6NYl3pR
-	 pOmver75l1XYf82Wa4+xh/bJuqPI4Nc/eTyX1HrKa/z/EvDWw/SSa1vUcjsGwDxae9Q==
+	t=1797883971;
+	b=U6MD/H5094ttK5fy+TKBpO1xwhTw4Sb0gNctAUuwapDl1cThi5PH8/BNW1WksvJqDrXF
+	 mSNobX7YKI+dC6u3MQGBS0efarGMoSX7vUh0dr7NrfblLkzDAG0ea4dj3dteg8H4P/t70
+	 Jj2N6XEfHMI9I/fOQwNxEpc2D7EAE0YTAaTvy8sW1Lrg0BzyXXGAXGkCpevtaBMsy6Ic7
+	 fv5L+2fWgi8VirDfy4VqTdlWeXDR/+rIdJ2OoOroF6XlU+2JjHBophyX09XBsh91yhD79
+	 GoOr1aZNYxqzjIXj+5lEuB8RUsu7Fo64HiPsZxzW73iRkjYpZByrd1zy23djWg3P9Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=jgMksSo1Rnc7f3FrN+gh9dns6NoFOcD05EFEqZBrDas=;
-	b=dRuYVckk5mX+tQxiICNmKQp/2vJKiMlEjFDwgd/ct3UibS8xfYLL0FNzRX1douv/Ka4L
-	 vOcV47QAKCbMvhNwTSmU0NR+th0RLe2J7sZFebtfD4zFYInJTYmB0SyjsUnP7kaimqjjM
-	 Q5itgxt8/vB0UOCnkAa91Mc00GLkm6Y5iIlWxIsbKtLvaszvO3Efcy+Whh31kIvMlKAyJ
-	 MtcenpHyegeBgf4NP5KuyEHjUn7H8UNm/3h2IPnnYMGnqsdUHspkXm6AYsUpxM1rROJvY
-	 y+jqk7jjOqDSxoirxuBi4UGT+NwoWfV9WX9pRwdoWVLIsBQcgtgit3mTtVoTX7EzqDQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=ueIg3UvuBH2JhtMMiCbxzHCHo23VgcGkOJ332SQA9jk=;
+	b=05h0r1QfZC4dGrccfPyMSR0dNAm6PfmNqBJ8twTlkQm9PP/814AtuP5e3VKPgwGD8nTi
+	 fuWblxWHzy3+zPy66vp4TiHC9WFbniUjhrY0SPTkS6xZdwusIH/susrdDGi79VmWUeN4U
+	 6TvZ+swGMx4MW7rO/8YqqnQAzngej2SGtstOuMSgsdSOq+onloxFHr2rPazSzLDbGKGH+
+	 E4VxVJwMgZ0+OqJpTq6Xw3WZ6nSwFRJVTYV1ihnA7bn1koiTto545i4nSSPyG5GucSrIn
+	 35/QocyGSF1KR1Kp5F0vncDq8nOLkBzOKrAIUBFSvebFWSzEblXJoA9r2Gvy8odjlFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kd2GuOSw;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQOnzgSO;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7BC606E13A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 18:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7BC606E13A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05BE606A31A
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 20:12:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05BE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kd2GuOSw
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-55650fe1f0dso2770021b6e.2
-        for <git@vger.kernel.org>; Mon, 21 Dec 2026 10:09:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQOnzgSO
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86662cef137so64613a34.0
+        for <git@vger.kernel.org>; Mon, 21 Dec 2026 12:12:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797876579; x=1798481379; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797883969; x=1798488769; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jgMksSo1Rnc7f3FrN+gh9dns6NoFOcD05EFEqZBrDas=;
-        b=kd2GuOSwwCa8lNF9hkXXcgA8db0+zxUyeyNtw3iu8oWbXRixDiBAVCydJxHRrKOFeX
-         wDFEgO1RTboTi2anJ/OoNW8zEtNjAGIf0OkifcZ+1gUE41DZvG1GyH7cuxF3RvVanJHS
-         J8k32oJ6Y5WtmSg77tdj5yaJPHxYWR/qVVvhfElJFOH51Rc+sAz8pQo8pZUkUpwLGsIs
-         oWI+Hm21XjqtrztHFr7AnBEsVTavn5NNwkALJSIjA9YnbQhaksEC9aWO9leEdQAl1Tu9
-         XPXEaw9+Pl0hSiRvyNpL5naOnZlDd9u+8xseXpZj1aPlb8med6iiPRnu8MuUGmpJ7/aW
-         dFHQ==
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ueIg3UvuBH2JhtMMiCbxzHCHo23VgcGkOJ332SQA9jk=;
+        b=WQOnzgSObNumXaz+YBN/HBC6Nc4sPPJs5g0Y6NEA3im0OBs9dKcfa5mXQc+P5WENwO
+         mmbwhUOOsAM1bY0J2S6GVpveEcbrsP5n4XoxZ8/Qrgdf0CmYnpOdbESP4e/qiJWrmlcK
+         SjdtPN3YbLrSLMWlpMg19GGxU6Dv18OdT+0cWXrTTkvcbr+Kt+u5ZcXl3tDQKld5ujXP
+         tEDbadOUFakUd9Tp+BUZ5VpdGNrBIhIYbKicQD2f9zTSBAkwudYf+qJYuzfwK7waX6+8
+         PbNHpEKgN5VNkQ74DhpMEgqSePQoHGZfUVMAiCZ1xcMVrXAT6l4Q3/3MqS1DLaV25Lm6
+         p39Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876579; x=1798481379;
+        d=1e100.net; s=20260707; t=1797883969; x=1798488769;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jgMksSo1Rnc7f3FrN+gh9dns6NoFOcD05EFEqZBrDas=;
-        b=UAg2X7ARzG5hVNXT4v8ZFZjURXEmu3hxFCbMYlW0OZAj1I84uDowh1a3JewFgo7EVO
-         gBqnZF3gwYrkgDhTeJSSI8aTBW77+2A0MNsvK8tTyi1x1YWe+J0x0H5bNq2F3+fy76QR
-         bLBeKnOWoa0Ikvi6ihvjnRVOGyGMYHC8/TQi775qvhIhQmvHtn17cL5gJnZt6b3gRJuV
-         3tYHWqs9+GRg2TkHv+4CnfnVztXRB+38JxSfwjOPODoPI3esFZRI9B0a8R5ZqVYW/r5E
-         oNf3UvdqSB5RPqeZqOC61RkdRLk0K7wpPayVmZJ9IreGC8ec02nbcjLA2CMPJWyDbDiQ
-         Pjzw==
-X-Gm-Message-State: AB4q+uFmHUvU+9pKZ7o1z8UyWidQuhhruBkOJgV0BU5R+2RyVMmhrdPw
-	EbB1RPPipflkjEt29dRbPOUKESihB96PJmwLCvNLpSSZE+6+Pm9H7kpKqIVBMw==
-X-Gm-Gg: AZFdTZfbfHcJoz6dd+3PHvQZMLrVCTnQSAVlvOkD4xN/JTDIrnMN2WYuwjJLGBi7iLL
-	yivx/SVHHa9J4voOu2x4LbuDgkmnGSslYAh1xb6OtZ9BFDekCwFIV47K5K72kB51M1E+YMSToMp
-	zlXanX3NHf23scKapeCpN55PJEsR8ylszG45H8rhcmMso8c5XE+p0X1bcQsTNh/7TVZa4BS7caT
-	HMAfbC9oya+fawEHXpfpgbeW5JvSxR32DZXppELzK6b425IAhTPTWkcNpET7ffq0shwOvk3PlPa
-	lHqoCyySGNlqk4DrenyMbJj45qNUgKkd5GFklGrlB89q7KTtpz1O7vBHk9Gf0aQJWnF/0Xqs6/O
-	+bHZiO19B3i7LjbLDDfbYN1EK7HFrgRguoPHBxkPLsypymgOuFkg0mLwf4va4+SZE3N/4g66tA+
-	5MPZ6MWMLFz6iibszNA88XB84S5lZZ3UXkSsmvsoLNl7W1GUlyLqkJTNzuiX2EYNam0yL+0vTWj
-	o9eCFhaGfp1FE0+bymPvscAMexkxDNU8WALOOgZWZhMtvDPVjer3yFRNPZG+G2u+DqzNQg/KTSP
-	dS4ZOBKMQuB34v1g0frgKPRyO6+XQ6cqHdPktdHRIaEr8ERP18eVGPoG
-X-Received: by 2002:a05:6808:1b0f:b0:588:2622:1183 with SMTP id 5614622812f47-58826221680mr2582976b6e.55.1797876578599;
-        Mon, 21 Dec 2026 10:09:38 -0800 (PST)
-Received: from [127.0.0.1] ([130.131.117.216])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm5289346b6e.0.2026.12.21.10.09.37
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ueIg3UvuBH2JhtMMiCbxzHCHo23VgcGkOJ332SQA9jk=;
+        b=H9F6GJABnjcabA+Le7Q2fmPxbL8JtxUjcbeKNIQ8LjrvFXF3T58ELGGkCLzUGAILcF
+         aTxN0VpC1O3m5D7qORY+2vH8Nhkm+yCtpOmV84tnx3nQR0zIkwmrNGSXU57PRzB/HFHE
+         nQeTZudX9AIv0xmcW2bpHiXKT150icVCRcTq7+3iSi3saElG7jjUK4RH1+vGvufGTZWx
+         RXiWlQAscYRbYiY1Y7oAdklZKCvZH8PIKqfrTY8MHLgQWYcaflky1ntci6S7l2k5hYu9
+         /b8O4nHOZ08FpbUaT5epN7NpWzgc2+JVrk004T/3rDjX14P27qL7/tlTNr3NIYISR+13
+         J0tw==
+X-Gm-Message-State: AB4q+uH/7rX4FSXIPPNBklQQO9VtS2p20ZUNnnIMmm3aLymzW+KndMpp
+	FEzQmdwnAhukpBMYGKvH3tk+ACbTwkGKakgZSaZUkWjmiXHTyugpN/gimPN5LQ==
+X-Gm-Gg: AZFdTZcsrZDDCMyEcXfwMRScubLiBcyPq3qNB++ZHZrbfEqgM4b/LpEje83MDYPvh23
+	JBT//xOLEDQArIC5uZ8+Y6XdmfXuHilEBTNK/hLDgb8Mh9fbzFNQrj23AS+2lXcOo7vv/cj4+/B
+	zpOhKr3YYwns/+hcIVszQUt4NZ2U/KipAGiKhY6m1O5tN99IIEBmc9jwO6+8AJqOtWm8GJ2ei6I
+	391a7OG3SnbYdxuu3t/q7vqhlwTpC+hRMmxjqsQ4alDlLl0oQxMPBDy1y7JdbgpR/8hHQOOdcOV
+	xj/Mi7Df79tom9ZVffPEUsm7q9sf227J0BMF+F9TJYW/0bqFpgS9K4l9aZ2RjwzIQ+fT2SzTVKl
+	BZ20odD83i6w7XHVcKn/VxTaoD2Se8cRSE8fouxwUhqJlksdlKkdP0EcQ3snLMsrg9sar+t+0FA
+	TNvlUadQaaTN4dC0DS3Dkx4C6M7HuQrk/xZcvV5fAL/n5r/FEWDVza5lgOlojl9pHs2BzyZjEG+
+	TOPxFc3e9rGt1L++dRV/f93pm8Rn1s1EsV2YVJFQPWZukukRheJyczG8t3v7Dffyz7uJw2JxyZJ
+	J+oxpWLtoiSMVYeey/UKIBqg1FuufH/vH4K+NlkeAC/KMlBDtKdDPoFO2xWoCvbBbvSGH5pVJA=
+	=
+X-Received: by 2002:a05:6830:25c2:b0:864:4cf7:f4e9 with SMTP id 46e09a7af769-8664e5353f1mr6216995a34.2.1797883969184;
+        Mon, 21 Dec 2026 12:12:49 -0800 (PST)
+Received: from [127.0.0.1] ([20.29.63.138])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d200eb5sm9294252a34.20.2026.12.21.12.12.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:09:38 -0800 (PST)
-Message-Id: <2070c150afa9adfbf4c83a4cd7f2dd68a16a038b.1797876574.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2385.git.1797876574.gitgitgadget@gmail.com>
-References: <pull.2385.git.1797876574.gitgitgadget@gmail.com>
+        Mon, 21 Dec 2026 12:12:48 -0800 (PST)
+Message-Id: <pull.2387.git.1797883967949.gitgitgadget@gmail.com>
 From: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Mon, 21 Dec 2026 18:09:34 +0000
-Subject: [PATCH 2/2] http: add http.maxTotalRetryTime config option
+Date: Mon, 21 Dec 2026 20:12:47 +0000
+Subject: [PATCH] doc: config/http: wrap config variable headers in backticks
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -97,460 +95,389 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 To: git@vger.kernel.org
-Cc: Vaidas Pilkauskas <vaidas.pilkauskas@shopify.com>,
-    "brian m. carlson" <sandals@crustytoothpaste.net>,
-    Patrick Steinhardt <ps@pks.im>,
+Cc: =?UTF-8?Q?Jean-No=C3=ABl?= Avila <jn.avila@free.fr>,
     Ravi Mistry <rmistry@google.com>,
     Ravi Mistry <rmistry@google.com>
 
 From: Ravi Mistry <rmistry@google.com>
 
-http.maxRetryTime caps only the delay before a single retry, not time
-spent waiting on a slow failed attempt or across multiple retries. When
-a request stalls before returning 502 or 504, retrying it can multiply
-the wait even when http.maxRetryTime is small.
+None of the 45 configuration variable headers in
+Documentation/config/http.adoc use backtick markup, unlike converted
+files in the same directory such as log.adoc and grep.adoc.
 
-Add http.maxTotalRetryTime (and GIT_HTTP_MAX_TOTAL_RETRY_TIME),
-defaulting to 0 (unlimited), to bound total elapsed time spent retrying
-a single HTTP request from the start of the initial attempt (excluding
-initial reactive 401 authentication). Before each retry, compare elapsed
-time plus the planned delay against the budget; if exceeded, fail
-immediately rather than clamping backoff, log
-"exceeds-max-total-retry-time" under "http/429-error", and stop retrying
-without aborting in-flight requests.
+Wrap every variable entry header in Documentation/config/http.adoc in
+backticks, as suggested during the review of rm/http-retry-improvements
+[1]. tools/generate-configlist.sh already strips surrounding backticks,
+so config-list.h is unchanged.
 
-Document the option in Documentation/config/http.adoc and add tests in
-t5584 (with a delayed-response helper in http-429.sh and FollowSymlinks
-for http-429.sh in apache.conf to test /auth/).
+[1] https://lore.kernel.org/git/xmqqik2d63cc.fsf@gitster.g/
 
+Suggested-by: Junio C Hamano <gitster@pobox.com>
 Signed-off-by: Ravi Mistry <rmistry@google.com>
 ---
- Documentation/config/http.adoc |  28 +++++--
- http.c                         |  42 ++++++++++-
- http.h                         |   9 ++-
- remote-curl.c                  |  20 ++++-
- t/lib-httpd/apache.conf        |   2 +-
- t/lib-httpd/http-429.sh        |   4 +
- t/t5584-http-429-retry.sh      | 130 +++++++++++++++++++++++++++++++++
- 7 files changed, 216 insertions(+), 19 deletions(-)
+    doc: config/http: wrap config variable headers in backticks
+    
+    Small #leftoverbits follow-up to Junio's review note on
+    rm/http-retry-improvements
+    (https://lore.kernel.org/git/xmqqik2d63cc.fsf@gitster.g/).
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2387%2Frmistry%2Fdoc-http-config-backticks-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2387/rmistry/doc-http-config-backticks-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2387
+
+ Documentation/config/http.adoc | 90 +++++++++++++++++-----------------
+ 1 file changed, 45 insertions(+), 45 deletions(-)
 
 diff --git a/Documentation/config/http.adoc b/Documentation/config/http.adoc
-index 9c8828afed..00d1421abb 100644
+index 9c8828afed..2764ab3854 100644
 --- a/Documentation/config/http.adoc
 +++ b/Documentation/config/http.adoc
-@@ -354,8 +354,8 @@ http.retryAfter::
- 	`Retry-After` headers are ignored and `http.retryAfter` is always
- 	used. Can be overridden by the
- 	`GIT_HTTP_RETRY_AFTER` environment variable.
--	See also `http.maxRetries`, `http.maxRetryTime`, and
--	`http.retryStatusCodes`.
-+	See also `http.maxRetries`, `http.maxRetryTime`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
+@@ -1,4 +1,4 @@
+-http.proxy::
++`http.proxy`::
+ 	Override the HTTP proxy, normally configured using the 'http_proxy',
+ 	'https_proxy', and 'all_proxy' environment variables (see `curl(1)`). In
+ 	addition to the syntax understood by curl, it is possible to specify a
+@@ -13,7 +13,7 @@ modify, transform, or buffer the request or response in any way.  Proxies which
+ are not completely transparent are known to cause various forms of breakage
+ with Git.
  
- http.maxRetries::
+-http.proxyAuthMethod::
++`http.proxyAuthMethod`::
+ 	Set the method with which to authenticate against the HTTP proxy. This
+ 	only takes effect if the configured proxy string contains a user name part
+ 	(i.e. is of the form 'user@host' or 'user@host:port'). This can be
+@@ -34,28 +34,28 @@ http.proxyAuthMethod::
+ * `ntlm` - NTLM authentication (compare the --ntlm option of `curl(1)`)
+ --
+ 
+-http.proxySSLCert::
++`http.proxySSLCert`::
+ 	The pathname of a file that stores a client certificate to use to authenticate
+ 	with an HTTPS proxy. Can be overridden by the `GIT_PROXY_SSL_CERT` environment
+ 	variable.
+ 
+-http.proxySSLKey::
++`http.proxySSLKey`::
+ 	The pathname of a file that stores a private key to use to authenticate with
+ 	an HTTPS proxy. Can be overridden by the `GIT_PROXY_SSL_KEY` environment
+ 	variable.
+ 
+-http.proxySSLCertPasswordProtected::
++`http.proxySSLCertPasswordProtected`::
+ 	Enable Git's password prompt for the proxy SSL certificate.  Otherwise OpenSSL
+ 	will prompt the user, possibly many times, if the certificate or private key
+ 	is encrypted. Can be overridden by the `GIT_PROXY_SSL_CERT_PASSWORD_PROTECTED`
+ 	environment variable.
+ 
+-http.proxySSLCAInfo::
++`http.proxySSLCAInfo`::
+ 	Pathname to the file containing the certificate bundle that should be used to
+ 	verify the proxy with when using an HTTPS proxy. Can be overridden by the
+ 	`GIT_PROXY_SSL_CAINFO` environment variable.
+ 
+-http.emptyAuth::
++`http.emptyAuth`::
+ 	Attempt authentication without seeking a username or password.  This
+ 	can be used to attempt GSS-Negotiate authentication without specifying
+ 	a username in the URL, as libcurl normally requires a username for
+@@ -72,7 +72,7 @@ http.emptyAuth::
+   work.
+ --
+ 
+-http.proactiveAuth::
++`http.proactiveAuth`::
+ 	Attempt authentication without first making an unauthenticated attempt and
+ 	receiving a 401 response. This can be used to ensure that all requests are
+ 	authenticated. If `http.emptyAuth` is set to true, this value has no effect.
+@@ -92,7 +92,7 @@ Note that TLS should always be used with this configuration, since otherwise it
+ is easy to accidentally expose plaintext credentials if Basic authentication
+ is selected.
+ 
+-http.delegation::
++`http.delegation`::
+ 	Control GSSAPI credential delegation. The delegation is disabled
+ 	by default in libcurl since version 7.21.7. Set parameter to tell
+ 	the server what it is allowed to delegate when it comes to user
+@@ -106,7 +106,7 @@ http.delegation::
+ --
+ 
+ 
+-http.extraHeader::
++`http.extraHeader`::
+ 	Pass an additional HTTP header when communicating with a server.  If
+ 	more than one such entry exists, all of them are added as extra
+ 	headers.  To allow overriding the settings inherited from the system
+@@ -121,7 +121,7 @@ tools negatively; note that modern credential helpers can implement any
+ reasonable method of authentication, including Bearer. See
+ linkgit:gitcredentials[7] for more information.
+ 
+-http.cookieFile::
++`http.cookieFile`::
+ 	The pathname of a file containing previously stored cookie lines,
+ 	which should be used
+ 	in the Git http session, if they match the server. The file format
+@@ -133,12 +133,12 @@ http.cookieFile::
+ 	NOTE that the file specified with http.cookieFile is used only as
+ 	input unless http.saveCookies is set.
+ 
+-http.saveCookies::
++`http.saveCookies`::
+ 	If set, store cookies received during requests to the file specified by
+ 	http.cookieFile. Has no effect if http.cookieFile is unset, or set to
+ 	an empty string.
+ 
+-http.version::
++`http.version`::
+ 	Use the specified HTTP protocol version when communicating with a server.
+ 	If you want to force the default. The available and default version depend
+ 	on libcurl. Currently the possible values of
+@@ -147,7 +147,7 @@ http.version::
+ 	- HTTP/2
+ 	- HTTP/1.1
+ 
+-http.curloptResolve::
++`http.curloptResolve`::
+ 	Hostname resolution information that will be used first by
+ 	libcurl when sending HTTP requests.  This information should
+ 	be in one of the following formats:
+@@ -163,7 +163,7 @@ allow easy overriding of all the settings inherited from the
+ system config, an empty value will reset all resolution
+ information to the empty list.
+ 
+-http.sslVersion::
++`http.sslVersion`::
+ 	The SSL version to use when negotiating an SSL connection, if you
+ 	want to force the default.  The available and default version
+ 	depend on whether libcurl was built against NSS or OpenSSL and the
+@@ -187,7 +187,7 @@ To force git to use libcurl's default ssl version and ignore any
+ explicit http.sslversion option, set `GIT_SSL_VERSION` to the
+ empty string.
+ 
+-http.sslCipherList::
++`http.sslCipherList`::
+   A list of SSL ciphers to use when negotiating an SSL connection.
+   The available ciphers depend on whether libcurl was built against
+   NSS or OpenSSL and the particular configuration of the crypto
+@@ -200,50 +200,50 @@ To force git to use libcurl's default cipher list and ignore any
+ explicit http.sslCipherList option, set `GIT_SSL_CIPHER_LIST` to the
+ empty string.
+ 
+-http.sslVerify::
++`http.sslVerify`::
+ 	Whether to verify the SSL certificate when fetching or pushing
+ 	over HTTPS. Defaults to true. Can be overridden by the
+ 	`GIT_SSL_NO_VERIFY` environment variable.
+ 
+-http.sslCert::
++`http.sslCert`::
+ 	File containing the SSL certificate when fetching or pushing
+ 	over HTTPS. Can be overridden by the `GIT_SSL_CERT` environment
+ 	variable.
+ 
+-http.sslKey::
++`http.sslKey`::
+ 	File containing the SSL private key when fetching or pushing
+ 	over HTTPS. Can be overridden by the `GIT_SSL_KEY` environment
+ 	variable.
+ 
+-http.sslCertPasswordProtected::
++`http.sslCertPasswordProtected`::
+ 	Enable Git's password prompt for the SSL certificate.  Otherwise
+ 	OpenSSL will prompt the user, possibly many times, if the
+ 	certificate or private key is encrypted.  Can be overridden by the
+ 	`GIT_SSL_CERT_PASSWORD_PROTECTED` environment variable.
+ 
+-http.sslCAInfo::
++`http.sslCAInfo`::
+ 	File containing the certificates to verify the peer with when
+ 	fetching or pushing over HTTPS. Can be overridden by the
+ 	`GIT_SSL_CAINFO` environment variable.
+ 
+-http.sslCAPath::
++`http.sslCAPath`::
+ 	Path containing files with the CA certificates to verify the peer
+ 	with when fetching or pushing over HTTPS. Can be overridden
+ 	by the `GIT_SSL_CAPATH` environment variable.
+ 
+-http.sslBackend::
++`http.sslBackend`::
+ 	Name of the SSL backend to use (e.g. "openssl" or "schannel").
+ 	This option is ignored if cURL lacks support for choosing the SSL
+ 	backend at runtime.
+ 
+-http.sslCertType::
++`http.sslCertType`::
+ 	Type of client certificate used when fetching or pushing over HTTPS.
+ 	"PEM", "DER" are supported when using openssl or gnutls backends. "P12"
+ 	is supported on "openssl", "schannel", "securetransport", and gnutls 8.11+.
+ 	See also libcurl `CURLOPT_SSLCERTTYPE`. Can be overridden by the
+ 	`GIT_SSL_CERT_TYPE` environment variable.
+ 
+-http.sslKeyType::
++`http.sslKeyType`::
+ 	Type of client private key used when fetching or pushing over HTTPS. (e.g.
+ 	"PEM", "DER", or "ENG"). Only applicable when using "openssl" backend. "DER"
+ 	is not supported with openssl. Particularly useful when set to "ENG" for
+@@ -251,7 +251,7 @@ http.sslKeyType::
+ 	See also libcurl `CURLOPT_SSLKEYTYPE`. Can be overridden by the
+ 	`GIT_SSL_KEY_TYPE` environment variable.
+ 
+-http.schannelCheckRevoke::
++`http.schannelCheckRevoke`::
+ 	Used to enforce or disable certificate revocation checks in cURL
+ 	when http.sslBackend is set to "schannel". Defaults to `true` if
+ 	unset. Only necessary to disable this if Git consistently errors
+@@ -259,7 +259,7 @@ http.schannelCheckRevoke::
+ 	certificate. This option is ignored if cURL lacks support for
+ 	setting the relevant SSL option at runtime.
+ 
+-http.schannelUseSSLCAInfo::
++`http.schannelUseSSLCAInfo`::
+ 	As of cURL v7.60.0, the Secure Channel backend can use the
+ 	certificate bundle provided via `http.sslCAInfo`, but that would
+ 	override the Windows Certificate Store. Since this is not desirable
+@@ -267,7 +267,7 @@ http.schannelUseSSLCAInfo::
+ 	when the `schannel` backend was configured via `http.sslBackend`,
+ 	unless `http.schannelUseSSLCAInfo` overrides this behavior.
+ 
+-http.pinnedPubkey::
++`http.pinnedPubkey`::
+ 	Public key of the https service. It may either be the filename of
+ 	a PEM or DER encoded public key file or a string starting with
+ 	'sha256//' followed by the base64 encoded sha256 hash of the
+@@ -275,7 +275,7 @@ http.pinnedPubkey::
+ 	exit with an error if this option is set but not supported by
+ 	cURL.
+ 
+-http.sslTry::
++`http.sslTry`::
+ 	Attempt to use AUTH SSL/TLS and encrypted data transfers
+ 	when connecting via regular FTP protocol. This might be needed
+ 	if the FTP server requires it for security reasons or you wish
+@@ -283,17 +283,17 @@ http.sslTry::
+ 	Default is false since it might trigger certificate verification
+ 	errors on misconfigured servers.
+ 
+-http.maxRequests::
++`http.maxRequests`::
+ 	How many HTTP requests to launch in parallel. Can be overridden
+ 	by the `GIT_HTTP_MAX_REQUESTS` environment variable. Default is 5.
+ 
+-http.minSessions::
++`http.minSessions`::
+ 	The number of curl sessions (counted across slots) to be kept across
+ 	requests. They will not be ended with curl_easy_cleanup() until
+ 	http_cleanup() is invoked. If USE_CURL_MULTI is not defined, this
+ 	value will be capped at 1. Defaults to 1.
+ 
+-http.postBuffer::
++`http.postBuffer`::
+ 	Maximum size in bytes of the buffer used by smart HTTP
+ 	transports when POSTing data to the remote system.
+ 	For requests larger than this buffer size, HTTP/1.1 and
+@@ -309,33 +309,33 @@ for most push problems, but can increase memory consumption
+ significantly since the entire buffer is allocated even for small
+ pushes.
+ 
+-http.lowSpeedLimit::
+-http.lowSpeedTime::
++`http.lowSpeedLimit`::
++`http.lowSpeedTime`::
+ 	If the HTTP transfer speed, in bytes per second, is less than
+ 	'http.lowSpeedLimit' for longer than 'http.lowSpeedTime' seconds,
+ 	the transfer is aborted.
+ 	Can be overridden by the `GIT_HTTP_LOW_SPEED_LIMIT` and
+ 	`GIT_HTTP_LOW_SPEED_TIME` environment variables.
+ 
+-http.keepAliveIdle::
++`http.keepAliveIdle`::
+ 	Specifies how long in seconds to wait on an idle connection
+ 	before sending TCP keepalive probes (if supported by the OS). If
+ 	unset, curl's default value is used. Can be overridden by the
+ 	`GIT_HTTP_KEEPALIVE_IDLE` environment variable.
+ 
+-http.keepAliveInterval::
++`http.keepAliveInterval`::
+ 	Specifies how long in seconds to wait between TCP keepalive
+ 	probes (if supported by the OS). If unset, curl's default value
+ 	is used. Can be overridden by the `GIT_HTTP_KEEPALIVE_INTERVAL`
+ 	environment variable.
+ 
+-http.keepAliveCount::
++`http.keepAliveCount`::
+ 	Specifies how many TCP keepalive probes to send before giving up
+ 	and terminating the connection (if supported by the OS). If
+ 	unset, curl's default value is used. Can be overridden by the
+ 	`GIT_HTTP_KEEPALIVE_COUNT` environment variable.
+ 
+-http.retryAfter::
++`http.retryAfter`::
+ 	Initial wait time in seconds before retrying when a server returns
+ 	a retryable HTTP status code without a Retry-After header. The
+ 	set of retryable status codes is configured by
+@@ -357,7 +357,7 @@ http.retryAfter::
+ 	See also `http.maxRetries`, `http.maxRetryTime`, and
+ 	`http.retryStatusCodes`.
+ 
+-http.maxRetries::
++`http.maxRetries`::
  	Maximum number of times to retry after receiving a retryable HTTP
-@@ -365,8 +365,8 @@ http.maxRetries::
- 	read-only smart-HTTP POST requests (`git-upload-pack` and
- 	`git-upload-archive`). Set to 0 (the default) to disable retries.
- 	Can be overridden by the `GIT_HTTP_MAX_RETRIES` environment variable.
--	See also `http.retryAfter`, `http.maxRetryTime`, and
--	`http.retryStatusCodes`.
-+	See also `http.retryAfter`, `http.maxRetryTime`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
+ 	status code. The set of retryable status codes is configured by
+ 	`http.retryStatusCodes`, which includes only HTTP 429 (Too Many
+@@ -368,7 +368,7 @@ http.maxRetries::
+ 	See also `http.retryAfter`, `http.maxRetryTime`, and
+ 	`http.retryStatusCodes`.
  
- http.maxRetryTime::
+-http.maxRetryTime::
++`http.maxRetryTime`::
  	Maximum time in seconds to wait for a single retry attempt when
-@@ -380,8 +380,20 @@ http.maxRetryTime::
- 	capped at this maximum rather than causing an immediate failure.
- 	Default is 300 seconds (5 minutes).
- 	Can be overridden by the `GIT_HTTP_MAX_RETRY_TIME` environment
--	variable. See also `http.retryAfter`, `http.maxRetries`, and
--	`http.retryStatusCodes`.
-+	variable. See also `http.retryAfter`, `http.maxRetries`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
-+
-+http.maxTotalRetryTime::
-+	Maximum total time in seconds to spend retrying a single HTTP request,
-+	measured from the start of the initial attempt, before giving up on a
-+	retryable HTTP status code. Before each retry, Git checks the elapsed
-+	time since the first attempt began plus the planned delay; if that sum
-+	exceeds this limit, Git fails immediately without retrying. This does
-+	not abort an attempt that is already in flight. Set to 0 or a negative
-+	value (the default is 0) to disable this limit.
-+	Can be overridden by the `GIT_HTTP_MAX_TOTAL_RETRY_TIME` environment
-+	variable. See also `http.retryAfter`, `http.maxRetries`,
-+	`http.maxRetryTime`, and `http.retryStatusCodes`.
+ 	handling a retryable HTTP status code. The set of retryable
+ 	status codes is configured by `http.retryStatusCodes`, which
+@@ -383,7 +383,7 @@ http.maxRetryTime::
+ 	variable. See also `http.retryAfter`, `http.maxRetries`, and
+ 	`http.retryStatusCodes`.
  
- http.retryStatusCodes::
+-http.retryStatusCodes::
++`http.retryStatusCodes`::
  	Comma- or whitespace-separated list of HTTP status codes (in the
-@@ -393,8 +405,8 @@ http.retryStatusCodes::
- 	does not restore the default. HTTP 401 and 404 are handled
- 	separately (as authentication and "not found" responses), so
- 	listing them has no effect.
--	See also `http.maxRetries`, `http.retryAfter`, and
--	`http.maxRetryTime`.
-+	See also `http.maxRetries`, `http.retryAfter`,
-+	`http.maxRetryTime`, and `http.maxTotalRetryTime`.
- +
- Service providers are expected to return HTTP 429 when rate-limiting or
- overloaded. Configuring additional status codes (for example,
-diff --git a/http.c b/http.c
-index 2991d629a9..2d38683e2e 100644
---- a/http.c
-+++ b/http.c
-@@ -156,6 +156,7 @@ static int http_schannel_check_revoke = 1;
- static long http_retry_after = 10;
- static long http_max_retries = 0;
- static long http_max_retry_time = 300;
-+static long http_max_total_retry_time;
- static char *http_retry_status_codes;
+ 	400..599 range) that should be retried up to `http.maxRetries`
+ 	times. Defaults to `429` (Too Many Requests). Can be overridden by
+@@ -401,13 +401,13 @@ overloaded. Configuring additional status codes (for example,
+ `429,502,503,504`) is intended only as a temporary workaround while the
+ underlying provider or proxy infrastructure is fixed.
  
- /*
-@@ -648,6 +649,12 @@ static int http_options(const char *var, const char *value,
- 		return 0;
- 	}
+-http.noEPSV::
++`http.noEPSV`::
+ 	A boolean which disables using of EPSV ftp command by curl.
+ 	This can be helpful with some "poor" ftp servers which don't
+ 	support EPSV mode. Can be overridden by the `GIT_CURL_FTP_NO_EPSV`
+ 	environment variable. Default is false (curl will use EPSV).
  
-+	if (!strcmp("http.maxtotalretrytime", var)) {
-+		http_max_total_retry_time =
-+			git_config_int(var, value, ctx->kvi);
-+		return 0;
-+	}
-+
- 	if (!strcmp("http.retrystatuscodes", var)) {
- 		FREE_AND_NULL(http_retry_status_codes);
- 		return git_config_string(&http_retry_status_codes, var, value);
-@@ -1564,6 +1571,8 @@ void http_init(struct remote *remote, const char *url, int proactive_auth)
- 	set_long_from_env(&http_retry_after, "GIT_HTTP_RETRY_AFTER");
- 	set_long_from_env(&http_max_retries, "GIT_HTTP_MAX_RETRIES");
- 	set_long_from_env(&http_max_retry_time, "GIT_HTTP_MAX_RETRY_TIME");
-+	set_long_from_env(&http_max_total_retry_time,
-+			  "GIT_HTTP_MAX_TOTAL_RETRY_TIME");
- 	set_from_env(&http_retry_status_codes, "GIT_HTTP_RETRY_STATUS_CODES");
+-http.userAgent::
++`http.userAgent`::
+ 	The HTTP USER_AGENT string presented to an HTTP server.  The default
+ 	value represents the version of the Git client such as git/1.7.1.
+ 	This option allows you to override this value to a more common value
+@@ -416,7 +416,7 @@ http.userAgent::
+ 	of common USER_AGENT strings (but not including those like git/1.7.1).
+ 	Can be overridden by the `GIT_HTTP_USER_AGENT` environment variable.
  
- 	curl_default = get_curl_handle();
-@@ -2522,7 +2531,8 @@ static long handle_rate_limit_retry(long slot_retry_after, size_t attempt)
- 	}
- }
+-http.followRedirects::
++`http.followRedirects`::
+ 	Whether git should follow HTTP redirects. If set to `true`, git
+ 	will transparently follow any redirect issued by a server it
+ 	encounters. If set to `false`, git will treat all redirects as
+@@ -426,7 +426,7 @@ http.followRedirects::
+ 	the base for the follow-up requests, this is generally
+ 	sufficient. The default is `initial`.
  
--int http_retry_wait(long http_code, long slot_retry_after, size_t attempt)
-+int http_retry_wait(long http_code, long slot_retry_after, size_t attempt,
-+		    uint64_t start_ns)
- {
- 	long retry_delay;
- 
-@@ -2536,6 +2546,26 @@ int http_retry_wait(long http_code, long slot_retry_after, size_t attempt)
- 	retry_delay = handle_rate_limit_retry(slot_retry_after, attempt);
- 	if (retry_delay < 0)
- 		return -1;
-+	if (http_max_total_retry_time > 0) {
-+		uint64_t now = getnanotime();
-+		uint64_t elapsed_ns = now > start_ns ? now - start_ns : 0;
-+		/* Round up so fractional seconds count against the budget. */
-+		uint64_t elapsed_sec = elapsed_ns / 1000000000ULL +
-+				       !!(elapsed_ns % 1000000000ULL);
-+		uint64_t budget_sec = (uint64_t)http_max_total_retry_time;
-+
-+		if (elapsed_sec > budget_sec ||
-+		    (uint64_t)retry_delay > budget_sec - elapsed_sec) {
-+			error(Q_("retry would exceed http.maxTotalRetryTime (%ld second)",
-+				 "retry would exceed http.maxTotalRetryTime (%ld seconds)",
-+				 http_max_total_retry_time),
-+			      http_max_total_retry_time);
-+			trace2_data_string("http", the_repository,
-+					   "http/429-error",
-+					   "exceeds-max-total-retry-time");
-+			return -1;
-+		}
-+	}
- 	if (retry_delay > 0) {
- 		if (http_code == 429)
- 			warning(_("rate limited, waiting %ld seconds before retry"),
-@@ -2558,6 +2588,7 @@ static int http_request_recoverable(const char *url,
- 	int i = 3;
- 	int ret;
- 	size_t attempt = 0;
-+	uint64_t retry_start;
- 
- 	if (!options)
- 		options = &empty_opts;
-@@ -2565,6 +2596,7 @@ static int http_request_recoverable(const char *url,
- 	if (always_auth_proactively())
- 		credential_fill(the_repository, &http_auth, 1);
- 
-+	retry_start = getnanotime();
- 	ret = http_request(url, result, target, options);
- 
- 	if (ret != HTTP_OK && ret != HTTP_REAUTH && ret != HTTP_RATE_LIMITED)
-@@ -2580,7 +2612,8 @@ static int http_request_recoverable(const char *url,
- 
- 	while ((ret == HTTP_REAUTH && --i) ||
- 	       (ret == HTTP_RATE_LIMITED &&
--		!http_retry_wait(options->http_code, options->retry_after, ++attempt))) {
-+		!http_retry_wait(options->http_code, options->retry_after,
-+				 ++attempt, retry_start))) {
- 		/*
- 		 * The previous request may have put cruft into our output stream; we
- 		 * should clear it out before making our next request.
-@@ -2605,8 +2638,11 @@ static int http_request_recoverable(const char *url,
- 		default:
- 			BUG("Unknown http_request target");
- 		}
--		if (ret == HTTP_REAUTH)
-+		if (ret == HTTP_REAUTH) {
- 			http_reauth_prepare(1);
-+			if (!attempt)
-+				retry_start = getnanotime();
-+		}
- 
- 		ret = http_request(url, result, target, options);
- 	}
-diff --git a/http.h b/http.h
-index ec96b6d2c7..9e64aff802 100644
---- a/http.h
-+++ b/http.h
-@@ -202,10 +202,13 @@ int http_get_file(const char *url, const char *filename,
- 		  struct http_get_options *options);
- 
- /*
-- * Wait before retrying a transient HTTP error (1-based attempt count).
-- * Returns 0 if the caller should retry, or -1 to stop retrying.
-+ * Wait before retrying a transient HTTP error (1-based attempt count),
-+ * given the getnanotime() timestamp (monotonic where supported) when
-+ * the first attempt started. Returns 0 if the caller should retry, or
-+ * -1 to stop retrying.
-  */
--int http_retry_wait(long http_code, long slot_retry_after, size_t attempt);
-+int http_retry_wait(long http_code, long slot_retry_after, size_t attempt,
-+		    uint64_t start_ns);
- 
- int http_fetch_ref(const char *base, struct ref *ref);
- 
-diff --git a/remote-curl.c b/remote-curl.c
-index 7e5917493d..a4908e2c20 100644
---- a/remote-curl.c
-+++ b/remote-curl.c
-@@ -22,6 +22,7 @@
- #include "setup.h"
- #include "protocol.h"
- #include "quote.h"
-+#include "trace.h"
- #include "trace2.h"
- #include "transport.h"
- #include "url.h"
-@@ -924,6 +925,7 @@ static int post_rpc(struct rpc_state *rpc, int stateless_connect, int flush_rece
- 	int needs_100_continue = 0;
- 	int can_retry = can_retry_rpc(rpc);
- 	size_t attempt = 0;
-+	uint64_t retry_start;
- 	struct rpc_in_data rpc_in_data;
- 
- 	/* Try to load the entire request, if we can fit it into the
-@@ -945,15 +947,21 @@ static int post_rpc(struct rpc_state *rpc, int stateless_connect, int flush_rece
- 		}
- 	}
- 
-+	retry_start = getnanotime();
-+
- 	if (large_request) {
- 		do {
- 			err = probe_rpc(rpc, &results);
--			if (err == HTTP_REAUTH)
-+			if (err == HTTP_REAUTH) {
- 				http_reauth_prepare(0);
-+				if (!attempt)
-+					retry_start = getnanotime();
-+			}
- 		} while (err == HTTP_REAUTH ||
- 			 (can_retry && err == HTTP_RATE_LIMITED &&
- 			  !http_retry_wait(results.http_code,
--					   results.retry_after, ++attempt)));
-+					   results.retry_after, ++attempt,
-+					   retry_start)));
- 		if (err != HTTP_OK) {
- 			report_rpc_error(&results);
- 			return -1;
-@@ -1080,9 +1088,13 @@ retry:
- 	if (!large_request && !rpc->any_written &&
- 	    (err == HTTP_REAUTH ||
- 	     (can_retry && err == HTTP_RATE_LIMITED &&
--	      !http_retry_wait(results.http_code, results.retry_after, ++attempt)))) {
--		if (err == HTTP_REAUTH)
-+	      !http_retry_wait(results.http_code, results.retry_after,
-+			       ++attempt, retry_start)))) {
-+		if (err == HTTP_REAUTH) {
- 			http_reauth_prepare(0);
-+			if (!attempt)
-+				retry_start = getnanotime();
-+		}
- 		curl_slist_free_all(headers);
- 		goto retry;
- 	}
-diff --git a/t/lib-httpd/apache.conf b/t/lib-httpd/apache.conf
-index 4149fc1078..9276d31c0b 100644
---- a/t/lib-httpd/apache.conf
-+++ b/t/lib-httpd/apache.conf
-@@ -192,7 +192,7 @@ ScriptAliasMatch /custom_auth/(.*) nph-custom-auth.sh/$1
- 	Options ExecCGI
- </Files>
- <Files http-429.sh>
--	Options ExecCGI
-+	Options ExecCGI FollowSymlinks
- </Files>
- <Files ${GIT_EXEC_PATH}/git-http-backend>
- 	Options ExecCGI
-diff --git a/t/lib-httpd/http-429.sh b/t/lib-httpd/http-429.sh
-index 4e23a0007d..f2834281e7 100644
---- a/t/lib-httpd/http-429.sh
-+++ b/t/lib-httpd/http-429.sh
-@@ -97,6 +97,10 @@ then
- 	cat >/dev/null
- fi
- 
-+case "$test_context" in
-+*-sleep-2*) sleep 2 ;;
-+esac
-+
- # Output HTTP 429 (or configured status) response
- status_line="429 Too Many Requests"
- case "$test_context" in
-diff --git a/t/t5584-http-429-retry.sh b/t/t5584-http-429-retry.sh
-index f934754811..e42c438a4e 100755
---- a/t/t5584-http-429-retry.sh
-+++ b/t/t5584-http-429-retry.sh
-@@ -501,4 +501,134 @@ test_expect_success 'Trace2 logs triggering HTTP status code on retryable respon
- 	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"502\"" trace-code-post.event
- '
- 
-+test_expect_success 'http.maxTotalRetryTime stops when planned delay exceeds budget' '
-+	test_when_finished "rm -f trace-total-delay.event trace-total-hdr.event" &&
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 2 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-delay.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-delay/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-delay.event &&
-+	test_config http.retryAfter 0 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-hdr.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-hdr/5/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-hdr.event
-+'
-+
-+test_expect_success 'http.maxRetryTime check takes precedence over http.maxTotalRetryTime' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 5 &&
-+	test_config http.maxRetryTime 3 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail git ls-remote \
-+		"$HTTPD_URL/http_429/total-precedence/none/repo.git" 2>err &&
-+	test_grep "http.retryAfter exceeds http.maxRetryTime" err &&
-+	test_grep ! "maxTotalRetryTime" err
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime skips retry after slow failed 504 attempt' '
-+	test_when_finished "rm -f trace-total-slow.event slow-codes" &&
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 0 &&
-+	test_config http.retryStatusCodes "429,504" &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-slow.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-sleep-2-status-504/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-slow.event &&
-+	grep "\"key\":\"http/retry-status-code\",\"value\":\"504\"" \
-+		trace-total-slow.event >slow-codes &&
-+	test_line_count = 1 slow-codes
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime enforces cumulative budget across retries' '
-+	test_when_finished "rm -f trace-total-cum.event cum-sleeps" &&
-+	test_config http.maxRetries 3 &&
-+	test_config http.retryAfter 3 &&
-+	test_config http.maxTotalRetryTime 8 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-cum.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-cum-fail-2/none/repo.git" 2>err &&
-+	grep "\"key\":\"http/retry-sleep-seconds\"" trace-total-cum.event >cum-sleeps &&
-+	test_line_count = 1 cum-sleeps &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (8 seconds)" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-cum.event
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime zero or negative disables total time limit' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 1 &&
-+	test_config http.maxTotalRetryTime 0 &&
-+	git ls-remote "$HTTPD_URL/http_429/total-zero/none/repo.git" >output 2>err &&
-+	test_grep "refs/heads/" output &&
-+	test_config http.maxTotalRetryTime -1 &&
-+	git ls-remote "$HTTPD_URL/http_429/total-neg/none/repo.git" >output 2>err &&
-+	test_grep "refs/heads/" output
-+'
-+
-+test_expect_success 'GIT_HTTP_MAX_TOTAL_RETRY_TIME and urlmatch override config' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 2 &&
-+	test_config http.maxTotalRetryTime 100 &&
-+	test_must_fail env GIT_HTTP_MAX_TOTAL_RETRY_TIME=1 \
-+		git ls-remote "$HTTPD_URL/http_429/total-env/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_config "http.$HTTPD_URL.maxTotalRetryTime" 1 &&
-+	test_must_fail git ls-remote \
-+		"$HTTPD_URL/http_429/total-urlmatch/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime excludes initial 401 credential lookup' '
-+	test_when_finished "rm -f slow-askpass trace-reauth-total.event" &&
-+	write_script slow-askpass <<-\EOF &&
-+	case "$1" in
-+	*Username*)
-+		echo user@host
-+		;;
-+	*Password*)
-+		sleep 2
-+		echo pass@host
-+		;;
-+	esac
-+	EOF
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 0 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	env GIT_ASKPASS="$(pwd)/slow-askpass" \
-+		GIT_TRACE2_EVENT="$(pwd)/trace-reauth-total.event" \
-+		git ls-remote "$HTTPD_URL/auth/http_429/reauth-total/none/repo.git" \
-+		>output 2>err &&
-+	test_grep "refs/heads/" output &&
-+	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"429\"" \
-+		trace-reauth-total.event
-+'
-+
-+test_expect_success 'Protocol v2 POST /git-upload-pack honors http.maxTotalRetryTime' '
-+	test_when_finished "rm -rf clone-total-post trace-total-post.event post-slow-codes" &&
-+	test_config_global protocol.version 2 &&
-+	test_config_global http.maxRetries 2 &&
-+	test_config_global http.retryAfter 0 &&
-+	test_config_global http.retryStatusCodes "429,504" &&
-+	test_config_global http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-post.event" \
-+		git clone "$HTTPD_URL/http_429/total-post-only-sleep-2-status-504/none/repo.git" \
-+			clone-total-post 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep "RPC failed; HTTP 504" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-post.event &&
-+	grep "\"key\":\"http/retry-status-code\",\"value\":\"504\"" \
-+		trace-total-post.event >post-slow-codes &&
-+	test_line_count = 1 post-slow-codes
-+'
-+
- test_done
+-http.<url>.*::
++`http.<url>.*`::
+ 	Any of the http.* options above can be applied selectively to some URLs.
+ 	For a config key to match a URL, each element of the config key is
+ 	compared to that of the URL, in the following order:
+
+base-commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
 -- 
 gitgitgadget
