@@ -1,93 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858501;
-	b=Lnf6fiQfW/QYd10AsKFNvkzDdwbAvv3YWEfl/SATMqLJio0MX2H+wBAJ6xmNvq/PcKxd
-	 GRnRSdjpCAjy4ZfgL4yQtjmNSNU649CE6MiSzQ4ZB6oGHQtZxn6SQbwzST1k5EieZ/xWA
-	 13Pw4gsSdYazEagajGRYUcAaMBXlrCoCb5ferTTs4LcCom/BDSbRF+MCueaPji2H37X3c
-	 VW2TbwWr9w7nOnJYnv2XRO+SyILTPkdebYeWinwjwvnprYvDKddcsoQXIRYl9LUq9vbwX
-	 MWsJV7xhhqkgVY/VEPS9hGETvPL5hTlZf95UVpH5A43FMI9sPtY8hKjkv/3GDVYsxAQ==
+	t=1797859057;
+	b=FES61y91vczhRApTT8FR16k+pwyo2MEojJgzpnVMzJ7QiuKOPFT+IHXvK9AX0AzywU0+
+	 L4yRBBFFh3RBtRTMqD9feDWEDFbmAMUX5xrvlQGNBr1cvk+jeFjWq8N3/LcoOih7Q7S/R
+	 DvQyR5rn0vJWjswhuu0EPJSTBjjbACZ/V97YTH1XijwsZUBm9cLxeb2/KKjAvZm2NOS85
+	 RFs62FIQQWslH+duHTMDXg3gbxpUrCn3gcSsVn/SdEJFdEERqTJYIxC30OAB2JCFHOsEH
+	 LqHEpaFKFthlexOqFl5HPrS7c1RGuJlx0LBMSRzoolVg0gYVZ8w6EuaCUfoeZ+SOQ5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858501;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k+FixnZnoWbLYw4Y9a/sOrvwwcevDSVdaP/lB4IADc0=;
-	b=YV3XituEruoWG+L6tdAlW2tZDVMFhUVj/IvfqJyFWD7zlGzHnsGFsc5H4TPKaKw4KOTH
-	 nUsGsgSPF61gsQzk8SmWWUztZ1ixrRrYn1G9w1VGTKOgNWqq4VjbuP6x+XR3YatLl4J3d
-	 GgfnN0zKkxNqQjyY92/FJ1+NyALFez9s65GqasMAmp5t76ZkALCb/yM7Yx0MUZ4HwCbI9
-	 o1uJSokID8ZwA7OS1ZCidXy4ALo1io/OrFFodLwhwwKLEyTsqjQdNY0+XVRGFivbT3PJG
-	 Uqr5CVRIN6gjspoNRfhZwHn6LLJsgs+ICWxE9Dm1K4ifNhj+yTUw3UyjY5tBePszauQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859057;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r3Zo7LERdpHhF83aOwn374ycqxYmYY/dXyzgf8fXgC4=;
+	b=tGNExBU1S3lwdzP03uJA4fF/vPaoggQtN9OP31JWSMiVHpYhTkJV+jZCNFjGLwusbLwD
+	 3Omw2KrmxNfOIAfCZDgAIy9jXPjqCiL/hBMM7dhaD1YdFhWO55TaWHchluLpNSCB1Vbl/
+	 xj5WkUXfVihUDGBFiLMKt9FQscvek26PuE4p4JeP1S9k7mIR6dqkqcGbcUMzTIKotuvvj
+	 Fb+9qYSOo+iDHn3/W1mCr0flFnkHAdlEFgM7MEE5FBR+HxC9kPFqvfGzj7lSakPrRRDTF
+	 mH71NfIxTGyzhA35IWQ8vRT06cmOD7UyNNTh6qeqXSzszhuJxSRr4NqnfskW7x2/s2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIsOGFUE;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pks.im;
+	spf=pass smtp.mailfrom=pks.im;
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=VmBeAoLn;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="katv8d/T";
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F3D606A31A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 13:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F3D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585F2606A334
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 13:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585F2606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIsOGFUE
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f5a104417eso895865ad.0
-        for <git@vger.kernel.org>; Mon, 21 Dec 2026 05:08:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797858501; x=1798463301; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k+FixnZnoWbLYw4Y9a/sOrvwwcevDSVdaP/lB4IADc0=;
-        b=lIsOGFUEIr8oZniwqFaPkrsPXaRIOtT1ymocXnOmh4d4HIsrLc1O9NgLdzuWFzrgrV
-         HF8tkq4jas/Z8d7MddTUUsz6RUiEiHs/bjII7MxAx06oQ4ECmLHLmHKsIDpZaMrrGgh3
-         JJDFUPcMmLMeJUfwLZZBwdsrgkj0lZMpD8L+HTekliI+zhPnJjwqk3h2c+Gl2mWyBHS0
-         Z9f8ScJxdD2pu++PdktCDfgY13dvAkOld8hw6uyd4kh/1NrQOZgx+AXBq0cPAJwXxsZI
-         wYl2goRjBcZR7oWQrkEYbwL5r9+Iyu0D96uPQzKFUyz/60CJwt+4LagGxDKfIBBxV7+0
-         TnfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797858501; x=1798463301;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k+FixnZnoWbLYw4Y9a/sOrvwwcevDSVdaP/lB4IADc0=;
-        b=NIGZPJ1tsYZx1qV9SMBJH9XBQRcFC83cTZYHH5PcmPebdaBrHZj/pw1rctCVcw+bYN
-         +FAgHVAd8yYPUsm7GNBVI69gA5E055Vk928azNaT5+2n/frUwORjApcztDw3q3LImzsN
-         xXfanZzYjSX/mxSQUSXhIcCClQmUKXKLqzQbpQBFqA7r+a2RkhAD4tnexCR8xc0esBbV
-         wqkPIoGdWtv9jxZRBKd6Pfh47en6xnHMFODHolqSZ2kOlPxp8pr1wlvL9l8eddONt7Yx
-         DbSO+UqhWpEaPJA7jb+6qnDy7jc0dfn341KCledruvtQfoe9vYZtrB1igRuO6ZPHZYs5
-         Hj0g==
-X-Gm-Message-State: AB4q+uFqCz0yfiye1rgOw6H4+VUuiKsLh93+9i7CaSfMsevuT+E9xwne
-	o/kmZN9zMapdkNPq/zIrnm/hmH0qM9nVNxaHMlVFzCdTLu2YsWjG+dT1CXbyKtWw
-X-Gm-Gg: AZFdTZcvqYg5JzjcYB4kb7gGEpHQVEtFSF8PABp9jL45CZ5gCT4dNb3ch8WBVWDrTa4
-	Ck0pR17mHeG01mArzbgN+hbsGPMo9RGX3knbsmYtj2Fyf5KZACeBuV5bzMO/pzhH+TGrvSW9g7f
-	F4E+6A5SoZd2ENpDneJlxNv5Mnhep9zit3InhiEpGW3TrdEWJg8gOGx+7x/gMXLSPFWodgf/iNS
-	Wmsu1MxaFxF5ptHCjn7jMPrYn5If5PWijhLPifioSXV8QRjCvzxqbH9sRsJQ/4FSEbrqf0KO0cC
-	OAWVmrj0KmUGAsBvMvi5vNKbFXkzT8gqb0yVYRj5/xBNUksq00h02OjSzWGuF53xWGFsd7ilHu7
-	j2l2Kv7ex/cepHjb8I9mZ0DQrNlu5LOuivu7LJoi5aJnyCXWW8eKaL2mDmAupPrAga7+OKlY8c2
-	ZN63/sfZIGpyVnqOJp+56NAlz+dYOZllbEZYJMVBHIGwTO+uCTnGbWCW7ySEnSQ9YTkRaoxd2eq
-	BB9tCsCSazDFxeqQGBEGjvPg2+AVaA9BwCmKsdcJK//KS6C6OSHs2irnIbD3Jo6+bw7VCOimmYQ
-	qKegypKvtEweRdDfKlRpgpp7PUdNCMFM7+QUMRwd/f+yxX9Lig==
-X-Received: by 2002:a17:903:ac8:b0:2f7:31df:acfe with SMTP id d9443c01a7336-2f731dfd3abmr17344675ad.10.1797858500614;
-        Mon, 21 Dec 2026 05:08:20 -0800 (PST)
-Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50dc98sm45854695ad.42.2026.12.21.05.08.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:08:20 -0800 (PST)
-From: Abhishek Agarwal <agab0323@gmail.com>
-To: git@vger.kernel.org
-Cc: Juri Berlanda <juriberlanda@hotmail.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Junio C Hamano <gitster@pobox.com>
-Subject: [PATCH] shell: give custom commands their full path as argv[0] again
-Date: Mon, 21 Dec 2026 18:38:08 +0530
-Message-ID: <20261221130808.787818-1-agab0323@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <GVZP280MB117888E6E482D2BC9104E98ED8492@GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM>
-References: <GVZP280MB117888E6E482D2BC9104E98ED8492@GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=VmBeAoLn;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=katv8d/T
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.stl.internal (Postfix) with ESMTP id AD9F91D00115
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 08:17:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-08.internal (MEProxy); Mon, 21 Dec 2026 08:17:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797859056; x=1797945456; bh=r3Zo7LERdp
+	HhF83aOwn374ycqxYmYY/dXyzgf8fXgC4=; b=VmBeAoLn4RJSYwMhTF/7eDYPws
+	/Fn6rzPgHTJyoQ1bmCLa4iezVfRTpJ49Hq0CC5sU8W1eN0FsPiBj/sCCpHkQu3ac
+	cI+vM4wZ7jLPzaJntZlq2GoghENcjTOxaBAj1VHjleGALFQGr08pq6AD0UdhDSTR
+	t3m/lTUJ7npPANTxm1zbbzsAsYgoSoikMXxvSmv4WOnckGn63iiqZELqEH7bym+q
+	Sj/dF/tmxUgPmkuerV9zxIi2bjlL1ToAXCKorN5x/rXIZuV+IovPg1ezrcAPg2eR
+	cLCsmtPoAxY2nF7NM3VCvVqV9seox7Ohkq9rWA2kWFpJEwTgg6e+c1+Jqt4w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797859056; x=1797945456; bh=r3Zo7LERdpHhF83aOwn374ycqxYmYY/dXyz
+	gf8fXgC4=; b=katv8d/T0YNuJlFHmm6euZkhOBatvkalkOdEV0tpK29Y1KzZw7Y
+	6159dMJT8IKwY8n6eEQR/TB2X2xlS8Y2cKaFiRn1FKWrqS+pYP4ZxDzAC/R2RaeD
+	uLOaz5WvaLzBjw0D5r3eIOVQjkl0zjVm66nW7kZeQ7PDXp9v5NMHw01oxM2W1Rbs
+	aVLIykox6sPHptA2z1c09CFHubfbibOZykNuatMsVp7oFMtFBBxIHpl/mm73jACE
+	NvkWkH1KxR1z5fMlqyRjTl3uPhBO1LDj9TrKFEgXpZ81pdlV5I/36teOhxt/WLvk
+	Mo00WdjlfJtCt+LSJ4MMrdiDpQM2xppRYrQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pks.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797859056; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:UoD5EMaDW1Y2WEk9cctPXI64NnwQb6Ve2appnJJLKiVE5Ns
+	VO4iwXfRkh6W9vgPz1AC0g+SRySfRDKmy8gNNQVouzB0U/e6UyOrNoJN17E/PvYM
+	WndDNfvopdU7u8VoJm+NcRMf11kIKcf2wpmVG+imyUaveEZ4u6qOloBa3UWPdn5+
+	kFddrlfRhoeAaEjYXDjDD8H0Ihd3JNWdtJOS7EIY8gRL05J6ABjIO+C9LKOQ5JP5
+	G0is/rnXI6WmTrnG+jqycSRpmzbmCwCOG+bhZngVhp1EPYcSEwqLPmjrpMtVDzse
+	jEX/47phXYuFg29m2XFIaISKl0XWmDB9Nqv1QKQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:6JzBlJtdbmYhCkv548UuX5CL0rLeXogsfNUxt8h7UMM=:P0TahB31VfEpTRp8T0qwjHkOb1TzF8e9wL9tCInWcEE=;
+X-ME-Sender: <xms:7yYpay3jsnENH7XakVmN_aGxMGW34Ww7--A99jiG14pVPi7f7ckInQ>
+    <xme:7yYpa8Ho7_eR7jVAeysV1-8OJvJqOOFLKhzLSJ9sZmhXcDxvhY7XmKvC1B6RuXaPY
+    jQ8kR6_qo9Us71cmXMuDcpmSNHI-wq4RkEuJypCrhC6qTBSo53PRQ>
+X-ME-Received: <xmr:7yYpa_6NGXol4WFRcX4Ey94Timrl6MPR2AiuLqInMVDVdDmbO5GTNw>
+X-ME-Proxy-Cause: dmFkZTFlt9kWm1GSjuM+S7oTA2WTdNsRZwryAS2DlpO1IwqH9zfnjygY7kEoqTl01H7800
+    +de2WkMF3bZ9RHnOBSQ0o5T+ohcdb/ngBrAZrRjvyw4jl8/7qwvZeSji+5yJZ/HClXEjVa
+    HfoAHqfBaSzsNB3kyuaImBB9jNf04nbQLU5jlNLRv1XGSeUuTFOsyugk0bA3HZ1+L90boi
+    qNIwSjN3FuS9AnU2ysRSJu2u3OaW0fQ+zkyI6WcLgPqTIvs4jgNPNc1D0B40X76zVoV3x+
+    SI3OKZNFmaxImM9tS+vowdJLTBGETqUOgL+/J3JXsxCJ7DI87pX/Wddrpgo/lGuZsLaosz
+    MIoR/cFCE5FAnFa1MrMKYzMXcqXU82ErRxUS4034p0bGF/DcDM2k/SfQ45Px+uKjlHtbtB
+    VyQXDDS5oBdMyovwPge3uy8MYFIL2zUl7NmgJu1PlhfFNARrfv7ApCqgPAqvl8p4eR+Zr+
+    kGcp3VG8S1MdxpfRehrHIe/pNVv787MpkuYFtLwAhKvryXbym1NYSeW9FIspaVHRUXBiQo
+    2tFDM5Bg6bSMMC3bLUlU8UW15oHcreSYdALrAaH8w/b3mIHFEYhH0p8mC+vA0laon4Zivc
+    tIf0Gcs1ukpUd5t6nVcAUIlusKPFEgnQnpZo1Mnvq03bzNvC5on8gjYcovbA
+X-ME-Proxy: <xmx:7yYpayu3u_W0FQVn1G6LTaUKjsFMxpVhum3SRudGiP2VN4pqwNV7Mg>
+    <xmx:8CYpaw7VYhqtZm1KB4AtpTxm7IYPs2iWOeJ4wO-_kU7tcXjYVP6EJA>
+    <xmx:8CYpa9WY_eIa5xPyBlyeT5NbBEXalBDuj09B5erA_Fs_z22_QJVrvA>
+    <xmx:8CYpay-EkJ8LCA8BdzD5Nv0Q0qSv-Hg5oXv8Q3r8GUbAq_xYI0IOXA>
+    <xmx:8CYpa7bdPFbMN96_OOgCRiCYLY8ay0x9qskxtJLUUsE80vnsdb9VyJNM>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 08:17:35 -0500 (EST)
+Received: 
+	by mail (OpenSMTPD) with ESMTPSA id 506b35eb (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 21 Dec 2026 13:17:33 +0000 (UTC)
+Date: Mon, 21 Dec 2026 14:17:30 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: "Mark C. Chu-Carroll" <markchucarroll@fastmail.com>
+Cc: gitster@pobox.com, git@vger.kernel.org, jltobler@gmail.com
+Subject: Re: [PATCH v11 1/1] repo: add filtering options to "repo structure"
+Message-ID: <aykm6gPP_1-w2lPg@pks.im>
+References: <20261130204858.3538546-1-markchucarroll@fastmail.com>
+ <20261218191446.181355-1-markchucarroll@fastmail.com>
+ <20261218191446.181355-2-markchucarroll@fastmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,79 +124,115 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218191446.181355-2-markchucarroll@fastmail.com>
 
-When "git shell -c" runs a command from ~/git-shell-commands, it used
-to give that command "git-shell-commands/<name>" as argv[0], the same
-path it executes. c75841687b (shell: fix leaking strings, 2024-09-30)
-stopped overwriting "prog" with the result of make_cmd(), which fixed
-a leak. But it also dropped the line that stored that result in
-user_argv[0], so argv[0] became just "<name>". Interactive mode still
-passes the full path.
+On Fri, Dec 18, 2026 at 02:14:46PM -0500, Mark C. Chu-Carroll wrote:
+> diff --git a/builtin/repo.c b/builtin/repo.c
+> index 84e012f83f..1a5b9ea9b5 100644
+> --- a/builtin/repo.c
+> +++ b/builtin/repo.c
+> @@ -823,9 +828,7 @@ static size_t count_tree_entries(struct object *obj)
+>  
+>  	return count;
+>  }
+> -
+>  static int count_objects(const char *path UNUSED, struct oid_array *oids,
+> -			 enum object_type type, void *cb_data)
+>  {
+>  	struct count_objects_data *data = cb_data;
+>  	struct object_stats *stats = data->stats;
 
-Programs that look at argv[0] notice the difference. Gitea, run as a
-custom command through a symlink in git-shell-commands, now exits with
-status 1 without any output.
+This change is certainly not intended.
 
-Put the full path back into user_argv[0]. Leave "prog" alone, so the
-leak stays fixed.
+> @@ -841,6 +844,14 @@ static int count_objects(const char *path UNUSED, struct oid_array *oids,
+>  		off_t disk;
+>  		int eaten;
+>  
+> +		/*
+> +		 * The path walk also reports objects that have been excluded
+> +		 * via negative revisions. Those are not part of the requested set
+> +		 * of objects, and thus must not be counted.
+> +		 */
+> +		 obj = lookup_object(data->odb->repo, &oids->oid[i]);
+> +		 if (obj && (obj->flags & UNINTERESTING)) 
+> +		 	continue;
 
-The tests that run custom commands use scripts, which see their own
-path as $0 whatever argv[0] is, so they did not notice. The new test
-lets the shell binary print its argv[0] instead.
+Nit: there's a space between the tabs and the lines here, as well as a
+trailing space in the `if ()` line. I think the "check-whitespace" CI
+job should report breakage like this.
 
-Reported-by: Juri Berlanda <juriberlanda@hotmail.com>
-Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
----
+> @@ -915,6 +926,7 @@ static void structure_count_objects(struct object_stats *stats,
+>  	info.revs = revs;
+>  	info.path_fn = count_objects;
+>  	info.path_fn_data = &data;
+> +	info.prune_all_uninteresting = 1;
 
-Notes:
-    Juri, to your question: I do not think the argv[0] change was
-    intentional. It came with a leak fix, and that commit does not
-    mention argv[0]. This should make the gitea symlink work again. I
-    did not run Gitea itself. I checked argv[0] with a small program that
-    prints it, and with the new test.
-    
-    This is based on maint, as the bug is in every release since 2.48.
-    t9850 also passes in a SANITIZE=leak build. There is no hurry: it is
-    an old regression, so it can wait until after 2.98.0.
+And this is the second part of the fix, where we now exclude objects that we 
 
- shell.c          |  1 +
- t/t9850-shell.sh | 10 ++++++++++
- 2 files changed, 11 insertions(+)
+> diff --git a/t/t1901-repo-structure.sh b/t/t1901-repo-structure.sh
+> index 02cc2b594a..40256cc0a6 100755
+> --- a/t/t1901-repo-structure.sh
+> +++ b/t/t1901-repo-structure.sh
+> @@ -21,6 +21,19 @@ object_type_disk_usage() {
+>  	fi
+>  }
+>  
+> +filtered_object_type_disk_usage() {
+> +	objtype=$1
+> +	shift
+> +	if test "$objtype" = "all"
+> +	then
+> +		git rev-list --objects --disk-usage "$@" \
+> +			--filter-provided-objects
+> +	else
+> +		git rev-list --objects --disk-usage "$@" \
+> +			--filter=object:type=$objtype  --filter-provided-objects
+> +	fi
+> +}
+> +
+>  test_expect_success 'empty repository' '
+>  	test_when_finished "rm -rf repo" &&
+>  	git init repo &&
+> @@ -144,6 +157,261 @@ test_expect_success SHA1 'repository with references and objects' '
+>  	)
+>  '
+>  
+> +test_expect_success SHA1 'repository with branches' '
+> +	test_when_finished "rm -rf repo" &&
+> +	git init repo &&
+> +	(
+> +		cd repo &&
+> +		test_commit_bulk 1005 &&
+> +		git tag -a foo -m bar &&
+> +
+> +		oid="$(git rev-parse HEAD)" &&
+> +		git update-ref refs/remotes/origin/foo "$oid" &&
+> +		git checkout -b grobble &&
+> +		test_commit_bulk --ref=refs/heads/grobble 20 &&
+> +		git checkout master &&
+> +		test_commit_bulk 20 &&
+> +		# Also creates a commit, tree, and blob.
+> +		git notes add -m foo &&
+> +		git repo structure --format=lines >actual 2>err &&
+> +		test_grep "^objects" actual >actual.objects &&
+> +		cat >expect <<-EOF &&
+> +		objects.commits.count=1046
+> +		objects.trees.count=1006
+> +		objects.blobs.count=1006
+> +		objects.tags.count=1
+> +		objects.commits.inflated_size=231976
+> +		objects.trees.inflated_size=16578431
+> +		objects.blobs.inflated_size=11962
+> +		objects.tags.inflated_size=132
+> +		objects.commits.disk_size=$(object_type_disk_usage commit)
+> +		objects.trees.disk_size=$(object_type_disk_usage tree)
+> +		objects.blobs.disk_size=$(object_type_disk_usage blob)
+> +		objects.tags.disk_size=$(object_type_disk_usage tag)
 
-diff --git a/shell.c b/shell.c
-index 76333c8068..699b6a1b43 100644
---- a/shell.c
-+++ b/shell.c
-@@ -218,6 +218,7 @@ int cmd_main(int argc, const char **argv)
- 	if (count >= 0) {
- 		if (is_valid_cmd_name(user_argv[0])) {
- 			char *cmd = make_cmd(user_argv[0]);
-+			user_argv[0] = cmd;
- 			execv(cmd, (char *const *) user_argv);
- 		}
- 		free(prog);
-diff --git a/t/t9850-shell.sh b/t/t9850-shell.sh
-index 27cc49bbd1..c18c6fb8e4 100755
---- a/t/t9850-shell.sh
-+++ b/t/t9850-shell.sh
-@@ -35,4 +35,14 @@ test_expect_success 'shell complains of overlong commands' '
- 	test_grep "too long" err
- '
- 
-+# A script sees its own path as $0, so let the shell binary print argv[0].
-+test_expect_success SYMLINKS 'custom command gets its path as argv[0]' '
-+	mkdir -p git-shell-commands &&
-+	# BusyBox runs the applet named in argv[0], so the link must be "sh".
-+	ln -s "$SHELL_PATH" git-shell-commands/sh &&
-+	echo git-shell-commands/sh >expect &&
-+	git shell -c "sh -c ${SQ}echo \$0${SQ}" >actual &&
-+	test_cmp expect actual
-+'
-+
- test_done
+All the disk sizes now match what git-rev-list(1) reports. That also
+confirms that the revision walk at the very least behaves the same,
+which is good.
 
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-2.56.1
-
+Patrick
