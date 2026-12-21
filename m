@@ -1,118 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857406;
-	b=FmG1lqVjvlTK1zIam9GE0uCEANapzFwbw1rvEknLybDVEyQtMEqenIsZ4OXbuefkwVK6
-	 ve9BPkXiPIWNKThKPOxlYvT//v7tBtsD4XFWGnO4EhmVG13U3U02QcVFtqrxZTTuYLSWX
-	 SvO0NgQdXh7hz37chtbbuD+/qU4irzRwM88ixghwAPBI/+UkqhpKsmdvmi692wPtllL8C
-	 /MRVbd2P+Zz28rJh2DXMdio5DQRVyHAcCb61ijSWfe45Qbzb1H0OodJoW85Tamm0Bfyte
-	 uwp9tMn0bll3cSOsYZqLY3wUcOcc0+bY6iWiY0nS1xh67FiUqeh7z/VLe7MkjDm2hCA==
+	t=1797857407;
+	b=tkNyyChvC+cQcI9gfgqZPv/DhOhrQdQmTPd+EWVR1lQykbQjhfymmT1EjQnfCK0IZaRT
+	 GOWyRAAP9mWvY1M5+5TT7BXixPonNQCg9AscJY+Z413vPgMiOVjspx6ExOQUNtJWaIlEE
+	 ItDVoK04HEdUPNYxh1iCGcM5dUta33AEXIj249GRwrIk/HYDpRqD1DZE2LzXUVBUSx+92
+	 z54FgYw7nHrs1dkgupTXjLNDH7VDAomoqhPTfVDZCrV4fJaoN15UYB5NUYiT6IbO6ouge
+	 ZO0/t/nZWey90sjKKBBSQxkFbsqmU+rqni0hcM8MSn7td1yR3wxGT90xpCl5Ygj6meQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857407;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer;
-	bh=649EVGkFH6nPcEf4jz9VgFYWCRDsN0zQ1OArWMEVHJk=;
-	b=SRl6NcWCoaChiAQHK23Zam5Io8KSHtFLXe2MP09AGn6pOa3ijLEqGRNfltHkZovB5fHo
-	 s+/HLWMUDwEtgUmKopmqQMiGcLxdzthk4WPjtE0QBrNAFRha0x8Fnk4rnAEsm/wOTU9v7
-	 dDLFoq7BrUVfpMYpQC+gYUIRHjx/HOl2dpHDem/5aHsTxd9lkuEZqm5NdAaCw3kuscJFB
-	 kdCBfe+2COyhwzblAgJLiTUcSCLGBoYusykFIXUrgarcMP+JnHtn+JlgzTVoyIKGGzabn
-	 KHu4I8Mu+gaK8M/MPw8Wu5YH65ogXkXL+K5p725DiOWXV5qd9j2DZyMMt5V9R9vgXQg==
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=GiEgRoKibzsqLRwLljPunPOcek+F20an4dKgGuYoEUY=;
+	b=v6uDS9WziZP2wWlNyY1UMBc6Evvst4eU6ci5yb/zir/9JUbawu54Vqj8fmCNlwRHy91d
+	 gg1KQTNqFBQOKqbq/QKZrF53vtdFeXFYrMORs8XVvPEgqEqhU7MUEaD/9s34U+jODoBAm
+	 8A3sArMz7bUQ9tsxUexo5vg/zYjhK/+YBaEd8oFKSHW4zcomul59l7+28RCEfZmpWCIwl
+	 XOLfTeYrCx5wcrzx97cTi+T7OThOr51aU8VIa3GiW4GpTjVpMES8hr5oZktmm1zXymiWy
+	 3pW2Xl63lh5wUmT0CRCmPELgsPq7Ltdka7mFJMYvzxCN4yPeVq3/6tUSxkWTB0pDnpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=rBXH8VZr;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gtE31Slr;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=FvpUkVJ+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="QM/+ZAQh";
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CC4606A31A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 12:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CC4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FD8606A336
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 12:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51FD8606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=rBXH8VZr;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gtE31Slr
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 8DA951D0014E
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 07:50:05 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 21 Dec 2026 07:50:05 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=FvpUkVJ+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QM/+ZAQh
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 7F9E37A00F1
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 07:50:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 21 Dec 2026 07:50:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797857405;
-	 x=1797943805; bh=649EVGkFH6nPcEf4jz9VgFYWCRDsN0zQ1OArWMEVHJk=; b=
-	rBXH8VZrTW8DHYuoN94PGRi+aEQhlu4WMjVZQNOvw9UBzSfi3FJUG8/Foz1+u6ZK
-	UtxYNZ1SZcV2Kn/ed3ferMQEilt2yRvtX65daP4r7y4eJjPhpusnGIzRS0JCQrT3
-	HDRfCnNo3ZIT1G52sN/TzxdaSKvQq1HHfpOOQ/QG2bDbmUZ75hvtnFBBEaUVdNGY
-	tbGGfFlNRQJLCKxURGqyq1c3QBXQDPW4C9WepH9rn86C1Qjlqy3SuYx5PF2AjFJg
-	NcvtG2xMdayBzp8cU3bzzImFvWmw5cZQd6aPiy0LyLIc6EETioogrV11R63gWUWi
-	mlTdtD9lFpQBNCSUGolmiA==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797857406;
+	 x=1797943806; bh=GiEgRoKibzsqLRwLljPunPOcek+F20an4dKgGuYoEUY=; b=
+	FvpUkVJ+MFnUQqytTlVpJvfiJpD2kiXOYIrCez5KbEl/RHA6U2/CmD7xWyq1Wob7
+	Pjz1wEm9pckUGauwuP+EEcC47PrS7CM3OnrhYN0Qqo8Wq9S4CJKv3WXTiM0KCNEC
+	A9Q9xzFUUIKsRnYUvPm4HOUgCBi0jcbqNPJK0qfeEYi5OHqB0sQVyfE7/1+lrblS
+	7X3kiv3xQgkEnnOP6E3aq9d+vZMZtZ10pCD52aAW+ivMaTr1vCUdYYFPCDUi2AyS
+	bjFhKV2K9RhQmBWMW6RzNoJvVi0AYpjXl8xHXVgQGYLvt6yluUn/pvCDY3pmnpVz
+	L84hhm478AQV/Nf5gonBJw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797857405; x=
-	1797943805; bh=649EVGkFH6nPcEf4jz9VgFYWCRDsN0zQ1OArWMEVHJk=; b=g
-	tE31SlrF4mvDjggMF47TzZv7fzGvr5qUdl0qbPqbeL9Kxkw0gjCXYitdfejNEzRF
-	DRx9Ju1rrLU19vhy4MADUON2HDCFXlIu7FvwmX0QUcTOlyKcZzxpXsBtof8wWnes
-	A0DhSEGpqDNJO5FOEzN7QOl/F9QXizP7jI+/I0PiqjEcVLM20g1G8MXwFMY+sj7H
-	5vHUAzIjGi2trN4C2zbG9fSHn13KY99Sxg85gOohvClHf4p3Gz8H8ZMcNCihHbWm
-	A6H5lKdM0I5DtMGAd3uZ4f5NeD/57w1Y127GkWLGjSI+WZ+F4Vu8PTlKoGQ0ouc8
-	Jhroog+qZJT5agY6vKA9w==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797857406; x=
+	1797943806; bh=GiEgRoKibzsqLRwLljPunPOcek+F20an4dKgGuYoEUY=; b=Q
+	M/+ZAQh8LC0/hRnhraholWMyTFat98FGbTxLJ3fjpjzN24OFfv7kONeBftvUnz+L
+	PTOGVwDjFPNHsTCfT3dLOw29I1qJHNioYyPhfW8jbC2w356Kn1s6Lv6BjCLUD7Oe
+	cXqSEEadQwZZFWX3ON5noaqAEZ7v3lP2S37jMiD+77O6JKrGRzgh17LJH05Z5sRT
+	FoVeonrP3cotK/MrtjIcnXp/mLe1m3jHse4nNoyDum4fmCgfXyl7xq3Ads6VA5il
+	RAhx8YIwaklRc8WTny2BRa4e9cageo9J3xQU/H+6ixTgjfqgamzy0UtuujOQmgTB
+	VNzB4lzRH3OfknSSHKFjQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797857405; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797857406; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:hIGV8jcRe4iP/xHAq6tDWg+HzJiuIIXo+piMc4SK+LaSxcM
-	kOt4JSuHUlB/zHKqWj+LSW+p9PtKXgh9zpiLQj2lOl1p2PMCT8ciYzu7zS/+IWgJ
-	0SZBIccdvkjUJ4KUEtlcyeBFHVm9EHubU60peIF1AwjJoPkOdmRSU2GQocWCrBq3
-	+n8vH2jhYEXirlUlBISJNMhmmXXFIop/eFcf71oP+PFU9NzODhRLoUBak7QlUSoq
-	gf2x0fI4HeNZtKdHjkeYSko+/Q5TL0kEXb99vONHg0SFgF242C3vQfP1rWdOVlF/
-	6b+ppPs4viLENBiCZ5RdQCTDOHij3YrQNVbW2Sw==;
+	s=fm1:rsa-sha256:Ke00lAGxc5ar/xzFWXuIFYAqpaqN2Cz2vB0GywhwkQwdUlO
+	idVuvUDtWn+gqmgORaACZN4X4rTrUyRww031MUUa774Sa3gJNdJV1tsiU9XyLMis
+	mzub9h2thPsswuqySGFmF6sn0YjfxHIxXSiL4OMSVPg/I+c/7RAi82UQ2Oe8CPrv
+	fPdZMSeKkTuhv+pIGgK9oFZEZCn58b7VZdSlr62bwNPlZdZVFsOaRNsCYc/qaXZO
+	34q+NthPtZrR4816cL1tYdT+o+l76VrD10sZNf9G4WJhO/Hxj5deKxBFh8uygwgV
+	N66M/CTYYRSwFCKlGHqbOSDtkHX9UqYM72vD7TQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ySa14YN81qeaBdW7D2p7xgBCEuydcaHQd2y6D0sx+Ow=:sguUSFictADkTJ+rvl5VAO7ewpsNJrTNf/dEggOfuXs=;
-X-ME-Sender: <xms:fSApa5zhqY_8eS2fS_PmhZLePJIla1zx7NxXTehzPoedEYTAIr7uLg>
-    <xme:fSApawsvqcHocafIuca-jYfSKZlsrDP9KewH1yEJzKekp7L1_M5vwM089nDyzTlhI
-    zN8CuZCd7bTRZ86uN8tLFMXK1HdrHxNsatq2CisanbZid1biksT0Q>
-X-ME-Received: <xmr:fSApawvy7pFf_Tq0eEDJJn0xZHBl5K4ZkqNwzxvNur7Xv3mntVmAqQ>
-X-ME-Proxy-Cause: dmFkZTFGkN8h00fwKrxWMDI1jtkDZ1ca7eFKS3bl/zPmks8FFG2H2m/DPfqF7zL8hQ9U3P
-    Qx4jWZxlRG4QEvWDUsXLiNbSiYO4W+1I1vgghM44dTKqvB0mn0VQbwIS61iBbRYz12pi08
-    k8h+CukJhfZZpWw/xs6uSELckYCGe64xy6k6JpnF34rAYUxjwTAtLMPMzUnBLnGpn/NBNj
-    xx8l0U+JHuLQJhWEfmdS8XTJfERTAFoEgauYJbDTuu8XAjjS+XC2bR5M1e0w27kJ9xfdbr
-    B4kAKb8Zmdl9WtH63yD43pegpaBMY1xm45itq+sM/SvqL8cifSCraHsj/RdktNA6GzagFo
-    n6v/YMTus3sT/JVPy/vslrF2Z+xUmkHUvpPF4Pzmt6h9JZd2zd8+weL4U+k6HKHdJ+d/kP
-    DCc9+0pY0/UQj+0ogrRDZ2BOSIvC/g/490g67hZkuiAvk4f1DHCvSfmMK1QxzQCv2rRrbS
-    cb9JZXsHx5/QWJ10uGT4UksuNGr3pCocggp+07ZmqIlNdsw8u8V7bChNovya594q1UA5ys
-    2U56aza9bTab2RmYn1Dr5D++PUOXeBmkAXo/Qt/0+AhjFrGgDi6KoFEnrmlLOtniuRUGvN
-    g+jK8r6q36k5FeCzB8LlVYfBxpr7+UPig+WOWjL2onbXCf+mzdGTcAyE5uaw
-X-ME-Proxy: <xmx:fSApa1N0IWVMht95C9qhfqentgtgwNFjwhZ7K9NxdLHQaJ4NQJpBKg>
-    <xmx:fSApa-2Upr5WIttLmOj6ps64r2IMCiarYe4LuSkL-wl0K92i-7oXRA>
-    <xmx:fSApaxPYx7HsE19owmR90rQaSIv_dgpU6slp1gwq1iA9D2unezvvLg>
-    <xmx:fSApa-0bj1fCRsvYBACNyznBN6ihmtjFcEkYEkiEb9XvVLyERShW4g>
-    <xmx:fSApa3UAXtd9ih0pxQBYGVuID8rIgJXWBxuqNMZk7as6iUWfV_AxSBjU>
+Message-Instance: m=1; h=sha256:fWmJ3d38I9KhYZPoaSEkrqZkzcOGzM4Lig9Gt575kyc=:+Piu2WWSDmWmKMBZJbldY1Hc071WPAbrDo0o+iLtAvY=;
+X-ME-Sender: <xms:fSApawc1fYbVLs0FQoOF-SMeNrvK0bgu8Qr6Z86Oq_1tVL8licHaHw>
+    <xme:fSApa5rVOWc8c5zZGb_eYDgMosgmX66mtQJbvLckYvp0Icit-zNEc37M4LhnvX5wG
+    VpsDlGL7ytRwt0QZ0YP4cTEC99Ja0JM3K4adG7CkdNfZNCehTxdtQ>
+X-ME-Received: <xmr:fSApa-5W_pO3EIsDD7dBRxP7umZ5XkLsnx3etkamwTZ9c_6r0fsHXw>
+X-ME-Proxy-Cause: dmFkZTGEL58F0jTPClTtdq9vJA9/IulQ6tqNACSQ42PAc8zn9b68+TVexfutujg38APJO/
+    LibnpRWFP7iUcz1NDXjkhYuZx4pyW2ZIvOpXX+bEtwU4pvYhyj16JhEbSO03bAi9WSxpdb
+    JlCAAww2lesleoSHxLeYdwj5Q5sHIPqIZQrvXMvRmjqB0doyLAGFgXWVgHq9Xgsez1vQXV
+    ptsLah+YbI8pAxT63tcmav94ozDp3CC7D3JRLh7cBqVhhRbHXb6Omnn8gI7hRiSm0i5Ext
+    39Q9LKPGOcyFi31EwNAMSbDuJ8/ZmnutDVLmRW54J5g98jXatpdz5X2UxhqoNM4WLd6Jdr
+    KVRGE2M1It1F7fHYVGE0/8zNHrylrGoojiEi0136VyAjTzcSLunrAwDXumNX5C8ABkVJIe
+    yqMWxhC5hxWKJXdhZyE227agtSgB916t0V6zf9fvR7+2lJJdkpeLeZCU+4Ya9Oh//tt3+0
+    B6oLfCP+1EKQDyAjcy4tAjjN/9zeOBJAZLnX3+hDzwCvyA0IdIdPYsRV/SnmB+U99Hfulm
+    h7qBnYXpU9bXMkLQZIhxTTKAnfq2lD9Rx6wOqWzIySCL2hGg4vWvpuKt95nuAhL5+dMNfr
+    shDsUni2yVTP6VcGtdBeAYyiOROqnYSPwM2HybBOPPEaHP0etPR0nxQBmjvQ
+X-ME-Proxy: <xmx:fSApa_pal_VZkpkyggE9DipDmzpNYSCFNpBzIOZ0XhYGg8ujtgRuXw>
+    <xmx:fSApawjUB6JqKbj9-vT71xZaGue37-Fn04Z7PKBPmjvi8lPxuBH10Q>
+    <xmx:fSApa5L4xXdZvrUR2PxCap7JUxEHIAlx8kS_IbpUU7UkLBwgXp61Mg>
+    <xmx:fSApawAMCQ3F78u7jIjFPJo7LMhAMJXuKf4CXUObiH2dP6ySomCxng>
+    <xmx:fiApa1QtAWlW3dUypb44wjd2FwZD7QCrgDk3wriZJU45YhPKWdSuiCeS>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
  21 Dec 2026 07:50:04 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id c8faff42 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 21 Dec 2026 12:50:00 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 525f3abe (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 21 Dec 2026 12:50:03 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v3 0/9] Introduce "objects" builtin
-Date: Mon, 21 Dec 2026 13:49:49 +0100
-Message-Id: <20261221-pks-objects-builtin-v3-0-756c807fd16a@pks.im>
+Date: Mon, 21 Dec 2026 13:49:50 +0100
+Subject: [PATCH v3 1/9] builtin: add new "objects" command
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -124,20 +123,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NzQ6CMBAE4FcxPVvDFlrEk+9hPNB2lfUHSAuNh
- vDutpgYD8bjJDPfTMyjI/Rst5qYw0CeujaGfL1ipqnbM3KyMTORCQUiK3h/9bzTFzSD53qk20A
- tL7fKVqoAaRWyuOwdnuixqIfjO/tx2SQqNRryQ+eey22A1Pv/EIBnHKREA5W2usZ9bG3ozhIfx
- BcA8jcgImCkzqEuZaWN+ADzPL8AB4uhOAYBAAA=
-X-Change-ID: 20261204-pks-objects-builtin-786d96415d6e
-In-Reply-To: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
-References: <20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im>
+Message-Id: <20261221-pks-objects-builtin-v3-1-756c807fd16a@pks.im>
+References: <20261221-pks-objects-builtin-v3-0-756c807fd16a@pks.im>
+In-Reply-To: <20261221-pks-objects-builtin-v3-0-756c807fd16a@pks.im>
 To: git@vger.kernel.org
 Cc: Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>
 X-Mailer: b4 0.15.2
 
-Hi,
-
-back when introducing the ref storage extension we also introduced a new
+Back when introducing the ref storage extension we also introduced a new
 "refs" command. The intent of that command is to provide a single entry
 point for everything related to references, but also to provide a home
 to new functionality that is required in the context of pluggable ref
@@ -167,251 +160,181 @@ generically across different backends:
   - Overall, functionality is distributed across probably a dozen
     different commands in general.
 
-So same as with git-refs(1), this series introduces a new git-objects(1)
-command that allows us to give a new home to all of the above use cases.
-It's of course not complete yet, but it's a starting point from where we
-can then iterate, same as we did with git-refs(1).
+So same as with git-refs(1), introduce a new git-objects(1) command that
+allows us to give a new home for all of the above use cases. This makes
+it obvious where to put new functionality, allows us to consolidate
+existing functionality into a single location, and gives us the ability
+to expose existing functionality so that it can be backend-agnostic.
 
-Changes in v3:
-  - Actually honor default config.
-  - Move generic verification of flags passed to `odb_generate_pack()`
-    into `odb_source_generate()` instead of having it in the "files"
-    backend.
-  - Set up environment of `git objects verify` the same as we do in
-    git-fsck(1). Most importantly, this keeps us from fetching missing
-    objects from a promisor remote.
-  - Link to v2: https://patch.msgid.link/20261215-pks-objects-builtin-v2-0-c5b31a759bc2@pks.im
+Note that this is of course only a starting point. It is expected that
+this command will grow subcommands over time.
 
-Changes in v2:
-  - Honor default and gc-specific configuration. This required a
-    refactoring first to extract the logic to populate optimize options.
-  - The usual commit message tweaks.
-  - Improve options to not claim that "--shallow-boundary" accepts
-    revisions.
-  - A couple of test fixes to make the new commands more robust in the
-    light of alternative backends. Those test failures were found with
-    our multi-version concurrency control backend.
-  - Report progress by default in `git objects optimize`.
-  - Link to v1: https://patch.msgid.link/20261204-pks-objects-builtin-v1-0-155ec19bdbae@pks.im
-
-Thanks!
-
-Patrick
-
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
-Patrick Steinhardt (9):
-      builtin: add new "objects" command
-      odb: convert `generate_pack()` bitfields into flags
-      odb: add ability to pack individual objects
-      builtin/objects: introduce command to pack objects
-      builtin/objects: introduce command to unpack objects
-      odb: rename "incremental" optimization strategy
-      odb: introduce function to initialize optimization options
-      builtin/objects: introduce command to optimize objects
-      builtin/objects: introduce command to verify objects
+ .gitignore                     |  1 +
+ Documentation/git-objects.adoc | 31 +++++++++++++++++++++++++++++++
+ Documentation/meson.build      |  1 +
+ Makefile                       |  1 +
+ builtin.h                      |  1 +
+ builtin/objects.c              | 25 +++++++++++++++++++++++++
+ command-list.txt               |  1 +
+ git.c                          |  1 +
+ meson.build                    |  1 +
+ 9 files changed, 63 insertions(+)
 
- .gitignore                     |   1 +
- Documentation/git-objects.adoc | 197 ++++++++++++++++++++
- Documentation/meson.build      |   1 +
- Makefile                       |   1 +
- builtin.h                      |   1 +
- builtin/gc.c                   |  83 ++++-----
- builtin/objects.c              | 395 +++++++++++++++++++++++++++++++++++++++++
- builtin/send-pack.c            |   4 +-
- bundle.c                       |   3 +-
- command-list.txt               |   1 +
- git.c                          |   1 +
- meson.build                    |   1 +
- odb.c                          |  32 ++++
- odb.h                          |  60 ++++---
- odb/source-files.c             |  28 +--
- send-pack.c                    |  16 +-
- send-pack.h                    |   7 +-
- t/meson.build                  |   4 +
- t/t5380-objects-pack.sh        | 254 ++++++++++++++++++++++++++
- t/t5381-objects-unpack.sh      | 239 +++++++++++++++++++++++++
- t/t5382-objects-optimize.sh    | 109 ++++++++++++
- t/t5383-objects-verify.sh      | 150 ++++++++++++++++
- transport.c                    |   3 +-
- upload-pack.c                  |  25 ++-
- 24 files changed, 1501 insertions(+), 115 deletions(-)
+diff --git a/.gitignore b/.gitignore
+index 0209bd16f20..43a6da537db 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -118,6 +118,7 @@
+ /git-mv
+ /git-name-rev
+ /git-notes
++/git-objects
+ /git-p4
+ /git-pack-redundant
+ /git-pack-objects
+diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
+new file mode 100644
+index 00000000000..23422b5bd24
+--- /dev/null
++++ b/Documentation/git-objects.adoc
+@@ -0,0 +1,31 @@
++git-objects(1)
++==============
++
++NAME
++----
++git-objects - Low-level access to objects
++
++
++SYNOPSIS
++--------
++[synopsis]
++git objects
++
++DESCRIPTION
++-----------
++
++This command provides low-level access to objects.
++
++COMMANDS
++--------
++
++No commands are supported yet.
++
++OPTIONS
++-------
++
++No options are supported yet.
++
++GIT
++---
++Part of the linkgit:git[1] suite
+diff --git a/Documentation/meson.build b/Documentation/meson.build
+index c7469df1f84..9d5b573db59 100644
+--- a/Documentation/meson.build
++++ b/Documentation/meson.build
+@@ -98,6 +98,7 @@ manpages = {
+   'git-mv.adoc' : 1,
+   'git-name-rev.adoc' : 1,
+   'git-notes.adoc' : 1,
++  'git-objects.adoc' : 1,
+   'git-p4.adoc' : 1,
+   'git-pack-objects.adoc' : 1,
+   'git-pack-refs.adoc' : 1,
+diff --git a/Makefile b/Makefile
+index 4c84eea6e2e..14197f564f5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1467,6 +1467,7 @@ BUILTIN_OBJS += builtin/multi-pack-index.o
+ BUILTIN_OBJS += builtin/mv.o
+ BUILTIN_OBJS += builtin/name-rev.o
+ BUILTIN_OBJS += builtin/notes.o
++BUILTIN_OBJS += builtin/objects.o
+ BUILTIN_OBJS += builtin/pack-objects.o
+ ifndef WITH_BREAKING_CHANGES
+ BUILTIN_OBJS += builtin/pack-redundant.o
+diff --git a/builtin.h b/builtin.h
+index 4e47a4ebd30..954c0f93f76 100644
+--- a/builtin.h
++++ b/builtin.h
+@@ -224,6 +224,7 @@ int cmd_multi_pack_index(int argc, const char **argv, const char *prefix, struct
+ int cmd_mv(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_name_rev(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_notes(int argc, const char **argv, const char *prefix, struct repository *repo);
++int cmd_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_pack_objects(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_pack_redundant(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_patch_id(int argc, const char **argv, const char *prefix, struct repository *repo);
+diff --git a/builtin/objects.c b/builtin/objects.c
+new file mode 100644
+index 00000000000..f919abb96f3
+--- /dev/null
++++ b/builtin/objects.c
+@@ -0,0 +1,25 @@
++#include "builtin.h"
++#include "config.h"
++#include "parse-options.h"
++
++int cmd_objects(int argc,
++		const char **argv,
++		const char *prefix,
++		struct repository *repo)
++{
++	const char * const objects_usage[] = {
++		N_("git objects"),
++		NULL,
++	};
++	struct option opts[] = {
++		OPT_END(),
++	};
++
++	repo_config(repo, git_default_config, NULL);
++
++	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
++	if (argc)
++		usage(_("too many arguments"));
++
++	return 0;
++}
+diff --git a/command-list.txt b/command-list.txt
+index bc361aac8c1..9101659fe28 100644
+--- a/command-list.txt
++++ b/command-list.txt
+@@ -147,6 +147,7 @@ git-multi-pack-index                    plumbingmanipulators
+ git-mv                                  mainporcelain           worktree
+ git-name-rev                            plumbinginterrogators
+ git-notes                               mainporcelain
++git-objects                             ancillarymanipulators           complete
+ git-p4                                  foreignscminterface
+ git-pack-objects                        plumbingmanipulators
+ git-pack-redundant                      plumbinginterrogators
+diff --git a/git.c b/git.c
+index 2d27ad4175b..29ea07b02a2 100644
+--- a/git.c
++++ b/git.c
+@@ -621,6 +621,7 @@ static struct cmd_struct commands[] = {
+ 	{ "mv", cmd_mv, RUN_SETUP | NEED_WORK_TREE },
+ 	{ "name-rev", cmd_name_rev, RUN_SETUP },
+ 	{ "notes", cmd_notes, RUN_SETUP },
++	{ "objects", cmd_objects, RUN_SETUP },
+ 	{ "pack-objects", cmd_pack_objects, RUN_SETUP },
+ #ifndef WITH_BREAKING_CHANGES
+ 	{ "pack-redundant", cmd_pack_redundant, RUN_SETUP | NO_PARSEOPT | DEPRECATED },
+diff --git a/meson.build b/meson.build
+index b5ac4403c83..6e905349d4d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -678,6 +678,7 @@ builtin_sources = [
+   'builtin/mv.c',
+   'builtin/name-rev.c',
+   'builtin/notes.c',
++  'builtin/objects.c',
+   'builtin/pack-objects.c',
+   'builtin/pack-refs.c',
+   'builtin/patch-id.c',
 
-Range-diff versus v2:
-
- 1:  d0af0a5f1cd !  1:  a78db32dca3 builtin: add new "objects" command
-    @@ builtin.h: int cmd_multi_pack_index(int argc, const char **argv, const char *pre
-      ## builtin/objects.c (new) ##
-     @@
-     +#include "builtin.h"
-    ++#include "config.h"
-     +#include "parse-options.h"
-     +
-     +int cmd_objects(int argc,
-     +		const char **argv,
-     +		const char *prefix,
-    -+		struct repository *repo UNUSED)
-    ++		struct repository *repo)
-     +{
-     +	const char * const objects_usage[] = {
-     +		N_("git objects"),
-    @@ builtin/objects.c (new)
-     +		OPT_END(),
-     +	};
-     +
-    ++	repo_config(repo, git_default_config, NULL);
-    ++
-     +	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
-     +	if (argc)
-     +		usage(_("too many arguments"));
- 2:  ea1af71aa3a =  2:  13ab91032e7 odb: convert `generate_pack()` bitfields into flags
- 3:  267d6a37662 !  3:  f7eaf6d330f odb: add ability to pack individual objects
-    @@ Commit message
-     
-         Signed-off-by: Patrick Steinhardt <ps@pks.im>
-     
-    + ## odb.c ##
-    +@@ odb.c: int odb_generate_pack(struct object_database *odb,
-    + {
-    + 	if (!odb->source->generate_pack)
-    + 		return error(_("primary object source does not support generating packfiles"));
-    ++
-    ++	if (opts->flags & ODB_GENERATE_PACK_NO_WALK) {
-    ++		if (opts->flags & (ODB_GENERATE_PACK_THIN | ODB_GENERATE_PACK_SHALLOW))
-    ++			return error(_("cannot generate thin or shallow packs "
-    ++				       "without an object walk"));
-    ++		if (opts->haves.nr || opts->shallows.nr)
-    ++			return error(_("cannot limit the packed objects "
-    ++				       "without an object walk"));
-    ++		if (opts->filter_spec)
-    ++			return error(_("cannot filter objects "
-    ++				       "without an object walk"));
-    ++	}
-    ++
-    + 	return odb_source_generate_pack(odb->source, out, opts);
-    + }
-    + 
-    +
-      ## odb.h ##
-     @@ odb.h: enum odb_generate_pack_flags {
-      
-    @@ odb.h: enum odb_generate_pack_flags {
-      /*
-     
-      ## odb/source-files.c ##
-    -@@ odb/source-files.c: static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
-    - 	struct child_process *cp;
-    - 	FILE *in;
-    - 
-    -+	if (opts->flags & ODB_GENERATE_PACK_NO_WALK) {
-    -+		if (opts->flags & (ODB_GENERATE_PACK_THIN | ODB_GENERATE_PACK_SHALLOW))
-    -+			return error(_("cannot generate thin or shallow packs "
-    -+				       "without an object walk"));
-    -+		if (opts->haves.nr || opts->shallows.nr)
-    -+			return error(_("cannot limit the packed objects "
-    -+				       "without an object walk"));
-    -+		if (opts->filter_spec)
-    -+			return error(_("cannot filter objects "
-    -+				       "without an object walk"));
-    -+	}
-    -+
-    - 	CALLOC_ARRAY(generator, 1);
-    - 	child_process_init(&generator->cp);
-    - 	cp = &generator->cp;
-     @@ odb/source-files.c: static int odb_source_files_generate_pack(struct odb_source *source UNUSED,
-      		strvec_push(&cp->args, "");
-      	}
- 4:  77445120759 !  4:  1d36d694c3e builtin/objects: introduce command to pack objects
-    @@ Documentation/git-objects.adoc: This command provides low-level access to object
-      ## builtin/objects.c ##
-     @@
-      #include "builtin.h"
-    + #include "config.h"
-     +#include "environment.h"
-     +#include "gettext.h"
-     +#include "hex.h"
-    @@ builtin/objects.c
-      
-      int cmd_objects(int argc,
-      		const char **argv,
-    - 		const char *prefix,
-    --		struct repository *repo UNUSED)
-    -+		struct repository *repo)
-    +@@ builtin/objects.c: int cmd_objects(int argc,
-    + 		struct repository *repo)
-      {
-      	const char * const objects_usage[] = {
-     -		N_("git objects"),
-    @@ builtin/objects.c
-      		OPT_END(),
-      	};
-      
-    + 	repo_config(repo, git_default_config, NULL);
-    + 
-      	argc = parse_options(argc, argv, prefix, opts, objects_usage, 0);
-     -	if (argc)
-     -		usage(_("too many arguments"));
- 5:  46c2ed5f088 =  5:  2ce32c6c77f builtin/objects: introduce command to unpack objects
- 6:  43f0a224948 =  6:  ec47493652f odb: rename "incremental" optimization strategy
- 7:  0137d8cf491 =  7:  5d3868292ce odb: introduce function to initialize optimization options
- 8:  296f2b152f3 =  8:  4e684836319 builtin/objects: introduce command to optimize objects
- 9:  99042e5cc84 !  9:  545c3d8addd builtin/objects: introduce command to verify objects
-    @@ Commit message
-         parts should or should not be checked, it does not have a way to very
-         specifically only verify one data structure. Doing so can be helpful in
-         several contexts though, which is why we have introduced commands that
-    -    allow us to verify specific parts of a repository, only, This comes in
-    +    allow us to only verify specific parts of a repository. This comes in
-         the form of "verify" subcommands for git-refs(1), git-commit-graph(1)
-         and other commands.
-     
-    @@ Documentation/git-objects.adoc: The following options are understood by the `unp
-      ## builtin/objects.c ##
-     @@
-      #include "builtin.h"
-    -+#include "config.h"
-    ++#include "commit.h"
-    + #include "config.h"
-      #include "environment.h"
-     +#include "fsck.h"
-      #include "gettext.h"
-    @@ builtin/objects.c: static int cmd_objects_optimize(int argc,
-     +	if (argc)
-     +		usage(_("command does not accept positional parameters"));
-     +
-    ++	disable_replace_refs();
-    ++	repo->fetch_if_missing = 0;
-    ++	save_commit_buffer = 0;
-    ++
-     +	repo_config(repo, git_fsck_config, &object_opts);
-     +
-     +	ret = odb_fsck(repo->objects, &fsck_opts);
-    @@ t/t5383-objects-verify.sh (new)
-     +	git -C repo objects verify
-     +'
-     +
-    ++test_expect_success 'verify does not lazy-fetch missing promisor objects' '
-    ++	test_when_finished "rm -rf server client" &&
-    ++	git init server &&
-    ++	git -C server config set uploadpack.allowFilter true &&
-    ++	cat >server/.gitmodules <<-\EOF &&
-    ++	[submodule "sub"]
-    ++		path = sub
-    ++		url = https://example.com/sub.git
-    ++	EOF
-    ++	git -C server add .gitmodules &&
-    ++	git -C server commit -m "add .gitmodules" &&
-    ++
-    ++	git clone --filter=blob:none --no-checkout --no-local ./server client &&
-    ++	git -C client rev-list --objects --missing=print HEAD >expect &&
-    ++	test_grep "^?" expect &&
-    ++	git -C client objects verify &&
-    ++	git -C client rev-list --objects --missing=print HEAD >actual &&
-    ++	test_cmp expect actual
-    ++'
-    ++
-     +test_done
-
----
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
-change-id: 20261204-pks-objects-builtin-786d96415d6e
+-- 
+2.98.0.rc2.307.g244b56dba8.dirty
 
