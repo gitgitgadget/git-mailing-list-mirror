@@ -1,126 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852487;
-	b=jg2+oqfDjGFwVMCKebibUT7mpIVPsqxOHFmXIEmupzN8OI1ONPLfNcv5immU5n//7iBQ
-	 eQuAL/owwKaxTvo9ggMscijwf7iS5YwLOJHKdWCI13/BdJTsCB5SFDKOpZ22Fw9BdTJS3
-	 WS4iwlmyd1JatjQB3O9h+LdbbZEZqzNeNUoametZxOkiLlY5CLj0p9NXczBjoitwytnDW
-	 YwDgDRM4Krx9pVsHzHm5PsvlsbNUM/5osrcxmvA3xzR9gHV/Ae/gaOMGtLsEXcKIQTB+m
-	 1BVbhz1Uap+6jW3Cmy2XJlFkD0vRHZWN0j3R9CdHCpYxZiYObiVethNoo0pPHzTOn5Q==
+	t=1797852489;
+	b=pOp0S/34QmgmHbZ+RhpA23KrE5uSZpnepvNU0Y6IdAkrcJVVRP1pyeY9JP0EzuNx0TJ/
+	 mm6yRriwIWfIgs29sUcfeYLX5qpObNQwgpjMam1CYTxwB/tozH1cgJh9/Uhm1C5ASeyNr
+	 hF5BUMYLsYMvpdc+CBCWAoxsitVfp/GUykmrXn6Mp9gpgwl0j6Q52E8NqWTWgLnYY8H3Q
+	 mKnojQlITasDXWuvtG9djxAi6iM8OEu4pav5pYc79DPFqU1h8lKYeUlf3bsGr/kmcppvc
+	 XsoGHhdxieGDBUxmZbhdFtPd3Q9E7KfXXnx5ZXgdy9pXl36vewL1vx6SruAZ+ASv7hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852489;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=htMuliiXhr5JO5j8TlnOreDiey1fSawIvjUU7+i5pAc=;
-	b=QZPOcWA847qqiSeqiHTjA1YvpXesqxPPGEbazYz5RUws1PB+LTYyv1+Cid5krP25zgYP
-	 ATdRYgEVwORvhLisdjXQOa84AHg0+7cYts3v34mbMsPXAiBrf/F/JFsO/geTXPvjCeUTP
-	 ICGZpBAZyyqAJRJlrAyKhQRdz/8d3ulb3SBAGbJ0dyYJuZekGjRjEArcYATCDH7Twv7Kd
-	 tPVrr6jAjIeoAOXDGYlcdYVjruEcA3TfjAhW+/qAm2kTF+P/c95J59dxknO9Ke0OUqgxg
-	 HWpq41I+Ggd4ZBKwwaCGzZ17tJlDjkIideJt6XkMNa0g0RE0GKH6JTsvVpFsJATfd7Q==
+	bh=HNC1DIscPyxNnyAhxgaMOlErPdAiC1ZZPOEGVuDBOvg=;
+	b=tMPUXBKPZLJZCjf/7sDzIAKkpoSSnRgENyR05dTZ6Xftvz32hFmHOA9XSFTQiRjARm2n
+	 gYCsdha2UOJUpUTJkAi7x8m4XAVjLad9FBhsI+cGxLOqnpOXuRup69TI798mVscWeIOxJ
+	 Hk5jawgmYdrQV08cemhM/EWwmtICHmfVyDiiHHBqnLIZBqYbG1GR1REkD2zhY+B1/TKs5
+	 oLWi+Si65iYJXIJB6mVTUeqeNIo0/Aa7HMfzJFM7NMu7kqI98PCWpZBvW+LgJkz0QbkGZ
+	 xHCwMN8dZcXcq/cNreUZoo+Z0oniM8P2iDO9k/Yw8kQG5Y/3h001KqubFbGfx6QNstA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rZ2AQF6L;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AToDiT54;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="WqHkx/LW";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EHxPC1wx;
 	arc=none smtp.remote-ip=103.168.172.150
 Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FC5606A31A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 11:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4FC5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDC6606A33C
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 11:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDC6606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=rZ2AQF6L;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AToDiT54
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 02DA6EC0680
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 06:28:06 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=WqHkx/LW;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EHxPC1wx
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id CE825EC05DA
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 06:28:07 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-07.internal (MEProxy); Mon, 21 Dec 2026 06:28:06 -0500
+  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 06:28:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797852485; x=1797938885; bh=htMuliiXhr
-	5JO5j8TlnOreDiey1fSawIvjUU7+i5pAc=; b=rZ2AQF6LfbNi2gEHyL0KLhLnMq
-	6fgFO2um9bEYw5HPKwC9crevrQMusz3Yzscl4us2slKqqTDH52v+01/w7xDgC+j9
-	GhhlA3zzl3sHMJ/xY52eeMX6cHAeSMUB/A4pYNJugwnFTVJSYuSvBAksq3mjJXRo
-	zGhjy36GApxPiu7BAfoi/F/sOtYTcYIfFzBDp4EiZvujHmT7rO+jRRA/srN7mLAv
-	6BrbrWoYWWAmNVWIACOLK+QpTZaFCwbEvKnL0DTG/nVXrwbiy7eGB7iUdsMWfq0m
-	MRl2haWR6A5p93v3yo4qDfaVhJzojlnwfW50UkiI13KcLu7xPRXN5inyM3Nw==
+	:subject:to:to; s=fm3; t=1797852487; x=1797938887; bh=HNC1DIscPy
+	xNnyAhxgaMOlErPdAiC1ZZPOEGVuDBOvg=; b=WqHkx/LWmwbm664mFe9dANdQNH
+	5STmW8HFFzRBvJX0+yDdZCIwvwZTaNTpvESbbzBTsTZ7S+2xjcmvhoTOSKMhtpUA
+	2S993e6eKrfVZNsMWoYrfdXapx3RqDePniXtaR5+QY4szbcYEjO/NBaiWPnMA/H0
+	guEFi2Jco6LoZ3b7uWNfiuns643N/e6RQ51RLlRn51VjY72Cvhrs+IOVcTTPZBMn
+	S28092NTg3O5UCGj8CnJh2OYz/3b30L205JSvYURNvcFU3fRs5+/zmcP20hKWqhb
+	FBDcxHqxdiCPljnnKS6sXpdiGlwGdAxhTJ6AqERQIAvLK8H4rAQtsF2OjkxA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797852485; x=1797938885; bh=htMuliiXhr5JO5j8TlnOreDiey1fSawIvjU
-	U7+i5pAc=; b=AToDiT54TB2Cp4kA3E4OcogYhT2yzNrgBf1RnqADZawnTFW6ypE
-	oW+Vt9b2nBSNlUX6aD9v36aOhNnpzKg3DZAZymWSEww/KwR57jUxKlLvp3bLwwtD
-	3HkfFGAnhVAdYjWfAPW5RzRPngbqw8LN77GDw+hFLc63FRBdTqPDY/6UqytNY7nV
-	sLAqJesbEnaiYGNAbV++vcokLiyKBRLpbv+DpqcReBSyPl3ukQBN+X7QnhbQSR3R
-	oIHCRO2ZHrxfwNNDS4bv8m7QNYom+zz4NmkHSYYTLaX/OiyhF5vWDUzMGDlEKyVI
-	fX3dSxav+/ApuoCSAKsSOz3nl8SL715dC4A==
+	1797852487; x=1797938887; bh=HNC1DIscPyxNnyAhxgaMOlErPdAiC1ZZPOE
+	GVuDBOvg=; b=EHxPC1wx/vr6h7ah+HADDK1xz53skM7X+7OA/4G9lvKr2n1GZzD
+	TVwJPnMYeAItuTELGCeubSFFAQxX9dZF3ydJE9+KU2okvaDomRdhxUF+dQhjeUTw
+	zRqrYSX0u8tgdheHq35hX8Hn8pJ51rC8QvrOvTcoBbj++MhMwrQyv5/HJFv1Ipgg
+	MDMa56iXWyh7uvD5mOGFKrhqQL/7mzM2a8NQpkk5lY9OASQsTqD4oXg3THOflRuH
+	2A8TrP9jKiETYBGnBHQqWF1RvS+jU4GJvtiZTjOpAoZW5uwxj5lfmUqB4h1uMqo4
+	VGJEdzngRGI7b0LJCUeKZ0BsBuOjv5Ps50Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797852485; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797852487; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:PdEYO7ln0wjLCh6CDPKQoJZpd7kFjdpvTxzyOmfu9akM7X4
-	iqYIwtLSNCBYmI40c0MMGyuMSCAf7y93WivSrFpFjNG7Xw5u6ZML+FHG4z6XHFAr
-	sflY8sIoxQaA8IfpFBkx1oaFYiS/La61hYVAV4K7nZBiq93t/W54ZvYfGk268N/A
-	ACrHmOGBWo39JAr73xyGBwNiSjpF74n3sH49dQpXnwIVB5v77MPJdGQ19/xq1Ws0
-	2JHRhyiMOC9MYgHr8lFxYqFvKaczV7aTYY+R7tP2dC9BZT5n/LPByxVGbAu7BGdh
-	0/gJzPcY9XSxSmi9iRxSzOuQxzRTm0Km8UXEy7w==;
+	s=fm3:rsa-sha256:sIkyn2PysvNmGHEzovzwdaYaJmNwZNmn6zxd8f4WIcEBM42
+	aOQ39nK3B2LxQs1aTeyL/0jImo5esEHOOip1wlown1MD+4W0MfG2pNUTzdTavdv1
+	bqkEibHvv+ZRziBq9d/FXAvO8r/GRugsBmuF6AdiBlhKLy4M5zTdULqREMVt014F
+	sCbHsZLDFeoXKVjx/iYC4Byq6cwZEvV7xvxaY57LVFwxgV1X6Ns+F2mkK+wdygc0
+	2mmkOVnNammOhBYD0dGUlhI7nkoszmtv930Vq9imCv7scLK+ABNgNKCPWQuWmssE
+	ipEqPZgSLLkguNt6xlMSd7z41sX9mhGjnz0uGkQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:yGtSl0zjdor7rW+35iAkqktF/+h3uFdfzEzuziCU9x8=:CRNwRmm+EytZ3oHiT7yEyzdz/ETGQOnfIoe5m9855zA=;
-X-ME-Sender: <xms:RQ0pa9qPlQLuAYW7kKexMqmjzxLNBjn65bc9fAsph_laXn7nd_-l7g>
-    <xme:RQ0pa0BVNeptwPl0HNm9BdRe62ZTjGFjGUBodgck5vEVSBP3-RwHXjG2B_HAQZ4ip
-    3pTxGedX0Ji-sI5m_0oOR0j4xRatEnFGZ9DP-MZ0QthTpzqRSfpqw>
-X-ME-Received: <xmr:RQ0pa4EJ--y21fmsp3SqaUvrJ1Q02klwQdaAq5smDXilIW9nynwCGq3gXFgSyxugVW0MIf1mWRNwutePekjCeDEEGwCaf5pUyA>
-X-ME-Proxy-Cause: dmFkZTGdOGue61yykmSraDGy+6PpxP5xeV5ne9lrQdx0pZUWd5Dzrs/+BwiDeBPS/Ru8rz
-    GFVGbhvrcK8rZ6LcY2OAxSb0wWp8eyHKVr+GiZX9nRcxlEz9FR6+f2qOUSYcftZ+yoI11x
-    YJ3vJ+9Pt5+5DCgz+QpzthTaomXcGZ/R1PInBB79aH1yleA/LxgKs50sfIOfu5Tjw3vNSm
-    D5Zk5coc8f6a2fh6wsx2yrq5E8WwKRO5c4DCXAolZQgTCWoTR71LmCX0/tkT/LRi3Rm6p2
-    Q2igDgzh6GBJePfXtx/X/H8mWrGVSf51cvTo9FPMl78NW3rZdH0oAMYnCus4dln7YYH+bo
-    O5G6ZmLlxj9kCoDYc1LcPIvrCObIvRZcw+pJbOl7mGQ7TexMWqp/VPH026o1QkyGhKcQPn
-    KIeNsD6ULFf63/PJZ60JaG/jIedLuA5f+LS2ZjW4Dr0czkQQ5NxV7wscVaQ3B4jXjDSmu5
-    y1DuA282JANRCysUMlZnz/oCwuWiY6A50ZzuHS6cUX73rUsNjlbNWnIT0HimeSdEkxvqgE
-    OXA6WYCpwaCQbmOJdbidhlZWSEFOM/B9EPEKqiQKBR5FtBaLoBp6WvwKV019F9d3Kooy6V
-    4BFS9tjkAfZm7qighfBl9aiY+d3dhI+LOFKgdR+z6RK83y/G4/bZqr0b0ZYA
-X-ME-Proxy: <xmx:RQ0pa22I41gbFyCORVnAhStFxl4ySaEknnA7vjtpeFk3rlolDlZsYQ>
-    <xmx:RQ0paxPW7brECbNmSZPlP0zK8LL4f5Qv8L0QsirD8tV78eXJeC3TLA>
-    <xmx:RQ0pa-ZFtuJ6AReng7A-NHNYdUuEmN1WAfIA30XLqoaguKP5bJVVZQ>
-    <xmx:RQ0pa3zl2oD5W8nIbmbuLcCj-pcL1Um_-oqmFobkDVi1m4hWG__97A>
-    <xmx:RQ0paxrdel7oFZLcA5mMOfmddUgODRfnG3BU4gxqp3W68xdBCShMQWT7>
+Message-Instance: m=1; h=sha256:VVNEwQd2nJubS2G7ypGbHk9dNg63nN5h5EBOxFWTKQ0=:7LGJTUjQCo85Iak9xDimkS6r6nG7d+UTBeuh6EB/AeA=;
+X-ME-Sender: <xms:Rw0pa2MKTvTz9otG40B-vr9aS-9cto9XT0TcWHJLEYQ8UU7bg-MJuQ>
+    <xme:Rw0pa0BZPB4e2ueNL8dMyo9H5f7eBPZ3QedXd0lo2Ko4W60EdAWEch7P1x3-xgFNA
+    Xyu3DwWQF5l8hfYWMrdmaUn7wtxT9lUMTCinRn3URjlV3DF2B_2mw>
+X-ME-Received: <xmr:Rw0pazc-bnLC3pkkOzffdby55SD2OorkW1zkyyWtd4bzQMid8VTjS2bq6iG7No2MgPsFL2JaoDg7C7lFb9DQHe1nenjjY-SFiQ>
+X-ME-Proxy-Cause: dmFkZTGXS0G5+Qz9bSqWk2lTVau5S9IWMobXqfWGoPyRpxWeGWwHZACpxxdvlxPCc1AZ7i
+    AA+g1W1sVnZrg2tWHCW4ckC6oTCIiefV4OFocPSnt5jk5LgpdzWzXqxqcHjk4XZ83b841P
+    pPhzuNLw92odR0YTtOO0MotyzEUno/32B9x8KpRQX5c/0Onkcp9v7DrpEIdmLWZ9yTLC2v
+    4O/YlflyPKOciWyDeVKZBg5N9DObRBeV+cOGLnWcnnyPvV3JO7FPclPsxxmEIMNPZq8cjE
+    EYg0c3QMgJPJrt0XPcvC+6H0eZXl4vi8o0TMGeuEjvO+K3gTNuocI991N+Ph25Ti5a/pEh
+    Qt/ZQ4BaVXKKleoP88rf7Wo177ulOg1iOfnSlRhiFpgFHO+jouBdJZxalG5qBUOFZP1qbE
+    589/ZIWFoJwIvQEXUPAf7ktiZR8UB/kSmz+uW0jWmlU+Wzwj0mGs9HT92NNlDIQmZoaRPh
+    WfdzX0ioLy5RGRxxG5GhpsOsF7++PVStBYlWNxTjHcxMCBzzY9Os6l6CraUDEXkFjKn7wz
+    6SS5nwLtUoDCKnmzRDaORu4JFM8l+7Xa1MJK2B1/A4xb89zFU8YACJ5oxLp7TS93rva9Fy
+    eNlYVz4DKKj7WTJqvD73qzcN+AqQBk4cQSfB+IuC/3BDDPcl5/meE2MXHVig
+X-ME-Proxy: <xmx:Rw0pazMFc0aas6LF8a3fgdYvhIjB1jQWFowIi8DtV5KRvClQcpRbZw>
+    <xmx:Rw0pazKX54IiyZCKSmrLx5_3Hj07lT4LpwlTzoiz2uE7eeWeFRJFDw>
+    <xmx:Rw0pazJKQm3ZXsXmsp3VgCTfUgmM-RuuHJge6s2seJ0QbT1Sd8s-FQ>
+    <xmx:Rw0pa97TvVhCibJKnqUD1Xh8rAfwoPTEUMSJXXI5VKtq4C6BE2tNyg>
+    <xmx:Rw0pa4AX8rb92kAWPC89rY0h27cPtF6jMVGstBOCnpOPI4DHA0GYLS0J>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 06:28:05 -0500 (EST)
+ 21 Dec 2026 06:28:07 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Taylor Blau <ttaylorr@openai.com>
-Cc: git@vger.kernel.org,  Jeff King <peff@peff.net>,  Patrick Steinhardt
- <ps@pks.im>,  Elijah Newren <newren@gmail.com>,  Jonathan Tan
- <jonathantanmy@fastmail.com>,  =?utf-8?Q?Ren=C3=A9?= Scharfe
- <l.s.r@web.de>,  Derrick
- Stolee <stolee@gmail.com>,  Ted Nyman <tnyman@openai.com>,  Daniel Reynaud
- <dreynaud@openai.com>,  Aaron Friel <friel@openai.com>
-Subject: Re: [PATCH v3 2/2] negotiator/skipping.c: parse parents before
- queueing
-In-Reply-To: <7365a2ab180bc4b534dac3b7515a398a987e8384.1793058562.git.ttaylorr@openai.com>
-	(Taylor Blau's message of "Mon, 26 Oct 2026 18:49:40 -0500")
-References: <dc3dfa3647c42da9170bf3289f4e8a4a8a55c8e2.1792441003.git.me@ttaylorr.com>
-	<cover.1793058562.git.ttaylorr@openai.com>
-	<7365a2ab180bc4b534dac3b7515a398a987e8384.1793058562.git.ttaylorr@openai.com>
-Date: Mon, 21 Dec 2026 20:28:03 +0900
-Message-ID: <xmqqjyl2dgak.fsf@gitster.g>
+To: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Siddharth Shrimali
+ <r.siddharth.shrimali@gmail.com>,  Christian Couder
+ <christian.couder@gmail.com>,  Patrick Steinhardt <ps@pks.im>,  Taylor
+ Blau <ttaylorr@openai.com>,  Ravi Mistry <rmistry@google.com>
+Subject: Re: [PATCH v2 0/7] repack: harden --drop-filtered and support
+ --filter=blob:none
+In-Reply-To: <pull.2352.v2.git.1797014251.gitgitgadget@gmail.com> (Ravi Mistry
+	via GitGitGadget's message of "Fri, 11 Dec 2026 18:37:24 +0000")
+References: <pull.2352.git.1796672422.gitgitgadget@gmail.com>
+	<pull.2352.v2.git.1797014251.gitgitgadget@gmail.com>
+Date: Mon, 21 Dec 2026 20:28:06 +0900
+Message-ID: <xmqqfqvqdgah.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -133,75 +130,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Taylor Blau <ttaylorr@openai.com> writes:
+"Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> The skipping negotiator sorts its queue by commit date, but callers
-> which push commits onto that queue, such as `push_parent()`, can add a
-> parent before parsing it. When an unparsed commit enters the queue, its
-> date is still zero, so old ref tips may sort ahead of it.
+> This series fixes several safety and usability issues in "git repack
+> --drop-filtered" and adds support for --filter=blob:none so partial clones
+> can evict previously fetched promisor blobs.
 >
-> For example, suppose a topic branch is one commit ahead of master.
-> Skipping offers the topic tip and skips master's tip. Master's parent
-> then waits behind old ref tips. With enough old refs, negotiation can
-> end before we offer that recent common ancestor.
+> Patches 1-3 make --drop-filtered safe against data loss and conflicting
+> options, Patches 4-5 make it usable in non-bare repositories while
+> preserving HEAD and checked-out files, and Patches 6-7 speed up pack
+> scanning and enable --filter=blob:none on top of that foundation:
 >
-> Parse commits in rev_list_push() before adding them to the queue, so
-> the queue uses their actual dates. If parsing fails, leave the commit
-> out of the queue. Move the parsing from get_rev() to the insertion
-> point, where the date is needed to order the queue.
+>  * Patch 1/7 stops filtering the non-promisor pack so locally created blobs
+>    matching the filter are not permanently deleted.
+>  * Patch 2/7 rejects repack options that conflict with --drop-filtered.
+>  * Patch 3/7 honors kept packs, --local, and preciousObjects consistently,
+>    and aborts if promisor pack iteration fails.
+>  * Patch 4/7 adds a read-only index loader flag so callers can inspect
+>    sparse indices without expanding them or modifying disk state.
+>  * Patch 5/7 checks all worktrees for in-progress operations, disables lazy
+>    fetches during pack and worktree inspection, and preserves HEAD and
+>    worktree index blobs instead of aborting.
+>  * Patch 6/7 iterates promisor packs in pack order, reading object types
+>    directly from pack entries and failing fast on iteration errors.
+>  * Patch 7/7 adds --filter=blob:none support and collects matching promisor
+>    blobs in a single pass.
+>
+> Combining --drop-filtered with --geometric repacks or automatic
+> git-maintenance runs is left for follow-up work.
 
-Nicely described.
+Overall the patches look good.  Let me mark the topic as ready for
+'next'.
 
-> diff --git a/negotiator/skipping.c b/negotiator/skipping.c
-> index db90fa77b53..a7c7b8d9e94 100644
-> --- a/negotiator/skipping.c
-> +++ b/negotiator/skipping.c
-> @@ -64,6 +64,10 @@ static int compare(const void *a_, const void *b_, void *data UNUSED)
->  static struct entry *rev_list_push(struct data *data, struct commit *commit, int mark)
->  {
->  	struct entry *entry;
-> +
-> +	if (repo_parse_commit(the_repository, commit))
-> +		return NULL;
-> +
->  	commit->object.flags |= mark | SEEN;
->  
->  	CALLOC_ARRAY(entry, 1);
-> @@ -125,7 +129,7 @@ static void mark_common(struct data *data, struct commit *seen_commit)
->   * entry has the correct flags and ttl.
->   *
->   * This function returns 1 if an entry was found or created, and 0 otherwise
-> - * (because the entry for this commit had already been popped).
-> + * (because the commit could not be parsed or its entry had already been popped).
->   */
->  static int push_parent(struct data *data, struct entry *entry,
->  		       struct commit *to_push)
-> @@ -152,6 +156,8 @@ static int push_parent(struct data *data, struct entry *entry,
->  		;
->  	} else {
->  		parent_entry = rev_list_push(data, to_push, 0);
-> +		if (!parent_entry)
-> +			return 0;
->  	}
->  
->  	if (entry->commit->object.flags & (COMMON | ADVERTISED)) {
-> @@ -194,7 +200,6 @@ static const struct object_id *get_rev(struct data *data)
->  		if (!(commit->object.flags & COMMON) && !entry->ttl)
->  			to_send = commit;
->  
-> -		repo_parse_commit(the_repository, commit);
->  		for (p = commit->parents; p; p = p->next)
->  			parent_pushed |= push_parent(data, entry, p->item);
->  
-
-By placing the repo_parse_commit() inside rev_list_push(), we ensure
-that parents are fully parsed so their actual commit dates are used for
-the priority queue sorting, rather than zero.
-
-By applying the same fix from the previous patch (setting SEEN only
-after a successful parse), we avoid the scenario raised in the v2 review
-where a missing parent shared by two tips would incorrectly appear as
-SEEN on the second encounter, triggering a BUG("missing parent in
-priority queue") inside push_parent().
-
-Looking good.
