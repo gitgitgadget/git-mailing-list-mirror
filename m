@@ -1,120 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832168;
-	b=tXfjrdB1iDG/6e8I5dQDICKODbtRDK+7siAYbZOxCFQg/q57qjQmbESTXH+AsSYQNVPe
-	 AFKwWxHcg0jGiL7YpsXosSnLkfMUWKU0+A+sAhDjlBzzRCGsU5FEyanaMDDmPWtpS5ISs
-	 6YwDSDix5bsVd6waOM7qdyHW6N0EotpFZqs7Z1qCdWlq2AwqiE6osZyLpcGdOGAoKe/Rq
-	 MJF6bQI5IHpaBd89LwsV3qUctLIz5ZZd+u39GbOAXwXd2/1rZ/Z5KtY2KTQbLWrHDFxxF
-	 EWqLor7NNngyovV1MXdWRPTKhoAiyZU+QMiqqHslj7paI6KBrmTh3bB9F/qhF4/36Gw==
+	t=1797838687;
+	b=EfTF9f1+VEoNPjvLUJv1Ad9qiOqwIhYsujMTC6Rbp7KAGqWppsHf0LOnJY41dMvDmzs7
+	 rsELRiNA4uLnvMkjAbNTzxGdswTM+Mu5r6o2VgTrL91GAJWWvaJhAb3j35umdeAwfHqNl
+	 tJEy98NAk/9p9HkdDTvHTjgzoaAXaOR5hpXNcovW/Ix0gG9Xix3wC9EhQ4nFshTuseNgz
+	 CFYqJ5bnNs0VNadR1oV6M2lHK4vulEt4HJSUKCmJgIXnls6Tbz3inj9DJ9vm5/tabPZga
+	 jexRYnjgkXc+UnCP+t9btao1a+g5BHOG0UydG0EEtQOOkRI38ndsswM3QdwSt5eOVIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838687;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=QeYVaUb7niXkjWTnr0cQmjBrBcQV/ShLekQvIwCnghE=;
-	b=Oy/5BOSPcHgAIgr1BDS08Ta66M2wHGObXimcYKQlYrZD2V7/wWM1JM+TOZIbQah2QAY2
-	 Ayx4U9WGTRgdecT5NU964JfqheTxbPF4vWw6EQB8G+t2XfWMwawfoMYsNFIu4CMDzWgWi
-	 9pE3wzFXoAWGI/mNdvWbiWJcrlZvYzv3MMDSxETBpjXcTW4oEqDD+QedaLICJJhPva8tI
-	 6KhBDntudxFAS4GDMjkFHgPj/FEgAfGv39eFKVO2+IqYG+H0qB95FvdlvDV+zPRHCfcDx
-	 pFNJkGYIcWi5Ux7KPvxd3WoQXB7AEPCd9T6xgdKxju7SGQxJHExQ5M6wpE3i6tMJgyg==
+	bh=ZGpd8EvS5XB4+QJaUBlnsXXzPsqFRs6n5uHSqVh71hg=;
+	b=nyihrZ9+Z0gjBTnTtsaS1Y01IP3QWkakJ9wjaT6m6cRU1pWp5rmApGoU2qLBjiEAgxCx
+	 s+OvPtowahrOtjhXAwxFgxelWKzw/c9qmny9nS/7rVx0PIXPkWFsBR9qYS9Y/kKTjqoBM
+	 GLzz0H+G2OH4vqryfGFQNJwGWf4l5AMgJ3ZMfGmjGUTAU8SVqQTPIPmOo1Z3B9WcGFQZl
+	 v8Yx41VQUXT1PWa+ZHkF2bjvlmWGmZ7EwxWj8iiRuEhEk7MTCW5tTg53QlysjkcpigO0r
+	 IA+IUNIvWVVOIdqwmSouBtGBj2WhtH7+4U4KUiPqvUdoddJRFd4gOAjj+fx8rq9wHxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MeU5Dz57;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=amsQoF5n;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=l3O5N6ff;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QQNsgp3d;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A6A606A31A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 05:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A6A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBE4606A31A
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 07:38:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBE4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MeU5Dz57;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=amsQoF5n
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 8F06F7A0115
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 00:49:26 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Mon, 21 Dec 2026 00:49:26 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=l3O5N6ff;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QQNsgp3d
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id D55BCEC04E9
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 02:38:05 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-05.internal (MEProxy); Mon, 21 Dec 2026 02:38:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797832166; x=1797918566; bh=QeYVaUb7ni
-	XkjWTnr0cQmjBrBcQV/ShLekQvIwCnghE=; b=MeU5Dz57mxaXNxZ2k/8rkou8ow
-	5wgP1WCF/UKhy8L0WbM+q+LwgYSOAgFiwinrRvETfDvGpeXeZotQmmIa+ZPZBCmP
-	vuGUnvGCBK1tAG2umY6RKRCMk1W7q/NlNV44B4h+w8/kQVZ/GjZpEx+o1g7VzCp2
-	QW3arcgfOo1dT4m7C9JJxfPrChYKiJniBgMcGGTIMvpO6zlAptZtLkF0aUS8+HVK
-	/NAscBh+ENpmjFR6vX7oB2rZJhjn4U21WCUY6ah/lTIELOnVVOxNaM+DdWqh8tBj
-	iBtY/6qhKNuGnaT4dgh1K2eFWelV+0U5XuKHkjIaVkyjHlM96I8j+8VFenvg==
+	:subject:to:to; s=fm3; t=1797838685; x=1797925085; bh=ZGpd8EvS5X
+	B4+QJaUBlnsXXzPsqFRs6n5uHSqVh71hg=; b=l3O5N6ffgveu31AYDUDzU+xHLK
+	LG+/9WVwMJdePaUujI8q944jTU9MvHKQMQ5w7dY8ZzqNJgXVR9SJ4IYldA5CeqN5
+	ePHsglCw+/ag0rW9vG+LvAg4ZumuxuoUytCKfwi/Ws9cAzNnoRSkVqM06Rze+gyS
+	9Tdrt0fsK3VURHPdwCWweWBAnOnntlEo98uSbrTWETHhfYeae7G/mctONOQSNHYG
+	GtuZL7FQYQT3e04NFXSr3FVV5t59pCyIxWVKk1MRtOkrBw/eNqtMAsrj/r55hrKd
+	3k8qhZ2cCM3Oz045p+sBYiXsl+T6Iq2zKS6p9mBvv9/OmsOh97OJwcQXvBMQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797832166; x=1797918566; bh=QeYVaUb7niXkjWTnr0cQmjBrBcQV/ShLekQ
-	vIwCnghE=; b=amsQoF5nw3QaixkaQDskKxLk6MMwJPiYmIHFJNENPoOaP0xtq0B
-	sdqpZH/GShdT1XHde7J+swzVmE6HZGkV5DJdZvXKtMZUJ3eYzot3t2Y29uCOfgMu
-	PduUtkyeTzukWgO9ikBJ9h2aG8g8+viNHII9+sF+5lcYxfuK/DdFvTwZMQW8nbva
-	oR5TKm2vyXsLOk4IF2AzqP1Nc2rcGUMs9ONh1vyxrCoQEJ/pnA0I+HFGXN8ZRPnT
-	7OBTPWBcM5fmfssiJzW79SOniF3DGkuFMsTblzSteudnmCCSgdCzr7q/M4PW8sM+
-	0K55CCXgAQmomvI469HsARuzHU3uF4h5+lg==
+	1797838685; x=1797925085; bh=ZGpd8EvS5XB4+QJaUBlnsXXzPsqFRs6n5uH
+	SqVh71hg=; b=QQNsgp3dFSj9CaEUQAmdGSR3dBvzvC5n2yVBU5EN4/ldG+iAp55
+	Uh4eQWu13e550nxGwBUmRVHfknZFTLCdot0Ad3y+a1gZ5qrICy5IcV+ZhkCyznVd
+	2P8H03DzgGMge4hYQOvUChk7F0gBjUlaE7iz38ZyAdXYkxLk1MELhEK5iWG+4w7j
+	dfiGX5ZtQC4Iv+L4TwPryQzAUv5tdIer53nnDwsBP5oC0d4Hin/pi3lF55K8S9aL
+	CBec2aL/03ziCPPhWPDkRMPeFooDdFcm14Ik+8epRhl3Gn8aABiSE5djHX+ziQPj
+	jus5CtmpAiKgK7grBf4LU7bV+znHUG3UBeg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797832166; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797838685; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:oZUMxliavkI2pjvqa8lZe4JXlH6D/xiUPJ9+Nj4fubfCce+
-	1rmj/y8eJSXwlT/Rg3Rl2kLPEzxQbZShF9FS33HYClSdJVdOkn0VPlZz1JBWejN9
-	UoOuqOCAkQ/JMObfg++hsdwKbz/cAWxNIlJkqckMKIPSideAEpg7DmM0hw5sjgdf
-	NUZUaRyZvtnU02JXx0brz0HU9YazbNE0j7RnGLcXOEYHS/Z/QmdQcWwDqBgFIemA
-	nuIML+fV7AIf+UKy1EfeY/yvQiKhtlLnthjxCZE2JoA3hcm/2tsqK+n0dcPxSAuJ
-	UlpFbYiNlhRkgTq4kmLJcUD7nNwraRyObesV9Og==;
+	s=fm3:rsa-sha256:EfI2C7FuPgC5KjPf8NnwtlUWBPfjFlzMrUGUeXyGqJUheBW
+	wNLAYovjPDOm1TAaQtmjkGq9IRUMRpl5aABpD+ZfLXUyBE9CgdGJWnYfbdFrGkxO
+	dGDVauZijhPd/WjklPHwzzx+R1kisk8g2gVCGI/TeqwvXqztlfD5Z0xS1DED+LX5
+	ukKrQiUKs0D3mDDzqKkz+VGrVDn9wcptsDTCSj3rZnEYVeaINz2WKZD5i0sWtTs+
+	FY/QY1cFBH35V/tQ0yW+on4hVYxQCtCGhuOQD8nEdaNEaed6SDfkZMJeefaWQX25
+	X+lIZ5xpduttCOqo3qoS4GeDu+7zuyorwE278pA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:jCV36fJ4FSbLJf3XGyoBOoC5mq9R21POCzF1PSZ63Zg=:hr5y6qGPG1/1I6xMyjO8wlzxegaGLfrBtaB+eO0rhGU=;
-X-ME-Sender: <xms:5b0oa9xX-i0oxgieolQih4ZePDkMTlIb0r39roHPGsZ-IyuB2gRGaA>
-    <xme:5b0oa-w6-MpS6096BathIvGWrIGQB-oju8itsHURor74xNWzYajv8uk0kSRUEgAZ4
-    v2XLErerTW2RC9p1-w2VLQ0m_AFZ43R3MyOUyLVbFli-rxx6jt-Crg>
-X-ME-Received: <xmr:5b0oa3bbRp-UWEP7iLbb49emUS4gY79YRk7AUFuwZEwL7AL7_1M4Uu9QX9yGuV_M32i4sXe7s280UAeU6TQ8s9AmaG0M8nVviA>
-X-ME-Proxy-Cause: dmFkZTFc00TbCGha6tI0flBlyzDRVdvy/f6FyoTB9winPFKR516B3RLrA2Er7YflVg32ZD
-    82aoM9iI7XQbJfii14apoL1bAi8bRzcVnIWXa15QVChSoc58UOZKyPBRYAwwkx+SGEnCfS
-    X5oYuskw6YBAQV4VJ/GPTd1dj0LJLn0Xqndj6RwYnbLnvvNPaduiuXIH3VH93UBE2a7EnF
-    NS7joRR/aNPox+HJ6gG8CLil/OPOLJ3+iwLZDBeYY2ZbpIwCX9e2Gj34cJhyEXqny2NQKT
-    +Up6wJHrppC+gcBc8VUATD+TBvOPVd6DqauRD04zBzxB521KRg132C/lAqMZ+QrnV9RqD1
-    eaPaaKsTm8mrb/OxcXiWuGFxEdRhAvPcoP/FS3nlZLTAEQilymI5cSjSFz4qnQ14WYJIBe
-    8kgDnDAWsrN7m9NEeyux57O0ABgz/hwcYM6VURKEzDV6xe8i5iDjrbSRZrJ8qMIRSUQjTs
-    bIyRh1DT3VWy2sv54f7V/sdzQEb1/oyk+XgaKwJ49QMjRu9zr2HlWEMfzKKQb7ibA2SL2j
-    tbcrWCPByqdiJfbsHkgf6z+3KWJJpWEld2/J0wjeRQ4zdV5V88fPRL8xyjROrwNKPdOj2k
-    vx9gW+l3oDHTK/xZHE7ssyNU9tawt8X/GGHpcDTYHP03s8MnaVTok4kr0dPw
-X-ME-Proxy: <xmx:5b0oa_XOGyN71NdNRhC3NHcgqtCtO22PmwAW3oub_VibQH0FIh2JPw>
-    <xmx:5b0oa1iE3ITvhzfYdGWcBSS8Rn0CnXRvyzwFo61PVCVYgDZCKUIQzQ>
-    <xmx:5b0oa9uqXPmKakopb64X_bMMcfs3YYheZpv7Uqz0ZFZur_5-QudElA>
-    <xmx:5b0oa-7bnCInSw620QwNo3UHoSKhI4OIiJ2IFtrpBZ7z8gu55hf3sQ>
-    <xmx:5r0oa-kXM3VvdLCMP3wI0bDTg4zqjPeUWyHJvfFnKXUo3JSVO-tCyjHy>
+Message-Instance: m=1; h=sha256:HBYTISE3nBAl4pSpiXsSjK9sr3zvQwaz3uLZ6LBsM0U=:OnS4OStob5/JQUyiX7FTWE/i/lcqMfxBvnGP1tkRPoQ=;
+X-ME-Sender: <xms:Xdcoa_IJ_d5uaPSEJPJ0Ol6oOOQhl7dPoXcSrLHt4OYgXyDvmxtbYg>
+    <xme:XdcoayOjLd7dRYwoBa7HipEqF2-UxEjPuzxiFizvl8j78NBui9WmDPiyyR5EKCQVP
+    nKpyc7P3sOIEI5jwr8US5A__BuPhsIgTp434EEyY-Qt3WjXJG7cdZA>
+X-ME-Received: <xmr:Xdcoa96l0OvTp9ZctTZtdTQpnPc8grCgOc61F4Y3Yd6WqvRiYw1pAhCbnXh1oji-gcyAviQx_9WDfJx0mSMd6zfLUDqpmo1lKQ>
+X-ME-Proxy-Cause: dmFkZTE+0XBC/X464vLN1dlO6syLHdNCeh//cSI6LOG/SLy/X8wHR1kJeyjiKLM5iOK0ta
+    qfZFGd0sfn48VvkrSRFxcdBBH3C7qi2bYFjc9ieTv9P8rui5roIbJVVgSTyT/MGh7N06S6
+    HNQSeyVc6w7Nwcprxy/k6d/MrxDu5TdULeAGxlcKB5ShRnx4IZY32TBuP0Cy5TFqp+wxyO
+    ghJ0uEOtzw0B2CZWE8tn6kUbC9Nt6jkIFbBy2A94Ua5RPIKW5di3r0o1DVTB9DL01QJQXW
+    RqSzfWHx1+jgD5TYlXxBXjphYxxpN1GHcppATPxxj4foHypiz2NF1XC5df6HnWDXz66qj6
+    Y12cpMmddklGtY9s68RH1g6Jb7gUr1Y6zn1EjIHjeDBJU4H3R54LIvmdFOsMIvl2VvXDye
+    9FvM0PkX5jyeijPBLZ5oRoho0UW31TTxkWWA/SKFMtvxs8XgnIcE7rqc6g+Nahxv4Ln/GN
+    tmvy0rv2OI2fdUctogGqH/ZLfTWddB6uBfwe47Ns94gKGpNj5i4qQ/eRtRDPkkxStrO492
+    7+Cr+OPX0HUEpEKH+wbHD+wqZSb//APnJMxNt8/gEUB7CELkS8p5DBdIckOIXC8LYqZTK6
+    K31rG0WbdnDCm5xpHQmL+25F3J7gBNc1O8Wa1y1X14VNg60AWXbciAQQHCeg
+X-ME-Proxy: <xmx:Xdcoa04xbb78wjz5VCNJTidvIRJo6eo33zZ0G_-6nIcDPFMS17cl9g>
+    <xmx:Xdcoa7Gg8G4zmppu4qGCtBXKJ-gmOCRPyhVSR7fTlJAee9sGs6FFeQ>
+    <xmx:Xdcoa0Vvt-5bPb_UNlQJgoDAxcXN9O__gSmZLYr8VmRS-yahEGQr6Q>
+    <xmx:Xdcoa_WucV4Y04JMhojNUI3QuJuEOPbVifrC-GJTR02J3DeL2aA0ig>
+    <xmx:Xdcoa1PhsCc8QOcTWeBjODhsmT3cS3qrw2wSEuVUzTiVuqRYopdUDJfJ>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 00:49:25 -0500 (EST)
+ 21 Dec 2026 02:38:05 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Tanga Joris <tangajoris@gmail.com>
-Cc: git@vger.kernel.org,  phillip.wood@dunelm.org.uk,
-  siddharthasthana31@gmail.com
-Subject: Re: [PATCH] apply: also check a "diff --git " line of exactly 11 bytes
-In-Reply-To: <20261220021916.1602688-1-tangajoris@gmail.com> (Tanga Joris's
-	message of "Sun, 20 Dec 2026 05:19:16 +0300")
-References: <CAKrRMNo39+LZu1KajF1TUSfd1USdmYU8+BjhpuBhCw=zWgTfSQ@mail.gmail.com>
-	<20261220021916.1602688-1-tangajoris@gmail.com>
-Date: Mon, 21 Dec 2026 14:49:23 +0900
-Message-ID: <xmqqo6afi3oc.fsf@gitster.g>
+To: "Sam Reis via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,
+  Derrick Stolee <stolee@gmail.com>,
+  Jonathan Tan <jonathantanmy@fastmail.com>,
+  Jeff King <peff@peff.net>,
+  Sam Reis <sam@sam.dev>,  Sam Reis <sam@enroute.sh>
+Subject: Re: [PATCH] upload-pack: acknowledge a wait-for-done request
+ without haves
+In-Reply-To: <pull.2375.git.1797609123818.gitgitgadget@gmail.com> (Sam Reis
+	via GitGitGadget's message of "Fri, 18 Dec 2026 15:52:03 +0000")
+References: <pull.2375.git.1797609123818.gitgitgadget@gmail.com>
+Date: Mon, 21 Dec 2026 16:38:03 +0900
+Message-ID: <xmqqcxqvf5ic.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,72 +130,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Tanga Joris <tangajoris@gmail.com> writes:
+"Sam Reis via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> 1406cb9253 (apply: reject a "diff --git" line at the end of the input,
-> 2026-12-02) only compares lines longer than 11 bytes with "diff --git ".
-> But memcmp() reads 11 bytes, so a line of exactly 11 bytes is already
-> within bounds. Such a line, "diff --git " without a newline at the end
-> of the input, is still skipped, and the patches before it apply without
-> an error.
+> From: Sam Reis <sam@enroute.sh>
 >
-> Compare lines of 11 bytes too. Then this line is rejected, because
-> parse_git_diff_header() finds no file name in it.
+> "git fetch --negotiate-only", which "git push" runs when
+> push.negotiate is set, sends "wait-for-done" in every round and
+> expects an "acknowledgments" section in reply. When the negotiator
+> runs out of commits to offer, its last round carries no "have"
+> lines. This happens, for example, when none of the negotiation tips
+> share history with the server.
+
+Hmph.  In fetch-pack.c:negotiate_using_fetch(), when add_haves() gets
+NULL from negotiator->next() on the final round, it sets last_iteration
+to 1 and still sends a "fetch" request carrying "wait-for-done" and zero
+"have" lines, then expects an "acknowledgments" section from the server.
+
+
+
+
+> upload_pack_v2() decides what to send by whether it saw any "have"
+> lines, and goes straight to the packfile when it saw none. For that
+> last round, the client then dies with:
 >
-> Reported-by: Junio C Hamano <gitster@pobox.com>
-> Signed-off-by: Tanga Joris <tangajoris@gmail.com>
+>     fatal: expected 'acknowledgments', received 'packfile'
+>
+> and "git push" prints "push negotiation failed; proceeding anyway
+> with push". This has been the case since "wait-for-done" was
+> introduced in 9c1e657a8f (fetch: teach independent negotiation (no
+> packfile), 2021-05-04).
+>
+> gitprotocol-v2 says that with "wait-for-done" the server waits for
+> the client to say "done" before sending the packfile. Acknowledge a
+> "wait-for-done" request even when it has no "have" lines. Without
+> "done", the client gets "NAK" and a flush instead of a pack.
+>
+> Only negotiate-only fetches send "wait-for-done", so other fetches
+> are unaffected.
+>
+> Signed-off-by: Sam Reis <sam@enroute.sh>
 > ---
-> Junio pointed this out in his review of the previous patch:
-> https://lore.kernel.org/git/xmqq5wx6f1ry.fsf@gitster.g/
+>     upload-pack: acknowledge a wait-for-done request without haves
 >
->  apply.c                    |  2 +-
->  t/t4133-apply-filenames.sh | 19 +++++++++++++++++++
+> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2375%2Fsrijs%2Ffix%2Fwait-for-done-without-haves-v1
+> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2375/srijs/fix/wait-for-done-without-haves-v1
+> Pull-Request: https://github.com/gitgitgadget/git/pull/2375
+>
+>  t/t5702-protocol-v2.sh | 16 ++++++++++++++++
+>  upload-pack.c          |  5 ++++-
 >  2 files changed, 20 insertions(+), 1 deletion(-)
 >
-> diff --git a/apply.c b/apply.c
-> index 627f2fcebe..fda336cc94 100644
-> --- a/apply.c
-> +++ b/apply.c
-> @@ -1659,7 +1659,7 @@ static int find_header(struct apply_state *state,
->  		 * Git patch? It might not have a real patch, just a rename
->  		 * or mode change, so we handle that specially
->  		 */
-> -		if (len > 11 && !memcmp("diff --git ", line, 11)) {
-> +		if (len >= 11 && !memcmp("diff --git ", line, 11)) {
->  			int linenr = state->linenr;
->  			int git_hdr_len = parse_git_diff_header(&state->root,
->  								state->patch_input_file,
-
-Sounds about right ;-)
-
-> diff --git a/t/t4133-apply-filenames.sh b/t/t4133-apply-filenames.sh
-> index 43d67f2108..a9cb75953c 100755
-> --- a/t/t4133-apply-filenames.sh
-> +++ b/t/t4133-apply-filenames.sh
-> @@ -188,6 +188,25 @@ test_expect_success 'reject a patch with only a "diff --git" line' '
->  	reject_empty_git_header only_header.diff 1
+> diff --git a/t/t5702-protocol-v2.sh b/t/t5702-protocol-v2.sh
+> index e5e73eb407..c24b19d6ca 100755
+> --- a/t/t5702-protocol-v2.sh
+> +++ b/t/t5702-protocol-v2.sh
+> @@ -912,6 +912,22 @@ test_expect_success 'file:// --negotiate-only' '
+>  	test_grep "$COMMON" out
 >  '
 >  
-> +test_expect_success 'reject "diff --git " without a newline at the end of the patch' '
-> +	test_when_finished "rm -f g" &&
-> +	echo 1 >g &&
-> +	cat >no_newline.diff <<-\EOF &&
-> +	diff --git a/g b/g
-> +	index d00491f..0cfbf08 100644
-> +	--- a/g
-> +	+++ b/g
-> +	@@ -1 +1 @@
-> +	-1
-> +	+2
-> +	EOF
-> +	printf "diff --git " >>no_newline.diff &&
-> +	test_must_fail git apply no_newline.diff 2>err &&
-> +	test_grep "lacks filename information" err &&
-> +	echo 1 >expect &&
-> +	test_cmp expect g
+> +test_expect_success 'file:// --negotiate-only with no common commits' '
+> +	SERVER="server" &&
+> +	URI="file://$(pwd)/server" &&
+> +
+> +	setup_negotiate_only "$SERVER" "$URI" &&
+> +	git -C client switch --orphan lone &&
+> +	test_commit -C client unrelated &&
+> +
+> +	git -c protocol.version=2 -C client fetch \
+> +		--no-tags \
+> +		--negotiate-only \
+> +		--negotiation-restrict=$(git -C client rev-parse HEAD) \
+> +		origin >out &&
+> +	test_must_be_empty out
 > +'
 > +
+>  test_expect_success 'file:// --negotiate-only with protocol v0' '
+>  	SERVER="server" &&
+>  	URI="file://$(pwd)/server" &&
+> diff --git a/upload-pack.c b/upload-pack.c
+> index 11a8073f11..6f0a7e301e 100644
+> --- a/upload-pack.c
+> +++ b/upload-pack.c
+> @@ -1816,9 +1816,12 @@ int upload_pack_v2(struct repository *r, struct packet_reader *request)
+>  				 * they didn't want anything.
+>  				 */
+>  				state = UPLOAD_DONE;
+> -			} else if (data.seen_haves) {
+> +			} else if (data.seen_haves || data.wait_for_done) {
+>  				/*
+>  				 * Request had 'have' lines, so lets ACK them.
+> +				 * With "wait-for-done", acknowledge even an
+> +				 * empty list: the client may have run out of
+> +				 * 'have's, and expects no pack before "done".
+>  				 */
 
-And the test seems to do the right thing.
+Keeping "Request had 'have' lines, so lets ACK them." verbatim reads
+oddly now that this branch also handles requests without 'have' lines,
+no?
 
-Thanks.
+>  				state = UPLOAD_SEND_ACKS;
+>  			} else {
+
+When a "wait-for-done" request carried neither 'want's nor 'have's, it
+bypassed the initial UPLOAD_DONE guard (because '.wait_for_done' was
+set), skipped UPLOAD_SEND_ACKS (because '.seen_haves' was 0), and fell
+through into UPLOAD_SEND_PACK to send a "packfile" section.  Routing it
+to UPLOAD_SEND_ACKS handles both "wait-for-done" cases cleanly.
+
+In upload-pack.c:process_haves_and_send_acks() and send_acks():
+
+    if (data->done) {
+            ret = 1;
+    } else if (send_acks(data, &data->have_obj)) {
+            packet_writer_delim(&data->writer);
+            ret = 1;
+    } else {
+            packet_writer_flush(&data->writer);
+            ret = 0;
+    }
+
+When '.done' is 0 and '.have_obj' is empty, send_acks() emits
+"acknowledgments\n" followed by "NAK\n", skips the "ready" check because
+'.wait_for_done' is set, and returns 0.  process_haves_and_send_acks()
+then writes a flush packet and returns 0, transitioning upload_pack_v2()
+to UPLOAD_DONE with no packfile sent.  If a client instead sends
+"wait-for-done" together with "done" and no 'have's, '.done' is checked
+first, so process_haves_and_send_acks() omits the "acknowledgments"
+section and transitions directly to UPLOAD_SEND_PACK as specified by
+gitprotocol-v2.
+
+Tricky but looks correct.
