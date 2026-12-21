@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874958;
-	b=TdaM/uQWr/RR11wL/mf3a7B0/ScuW2Zt9t/9NrcCTxeI6lRbLCzgjwhLDT+Pah1mDU9X
-	 m8pKHdxreJ0U6ElKOspiZwo3pz3FQefQcOjXtnsTJ7v+LYbPyXCek36CrVph6rN2za6V0
-	 GU/y+sxTgNWrpdNUUaLblN55YyBr7GmPQ2myI3cja5DOdmbvSTi7lgrExG60l0XpaLiyf
-	 wcVm/LjEskPvR/JXKWrZNu3GX06QgDmCOvPDF2NxOGB0wRCvX5pE2DuMBJMl9ahUvQP1u
-	 Yo4r71m2CGPpLNjb4ATY8W8OzkKV8V66T/X4bx9bbDshNuVTUvivDaOkO4TPWZ2Cr5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874958;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=yyfSxEA9mPPD2zkN2oWDLKHthyLULOBp4dxahmQ6JoY=;
-	b=p4X1p8E7wKNsA0flV9sSClEex23UpMZ+pSpnpVr2oANoTbsfJnCw4QyorFJYDUzcnlHO
-	 CWsMh6V9KM4n49txVhHngpmamsKdl+DtLXaXe6deHLJ+IWFiH5QGGu1cVkevkoojrRumV
-	 js5f6V9QqxFPD3WazURtCvohitNDRO13odLOUTuHlwpLRav/2ECTqnxo2bbEFB75PU6Qt
-	 Txv/imSi3/HnoD5OqKaba3YtpQuPDmJdXyh3UyUlIPOsVuy5n6T5/me5koerSlgIEi9zf
-	 MJrGXQCB6Gy1pEXxyvyOmWCd0uIum6/oGSygSY+vBXb05k6iYpehJDUIuD61Rf4pT6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=PH6OQeqT;
-	arc=none smtp.remote-ip=212.27.42.2
-Received: from smtp2-g21.free.fr (smtp2-g21.free.fr [212.27.42.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875900;
+	b=2wN9bjxT11TcZCwKaP+omYCqJTuVRpXazVm1CFOo10VI9xm+w9W4IqcZdjx1zLhWvu+d
+	 kKSHPDdGgpmcEWAa8vz5SPi1+E3c4MhxJANeqerHRT7djVw801fF5vqGLD52pNfdQz2qH
+	 JWRQWdOttotrQIHjHmSe4aJhakIRpjjRCE0FZdTtkaeM2VnSNMtFno37U7674Mjv0wGZ7
+	 LHCNNLmW0zelNLj0oU0R3q2pDfLbuXuns4DlCsECkyA46jmRJ0wzQjuSCkL7I0FkV766a
+	 1/GidfpzVdYI+Iw0yZRZK77mPKDtUvD3ReYDVg43E38UqfCmgLfaUvwBkPfhqhctkpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=TLNjiOsOzIaq+lSbvnllsjNu/uchqtS6KfwrkWi500s=;
+	b=N33bPN2h3DcknFLVB5iQih+hclNMtzcttQbIhtoxrAoqoyhw71TiCheklFYMIEgTghrB
+	 53lagw9hd3J7ZNFIMcek/8v7fG6Mw1RKO7cAxWdvHUjc302YcosjShTn4WrYvOsiFh6Hk
+	 54GZ0Hc79ev4klf9eNuETN2exG3YXYnO/7u90gFjh8v6sjVpdrrGvAvMQHHBcheDNuj8Q
+	 eLUWQf9/JEI/bNsCZhjJAnR+jjPbrZ5EwMZtgg1lvi1ymV8zrSycmRILtO6Ty3JTRP0jj
+	 FqKENK/7G8qoer94f001mdwJLeOPMCOhvSnB7bJcTpScygW43mR3h0I2zB6mhVQrVYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m/G8DcCO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A382661673DE
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A382661673DE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78E0606A692
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 17:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A78E0606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=PH6OQeqT
-Received: from piment-oiseau.localnet (unknown [IPv6:2a01:e0a:1169:f360:6ebe:9fef:71c6:8f8])
-	(Authenticated sender: jn.avila@free.fr)
-	by smtp2-g21.free.fr (Postfix) with ESMTPSA id F14D82003D0;
-	Mon, 21 Dec 2026 18:42:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797874950;
-	bh=ueswUnFHI/31EA1URxV9niml5wxgNp8WQMmuNsMSmkY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PH6OQeqT/8P2YtA2v1ypjOv8ecZnMHiimYcuJW2qwu2NYwk7Uy3FpprtKjLWAnutS
-	 3nRhd7lOj34N/b+jMCZSU7XYWgDJAieLk5L6NZqaq549+ma8sKBH7w6WZRJhjE2BH2
-	 7y2QPA+JCPd981lsJc2oCOcsC47/4VnLo9XF5GnW4FY4Li8zMiAAro9n44jkGEP05H
-	 ESqo2BvY7bOTbvpLxyajaf4BVdSN480fMagwPVNqLoiMGf4uNnrVanVYzegJaEPiCQ
-	 Oz4Lf38kUtkmQw1H8pgzE1HowA4eSfGDVCVPLR/P8ZYPhY4pQHrG8pDS+lDg3gJ4zj
-	 ETyHW+3EvMFVg==
-From: =?UTF-8?B?SmVhbi1Ob8OrbA==?= AVILA <jn.avila@free.fr>
-To:
- =?UTF-8?B?SmVhbi1Ob8OrbA==?= Avila via GitGitGadget <gitgitgadget@gmail.com>,
- Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] doc: apply synopsis style conversion with git-svn
-Date: Mon, 21 Dec 2026 18:42:27 +0100
-Message-ID: <eNhckd8RRiWJY17oZn0R4Q@free.fr>
-In-Reply-To: <xmqqa4lzqsv8.fsf@gitster.g>
-References:
- <pull.2324.git.1795556940.gitgitgadget@gmail.com>
- <d0895f9f4c05c9a0efbbd2686f4600b65004ed9c.1797801887.git.gitgitgadget@gmail.com>
- <xmqqa4lzqsv8.fsf@gitster.g>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m/G8DcCO
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-55650fe1f0dso2763750b6e.2
+        for <git@vger.kernel.org>; Mon, 21 Dec 2026 09:58:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797875898; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S2p5bkZk7OKPIT8cRApZf+ERpoxBMD6UZfWS4xx4foTSPzl/Tt/hPU2+bFFD/Q6vtM
+         XNFEXaU1xxpaOBSsCRWn55zd9uYgYQ3WMy3gRdG1D9lJG7FuLGThJ5o4KwKwiDBBdxj0
+         XxHPsgSPCJXtzyiA67vpcLZWQk3ov4xrU2RleVg0MOv5FPmUThMfpfIhESn8bX69Nr80
+         WhYM8UOFd3obJQ781sdnqcwUv51R7BZDKdcvxHEfgEprw8hyLuGPESkbC7gXiQLo7dtL
+         WcA6lUVNMB07ilZXLNdq/tMeYeKx9zECosLMo6oDpH4iiVAz3Jr+iJSLJRmOPSsH9R1/
+         mg3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TLNjiOsOzIaq+lSbvnllsjNu/uchqtS6KfwrkWi500s=;
+        fh=h9Y5/k+vfmNDV+e9u5AtGlOHsxkojnNQ/AMMDDaV+NQ=;
+        b=o290mjvpn7VheOFwsq/KLcqBoNPomvWixHnOGfPxsgWjQnxxXJYC47WKBZrzrymN6+
+         Yv1S9VCCDbxSg5Hu+uMqfu+Q4HeLjxT7u5aM/TVfJENElWhvg/U7AijSQpDFdxe7VUBL
+         yPUS+FUsJPw2RB5H98MRNvrGCfxNgH1dHvmylmdkAqZo16tlMqKrlJPqVZXHYmMwu3Az
+         iApPp0WAR1oF/2t+iWHQZ6ItTDyPYqGw69om4dmzIRasOKN5vLn1Zt/79dJOqZvU9Vpr
+         6qlLGTl4/S9XVUJr40aQuotv/xbxptB8Fc8G+jp/6kAsZLeQLXjuoEU7UD5FV8gLTknM
+         wWVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797875898; x=1798480698; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TLNjiOsOzIaq+lSbvnllsjNu/uchqtS6KfwrkWi500s=;
+        b=m/G8DcCOvjE8AOFE7CytRoUzsE1L3QirnaB6mQb2EjhnvB+dyDl9AM9kus/lJWXOiA
+         vamwTAR7SSjFFRm6jqDOk8fyQFrJi8EXYm5Dqj1xKc0XwtSMKQafoxhlejZQ/dgVcLej
+         Ktjx6IHiPy40inB7Wng/2nVCstwqXja2tKjxuZY049vp+BWBMyLiOV0XZIvG9Nz5RU40
+         OSMOfFSLFXixNHpYmSzMEJtmZKfMgoTcU6jpfkAZSVJ0eeZCvJhY4Rol4CXpl4t0De9b
+         o+7v+jhh2yaUCkx9IjMGl8CsqM5uZ/PS1lF12NsjUnpCz2bVZHsSHglXaGjaGfcgcAsi
+         BOyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797875898; x=1798480698;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TLNjiOsOzIaq+lSbvnllsjNu/uchqtS6KfwrkWi500s=;
+        b=pejXdorxtyx12DdoU4cmR+trNLeXJU2Rlr6eETLL81/Q8kI9+J/r0QZ4sF5Oxgt0QA
+         LFEHhJcO/I7MsrCj3gqfQAXayoP0fIbTNtrxgZ8AysPti/Qo/qzHJ4gn0RJWp/Fd9J25
+         zyRWoKMgyQNWLRibTq5DB0wS9VWwBrNmNE32Mt2lJLt4ZO30Bw6R+xELOswPidUqZhlf
+         43NSfXZxU5QiiCSenzRaJKi8LNMn3Rn1sB8twScdkRiZ2+IR/JjsbutSLiHkh+9mzSYX
+         DCepP2JkemkrbcM9q/++2VbfnuG615GJBAzymdXoDyyVtOj13IDm6dwlvHpP4ZyiExd3
+         XVHg==
+X-Gm-Message-State: AB4q+uFIVbPE2G+SOep83nGDi1KouhzDYD7T+e3UbHex8EblYbmsN1Hj
+	GUQgcV3eM5rVhgiUq4wH5U4rHk+YJX/CgPxyTHQJHbALoGvoMqREbKH31h9NVcl2nbbfUIrASLr
+	5UfUiqhYsZmTFZsgEwsjJ8K8WtPXg/IR5Mg==
+X-Gm-Gg: AZFdTZc2/hIOLdeG9iVoKR4LIiygO87BxCYwLkLj6S4QbU7pFFEYmfpfmRO/3yBPttg
+	j6m+B9tlOQ6OZ89aBAdlzuCSIFXolW3MTczcQPTpk798iIx39vrWN71mxzk+MYmWpCCR2HwaLTz
+	P7IrC4i6D034YkWZFr+5g/kfG5XvojxYM+/u+dR+CSzACTetejsIbfjBT1EjfZOx7jIrwjUycIs
+	s1pxqffGB6uedFyKjZXl613rBeLJ7bpjzQ0VAU7wEsKt0OeV9jaGKpD97LA673JJgfm30iwiNgI
+	LuZhgi62J6FvDBXmPH2mPfV3JCoD2bfrj4wzYEQSpt6DMHKEijKvX4eqLnMkINl5PCWviXJ+IMi
+	RZ5X0CCRsCCLrLSnh4m7vXXrwGjrooAVIYFLr/NQI/vqU9BPh0dId7cLnPRwIE2Rnly34RmDrjg
+	ABL9SiYN/I2HFPysSplfg2NP9tOTT6vcLd8MiJO0p67v7Dqj2xX33wGgwD1mQS9ud17EZxbS5vY
+	zE=
+X-Received: by 2002:a05:6808:4488:b0:571:4e99:7942 with SMTP id
+ 5614622812f47-58542f1dd03mr6546043b6e.48.1797875898591; Mon, 21 Dec 2026
+ 09:58:18 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -69,228 +104,28 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+References: <20261107121119.2995843-1-andy.koppe@gmail.com> <20261108234235.1594316-1-tangajoris@gmail.com>
+In-Reply-To: <20261108234235.1594316-1-tangajoris@gmail.com>
+From: Tanga Joris <tangajoris@gmail.com>
+Date: Mon, 21 Dec 2026 20:57:42 +0300
+X-Gm-Features: Aa3M54pHP3CkS2gfZIk2WLM13G1QT62_oFrVyFcbz98biq0RvZycB9pDD4GbEdc
+Message-ID: <CAKrRMNryy6RYzytLMpUr4P1VHbtTb5yuZ+qpB9NWNmzQqbqH0g@mail.gmail.com>
+Subject: Re: [Outreachy PATCH] read-cache: do not skip the hash of the shared index
+To: git@vger.kernel.org
+Cc: andy.koppe@gmail.com, gitster@pobox.com, stolee@gmail.com, 
+	github@paulisageek.com, christian.couder@gmail.com, 
+	siddharthasthana31@gmail.com, kaartic.sivaraam@gmail.com, 
+	usmanakinyemi202@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Monday, 21 December 2026 03:18:03 CET Junio C Hamano wrote:
-> "Jean-No=C3=ABl Avila via GitGitGadget" <gitgitgadget@gmail.com> writes:
-> > Subject: Re: [PATCH v3 1/4] doc: apply synopsis style conversion with g=
-it-
-svn
->=20
-> Compared with 3/4 and 4/4, which are
->=20
->   doc: convert git-fast-import.adoc to synopsis style
->   doc: convert git-fast-export.adoc to synopsis style
->=20
-> perhaps a title
->=20
->   Subject: [PATCH v3 1/4] doc: convert git-svn.adoc to synopsis style
->=20
-> would sound better?
->=20
-> > -'fetch'::
-> >=20
-> > +`fetch`::
-> >  	Fetch unfetched revisions from the Subversion remote we are
-> >  	tracking.  The name of the [svn-remote "..."] section in the
-> >=20
-> > -	$GIT_DIR/config file may be specified as an optional
-> > +	`$GIT_DIR/config` file may be specified as an optional
-> >=20
-> >  	command-line argument.
-> > =20
-> >  +
-> >  This automatically updates the rev_map if needed (see
-> >=20
-> > -'$GIT_DIR/svn/\**/.rev_map.*' in the <<FILES,FILES>> section below for=
-=20
-details).
-> > +`$GIT_DIR/svn/**/.rev_map.*` in the <<FILES,FILES>> section below for=
-=20
-details).
->=20
-> This one correctly loses the backslash while the surrounding quotes are
-> converted from single- to back-quotes.
->=20
-> There are five occurrences of "GIT_DIR/svn/\**" in the file.  This one
-> is the first of them.
->=20
-> 129:'$GIT_DIR/svn/\**/.rev_map.*' in the <<FILES,FILES>> section below for
-> details). 242:'$GIT_DIR/svn/\**/.rev_map.*' in the <<FILES,FILES>> sectio=
-n=20
-below
-> for details). 527:'$GIT_DIR/svn/\**/.rev_map.*' in the <<FILES,FILES>>=20
-section
-> below for details). 763:if you lose your '$GIT_DIR/svn/\**/.rev_map.*'=20
-files, 'git
-> svn' will not 1142:$GIT_DIR/svn/\**/.rev_map.*::
->=20
-> The second and the third ones appear under `rebase`:: and `reset`::;
-> their quotes are converted but still have backslash (see below).
->=20
+Hi,
 
-Thank you for thoroughly checking the change. Will fix.
+Xing Xin sent a fix for the same problem [1], and it's now in
+'next' as xx/split-index-skip-hash. It also updates the docs and
+removes the test workarounds, so my patch could be dropped
+in favor of that one.
 
-> > +`rebase`::
-> > +	Fetch revisions from the SVN parent of the current HEAD
-> > +	and rebase the current (uncommitted to SVN) work against it.
-> > ...
-> >=20
-> >  This automatically updates the rev_map if needed (see
-> >=20
-> > -'$GIT_DIR/svn/\**/.rev_map.*' in the <<FILES,FILES>> section below for=
-=20
-details).
-> > +`$GIT_DIR/svn/\**/.rev_map.*` in the <<FILES,FILES>> section below for=
-=20
-details).
->=20
-> Here, we should lose the backslash like the other one, right?
->=20
+[1] https://lore.kernel.org/git/pull.2337.v3.git.1796616017202.gitgitgadget@gmail.com/
 
-True
-
-> > -	If more than one --branches (or --tags) option was given to the=20
-'init'
-> > -	or 'clone' command, you must provide the location of the branch (or
-> > -	tag) you wish to create in the SVN repository.  <path> specifies=20
-which
-> > +	Specify the location of the branch (or tag) you wish to create in
-> > +	the SVN repository.  This is required if more than one `--branches`
-> > +	(or `--tags`) option was given to the `init`
-> > +	or `clone` command.  _<path>_ specifies which
-> >=20
-> >  	path to use to create the branch or tag and should match the pattern
-> >  	on the left-hand side of one of the configured branches or tags
-> >  	refspecs.  You can see these refspecs with the commands
-> > =20
-> >  +
-> >=20
-> > -	git config --get-all svn-remote.<name>.branches
-> > -	git config --get-all svn-remote.<name>.tags
-> > +[synopsis]
-> > +git config --get-all svn-remote.<name>.branches
-> > +git config --get-all svn-remote.<name>.tags
->=20
-> Hmph.  Right below under --commit-url (below), "git config --get-all
-> svn-remote.<name>.commiturl" is left as an indented literal paragraph.
->=20
-
-These are typical synopsis sections where a placeholder is present. Will mo=
-ve=20
-them to synopsis paragraph and remove the indentation.
-
-> >  +
-> >=20
-> > -where <name> is the name of the SVN repository as specified by the -R=
-=20
-option to
-> > -'init' (or "svn" by default).
-> > +where _<name>_ is the name of the SVN repository as specified by the `=
-=2DR`=20
-option
-> > to +`init` (or "svn" by default).
-> >=20
-> > ---username;;
-> > +`--username`;;
-> >=20
-> >  	Specify the SVN username to perform the commit as.  This option=20
-overrides
-> >=20
-> > -	the 'username' configuration property.
-> > +	the `username` configuration property.
-> >=20
-> > ---commit-url;;
-> > +`--commit-url`;;
-> >=20
-> >  	Use the specified URL to connect to the destination Subversion
-> >  	repository.  This is useful in cases where the source SVN
-> >  	repository is read-only.  This option overrides configuration
-> >=20
-> > -	property 'commiturl'.
-> > +	property `commiturl`.
-> >=20
-> >  +
-> > =20
-> >  	git config --get-all svn-remote.<name>.commiturl
-> > =20
-> >  +
->=20
-> Because these are concrete example commands rather than command
-> synopses, and because the Asciidoctor SynopsisBlock filter omits "."
-> from its token pattern, using a listing block or indented literal
-> paragraph here avoids backend differences and matches what --commit-url
-> has here.
-
-I disagree with the "concrete example commands" argument. On the contrary, =
-the=20
-<name> placeholder tells us these are synopsis. So, they need a [synopsis]=
-=20
-paragraph.
-
-As for the output formatting difference, this is a bug in the asciidoctor=20
-backend filter that needs fixing. Thank your for reporting it.
-
->=20
-> > --m <msg>;;
-> > ---message=3D<msg>;;
-> > -	Use the given `msg` as the commit message. This option
-> > +`-m <msg>`;;
-> > +`--message=3D<msg>`;;
-> > +	Use `<msg>` as the commit message. This option
-> >=20
-> >  	disables the `--edit` option.
->=20
-> Shouldn't this be "Use _<msg>_ as the commit message.", to match the use
-> of _<filename>_ in the description ...
-
-Yes, of course.=20
-
->=20
-> > --F <filename>;;
-> > ---file=3D<filename>;;
-> > -	Take the commit message from the given file. This option
-> > +`-F <filename>`;;
-> > +`--file=3D<filename>`;;
-> > +	Take the commit message from the file _<filename>_. This option
-> >=20
-> >  	disables the `--edit` option.
->=20
-> ... for `-F <filename>` here?
->=20
-> > +`reset`::
-> > +	Undo the effects of `fetch` back to the specified revision.
-> > +	This allows you to re-`fetch` an SVN revision.  Normally the
-> > +	contents of an SVN revision should never change and `reset`
-> > ...
-> > +Only the rev_map and `refs/remotes/git-svn` are changed (see
-> > +`$GIT_DIR/svn/\**/.rev_map.*` in the <<FILES,FILES>> section below for=
-=20
-details).
->=20
-> Here, we should lose the backslash like the other one, right?
-
-True.
-
->=20
-> > +`-r <arg>`::
-> > +`--revision <arg>`::
-> > +	Fetch the given revision range for partial/cauterized history.
-> > +	Only used with the `fetch` command.
-> >=20
-> >  +
-> >=20
-> > -This allows revision ranges for partial/cauterized history
-> > -to be supported.  $NUMBER, $NUMBER1:$NUMBER2 (numeric ranges),
-> > -$NUMBER:HEAD, and BASE:$NUMBER are all supported.
-> > +`<rev-num>`, `<rev-num-1>:<rev-num-2>` (numeric ranges),
-> > +`<rev-num>:HEAD`, and `BASE:<rev-num>` are all supported.
->=20
-> "`<rev-num>`" -> "_<rev-num>_"?
-
-OK, though semantically, this is one is part of a list of available formats=
-=20
-which use the backtick format.
-
-
+Thanks,
+Tanga
