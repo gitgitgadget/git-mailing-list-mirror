@@ -1,122 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841688;
-	b=aCOwuvSrxW03NBXZcSZk/Fe4vXUUMV0+SrgBZN5rMKD0x7pHnegErWYESuryFUWadllu
-	 n1XR3NGwykW9l/eeMl0oP1VsXu3GteMRr2CVVPmjI4mY1JL3cfi7WBk3lWm1fqbUV0wuG
-	 NGFYhFFJC2+XqKgXv/HU+u+fmKY06hiBg7kfj5pGImj+PGpdDYGD1cmdgQDJJNo/4iMjM
-	 qKGauT+G2lhV5Z7JiZypCLhbxolBEIxsJIJYRs3ke/stEn8RHjLJzzGTF57qd+pkdqnYK
-	 S9dPsJZ1hon9qcrj4VSOdWiJkTIZwzkur6/PCw6egX6XZsP+SRcH8XKW29iWlrzNY6A==
+	t=1797841690;
+	b=nmXILGTnIvq+mtYnhjvJ+W9/UlhD1Z1+1zVmh225mSAFs9hg8bm3sPStyubRJzVKl1MJ
+	 3BMwDbFpr8WdMwojUPrlVQLv2jG8BT+tkQgJ45mr1ZyNDtnBmkh3lRBtZbxcvVo0Qsv1v
+	 hsaaud0JtHIAZZoFQhTnmXuvKE8qQ0nVIRcISUhyTpz34t8zDjukb05bN+9US7eNdc0y2
+	 sSRYJw1G1Gj5PvyCd34oQ7qkwtfv8ZGw8e//ZtdZIdmljNceVu+oI8rjORd+HJobZCSCA
+	 DNBC/zWypx/H0LLmICQWjK5sEpjWgWBUwx8xkcOEEp7TexPkL8GGkRaviWbdwt7MUQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841690;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=yPsotuonefZKmQ4wfwLxJREJYSLt2/r9QWEnIf4N0m8=;
-	b=N+wzC6HTn/InIWmE4dwDkUgg6hL+A3xzH08BJzleVmlbcmNmgXqy849mNK88T+dLk35H
-	 MvFFSPI2kkuMxKyrrmVMs849Q9kiVXVI6WtIZJduzWQELtWRB8C6bEuNfX/yN7BBv3dqu
-	 gr8r5NvfLZtJARvWX+Q89PRK4Wj7bW5DHtx6aSAVaYPVIjrX0SFfb6R3kreAZXiOdugbr
-	 FOJBs5laWIQMQ55pEKHqGQaqAlKEtLfqrmYZ82XQ74q8I+mTjWK7tBau/DkZ5WECzC8Z8
-	 +XvVhpCCr2tyS7D9yUVy4dF5HD+5iVFQ6g3/JzIPBLFESBEswXEeGVafGHPbSQ1Gs6Q==
+	bh=yPIig9iIuhaupSb/8LkVTsHYDLR9J/g42fouymJWWbY=;
+	b=fTfoA49EDcXhA9cykZ6qQrfzCMz0z1rCHtBqe4Ox/u3/Ey472SXzn+9fnoHaAkEwaBuK
+	 JU7pGNz2+D06DbDGQbr1ZTRn+OvwfL7e5HMCL3QGWrVaS0pGtDciD0hyZQqiZjpe3bWLE
+	 f4cc7PsiCF5a1leI9/7Bbg6fWf0GdyW847rRBfYZo+WNMwWo0lNb1rDwZnjI+fVsL9So9
+	 ZjEkJLEkz1muhsWBvBQfOB5It8i/2jlC0Iy+juRz84Zvxk5qGfQDpMy3qoZ3xsSZPr/4e
+	 xdSQeHZ1qmGwTa16gdHUzqNOvlhXluCIkkV3n0xt7sLmu3cPv4oqa83GG60+3IXSEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=JZApPxju;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fIbESACX;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RNJRdjru;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KQ28+mgw;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE29606A685
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 08:28:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE29606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0278C606A33D
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 08:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0278C606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=JZApPxju;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fIbESACX
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=RNJRdjru;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KQ28+mgw
 Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8E8BD140048D
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 03:28:07 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Mon, 21 Dec 2026 03:28:07 -0500
+	by mailfout.phl.internal (Postfix) with ESMTP id 2E7A8EC04CF
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 03:28:09 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-01.internal (MEProxy); Mon, 21 Dec 2026 03:28:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797841687; x=1797928087; bh=yPsotuonef
-	ZKmQ4wfwLxJREJYSLt2/r9QWEnIf4N0m8=; b=JZApPxjuBM7kkxWcB0IwS9AYCF
-	y+tO90d7GoQnNBDMcpQZTh/Zb1ukrNIlqeBcocxAPgX9c0LgpUH735lpRUmeTdG/
-	PVezx19FCKOgUKFzV9SDPG/dKTfAftMrHrTmv0OkwXseJ2TwccDxp7I3g+s6d8hx
-	dqUS7r6KGiUvhmCd1zb0XzFeQybuErCUfRXIc8Gc2G5tj9MQwfEgdeS1msg6/g3n
-	x8FZye0QU7LVi51+Q5AdLM3xjr/Ca9kft1xrunGI6Cg/z+eSuIon1PqnqIFMNzud
-	Mn+gXpfOiuVblios4t7uv0LgH4yy5Sq3H7wroS/G+tP0MWoBBhNdvsmROcIA==
+	:subject:to:to; s=fm3; t=1797841689; x=1797928089; bh=yPIig9iIuh
+	aupSb/8LkVTsHYDLR9J/g42fouymJWWbY=; b=RNJRdjrubA7KvwHbjtacjeZzts
+	6/g8B6SPzWcFyZ93Pv/lV2HqAKlVw2FO61EvzppFYIVYM+qLiZ6LFZKXKRC7oS6f
+	747/54uhCBoQW+o18VBcHtOt7BxJJqNHJi1Yg0EojAQCYCsTdam8mbsUSg1Z6pDo
+	8zBV8BjqWWhG+iv4FPlZ9bc3vzCs90APpVs+RkXCZsPNqcoUYJZ284NzOuVHVqgc
+	FcgAkuHaLp0qd2wTWJk/RvlgKP8KJ8Ib8kcMSXc7OWMLd/gHGS4XL9Q2tkis447a
+	QtUOlCDTk8D5vBjMNkBsAreDxE5UiswbleINGjsU8vIZX9QiInRjxIVIk+CA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797841687; x=1797928087; bh=yPsotuonefZKmQ4wfwLxJREJYSLt2/r9QWE
-	nIf4N0m8=; b=fIbESACXT2qCm+ezrdhVyUu/8l+9HM8MAfZ3kxwEMIqLiOj+Cw8
-	4z+pAnX9mTB0l1OwZAdH/Q9tNdJivPflXV1VTJi5d9uTuiY6tpnPOFFjl61Zn/le
-	IAK4MW/pFkNOiPHyYo2SiERAePo0b/QdaHvAS2Y4p89lIocoLj5B17ts9ytakm5p
-	HFBG08LR8hkgvVOuHdm7jljSW+I2IHce2kZ+qL73yroQng6LYJhCITMVKqoDDRaI
-	wGtvb+4hvGglvhNEoPqbcXECsEn8pRYMJjeJF8QnZKMxYpRt5/XErw3Cr9EcxXTv
-	XV9fnKTZdi+yLJt22FJ45Aka2IWz4dyRtRw==
+	1797841689; x=1797928089; bh=yPIig9iIuhaupSb/8LkVTsHYDLR9J/g42fo
+	uymJWWbY=; b=KQ28+mgwSy4txflrrnR0bF8iZueaLt1rGYOJrRoWR8ZiOjF8YD4
+	v3xvSLWWh+q5QeST4+ALKSdO0CHO6p1uMGxaeK7NMhh430J+mjcdZaMiGYg+f+no
+	FSMCGGx6YcLo8dsuiFN0GQdUCxyVA1BpV9dsIXWAIHZWx5b4vRgOW8qCGGcB0th9
+	iMMswrvapWn7dxjFdwxJhT7UQhg5YtDhEWRZEcImE8Eq5xZUCvili1G5eh1YYnDK
+	aKaFvbDMllkGskI66YJLOywBO5lUMsJuIphTGgcbkXhY1sE6ZMVy5RNvvqS/00Kx
+	OJ7104VR8/DFGBN3uAYJn40ZpWxqSSsV4Mg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797841687; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797841689; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:r8v5kz0oRFJG1qDrZ2JpAU7mlbAd5mtr8NoTOU36hWYNynR
-	XjNBroL+P02RrX/9yKsa6aU5foQ4cgrV6XlSOjRsyhZpHncmofxbEkKrxQljHV/H
-	0SRYx4CGuibDe6yeewFVSkDAkTgHEnGFNtpJHqz1fyh3rUtkslX7HfgXuAUAxNWS
-	Ded3p3bX09uISm1b6GS8HvaI6Kr35Q2fBDQdGJQp4ywjo5jNhpUDVy84n4LM1h95
-	WdFQ1twc/vDeb2fCUT7W/8U8i254KYOUuORS5Qqhm183tcy2s9ftKMRql85phNav
-	0oLTKu6LTd4OOIq4PfNJMEJc/IyEGpm+JFyzUCw==;
+	s=fm3:rsa-sha256:Gn+o45GDCwN53s3nTsjUtAYNdKE5LK0IQSotUHomknBLa+L
+	cXJ6EXnHqbpJ9H0KWrp4b9doPCThrYmLdrDBU+VDsQz1XfbF8aKSvjVB0IUI4R5V
+	ettdrFgI6NxXB0JAWsVlwo4r62sdn8MTM+rmGIhZz/fPTbk8SMxdtWB7RI9Rri08
+	KTcQbssQrEAUNcS5VOGjNfG8b2sl5pdwNVZc5CyREs/O+sSe2DSNrLVfN98TYlT5
+	5keV2qjw/Ao6WrvlBcfmvtiRW8RBvS9/kGKoizEkzCvRK5ZX8cYiKPQBcC0GcLEY
+	YXfobOc/tVakO3Fanwph02JZ+GBXTGubbnOGAag==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:1Bqql6E7ramu4F33OofvqIjlfK69EpUwxVBTz3bpF3M=:cxMzimCzuXRBX24jGiftVcYqShteitj0ihgmzJuE1bw=;
-X-ME-Sender: <xms:F-Moa3OKem36At5aY08vL9gQZd7ugfQjqrzY_uX69gpdNepu2W819A>
-    <xme:F-Moa40rwSxuuXuOaLeL5wDA8NmcyS-gKPm09IqXpgCj8mHmQqh-3MATYbc9Q5qL1
-    lL9b5i_QoC92-hfs1mCqFpzGbK4T5Mq0tkeEkRyGZA9gnkOOQ_rcsI>
-X-ME-Received: <xmr:F-Moa-nLbqpdZbpYDOLCmaQcYP4hU-vElX5fUXCRWUQFVRMbAKi39d7DS82BhjNwG3xRpDDSqGwNGlj7UHfW4r4IK_kuSkl5Hg>
-X-ME-Proxy-Cause: dmFkZTEHgjp+3wd3MFtZWW4VXPfpOktTczwV1tK+jr6v9Myd+Qgst6ua6u9TgHRCYxWCxC
-    CdpqIak4WCM1IEX9+bfQoVPiD8aPUX+yKcwlafFz4FEEGUKJQOcUJWSPJefstS0El2IuxM
-    Txxgp/MNFjpdx8oadhRhAvLTFvlTtXiB8MIYzmaCsXTAB1x6fjLprL4dxrDKopwHHB8v5l
-    n1NgS4eNfoIdEAsXNRndVAH0zfg/jdEJcGa0azK7ZV7+zFLkD4ly251x+b1t/p/DCbcsVy
-    /SPzVC0/DCsYiskAQRqkH1I6KDwZLMz6IVcg4cBQan2Zb3c5IBOJkVk8JrIfEI73a41QAA
-    gcysp/PhjjEhZRBkmTxy0rYXQcNkjFIGjfqDRkfAwC2QaugqiMzqLJlrEZf3XSQG/d8QSC
-    Jb5ON1sIt40vLkqymZe8VmEjGkjTS5iRwe4KSba76aLo6az23q++7wGUwAOvuGkdN3/nlr
-    poJVk2WrVO2la3hkX61DMu+ddyBIlUj+Mk/GrOiToV9Pc7TkxTvOjDCvzZaOccFq2oPFos
-    roO/r7JocFCRBkHD29tWVB0wnFNsTIHucgh5To+jv3YLSsf/hgsn6AUzZ+TkVRfGbs+Vd7
-    rQ8HUfDL+dQ9xHGaJYyZI99W75x6UefouEClbQ+habkcpwmJFNKKNatS563Q
-X-ME-Proxy: <xmx:F-Moa3VSzaqGzEkTMYJSPtzawCNzah52EH3Vev3QnFaHcZkErLuf5w>
-    <xmx:F-Moa8v2cuALszPKc-2TmZ1bSzDkBl8hpy8MSsOGi6AJ_oj_rfp97w>
-    <xmx:F-MoaybQzWtBD41g5CHBc_6xCVnzy8ZQ5r88tghIFF8VHjCLdx1HAg>
-    <xmx:F-MoazUM5fz7D65JxdATWtiWWCsKPWZirdllVJZ_XVtM6QDwBjqHQw>
-    <xmx:F-Moa5xEn4TBH7RFENtC1lCiCJNNySWVKIj9aPVo97jSqwcb87nWuIZD>
+Message-Instance: m=1; h=sha256:P1IJGufLsrRbh71p+xjIdSNCkG2MlosxLj4t6u7UFag=:tcw6RrLWa1ZBLalnwQf+uP18Lg0Hizp3SMbvHQjV08E=;
+X-ME-Sender: <xms:GeMoa23VZjUPYyIA063sL4K9pDZTV9WVx-nHHvd9x1o1i3xkemdNMQ>
+    <xme:GeMoa_-zMYJWuL7AcyiPiMxN4yS5Hz5YBzaIKQUka7YcvHeSZA_OfKJV7IMVFjWSx
+    Wl5DcafdphnqC3EdGIFOgEIHsr_UiK0Da-M_flx8zbq5G_4cpmzU0I>
+X-ME-Received: <xmr:GeMoa3NQB8tQKwKg4nm2eDVD3wOAWXbKMA7pL0m31vCfJ5vb8AHSpjzoM_Dt0WTsOuaCV7QbY27oqqCvBhtB7LPUrj6geUck4g>
+X-ME-Proxy-Cause: dmFkZTGliqaMoP+S7xZ+E2IEV+KGaUPtfiz0yx/AVw4cp+XEH8QOP19iA4SoyZi/CNpB+v
+    VVn31dmvW5wgm1Px2d1OeRz7ssfsoxLjUocAqdjNzWlSgCHwWglAgVfTAWCa3sQJ1tEsK4
+    Zb95XvttvL04eSO8J+YanaSB73tMob0tA8FhinJbjfYORmv84H+qkzk0GvvV8UhwJ9Rhth
+    AxB9cKz7j5Tue5sXH781c83tcLxtlpu2DJ3b9wESj9blQI20RqHzNG3DvqypoQzFS9qRvk
+    ifm5YDPLvT+9msStWcLW779ae7YUkxegEpmb2lAVJJ4/DVymTl4DETrrp/RmDOZyWkrCfb
+    Wxxv31cl4txDLwX7c6+fXPleNX1pirA+G+x1U4aIroXT3vrFwYjm42v+qw93bUKRdlKtMr
+    H+KYkmWeW5zkiAbNbH7vn7aGVWRfm1Znky2ZoUG9jy7m0RYs5LtLNyTUwajUIA3+OL5VzD
+    7R4LCkIDo/1njxUdBMa+5eXjZ9+tOPVQ+m9pKjOU6bIGoTUndPRwc7gqPMbCqIiapIc6xo
+    5CnCf0+xr01QrsMRMHg8cE1BLRKduXVxUfSKhV1skDhnZo0TtaEXjl+tTW34hNrxNq47rp
+    /d9bxct5/1K0yfgMFIJQ3pB941h1jo5yoZj7gVhSDGLfmHbljWDF/Ubt90Ag
+X-ME-Proxy: <xmx:GeMoaze9CW5Xpms7ks7Z2G7p80J7KkxsqEItaGFm3RQC4vkFY1EhuQ>
+    <xmx:GeMoa2W37u_2LpkUH9lvxbFjvQD4RLL8PQ1xlsscCTCJ3jy570iq9A>
+    <xmx:GeMoa7gtgUxQPaEyVxUqjTHyAnaTJbKYX8ovbnedzWrcVE_Wrb3vRQ>
+    <xmx:GeMoa18P7a16UQWZg3XW9zGDoHRUTbgIq4dPh-nCG4IDYHiSxsxQnw>
+    <xmx:GeMoaz7SeBAlmofS5wUebTK6OotbQayfVMLS0W1ygqaJkZM4n3c2aGse>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 03:28:06 -0500 (EST)
+ 21 Dec 2026 03:28:08 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Ben Knoble <ben.knoble@gmail.com>,  Alessio
+Cc: git@vger.kernel.org,  "D. Ben Knoble" <ben.knoble@gmail.com>,  Alessio
  Attilio <attilio.alessio@protonmail.com>
-Subject: Re: [PATCH v2 4/4] rm: stage .gitmodules removal on --cached
-In-Reply-To: <78184163313a544b76afa8568b8f7d2160f077ae.1797355022.git.gitgitgadget@gmail.com>
-	(Alessio Attilio via GitGitGadget's message of "Tue, 15 Dec 2026
-	17:17:02 +0000")
-References: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
-	<pull.2365.v2.git.1797355022.gitgitgadget@gmail.com>
-	<78184163313a544b76afa8568b8f7d2160f077ae.1797355022.git.gitgitgadget@gmail.com>
-Date: Mon, 21 Dec 2026 17:28:05 +0900
-Message-ID: <xmqqmrpzdomi.fsf@gitster.g>
+Subject: Re: [PATCH v6 4/4] status: test submodule URL warnings
+In-Reply-To: <bceb173f58b82ea63b1849e0a4dd2c17442780bc.1796389090.git.gitgitgadget@gmail.com>
+	(Alessio Attilio via GitGitGadget's message of "Fri, 04 Dec 2026
+	12:58:10 +0000")
+References: <pull.2509.git.git.1795774880142.gitgitgadget@gmail.com>
+	<pull.2509.v6.git.git.1796389090.gitgitgadget@gmail.com>
+	<bceb173f58b82ea63b1849e0a4dd2c17442780bc.1796389090.git.gitgitgadget@gmail.com>
+Date: Mon, 21 Dec 2026 17:28:07 +0900
+Message-ID: <xmqqik0ndomg.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -133,72 +133,73 @@ Content-Type: text/plain
 
 > From: Alessio Attilio <attilio.alessio@protonmail.com>
 >
-> 'git rm --cached <submodule>' skipped updating .gitmodules altogether,
-> because remove_path_from_gitmodules() edits the working tree file,
-> which --cached must leave alone.  Use the new
-> remove_path_from_gitmodules_in_index() instead, so that the section of
-> the removed submodule is dropped from the .gitmodules blob staged in
-> the index and the index stays self-consistent: it no longer declares a
-> submodule whose gitlink has just been unstaged.  Both the submodule's
-> working tree and the working tree .gitmodules file are left untouched,
-> and the command now also works without a working tree, e.g. in a bare
-> repository, instead of silently leaving the staged section behind.
+> Exercise the warning and sync advice across output formats, relative URLs,
+> pathspecs, ignored submodules, populated remotes, and commit status.
+> Document when the warning appears and how to clear the mismatch.
 >
-> Update git-rm(1) and t3600-rm.sh accordingly: cover the no-working
-> tree case with a test that runs the command in a bare repository, and
+> Signed-off-by: Alessio Attilio <attilio.alessio@protonmail.com>
+> ---
+>  Documentation/git-status.adoc |  12 ++++
+>  t/t7508-status.sh             | 121 ++++++++++++++++++++++++++++++++++
+>  2 files changed, 133 insertions(+)
+>
+> diff --git a/Documentation/git-status.adoc b/Documentation/git-status.adoc
+> index 9acca52bfb..6e997fbef0 100644
+> --- a/Documentation/git-status.adoc
+> +++ b/Documentation/git-status.adoc
+> @@ -22,6 +22,18 @@ are what you _would_ commit by running `git commit`; the second and
+>  third are what you _could_ commit by running `git add` before running
+>  `git commit`.
+>  
+> +When a submodule's URL in `.gitmodules` differs from the URL cached in
+> +`.git/config`, `git status` warns that `git submodule sync` can update the
 
-"no-working-tree case", probably.
+Saying 'cached' is highly misleading at the philosophical level.  The
+ones in the configuration files are the authoritative ones as far as the
+user's repository is concerned, and '.gitmodules' merely suggests a URL
+to use.  It is up to the user to accept the suggestion and use it in
+their configuration file.
 
-> diff --git a/builtin/rm.c b/builtin/rm.c
-> index 081d0bc375..c3e092f7e1 100644
-> --- a/builtin/rm.c
-> +++ b/builtin/rm.c
-> @@ -410,7 +410,14 @@ int cmd_rm(int argc,
->  	 * by then we've already committed ourselves and can't fail
->  	 * in the middle)
->  	 */
-> -	if (!index_only) {
-> +	if (index_only) {
-> +		for (i = 0; i < list.nr; i++) {
-> +			if (list.entry[i].is_submodule)
-> +				remove_path_from_gitmodules_in_index(
-> +					the_repository->index,
-> +					list.entry[i].name);
-> +		}
-> +	} else {
+Git *NEVER* allows untrusted contents that come from "git clone" to be
+blindly copied to .git/config (except for the "--recurse-submodules"
+option "git clone" has, which could be argued to be a misdesigned
+option, but if you squint your eyes and turn your head 90 degrees
+counterclockwise, you can argue that you are trusting everything the
+superproject says, so it may be OK), and once we populate .git/config
+taking the suggestion made by '.gitmodules' into account, we do not
+update it [*].  So it is very different from 'cached' at the
+implementation level, too.
 
-Hmph, something seems seriously broken here.  The loop building 'list'
-earlier in builtin/rm.c currently reads
+> +cached URL. For a populated submodule, the warning is suppressed when its
+> +default remote URL differs from both URLs, since syncing would overwrite a
+> +customized remote. Relative URLs are resolved as `git submodule sync`
+> +resolves them.
 
-        list.entry[list.nr].name = xstrdup(ce->name);
-        list.entry[list.nr].is_submodule = S_ISGITLINK(ce->ce_mode);
-        if (list.entry[list.nr++].is_submodule &&
-            !is_staging_gitmodules_ok(the_repository->index))
-                die(_("please stage your changes to .gitmodules..."));
+Because [PATCH v6 3/4] follows the remote selection order of git
+submodule sync (matching the declared URL first and falling back to the
+default remote only if no remote matches), saying "when the remote that
+'git submodule sync' would update differs from both URLs" (or mentions
+multiple URLs) would be slightly more accurate than "its default remote
+URL".
 
-The check for is_staging_gitmodules_ok() exists because the non-cached
-path edited '.gitmodules' in the working tree and then called
-stage_updated_gitmodules(), which would accidentally stage any unstaged
-user changes in '.gitmodules'.  Now, under '--cached' (index_only),
-remove_path_from_gitmodules_in_index() never touches or stages the
-working tree '.gitmodules'.
+> diff --git a/t/t7508-status.sh b/t/t7508-status.sh
+> index e10c961268..ff03c6a96e 100755
+> --- a/t/t7508-status.sh
+> +++ b/t/t7508-status.sh
+> @@ -921,6 +921,127 @@ test_expect_success 'setup status submodule summary' '
+> ...
+> +	cat >url-test/editor <<\EOF &&
+> +#!/bin/sh
+> +echo "status test commit" >"$1"
+> +EOF
+> +	chmod +x url-test/editor &&
 
-Leaving is_staging_gitmodules_ok() active when index_only is set breaks
-two normal workflows.
+Why not 'write_script'?  We already use it twice in the same script.
 
- (1) Imagine that a repository has two submodules, sub1 and sub2, and
-     the user runs "git rm --cached sub1" followed by "git rm --cached
-     sub2".  The first command updates '.gitmodules' in the index with
-     zeroed stat data while leaving the working tree '.gitmodules'
-     untouched (still containing sub1).  On the second command,
-     is_staging_gitmodules_ok() stats the untouched working tree
-     '.gitmodules', sees via ie_modified() that its contents differ from
-     the index, and dies with "fatal: please stage your changes to
-     .gitmodules or stash them to proceed".  Following that advice with
-     "git add .gitmodules" would even undo the removal of sub1 from the
-     index.
 
- (2) If the user already has any unstaged edits in the working tree
-     '.gitmodules', "git rm --cached sub1" refuses to run at all, even
-     though '--cached' should only care about what is in the index.
+[Reference]
 
+ * https://lore.kernel.org/git/7v63uqz265.fsf@gitster.siamese.dyndns.org/
+
+   Especially look for "The above is one thing I remember" and read
+   backwards from there.
