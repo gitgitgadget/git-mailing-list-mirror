@@ -1,122 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841086;
-	b=JFxJz2V2f5apxYvhvki6ReeC7/GiH+8zS7aPxrLf3FzGRhGSgAajB+h9KUgu7XlWI73q
-	 erlgziMLeljUiUkFjjAsNU0Ervz09kS+Fe8rdK+1GihxMMkT7v4zlKq59dpKKWJgu6Dks
-	 ptqtcH1/MYe5DG7EhFv4LcRpH8SINd5tCD3YS4BrpTO3mCY/O4/D4lzMOHVCAaCiJw2LP
-	 LFUk/ZsSllOR/I8zc11dq6toJj4p1b4jr/hWiPPFkzXo3U7qcy8CIGkwhyHkhPfz/WmGU
-	 +fj4UxRugDUhk8JiHWUW9IRGN1z007zY8wz9hZZ6MP6fugDMGzBsw5jha3LctSaPnmA==
+	t=1797841687;
+	b=IT8iFS2TRIeVFRwitxhgYFp3eV9OHLb/WHJk6gw60tFCWl34ZWWDYRWe9QAYhro/yNoz
+	 +S9LKLtShMQpayKAI/5sltYlwbCsvnlysAO6olZ4lkv8wke4j8afkKPPadbbNXdTfAds3
+	 5ApNIVGhvsCm3l+CKo0AmeuCjG3JA0E2rSa/skMTSG8uCP8ui+gv699X5mljgG1pffnuS
+	 825Mrxp7xrvz4KlTnw3AOdBJ4wKQmeRnT8v3s3CCovqKz1BwvQbWzwr0cLVfk6YtYV075
+	 2v87kz6Wvbc3C5x1yp+Cj0C+39HEqytsUc/gbl2LMyQvBMV9bH8u8tq4RjBf+zbZ8VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841687;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=D629OYXfRv0jAx6MV/wLyq8Qs7NsSjgRov0iy6Hkpis=;
-	b=Vt1mY1FqBZoZJRmoUBs9sG9cAF6MduyKz4kuPOUX3TDYz4H8RkOFfU6Y4ww3SaewSEFW
-	 /k0Fh03BDo/tjoNgm5G35HKFa9k8gxqPohyaArPqe8n+wIt0x4aicGmLnEMoqso/eYB10
-	 Ybd4cn7y/TYfkZxg/VurQWj6fAnO800X56og51AG9uUZwfh/B8fdXSymrZJ827Cu81KhR
-	 LDPeXwVYYI3GLWbqic7/buzmIFWcsbJQ0hiSqW4dMO9wiU4flIzESviIKH4d1jAcNJSJk
-	 eHoDRxJxmGbuZukClsl3old6ZN6qwKVD24aXZko8mG+WJBqgSP1DuYj9btY1+XnwKlg==
+	bh=6xug5uhhW2ju7MmtH5aShnfI+bUG9UaB1muBxg/8aOs=;
+	b=Y+OBI0fJJ16+G8ao+epiIB9lOHXa+61ne3ZjYjDflRToQ2I3HY1WUyql3yfKYqVvHZvT
+	 s4jA5OhXilitV9PIrP0hbztrrmK4Y8pJ/WqH7JiCYnwSbfeyGv76yU/C4V3ofBK/mTUQO
+	 nE7j0UWgyPQdWNgQNGjq7jB+uj2am6Bzwa0VM4t6uLm7SCS1uMkQjiFBX4hKmMeEw1SEh
+	 +OjNp7JQQEOAo8qkjbWA7m2VVGhFV0VWbbrsPtSKy3zrfpA89nbudURkIGPZSt05rdMob
+	 Dmn1XEUqZtZ0XUv9AeR+6w+U2gRS3TNtyKzdrq9AwF8Q5UdAJuyWGTZik+yGW5NMyfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=smCGBcnB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mipdD75i;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=nWi2CzPA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QQ6YPvwx;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1107A606A31A
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 08:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1107A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97165606A334
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 08:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97165606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=smCGBcnB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mipdD75i
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 5339BEC04BF
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 03:18:05 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Mon, 21 Dec 2026 03:18:05 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=nWi2CzPA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QQ6YPvwx
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 85609EC04CD
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 03:28:05 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 03:28:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797841085; x=1797927485; bh=D629OYXfRv
-	0jAx6MV/wLyq8Qs7NsSjgRov0iy6Hkpis=; b=smCGBcnBCBiSQHKk1blk148udd
-	BdpLvKx73xM5iM1LWHQ1pHyk4IjtmrmTVSgTTcwe6+jL1hIQ6GWePe4HGMPyGgDr
-	P4ZJry0crbvEgiWaGs/xIaUrPWFZRDXexjVtYdttzOE4/CQ2D3kMw5bMIdSGnQTY
-	/kUpS9HszNHEZtlKRJBGNcLGw2YqJXYwbOofLwhowROeWy/PYdS+SpAHWFK+s/nu
-	+70977zj7v86hoNohG9dqFV7OIgoKqCzHeZBWDhkveobmuvlOIKZP3uxYWJa5ki+
-	zJloD+U97PygpssqAnJ6T8UI6j8TCL543yKqicsFt0vORuIUuro0dUIh+nOw==
+	:subject:to:to; s=fm3; t=1797841685; x=1797928085; bh=6xug5uhhW2
+	ju7MmtH5aShnfI+bUG9UaB1muBxg/8aOs=; b=nWi2CzPAyawn03HvEXcUCG9PbG
+	o++Wtertm5XAx43I8f/OgfKqv82mc2TzeHS9HH7GbvoeaPTX5rdpyaEXKTvUVnC9
+	sd+EMJYctR2Th2hkBZjPJzj+TgfrFxXUm0nDa3GVPWBSmGdTAQfZQdIsAAPQxYyN
+	lySoFK3tofi/HrzWXlgsvU5yDGQwn6wHEcCkVM6mW+W9CBcsr0yjBdMDrXiffR+R
+	gvCNfPn3M7aYNQwTZbro9QTFrN3X2QTA3J7+8eIaqJRfO3eIN+aZhd1oBivGgen2
+	oo4MLg7O75J/3fdyzdhENfG1bYdWXAZdfQBcedAmOdmyIpNRkCNWKULY0P1A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797841085; x=1797927485; bh=D629OYXfRv0jAx6MV/wLyq8Qs7NsSjgRov0
-	iy6Hkpis=; b=mipdD75iVa7T9ePBgRTGlDZsrQB18IARq/TgBLXk2Vnpi9mf1mM
-	gr3lArMHEZUOXnO4BgJOO0HxBc8G5kNS6V2DWkEm5I/fhBk52NlHmOQGY+mFO34+
-	gtGK5bOQlsD3vZ9wTvTVLbTIL6mJ22sywOrdWC6cAF7KB/3pAl+3xHRuUE012MBi
-	R9w0t06XsxUFm7bqZmW3NNAWb6GvQEa4vtLAZVEC+b60VuE19vvHljAq/7t0Lwi+
-	GpSVcdI7bEja8iXNnZf+hSHKX22QiYAwEJrFogX83WqIwz0WLTpudL7CjpkqbNWp
-	kNED3Q1GO9qI7sGpKKkyq2pJj+R7rb2kbag==
+	1797841685; x=1797928085; bh=6xug5uhhW2ju7MmtH5aShnfI+bUG9UaB1mu
+	Bxg/8aOs=; b=QQ6YPvwxqhqtH7tOS/DessfMcqTkUQXq1S8w+MaOU5+/+Mp2+mV
+	jqamAR4kD9mZ626eIKv++NYc/61mlrnmv2Ref81ulxppakH+r9uJCMa13NI5Wxrr
+	RttfETlAF5Ccar1K5wI9Wbw/7ZHGpKuy1KmKsuA0hBr3Q5FRiwdoVlXQZje+A9Vl
+	rHAGNIjp7yUaN/vqNnr7H68ZS9b+MzPev5BhTBb+T9g1g3VPemJxWwXu1CaCCu97
+	Y4eSvXoCjO5oAutpr51HUCfHBEScNMWtLUNVorgK/t6Nun7ESnJ94lVkVI77L2zt
+	z0ZBQWvRq3W3gBOdQZ4BxNOAj8BM91/EJjQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797841085; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797841685; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ZOHbc9nQsJRvETGOhasl87cflr/BNHNs3aiE+R9A3eub1IV
-	jYI3/P7KC6N7lSoYtPI4ElW6etJfFrV8qeiQPuPlsWyq14uP6zg7bn2mGzhyKCMt
-	aJOdDgHTLYVJDd2ZbBbVR5832sEEgv3CPsXpkogKeDAeLZB/ZB5S2/wdK40JQrvU
-	OaRJJGrwlajlBy+XBMwJyUwax+zp3VSs8WlYZIKRY5+r45FOoIspNUU+j2XUoTZo
-	6S74SzHZwYE/Hh0fppbwIWCEwQ6x0empneycnIskp+i5GmFnYlIMtC4lzcurFBvf
-	6XathL/6I8OZapVJdwrLNytLdervRFoelEEokhw==;
+	s=fm3:rsa-sha256:s+bwWt2lvdR56V0pCflMLP8LtVrJODpZ0ESzTYw0fD5iVo0
+	pPQWkXW7Uq7+QFQDEo5AG3xChHbuWaXKGwBgIVcJbn1StBhqYKgcFqALHi8vvyGY
+	/1KlQRHGFkUz2Q5cYvaRAbftDwPSVNS+RJyJCpAA3Lnca+3+bY4wes1vDTGRBmSs
+	2mkpOJt2hqllbZSToxq1fHjmQ1E+gLgDN9kR3PxdSGbR6a8kWieyESM1Km/Mki/2
+	MLOx1UdgeBcrhCdy1rYUWg0cgvKsXOhlVz0LOOf7cfHmDkxIUjYqjOVI/K5pSq+7
+	FR3mKt8xXiLmtghl0LVdw8cIWTKeeuy7lBN/oHQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Xtvvk0qT9gUohYdR8ruuHBfdsIIVxisS3fimPhQzj3M=:0jc7L4JXXl4JkC5wf/ev73aOZp2GgYya4wIX04lsLGg=;
-X-ME-Sender: <xms:veAoa6HSqy-JOVsIpDYtc93EXf2rwhhr9Dkx2L5R6kTR-8-5559w9Q>
-    <xme:veAoayM7_pAFglaX9BhnS54QJ0dy4hY3REV-M7WLTbYrjxNguiRMROyDgBheKLGBJ
-    64b7gpt_YehBz5SIRdtU6IVQwc0K8WaZS4Gi6Nts5BkHHb1YMLfzAc>
-X-ME-Received: <xmr:veAoa8cyt6ZKzCDrbX3nVkGWOm5Us5j6YsQYgaT0_hRGszwmV79K-kGsqJI5qgwqnaiC99FgRz6eJaQdwGVN_WzA3PDYx-ma2g>
-X-ME-Proxy-Cause: dmFkZTF3pAldOSbY1+MkSsk22KkZ81+AM6m2OsmUtf56zfoYdsLLj/GKkBnCUbHrUaWCWy
-    Y9VDW1oyKlKb/wNmFgXCISM9wSbKdJY6/Xn/wjH8vJjk6Yrperh1JPg5m0IljpqAfcstqz
-    WthCVcH3L452j9u6fj1NjAzi4OB9zOWMg7Qcrg7qMEVhmiW+dbeY0FYS7ZDkKXzgyXWSGh
-    EMyK8Cv0JrIOQizJzdAF574LW4GGYAUdYKmG0tohOUhliuN1swLVZTYaRUQ0/bnhk3L9Wm
-    3MU53AQ6SPe6Sj9jRUcoASuFVBr22fm7y5ehOZEOww+/Z4WPorBxbWRjvJnAaeodLEtvPx
-    K997nSRSR4FGZzECe83G5WqlUkfOSw7Mdgz6VgUF3BhmfGuyIltFAtUXKlDBJdqHVHQELQ
-    vvgI7cTblIua3kP7c20odW5bQpzlz1o54zGJ3FdUFyysBFMybZMkSAwrK00jDjzojaZItj
-    k9Hzes3GtKAQkmc33tuBC7+StqkaD1v77IcMZKX1IcXwFyTltHI4VqQZ1NA+mIOa4HqRVO
-    K7YpW3cwQ2sHdKIKgyeB9lnuBns3zO/yUaHuytfW6n1TD+wtixDKJs0k/fS/wtQAl052dW
-    2fzRyGjnG4+FA4nzRKcUfzXjZFMezYsn219qO1v6dy56v+Y9dOQ7wjjqrgRg
-X-ME-Proxy: <xmx:veAoa_uStHqr_pOO5ftFAkbDJxvwg2o_t2vpgCqQmG2FGoZJxNMnJQ>
-    <xmx:veAoa9nTadnfpV_NeVNlCPfRakWss5RG5DJeI3ql5dktBzVZyw_L8A>
-    <xmx:veAoaxyDbCQjp4btmlwBA1O2ZiUtbhxzoJLf-2ygpTTRFG5UGuM2jw>
-    <xmx:veAoa_NCCHwV5VO_TcYYcs2p7X1GKS9N0i0OEbwQuoUjDgFHrvc-cg>
-    <xmx:veAoa8LJIwH0LDfYxh9qUknn91etrESarzseJOEIOZZBGZ7zcNH-Wa4a>
+Message-Instance: m=1; h=sha256:WgegeUMczC1qsUkQHBNissEcjtBhHRyfAX9vjrZlWoQ=:Q6CXnwAOPRSPibuc1kiPO+LJT4rgBggoH82nrnlXQNk=;
+X-ME-Sender: <xms:FeMoawApQIoQDNTs7v1gpA6Mtr9mFCRhnRCw9pRKHoH0P0vU2GfiUQ>
+    <xme:FeMoa5ZbVGn81gjooTgM8vTDROEyWB4joxU44IgaupbQf5sYMv5dBKNCYZbWzWPfV
+    tLnn4zTAAG4a4OHhlX6N_SMH-o2iTMTtSC-2klccLe6055UnvY8SQ>
+X-ME-Received: <xmr:FeMoa75Vjsg07TbEX9LbEnAx_R2AHQUR8MNqW7wZ9ZlwrePc3p29SfDHhKisKICY5W0d8NOpvRdnIbR5DuPWWjNfPZ3yPDXGow>
+X-ME-Proxy-Cause: dmFkZTEHgjp+3wd3MFtZWW4VXPfpOktTczwV1tK+jr6v9Myd+Qgst6ua6u9TgHRCYxWCxC
+    CdpqIak4WCM1IEX9+bfQoVPiD8aPUX+yKcwlafFz4FEEGUKJQOcUJWSPJefstS0El2IuxM
+    Txxgp/MNFjpdx8oadhRhAvLTFvlTtXiB8MIYzmaCsXTAB1x6fjLprL4dxrDKopwHHB8v5l
+    n1NgS4eNfoIdEAsXNRndVAH0zfg/jdEJcGa0azK7ZV7+zFLkD4ly251x+b1t/p/DCbcsVy
+    /SPzVC0/DCsYiskAQRqkH1I6KDwZLMz6IVcg4cBQan2Zb3c5IBOJkVk8JrIfEI73a41QbQ
+    oEVn7Myr/RBewUYG3/2GdpPCQup/kfzl7zZKQBN3KMJ+GpW5fgKkdW0w6And+mMziXgwxo
+    Ed4uRYnSY+WAOci5Ib7KiB6SGK3hPGQjOn8lAuy1+K8ny1hjbk2St3IhbOUYNTMcQGCRZ3
+    wE8YV2blIrS/GbEnHHaT3SZcuqwlBF9AWtIo9+pM5+EwGgjTLix4U23zYQInuUlHREur51
+    VSmBRIkR4VDbKWn/B2MOySGbBRj/uehCiKNRuSFSKoSGKBaNOD6SVn9IXzKoo0X/HjStd4
+    clwx3GbN1dv/dOMgdRs90y+UjKl4agtbVwl9pgKVA9MY7XGzT0yPwHo5w8bw
+X-ME-Proxy: <xmx:FeMoayZgbJoxB9tbuewNuacGeIFqU49EDtyFaUAM8VmEjdR-BtwV_g>
+    <xmx:FeMoayjRpOoGakIKw9pDN6BixpM7Pc6hd9KN9bVKXPLZfTgoTezv1A>
+    <xmx:FeMoa79X84CYHpNFXalJxDBXBZ04SjAIaANIMx4nPLGYGFu9HqCE1g>
+    <xmx:FeMoa1o-v2SYXTH6rBqBKqZWI3BksMnPR70GehHEbMRoKcARZA--OQ>
+    <xmx:FeMoa7228uYbLc11CBHqH_PeX7wGn4AWRYzNBn7dunsYMMPg5Wt7zq8K>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 03:18:04 -0500 (EST)
+ 21 Dec 2026 03:28:04 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org,  Ben Knoble <ben.knoble@gmail.com>,  Alessio
  Attilio <attilio.alessio@protonmail.com>
-Subject: Re: [PATCH v2 2/4] config: add git_config_remove_section_in_mem()
-In-Reply-To: <13051ed48acd257bbce6f2286f07581a61b30bdd.1797355022.git.gitgitgadget@gmail.com>
+Subject: Re: [PATCH v2 3/4] submodule: add
+ remove_path_from_gitmodules_in_index()
+In-Reply-To: <04f960ca2984d0a8dd0f365b6355a117a6a5cba0.1797355022.git.gitgitgadget@gmail.com>
 	(Alessio Attilio via GitGitGadget's message of "Tue, 15 Dec 2026
-	17:17:00 +0000")
+	17:17:01 +0000")
 References: <pull.2365.git.1797243932.gitgitgadget@gmail.com>
 	<pull.2365.v2.git.1797355022.gitgitgadget@gmail.com>
-	<13051ed48acd257bbce6f2286f07581a61b30bdd.1797355022.git.gitgitgadget@gmail.com>
-Date: Mon, 21 Dec 2026 17:18:03 +0900
-Message-ID: <xmqqv74ndp38.fsf@gitster.g>
+	<04f960ca2984d0a8dd0f365b6355a117a6a5cba0.1797355022.git.gitgitgadget@gmail.com>
+Date: Mon, 21 Dec 2026 17:28:03 +0900
+Message-ID: <xmqqqzfbdomk.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,104 +132,85 @@ Content-Type: text/plain
 
 "Alessio Attilio via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
+> Parsing the staged blob directly, instead of going through
+> submodule_from_path(), matters for correctness: the latter populates
+> the submodule cache via config_from_gitmodules(), which reads the
+> working tree .gitmodules file when one exists and reads nothing at all
+> without a working tree (e.g. in a bare repository).  An operation on
+> the index must work solely on the index in both cases.
+
+Switching to git_config_from_mem() on the blob from the index fixes both
+the bare-repository case and the worktree-leakage problem in v1.
+
+> +	/* Only the first "submodule.<name>.path = <path>" entry wins. */
+> +	if (!value || lookup->name ||
+> +	    parse_config_key(var, "submodule", &subsection, &subsection_len,
+> +			     &key) < 0 ||
+> +	    !subsection || strcmp(key, "path") || strcmp(value, lookup->path))
+> +		goto done;
+
+There is a subtle difference from submodule-config.c:gitmodules_cb(),
+which passes overwrite = 1 to parse_config(), isn't there?
+
+If a single section contains two "path =" entries ("path = a" followed
+by "path = b"), submodule_from_path() treats "b" as the submodule's path
+while this callback stops at the first match ("a").
+
 > +/*
-> + * Remove every occurrence of the section `old_name` from the config
-> + * held in the `buf`/`len` memory buffer and write the result to `out`.
-
-The implementation appends to 'out' via strbuf_add() rather than calling
-strbuf_reset(out) first.  Saying "append the result to 'out'" (or
-resetting 'out' at the start) would match what the code does.
-
-> + * The input is left untouched, and is not modified otherwise: lines
-> + * outside of the removed sections are copied verbatim, including
-> + * comments and formatting.
-> + *
-> + * `old_name` follows the same rules as the name arguments of
-> + * repo_config_rename_section() and friends.
-> + *
-> + * Returns the number of sections that were removed, or a negative
-> + * value on error.
+> + * Find the "submodule.<name>" section that contains the "path = <path>"
+> + * entry in the .gitmodules config held in the `buf`/`size` memory buffer.
+> + * Return the name of the matching submodule in `name` on success, -1
+> + * otherwise.
 > + */
-> +int git_config_remove_section_in_mem(const char *old_name,
-> +				     const char *buf, size_t len,
-> +				     struct strbuf *out)
+> +static int gitmodules_name_for_path(const char *buf, size_t size,
+> +				    const char *path, char **name)
 > +{
-> +	const char *pos = buf, *end = buf + len;
-
-If a caller passes buf = NULL with len = 0, computing buf + len is
-technically undefined in C, so an early check on !len after validating
-old_name is needed.
-
-> +	struct strbuf line = STRBUF_INIT;
-> +	int ret = 0;
-> +	int remove = 0;
+> +	struct gitmodules_name_lookup lookup = { path, NULL };
 > +
-> +	if (!section_name_is_ok(old_name))
-> +		return error(_("invalid section name: %s"), old_name);
+> +	if (git_config_from_mem(gitmodules_name_lookup_cb, CONFIG_ORIGIN_BLOB,
+> +				GITMODULES_FILE, buf, size, &lookup, 0, NULL) < 0)
+> +		return -1;
+> +	*name = lookup.name;
+> +	return lookup.name ? 0 : -1;
+> +}
+
+If git_config_from_mem() matches a "submodule.<name>.path" entry early
+in the blob (allocating lookup.name) and then hits a syntax error on a
+later line (say, an unclosed "[broken" header), git_config_from_mem()
+returns -1 and gitmodules_name_for_path() returns -1 without freeing
+lookup.name.  Something is leaking here.
+
 > +
-> +	while (pos < end) {
-> +		const char *nl = memchr(pos, '\n', end - pos);
-> +		size_t content_len = nl ? (size_t)(nl - pos) : (size_t)(end - pos);
-> +		size_t line_len = content_len + (nl ? 1 : 0);
+> +/*
+> + * Remove the "submodule.<name>" section from the .gitmodules blob staged
+> + * in istate, without touching the working tree or the submodule cache.
+> + * Return 0 if the staged blob was updated, -1 otherwise.
+> + */
+> +int remove_path_from_gitmodules_in_index(struct index_state *istate,
+> +					 const char *path)
+> +{
+> ...
+> +	if (is_gitmodules_unmerged(istate))
+> +		die(_("Cannot change unmerged .gitmodules, resolve merge conflicts first"));
 > +
-> +		strbuf_reset(&line);
-> +		strbuf_add(&line, pos, content_len);
+> +	pos = index_name_pos(istate, GITMODULES_FILE, strlen(GITMODULES_FILE));
+> +	if (pos < 0)
+> +		return -1; /* Nothing to do without a staged .gitmodules */
 > +
-> +		if (line.len) {
-> +			size_t i = 0;
-> +			while (i < line.len && isspace((unsigned char)line.buf[i]))
-> +				i++;
-> +			if (line.buf[i] == '[') {
-> +				if (section_name_match(line.buf + i, old_name)) {
-> +					remove = 1;
-> +					ret++;
-> +					pos += line_len;
-> +					continue;
-> +				}
-> +				remove = 0;
-> +			}
-> +		}
+> +	ce = istate->cache[pos];
+> +	blob = odb_read_object(the_repository->objects, &ce->oid, &type, &size);
+> +	if (!blob)
+> +		die(_("unable to read staged '%s'"), GITMODULES_FILE);
+> +	if (type != OBJ_BLOB)
+> +		die(_("staged '%s' is not a blob"), GITMODULES_FILE);
 
-Scanning physical lines like this misses two cases that the main config
-parser (git_parse_source()) handles.  I vaguely recall complaining about
-buggy ad-hoc parsers elsewhere, but is this yet another example of such
-a parser?
+Checking type != OBJ_BLOB catches gitlinks (mode 160000), which is good,
+though symlinks (mode 120000) are also stored as OBJ_BLOB in the object
+database.  There should be a check with S_ISREG(ce->ce_mode) somewhere
+to ensure that you are reading from a regular file and not a symlink,
+no?
 
-First, git_parse_source() skips a leading UTF-8 BOM on the first line.
-Here, if a buffer starts with a UTF-8 BOM directly followed by
-[submodule "sub"], line.buf[0] is not whitespace and not '[', so
-git_config_remove_section_in_mem() fails to match that section even
-though git_config_from_mem() parsed it.
-
-Second, if a value inside the removed section continues across lines
-with a trailing backslash or an open double quote and the continuation
-line starts with "[other]", checking line.buf[i] == '[' on each
-physical line clears 'remove' early and leaves the tail of that value
-behind.  The in-flight dm/config-section-match-continuation topic at
-
-  https://lore.kernel.org/git/20261130162210.3368215-1-dmnk@google.com/
-
-recently introduced update_line_continuation() in config.c to fix this
-exact issue in repo_config_copy_or_rename_section_in_file().  Because
-this patch copies the old physical-line loop into a separate function,
-both topics would merge without conflicts while leaving the new helper
-without continuation tracking.
-
-Instead of copying the real configuration parsing logic from the
-existing implementation, can we avoid reinventing the parser and instead
-refactor the existing logic to handle two different destinations?
-
-A few additional notes on section_name_match(), which this shares with
-repo_config_rename_section_in_file() and is not a new regression from
-this patch.
-
- (1) section_name_match() compares section names case-sensitively, so
-     [Submodule "sub"] is parsed by git_config_from_mem() as
-     submodule.sub yet missed here.
-
- (2) For a malformed line ending with a trailing backslash inside quotes
-     such as "[submodule \"foo\\", section_name_match() advances past
-     the backslash onto the NUL terminator and can step one byte past it
-     when 'name' also ends there; callers like [PATCH 3/] parse with
-     git_config_from_mem() first, though public callers in config.h
-     might pass unvalidated buffers.
+Also, this function takes 'istate' (which carries '.repo') yet reads and
+writes objects through the_repository->objects.  Using istate->repo
+(falling back to the_repository if NULL) would avoid tying the helper to
+the_repository.
