@@ -1,117 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857427;
-	b=3CDf9jIMjHWTPoeI+rpmrETqA59tHW2XcasV4lB2b5LUKJgav0e30owe+bRm9Sq1pdhw
-	 sckcPWfoS9hQ6vmTHGpvIghLiIW5anhaUnttC3Y3HkoidqqtmplhBvk5ji41uMmo8tOiM
-	 bHn1igJSdE+m5pBXWitXqMIhFLUkscWsqUkFV9u13jxGaZhZ/134k+8wLwnKkikwOc1DD
-	 tmrjoOUYg8EPLIKaQO2zh7lUfoJDDyOTaX8C0x6DzsA8y1VMKl3OLbS5uYsK6guWe8+EG
-	 SkAS2FmX/B8nfXZgaD3M9BHtHAO9ENRe7RzwtX6WYbnLQedNqHNOpjuBAYEB3EYuQaw==
+	t=1797857430;
+	b=jEA32KxbsIg+ja3GdDf8bly4vXNuXUHBa1wzJdtuU3K15je7BJ6tiQHtdJ4Zh768chR0
+	 OldF3KRfjaXd9fG8ofN3qPBSbXV9H6s8fnHLO7PnsY8M7J3orFWiQWrVgTxXKdmnrZC9N
+	 Yd6AYerwown87FbjZmaz1ebcEQUTdT7N2maE5XxjQfrRzvXF+0tU6ops17ulYzERPnyK9
+	 w3LHvxTBbLhDA/ygjlGIIT5dzGvdBQxE82xjNpN9qVdFOgCf1QDbcKS+LfNUwFaM1GWn1
+	 xAq8SQPMVjlFl0HEGbjAWDNp7YP/D9oM7HmUq1NnQPESo2Wb4EqFq0b1Z0So0tZGgnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857430;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=soVv+YAxp6eUfg8B7Sj9PEkiizTQ9Ol/1IuP/OvIOm0=;
-	b=CZIfJJ9MISWLS9QNS1O/1GXXvjqECJjwxE7nVhoOOrJ0kyVClkKwX4y0WmF2pjbg4b5G
-	 ZvKadnoy1qFKd/LuwpKpHa/0um99WzzFS+oSCEmXeTQ4maHoTL6QJGeFOdApTjs8zS0zR
-	 fkkt/X301IHFugFOml78X83/97IOUmTR5j4rT5X1ec/N9fje3NEOzgAqQnC67Y/LBMnN7
-	 nFe624eK0ETN5/r8fb6yBRHvgO36lsrSwxAfg418DZKyGPc2bIkWd5byTZJSOh6NkNcAg
-	 CeAYEZZj46rxYUvtA3VdDBaEOtf/dXLkaw1XiWNHPFQkTkQDNN1tTa0qTMCRr3d61PQ==
+	bh=hXEiFiYWnpGkHCv58LHQvqUCx7oPO1BXYXlpVA22RFU=;
+	b=M+4SBW7dB3IxKdAJYYp1/qqJFayNnsadjt0TzxypvuBxNLLpYm+89VTLVXPO5lX+0uuY
+	 1xEBNiPd4k6finV+X5ye8hT3jFrhkn9/iY3OmtPGUwXs6rvZHiVedpyPrC7RFEEwTOs/5
+	 4zlXjTdtw3JOr3lTERLkuWiPNemn/PUslMLaYIaU53K/Dg6O7Xb117CS1WqVQ6WxYjWG4
+	 HvW3bspaBnMBbFMI59f5UOJg6izCQ6HFDzwmqZgVI6RCZiGap3Jh17giw5s8dGIrzrhpO
+	 rhSzm9irqFBmNgUOvEsBCfenGJ1WfSvG4r4wVL/5Rnc5RVw0vdxFOMRoY5IgnUrNbGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pks.im;
 	spf=pass smtp.mailfrom=pks.im;
-	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=JMLlKMMD;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QmBEfFb2;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dkim=pass header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=RYJAbAyC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H4NGTAfb;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD061606A333
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 12:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD061606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBD3606A333
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 12:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABBD3606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=pks.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pks.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=JMLlKMMD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QmBEfFb2
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 122B81D00149
-	for <git@vger.kernel.org>; Mon, 21 Dec 2026 07:50:26 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pks.im header.i=@pks.im header.a=rsa-sha256 header.s=fm1 header.b=RYJAbAyC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H4NGTAfb
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 3A7997A0066
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 07:50:29 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 21 Dec 2026 07:50:26 -0500
+  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 07:50:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
 	:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797857425;
-	 x=1797943825; bh=soVv+YAxp6eUfg8B7Sj9PEkiizTQ9Ol/1IuP/OvIOm0=; b=
-	JMLlKMMDPJqsKDDsfJUMZ/CGU0T3Mxa8U1kr114+MHXt3dT0ronrgcaYQvJbdn5o
-	PsdrLLW3xxSA1enCBRkgEBeGfoC1SVP7kZftrqOAofwwE6ANWuTyeo3o4Xkjbx96
-	gJR4EzxK7IzjFXadQDQ1a06oA8Hlt6Swg8kHHHcrhpsO7GEDw1vvs3oVekkpAnDD
-	3pE1KPMoKg1e0jEdznNQEz97I9X60PUCPpuOdtxCjWXh3gRyNv4FajR53H0aJlsV
-	XPebAM4lUmTrWb/7S4U6579ONHTZRtZkxo7/tRbilIJDaVevgZhP9aO5PLVTkHRV
-	gFh/4cD6IIfUJLcVx8quew==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797857429;
+	 x=1797943829; bh=hXEiFiYWnpGkHCv58LHQvqUCx7oPO1BXYXlpVA22RFU=; b=
+	RYJAbAyCrMxho3VzNO25HlAgY5dYYlGVKl3+AWJnPNHTGg+QZcWJC2Qrg944+Kcl
+	mIT07GkreZVALzToGpnCrL2fVz9rZEGumD6QWY3JI5ZjL9cVxdUkGGbWlhSUbxSP
+	RgO7TNYMuz4bVADDS+EzzcaZ+3fDXSeQxE1N6usgWufYsP6sdiEvoYXTjtbAYxmP
+	pbum2ge8+XN4K7pUZCYxswxjuz/fauydhqduYhOGOVZv/cS18+AdmMhW01Gj50qO
+	aNYdye7x+1zR8XIQLY309qWh0qGFjexm1PZTgz5cdr8snSQOgQ7lglOUa/MciMc8
+	0ur+6K4N/gEj7xXPqiypYw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797857425; x=
-	1797943825; bh=soVv+YAxp6eUfg8B7Sj9PEkiizTQ9Ol/1IuP/OvIOm0=; b=Q
-	mBEfFb26QqfRafyQuCUwvESXTO9iTaAn1REv4qwxsa5U/zGobmeHtznK2aNv6A5L
-	ABoSphdVPkyqgYxywKEIP9Or96Fqhft70oF/xD3jOx3K/tCwO3Qmj4h3Y6sRTGbG
-	fuNjq4xZpDbzJrvGK0AYDc1ryGFgmC0gkhtrB4c6+ASGhKvOQRs6cWy4GzYuafCS
-	1y24j7rL36JT1btHZPWvBg55JkkKVp+sFkc0Q+2CYoUpORiDPx5emENieQgqk6QT
-	i/qTjkZs7fmxjKt7TtBtmAfb7TCxjCuJ1xQZAGoMmFcHL8GI2gKhR0e1ADsyHb5P
-	IQZa//unf6CuGDoc1Pyww==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797857429; x=
+	1797943829; bh=hXEiFiYWnpGkHCv58LHQvqUCx7oPO1BXYXlpVA22RFU=; b=H
+	4NGTAfbLPPwbpxqYeirxemOOe9WulzmUvUAFanCwrTeZzkVsTz93skx48fbtThfo
+	RjKxlUq0JbxT77SuG2k0d8F7eq2did/tI2ZFgxxNCofB3dYXVQfjF0GrIj2gGIya
+	aFC3rNTe5GUerhRdDpZ9dxRbdkh+DxIW8LXcF7gBpcAsuN/CC21VU/2e6/RyyIAE
+	fFj9vaLBmPwThPZ8uuQfSRttVzi3JrCQV98bP1hc48pG6kWiECk/mxiox8FZgLsj
+	Gv+b3YU31S4z1Ept5OazM0Hc4GanvGcLNRhOH3Pg3T+OC6cjKFRjxh1MviEZA7AC
+	yRSrOnGHZ1nzPTutImqLQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pks.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797857425; d=pks.im; mf=PHBzQHBrcy5pbT4=;
+DKIM2-Signature: i=1; m=1; t=1797857429; d=pks.im; mf=PHBzQHBrcy5pbT4=;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:pZ0FmLKYTiMzREFZdNaEk6JER28q66ytwCoVBuCeFvsUypW
-	DyjBnO/82886w4Cw8Fd3MGi08N+ChQAuADoAr89sz7vKAKvJz/ujgp6ZNGDBVh+I
-	gv8maGxWVfBnLne7kRO/vkgNC3oZYdzpEQ765THTqAf1F2v3+IiMv3f5t0M8hme4
-	tQe+a4YUjI/OC6IP3/BduNpr44DLJE6WbKjgnQmhGCq+2nzL5SRJMe4isbFPDqCE
-	0GCAzDH5nDBuyGk7JqkR/wJhzTFWFZTKLig7vUJxLqf5ir0rtRI9cn/1mbIKNgFQ
-	obkD6zSYxmXMzpRBGPRQhKwYngOidk5NnS7y4Gw==;
+	s=fm1:rsa-sha256:jb8kc93mzLOViaxGZjcfLGbwA5ae+4ZpYhtl8WqRe+fMYFj
+	p0WUd05hEEsYxofYuXuGTs6pQ3x2p/mwpXCu2J0wRa2YTgyTN43rTn2AmPcqtuOx
+	TCjT2R0vpoch3nZCn6Y6oWhuLJm2l7YhvdW3HkHMmjWztRXs9dyvAOp6vfGu6C4y
+	B8OPn4GPDsscuWHsBjxZeIS3jFGOZu7Ag1qUnT9TjO2Rcb7v3E0gpYH92UwIT7Xf
+	jbhuo/gxg8TLWWeZeuzI3Adf6DzJI98uLU36IJ1DKXgJYVLb4fgqu+EFnkUInwTW
+	cbsn0s/P2KCwLCfoR8Zh4QlItZQYMrmLEMgr2bQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:o+X8mZSCwPi6hHFHIPT6Riu9AD5mCgRBhg15g5A5bxs=:pFZH9ROvLLMm6wgMv1L6QuizwD5nm2Kf8FhdyvKOhyY=;
-X-ME-Sender: <xms:kSApa9KIY0VHb4d5-zCeioVSn2aWXuEmk0VUCavxrGHkyxiBV6ZP0w>
-    <xme:kSApawnlt-dq2IiFq-d3BvFPiXIqxGX_CzXX2MRJPMm3mmQxX86XJYalTV_580W1d
-    GgptPV_wmRs9epGOOtnHydgTjvNfetZLg62gDX-ZZRJR3VpdVESt4A>
-X-ME-Received: <xmr:kSApazGj3AfIbR7YFw9YsaTSi9m6vwfQ-ATrMiT58OlXT_7qsGgrzw>
-X-ME-Proxy-Cause: dmFkZTGEL58F0jTPClTtdq9vJA9/IulQ6tqNACSQ42PAc8zn9b68+TVexfutujg38APJO/
-    LibnpRWFP7iUcz1NDXjkhYuZx4pyW2ZIvOpXX+bEtwU4pvYhyj16JhEbSO03bAi9WSxpdb
-    JlCAAww2lesleoSHxLeYdwj5Q5sHIPqIZQrvXMvRmjqB0doyLAGFgXWVgHq9Xgsez1vQXV
-    ptsLah+YbI8pAxT63tcmav94ozDp3CC7D3JRLh7cBqVhhRbHXb6Omnn8gI7hRiSm0i5Ext
-    39Q9LKPGOcyFi31EwNAMSbDuJ8/ZmnutDVLmRW54J5g98jXatpdz5X2UxhqoNM4WLd6JRh
-    2E79xYrAUcGIR6VQy7TOZ4PczQh09IZ0UTXiAX3NjoUHUygYB75FTY4Cqa42oBpb32fhn5
-    gRzgxxK/Nachc3p5i6N8sLdyynCkm6LCgahGEPn78smf6jeLHbXt8DF92/9W9X9HWtn4wo
-    TEFCkPOhG7xAHcwKe75a2L4iH9opybbc04yOWXYxWePZV2fXzm6jAHUrE7w924WSw2VSF9
-    ZjEk43J/N5qwoDMdbXW5rxngLUyryoO5XXpef/gESBiNt+t4M5up0XNZHSUjxC8i9e7ZyT
-    nvK5yAO22/dofoGZ8Y+6P8j7qY5gJ6bnAiDkfY8z4quTnpZukYW/dkw8dRhg
-X-ME-Proxy: <xmx:kSApa4EFhmsg4LxqNgTf8Qe8JEwk7y10yBum4fgqlx8vF5MISf2ZuA>
-    <xmx:kSApa4O5T4yz26s_y5TkcmYG9hWO-CFEAXnq8b79uYDTw_5piUPyzg>
-    <xmx:kSApa_Ev8wdQqPh9jZCiUdZBlTwmoaRdSnqr7xniC7NYZyP5s-ZUbw>
-    <xmx:kSApa3P5nH3nx7x41utJNTCr8MrG2e1qThwUUOQNCEJ5896rsMNG3A>
-    <xmx:kSApaxNdrtLd0Y9mWBcpWxIBO8-lVYf2y0i88kW46yZge8vGLQC1MUSE>
+Message-Instance: m=1; h=sha256:I0eUmLGAp82i0VsUKvVtA+eBecYusLyRoPOqt0RdlRY=:j0WzMQPvvLsBLnbqVQtcyFL87fnmSG10kDJgyqaLks8=;
+X-ME-Sender: <xms:lSApayV28Tnu4gtP6rvSIhn30KgsiGaf4Zx_Qxt4Abi85qMiIgv3eQ>
+    <xme:lSApa2CD4k0PgRLTx4MVVANf-LK7FxKocGXB4H9_Xc6brY3JMmNRmrpGaldODBEJQ
+    CrSdEJmuRp_IchMmUvfgcK6DRR56WfNVrhe60fOj9SWbjZwxPDGhQ>
+X-ME-Received: <xmr:lSApazw4eDwtB02oN9BwNByX7_WkbYFzJQS8ZQteH1WMXXHdeMmZGg>
+X-ME-Proxy-Cause: dmFkZTF5XxHs0msEja3UBjR8U2qpTmS82om0T082rPxAKXJoLu622BSZ89MtPzSuu1Y0oZ
+    FclspGKorlidwJvtwd8++0eTlg9ATVxl+ho8FqvIKo44d1Df/NPSIb5NHxx2Cn2mMIFLhu
+    Y5GyIqJp2yUReS/J5BjLY2xqdxJ9SjERO8SLIoZ2catU6njYCZVXX/ChmrNFvIt1eJn+GE
+    MwGsYohd5/BjkjEqK9TlEha0Qv1ooBz9fHeSS1BQA9FXleVikmrQmckIqEBLUNtY5k2kpV
+    +FmmX3NfDyKSBQvaftoOa+qAX+vQ5FzxukjKmC9OIDSNS1onK01Vp/MraCd4XuU7urLNfF
+    +GHu6cDhAwjx9Qs55x9KlJ6SkaDMiIJrtTQU/n3CQur7abFuuentewiUOLJOMd9ynwBWoQ
+    mnwMfd3QHqI6jFTLqoiUa5iC1O1jH3vHAcCjd21kM8uu5JDlP8W9GqSyUGw60kz/qq5NAx
+    QM1TBWG0OJ4geH8ufkr1mvyN3I0MPlHV2gsyzIi2ihpuXLLFIvN/jA5VPS/8TPnnuvroLv
+    ncMKWGKmeVEvdNpKqt9J9btDoVCuyl17PjnNFeWJjLbaj5GPQ5mIolVE/JmbNry7gqvyAW
+    iYtuMSu0y6DSJJpe5bFGPbXKCjno39+MIQIwuofZ/Woz63GtMxDc34M3jDaQ
+X-ME-Proxy: <xmx:lSApazBd0Il2wag_n4RUN_SkKmDQ6cVaxZOvc2Q5qv4TPfB4uG2LDQ>
+    <xmx:lSApawZJEtRd2aOtZvqFzSMk5tXclxFCBW_90T7yutT779EytIrAqw>
+    <xmx:lSApa7j8fUlbzVwkiOVSCT-og1xuFU0yBWH4y5iGkqMvMIP-7-I_0g>
+    <xmx:lSApay70JHPEGOv3LnGIqnpYWENW0K4i2RGiuRbi-YPKN3dWnm1u5Q>
+    <xmx:lSApazq7hOpu3Bx6ACLDpeD2aI2r-BZt2G9kYL-a2qiKS5nhWn1S1Jqw>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 07:50:24 -0500 (EST)
+ 21 Dec 2026 07:50:28 -0500 (EST)
 Received: 
-	by mail (OpenSMTPD) with ESMTPSA id 19834a29 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 21 Dec 2026 12:50:24 +0000 (UTC)
+	by mail (OpenSMTPD) with ESMTPSA id 3552b701 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 21 Dec 2026 12:50:27 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-Date: Mon, 21 Dec 2026 13:49:57 +0100
-Subject: [PATCH v3 8/9] builtin/objects: introduce command to optimize
+Date: Mon, 21 Dec 2026 13:49:58 +0100
+Subject: [PATCH v3 9/9] builtin/objects: introduce command to verify
  objects
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -124,335 +124,362 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-pks-objects-builtin-v3-8-756c807fd16a@pks.im>
+Message-Id: <20261221-pks-objects-builtin-v3-9-756c807fd16a@pks.im>
 References: <20261221-pks-objects-builtin-v3-0-756c807fd16a@pks.im>
 In-Reply-To: <20261221-pks-objects-builtin-v3-0-756c807fd16a@pks.im>
 To: git@vger.kernel.org
 Cc: Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>
 X-Mailer: b4 0.15.2
 
-Over the last couple years, we have significantly changed how object
-databases are getting optimized. Historically, this job was the
-responsibility of git-gc(1), but we have eventually moved away from that
-tool towards git-maintenance(1). Initially, git-maintenance(1) was
-merely a thin wrapper around git-gc(1), but we also changed that
-recently so that we by default execute fine-grained tasks, which has
-essentially deprecated git-gc(1).
+git-fsck(1) can be used to verify whether a repository is well-formed.
+And while it supports several flags that allow the user to specify which
+parts should or should not be checked, it does not have a way to very
+specifically only verify one data structure. Doing so can be helpful in
+several contexts though, which is why we have introduced commands that
+allow us to only verify specific parts of a repository. This comes in
+the form of "verify" subcommands for git-refs(1), git-commit-graph(1)
+and other commands.
 
-The other big shift is that we have moved the maintenance strategies
-into the object database layers themselves. So instead of executing the
-likes of git-repack(1), git-prune(1) and git-prune-packed(1) directly,
-we now ask the object database backend to perform the optimizations
-given a specific strategy. This allows alternative backends to have
-their own maintenance strategies.
+We don't have this ability for the object database yet though, which is
+also because we didn't have a proper home for this functionality. Now
+that we have git-objects(1) though it's an obvious place to put it.
 
-But there is still no easy way to execute those maintenance strategies
-as standalone tasks:
+Introduce a new `git objects verify` subcommand to plug this gap. This
+command verifies both the consistency of all of the data structures that
+belong to the object database and consistency of the object contents
+itself.
 
-  - The "gc" strategy can be invoked by executing git-gc(1), but that
-    will also trigger all kinds of other optimizations that the user may
-    not want to perform.
-
-  - The "geometric" strategy can be invoked by executing `git
-    maintenance run --task=geometric-repack`, but that's not exactly
-    discoverable.
-
-Introduce a new `git objects optimize` subcommand that allows the user
-to perform optimizations of the object database directly in a backend
-agnostic way. This essentially mirrors the same subcommand that we
-already have in git-refs(1).
-
-Arguably, we should also expose the "incremental-repack" task that
-git-maintenance(1) knows about. But we haven't yet wired up that
-strategy via `odb_optimize()`, so this is left for a future patch
-series.
+What this command explicitly doesn't verify is whether the repository is
+fully connected. While it may seem like this should be part of our
+checks, it's ultimately not a good fit here because this is a property
+that involves both refs and objects. Consequently, this functionality
+remains part of `git fsck --connectivity-only`.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- Documentation/git-objects.adoc |  33 +++++++++++++
- builtin/objects.c              |  66 +++++++++++++++++++++++++
+ Documentation/git-objects.adoc |  28 ++++++++
+ builtin/objects.c              |  60 +++++++++++++++++
  t/meson.build                  |   1 +
- t/t5382-objects-optimize.sh    | 109 +++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 209 insertions(+)
+ t/t5383-objects-verify.sh      | 150 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 239 insertions(+)
 
 diff --git a/Documentation/git-objects.adoc b/Documentation/git-objects.adoc
-index 1af5978f9e6..8bd30214602 100644
+index 8bd30214602..7a91b9b0c3a 100644
 --- a/Documentation/git-objects.adoc
 +++ b/Documentation/git-objects.adoc
-@@ -8,6 +8,7 @@ git-objects - Low-level access to objects
- SYNOPSIS
- --------
- [synopsis]
-+git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]
- git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
+@@ -13,6 +13,7 @@ git objects pack [--progress[=<verbosity>]] [--include-tag] [--shallow]
  		 [--shallow-boundary=<object-id>] [--thin] [--delta-base-offset]
  		 [--filter=<filter-spec>] [--[no-]walk] < <rev-list>
-@@ -21,6 +22,11 @@ This command provides low-level access to objects.
- COMMANDS
- --------
+ git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]
++git objects verify [--strict] [--[no-]progress]
  
-+`optimize`::
-+	Optimize the object database to improve repository performance and
-+	reduce disk usage. How exactly objects are optimized depends on the
-+	object database backend and on the chosen strategy.
+ DESCRIPTION
+ -----------
+@@ -57,6 +58,21 @@ written.
+ +
+ It is up to the backend to decide how the unpacked objects are stored.
+ 
++`verify`::
++	Verify the consistency of the object database and of the objects it
++	contains. This checks that all objects can be read, that their contents
++	match their object names and that they are well-formed. Furthermore,
++	this checks that any auxiliary data structures that the object database
++	backend uses to store objects are intact.
+++
++Objects are subject to the same checks as with linkgit:git-fsck[1], and the
++severity of the individual checks can be configured in the same way via
++`fsck.<msg-id>` and `fsck.skipList`.
+++
++This command only verifies objects on their own. In contrast to
++linkgit:git-fsck[1], it does not verify connectivity, that is whether all
++objects that are referenced by other objects or by references exist.
 +
- `pack`::
- 	Generate a packfile from the object database and write it to the
- 	standard output stream. The boundary of the object graph that shall be
-@@ -54,6 +60,33 @@ It is up to the backend to decide how the unpacked objects are stored.
  OPTIONS
  -------
  
-+The following options are understood by the `optimize` subcommand:
+@@ -164,6 +180,18 @@ The following options are understood by the `unpack` subcommand:
+ 	given with a `k`, `m` or `g` suffix. A value of `0`, which is the
+ 	default, means that there is no limit.
+ 
++The following options are understood by the `verify` subcommand:
 +
-+`--strategy=(gc|geometric)`::
-+	The strategy used to optimize objects. How the strategy is interpreted
-+	depends on the object database backend and may change in the future.
-+	Defaults to `geometric`.
-++
-+--
-+`gc`;;
-+	Perform the optimization as git-gc(1) would. This strategy typically
-+	leads to regular full repacks and is thus generally not recommended.
-+`geometric`;;
-+	Perform the optimization by maintaining a geometric sequence. This
-+	strategy leads to less frequent full repacks while still maintaining a
-+	well-optimized database. It is generally recommended over `gc`.
-+--
-+
-+`--auto`::
-+	Let the object database backend decide whether and to what extent
-+	objects need to be optimized based on the current state. The backend
-+	may optimize fewer objects than it would without this option, or not
-+	optimize any objects at all.
++`--strict`::
++	Enable stricter checking of objects. This causes issues that would
++	otherwise only be reported as a warning to be treated as an error.
 +
 +`--progress`::
 +`--no-progress`::
-+	Report progress on standard error. By default, progress is reported.
++	Whether or not to report progress on the standard error stream.
++	Progress is reported by default, even if the standard error stream is
++	not connected to a terminal.
 +
- The following options are understood by the `pack` subcommand:
- 
- `--progress[=(none|standard|verbose)]`::
+ GIT
+ ---
+ Part of the linkgit:git[1] suite
 diff --git a/builtin/objects.c b/builtin/objects.c
-index 85323a2d03a..f40348f7a32 100644
+index f40348f7a32..ef65f4f7f13 100644
 --- a/builtin/objects.c
 +++ b/builtin/objects.c
-@@ -20,6 +20,9 @@
- #define OBJECTS_UNPACK_USAGE \
- 	N_("git objects unpack [--verify] [-n | --dry-run] [--max-input-size=<size>]")
+@@ -1,6 +1,8 @@
+ #include "builtin.h"
++#include "commit.h"
+ #include "config.h"
+ #include "environment.h"
++#include "fsck.h"
+ #include "gettext.h"
+ #include "hex.h"
+ #include "list-objects-filter-options.h"
+@@ -23,6 +25,9 @@
+ #define OBJECTS_OPTIMIZE_USAGE \
+ 	N_("git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]")
  
-+#define OBJECTS_OPTIMIZE_USAGE \
-+	N_("git objects optimize [--strategy=<strategy>] [--[no-]progress] [--auto]")
++#define OBJECTS_VERIFY_USAGE \
++	N_("git objects verify [--strict] [--[no-]progress]")
 +
  static void read_pack_boundaries(struct repository *repo,
  				 struct odb_generate_pack_options *opts)
  {
-@@ -245,18 +248,81 @@ static int cmd_objects_unpack(int argc,
+@@ -309,6 +314,59 @@ static int cmd_objects_optimize(int argc,
  	return ret;
  }
  
-+static int parse_optimization_strategy(const struct option *opt,
-+				       const char *value, int unset)
++static int verify_object_cb(const struct object_id *oid, enum object_type type,
++			    unsigned long size, void *buf, int *eaten UNUSED,
++			    void *payload)
 +{
-+	struct odb_optimize_options *opts = opt->value;
-+
-+	BUG_ON_OPT_NEG(unset);
-+
-+	if (!strcmp(value, "gc")) {
-+		opts->strategy = ODB_OPTIMIZE_GC;
-+	} else if (!strcmp(value, "geometric")) {
-+		opts->strategy = ODB_OPTIMIZE_GEOMETRIC;
-+	} else {
-+		return error(_("unknown optimization strategy '%s'"), value);
-+	}
-+
++	struct fsck_options *opts = payload;
++	if (fsck_buffer(oid, type, buf, size, opts))
++		return -1;
 +	return 0;
 +}
 +
-+static int cmd_objects_optimize(int argc,
-+				const char **argv,
-+				const char *prefix,
-+				struct repository *repo)
++static int cmd_objects_verify(int argc,
++			      const char **argv,
++			      const char *prefix,
++			      struct repository *repo)
 +{
-+	const char * const objects_optimize_usage[] = {
-+		OBJECTS_OPTIMIZE_USAGE,
++	const char * const objects_verify_usage[] = {
++		OBJECTS_VERIFY_USAGE,
 +		NULL,
 +	};
-+	struct odb_optimize_options optimize_opts;
++	struct fsck_options object_opts;
++	struct odb_fsck_options fsck_opts = {
++		.flags = ODB_FSCK_FULL | ODB_FSCK_PROGRESS,
++		.object_cb = verify_object_cb,
++		.object_payload = &object_opts,
++	};
 +	struct option opts[] = {
-+		OPT_BIT(0, "auto", &optimize_opts.flags,
-+			N_("only optimize objects as needed"), ODB_OPTIMIZE_AUTO),
-+		OPT_BIT(0, "progress", &optimize_opts.flags,
-+			N_("whether progress should be reported"), ODB_OPTIMIZE_VERBOSE),
-+		OPT_CALLBACK_F(0, "strategy", &optimize_opts, N_("strategy"),
-+			       N_("strategy to use for optimizing objects"),
-+			       PARSE_OPT_NONEG, parse_optimization_strategy),
++		OPT_BOOL(0, "strict", &object_opts.strict, N_("enable stricter checking")),
++		OPT_BIT(0, "progress", &fsck_opts.flags,
++			N_("show a progress meter"), ODB_FSCK_PROGRESS),
 +		OPT_END(),
 +	};
 +	int ret;
 +
-+	odb_optimize_options_init(&optimize_opts, repo);
-+	optimize_opts.flags = ODB_OPTIMIZE_VERBOSE;
-+	optimize_opts.strategy = ODB_OPTIMIZE_GEOMETRIC;
++	fsck_options_init(&object_opts, repo, FSCK_OPTIONS_DEFAULT);
 +
-+	argc = parse_options(argc, argv, prefix, opts, objects_optimize_usage, 0);
++	argc = parse_options(argc, argv, prefix, opts, objects_verify_usage, 0);
 +	if (argc)
 +		usage(_("command does not accept positional parameters"));
 +
-+	if ((optimize_opts.flags & ODB_OPTIMIZE_AUTO) &&
-+	    !odb_optimize_required(repo->objects, &optimize_opts)) {
-+		ret = 0;
-+		goto out;
-+	}
++	disable_replace_refs();
++	repo->fetch_if_missing = 0;
++	save_commit_buffer = 0;
 +
-+	ret = odb_optimize(repo->objects, &optimize_opts);
++	repo_config(repo, git_fsck_config, &object_opts);
 +
-+out:
-+	odb_optimize_options_release(&optimize_opts);
++	ret = odb_fsck(repo->objects, &fsck_opts);
++	if (fsck_finish(&object_opts))
++		ret = -1;
++
++	fsck_options_clear(&object_opts);
 +	return ret;
 +}
 +
  int cmd_objects(int argc,
  		const char **argv,
  		const char *prefix,
- 		struct repository *repo)
- {
- 	const char * const objects_usage[] = {
-+		OBJECTS_OPTIMIZE_USAGE,
+@@ -318,6 +376,7 @@ int cmd_objects(int argc,
+ 		OBJECTS_OPTIMIZE_USAGE,
  		OBJECTS_PACK_USAGE,
  		OBJECTS_UNPACK_USAGE,
++		OBJECTS_VERIFY_USAGE,
  		NULL,
  	};
  	parse_opt_subcommand_fn *fn = NULL;
- 	struct option opts[] = {
-+		OPT_SUBCOMMAND("optimize", &fn, cmd_objects_optimize),
+@@ -325,6 +384,7 @@ int cmd_objects(int argc,
+ 		OPT_SUBCOMMAND("optimize", &fn, cmd_objects_optimize),
  		OPT_SUBCOMMAND("pack", &fn, cmd_objects_pack),
  		OPT_SUBCOMMAND("unpack", &fn, cmd_objects_unpack),
++		OPT_SUBCOMMAND("verify", &fn, cmd_objects_verify),
  		OPT_END(),
+ 	};
+ 
 diff --git a/t/meson.build b/t/meson.build
-index 1facb8268dc..a10d586d91e 100644
+index a10d586d91e..997a44c1c37 100644
 --- a/t/meson.build
 +++ b/t/meson.build
-@@ -649,6 +649,7 @@ integration_tests = [
-   't5351-unpack-large-objects.sh',
+@@ -650,6 +650,7 @@ integration_tests = [
    't5380-objects-pack.sh',
    't5381-objects-unpack.sh',
-+  't5382-objects-optimize.sh',
+   't5382-objects-optimize.sh',
++  't5383-objects-verify.sh',
    't5400-send-pack.sh',
    't5401-update-hooks.sh',
    't5402-post-merge-hook.sh',
-diff --git a/t/t5382-objects-optimize.sh b/t/t5382-objects-optimize.sh
+diff --git a/t/t5383-objects-verify.sh b/t/t5383-objects-verify.sh
 new file mode 100755
-index 00000000000..c03f4b6e01f
+index 00000000000..94dfc855973
 --- /dev/null
-+++ b/t/t5382-objects-optimize.sh
-@@ -0,0 +1,109 @@
++++ b/t/t5383-objects-verify.sh
+@@ -0,0 +1,150 @@
 +#!/bin/sh
 +
-+test_description='git objects optimize'
++test_description='git objects verify'
 +
 +. ./test-lib.sh
-+. "$TEST_DIRECTORY"/lib-terminal.sh
-+
-+list_all_objects () {
-+	git -C "$1" cat-file --batch-all-objects --batch-check="%(objectname)"
-+}
-+
-+setup_repo () {
-+	git init --initial-branch=main "$1" &&
-+	(
-+		cd "$1" &&
-+
-+		test_commit reachable-optimized &&
-+		git checkout -b unreachable &&
-+		test_commit unreachable-optimized &&
-+		git checkout main &&
-+		git objects optimize &&
-+		git branch -D unreachable &&
-+		git tag -d unreachable-optimized &&
-+		git reflog expire --expire=now --all &&
-+
-+		test_commit reachable-unoptimized &&
-+		echo unreachable-unoptimized >unreachable &&
-+		git hash-object -w unreachable
-+	)
-+}
 +
 +test_expect_success 'positional parameters cause an error' '
-+	test_expect_code 129 git objects optimize foobar 2>err &&
++	test_expect_code 129 git objects verify foobar 2>err &&
 +	test_grep "does not accept positional parameters" err
 +'
 +
-+test_expect_success 'unknown strategy causes an error' '
-+	test_expect_code 129 git objects optimize --strategy=frotz 2>err &&
-+	test_grep "unknown optimization strategy .frotz." err
-+'
-+
-+test_expect_success 'optimize in empty repository' '
++test_expect_success 'verify in empty repository' '
 +	test_when_finished "rm -rf repo" &&
 +	git init repo &&
++	git -C repo objects verify
++'
++
++test_expect_success 'verify with objects' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
++	git -C repo objects verify
++'
++
++test_expect_success 'verify shows progress by default' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
++	git -C repo objects verify 2>err &&
++	test_grep "100%.*done" err
++'
++
++test_expect_success 'verify --no-progress disables progress' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
 +	git -C repo objects optimize &&
-+	list_all_objects repo >actual &&
-+	test_must_be_empty actual
-+'
-+
-+# Tests do not make any assumptions about how exactly the backend optimizes
-+# objects. The only thing we can assert is thus that none of the objects are
-+# lost and that the object database remains intact. The actual maintenance
-+# strategies are exercised in backend-specific test suites.
-+for args in \
-+	"" \
-+	"--strategy=gc" \
-+	"--strategy=geometric" \
-+	"--auto" \
-+	"--auto --strategy=gc" \
-+	"--auto --strategy=geometric"
-+do
-+	test_expect_success "optimize ${args:+$args }retains all objects" '
-+		test_when_finished "rm -rf repo" &&
-+		setup_repo repo &&
-+		list_all_objects repo >expect &&
-+		git -C repo objects optimize $args &&
-+		list_all_objects repo >actual &&
-+		test_cmp expect actual &&
-+		git -C repo fsck
-+	'
-+
-+	test_expect_success "optimize ${args:+$args }can be run repeatedly" '
-+		test_when_finished "rm -rf repo" &&
-+		setup_repo repo &&
-+		list_all_objects repo >expect &&
-+		git -C repo objects optimize $args &&
-+		git -C repo objects optimize $args &&
-+		list_all_objects repo >actual &&
-+		test_cmp expect actual &&
-+		git -C repo fsck
-+	'
-+done
-+
-+setup_unoptimized_repo () {
-+	test_when_finished rm -rf "$1" &&
-+	git init "$1" &&
-+	git -C "$1" config set maintenance.auto false &&
-+	test_commit -C "$1" A &&
-+	test_commit -C "$1" B &&
-+	test_commit -C "$1" C
-+}
-+
-+test_expect_success TTY 'optimize shows progress by default' '
-+	setup_unoptimized_repo repo &&
-+	test_terminal env GIT_PROGRESS_DELAY=0 \
-+		git -C repo objects optimize >out 2>err &&
-+	test_must_be_empty out &&
-+	test_grep "Enumerating objects" err
-+'
-+
-+test_expect_success TTY 'optimize is quiet with --no-progress' '
-+	setup_unoptimized_repo repo &&
-+	test_terminal env GIT_PROGRESS_DELAY=0 \
-+		git -C repo objects optimize --no-progress >out 2>err &&
-+	test_must_be_empty out &&
++	test_commit -C repo B &&
++	git -C repo objects verify --no-progress 2>err &&
 +	test_must_be_empty err
++'
++
++test_expect_success 'verify --progress overrides --no-progress' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
++	git -C repo objects verify --no-progress --progress 2>err &&
++	test_grep "100%.*done" err
++'
++
++test_expect_success 'setup repo with malformed commit' '
++	git init malformed-commit &&
++	(
++		cd malformed-commit &&
++		test_commit A &&
++		cat >malformed-commit <<-EOF &&
++		tree $(git rev-parse "HEAD^{tree}")
++		committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> 1234567890 +0000
++
++		This commit is missing its author.
++		EOF
++		git hash-object -t commit -w --literally malformed-commit >oid
++	)
++'
++
++test_expect_success 'verify detects malformed object' '
++	test_must_fail git -C malformed-commit objects verify 2>err &&
++	test_grep "object $(cat malformed-commit/oid): missingAuthor" err
++'
++
++test_expect_success 'verify honors fsck.<msg-id>' '
++	git -C malformed-commit -c fsck.missingAuthor=ignore objects verify --no-progress 2>err &&
++	test_must_be_empty err &&
++	git -C malformed-commit -c fsck.missingAuthor=warn objects verify 2>err &&
++	test_grep "warning: object $(cat malformed-commit/oid): missingAuthor" err
++'
++
++test_expect_success 'verify honors fsck.skipList' '
++	git -C malformed-commit -c fsck.skipList=oid objects verify --no-progress 2>err &&
++	test_must_be_empty err
++'
++
++test_expect_success 'verify --strict treats warnings as errors' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
++	git -C repo cat-file commit HEAD >commit &&
++	printf "NUL byte: \0\n" >>commit &&
++	oid=$(git -C repo hash-object -t commit -w --literally ../commit) &&
++
++	git -C repo objects verify --no-progress 2>err &&
++	test_grep "warning: object $oid: nulInCommit" err &&
++	test_must_fail git -C repo objects verify --no-progress --strict 2>err &&
++	test_grep "error: object $oid: nulInCommit" err
++'
++
++test_expect_success 'verify detects malformed .gitmodules' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	cat >repo/.gitmodules <<-\EOF &&
++	[submodule "../../escape"]
++		path = submodule
++		url = https://example.com/submodule.git
++	EOF
++	git -C repo add .gitmodules &&
++	git -C repo commit -m "add malformed .gitmodules" &&
++
++	test_must_fail git -C repo objects verify 2>err &&
++	test_grep "gitmodulesName" err
++'
++
++test_expect_success 'verify does not check object connectivity' '
++	test_when_finished "rm -rf repo" &&
++	git init repo &&
++	test_commit -C repo A &&
++	missing=$(echo missing | git -C repo hash-object --stdin) &&
++	cat >disconnected-commit <<-EOF &&
++	tree $missing
++	author $GIT_AUTHOR_NAME <$GIT_AUTHOR_EMAIL> 1234567890 +0000
++	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> 1234567890 +0000
++
++	This commit refers to a tree that does not exist.
++	EOF
++	commit=$(git -C repo hash-object -t commit -w ../disconnected-commit) &&
++	git -C repo update-ref refs/heads/disconnected "$commit" &&
++	test_must_fail git -C repo fsck &&
++	git -C repo objects verify
++'
++
++test_expect_success 'verify does not lazy-fetch missing promisor objects' '
++	test_when_finished "rm -rf server client" &&
++	git init server &&
++	git -C server config set uploadpack.allowFilter true &&
++	cat >server/.gitmodules <<-\EOF &&
++	[submodule "sub"]
++		path = sub
++		url = https://example.com/sub.git
++	EOF
++	git -C server add .gitmodules &&
++	git -C server commit -m "add .gitmodules" &&
++
++	git clone --filter=blob:none --no-checkout --no-local ./server client &&
++	git -C client rev-list --objects --missing=print HEAD >expect &&
++	test_grep "^?" expect &&
++	git -C client objects verify &&
++	git -C client rev-list --objects --missing=print HEAD >actual &&
++	test_cmp expect actual
 +'
 +
 +test_done
