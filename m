@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.230.60.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936906;
-	b=10jXqS78eVvZbSKXopyOcG27QD+BKoRZvdFvP2Ai721BKry+niXeoSPURdrrOYClkgTS
-	 5utXHEcwG11EXLfgXec0HdrZ34GTXKSAHhIYVvgKH0W/GspOxszoYWr5oEsxiq1+Jfx1t
-	 dzTnBG8wwlcW9TGPOG7DOVMUK6iFqeRUN3Fa4D2LjaQnOkfGGtkMvGUGFAWlnNboJNT9W
-	 i/CrYd/GCLERtKaOw1JETm2QbxN64jJladrT0WwEuNi9HRQ+tB2bifyKX7ogHLspFUaPb
-	 m03puAp7/Gc0IrvMQyTDBICmnTp05XQiU/vaWXAyQT1kD7aFbfzEgCKK4aCe7W8D73w==
+	t=1797936907;
+	b=TeKS60nbMEdSlloy6B/jI/qtcxbawBvo1AcF4HrhuxCkK2WMvIc3/8PBAMhm9KX1lnU1
+	 lbOowiazIxq2e9Qui6P3Ic54TvVCguYE/J8Xb7nKY1sjs4IjIvKxvCUZmViq8CKU10KCy
+	 W79XTWPjyBP6Q6B738VJu0o0VzH7BYdWRLS2iE/RkB5NGgj9sMQ0CUSqokMNbHucnbI7h
+	 H7ysfVuYQhe/0ThSB5iZXwQTMNd9lCiFHGM+XX6tHo9HwREKa/ge2UABBqYYm9PyBFpPD
+	 iRXSG4H6CPJTeVQNoJxkmlHmkCq6EcRksQlvsShLX/NOlbzBlWfgrNtiHO5ssQw87Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936907;
 	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Date:Message-Id:
-	 Subject:Cc:To:From:Mime-Version:Content-Transfer-Encoding:X-Mailer:
+	 From:Subject:Cc:To:Mime-Version:Content-Transfer-Encoding:X-Mailer:
 	 References:In-Reply-To;
-	bh=CY4pb5GAUWZAsfUAhZ9jMS1sP2MdAHdGCz0CT6ZOjeQ=;
-	b=TXqRLZrjhuxHRbieEiaUuUf5ZGh273KWPE0i/xL/9rtXfB2S93fp5WV9+ifM6x6UOdgz
-	 LLvG0+i5JPDME/Rh4WZry8QJnL2is7xDJ9dN64/DlP9Zry8i0u10XZlHUD9wIY3RGeDxs
-	 e5WZkcCJeF5joQeWUoLhPiSVkV21GWYCtto6zxt9AKlHkLAD3YpwUOcaXRx+pvxcaiHWO
-	 7BdUIlQBZ8lX2UEm/FCxbTvFn57CWUzHIZI4VG5IZ6OzXbUdqnz2sFCybYfNHp9Ejmol5
-	 k4XWMDEI8OsnvB2BYXyELNcxqD3Tu2FtKUtTedi/xUm0BK+QtWCJkt1ra1FqfZ628UA==
+	bh=cTv7CY+ELYb31xGn/78y2pz+YGWIB8oqLR6GKNzUh8A=;
+	b=sBv0pmpxhs8IIeiAn6+Hix8igArkK6iG8i7Hbp2ZRjhtVaqAXNNdxDliMf9PGRottzVl
+	 0yjzusr1ILApvX3U8n3DlGbCWN4mJAJLwfBoTcBa6P0jPZVBjsWwM7TO5vF0v6N3NnG6+
+	 NDObHmDPpyd/WBc1P7VxOhntYbj/1EtaKXsVt6jaHiGvBGnALABEGHnFVHC8wj/HCvI14
+	 Yl+wp3uNS0sk5vH5COtTQwgFE+4wNiybtY/urGkKKaQlI8n18kvvRtF+nIU3JdP/BFzF6
+	 BNHSuas74BBdmoSsLnFsmdIzKIUMQf0gHbrtPHSX/MsuBjjYR2mUy8Fgm5lo/hxgIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lfurio.us;
 	spf=pass smtp.mailfrom=lfurio.us;
-	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=mL66zI8L;
+	dkim=pass header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=WsMUfaSb;
 	arc=none smtp.remote-ip=157.230.60.252
 Received: from mail.normalmode.org (h01.normalmode.org [157.230.60.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E21606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E21606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D507F606A334
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D507F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lfurio.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=mL66zI8L
+	dkim=pass (1024-bit key) header.d=lfurio.us header.i=@lfurio.us header.a=rsa-sha256 header.s=default header.b=WsMUfaSb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lfurio.us; s=default;
-	t=1797936898; bh=RptEKe0BFstU4nZrXu4+PnvCyRZNwi2W4Wn1wjeeIko=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To:From;
-	b=mL66zI8LGluDvBdsQqXexOmxDO7VVFD576Bk4jzDS3AqndFMItHmaTidcskcFHoxF
-	 GgxcORO2KZmDNkTDft7rVbnm19o+DqiTajRcIzazMuDm4I+hxAN5MkToXYffoWp3FA
-	 LZ5t5EXSUmLWkN4h/rFfJRTAWcYfzFhuVjDtB3ug=
-Received: by mail.normalmode.org (Postfix) with ESMTPSA id B1406602E7;
-	Tue, 22 Dec 2026 10:54:58 +0000 (UTC)
+	t=1797936905; bh=OFNvfyc9CXLcPHXa6ucJd2Vi/5acsAzkABr4Nz5CjXc=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To:From;
+	b=WsMUfaSbXepGr2XJMc0ejoaTu0p13CLmabc1CxfkIGHtzPzhoZ+2Kt1louhX/idZw
+	 ZVQCgEV9yPWxvEDb6E2jPENEIV2PaME8nxUxaqnfWla/8V3/BTm4PK+FPCRCrB0BTq
+	 xpG1UCwulbKNahH8toisB6d1czlsJriqS2EOXgZw=
+Received: by mail.normalmode.org (Postfix) with ESMTPSA id B880164651;
+	Tue, 22 Dec 2026 10:55:05 +0000 (UTC)
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 05:54:40 -0500
-Message-Id: <DNR7FK7PRZVA.IULBR9B270BS@lfurio.us>
-Subject: Re: [PATCH v4] gitignore: rewrite wildcard description
-Cc: "Windl, Ulrich" <u.windl@ukr.de>
-To: "Junio C Hamano" <gitster@pobox.com>, <git@vger.kernel.org>
+Date: Tue, 22 Dec 2026 05:54:47 -0500
+Message-Id: <DNR7FNJQYAE6.8ING6JG5773C@lfurio.us>
 From: "Matt Hunter" <m@lfurio.us>
+Subject: Re: [PATCH v3 0/3] remote.<name>.followRemoteHEAD lazy evaluation
+Cc: "Junio C Hamano" <gitster@pobox.com>, "Colin Hinton"
+ <colinlewishinton@gmail.com>
+To: <git@vger.kernel.org>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -59,55 +60,49 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <07b3498d83424cac87221724b371839a@ukr.de>
- <xmqq5wyjxgyn.fsf@gitster.g> <xmqqh5hx4jz3.fsf_-_@gitster.g>
- <xmqqcxrowzjn.fsf_-_@gitster.g> <xmqqy09hztro.fsf@gitster.g>
-In-Reply-To: <xmqqy09hztro.fsf@gitster.g>
+References: <20261018235508.848-1-colinlewishinton@gmail.com>
+ <20261208022943.3357950-1-m@lfurio.us>
+In-Reply-To: <20261208022943.3357950-1-m@lfurio.us>
 
-On Tue Dec 22, 2026 at 1:58 AM EST, Junio C Hamano wrote:
-> The documentation for '.gitignore' makes reference to fnmatch(3) and
-> FNM_PATHNAME to describe how an asterisk "*" and a question mark "?"
-> behave.  Even though it spells out that these wildcard characters do
-> not match a slash, it does not say if an asterisk matches an empty
-> string (it does).
->
-> Rewrite the section so that the readers would get a more complete
-> picture without requiring them to know what fnmatch(3) and glob(7)
-> say.
->
-> Helped-by: Matt Hunter <m@lfurio.us>
-> Signed-off-by: Junio C Hamano <gitster@pobox.com>
-> ---
->  * Sorry for a late reroll.
+On Mon Dec 7, 2026 at 9:29 PM EST, Matt Hunter wrote:
+> Prevent git commands from producing errors/warnings due to a
+> misconfigured 'remote.<name>.followRemoteHEAD' in situations that do not
+> need to consult the value.  This topic wraps up the work anticipated by
+> 7d00999b1057 (fetch: add configuration variable fetch.followRemoteHEAD,
+> 2026-06-19) and 86129fddb7e6 (fetch.c: defer fetch.followRemoteHEAD
+> validation, 2026-10-05).
 
-Not to worry!  I know attention has been scarce recently.
-
->    As discussed in an earlier discussion, the
->    paragraph on [bracket pair enclosing class] is split into three, (1)
->    bracket forms character class, (2) leading ^/! in bracket negates,
->    and (3) slash matches only with slash itself.
-
-This version is looking good, and is already a strict improvement over
-the current doc.  I have just one small nit below, which may or may not
-be worth addressing.
+Sending a friendly ping for this topic, now that the rc period for 2.98
+has ended.  Could this get a look?
 
 >
-> - - An asterisk "`*`" matches anything except a slash.
-> -   The character "`?`" matches any one character except "`/`".
-> -   The range notation, e.g. `[a-zA-Z]`, can be used to match
-> -   one of the characters in a range. See fnmatch(3) and the
-> -   FNM_PATHNAME flag for a more detailed description.
-> -
-> - - A backslash ("`\`") can be used to escape any character. E.g., "`\*`"
-> -   matches a literal asterisk (and "`\a`" matches "`a`", even though
-> -   there is no need for escaping there). As with fnmatch(3), a backslash
-> -   at the end of a pattern is an invalid pattern that never matches.
-> + - An asterisk "`*`" matches any string (including the empty string)
-> +   except for a slash "`/`".  A question mark "`?`" matches any single
+> v3 converts the topic to a multi-patch series:
+>
+> Patch 1/3 is the callsite cleanup/refactor for the
+> get_follow_remote_head() helper that was originally discussed in [1],
+> and later iterated on in [2].  The patch was rewritten to apply cleanly
+> to master.
+>
+> Patch 2/3 is Colin's v2 patch of this topic, updated to apply atop the
+> previous patch, and with some minor improvements from v2 included as
+> well.  See the change itemization and diffs below.
+>
+> Patch 3/3 is the documentation formatting fix from earlier rounds split
+> out to its own patch.
+>
+> The usual range-diff with the previous round is at the end of this cover
+> letter.  However, just before it is an interdiff comparing this v3
+> against v2 with the proposed refactor from [2] applied on top of it.
 
-s/for/those containing/
+Apologies if this format is confusing.  With the interdiff, I'm
+attempting to include a comparison with the patch [2] which was
+discussed and gained some support in the thread, but which hasn't yet
+been formally presented in a reroll of the topic.
 
-Since the asterisk rule is talking about strings, disambiguate whether
-the slash exception is talking about '/' (character) or "/" (string).
-
-> +   character except for a slash.
+>
+> As of v15 of hn/fetch-refmap, it and this topic are no longer in
+> conflict, and these resulting patches merge cleanly to master, next, and
+> seen.
+>
+> [1] <xmqqecdezfr1.fsf@gitster.g>
+> [2] <DMJFKJCI5DLL.12R7AMFO4DK2Y@lfurio.us>
