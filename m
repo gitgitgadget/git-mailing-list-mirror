@@ -1,120 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976102;
-	b=xrRtbap/Hg0kct/va06250CXWZ4o620VE5UmnS0IuMG5D/nMnVaWoO9U+0P1VkgIchA8
-	 84o/cjolMj5QhDs7EB/42BAsfl+qxyretLdNP0pW+Sm8GiSYS3MnfZ5+LA+0GickCywnc
-	 bbc02+9d5uroiXZ28xwifLJ0glAb5ZrjPlTJBP2iI9JCQ9uapVGXaiIwQpObH0Wdzd+OB
-	 Z80kRJVray/GIyZt496pb55udve//1W+zjY4Cl0AxwGBgFA8KaMsXgYdHsdmF/0a0eNxK
-	 LdLjODjcAUJ4ivwKI/gr367A4Pt0+KTdxQgiRdeDko25nNAVjs3Wbe9AGNWoMUeApcw==
+	t=1797976393;
+	b=IRo8Tgp4T4kJtWKzheK8TZ/Sla5cYkfjUxHty21e2/rP40P9SumNd+E/LxYFSVyOzwsJ
+	 BwvopLv1cIkglvS5l3uPySMK/ABi9f9ZPrVz1E5DXIeU5VSb55rjuWVgAhBCOx2koVDmU
+	 chN3JcuFxe5OYJ2JVcXtafia7bxhKwTUXmeIf43oSNpzDgy7Awgy7G9Mnil2xg3hvjzbA
+	 MVGJxcM58wIv9odUw2GiWM0MaDDmnhzQZTVsQDXd8CCzpVxVmuZBD3xvKf/xLQmwtHfgW
+	 tWd0p1TXk6At2RHjy5DT4a79CRYaapdvp6SmLTe/PD+wQTFWHcAR5s8pg/oMHm+2tYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976393;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=LSmmj8nyqMy3g0R9mF9oAjRB7ES0hd6+kOl/LKiyXjw=;
-	b=gvpUxgPvunBGp5YCmpw06hATXwlNIbjJQOv0ecmrWbMuGD87N3VDPYBnVNK+2SHB0Y8z
-	 MPQrjxRG5S3fvlTdIhrKZDOjAMPjCoo/A+mKj+BBlBTHBriGlTP+SnoFpb+piV7LqWJF4
-	 LUSIcsve28Cch2X+EdYivcHH7N3QJPm0IDemjmu+gLXV5Js1knGqdtPHH9jHqpmqsD4DJ
-	 Z8W2E6f0J2N6T01vyUO88DDjsIkqD273yqntzMNVFn2QgJvMSdQT52SrRKMQ1RjyyQfOX
-	 CmY72Ze82xhp8Pin6MzZgq8wcyFwsd3A6fALQXi65tPMrGjEi0UsxhPgDMudRBmtKOA==
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 In-Reply-To:References:From:Date:Subject:To:Cc:Message-Id;
+	bh=FOizSpOTuvUt+YURVEeqEWi/oIDByfJDKKkVvuimay0=;
+	b=cksY0gpvQ8nsw0a4qO8GNA1JPiCh0dCkd6d2LnsI9ASGcKLWwWrcE79qIOn0VpIvSw+a
+	 3PKuebbHmeAKr77ZURWlk2QSFsjsJqLNq9wz3mkdvUtfohLDmVBeb0YCSm92v9uMRLul9
+	 lQtDYBl+KaUOOrLSSr264caUAGMwUV54w1Gzn0nsmDF1H6dYzc7KP7n4TxFCoRt3Q4Xs1
+	 GZiWOOUQgNVTngcl8RSjWuZ7hX6QWnWoMTdT9Fj7Aav0SAir4kmOdpv6GJwWRHcZB7M+j
+	 2AxnbpfnC1WamcPH9KqsaNZVo8/+IELN4qiWRWUPd1gszs4KGTuWcf9qeiF/fR2i21g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ma8wSP+e;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IUtiX390;
+	dmarc=pass header.from=wolfgangfaust.com;
+	spf=pass smtp.mailfrom=wolfgangfaust.com;
+	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=hrw+kzMl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iBNaBesn;
 	arc=none smtp.remote-ip=202.12.124.147
 Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2B2606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F2B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2263E606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2263E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ma8wSP+e;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IUtiX390
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7CDAB1D0019B
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:48:21 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-06.internal (MEProxy); Tue, 22 Dec 2026 16:48:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797976101; x=1798062501; bh=LSmmj8nyqM
-	y3g0R9mF9oAjRB7ES0hd6+kOl/LKiyXjw=; b=ma8wSP+ekyiGxP7GeWokLdDZSD
-	u1RnD2EXG9qGEWQRPJgtM85OF8rYb7CAzzbqq0rGO+ethvU/kpUH14rcP2uc3tgw
-	HqgS7g4Ve0xR5ReMxUnqT4DlMLFAJHaRu8NX4WfcXN1kugwCCJZGcoAN155CKcJ9
-	kpJhINH3c+mhijy/jNzNIfUh+yABXZgnSa5SQWBkGfI4p5X0i1cXt03C7GHc6p4l
-	Z4sAqNmS1VYZ6LHNUPWdu71mvU/iS4F/4+c2fKEj5KIedBgoK0Bql0ozq6FHjqzF
-	p6yT0iIAJNLthoLdnDUdwXNsC4METHyA96CoGFHxb9X2cJeXMGsyVfSjGXyg==
+	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=hrw+kzMl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iBNaBesn
+Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
+	by mailfout.stl.internal (Postfix) with ESMTP id 735C01D00193
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:53:12 -0500 (EST)
+Received: from stl-imap-03 ([10.204.2.94])
+  by stl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 16:53:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797976101; x=1798062501; bh=LSmmj8nyqMy3g0R9mF9oAjRB7ES0hd6+kOl
-	/LKiyXjw=; b=IUtiX3902Tv44KK64HWpxYqEhq6vMpFvzcV0NhAQJidKubCsBaz
-	oshMqrl+xyqmaO7xrjYayoPgcjZcbeSlUrf4HHAwvuERlT4Lj64trzbupbD6Bxp5
-	k8qvduzCGsQD15HXACBB5AqbFlCSPc+QjMrmMEpUMLWWeunwP0Dein3EGbsg8RSi
-	WIu7GZFRBu/ndUm8mx3gEoaydQ/+3wZKzBYW8Yds/7pmHQifeXz2QJjADU4JanIK
-	FBJROOQT3+OFe3F6HiMKF9quAbI8AIGA7k6/bkEPCwJWy4EL6AI481r+BfxUzkHp
-	wYjwshmI6XNZUC/Q4PdgH+6HGn2qNC8XW7w==
+	wolfgangfaust.com; h=cc:cc:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797976392; x=1798062792; bh=FOizSpOTuv
+	Ut+YURVEeqEWi/oIDByfJDKKkVvuimay0=; b=hrw+kzMl6jYtawmgtVqBMQssqz
+	xqTg1r8mdvMHAe2S0tWB2wkaJZQlbrk6naHi28ic3RGsQhRSlmUyY3s8+27MTzTb
+	zKyakyURDRan++ZyPgHn1+4KFL6vcsnj8robpwJFoI4/VkL2/ALkXb/4eLxS66Xx
+	MsQQakHmZPx4jolp69gEglu+WcBoh4MTtJH4qqnxWECT8G1aQ1cZrQ+NWUkpu+b1
+	QAQ/YSSNnuJMykDTpDjbAGNyTKnHeTFBPxe3rNryQTjeC0yIIUjy0nhArGqsTPLH
+	XGuwIppTgyATWBJWXDyRmONqvje5RwttDe7ksf3zOLXCiGD0A+fdFQnio0Kg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+	:feedback-id:from:from:in-reply-to:in-reply-to:message-id
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797976392; x=
+	1798062792; bh=FOizSpOTuvUt+YURVEeqEWi/oIDByfJDKKkVvuimay0=; b=i
+	BNaBesnYnqS3G5gnod3FnGdTFDZVWFTbZovKR724yfgsogkizFp/nmfO/9Eaivtw
+	xRDVYFVmFP5U4GX8dVM5s6Hpu4gRwe+33mZn+5t3eeLvXNkcOXmoVG+vX7riaQ/d
+	UhgFtkWZ3Bx1PC5Pfqk3U8RFweP5Go+vouh+8Lc2WkPsrQZyKf/8bLXVEr+DpnU0
+	6B+SIxqcyEb8Fg6oYR9CLkPpEsrUvT2rtgYADNrVGt4Ohufg1JoK8H2vacE0pGEO
+	4gbj9gv9jHGyc/befcNy7iRLqMRzuwp7YIHfJQPTnqgbBi4xOJapZLLlJX4grg9Y
+	hW/XUNESBfeo2K/iEdlRQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797976101; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	action=sign d=wolfgangfaust.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797976392; d=wolfgangfaust.com;
+	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:B2Cm3sApR91iu5w9Mjm/K/oyjkk90FksBkDwid+s9fJ3rT+
-	f57IJkzfBfrp2MUBhllSYVcPKYXnG1eXcoyCrfO25jiFijW46i89y1gas2xoUbbb
-	YsYzcFmip2TWO0c0wNcLrV/XhB8A4g1veHjFjBssrwCaFuJDvefNfnjGXylZBI6u
-	lyXnHwlM/FWDpB97xKiWsPOGINCO1sYFjgzrUntWLBVBzZNRUmMrLeUGIfHqYzs1
-	kSD6rbf6PQZdSRp/dqYae/Hm7Zr4A0FKG+EkKvImrr4dmaky34EWxRRlRIkZAt1Z
-	Hlm4wsfWupDrKqHHzMOjOJMS/aNdq/6mcK5/BHw==;
+	s=fm1:rsa-sha256:f2jw19f1ZWX7WR+E5QcsPqjw11IQhepxftlG9VHhSrdALVh
+	llDiCZ1sATD/lElHJzjkzW/PQzfHcm3KmRTCNzV8l5EPrKCWpXFMMUbl2cb8nH/t
+	fa6JxMBel3ri98Bz/JUbnQNJxX5hBjrjJUUSZHQVKNGSCg8QWh0zxuiUN7oUGLd6
+	/+mGQKIizNSppl6/A+apsc5ywQdZEjG5SfJSUA2UnDObYbjL2QueT9ZmLl/dh4v6
+	HH/uhezPo14TinVl74BYhXq9GpeMCXwZiH+cIoFN3lEnoa1/7OBl3mzYdyUfYMFx
+	1A+Mr0EbjG5BMcsdZnTwxw9D99cXpR3J1Ev8QSQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:/bguPLEDTGSb5HeeTsTb3wVNXvj4dvJL5AQb9Horuz8=:tYmCgP6GRx/iDAM+yXHrib719XtK3UoZOiidmtjtmes=;
-X-ME-Sender: <xms:JfAqa1N9axTUNixU9WGO0lYRpdnyWM5qNkDBidvORSuf9BusceBOhw>
-    <xme:JfAqa--uDyqQOOT9V1NpkWMzD2eljSWGWye91Y4GEJdApuMZxGniGqV42TVQyht4K
-    ED3nCaChh7AoxQEN-tfhc3s_St6DHph4nSBCWz-nTMu9tL1NwJeGvo>
-X-ME-Received: <xmr:JfAqa5RDFvQ7tWPt8-Q6OaoeEp1uWoa2QVZZjvIVpm8QI1Tb6EcFhUjAwJD4Ywb1vD0afLEQtCfxWLG6VoEnIvXpn89tJZRNbg>
-X-ME-Proxy-Cause: dmFkZTEDZjBDibHGO8107UWC95x5pZEZd6ns5JTrAjDPzVJUcjaxaiQjk2NkzKzPW+2Dcf
-    XXPz6JvyeMjm20clkpkPmU+/NTgBdPDjA665EanO11icnCRz5x2rWsw9lpWE63yoLrvWxB
-    Pw5DhJ5/TMXaoX5b5hO3mu/hW7uY0H4z34LQ7c9wGmenzTfWfbOfrE+UnzEtuUyXeec03R
-    q5Wn0WpbfdWsCl1Mn34abx4t3A+lvmMl9aroT/1KT5eaRQL5mYJ9T2I2th2Htq0GF87Ec/
-    ix5/f0gjUy3La3GoXlniFjOhs8Ko6IdB3TdqdQYUWxiGTulHc1SVacEUZmefK7vyy00fV8
-    l8GETaY9PBhLouBMBdMIDKZMd8mFkIA7pAqmSMWti5L2Zf2Lbi3rARLiqghLCiDHrbUs+l
-    VmHQT1cMIC3lfK/31C4LjG8uyQ8V92YQuZFQsQ5RzxYEn1I8lFuXtU66x2510eSqTjGVU5
-    13az5FvMxMkaZSFpe7KYm7EiUooIHFvnq1a8X5DPmnpK/rgG+lDQ7rIGlGgGL1QYAI2IiZ
-    CgNjunTGCniigPSFUt0uMpQnyiZQR93fjNKHFgA5+kzHPoIzeILBB+lmsWu3UPk/EXaI89
-    NkEp5w6vSCL7+EK9Hee8YmbRea+4imEaCkuQOSb/q1XZ5iPcHoDWU+BFiCGw
-X-ME-Proxy: <xmx:JfAqawnMwWvoQNDzF3uEGq6qzJ2wpq6DJH1UmqU9eczG9F5Ud4ew_Q>
-    <xmx:JfAqa5QrYZL9Thto3vDXNGXZgirVux67UC7CLo1PSWI61dGqE40w9w>
-    <xmx:JfAqa-PTjHOaeZuOP88ahac5H4od2PRY4zHFgLg6RHwnVVvPjGA_Dg>
-    <xmx:JfAqayU9g3BU3grTc5WTnmAiW6fEgBFxMcOseM2FI_22sz9_duBlZw>
-    <xmx:JfAqa-qyR3ur1LiuuvINoz6jNCIhwFHuxWpRhuSbQU8FCTPcP4F7q5R8>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 16:48:20 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Daniel Lockyer <hi@daniellockyer.com>
-Subject: Re: [PATCH] grep: use memchr() to find the end of a line
-In-Reply-To: <pull.2389.git.1797904985664.gitgitgadget@gmail.com> (Daniel
-	Lockyer via GitGitGadget's message of "Tue, 22 Dec 2026 02:03:05
-	+0000")
-References: <pull.2389.git.1797904985664.gitgitgadget@gmail.com>
-Date: Wed, 23 Dec 2026 06:48:19 +0900
-Message-ID: <xmqq1p79t2ak.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	action=mi-m=1; hc=9;
+	hn=cc,date,feedback-id,from,in-reply-to,message-id,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:bNEYSHeauzMoIsN9TVC/snOA6tetqc8JmzCOLJftl+M=:O17BvB2nLOE/mwQwl76kb3h6CjfTAAvfcsraEHyuadM=;
+X-ME-Sender: <xms:R_Eqa0oBOItkz1K6izK8DILXueNmyqM0P6i-ldJrSXSoofViuqPmfA>
+    <xme:R_Eqa1fcx88LLS7dyANo_dRzi5G6E-NJMafwsQEoYuF5yzf2Ae2hxEXcMwP5vVeqt
+    FA6sD_wopysM6fal2DY7-23liLKCvEIcMMHHRK5c0hROPc85u27bmW2>
+X-ME-Proxy-Cause: dmFkZTF5xfaIOGf44OZ6J3g8rdlLh1FXtDeUqvu/FWfFBJU4+oNwECp1e6JfjhZQLqgooa
+    c4zAUxZruWE7fz1dzGQxGVa/1xFQTAg47PRnRaVHRV8P9dmRwMyWLAI2u8xwEhyZjZq/L4
+    +/m8XcKSIZy+9YKngI7GzCMn8Nro9Rtrvd7tItf7GQP0RORXoieg7z2oAtNQjjd55/WsfL
+    BDTHqLMxZWeAupToZ//8wjZy8HaXqGB3NRbBY/43MKMpT8xVjVm+N0D5TLgnLy+MO7buVO
+    xC18fh8+XoWSZKB2b78t9NClX/yuTlG4jJT+AaBv5fVVq2la2J4akdFBQCRHprePyzYndJ
+    SUgZ9GAP4DM15arjGMqnCE7fB6zDEOOpSeJ2zUqtdjTf9mBvzilEMK+lhuGPeHRs7V9SKg
+    Wt2dfZauts1DsBRNTLAZsqSQVic9EK5m3zkveuyPlEj8uDQkEY8rt7IIdmPE+MxJqMOMDH
+    K1bsBM/57Zl0J/6y8r7InW5O2N45uDGOXmMzvHswCrrUcczkljZ5C+kf9bF5T0l0KCWvJq
+    VRglv7QFduk9lW0ol4m/JHIdMiUbjYRU8bJSvr16xrD3eP+EE1OW3vOmP7KTAn/7kxluW2
+    +vRepAU3PqNQdJIw8E4qfiRcpxCDKXVLxBtXeID6MxWMvV2G1U5jYHBHJnNg
+X-ME-Proxy: <xmx:R_Eqa4_JkBA2cXM03zJy-JLXC9xCa6SnC0NYaqjHpCHUcRQrVlK4JA>
+    <xmx:R_Eqa6tpeWnsNy7Gs_uOH3mHuUculUpsYm_8SGFmBXYCoiNzrVJrTQ>
+    <xmx:R_Eqa0ouhNnrqGqYZQcurZJ3nL8dqzPY-Wa_JOMZZSJ2ylhnFiOENQ>
+    <xmx:R_Eqa2ovzhe_udhZDsAR-QBymNALJWZnrzLPRki6OyqWmDavSzscwQ>
+    <xmx:SPEqa9ckUzT9hHdr60rngiteeBqIa2MKyc42vOXbWwjbqqujB78H9Css>
+Feedback-ID: ifd814412:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 8DDA51FC0092; Tue, 22 Dec 2026 16:53:11 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+In-Reply-To: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
+References: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
+From: Wolfgang Faust <contrib-git@wolfgangfaust.com>
+Date: Tue, 22 Dec 2026 13:51:30 -0800
+Subject: [PATCH v3 0/3] run auto maintenance in git-gui
+To: git@vger.kernel.org
+Cc: Johannes Sixt <j6t@kdbg.org>,
+    Junio C Hamano <gitster@pobox.com>,
+    Birger Skogeng Pedersen <birger.sp@gmail.com>,
+    Pratyush Yadav <me@yadavpratyush.com>,
+    Marc Branchaud <marcnarc@xiplink.com>,
+    Patrick Steinhardt <ps@pks.im>,
+    Derrick Stolee <stolee@gmail.com>
+Message-Id: <20261222215311.8DDA51FC0092@mailuser.stl.internal>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -123,98 +125,53 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-"Daniel Lockyer via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Replace git-gui's "loose objects" prompt with automatic maintenance after
+each commit, as `git commit` does.
 
-> From: Daniel Lockyer <hi@daniellockyer.com>
->
-> Before matching a line against a pattern, grep_source_1() calls
-> end_of_line() to find the next newline or the end of the buffer.
-> For a simple pattern, look_ahead() can skip straight to the next
-> line that might match.
->
-> With -v, we want the lines that look_ahead() would skip, so we
-> disable lookahead. To count non-matching lines, "git grep -v -c"
-> therefore calls end_of_line() for every line. Its byte-by-byte
-> loop scans the entire input.
->
-> Use memchr() so libc can search several bytes at once. As before,
-> leave the newline for the caller to consume. If the last line has
-> no newline, return the end of the buffer with no bytes left.
->
-> On git.git at 2b8f67cf0, I ran:
->
->   LC_ALL=C git grep --threads=1 -c -v zznomatchzz
->
-> Median wall times over 16 interleaved runs per build (GCC 15.2
-> -O2, without PCRE2, pinned to one CPU):
->
->   CPU              before      after    change
->   EPYC 9554P    143.18 ms  131.97 ms     -7.8%
->   EPYC 9575F    111.44 ms  106.29 ms     -4.6%
+Patches 1-2 touch only git-gui/. Patch 3 updates Documentation/ and is
+only accurate once the git-gui changes are in git.git.
 
-Nice.
+Changes since v2:
+ - Does not set --detach flag, to preserve git compatibility.
+ - Refactors prepare_auto_maintenance per review discussion.
 
-> diff --git a/grep.c b/grep.c
-> index f9a26e30b6..300b72ba91 100644
-> --- a/grep.c
-> +++ b/grep.c
-> @@ -869,12 +869,13 @@ void free_grep_patterns(struct grep_opt *opt)
->  static const char *end_of_line(const char *cp, unsigned long *left)
->  {
->  	unsigned long l = *left;
-> -	while (l && *cp != '\n') {
-> -		l--;
-> -		cp++;
->  	}
-> -	*left = l;
-> -	return cp;
->  }
+Wolfgang Faust (3):
+  git-gui: run auto maintenance on commit
+  git-gui: remove hint_gc dialog
+  doc: document gui.GCWarning behavior change
 
-We looped at most 'l' (initialized to *left) times until we see the
-first LF.  Then we assigned the leftover loop count in *left and
-returned where we stopped scanning.
+ Documentation/config/gui.adoc | 11 ++++++++---
+ git-gui/git-gui.sh            |  3 ---
+ git-gui/lib/commit.tcl        | 31 +++++++++++++++++++++++++++++++
+ git-gui/lib/database.tcl      | 26 --------------------------
+ 4 files changed, 39 insertions(+), 32 deletions(-)
 
-> diff --git a/grep.c b/grep.c
-> index f9a26e30b6..300b72ba91 100644
-> --- a/grep.c
-> +++ b/grep.c
-> @@ -869,12 +869,13 @@ void free_grep_patterns(struct grep_opt *opt)
->  static const char *end_of_line(const char *cp, unsigned long *left)
->  {
->  	unsigned long l = *left;
-> +	const char *nl = memchr(cp, '\n', l);
+Range-diff against v2:
+1:  ced1390a46 ! 1:  cced8d73a8 git-gui: run auto maintenance on commit
+    @@ git-gui/lib/commit.tcl: A good commit message has the following format:
+     +	# Mirror prepare_auto_maintenance() in run-command.c
+     +	if {[info exists repo_config(maintenance.auto)]} {
+     +		if {[is_config_false maintenance.auto]} {
+    -+			return [list]
+    ++			return {}
+     +		}
+     +	} elseif {[info exists repo_config(gc.auto)]} {
+    -+		if {![catch {git config --type=int --get gc.auto} threshold]
+    ++		if {[regexp {^([+-]?[0-9]+)[kKmMgG]?$} $repo_config(gc.auto) _ threshold]
+     +			&& $threshold <= 0} {
+    -+			return [list]
+    ++			return {}
+     +		}
+     +	}
+     +
+    -+	return [list $::_git maintenance run --auto --quiet --detach]
+    ++	return [list $::_git maintenance run --auto --quiet]
+     +}
+     +
+      proc commit_committree {fd_wt curHEAD msg_p} {
+2:  ae940dadce = 2:  a12d38dd6a git-gui: remove hint_gc dialog
+3:  c8b164639c = 3:  eeb3253037 doc: document gui.GCWarning behavior change
+-- 
+2.43.0
 
-Of course, system/compiler supplied memchr() is designed to do the above
-"loop" and should be tuned to do that efficiently.  We scan up to 'l'
-bytes for the first LF, and ...
-
-
-> +	if (nl) {
-
-... if found, then (nl - cp) is the distance we would have scanned in
-the original loop, and that is the number of bytes the original scan
-would have consumed, so subtract it from 'l' and we assign it to *left.
-
-There is no need to micro-optimize this to "*left -= (nl - cp);", I
-presume.  The compiler should know better than we do for things like
-this.
-
-> +		*left = l - (nl - cp);
-
-And we return the found location of LF.
-
-> +		return nl;
->  	}
-
-If we did not find it, on the other hand, we will run out of bytes, so
-*left is cleared, and we return the pointer &cp[l].  Which is exactly
-what the original did.
-
-> +	*left = 0;
-> +	return cp + l;
->  }
-
-Looks good.
