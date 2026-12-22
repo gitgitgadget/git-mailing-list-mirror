@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973951;
-	b=32LwuF8WgHFjNN8fVLA7Scr3CcxNkb6oL4P+I2pmBRv9LuceqkZCATRAniTjmQTf7ebc
-	 bDS4PBY7RWT8AlxhVex48/498ittRDAkQ4gOi8mtaH6THqEfXnnOMNSbOl3IpBluXrWoE
-	 s8doVk11gqXUyosyDAyGrHYMMys82rDKfUWW7F++kuOuLeLO7DJz0B7e6uBE2uJJR0jrd
-	 +j/sx2Ag2U71hq7opMCE/AF/+aqCTueiDyvLXSw3IXe2BKiRvR04oQu7VAsUIh5aOJLxm
-	 OHLxMg6L1cLZasfW8oT6GpH4hrw1aIVs3a7yw1LldJl7rVwNFcFxhhmctdFrLHyzTnQ==
+	t=1797973955;
+	b=rdCLm7oGPi6Ns63lEeQAWe9cyh6kaWcsamAnCt43nnjhBZT311OLNeYt3ptCsApP4EWI
+	 wf2NI6XUPSFbkVkooCilsdqQEbwG0YFdEdK8QMYT4856fj8ROhBN7i/I5dnTdoRgv2OwG
+	 qn8MdifBWkAKXna0ALiRC3cxWI2yn7bmu8aiqRRCrxRx4Q5/FjtsDzxGb2yY1rOU71FMG
+	 T/NNDdGFFsX09cnrN+kx9CcpLM7c5P15ybPxYcej2jxWNPFxcMhrt9N1toVKUcG63goWM
+	 sgA+0zl69tZXVd/xoOFBIJHx3UTILfN/55ZUtexInNKLHdUitAJU8SQwbSrihal7HQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973955;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YjAYoxIxjxFeR12bdnled1mCyL2a+I4V7/1VpRcpfCE=;
-	b=oHfaWEv9jJUh6M01TYjSI6OJm0cSRU56LMRzQoRFotTY5uubLZfFwRCVc/Bym+S1ESTI
-	 0lWRu+my1Fxt/4nvmpN1tGltyCvJUX6NGjcDT8J6G4fOAEnWlJQ4GovaydcNOovxqOv7r
-	 bLBO2igTIIerZFQC4tYwXvx7kPk761C1wsiBcuuWtWlkpVtPPjb0PAW0NFlImArNeK5jD
-	 IqWNplu1WuTPbTNWfWt3R8DMnSDqZVXgYnpcBa03zLjB/0lhBs1PqI1xbSsjG0OYwEOHm
-	 73syCOtXogR0CDpr+bYuQjqPoj+NY6AT9EMadCfGpiti7EK/sgGvIq5hZfROt0B1uVw==
+	bh=8RSfBHLhWxq5R37KsMrcZjaYc/jax790rzYm+pOr/K4=;
+	b=mEZrbAUjtMZ5vY6swX2pyPBC69V1versTW7zQQemPa5sGOlFpJgxyFfp1Dlq0WK0/vi7
+	 g7G0Q2JtzeUEaHd0+zNCmQn+JbYF61Ltg2vspGHqKXlarUys04EMil4/7pA29J/2VqCQY
+	 0jP9mnq2xkv+btPBD5m1SNhiKFdwE/OvnyIv9/Qw6UGC65lUP97v054UXPVUJw/UjxDQk
+	 Gm/4v2KAs+V/yJVDKkdA2rw0mv6zi5y2HMY3CiaLoOhMdPY7e9yTLhYfjjhuy3WHyO1sQ
+	 4Hqrrd6lyHj/W7Si/6svviuu9+RONoLzLZHkNBbqWW3wrhsXNSLOqyvTkGHEF+z1mzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUthhTXv;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bag5KfMT;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23728606A337
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:12:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23728606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A02606A336
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 21:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A02606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUthhTXv
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f712c0186cso8103225ad.3
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 13:12:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bag5KfMT
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f59c999af7so9552815ad.2
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 13:12:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797973950; x=1798578750; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797973954; x=1798578754; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YjAYoxIxjxFeR12bdnled1mCyL2a+I4V7/1VpRcpfCE=;
-        b=kUthhTXvtdAaXQFi7JCerP9ryCkKbEr1nJwXZWl5u/x6oAUGN4HbDdo6brU2bPWjMX
-         ax6A7k3saVt8LLEmE99G44lfpJws+Z6N98kebIDq5JPAt5QyAopKlY66hLGqW4i7pZCA
-         lVtWNVlU+G4U7rujktKh41UHbQoFEElSdv1yx7CmnS1hGOz4jkWmORMUe9n8Rwst5y1b
-         5AgOG4J+Va4mLjCB0NEcH6+NTlPcu7e4pFNLZXBK43e4AifKWlmR9PQM4NGZxk0kjV7R
-         +NJBo7kU1luo01eoT5FHrvqtaWpTdDjQgL81tFTeNHSqv00PbwT56skwVmrf2o2ZlVFJ
-         VaOQ==
+        bh=8RSfBHLhWxq5R37KsMrcZjaYc/jax790rzYm+pOr/K4=;
+        b=bag5KfMTf3xKFq1xY7etjTEZACJ37AZkwL0zQ8+TCq8/CVnGVykgKpxpj408qjy4uI
+         u4Xcan5dKGE+6vFOBqtooC89cgSG3Ygwprstc3FtwBIpxKX2VSAVT0EWM42x4m/d3l5l
+         2aaJV0NIBdQWlaBx9WHPHLhYOolEGC7og2ox2RSfP3cLhqGoSYFWNgrIsvCCQod0xei6
+         MlPSyV3iRstLETHr3U2InWZphQQXXCVU4Xzb2FBegSF7jLr2fYpCB+jDwgqIgph1oDdo
+         /NuByhQL5AKtpx//j8doqLIcpZJ3k+/QAf5hcq1Ye+PCSc+U5Wtys0cq2UUIQY9qQU6C
+         xbSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797973950; x=1798578750;
+        d=1e100.net; s=20260707; t=1797973954; x=1798578754;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YjAYoxIxjxFeR12bdnled1mCyL2a+I4V7/1VpRcpfCE=;
-        b=O8+eU+cynnfJbkvnDWG+jtPr/nZS99WQJXynUSAGbSNfxp7ft052ZqJZvqCVWt81kx
-         C2Ztk6QvRYGYoM6C85TeXIzF20ru+w6nCOU7VSyODCPE05ck/XR/fIV7eqIdzrL4BeYh
-         gIRDC66NREm+UnuhuDlcS72aPt9+xfOUVSqAbVXZPTrVpTSpKcjARQOiC3nU0VA3UUYw
-         demFd9Au99ZVv0KEbxtVDBJCtqL8IL5tqUw6tfPuRdOWrptl3dSxAS0bxlt9A2MbQDSJ
-         yh0WQZaEY9vfBTyABGFL7Zd4YuHloPbADs5LUyIe+32IV4dP5IgKnMVFwsLkaVY6TTFB
-         yr5Q==
-X-Gm-Message-State: AB4q+uEhv2ZxVT0InHPBfzII3ciaKIki8BYqvPm8MRFdgakSoqRlancp
-	5MJgFmpjJjXbAFCq9K9TkFHZUjoo9YNv16hfAMIK8WSBY5dvSo6DwkPQV8OyCuoN
-X-Gm-Gg: AZFdTZeeQEnhJRe1c6mFDk8+nlzyg6OIbGxjsz5SMAklf3ntv/f/fw0rs4uOcoZM+3i
-	eVuS2T15qnqlfBu2E/NtZj3guJsbIFZCt/ZDBxj5yipJog+OfiUCDnOx+CvNAEhj9uwz8NHOB3s
-	yKa+mZIFbdZ4C7uTKUP2/zN1irdjYuXNYxFuNIgs3EXLmKoM0881sAUKfWf7EySVFxDmmIEGb2H
-	C1m7eukHDxRIkuGDVZ8/OZH2g71x80uPv+nwZQN5A36GYULplmCLsPsAZjMkvnR1e/LUPEJbZrJ
-	/QtrZ2wdVBCfBLkREzsLoo27pGejreHRN9niAHzKqqXFHGyXxhKd8fV6f/TSxbCV0FwLJatD9Yd
-	cHUV98E7qMkl1WDRVcOVTii55CD+fC81iJXUyvzNDCeEzwMk2Xv1Nif66q+2PyyFsc5R3OtDM2i
-	0BqYakQkWEMVNwJvXhUWrqAmoRJ+G0Oghsj2vh8ZLkTUdcKMf+MqMTAaDQve3YFPjg0PPogkZLe
-	SUZVzg6ATjmnuKV581RAe8NUyi3upQ549dG51IGX4op0T+4nWgrzoUP4I3wr9TAb1BUgKvLhrF/
-	zw9SjKz2UhasgwJkvwxboJWtkUF6jQ2Zk36zxyaUjNaHLSE2rCtTuv5nzTqui4zKKybXLiM=
-X-Received: by 2002:a17:903:2302:b0:2e2:dfb8:818a with SMTP id d9443c01a7336-2f77233b21dmr33799655ad.62.1797973950311;
-        Tue, 22 Dec 2026 13:12:30 -0800 (PST)
+        bh=8RSfBHLhWxq5R37KsMrcZjaYc/jax790rzYm+pOr/K4=;
+        b=GGDCkkvxX7958n6bNH0bmNFTMW/nwH5EKlcuNbmamHPorfIAYzWAWdH0g2iP425HD5
+         YRE0Pdp1AGlVc9ctQU6QXV/UW1JWNaL4Za31nsApPS6SQ65orY143ntaA3uOl/duV4Ew
+         /55nT/p/trEaWrILMDKDtW1slwNPdtZm7DS01zc5EFjZe4ZCcoc/Ud/42sCiUoMwDS4U
+         7Q7dPZPHF77fQ6aIqUuUS/WxrLovr8akvLZyovaZ15L7jCeBUCFLGcGiHMiwP5ju5Ibk
+         BQtqWpGIFY4Zu+7W7CpnIOWhCP+IZbbd30IVoQHI8YMvrgUaWVcxUMEbNOCeXsSh7TMC
+         OpJQ==
+X-Gm-Message-State: AB4q+uGewCL7EgxEIzwiRXwBak8/uEhk/Sr1jYJxkzgfgxYApu364kCf
+	DvXVH0qUNOyThPWlkVckJiEreP3rZ0RABJ6Urvl6PaYZvJZbVLTBgvw3UbFKIYZq
+X-Gm-Gg: AZFdTZdGuOrjqVYD6Cn8PwQXYCorj5HTs3No6jPHHK8va8eMpeP3XfodAsKzLTEnw8G
+	90iTCdu7WPR5FTGgbeyOOfBC4IdJQDbn3DyAr/L0Og4B8MT3NnOmLjYQioPMrIJO7W702Ah7zMl
+	tlKWVovZQYU1Lx0X3LqRT0A2N4osOZhC6IVPmWIAi/VTb6hSzEd68p5EpWf0OSQLxl6QNhQmS52
+	2NZ+UKPxKyyVJucT+BXY96zq05dZs3T7joETiCyxOoNXaOZZXs59r90d/EdtiuO+/XF9x31/v6g
+	idnl3uxniVA2b/TE4CH44DXtKMW1x7wwRIRVO2p3QPBvtbRNeyAEs/JirF/WzHA6Xds0E1jSHFh
+	qLl2l5V3TxjrPjQQE4h3GaAJrtbVCQRDUzAHYgc5f0JKJ07wWMELnz2mD6KRpE60Z0opjPbXdpo
+	QgFQuJiZXX4Ed/qQ/sTA3IUpq90fx5Fdh1w6N+5H9YmenTAxQEkkHJ8I7zcWUyHFCF4um1RGUw7
+	ZTUTudvU70vz7Ak5Xy4icBZWxxR25o4E0K0IY07je/y+X4wEklBlK1wdCoTfhcyVLGGYl8hLRC4
+	jiQNplYodyPijjdRq4uSY17WdHC/sagp8hy3bnPjiYpOOBwo7A==
+X-Received: by 2002:a17:902:f687:b0:2f4:984d:5746 with SMTP id d9443c01a7336-2f7720fd602mr30166165ad.8.1797973954075;
+        Tue, 22 Dec 2026 13:12:34 -0800 (PST)
 Received: from aeron-host ([103.177.178.109])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm4808395ad.32.2026.12.22.13.12.27
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm4808395ad.32.2026.12.22.13.12.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:12:29 -0800 (PST)
+        Tue, 22 Dec 2026 13:12:33 -0800 (PST)
 From: Abhishek Agarwal <agab0323@gmail.com>
 To: git@vger.kernel.org
 Cc: Junio C Hamano <gitster@pobox.com>,
@@ -86,9 +86,9 @@ Cc: Junio C Hamano <gitster@pobox.com>,
 	John Mellor <johnme@google.com>,
 	Nicolas Riebesel <nicolas@adamatec.com>,
 	Dirk Gouders <dirk@gouders.net>
-Subject: [PATCH v3 1/5] fsmonitor: remove the right reverse entry of a watch on Linux
-Date: Wed, 23 Dec 2026 02:40:36 +0530
-Message-ID: <20261222211040.159899-2-agab0323@gmail.com>
+Subject: [PATCH v3 2/5] fsmonitor: keep watch paths below a renamed directory up to date
+Date: Wed, 23 Dec 2026 02:40:37 +0530
+Message-ID: <20261222211040.159899-3-agab0323@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222211040.159899-1-agab0323@gmail.com>
 References: <20261206070045.12607-1-agab0323@gmail.com>
@@ -104,155 +104,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Linux listener keeps two maps of its inotify watches: "watches",
-from watch descriptor to directory path, and "revwatches", from path
-back to watch. remove_watch() looks up the reverse entry by path
-alone. Two watches can be known under the same path for a while,
-though, and then remove_watch() can take away the entry of the other
-watch. From then on the maps disagree, and the next rename of that
-path finds a watch that is already gone, so the daemon aborts with
+An inotify watch belongs to a directory, not to its path, so after a
+directory is renamed, the watches on its subdirectories keep working.
+The Linux listener only records the new path of the renamed directory
+itself, though. When register_inotify() then walks the renamed
+directory, add_watch() asks for each subdirectory's watch with
+IN_MASK_CREATE, gets EEXIST, and returns without updating its maps.
+Those watches stay known by their old paths, so changes below them
+are reported for paths that no longer exist, and "git status" misses
+them until something resets the daemon's state.
 
-  BUG: compat/fsmonitor/fsm-listen-linux.c:144: double remove of watch for '<path>'
+When the directory is already watched, ask for its watch again without
+IN_MASK_CREATE, which returns the existing watch descriptor and only
+sets the same mask on it again, and record the new path in both maps.
 
-Renaming a directory onto an empty directory B and then renaming B
-again is enough: for a moment both the new B and the replaced empty B
-are known as B, and when the latter goes away, the entry of the former
-is removed. Stale paths of watches below a renamed directory lead to
-the same state (the next commit fixes those). That is what happens in
-the "move_directory_up" cases of t7527, which run right after
-"move_directory_contents_deeper". The daemon dies there, too, but the
-tests only notice when the crash leaves a core file in the worktree.
+Erik's report [1] points out that this case was already asked about
+when the listener was reviewed.
 
-Let revwatches_entry_cmp() also compare the watch descriptor when the
-caller passes one as keydata, and pass it from remove_watch().
+[1] https://lore.kernel.org/git/as4z1SskiPyrSKIa@vader/
 
-The new tests start the daemon with GIT_TEST_FSMONITOR_TOKEN, so they
-can tell whether the daemon that answers at the end is the one that
-was started: a daemon that died is started again by the next query,
-and the new one uses a different token.
-
-Tested-by: Dirk Gouders <dirk@gouders.net>
+Reported-by: Erik Cervin-Edin <erik@cervined.in>
 Tested-by: Nicolas Riebesel <nicolas@adamatec.com>
 Signed-off-by: Abhishek Agarwal <agab0323@gmail.com>
 ---
- compat/fsmonitor/fsm-listen-linux.c | 14 ++++--
- t/t7527-builtin-fsmonitor.sh        | 68 +++++++++++++++++++++++++++++
- 2 files changed, 79 insertions(+), 3 deletions(-)
+ compat/fsmonitor/fsm-listen-linux.c | 106 ++++++++++++++++++++++------
+ t/t7527-builtin-fsmonitor.sh        |   9 +++
+ 2 files changed, 93 insertions(+), 22 deletions(-)
 
 diff --git a/compat/fsmonitor/fsm-listen-linux.c b/compat/fsmonitor/fsm-listen-linux.c
-index e3dca14b62..8b5fe492d1 100644
+index 8b5fe492d1..7b01a95cb7 100644
 --- a/compat/fsmonitor/fsm-listen-linux.c
 +++ b/compat/fsmonitor/fsm-listen-linux.c
-@@ -60,16 +60,24 @@ static int watch_entry_cmp(const void *cmp_data UNUSED,
- 	return e1->wd != e2->wd;
+@@ -92,29 +92,17 @@ static int rename_entry_cmp(const void *cmp_data UNUSED,
+ 	return e1->cookie != e2->cookie;
  }
+ 
+-/*
+- * Register an inotify watch, add watch descriptor to path mapping
+- * and the reverse mapping.
+- */
+-static int add_watch(const char *path, struct fsm_listen_data *data)
+-{
+-	const char *interned = strintern(path);
+-	struct watch_entry *w1, *w2;
++/* All events but reads and opens, and only for directories. */
++#define WATCH_MASK \
++	((IN_ALL_EVENTS | IN_ONLYDIR) ^ IN_ACCESS ^ IN_CLOSE ^ IN_OPEN)
+ 
+-	/* add the inotify watch, don't allow watches to be modified */
+-	int wd = inotify_add_watch(data->fd_inotify, interned,
+-				   (IN_ALL_EVENTS | IN_ONLYDIR | IN_MASK_CREATE)
+-				    ^ IN_ACCESS ^ IN_CLOSE ^ IN_OPEN);
+-	if (wd < 0) {
+-		if (errno == ENOENT || errno == ENOTDIR)
+-			return 0; /* directory was deleted or is not a directory */
+-		if (errno == EEXIST)
+-			return 0; /* watch already exists, no action needed */
+-		if (errno == ENOSPC)
+-			return error(_("inotify watch limit reached; "
+-				       "increase fs.inotify.max_user_watches"));
+-		return error_errno(_("inotify_add_watch('%s') failed"), interned);
+-	}
++/*
++ * Add watch descriptor to path mapping and the reverse mapping.
++ */
++static void record_watch(int wd, const char *interned,
++			 struct fsm_listen_data *data)
++{
++	struct watch_entry *w1, *w2;
+ 
+ 	/* add watch descriptor -> directory mapping */
+ 	CALLOC_ARRAY(w1, 1);
+@@ -129,7 +117,81 @@ static int add_watch(const char *path, struct fsm_listen_data *data)
+ 	w2->dir = interned;
+ 	hashmap_entry_init(&w2->ent, strhash(w2->dir));
+ 	hashmap_add(&data->revwatches, &w2->ent);
++}
  
 +/*
-+ * Entries are looked up by path. When "keydata" points to a watch
-+ * descriptor, the entry must also belong to that watch: two watches can
-+ * be known under the same path for a while, e.g. when a directory is
-+ * renamed onto an empty directory that is still being watched.
++ * The directory is already watched, for example because it is below a
++ * directory that was renamed: a watch follows the directory, not its
++ * path, so we still know it by the path it had before the rename.
++ * Record its new path.
 + */
- static int revwatches_entry_cmp(const void *cmp_data UNUSED,
- 				const struct hashmap_entry *eptr,
- 				const struct hashmap_entry *entry_or_key,
--				const void *keydata UNUSED)
-+				const void *keydata)
- {
- 	const struct watch_entry *e1, *e2;
- 
- 	e1 = container_of(eptr, const struct watch_entry, ent);
- 	e2 = container_of(entry_or_key, const struct watch_entry, ent);
--	return strcmp(e1->dir, e2->dir);
-+	if (strcmp(e1->dir, e2->dir))
-+		return 1;
-+	return keydata && e1->wd != *(const int *)keydata;
++static int update_watch_path(const char *interned,
++			     struct fsm_listen_data *data)
++{
++	struct watch_entry k, *w1, *w2;
++
++	/*
++	 * Without IN_MASK_CREATE, this returns the existing watch. It also
++	 * replaces the event mask of that watch, which is harmless, as it
++	 * is the same WATCH_MASK.
++	 */
++	int wd = inotify_add_watch(data->fd_inotify, interned, WATCH_MASK);
++	if (wd < 0) {
++		if (errno == ENOENT || errno == ENOTDIR)
++			return 0; /* deleted, or not a directory */
++		return error_errno(_("inotify_add_watch('%s') failed"),
++				   interned);
++	}
++
++	k.wd = wd;
++	hashmap_entry_init(&k.ent, memhash(&k.wd, sizeof(int)));
++	w1 = hashmap_get_entry(&data->watches, &k, ent, NULL);
++	if (!w1) {
++		/* the old watch went away in the meantime */
++		record_watch(wd, interned, data);
++		return 0;
++	}
++	if (w1->dir == interned)
++		return 0; /* already known under this path */
++
++	k.dir = w1->dir;
++	hashmap_entry_init(&k.ent, strhash(k.dir));
++	w2 = hashmap_remove_entry(&data->revwatches, &k, ent, &wd);
++	if (!w2)
++		BUG("no reverse watch for '%s'", w1->dir);
++
++	trace_printf_key(&trace_fsmonitor, "watch for '%s' is now '%s'",
++			 w1->dir, interned);
++	w1->dir = interned;
++	w2->dir = interned;
++	hashmap_entry_init(&w2->ent, strhash(w2->dir));
++	hashmap_add(&data->revwatches, &w2->ent);
++	return 0;
++}
++
++/*
++ * Register an inotify watch, add watch descriptor to path mapping
++ * and the reverse mapping.
++ */
++static int add_watch(const char *path, struct fsm_listen_data *data)
++{
++	const char *interned = strintern(path);
++
++	/* add the inotify watch, don't allow watches to be modified */
++	int wd = inotify_add_watch(data->fd_inotify, interned,
++				   WATCH_MASK | IN_MASK_CREATE);
++	if (wd < 0) {
++		if (errno == ENOENT || errno == ENOTDIR)
++			return 0; /* directory was deleted or is not a directory */
++		if (errno == EEXIST)
++			return update_watch_path(interned, data);
++		if (errno == ENOSPC)
++			return error(_("inotify watch limit reached; "
++				       "increase fs.inotify.max_user_watches"));
++		return error_errno(_("inotify_add_watch('%s') failed"), interned);
++	}
++
++	record_watch(wd, interned, data);
+ 	return 0;
  }
  
- static int rename_entry_cmp(const void *cmp_data UNUSED,
-@@ -148,7 +156,7 @@ static void remove_watch(struct watch_entry *w, struct fsm_listen_data *data)
- 
- 	k2.dir = w->dir;
- 	hashmap_entry_init(&k2.ent, strhash(k2.dir));
--	w2 = hashmap_remove_entry(&data->revwatches, &k2, ent, NULL);
-+	w2 = hashmap_remove_entry(&data->revwatches, &k2, ent, &w->wd);
- 	if (!w2)
- 		BUG("double remove of reverse watch for '%s'", w->dir);
- 
 diff --git a/t/t7527-builtin-fsmonitor.sh b/t/t7527-builtin-fsmonitor.sh
-index f2770e9056..e0c4fa0aac 100755
+index e0c4fa0aac..f55d2b7efb 100755
 --- a/t/t7527-builtin-fsmonitor.sh
 +++ b/t/t7527-builtin-fsmonitor.sh
-@@ -1429,4 +1429,72 @@ test_expect_success UNTRACKED_CACHE 'untracked cache is checked after a trivial
- 	test_cmp expect actual
+@@ -1497,4 +1497,13 @@ test_expect_success 'rename a directory again after its old path came back' '
+ 	check_fsmonitor_status back
  '
  
-+# The daemon started by start_watching (with "--tk true") must still be
-+# the one answering: a daemon that died is started again by the next
-+# query, and the new one uses a token id that is not "test_00000001".
-+same_daemon () {
-+	test-tool -C "$1" fsmonitor-client query \
-+		--token "builtin:test_00000001:0" >"$1.token" &&
-+	nul_to_q <"$1.token" >"$1.token.q" &&
-+	test_grep "^builtin:test_00000001:" "$1.token.q"
-+}
-+
-+# Agree with a full scan, and still be the same daemon.
-+check_fsmonitor_status () {
-+	git -C "$1" status --porcelain >"$1.actual" &&
-+	git -C "$1" -c core.fsmonitor=false status --porcelain >"$1.expect" &&
-+	test_cmp "$1.expect" "$1.actual" &&
-+	same_daemon "$1"
-+}
-+
-+# Commit a file in each given directory of a new repository $1, then
-+# start a daemon for it and turn on core.fsmonitor.
-+start_watching () {
-+	git init "$1" &&
-+	(
-+		cd "$1" &&
-+		shift &&
-+		for d in "$@"
-+		do
-+			mkdir -p "$d" &&
-+			echo a >"$d/file" || exit 1
-+		done &&
-+		git add . &&
-+		git commit -q --allow-empty -m initial
-+	) &&
-+	start_daemon -C "$1" --tk true &&
-+	git -C "$1" config core.fsmonitor true &&
-+	git -C "$1" update-index --fsmonitor &&
-+	git -C "$1" status
-+}
-+
-+# Rename a directory onto an existing empty one; "mv" cannot do this portably.
-+rename_onto () {
-+	"$PERL_PATH" -e 'rename($ARGV[0], $ARGV[1]) or die "rename: $!\n"' \
-+		"$1" "$2"
-+}
-+
-+test_expect_success !MINGW,PERL_TEST_HELPERS 'rename onto an empty directory' '
-+	test_when_finished "stop_daemon_delete_repo onto" &&
-+	start_watching onto A A/sub &&
-+	mkdir onto/B &&
-+	rename_onto onto/A onto/B &&
-+	git -C onto status &&
-+	mv onto/B onto/C &&
-+	check_fsmonitor_status onto
-+'
-+
-+test_expect_success 'rename a directory again after its old path came back' '
-+	test_when_finished "stop_daemon_delete_repo back" &&
-+	start_watching back T1 T1/T2 T1/T2/T3 T1/T2/T3/T4 &&
-+	mkdir back/T1/new &&
-+	mv back/T1/T2 back/T1/new/ &&
-+	git -C back status &&
-+	git -C back reset -q --hard &&
-+	git -C back clean -q -fd &&
-+	git -C back status &&
-+	mv back/T1/T2/T3 back/T1/ &&
-+	check_fsmonitor_status back
++test_expect_success 'edits below a renamed directory are reported' '
++	test_when_finished "stop_daemon_delete_repo below" &&
++	start_watching below old old/sub &&
++	git -C below mv old new &&
++	git -C below commit -q -m rename &&
++	echo b >>below/new/sub/file &&
++	check_fsmonitor_status below
 +'
 +
  test_done
