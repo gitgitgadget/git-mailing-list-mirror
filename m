@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980390;
-	b=TxC9odZGaK1TW6XgNkGznNtPAwN41hRWFGPrrV2Owzq9GQMR6rzKy4x4BpwE9sIpiVKK
-	 Lhx3yqfwQwu2r5+s5JX7vk7mjllL8kBhAwn0AOI4mm/IfIsfFpBCBcXDmKAh8pG+ZF423
-	 SPCaRov1d76szjLKle8PfQ2x6pe4uCVQRk7+k4G5C5RN+Vl+NPybQE7ts5u+cUF84TpCC
-	 E1eWAFJKIm1MwUxdvsOymiu+WClKF+chaq1qoCnMy1Wk1xVPKzD7mGVUA8Ol5RcCYfnsx
-	 xNAqNNRtadiLyK//ebcgYR3wGUo0FGa4Yn+roYImp8jyaioBKSGZDW/wU6pA9mzsvug==
+	t=1797980391;
+	b=a5SWlhmw9R2bucUe4D4cc1K2Oc84bDTPg6Fa0IldCEUc1yMI7+D66ZGI8G5YOL1b80p5
+	 AwVXToP41ouDWpODRncRg6aOlclInj8XODFbmKi4wmmu8+/Yuggorq1kk1MXM4W3fMNDL
+	 SJNhD9J+tqkGvd1LO+imO60Yc90pAT7JcDwmi82bRUbuu/QWcGe/b4ddp9Mk7XY+6avZN
+	 JKREhVzNZyHMPmXCBLAZ/jQkrpieg5JhkoKYzX3Rp/OK0m0120L2PTAnBlGG+qQ6/qq0K
+	 X50aQIrQ/0SQNIRRzHyv//E64xGVUtZHR9M6niy2hCTRHVqtCuArV7VTasKT+DQF01g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=q4LZdSn7vOGFs2G+Bg0sik22RyimpXv3uhxkKqDfEWk=;
-	b=HFs24pGr7lCyZR3fzkobhu/ZoNzGD6z+rvcZ+zjRBX89nSdsh7erDp0zNLfMtEd8LSai
-	 MKnNmcZnIqyDq6sDZe6FgV9B4WDfMqVG40/oClXl7EKndbRhKLxcCeD9e1nAJDpItPyW8
-	 WI2xxQZz+a5PodqbvT7mHvOY5y8ayGNS6wBK0QX/jfcJFeZUeQJZCpOYv0u+I1eogQZ4v
-	 yKUNNIGGtbnpRDZ06hYc1lfUaRR7VCQeVi9f4iOF4JcF0pGdmISF7vcB6uZnSIjlYLRVs
-	 Fy2tFCBnAPMrS7hC4DZy7vouLHxGJlzHKdLfjitkgp6i3H9co8vkUhf/paH92xbtXjA==
+	bh=TTBYsRT05zfMu4VxOhHHf2dyTOVZiGB0KtbTgw+Qj8s=;
+	b=w65oosLfttQBA+0GEHpJwaRuXE6dMv5aLCR06PYXA6KHxsbl0RWA42UFj0dpGtZb5Vq4
+	 YyWy0Rk6jpUg0U2rZXpAdooOeU7WrV/FbW/YpvzzH1p41X3Ug7p+NkEh+gDIAyXqCSj63
+	 jo0iaB2g2UAzQUavIcbDGv+toxE2N4wXLDnwNoOlqM782wlyfUtAIyeKt+tjI7lYyGctv
+	 dKCs17EPyb8OrfZCqJwxgzGUTBF85bsOAyf8ICDXjmPHrfjU+HscBKHqL2LCfRRKvdcmc
+	 SuIcCn4rR9EsPI12TXR6N/nO2HYwh06EHZq6AfCfLEatIyHNnZJSI/jE2O9vYU1oLlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FiMfj0zJ;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyWJXPFQ;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F16606A333
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 22:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F16606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75254606A336
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 22:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75254606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FiMfj0zJ
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5608e3fb9f5so14729121cf.1
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 14:59:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyWJXPFQ
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-924bb787515so10014136d6.1
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 14:59:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797980388; x=1798585188; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797980390; x=1798585190; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=q4LZdSn7vOGFs2G+Bg0sik22RyimpXv3uhxkKqDfEWk=;
-        b=FiMfj0zJ5npY96TXqiy2dMPZw03n6PG4nRY/TsVo35GIBLg2PA4zk0ouMJEnS+Ph+3
-         Zcl9PPcyQS7Wne5KeTDqUIpQrKWRRaRh/ouI03NK7u9EehKzxAL2FJ20RIwqMbxeok+g
-         bmYt6A9en78cF88KP4uUCX58oULs2GgCUCAQKypZpE80/3KKjcNAHYUt2sXN2UIirpLK
-         lZrnPY4hHgxglXSoW8bjp0DLuFJgc7pz0itIVcl+kxwgP76Yti2dRrhLjz09ZmTjBC7b
-         jbHpTs4Ggy59Qx/sZoOZVa/6ueOSvbPsjkv9hByBPjZ8YIGktJZGlIzIzJ9E6gjA2vjW
-         czjg==
+        bh=TTBYsRT05zfMu4VxOhHHf2dyTOVZiGB0KtbTgw+Qj8s=;
+        b=dyWJXPFQqn3rio2KA4fY7SGFWSI9NoeJVap7cjvqacJi9yVdQUVL5OCljS0R54y+DK
+         5JkuCsWgMsSKn6fFAlZfdM+WrpXwcpQ0RDAAe9YgsHzNAlq8QGhytQ773gHhtKlMILSm
+         AencekNq5lGQKGYs0Dj0/QdPu8TA2N0qsKG8zQRrJxu6giKjpSAZo2vqF3gfpsmD4sSm
+         fuYsk1yb9MPETSfRye97F2PO56OelioyunvOjHDnPSzDPwXlCpBvn72vFuxxytKQmnwx
+         WHSmSIgBHZUqCl4+YZVQc2/8IPFSOVzR2gc4gyeMtg/9rzYyM0wbW9pLYwLa4TMYWmKR
+         5Hlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980388; x=1798585188;
+        d=1e100.net; s=20260707; t=1797980390; x=1798585190;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q4LZdSn7vOGFs2G+Bg0sik22RyimpXv3uhxkKqDfEWk=;
-        b=2SuOc4K+GKM6Bd+LGdfq6eWext2B5FIX6HVqBE9yDqWDWsO30sp7JyB6Z4E2LtPDrk
-         XP6u0hkBcKzQBki5Vi2NByEys6P+hPEKa1GGTn2P430fcemyDn9xkuBzgzIDADAHCCFs
-         AZSrtcKlb3xGlevZ52EZKLQAGAKThiLYm574Qv+nD0Y1H6hImyuKJu9WqCLDtaTcYOkc
-         tUubukpqhf3MehNpURSmP+C0z1pULYthZXfOwAUdrGJhrf3eUdtQN3WCqANLalTwBbLv
-         cYJfnonYsIkNJ8yNQJ+M+1xZM6mDlreTYXVE0wQAbYbDqtP+LmFBWO4m5+FFKHyz7wMP
-         NzSw==
-X-Gm-Message-State: AB4q+uHe9z1Hy2MzbTeyYLhjYrc3G7oA7gvD9w1uCvCBySm7NlwtI5YM
-	wNcpA6IFi3dXAhgAf4/4vwn7fDgsWEcBmaokMsONXL17qcgGu2YahxxL0hGUWg==
-X-Gm-Gg: AZFdTZfv0j16RSqcqj10GRzEHG08KoZ525r/3lOSPU17f/SOLTFIwcUVc1CPDN9IYBL
-	vlGqPnYPee8sNEoXlgthyr/7LnVPmishXLYU7dR8iYD5zcAx40/NYb/xr3dYHahbp9mTExH6X6K
-	ME03UscaLlzXY8ijL2fwP/qI3hK0jszWq13AMGsp/MQYl/aUgryKzKIydVkB9ckG64Qr5JgLPAx
-	OukNyl4qLXo34xsI/nfcsS25YdO6ptYVOr2C23m3nD4n7SHIE/Cf/i211ablTDGQRXgO2b3iWvZ
-	YR79dbduG7BWn2TUG1+ToNeh6QIF4kknujzOu8sFtGUpmtX24ivmkBVw9SCiVpe0N54EAGZutZY
-	y5sgF0W7NhQphWrGjki2SUBI7/Xb0T9gPQYg/GnwZBDaxbcu08FAwLniR720MRD0PPlOy3CuuGI
-	9KOzSpPEyRHpdeQZaSISZI9wU+mtdqRT1+/DXn/MiOTrKBhbJdDvLPhc4V6a4BNl0/wrIu4Qu6M
-	Si/nnrVBw+HsnYD1YpYYZ1LciEU+vejr8pjsPBQ9KOHSJPVVGxfLVXjqacwdlb4fFkOU9PI/VvS
-	RZ8hxq+fh08liIMFbuVdJDRQ8fA7qF+YLaUk5gtSXg03qpp+7So/PEM3
-X-Received: by 2002:a05:622a:356:b0:533:33ed:c39d with SMTP id d75a77b69052e-5608f3be230mr66791371cf.7.1797980388547;
-        Tue, 22 Dec 2026 14:59:48 -0800 (PST)
+        bh=TTBYsRT05zfMu4VxOhHHf2dyTOVZiGB0KtbTgw+Qj8s=;
+        b=pKrHuD9eYvwIqUr8+OpXa8RmZnWX/dw8HOGKL6Tb5iZJCOUwQVh2UKwxFexZCNlDup
+         EBPYWQoK0IFK26QJ8y8oyKAlYo5a/2f5nxrMi3k9dZV19Knpw1eOWQoSigKiaS8Kx9Dx
+         gczRH/rAUH0TCycH6LRwzKJB9y0IrScP1O/oTeVWDXw6nrvz9cIwzdfeA66L7RT6v08e
+         IFFT8Fjh38D6KJtqSstaXboFTzUqXLFdSQa3mKJkO6DnlYXohP85PxeYfZd+QEV/82H0
+         1UfqRNE87c0LLw3qb075q10SWdEr/Pixi0ecsEZmr02YmiJZWRgfepZzU80Vq/1OWmWD
+         wPxA==
+X-Gm-Message-State: AB4q+uEhLyO+wSG2UNLnk+xJVHMprcbmtgQY39D2zwO/0X2R1xmgW6tx
+	mxOI+REJDnK9xOiHFxtdh9EvFaq5NLmjppgUUcjpQYndUSYki6/UywE/FtEc+TXU
+X-Gm-Gg: AZFdTZcm6xEH+aMW7Or6EfbQ+9X+fpddLUYIFH/sUiPVMv4GZ2MW3mbt8ykN7kwGJN2
+	JfpoiMFMTab1q3CF0Klv6OBqavu4rGnHCLnp7n6vUuUu2shtYLCPkXgNaZ80Re6NBFLwdiy8dDq
+	b3RduEVlAO80qhSjty7oYLujLSi+N/Y8I0MNkdKXwddz/ngbF537/YwZlYcNvf+/ztA6CEO1G4j
+	CJClJRMCPkfB/RGbXA7c5hUA04w0dH1RTzUDXIvxuy7ZNFXBjbTGN+NnqkAfZF+Dd5bUSoK7MHI
+	skY8rdQHStipF3AAPF8OjYRJyMIKUaBNqg6nhzqZR282JgES4vJ9xW42TP33vb7k6GzY8Z7Ug0r
+	XC88UqUv/xPv+TFeuznOeiyKMg4nt8z/UYcMFCRDyrihYQ8hGTNxVXXQH8T0KqFF41YWEjC+MB2
+	2GvGX1kClZYYzzMMtGbXtIvkC9SVzJsz7eu6pheuotH0ffKXy/1l32qudivqXeQ9u1dSd4yGRca
+	xFk2Oi5DMFVbwZGMuzpx3AAhD5xSb2B+iAXBoHEm4I1bmptoERDF7ZN6xUunTMsFnUOYTl6lLef
+	EspmynxkRSiDqKW1OEFdVRP1KHC6aMRKEIpcpny8OSzXSh4iTp5zIEr4SQ==
+X-Received: by 2002:a05:6214:19cb:b0:921:7897:493f with SMTP id 6a1803df08f44-9249fc72357mr71858466d6.20.1797980389310;
+        Tue, 22 Dec 2026 14:59:49 -0800 (PST)
 Received: from [127.0.0.1] ([172.200.222.237])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm101166691cf.7.2026.12.22.14.59.47
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef423d7sm91205326d6.36.2026.12.22.14.59.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 22 Dec 2026 14:59:48 -0800 (PST)
-Message-Id: <5811b489772b2e12ec237b231349d8cff4f88ec8.1797980386.git.gitgitgadget@gmail.com>
+Message-Id: <422090274d59b43a0cc367ca93ad619ba88fa15e.1797980386.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2412.v18.git.git.1797980386.gitgitgadget@gmail.com>
 References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
 	<pull.2412.v18.git.git.1797980386.gitgitgadget@gmail.com>
 From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 22:59:40 +0000
-Subject: [PATCH v18 1/7] fetch: do not apply --refmap to a refspec with a
- destination
+Date: Tue, 22 Dec 2026 22:59:41 +0000
+Subject: [PATCH v18 2/7] fetch: let --refmap apply to configured refspecs
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -108,125 +107,208 @@ Cc: Phillip Wood <phillip.wood123@gmail.com>,
 
 From: Harald Nordgren <haraldnordgren@gmail.com>
 
-"git fetch --refmap=<map> <remote> <src>:<dst>" stores the fetched
-ref twice, once at <dst> and once where <map> sends <src>. That is
-harmless while --refmap has to be typed on the same command line,
-but a later commit lets a remote configure a default for --refmap,
-and then a refspec that names its own destination would have no way
-to say "store it only here".
+"git fetch --refmap=<map> <remote>" without refspecs on the command
+line dies with "--refmap option is only meaningful with command-line
+refspec(s)". So there is no way to fetch what remote.<name>.fetch
+normally fetches and store it somewhere else for one invocation.
 
-Apply --refmap only to refspecs with an empty <dst>, which is what a
-bare <src> is shorthand for. A refspec with a non-empty <dst> is
-stored there and nowhere else.
+Let the option apply there as well. The configured refspecs still
+decide what is fetched, and the refs are stored through <map> instead
+of at the destinations configured in remote.<name>.fetch. The command
+line overrides the configuration, the same way refspecs given on the
+command line override remote.<name>.fetch.
 
-The opportunistic update of remote-tracking branches through
-remote.<name>.fetch is left alone, so "git fetch origin main:tmp"
-still updates origin/main.
+Tags are followed when the fetched refs end up stored somewhere, so
+--refmap="" and a refmap without a destination follow none. --prune
+leaves the configured destinations alone, since this fetch does not
+store there. Destinations that come from the refmap are not pruned
+either, the same as with refspecs on the command line.
+
+The option is still rejected when it has nothing to map, as in "git
+fetch --refmap=<map> <url>" for a URL with no refspecs configured.
 
 Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
 ---
- Documentation/fetch-options.adoc |  4 +++-
- builtin/fetch.c                  | 31 ++++++++++++++++++++++++-------
- t/t5510-fetch.sh                 | 12 ++++++++++++
- 3 files changed, 39 insertions(+), 8 deletions(-)
+ Documentation/fetch-options.adoc |  9 +++--
+ builtin/fetch.c                  | 30 +++++++++++++---
+ t/t5510-fetch.sh                 | 60 ++++++++++++++++++++++++++++++--
+ 3 files changed, 90 insertions(+), 9 deletions(-)
 
 diff --git a/Documentation/fetch-options.adoc b/Documentation/fetch-options.adoc
-index 47dea1de8e..54c5c8f671 100644
+index 54c5c8f671..e4b9e47806 100644
 --- a/Documentation/fetch-options.adoc
 +++ b/Documentation/fetch-options.adoc
-@@ -239,7 +239,9 @@ endif::git-pull[]
+@@ -239,8 +239,13 @@ endif::git-pull[]
  	specified refspec (can be given more than once) to map the
  	refs to remote-tracking branches, instead of the values of
  	`remote.<name>.fetch` configuration variables for the remote
--	repository.  Providing an empty _<refspec>_ to the
-+	repository.  A ref fetched with a refspec `<src>:<dst>` with
-+	non-empty `<dst>` is stored only there and is not mapped.
-+	Providing an empty _<refspec>_ to the
+-	repository.  A ref fetched with a refspec `<src>:<dst>` with
+-	non-empty `<dst>` is stored only there and is not mapped.
++	repository.  A ref fetched with a refspec `<src>:<dst>` on the
++	command line with non-empty `<dst>` is stored only there and is
++	not mapped.  Without refspecs on the command line, the
++	`remote.<name>.fetch` values still decide what is fetched, and
++	the refs are stored through the specified refspec instead of
++	at the destinations configured there.  `--prune` then leaves
++	the refs at those configured destinations alone.
+ 	Providing an empty _<refspec>_ to the
  	`--refmap` option causes Git to ignore the configured
  	refspecs and rely entirely on the refspecs supplied as
- 	command-line arguments. See section on "Configured Remote-tracking
 diff --git a/builtin/fetch.c b/builtin/fetch.c
-index c646bc6698..0ee252e353 100644
+index 0ee252e353..fe026aca1f 100644
 --- a/builtin/fetch.c
 +++ b/builtin/fetch.c
-@@ -274,6 +274,23 @@ static void add_merge_config(struct ref **head,
+@@ -287,10 +287,19 @@ static void map_refs_without_dst(const struct ref *ref_map,
+ 		unmapped_tail = &(*unmapped_tail)->next;
  	}
+ 	for (int i = 0; i < refmap->nr; i++)
+-		get_fetch_map(unmapped, &refmap->items[i], tail, 1);
++		if (refmap->items[i].dst && refmap->items[i].dst[0])
++			get_fetch_map(unmapped, &refmap->items[i], tail, 1);
+ 	free_refs(unmapped);
  }
  
-+static void map_refs_without_dst(const struct ref *ref_map,
-+				 const struct refspec *refmap,
-+				 struct ref ***tail)
++static void drop_destinations(struct ref *ref_map)
 +{
-+	struct ref *unmapped = NULL, **unmapped_tail = &unmapped;
-+
-+	for (const struct ref *rm = ref_map; rm; rm = rm->next) {
-+		if (rm->peer_ref)
-+			continue;
-+		*unmapped_tail = copy_ref(rm);
-+		unmapped_tail = &(*unmapped_tail)->next;
++	for (struct ref *rm = ref_map; rm; rm = rm->next) {
++		free_one_ref(rm->peer_ref);
++		rm->peer_ref = NULL;
 +	}
-+	for (int i = 0; i < refmap->nr; i++)
-+		get_fetch_map(unmapped, &refmap->items[i], tail, 1);
-+	free_refs(unmapped);
 +}
 +
  static void create_fetch_oidset(struct ref **head, struct oidset *out)
  {
  	struct ref *rm = *head;
-@@ -530,8 +547,6 @@ static struct ref *get_ref_map(struct remote *remote,
- 		filter_prefetch_refspec(&remote->fetch);
- 
- 	if (rs->nr) {
--		struct refspec *fetch_refspec;
--
- 		for (i = 0; i < rs->nr; i++) {
- 			get_fetch_map(remote_refs, &rs->items[i], &tail, 0);
- 			if (rs->items[i].dst && rs->items[i].dst[0])
-@@ -560,14 +575,16 @@ static struct ref *get_ref_map(struct remote *remote,
- 		 * which has FETCH_HEAD_NOT_FOR_MERGE, is not removed
- 		 * by ref_remove_duplicates() in favor of one of these
- 		 * opportunistic entries with FETCH_HEAD_IGNORE.
-+		 *
-+		 * A refspec that names its own destination is not
-+		 * mapped through --refmap.
- 		 */
- 		if (refmap.nr)
--			fetch_refspec = &refmap;
-+			map_refs_without_dst(ref_map, &refmap, &oref_tail);
- 		else
--			fetch_refspec = &remote->fetch;
--
--		for (i = 0; i < fetch_refspec->nr; i++)
--			get_fetch_map(ref_map, &fetch_refspec->items[i], &oref_tail, 1);
-+			for (i = 0; i < remote->fetch.nr; i++)
-+				get_fetch_map(ref_map, &remote->fetch.items[i],
-+					      &oref_tail, 1);
- 	} else if (refmap.nr) {
- 		die("--refmap option is only meaningful with command-line refspec(s)");
+@@ -585,8 +594,6 @@ static struct ref *get_ref_map(struct remote *remote,
+ 			for (i = 0; i < remote->fetch.nr; i++)
+ 				get_fetch_map(ref_map, &remote->fetch.items[i],
+ 					      &oref_tail, 1);
+-	} else if (refmap.nr) {
+-		die("--refmap option is only meaningful with command-line refspec(s)");
  	} else {
+ 		/* Use the defaults */
+ 		struct branch *branch = branch_get(NULL);
+@@ -597,7 +604,7 @@ static struct ref *get_ref_map(struct remote *remote,
+ 		     (has_merge && !strcmp(branch->remote_name, remote->name)))) {
+ 			for (i = 0; i < remote->fetch.nr; i++) {
+ 				get_fetch_map(remote_refs, &remote->fetch.items[i], &tail, 0);
+-				if (remote->fetch.items[i].dst &&
++				if (!refmap.nr && remote->fetch.items[i].dst &&
+ 				    remote->fetch.items[i].dst[0])
+ 					*autotags = 1;
+ 				if (!i && !has_merge && ref_map &&
+@@ -614,6 +621,8 @@ static struct ref *get_ref_map(struct remote *remote,
+ 			if (has_merge &&
+ 			    !strcmp(branch->remote_name, remote->name))
+ 				add_merge_config(&ref_map, remote_refs, branch, &tail);
++		} else if (refmap.nr) {
++			die("--refmap option is only meaningful with refspec(s) to fetch");
+ 		} else if (!prefetch) {
+ 			ref_map = get_remote_ref(remote_refs, "HEAD");
+ 			if (!ref_map)
+@@ -621,6 +630,13 @@ static struct ref *get_ref_map(struct remote *remote,
+ 			ref_map->fetch_head_status = FETCH_HEAD_MERGE;
+ 			tail = &ref_map->next;
+ 		}
++
++		if (refmap.nr) {
++			drop_destinations(ref_map);
++			map_refs_without_dst(ref_map, &refmap, &oref_tail);
++			if (orefs)
++				*autotags = 1;
++		}
+ 	}
+ 
+ 	if (tags == TAGS_SET) {
+@@ -2091,10 +2107,14 @@ static int do_fetch(struct transport *transport,
+ 		 * We only prune based on refspecs specified
+ 		 * explicitly (via command line or configuration); we
+ 		 * don't care whether --tags was specified.
++		 *
++		 * With --refmap and no command-line refspecs, the
++		 * configured destinations are not where we store, so
++		 * they are left alone.
+ 		 */
+ 		if (rs->nr) {
+ 			retcode = prune_refs(&display_state, rs, transaction, ref_map);
+-		} else {
++		} else if (!refmap.nr) {
+ 			retcode = prune_refs(&display_state, &transport->remote->fetch,
+ 					     transaction, ref_map);
+ 		}
 diff --git a/t/t5510-fetch.sh b/t/t5510-fetch.sh
-index 5b27f1d5bb..38185e192d 100755
+index 38185e192d..b21fafc5f7 100755
 --- a/t/t5510-fetch.sh
 +++ b/t/t5510-fetch.sh
-@@ -927,6 +927,18 @@ test_expect_success 'explicit --refmap option overrides remote.*.fetch' '
+@@ -906,10 +906,66 @@ test_expect_success 'explicit pull should update tracking' '
  	)
  '
  
-+test_expect_success '--refmap is not applied to a refspec with a destination' '
-+	git branch -f side &&
-+	(
-+		cd three &&
-+		git fetch --refmap="refs/heads/*:refs/remotes/mapped/*" origin \
-+			main:refs/remotes/custom/main side: &&
-+		git rev-parse --verify refs/remotes/custom/main &&
-+		test_must_fail git rev-parse --verify refs/remotes/mapped/main &&
-+		git rev-parse --verify refs/remotes/mapped/side
+-test_expect_success 'explicit --refmap is allowed only with command-line refspec' '
++test_expect_success '--refmap without command-line refspec replaces where remote.*.fetch stores' '
+ 	(
+ 		cd three &&
+-		test_must_fail git fetch --refmap="*:refs/remotes/none/*"
++		git update-ref refs/remotes/origin/main base-origin-main &&
++		o=$(git rev-parse --verify refs/remotes/origin/main) &&
++		git fetch --refmap="refs/heads/*:refs/remotes/none/*" origin &&
++		n=$(git rev-parse --verify refs/remotes/origin/main) &&
++		test "$o" = "$n" &&
++		git rev-parse --verify refs/remotes/none/main
 +	)
 +'
 +
- test_expect_success 'explicitly empty --refmap option disables remote.*.fetch' '
- 	git branch -f side &&
- 	(
++test_expect_success '--refmap stores remote.*.fetch entries without a destination and follows tags' '
++	test_when_finished "git tag -d refmap-followed" &&
++	test_when_finished "git -C three tag -d refmap-followed" &&
++	test_when_finished "git -C three remote remove names" &&
++	git tag refmap-followed &&
++	(
++		cd three &&
++		git remote add names .. &&
++		git config --unset-all remote.names.fetch &&
++		git config remote.names.fetch main &&
++		git fetch --refmap="refs/heads/*:refs/remotes/names/*" names &&
++		git rev-parse --verify refs/remotes/names/main &&
++		git rev-parse --verify refs/tags/refmap-followed
++	)
++'
++
++test_expect_success '--refmap without a destination stores nothing and follows no tags' '
++	test_when_finished "git tag -d refmap-unfollowed" &&
++	git tag refmap-unfollowed &&
++	(
++		cd three &&
++		git update-ref refs/remotes/origin/main base-origin-main &&
++		o=$(git rev-parse --verify refs/remotes/origin/main) &&
++		for refmap in "" refs/heads/main refs/heads/main:
++		do
++			git fetch --refmap="$refmap" origin || exit 1
++		done &&
++		n=$(git rev-parse --verify refs/remotes/origin/main) &&
++		test "$o" = "$n" &&
++		test_must_fail git rev-parse --verify refs/tags/refmap-unfollowed
++	)
++'
++
++test_expect_success '--prune with --refmap leaves the configured destinations alone' '
++	test_when_finished "git -C three update-ref -d refs/remotes/origin/stale" &&
++	(
++		cd three &&
++		git update-ref refs/remotes/origin/stale base-origin-main &&
++		git fetch --prune --refmap="refs/heads/*:refs/remotes/none/*" origin &&
++		git rev-parse --verify refs/remotes/origin/stale
++	)
++'
++
++test_expect_success '--refmap is rejected when there are no refspecs to fetch' '
++	(
++		cd three &&
++		test_must_fail git fetch --refmap="refs/heads/*:refs/remotes/none/*" .. 2>err &&
++		test_grep "only meaningful with refspec" err
+ 	)
+ '
+ 
 -- 
 gitgitgadget
 
