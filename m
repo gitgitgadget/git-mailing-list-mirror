@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.34.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942250;
-	b=Ty/TBKeGYSxMVVW8FRbxv5Y/7h+0f3sTEbdeX5J7IpLYgBiEUhy1PXLqQOjLRF59SUjl
-	 j+1CbU0z/oRkeKEyvvLCOLs9YnRLdLW7BbWoXbU9x/1/8Z9FXRsmkkhX7xeqKUPCosPEV
-	 H9x3KXDa7J5Q1vdgNcDXj8PQHnjjrdZa7AE+VTCuMnYTaAOjCSlTi8PIxjsMsj04fx9t5
-	 2hhKmOMLbGOzBdpeVmz74jK+OIJJKcNOXvnxRvPplIeprF8ZkvMKw6V4FKd839dgDV3q1
-	 XqSGl9iHwFjLPn2IBx7fXy6Wdn3dNByZwP9tBUdsRAtGtraTvI6ST4wc72mRTpnVzJQ==
+	t=1797944329;
+	b=KI1fcraNqXEKE7wY7sYTAO2UEqm9RZjTL5WvJ0sRUWFUF7umMwjQyzTc8mrbAyVRMcB1
+	 fH4aaq7oRGq6upihcXZCNP+xDiw3jqf4CdxklOxGN4SGMvVSiP+Ec+at+f5F+kKNuwwzM
+	 ytW2MrIPmLuJrfBHrw72Tt3AgQgYgRHJe0yJl6FbwgqxZP2HtuPr+9Bmlmv9QRHL3mHuX
+	 8KGDOjG0OrzXmucQBN80d3rEDn3uvTIdT7ua9E2MTB0UbMuWSSoYg4PDmuObdsFDjuqQZ
+	 q+d6GQvXVR2hW0YEhmmkSMNvQU58K6F/J9fWPdgAVn42IelnUiH41SnEI/c8Lg9XL+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942250;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-CM-Envelope:
-	 X-Soverin-Id:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Spampanel-Class;
-	bh=46anDKlIF1haAuz7leSVoANc60EyRmyUxqftZTaVQss=;
-	b=gFl+7P+Hac6kwj2XknNCALCS2YPm1UriqzAIYPgEgRQrfFkCQXQ4s2KJ7Uk0Q4/DOp2W
-	 ABKpzd43+RatUkae2hiik4pFeeJTHAv/Q/m/RUHNfrOApVmSAHqihq0+hQvXaQ+V2fVgB
-	 s6HerTIueuBzkT8JSCOF8QnlT6xYsRobXs+fagtihQ5mLuUckIbLQN07ViDq58K2fuHRS
-	 JU//aYIxeXzJs9JbvH3MqgG2KyE9pirGF/gV3+e3TVNU14Tecqhejy3MEiT8xBP2ehMGh
-	 NQXpGRKCBZhJkK+RzgrF/gFBkSXMX5rS2eGbzIzeNskxvG4xpPXv5jlocrR7ZQL4ccw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=q8NopV/M3qhUKKBk90eIIs575cWquqpwk4JBkwPPmkI=;
+	b=sstPYCLhth8asPshAKnDuTfASKaZO/qCxlcfTm0fIuq7ajg/gaGk8qPmiemVPp5ZI+do
+	 GiOZMFtGctE6nOkEuMC7GS12jzotY8AYrLq4fNJl3Vp0H3VGmkn+lwT1sJGy6+e73Y4wI
+	 lEP6itoNP2jbemuR83wnxyT+zJezZaB45RKbPF/a8eC983nNmZc+xtLQRDlsch1KqjWPY
+	 XZPu9J0nwBahss+GhujZWnvbHI/KGtuBtQj+oPsjA/Sck+LhXw63lZFIz8ifyFOyEPFPH
+	 x/SJNDS3aWhVwoU9rXkXeu8qmZrAt8r8eVj/tz9YhQUNDSZvvFV8xCI88HgmKnJMxwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nayak.im;
-	spf=pass smtp.mailfrom=nayak.im;
-	dkim=pass header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=DPWRarSv;
-	arc=none smtp.remote-ip=185.233.34.146
-Received: from outbound.soverin.net (outbound.soverin.net [185.233.34.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ja1t/Oxw";
+	arc=none smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75B9606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 12:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A75B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nayak.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nayak.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A018E606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 12:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A018E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=DPWRarSv
-Received: from smtp.soverin.net (c02cst-smtp-sov01.int.sover.in [10.102.10.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by outbound.soverin.net (Postfix) with ESMTPS id 4jtvSL03xbz1JPx
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 12:24:02 +0000 (UTC)
-Received: from smtp.soverin.net (smtp.soverin.net [10.102.10.155]) by soverin.net (Postfix) with ESMTPSA id 4jtvSK50wxz18x9;
-	Tue, 22 Dec 2026 12:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nayak.im; s=soverin1;
-	t=1797942241;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=46anDKlIF1haAuz7leSVoANc60EyRmyUxqftZTaVQss=;
-	b=DPWRarSvE+k2uqYcydLQVpMfDPIaIzj/ZExxvExO6U/wzy+vQX8SyOOWr6tIyYFZWlAJDO
-	+FvWn/Fksxfz+H9X5mFqLgyx50rRMhw2VgP+RoLG7VSyNkOdwEdSFctD+kVrFZIGWI3pJt
-	BrPpZ/BqSH6smcr6Ck7xC6jvIgnaGdOhJybkoZclPOumhfiPVPq0iZ0nNtdv2xAEPDeJsf
-	gMfm75gziMTlvwYz/5YQIQij5BSgrtOYhRMLH8lgjeq2p/gWDyQ6GtlsyARVZxrlQgfQQ0
-	qUs4XzMP1kYjXFcyTfGd5r3JXYWb5Yw79IzMrFCN+UIV1NkmDW6mOEUqdDnpFg==
-X-CM-Envelope: MS4xfJutWwapAcvnExJSNIoeX+RVhxqMs83pqh9FHKYOmL2LeTjaHFWUwGHt6Ei9DAYEei2L388zQpfUZqZeOZx+Ih68ioIA3L8A2HHXXbz5HMnA3CZs0B3p J0+E7MJSFbyGP3tXz2dSWD46g7qg4x8Og3Nbb1cvdS8ieBopDQYS5+yd9/thXBAIPMTUcJlZOOGgsBhUmQeTWYRROXb9rAwzYJkMW6o8vdAmoAkpTphSJP22 Fq+iYoxIn69MCpXj+eGLepWGV1xCeQuyGHh1+Ozi2e4=
-X-Soverin-Id: 01a29db5-66e8-7f37-944e-d98b6cb6c58d
-Received: from smtp.soverin.net (smtp.soverin.net [10.102.10.155]) by soverin.net (Postfix) with ESMTPSA id 145CD1800030;
-	Tue, 22 Dec 2026 13:24:01 +0100 (CET)
-From: Karthik Nayak <karthik@nayak.im>
-To: Patrick Steinhardt <ps@pks.im>, git@vger.kernel.org
-Cc: Toon Claes <toon@iotcl.com>, Junio C Hamano <gitster@pobox.com>,
- Theodore Tso <tytso@mit.edu>
-Subject: Re: [PATCH v2 1/2] SubmittingPatches: simplify guidance on
- recommended use of AI
-In-Reply-To: <20261221-pks-agents-file-v2-1-b8ad8c767ff9@pks.im>
-References: <20261221-pks-agents-file-v2-0-b8ad8c767ff9@pks.im>
- <20261221-pks-agents-file-v2-1-b8ad8c767ff9@pks.im>
-Date: Tue, 22 Dec 2026 13:24:00 +0100
-Message-ID: <87jyl1h5b3.fsf@nayak.im>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ja1t/Oxw
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-680c21f000eso877743d50.2
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 04:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797944328; x=1798549128; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q8NopV/M3qhUKKBk90eIIs575cWquqpwk4JBkwPPmkI=;
+        b=ja1t/OxwDmvlPKC5SK9Nd1NT13ck197SL78YqcBnBPCzdUWoYIDwbT0WQt+Scj1tEI
+         Mo3WatJL9Z2vCJEliQ3U0BpLd91cySwIXeuu5W7lgENTgtp2uKzMgVoUPpK0GEbDWol4
+         T9qbNv9bgMsGJPgKMDbI7EMuV5rk5qk60BriCXxFHTVfFKpkR1n3mNqPNtvk/X45kDHm
+         IDeF+eZ2CGs23b4vaWIVA9BKgrtRsUzUp3XM8JJ2i/TCy+e3zw71EL1Blk3i2SGjBkEp
+         hmE9XrAEX8WLiZINzBlgdvj5wkVwEQpnhKuNBdVLSiphEbntMBOhMm0Ah2z3cZ6qGlrc
+         lXnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797944328; x=1798549128;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q8NopV/M3qhUKKBk90eIIs575cWquqpwk4JBkwPPmkI=;
+        b=PWB3xQ5gpGQm/QL9Y3ttoYf4RZ0xd7RkIa3jIAgVHaNaGyoQGB0Fyh8yXPLMbNfrIX
+         SUAgo+9cZnj6yos1UHKlbQ6t9JLJ2xZ1AqmpDBZg75SYLUHaE6L/kwRJRR7fsNoKgdZC
+         ugEqLSC1scKubQLaGqDPRvc+iPkfUwI01iEr9EeEgD/dLXzigPgY5MX5dbMLl0InpcUv
+         RFJtPSnped9pgmOgdUzC/388jTJNyHzz/s8JIR5+kFMJfRWUAcmM8GmeY0mrO6UE6Ihn
+         uRLfEprH/AoURzii+yBH3X22HT5bCkYbs9apu2khz50DUUDRdQqJ3LG8kifmltpptClN
+         jmXw==
+X-Forwarded-Encrypted: i=1; AL+hErEy5sl0G6QBsQqQZ3BAy8kqGCc5b6BkB2lltusHefUNMaKbxi/LsbBdWGAeIl33KbHH2t4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXZLr0saDpkKG1yb4mnnX0bSdpgfBhkgJmuxDEx9Quo4qHt4iW
+	OQkmsPM0Uui6qZGlvVaIZDDW7gPzIzIgMxGU6K5/Wf4u7KN+AN1kx8h+
+X-Gm-Gg: AZFdTZf8IqQXkyheMRAZHGEM/fvPpWyhzfeQWMBap0br3ASwiKhMIW8Ws1bZXkP9Na4
+	tUqhM5hHDL7XbhhVnKbEL/IFTBhWW/m8EPXTJSqjZ+Z27sfjXtVtpeQOWedUmbGpAFBeSxpmIRt
+	Isj5XqiUJeoHjOFUXDjsLYLkAgT6x5ZCE8dgSmwJLq57bI4umSxWxKcj7SlL67AIaYek7nHzN8G
+	aJJRLu7fekjlahomj60gMUFm+IhdQkTZoTlIcZea60+K2TDf4N+fMpXb9bvHCV4b+CjZyznKfll
+	tqevjcvlYYiI3ZrUaxZdLHixOp3MPtebDiknBRYHoM+uHXipEF+0MyixnCDpUSNzzfCPwbo2zOx
+	/LbTccU+eRkn6qPawUZaj0+IyqT2OB1EbBDLcecYkQiYzHD9GTeLIr22x9vCGG1XVxfSdLuBfUc
+	9uoY3oOw6Hx4yxwn/aW1kiUDIw0Xokk42ThUzTJZbLtrPS+2BqoWP5qTNGmv6296zNjgJIHWSf2
+	bJlO7Fuh+h4nIq+bvaWjgOnpzvGNavIrq688aPQtFLjr0sKoPvSGJz4a4hZPX/Hv+7vG1aomdUX
+	iFwYJYbVgBNrFHEmErzFKSBpx5jcUDwdrRi96rdKU+PQ74rHllikiUi2Ibze48nO8JtKj4HgmzZ
+	7DG3sNUfzSaNd91WloLf2j11S8ppeAiti5/8g9dQyo7z+kU94qbZ4obq+GAcb9mH3UtVh49lr3l
+	g/ZrjF6RvR/L1+/kwVbPabMnE=
+X-Received: by 2002:a05:690e:14c7:b0:680:c5ca:e6 with SMTP id 956f58d0204a3-6820ebd0df6mr789515d50.81.1797944327545;
+        Tue, 22 Dec 2026 04:58:47 -0800 (PST)
+Received: from smtpclient.apple ([2605:a601:9d46:600:c05e:338a:92e9:d536])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94e6547sm3902852d50.23.2026.12.22.04.58.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:58:46 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Ben Knoble <ben.knoble@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -77,30 +92,68 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Spampanel-Class: ham
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH v8] doc: add new detached HEAD state guide
+Date: Tue, 22 Dec 2026 07:58:35 -0500
+Message-Id: <EC21C0EC-1254-40A7-AC86-FD866EAC4B68@gmail.com>
+References: <xmqq8q1i2d1n.fsf@gitster.g>
+Cc: Julia Evans via GitGitGadget <gitgitgadget@gmail.com>,
+ git@vger.kernel.org,
+ Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
+ Julia Evans <julia@jvns.ca>
+In-Reply-To: <xmqq8q1i2d1n.fsf@gitster.g>
+To: Junio C Hamano <gitster@pobox.com>
+X-Mailer: iPhone Mail (23H131)
 
-Patrick Steinhardt <ps@pks.im> writes:
 
-> diff --git a/Documentation/SubmittingPatches b/Documentation/SubmittingPa=
-tches
-> index 3238a339320..f30a01dcde8 100644
-> --- a/Documentation/SubmittingPatches
-> +++ b/Documentation/SubmittingPatches
-> @@ -600,10 +600,8 @@ We strongly recommend using AI tools carefully and r=
-esponsibly.
->  Contributors would often benefit more from AI by using it to guide and
->  help them step by step towards producing a solution by themselves
->  rather than by asking for a full solution that they would then mostly
-> -copy-paste. They can also use AI to help with debugging, or with
-> -checking for obvious mistakes, things that can be improved, things
-> -that don=E2=80=99t match our style, guidelines or our feedback, before s=
-ending
-> -it to us.
-> +copy-paste. They can also use AI to help with debugging or reviewing
-> +their own patch series before submitting them to the mailing list.
->=20=20
 
-This reads much better. Thanks
+> Le 21 d=C3=A9c. 2026 =C3=A0 22:45, Junio C Hamano <gitster@pobox.com> a =C3=
+=A9crit :
+>=20
+> =EF=BB=BF"Julia Evans via GitGitGadget" <gitgitgadget@gmail.com> writes:
+>=20
+>> Range-diff vs v7:
+>>=20
+>> 1:  020aac7cc4 ! 1:  8c48e1f606 doc: add new detached HEAD state guide
+>>     @@ Documentation/detached-head.adoc (new)
+>>      +
+>>      +1. `git checkout COMMIT_ID` or `git switch --detach COMMIT_ID`,
+>>      +   where `COMMIT_ID` is a commit ID.
+>>     -+2. `git checkout v1.3`, where v1.3 is a tag name
+>>     ++2. `git checkout v1.3`, where `v1.3` is a tag name
+>>      +3. `git checkout origin/main`, where `origin/main` is
+>>      +   a remote-tracking branch
+>>      +
+>>      +Checking out a tag puts you in detached HEAD state because `HEAD` c=
+an
+>>      +only be a branch or a commit, not a tag or any other reference.
+>>     -+So `git checkout TAG` will set HEAD to the tagged commit.
+>>     ++So `git checkout TAG` will set `HEAD` to the tagged commit.
+>>      +
+>>      +The easiest way to avoid accidentally ending up in detached HEAD st=
+ate
+>>      +is to use linkgit:git-switch[1] instead of linkgit:git-checkout[1] t=
+o
+>>     @@ Documentation/detached-head.adoc (new)
+>>      +
+>>      +If you switch branches after making commits in detached HEAD state,=
+ Git
+>>      +will warn you that you might be about to "lose" those commits and p=
+rint
+>>     -+out the commit ID. You can also always find those commits later usi=
+ng
+>>     -+linkgit:git-reflog[1].
+>>     ++out the commit ID. If you want to keep that commit, you can use
+>>     ++`git branch BRANCHNAME COMMIT_ID` to create a new branch at the com=
+mit.
+>>     ++You can also always find those commits later using linkgit:git-refl=
+og[1]
+>>     ++even if you don't have the commit ID.
+>>      +
+>>      +Here's what that warning looks like:
+>>      +
+>=20
+> These do cover points Ben raised during the review on the previous
+> round.  Looks good to me.
+
+Ditto !=
