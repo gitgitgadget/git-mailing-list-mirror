@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922556;
-	b=z5kNe2eTt3cER7xgMzuMXQPuG4xdhvnx7kiHxONf2IOhEo7rrd9AJdAjdP+LaVs+ZuC3
-	 3gHBqSMN3OgFRqITh8Ee6dK+MM/WUUMA1SnJYiOxf2BZIZp99AXZPIfSGU/UijxMfgViq
-	 LQ+BAtwyddiCD1Y8XZG5fThhh37YT+ZKgi+JLn7A52SS0Y+GvROhf1cvzhI1EZ6tUTMyo
-	 p60to92o8/hnzFrRnNVXaQVUPOFmQ3kvwIJZlbACFXZjsSQQfXdp5lY2Nl7X6h4SIgjhH
-	 DZHXc0pMzTUBkeWM8N5W8OjQnsqjiakUOz/AuLSCXQW/srduhb7WmGn96oHm96ZYlIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922556;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797922631;
+	b=GCQWTbBvZzC12+8CEYFBW7dAKjBZgT/qRDpBXNVHVld4R2+hnOVb2RKetyJ5YmwjyrE1
+	 vb/NPCliDyXXm0n15jIYFlLc4DOKboxpQNlOMacrNamw2ORojzciG3N9094PeAiJaA2K+
+	 UB9RZd6TBQNjsVvo7NyT5pw9I9go89tCHb2lQIZGSRouKL2/fuZwJI+cHnwq1NvE1mECV
+	 Mq2ReroTrJTPsbNLuxJ2/2FV3ijHi1pLgc/5Zw6pqX+yxdx0yDY6VR111THO55jlQC/9J
+	 wAJamVQxf+zXvPDcXUqFKjdaPRwP64dHt1/PD38BYSORI3XcOGuP4LJjR2b4sicxakA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922631;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ldywhwzLzln9j3ySZiqjlea8t2NsPpJn2ZJr3E8LiNk=;
-	b=IWsejxaCJWhXv1mDWD2jcFLErwxwQTTjOSZUiMGRNx9KPQKQ+b8bVOw6L7Wbc9GULJ4c
-	 WHLDNCSz7sqRlBB6HA3HCYZOnk30T5xtn9WWyejvDz0VSU8FuoFrFofausct9liVm+auL
-	 0p1L15AcJkQS8hBIPhdimFBFLn5XCLXGtGeUBNdD06Bmqw9oajhiqQb4NwFbs60NMwE9s
-	 H2A1OQh0fUpL1EKPN3VhK+oc66gu+5+HZvARZLMmxyQAGmZAzeMVFuPLGCk7fgUSsuLpH
-	 xt9Lk+U4Fz7cobaCLadqCLe+UEqoC5mRoIXXPIwBQu15Nkugg6HL67GAep73tA6tAdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
+	b=vT6sAWRMPGOimRwmCr+oQwtorV/H20JydiJloAZ6UQ7K9/fBzXOG8H5Ux1Att5VoHqur
+	 RNOyIc9Lb91cWD1HqQjdFY+gAQEnGJwMvIJ8vMP2dqSOe7p+gizA9aPxKb9hy0mGf4cHc
+	 /8EhznzHnhXlXtuqdTF+uFu2z6wtnasM2JrjNUlMCA52yelTeMyLhaTy2leGUuXPTazSC
+	 KDhmWGe+mr7s8BL2ZacuBp8OC4LzesVz/OuYCOjgZn4zT3v4WkssSe1GweJ+c3ew41lCW
+	 fqfUUZlXU2NKZKlCZt93W1MXAe5L0PC2JSeA66xY9KIZF7F0WNH0nUCQekG5banpazA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTao4Bty;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0gi2rrD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38C3606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 06:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38C3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D50606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 06:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D50606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTao4Bty
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f738ca2b60so2747355ad.2
-        for <git@vger.kernel.org>; Mon, 21 Dec 2026 22:55:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0gi2rrD
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso325062e87.2
+        for <git@vger.kernel.org>; Mon, 21 Dec 2026 22:57:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797922629; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IKWCEq9OkQPrQvzVXESMPKw0bujOW8kf4IHHBwqipLijlLp6hsm9NgUMIJB2SqGYsn
+         8c4fE99Et4Dijkf+wLhk/WS64V/QjJxIH2Oz6XHK3g91HFOdlhwZMY2oolf3w+C55jC4
+         frhFoP+sWr9ABhq2rbgghKh02tz9QBCpO3c704T2yRCQ/fRqCjaOLBCFqSo9xOvobeQB
+         TFcQjTO9yd7UyYUmAnqQ0h7dBBNhr5MamYy92OF/Xlakaf2gK5TA3Enk5p8CfPILvatD
+         SYUR2fV0YWOTVMsOxbX7g+9xVgbh5FQuFjj3b2oNcAskivno3uSdB5txy4WBpjwMTq6y
+         Ru9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=Y+aal77cd08FizfyhjEq6ofXz0TmD0IMBQ6gdCINtY23d0MNve36WMrKlqJVsPO6V9
+         pesmXHvqdvm2MZAOSRuTHLstshoJDIK+81LyvdZ7wa6Jg1RTsDnnixR3bL3a4Moe5haw
+         WFT/LD/SPzgh28pTuLcSBe7pZCn50JCzLjVDMfbwFX0/sQvCD77E43W8YdjYArcw6EhX
+         8o899E3Z5awwoTE7G3/yKnEkTeFuljU3V+2V7vDpZu6GTz5xSVu1Yuclcb+PBS6IDQVM
+         Qk71th1evOArgUD0nnPcUVY7BnRWO9gVvDUh0qotHn4roGCDlGXkugIcxmukItVnB8IE
+         5c9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797922555; x=1798527355; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ldywhwzLzln9j3ySZiqjlea8t2NsPpJn2ZJr3E8LiNk=;
-        b=wTao4Bty0uEnuVzeuYp2AQ5wxOQSGpPsX3agn9+q6KAZHUvw/twC93tmZNNEXjSWmH
-         EbC9fDMgPRUwtJDnuozTesqWt8uAvOpIGGk6Qio37Pz/ucHzj4rzpWvrgKKsVMnbB0/P
-         yX7cnp+0PmFPHrrw/La2+eEkedp9Js2TL+W9B2oE+OAlt9l9gUxXwwzLAMWPqmARZxmE
-         Ly239knGGrq3s2Fwuadf3HzHhJsfmkhN/9hXzQ1m0m9tgNe9gj34K/kuJ5x5PADjSOdW
-         0FGvctfoU6Z2ltinGsYg4Z0S9ecAwh0hxB20ORhPCuygIGgOaFLNNWv/XQvO3dIbpheA
-         PpSw==
+        d=gmail.com; s=20260707; t=1797922629; x=1798527429; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
+        b=h0gi2rrDcfLTFS5TEpeJlP8BbxtmWh1eAyes/y6c93BZJZZ35n7m+J5P3OR7jCE8Qx
+         gCmEY6CM++tl6bcxdJRXXiY/gwLfHqm3qPF/ZM55rk9i8XRSAT+vw9RvXjO9ut0Ag7DV
+         fDNsG2OKH4ighWvoC3yNiqphCdQgjqp2HgdnyYz+o156xJuiRcCJZrpovonjjfvTn2LW
+         134nEiWaPiet93PqfDYQynvmzq+cilxpPha7SyOWQ6t8AbRFfwpqeJITEuyhro8i9lCk
+         VMijh5VXLNobEUZ+xls+HJ4Dvd6iKqyAQN+c3s7LLD2ktzmS4LCX8daz8fNWbIiK3igh
+         l0ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797922555; x=1798527355;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ldywhwzLzln9j3ySZiqjlea8t2NsPpJn2ZJr3E8LiNk=;
-        b=cuitDiTItnXlwdZyBn7LhkuUZJezlvaJG6R1Pt2JVKydohSr2fpfWwqMXRsFjLrKGP
-         vA8ukL+NevZE4UgM13FxPJkBEFcZ4W+XEOCUcoIkGOWd3XyD4v/rfnphzi3RDzUAJGQo
-         yMBa+fe7jbMDonQJoMPbmyrWawZM6hwVGB54L89uDdQPasQs8gfg0Obv6K1EM8oDofpW
-         /EAfirsltS390PbHH3PzFKCZ+SEWsQFL6kt8atBTV8s+36p/ObqYYK3kqhNEj9t4/cY6
-         2qjwSyy47GyzbX7cCDCVRih5h2TL8EP6wm08x4DpZwS778Fgg9WGw/Lus46JW7Wp000y
-         0hgA==
-X-Gm-Message-State: AB4q+uGFaXVgik6rOE2lKMNvDOwTv+hxveGoz8o2UfAQWmp6w/ICr9Pd
-	ZY+ovwji1KXck/1WBmCEANQkzQ2LWj2KHnyq+PShClKULaZfq/Rp7tYyN/kUG6tb
-X-Gm-Gg: AZFdTZeT/9RlE+1OemRBNCiKMB03Sn0eIwp7rHMCryqTSm0qIHLBRawPBtqSL5dd9UP
-	J+LLGWo1DVMJHKy0mKplj7yE8dV+cHt3ROsRBwW8BIS+3+6QSa236m6L1ksz0WPQj3UW/GAkMov
-	Bn4tedIGn7LUObNfUEWaWkHMoV/tmXYzjxC0rXBV1aDi2yGVMHYmLvfGp29pg5XKzMeaICoFYOp
-	rNYp+SmjC38xl5vVN2sPQijANWmxpHM6SRtilTkaPPbm8miuQ6nwgfJXA0SX6CoxTjgYPiTEOya
-	cAS4ZUrK9/TeSR/AztaWK1HVSYi07WmXtcGWB0TuZPcGWddisgt5R0lcaPKrwlbOya53DZn0IO3
-	izNy29/ye3g0Mm5HnifFLkVV2MQqfUSsxqY2B5dXfdfclaKYGMeD7ztCif/r6AtbmcxHb4MHVlQ
-	J85ITMTB8MY5oyGd0r/dq9pg7a4KztMJOm6ODRi79M2zr5xF3gN6nxdHNeoWTRiBEyVV6hVsy9C
-	QsoMva9wKROTCr92nM+vuAXkPw84sE1cHsSEcHxc3UBvFyXuJ1K2RjBqApjvt5mD9SNFcUF4P83
-	H6AYLPT1B/S9cMsvxrqby4p/VuZHWRUCdMlqPNi2fDj5iOal1ESJ6L+UpEec4hKp8wkIy9M35+y
-	96o0e+lwM9VsmYNOZEKHSxG6YJw==
-X-Received: by 2002:a17:902:ce82:b0:2f0:7254:f400 with SMTP id d9443c01a7336-2f7723f1e87mr9408425ad.67.1797922554987;
-        Mon, 21 Dec 2026 22:55:54 -0800 (PST)
-Received: from localhost ([14.99.126.172])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm60261365ad.37.2026.12.21.22.55.54
-        for <git@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 22:55:54 -0800 (PST)
-From: Senthilnathan <ssenthil1490@gmail.com>
-To: git@vger.kernel.org
-Subject: [PATCH] rev-parse: accept --glob as a separate argument
-Date: Tue, 22 Dec 2026 12:25:51 +0530
-Message-Id: <20261222065551.238819-1-ssenthil1490@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1797922629; x=1798527429;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
+        b=qjCjWPsKyZpJ7FTJoJbdoFFwmlUddxFlJg2J3Q2ZxkHqZCzvbUK9ogE6xQlxCejhOV
+         UbKz+IvvallsN9wJ5exzCGaliMFAXBD5riww8l7iSJYoREL5koGZT/XM54rVXWOCcl7E
+         z4YAHCU0B6DPbkXEvVYFlp2n5pm3SHUPqUbLXdhzpDpoJxdPq8i1OqZ2I6jMG0+kDlFM
+         C9Dy/xrNySUbMAKGlnsMYLgFPtdlP7ZO/+pfTCtBKWeMBnUeeUFtseIZOppe/HVRyXn0
+         vD80fH9VpKvZqZ8nhpbYmaRN6dc9SKtuCiKvUPID18jk/yMQQeadmsZ4KhcvQn5qfSGL
+         vn8g==
+X-Gm-Message-State: AB4q+uHlVkYp/IxD0pvqCzzShZFEjfQWo031dj+QvVE9Fpm0SId3Ur+T
+	MfiwZiaETYaH27X13ctfso/EZ6TaJy94OQ3QH1WFQ9SM21Lbqj/zQ+Tx86+RH6yZ0xW2tBU2xsE
+	7hdcYGnd93EE96Lf6udvN7m4S9xcnP9yQQMr+
+X-Gm-Gg: AZFdTZcVXfxZc47ThonHql3BWhYmNh3+uvAX2qffl7PLUeaHbKciLvUYK9FtSTEtjhq
+	aPdd5UPz0hBdVabhAw4dnXM3twd2NHGt+rnHEnCqi+1/paq//Zi77lrCCXlV4MSnp0rYaNE5TXG
+	sqBOtc/7SbJ0ljsW1HLuvlOQUhkPrJbMFtc94oGdxVMxwxTdluVKYhvec8G5ggFMZfzwdwgGimQ
+	7y3PHxf9SoBgXdSZIwv19dA1WCMRxSAwmZp0XMt4AoiiRNcQ0GblksQnUMFTJtCJ6i2W/uHXAD5
+	hnbye7wCN8MtHXy6UL9mgCy2KUl0ljXraFm7xutvQcXYvSbVapJsVxuwQojzTpIqZc9ahJLGf+3
+	fz/eyp7e7lYzF7Accnxky2Fpo1ibt1vV3W6rgHWfKagZ3PXeSbyZfG+tEgQMxrx5MUexdeU9xpB
+	K5OuEZlpBsWLM3VxhU9L1SaunmnukhQ7eCgLCRSKEZxW1cdriO
+X-Received: by 2002:a05:6512:1192:b0:5c5:8b09:7db2 with SMTP id
+ 2adb3069b0e04-5c5a3d02025mr253333e87.11.1797922629007; Mon, 21 Dec 2026
+ 22:57:09 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,62 +103,78 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261222063429.74690-3-divyanshuchandra9027@gmail.com> <CAHdrLsG3UmohsQFiamye4HRuOSJBtfu=d1Zw6v0TApQgv3KZ9w@mail.gmail.com>
+In-Reply-To: <CAHdrLsG3UmohsQFiamye4HRuOSJBtfu=d1Zw6v0TApQgv3KZ9w@mail.gmail.com>
+From: Divyanshu <divyanshuchandra9027@gmail.com>
+Date: Tue, 22 Dec 2026 12:26:57 +0530
+X-Gm-Features: Aa3M54rlmcBNG-b_PSbJKZ2e2NKuAYuj_zgj53wKlniFmIl1ee4MKQT7Gc2MdPM
+Message-ID: <CAHdrLsFLHZ2khvuEHRMv2Z9D2wxC45qQtKSFHNkyqJ0ikj5ZYQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] t/lib-submodule-update.sh: use test_path_is_missing
+ instead of ! test -e
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-`git rev-parse --glob=<pattern>` works, but the detached form
-`git rev-parse --glob <pattern>` does not, even though the revision
-machinery used by `git rev-list` and friends accepts both via
-parse_long_opt().  The test suite has recorded this as a known failure
-since 0fc63ec4e (revisions: allow --glob and friends in
-parse_options-enabled commands, 2011-04-21).
+Hi Junio,
 
-Teach rev-parse to consume the next argument as the glob pattern.
-Matching parse_long_opt(), the next argument is used even when it looks
-like an option.
+A quick note on this patch: I accidentally left a blank line between
+the "Suggested-by:" and "Signed-off-by:" trailers. Could you drop it
+while applying? I'm happy to send a v3 if you prefer.
 
-Signed-off-by: Senthilnathan <ssenthil1490@gmail.com>
----
- builtin/rev-parse.c      | 6 ++++++
- t/t6018-rev-list-glob.sh | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Thanks,
+Divyanshu
 
-diff --git a/builtin/rev-parse.c b/builtin/rev-parse.c
-index 25a1e0571..dce24d5fd 100644
---- a/builtin/rev-parse.c
-+++ b/builtin/rev-parse.c
-@@ -969,6 +969,12 @@ int cmd_rev_parse(int argc,
- 				handle_ref_opt(arg, "refs/tags/");
- 				continue;
- 			}
-+			if (!strcmp(arg, "--glob")) {
-+				if (++i >= argc)
-+					die(_("--glob requires an argument"));
-+				handle_ref_opt(argv[i], NULL);
-+				continue;
-+			}
- 			if (skip_prefix(arg, "--glob=", &arg)) {
- 				handle_ref_opt(arg, NULL);
- 				continue;
-diff --git a/t/t6018-rev-list-glob.sh b/t/t6018-rev-list-glob.sh
-index bb55c7e3c..641b659df 100755
---- a/t/t6018-rev-list-glob.sh
-+++ b/t/t6018-rev-list-glob.sh
-@@ -78,13 +78,13 @@ test_expect_success 'rev-parse --glob=heads/subspace' '
- 
- '
- 
--test_expect_failure 'rev-parse accepts --glob as detached option' '
-+test_expect_success 'rev-parse accepts --glob as detached option' '
- 
- 	compare rev-parse "subspace/one subspace/two" "--glob heads/subspace"
- 
- '
- 
--test_expect_failure 'rev-parse is not confused by option-like glob' '
-+test_expect_success 'rev-parse is not confused by option-like glob' '
- 
- 	compare rev-parse "main" "--glob --symbolic main"
- 
--- 
-2.34.1
 
+On Tue, Dec 22, 2026 at 12:20=E2=80=AFPM Divyanshu
+<divyanshuchandra9027@gmail.com> wrote:
+>
+> Hi Junio,
+>
+> A quick note on this patch: I accidentally left a blank line between
+> the "Suggested-by:" and "Signed-off-by:" trailers. Could you drop it
+> while applying? I'm happy to send a v3 if you prefer.
+>
+> Thanks,
+> Divyanshu
+>
+> On Tue, Dec 22, 2026 12:06 PM, Divyanshu Chandra <divyanshuchandra9027@gm=
+ail.com> wrote:
+>>
+>> The two standalone "! test -e sub1" assertions fail silently when the
+>> removed submodule path still exists. Replace them with
+>> "test_path_is_missing sub1" so that failures report the unexpected path
+>> via "ls -ld".
+>>
+>> Suggested-by: Junio C Hamano <gitster@pobox.com>
+>>
+>> Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+>> ---
+>>  t/lib-submodule-update.sh | 4 ++--
+>>  1 file changed, 2 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/t/lib-submodule-update.sh b/t/lib-submodule-update.sh
+>> index 81ed8790c1..4046fc605b 100644
+>> --- a/t/lib-submodule-update.sh
+>> +++ b/t/lib-submodule-update.sh
+>> @@ -741,7 +741,7 @@ test_submodule_recursing_with_args_common () {
+>>                         git branch -t remove_sub1 origin/remove_sub1 &&
+>>                         $command remove_sub1 &&
+>>                         test_superproject_content origin/remove_sub1 &&
+>> -                       ! test -e sub1 &&
+>> +                       test_path_is_missing sub1 &&
+>>                         test_must_fail git config -f .git/modules/sub1/c=
+onfig core.worktree
+>>                 )
+>>         '
+>> @@ -756,7 +756,7 @@ test_submodule_recursing_with_args_common () {
+>>                         rm -rf .git/modules &&
+>>                         $command remove_sub1 &&
+>>                         test_superproject_content origin/remove_sub1 &&
+>> -                       ! test -e sub1 &&
+>> +                       test_path_is_missing sub1 &&
+>>                         test_git_directory_exists sub1
+>>                 )
+>>         '
+>> --
+>> 2.53.0
+>>
