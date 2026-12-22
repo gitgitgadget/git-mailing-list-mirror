@@ -1,90 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913165;
-	b=rSDxwbgof2m59vPbJyf61z9EcYJUYGjlALmFFPIilTllZqCrivhHmEA3eKQakZC3BcaP
-	 QG1EuydOKzyRD7C0uqUWE9n79+j6Ic7vMNtmlvdWLVdDy710B9gWJo88J77WOLUcTwXPX
-	 rBQFQvIN9Bzy53RilaO3PG2kZ7c0RYSZxszGrOpQzBNzg5tmZWXElrbCVH0efLpfnl6to
-	 1epGpy6eEqQNu402F4Ecfwhs+f9jAwdFLQAPKZkU9OTda+tTUHwE6INLBRpBTZS3NvM3D
-	 SgjCyp2PbSURUZ4vN9zpWltL50h5OzMn1qw2zahrEawBDpWR3LwK7w76Mq8eGZtAyOw==
+	t=1797913703;
+	b=chEcQYt0dFgMMRHfsihHhjmf+mXu/6d4l0B8Hyqx9cG9kp5G9GxtKbX80W0HYGMdnYdf
+	 SvD/Ztxm+3TTGMatDabHN+6u+OFadzTjvMASEc/4IYdU5JZ4h5Sk4Beeo3U02uorMz7+C
+	 4IFPh2Rj+NZuWSqEBhmgKdYFwK13nfiSqM++QQ8FBcidmmnr2hY+Did3kPlkWrfYSDPZC
+	 LnBKYwSxi1TBGv5OJrmoMWpeE45K/byMhsi9q9yg70O8kHuU2Xw3Q2ZkpMdJMKuzaRAUJ
+	 EZfdLRjhqhG98KgdlH5hQ8samdo9981LC8iTof1QtiEFNB5VqdO0flOckWI82FJalcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913165;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=Xdz5G1Fjura0TtkgpcVdPylB4esTubvI784EBgWsuPs=;
-	b=o+g0QK+OHI+T1kfx7dCnIOWqyyzwcGf1khevgkgs9WxxSt+zjcZm2kjU0xHoCU6Nwvx+
-	 /SoMJo5UhSCHT8E1AOgeU9BlG0AiamPMc+Wflcx8+iPcPBxSqDb10bKV+U0MCHQk76bDw
-	 m3I2iLkhJkDvo7Ke18ayxpgoNZNkzec9m8lsXqQT+D/XTDkjwzaONcn41LcC86+Bd21iy
-	 njWShBsK+bBofBBJCzAjMjdNN5ycT8j9X4B/A5Qmp/pAt6wfh9JM9U/3lgZV/jLDcbFod
-	 cuMLYlxaDhuPJ2zSGXaW9AcKs7SQB+5UA4I2tVYdhkTWitl14/yOz8DQIadXqTL510A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913703;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ebZvfxRdedIoJlfR/Kt9r/cKBEUVB85if6dBSpIAxto=;
+	b=4S5rbkE7mRjQU9eyflSddyBcg1bAxyffdbbHXbDaJSnBeRIHn67THGOhDeLtZ40yVDap
+	 jd4+Uh8bYV3FTKIUvsivPiaBMqBOe58kFHKJDS3smXWAInR/UfiTkqGTwqSvwop7kfT88
+	 tCbtduwcyFiSYYhc+HI5f1M7utzKw34Yq7kyCrdbBB3kKYpmeh91jTRZM010wcP7pNQNq
+	 Ep7DNkwW2FBLy4vIry08TJfW7k04O5RgJw85yEuiwKUl77AxNw0QNsK/JMXC6Z6l12VdN
+	 mW6cLb0Nwj1zvmmNyrSeNBxQB0ziI3ZnUTzxjlA1t55oCFvGe73YoQh27Boq+No32RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee2JoWeU;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Er8IIysY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B3HTqPbg;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2B8606A682
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 04:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE2B8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B01C606A33B
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 04:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B01C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee2JoWeU
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92489d5040fso2860206d6.0
-        for <git@vger.kernel.org>; Mon, 21 Dec 2026 20:19:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797913160; x=1798517960; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Xdz5G1Fjura0TtkgpcVdPylB4esTubvI784EBgWsuPs=;
-        b=Ee2JoWeUKkyVxRoeQLAMsIYSSD5Ehn4bYt4H+fIoBGSBxGkVO6+hhz5jFye/8hNy0o
-         0eOEVtqfHGELqeOhjaHVkGVrjurj/iXHaIyjsDYu6fuxxwOadPP7CUS4ZeZ1gWsWN8S/
-         FWtWbBiAKqJXjlxw2jf6CD7PBBPK50Tf9jrbaFpBthlxx5UHaXesqQ0Y7TkCxAX2q8Mb
-         HFG0CTLZ9WkKm77OMgwqDXdyr51A6ViXJlu2oiGNOxxpr966JOOLuG68Cy8Dsdmt6y+Y
-         tQgX+JS9x0cNlqQVewSeWQaV4ll2q3GHYPCiGXDPXsFA8V9FUVnf5W/heBLCWLbwnPHT
-         tn8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797913160; x=1798517960;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Xdz5G1Fjura0TtkgpcVdPylB4esTubvI784EBgWsuPs=;
-        b=pbPWIyBV0evZKvtuMvKEhzZbMRNZ5aLshKKK799XmRDx56qkvxU7I2zAh9HbkWHvnI
-         HfyWw4jJLRgRFmEn7zVT6hHNec3tFHK4Az/SDwLmUH1wjwLPf0BZYEYjsJa0Q/8tbsZg
-         Y/AK+03PlMXl+EioYHfq82Z4tsdVQzmEYaIT3A6l3oR2a3ZYhtJn4YtBdnPKr1q2SUsC
-         2VEx4lOvrOw02zPbTwaD7XQFbjqgX2hscAzDyCVEl76LbCmy7aYlqxBJRPVAFRpTWTG4
-         peGE8EK8dve+Op1e8QgJ2x/9VNQ2BRZyPHM2NiAD9e0Q9mgD416PjWxwaWQ6AkzGBfU4
-         Um3Q==
-X-Gm-Message-State: AB4q+uFG0w39p9qSVvM8bdWdCjkdlSlZc02zCo5Na6dE5PR0Hda8ZyL0
-	YriIaTvI49ZKugFFjWDzgXZadTMCW+0XPk/BfwvlgeGywInfI5SwzCr/M80zUQ==
-X-Gm-Gg: AZFdTZfARNsQGiAC4bhIfwGGQEjqzQ7wPdS3GdTVayDLt9R6HkMmwUZMgiiWctGMFTK
-	C+EdQoclk0H8Ug5RDsCuehZWjEt6neSbY71X8wfDP5gsUiVfJQ1ukRQW1AnII0LJMJe7LQ3BAgC
-	SHlP6P6NAliqhsvSduLUBP0It1DGNx8X00Vg+5fl5XqFptHe9IMbg5C6OA39zInfpMaFEnKwzX7
-	onXN7k5RdsR02iBL/IqZhnbLxD7YFCEAj4vINRR3PSQ+4z1vIto6ZNKfrvPV9CB1YF2P6rmpY+4
-	3qJpD2Stf3nbPZtpgf+sGLLBDSPs10pDHT2A+o1x99zcfgIhZ2+/7ilDVidrPdBUZxEAJp8GbtI
-	6AZT2H0A1NIwZSIZ0U8b7mU37itKq2o0uP/K5aRqFAaxZu1AcUR1cBxeNODEJhmmA9V1mSILFEM
-	NLZn8l8tIvu2++1WXt9m5gHWMoQHugF7TtL37mqLlSgyfcMUOoAd04LU5+UyjGqgV42M2AuuJAf
-	reXuJXmkwv9Lbt2BLCXNbMA8WWZ6JqqvtJMZm6Q34Awh1kk9PwsAqTMtB/IssOXOanyQ0yNbBmT
-	onKamNdVvOK9SrsMiV+VKq6QkuOC+nt6eyGsl+QqMIMPP9HCqg2F8MEi
-X-Received: by 2002:a05:6214:caf:b0:924:90bd:a7 with SMTP id 6a1803df08f44-9249fb7c5edmr21323526d6.4.1797913159681;
-        Mon, 21 Dec 2026 20:19:19 -0800 (PST)
-Received: from [127.0.0.1] ([172.176.222.106])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef160c6sm71729576d6.15.2026.12.21.20.19.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 20:19:19 -0800 (PST)
-Message-Id: <pull.2386.git.1797913158736.gitgitgadget@gmail.com>
-From: "Nyan Helsing via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 04:19:18 +0000
-Subject: [PATCH] submodule: respect worktree config when updating
- core.worktree
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Er8IIysY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B3HTqPbg
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B1E2D7A00C9
+	for <git@vger.kernel.org>; Mon, 21 Dec 2026 23:28:21 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Mon, 21 Dec 2026 23:28:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797913701; x=1798000101; bh=ebZvfxRded
+	IoJlfR/Kt9r/cKBEUVB85if6dBSpIAxto=; b=Er8IIysYfMGUOHY5P4uioWgKgf
+	3CMfTps0GFBvQJfjUp+wGWrZtiFaZ13TUVJS7Rf+R4OjK1ytdpoX9hqkYGlwFK2Z
+	XG1e8OwNgU4Udk4aRBoFvFPF4jI2aSgg2Wa5P524xJnrcRRw3GoIbkPVNMWQ5jQl
+	xJD9vyrBgnrV32DM4AAESmMoLwq8N6f88cttzQrKt9YOrypJENAVBJWf6+LXXDpe
+	zDFk6LdQ7ZZFvQ6F1EW9w2oLsldiO3BQT/pbPjd/Afns9P3JU40yKGHLLSsjS0Cv
+	dWMccC+f27yjS5tQyVr02Tivl1DYBLI10cP8wIAL5HF0hdlRorlndSU/crnw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797913701; x=1798000101; bh=ebZvfxRdedIoJlfR/Kt9r/cKBEUVB85if6d
+	BSpIAxto=; b=B3HTqPbgxaIwzOo0ySFZRi7zC2YzKoELSPhIe1xL7GA8SeOovbk
+	e4cxchqZJSLTtHxWEtfIZKGE0CuMthRKRUZcu2fJMM8E45x1jtsoMJAB1PnzXDy7
+	x219y9Mddsd+rseHTkeCWL32Dr7GKGpd80XMsBbHMeuM7fq2LJQ1dn5s46FjBs5V
+	1EPGuA9LLrTeRgitegsnUfVHDIeOrYmc5UhJkE2opEZjRrb+HcnU44DA8pVOEqWd
+	BwVSqjc+WNz2nm8tciT2ggAlyvolxhxzKTwvOYmOrULqP0lr/wps6Yk8rObJy+7D
+	dhrCfPSXro+Ojpn1rZ6iDJzCoJF2DhwSD/g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797913701; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Elom/GJN5L8yW0YEMzv/muoz+terUsHoVdoGQe0HbG2zNbm
+	BwKlUy5gBFKsHJpCNYlz5iQ16Uprr+7Qq6+a+jC7CeU5BSBkV9uxXI3IgtLe9Se0
+	zEX19FI9sQ5pj/4L6NiGhUBn6jF/blPDlBv0KSgbNnfqsA81y/u9a7+apDVu5GQL
+	bVzdmso98q26BvgrO6C1Ee+LCSSoL2QmD4DSq2UWbSWimihwf6MDLSN7fRbh4KvE
+	qx/ai07EPfqH+Ls5MxN4lbTtHvYKtCDmTBuM+Pj/whyyZPytbUoO4I/+fYwh2PH6
+	IBkQCNT3Ld12zxqj14aZPXzJQd3ZlgnaxqYupmg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:F/2vQ9KXY0s4qDdhXN3ZWQnzVAlc+I70CpYfzPe0Gus=:9MzrhkDuhxCYG4Z4T3sRqK7FxI4mCAVYkB4a8fw9hU8=;
+X-ME-Sender: <xms:Zfwpa6QkSdm0zGTQKqY5NiRhgtpGFXqMDWYTX6Rxg7qSgotlZwckPQ>
+    <xme:ZfwpazczsTGQAngXQ0WDW5OzUgj-Cr-y_8I51W8i7Aie3rWpxv7WYOu4cDbKmdBfr
+    g9_scg9VseodQSckP2kAm4TfcnbVVbHiSPuouV41FlEFe4SK6iO6_Y>
+X-ME-Received: <xmr:ZfwpaxqT7Y1LW_NjYdFoBjWwF6q6LQ_QpuQeYMtxnvIcHnoWm_0DLZgXkJT2WSpcjr3RWCIH6-acqlqoWT99fmaDxKEcmHgdIw>
+X-ME-Proxy-Cause: dmFkZTEY7fjP7ttB0mwiIg2uyCMUDQBzpGNdM7YnkwDOniF8uGu/x6PDpE319/Jl7Rlwaf
+    BiQt8aBDlFdUs7FXhvEaIUporfuY5pjppDLbfjRSnSBQhK1MmDTqs6051m7v6iYUZrwl2Z
+    N1DGKTpreCAyHylk5RXanqg+zjTd9gak7xzpGUAl+ecD1WqewhpyGczvmff6sUADv5sMNm
+    vO71mSH5nrmYmheA5KBpUbg1gmqZ26omZ55avFXlvTHGCm7KtWjt6Tha7DBngyHLCJwAM4
+    j5Afj5m6za402S/Npn4wESoWUdlbYLy1vLePIYMGIroW/YXbyvTTku/K/fpURBAKwXR5Sy
+    Mh1XtHITRTzexQ3xetqWKAYTIV1AXIO29b9ywFiMrYXZjmYZZ6DuvTVRhReI3ST2b/YObS
+    DsSM1O2cR89SSAqopZS9lz3WiaEBAAWj4puA9j+KeTSm2gR0R4yEVvvZp+JfVd4ePvgYUZ
+    eZIbsfCWpUUo44Jn08DIMKbfkdd5txqYspzZGytB7Ggv7OhLyfVmcb5dUrHYiH5Qx9/jJA
+    sGPcYVMM/yZUH3dI1xWLwIZVt5fCuUlclL8lrdFKgz7EF1tk3RF8Hq1btGr5xV6es/QuG2
+    nUboUNp10UpsjBjLMSD5YrXVd1RDx0z743ndWP19CuIdZ/CPaUxbUMK0b67A
+X-ME-Proxy: <xmx:Zfwpa89tNuwGu1oBow9Px_8OMK0pKqPosStcmKUmbTklpozLafNhfw>
+    <xmx:Zfwpa1eKHp3KudKAN1XeeIGV0tc7KwYqqsY8r7cd89CRQ6hcoAB_yg>
+    <xmx:Zfwpa-Ivr9-S0WjcSRtPOq-OPqs_HeSXqx9Pk9q7o9okpp18s_8Zuw>
+    <xmx:Zfwpa9jl_NA5S9qjUVTwHfuw4akIx9mgbUIegbbHHXr4rbc_bxEJ3Q>
+    <xmx:Zfwpaz3h5Calg5GG3e7d471_9uvOmI9JYiv_ntGcCmInXjOO1832cgHk>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 23:28:20 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Julia Evans via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  "D. Ben Knoble" <ben.knoble@gmail.com>,  Patrick
+ Steinhardt <ps@pks.im>,  Julia Evans <julia@jvns.ca>
+Subject: Re: [PATCH v4] doc: add tutorial on branches for beginners
+In-Reply-To: <pull.2307.v4.git.1797867650002.gitgitgadget@gmail.com> (Julia
+	Evans via GitGitGadget's message of "Mon, 21 Dec 2026 15:40:49 +0000")
+References: <pull.2307.git.1794259990263.gitgitgadget@gmail.com>
+	<pull.2307.v4.git.1797867650002.gitgitgadget@gmail.com>
+Date: Tue, 22 Dec 2026 13:28:19 +0900
+Message-ID: <xmqqqzfa0wik.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -94,94 +125,37 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Haihua Yang <yanghh@gmail.com>,
-    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
-    Adrian Ratiu <adrian.ratiu@collabora.com>,
-    Nyan Helsing <me@nyanhelsing.io>,
-    Nyan Helsing <me@nyanhelsing.io>
+Content-Type: text/plain
 
-From: Nyan Helsing <me@nyanhelsing.io>
+"Julia Evans via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-When a submodule has extensions.worktreeConfig enabled, updating
-the submodule writes core.worktree back into the shared config.
-Linked worktrees then resolve the relative path against their own
-Git directories and can end up treating repository metadata as
-their working tree.
+>     Changes in v4:
+>     
+>      * Replace the commit message with Junio's suggested message
+>      * Various typos and minor wording changes (thanks to Junio)
+>      * Use git init --initial-branch=main since we're not assuming the
+>        reader has read gittutorial, and explain how to rename the branch if
+>        you accidentally ended up with a branch called master (thanks to
+>        Junio)
+>      * Be more consistent about the commit IDs we use (thanks to Junio)
+>      * Mention that git branch -D is the more "dangerous" version of git
+>        branch -d (thanks to Junio)
+>      * Update the section at the end of gittutorial to point to the branches
+>        tutorial. It's no longer true that this tutorial doesn't cover
+>        collaboration so update that as well. (thanks to Junio)
 
-Use repo_config_set_worktree_gently() on the submodule repository
-so the updated path stays in config.worktree when enabled. This
-keeps the existing shared config behavior for other submodules.
+All of these look familiar ;-)
 
-Signed-off-by: Nyan Helsing <me@nyanhelsing.io>
----
-    submodule: respect worktree config when updating core.worktree
-    
-    Related earlier patch:
-    https://lore.kernel.org/git/pull.2035.git.git.1756397539285.gitgitgadget@gmail.com/
-    
-    This patch selects the config file based on extensions.worktreeConfig
-    via repo_config_set_worktree_gently() and includes a regression test
-    covering the linked submodule worktree.
+>      ++`git branch -D` is a more dangerous command than `git branch -d` which
+>      ++we introduced earlier: it will delete the branch even if it hasn't been
+>      ++merged. It can be annoying to get those commits back later, though it is
+>      ++possible with linkgit:git-reflog[1].
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2386%2FNyanHelsing%2Ffix%2Fsubmodule-update-worktree-config-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2386/NyanHelsing/fix/submodule-update-worktree-config-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2386
+I am not sure if "more dangerous" is the first thing we want to focus
+on, but I'll let it go.  From the point of a person who needs to use it,
+it certainly isn't.
 
- builtin/submodule--helper.c   |  8 +++-----
- t/t2405-worktree-submodule.sh | 14 ++++++++++++++
- 2 files changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-index e06a724ad9..244d6ef916 100644
---- a/builtin/submodule--helper.c
-+++ b/builtin/submodule--helper.c
-@@ -2751,18 +2751,16 @@ static int ensure_core_worktree(const char *path)
- 				   path);
- 
- 	if (!repo_config_get_string_tmp(&subrepo, "core.worktree", &cw)) {
--		char *cfg_file, *abs_path;
-+		char *abs_path;
- 		const char *rel_path;
- 		struct strbuf sb = STRBUF_INIT;
- 
--		cfg_file = repo_git_path(&subrepo, "config");
--
- 		abs_path = absolute_pathdup(path);
- 		rel_path = relative_path(abs_path, subrepo.gitdir, &sb);
- 
--		repo_config_set_in_file(the_repository, cfg_file, "core.worktree", rel_path);
-+		if (repo_config_set_worktree_gently(&subrepo, "core.worktree", rel_path))
-+			die(_("could not set '%s' to '%s'"), "core.worktree", rel_path);
- 
--		free(cfg_file);
- 		free(abs_path);
- 		strbuf_release(&sb);
- 	}
-diff --git a/t/t2405-worktree-submodule.sh b/t/t2405-worktree-submodule.sh
-index f5c94d490b..f444c85283 100755
---- a/t/t2405-worktree-submodule.sh
-+++ b/t/t2405-worktree-submodule.sh
-@@ -91,4 +91,18 @@ test_expect_success 'unsetting core.worktree does not prevent running commands d
- 	git -C main/.git/worktrees/checkout-recurse/modules/sub log
- '
- 
-+test_expect_success 'submodule update keeps core.worktree specific to the main worktree' '
-+	git -C main/sub config set extensions.worktreeConfig true &&
-+	git -C main/sub config set --worktree core.worktree "$base_path/main/sub" &&
-+	git -C main/sub config unset --local core.worktree &&
-+	git -C linked_submodule/sub rev-parse --show-toplevel >expect &&
-+	git -C main submodule update --checkout &&
-+	git -C linked_submodule/sub rev-parse --show-toplevel >actual &&
-+	test_cmp expect actual &&
-+	test_expect_code 1 git -C main/sub config get --local core.worktree &&
-+	echo "../../../sub" >expect &&
-+	git -C main/sub config get --worktree core.worktree >actual &&
-+	test_cmp expect actual
-+'
-+
- test_done
+Everything else I see in this iteration is as expected.  Nicely done.
 
-base-commit: 853bdae27a93482a3a1a93da3d4aff6e287877b3
--- 
-gitgitgadget
+Thanks.
