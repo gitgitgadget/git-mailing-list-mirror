@@ -1,124 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980303;
-	b=n2be3iDCjoHhQ6iXVOnfWgtZMGEU+FsVY7yh4iD62ZAae20Efjo6R3UXpEp1vKZm45sl
-	 2pJf4q7eC0tcv+KuVoa8T1s7BX9sQD8fexrAISZeoUVs+jroxP5zqvpPU2xIGqNXgapXX
-	 4iRKr3IRffnsnnjnzwySQv83HiRFA/bDTj0j8NChNuYCpWcn+vvw56BE6TxELMYvHEdSF
-	 vWppqVr/7evihzKznRMWozSVbd1b8qDeVeM2R11xT86egb4C7TJr0A03TySu1CtVg/Wqo
-	 vN17XwQk7ey6O7DNwfi3hbGSuHEMs9kWqpKB60CSxAEsq+EGl1hQHbJ/4+rqU90MhOA==
+	t=1797980317;
+	b=zBwtewGe9kL/5rxyAzWWsR068I0HW6aYYljeojglhXik+FifZ8VfIaHsZo4Xbqq2Fw7k
+	 awhnir4xoATl96I1gnGLczBmAco5SPeFJnnUXkWlvpfHAHVCw0sNuNoQKtlCRJtQtkPTs
+	 hCcemmYGJOrx30MywBAYS0tSIwzokcCEHmuTdYVTft3Isnszz7y08Cq+DJjzF3Df45zM/
+	 BBfT9tyn57bSJ6tuRmksc0IpvnhwXb8xUUmfHFmpO5fP2q31+go/w4j3XHKXmxdGTgR/e
+	 n5WCkgVioNb2AQEO5OLlriDUhdvK2pwO7tlubTRyIpNz/PaPv2v80cinEdsrVOmZMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980303;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=VQPSWuJz6nqXe3vCY13xx9i7ftDwVTgx2xpRwUjB+N0=;
-	b=rD6IsYrAweArhONA/RFOdKWsIUE/AeUOqnguLJN50RycIs+oMaieuuRUNiDtt3+7KBFz
-	 T1TQLE7eouzWkZK55WC2OizeJcZCFejF+VICs3Wbby4+m3GYbwtto9kSRZNS8CkTsAUcC
-	 3xrbheuZWRrz8PRxShv2n9CODCdnbElfvDLl8w8VtHnXW8hHXedu7BTps4HCHqlb+Tqn1
-	 suV9bV9cYE0hBBUBNrr64OKYDWWIic7XIGn2ZJ0RbTCHT8dJtwC7L9BsDF7a0R9RuoKF3
-	 nOKb1oqnsvEdb9wDR2VdD94BkbSlqPy59Y8tYZq5LSYejZg+/T2rfceErCPTIZ+Crrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980317;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=mhemtkiV+536Yfi6I0HBbosaz4XtBMQ7Q/jJqSwAthI=;
+	b=bqwNqgJ0If/dzRvpRW5JOORcX6ooR5l2/QR+oo7xWlyeoubgKl949l2Cxdp4x/rfC3tl
+	 BH/MqbxXCWPJUFGLRMnPboBxP3ZrQmZhfAmQ1IAqTlY+/F9X85CO2QyV9m/CcRM54/Bqr
+	 2TsG0oW34qEPbZYB9ZWNvuJS/JoI5FiZjwAFOJMPMLFPY6/HHArWPFQeaRiuyLnN1I/ZZ
+	 /hMHG5A2qB7QYqmQ5+bPXednqEQHGpmurPu4i/auFKReVfwQTyoB5cGj7Jyq42I99YJxU
+	 3uP5KrsEb2OSPc69KVOPOIVxiYA8CMjUF7vucYynCLC87pKiQpLuGn8Zo5h6uzXFifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Avwr0PJ6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mUlGRsWx;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQBZ4JVS;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89341606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 22:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89341606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54DD606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 22:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Avwr0PJ6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mUlGRsWx
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id A66071D00259
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 17:58:21 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-06.internal (MEProxy); Tue, 22 Dec 2026 17:58:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797980301; x=1798066701; bh=VQPSWuJz6n
-	qXe3vCY13xx9i7ftDwVTgx2xpRwUjB+N0=; b=Avwr0PJ6UOltLj3dun9RbnADV3
-	QjoIkThC6uxGS412ufdITIZxM9MQibhmtvwv3d55+a9XAZapSKO2V9BOt75wv76e
-	4aRrAKFMU23hTUhD6wVAtYWMzP7XQtbQ4kFA9U2v69t4qgbevjQGxg1r6PBkwIPE
-	XXuAzNRdk+KfL9llgf4B/ULZ8u7Qh0eJZmIVbwnzAmD8Xc2Glo3e0i6HoISJYvG6
-	vZwQRWYQTe3S0kgYn4rxSwF5NyhIh1WCF5f4yqb7zOO9RDPw6Y2gw+/2jr2L00eJ
-	oUBnkSNm3zzSwRCFvIKkSVnjVun4auTk688g5AMiHXGQR/ep6bM6Px4tTv6A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797980301; x=1798066701; bh=VQPSWuJz6nqXe3vCY13xx9i7ftDwVTgx2xp
-	RwUjB+N0=; b=mUlGRsWxGZwfxnDvZvJ4HL2YnoE33cHIJaa2IzevyFHOKcgsBgi
-	3SGZmaLi9Iuxqluueptke2S+k23uaYIFQseNFv4BOji6ULuYaOG2e0wFqlnfLXPg
-	HZqFLG0i5m3UfX/9E63nW5lGTLTJVAWKbBX+u+y1OydJCSVngHPJ3nDybEcsI8t6
-	zgKwPtt+OycJmt8awK3lOemRTe0WgLOEKuPyw34f3K7evFWGi5Ixjlqd7G6tYn85
-	1Z/d/qZER1Xo/FRKF/mzT6WbBvH1mOC6RJE6mxsRrkt6OSm8Rsp7jhJqAB5j8opt
-	qcAgRIubfhx2CRkPaxY2lVd3cB2gMGPQ1Pg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797980301; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:eCUvCQaQ4feoj4FCP1M7HxL4n7DuXq6zwzjRIA0e8EYiIaR
-	tRLFIpg08HxnFpQ+xY4l+RQMFIkbHZvRjokiciGzPqcMa8Z1LtZBMhwIejO0ASvd
-	tGo0JFNyqQmrvrj1mm1tTiKQ9hKEt0/E3Vl+gEo8LIDkuryPzfnF8//fk2uj304I
-	RkeJusN/8weyI8e3vs/mu1wEGz1b+/ZaMal9f8HcHhO7O41ZDWcHE4GLkgcLaKwj
-	soHtKoJ4kBI6T+x5EUw3q8TC0S4ZhVFbku7dwTsNHSV4k49+8o9HrsQu7Wo+rBh7
-	CMcGyWjo43+ArdZsoz954dfCLj8Rj/x0KzeI5zw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:BmqkR0A7az5ojD4Z/rgOirJEypiRZG/H1Cd7yOw2IAA=:af/sYgm77FPlkCaP4MRO5mV0xi7r5H9sVc72J7yFnZ0=;
-X-ME-Sender: <xms:jQAraz8v9GrCOQbEZG2Im2FOVPdLjsRso0BADHWrQw0ctDZcScUq2w>
-    <xme:jQArax-8TBtb5-HkC0B-fLlQw67F_UzDiu_6GGYBpVI2pxxIFHDK9AW6K6oEn7D90
-    naeTxY-SvNC_-_f5RAVtp5kpGjogs_GMDiCLNDMC67ydKjcvAGAi4Yy>
-X-ME-Received: <xmr:jQArazTPh8olWfmhulBz2i4wGWlA6ZGh3AIThPjRYcnIHtZtVfbYEfHNm0wP1o5HitAF-ILBK0sgaWbmNPfK4lMs0JTUsw0C2w>
-X-ME-Proxy-Cause: dmFkZTF6Cwfk8cjpQ/5zQ0nOcWAY7P6orznHoHeTH2AVesbiiU2TTDRNaPDcYOOAHAvH16
-    wFTFGuNyIjDw/DU6xuNLYooJSJaUKMzc+wQkeJjqEHNCqmnxhSGs3NGD5P3WP17uz6jO7T
-    JU+h2t6/Y96ajmm9hMVmVUvyq45yhpZjLOvFj4i1ytn8tNV2nfVgyxtpoGrXSQitqbz7hS
-    uehzwmCXiz+nODPUE00ll6VhQd9L1lZ9BuqiKo+g7yhRMI+EiyNhOagKubo5bZykFanENd
-    k1Dkn7wmUuO52A5JFZ7zHi6P8RCX5s8znuageb4jjdlznS4jES93J1TrdQVi8P7hQEXeNU
-    IbW/QSLKSM/1Li7nsUXO7ZwTanolLJ7VOfdUPWkX7FyS7knsgqqZHILKhNQw87n9nUnJJn
-    5Am8yjrFo/n6wDWRFc+3P+CI8OSAEzRdT3aRVr4LMA9mFmLY6J0/kd1GtnOh1xBM9CAqda
-    qMB2/e+EeO7iiG67d6NfRgdvj6cFU0eDF4kmYN4Q4z1IuU9qF9z3+dRSQupS+4GXjUeP64
-    /fQWfRD3qR2X/z+oXLQ/EP3Sp8IRS1oBVoReg3GHHOG3hd2bgZmX8qz6lmbAdlCSS/l8zb
-    WzLQOayIwz8EOyCS9IVnEmcCqFHAZz42QNcMkGzMTjFa5fak4MCoEGg0voSA
-X-ME-Proxy: <xmx:jQAra1dfm-pEFdRT2uFJrRSpGtQLisQUcidd8eSyprqFbPvwFrq2LA>
-    <xmx:jQAra3CWuBliX782oKhGQKoWALFXP969xF0fWvCCLUObXrod_8zvhA>
-    <xmx:jQAra3kNTuzRZNSnTvd_ojaiwgvCKVG_T0jZdrgA35kRhPSzLgGZJw>
-    <xmx:jQArayfOvIqhmBKFr1yiSHkM4vBMn2G94A6U243-SUB4eAXm4KD7Hw>
-    <xmx:jQAra2YjCatEsIYAGLT34lEE5gv2VcBL9rFxAf61Tx0iutmkz9R0r9X_>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 17:58:20 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Nyan Helsing via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Haihua Yang <yanghh@gmail.com>,
-  Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
-  Adrian Ratiu <adrian.ratiu@collabora.com>,
-  Nyan Helsing <me@nyanhelsing.io>
-Subject: Re: [PATCH] submodule: respect worktree config when updating
- core.worktree
-In-Reply-To: <pull.2386.git.1797913158736.gitgitgadget@gmail.com> (Nyan
-	Helsing via GitGitGadget's message of "Tue, 22 Dec 2026 04:19:18
-	+0000")
-References: <pull.2386.git.1797913158736.gitgitgadget@gmail.com>
-Date: Wed, 23 Dec 2026 07:58:19 +0900
-Message-ID: <xmqqh5g4sz1w.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQBZ4JVS
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5603e0fe3bcso13082601cf.1
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 14:58:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797980316; x=1798585116; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mhemtkiV+536Yfi6I0HBbosaz4XtBMQ7Q/jJqSwAthI=;
+        b=LQBZ4JVSS7ggoNR7gLCm8vnd6RK6U3bg53TfE7v1CkbjKhudt34lHzQAtPFR9Xl61m
+         n+96k9mwO0TiehFVWz/cuwXzCelm8SQLF+AeB/nHgnxnySs4B5lPUQyuW6a2KhJ7UXqI
+         00h0ZomBjcx/KgqlWb6UQmMxNamYKeeOvF9Z5wvoXrxvHkPexdBtjJJv1AE8i5lj5VYF
+         HxgH9iLvfZ4dHJ2UgeVBklhUcUGl25dhA0DnxkW2RjW0oQhxPb8WAbsMHwNgE8ycKhQQ
+         dQTTemU14t7V+YAiFMEM5aNJASjJf9xB9nkn6DnrVjPNAWTuDciWa/sZQ40+aJ4ajsjL
+         TetA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797980316; x=1798585116;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mhemtkiV+536Yfi6I0HBbosaz4XtBMQ7Q/jJqSwAthI=;
+        b=ECCZOM1KQaMqizuM9UkytI+WsLyQl7S7DRUtBLZU5m86kPyKBiWEP728/3oB4HnipB
+         ONCbP0Vm0ItscCHtBTGPLmVL2fzFVF0um+Q96ragvnA79Ky4mIyPq5GNxSH5Rj4ypu7/
+         50FRIRU+SGM2Zi/ApB4XKf99fsL6iqruRTmy8Z0gyd8Oht8pOgN9PcPPc8uUJHNLzX36
+         sJxefdA9VO1zdg0on2JwSg4CBQd/Vd2fcXlVFyW7PbUrkoX+WjVL1tNPAHUbQcxMZX+D
+         l3J+u3Bq+nJ6QQT2aLuengiBqS5Utd616iiOuokCP8RzOTedxc0ad9KXo7CZTXkJLMFx
+         Hz/g==
+X-Gm-Message-State: AB4q+uFoZnaoNjWqHAI8NTGvE+GkVACfd8Q2t6Qis0Q10LeSPPssGTi0
+	MJuCmoDR4u0F0gepsRB3KjWoKzdWLjIX+ZbDiPYxibIcdM/09cF/GhauqRFBfw==
+X-Gm-Gg: AZFdTZfcIDZLvsMOzHmtJaTllYhWDnooQG7iTQy4MCUPdgp3WzfizZ4vrsERtMlyez7
+	KqzmgYN39gKcMcORk9fuPO/2V3crjeqzSL6XkQWNmZPL4GCJIS5c4KsDKD095j1LrqtaJBc/AV5
+	RIYoLNam/QxmZlhZWrkEHhKH8sGla1NEbUDN+xzYHah1Qo3V9FcO5NhpUfj3u4jNZawUxoSfN2N
+	8U35bS/FYKdalNXTnSpDnl1cMfa8DLoUnWfZp5UFGq3bPn39xApZDgziUTVtdJ7Ii/bgvbPhSGD
+	3XnzrlsrU8C+0QPNPm0zb/xXE1VLW1kJmvEyFlNgGWAR/NcXiy+68x3mq3SMLR0VDPvQvpFj52s
+	j7aCUsOfk3GAycqZYSjkkR6n/He8+luGn+x+jL840pyJSLLFNtgyqaQT5vuhYy8QABuffIIwKNY
+	Pi9xkGPtypiothSBOk8JwG8j4axbbtNxx500oIBw93sb3sCnoD93gyfM6IeeFEwJO4RCAtIzcoT
+	sQ3ccHQ8IZdo3AoHR0JktkOmBGf+8XIR/+bmfir872MdZJ4JTgQyN43Kn86t0qu532r4uIoS/jG
+	Pqe2cmMULXzDaQ8IxuOFuDYHgshN9oBvdOGZCRQDTjtX772Fk2ULeMgLZWjGicWUlD1qfiDUBjk
+	=
+X-Received: by 2002:a05:622a:14cc:b0:560:8c33:7413 with SMTP id d75a77b69052e-5608f3be8cemr67421461cf.5.1797980315434;
+        Tue, 22 Dec 2026 14:58:35 -0800 (PST)
+Received: from [127.0.0.1] ([9.234.149.188])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5608e253e1dsm32391921cf.5.2026.12.22.14.58.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 14:58:34 -0800 (PST)
+Message-Id: <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
+References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
+From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Tue, 22 Dec 2026 22:58:26 +0000
+Subject: [PATCH v2 0/7] status, push: handle a push branch rebased onto a newer upstream
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,102 +97,419 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Aniket Gupta <aniketgupta3001@gmail.com>,
+    Harald Nordgren <haraldnordgren@gmail.com>
 
-"Nyan Helsing via GitGitGadget" <gitgitgadget@gmail.com> writes:
+git status now tells when the push branch only differs because your work was
+rebased onto a newer upstream.
 
-> From: Nyan Helsing <me@nyanhelsing.io>
->
-> When a submodule has extensions.worktreeConfig enabled, updating
-> the submodule writes core.worktree back into the shared config.
-> Linked worktrees then resolve the relative path against their own
-> Git directories and can end up treating repository metadata as
-> their working tree.
+With status.compareBranches including @{push}, when your branch and the push
+branch have diverged:
 
-Good explanation of both the trigger and the failure mode.  When the
-main submodule's gitdir is main/.git/modules/sub and a linked worktree
-has gitdir main/.git/modules/sub/worktrees/sub, writing ../../../sub
-into the shared config makes the linked worktree resolve that path
-relative to its own gitdir and land on main/.git/modules/sub.
+ * commits from @{upstream} are counted apart: (1 and 1 not in
+   'upstream/main')
+ * if the rest carry the same changes on both sides: (rebased cleanly on
+   'upstream/main'), with a hint to git push --force-with-lease
+ * if nothing came from @{upstream}, the message is unchanged
 
-You have Yoichi on Cc: so I imagine that you are already aware of it,
-but there is another topic yn/submodule-worktree-config [*] in flight
-and it touches builtin/submodule--helper.c and
-t/t2405-worktree-submodule.sh, which this patch touches.
+When git push is rejected because the branch it updates has diverged:
 
- * https://lore.kernel.org/git/pull.2306.v5.git.1796827838.gitgitgadget@gmail.com/
-  
-It addresses related area but I do not think it fixes the same issue as
-this patch fixes, so they can co-exist, but I wonder if I can ask you
-two to join forces to solve these related issues in a single joint
-topic, or are they pretty much independent issues that mixing them
-together is a bad idea?
+ * if someone else updated your upstream branch, the hint still says git
+   pull
+ * if you amended or rebased commits you already pushed, the hint offers git
+   pull and git push --force-with-lease
+ * if they were rebased cleanly, the hint offers git push --force-with-lease
 
-> Use repo_config_set_worktree_gently() on the submodule repository
-> so the updated path stays in config.worktree when enabled. This
-> keeps the existing shared config behavior for other submodules.
->
-> Signed-off-by: Nyan Helsing <me@nyanhelsing.io>
-> ---
->     submodule: respect worktree config when updating core.worktree
->     
->     Related earlier patch:
->     https://lore.kernel.org/git/pull.2035.git.git.1756397539285.gitgitgadget@gmail.com/
->     
->     This patch selects the config file based on extensions.worktreeConfig
->     via repo_config_set_worktree_gently() and includes a regression test
->     covering the linked submodule worktree.
->
-> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2386%2FNyanHelsing%2Ffix%2Fsubmodule-update-worktree-config-v1
-> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2386/NyanHelsing/fix/submodule-update-worktree-config-v1
-> Pull-Request: https://github.com/gitgitgadget/git/pull/2386
->
->  builtin/submodule--helper.c   |  8 +++-----
->  t/t2405-worktree-submodule.sh | 14 ++++++++++++++
->  2 files changed, 17 insertions(+), 5 deletions(-)
->
-> diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-> index e06a724ad9..244d6ef916 100644
-> --- a/builtin/submodule--helper.c
-> +++ b/builtin/submodule--helper.c
-> @@ -2751,18 +2751,16 @@ static int ensure_core_worktree(const char *path)
->  				   path);
->  
->  	if (!repo_config_get_string_tmp(&subrepo, "core.worktree", &cw)) {
-> -		char *cfg_file, *abs_path;
-> +		char *abs_path;
->  		const char *rel_path;
->  		struct strbuf sb = STRBUF_INIT;
->  
-> -		cfg_file = repo_git_path(&subrepo, "config");
-> -
->  		abs_path = absolute_pathdup(path);
->  		rel_path = relative_path(abs_path, subrepo.gitdir, &sb);
->  
-> -		repo_config_set_in_file(the_repository, cfg_file, "core.worktree", rel_path);
-> +		if (repo_config_set_worktree_gently(&subrepo, "core.worktree", rel_path))
-> +			die(_("could not set '%s' to '%s'"), "core.worktree", rel_path);
+Changes in v2:
 
-Earlier in ensure_core_worktree(), repo_submodule_init() calls
-repo_init(), which reads the repository format from subrepo's commondir
-and populates the '.repository_format_worktree_config' member (and
-extensions.worktreeConfig is recognized for both v0 and v1
-repositories).
+ * New commit: a rejected git push origin other:topic while topic is checked
+   out no longer gets the hints for the current branch.
+ * The hints only offer git push --force-with-lease when the remote-tracking
+   branch is at the tip the remote rejected. A missing or stale
+   remote-tracking branch gets the hint to pull.
+ * The new hints end with the pointer to the 'Note about fast-forwards' in
+   git push --help.
 
-When the '.repository_format_worktree_config' member is set,
-repo_config_set_worktree_gently() writes to config.worktree under
-subrepo.gitdir instead of the shared config under subrepo.commondir.
-When it is not set, repo_config_set_worktree_gently() falls back to
-repo_config_set_multivar_gently() and updates the shared config,
-preserving existing behavior.  If update_submodules() runs inside a
-linked submodule worktree that does not have core.worktree set,
-repo_config_get_string_tmp() finds no value and this block is skipped.
+Harald Nordgren (7):
+  status: count push divergence outside the upstream
+  status: say when the push branch was rebased cleanly
+  status: suggest a force push after a clean rebase
+  push: do not take a push of another branch for the current one
+  push: name the branch to pull from when it is not the upstream
+  push: offer a force push after rewriting pushed commits
+  push: suggest a force push after a clean rebase
 
-A minor comment on error handling.  When repo_submodule_init() fails
-just above, ensure_core_worktree() returns die_message() so its caller
-in update_submodules() can handle the return code.  Calling die() here
-preserves the behavior of repo_config_set_in_file(), though cleaning up
-abs_path, sb, and subrepo and returning die_message() may match the rest
-of the function better.
+ builtin/push.c           |  68 ++++++++++-
+ builtin/send-pack.c      |   3 +-
+ remote.c                 | 132 ++++++++++++++++++---
+ remote.h                 |   6 +
+ t/t6040-tracking-info.sh | 248 +++++++++++++++++++++++++++++++++++++++
+ transport.c              |  83 ++++++++++++-
+ transport.h              |  19 +--
+ 7 files changed, 527 insertions(+), 32 deletions(-)
 
-Thanks.
+
+base-commit: be38539fbd77a80afb21fa2096ac8d85c762a077
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-2437%2FHaraldNordgren%2Fstatus-push-not-in-upstream-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-2437/HaraldNordgren/status-push-not-in-upstream-v2
+Pull-Request: https://github.com/git/git/pull/2437
+
+Range-diff vs v1:
+
+ 1:  e1651568b1 = 1:  d4153b004e status: count push divergence outside the upstream
+ 2:  dc0efefa0e = 2:  71fe3b4b4c status: say when the push branch was rebased cleanly
+ 3:  46f98796e7 = 3:  e910b9e868 status: suggest a force push after a clean rebase
+ -:  ---------- > 4:  8ebc1b2cba push: do not take a push of another branch for the current one
+ 4:  b44f4cdeaf ! 5:  ba9286377c push: name the branch to pull from when it is not the upstream
+     @@ Commit message
+            hint: Updates were rejected because 'origin/topic' has diverged
+            hint: from your current branch. Use 'git pull origin topic'
+            hint: to integrate the remote changes.
+     +      hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+      
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+     @@ builtin/push.c: static const char message_advice_pull_before_push[] =
+      +static const char message_advice_pull_from_branch_before_push[] =
+      +	N_("Updates were rejected because '%s' has diverged\n"
+      +	   "from your current branch. Use 'git pull %s %s'\n"
+     -+	   "to integrate the remote changes.");
+     ++	   "to integrate the remote changes.\n"
+     ++	   "See the 'Note about fast-forwards' in 'git push --help' for details.");
+      +
+       static const char message_advice_checkout_pull_push[] =
+       	N_("Updates were rejected because a pushed branch tip is behind its remote\n"
+     @@ t/t6040-tracking-info.sh: test_expect_success 'status.compareBranches after a cl
+      +	hint: Updates were rejected because ${SQ}origin/feature20${SQ} has diverged
+      +	hint: from your current branch. Use ${SQ}git pull origin feature20${SQ}
+      +	hint: to integrate the remote changes.
+     ++	hint: See the ${SQ}Note about fast-forwards${SQ} in ${SQ}git push --help${SQ} for details.
+      +	EOF
+      +	test_cmp expect actual
+      +'
+     @@ t/t6040-tracking-info.sh: test_expect_success 'status.compareBranches after a cl
+      +	test_cmp expect actual
+      +'
+      +
+     - test_done
+     + test_expect_success 'push of another branch to the name of the current branch' '
+     + 	(
+     + 		cd test &&
+ 5:  740bf17e13 ! 6:  1761d4d525 push: offer a force push after rewriting pushed commits
+     @@ Commit message
+            hint: from your current branch. Use 'git pull origin topic'
+            hint: to integrate the remote changes, or replace them with
+            hint: 'git push --force-with-lease origin topic'.
+     +      hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+     +
+     +    Offer the force push only when the remote-tracking branch is at that
+     +    tip as well. With a missing or stale remote-tracking branch
+     +    "git push --force-with-lease" is rejected with "stale info", so the
+     +    hint to pull stays as it is.
+      
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+       ## builtin/push.c ##
+      @@ builtin/push.c: static const char message_advice_pull_from_branch_before_push[] =
+     - 	   "from your current branch. Use 'git pull %s %s'\n"
+     - 	   "to integrate the remote changes.");
+     + 	   "to integrate the remote changes.\n"
+     + 	   "See the 'Note about fast-forwards' in 'git push --help' for details.");
+       
+      +static const char message_advice_pull_or_force_before_push[] =
+      +	N_("Updates were rejected because '%s' has diverged\n"
+      +	   "from your current branch. Use 'git pull %s %s'\n"
+      +	   "to integrate the remote changes, or replace them with\n"
+     -+	   "'git push --force-with-lease %s %s'.");
+     ++	   "'git push --force-with-lease %s %s'.\n"
+     ++	   "See the 'Note about fast-forwards' in 'git push --help' for details.");
+      +
+       static const char message_advice_checkout_pull_push[] =
+       	N_("Updates were rejected because a pushed branch tip is behind its remote\n"
+     @@ builtin/push.c: static const char message_advice_ref_needs_update[] =
+       {
+       	struct branch *branch = branch_get(NULL);
+       	struct remote *remote = NULL;
+     + 	const char *upstream = NULL;
+     + 	char *tracking = NULL;
+     + 	char *tracking_name = NULL;
+     ++	bool lease_holds = reject_reasons & REJECT_NON_FF_HEAD_TRACKED;
+     + 
+     + 	if (!advice_enabled(ADVICE_PUSH_NON_FF_CURRENT) || !advice_enabled(ADVICE_PUSH_UPDATE_REJECTED))
+     + 		return;
+      @@ builtin/push.c: static void advise_pull_before_push(struct remote *push_remote)
+       		tracking_name = refs_shorten_unambiguous_ref(
+       			get_main_ref_store(the_repository), tracking, 0);
+       
+      -	if (tracking && (!upstream || strcmp(tracking, upstream)))
+     -+	if (tracking && (reject_reasons & REJECT_NON_FF_HEAD_REWRITE))
+     ++	if (tracking && lease_holds &&
+     ++	    (reject_reasons & REJECT_NON_FF_HEAD_REWRITE))
+      +		advise(_(message_advice_pull_or_force_before_push),
+      +		       tracking_name, remote->name, branch->name,
+      +		       remote->name, branch->name);
+     @@ builtin/push.c: static int push_with_options(struct transport *transport, struct
+       		advise_checkout_pull_push();
+       	} else if (reject_reasons & REJECT_ALREADY_EXISTS) {
+      
+     + ## builtin/send-pack.c ##
+     +@@ builtin/send-pack.c: int cmd_send_pack(int argc,
+     + 	ret |= finish_connect(conn);
+     + 
+     + 	if (!helper_status)
+     +-		transport_print_push_status(dest, remote_refs, args.verbose, 0, &reject_reasons);
+     ++		transport_print_push_status(remote, dest, remote_refs,
+     ++					    args.verbose, 0, &reject_reasons);
+     + 
+     + 	if (!args.dry_run && remote) {
+     + 		struct ref *ref;
+     +
+       ## t/t6040-tracking-info.sh ##
+      @@ t/t6040-tracking-info.sh: test_expect_success 'push to the upstream branch' '
+       	hint: use ${SQ}git pull${SQ} before pushing again.
+     @@ t/t6040-tracking-info.sh: test_expect_success 'push to the upstream branch' '
+      +	hint: from your current branch. Use ${SQ}git pull origin feature21${SQ}
+      +	hint: to integrate the remote changes, or replace them with
+      +	hint: ${SQ}git push --force-with-lease origin feature21${SQ}.
+     ++	hint: See the ${SQ}Note about fast-forwards${SQ} in ${SQ}git push --help${SQ} for details.
+      +	EOF
+       	test_cmp expect actual
+       '
+       
+     +@@ t/t6040-tracking-info.sh: test_expect_success 'push of another branch to the name of the current branch' '
+     + 	test_cmp expect actual
+     + '
+     + 
+     ++test_expect_success 'push after rewriting pushed commits without the remote-tracking branch' '
+     ++	(
+     ++		cd test &&
+     ++		git checkout -b feature23 origin/main &&
+     ++		advance work23 &&
+     ++		git push -u origin feature23 &&
+     ++		echo amended >work23 &&
+     ++		git commit -a --amend --no-edit &&
+     ++		git branch -dr origin/feature23 &&
+     ++		test_must_fail git push 2>../actual
+     ++	) &&
+     ++	url=$(git -C test config remote.origin.url) &&
+     ++	cat >expect <<-EOF &&
+     ++	To $url
+     ++	 ! [rejected]        feature23 -> feature23 (non-fast-forward)
+     ++	error: failed to push some refs to ${SQ}$url${SQ}
+     ++	hint: Updates were rejected because the tip of your current branch is behind
+     ++	hint: its remote counterpart. If you want to integrate the remote changes,
+     ++	hint: use ${SQ}git pull${SQ} before pushing again.
+     ++	hint: See the ${SQ}Note about fast-forwards${SQ} in ${SQ}git push --help${SQ} for details.
+     ++	EOF
+     ++	test_cmp expect actual
+     ++'
+     ++
+     + test_done
+      
+       ## transport.c ##
+     -@@ transport.c: int transport_summary_width(const struct ref *refs)
+     - 	return (2 * maxw + 3);
+     +@@ transport.c: static bool is_push_of_head(const struct ref *ref, const char *head)
+     + 				 !strcmp(ref->peer_ref->name, head));
+       }
+       
+     +-void transport_print_push_status(const char *dest, struct ref *refs,
+     +-				  int verbose, int porcelain, unsigned int *reject_reasons)
+      +struct reflog_has_tip_cb_data {
+      +	const struct object_id *target;
+      +	int found;
+     @@ transport.c: int transport_summary_width(const struct ref *refs)
+      +	return cb.found;
+      +}
+      +
+     - void transport_print_push_status(const char *dest, struct ref *refs,
+     - 				  int verbose, int porcelain, unsigned int *reject_reasons)
+     ++/*
+     ++ * Is the remote-tracking branch of "ref" at the tip the remote has?
+     ++ * If not, 'git push --force-with-lease' is rejected as stale.
+     ++ */
+     ++static bool tracking_ref_is_current(struct remote *remote,
+     ++				    const struct ref *ref)
+     ++{
+     ++	struct object_id oid;
+     ++	char *tracking;
+     ++	bool current;
+     ++
+     ++	if (!remote)
+     ++		return false;
+     ++	remote = repo_remote_for_push_tracking(the_repository, remote);
+     ++	tracking = apply_refspecs(&remote->fetch, ref->name);
+     ++	current = tracking &&
+     ++		  !refs_read_ref(get_main_ref_store(the_repository),
+     ++				 tracking, &oid) &&
+     ++		  oideq(&oid, &ref->old_oid);
+     ++	free(tracking);
+     ++	return current;
+     ++}
+     ++
+     ++void transport_print_push_status(struct remote *remote, const char *dest,
+     ++				  struct ref *refs, int verbose, int porcelain,
+     ++				  unsigned int *reject_reasons)
+       {
+     + 	struct ref *ref;
+     + 	int n = 0;
+      @@ transport.c: void transport_print_push_status(const char *dest, struct ref *refs,
+     - 			n += print_one_push_status(ref, dest, n,
+       						   porcelain, summary_width);
+       		if (ref->status == REF_STATUS_REJECT_NONFASTFORWARD) {
+     --			if (head != NULL && !strcmp(head, ref->name))
+     -+			if (head != NULL && !strcmp(head, ref->name)) {
+     + 			if (head != NULL && !strcmp(head, ref->name) &&
+     +-			    is_push_of_head(ref, head))
+     ++			    is_push_of_head(ref, head)) {
+       				*reject_reasons |= REJECT_NON_FF_HEAD;
+      -			else
+      +				if (local_ref_used_to_be_at(head, &ref->old_oid))
+      +					*reject_reasons |= REJECT_NON_FF_HEAD_REWRITE;
+     ++				if (tracking_ref_is_current(remote, ref))
+     ++					*reject_reasons |= REJECT_NON_FF_HEAD_TRACKED;
+      +			} else
+       				*reject_reasons |= REJECT_NON_FF_OTHER;
+       		} else if (ref->status == REF_STATUS_REJECT_ALREADY_EXISTS) {
+       			*reject_reasons |= REJECT_ALREADY_EXISTS;
+     +@@ transport.c: int transport_push(struct repository *r,
+     + 	ret = push_ret | err;
+     + 
+     + 	if (!quiet || err)
+     +-		transport_print_push_status(transport->url, remote_refs,
+     +-				verbose | porcelain, porcelain,
+     ++		transport_print_push_status(transport->remote, transport->url,
+     ++				remote_refs, verbose | porcelain, porcelain,
+     + 				reject_reasons);
+     + 
+     + 	if (flags & TRANSPORT_PUSH_SET_UPSTREAM)
+      
+       ## transport.h ##
+      @@ transport.h: int transport_set_option(struct transport *transport, const char *name,
+     @@ transport.h: int transport_set_option(struct transport *transport, const char *n
+      +#define REJECT_NEEDS_FORCE         0x10
+      +#define REJECT_REF_NEEDS_UPDATE    0x20
+      +#define REJECT_NON_FF_HEAD_REWRITE 0x40
+     ++#define REJECT_NON_FF_HEAD_TRACKED 0x80
+       
+       int transport_push(struct repository *repo,
+       		   struct transport *connection,
+     +@@ transport.h: void transport_update_tracking_ref(struct remote *remote, struct ref *ref, int v
+     + 
+     + int transport_refs_pushed(struct ref *ref);
+     + 
+     +-void transport_print_push_status(const char *dest, struct ref *refs,
+     +-		  int verbose, int porcelain, unsigned int *reject_reasons);
+     ++void transport_print_push_status(struct remote *remote, const char *dest,
+     ++		  struct ref *refs, int verbose, int porcelain,
+     ++		  unsigned int *reject_reasons);
+     + 
+     + /* common method used by transport-helper.c and send-pack.c */
+     + void reject_atomic_push(struct ref *refs, int mirror_mode);
+ 6:  78571ebf5f ! 7:  0f16e8e8ad push: suggest a force push after a clean rebase
+     @@ Commit message
+            hint: Updates were rejected because 'origin/topic' has diverged
+            hint: from your current branch, which was rebased cleanly on 'upstream/main'.
+            hint: Use 'git push --force-with-lease origin topic' to replace it.
+     +      hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+     +
+     +    The comparison uses the remote-tracking branch, so it is only made
+     +    when that branch is at the tip the remote rejected. If someone else
+     +    updated the push branch since the last fetch, the hint to pull stays.
+      
+          Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
+      
+       ## builtin/push.c ##
+      @@ builtin/push.c: static const char message_advice_pull_from_branch_before_push[] =
+     - 	   "from your current branch. Use 'git pull %s %s'\n"
+     - 	   "to integrate the remote changes.");
+     + 	   "to integrate the remote changes.\n"
+     + 	   "See the 'Note about fast-forwards' in 'git push --help' for details.");
+       
+      +static const char message_advice_force_after_clean_rebase[] =
+      +	N_("Updates were rejected because '%s' has diverged\n"
+      +	   "from your current branch, which was rebased cleanly on '%s'.\n"
+     -+	   "Use 'git push --force-with-lease %s %s' to replace it.");
+     ++	   "Use 'git push --force-with-lease %s %s' to replace it.\n"
+     ++	   "See the 'Note about fast-forwards' in 'git push --help' for details.");
+      +
+       static const char message_advice_pull_or_force_before_push[] =
+       	N_("Updates were rejected because '%s' has diverged\n"
+       	   "from your current branch. Use 'git pull %s %s'\n"
+      @@ builtin/push.c: static void advise_pull_before_push(struct remote *push_remote,
+     - 		tracking_name = refs_shorten_unambiguous_ref(
+       			get_main_ref_store(the_repository), tracking, 0);
+       
+     --	if (tracking && (reject_reasons & REJECT_NON_FF_HEAD_REWRITE))
+     -+	if (tracking && branch_rebased_cleanly(branch, tracking)) {
+     + 	if (tracking && lease_holds &&
+     +-	    (reject_reasons & REJECT_NON_FF_HEAD_REWRITE))
+     ++	    branch_rebased_cleanly(branch, tracking)) {
+      +		char *upstream_name = refs_shorten_unambiguous_ref(
+      +			get_main_ref_store(the_repository), upstream, 0);
+      +
+     @@ builtin/push.c: static void advise_pull_before_push(struct remote *push_remote,
+      +		       tracking_name, upstream_name,
+      +		       remote->name, branch->name);
+      +		free(upstream_name);
+     -+	} else if (tracking && (reject_reasons & REJECT_NON_FF_HEAD_REWRITE)) {
+     ++	} else if (tracking && lease_holds &&
+     ++		   (reject_reasons & REJECT_NON_FF_HEAD_REWRITE)) {
+       		advise(_(message_advice_pull_or_force_before_push),
+       		       tracking_name, remote->name, branch->name,
+       		       remote->name, branch->name);
+     @@ t/t6040-tracking-info.sh: test_expect_success 'status.compareBranches after a cl
+      +	hint: Updates were rejected because ${SQ}origin/feature19${SQ} has diverged
+      +	hint: from your current branch, which was rebased cleanly on ${SQ}origin/main${SQ}.
+      +	hint: Use ${SQ}git push --force-with-lease origin feature19${SQ} to replace it.
+     ++	hint: See the ${SQ}Note about fast-forwards${SQ} in ${SQ}git push --help${SQ} for details.
+      +	EOF
+      +	test_cmp expect push.err &&
+      +	cat >expect <<-EOF &&
+     @@ t/t6040-tracking-info.sh: test_expect_success 'status.compareBranches after a cl
+       	nothing to commit, working tree clean
+       	EOF
+       	test_cmp expect actual
+     +@@ t/t6040-tracking-info.sh: test_expect_success 'push after rewriting pushed commits without the remote-trac
+     + 	test_cmp expect actual
+     + '
+     + 
+     ++test_expect_success 'push after a clean rebase with a stale remote-tracking branch' '
+     ++	test_config -C test push.default current &&
+     ++	(
+     ++		cd test &&
+     ++		git checkout -b feature24 origin/main &&
+     ++		advance work24 &&
+     ++		git push
+     ++	) &&
+     ++	git checkout main &&
+     ++	advance main24 &&
+     ++	git checkout - &&
+     ++	git checkout feature24 &&
+     ++	advance other24 &&
+     ++	git branch other24 &&
+     ++	git checkout - &&
+     ++	(
+     ++		cd test &&
+     ++		git fetch origin main other24 &&
+     ++		git rebase origin/main &&
+     ++		test_must_fail git push 2>../actual
+     ++	) &&
+     ++	url=$(git -C test config remote.origin.url) &&
+     ++	cat >expect <<-EOF &&
+     ++	To $url
+     ++	 ! [rejected]        feature24 -> feature24 (non-fast-forward)
+     ++	error: failed to push some refs to ${SQ}$url${SQ}
+     ++	hint: Updates were rejected because ${SQ}origin/feature24${SQ} has diverged
+     ++	hint: from your current branch. Use ${SQ}git pull origin feature24${SQ}
+     ++	hint: to integrate the remote changes.
+     ++	hint: See the ${SQ}Note about fast-forwards${SQ} in ${SQ}git push --help${SQ} for details.
+     ++	EOF
+     ++	test_cmp expect actual
+     ++'
+     ++
+     + test_done
+
+-- 
+gitgitgadget
