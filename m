@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963934;
-	b=m1XEzOmRObrzgqAsfkhxUUMrDeGGOHlsT+FLPRxkLdOIVFOGPgdGt2sXbA4OxOgRRCNj
-	 t+f/lZScb1M+laAzQCk/JBhFjTrB2v7RuFysieQIg6lvyoYGqKw2fAT48vdKCKwu+oAZR
-	 o0DCxXkzyyVNqdEuIPVbmJIailAwN+MgDb9xUlsBDCDQbQUNqeSxwFcTvzapgr2ByE4gi
-	 uAWteQgDB4QisAlMnzdnSfEjnkVHWWmUGkWOU+kzxejaJJTD38rIs0FM1RZlv9COe5zQ6
-	 Kq2xWwKq0gMmo1uEDTxAcwRWPULymeqisdmj5tEqWmlIyVEE0CQQSUxm9vO01Rkq2sQ==
+	t=1797963939;
+	b=RwdTVmaXwgluH3JTrzFJdmKt7syGpgvDEpcrflqH0jJVCgAXWsx9PbcheXWeadWjynUG
+	 QTXDX7L6WoULXs+WVaduxnD8Ia5sFepHCDBCtufsFZYUBwpi7bSx7tclXjc6r3XVWjmy3
+	 hcyTxiyob/NYGM3Z2E15THV7/RtObssnLzm7BJWgCe5FkWPdJoYc4SN4pdRpJWt05Dw0/
+	 8oTCj3DiJabaVipgvj/RNOcDvRuq/9JjGnT5W5zBoyZP+5GB2tDailD7APLB5q5WP62+a
+	 3zGJzOEN3FbN2MrnKgE7fFElNiTku4huh6KUZeTClQqivTwve2Et3vLNMP4rP2BwKZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
 	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
 	 Cc;
-	bh=72CAaOh8odNmcCJN6rkk2wVpQB7JQy6xCAKqJAacDwQ=;
-	b=iFPJ8t+HOS7xnxNrvfaGeiOHNAVErLiGM4IU7VqtDATyePG6riN66mM23yyxvI5M5YXf
-	 zLBTHiX5FoXZiTajTyMzpHqZrP5xN9V8+azbmGEL5LNdsaZdOZzumWuhr4Oq0iHXG0OyE
-	 4+kgK0IGUal+NKqXsMVMF3UL0KqCVdDxBT+JmkquhZcDGjUjqGlH/iWkZN/KOGA66XhzR
-	 XYYGoXbpVJ8Ha7Bv2ABO5k4O18n4+0vSYJkvKEP+asNM9vAt1M67IAIk5JMrQTCvnbmVK
-	 fdDqIoD2SWPHGKUXbNxdzq7idT9MVL/iSg5mPW1UollAJUzIv2SKDXdGM+0UfUmTrsQ==
+	bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
+	b=z5wR1kwnhu0z1hxe2ZSws+W3x/Sb4pJj7YP3LmWig0k5T2ysbB0SmdYqBxQM0z8esu7+
+	 JNFgoplNjnWX8RvnxCahVk5a3JrT3PQgVqoVfeFe4NSt57IX6hHPfN4GcsvmKUjnPPbHr
+	 gmSEmWeD2/IVp5LIMUPscerAvt8mIT15SCg2Ih9QY7pM5RsrbUecRMVnf/hrPkkAcn7VP
+	 5frfgB5/AIfyByk8wSaYGEeLVz8N++hH+izollTMvtrnmLJTJO3ug4Py8yPyMHMAhiNS5
+	 pqZmP9xnWOlnIpqWYBra+01b3Jne0wxsOSXv/0vsvBl34vwY0ISjnB5E+y8pAU9JEWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkeFYX+3;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9RM+ni3;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C7F606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 18:25:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C7F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DE8606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 18:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DE8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkeFYX+3
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so468807a12.0
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:25:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9RM+ni3
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f71bcc2762so6341385ad.3
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:25:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797963933; x=1798568733; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797963939; x=1798568739; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=72CAaOh8odNmcCJN6rkk2wVpQB7JQy6xCAKqJAacDwQ=;
-        b=xkeFYX+3I0RsvNiRuAFTeDU7yhe5fV8v13JylWxS2r59u+B0KauEhWMCEaqtpPZw2+
-         BHVtLbtelBAsrKtZsocbzBbOh2KgSDLMeV4Y2OLTWQPd/P/RCpHUc5OQbToyrsu8Tl8W
-         BThBK2CVwi86HWNGNSLf+oYvtuwLE+pas+oH1SqrEx3Q82W19jV8MIJlokcAc1KZR1Nr
-         jdtN/Z3pt3WHHVoU/QoaP3OfPYTLq5+JxAKPUVqcDIMIAx9vWTpVvZndBvZzYAKHgG1K
-         g6WQKu0HAiqqILA1a1ddYUeqwYoQEAIZwUnO+vPfuqKC933qMSS42Pw0zr30YzlnFoAd
-         QPPA==
+        bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
+        b=x9RM+ni329fhZcRwPPm4CSOn6ZLuH1tJ61LDLCY+JbCY0CLfMK76KdnYN24PHJ+U8o
+         7vJwPpy1+EtiqFCAhIv4yen408QqWFVCurV8ZkRKQA7GeTfXtFvkrgD+J6rY5c2IvLsK
+         lAu58Ge7mrtvlKFa6LsRhB0Q9MwCfbhLwFFMmsIWxImyrdr4PqGaMWCYLltdr8FXPu36
+         cex4X+lPUV9GaclYtCspPSe9lN7LccF427C7iarTtrrAQXoU6sgyTGjeuYtDMXfgmgzX
+         XJ02hm1wpPZCxAfxChIm96noxFpjT5DlBl8k2GueDzz1lhsApXhKueo7YUKI6/iHwLr5
+         Ds4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797963933; x=1798568733;
+        d=1e100.net; s=20260707; t=1797963939; x=1798568739;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=72CAaOh8odNmcCJN6rkk2wVpQB7JQy6xCAKqJAacDwQ=;
-        b=QZFZX6b7tCUCVL9RHX1RMOogrx1mARp+ET0r+9WPM0fFIb4ersu/iavgpFs1jhD2uY
-         YpYEEazgPKJbWgRTYypNuMB1t0eQnLiRIHnzAe9cpztRS29rHuTNvZnpOUa20oEjGzYO
-         cFBbFq6DjEBJATKIXI5H5VF3ROIkgMPexwoqQvT16XI4w6TX/7tPKxmmA/NAlvVP/zF1
-         ANy7/ABqTiATtTusZzwSE5cfbS/Hw/WQ4h51S7dtIQEkOcCDrtYLa4wJAt1o6IP/b8EL
-         geYb3ueiNcSKc0mgoW5+1P63HlwfQ+vHPjlZREse2MnQubbLoIndfW2qyno9AmyPtG2Z
-         NGbg==
-X-Gm-Message-State: AB4q+uFrRBZHOWYqjTid2PaRispWh/FV0MkRU0KoRGtz3+0e09g766px
-	jtd6OL+g/9fQ/CjZoraYC0ZH7Fhb7uZCoMeMh2YNsq2HU8jZ+jXQb3J5RwAYZw==
-X-Gm-Gg: AZFdTZdM4d2a+7As38VaDdKUDJFEqf59ScbcEFnlvMxJKN6fyCuE9TtxEOE/qfyzPiK
-	5m5T3eCds84nKiC32bCTNc+WXuW+bHTkKXYFX9lZwc9/pLd3gb0zoSZegp67aKT5mcifwt1hxTg
-	wL7i1z+img0yoGmm/my3PUa1cA/v4PCkYf8RO2HVq4KXwMtSg/5LnPkfe339fR/dxfmAobimK3h
-	//XBZzP3rYDekddZ1bg0dF3iNeScerzWk21IhghwRwVVqcXskFkoaHD/Czey3ABY1aIH8Eqbfxi
-	Jwd/4B7cDxqHsY4j08JcQcrBgClg2FZbhQWOp1pqT3Yey7Wh5zwNzQzEE+OrkmpeoTQClLlcgcm
-	hlT7BtYkIT14TpxJoivhCoyRQrJRP2X722CrsB28emD7QP51iIYthDOJcMGpiLywE15Y4luwDBx
-	m/jA9GcVTQ7EV41Xog+LSk+qMEVJbrHGkehi/B9yX7GSxP27wxj9AxI5kBFyO/m9wJn7RggY/qH
-	5q71Ut1a4Pf8OkNvnfMsgtcO/uQ8Fje8NUOSOMKPxXDkbTzTOeYgCqkPaBdGnqXjigkXViBJJp9
-	RlQt91JzMGJ3Pls9eB3TWPN9GSCEdOaWX5viYH0UsRp3+DjR87lfgek=
-X-Received: by 2002:a17:90b:17c9:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bbbb7d387fmr2318935a91.38.1797963932884;
-        Tue, 22 Dec 2026 10:25:32 -0800 (PST)
-Received: from [127.0.0.1] ([20.120.222.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm8010037a91.4.2026.12.22.10.25.32
+        bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
+        b=s/bV1RQJF4gU751DFr30wp1VAGwtYCIHoq9hh6UBvES9+BnMejdCWxyls/JlMIdyfA
+         4+nDBbCFCiK7DHGuR2SDdDT9TaIt7xp3hb+lwgvVyVcJZBTgmeLdWXOguc+t6obX3DXI
+         N0gVIC7KiYY97Bxsp5ktCcbDke9BwWnVI6UzJBExnCiL6TYcxVGUSn73u5B/jcasql3p
+         OQw5hqPJlJn1BNxMvZMAD9xA/AhbFaibZvdzR4Ft3dKj7G8DOQvzPYNfsW04o4pEQS5N
+         lAyPijC/URI2w13RZctpqTSoeFBAz838aAUBfyaLDTrGaXKOAO9QMGAx0MOlnNvPTFUj
+         X7+g==
+X-Gm-Message-State: AB4q+uFAlfVMS5f7tRsQmN2B6C4jsoXJKDNrPrNToB0cpky8tCE+/3K6
+	pSlxUrjyS8rDAocp1Z9hUasMiq0bOo0nl7JCuLFqofoRyFuX0VdpzNDqUIuoxw==
+X-Gm-Gg: AZFdTZfVHKp3e+YprX51s6JpLCOkPI2/9ROacnx3D6+qfYH906kZd5h0ijBgCZzgYOM
+	DzfTo83MZGmGua/qMv0APa84WE2uY+ZanQ7dVpfR0SoGkPqxVuv/L/2DtLQOf+snniUsFsU0/Zi
+	n6rdMoBMm5V4UHoI9aqWbaoNwbCoSHfyjdBjAOfNnZh9d3iHkySDmISmNDadMwdkEYOz2cibXtY
+	SmYTN4xBzEfMeErXC58AsUA4jzW95E4CWrBMin7Lzhc661MdrWF8LGNC1GMtfyWxPtzYUs5hPdX
+	JUJpglGj9RGTC6TzQAxGKJoXLYjKChZBtPSQdx4xI5Mo+4MnKn5EE+4aflb4ZpofRn8xa7PrYEq
+	N15ycNAY4OzvoLB0qLM2DSHlGmzjbp5hxWDsR4T6J5liUraM8LuH7oObFKnww5QpXj8UAtRT8hU
+	YPkb86qGtmxoywR7fSaZOjbeBTXjW+pGA63M/SXIq/b/9BP+nmCtyw6Fi6xxiGAO32wMxvfSxkb
+	0Sg94UxKca4oEjWVgloZwUlmN1XHilyzaMZc8lNw1kYrUeQUsOE8VCK9PYDPHpBFzs79HVQJJkW
+	5pdMNtFfd1Ie9yZRLU4D1gorhEpn3W03/ymW+vQnxaY6Ynu+fu088As=
+X-Received: by 2002:a17:902:f78b:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f7723205edmr26475975ad.24.1797963938659;
+        Tue, 22 Dec 2026 10:25:38 -0800 (PST)
+Received: from [127.0.0.1] ([20.115.213.166])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm71104695ad.46.2026.12.22.10.25.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:25:32 -0800 (PST)
-Message-Id: <pull.2390.git.1797963931758.gitgitgadget@gmail.com>
+        Tue, 22 Dec 2026 10:25:38 -0800 (PST)
+Message-Id: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
 From: "Alexandre Zollinger Chohfi via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 18:25:31 +0000
-Subject: [PATCH] mingw: use CreateFileW to create checkout files without a
- separate lookup
+Date: Tue, 22 Dec 2026 18:25:36 +0000
+Subject: [PATCH] mingw: avoid lstat() after writing checkout files
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -96,241 +95,164 @@ Precedence: list
 MIME-Version: 1.0
 To: git@vger.kernel.org
 Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
+    Johannes Sixt <j6t@kdbg.org>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
 From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
-Commit 6fa50cc4a1
-(mingw: special-case `open(symlink, O_CREAT | O_EXCL)`, 2025-12-17)
-added a path lookup before exclusive file creation on Windows. This
-prevents `_wopen()` from following a dangling symlink and creating its
-target, but it also adds an extra filesystem operation for every file
-written during checkout. On NTFS with Defender enabled, that overhead
-adds up when checking out large repositories.
+Since 34779c535c
+(Windows: Skip fstat/lstat optimization in write_entry(), 2009-04-20),
+Git on Windows calls lstat() after closing each checked-out file instead
+of using the stat data from the open handle. This is because Windows may
+update the file's timestamps when the handle is closed, making an
+earlier fstat() potentially inaccurate.
 
-We can avoid the extra lookup by using `CreateFileW()` with `CREATE_NEW`
-and `FILE_FLAG_OPEN_REPARSE_POINT`. This creates the file only if the
-path does not already exist, without following symlinks, in a single
-operation.
+That extra lookup adds up during large checkouts, especially on NTFS
+with Defender enabled, where each lstat() costs around 140 microseconds,
+compared to about 20 microseconds on plain NTFS.
 
-Add `mingw_create_checkout_file()` and use it in `entry.c` and
-`parallel-checkout.c`. The change is limited to checkout files; other
-callers of `open()` keep the existing behavior. Special paths and failed
-calls fall back to `mingw_open()`, preserving the error handling that
-callers already expect. If the file is created but converting the handle
-to a file descriptor fails, it is deleted through the original handle to
-avoid accidentally removing a different file.
+Windows provides a way to prevent further last-write time updates
+through an open handle. Setting the last-write time to -1 with
+SetFileTime(), as documented by Microsoft for FILE_BASIC_INFORMATION,
+makes the timestamps read from that handle final.
+
+Use this to read the stat data before closing checkout files, avoiding
+the subsequent lstat(). If freezing the timestamp or reading the stat
+data fails, fall back to the existing lstat() path.
+
+For regular files, Git's Windows fstat() and lstat() return matching
+values for the fields used by the index: size, mode, modification time
+and creation time. This was also verified on 1,080 files ranging from 0
+to 16 MB, with the values matching both immediately after closing and
+several seconds later.
 
 For a sequential `git worktree add` of nodejs/node (about 52,000 files),
-this reduced checkout time from 50.5s to 46.0s on Windows with Defender
-enabled, a 9% improvement (median of 4 paired runs). On a GitHub Actions
-windows-2022 runner with Defender disabled, the improvement was about
-5%. On a Dev Drive, the difference was within noise.
+the results were:
 
-Two new tests verify that existing files are not overwritten and that
-dangling symlinks are not followed. Both pass with native Windows
-symlinks enabled. Non-Windows platforms are unchanged.
+- NTFS with Defender: 50.5s to 45.5s (10% faster in the paired run, with
+  improvements ranging from 5% to 10% across runs).
+- Plain NTFS: 22.2s to 22.2s (within noise).
+- Git for Windows with fscache enabled: 46.7s to 43.3s (7% faster, in
+  all 8 paired runs).
+- Combined with the checkout file creation optimization: 50.5s to 44.3s
+  (12% faster).
+
+Parallel checkout workers use the same code path and benefit as well.
+
+Add a test that checks out both a small and a large file, then verifies
+that `git diff-files` reports no changes. This guards against recording
+incorrect stat data in the index.
+
+The change is limited to Windows. Linux and macOS keep the existing
+behavior.
 
 Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 ---
-    mingw: use CreateFileW to create checkout files without a separate
-    lookup
+    mingw: avoid lstat() after writing checkout files
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2390%2Fazchohfi%2Fmingw-create-checkout-files-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2390/azchohfi/mingw-create-checkout-files-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2390
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2393%2Fazchohfi%2Fmingw-fstat-checkout-files-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2393/azchohfi/mingw-fstat-checkout-files-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2393
 
- compat/mingw-posix.h       |  2 ++
- compat/mingw.c             | 44 ++++++++++++++++++++++++++++++++++++++
- entry.c                    |  8 +------
- entry.h                    |  7 ++++++
- parallel-checkout.c        |  3 +--
- t/helper/test-path-utils.c |  9 ++++++++
- t/t0050-filesystem.sh      | 15 +++++++++++++
- 7 files changed, 79 insertions(+), 9 deletions(-)
+ compat/mingw-posix.h            |  7 +++++++
+ compat/mingw.c                  | 20 ++++++++++++++++++++
+ entry.c                         | 12 +++++++-----
+ t/t2006-checkout-index-basic.sh | 14 ++++++++++++++
+ 4 files changed, 48 insertions(+), 5 deletions(-)
 
 diff --git a/compat/mingw-posix.h b/compat/mingw-posix.h
-index 2d989fd762..57805e411c 100644
+index 2d989fd762..8a69ac742f 100644
 --- a/compat/mingw-posix.h
 +++ b/compat/mingw-posix.h
-@@ -212,6 +212,8 @@ int mingw_rmdir(const char *path);
- 
- int mingw_open (const char *filename, int oflags, ...);
- #define open mingw_open
-+int mingw_create_checkout_file(const char *path, unsigned int mode);
-+#define create_checkout_file mingw_create_checkout_file
- #undef OPEN_RETURNS_EINTR
- 
- int mingw_fgetc(FILE *stream);
+@@ -374,6 +374,13 @@ struct mingw_stat {
+ int mingw_lstat(const char *file_name, struct stat *buf);
+ int mingw_stat(const char *file_name, struct stat *buf);
+ int mingw_fstat(int fd, struct stat *buf);
++/*
++ * Stat a file that this process has just written, such that the result stays
++ * what lstat() sees after the file is closed. Returns -1 if that cannot be
++ * promised, and the caller has to lstat() the file after closing it.
++ */
++int mingw_fstat_written(int fd, struct stat *buf);
++#define fstat_written mingw_fstat_written
+ #ifdef fstat
+ #undef fstat
+ #endif
 diff --git a/compat/mingw.c b/compat/mingw.c
-index 0c8179f345..17cb094f10 100644
+index 0c8179f345..f9c6aba8a9 100644
 --- a/compat/mingw.c
 +++ b/compat/mingw.c
-@@ -832,6 +832,50 @@ static int is_local_named_pipe_path(const char *filename)
- 		filename[9]);
+@@ -1391,6 +1391,26 @@ int mingw_fstat(int fd, struct stat *buf)
+ 	}
  }
  
-+/*
-+ * A worktree file is always writable. Unlike _wopen(), CREATE_NEW with
-+ * OPEN_REPARSE_POINT can reject an existing link without a separate
-+ * attributes query. Leave special paths and errors to mingw_open().
-+ */
-+int mingw_create_checkout_file(const char *path, unsigned int mode)
++int mingw_fstat_written(int fd, struct stat *buf)
 +{
-+	SECURITY_ATTRIBUTES sa = {
-+		.nLength = sizeof(sa),
-+		.bInheritHandle = TRUE,
-+	};
-+	wchar_t name[MAX_PATH];
-+	HANDLE h;
-+	int fd;
++	HANDLE fh = (HANDLE)_get_osfhandle(fd);
++	/* -1: leave the last-write time alone for the rest of this handle's life */
++	FILETIME keep = { 0xFFFFFFFF, 0xFFFFFFFF };
 +
-+	if (!is_valid_win32_path(path, 0) || needs_hiding(path) ||
-+	    is_local_named_pipe_path(path) || !strcmp(path, "/dev/null") ||
-+	    xutftowcs_path(name, path) < 0)
-+		goto fallback;
-+
-+	h = CreateFileW(name, GENERIC_WRITE | DELETE, FILE_SHARE_READ | FILE_SHARE_WRITE,
-+			&sa, CREATE_NEW, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
-+	if (h == INVALID_HANDLE_VALUE)
-+		goto fallback;
-+
-+	fd = _open_osfhandle((intptr_t)h, O_WRONLY | O_BINARY);
-+	if (fd < 0) {
-+		/* Undo only our own create, before giving up the handle. */
-+		FILE_DISPOSITION_INFO disposition = { TRUE };
-+		int saved_errno = errno;
-+
-+		if (!SetFileInformationByHandle(h, FileDispositionInfo,
-+						&disposition, sizeof(disposition)))
-+			warning("could not remove incomplete file '%s' (error %lu)",
-+				path, GetLastError());
-+		CloseHandle(h);
-+		errno = saved_errno;
-+	}
-+	return fd;
-+
-+fallback:
-+	return mingw_open(path, O_WRONLY | O_CREAT | O_EXCL, (mode & 0100) ? 0777 : 0666);
++	/*
++	 * Windows only promises that the time stamps are right once the
++	 * handle that changed the file is closed, which is why fstat() is
++	 * not trusted (UNRELIABLE_FSTAT). Ask the file system not to update
++	 * the last-write time again through this handle; then the value read
++	 * now is the one that lstat() would see after the close.
++	 */
++	if (fh == INVALID_HANDLE_VALUE ||
++	    (GetFileType(fh) & ~FILE_TYPE_REMOTE) != FILE_TYPE_DISK ||
++	    !SetFileTime(fh, NULL, NULL, &keep))
++		return -1;
++	return get_file_info_by_handle(fh, buf);
 +}
 +
- int mingw_open (const char *filename, int oflags, ...)
+ static inline void time_t_to_filetime(time_t t, FILETIME *ft)
  {
- 	typedef int (*open_fn_t)(wchar_t const *wfilename, int oflags, ...);
+ 	long long winTime = t * 10000000LL + 116444736000000000LL;
 diff --git a/entry.c b/entry.c
-index 03959a6c2d..77578a1c2e 100644
+index 03959a6c2d..fd63f99e64 100644
 --- a/entry.c
 +++ b/entry.c
-@@ -83,12 +83,6 @@ static void remove_subtree(struct strbuf *path)
- 		die_errno("cannot rmdir '%s'", path->buf);
- }
- 
--static int create_file(const char *path, unsigned int mode)
--{
--	mode = (mode & 0100) ? 0777 : 0666;
--	return open(path, O_WRONLY | O_CREAT | O_EXCL, mode);
--}
--
- void *read_blob_entry(const struct cache_entry *ce, size_t *size)
+@@ -118,11 +118,13 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
+ int fstat_checkout_output(int fd, const struct checkout *state, struct stat *st)
  {
- 	enum object_type type;
-@@ -111,7 +105,7 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
- 			  symlink ? ".merge_link_XXXXXX" : ".merge_file_XXXXXX");
- 		return mkstemp(path);
- 	} else {
--		return create_file(path, !symlink ? ce->ce_mode : 0666);
-+		return create_checkout_file(path, !symlink ? ce->ce_mode : 0666);
- 	}
- }
- 
-diff --git a/entry.h b/entry.h
-index ca3ed35bc0..636c922498 100644
---- a/entry.h
-+++ b/entry.h
-@@ -21,6 +21,13 @@ struct checkout {
- };
- #define CHECKOUT_INIT { .base_dir = "" }
- 
-+#ifndef create_checkout_file
-+static inline int create_checkout_file(const char *path, unsigned int mode)
-+{
-+	return open(path, O_WRONLY | O_CREAT | O_EXCL, (mode & 0100) ? 0777 : 0666);
-+}
+ 	/* use fstat() only when path == ce->name */
+-	if (fstat_is_reliable() &&
+-	    state->refresh_cache && !state->base_dir_len) {
+-		return !fstat(fd, st);
+-	}
+-	return 0;
++	if (!state->refresh_cache || state->base_dir_len)
++		return 0;
++#ifdef fstat_written
++	return !fstat_written(fd, st);
++#else
++	return fstat_is_reliable() && !fstat(fd, st);
 +#endif
-+
- #define TEMPORARY_FILENAME_LENGTH 25
- /*
-  * Write the contents from ce out to the working tree.
-diff --git a/parallel-checkout.c b/parallel-checkout.c
-index a0dddfd0bf..5236364e03 100644
---- a/parallel-checkout.c
-+++ b/parallel-checkout.c
-@@ -335,7 +335,6 @@ static int close_and_clear(int *fd)
- void write_pc_item(struct parallel_checkout_item *pc_item,
- 		   struct checkout *state)
- {
--	unsigned int mode = (pc_item->ce->ce_mode & 0100) ? 0777 : 0666;
- 	int fd = -1, fstat_done = 0;
- 	struct strbuf path = STRBUF_INIT;
- 	const char *dir_sep;
-@@ -358,7 +357,7 @@ void write_pc_item(struct parallel_checkout_item *pc_item,
- 		goto out;
- 	}
+ }
  
--	fd = open(path.buf, O_WRONLY | O_CREAT | O_EXCL, mode);
-+	fd = create_checkout_file(path.buf, pc_item->ce->ce_mode);
- 
- 	if (fd < 0) {
- 		if (errno == EEXIST || errno == EISDIR) {
-diff --git a/t/helper/test-path-utils.c b/t/helper/test-path-utils.c
-index f77b3f9d70..e861a89a5e 100644
---- a/t/helper/test-path-utils.c
-+++ b/t/helper/test-path-utils.c
-@@ -3,6 +3,7 @@
- 
- #include "test-tool.h"
- #include "abspath.h"
-+#include "entry.h"
- #include "environment.h"
- #include "path.h"
- #include "read-cache-ll.h"
-@@ -510,6 +511,14 @@ int cmd__path_utils(int argc, const char **argv)
- 		return !!res;
- 	}
- 
-+	if (argc == 3 && !strcmp(argv[1], "create-checkout-file")) {
-+		int fd = create_checkout_file(argv[2], 0100644);
-+
-+		if (fd < 0)
-+			return errno == EEXIST ? 1 : 2;
-+		return close(fd) ? 2 : 0;
-+	}
-+
- 	if (argc > 1 && !strcmp(argv[1], "protect_ntfs_hfs"))
- 		return !!protect_ntfs_hfs_benchmark(argc - 1, argv + 1);
- 
-diff --git a/t/t0050-filesystem.sh b/t/t0050-filesystem.sh
-index ca8568067d..1aca50f272 100755
---- a/t/t0050-filesystem.sh
-+++ b/t/t0050-filesystem.sh
-@@ -137,4 +137,19 @@ test_expect_success CASE_INSENSITIVE_FS 'checkout with no pathspec and a case in
- 	)
+ static int streaming_write_entry(const struct cache_entry *ce, char *path,
+diff --git a/t/t2006-checkout-index-basic.sh b/t/t2006-checkout-index-basic.sh
+index 6538a24c95..8f66cb3caa 100755
+--- a/t/t2006-checkout-index-basic.sh
++++ b/t/t2006-checkout-index-basic.sh
+@@ -107,4 +107,18 @@ test_expect_success 'checkout-index --temp correctly reports error for submodule
+ 	test_grep "cannot create temporary submodule sub" stderr
  '
  
-+test_expect_success 'exclusive checkout creation leaves existing files alone' '
-+	echo original >expect &&
-+	test-tool path-utils create-checkout-file new-leaf &&
-+	cat expect >new-leaf &&
-+	test_expect_code 1 test-tool path-utils create-checkout-file new-leaf &&
-+	test_cmp expect new-leaf
-+'
-+
-+test_expect_success SYMLINKS 'exclusive checkout creation rejects a dangling symlink' '
-+	ln -s missing-target dangling-leaf &&
-+	test_expect_code 1 test-tool path-utils create-checkout-file dangling-leaf &&
-+	test -L dangling-leaf &&
-+	test_path_is_missing missing-target
++test_expect_success 'checkout-index -u records the stat data of the written files' '
++	git init stat-data &&
++	(
++		cd stat-data &&
++		echo small >small &&
++		test_seq 1 200000 >big &&
++		git add small big &&
++		git commit -m files &&
++		rm small big &&
++		git checkout-index -u -a &&
++		git diff-files --quiet
++	)
 +'
 +
  test_done
