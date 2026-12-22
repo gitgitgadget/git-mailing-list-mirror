@@ -1,111 +1,125 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970379;
-	b=H/R9LgtJh5vedIygKSaQ0sCM5zhpgyGYwpMjOs8bhf1d15WtfrjoERwBD0M9RXs7GHzj
-	 EFRAgXgeAdU+CPT4bgOwkWbvE38VHCgdTV0+a1FsIZ2rC95Ev36Bop+5kWTSyGlIz3W9X
-	 2mqEfVqh2sKTkWSREwkrsg7lXfcC6x/KVQ8g1exXZgz8Jxtj9qX9qTswrhwPJR1HC7zzk
-	 COqHxfVkXJyd7U13QHuliQaP4lvJrLD1np5aaO4CAEHomSHiin5eUk2Do/Q3L2nj/GnKZ
-	 m7R4yhpMFIte1B5Iq/hQXMoUTVtTpbAIIicu3iKNMawGqAPwmWTLpLUL4Ytqz0jwF4g==
+	t=1797970703;
+	b=yMP3erjF+6gEr19qBnZcgoO7BlkypEphlla1YohXfb9U0fTbJpJmiSdRYgiZoZ+QTCyM
+	 ceP5Wi/3OZm2FrjVVZJqxres7+P1WM84+SwvSdTnVJDDguxDhper32TAvn0sh74OTb3Xr
+	 gcaezCW+ZVq3S+V070YTZTq1gADu0syGK2v9VNeRPITAbglIDqnZZUb7sDcVPWhBeNQjq
+	 SYiDTQ8RFg14Pl44MVIvvnlbqEOEvEjDI5CiBHSAqWm1LM4vklRljUqmmujLhexOgx+AA
+	 E5UVTldwQgpH0FtvzmNcknPTQF2Edk/Tbj/qxxZW2VVOC1cITzg3ota2o1u9tmDxhuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970703;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=R28lPwmQ4DL3jVk9hpCj8+syQbEzSUXbBrfKuAH0gKY=;
-	b=NWX+J54xMWgLNASh8hMDJTDW6ZmTyHCPezdXS2f+1NFobjQDBRe4KZRh38KS+4t0ilOh
-	 7/LCo/V9RgaTopEUz0qEUfCVAfqCS7xwlGwI0O695V9+co2AteLL4sKpwfkg83YbwFeMe
-	 k5d2x6BrHjrAfkqT+6QT8LAiyf5DhKJl/2Jmc/4CuG0HhkaWu8LraMFQw6RvFeVTK+y2O
-	 rlNofZ2adQjKHdAe1HsTRE4SJZKX5Vs/IGJCA17nAKIVTGn5WYmQq2OOI4SKmLyjrYBwe
-	 iOPAxfVXnzKaVysr7m9R5Ye34Vdk6B0CIatRlXhMaFNYrJx4ToR0ovN7g0NwUTq3m4Q==
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=m01JJjiIDfn497fXN/agK4chdLA/DJXqtv2y1f+sX8M=;
+	b=YdcRAqJC22lh0oL0eLeITvWP14EO/WDG96xpu70nHyzs+5iokvsd1tNInuHgnD9NOVxE
+	 IHmAKcFtbcWIZ2PKYTWAM9TFxS8nN5LlggeREPEgWCbYM4aMXqbeh/Dhi68gVNNHWl/EB
+	 04BJ3iLRC80E9btPehhh/lXzph5T0eq3rpG8i2X1QhzUMeh1Xpo3Zpw/JxOgx4hx7B69w
+	 AnyAAROdMg/SFM8MrbkysxmTtHCzfjySDyTzItgZJLnj63uc2vK0iUOAZe+i+aDc8MHS1
+	 4qlgq3AkGVmKpaQ36258qyn6yvRaiau1WDX5l02ecWluifuMYHTRKQJXaS1etfuTzAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wolfgangfaust.com;
-	spf=pass smtp.mailfrom=wolfgangfaust.com;
-	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=ea4iQsrW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a1igq4Wo;
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TpfHqL5L;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hn2AWfl8;
 	arc=none smtp.remote-ip=202.12.124.158
 Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A317606A333
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 20:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A317606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C067606A337
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 20:18:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C067606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=ea4iQsrW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a1igq4Wo
-Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5D9887A019E
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 15:12:58 -0500 (EST)
-Received: from stl-imap-03 ([10.204.2.94])
-  by stl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 15:12:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	wolfgangfaust.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:from:from:in-reply-to
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TpfHqL5L;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hn2AWfl8
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C67DD7A0178
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 15:18:21 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Tue, 22 Dec 2026 15:18:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797970378; x=1798056778; bh=R28lPwmQ4D
-	L3jVk9hpCj8+syQbEzSUXbBrfKuAH0gKY=; b=ea4iQsrWsDbsBTo70MnDGr+SJO
-	prb4d6y+6Ny4qFVwJBjHmfS9DS4urIKtGaN46nzRQGyAGmrDapLVvxccfz64hlyK
-	1V4Vsg96fsWeb6aOyr1RFdYeUC7EF1/HM/sgEhO+GaP0oxdfU99/BjBunBxOlCUE
-	waIZr6OinVC5GW3nOWvSNVTzawpkrzs1E685da+ydxn+2BuT+pvxs7mAqmH6B3mC
-	dxDdrqw01teqplgCYpxdJkIyqjyz02DC/aaa3eH+cU/9Cl2+JmXtzz5O0FH/gASA
-	3Ed51mxtHs3KsbnsYroBpCfRKLqaKoKtmKWxPCYx7G6Sd/Tw27xj/lZ1Tkmg==
+	:subject:to:to; s=fm3; t=1797970701; x=1798057101; bh=m01JJjiIDf
+	n497fXN/agK4chdLA/DJXqtv2y1f+sX8M=; b=TpfHqL5LHGT5DRKC6Kv4pofhcY
+	GEBMoK6t+OxO5omzoK82TQfQMzaR7WDmX0a5rrOyglnUmNdyYvetwRPAPPaC8awO
+	14dDv4Uz8Q3vdC5IPb8A05HJusXKFP0uuWbzWLMCgiwbiZmyWTLQxB81XrcpWeek
+	aIu6rCZRpgBY3/zsRhFNznCZKMxZBt3kdSnXEC0fAriHVj+LO7CzGdqDABj7exhI
+	Mt6MwPzWCH7RXceIVcpD1Qn7yYcTc7n4MqD8d6VgvX9cQ3ekCfm1XzFWj72K0mbo
+	V9+C2QAkrDDaFwLNvEmjA0wdSpv0A58mrfcmc0XCgF1ibcUgD+0+wp+O1c2w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797970378; x=
-	1798056778; bh=R28lPwmQ4DL3jVk9hpCj8+syQbEzSUXbBrfKuAH0gKY=; b=a
-	1igq4WoGKLZAGyG/nAxgIFGJnuRk3shT0p26XuZ/CyzLjMYBuQwtCWrjA+JXhEKF
-	NsDeX/w+SSs4cQUaik+hQ7FoUCf/dEqf+QCeFctx2688ij9Ikcau3jWSQbRN5RHp
-	xxjKvo6ZIdEvFaCClOJ0v/EwyHiEn0An5veHf4asCEFRiqz5vWyAHCyxy2oqrOcb
-	vycGccigX55+xK5Oc3fHhtJNHs0/oGw/RlVExKyFahTQUeoceAWmdxdzeqCLBKca
-	o8QC9hTLOjiFykVGSGUSGaMxtJ3LG3YZmBo+yNffwa/RYw0bNwpNGWs01ot6Dt55
-	uO9MQUyuUf+tBWzOm/K5Q==
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797970701; x=1798057101; bh=m01JJjiIDfn497fXN/agK4chdLA/DJXqtv2
+	y1f+sX8M=; b=Hn2AWfl80L03RdvvbEwQI7LIiZXtQWkxUgGrEFAmt6pnzgqEkq7
+	XiE2+x71S6bWt6YGTuYIsisF7CQbKq1KVb2+Ptklu98IWIgvkEbQSTrMxpdfFgjG
+	E2uC9toz6HwaSt9APtZVZuGd2UEiU53Buzw5+bPzC/KISO5E3HkZvSzciRzSZmTb
+	BTCPnGy9zyZuc+AT5YHFMyuTw0QYkXyqWkYuVicuqZG50HVrfH1taAmy1lCTPlc8
+	eke0ZhATUiTMIENe/EWWYxA7V1qHAltfnEM6YQq5KnMtDn2kw4Lztg8kVsLE8Lp3
+	SQptNwA0uTv9+RKHHwuwsgawNctwI/QsUGw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=wolfgangfaust.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797970378; d=wolfgangfaust.com;
-	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797970701; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:jFqlxtUTcbKm/6q5DbhqeYSIGOsQgXq9VRfdrLlR/kF53IQ
-	h2gIY/ADfcKx3Gz4nDVtJisOA680IRadreN54ZkaAyEeLUf+DnaoePLCgIysT98k
-	MOBI8TCJMfbDBFKqAdHa9KZqfyslK09Jj5ROinJDqL19ksUqVuf+ALr8kM+/5cPo
-	TKTPMaGF11WXbT9yf8R8StQxEcn7wVFLNmybD24H17eNYY854oHn5yBioZVoiXQK
-	rC4UO2uzEZJdZCBymME6brPDDiOKLPAmdjWExJasfPIktgLtLMOGlS+GH3/bobm5
-	zK7ISAPXUxi1mWBwj5AYSxHJJbJmtalUUgXwXMw==;
+	s=fm3:rsa-sha256:KahhIaIee7p8t6nB6CFNiAfnIkeIIF2V0BgfOx4oMVKsvdZ
+	Fe8J1sr6ENRk2flsSMVtCv+negqLetpMSStBTFlMU8Td7Ipm4v0ECng0LNfR/8Xd
+	mlP5dW3zG7oFcUJeh9e1tQtDfMaPlhZA3cKCgsU5M4jSaIEK4o1fsnA8U8oqsFQi
+	bckzqP3ZpuZZFOrKhpWjRniWQUoJQbaB8q4IlVc2PQshKSS1OTRTMiOZTF1kJnUb
+	d0QmWh9L/monki3+00YV59INjiBTDKyOnslSeEcx8DoOGYOvOvKimFz418vAVCyx
+	FAcFMsW8HipMM8M6xEDLrS4J2iRLHh3lBcI9ufg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IxHvpBWm3WnOTHaC2JbqWXBGK7xetk9fSaty2eqwxaE=:vwxwLJF58Vsot5r4l1j51/HYm2doJEhNpfhyD6nAxw8=;
-X-ME-Sender: <xms:ydkqa2Qnffu-N6BnC31euBkd_luM8fNGwduiTz0Kc5r-wNwsruCepA>
-    <xme:ydkqa2lxbGmiPwvaYiqEjAxlyU3IanWnBEvGsydi7S9Lfwup4Augn8xKRvh-LxCFa
-    synMZKt53zUNGISMmwXjx-D6PidlVvkQ6k63J9zvcMVVHLzlv9eN9wi>
-X-ME-Proxy-Cause: dmFkZTGYonxLsepukGatdaWP31LNvLg6PUXdDhYfGXI6fP5/l+eTwrvgYj4JvgCDn6aWlY
-    1tMEIHfm2bhJwRJchXliOCUUxbzJ7AncFrE/Tx9vtBeu/HeZbwAt345MGQlAv51nO9EWnL
-    zOrK5Cv1T1uq1QRcVYxa7JqN8o6fttkr0GMungIMMvBN/lumaTZe873T8Ws3t/xjZyMsB3
-    drzMiaMrvrdRZfpcUm6j7AXHGlMEshHfcuKIl71+Xk/f5stpyuwxeioUVQR0Ircrz4AZFl
-    Yr6lhHUKilKecL37FxKpJDBCw5PV2tMHjGSafD5Gn/9ZXtbM25+1o0DiT9sAR+q4+4wPAw
-    gXaZng59vuNk4F6XaATj50siI03IMuaQegTlnz0ZchVX0CKDWxKaXTjASO3RftCl6dNhyc
-    xTXCNttHchZgqOiKinMJXSD5T5CdQUhvTVrTe22Gmvc+DBIxOxBvGmvx1jvHmZaO0yvo8A
-    oD86HjSR67nMw68mfM5lmHvPOApkKIt21fhbCce+kfwbg9V6/vlWnXZjPpxPod7Ej55ph+
-    Zqg34eUP+d0ChU5mJa/piUVZHHN1TTKxJkRq3kCJO5rSr+d8VbawskbyjE2a7ocQ1YOSQR
-    N+s44I7LtX2Ba1Fm4QOXDLCZs5Bnh80PEyy7VY0sq4HmA2949txCgekCVwYA
-X-ME-Proxy: <xmx:ydkqa8l-MQCWVuXv4dYafU-aUSiD2kmxAdlhyIcKWqx_65A6czgPKg>
-    <xmx:ydkqa12vMDH6WZpgmM1wzmyWpZGEK_Qi0Q7VH0XVM_nD6UiOxsukBg>
-    <xmx:ydkqaxTHQidBQnM7yeQMnkxZa53TJsTlZ4ooaAyeORq_S0kkvmApKw>
-    <xmx:ydkqa2y5cnWJBouqy9jgxsAN4dbI1rlDLT6eEP8wz9KYqzOZWl71cQ>
-    <xmx:ytkqazk6cdjyDxFLCfcdgdvosmdQff49nOaA1PWyQ22jFpUupJiE93jN>
-Feedback-ID: ifd814412:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id AC4A31FC0092; Tue, 22 Dec 2026 15:12:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:trY0YKm/h1GB0+I2FfNMOAdujug//o2jG0Lv11S9gC4=:kmseg4YJCYLHmxywHS4FikLAo0i8WDFJp1u9XuJrLa4=;
+X-ME-Sender: <xms:Ddsqa76x8J2qDp9CZvYrxvKzGrQlyd3tUbVzL-Elr2ON3fyVonqYNQ>
+    <xme:DdsqazJmIh2voVJ2wWrZwyPHfkPmwvLsuD95sLNll56SUu41-n8Tud7yUBl_kLPj5
+    POuBfOBY7knJTFHDYVEVq2SvHesNMh6MYyDoZiLnmmJRulCZTZOuw>
+X-ME-Received: <xmr:Ddsqa0tL0sz3hqKbXzoPFHkz7-Gwlx1qL0OPkc-ArbNruyhLGFoUuXzGdL-9LFwarxcAE5ChgMtZvphoBfsRjPKNYVlAVpt_gA>
+X-ME-Proxy-Cause: dmFkZTFSYlrrldaNpGOGuUbLID1GvtJrojTZD9wRr8W+Bpy9lE49NL3/IP1pCjB2ysk9Uh
+    PwEOHAA6BlfKVnRn6LboTLDJtJLULv9n+ZGILh1i4ick+B+aadeHvmQDzQWXnnhn9LXTsT
+    cQx1GsHKbHXje3cbzzbjMRV46Tlv56VoD6+EhVRXV3R6ZhMv5uv/k23NynBNhRGZlOTLHY
+    vEi0upGAdJ/CaBGbl9CbIDj0oHV7RQ2YKEDDCpPLCxdSFVFV2eXTjItFq5h/HIGOwtELex
+    i/EkM/uAg/9BVCQ/RCGKpA+UdyQd0rMOsb3kuD+2Qhq8SdMEJvHnXzhj4taJMNcaI50UZP
+    P/V6Whu3FULk7TNr4PwbvZ/yEDWBUGSsPdJtD9QDG1vKnfytCulLIqOZ5ZMngoMmq6pckr
+    VKgYUK/KfKOqrU9EkFpwYnAXC4aKq2cD88LogxcpI3OJGoE5JtlYn4s0NJopaOGuy2uDI/
+    jZknz9GJkTRRoKxYduf4j5evsu5sFGA8NLFsC/abBf4P1IFQtbGDtGqa65G1wqr/8iaL6/
+    zn4UXw54bu4UE39n8h00I1RMDRx5Wm3UpaEiWIplMTuNRrmSBIKN0DvdEzA1hyCbxGe+nw
+    Lkpmoh+yqJit8YzjxOk6z0u5K23w4VYzQY51gvRcH/6f2d8qUSDgbQWlQI3Q
+X-ME-Proxy: <xmx:DdsqayLfAieUBw0aFVlfXMKng5IuUgy5mHCgmEMHtLNBZqdDiPAcXg>
+    <xmx:Ddsqa99hvqf3ZgAy-X64fEcjo__RPiThaqtd1X9a21In3R9rZ6Puzw>
+    <xmx:Ddsqa7xl32X7xXA5yI7jozBNTz-Eb8BRik6DXErcFb2gI3m1ZlEJaw>
+    <xmx:Ddsqa66Ur1rYmHkCyB_e1ZSTAjI6bugjP77U92y0vd882Z3URdbSrg>
+    <xmx:Ddsqa9btPUoeAxsHeHB3F9y2idnJ7iPiemE5EoS6H_KJDvTWEPHt_1BJ>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 15:18:20 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: Elia Pinto <gitter.spiros@gmail.com>
+Cc: git@vger.kernel.org,  Johannes Schindelin <Johannes.Schindelin@gmx.de>,
+  =?utf-8?B?w4Z2YXIgQXJuZmrDtnLDsA==?= Bjarmason <avarab@gmail.com>,
+  Patrick Steinhardt
+ <ps@pks.im>,  Jeff King <peff@peff.net>
+Subject: Re: [PATCH v4 1/5] object-file: check size of inflated loose object
+ against its header
+In-Reply-To: <a41dc19a239406c7fb8652ce3d5ba3eeb428d5ad.1796728916.git.gitter.spiros@gmail.com>
+	(Elia Pinto's message of "Tue, 8 Dec 2026 12:35:21 +0100")
+References: <cover.1795069177.git.gitter.spiros@gmail.com>
+	<cover.1796728916.git.gitter.spiros@gmail.com>
+	<a41dc19a239406c7fb8652ce3d5ba3eeb428d5ad.1796728916.git.gitter.spiros@gmail.com>
+Date: Wed, 23 Dec 2026 05:18:19 +0900
+Message-ID: <xmqqzetxt6gk.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -115,67 +129,70 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:12:36 -0800
-From: "Wolfgang Faust" <contrib-git@wolfgangfaust.com>
-To: "Johannes Sixt" <j6t@kdbg.org>
-Cc: "Junio C Hamano" <gitster@pobox.com>,
- "Birger Skogeng Pedersen" <birger.sp@gmail.com>,
- "Pratyush Yadav" <me@yadavpratyush.com>,
- "Marc Branchaud" <marcnarc@xiplink.com>, "Patrick Steinhardt" <ps@pks.im>,
- "Derrick Stolee" <stolee@gmail.com>, git@vger.kernel.org
-Message-Id: <528990f9-e451-49a9-bb3c-9f921e5eca81@app.fastmail.com>
-In-Reply-To: <96fd52d2-1f2a-45c3-b573-bca92c6e7501@kdbg.org>
-References: <091e68fa-428d-48b0-bf7d-42b01660d6eb@app.fastmail.com>
- <e9382edc-4217-423b-b0ed-a3a9235459ce@slotsi03m44>
- <dbbe83ac-42b3-43f8-8a9f-d873cacbb12e@kdbg.org>
- <149c4770-c664-49a2-abf2-fcfc714d36b0@app.fastmail.com>
- <96fd52d2-1f2a-45c3-b573-bca92c6e7501@kdbg.org>
-Subject: Re: [PATCH v2 1/3] git-gui: run auto maintenance on commit
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026, at 2:01 AM, Johannes Sixt wrote:
-> Am 16.12.26 um 02:53 schrieb Wolfgang Faust:
->> I noticed that Windows wouldn't detach, and fixed that by adding _bg
->> without fully thinking it through. Removing --detach means that it will
->> still detach unless `maintenance.autoDetach` is false. I *think* this
->> is fine, but I'm not sure if there's some subtlety I'm missing.
->
-> There may be subtle differences, but I think they are irrelevant for our
-> purposes.
+Elia Pinto <gitter.spiros@gmail.com> writes:
 
-Thanks for double-checking.
+> If the stream is shorter, the rest of the buffer is handed out as
+> object content. For a commit whose header says 200 bytes but which
+> holds 44, "git cat-file commit" prints 156 bytes of uninitialized heap
+> memory.
 
->>         } elseif {[info exists repo_config(gc.auto)]} {
->> -               if {![catch {git config --type=int --get gc.auto} threshold]
->> -                       && $threshold <= 0} {
->> -                       return [list]
->> +               if {[regexp {^(-[0-9]+|\+?0+)[kKmMgG]?$} $repo_config(gc.auto)]} {
->> +                       # negative value, or zero; disable auto maintenance
->> +                       return {}
->
-> I stared at the condition and regular expression for quite some time and
-> I am now convicenced that they represent the same condition as the old
-> code. In particular, we want to enter the conditional branch only if we
-> find a syntactically valid value.
->
-> We could turn the condition into
->
-> 		if {[regexp {^([+-]?[0-9]+)[kKmMgG]?$} $repo_config(gc.auto) _ threshold]
-> 			&& $threshold <= 0} {
->
-> but I leave it on you to decide whether this is clearer or not.
+The rewritten explanation of the MAX_HEADER_LEN case is clear and
+pinpoints why a long stream only slips through when the entire object
+fits in that 32-byte initial buffer.
 
-I think your version is clearer, I'll switch to it.
- 
->> -       return [list $::_git maintenance run --auto --quiet --detach]
->> +       return [list $::_git maintenance run --auto --quiet]
->>  }
->>  
->>  proc commit_committree {fd_wt curHEAD msg_p} {
->
-> Good.
+> @@ -247,6 +247,17 @@ void *unpack_loose_rest(git_zstream *stream,
+>  	if (status != Z_STREAM_END) {
+>  		error(_("corrupt loose object '%s'"), oid_to_hex(oid));
+>  		FREE_AND_NULL(buf);
+> +	} else if (stream->total_out != hdrlen + size) {
+> +		/*
+> +		 * A short stream would leave the tail of buf[] unwritten;
+> +		 * a long one can end inside the header buffer, so that
+> +		 * only "size" bytes were copied and the rest dropped.
+> +		 */
+> +		error(_("loose object '%s' has %"PRIuMAX" bytes, "
+> +			"but its header says %"PRIuMAX),
+> +		      oid_to_hex(oid), (uintmax_t)(stream->total_out - hdrlen),
+> +		      (uintmax_t)size);
+> +		FREE_AND_NULL(buf);
 
-Glad to hear it!
+Because unpack_loose_header() only returns ULHR_OK after finding a NUL
+byte within the already-inflated prefix of the header buffer, hdrlen
+cannot exceed '.total_out', so '.total_out - hdrlen' will not underflow.
+The new error message cleanly separates size mismatches from generic
+zlib stream errors.
 
-v3 will be coming shortly. Thanks for your patience!
+One minor note on the sibling path in read_loose_object().  When a loose
+blob claims a size larger than core.bigFileThreshold, it skips
+unpack_loose_rest() and goes to check_stream_oid(), which stops once
+Z_STREAM_END is reached and verifies the hash without comparing
+total_read against the header size.  If a corrupted loose blob hashes
+over a bogus header and shorter payload, "git fsck" still misses it.
+That is pre-existing and can be left for a separate change.
+
+>  	} else if (stream->avail_in) {
+>  		error(_("garbage at end of loose object '%s'"),
+>  		      oid_to_hex(oid));
+> diff --git a/t/lib-loose.sh b/t/lib-loose.sh
+> index 3613631eaf..807fca6f05 100644
+> --- a/t/lib-loose.sh
+> +++ b/t/lib-loose.sh
+> @@ -5,9 +5,12 @@
+>  #
+>  #   oid=$(echo foo | loose_obj .git/objects blob)
+>  #
+> +# If $3 is given, it is written as the size in the object header instead
+> +# of the real size of the contents.
+> +#
+>  loose_obj () {
+>  	cat >tmp_loose.content &&
+> -	size=$(wc -c <tmp_loose.content) &&
+> +	size=${3:-$(wc -c <tmp_loose.content)} &&
+
+Using ${3:-...} keeps existing two-argument callers working while giving
+t/t1060-object-corruption.sh a clean way to test both short and long
+streams via "git cat-file" and "git fsck".
+
+Looking good.
