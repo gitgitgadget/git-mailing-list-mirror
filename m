@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955519;
-	b=EyuqpAGE2Wp7kbTWkIuHi/REl1lCVb9p4OE1hv7wjpZ/pMbgsGR7JIlSU1D3UbEIvz9C
-	 9JAUBeucG5xYI3bJVmrxCEsrxK2xN8bpaLiQcMgccHUH+ANfks7kzeXKi/Xr2kaUfmQa3
-	 aidquSZVPfmbnlwIAEftY557HueBzfzlZPZcafFYF4V+lShLrm9SJex9IZv7dGjudXEO3
-	 HzXeF6xc0oldDeOaSkOOyBvCYtFOPnoOpPVK8xAhMF0d21KXQN3hXHZgW5BSSBeTkD2sR
-	 kVriLa5T8oKjAFKApTLVrlRq7hZP0TYg5GS1cEwhSU5nyPTDIo9O0EwFdzmvtp6TCGA==
+	t=1797955835;
+	b=RLKk9DsPuwgjNv4OR+l0k+ytqPGSrek0HqR/ssW9eS1qQFjrOALKA/Lb/aeDtoA/HrrN
+	 Yy1MUgL9WCNG//bbFbo2JHzQZdGeQI60yUacpvlu5WLxeqBiR26jq47OPjGz4n2TUZKZX
+	 6Iw9Md+eoz4E/5hGvngxAlGbUDjsNomPEv555lVe8t0ISijY+RwLHlnPF3KmMH3I0S5Y+
+	 uSWt2RytTqohp/li5iqruXRbzGPbqEkymX+zTL3kXa2+HJdGyE8Xdn20AAyAI1EghbjyR
+	 Bs5Xve0Pm8y1hG/1x9YIrncoRXKb8dUXu7paDichqSJURrXYkimw7lL4qwSM8RdNXwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=OosnaYcHFnhaq11bGtmaSZ1nQrG28D3YqrTDDGpSooA=;
-	b=mqsuUWcCC4BNRH0hsYhE0EIToi+nqvLxsMqr/YUy1CWy8EnYZuMluYQnQxbCqPj2cgoW
-	 RQtB/JhFORDVMWYQJkoNhp7HD5wETImKFPO+MU3b+69NkuBNQTuO7F+6Wra0EliD7v+t5
-	 2Ad0HreyDlEAyDDl71+n8MImJXvrt/u+0eL666z7/2QPGfTygiJZrd/sl+itqVJqYwID1
-	 9mBdqGzLdt0w1p8cKFK6qRs8lLwqxOwnVIxQ+azbHYENMKEFeHShbBmqgqAD5LHspYoy3
-	 BAjci8/sRG/JNXRn49Wq0ynw14uwlVIMDMU0NKvbfY+Nn5OBRg5N9W52/9YnKjhmlHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955835;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=4hSdJ/pTKGt7kWR+GlvjSZrUr4OxtUyEyXO/BmZxvcA=;
+	b=5rIATLWtqpVpp6vrWM81lAaE6tchp7Mm1MfTDp9r952U15dr1skVtRwDw+KGqQH6mvaR
+	 ITGrrNAj0Xm0lCYJL9cE5A5eiwggmHjfqbIOq+e2I9s7z8bpcIHPXm0LA/iXUBaX2dEI2
+	 86O8tYzE5+ZfdHoHP5at6cS6caJozpdHXHRZuLyCJh+0tX/cKq6DZ9MBGwI20SehKHsX5
+	 LDe/N4HXgGUN2IK+iNIEEGa2U9P78b4GtJjMTouCs8laapoc+x7iIK7n/Yp/Ym7mH7Udx
+	 Iq++ZphpwP6wME1ysYLlTUexbn0JyG3YAr8alce0+u+Bh92OTC9kRfYBv21q0FT5EDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ieg1bp1h;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cR9mVeSl;
+	arc=none smtp.remote-ip=212.227.17.20
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B9F606A338
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B9F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BAC606A333
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28BAC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ieg1bp1h
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso85871a91.3
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 08:05:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955518; x=1798560318; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OosnaYcHFnhaq11bGtmaSZ1nQrG28D3YqrTDDGpSooA=;
-        b=Ieg1bp1hv0pc1CKY8FGS76xxV31d4t9VrkIX0ZPxnGkk48GgHCXBA+UhsNAiDc2BHZ
-         uQVoCgGltkz8f2gJh1vNzV396ThheE2D5YU1Gc1B3XazBvzZqK6w5GOTOHOEt8FHxHNm
-         a0YVN597+k2JfJ3pMoLvbdU0U4X0bjKli5h2kAfOonVb8AkqwAy6wsGlLbA5vPetN0Oy
-         HzO9edCESlsjE24uRgZgm+DOyftFHrTV5vENu4ftUfg4eSyLc6cOdac7/F6SqjWDil0n
-         JfRebg4WkKTzbdqX2Mm4cYZC8M7R4fmIVB52gyemnZo6Woy0VXZXFCm/67lr2Z9WYmzR
-         oLsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955518; x=1798560318;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OosnaYcHFnhaq11bGtmaSZ1nQrG28D3YqrTDDGpSooA=;
-        b=RMea9AvFmL7gTU6ns1d90XRD6lqAJtjwr3ZMi8cT9pX2Baa4bjnfKCUos80GvH5iTO
-         OI8w63XwEZD8TOIqNNV56VIgy+TT8rZ3uTdaxhyQrNOKeSWyX/OijnFiTYdO5lzCEMA8
-         oGhSKpY3N1lfdQolhLq+ZxXtL0qhQxG1rr3c+lcYgC+M9MrQDNUlFwoNSwZuPpokKKEi
-         Zz+zPvikdV0xtcUVclZryMPXy61Lg6IDeSAwFAyfxOLw1+bGNIiLJPGq51UDeQsLK+rP
-         KAnfSMhtCisHIv7L3VrroJ4aiIH/BjtUlYKKQt3/tE6/66uW1fu8uo/nxEeCHBK9x2MI
-         7UaA==
-X-Gm-Message-State: AB4q+uHt7aVZD36VVlpj0WDfMDYlWTXj+klEfben9wSAjcVZRYKnGlny
-	bpsiEOJX+OqZPyHJRdD4PXiMs9PxqJ4C/zwWqEXCPtpaLud16Xde/wh5GiVzFG8e
-X-Gm-Gg: AZFdTZeH/0Nc44pKlq6m8vLNxl8MB7M7OzUB5BINi+w4QEs0oYuZk+kWwprvQVBhXrw
-	XSG8+Yw4DUzudXqqPEQvK31rmXvVQxDqfpP0XFDGKwqob7Uu0AAetp1gJtrzH7CDpQRUDoeZysR
-	QW/fCkX3GkSCxbSzYs3dSJjEgCau6wu7lvxv6D++TiYsgCvhW8Q1EGqMPQRgimlFGvLzPDLX4CB
-	L/0xEzqNYGZjC82ilZRDSA4psNiXhJb8VeDY/tFYxbIPbzpL3mV/4bb3C3DqoLhwVsS22OuTIZp
-	p8WeI2ERLqQHE2w/FUnRlDiSJJsxZR6CierCcyGO80CmR6OIzuummc4HVbrlzRnT0L9nmNibQc8
-	XhzNv7CTeg+vzggAsAlAQsufdVQX6ltrBk1A6IDwiXY0idgENEVLN5Bpxzo1RlNhwJ01xFojWZO
-	nOcOyQhNqfma1CCMEG72S9/p9eBr8TMBKtj6BTJ0/5GggjnBjabuvgXB2q8Yfig/KHGSSqD4NyZ
-	jzDmsPh25o8cOA+hKkMpQUD6lJmLlhbUwSp6e9soMkufpWx07/fEw6f83lcEbPjCTpagFElaPtC
-	W5D3xxut4aRVstEHuA1TZ27lkSVjJFa6PT7UxOpPV1kMySWQykM=
-X-Received: by 2002:a17:90b:5584:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3bbbb7b6fe1mr2456223a91.61.1797955517988;
-        Tue, 22 Dec 2026 08:05:17 -0800 (PST)
-Received: from [127.0.0.1] ([4.242.45.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm11080524a91.0.2026.12.22.08.05.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:05:17 -0800 (PST)
-Message-Id: <747b5141e4b01052998136faab5024ab559264ee.1797955513.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2385.v2.git.1797955513.gitgitgadget@gmail.com>
-References: <pull.2385.git.1797876574.gitgitgadget@gmail.com>
-	<pull.2385.v2.git.1797955513.gitgitgadget@gmail.com>
-From: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 16:05:13 +0000
-Subject: [PATCH v2 2/2] http: add http.maxTotalRetryTime config option
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cR9mVeSl
+DKIM2-Signature:  i=1; m=1; t=1797955831;
+ mf=PEpvaGFubmVzLlNjaGluZGVsaW5AZ214LmRlPg==;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:iag2DIl63FGHp44JjhS0LPZRGiA5
+   Gtxj7AkBO1390BxoIbbENi4YPR7VhBf/as+J07C1x85qWll2GqKOw5/DhP0mp/YxaYgEU5auwKx
+   LcUhrG0MlyuCteAXw+0oc3oB8uveYzbuVV/gZYtbFGHrO8JHSufZ+spTVqAXxRF/vniTTiFKiZJ
+   ysCqSqWA+XfURD1gNldeOVgYaUENYJp9ARbU/HQpL+zBYsz4Dm228is0kdFBE6rVJZ7L50sZzh5
+   +aJ7rFYztvlGbKML6RaFLlwWZAG1hhbhmfGGlLv2Y5NR+3uiEZpJXM7syksKIJ+UA3HHDayaz48
+   edViYq7OUKQZBA==;
+Message-Instance:  m=1;
+ h=sha256:
+   stryyNiOSD6uJcypVn91zDjTWz9dYdke5Y/Lt/apa5I=:
+   4hSdJ/pTKGt7kWR+GlvjSZrUr4OxtUyEyXO/BmZxvcA=,
+  sha512:
+   5Jg8pXt9rbd6V94e2AKIyo5mGx6RdzQQ+naCqVrfX41I+05o9TyDzHXeTDXOP8sPK9zsOBVN2R+Igk0VNevEXQ==:
+   rEpLYSm0Wn0TsD7DhA9SXt32+A5cqyxjCTh+tDAk+jLDdXqQtGyatQN16uCIJRJBFo1em3BXKNEYETsx+lgHnQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797955831; x=1798560631;
+	i=johannes.schindelin@gmx.de;
+	bh=4hSdJ/pTKGt7kWR+GlvjSZrUr4OxtUyEyXO/BmZxvcA=;
+	h=X-UI-Sender-Class:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=cR9mVeSlTAB+xP6pYFXD3G4z5gwUAzkqaZ/SQBKVZ8bS3PEsNiVpoY8zxkLf1paA
+	 W3ibshOFjB3gs0AJN772vF3tF+9clQ/hBZyWtj9C9CyCheI94/7k6Pl6m0fruOKWh
+	 rP0HgpeSy4ScaiJXLc8So0yaHUxBUQvKUPlqrekY68Ei5BbyEYaNWwGK9vD2zkgsz
+	 fqI3xux9OAUbZ/bHqCIa41D1n9WqeAVtRK4zngcZCVky+t1MuNOeSALXyeYTh7AHd
+	 Ql1NIQ2uNRisBWlIA7ZGdZlikaRwLQAuflUvaDHjLFI1t50HCIXGklAA58rvjFZD5
+	 PlPNdIPxyKQ4blv1KQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MbAci-1yCuI32xRY-00mKHU; Tue, 22
+ Dec 2026 17:10:31 +0100
+Date: Tue, 22 Dec 2026 17:10:29 +0100 (CET)
+From: Johannes Schindelin <Johannes.Schindelin@gmx.de>
+To: git@vger.kernel.org
+cc: git-packagers@googlegroups.com
+Subject: Where's Git for Windows v2.98.0?
+Message-ID: <c640b5c2-11a8-5e56-d8eb-e1eb4b46213c@gmx.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,462 +83,120 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Vaidas Pilkauskas <vaidas.pilkauskas@shopify.com>,
-    "brian m. carlson" <sandals@crustytoothpaste.net>,
-    Patrick Steinhardt <ps@pks.im>,
-    Ravi Mistry <rmistry@google.com>,
-    Ravi Mistry <rmistry@google.com>
+Content-Type: text/plain; charset=us-ascii
+X-Provags-ID: V03:K1:fqc9fKTGeCDdoqo3E1OwivpU4U+8Z3h+CmJILq40F87Ta/+X+aS
+ xVP00tQetey60ZzWpTCOvbSGjVkC4WD8+d4gqv/JjqWogH/nZl55LmmTCNthyIsQqGmC3eH
+ nOSWCOBitX35km/ArnLvLo0h4+KPoJxXFBqH9S1ffIeegPZsKQgdHioch5E8A845iQ3Yf16
+ ecUkJ47ehnVUPfY9ghlEQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:t6pzzDA60A8=;0pITdDGraybgnaIw4wWeFuJqhS+
+ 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
+ tjh6ojfgQ==
 
-From: Ravi Mistry <rmistry@google.com>
+Hi team,
 
-http.maxRetryTime caps only the delay before a single retry, not time
-spent waiting on a slow failed attempt or across multiple retries. When
-a request stalls before returning 502 or 504, retrying it can multiply
-the wait even when http.maxRetryTime is small.
+Git for Windows v2.98.0 has a large delta vs the previous release. I need
+time to validate the final release candidate adequately with all these
+changes prior to releasing. Hence I am delaying the release until next
+year to avoid a scramble when most Git for Windows maintainers (including
+myself) are on holiday break.
 
-Add http.maxTotalRetryTime (and GIT_HTTP_MAX_TOTAL_RETRY_TIME),
-defaulting to 0 (unlimited), to bound total elapsed time spent retrying
-a single HTTP request from the start of the initial attempt (excluding
-initial reactive 401 authentication). Before each retry, compare elapsed
-time plus the planned delay against the budget; if exceeded, fail
-immediately rather than clamping backoff, log
-"exceeds-max-total-retry-time" under "http/429-error", and stop retrying
-without aborting in-flight requests.
-
-Document the option in Documentation/config/http.adoc and add tests in
-t5584 (with a delayed-response helper in http-429.sh and FollowSymlinks
-for http-429.sh in apache.conf to test /auth/).
-
-Signed-off-by: Ravi Mistry <rmistry@google.com>
----
- Documentation/config/http.adoc |  29 ++++++--
- http.c                         |  42 ++++++++++-
- http.h                         |   9 ++-
- remote-curl.c                  |  20 ++++-
- t/lib-httpd/apache.conf        |   2 +-
- t/lib-httpd/http-429.sh        |   4 +
- t/t5584-http-429-retry.sh      | 130 +++++++++++++++++++++++++++++++++
- 7 files changed, 217 insertions(+), 19 deletions(-)
-
-diff --git a/Documentation/config/http.adoc b/Documentation/config/http.adoc
-index 9c8828afed..ba657ac136 100644
---- a/Documentation/config/http.adoc
-+++ b/Documentation/config/http.adoc
-@@ -354,8 +354,8 @@ http.retryAfter::
- 	`Retry-After` headers are ignored and `http.retryAfter` is always
- 	used. Can be overridden by the
- 	`GIT_HTTP_RETRY_AFTER` environment variable.
--	See also `http.maxRetries`, `http.maxRetryTime`, and
--	`http.retryStatusCodes`.
-+	See also `http.maxRetries`, `http.maxRetryTime`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
- 
- http.maxRetries::
- 	Maximum number of times to retry after receiving a retryable HTTP
-@@ -365,8 +365,8 @@ http.maxRetries::
- 	read-only smart-HTTP POST requests (`git-upload-pack` and
- 	`git-upload-archive`). Set to 0 (the default) to disable retries.
- 	Can be overridden by the `GIT_HTTP_MAX_RETRIES` environment variable.
--	See also `http.retryAfter`, `http.maxRetryTime`, and
--	`http.retryStatusCodes`.
-+	See also `http.retryAfter`, `http.maxRetryTime`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
- 
- http.maxRetryTime::
- 	Maximum time in seconds to wait for a single retry attempt when
-@@ -380,8 +380,21 @@ http.maxRetryTime::
- 	capped at this maximum rather than causing an immediate failure.
- 	Default is 300 seconds (5 minutes).
- 	Can be overridden by the `GIT_HTTP_MAX_RETRY_TIME` environment
--	variable. See also `http.retryAfter`, `http.maxRetries`, and
--	`http.retryStatusCodes`.
-+	variable. See also `http.retryAfter`, `http.maxRetries`,
-+	`http.maxTotalRetryTime`, and `http.retryStatusCodes`.
-+
-+http.maxTotalRetryTime::
-+	Maximum total time in seconds to spend retrying a single HTTP request,
-+	measured from the start of the initial attempt (excluding initial
-+	authentication), before giving up on a retryable HTTP status code.
-+	Before each retry, Git checks the elapsed time since the first attempt
-+	began plus the planned delay; if that sum exceeds this limit, Git fails
-+	immediately without retrying. This does not abort an attempt that is
-+	already in flight. Set to 0 or a negative value (the default is 0) to
-+	disable this limit.
-+	Can be overridden by the `GIT_HTTP_MAX_TOTAL_RETRY_TIME` environment
-+	variable. See also `http.retryAfter`, `http.maxRetries`,
-+	`http.maxRetryTime`, and `http.retryStatusCodes`.
- 
- http.retryStatusCodes::
- 	Comma- or whitespace-separated list of HTTP status codes (in the
-@@ -393,8 +406,8 @@ http.retryStatusCodes::
- 	does not restore the default. HTTP 401 and 404 are handled
- 	separately (as authentication and "not found" responses), so
- 	listing them has no effect.
--	See also `http.maxRetries`, `http.retryAfter`, and
--	`http.maxRetryTime`.
-+	See also `http.maxRetries`, `http.retryAfter`,
-+	`http.maxRetryTime`, and `http.maxTotalRetryTime`.
- +
- Service providers are expected to return HTTP 429 when rate-limiting or
- overloaded. Configuring additional status codes (for example,
-diff --git a/http.c b/http.c
-index 2991d629a9..2d38683e2e 100644
---- a/http.c
-+++ b/http.c
-@@ -156,6 +156,7 @@ static int http_schannel_check_revoke = 1;
- static long http_retry_after = 10;
- static long http_max_retries = 0;
- static long http_max_retry_time = 300;
-+static long http_max_total_retry_time;
- static char *http_retry_status_codes;
- 
- /*
-@@ -648,6 +649,12 @@ static int http_options(const char *var, const char *value,
- 		return 0;
- 	}
- 
-+	if (!strcmp("http.maxtotalretrytime", var)) {
-+		http_max_total_retry_time =
-+			git_config_int(var, value, ctx->kvi);
-+		return 0;
-+	}
-+
- 	if (!strcmp("http.retrystatuscodes", var)) {
- 		FREE_AND_NULL(http_retry_status_codes);
- 		return git_config_string(&http_retry_status_codes, var, value);
-@@ -1564,6 +1571,8 @@ void http_init(struct remote *remote, const char *url, int proactive_auth)
- 	set_long_from_env(&http_retry_after, "GIT_HTTP_RETRY_AFTER");
- 	set_long_from_env(&http_max_retries, "GIT_HTTP_MAX_RETRIES");
- 	set_long_from_env(&http_max_retry_time, "GIT_HTTP_MAX_RETRY_TIME");
-+	set_long_from_env(&http_max_total_retry_time,
-+			  "GIT_HTTP_MAX_TOTAL_RETRY_TIME");
- 	set_from_env(&http_retry_status_codes, "GIT_HTTP_RETRY_STATUS_CODES");
- 
- 	curl_default = get_curl_handle();
-@@ -2522,7 +2531,8 @@ static long handle_rate_limit_retry(long slot_retry_after, size_t attempt)
- 	}
- }
- 
--int http_retry_wait(long http_code, long slot_retry_after, size_t attempt)
-+int http_retry_wait(long http_code, long slot_retry_after, size_t attempt,
-+		    uint64_t start_ns)
- {
- 	long retry_delay;
- 
-@@ -2536,6 +2546,26 @@ int http_retry_wait(long http_code, long slot_retry_after, size_t attempt)
- 	retry_delay = handle_rate_limit_retry(slot_retry_after, attempt);
- 	if (retry_delay < 0)
- 		return -1;
-+	if (http_max_total_retry_time > 0) {
-+		uint64_t now = getnanotime();
-+		uint64_t elapsed_ns = now > start_ns ? now - start_ns : 0;
-+		/* Round up so fractional seconds count against the budget. */
-+		uint64_t elapsed_sec = elapsed_ns / 1000000000ULL +
-+				       !!(elapsed_ns % 1000000000ULL);
-+		uint64_t budget_sec = (uint64_t)http_max_total_retry_time;
-+
-+		if (elapsed_sec > budget_sec ||
-+		    (uint64_t)retry_delay > budget_sec - elapsed_sec) {
-+			error(Q_("retry would exceed http.maxTotalRetryTime (%ld second)",
-+				 "retry would exceed http.maxTotalRetryTime (%ld seconds)",
-+				 http_max_total_retry_time),
-+			      http_max_total_retry_time);
-+			trace2_data_string("http", the_repository,
-+					   "http/429-error",
-+					   "exceeds-max-total-retry-time");
-+			return -1;
-+		}
-+	}
- 	if (retry_delay > 0) {
- 		if (http_code == 429)
- 			warning(_("rate limited, waiting %ld seconds before retry"),
-@@ -2558,6 +2588,7 @@ static int http_request_recoverable(const char *url,
- 	int i = 3;
- 	int ret;
- 	size_t attempt = 0;
-+	uint64_t retry_start;
- 
- 	if (!options)
- 		options = &empty_opts;
-@@ -2565,6 +2596,7 @@ static int http_request_recoverable(const char *url,
- 	if (always_auth_proactively())
- 		credential_fill(the_repository, &http_auth, 1);
- 
-+	retry_start = getnanotime();
- 	ret = http_request(url, result, target, options);
- 
- 	if (ret != HTTP_OK && ret != HTTP_REAUTH && ret != HTTP_RATE_LIMITED)
-@@ -2580,7 +2612,8 @@ static int http_request_recoverable(const char *url,
- 
- 	while ((ret == HTTP_REAUTH && --i) ||
- 	       (ret == HTTP_RATE_LIMITED &&
--		!http_retry_wait(options->http_code, options->retry_after, ++attempt))) {
-+		!http_retry_wait(options->http_code, options->retry_after,
-+				 ++attempt, retry_start))) {
- 		/*
- 		 * The previous request may have put cruft into our output stream; we
- 		 * should clear it out before making our next request.
-@@ -2605,8 +2638,11 @@ static int http_request_recoverable(const char *url,
- 		default:
- 			BUG("Unknown http_request target");
- 		}
--		if (ret == HTTP_REAUTH)
-+		if (ret == HTTP_REAUTH) {
- 			http_reauth_prepare(1);
-+			if (!attempt)
-+				retry_start = getnanotime();
-+		}
- 
- 		ret = http_request(url, result, target, options);
- 	}
-diff --git a/http.h b/http.h
-index ec96b6d2c7..9e64aff802 100644
---- a/http.h
-+++ b/http.h
-@@ -202,10 +202,13 @@ int http_get_file(const char *url, const char *filename,
- 		  struct http_get_options *options);
- 
- /*
-- * Wait before retrying a transient HTTP error (1-based attempt count).
-- * Returns 0 if the caller should retry, or -1 to stop retrying.
-+ * Wait before retrying a transient HTTP error (1-based attempt count),
-+ * given the getnanotime() timestamp (monotonic where supported) when
-+ * the first attempt started. Returns 0 if the caller should retry, or
-+ * -1 to stop retrying.
-  */
--int http_retry_wait(long http_code, long slot_retry_after, size_t attempt);
-+int http_retry_wait(long http_code, long slot_retry_after, size_t attempt,
-+		    uint64_t start_ns);
- 
- int http_fetch_ref(const char *base, struct ref *ref);
- 
-diff --git a/remote-curl.c b/remote-curl.c
-index 7e5917493d..a4908e2c20 100644
---- a/remote-curl.c
-+++ b/remote-curl.c
-@@ -22,6 +22,7 @@
- #include "setup.h"
- #include "protocol.h"
- #include "quote.h"
-+#include "trace.h"
- #include "trace2.h"
- #include "transport.h"
- #include "url.h"
-@@ -924,6 +925,7 @@ static int post_rpc(struct rpc_state *rpc, int stateless_connect, int flush_rece
- 	int needs_100_continue = 0;
- 	int can_retry = can_retry_rpc(rpc);
- 	size_t attempt = 0;
-+	uint64_t retry_start;
- 	struct rpc_in_data rpc_in_data;
- 
- 	/* Try to load the entire request, if we can fit it into the
-@@ -945,15 +947,21 @@ static int post_rpc(struct rpc_state *rpc, int stateless_connect, int flush_rece
- 		}
- 	}
- 
-+	retry_start = getnanotime();
-+
- 	if (large_request) {
- 		do {
- 			err = probe_rpc(rpc, &results);
--			if (err == HTTP_REAUTH)
-+			if (err == HTTP_REAUTH) {
- 				http_reauth_prepare(0);
-+				if (!attempt)
-+					retry_start = getnanotime();
-+			}
- 		} while (err == HTTP_REAUTH ||
- 			 (can_retry && err == HTTP_RATE_LIMITED &&
- 			  !http_retry_wait(results.http_code,
--					   results.retry_after, ++attempt)));
-+					   results.retry_after, ++attempt,
-+					   retry_start)));
- 		if (err != HTTP_OK) {
- 			report_rpc_error(&results);
- 			return -1;
-@@ -1080,9 +1088,13 @@ retry:
- 	if (!large_request && !rpc->any_written &&
- 	    (err == HTTP_REAUTH ||
- 	     (can_retry && err == HTTP_RATE_LIMITED &&
--	      !http_retry_wait(results.http_code, results.retry_after, ++attempt)))) {
--		if (err == HTTP_REAUTH)
-+	      !http_retry_wait(results.http_code, results.retry_after,
-+			       ++attempt, retry_start)))) {
-+		if (err == HTTP_REAUTH) {
- 			http_reauth_prepare(0);
-+			if (!attempt)
-+				retry_start = getnanotime();
-+		}
- 		curl_slist_free_all(headers);
- 		goto retry;
- 	}
-diff --git a/t/lib-httpd/apache.conf b/t/lib-httpd/apache.conf
-index 4149fc1078..9276d31c0b 100644
---- a/t/lib-httpd/apache.conf
-+++ b/t/lib-httpd/apache.conf
-@@ -192,7 +192,7 @@ ScriptAliasMatch /custom_auth/(.*) nph-custom-auth.sh/$1
- 	Options ExecCGI
- </Files>
- <Files http-429.sh>
--	Options ExecCGI
-+	Options ExecCGI FollowSymlinks
- </Files>
- <Files ${GIT_EXEC_PATH}/git-http-backend>
- 	Options ExecCGI
-diff --git a/t/lib-httpd/http-429.sh b/t/lib-httpd/http-429.sh
-index 4e23a0007d..f2834281e7 100644
---- a/t/lib-httpd/http-429.sh
-+++ b/t/lib-httpd/http-429.sh
-@@ -97,6 +97,10 @@ then
- 	cat >/dev/null
- fi
- 
-+case "$test_context" in
-+*-sleep-2*) sleep 2 ;;
-+esac
-+
- # Output HTTP 429 (or configured status) response
- status_line="429 Too Many Requests"
- case "$test_context" in
-diff --git a/t/t5584-http-429-retry.sh b/t/t5584-http-429-retry.sh
-index f934754811..e42c438a4e 100755
---- a/t/t5584-http-429-retry.sh
-+++ b/t/t5584-http-429-retry.sh
-@@ -501,4 +501,134 @@ test_expect_success 'Trace2 logs triggering HTTP status code on retryable respon
- 	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"502\"" trace-code-post.event
- '
- 
-+test_expect_success 'http.maxTotalRetryTime stops when planned delay exceeds budget' '
-+	test_when_finished "rm -f trace-total-delay.event trace-total-hdr.event" &&
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 2 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-delay.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-delay/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-delay.event &&
-+	test_config http.retryAfter 0 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-hdr.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-hdr/5/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-hdr.event
-+'
-+
-+test_expect_success 'http.maxRetryTime check takes precedence over http.maxTotalRetryTime' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 5 &&
-+	test_config http.maxRetryTime 3 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail git ls-remote \
-+		"$HTTPD_URL/http_429/total-precedence/none/repo.git" 2>err &&
-+	test_grep "http.retryAfter exceeds http.maxRetryTime" err &&
-+	test_grep ! "maxTotalRetryTime" err
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime skips retry after slow failed 504 attempt' '
-+	test_when_finished "rm -f trace-total-slow.event slow-codes" &&
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 0 &&
-+	test_config http.retryStatusCodes "429,504" &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-slow.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-sleep-2-status-504/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-slow.event &&
-+	grep "\"key\":\"http/retry-status-code\",\"value\":\"504\"" \
-+		trace-total-slow.event >slow-codes &&
-+	test_line_count = 1 slow-codes
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime enforces cumulative budget across retries' '
-+	test_when_finished "rm -f trace-total-cum.event cum-sleeps" &&
-+	test_config http.maxRetries 3 &&
-+	test_config http.retryAfter 3 &&
-+	test_config http.maxTotalRetryTime 8 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-cum.event" \
-+		git ls-remote "$HTTPD_URL/http_429/total-cum-fail-2/none/repo.git" 2>err &&
-+	grep "\"key\":\"http/retry-sleep-seconds\"" trace-total-cum.event >cum-sleeps &&
-+	test_line_count = 1 cum-sleeps &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (8 seconds)" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-cum.event
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime zero or negative disables total time limit' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 1 &&
-+	test_config http.maxTotalRetryTime 0 &&
-+	git ls-remote "$HTTPD_URL/http_429/total-zero/none/repo.git" >output 2>err &&
-+	test_grep "refs/heads/" output &&
-+	test_config http.maxTotalRetryTime -1 &&
-+	git ls-remote "$HTTPD_URL/http_429/total-neg/none/repo.git" >output 2>err &&
-+	test_grep "refs/heads/" output
-+'
-+
-+test_expect_success 'GIT_HTTP_MAX_TOTAL_RETRY_TIME and urlmatch override config' '
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 2 &&
-+	test_config http.maxTotalRetryTime 100 &&
-+	test_must_fail env GIT_HTTP_MAX_TOTAL_RETRY_TIME=1 \
-+		git ls-remote "$HTTPD_URL/http_429/total-env/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_config "http.$HTTPD_URL.maxTotalRetryTime" 1 &&
-+	test_must_fail git ls-remote \
-+		"$HTTPD_URL/http_429/total-urlmatch/none/repo.git" 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err
-+'
-+
-+test_expect_success 'http.maxTotalRetryTime excludes initial 401 credential lookup' '
-+	test_when_finished "rm -f slow-askpass trace-reauth-total.event" &&
-+	write_script slow-askpass <<-\EOF &&
-+	case "$1" in
-+	*Username*)
-+		echo user@host
-+		;;
-+	*Password*)
-+		sleep 2
-+		echo pass@host
-+		;;
-+	esac
-+	EOF
-+	test_config http.maxRetries 2 &&
-+	test_config http.retryAfter 0 &&
-+	test_config http.maxTotalRetryTime 1 &&
-+	env GIT_ASKPASS="$(pwd)/slow-askpass" \
-+		GIT_TRACE2_EVENT="$(pwd)/trace-reauth-total.event" \
-+		git ls-remote "$HTTPD_URL/auth/http_429/reauth-total/none/repo.git" \
-+		>output 2>err &&
-+	test_grep "refs/heads/" output &&
-+	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"429\"" \
-+		trace-reauth-total.event
-+'
-+
-+test_expect_success 'Protocol v2 POST /git-upload-pack honors http.maxTotalRetryTime' '
-+	test_when_finished "rm -rf clone-total-post trace-total-post.event post-slow-codes" &&
-+	test_config_global protocol.version 2 &&
-+	test_config_global http.maxRetries 2 &&
-+	test_config_global http.retryAfter 0 &&
-+	test_config_global http.retryStatusCodes "429,504" &&
-+	test_config_global http.maxTotalRetryTime 1 &&
-+	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-total-post.event" \
-+		git clone "$HTTPD_URL/http_429/total-post-only-sleep-2-status-504/none/repo.git" \
-+			clone-total-post 2>err &&
-+	test_grep "retry would exceed http.maxTotalRetryTime (1 second)" err &&
-+	test_grep "RPC failed; HTTP 504" err &&
-+	test_grep ! -i "waiting.*retry" err &&
-+	test_grep "\"key\":\"http/429-error\",\"value\":\"exceeds-max-total-retry-time\"" \
-+		trace-total-post.event &&
-+	grep "\"key\":\"http/retry-status-code\",\"value\":\"504\"" \
-+		trace-total-post.event >post-slow-codes &&
-+	test_line_count = 1 post-slow-codes
-+'
-+
- test_done
--- 
-gitgitgadget
+Happy Holidays!
+Johannes
