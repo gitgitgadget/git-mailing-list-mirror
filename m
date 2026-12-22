@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955516;
-	b=Q9eG8pghKsDrGN3chxJ/CsGrH/0CUu+UiV5OqM9OSoO27SLhz7XuhvYPZ3qRL5TrFVXO
-	 heIVBZ3LaMU6jzQXcZ566fpsAHkNmMfNZ8o0jIafg1MPYWACUETr0T7kV+DJYYgcqQcpR
-	 TzxdYkdSO1irKqAhvSxha+xpCGe4uxYI+S3FyXMtT+fkcr/OyPERi3roAFDefL1ui+AL9
-	 Vd4yRcMWFzo6HcEdEnOWLYUM6qa3kmgwjwyC2SK7z/yLEgbtEJxPJEVdMnP0VdNeOWfF1
-	 ytH9aEvZNBXBYK2327+b8dwiLcScB9+OnV3KqcADZHtQy5qkPDfVnGTFn9uAgc+qzXQ==
+	t=1797955517;
+	b=abo/YXg9DvjTQMjZRE86BO5LAgivUoGE/u/okbtJ2AquNiqFVvkip96ZTAcw/IETTqBA
+	 FhWWp5da0QCQVsa3blbCHua41Xfnt0Ep1Zf5obFpZ535autciDyYmDRR7QUiArz4qmapR
+	 MB4X9wt8gbkPadVpKbhQP8biHV3u04y18h+KmIUdVh+qn3SbSLBiyCE1Q6XH3FpDGKeHV
+	 Z8T8bFyBsnhC23Pgn4Ww8lZ81/hKkWRyxcx56tfyCdYTlTBmT434UProzINkr7DQPAZoe
+	 edmaSONxencYakSIN+TwYiFNyZTlHy3CplGCqNLTKYsedb5rgZ59Kw4J7IPXqjb69Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955517;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=rhzpjp+6GoNIL3UYSYq/9uREDo49NXO42VO0TKDiEww=;
-	b=qVscDJBJA0HZae7a0/YU0bNIxdH+nJVn5Zl0F9IP/KqeOFpAojFlevOnwK5XKjfMRo7T
-	 7oVytfD47nNjPoaFhMq66dmdXPsjx279u56aDpFVj5cB7c1K9AfxkDKqmd49aPZsw7khq
-	 snybQvq1hQnQqyR7qCnsKtiC0bzcReXlAwz5TlawpLsyr2yj+cRwq5TCC/BLh022cyKfw
-	 oHyRtz0B+3ivpS7he5Rjzlj2zyrBoi2L6VnDJvEhluLQ7XggbX5wzQ27cM/V8lBs/DRu+
-	 TOq1gX0gWcdkKAfitvbDAuONppESru9C60ZF4QlrDumYwONQ0gp38BoofB7pSkyGnAQ==
+	bh=dZlJvVctBdA1SpA8inBfRy46PBMkcodoKSHbpXhXjUc=;
+	b=C1a1Ql8KFxO9WlGeENOtxOhmoV4XvX4O61FEmIQHPD0eSIuTffoQ9az08kDkv7ocmSI9
+	 3UIWnnQmaDn6IrJgYBMiw8pVfRktgZTb5hsa06e/x9JWLAyCfZKuT3n4JqpDVZ0CEhrjB
+	 ov9YmDlP1f5hMluNGxpdkX4t9QkDeFNF81EIjmV7ghjwME9otQGOSXAKnQn3d+2iR7LVV
+	 Ra6Y+gpCZcoIT/9J5Ss3PLI1xYQmvghEwakMvf5FKU5JEU4BGokTfa2kU2offmCcYDjOI
+	 mvappDuknpLeA19x+Sp/n8EsYicIrFmxEWA2WHMFmt+4wsey33g5p17eawO/fd2CGeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tj9XOKZs;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFKW3uWb;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA88606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA88606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FE5606A33A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 16:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88FE5606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tj9XOKZs
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b931543721so541870a91.3
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 08:05:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFKW3uWb
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so500737a12.3
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 08:05:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955516; x=1798560316; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797955517; x=1798560317; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=rhzpjp+6GoNIL3UYSYq/9uREDo49NXO42VO0TKDiEww=;
-        b=tj9XOKZsHjUn811aQJG6lSCJO5eKsZ7LSDDI9hvCcynzSomsULFxTxz6zzJXq64FMp
-         8CsLr7WwimXubGz5iUBuLZAwURUYrguqZj02X9A72Wxi2gMuY0CY7ZmARpjHdkNatmXN
-         aFjlsE6cBub2ufAbIjc9UFxD4Y189gsd+hEplgJtyWwBbVWlrMLMn8bFr0zXmS9y3PZO
-         PmTViKlk4haJqwFEHKrFhVuFNmCF4liMTj79xsEcj53fwwqj5UHbRbLTwrQi+fqrOYZ6
-         WB/ykq10Of4kWlM+35sX71UO3aIyVhVyODE5CYPaC80g4yDbXOhnWjUTahvCaY6kkBST
-         866w==
+        bh=dZlJvVctBdA1SpA8inBfRy46PBMkcodoKSHbpXhXjUc=;
+        b=FFKW3uWbHoxlhzMeikUcS/SmjO5rLOOaxucC+S2e1WqKyWIbu1Yg8rg2ZqIfkegLHq
+         J/fpl71o84KbiwlWwTXmogTavDATKPk3l7xz+rzv66iGlAZZBm7z1pAupBbdKSzl9Dh7
+         MLfsVWaP3qbn1Fizuprv+wzyM91U0lBYZ2r8eP36MK1hQF+Op5TIGl/hPlZp3a6ewebn
+         7akLXeDwIWtDQOsprRFdcYlMlhyIpucUzGU5clqr7lxO6uAZTgX+On0xoahCfSSXwQCp
+         Cw0yUGLgsgyaYWGRl7QN/kCXVJIWIgq4BfNMMjp3/8KLHjcrZQLkk1KAlzyHvBo8JugI
+         /clQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955516; x=1798560316;
+        d=1e100.net; s=20260707; t=1797955517; x=1798560317;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rhzpjp+6GoNIL3UYSYq/9uREDo49NXO42VO0TKDiEww=;
-        b=yG/c10e1MjEXYo/mOZIQDIi+a8I4Buw4M4oPjhdjTdu4hyXIu0uH5nn5+oyAm5dFzy
-         8jsWzywkWqpLNkNKduXDALnt/bTDBQyFW3nfsQ5WF3yE6FjHfvmfVJOiTwyZlM5qFoMm
-         akA95nXviea0YlDFJ8HZH7SnJXIT1rSdPdTEi44Q15tB9+DHX+Qc/wcF4jwx5/pQ1BYm
-         5716iVfftrdcDbOxbO1DDz2InCfcrz8twlp7W9/n6vcj/hPPh0tFhvL4jW8NVQYzxiSt
-         /Ew8oHiVAjrgEol70zSYU8uClP9NQFjfdkWU4KkU0HL1bgfLRjxRibsG5bd93hGGPjjq
-         o0Ug==
-X-Gm-Message-State: AB4q+uHED8bGsuRZllkPquFKEe4KCTPiS1LEn0qcxn8mGCQ6CHt1TDh+
-	ki4xSztvoDDC/4PVrRaIJt0S8+weEv5C1WAjYpHDC9usNGqRWJOcp5hNfy+6Cw==
-X-Gm-Gg: AZFdTZdJqSjE/TcxDguVHe9Z2D34bcUqa19pHrFkGKGgFsyYiiRo5C6BPoyV8z6v1hD
-	HEt1r2w/z0EnCcJ7hHmwTM0RH6PSaxF8Bob1qIQhxTUDuJOXpqGAYMat8VVGtJp6EyKTr/QjrZ9
-	A8ziYFm3Vj3pd/uhQfaslTYjAk9V+nD2Jk0yblBh47wGVplSVzQ4lZ9Qi7Uk28zWi8RJHRR8jMa
-	z8PeBzCZ+aAGEgurQMSRRkSuwkbxNuBJcYYRLk5odP1jk+1PgN5BjZBC/JrKmOgaucqaIRNpEEP
-	DtUyVQY26Um8+0oSdvm3+rBmNA/Y7/2E/z6HgiMZI52STEVKgOw/GSV6JRT7Uz+xZqClYDiJDqU
-	jA26mGoFASNpdz8VrQtUaXe8APbkLjXsprMU3TIPVKbK965sZX+TEW7DJVgzPkji71QxG+oyRbk
-	axTnvq9mCWGDvnxq4izTV1Q/FJbXF3BHMaeDO7CDahmNUu205MGz9b65qslzjfPrwVZXnDV9ts7
-	vgyM5KHAE79hd6xmBTIYr6dYnL8CLk4+PeXQgfgxXj2SbNbOs/39YiKSy/6tilI03FyLyhVh8AT
-	qcRbhNzzg+t5MByir/N39B4i85LcidQqkV47l4S/likpAqwC6IjVVKRG7pI2XYiC0NIxRvIc
-X-Received: by 2002:a17:90b:1a88:b0:3b9:31c9:2505 with SMTP id 98e67ed59e1d1-3bbbadf5e43mr2543048a91.0.1797955515500;
-        Tue, 22 Dec 2026 08:05:15 -0800 (PST)
+        bh=dZlJvVctBdA1SpA8inBfRy46PBMkcodoKSHbpXhXjUc=;
+        b=mJcXgtZOHSEpRkr4UA2X2htvLyQVKgrHHlcrd6ZCJp3PHJoBpA1sZZ0Ddk36WE0q7S
+         kPfCFASlohk7B29iTonYQABbFmyD/sSJlAo/zO/tew1hRKFSxgXwkzllKORL4IGLcu8b
+         3EXDP3uQNCHxqrYFyDarWWevcUePRosSKHq5mJhFWmClkUeaPrHvrmjHyiLx2ad8YOei
+         0n5d4ialTlDROWYkf/6ehzkkhplmoYe4fBFVVTvu0HGu1Pi2kB++HXKlJccDgMz4B3z6
+         sutBDPndDkZt93wiaOLY9wciKdVZ9VSJ5dEQv3QP2lW5kv00uOWy6HadFSSSWWqAaVz7
+         nLIw==
+X-Gm-Message-State: AB4q+uH3B5kGqzEwgm3un0dtbidsJoaNI80Vsf7V5BDa9po5OSGeKfhB
+	S5lf+kcf8Sfn1D+8kD5MHfwJgTUuB0HwwL1+i1syAljbRv77snVu8zA9MVjqLHWl
+X-Gm-Gg: AZFdTZf8hWqECufTef5xHgsBSqeQApdjtpeFORaqnwgTCFF0F5Nnvh2E39YR9yg17uI
+	zsWYmzdh9aheYyokH7HSTDgEzqVt1IdlPNACy1bbyjbt7/xHFE4BEcNGL+KujIEXQOfm302led6
+	2PibKgF+tkjIdx7KrTA50g/XeGn2rFPlzHQH/snOT6DbfV9S8nIGjTdU00Z/vwvg5iisVwid80/
+	Xrjitcc4LgqcZfLg7pEq6G6F2N2upSAMInVj2zarqmLwG4DBpcayhybfuFT/PtoBjNdp6YqJNj4
+	1yzX8EGgSiFeqFCDxiz/yreFwaqNhL9gbSk5cyDhS/cEWnFDlwY6R273K6/A6gNuhFIerw1v3Vc
+	3ZDNMmMjGzp+Yblq9IbRxV/eJuTEGGqY+RW6PvEesvGd2y9nHUHYi2gpZ2MZQvcn5MkfqrOKvMm
+	EBWjb2ln2QYgIT+2RBqkU2ndIFUHCsAA3zFRO0xd2aY1qZ0vNC84Rad4Zdf7AX8K187Fbb26zK3
+	1ToCLEtAavySfwQXt9MUbgogdeD9iHJzfV7Y3MAJeiTMBrzERHIXDvaXmcB+k4gTwbPZCUAQ9rg
+	ttAJHmHkvybsTgkFoVSUx0eE52euEe7qgAtwtCh4+g/qwH/9DkE=
+X-Received: by 2002:a05:6a21:2c17:b0:42d:5e45:b2c4 with SMTP id adf61e73a8af0-430ddd088b9mr2395485637.66.1797955516621;
+        Tue, 22 Dec 2026 08:05:16 -0800 (PST)
 Received: from [127.0.0.1] ([4.242.45.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd248besm17294181a91.2.2026.12.22.08.05.14
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d129e96sm9150188a12.6.2026.12.22.08.05.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:05:14 -0800 (PST)
-Message-Id: <pull.2385.v2.git.1797955513.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2385.git.1797876574.gitgitgadget@gmail.com>
+        Tue, 22 Dec 2026 08:05:16 -0800 (PST)
+Message-Id: <52f6e96af83902683f0bd2845426a3c74ddebad6.1797955513.git.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2385.v2.git.1797955513.gitgitgadget@gmail.com>
 References: <pull.2385.git.1797876574.gitgitgadget@gmail.com>
+	<pull.2385.v2.git.1797955513.gitgitgadget@gmail.com>
 From: "Ravi Mistry via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 16:05:11 +0000
-Subject: [PATCH v2 0/2] http: log retry status code and add http.maxTotalRetryTime
+Date: Tue, 22 Dec 2026 16:05:12 +0000
+Subject: [PATCH v2 1/2] http: log retryable HTTP status code in trace2
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -100,80 +101,72 @@ To: git@vger.kernel.org
 Cc: Vaidas Pilkauskas <vaidas.pilkauskas@shopify.com>,
     "brian m. carlson" <sandals@crustytoothpaste.net>,
     Patrick Steinhardt <ps@pks.im>,
+    Ravi Mistry <rmistry@google.com>,
     Ravi Mistry <rmistry@google.com>
 
-This follow-up to 18369fe38b (Merge branch 'rm/http-retry-improvements',
-2026-12-06) addresses two remaining gaps when retrying HTTP status codes
-such as 429, 502, and 504:
+From: Ravi Mistry <rmistry@google.com>
 
- 1. Once http.retryStatusCodes enables more than 429, trace2 events no
-    longer show which status code triggered a retry.
- 2. http.maxRetryTime caps only the delay before an individual retry, so a
-    slow request that stalls before returning 502 or 504 can still be
-    retried and multiply the overall wait.
+When handling a retryable HTTP response, handle_curl_result() logs
+"http/429-retry-after" and returns HTTP_RATE_LIMITED, so the trace2
+event stream does not record which status code triggered the retry
+once multiple codes are configured via http.retryStatusCodes.
 
-Patches:
+Log "http/retry-status-code" alongside "http/429-retry-after" so trace2
+consumers can distinguish 429 from configured 5xx responses, including
+when http.maxRetries is 0, and cover it in t5584.
 
- * Patch 1/2 logs the triggering HTTP status code in trace2
-   ("http/retry-status-code") alongside "http/429-retry-after" so trace2
-   consumers can distinguish 429 from configured 5xx responses.
- * Patch 2/2 adds http.maxTotalRetryTime (and
-   GIT_HTTP_MAX_TOTAL_RETRY_TIME), defaulting to 0 (unlimited), to bound the
-   total elapsed time spent retrying a single HTTP request. Before each
-   retry, Git checks elapsed time plus the planned delay and fails
-   immediately if it exceeds the budget, without aborting an in-flight
-   request.
+Signed-off-by: Ravi Mistry <rmistry@google.com>
+---
+ http.c                    |  3 +++
+ t/t5584-http-429-retry.sh | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-Changes since v1:
-
- * Patch 1/2: Unchanged from v1.
- * Patch 2/2: Added a parenthetical note to http.maxTotalRetryTime in
-   Documentation/config/http.adoc clarifying that initial authentication is
-   excluded from the timer.
-
-Ravi Mistry (2):
-  http: log retryable HTTP status code in trace2
-  http: add http.maxTotalRetryTime config option
-
- Documentation/config/http.adoc |  29 +++++--
- http.c                         |  45 +++++++++-
- http.h                         |   9 +-
- remote-curl.c                  |  20 ++++-
- t/lib-httpd/apache.conf        |   2 +-
- t/lib-httpd/http-429.sh        |   4 +
- t/t5584-http-429-retry.sh      | 153 +++++++++++++++++++++++++++++++++
- 7 files changed, 243 insertions(+), 19 deletions(-)
-
-
-base-commit: 853bdae27a93482a3a1a93da3d4aff6e287877b3
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2385%2Frmistry%2Fhttp-retry-deadline-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2385/rmistry/http-retry-deadline-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2385
-
-Range-diff vs v1:
-
- 1:  52f6e96af8 = 1:  52f6e96af8 http: log retryable HTTP status code in trace2
- 2:  2070c150af ! 2:  747b5141e4 http: add http.maxTotalRetryTime config option
-     @@ Documentation/config/http.adoc: http.maxRetryTime::
-      +
-      +http.maxTotalRetryTime::
-      +	Maximum total time in seconds to spend retrying a single HTTP request,
-     -+	measured from the start of the initial attempt, before giving up on a
-     -+	retryable HTTP status code. Before each retry, Git checks the elapsed
-     -+	time since the first attempt began plus the planned delay; if that sum
-     -+	exceeds this limit, Git fails immediately without retrying. This does
-     -+	not abort an attempt that is already in flight. Set to 0 or a negative
-     -+	value (the default is 0) to disable this limit.
-     ++	measured from the start of the initial attempt (excluding initial
-     ++	authentication), before giving up on a retryable HTTP status code.
-     ++	Before each retry, Git checks the elapsed time since the first attempt
-     ++	began plus the planned delay; if that sum exceeds this limit, Git fails
-     ++	immediately without retrying. This does not abort an attempt that is
-     ++	already in flight. Set to 0 or a negative value (the default is 0) to
-     ++	disable this limit.
-      +	Can be overridden by the `GIT_HTTP_MAX_TOTAL_RETRY_TIME` environment
-      +	variable. See also `http.retryAfter`, `http.maxRetries`,
-      +	`http.maxRetryTime`, and `http.retryStatusCodes`.
-
+diff --git a/http.c b/http.c
+index 7839234b30..2991d629a9 100644
+--- a/http.c
++++ b/http.c
+@@ -2052,6 +2052,9 @@ static int handle_curl_result(struct slot_results *results)
+ 	} else if (is_retryable_http_code(results->http_code)) {
+ 		trace2_data_intmax("http", the_repository, "http/429-retry-after",
+ 			results->retry_after);
++		trace2_data_intmax("http", the_repository,
++				   "http/retry-status-code",
++				   results->http_code);
+ 		return HTTP_RATE_LIMITED;
+ 	} else {
+ 		if (results->http_connectcode == 407)
+diff --git a/t/t5584-http-429-retry.sh b/t/t5584-http-429-retry.sh
+index 8fc44ad11f..f934754811 100755
+--- a/t/t5584-http-429-retry.sh
++++ b/t/t5584-http-429-retry.sh
+@@ -478,4 +478,27 @@ test_expect_success 'POST /git-receive-pack (git push) is not retried on 429 or
+ 	test_grep "RPC failed; HTTP 502" err
+ '
+ 
++test_expect_success 'Trace2 logs triggering HTTP status code on retryable responses' '
++	test_when_finished "rm -f trace-code-429.event trace-code-502.event trace-code-post.event" &&
++	test_when_finished "rm -rf clone-trace-502" &&
++	test_config http.maxRetries 0 &&
++	test_must_fail env GIT_TRACE2_EVENT="$(pwd)/trace-code-429.event" \
++		git ls-remote "$HTTPD_URL/http_429/trace-status-429/none/repo.git" 2>err &&
++	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"429\"" trace-code-429.event &&
++	test_config http.maxRetries 2 &&
++	test_config http.retryAfter 0 &&
++	test_config http.retryStatusCodes "429,502" &&
++	GIT_TRACE2_EVENT="$(pwd)/trace-code-502.event" \
++		git ls-remote "$HTTPD_URL/http_429/trace-status-502/none/repo.git" >output 2>err &&
++	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"502\"" trace-code-502.event &&
++	test_config_global protocol.version 2 &&
++	test_config_global http.maxRetries 2 &&
++	test_config_global http.retryAfter 0 &&
++	test_config_global http.retryStatusCodes "429,502" &&
++	GIT_TRACE2_EVENT="$(pwd)/trace-code-post.event" \
++		git clone "$HTTPD_URL/http_429/trace-post-only-status-502/none/repo.git" \
++			clone-trace-502 2>err &&
++	test_grep "\"key\":\"http/retry-status-code\",\"value\":\"502\"" trace-code-post.event
++'
++
+ test_done
 -- 
 gitgitgadget
+
