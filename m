@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963939;
-	b=RwdTVmaXwgluH3JTrzFJdmKt7syGpgvDEpcrflqH0jJVCgAXWsx9PbcheXWeadWjynUG
-	 QTXDX7L6WoULXs+WVaduxnD8Ia5sFepHCDBCtufsFZYUBwpi7bSx7tclXjc6r3XVWjmy3
-	 hcyTxiyob/NYGM3Z2E15THV7/RtObssnLzm7BJWgCe5FkWPdJoYc4SN4pdRpJWt05Dw0/
-	 8oTCj3DiJabaVipgvj/RNOcDvRuq/9JjGnT5W5zBoyZP+5GB2tDailD7APLB5q5WP62+a
-	 3zGJzOEN3FbN2MrnKgE7fFElNiTku4huh6KUZeTClQqivTwve2Et3vLNMP4rP2BwKZg==
+	t=1797963954;
+	b=arrKszAhB/szGx86HSZsXYuIpg0eY5uzbbVk2In7+cx0E1gV5L2ca72A7QvztaVn9sbc
+	 7SaEHmQazm9LKF+7B1lHrjRcWxKMnSbpva/AI6BDYj3VU24/IT8OTKCMpW333wQmstGPr
+	 W0wPqIq1qptTFT/uuKVftUOmdrajuZ1gSxY4u1hjQtwjE4649zw4pyL45Ynx9CX+GF6Do
+	 gYleWGAJps4q8m4+paV4naX0u224iv8kOQvgdxzx6xUjBhjTDD31YZjIGl4WRaugMociF
+	 exBaV2goErfjOcr8xAg3Ij+xpuT1ecO7rrrG0azY4cvg/X9TZzem0zjVN3dNkXWVKFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
 	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
 	 Cc;
-	bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
-	b=z5wR1kwnhu0z1hxe2ZSws+W3x/Sb4pJj7YP3LmWig0k5T2ysbB0SmdYqBxQM0z8esu7+
-	 JNFgoplNjnWX8RvnxCahVk5a3JrT3PQgVqoVfeFe4NSt57IX6hHPfN4GcsvmKUjnPPbHr
-	 gmSEmWeD2/IVp5LIMUPscerAvt8mIT15SCg2Ih9QY7pM5RsrbUecRMVnf/hrPkkAcn7VP
-	 5frfgB5/AIfyByk8wSaYGEeLVz8N++hH+izollTMvtrnmLJTJO3ug4Py8yPyMHMAhiNS5
-	 pqZmP9xnWOlnIpqWYBra+01b3Jne0wxsOSXv/0vsvBl34vwY0ISjnB5E+y8pAU9JEWg==
+	bh=Vb1u5/pjiI7NRQRW+Q1RYKZwRSM5vkyxuuUE+I1m5MY=;
+	b=y7jRXR94RnjnHOct6CjlJSizta+CV71JsnNbLJJAyVp6m2MjjXfmTNJvUwbY+MlCZiNY
+	 jbcUl4QF+Bvxy1i63mq1Qg2KUfIEt7TfpaMVpo5p52paW0av/RUSmAsJiuuwtZyCYmutA
+	 NmCNZk7QVXsvnnZ5rixcyxQ3gP1DvnK1J/DN11le7EWKRIewjgB99Tyw1v4LSQbJJId0r
+	 wADhWAltNgS7oneF1yDdZPwpdy8ipMEOTfamDmsWjVAdQobldnjAIs91HbGhxtVy93UUY
+	 d9X12n4dkUllgRcXY8ZqsCsfXtkySRqJv9hhczm+qTxsRMq9fUDXSV5TONViCi5QS7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9RM+ni3;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuAsdjjX;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DE8606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 18:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DE8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75296606A31A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 18:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75296606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9RM+ni3
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f71bcc2762so6341385ad.3
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:25:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuAsdjjX
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso553412a91.1
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 10:25:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797963939; x=1798568739; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797963954; x=1798568754; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
-        b=x9RM+ni329fhZcRwPPm4CSOn6ZLuH1tJ61LDLCY+JbCY0CLfMK76KdnYN24PHJ+U8o
-         7vJwPpy1+EtiqFCAhIv4yen408QqWFVCurV8ZkRKQA7GeTfXtFvkrgD+J6rY5c2IvLsK
-         lAu58Ge7mrtvlKFa6LsRhB0Q9MwCfbhLwFFMmsIWxImyrdr4PqGaMWCYLltdr8FXPu36
-         cex4X+lPUV9GaclYtCspPSe9lN7LccF427C7iarTtrrAQXoU6sgyTGjeuYtDMXfgmgzX
-         XJ02hm1wpPZCxAfxChIm96noxFpjT5DlBl8k2GueDzz1lhsApXhKueo7YUKI6/iHwLr5
-         Ds4A==
+        bh=Vb1u5/pjiI7NRQRW+Q1RYKZwRSM5vkyxuuUE+I1m5MY=;
+        b=JuAsdjjXvfrN/BGQr9x+aHQA+2TbNg8A0kH5jhmRoLUbt/YveAYZAs1DROZBEFEQQD
+         hG+jEEZ4Sk0R2oApL/SPB+73OoF9Iu2kJ7lWjUAIrQUx4gHh1MnUCxwjnZ1aaZVM/cEO
+         NUqYQkvbvhNmHBtqlWAKGJ2ZdUjoync9DCUaptfkaX4EQMj092C1oG7m1MtAkGiWPKI9
+         JlIFmNSzKie/U+FuD+AEnRes9IZZAWTRtXaGYtNWF+IYXDAbYFirv678msRlhGL+vI0u
+         bLV8yXTs7hb2kPCpKTKz0aODZyrIkVE131u93ZzcZACV/YFluIIQLpQwtE1UXzcHJ6gg
+         bnhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797963939; x=1798568739;
+        d=1e100.net; s=20260707; t=1797963954; x=1798568754;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ROD9iAuhMLYoFbpS0WwE1F4TkWf1OmKUBt/amPukyB8=;
-        b=s/bV1RQJF4gU751DFr30wp1VAGwtYCIHoq9hh6UBvES9+BnMejdCWxyls/JlMIdyfA
-         4+nDBbCFCiK7DHGuR2SDdDT9TaIt7xp3hb+lwgvVyVcJZBTgmeLdWXOguc+t6obX3DXI
-         N0gVIC7KiYY97Bxsp5ktCcbDke9BwWnVI6UzJBExnCiL6TYcxVGUSn73u5B/jcasql3p
-         OQw5hqPJlJn1BNxMvZMAD9xA/AhbFaibZvdzR4Ft3dKj7G8DOQvzPYNfsW04o4pEQS5N
-         lAyPijC/URI2w13RZctpqTSoeFBAz838aAUBfyaLDTrGaXKOAO9QMGAx0MOlnNvPTFUj
-         X7+g==
-X-Gm-Message-State: AB4q+uFAlfVMS5f7tRsQmN2B6C4jsoXJKDNrPrNToB0cpky8tCE+/3K6
-	pSlxUrjyS8rDAocp1Z9hUasMiq0bOo0nl7JCuLFqofoRyFuX0VdpzNDqUIuoxw==
-X-Gm-Gg: AZFdTZfVHKp3e+YprX51s6JpLCOkPI2/9ROacnx3D6+qfYH906kZd5h0ijBgCZzgYOM
-	DzfTo83MZGmGua/qMv0APa84WE2uY+ZanQ7dVpfR0SoGkPqxVuv/L/2DtLQOf+snniUsFsU0/Zi
-	n6rdMoBMm5V4UHoI9aqWbaoNwbCoSHfyjdBjAOfNnZh9d3iHkySDmISmNDadMwdkEYOz2cibXtY
-	SmYTN4xBzEfMeErXC58AsUA4jzW95E4CWrBMin7Lzhc661MdrWF8LGNC1GMtfyWxPtzYUs5hPdX
-	JUJpglGj9RGTC6TzQAxGKJoXLYjKChZBtPSQdx4xI5Mo+4MnKn5EE+4aflb4ZpofRn8xa7PrYEq
-	N15ycNAY4OzvoLB0qLM2DSHlGmzjbp5hxWDsR4T6J5liUraM8LuH7oObFKnww5QpXj8UAtRT8hU
-	YPkb86qGtmxoywR7fSaZOjbeBTXjW+pGA63M/SXIq/b/9BP+nmCtyw6Fi6xxiGAO32wMxvfSxkb
-	0Sg94UxKca4oEjWVgloZwUlmN1XHilyzaMZc8lNw1kYrUeQUsOE8VCK9PYDPHpBFzs79HVQJJkW
-	5pdMNtFfd1Ie9yZRLU4D1gorhEpn3W03/ymW+vQnxaY6Ynu+fu088As=
-X-Received: by 2002:a17:902:f78b:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f7723205edmr26475975ad.24.1797963938659;
-        Tue, 22 Dec 2026 10:25:38 -0800 (PST)
-Received: from [127.0.0.1] ([20.115.213.166])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm71104695ad.46.2026.12.22.10.25.37
+        bh=Vb1u5/pjiI7NRQRW+Q1RYKZwRSM5vkyxuuUE+I1m5MY=;
+        b=dMtUk8AFTNYnECmevpmC+GyHkbwp6LjizCakwh5pHsl5QoEQc3B7b23BQFvOilMeqk
+         nZQzJ+Dmc92tx1KnlcWSDYgf5gI+9as9TmWeMugK23Rx2E+Fpx1A33Xg1He2OADp6/u/
+         zcGB3rAc/6S4uzG1oVajlFI5C7apRqX9TooTNVJ2MOxok+UOM2W0bICupbRZFrGjXo+D
+         B1whOlaG+iPsPZ6tpifH26yJToj4soWTBze3CABdsI/bXBV687s/V+D0Z35W8oSKODmF
+         ZLbdw9X5sfQhE0Mdte+OyAFJH3uUauDWpY9+ZbbLS0b+YFY1aujM+ChxH7TW4Ird7kpP
+         Rq0g==
+X-Gm-Message-State: AB4q+uG/z/kQLh8siVvLy++j3btQjSMNMxvG+ADQ/I6iNVaJ/oi4WrLR
+	aFYPnlNsK7VGjddQdiFoy34QLO28G4LLuwCUdZtOOHG7kfEKUTrciJDDqo69UA==
+X-Gm-Gg: AZFdTZfCFy1+OTJ8skQEZVRgywtizBQTqa2TtznTxhrbSpsGSc6pgSdsnf176DYvQ29
+	wCvdyUCd9q+XfaWzEq/qaCK0b2yI0wk3sY/hU7QvexTjwmgmxoU2pnhJiW6J509+uywRFMW5sht
+	3sFeWazv1McxAYjy397maI5VGx2w1rn4mDLp8U6VgU9tbp4Bg94+PpMmj+RAwpD6ouffQp5RL5Z
+	FXunnsAZ2U16emVdaEZc1b4hgEQAE6CVSQwOPKTOTfcnbwOsgsdXfdMbOhh/5k+BT+ZJpOrGBE+
+	4ogM0kp8Sbroesm1CA4XaK9Qfi7t0mpOcH+Buv2n/0qdJfXH2HP0HoqZKJtoYc3rvPxQVlF3ES0
+	M+cTicX8rYbORmh2vB1V6odvGho73qoOfmO8URFbKNGVD7uRz+aEHgIU/ASxg/rU4XBXUYvYilj
+	3hV+vTy2KfyM1PEUhs6XhbVHzEJg1PZZgPP3lrPXGUlwqeUpqwNmAblAzJ+hOMmBMLpwca6NPgt
+	cVu5d4et0P4xVhBzohUrUdihqJOsjE1va5FnEtL/mdCu6JaaGoSPpyRGY//vpFI7hkxAjg9zIUj
+	BCdtNQfRTOg99CxILOYd0+tMN2C7IkR9x9mW7HDbFmmuLk38ZNSGPg==
+X-Received: by 2002:a17:90b:2812:b0:3b9:7d35:41fc with SMTP id 98e67ed59e1d1-3bbbb4a1e23mr2428740a91.48.1797963953637;
+        Tue, 22 Dec 2026 10:25:53 -0800 (PST)
+Received: from [127.0.0.1] ([52.157.32.204])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm2325444a91.11.2026.12.22.10.25.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:25:38 -0800 (PST)
-Message-Id: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
+        Tue, 22 Dec 2026 10:25:53 -0800 (PST)
+Message-Id: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
 From: "Alexandre Zollinger Chohfi via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 22 Dec 2026 18:25:36 +0000
-Subject: [PATCH] mingw: avoid lstat() after writing checkout files
+Date: Tue, 22 Dec 2026 18:25:52 +0000
+Subject: [PATCH] parallel-checkout: skip lstat() for files in newly created
+ directories
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -94,168 +95,258 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 To: git@vger.kernel.org
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Sixt <j6t@kdbg.org>,
+Cc: Matheus Tavares <matheus.tavb@gmail.com>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
 From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
-Since 34779c535c
-(Windows: Skip fstat/lstat optimization in write_entry(), 2009-04-20),
-Git on Windows calls lstat() after closing each checked-out file instead
-of using the stat data from the open handle. This is because Windows may
-update the file's timestamps when the handle is closed, making an
-earlier fstat() potentially inaccurate.
+Before queuing a file for parallel checkout, checkout_entry_ca() calls
+lstat() to check whether something already exists at that path. During a
+fresh checkout, most directories are created by Git itself, so these
+lookups usually fail. For nodejs/node, this means about 48,000
+unnecessary lookups out of roughly 52,000 files.
 
-That extra lookup adds up during large checkouts, especially on NTFS
-with Defender enabled, where each lstat() costs around 140 microseconds,
-compared to about 20 microseconds on plain NTFS.
+Keep track of directories created during checkout and skip the lookup
+when queuing regular files inside them. Before doing so, verify that the
+directory is still a directory and hasn't been replaced by a symlink.
 
-Windows provides a way to prevent further last-write time updates
-through an open handle. Setting the last-write time to -1 with
-SetFileTime(), as documented by Microsoft for FILE_BASIC_INFORMATION,
-makes the timestamps read from that handle final.
+This is safe because workers already use O_EXCL when creating files. If
+a file exists, whether from another checkout entry or an external
+process, the worker reports a collision. The entry is then retried
+sequentially through the existing code, including its lstat() check.
 
-Use this to read the stat data before closing checkout files, avoiding
-the subsequent lstat(). If freezing the timestamp or reading the stat
-data fails, fall back to the existing lstat() path.
+The optimization only applies to files eligible for parallel checkout.
+Symlinks, submodules, checkout-index --no-create, and checkouts using a
+single worker continue through the original path.
 
-For regular files, Git's Windows fstat() and lstat() return matching
-values for the fields used by the index: size, mode, modification time
-and creation time. This was also verified on 1,080 files ranging from 0
-to 16 MB, with the values matching both immediately after closing and
-several seconds later.
+For a `git worktree add` of nodejs/node, the results were:
 
-For a sequential `git worktree add` of nodejs/node (about 52,000 files),
-the results were:
+- Windows NTFS with Defender, 8 workers: 17.5s to 14.2s (17% faster).
+- Windows NTFS with Defender, 4 workers: 22.3s to 19.6s (14% faster).
+- Windows Dev Drive: within noise.
+- Linux ext4 under WSL2, 8 workers: 1.71s to 1.64s (about 5% faster).
+  With 4 workers: 2.07s to 2.00s (about 3% faster).
 
-- NTFS with Defender: 50.5s to 45.5s (10% faster in the paired run, with
-  improvements ranging from 5% to 10% across runs).
-- Plain NTFS: 22.2s to 22.2s (within noise).
-- Git for Windows with fscache enabled: 46.7s to 43.3s (7% faster, in
-  all 8 paired runs).
-- Combined with the checkout file creation optimization: 50.5s to 44.3s
-  (12% faster).
+On Linux, strace confirmed that the change eliminates 48,063 failed path
+lookups without changing any other system calls. The single-worker
+control showed no performance difference, as expected.
 
-Parallel checkout workers use the same code path and benefit as well.
-
-Add a test that checks out both a small and a large file, then verifies
-that `git diff-files` reports no changes. This guards against recording
-incorrect stat data in the index.
-
-The change is limited to Windows. Linux and macOS keep the existing
-behavior.
+Add a test that creates two colliding entries in a newly created
+directory, with one written sequentially and the other queued for
+parallel checkout. It verifies that the worker detects the collision and
+that the file is eventually written correctly.
 
 Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 ---
-    mingw: avoid lstat() after writing checkout files
+    parallel-checkout: skip lstat() for files in newly created directories
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2393%2Fazchohfi%2Fmingw-fstat-checkout-files-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2393/azchohfi/mingw-fstat-checkout-files-v1
-Pull-Request: https://github.com/gitgitgadget/git/pull/2393
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2391%2Fazchohfi%2Fparallel-checkout-skip-lstat-new-dirs-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2391/azchohfi/parallel-checkout-skip-lstat-new-dirs-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2391
 
- compat/mingw-posix.h            |  7 +++++++
- compat/mingw.c                  | 20 ++++++++++++++++++++
- entry.c                         | 12 +++++++-----
- t/t2006-checkout-index-basic.sh | 14 ++++++++++++++
- 4 files changed, 48 insertions(+), 5 deletions(-)
+ entry.c                                 | 37 ++++++++++++++++++++++++-
+ parallel-checkout.c                     | 28 +++++++++++++++++++
+ parallel-checkout.h                     | 10 +++++++
+ t/t2081-parallel-checkout-collisions.sh | 32 +++++++++++++++++++++
+ 4 files changed, 106 insertions(+), 1 deletion(-)
 
-diff --git a/compat/mingw-posix.h b/compat/mingw-posix.h
-index 2d989fd762..8a69ac742f 100644
---- a/compat/mingw-posix.h
-+++ b/compat/mingw-posix.h
-@@ -374,6 +374,13 @@ struct mingw_stat {
- int mingw_lstat(const char *file_name, struct stat *buf);
- int mingw_stat(const char *file_name, struct stat *buf);
- int mingw_fstat(int fd, struct stat *buf);
-+/*
-+ * Stat a file that this process has just written, such that the result stays
-+ * what lstat() sees after the file is closed. Returns -1 if that cannot be
-+ * promised, and the caller has to lstat() the file after closing it.
-+ */
-+int mingw_fstat_written(int fd, struct stat *buf);
-+#define fstat_written mingw_fstat_written
- #ifdef fstat
- #undef fstat
- #endif
-diff --git a/compat/mingw.c b/compat/mingw.c
-index 0c8179f345..f9c6aba8a9 100644
---- a/compat/mingw.c
-+++ b/compat/mingw.c
-@@ -1391,6 +1391,26 @@ int mingw_fstat(int fd, struct stat *buf)
- 	}
- }
- 
-+int mingw_fstat_written(int fd, struct stat *buf)
-+{
-+	HANDLE fh = (HANDLE)_get_osfhandle(fd);
-+	/* -1: leave the last-write time alone for the rest of this handle's life */
-+	FILETIME keep = { 0xFFFFFFFF, 0xFFFFFFFF };
-+
-+	/*
-+	 * Windows only promises that the time stamps are right once the
-+	 * handle that changed the file is closed, which is why fstat() is
-+	 * not trusted (UNRELIABLE_FSTAT). Ask the file system not to update
-+	 * the last-write time again through this handle; then the value read
-+	 * now is the one that lstat() would see after the close.
-+	 */
-+	if (fh == INVALID_HANDLE_VALUE ||
-+	    (GetFileType(fh) & ~FILE_TYPE_REMOTE) != FILE_TYPE_DISK ||
-+	    !SetFileTime(fh, NULL, NULL, &keep))
-+		return -1;
-+	return get_file_info_by_handle(fh, buf);
-+}
-+
- static inline void time_t_to_filetime(time_t t, FILETIME *ft)
- {
- 	long long winTime = t * 10000000LL + 116444736000000000LL;
 diff --git a/entry.c b/entry.c
-index 03959a6c2d..fd63f99e64 100644
+index 03959a6c2d..3a1c9ba6e1 100644
 --- a/entry.c
 +++ b/entry.c
-@@ -118,11 +118,13 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
- int fstat_checkout_output(int fd, const struct checkout *state, struct stat *st)
- {
- 	/* use fstat() only when path == ce->name */
--	if (fstat_is_reliable() &&
--	    state->refresh_cache && !state->base_dir_len) {
--		return !fstat(fd, st);
--	}
--	return 0;
-+	if (!state->refresh_cache || state->base_dir_len)
-+		return 0;
-+#ifdef fstat_written
-+	return !fstat_written(fd, st);
-+#else
-+	return fstat_is_reliable() && !fstat(fd, st);
-+#endif
+@@ -49,10 +49,13 @@ static void create_directories(const char *path, int path_len,
+ 		 */
+ 		if (mkdir(buf, 0777)) {
+ 			if (errno == EEXIST && state->force &&
+-			    !unlink_or_warn(buf) && !mkdir(buf, 0777))
++			    !unlink_or_warn(buf) && !mkdir(buf, 0777)) {
++				parallel_checkout_add_new_dir(buf, len);
+ 				continue;
++			}
+ 			die_errno("cannot create directory at '%s'", buf);
+ 		}
++		parallel_checkout_add_new_dir(buf, len);
+ 	}
+ 	free(buf);
+ }
+@@ -439,6 +442,22 @@ static int check_path(const char *path, int len, struct stat *st, int skiplen)
+ 	return lstat(path, st);
  }
  
- static int streaming_write_entry(const struct cache_entry *ce, char *path,
-diff --git a/t/t2006-checkout-index-basic.sh b/t/t2006-checkout-index-basic.sh
-index 6538a24c95..8f66cb3caa 100755
---- a/t/t2006-checkout-index-basic.sh
-+++ b/t/t2006-checkout-index-basic.sh
-@@ -107,4 +107,18 @@ test_expect_success 'checkout-index --temp correctly reports error for submodule
- 	test_grep "cannot create temporary submodule sub" stderr
++/*
++ * Is the path in a directory that this checkout created, and that is still a
++ * directory? Then nothing but other entries of this checkout can be there.
++ */
++static int in_new_dir(const char *path, int len, const struct checkout *state)
++{
++	const char *slash = path + len;
++
++	while (path < slash && *slash != '/')
++		slash--;
++	if (slash - path <= state->base_dir_len)
++		return 0;
++	return parallel_checkout_is_new_dir(path, slash - path) &&
++	       has_dirs_only_path(path, slash - path, state->base_dir_len);
++}
++
+ static void mark_colliding_entries(const struct checkout *state,
+ 				   struct cache_entry *ce, struct stat *st)
+ {
+@@ -510,6 +529,22 @@ int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
+ 	strbuf_add(&path, state->base_dir, state->base_dir_len);
+ 	strbuf_add(&path, ce->name, ce_namelen(ce));
+ 
++	/*
++	 * A file going into a directory that this checkout created can only
++	 * collide with another entry of this checkout. Queue it without the
++	 * lstat(): the worker opens it with O_EXCL, and a collision brings it
++	 * back here, after the queue is written, to take the path below.
++	 */
++	if (S_ISREG(ce->ce_mode) && !state->not_new &&
++	    in_new_dir(path.buf, path.len, state)) {
++		if (!ca) {
++			convert_attrs(state->istate, &ca_buf, ce->name);
++			ca = &ca_buf;
++		}
++		if (!enqueue_checkout(ce, ca, nr_checkouts))
++			return 0;
++	}
++
+ 	if (!check_path(path.buf, path.len, &st, state->base_dir_len)) {
+ 		const struct submodule *sub;
+ 		unsigned changed = ie_match_stat(state->istate, ce, &st,
+diff --git a/parallel-checkout.c b/parallel-checkout.c
+index a0dddfd0bf..54666c6197 100644
+--- a/parallel-checkout.c
++++ b/parallel-checkout.c
+@@ -13,6 +13,7 @@
+ #include "read-cache-ll.h"
+ #include "run-command.h"
+ #include "sigchain.h"
++#include "strmap.h"
+ #include "odb/streaming.h"
+ #include "symlinks.h"
+ #include "thread-utils.h"
+@@ -29,6 +30,7 @@ struct parallel_checkout {
+ 	size_t nr, alloc;
+ 	struct progress *progress;
+ 	unsigned int *progress_cnt;
++	struct strset new_dirs; /* Directories created by this checkout. */
+ };
+ 
+ static struct parallel_checkout parallel_checkout;
+@@ -72,6 +74,7 @@ void init_parallel_checkout(void)
+ 		BUG("parallel checkout already initialized");
+ 
+ 	parallel_checkout.status = PC_ACCEPTING_ENTRIES;
++	strset_init(&parallel_checkout.new_dirs);
+ }
+ 
+ static void finish_parallel_checkout(void)
+@@ -80,6 +83,7 @@ static void finish_parallel_checkout(void)
+ 		BUG("cannot finish parallel checkout: not initialized yet");
+ 
+ 	free(parallel_checkout.items);
++	strset_clear(&parallel_checkout.new_dirs);
+ 	memset(&parallel_checkout, 0, sizeof(parallel_checkout));
+ }
+ 
+@@ -179,6 +183,30 @@ size_t pc_queue_size(void)
+ 	return parallel_checkout.nr;
+ }
+ 
++void parallel_checkout_add_new_dir(const char *path, size_t len)
++{
++	struct strbuf dir = STRBUF_INIT;
++
++	if (parallel_checkout.status != PC_ACCEPTING_ENTRIES)
++		return;
++	strbuf_add(&dir, path, len);
++	strset_add(&parallel_checkout.new_dirs, dir.buf);
++	strbuf_release(&dir);
++}
++
++int parallel_checkout_is_new_dir(const char *path, size_t len)
++{
++	struct strbuf dir = STRBUF_INIT;
++	int ret;
++
++	if (parallel_checkout.status != PC_ACCEPTING_ENTRIES)
++		return 0;
++	strbuf_add(&dir, path, len);
++	ret = strset_contains(&parallel_checkout.new_dirs, dir.buf);
++	strbuf_release(&dir);
++	return ret;
++}
++
+ static void advance_progress_meter(void)
+ {
+ 	if (parallel_checkout.progress) {
+diff --git a/parallel-checkout.h b/parallel-checkout.h
+index c575284005..f4dbfe21e2 100644
+--- a/parallel-checkout.h
++++ b/parallel-checkout.h
+@@ -35,6 +35,16 @@ int enqueue_checkout(struct cache_entry *ce, struct conv_attrs *ca,
+ 		     int *checkout_counter);
+ size_t pc_queue_size(void);
+ 
++/*
++ * While parallel checkout is accepting entries, remember that this checkout
++ * created the directory 'path' (of 'len' bytes), and ask whether it did.
++ * Only the files of this checkout can be in such a directory, and a worker
++ * that finds one of them in its way reports a collision, so the entries
++ * going there can be queued without checking for an existing file first.
++ */
++void parallel_checkout_add_new_dir(const char *path, size_t len);
++int parallel_checkout_is_new_dir(const char *path, size_t len);
++
+ /*
+  * Write all the queued entries, returning 0 on success. If the number of
+  * entries is smaller than the specified threshold, the operation is performed
+diff --git a/t/t2081-parallel-checkout-collisions.sh b/t/t2081-parallel-checkout-collisions.sh
+index db45f5f30f..ab79105927 100755
+--- a/t/t2081-parallel-checkout-collisions.sh
++++ b/t/t2081-parallel-checkout-collisions.sh
+@@ -101,6 +101,38 @@ test_expect_success SYMLINKS,CASE_INSENSITIVE_FS 'do not follow symlinks collidi
+ 	test_path_is_missing e/x
  '
  
-+test_expect_success 'checkout-index -u records the stat data of the written files' '
-+	git init stat-data &&
-+	(
-+		cd stat-data &&
-+		echo small >small &&
-+		test_seq 1 200000 >big &&
-+		git add small big &&
-+		git commit -m files &&
-+		rm small big &&
-+		git checkout-index -u -a &&
-+		git diff-files --quiet
-+	)
++test_expect_success CASE_INSENSITIVE_FS 'worker detects collision in a directory created by the checkout' '
++	test_config filter.logger.smudge "\"$TEST_ROOT/logger_script\" %f" &&
++	empty_oid=$(git hash-object -w --stdin </dev/null) &&
++	lower_oid=$(echo lower | git hash-object -w --stdin) &&
++
++	# "d/A" has a filter, so it is written right away, into the directory
++	# "d" that this checkout creates. "d/a" is queued without looking for
++	# a file at its path first, so it is the worker that must see that
++	# "d/A" is in the way.
++	#
++	attr_oid=$(echo "d/A filter=logger" | git hash-object -w --stdin) &&
++
++	cat >objs <<-EOF &&
++	100644 $attr_oid	.gitattributes
++	100644 $empty_oid	d/A
++	100644 $lower_oid	d/a
++	EOF
++	git rm -rf . &&
++	git update-index --index-info <objs &&
++
++	rm -rf d trace filter.log &&
++	GIT_TRACE2_EVENT="$(pwd)/trace" git -c core.ignoreCase=false \
++		-c checkout.workers=2 -c checkout.thresholdForParallelism=0 \
++		checkout . &&
++
++	echo d/A >expected.log &&
++	test_cmp expected.log filter.log &&
++	test_grep "category.:.pcheckout.,.key.:.collision/basename.,.value.:.d/a.}" trace &&
++	echo lower >expect &&
++	test_cmp expect d/a
 +'
 +
- test_done
+ # The two following tests check that parallel checkout correctly reports
+ # colliding entries on clone. The sequential code detects a collision by
+ # calling lstat() before trying to open(O_CREAT) a file. (Note that this only
 
 base-commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
 -- 
