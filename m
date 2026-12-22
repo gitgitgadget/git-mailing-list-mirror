@@ -1,99 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797922631;
-	b=GCQWTbBvZzC12+8CEYFBW7dAKjBZgT/qRDpBXNVHVld4R2+hnOVb2RKetyJ5YmwjyrE1
-	 vb/NPCliDyXXm0n15jIYFlLc4DOKboxpQNlOMacrNamw2ORojzciG3N9094PeAiJaA2K+
-	 UB9RZd6TBQNjsVvo7NyT5pw9I9go89tCHb2lQIZGSRouKL2/fuZwJI+cHnwq1NvE1mECV
-	 Mq2ReroTrJTPsbNLuxJ2/2FV3ijHi1pLgc/5Zw6pqX+yxdx0yDY6VR111THO55jlQC/9J
-	 wAJamVQxf+zXvPDcXUqFKjdaPRwP64dHt1/PD38BYSORI3XcOGuP4LJjR2b4sicxakA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
-	b=vT6sAWRMPGOimRwmCr+oQwtorV/H20JydiJloAZ6UQ7K9/fBzXOG8H5Ux1Att5VoHqur
-	 RNOyIc9Lb91cWD1HqQjdFY+gAQEnGJwMvIJ8vMP2dqSOe7p+gizA9aPxKb9hy0mGf4cHc
-	 /8EhznzHnhXlXtuqdTF+uFu2z6wtnasM2JrjNUlMCA52yelTeMyLhaTy2leGUuXPTazSC
-	 KDhmWGe+mr7s8BL2ZacuBp8OC4LzesVz/OuYCOjgZn4zT3v4WkssSe1GweJ+c3ew41lCW
-	 fqfUUZlXU2NKZKlCZt93W1MXAe5L0PC2JSeA66xY9KIZF7F0WNH0nUCQekG5banpazA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0gi2rrD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797922704;
+	b=W9fYLRe3UMXZ36I3+Vpbf3BPCY+AbImoj4HuYQm43J3+NGAIkzXFPhm7/VeiNrNSmWNH
+	 DYT/bayGotyRIa2wGa6e03627kTHQ8iBP77fOtE9K2UJ11JwIOKABADJ0b3AQDKsJLFOE
+	 cOWQizkHsF6PyTXSAgj5b2XZWR+z2ztUo6ApWlpHOgi8HPT8suavk2l70hy5Hzq6JzSuO
+	 GSKQMuqgOi/mSnFMqgxIcMF0GKAJ8g4U5amapu9kqRQmnfXEUf0XyQAivO7wVz6songaf
+	 sdfVs3KNI8l8MgMrtnnjT+op4hPzNXADeSzeINWfkwH37+HH2E/rijzdiFGGCgypufQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922704;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ykechkw71wJK+hSNVhq0+7VgU8ZZDROXK4v8I2v6Q8E=;
+	b=JK5yUlWrAf/PO26z9eXOD1sgMf7PdKceqwIxYe+oQNErW6ME/jLbmdv3PlLz6CVbSoc7
+	 4AMt8GaJyZp6Y1WgO6SqbXCzwiPfWTOBEc7pLdvmSWTaXZX8QNmy/WVYEEEjcJYifpNLu
+	 ru7HKdTLrtQkw/IQKKd4xZXIWEYDA3E9oN/nA86tAZuLAkH9BJyKyP0jr4ggEt9f4+8YL
+	 9D4p2Fd5HV/4l1aoqlBsOTXcbHHdWbsoeek3eQwCGAVG10J0yC1+N412W/EmN76YBqma8
+	 bvExE3XJSjpUaL/5Wc9hNdkL1Y0hjP8G1d0JJJ8K/EKeyCOHr8koYf1tfeX+vT0i6AA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=F7rrF6oC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="vN/e7TxX";
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D50606A31A
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 06:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D947606A69A
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 06:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D947606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0gi2rrD
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso325062e87.2
-        for <git@vger.kernel.org>; Mon, 21 Dec 2026 22:57:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797922629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IKWCEq9OkQPrQvzVXESMPKw0bujOW8kf4IHHBwqipLijlLp6hsm9NgUMIJB2SqGYsn
-         8c4fE99Et4Dijkf+wLhk/WS64V/QjJxIH2Oz6XHK3g91HFOdlhwZMY2oolf3w+C55jC4
-         frhFoP+sWr9ABhq2rbgghKh02tz9QBCpO3c704T2yRCQ/fRqCjaOLBCFqSo9xOvobeQB
-         TFcQjTO9yd7UyYUmAnqQ0h7dBBNhr5MamYy92OF/Xlakaf2gK5TA3Enk5p8CfPILvatD
-         SYUR2fV0YWOTVMsOxbX7g+9xVgbh5FQuFjj3b2oNcAskivno3uSdB5txy4WBpjwMTq6y
-         Ru9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
-        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
-        b=Y+aal77cd08FizfyhjEq6ofXz0TmD0IMBQ6gdCINtY23d0MNve36WMrKlqJVsPO6V9
-         pesmXHvqdvm2MZAOSRuTHLstshoJDIK+81LyvdZ7wa6Jg1RTsDnnixR3bL3a4Moe5haw
-         WFT/LD/SPzgh28pTuLcSBe7pZCn50JCzLjVDMfbwFX0/sQvCD77E43W8YdjYArcw6EhX
-         8o899E3Z5awwoTE7G3/yKnEkTeFuljU3V+2V7vDpZu6GTz5xSVu1Yuclcb+PBS6IDQVM
-         Qk71th1evOArgUD0nnPcUVY7BnRWO9gVvDUh0qotHn4roGCDlGXkugIcxmukItVnB8IE
-         5c9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797922629; x=1798527429; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
-        b=h0gi2rrDcfLTFS5TEpeJlP8BbxtmWh1eAyes/y6c93BZJZZ35n7m+J5P3OR7jCE8Qx
-         gCmEY6CM++tl6bcxdJRXXiY/gwLfHqm3qPF/ZM55rk9i8XRSAT+vw9RvXjO9ut0Ag7DV
-         fDNsG2OKH4ighWvoC3yNiqphCdQgjqp2HgdnyYz+o156xJuiRcCJZrpovonjjfvTn2LW
-         134nEiWaPiet93PqfDYQynvmzq+cilxpPha7SyOWQ6t8AbRFfwpqeJITEuyhro8i9lCk
-         VMijh5VXLNobEUZ+xls+HJ4Dvd6iKqyAQN+c3s7LLD2ktzmS4LCX8daz8fNWbIiK3igh
-         l0ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797922629; x=1798527429;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jQtxev8T+0MAgYj83mKMUYvIZTF51kk4N3QCgYwd1TQ=;
-        b=qjCjWPsKyZpJ7FTJoJbdoFFwmlUddxFlJg2J3Q2ZxkHqZCzvbUK9ogE6xQlxCejhOV
-         UbKz+IvvallsN9wJ5exzCGaliMFAXBD5riww8l7iSJYoREL5koGZT/XM54rVXWOCcl7E
-         z4YAHCU0B6DPbkXEvVYFlp2n5pm3SHUPqUbLXdhzpDpoJxdPq8i1OqZ2I6jMG0+kDlFM
-         C9Dy/xrNySUbMAKGlnsMYLgFPtdlP7ZO/+pfTCtBKWeMBnUeeUFtseIZOppe/HVRyXn0
-         vD80fH9VpKvZqZ8nhpbYmaRN6dc9SKtuCiKvUPID18jk/yMQQeadmsZ4KhcvQn5qfSGL
-         vn8g==
-X-Gm-Message-State: AB4q+uHlVkYp/IxD0pvqCzzShZFEjfQWo031dj+QvVE9Fpm0SId3Ur+T
-	MfiwZiaETYaH27X13ctfso/EZ6TaJy94OQ3QH1WFQ9SM21Lbqj/zQ+Tx86+RH6yZ0xW2tBU2xsE
-	7hdcYGnd93EE96Lf6udvN7m4S9xcnP9yQQMr+
-X-Gm-Gg: AZFdTZcVXfxZc47ThonHql3BWhYmNh3+uvAX2qffl7PLUeaHbKciLvUYK9FtSTEtjhq
-	aPdd5UPz0hBdVabhAw4dnXM3twd2NHGt+rnHEnCqi+1/paq//Zi77lrCCXlV4MSnp0rYaNE5TXG
-	sqBOtc/7SbJ0ljsW1HLuvlOQUhkPrJbMFtc94oGdxVMxwxTdluVKYhvec8G5ggFMZfzwdwgGimQ
-	7y3PHxf9SoBgXdSZIwv19dA1WCMRxSAwmZp0XMt4AoiiRNcQ0GblksQnUMFTJtCJ6i2W/uHXAD5
-	hnbye7wCN8MtHXy6UL9mgCy2KUl0ljXraFm7xutvQcXYvSbVapJsVxuwQojzTpIqZc9ahJLGf+3
-	fz/eyp7e7lYzF7Accnxky2Fpo1ibt1vV3W6rgHWfKagZ3PXeSbyZfG+tEgQMxrx5MUexdeU9xpB
-	K5OuEZlpBsWLM3VxhU9L1SaunmnukhQ7eCgLCRSKEZxW1cdriO
-X-Received: by 2002:a05:6512:1192:b0:5c5:8b09:7db2 with SMTP id
- 2adb3069b0e04-5c5a3d02025mr253333e87.11.1797922629007; Mon, 21 Dec 2026
- 22:57:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=F7rrF6oC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vN/e7TxX
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 508ABEC016E
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 01:58:21 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 01:58:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797922701; x=1798009101; bh=ykechkw71w
+	JK+hSNVhq0+7VgU8ZZDROXK4v8I2v6Q8E=; b=F7rrF6oC+wJ9tCb2/b+vsd5L8A
+	Y/4joqShecQEkgZsbCHsJxtwtxRM6zLii2RM9zb2Gw3ARTuELOW/RNWHF9U6Os/z
+	SKrxFv37bP0TFbkeexN19vGnAdVJMlQTNd13JKwwxv8y38Z+v0ZE3QBvGxk3EYRj
+	RmdX5z225eXeVElr/Y8wFAxJVwjJ5ED1J8zmwWps7YqYB8HXf6ijCAMaxNYB7KGt
+	3kW/mKOssRNHAIcsyMj92Idrg8RlRFJKBlXrr4pTJEMF+ZOSCPIk8S2sRleFkWg1
+	BXS2rQMsfUHrCzGsM35wsk7pX5o1wcAE4iM3b8KnbGSw7zmLcDT3FogHBV5A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797922701; x=1798009101; bh=ykechkw71wJK+hSNVhq0+7VgU8ZZDROXK4v
+	8I2v6Q8E=; b=vN/e7TxXjJmGfDUxGv/AYXlIFTro2sSRTVxLVj6mGfqKD6XcvWX
+	/f89Jgv3IFN0KrrsTWft9l31SoqI+PeBxf9RTbCKe8SoQyJJnOEVwH+TZwrNWkbn
+	CCcMetLtuKowVt4H9JYteX1dOAWPeBpAYfriDvZ1XRt810pBKwUUjA27h+kF4EXa
+	dnyM9xFOgjPUwmnszJX9QStGQVF2C68S+OA2DJGv70U3/8tQ+pqQU9PqLb+nTfi1
+	Y7kJdMMdvBUpCb/3Ujv5lBPJ4F1aIAFDdmFeQ91FOcyirsnv709Gq6ffge68o0ks
+	eMJo0QhZWyW72sIR22hZssRIZ+MJe/l0qyQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797922701; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:mXPnntD9Ef7W/P8ENFOcLHS7ktFAxYpmWpX+vDUdKHFq9ic
+	sqUTpj7sqJNwkoBhwQ0pAppGxo7NXei0h8FTn9weOG5T/rWUGsj0Mx5M5WmHGRj/
+	HB51G30TYqbw6XKndrp5npsZi2HS3NQpR6Wdy86mzGmWtmBq5flbyJ+hJ6Y29/MO
+	8BId3QfBDRjSAv6kHgHjvx1u0yMlb4dA4QzbeZbBtQklPdi2lXVwebFIanD+faAd
+	ZtBVAoSYg+dfWtUi3xhEgV+jM4e0VusjaaXp2VvbgHzXmexkWjmBL5SnkhOdNrfi
+	QuMntXLNqfMJ1BkwUylxFKofzP4Cyka5EcFV4rg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:kGbyXjHb8CqATCOGorcuCPMKLaJezOdpY5Rli93rEEE=:FnYfw4Ods2CAL8O0R6BdbITbyGOPZquoPiwytGwWlPg=;
+X-ME-Sender: <xms:jR8qa50U5crqvP3dhLPaDohz-w5rid3qYaIkrntBxzS1FyHaZRNAwA>
+    <xme:jR8qa3GV-b2BgYi7HeApk4MaoCSPLVnuNzjawI2T3AjbGVWp8Fg4vlZflYQqGxB2w
+    hnVj10WTzML28TfuP0Rn4czxkuHgYsjWFo7yRO-G2ZMVoLZyRRDYzY>
+X-ME-Received: <xmr:jR8qa-40nk8GV_nRe2m_jVvbLI3pnwo1rxP7-Uhpld1wEJPYyl5VZWlDye0yiXGHvr2MM9YN4ofIq33B01xGZxM9mzskWjolhw>
+X-ME-Proxy-Cause: dmFkZTGkD4H6XO75Crc0W5YlORhfFz/gh5CwxShERYAMM7PJjCSimwZzKYFeIQV/GWhiQE
+    FobSxmzAuAFbhuh6lRXIPbz4TMiIeHrnWXncIzDQiab0oZw00AcRfSUEYSmAY/EYvqiecG
+    BFmReTi0pba6fkbSYOrbV54S9/AXuFniNcvEZDRY6/YuVqkeBD1aP/lXmow8pZy87acHt4
+    Hs52GJaWCXcYnbxh2HyhdnJ+74HvF0/ZNmWVjHV4MPSkY6AdoAqN1/dryKRfe1J0YDYdwf
+    tSTV7puPq8D1TNBKqVcF0alC+Qyc8cryTO2F2WZUe/5PZK1faddPUJNQ0CT1Iu2AYD5yAj
+    YQVhHD43wW1M28I1LsZSE7UsyqmpvYcQQv+YUGfOPr1O14GrpvoytKFWQN3fPRYAfExt5/
+    tikaFKUBErSY8VVUmPCPNER9UIDcA2AYxc4Yr8ZnuNvYhIWZwglwHASkHKbDcZK1iW/pCj
+    ziyO/xVHMWT+YUzyyT8+gkB7ydSHfNGnRG7u3AtrXvf5TFqS/z0N73F53PV6HdA4XUKabv
+    qKNYkryyLAO4zvQML1Ml45J9IK0E1pYE8bGmreuL2QOMUjxA1rYa8jOEKC384zzXz7My1v
+    QUOyYIMCxvOBoPND6WHubRYDyp6yvJvHLCNZEwrYD3nAyj+ZyqXxQOxZpH1w
+X-ME-Proxy: <xmx:jR8qa1trchLx9a3SjUWxLNcFE4ZpSQyOou9UQ7x3e3z2Uh-EzFihig>
+    <xmx:jR8qa36tUDZx8nGyVjqxkNir3zGVOsComuL8-MhCQaTk9yvIknQbhw>
+    <xmx:jR8qa4Vg9x5mVGVfrfC1ifzPV5eCxwEk2hHlWfnr_CjgoS4_HTKFHw>
+    <xmx:jR8qax-qkki-7RJW1siBvgllmYgipfn5Y2GT8MgJw1cuJskWCj3Ttg>
+    <xmx:jR8qa8KhpW6-V5jN8uS24DYtuhXVRYnovA53dfsTkQlc-L2xjPpIzbA2>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 01:58:20 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: git@vger.kernel.org
+Cc: "Matt Hunter" <m@lfurio.us>,  "Windl, Ulrich" <u.windl@ukr.de>
+Subject: [PATCH v4] gitignore: rewrite wildcard description
+In-Reply-To: <xmqqcxrowzjn.fsf_-_@gitster.g> (Junio C. Hamano's message of
+	"Sat, 28 Nov 2026 11:01:32 -0800")
+References: <07b3498d83424cac87221724b371839a@ukr.de>
+	<xmqq5wyjxgyn.fsf@gitster.g> <xmqqh5hx4jz3.fsf_-_@gitster.g>
+	<xmqqcxrowzjn.fsf_-_@gitster.g>
+Date: Tue, 22 Dec 2026 15:58:19 +0900
+Message-ID: <xmqqy09hztro.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,78 +125,137 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222063429.74690-3-divyanshuchandra9027@gmail.com> <CAHdrLsG3UmohsQFiamye4HRuOSJBtfu=d1Zw6v0TApQgv3KZ9w@mail.gmail.com>
-In-Reply-To: <CAHdrLsG3UmohsQFiamye4HRuOSJBtfu=d1Zw6v0TApQgv3KZ9w@mail.gmail.com>
-From: Divyanshu <divyanshuchandra9027@gmail.com>
-Date: Tue, 22 Dec 2026 12:26:57 +0530
-X-Gm-Features: Aa3M54rlmcBNG-b_PSbJKZ2e2NKuAYuj_zgj53wKlniFmIl1ee4MKQT7Gc2MdPM
-Message-ID: <CAHdrLsFLHZ2khvuEHRMv2Z9D2wxC45qQtKSFHNkyqJ0ikj5ZYQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] t/lib-submodule-update.sh: use test_path_is_missing
- instead of ! test -e
-To: git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Hi Junio,
+The documentation for '.gitignore' makes reference to fnmatch(3) and
+FNM_PATHNAME to describe how an asterisk "*" and a question mark "?"
+behave.  Even though it spells out that these wildcard characters do
+not match a slash, it does not say if an asterisk matches an empty
+string (it does).
 
-A quick note on this patch: I accidentally left a blank line between
-the "Suggested-by:" and "Signed-off-by:" trailers. Could you drop it
-while applying? I'm happy to send a v3 if you prefer.
+Rewrite the section so that the readers would get a more complete
+picture without requiring them to know what fnmatch(3) and glob(7)
+say.
 
-Thanks,
-Divyanshu
+Helped-by: Matt Hunter <m@lfurio.us>
+Signed-off-by: Junio C Hamano <gitster@pobox.com>
+---
+ * Sorry for a late reroll.  As discussed in an earlier discussion, the
+   paragraph on [bracket pair enclosing class] is split into three, (1)
+   bracket forms character class, (2) leading ^/! in bracket negates,
+   and (3) slash matches only with slash itself.
 
+ Documentation/gitignore.adoc | 33 +++++++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-On Tue, Dec 22, 2026 at 12:20=E2=80=AFPM Divyanshu
-<divyanshuchandra9027@gmail.com> wrote:
->
-> Hi Junio,
->
-> A quick note on this patch: I accidentally left a blank line between
-> the "Suggested-by:" and "Signed-off-by:" trailers. Could you drop it
-> while applying? I'm happy to send a v3 if you prefer.
->
-> Thanks,
-> Divyanshu
->
-> On Tue, Dec 22, 2026 12:06 PM, Divyanshu Chandra <divyanshuchandra9027@gm=
-ail.com> wrote:
->>
->> The two standalone "! test -e sub1" assertions fail silently when the
->> removed submodule path still exists. Replace them with
->> "test_path_is_missing sub1" so that failures report the unexpected path
->> via "ls -ld".
->>
->> Suggested-by: Junio C Hamano <gitster@pobox.com>
->>
->> Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
->> ---
->>  t/lib-submodule-update.sh | 4 ++--
->>  1 file changed, 2 insertions(+), 2 deletions(-)
->>
->> diff --git a/t/lib-submodule-update.sh b/t/lib-submodule-update.sh
->> index 81ed8790c1..4046fc605b 100644
->> --- a/t/lib-submodule-update.sh
->> +++ b/t/lib-submodule-update.sh
->> @@ -741,7 +741,7 @@ test_submodule_recursing_with_args_common () {
->>                         git branch -t remove_sub1 origin/remove_sub1 &&
->>                         $command remove_sub1 &&
->>                         test_superproject_content origin/remove_sub1 &&
->> -                       ! test -e sub1 &&
->> +                       test_path_is_missing sub1 &&
->>                         test_must_fail git config -f .git/modules/sub1/c=
-onfig core.worktree
->>                 )
->>         '
->> @@ -756,7 +756,7 @@ test_submodule_recursing_with_args_common () {
->>                         rm -rf .git/modules &&
->>                         $command remove_sub1 &&
->>                         test_superproject_content origin/remove_sub1 &&
->> -                       ! test -e sub1 &&
->> +                       test_path_is_missing sub1 &&
->>                         test_git_directory_exists sub1
->>                 )
->>         '
->> --
->> 2.53.0
->>
+diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
+index 7979e50f18..0cfbeb4ac6 100644
+--- a/Documentation/gitignore.adoc
++++ b/Documentation/gitignore.adoc
+@@ -107,22 +107,35 @@ PATTERN FORMAT
+ 
+  - For example, a pattern `doc/frotz/` matches `doc/frotz` directory,
+    but not `a/doc/frotz` directory; however `frotz/` matches `frotz`
+    and `a/frotz` that is a directory (all paths are relative from
+    the `.gitignore` file).
+ 
+- - An asterisk "`*`" matches anything except a slash.
+-   The character "`?`" matches any one character except "`/`".
+-   The range notation, e.g. `[a-zA-Z]`, can be used to match
+-   one of the characters in a range. See fnmatch(3) and the
+-   FNM_PATHNAME flag for a more detailed description.
+-
+- - A backslash ("`\`") can be used to escape any character. E.g., "`\*`"
+-   matches a literal asterisk (and "`\a`" matches "`a`", even though
+-   there is no need for escaping there). As with fnmatch(3), a backslash
+-   at the end of a pattern is an invalid pattern that never matches.
++ - An asterisk "`*`" matches any string (including the empty string)
++   except for a slash "`/`".  A question mark "`?`" matches any single
++   character except for a slash.
++
++ - A pair of brackets that enclose characters matches any single
++   character from the listed characters, and a range notation inside
++   them, e.g., "`[a-zA-Z]`", behaves as if all the characters in the
++   range were listed there instead.  Wildcard characters "`*`" and
++   "`?`" lose their special meaning inside a pair of brackets.  E.g.,
++   "`[*]`" matches an asterisk and nothing else.
++
++ - A bracketed list can be negated by having "`!`" or "`^`" as the
++   first character in the brackets.  E.g., "`[^0-9]`" matches
++   characters that are not ASCII digits.
++
++ - Neither bracket construct (negated or not) nor a wildcard matches
++   the slash "`/`" character, which is matched only by itself (e.g.,
++   the pattern "`a/b*`" matches `a/bc` but not `a/b/c`).
++
++ - A backslash ("`\`") can be used to escape any character.  E.g.,
++   "`\*`" matches a literal asterisk (and "`\a`" matches "`a`", even
++   though there is no need for escaping there). A backslash at the end
++   of a pattern is an invalid pattern that never matches.
+ 
+ Two consecutive asterisks ("`**`") in patterns matched against
+ full pathname may have special meaning:
+ 
+  - A leading "`**`" followed by a slash means match in all
+    directories. For example, "`**/foo`" matches file or directory
+
+Interdiff against v3:
+  diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
+  index de010aa5db..0cfbeb4ac6 100644
+  --- a/Documentation/gitignore.adoc
+  +++ b/Documentation/gitignore.adoc
+  @@ -107,30 +107,35 @@ PATTERN FORMAT
+   
+    - For example, a pattern `doc/frotz/` matches `doc/frotz` directory,
+      but not `a/doc/frotz` directory; however `frotz/` matches `frotz`
+      and `a/frotz` that is a directory (all paths are relative from
+      the `.gitignore` file).
+   
+  - - An asterisk "`*`" matches any string (including the empty string),
+  -   and a question mark "`?`" matches any single character, but these
+  -   wildcard characters do not match a slash "`/`".
+  + - An asterisk "`*`" matches any string (including the empty string)
+  +   except for a slash "`/`".  A question mark "`?`" matches any single
+  +   character except for a slash.
+   
+    - A pair of brackets that enclose characters matches any single
+  -   character from the listed characters, other than a slash "`/`".  A
+  -   range notation inside them, e.g., "`[a-zA-Z]`", behaves as if all
+  -   the characters in the range were listed there instead, and a
+  -   leading "`!`" or "`^`" negates the match (still excluding "`/`").
+  -   Note that even a range that apparently includes a slash, like
+  -   "`[.-0]`" or "`[/]`", does not match a slash "`/`".  Wildcard
+  -   characters "`*`" and "`?`" lose their special meaning inside a pair
+  -   of brackets, e.g., "`[*]`" matches an asterisk and nothing else.
+  -
+  - - A backslash ("`\`") can be used to escape any character. E.g., "`\*`"
+  -   matches a literal asterisk (and "`\a`" matches "`a`", even though
+  -   there is no need for escaping there). As with fnmatch(3), a backslash
+  -   at the end of a pattern is an invalid pattern that never matches.
+  +   character from the listed characters, and a range notation inside
+  +   them, e.g., "`[a-zA-Z]`", behaves as if all the characters in the
+  +   range were listed there instead.  Wildcard characters "`*`" and
+  +   "`?`" lose their special meaning inside a pair of brackets.  E.g.,
+  +   "`[*]`" matches an asterisk and nothing else.
+  +
+  + - A bracketed list can be negated by having "`!`" or "`^`" as the
+  +   first character in the brackets.  E.g., "`[^0-9]`" matches
+  +   characters that are not ASCII digits.
+  +
+  + - Neither bracket construct (negated or not) nor a wildcard matches
+  +   the slash "`/`" character, which is matched only by itself (e.g.,
+  +   the pattern "`a/b*`" matches `a/bc` but not `a/b/c`).
+  +
+  + - A backslash ("`\`") can be used to escape any character.  E.g.,
+  +   "`\*`" matches a literal asterisk (and "`\a`" matches "`a`", even
+  +   though there is no need for escaping there). A backslash at the end
+  +   of a pattern is an invalid pattern that never matches.
+   
+   Two consecutive asterisks ("`**`") in patterns matched against
+   full pathname may have special meaning:
+   
+    - A leading "`**`" followed by a slash means match in all
+      directories. For example, "`**/foo`" matches file or directory
+-- 
+2.98.0-133-gaacd456fc3
+
