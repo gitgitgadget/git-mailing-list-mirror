@@ -1,46 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.34.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.34.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798036662;
-	b=LSKdmsoBt+KgRDOEvFF2jroTGHEPLNjUNmmRb5aPVU576QUa9SOh35OWZ41zvnm8vGt9
-	 pStiNHpteJaSemnIXJA8AGzM8hoO8Xhg9NAwynpjTmBLg/StU13XPeibkfyyT7dfqQHRo
-	 luCMAU7qBNy5/ROZo9QTHCbMtJySGaeUXPAwSFP8rQYa3+eSlqZFKQPLqi2JUNnYE6jjU
-	 c7MwpKg9wul1rpFoyhZJn0cC4vUrpdhH7O60wq0PZNz6Px0YgJUU00BTR5pbNpHNzzeyE
-	 7KTXqsFCNMpm4+3/e1Ch22zZF7qCZcHU6qawZeoI5PQ+WQXVm0Z3ibKaGYioUh8DjKA==
+	b=UZOCDk6NdwlwLM+sfG2wpwppwNU52eWLnT6t6TbSH7k8Pg1M9k/tuOS0nln0rE5CT2ME
+	 0MPmZYiwnm4ZhHw+dkVNR1wX+KzEojVSHxMNYToaYlU/IS8w7mVYjvPt43mTgKdcrgEFN
+	 Nv5wmCgOFEE576z1l4IoT1RapI2LUS1rV961zg4s0vNayZa8IXVLR/eW3cLA17/59rMx+
+	 S2PMxf0wM8nLbZXZ7Wp73rwV+owPX7iDurEwqicNbdNZ4fONrGmUFVkEjy/01w2036pWo
+	 UhFOVva8j4YeOIuQGuDgLbXQhbvle4El5KRGO79o2J5nQpaKN44xD/+2JzYC93f+Y8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798036662;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:X-CM-Envelope:
 	 X-Soverin-Id:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Spampanel-Class;
-	bh=ZIA01ofOsys3KtTWnIbvnCuu5QI3JnaIqPRrh4rtEUI=;
-	b=iFFXui8YgNsMRtvsmyn0CQ3NB+dHEeFVavpKBF659l9ivDkRbmrH+j3E7KrOsFq+i36r
-	 zvYBJp5EgEjSAdndaKIwbLe293V4dGoknT6ehtvfTuBVycTG8I/Ro6bWV+mfLvdU9v1qG
-	 EAocfXOPWEIIDmCI5eQmRZKky8GUgfjVnsqDKNsYJvyQdvyO/ez5tLgxZhZdvYSsoF5VK
-	 +YOtTJ+5nrcUkwn4BYxgafrp5kj1Gt1RdaV4vPR9ZqrvuEwu6GOGXXa163sNvQi2tuv8Q
-	 YielTeCyEfhYzZJABbQPVV3E9dbnpjcJ+N6JEm+OS2VzwXEBGq42sq9yH7Wl+Vc2ojw==
+	bh=dDVZ4egP217VCg+wL25cMGbK1C5xOCDX04cVE95z3JI=;
+	b=0zRmncikFXsnmwrcCqK1R5jnsWJh0Rc+B0t4uEAlQ/5+Y3oW5QQ6k5PiiPAjv8gDfa3K
+	 VQT4J1IhrWaEzZ3oZ7QAgI5hAr0XeuMGgaRoeCKqDNr3norY7YiU5MJBdtU4kPUqEof0j
+	 SfYBJ23HAE9SRYTqUmllJPX0mpfmyB7BxD4lMyX/YanXD0s4/tI8GQEvBD0w/tjX6ofYd
+	 QjWkx5qEe+na9VNzisfvdyWcuLKMZ/C3n3Jn8EOnHbby5qbOGF2iLzKDkAqZrJoXRqD83
+	 9yJQGbOw7KsQWJsgPMRCZBgAf4E2A/kn9YQ7pEDctdO4gIi+WpSfuo2ZGDhioQUNPrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nayak.im;
 	spf=pass smtp.mailfrom=nayak.im;
-	dkim=pass header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=co5rQY8C;
-	arc=none smtp.remote-ip=185.233.34.146
-Received: from outbound.soverin.net (outbound.soverin.net [185.233.34.146])
+	dkim=pass header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=nNPHJ2wq;
+	arc=none smtp.remote-ip=185.233.34.18
+Received: from outbound.soverin.net (outbound.soverin.net [185.233.34.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B45606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A08606A33A
 	for <git@vger.kernel.org>; Wed, 23 Dec 2026 14:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B45606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A08606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nayak.im
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nayak.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=co5rQY8C
-Received: from smtp.soverin.net (c03cst-smtp-sov01.int.sover.in [10.103.10.154])
+	dkim=pass (2048-bit key, unprotected) header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=nNPHJ2wq
+Received: from smtp.soverin.net (c02cst-smtp-sov01.int.sover.in [10.102.10.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by outbound.soverin.net (Postfix) with ESMTPS id 4jvZMy3CsQzDdB
+	by outbound.soverin.net (Postfix) with ESMTPS id 4jvZMy32t7z1hjk
 	for <git@vger.kernel.org>; Wed, 23 Dec 2026 14:37:34 +0000 (UTC)
-Received: from smtp.soverin.net (smtp.soverin.net [10.103.10.154]) by soverin.net (Postfix) with ESMTPSA id 4jvZMy1cVszVQh;
+Received: from smtp.soverin.net (smtp.soverin.net [10.102.10.155]) by soverin.net (Postfix) with ESMTPSA id 4jvZMy27R3zZst;
 	Wed, 23 Dec 2026 14:37:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nayak.im; s=soverin1;
 	t=1798036654;
@@ -48,19 +48,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nayak.im; s=soverin1;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ZIA01ofOsys3KtTWnIbvnCuu5QI3JnaIqPRrh4rtEUI=;
-	b=co5rQY8C9FLP6bEO4yx2OrgJHnSdWAVczzeu/+QotGEbL9w5Vg/K66ieo1RHTTijYLQdfm
-	4v3cCELfUawoTsijOAbteAcWowbS9aSVI2RqL8JY9OleD5zkl3F9m4happtoLl3B/SqhJ0
-	J8I3JEZJpXmkvATsDxfOTSZT6tnqXOw0BjocwVqNbEbLy2BtsIbWDpTAU+K6JRybaKEN9N
-	N8At7tW9X/znpx84A03Ixy0xWYl5FxTR8T1HSmH6OBFUDxG5dfO1xCgedvbucRf3RWTExF
-	gkb20eWLS+cSdb4DAqGD+7DPLL5367AQ5F0L8uyMvDpuLjS8YpKsQMa01FBZjg==
+	bh=dDVZ4egP217VCg+wL25cMGbK1C5xOCDX04cVE95z3JI=;
+	b=nNPHJ2wqMQIsUsIaHwN37GpbPT+FlQPuDu7+hc8ic6gloK/GJ7hTbfUOm7ye2Axex4OJfz
+	vMCAzTU7EJH7oNaPrlLjSdvhvEBrtIESvxoT43Vf76q9taRCJuTbxtgmKe1+r2rG5XSzbS
+	svRXDpiN+JZkUZCLida2gCTJMMyN5svtHvJ8tWmiExHyrN1VeQy8GR3PEZ+XySSm5nkASL
+	Q6IGj2+1zvpCWQu+9kZ9PjIpRH6l2R4vtc22t30CtlHltOoqupAJX/k6+85H3dJ92/Srix
+	yPRZzx6NcvLtYFcSIooZBKICgep9Qqvokxs4NchmrMlfjQbMfJUN7Y/Qm43RTw==
 X-CM-Envelope: MS4xfPzqBfazP3PutxkJZpahI8keMUsYv9Ajl6xHo13VGiWBp4kJm/VnHwMIglVixHIasaB+vQ/a3qG+18I1IsRLnifkzC+zfli9Z0TrEP056bO6au5ss3YS wM0Mkn2GKNcZnsHEJb8PWp7xX+Ds6mwCz9TXJ30Q+OZsYmk1XP5hRmAWyh5dLb8jiwNwOVpki1+IJAEi1xQMWgTRvoJAlHl12HdS1ftIkXKb8APdbcr9eghi SaIsxYQhn8b8WByLmu4tqoNpC44fCugNOH3MtDDTgoCuRgOkoKLubFMJQCIkJNPTTEO34JFdqhsEGnnhRHFbPg==
-X-Soverin-Id: 01a2a356-07b0-75ac-b044-8c91434b0545
-Received: from smtp.soverin.net (smtp.soverin.net [10.103.10.154]) by soverin.net (Postfix) with ESMTPSA id 6C5A21800464;
+X-Soverin-Id: 01a2a356-07b0-7283-afba-99263e7426b1
+Received: from smtp.soverin.net (smtp.soverin.net [10.102.10.155]) by soverin.net (Postfix) with ESMTPSA id 98C391800468;
 	Wed, 23 Dec 2026 15:37:33 +0100 (CET)
 From: Karthik Nayak <karthik@nayak.im>
-Date: Wed, 23 Dec 2026 15:37:31 +0100
-Subject: [PATCH v3 05/20] t9300: make the series V tests self-contained
+Date: Wed, 23 Dec 2026 15:37:35 +0100
+Subject: [PATCH v3 09/20] t9300: make the big blob tests self-contained
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -72,7 +72,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-kn-fast-import-tests-1-v3-5-ce9b6c1dbeb0@nayak.im>
+Message-Id: <20261223-kn-fast-import-tests-1-v3-9-ce9b6c1dbeb0@nayak.im>
 References: <20261223-kn-fast-import-tests-1-v3-0-ce9b6c1dbeb0@nayak.im>
 In-Reply-To: <20261223-kn-fast-import-tests-1-v3-0-ce9b6c1dbeb0@nayak.im>
 To: git@vger.kernel.org
@@ -82,179 +82,117 @@ X-Spampanel-Class: ham
 
 From: Karthik Nayak <karthik.188@gmail.com>
 
-Similar to the previous commits, modify the tests in 'series V' to make
-them independent of state from previous tests.
+Similar to the previous commits, modify the big blob tests in 'series R'
+to make them independent of state from previous tests.
 
-Move the setup to a 'setup_checkpoint_repo()' function, so each test can
-invoke it. The tests used to build on the 'U' branch from series U, so
-let the function create a 'base' commit instead. For the same reason,
-the tag test now tags 'base' and not 'V'.
+'R: blob bigger than threshold' imports the blobs, and the tests after
+it inspect the result. Fold them into a single test, which does the
+import and checks the pack, the blob contents and that the blob is
+stored only once.
 
-'background_import_then_checkpoint()' registers a cleanup with
-'test_when_finished', which is not allowed in a subshell, so call it
-from the main shell. It also sets 'fi_pid' which
-'background_import_still_running' relies on, so keep
-'background_import_still_running' also out of the subshell.
-
-The 'no new objects' test needs the 'V' commit in a pack, because
-fast-import only detects duplicates against packs and not against loose
-objects. It used to rely on the 'fastimport.unpackLimit' set by an
-earlier test, so create the commit in the test with
-'fastimport.unpackLimit' set to 0.
+Set 'fastimport.unpackLimit' to 0 for the import so that a pack is
+written, and verify it with an inline loop in place of 'verify_packs()',
+which won't be available once the test is moved to another file.
 
 Signed-off-by: Karthik Nayak <karthik@nayak.im>
 ---
- t/t9300-fast-import.sh | 80 ++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 55 insertions(+), 25 deletions(-)
+ t/t9300-fast-import.sh | 79 ++++++++++++++++++++++++--------------------------
+ 1 file changed, 38 insertions(+), 41 deletions(-)
 
 diff --git a/t/t9300-fast-import.sh b/t/t9300-fast-import.sh
-index f9359bbaf3..809a5a59c5 100755
+index e0b9663452..2231e1bdab 100755
 --- a/t/t9300-fast-import.sh
 +++ b/t/t9300-fast-import.sh
-@@ -3854,7 +3854,7 @@ background_import_then_checkpoint () {
- 	rm V.output
- 
- 	(
--		git fast-import $options <&8 >&9 &
-+		git -C repo fast-import $options <&8 >&9 &
- 		echo $! >&9
- 		wait $!
- 		echo >&2 "background fast-import terminated too early with exit code $?"
-@@ -3906,80 +3906,110 @@ background_import_still_running () {
- 	fi
- }
- 
-+setup_checkpoint_repo () {
+@@ -3198,51 +3198,48 @@ test_expect_success 'R: corrupt lines do not mess marks file' '
+ ## R: very large blobs
+ ##
+ test_expect_success 'R: blob bigger than threshold' '
+-	blobsize=$((2*1024*1024 + 53)) &&
+-	test-tool genrandom bar $blobsize >expect &&
+-	cat >input <<-INPUT_END &&
+-	commit refs/heads/big-file
+-	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
+-	data <<COMMIT
+-	R - big file
+-	COMMIT
+-
+-	M 644 inline big1
+-	data $blobsize
+-	INPUT_END
+-	cat expect >>input &&
+-	cat >>input <<-INPUT_END &&
+-	M 644 inline big2
+-	data $blobsize
+-	INPUT_END
+-	cat expect >>input &&
+-	echo >>input &&
+-
+-	test_create_repo R &&
+-	git --git-dir=R/.git config fastimport.unpackLimit 0 &&
+-	git --git-dir=R/.git fast-import --big-file-threshold=1 <input
+-'
+-
+-test_expect_success 'R: verify created pack' '
 +	test_when_finished "rm -rf repo" &&
 +	git init repo &&
-+	test_tick &&
-+	git -C repo fast-import <<-INPUT_END
-+	commit refs/heads/base
-+	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
-+	data <<COMMIT
-+	base commit
-+	COMMIT
-+	INPUT_END
-+}
-+
- test_expect_success PIPE 'V: checkpoint helper does not get stuck with extra output' '
--	cat >input <<-INPUT_END &&
-+	setup_checkpoint_repo &&
-+	cat >repo/input <<-INPUT_END &&
- 	progress foo
- 	progress bar
- 
- 	INPUT_END
- 
--	background_import_then_checkpoint "" input &&
-+	background_import_then_checkpoint "" repo/input &&
- 	background_import_still_running
- '
- 
- test_expect_success PIPE 'V: checkpoint updates refs after reset' '
--	cat >input <<-\INPUT_END &&
-+	setup_checkpoint_repo &&
-+	cat >repo/input <<-\INPUT_END &&
- 	reset refs/heads/V
--	from refs/heads/U
-+	from refs/heads/base
- 
- 	INPUT_END
- 
--	background_import_then_checkpoint "" input &&
--	test "$(git rev-parse --verify V)" = "$(git rev-parse --verify U)" &&
-+	background_import_then_checkpoint "" repo/input &&
-+	test "$(git -C repo rev-parse --verify V)" = "$(git -C repo rev-parse --verify base)" &&
- 	background_import_still_running
- '
- 
- test_expect_success PIPE 'V: checkpoint updates refs and marks after commit' '
--	cat >input <<-INPUT_END &&
-+	setup_checkpoint_repo &&
-+	cat >repo/input <<-INPUT_END &&
- 	commit refs/heads/V
- 	mark :1
- 	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
- 	data 0
--	from refs/heads/U
-+	from refs/heads/base
- 
- 	INPUT_END
- 
--	background_import_then_checkpoint "--export-marks=marks.actual" input &&
-+	background_import_then_checkpoint "--export-marks=marks.actual" repo/input &&
-+	(
+ 	(
+-		cd R &&
+-		verify_packs -v > ../verify
 +		cd repo &&
-+		echo ":1 $(git rev-parse --verify V)" >marks.expected &&
- 
--	echo ":1 $(git rev-parse --verify V)" >marks.expected &&
--
--	test "$(git rev-parse --verify V^)" = "$(git rev-parse --verify U)" &&
--	test_cmp marks.expected marks.actual &&
-+		test "$(git rev-parse --verify V^)" = "$(git rev-parse --verify base)" &&
-+		test_cmp marks.expected marks.actual
-+	) &&
- 	background_import_still_running
- '
- 
- # Re-create the exact same commit, but on a different branch: no new object is
- # created in the database, but the refs and marks still need to be updated.
- test_expect_success PIPE 'V: checkpoint updates refs and marks after commit (no new objects)' '
--	cat >input <<-INPUT_END &&
-+	setup_checkpoint_repo &&
-+	git -C repo -c fastimport.unpackLimit=0 fast-import <<-INPUT_END &&
-+	commit refs/heads/V
-+	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
-+	data 0
-+	from refs/heads/base
 +
-+	INPUT_END
++		blobsize=$((2*1024*1024 + 53)) &&
++		test-tool genrandom bar $blobsize >expect &&
++		cat >input <<-INPUT_END &&
++		commit refs/heads/big-file
++		committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
++		data <<COMMIT
++		R - big file
++		COMMIT
 +
-+	cat >repo/input <<-INPUT_END &&
- 	commit refs/heads/V2
- 	mark :2
- 	committer $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
- 	data 0
--	from refs/heads/U
-+	from refs/heads/base
++		M 644 inline big1
++		data $blobsize
++		INPUT_END
++		cat expect >>input &&
++		cat >>input <<-INPUT_END &&
++		M 644 inline big2
++		data $blobsize
++		INPUT_END
++		cat expect >>input &&
++		echo >>input &&
++
++		git -c fastimport.unpackLimit=0 fast-import --big-file-threshold=1 <input &&
++
++		for p in .git/objects/pack/*.pack
++		do
++			git verify-pack -v "$p" || return 1
++		done >verify &&
++
++		git cat-file blob big-file:big1 >actual &&
++		test_cmp_bin expect actual &&
++		a=$(git rev-parse big-file:big1) &&
++		b=$(git rev-parse big-file:big2) &&
++		test $a = $b &&
++		n=$(grep $a verify | wc -l) &&
++		test 1 = $n
+ 	)
+ '
  
- 	INPUT_END
- 
--	background_import_then_checkpoint "--export-marks=marks.actual" input &&
-+	background_import_then_checkpoint "--export-marks=marks.actual" repo/input &&
-+	(
-+		cd repo &&
-+		echo ":2 $(git rev-parse --verify V2)" >marks.expected &&
- 
--	echo ":2 $(git rev-parse --verify V2)" >marks.expected &&
+-test_expect_success 'R: verify written objects' '
+-	git --git-dir=R/.git cat-file blob big-file:big1 >actual &&
+-	test_cmp_bin expect actual &&
+-	a=$(git --git-dir=R/.git rev-parse big-file:big1) &&
+-	b=$(git --git-dir=R/.git rev-parse big-file:big2) &&
+-	test $a = $b
+-'
 -
--	test "$(git rev-parse --verify V2)" = "$(git rev-parse --verify V)" &&
--	test_cmp marks.expected marks.actual &&
-+		test "$(git rev-parse --verify V2)" = "$(git rev-parse --verify V)" &&
-+		test_cmp marks.expected marks.actual
-+	) &&
- 	background_import_still_running
- '
- 
- test_expect_success PIPE 'V: checkpoint updates tags after tag' '
--	cat >input <<-INPUT_END &&
-+	setup_checkpoint_repo &&
-+	cat >repo/input <<-INPUT_END &&
- 	tag Vtag
--	from refs/heads/V
-+	from refs/heads/base
- 	tagger $GIT_COMMITTER_NAME <$GIT_COMMITTER_EMAIL> $GIT_COMMITTER_DATE
- 	data 0
- 
- 	INPUT_END
- 
--	background_import_then_checkpoint "" input &&
--	git show-ref -d Vtag &&
-+	background_import_then_checkpoint "" repo/input &&
-+	git -C repo show-ref -d Vtag &&
- 	background_import_still_running
- '
- 
+-test_expect_success 'R: blob appears only once' '
+-	n=$(grep $a verify | wc -l) &&
+-	test 1 = $n
+-'
+-
+ test_expect_success 'R: --git-completion-helper does not read from stdin' '
+ 	find .git/objects/pack -name "tmp_pack_*" >before &&
+ 	echo garbage | git fast-import --git-completion-helper >out &&
 
 -- 
 2.98.0-rc2
