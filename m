@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798018905;
-	b=lxyXZmP0JHKBivtGS1GDCNv1+uMuIPJJQFyx+hbxzovpobUV8BgohVgxyGsOuMin2xyp
-	 31jqp1gjYAfugNb9D2E02SyVo30tTRnCoiqM0CEj2BPvJDj7NKRIy4aS+AHHxesYccjs+
-	 Z1t76hb/oKZ1BHYSvVPIsISOT7cDUq0JBBWMyzi+fBzKVNKo1PrEcyB5c2jDwwf+/v3WC
-	 suBkauRi9NEbW3s6PmPzGWnKSkdhka3qHQRn/L1/dHAyIsm6159XIeL+NybWlMffCUu5T
-	 lZI+VsUlDWg7mdDQMXjRmNr8OL1FAsRDnraGpO9ReF1oQwaDy7UIA8G6QwA7eaS6Rrg==
+	t=1798019248;
+	b=JURAfCsOGqj9Doy9w2Quo76yPd89Y7Djsx2yRPQ0UrqfclU2qgjlBHLK+U3Bkyjvok/I
+	 leGAvC6EQe+um4iATPLdSPiRwyX0C9PqpXhH2oiM+AAsup6ZRqC8pFfYwu/xxIC5U/jPT
+	 6x6px7vJHyb6eRsPgLWLwyZ4FTF2lYMZvEDwBY3FxLLULOKPvpUJl3sdxLM7BN34KeHWP
+	 /eZDKqvJCKmlD9CHeHQNaMWTrF3RPSySqkyCWARl5KKdM5YUsbX1fNRiRND+dIZ7qU3O8
+	 ciuvFRu2aIugZhdwvlbpdxcXVeKtlEWs/MrlJ7OQJREfp917kG/2916HuxL9RjVbq7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019248;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=O+YojO46H5HOhnSKHdpsbCI9po2SRGcnxbW1qhmgoIc=;
-	b=e5tPZzh8nxkfZxKJMZhEhth8UDMK6kJTEm8BPSkhZky/jhof65wzGa3aSMVFAIeL0iWz
-	 XsWuYfnO52BYAxCgTR9MSxKiZbeCA8xfDu8LRNqo00TuGpF2IlOzn8sOdGvHvZRjA/Rxw
-	 ZB0uLuuq1GV0vKtlDnppLp+BBRn0mPvl3Qe6Cl2lsMI6JdCzXkl6qu1ELoHsgBcknnH69
-	 BSnumR8fzS3LsH8mhvYvIfCjv7bH6FcGb6/zbqZZvX3s9EUrN3VHgTGtb3a88LRf4Bwql
-	 tA8QBCgayojxktYm9L5g+Pbnv9kjwQRGSfo94RSSoFyoiBOvpEgzEC6x54eh8dpud/w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=BVD39fwGkJYitZQEbq/87uOHrUFet9cY9V/wHdM98Ek=;
+	b=qOUNOSFW8lNsDQMYsNFzytVzOxtcWm867aqBHMY32bf3xVMYBPbMahT8AmvISRZBk9MF
+	 hFgUhkW8EUAhvCS3Ew6g+iSMtE9hQJVVBvce5xOJqmvyWrlHUuJWtopuWPhwzEaIW3c/i
+	 7U/0+LQKylF1ZT89I8l/3Jg+WZNYQeSn152HOnxftyWYl9bLscUqrm9qie/4/4u/tt1xb
+	 xeZO5imcxXwbBpMDbZUXVXddHsOwgR8gc+WXv8EdH4Ac7YdGm4OOCDgxMKmUOL/RPaS4S
+	 KcGUqRWeYFuQKjEuh3aR4qeBkDR5+iXBHKijbZM4JjdZaHzHaS79AF8KJyi9MDD9rBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=spotify.com;
-	spf=pass smtp.mailfrom=spotify.com;
-	dkim=pass header.d=spotify.com header.i=@spotify.com header.a=rsa-sha256 header.s=google header.b=CWFPJoD4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHtDrnzM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CB5606A31A
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 09:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=spotify.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=spotify.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2713E606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 09:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2713E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=spotify.com header.i=@spotify.com header.a=rsa-sha256 header.s=google header.b=CWFPJoD4
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681fe3918beso1485788d50.3
-        for <git@vger.kernel.org>; Wed, 23 Dec 2026 01:41:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798018904; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHtDrnzM
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c56b64846dbso315105166b.1
+        for <git@vger.kernel.org>; Wed, 23 Dec 2026 01:47:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798019246; cv=none;
         d=google.com; s=arc-20260327;
-        b=ClcF8Z88AnzNRP7sPzszAxV7qeKUtU8x1r9/IR3pNpwXFSnKy/Csv1nNY1P+LOYJg4
-         eLnOAqTsxrbNURshvrSJ0YGCNViYULBEmfsMcBHBz3BpeDRZVZ9u++9BunN1VmGecMgB
-         JRBhuHCz+XLmFMcRH3EtQoAW81YVLxiG8Rhx10bHtOM7clL47p+JZHz3vsxo8b9tC5YW
-         43zeOB1mpErVeHbvkBV2ZGW1uG+dP4NhHK4GbtfvWcQihTBcf3WWWOIJ6jTbh1/bS5bA
-         Hw1OZPCxXgn+U+C2U5+k5vLWH1lhatutu/J/h4Nu73AkPbopAzw7buWuAZuZioU4Rah8
-         Mi/Q==
+        b=DUgfoOS8KaypmTsISqmXH3Wqs9S8XjG9tdzNfPpsyvlyn1MDiGJTbGHret1h1U8icX
+         yj8h+POBh+8yqAJOlCX3ZMZ9rpwNmPmr42DE9sD5f6WIBnfe7AC0g0R3ub77wGC+c9Ac
+         SVdjJuxkPxN3GtqiJ2ULJLjHrspI3b7chFANdzNUWqIABXs+mNLS4Ud1kXPf1lh166/C
+         hkFIC9faBd+5D451aLNEougWl50FQTCEo0HzTwJ5TQoAhN37XeeawZg/2ZkJjltd63o7
+         pOQh6To1Ie1kmt42BDC5pt//J3/NlByADV1hDevbBWpzYjJdNUIGtUTKQYlA3PBtcr5a
+         p/Kg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=O+YojO46H5HOhnSKHdpsbCI9po2SRGcnxbW1qhmgoIc=;
-        fh=BrstIafJdyycL0p9oQuSYDuGbQoBt6tLAH3iBuMbwW0=;
-        b=rlzYIdmWp3xMpJWZK7BhfdCKz/f4LPM142b0T+PcHd3QZruB2blIA5eIYIbm3R+VEt
-         t0FdbJWGCFrVdjJvV4ZX7rOhfFvkLu+G9hTutgLtZqjoWv3n8vn6SH90O8kWpHcW8ayC
-         Qr+U6KIo0lEcs0e/giTEclugPVly6/jBWGpmoefp1hg++Z2fo4Y4alUIUo0UlhYYKdGe
-         sTTpiJkz8fRrD+kgw1x4VYIKprLVFCYyhuxheqsDQPKz8nhTZQ7Fa3y7VVhmADVbhm6h
-         +HXw+ypOD+r4Ke5/oDslzP7Z4xa5qJWi8ZYdN+pLv7UaIZmkM5SK+MVvDYiD6B7ML2+v
-         AzRQ==;
+        bh=BVD39fwGkJYitZQEbq/87uOHrUFet9cY9V/wHdM98Ek=;
+        fh=k9IjSLN9h4+elCnlJJMsfGOwP+pj4jiPIXx5BHrfAEs=;
+        b=ly7yi1ag7iXidVWMWSDl7u9H5F/4MiVQaWTpg+91r9lyVAeMZqFRUNE2si+fnNyFej
+         gNqkgAM/k2VG4KfXzzqseJtI03XomALASt24jPFsoiW5/YEdPJ+ApfdbpC1K+byYUSl+
+         6p4HUBCT0br6t3GEIieIFZlF47PBOSAK07tgqoUn6PLyoL+DeMCvzcQS6orzCqvZ/Cml
+         fyawEaw0hoVanjTOZ07U5w1r9l3H+xEtm7P7GgB0fHGybOaGQpqrdvyuzBKgTWYfGVpg
+         jJ0x3ttfFRPgUdTX0rzetV6Vf3qym5Dv6B+1sDcuSFo0ENEPWqnZVVhC9WsTAQ7BNVbC
+         fofw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=spotify.com; s=google; t=1798018904; x=1798623704; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798019246; x=1798624046; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O+YojO46H5HOhnSKHdpsbCI9po2SRGcnxbW1qhmgoIc=;
-        b=CWFPJoD4HDt48COjr6mKSbVyajP74Ebw7qx8ltn2mof43CRyNqq7EsJO/EIrYExCTm
-         XEL6XL6vcofz1sE7byLarH2H5LqmiMhcRu4o0JfFRouUzKTmU+hEk23baobvaQ+kSfCN
-         IHpHkQtcGrGsfaDMWPnHbQ2kQ2BGCAuclJu8I=
+        bh=BVD39fwGkJYitZQEbq/87uOHrUFet9cY9V/wHdM98Ek=;
+        b=oHtDrnzMmQcc3/hGyloWg9toQjWe4mM0OpssgoJTzrG8+15PfQtxkLxSONWbYbFlyk
+         M4HcwZ1/YndzSkDGJxR4tlafVUqgEqF6nJEp705O1V74Rqfh2s304I8uTtAm1opk9Isx
+         l2DjdsFYxHOOLx7hB6GkwgWvoc/QViezjsOQlrOXMb0RevLvHGwKa1szBHc8XDhl148h
+         ug1/MB4g1HcR1/ze+Zh8600uuOQncenwJVxqqCABn6IhqtQKHQUgsKjNYbd2msdfWx68
+         8b2JDujNuehc+aFL8wJQIDa2gXifNUITYPXZJK+yyHGmme610zUpuYaoxpcZShZtxAq+
+         KtFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018904; x=1798623704;
+        d=1e100.net; s=20260707; t=1798019246; x=1798624046;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=O+YojO46H5HOhnSKHdpsbCI9po2SRGcnxbW1qhmgoIc=;
-        b=HLRQjOp0GX9CT4qk0/aZhVdDNybqHDChoSV0XLdMoppxCpcIsq2Yzbv54sWibZw0b/
-         uQObFNji7PVXYt5T01+f1tL0jvlOiuGFi/ZMW00wVOz8cqx3ieVYcUEQBEenXAp2G1ZO
-         zlFDPvTFRWRL9sx2KCcp/wBK+iLjH/0KP9quJTH/0MO9P7lznU/Te1Uqxr6R7fsKuCo3
-         325b3VtJqU5Bl+3KHAXz/n9d9bIY6taJ/guemUZ4NNFYEl9yFSfr56QsQ+gJOqti9ldd
-         5z/Pgwcze0U8hLdjpHvBD8+E22J3Q9c2VWr+BMXcYBnLmcaGmsVHOMf/1FTrkdSvAp1T
-         cFPQ==
-X-Gm-Message-State: AB4q+uEFj2xFxP4xycq+7ytgYw/0IQmXtiuE6wIa7kKaRv0ZeCeFwg3K
-	VxmfjwexKhsUEeTBQUqDHvvQTgsM2dME+RWN/5cCMjKbpBnOtl2U2Ou9quwlzXda5Hdi2sAvPCT
-	3O9562doTZhPOOG3a18tI4QlbiAMTyRDVLpf+8UZClI9mJlYwrzXdd4TxTBy7
-X-Gm-Gg: AZFdTZcDOh9IsEoZ2yv2v/e6XpeKTh8QJvEbxmZbprWmGl3JbQX/PgbaUCQx/vJZ5eb
-	6b2lohvgtpw2WnWoeEf0k6kQPXUrbutV5Dihpd+0MBoPaln//4SQvEkvr947b7AAqbAdTz301uY
-	RdekZcPDV96eeo0tWlfE0T9qafrgxFER2TeFd62c4//2k/OiI++t2ERlVeSbldmNLTS7FadLW8o
-	B3ZE4NrRga1KMCx5N6nuP+WjpE41wOfy5q2WEk+LOxhCJI8semGf3VoZnYrrgutVLEV1YwYgq5F
-	Lry7zdff0ONY+dnTyQeqNXRkVpXRyfoY7nl2/Q4TUxyuQhIfyIL8TTyuPsvCjNVOHdFcMQwDDi6
-	GfS0cCcXp2gHwTZgUJKfTtsmDqbqaK9k8AtNmSlbdwnib2XdBNKJU0B3iqg==
-X-Received: by 2002:a05:690e:138d:b0:682:22ad:d779 with SMTP id
- 956f58d0204a3-68222addbfamr377067d50.106.1798018903776; Wed, 23 Dec 2026
- 01:41:43 -0800 (PST)
+        bh=BVD39fwGkJYitZQEbq/87uOHrUFet9cY9V/wHdM98Ek=;
+        b=U37P4LjDt4yQ3drffeLLj9YTXCbBUTMDX82bFxXR5zXKPynBX1gUmIg8xIYQKY9eX9
+         FMUTbxTEr+rHO4nvN9BLeYE3OZfPOk63UQuLrHDKomM/uhfJgIqhGrN2aGpw3xKRyHDw
+         jKdENdsB6GHt++OB0JRY2RNpdEUW61hDCfU6oTknc8aruVaZRGJRGzL6ioaLLsMB+S48
+         WtcJT55D8v6W+SX4B1sxJW2tD6h3q9UJSdm8N/6m0xjpKqrgsO3GCSCHuyqEJuDYwfgo
+         ZMKEo1PfTKwmsfaQ2E0glB73VVVZZbOTG42HEmdWLgMcKeDsec6gZLFXtFjeZo38LHBn
+         dJgw==
+X-Forwarded-Encrypted: i=1; AL+hErGMV2QBqbMzGzI4bxGXNhwfOp49AKGhR/qnR8s69z0KxTeDpaeUyQxW/oRaK/XRoM+3N5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9TPB3QLUn0+gIQhiT+HHjI5HwHrz9oN9P2GOZzhd9SpEj/H8D
+	NXUxxYe0zn8Npcgkmi0XMYFu6R0Q1bjKAsATFZfYk/RDgsHnhJBPP4EAWaF8GvhG3ZLofDR30Dz
+	e9lFbHo7IA+Yd4xxu0+ldANdNR9iCyMQ=
+X-Gm-Gg: AZFdTZf0aWFEOQ/wQiAgxmjRR0LeJ9WTMV9YTEUX5g4mKs/5TRKsaJ1wxR75CZMHaqH
+	qRPUsk1u8WUkMSnuLwptCxF/TjNNfVJ5ydJKPqlifgMeRRL4WEjNOs4h84DXC5EsRfpdRtqMM7l
+	CipTgIz+67paqTGtR8yVq1kcx/4fN7d8TuIkefq2AO2cnjyrshHF0EIgskqo8bEoO+R1kgahi+q
+	PDXgxS5rzki5eLDznNHkNXdPCP/JPOv8NOKmq6f3V4ac0MOFyST15yfblWZavR5m53hG1zGivBc
+	fcaLQgirznz19JMnc6ardEmo7re/ogveZ8UqrK1QP2nlQQQK5+mcSdLk417F6aEbRe/VWVzHAXr
+	69VWfZD4lO5dziTJD2r7UNsZo+vzMrmVKmNhv2VF6eqjbm2VAL1RIDKe5hA==
+X-Received: by 2002:a17:907:9d1a:b0:c52:75aa:9bc0 with SMTP id
+ a640c23a62f3a-c59ea7f83cbmr372659266b.11.1798019246251; Wed, 23 Dec 2026
+ 01:47:26 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,97 +103,29 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261031065525.19883-2-torvalds@kernel.org> <auiGP4XhObUzC9vD@pks.im>
- <CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
- <aumKXUS7_x0i7ZU1@pks.im> <xmqq5wyd4epv.fsf@gitster.g> <xmqqo6awzgk2.fsf@gitster.g>
- <CAL71e4MwD+OgY156_3NvO8rSeR-_PyXTfKRSj2KR-3BteBXCOg@mail.gmail.com> <xmqqtsk4k6mr.fsf@gitster.g>
-In-Reply-To: <xmqqtsk4k6mr.fsf@gitster.g>
-From: Kristofer Karlsson <krka@spotify.com>
-Date: Wed, 23 Dec 2026 10:41:31 +0100
-X-Gm-Features: Aa3M54q4fZ-_n5YLpHkQsgcydRO7leBB4zh2VAo66ejiCspyLK5kb5Eh-z3N_MQ
-Message-ID: <CAL71e4OLSfTzYceTmtOp5hf6vor8ZRSFquOYm__c4U=n_SC3=w@mail.gmail.com>
-Subject: Re: [PATCH] describe: count the distance correctly when commit dates
- are skewed
+References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
+ <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com> <xmqqecb8firw.fsf@gitster.g>
+In-Reply-To: <xmqqecb8firw.fsf@gitster.g>
+From: Harald Nordgren <haraldnordgren@gmail.com>
+Date: Wed, 23 Dec 2026 10:46:48 +0100
+X-Gm-Features: Aa3M54qyErQ2sATy_Lwf_W2sCxgFKSUHMWr-Qb0GzoRINgiQk50tctz4sI3VBHw
+Message-ID: <CAHwyqnX=waO8j0ogdm7_0pz8faOAQ0mpGXnsS2PztktoYxvizA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/7] status, push: handle a push branch rebased onto a
+ newer upstream
 To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Patrick Steinhardt <ps@pks.im>
+Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Aniket Gupta <aniketgupta3001@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 23 Dec 2026 at 04:39, Junio C Hamano <gitster@pobox.com> wrote:
+> The v2 reroll addresses all of the edge cases raised in the v1 review
+> cleanly, and the split into 7 patches (with the new fixup for pushing
+> another branch to the name of the current branch separated out) makes
+> the progression easy to follow.
 >
-> Kristofer Karlsson <krka@spotify.com> writes:
->
-> > I think this is a bug -- we can't have a git option here...
-> >
-> >>   test_expect_${outcome} "describe $describe_opts" '
-> >> + $env_override \
-> >>   git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
-> >
-> > ... because then this expands to "-c core.commitGraph=false git",
-> > which fails with "-c: not found", so describe is never actually
-> > run.
-> > ...
-> > the same as one that gives the wrong answer.  I am experimenting
-> > with some type of way to improve that, will send as a separate
-> > topic if I get anywhere.
->
-> Did anything happen since this exchange?
->
-> Thanks.
+> Looking good, but you may want to wait until hn/fetch-refmap is merged
+> to 'next' and adjust for what it does.
 
-Ah, I did not intend to be a blocker here, sorry if that
-happened anyway.  I only meant to highlight that the known
-breakage did not break the way we wanted it to, but I did not
-have a fix for it then.
-
-That said, I do have one locally now, that you are free to
-squash in if you want (or tweak it in some way, I don't feel
-very attached to it).
-
-I have tested it locally and it works for me.  It turns off
-the commit-graph through both the environment and the config,
-and puts the -c after "git":
-
---- a/t/t6120-describe.sh
-+++ b/t/t6120-describe.sh
-@@ -18,7 +18,7 @@ export GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME
-
- check_describe () {
-  indir= &&
-- outcome=success env_override= &&
-+ outcome=success env_override= git_opts_override= &&
-  while test $# != 0
-  do
-  case "$1" in
-@@ -31,7 +31,8 @@ check_describe () {
-  ;;
-  --expect-failure-wo-commit-graph)
-  outcome=failure
-- env_override="-c core.commitGraph=false"
-+ env_override="env GIT_TEST_COMMIT_GRAPH=0"
-+ git_opts_override="-c core.commitGraph=false"
-  ;;
-  *)
-  break
-@@ -45,7 +46,8 @@ check_describe () {
-  describe_opts="$@"
-  test_expect_${outcome} "describe $describe_opts" '
-  $env_override \
-- git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
-+ git $git_opts_override ${indir:+ -C "$indir"} \
-+ describe $describe_opts >raw &&
-  sed -e "s/-g[0-9a-f]*\$/-gHASH/" <raw >actual &&
-  echo "$expect" >expect &&
-  test_cmp expect actual
+Makes sense, hn/fetch-refmap is more important to get out first.
 
 
-Separately, I have an experimental topic locally, which adds
-a more fine-grained test helper, test_known_broken.  It marks the
-one command that is expected to fail, so that a failure anywhere
-else fails the test instead of counting as the known breakage.
-
-I am still trying to convince myself that it would be valuable to
-have before submitting and trying to convince anyone else. :)
-
-Thanks,
-Kristofer
+Harald
