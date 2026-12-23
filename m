@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036702;
-	b=1Vx+H0zACoMUldfdvqJ6GKim9r0rp9c0mJMPYIR3bIC2A4TAWS2DmwNXsR/TEPySbjtz
-	 33AeXn+lQcOS7WdOvylrgkKVKAm09JC4l756tKuXVH85BW4SjENI7afuSKZKBTsi38Hag
-	 8qIjBs0hp2KFJn3YNB+eWVXN0UbGgL/5AFpu3BXMXcsrQ+EzwraJjE5aFKYkLPZtG1YaM
-	 +6TERKRzocvgI6LWFuqrPUnZCvVtBxGCjM4zLjKyc7HfzVdwSp6VgWrAK8Ovt7Al22Gu1
-	 qbHGqYgUiIlTuIQs+p7w5i4PcjR+YdpoYs/sZ5vgSx8RFVeS1cqkqUACyz2dBn1Ziaw==
+	t=1798037302;
+	b=SvOu76BTuRDZEaWmoja70WaXXzpXp3NsoPb047IDYKB/52tLECZlTMb6Aih8IRgti6l2
+	 PD+MUc2BzPCphxdnqaHrh6oLwGJYnP/mNOA64fyS1QgKdcILISaX6amU9LABfFKGx9Lfw
+	 kyxEMbW5JNO6aYQEC9LrC1+PA1u+4Fwf91uCceX6r8gspsj9JMuxnG0nU8/HRqGeMTena
+	 sfdviUlji4PKHaMGdXOwpX5n3GtljKdm30/Y5oXWlWtDuId93xviGy6yG7BDRmtuboeth
+	 5Sb0wY90hJI9Ovh/8rZyjPjr/lhrfaIEvRURee5+aus5KbOE8lHgYSk74jufuGw1Fvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037302;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=0huLJw23VmXvDswjHR6inG44Ap3e0w7Km/TJ9643J0w=;
-	b=aReUKxLT39rdFwyIBOaak6jugWNV0BMg6EuVp0LlLpOV7mSK37l1/LF6zrp4uak8UIeJ
-	 I9ippLfTM/FaeixNciKvzqcAJwf2QtwRYkyDQramGpDzzdAPNOrwa8FU0AT1GYQQteyS5
-	 v9FlFLfmX95gKG3xCnSqltPxt+Ec2IdwBvRun5s77TiWhgnS1tlm/UoXuRg4XH9CM0Gg8
-	 XrsFrbN+biu3C2ltKEgzeGrj91o7lJ97G//sNsfsCDiFuetKFJ7CfRo3PG9TpsPMw4PWW
-	 sVwCZsy45gKshB7nz0X/zhnIiYpEbhTTjO4j/UMxm+4LxCKY+v2koI0OXSr/M6K/hIw==
+	bh=jrpOqohBw4YadK8Vx48x5MRU9SRnw7kJ7OoWnJ8tnI0=;
+	b=XIZLrQQYbpvv3HkDytJUpijLYhBBfK1OdSsXP+fEP6yh0Yxacsel0HC3iAtN+xLHNVeF
+	 lI2jflYwTeXVT49zedRo55mWFKONwQmIm35N23g4ArrDw0zSDlIJjrLAQZOb/Jf2kd9pA
+	 yfK1G2w33QfkFUhLBSTRBbB5cTK0PjwttzVFTUiddSn1Il4IgRNiaidOi1d2vSUqE8Bln
+	 z2GsifRX9GKYHFYRDECx0oV+lIGjwn+SAy/hRwU79w865bIn28QeQ3yh273UcuGay+ymj
+	 D4TVy4D5m+BsDmWDqeTKaSx4OOnJtB0SzIdLM4bphyOqgYwpBw7Wimul96t39Xp82fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="M+iq7il/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wKRiVBP2;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=OnbBwuAt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xC9K9hWF;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769D2606A31A
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 14:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 769D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F35606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 14:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F35606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=M+iq7il/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wKRiVBP2
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9E2481400021
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 09:38:21 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=OnbBwuAt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xC9K9hWF
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 07DA3140025B
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 09:48:21 -0500 (EST)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-08.internal (MEProxy); Wed, 23 Dec 2026 09:38:21 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 23 Dec 2026 09:48:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798036701; x=1798123101; bh=0huLJw23Vm
-	XvDswjHR6inG44Ap3e0w7Km/TJ9643J0w=; b=M+iq7il/aO8RzNKkE+H+yfclqk
-	SOmM9/nbcAVJQiQz0ja4OIHmD8Mt2gn+3pyZu08zHp4J8GSYZowXeZ+1qdO409C/
-	f4FmF4tVHMjqlKHnt1u7i6Ps64S7Lt6utj0TWyIhdYA1UFSMdznaodEI6w/6lAyp
-	ApiNFPbIgSGR++bKbgk0dUyuyvLys9nZe1AyGoqcTWAHPCdjjsH831xSEphnXbYO
-	b06lWx5BNrzN0MtInsD3S2fPhgdmW+ezncRdkYAomGnzyyaeKLCfoFEJG6GLF3DI
-	tl9IWp8FYojaLBip8oc8Dvgpu6Xw8RIWRanek3CXz/S/BKe3HiZT2lsgRElw==
+	:subject:to:to; s=fm3; t=1798037301; x=1798123701; bh=jrpOqohBw4
+	YadK8Vx48x5MRU9SRnw7kJ7OoWnJ8tnI0=; b=OnbBwuAtMYAqJMzO00vHN7hsnz
+	j+GHNH03BcYE5R31otZkcAxItv7QyD82iL2Nve0Tia/3tT2Dbqm8sSM+oshmS20d
+	2xhlGF7TXYmxJB8mEe54NAYZbPI438LSbwWskN6U7pJkP/ygm+PYiyfuhRFFX0Kb
+	BYwqGqxglgx/UEk/dFi5Evh1T5vbKsYgIvWkXuL251pdsAnrKO9j2SHhuIK+KtLU
+	lcg5yytS5gjNoT8V2w1BEbLTY9elTiazMMArk57JD0/MY4xPDImOWTMqLVm97mnl
+	n2FueoKsOF9nE1mngxn0sZR6QOTENZF4qn8/on4P/vSQCvN2CdLAMZhsG+2A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798036701; x=1798123101; bh=0huLJw23VmXvDswjHR6inG44Ap3e0w7Km/T
-	J9643J0w=; b=wKRiVBP2SMY8N8Wgt0G28x/Nk7kKHAKCp3TQg1aQrq+W3NrrklM
-	xdFqai4FMgvdL9bnUT64l4v61K7v54ZbbjMt2E0qMz2q7jDIXyyoojPieitaH9W3
-	YU5r5tmzgmHkYzOOONDFbmzV0SSOOZg+IfZXOsvZvy9bCeDe8sv4AdwfK9/+a6Pd
-	xSOn2n50GZENcP7aeCnVYyHL50bk2eFlJud7OS2D9IAuHm6kN5+LlGxp7Esqt41k
-	R53kciuckh6nO68nd+UnVdG2vTGX1+23xOxiIm4Ym/YxOI0HIGN8CyhxqTsoM1td
-	G7JcA791QO0a5zqovz23ueLcgrbxMo+4TdA==
+	1798037301; x=1798123701; bh=jrpOqohBw4YadK8Vx48x5MRU9SRnw7kJ7Oo
+	WnJ8tnI0=; b=xC9K9hWF2u2/lNpbJAUXF1STxrVy6fn8J6jdPwQkNk01csfVnvm
+	21CSgzl/p+57+TP4hUS88BLXsq6q1o/0yhoZqZm+K4g89BmVi0CwvAwPB5/9gGB2
+	3QbzE2q6q41Wiy0m3xZ9gO7yuWulKrMhvHiNkjX/VznzwHYEU0ChWiOENhtvk66F
+	2FJ6w37TEeTRriFnQhSo9jzbxZ/xc7kYXkoeo7aGmznWsZjN/i+pj3022FKhxjSi
+	jD52hWI//BwwnD11VKLM7TgbyjhFIhF9SmqSTg6lhrxYdWVyvYAJdkZW/2DbWVAK
+	HEDwGLR6DvvuNh4XOiUlaPPNqUbHuvFNIWQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798036701; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1798037301; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:l+Zb17hbcqzMJlgiZ/3TvFsJcL7uXf8xNE+yq7to1X8GZLA
-	NdkwlffzseQpWbx7K4eCzwwk0GZ4QOGcT++phOFRBl6R3DAXwNv2KkINnCKdy5gx
-	h+k5Gpv1DVwaY1b4/HOs9xle9+eZaKBugBUAP2vss4Cg+NGtqg+j1x6WXZ43dnFj
-	8HEjE31NDmc5DC3POOhIGYpr47HefkS+UjpKJm5BXIz5mYwsFIMhjpu1wQiA1u/f
-	73P6KRDQb8CdtBj4ZmJ5JDf7WfYWSSmTimlj1MoIhYxj70N4NejrWAtikP64G2wB
-	4DwBMTWfk0mAeIP3hXOcGHR8dLIECChUs7xOlRQ==;
+	s=fm3:rsa-sha256:hesfXUM+VyIJztC+SEfRvAyq18dJTrlzzMffHtrOi7TU6nz
+	7Zls9/hL0dD7o6FZHG650lrqHhpJSHqiBnTbtNMUwfCHZ7ZQtF70Azbcq0O0QIB6
+	J+MCADbQuesV+GzqvsohG/DKQS7sn3QYFtrdd0qAe+xUL/kT7TYOSfygjJQ+9hqb
+	iCE4mKA+3IuiOZqMXxSfyGh4eh/NFgJgjWnuKQ4KK20KTr5MY0mSGz2dpanawZQg
+	HfZsezChSvslWRgn0+qRJ+bAVPM9v3KRtjTKMgu5MMRrt2qkoyN+X6jKpTFy3CPp
+	FX26yFUksM2SeGMHvN0o4qJNNDlYt2pzQ9Qll/g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:km6SvOKXiU2Fw8IdMqRXiJDwHELDJWKFpujpapIaLpQ=:J3AZ0fNy9RnJZB+jhzHmkpjyaI4qCAt8krV8ZaLOS/s=;
-X-ME-Sender: <xms:3dwra5l1cJwOhVnwWrxAVB_8RL6MpD12uNU5QMBEfLajYaKeIU5kng>
-    <xme:3dwra4jJBrShUs3jFWEHJmR9oecf2WgmZv9i6tBZo6Z7pCVkE_uixS_0Q1flgJv-K
-    HU8zUoFjc00-VSQ7Gj2HMCY0yH_dqnKlMJKp2KFVC1MHqkt6hmVC28>
-X-ME-Received: <xmr:3dwra5dZF8KWNAv-FlLyPBPMTPahBE9fCswdHDTy2MqqaiB2BQucjVjlrZGEGI2aNKPW5Va8pKYCFmcEW0nbWNlc2bjfcf8Grg>
-X-ME-Proxy-Cause: dmFkZTE4wtFQz7saoEo5dbB04ZyVpKTR2b9C1z2Z7wGRT89eGhNKDqF5xncOeeR9vcDFAA
-    1p1LLsHvboG03QATdveodguXujU+153lNScnIxCgREH0XjveAFa/ClTqqpCTktF3gSHAQT
-    F8ENy/AjcPjs6qo+0/dGtn3S7NNq/WXAIdBWpw9YygUb40MDYfO/Ft8+qH6EPr+W0bjtkl
-    kCu42by/9XCnt3Ako0rsD2kqa7Oe0q9KZtS49YodzGU3/GhnnuHuun965X3cc+Py7wSL17
-    V0NXlXxFJSBHv/PhkiyO/u0SJRHo8QWA/VC5/SK9iq7tiCWseOldruvjrynFdVKT9VQ8iG
-    cL+FKMWcr2E8zNznKWDGBlP3JzkpbtjHETS1juZBwV75VEPRrKBSaVGOAnyxoVlAbnkJzL
-    qHNhnlkjb1ayJyZNDL/N/o40bpkVEIB0t6Ewi55jC0HEStSRvFfJllrKQSu2B0eJ1g6xhx
-    r5jtz/WNDQJuwzZPNhkok/sTqwy5bnrKDa6Zugjxbhnq9z3nYMdNJNK7paJ2DCNcyALLRd
-    jUIEQu1KCjmoKaCOOpe7FbVtEQqe88Jc/4u7rxQ9HZudaRyt9DbWxnwhpJ0HBAzIHkGTod
-    Imq6Izx5+qnKt9PLIL70R9Pk1Yb+F7NnKfHXKmYwjeYVMSjCH8Yv10fNebow
-X-ME-Proxy: <xmx:3dwrawg_kAuXUfbfpYL50yyLjDBNo00f7jGz-C78SmMvVF7vj7s2WA>
-    <xmx:3dwra5zV4fZRsDV7dhVtQz4Z3F_icIos4BF4xuy-ZlnZwGU5Sc3r2w>
-    <xmx:3dwra0M6EsfrvovQCXbrFFe03qURro03TOhxKGT7UGqkzWGypHWNSA>
-    <xmx:3dwrayV35wBQlrmRrn3dBlPXqcDmfaUHbnfGcdTVAAJuD8U5o8NXJg>
-    <xmx:3dwrawh5ffecj9HsvlmaJo2GgF0qJzkDvgY6GEVz13_q69Vj3oCVe9QE>
+Message-Instance: m=1; h=sha256:oMo3zQLZQ0yahWKGYxUET82GjTY+pnmc+0uD2SJBk5E=:+V3zKuH7ZuqiX3DXzUKSRxSNwncFofue1OFV6huLHOk=;
+X-ME-Sender: <xms:NN8raxF0gK_fUz7mgBS6IvcOpsahYIe8DyBor-Z0CP7zq_IdLuqosQ>
+    <xme:NN8ra9Vx00JeyTf57W5gfW1YJOHJzi5L0onWbMTxtSRH0SLdTKubpWZU94sw42cd-
+    Hw9owD0g1eZXKrA1xPTGlGgWI4B0gkHU5F0f7mYe0_ABtaDnKyxct0>
+X-ME-Received: <xmr:NN8ra4LjkoB7KwhN0raXPPrYzPJ92FdAf9Yrc8e0c5-106wkECPwHojygh-ZS1gVUIUOIMFwac2mRVqcur2_ygy67KXjzCcaLw>
+X-ME-Proxy-Cause: dmFkZTFI6ivKspBxm1Dzk5H9uTTEMsrE9m4qtyiZHi7CwbjQ5QD0TZRBs15SJTAGXSqUhg
+    tMEqTQ53ulh2OHLREPoPzKWtLkNFoBeMaOX+0zeu3uwKweJmkYQ45M1QPOZ8wbOBH9em4i
+    RIvFZ9RKHGZPvo9EoVCOym02K/AOZUViVrJ2JItYtslOAE+HHGxruAfY5qYEynD9kq7ilr
+    JgWW3xXEsBpFID467n5gZLvn0wbal90xjp2SBmdmb8MM9UYjcUI09p2gQ8H1v+zvF0ovPj
+    xvVkgou6BUrRfmPjKYThUKke3NF1w6BhBO2It0J9+YrESioG4i14/XtCYD/JS8IAdVhndN
+    7iglNnd7L7ZfgcVtozCpYW9030DnIu+ZtUpW23laea/50GJ3/9fDB4okbRXXMr81FUp5Ei
+    3MFWs+4jqlBBcNImPwkUFKUD8PAFuo5aypqmg3v74KsmvNzApqRZB81OAPuyX3TfVsiq18
+    aYBgAjCnaSmSJ3PFg6OCfJ0+MME0g7/ofsny6FV+NtAgK2Zr2PYZW+xqmrNgEWVZKUNumC
+    ToNy9jnE4aC/gOBoPZPPWhh/NWJ/U7ahD/PUkB7q6LdttH9AlPs6zd4jawuY4KbA4ndjPX
+    tC91On6WmHf2AWuQC20Jj8SnZUCLc/fhLUxGlLFqcvn43UiJeSBfD+zfkWGw
+X-ME-Proxy: <xmx:NN8ra1-46QfBZXxMWGRT75-Rkv3aJNPpEO-Z7-YbwEmeE0om0Zb4vA>
+    <xmx:NN8razIQ_mCaVq7YGrQUUWXdhgaNu2ZtzMgrYPgZv1963kVD9k4sTw>
+    <xmx:NN8raykfaCd6BwMp7Ob2YYE_E4g4Uq3rxmR8gOy3dtxE89ufD7UcMw>
+    <xmx:NN8ra_MtCyNUE-Tw0iwwY1711abcOeKXtFPNJLsy8rVf0yGyasEePg>
+    <xmx:Nd8razrAomEXfFa6aC3njqqhsuM9FvNEXI1wSTH5mh8jz7wXHUMtIp-z>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 09:38:20 -0500 (EST)
+ 23 Dec 2026 09:48:20 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Philipp =?utf-8?Q?L=C3=BCtje?= <tech@philflow.io>,  git@vger.kernel.org,
-  Derrick Stolee
- <stolee@gmail.com>,  Taylor Blau <me@ttaylorr.com>
-Subject: Re: [PATCH] commit-graph: do not expire graphs after a failed write
-In-Reply-To: <ayEc43-PkrX_rSzy@pks.im> (Patrick Steinhardt's message of "Tue,
-	15 Dec 2026 11:56:35 +0100")
-References: <20261211170654.2433303-1-tech@philflow.io>
-	<xmqqld5r5uwi.fsf@gitster.g> <ayEc43-PkrX_rSzy@pks.im>
-Date: Wed, 23 Dec 2026 23:38:19 +0900
-Message-ID: <xmqqv74kawpw.fsf@gitster.g>
+To: Orgad Shaneh <orgads@gmail.com>
+Cc: Patrick Steinhardt <ps@pks.im>,  git@vger.kernel.org
+Subject: Re: [PATCH v4 0/2] fetch: document that --prune-tags needs --force
+ to update tags
+In-Reply-To: <20261218032718.2620880-1-orgads@gmail.com> (Orgad Shaneh's
+	message of "Fri, 18 Dec 2026 03:27:18 +0000")
+References: <cover.1797497491.git.orgads@gmail.com> <ayP4_h5Xfm-2gKv7@pks.im>
+	<xmqqwlp7qyft.fsf@gitster.g>
+	<20261218032718.2620880-1-orgads@gmail.com>
+Date: Wed, 23 Dec 2026 23:48:19 +0900
+Message-ID: <xmqqqzf8aw98.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -128,15 +128,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Patrick Steinhardt <ps@pks.im> writes:
+Orgad Shaneh <orgads@gmail.com> writes:
 
-> I was wondering the same. And indeed, the two added tests pass at the
-> tip of that series (puzzingly, t5318 even passes on master). And
-> unsurprisingly, it's d4ea64b1044 (commit-graph: derive layer info from
-> the passed-in chain, 2026-12-04) that makes the second test pass, as
-> well.
+> Junio C Hamano <gitster@pobox.com> writes:
 >
-> I'd be happy to also pick the test into the series and then add a
-> "Helped-by" tag to that patch. Would that work for you?
+>> Not just "respond", but these older iterations must be concluded by a
+>> discussion between the author and the reviewers to achieve a shared
+>> understanding on what the final iteration should look like, before a new
+>> iteration is sent.
+>
+> You're right, sorry. I sent v4 and v5 before anyone had a chance to
+> reply. Please treat them as proposals. I won't send a v6 until you and
+> Patrick are happy with the shape of it.
+>
+> To your v3 comments: I renamed the helper in 1/2, and added a note to
+> fetch.pruneTags that changed tags still need --force. v5 also has
+> Patrick's changes: the reworded commit message, the note moved to the
+> end, and a test for pruning with --force.
 
-Sounds like a plan to me.  Thanks.
+I think v5 looks good alongside Patrick's OK and is already queued on
+os/fetch-prune-tags-doc, merged to 'next'.  Looking good.
+
+Thanks.
+
