@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.34.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.149.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039153;
-	b=ZVbuB8ZFuqebudACQOficWh9ODsWTN+jr1TMCDZQkhGxzUm8dqwE4ekCkz4ib717d9os
-	 n/tCwwU0UB9+5eNEOnyE2YplxD/O61w/A301QfKFkV4+fuOdUiRdpGb1o8/I9sy7LE8HC
-	 3kZwixe0A4kY/2wpjAMexXyPcHwfmmoM3hUg3s01KEzIbLnDVl1m4N3AOK4Spc4js/bE3
-	 ZpakER9z3PnI+q+Ww1NIgFbBtYqQpyyE0b/cXt9IyC3WHOGQK7kEIRm3RCpfxnKjndtBm
-	 eJaouKlNyGsljCEPDcDLC663vYr8bCDNtheS5Uae+LF977x0F6Acmq9FPRX6tmbNDFw==
+	t=1798041216;
+	b=4aetjsBZC8mLIeLhUrr+xK3+pw7hWYk84GGsx7Pyzqne1vBKssJdb+6DCcZ/whvcJT7O
+	 QCpswZ1mGI3P5lE4rT55ZcHx42FyJMYV+O1x/uYCNTE08iTsViNy5/qgbbMkq8yVIIH4e
+	 Bnt6rjfOSpxzm3PwtLWRuLrH0m8SfyJPK3L7fWr0ER5ahAYwUC0NECEW+v4Q46r0Lo57L
+	 yt1pf5u1nC1F6T6M0tRGo6h8vnPSQaxbn8IcpdnAp9VU2IUdu015Znuq2FxWhbxZelXkm
+	 rOzBgPS2Af9LlV4fcwyI5izmd/NSUzjPFUdA2hO/K+dNnK23WHOtmiVHO4VXN3aF5Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039153;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-CM-Envelope:
-	 X-Soverin-Id:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spampanel-Class;
-	bh=q8+16i3MxRY3P8vn/C73wJl6ZaPdPHJMoaTGvWl8uqg=;
-	b=L9UgRknZT6JAqwgSUH8WIs62elioNePDCYDjcCRCf3pANlVg0K1SiqPO+bl7KwEMOfPs
-	 cx40nWFbj4KL4ia/M8pmKDpbGBuvk6Z+iP4DTNDwglEjw7/4P5LBZ2U6uCrcSeopM18Il
-	 lk/bSfzdLoSca0kmFMs9yog5lpTX6RfPKTMuymNgFKdSjW6kfr+FGv0NzaLTRefhGq8yG
-	 0kNK/Egps9DYtwTk05drz3soq0UBD3Qvp3Kw5uUGt0ljkeRyiFg+YwCXxUVaD+yV92TEs
-	 K3dXTgTn6/2FI6CHCgID1R00vKiG6dgpRq7k5ikITQ4YdIvcqdE/Q2U2ZurhscUtzgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041216;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Smurf-Spam-Score:X-Smurf-Whitelist;
+	bh=gtN5J5gglPJRTFp6y91uXkDV9j5yJXWdhIfYja7d2zY=;
+	b=kJNLqw9NmutE1UIKOzK2wrjA/I4kVx4W6UqAr5uJXVVkLk+qWgqXAFGLN8f7jLsIgTDq
+	 K8nC1j40RrdIRrpFEbUwsvpMQHjLZRQuHCvzmEHq+9ZNk2Wctti5Jiq/95v1RHVF+C9FF
+	 VxfIp8m/ZOXzqdBzsKvgvejiSZ2jY+2iZ84Z6BWFahy68gkPALsw1dASHDIn62T+FVO+X
+	 sE77qU6/d1TqIXVHVT4upk90Cti6Tl86kGWnKidSwyhnXFS69hDNkuIotgeCOuHQY/CBC
+	 kAk+JXyVBua3dhQjUolNs+yyjn+hmOAsDiJrqQrWecTnG2teYwc/wY5lWUfqr9l4LdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nayak.im;
-	spf=pass smtp.mailfrom=nayak.im;
-	dkim=pass header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=JNUhouYE;
-	arc=none smtp.remote-ip=185.233.34.18
-Received: from outbound.soverin.net (outbound.soverin.net [185.233.34.18])
+	dmarc=pass header.from=urlichs.de;
+	spf=fail smtp.mailfrom=urlichs.de;
+	dkim=pass header.d=urlichs.de header.i=@urlichs.de header.a=rsa-sha256 header.s=20160512 header.b=GeS8iQNQ;
+	arc=none smtp.remote-ip=213.95.149.21
+Received: from mail.m-u.xyz (mail.m-u.xyz [213.95.149.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC05606A33D
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 15:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABC05606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nayak.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nayak.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D394606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 15:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D394606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=urlichs.de
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=urlichs.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nayak.im header.i=@nayak.im header.a=rsa-sha256 header.s=soverin1 header.b=JNUhouYE
-Received: from smtp.soverin.net (c03cst-smtp-sov01.int.sover.in [10.103.10.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by outbound.soverin.net (Postfix) with ESMTPS id 4jvbHz3VWCz7G
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 15:19:11 +0000 (UTC)
-Received: from smtp.soverin.net (smtp.soverin.net [10.103.10.154]) by soverin.net (Postfix) with ESMTPSA id 4jvbHz2PM6zWCY;
-	Wed, 23 Dec 2026 15:19:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nayak.im; s=soverin1;
-	t=1798039151;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=q8+16i3MxRY3P8vn/C73wJl6ZaPdPHJMoaTGvWl8uqg=;
-	b=JNUhouYESnpGDZz4yfgcxKOl826/ISlVZvXmm9OuicLXacJOJbK4Wd7T+iUIIqxCaKQaXe
-	vYVPPrk0zIZkpdYVZ1DrHunHh0Vi2UYFdCunwtfHW03ZoE11Lx2Ox2ChI1oHrd+tFbgl7f
-	NigalojAnBbEeTdBDZW22Ug1bWzEbjmysFgwVPUCmo8/hSMbw+B02Acy4xkn0yjgG1oOcn
-	flQRAnQg5lI5i2gPVFr6NOiX3u+/aHK/rGjHLVXckgHkPrvnXVZKd7u9OHncawFb6WlcbE
-	kC/61Z2kGnaEclH9X8tQqGFnX7oZTFNpsl68DbamXn6aeGsxkNQnYmheMqe4wg==
-X-CM-Envelope: MS4xfLlbsuPPnnqARZpukRoAXWGenluwVdIpyl0UvMDfmo8hnl7bqswu5UbWqaIKf3DzLxGw0ScuFHHy3wgt16oO2271Zmc+ba650gfDx2xqrhPn9QhTveDI RqR2F9r7xxPOqonLHT5aTLtSAmyuMAs27vT/+nxkKkna6mACOh/RPMXQGwsGR6xFoFdCBQvp1zkMr7abqnXrIBdLQ6/mbcgAdgvHVxSVgmYxfuh4aQ6ltEzc kzJST3XI4+sSKHFU5tqYY/wNNNijT8xeNvgClgzVoShSciGuSOxO+37HabsepCftCCa412K37JNccB51F7GT/wjnwFNujxc4/mVbYq+ykSmZrWlndq446M+2 k19qwlK1
-X-Soverin-Id: 01a2a37c-2198-7bcd-bb96-cc3b4f0bc602
-Received: from smtp.soverin.net (smtp.soverin.net [10.103.10.154]) by soverin.net (Postfix) with ESMTPSA id 07F0E180047A;
-	Wed, 23 Dec 2026 16:19:11 +0100 (CET)
-From: Karthik Nayak <karthik@nayak.im>
-To: karthik@nayak.im
-Cc: git@vger.kernel.org,
-	kaartic.sivaraam@gmail.com,
-	Karthik Nayak <karthik.188@gmail.com>
-Subject: [PATCH v3 16/20] t9300: make the feature and option tests self-contained
-Date: Wed, 23 Dec 2026 16:19:02 +0100
-Message-ID: <20261223151906.46956-6-karthik@nayak.im>
-In-Reply-To: <20261223-kn-fast-import-tests-1-v3-0-ce9b6c1dbeb0@nayak.im>
-References: <20261223-kn-fast-import-tests-1-v3-0-ce9b6c1dbeb0@nayak.im>
+	dkim=pass (4096-bit key) header.d=urlichs.de header.i=@urlichs.de header.a=rsa-sha256 header.s=20160512 header.b=GeS8iQNQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=urlichs.de;
+	s=20160512; h=Message-ID:Date:From;
+	bh=gtN5J5gglPJRTFp6y91uXkDV9j5yJXWdhIfYja7d2zY=; b=GeS8iQNQ4XwASfl2zhiV72Sxov
+	NZ47hqn5ZLSWpOFTrj84rae+ajrOJBntxaWSOnypq8Sd/Kx3CdumeQjvP5EMPP5SIuTMZk3GwQ93d
+	y0VGWE5ZrYGOjFkChmq5qyY5dk67J/YAunrShqPFno3xokHW7+REqfL1/h/8sYgHVbxrjAX9aXlAS
+	oId+yosOqo9bik80d1lpEzsXRhdszLK6Q06667dpZbOGOmiNXlUgodugGhF6EMr9qrwtaJlvMPD07
+	dAhNi4VhTs32nf9rHptU7mN8AdNNFfNv7TEdIakuHRB6QtsbHsayn7HLAwhirV55V1MlFB33NgKmY
+	hQ7pNWgAAEWwIGpYYVZ7fyVCaQVziNFYIRSpQoOoBSsAqj0DZEwupd1zS58sWwLBsSB6HruP+8URP
+	ct4q05EhtTrJ9jCZZoZyLmX0pRWKKqg5hBO3woQ3g5QhGpX/fdzGGgk2ePSIX2+bjhvx5wrGp4OR1
+	5FC6vtyPverpfsFMNzr5rSSi28Ew53ZI38l17Mt0dse93eezYl7FvfjU8WO6fAXw460+t/ulSV0qk
+	2vft/6CYBmEhqu4p/xqSMjsAL253uRXuZTJWVyKPNienCsDdfTFfptP0rA3BbrzG5fncU7tyeBxor
+	LrBbWiSz1Duvr0mfUSOLYBXOXdhxJFKXr2eqZZMQw=;
+Received: from bea.m-u.xyz ([2001:780:107:300::3d] helo=s-bea.alias.smurf.noris.de)
+	by vm-mail with esmtp (Exim 4.98.2)
+	(envelope-from <matthias@urlichs.de>)
+	id 1xgOOw-000000003n0-2jDj;
+	Wed, 23 Dec 2026 16:37:16 +0100
+From: Matthias Urlichs <matthias@urlichs.de>
+To: git@vger.kernel.org
+Cc: iayaou@groupbees.fr,
+	me@jaspermayone.com,
+	avarab@gmail.com,
+	gitster@pobox.com,
+	ps@pks.im,
+	stolee@gmail.com,
+	Matthias Urlichs <matthias@urlichs.de>
+Subject: [PATCH 0/3] Move + rename worktrees with submodules
+Date: Wed, 23 Dec 2026 16:36:17 +0100
+Message-ID: <20261223153621.3834-1-matthias@urlichs.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -77,362 +73,31 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spampanel-Class: ham
+X-Smurf-Spam-Score: 1.2 (+)
+X-Smurf-Whitelist: +relay_from_hosts
 
-From: Karthik Nayak <karthik.188@gmail.com>
+Teach git to move or rename worktrees that contain submodules
+*if* that is safe:
 
-Similar to the previous commits, modify the tests in 'series R' which
-check the 'feature' command and the command line options to make them
-independent of state from previous tests.
+* removal is blocked if a submodule is dirty, bisected/rebased,
+  or contains local-only commits
+* rename is blocked for cases like "the submodule is itself a worktree".
 
-Signed-off-by: Karthik Nayak <karthik@nayak.im>
----
- t/t9300-fast-import.sh | 260 +++++++++++++++++++++++++++++------------
- 1 file changed, 187 insertions(+), 73 deletions(-)
+This patch series requires the 'jm/worktree-rebase-bisect-checked-out' and
+'ia/worktree-remove-untracked' branches to be merged.
 
-diff --git a/t/t9300-fast-import.sh b/t/t9300-fast-import.sh
-index 0dc71648ca..5f84c66ac4 100755
---- a/t/t9300-fast-import.sh
-+++ b/t/t9300-fast-import.sh
-@@ -2636,54 +2636,90 @@ test_expect_success 'Q: deny note on empty branch' '
- ###
- 
- test_expect_success 'R: abort on unsupported feature' '
--	cat >input <<-EOF &&
--	feature no-such-feature-exists
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	test_must_fail git fast-import <input
-+		cat >input <<-EOF &&
-+		feature no-such-feature-exists
-+		EOF
-+
-+		test_must_fail git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: supported feature is accepted' '
--	cat >input <<-EOF &&
--	feature date-format=now
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	git fast-import <input
-+		cat >input <<-EOF &&
-+		feature date-format=now
-+		EOF
-+
-+		git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: abort on receiving feature after data command' '
--	cat >input <<-EOF &&
--	blob
--	data 3
--	hi
--	feature date-format=now
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	test_must_fail git fast-import <input
-+		cat >input <<-EOF &&
-+		blob
-+		data 3
-+		hi
-+		feature date-format=now
-+		EOF
-+
-+		test_must_fail git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: import-marks features forbidden by default' '
--	>git.marks &&
--	echo "feature import-marks=git.marks" >input &&
--	test_must_fail git fast-import <input &&
--	echo "feature import-marks-if-exists=git.marks" >input &&
--	test_must_fail git fast-import <input
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		>git.marks &&
-+		echo "feature import-marks=git.marks" >input &&
-+		test_must_fail git fast-import <input &&
-+		echo "feature import-marks-if-exists=git.marks" >input &&
-+		test_must_fail git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: only one import-marks feature allowed per stream' '
--	>git.marks &&
--	>git2.marks &&
--	cat >input <<-EOF &&
--	feature import-marks=git.marks
--	feature import-marks=git2.marks
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	test_must_fail git fast-import --allow-unsafe-features <input
-+		>git.marks &&
-+		>git2.marks &&
-+		cat >input <<-EOF &&
-+		feature import-marks=git.marks
-+		feature import-marks=git2.marks
-+		EOF
-+
-+		test_must_fail git fast-import --allow-unsafe-features <input
-+	)
- '
- 
- test_expect_success 'R: export-marks feature forbidden by default' '
--	echo "feature export-marks=git.marks" >input &&
--	test_must_fail git fast-import <input
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature export-marks=git.marks" >input &&
-+		test_must_fail git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: export-marks feature results in a marks file being created' '
-@@ -2728,39 +2764,69 @@ test_expect_success 'R: export-marks options can be overridden by commandline op
- '
- 
- test_expect_success 'R: --allow-unsafe-features found after a value' '
--	echo "feature import-marks-if-exists=nonexistent.marks" >input &&
--	git fast-import --allow-unsafe-features <input &&
--	git fast-import --depth=5 --allow-unsafe-features <input &&
--	git fast-import --depth 5 --allow-unsafe-features <input &&
--	git fast-import --date-format raw --allow-unsafe-features <input
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature import-marks-if-exists=nonexistent.marks" >input &&
-+		git fast-import --allow-unsafe-features <input &&
-+		git fast-import --depth=5 --allow-unsafe-features <input &&
-+		git fast-import --depth 5 --allow-unsafe-features <input &&
-+		git fast-import --date-format raw --allow-unsafe-features <input
-+	)
- '
- 
- test_expect_success 'R: --allow-unsafe-features can be abbreviated' '
--	echo "feature import-marks-if-exists=nonexistent.marks" >input &&
--	GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=false \
--	git fast-import --allow-unsafe <input
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature import-marks-if-exists=nonexistent.marks" >input &&
-+		GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=false \
-+		git fast-import --allow-unsafe <input
-+	)
- '
- 
- test_expect_success 'R: disallowed abbreviation of --allow-unsafe-features' '
--	echo "feature import-marks-if-exists=nonexistent.marks" >input &&
--	test_must_fail env GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=true \
--		git fast-import --allow-unsafe <input 2>err &&
--	test_grep "forbidden in input without --allow-unsafe-features" err
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature import-marks-if-exists=nonexistent.marks" >input &&
-+		test_must_fail env GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=true \
-+			git fast-import --allow-unsafe <input 2>err &&
-+		test_grep "forbidden in input without --allow-unsafe-features" err
-+	)
- '
- 
- test_expect_success 'R: --allow-unsafe-features as the value of an abbreviation' '
--	echo "feature import-marks-if-exists=nonexistent.marks" >input &&
--	test_must_fail env GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=false \
--		git fast-import --quiet --export-pack \
--		--allow-unsafe-features <input 2>err &&
--	test_grep "forbidden in input without --allow-unsafe-features" err
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature import-marks-if-exists=nonexistent.marks" >input &&
-+		test_must_fail env GIT_TEST_DISALLOW_ABBREVIATED_OPTIONS=false \
-+			git fast-import --quiet --export-pack \
-+			--allow-unsafe-features <input 2>err &&
-+		test_grep "forbidden in input without --allow-unsafe-features" err
-+	)
- '
- 
- test_expect_success 'R: --allow-unsafe-features after a non-option' '
--	echo "feature import-marks-if-exists=nonexistent.marks" >input &&
--	test_must_fail git fast-import --depth 5 extra \
--		--allow-unsafe-features <input 2>err &&
--	test_grep "forbidden in input without --allow-unsafe-features" err
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature import-marks-if-exists=nonexistent.marks" >input &&
-+		test_must_fail git fast-import --depth 5 extra \
-+			--allow-unsafe-features <input 2>err &&
-+		test_grep "forbidden in input without --allow-unsafe-features" err
-+	)
- '
- 
- test_expect_success 'R: catch typo in marks file name' '
-@@ -3034,17 +3100,35 @@ test_expect_success 'R: feature no-relative-marks should be honoured' '
- 
- 
- test_expect_success 'R: feature ls supported' '
--	echo "feature ls" |
--	git fast-import
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature ls" |
-+		git fast-import
-+	)
- '
- 
- test_expect_success 'R: feature cat-blob supported' '
--	echo "feature cat-blob" |
--	git fast-import
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "feature cat-blob" |
-+		git fast-import
-+	)
- '
- 
- test_expect_success 'R: cat-blob-fd must be a nonnegative integer' '
--	test_must_fail git fast-import --cat-blob-fd=-1 </dev/null
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		test_must_fail git fast-import --cat-blob-fd=-1 </dev/null
-+	)
- '
- 
- test_expect_success !MINGW 'R: print old blob' '
-@@ -3399,38 +3483,68 @@ test_expect_success 'R: terminating "done" within commit' '
- '
- 
- test_expect_success 'R: die on unknown option' '
--	cat >input <<-EOF &&
--	option git non-existing-option
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	test_must_fail git fast-import <input
-+		cat >input <<-EOF &&
-+		option git non-existing-option
-+		EOF
-+
-+		test_must_fail git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: unknown commandline options are rejected' '\
--	test_must_fail git fast-import --non-existing-option < /dev/null
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		test_must_fail git fast-import --non-existing-option < /dev/null
-+	)
- '
- 
- test_expect_success 'R: feature-only names are rejected on the command line' '
--	for opt in --alias --get-mark --ls --notes
--	do
--		test_must_fail git fast-import "$opt" </dev/null || return 1
--	done
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		for opt in --alias --get-mark --ls --notes
-+		do
-+			test_must_fail git fast-import "$opt" </dev/null || return 1
-+		done
-+	)
- '
- 
- test_expect_success 'R: die on invalid option argument' '
--	echo "option git active-branches=-5" |
--	test_must_fail git fast-import &&
--	echo "option git depth=" |
--	test_must_fail git fast-import &&
--	test_must_fail git fast-import --depth="5 elephants" </dev/null
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
-+
-+		echo "option git active-branches=-5" |
-+		test_must_fail git fast-import &&
-+		echo "option git depth=" |
-+		test_must_fail git fast-import &&
-+		test_must_fail git fast-import --depth="5 elephants" </dev/null
-+	)
- '
- 
- test_expect_success 'R: ignore non-git options' '
--	cat >input <<-EOF &&
--	option non-existing-vcs non-existing-option
--	EOF
-+	test_when_finished "rm -rf repo" &&
-+	git init repo &&
-+	(
-+		cd repo &&
- 
--	git fast-import <input
-+		cat >input <<-EOF &&
-+		option non-existing-vcs non-existing-option
-+		EOF
-+
-+		git fast-import <input
-+	)
- '
- 
- test_expect_success 'R: corrupt lines do not mess marks file' '
+Matthias Urlichs (3):
+  dir: respect worktree config when setting core.worktree
+  worktree move: support worktrees with submodules
+  worktree remove: accept submodules unless something would be lost
+
+ Documentation/git-worktree.adoc |  19 +-
+ builtin/worktree.c              | 331 +++++++++++++++++++++++++-------
+ dir.c                           |  12 +-
+ t/t2403-worktree-move.sh        | 254 ++++++++++++++++++++++--
+ t/t7001-mv.sh                   |  21 ++
+ 5 files changed, 555 insertions(+), 82 deletions(-)
+
 -- 
-2.98.0-rc2
+2.55.0
 
