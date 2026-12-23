@@ -1,95 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010244;
-	b=kC4JJl/ET6VpIMNAb++Bv8AFBG6fKgcE7F9lylJ46yAZ3amM45gWjyLXR5SSopyzOAXX
-	 3+/rhrNRB+jkmH9dlMY+xYdiVkji4KWXZZvqC+WslWS/t3+bFnJ4Rr1Ew7eKiTEXiHdOQ
-	 ZXtqMoCd+XB9atC1SBrZ0l87o2WjU5kBEve1OazEX8SM6Nf76hnbf+D6SVGbqy5G1P2O2
-	 hni6UX24HQ1ThzCetI24jTt6+PPb97xeUOCmnYWJauyZg31tFwka/QZjj4TYJW7AMBrik
-	 swgurV2BrinIq6dKKF2CJiJRwrnb3E/y9z+mVyImKWvTqinz1Q0gIRYp9QQbc+pYbrA==
+	t=1798010302;
+	b=2Zu1VKxu7ExqrilA1WsMfeTztczz8E0TWkYfwWQGG0ZPx5OQuZr0JU54s6NqmZl3XriL
+	 a0PEO9KzCyxkivpzISzL+VugtnxZ45TG7MCRNxeQ2jNjLMJAhWOZYZMt0gDjWnGn33D7m
+	 pX/FBahp8pemsthzS4s9TJ4GedZWonluq5vf/IcGaHSuCqXRLCHuRKm37jVGYyA9oUMVR
+	 m5VhZNakfyZ8lcAwo4mveCDLHurCBd7NSQWIJxq5h5+86ZWA7IUM3jr8ZvSLJToYlj5pe
+	 zVAGiVhf4PPDAtnsdUJgdIfMRPM2Rz+UmSE0+Y8g3gNVkhq7erSnR8zIZqmh+8v8kZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
-	b=yoTIsANhYAPF+lDDmN/EMsTnGefo3Aft2AoGCeyaUipsuIlmSf8lR6u7V57fB6uKxXPy
-	 jCLniPNg3ZyHqYnQb9hSbp0ybogovTK/+IDeMprhWpgUwAEv8XV9MMRmmfLNGpnoaU/c6
-	 RKUC80Jdzgbx5vv/5lKliakRjoYyq64B+4GGCgMU2dMVp8hquGhPyhiFARpaMKsymNcEG
-	 hv3ZGQX42rPzvWGfO2JUuwfr1oi8/XP1xphzxryzJGqLpFY2Y57GbUb3gramTX2ma3Hxh
-	 gJ6hSLuaxxgzPZZvz2z3IyPNcCfHLT/3v9/ZRqVRnWvwS4pKuVgLH4hi6w23oIvHXAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010302;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ISzM7GZ2NuYigpeVXpQz4DBNq0pOxp8moB2XyqbT9XQ=;
+	b=2a61ArmHnPZl4nOaU1P/g7Y0ESRyvtFN3aMuFYpkof7d9eWXC/Aak1NyyOP7TGcY874a
+	 XJit3N0qE2BZLKGNBl6R+j91DU+MofATyq6zgYsbOuaW+BJJ732KyLqmKPnikbc46jYXX
+	 IMl7a9AF7pkAW+7Ss/IFvZr4SJchjbl2BuE+nPnjHc9xG9UavGW9qMl6JijHpFCCG54GV
+	 MxzJyrrx8FmlKtVhJt/K0A45aoVVRbwqKpPA8QB4Bj3fuj8a6aJ9IsKJoIM3y2ewzeEJ1
+	 9ewt2pzdh+D9dOllKcOyFhbPTEkZg7t3RZpFT50RGfPP/8prn6G+58Eq5xLB44dv8AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrtFkquC;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Xm9V0zub;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EvJMjPxB;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D32606A338
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D32606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB867606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB867606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrtFkquC
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so1081243a91.3
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 23:17:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798010243; x=1798615043; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
-        b=TrtFkquC+AP/n888LT+Sb4O/l3unF0u1ZKT1aEaAon1Fe70zEUFVZTp2eIv/lLbqMq
-         hcSzOptUfaBtcql9/RGZ/gWPGRYfqlNzIrarDNC/i/ASuOJsBbaeMEuVcgmZwnOry0Hb
-         uG36L0oTNg2iBSsuJM8yulMXuDuyNkNz9nHe/myfCZ7uLq1hbtER/PuZwsq8HG2iBzzj
-         Wr4qwfNnpvrn6ZF3Z77V3uQUHPZstfiXmT8IAt9ifc8vTOXK80tCRfoToNpwG7NscZLc
-         Y8cEBwpgEAMulOix25Nry499R5D2hiwRXqyteCXbJEchSfHBH1gPCVhLr3in2/QxmpCi
-         34jA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798010243; x=1798615043;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
-        b=QgD7b3JdXC10mPPznTZKO46iYgoyO7ZYUQk/8yRHZU4hpMofmSahPpximqKsdmdP78
-         bQp7+6PN/cKeo9zQCZ7ullvqeJvcIA/bRslSJ5ngTeXGP5hpZC9ZSUkbPmWu3YcyQMLC
-         GRYfq0gs86eTkeIy5psH6yk8E9oYFdNjS8AY5Leb3T49d9A+Oj9apI4L3SvBMHxfB77Y
-         pLG265jslVHR8iplinLRuGe+UVEI6gAnksTjjn2mt0KyQBaUq7JppT5y4+4PKtVWZHCk
-         QIdSgvphbpp1zBhS77UcAn8pf5RMITLlz48GgeGVBuV/sO3Y9IY7xtaP1owO0bJgnknX
-         bHjg==
-X-Gm-Message-State: AB4q+uHfcyDnKuzasxru2bNK9wVXAIe1dgzFJ41zvb9S1Yy8uzm02JIa
-	Cyz86N4buPJppyFMgND38eVUGQeI7MxRheUqi9w96JS/HIThp+KqL/UVgetagqoP
-X-Gm-Gg: AZFdTZctZPnIzIxYu8TU2KU+DYG/zBqgKJtfIVL5tkwbgwy/TjLUorsi3HjDRi82nhN
-	UaMLVHslbZ5ogbWzenzTUCY4zX68pSXq7eMB77h+lNRc34kC2WvX/+ARwqtG9hK0/oXzJDZJ2hg
-	d83lqg0qBm7j03IRvEOuRUBlTcVuRWjbAhENgLRhw4TLaxySNGlPuNWMGdQFQRGwKjJusqt4wT8
-	St8xTWMWftvo4ILl0ITHCI83qHcOBPYjiSp/0LDUhKvfnuiyfFVc4Abs+fd1nVfc/1sfOg6v+SG
-	IKB+5XZTJ9011WaK+/Iiy9togBaJcoaNOiuhXVN8guuopU8aVqXSwTBEZNryWql8HYwh5/YAZzU
-	n0x88RX87uLtdJuhQnPn1Bgi0MK7nnXnTecc9srOqcBbIbwarqu8b1TyycuAyaDnp4fBgs+KOvW
-	MDr3pTyRKToLedCP7CJ+VTdhWEOy7Ob7Ru7Bi3aKFVrBtPuJ1dTTVpMlHPUYLlm1UKfSoFiMkbu
-	ZZdyQQ9/2GkMY5ZlXLLB8Z054PEElMcgizIlGY625C3P4InFZLqKSliIWv5OxFoJ05p/IPi9c+8
-	hnh5iWV8f8acf366/VWS0JuZEveKMY9SzSypmUZDQgJgn+qJdFL/NvSyfYLQBCpC0GAtNy3VDVm
-	uenzHAOGgfhyINgfmuw==
-X-Received: by 2002:a17:90b:3c84:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bbbb7c7013mr4045287a91.41.1798010243425;
-        Tue, 22 Dec 2026 23:17:23 -0800 (PST)
-Received: from buddy ([2409:40d2:102f:1d30:b0fa:40c4:8ed2:1984])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm20636605a91.1.2026.12.22.23.17.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:17:22 -0800 (PST)
-From: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
-To: git@vger.kernel.org
-Cc: gitster@pobox.com,
-	avarab@gmail.com,
-	claus.schneider@eficode.com,
-	divyanshuchandra9027@gmail.com
-Subject: [PATCH v3] t/lib-submodule-update.sh: use test_path_is_* helpers
-Date: Wed, 23 Dec 2026 12:47:16 +0530
-Message-ID: <20261223071716.80395-1-divyanshuchandra9027@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222063429.74690-1-divyanshuchandra9027@gmail.com>
-References: <20261222063429.74690-1-divyanshuchandra9027@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Xm9V0zub;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EvJMjPxB
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 0886BEC0278
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 02:18:21 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 02:18:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1798010301; x=1798096701; bh=ISzM7GZ2Nu
+	YigpeVXpQz4DBNq0pOxp8moB2XyqbT9XQ=; b=Xm9V0zubZX0Dc/NJsgQzXhbGXZ
+	iUojB4OYE6eysJu/5EdHC+0pO557o4sXEwIiEk5X4W0xA6yD8wq2N0OilqXHyidU
+	bNaQ1LudyMe8yq+6kG1B5j7DNjAPUx8v4ymFEtqZ1hNy9JqagOpBkAbyPClVs1wD
+	DXglAeNLzoQCpZ65tHzF4mG4YYvPowdxHa27U9QYBDKAO+9VKVTzny7bMT1kpW4r
+	xMX7Fg1fKsHiDKXYR9MiBwc2cTohjB78TMMVLF+aBamax5p0T1nGYMdCIqlfwZJF
+	P06YzaABRYYMrBHBmj6SQmyV8v7tro0dPHhOvi8JPp61g/a07XM0Afea13lg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798010301; x=1798096701; bh=ISzM7GZ2NuYigpeVXpQz4DBNq0pOxp8moB2
+	XyqbT9XQ=; b=EvJMjPxBP1nKj31cUCJs0/PH/bhY8C3IATWRq5Y2bDe691dLkX5
+	lzgLJBR2dr6UAdz56yoob2h3CPvgfqjQNnvLMhVIBTyAG5EW3fXcG130ZrKYcG8K
+	pIsT+hOY7dEyXiKJrLpvskAivbQqGEGr8EzkbPkzrWAL7n+MzT2YPEBI2eOTSbd+
+	zrrC02UhANh3N3fQTg26Ms6mnbOK7uZ3hCFGpwnrlqtAa4FOaOVmZHNk6/FMh1qs
+	VQjE38b9VZYgZDCOUDhv/HWd94XAmYuxXJxn6pHVvBSpwyBjGDlztpehbmHpOA34
+	XYn+jIYKqX1u8CdJhUp3VgwfzDw3kvIwBAQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798010301; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:rYQNv8oAJP7jfzNooC9HHPAdkUxpHEyJ5qBSTwVy4CU8Osy
+	tS0JQ6cVnMUx/I+jLoYRKZBB4kiFXhTcHHsj8PcBm0XRlKOFZk04zOay6VWToC99
+	UrYWUCD1Ea+OaCaxee8AaPHtlL5p2mSZGM+ZZfYG8Xv2iw/VxcX6ywDoz75/NzRf
+	FyrJYFmV5UV1CkmNLbx4LJkRHJ3050IIwaBLtz4SLuU6OSXP0PdteyVyx+22fjE3
+	4BuPFBb02HTh9fXnnENqcO+R4PFh4NI2xOjSrDiRJiBkTljcmb4gvJNvlwUcO6j8
+	7mRYDMSJpYnSMEJu2kTeFKRK82pZgS5GbTj1/Mg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:4cqTrAB9LhFW1jdSyCAa6yaOh+LVA0ddjFzsOQ4hXps=:8rI95/eL44RQWnAaJHLbPQcfDMFX4fcf+ze7RyLCKGw=;
+X-ME-Sender: <xms:vHUraxagh3H8fJ8MV3aJCTmlbC4cWpUdxMpnGXkFg9OK725rGSxz_g>
+    <xme:vHUra3foQ2dCE6lf5OeYjOx4_RHuTPrEOkBAGgRswfacxfybWT3PxstAHyAVRqZbA
+    C5ss3WZJhY9UR6s1q5FRS9JmDauBO6sNlPkW_GzxnlX65uzfov9ZA>
+X-ME-Received: <xmr:vHUra6KiBQ55pFR64NBrx2eJeWEjU-7dQy7xI6cJZ_ixfvbrJhSKSLW1Aa6Z0zB8zcxDazzT9F4SLYE3MKBpDtxeun3S7eDOGg>
+X-ME-Proxy-Cause: dmFkZTEXWa1w7f0CeOx/JR0Y8xlxYwzpDOEgHuVAbU/LLxlrHIKN6OLI0AK+uRy0aELZd0
+    J9cHjCwLZ4QbG/LRj/djy1bqmcxGZ+ivz0Q3pBxf8BXiRGmFzXKhJY7O0HR3GVi5aPKX/s
+    LQHTzWVV85gyuNPJD5PpUAjvNRoDgIp4pqBzP4ckeLE0AtprAu531+vOC6b56NT+C9pND0
+    7rgcZMoWKY0eNZkjPoH0ab8kaLSP3LCx9iIKUi6HM9wSOMX74bhrE0etFLjsF3s5afo2+Z
+    vyk8KtB3aO2aoyfKtnQdA/AIRuVMP0Y3nw8dFIGKQQrZCZ8J+Rv+gPqSRZVFlcIbr41jDs
+    A85D/ev0FoDVoQfGfl7CBkvErhJA8g4RkHk1K+eTzwAK7lhbyTDn4OMD5NVQIllgS3Zh/+
+    yy+4qdWsGJdUwrfn/DnPropfM3+RwPdmpSos2qM69FI6wKKVxqiG6KtnvMsoTwpUKe2R23
+    g0xXRiyweSXbmg4W68zm1FEYOnOTrD4ytvuLIdTWkfGseEsibIMvwxtuKASgOPtWvk5DV6
+    KusQux3yD4VYXPGg5ghhnsojKmiDrXLoDtHvWtClSQIRaXjd84vpfF76QCsczBCC6vQR+W
+    iVXPsFhNLCoQ8ijOv/XlmycYmzFKAiNgOdWfTyDGL7INUqSy9VydVDMVWNjQ
+X-ME-Proxy: <xmx:vHUra8LoxOZQSkDq5wqRAWsYx6PHKzhm_fc_7gwZWxULVAXcBfHwXA>
+    <xmx:vHUraxX1CyJfDS4x2WPZ5i1W76pQRNoirmVlt2OfjBlfDqZIS15ETg>
+    <xmx:vHUra9k1XEO1eY8PIk7kASLm-zuy-BpClpl9qJQcYYaWSlxl9Ja2Vg>
+    <xmx:vHUra_kzc9sIDEtvM2i7kXXBNAiquuomV7HmwG9h1sqmUCz7zh0QMA>
+    <xmx:vXUra5F1vFvU40hBSKL4uUmM_h04oITMPobPH-JdrxE6FLU4jazqGJUr>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 23 Dec 2026 02:18:20 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Phillip Wood <phillip.wood123@gmail.com>,  "D. Ben
+ Knoble" <ben.knoble@gmail.com>,  Matt Hunter <m@lfurio.us>,  Kristoffer
+ Haugsbakk <kristofferhaugsbakk@fastmail.com>,  Harald Nordgren
+ <haraldnordgren@gmail.com>
+Subject: Re: [PATCH v18 5/7] fetch: add remote.<name>.fetchUpstreams
+In-Reply-To: <25e40190e132a6289d867ae731208716a2af6d41.1797980386.git.gitgitgadget@gmail.com>
+	(Harald Nordgren via GitGitGadget's message of "Tue, 22 Dec 2026
+	22:59:44 +0000")
+References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
+	<pull.2412.v18.git.git.1797980386.gitgitgadget@gmail.com>
+	<25e40190e132a6289d867ae731208716a2af6d41.1797980386.git.gitgitgadget@gmail.com>
+Date: Wed, 23 Dec 2026 16:18:19 +0900
+Message-ID: <xmqq7bh0h3d0.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,135 +129,40 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Raw "test -f" and "! test -e" assertions fail silently, making it
-harder to diagnose failures in submodule update tests. Replace the three
-standalone "test -f" assertions with "test_path_is_file" (which reports
-the missing file) and the two standalone "! test -e sub1" assertions
-with "test_path_is_missing sub1" (which reports the unexpected path via
-"ls -ld").
+"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-Leave the two "test -f" checks inside "if" conditionals unchanged:
-test_git_directory_exists() expects "sub1/.git" may or may not exist
-and branches on either case, so an assertion helper does not fit, and
-test_submodule_content() already reports the more targeted
-"Submodule $submodule is not populated" diagnostic.
+> +static void add_branch_upstreams(struct ref **head,
+> +				 const struct ref *remote_refs,
+> +				 struct remote *remote,
+> +				 struct ref ***tail)
+> +{
+> +	struct strvec upstreams = STRVEC_INIT;
+> +
+> +	branches_tracking_remote(the_repository, remote, &upstreams);
+> +	for (size_t i = 0; i < upstreams.nr; i++) {
+> +		struct refspec_item refspec = { .src = (char *)upstreams.v[i] };
+> +		struct ref *rm;
+> +
+> +		for (rm = *head; rm; rm = rm->next)
+> +			if (refname_match(upstreams.v[i], rm->name))
+> +				break;
+> +		if (!rm)
+> +			get_fetch_map(remote_refs, &refspec, tail, 1);
+> +	}
+> +	strvec_clear(&upstreams);
+> +}
 
-Suggested-by: Junio C Hamano <gitster@pobox.com>
-Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
----
-Changes since v2:
-- Squashed v2 1/2 (test_path_is_file) and v2 2/2 (test_path_is_missing)
-  into a single patch, as suggested by Junio.
-- Removed the accidental blank line between Suggested-by and
-  Signed-off-by in v2 2/2.
+Calling add_branch_upstreams() inside get_ref_map() after the
+remote->fetch loop and before add_merge_config() keeps the invariants
+clean.  Duplicate upstreams or refs already fetched by remote->fetch are
+skipped via refname_match(), deleted upstreams on the remote are ignored
+via missing_ok = 1, and only the current branch's upstream ends up
+marked FETCH_HEAD_MERGE by add_merge_config().
 
- t/lib-submodule-update.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Because add_branch_upstreams() passes destinationless refspec items into
+ref_map after filter_prefetch_refspec(), those entries also flow
+straight into map_refs_without_dst() even under --prefetch.
 
-diff --git a/t/lib-submodule-update.sh b/t/lib-submodule-update.sh
-index f591de6120..4046fc605b 100644
---- a/t/lib-submodule-update.sh
-+++ b/t/lib-submodule-update.sh
-@@ -741,7 +741,7 @@ test_submodule_recursing_with_args_common () {
- 			git branch -t remove_sub1 origin/remove_sub1 &&
- 			$command remove_sub1 &&
- 			test_superproject_content origin/remove_sub1 &&
--			! test -e sub1 &&
-+			test_path_is_missing sub1 &&
- 			test_must_fail git config -f .git/modules/sub1/config core.worktree
- 		)
- 	'
-@@ -756,7 +756,7 @@ test_submodule_recursing_with_args_common () {
- 			rm -rf .git/modules &&
- 			$command remove_sub1 &&
- 			test_superproject_content origin/remove_sub1 &&
--			! test -e sub1 &&
-+			test_path_is_missing sub1 &&
- 			test_git_directory_exists sub1
- 		)
- 	'
-@@ -770,7 +770,7 @@ test_submodule_recursing_with_args_common () {
- 			git branch -t replace_sub1_with_file origin/replace_sub1_with_file &&
- 			$command replace_sub1_with_file &&
- 			test_superproject_content origin/replace_sub1_with_file &&
--			test -f sub1
-+			test_path_is_file sub1
- 		)
- 	'
- 	RESULTDS=success
-@@ -789,7 +789,7 @@ test_submodule_recursing_with_args_common () {
- 			test_must_fail $command replace_sub1_with_file &&
- 			test_superproject_content origin/add_sub1 &&
- 			test_submodule_content sub1 origin/add_sub1 &&
--			test -f sub1/untracked_file
-+			test_path_is_file sub1/untracked_file
- 		)
- 	'
- 
-@@ -958,7 +958,7 @@ test_submodule_switch_recursing_with_args () {
- 			: >sub1/ignored &&
- 			$command replace_sub1_with_file &&
- 			test_superproject_content origin/replace_sub1_with_file &&
--			test -f sub1
-+			test_path_is_file sub1
- 		)
- 	'
- 
-
-Range-diff against v2:
-1:  7f8fc5a427 ! 1:  9845f32598 t/lib-submodule-update.sh: use test_path_is_file instead of test -f
-    @@ Metadata
-     Author: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
-     
-      ## Commit message ##
-    -    t/lib-submodule-update.sh: use test_path_is_file instead of test -f
-    +    t/lib-submodule-update.sh: use test_path_is_* helpers
-     
-    -    Raw "test -f" assertions fail silently, making it harder to diagnose
-    -    failures in submodule update tests. Replace the three standalone
-    -    "test -f" assertions with "test_path_is_file" so that a missing file
-    -    is reported clearly.
-    +    Raw "test -f" and "! test -e" assertions fail silently, making it
-    +    harder to diagnose failures in submodule update tests. Replace the three
-    +    standalone "test -f" assertions with "test_path_is_file" (which reports
-    +    the missing file) and the two standalone "! test -e sub1" assertions
-    +    with "test_path_is_missing sub1" (which reports the unexpected path via
-    +    "ls -ld").
-     
-         Leave the two "test -f" checks inside "if" conditionals unchanged:
-         test_git_directory_exists() expects "sub1/.git" may or may not exist
-    @@ Commit message
-         test_submodule_content() already reports the more targeted
-         "Submodule $submodule is not populated" diagnostic.
-     
-    +    Suggested-by: Junio C Hamano <gitster@pobox.com>
-         Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
-     
-      ## t/lib-submodule-update.sh ##
-    +@@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
-    + 			git branch -t remove_sub1 origin/remove_sub1 &&
-    + 			$command remove_sub1 &&
-    + 			test_superproject_content origin/remove_sub1 &&
-    +-			! test -e sub1 &&
-    ++			test_path_is_missing sub1 &&
-    + 			test_must_fail git config -f .git/modules/sub1/config core.worktree
-    + 		)
-    + 	'
-    +@@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
-    + 			rm -rf .git/modules &&
-    + 			$command remove_sub1 &&
-    + 			test_superproject_content origin/remove_sub1 &&
-    +-			! test -e sub1 &&
-    ++			test_path_is_missing sub1 &&
-    + 			test_git_directory_exists sub1
-    + 		)
-    + 	'
-     @@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
-      			git branch -t replace_sub1_with_file origin/replace_sub1_with_file &&
-      			$command replace_sub1_with_file &&
-2:  173e507aa1 < -:  ---------- t/lib-submodule-update.sh: use test_path_is_missing instead of ! test -e
--- 
-2.53.0
-
+Looking good.
