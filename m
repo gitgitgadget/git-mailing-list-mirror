@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021765;
-	b=XvPeKM6bs9qW1wI/rs6KDQkcnvRbqOb9VAPTD5PkKd/ZpACyqUFMOqaGFilSNAKeZdhE
-	 rPWffUpX7vsFATkjyj9Z2YSLPx0+BxNuqcHtVGoFvjl3+EOPX6b07RTB7tH0303UZD95c
-	 8QJCkpNWpgnRrO5kOf3JEOMJ1f4C0ZYNGcGkYcQKQSExMEfSQ9mD347RT9K7D/miKThqk
-	 8b0JpOLi1FG+bBdaWsRtYWOV/kRbxNbDnMT/bBlbiyJ8G1TqsSRB5FUMXvnBnHinT2fsD
-	 Y35aSozEokvjmiaEqqaPZmN1SwNUHnG7f3r70TY2tdMm0457+A1PPKOpt2Ksq9NZxJg==
+	t=1798021906;
+	b=A5J0R8g2p5yuDDhm2nbB1H2jhhB2NwPR9fFGPR6IfooiHwsted3hrHh9juEM37kaf0iI
+	 lZXpm3ZthcSVuQxsjPnuZn67s+t/LIK8dHhwiAwVyGzut+lir6yt1QU8lMiUmGO0d3Fzi
+	 KiC+jU+XZzLK6LDhMTB7XxpARCpuCBE2GKP8AvmH+yrsv9M0LdZa+TaxhfHZGQ2aLDhAZ
+	 P4BHz1UnMkGFzIzBE5yBKOveFa2lWlB0UXjYYqwbMLy5MVeLHBFjRRWkUB/J3zI5gvf3j
+	 +Q4yW6+lJWPB6AxekzS1o58DyOqNg35W2Btaco9WbQ7Qvy4UTxT4vecelkbcDPDlTVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mHc32Zkd2rr5Z8DyQu6XSiWgrH7eWVG3536M401gpW8=;
-	b=vMOZVUyWfkrGk4asRM491oMbYCyucNhDkeS/DJydeU+SM5CMXjnxg13ZOKq7SubN3Jcb
-	 tSkig7b6AcX+X2iAKGVhBOL1SYkTIjtp/M0IF5NNQuFBq9No+9AvWjZCBJ+UprhvunHQr
-	 Ub/27sTteTVJQ9eviBR320qwRILfAW0WBe4aiwvEr8AP20z+AFWqM25JNhHNoWkp94PEF
-	 0TuviKx/NutxhuZHSXM345uD1afiGuUNlbWJOggfMUeDvFntkke95OqsbA3P8EVNBV7G3
-	 /MUWApQ1gGh5NOlCr3y1hhbJRQ58qX9ulIhHshAv5QPhgLqHmB9sF5g4ghc4GICK04w==
+	bh=EbbRvun/5vl7vvtLCjZLyPJAwrQatfTWJcaUv5d+0ec=;
+	b=cxCoKJNeA2iHzycelyDZ25qpEliY4WZd91sF+TkqRSUlIrsCFD5z70koTI6FgH8n9BDL
+	 3igeE6tddFnX9qvhX2SSXLnnAv+UFJEFR1yKDcOMgmO+ma1OogNmy+XPVtgzrqmnaHzKO
+	 NY/LiDnG1sXy6aLHMQsyinS8Pav3Zvni+SGSfvWWO6XJvSdg1bhDIt6QER8hITvr4e5KR
+	 gWkomnIjBgqHTi9ML9qqI9bLSpn/p4t8KLkJImnQizO6o4ZbNQpMu+8l7top3dXMuGdMF
+	 wp+Nn+bdB3B/yTfq8xK/Z3E3J5Cjia1QZZcbDgJFhkGOJnRlLHwoO4iG0RpycLAcAkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q7ItiS8y;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O39fr8H4;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A925606A31A
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 10:29:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A925606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F40F606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 10:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F40F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q7ItiS8y
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c521de65d01so256428766b.1
-        for <git@vger.kernel.org>; Wed, 23 Dec 2026 02:29:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O39fr8H4
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso2250424a12.0
+        for <git@vger.kernel.org>; Wed, 23 Dec 2026 02:31:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798021764; x=1798626564; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798021905; x=1798626705; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mHc32Zkd2rr5Z8DyQu6XSiWgrH7eWVG3536M401gpW8=;
-        b=q7ItiS8yWUFVTJAb6//L7MoyAdcPI5DaR2Xdflf5Q5mv9w27HaLKWt+7qpHpL3fr7P
-         xLugjDln9PlXqLN0XJm1TCdDRT/cBl0nAn8cd1ZJ/iGursLZakMs2QWZYmiKhqL7oP46
-         IRbHkVe/Y7im22ZvOIFFHzjvye2qm9/6P5DLAetyHuz4Ebt6bKn3XRtB6ThV/hWNhojz
-         MbqavNt6E5SxgjPM4D3Hmsq73YDWHsOqZcy52rUnlVuyFDy+05Q7sXMhJA9PHqh+4VJu
-         CSXs35+cKw5ujjScZpLY+L2KR/4nVOpRE8Gl2j/GgpZJgJDuGlOt00VsqsgVxwhtWHuM
-         3jsw==
+        bh=EbbRvun/5vl7vvtLCjZLyPJAwrQatfTWJcaUv5d+0ec=;
+        b=O39fr8H4xXao3PP/kUwurZgXV3/OerLZxp2Bmkp1Dc+AvKV3OnE3BWW48vN4ciJXsK
+         gSRGLnJHvI+10QPA7Pf09sSWRfpkrsrfnbxZD1ZFgCBa5qQIlm9Zc/fb3aLnWUdzqtZP
+         baiEi5gedF5IfdSv7JPFLKNwmNKwNm1gIH4XNLdQusiCl68PkooqXWsfOmeD3uJpns21
+         dGVMBhO5LU9o0WUnj9WYAAhbME8pvZU/rGAmDNOK5tzjBtBlZxz1NSzYVfJ9ZLxt7Mkg
+         p2NhF/W9Bfv0kgzv2kKAG2TJG8hs+bgJSxuabu8tKqQXm+MjMKHE+Yx1Y9Mb0fnAIItv
+         jYGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021764; x=1798626564;
+        d=1e100.net; s=20260707; t=1798021905; x=1798626705;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mHc32Zkd2rr5Z8DyQu6XSiWgrH7eWVG3536M401gpW8=;
-        b=l+hLKCiUBfunT3sXLoGnslm2Ws0eLvWQGe53/4bGDnrWa/bhSI7OKLPx0CqkDfnZiZ
-         SUi1la79mMvQ/mRspffsAVXjggbQNpfmCIFCF8eWjqN5ZnHs79it7Lm6rqOGn2ohkfRu
-         HdMbz88T1D4TJPqs/k0V1CwJz6j1jkUYSn/xvnRH5nO7dEEOtS5ZS9A9qT6/gO+PRyGR
-         Orcs8DQ2EdCkDZhhWFU1q5OuW+lVzTiOB15x31a7DN5AX3Q+ilX8tppQ+6IP2AjnpMZC
-         E4C5HtS9oPeaRCDHg45bgZevr5Xcq5foiM0fVweVMaxrP3PWoSaDaaQFbaU4txeayHBR
-         cCcA==
-X-Forwarded-Encrypted: i=1; AL+hErE8hmZQeIpmMg9bj7ow1/HLgiCAWEagqC8XhBs9esGmzfHl9F/lBaKzpgEltvpjM2xdChE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlldXde2+93yYBYp/PIzqyoomZjpChc1tZbq641MSXXNFNPx6r
-	OrJlV/kXmOC5X/6qHKvVoq6uNUSKbqBDZjNMY2UCjyMOch0uxknHPwBn
-X-Gm-Gg: AZFdTZeEWqPLHOZV8PGzDwgECLQp3b16Mngq00NqCp2rMt5OMNtyk+FdM5rdvLnLBo4
-	xf8hSAbKD9XS88D1qWy/Huw4+uqHQOlqKDG22Q6HCBNtqeLO2vgOudz0nX3iycN3ymIt8Ojp3oC
-	T7AsgO2QOxMlUaNm/zG2FbLjKJJ22ZOUK+zR53JbipEm88AD55RtF1q2nkQLWOR2g0ThKIVSdeS
-	4mIjak/vQAMzN5DlOxI8cxJh6sLpM75AcBNBhww2Dv0eh3Yt6ZJS1uC3MQu3uEOC38XYTVJkoHS
-	S3fAiZmKHcSq5t3fJC73cwsU17bdTQJQUPi2u+JICAZ5l5lAipGKWiejLpFD4JlixzuH2f4n0us
-	cm6F4z6slffs2kO71wdI8y+3DPwkkXoiGexaYD2Tf5G1FXvx3ZTOiScKA1EwB3RMU2D6u6eR63D
-	eC4ywReyqhXWkUvkgE4VsCHxl3Q2ch9NlkRSEsQh8GiCQbqxrHxxZFdM+Ze5eL6shc+WfdgJr9T
-	fSHgUdgKdZpgSFMJ5xS49hyY9Ny8cjkv3lVq6PzYhwN7gEu6PO5hIs5m8lPICsyJT7NSurN/asZ
-	Dnmdafc0wPnY9skfL98Zqd6lHQTi2xy2u3NGrNgA1PNDmkrGILmoaQC6XTzuryBYym5jpZ1Dprz
-	/cy965qwV2K9B9QxPrNHts/D0
-X-Received: by 2002:a17:907:2d12:b0:c56:b13f:3d83 with SMTP id a640c23a62f3a-c59ea9480a2mr355408066b.38.1798021763864;
-        Wed, 23 Dec 2026 02:29:23 -0800 (PST)
+        bh=EbbRvun/5vl7vvtLCjZLyPJAwrQatfTWJcaUv5d+0ec=;
+        b=VadO8Mseo+GzHjg8nsV9PU/hhAVUBqI9P7BBVSPHzmQIYEb+0mrdUzVUOoLMFxrjsZ
+         O5z7mVlelVAjtIz+dVAS0tpXh5vCKrEewfjrXtXIEq3UR0pj/JgEo8s1fdUtm7Uyu2mE
+         DyHWodwBGNVgozq4MU7785OEQizpxsV2IuEX67aHnriaqVM9ZqoeLzkDaUsLMFsRd6d5
+         79ETlAHBw4Wxvt+vMysD7QkIY56AmB/EcD/7I8R9qHz6zB1K7lNPSHdyBmhGWlFKqbii
+         D5stL2bZWCrXwyb4pru1THdfPUGyj96wMXmG3jkIR+06A0gPmt4EXOnVltUYtfeVXR/S
+         L1aA==
+X-Forwarded-Encrypted: i=1; AL+hErEYLLeXMbDmRwBxU0M4E77qYMgmJ3v5nJ30kWs/LBF5I0boEtnqVNXEq9KPrjuslTwP70s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbNEtCfR/1zd9RQmDJdDmG6n0WHcD5N975+wmxaoIvSzMPO/Oe
+	R/hl45SYj+f1AJzfFl339KkvrMweOxttydwHo2SmaK+Z1p5Ete73+drU
+X-Gm-Gg: AZFdTZdLxvnOxvJQxOvtYhs7V91HvSzhJJWt/zQ4P7TXuUOUPxXrBAYh/vR50gZ9mRH
+	3xDvA9tf86DwevYtS/K7TM014Kr1LeXYcUKaCK/RaeJxFr0Ir1IhxOXF/EGUKsxDa58OyPaVsjn
+	X0W7GQONYDXPJOtTmiNG7t51FNrk0dT71uYcPoJikn6BIBd04xgUNIAc+Pmm32s31f50T7U2HB9
+	8jpOCd8kq/t187tbImY7EjwEZKDrhHLgCamq+vSZLGYYauf0neu9zwKYVQIemjU0+OPPEFBCXnY
+	Z/sEAEZfdXOtQyg9j1IWtZR6c/ViHI5D6qOxnTWco9x0CFCdcfL9paaNwcIxmMNe6ibiMZUKxTU
+	yrfN33/pirso+Z8BZCMG+SFumrOQoo2zpytlB78HnxSqH6Ot3TDrYK2xdEcSTLsW+AShFX4b17P
+	MRPf+DFa3Ubm0WhfhXXLiVjdWwcfO+20HNKIhP8zq0rSUuxJEXdv8GOfB3750B7OouQQdLfwbIT
+	TGYAVwxfCpYIcEEvOrWTgWnZgMZpXbTCHSnNrIdpQZ3pIJAQ29ZWK97pjCULpoLVhsG/K8XbOXw
+	S2F8nK9QHywzqe9r3tnBYz3ciMqF+xVBBZXFnKfae+7BID0j+qJ4/y3k5VDrV2VHI1QSNTXJAms
+	USVeRjNjp2txZq8Y0wAAjL44=
+X-Received: by 2002:a17:907:2d08:b0:c4c:c997:8711 with SMTP id a640c23a62f3a-c59ea931b0emr347784866b.38.1798021904674;
+        Wed, 23 Dec 2026 02:31:44 -0800 (PST)
 Received: from Haralds-Air (82-183-58-214.customers.ownit.se. [82.183.58.214])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376e8sm320452166b.58.2026.12.23.02.29.22
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb184sm316412466b.29.2026.12.23.02.31.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:29:23 -0800 (PST)
+        Wed, 23 Dec 2026 02:31:44 -0800 (PST)
 From: Harald Nordgren <haraldnordgren@gmail.com>
 To: Junio C Hamano <gitster@pobox.com>
 Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
 	git@vger.kernel.org,
 	Aniket Gupta <aniketgupta3001@gmail.com>
-Subject: Re: [PATCH v2 6/7] push: offer a force push after rewriting pushed commits
-Date: Wed, 23 Dec 2026 11:29:19 +0100
-Message-ID: <20261223102919.86577-1-haraldnordgren@gmail.com>
+Subject: Re: [PATCH v2 7/7] push: suggest a force push after a clean rebase
+Date: Wed, 23 Dec 2026 11:31:40 +0100
+Message-ID: <20261223103140.86689-1-haraldnordgren@gmail.com>
 X-Mailer: git-send-email 2.98.0.13.g892ba88f26
-In-Reply-To: <xmqqik0kfj8k.fsf@gitster.g>
-References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com> <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com> <1761d4d525562b71e6586003baf97a86d40b6da4.1797980313.git.gitgitgadget@gmail.com> <xmqqik0kfj8k.fsf@gitster.g>
+In-Reply-To: <xmqqa4lwfiru.fsf@gitster.g>
+References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com> <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com> <0f16e8e8ad5e2ad51c584054b693659b39a1ab0e.1797980313.git.gitgitgadget@gmail.com> <xmqqa4lwfiru.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,21 +103,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Returning bool here would match tracking_ref_is_current() right below.
+> Is it necessary to create and fetch the other24 branch for the purpose
+> of keeping origin/feature24 stale?  Since "git fetch origin main" alone
+> updates origin/main without touching origin/feature24, it feels a bit
+> pointless.
 
-Good point, I can fix that.
-
-> Checking '!remote' safely protects the cmd_send_pack() caller when
-> --remote is not given.  As noted on the previous patch, with
-> hn/fetch-refmap, apply_refspecs(&remote->refmap, ...) may also be worth
-> considering alongside &remote->fetch.  As the other topic seems to be
-> ready, or very close to it, wait until it is merged to 'next', and then
-> rebase this series on top of a merge of the other topic into v2.98.0,
-> perhaps?
-
-Yes, I can wait for the other topic to reach 'next' and fix the rest in
-the meantime. I will then attempt to change the base branch on GitHub
-to 'next' and send a version using that.
+It is there to make the new tip of feature24 known locally. Without it
+the push is rejected with "fetch first" and never gets to the new
+hints. I can add a comment to the test that says so.
 
 
 Harald
