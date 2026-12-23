@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984602;
-	b=d+IqVPK04NeZwH/VSuk4WyMZN1PBNTARkV5DVzkTJD97jtHfthJNyzkt6ZyiBBeJl/pP
-	 uORzpdep+9FkS6P0U33PiAgLvNKgQALqqc4uoDomDAlHN6ThW4byQUatfvToP03qxT7Ox
-	 EKlp7nxibBlRrZNoS2jSGanWo1wVrnOd0yI0ErYtqc4BwmC8uDNnUMej3+xKk0FxgYBdL
-	 oY7VdHEbyovaG384Qhw5vX1N7LN3TlHU5qnn3OloELaC379gln88gX1pPTt2kZuYDY0Lo
-	 /A5icI7X8b7Mdn3dIXONH93zJU63HrXKdnXdTXdNojHzWokjyGQtpwCIdOc516dw5gg==
+	t=1797990503;
+	b=sPPwbI5R5k19ovj4sV5eA0BirN9ybTHqMvUmDuV5dQ/0DDSjZxutZ/l6o4hXx3fqYZbT
+	 pGmgo/4HKz4EIjAMTN77YJBtzPH9fkRqwbFg8dNacwJn3b5LvAkNEmNkRjM2SotAE2NMB
+	 g0puBFB/wouUhxNQn1EnfRYRfgjYLV3T+TfwkD6sG65NOQAyyaq0rSjtS8etMtxAwwY+V
+	 ai0RXotzhZdN1gt+3facGETuca0Ot33UDW/SHG4ed+TVobJsj0J6Bu1NRiawn+p2n/Mj6
+	 0zTK3jVgqI61nv2QlZXrKYJX2RL7kb/0vr1JGNVSUnmIBYDkHnwB5+eCvmOwEZGlpXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990503;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=DLgzZ6cyoGdFQ27wP0BBSxZcawKNnUjEig1EgtYjSfo=;
-	b=Vk6wCWtfSAdSblsbIJAKwustw2FwWuEo2flvP/yGW0V89QfcMC/MMAuJGbZSUT9SoLQu
-	 W/EwZobDwPiSd3QFKm8NiUe455LJIbt4znx2EwY7rX2Bm0tOEwm/Ro5GLiAoGUu9ON+8o
-	 3XLsbsown+3IkOnGbU5K8TZantUOo0NMJZOonixBoyoIKKoKv9m+lhHP17iaLo3D+ygOq
-	 4ADr2wnBkyZYtwf8YyRp6f6/GtNNwQNYOikYNWbHlNIPT1QK8tFbqdHSu/UPCH8nWcIAp
-	 TIhgGNH2Da5cyaDwfnlbl3vsBb9ONpsvSiBtj1Jzl9yIaZFt7e2vZ7JpVkTsOxqBdUg==
+	bh=yWrvs6pOodVigX4lnZ4nEi1tsLjU2Kjhh2THHBjj0TA=;
+	b=N3dJLpLWYZXQ0QV8xcVyqmqnweWVDeb1lpyBneVTuZR/G2NClCbYnRjFfHlD/SlH6ztg
+	 KFGP15Ba0XbbE54+fKjBCcCV1pLqE1IpfEXyCbE7jKNGNyiw2W1G04de+heTEm6pjLDIt
+	 Vd2HgxDoRFj9xunZ8LmVw/lJAxwSHvb5tkjPqXG6qp2WkfXDboxZhqaTrrEddmGBkbUhK
+	 z/dsaktDB7R9ITwDEHUVf2rKONoXDEcNtB2SuJdSPRCdvEOFpXEfHfuh1trtUXXxrdhKI
+	 eXvr0YAa/TIcS66TkJp6fu2WhhwUOWTao30u8T9QLmsFxF4HUulfXgn/o5iFdvStvVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=VlsQ6iwd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=erOL5Dzw;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=CwYxZVSL;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bhkdibEq;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EB7606A333
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 00:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83EB7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94614606A6A4
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 01:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94614606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=VlsQ6iwd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=erOL5Dzw
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id B190CEC03D2
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 19:10:00 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=CwYxZVSL;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bhkdibEq
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 6009D140026E
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 20:48:21 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 19:10:00 -0500
+  by phl-compute-01.internal (MEProxy); Tue, 22 Dec 2026 20:48:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797984600; x=1798071000; bh=DLgzZ6cyoG
-	dFQ27wP0BBSxZcawKNnUjEig1EgtYjSfo=; b=VlsQ6iwdbcDzefFOnElPUr/5O8
-	SUlqt4Z1acYRjyyjRGe966LajNhUPNjVaiwnTyYEXEZ0noDi5c+3QOS39zcPd4WU
-	G7vrsdxSpL/cCSy0ej8U0WmnQAsftcwhf6WRhjR4OYl3/j6dldu3nIAXBnTnEMyU
-	tBhwGtPu8HfIKOaqYpEvDP9s3FFQHSoHM2nrQRnk8u7Lmn3BUDIOxjY6F3swtuKj
-	M2csuuf2JGSlTtxlOWX4CnaA1aHLQ18D4thUMW1AXThYMxd95TbDZh74ETrh8pe6
-	JyVH0dCLdH186NBe3H5QZDNnhSZCkA9OjKctwUt0M02Bgu/srNZ47pDi9WzQ==
+	:subject:to:to; s=fm3; t=1797990501; x=1798076901; bh=yWrvs6pOod
+	VigX4lnZ4nEi1tsLjU2Kjhh2THHBjj0TA=; b=CwYxZVSLiJWqma4RhPSOGx3Fue
+	wkF2MFnHFeZQ6kOf42sHLYqfuIcPBJC3xfotzz4YOqr+bIDCgX/ozCzeprbnsQfr
+	iu/xjOceysK7k5cAgaONLH/WDEbvfXkcDQG6XYuPLd8MH3DbebLz6WgW0mOBzC+s
+	Uorn0neyDHEpW3nfuJQkQgOAEPFp5++1Jry67lJbe/WjN0D75rMsf8v9UdjuuMHX
+	dTH77KufDTfqgci4LVet0ujToxBZJ6SjIbZIUyXqpnvFvjUM7LhdPMJU3LLYnev5
+	4W5wHcRXaPfMj5eTIeWcuU0jOs6Wcf5YuJ5zNp1dwph5oUAy66pnXmXC5SDg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797984600; x=1798071000; bh=DLgzZ6cyoGdFQ27wP0BBSxZcawKNnUjEig1
-	EgtYjSfo=; b=erOL5DzwDMc7dTp8Pv03pbAV42Cw1AsHIHkiUmqQy4Ib6z2kg2U
-	YsJ8rqnm2Gy1QC0wI3VWQUY6No6858xT6w4HL9O4pcXzKVLrmhzNcYqZ9pUgKgpZ
-	3lTLTmpjz7JKZWgd43jawHIPC5gNbvsf5tZCYWpI46UwbiCWQnDdVuiNjm9ldb/7
-	99+r6+n3brJT9reFmfW0DIM3vSNNQGu7UBht4FfhXoszXIH2iR51so3Gi0rWeQie
-	VNlasZr+9mEurX9nDyeechYJ7c1sU4vBlmdele+qU7EawhfFyFXYb1ZWlyIoFP4t
-	DgiN3hZ91jNxJfg5PT1GWCg0y8xNik0Q2lQ==
+	1797990501; x=1798076901; bh=yWrvs6pOodVigX4lnZ4nEi1tsLjU2Kjhh2T
+	HHBjj0TA=; b=bhkdibEqkHdy8AxXMlBqem04tyAvebE5qj7yeESkaxdrCXEPDxX
+	TANA0ANK+V8oDOQiS2CIhVW/MqK9LbNu8sz7FeZH00Kt/S1VatKoIBMKwQk4ZZx9
+	yfQiHCI8D6YZMO6tmPIiEsDwIojLWmXNg9r1XuAeOxxcT2bOmXecweEbO/Yi1BTY
+	Ni47GyflyLyOXssCJFKOglwbBaPTCIK7Wlej92jX0W060Z2tnoD+Huf2ogIFqjjY
+	sojNAvVVXi1arUE6WERw16L9OeGKcB+UwwW27clhudkRsRK5BS6G1aEKmC8LttZx
+	PWPUGnCyyvuztc/LWmjHKaSHg25o3CQbXxA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797984600; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797990501; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:qV3M9pX//vXqENE1C2rN0/ZFC6+O/LxbWOpfGeqA3CkclPN
-	AMvlUfgrFKR5T+1k27ZdwPRKcJhe3GLUNMnaRRT+/OfUIabsv1dYce/sA1BgpRy+
-	wbjrV3Ziw/LDL8hpKBdYtedwlkrlPezfqbLQeqj5x7eUi3adTSxkfc1FTqKDi37G
-	XiUj6CAtMImvpPme6XodS/QuypQrrmfuAnhWGhTqdR7VoUbsvZls216XG22CLc0f
-	GYKGpb8j4fqcOyucfxPT5PgAczOiXPumoaDnAbnnnhFWsVYuczMIg2EfDG7wjmlt
-	gSkLwJYcfTkHlBuNlGoB06L167LMX9iFUGfzEwQ==;
+	s=fm3:rsa-sha256:V2rAZPqiPA6iuD1U/Yiqo3bUWo9bEV1cKP1vjzTMEqYjJxc
+	ZxKW1L7WYiUx9D57LXh8BQlfxYCLFXzOp1lmfOHcTcyLW2Wg5EEB8qhduNkpecox
+	dsiQFYWhtPYwinH4svV/PYOUt4k7I4kkU5fgjFADrkxECQBFPbrvdJlloi0VtnjW
+	FBz9WzaH3OSVUu6vIpx302fDRkwIIuZ9dmF+V2vlA5H3+q+pGpwomD8dK3+Moe2O
+	zD3nl5qupwNycHaU2IWpVZDrn2W0by6ylpqXJ0CH4NRPhLocMf+nydVeA8GO7jCQ
+	37gvMROa4fjA23xVGTn+RqzpV/bMPkQ2MmzIgTQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:17JS3P+SevbnVKscWy3sC//QWFoloIEI/RlOrYhL81w=:y3CxotLZ6UItHpRfiLVhvuoyA0o9mPCZycn8B6xOa8s=;
-X-ME-Sender: <xms:WBEra1alJ9Ck1yvLnpTg21f6S6HVKHUTSClSic3yCoq0D2LbFG17Cw>
-    <xme:WBEraz2hhvC4DN5NQWwRdQ76ywI02fEpuCjNG5rilJRmiP9jaJX1xIdKoDvqKEVZy
-    pGM2SaO0Rk0elGR9EMlmovoLS3x-d3QOTjJKsxvtVdxf69QcLjh60E>
-X-ME-Received: <xmr:WBEra1V96RwebMkrMpDm0WrW6ckUFzxhelYLHD0Wkkoo8TMpnDALaPyO0AEOzb186E0AVpcr-G7WzsyegDbuzWLYGNYW_tO8mg>
-X-ME-Proxy-Cause: dmFkZTGSM4x+8dPh187PxOjoQNWm/AhWiUECYId44j4OJm8ZRVph/1bnPAkVETO7gUa6q/
-    lPcGWRXI57YGVRzMnJz4K9/hx1FGoEVfWXVo7YJpsIbpb9Lai7gqWAsxsm+UF++RegOFC2
-    4zfWXn1uJ7K/VYCwpuQNMy9WpIqv1Jr72oS3r1BEa6RUy1PvYEoNaX+Ny+aYWPlx00MIoJ
-    Rfj4CWARC04MDL9VPnWyCeYmhY2L9br9/9lJWdw0MTpz2tcZHot7sjcgpC8D3TGjvO02z3
-    XbkuXtYV3kquk8cxtGxbNsotRCrfGIHQzutIpqohbFYQFECotk5e7EJrt8NMyycQaMYVj6
-    LqNrmgzdwS25uhfiR/G8ElLys4wXHZQDewHKHWvYYMJDhVjh/MZcc26rK4O1PMzEdHwsWA
-    1t/vQyGXC64fOeTJajYSLb4Pk9EL5v5XS5pJ12uy1yx19VnJQKuIWK9qgxPTfkIBROLnbw
-    0tVx0jVQPjIP3BIdoUTPGYOLdn84dEWVig8O6GX/rA9SAt/lxvzMpUR+26XnnIB1ChLCJG
-    FPkiBzRBVCPI365e1/yQUYJdZqw8EL6/f2EtVUXyWfBxpXSH2ikWgzHnOOWyBq4+DYSRsg
-    lMGA6HXIsiHtiThjiOen+2v72aHjAP+OER9crO/BqpQmmxrJwrHMp2knbNZA
-X-ME-Proxy: <xmx:WBEra9U-Kz_B5Cs7hPKwj44oNWIG6hUfiiCCMsvHrOMh1nJEA-Uxeg>
-    <xmx:WBEra0eamszplfgTAGkHawRUL_RDw-89aNtJWOD-EYS48SKGE2iX1Q>
-    <xmx:WBEra2X7dNqc_DOQtFAj_lT51v3un3caltEa8vGao1Xc2o8Jk3867Q>
-    <xmx:WBEra9fRmuILdg5OFa8Ay49JX010FsWhivLRIpic1mC3sdO2HOMM-w>
-    <xmx:WBEra71Zdm9syIV9OGOFNvSVGbexpG-dlB33EDXsDC-SZT-hWA3PzwKi>
+Message-Instance: m=1; h=sha256:9GRHgLQGWstdZxfgL7bfxdyWi1v4lpzDB33xzihXOTU=:zrFQKyEUCsOYAXxCn9ngy8m9GrAMmRvoZcVwwqgTtkI=;
+X-ME-Sender: <xms:ZSgraxPocsS6TTrjhilStxyOBDL0jNqUUmyYlzBOM-wjeMu77Pwd4w>
+    <xme:ZSgra6-iILD3sYcvK-_eJrP9E49LE7l5KJJ9NqeuWa0MFY3CRxZySx5CAFkM_Bsiu
+    ikhzUcl7vu1OIFgiyloVgXfa3odUsxhCBakT3NddKMXOxeY8WI4Xg>
+X-ME-Received: <xmr:ZSgra1SMTHkgEbNx8s5ZEwARYHh8hfqd5m4D8vCpQz9v6gR1Zq8nf360AEPLhYpjpzGVSoXPVPKh1GQD77hlqurpy7_qVo_XbQ>
+X-ME-Proxy-Cause: dmFkZTEayHS6BAr0yaL5g6edYXGzHvyPEkJUjlWAjxIVzrwkBkAMuk8WSLkO2jY0KRVh8l
+    z1C+UjnGAQYPmqDbHRvC/hLGg5ZhGrptGzQkTG/VkaeLRfGjp2iHBneDJ2C6Fpf2TgEx26
+    9Xy9pqvbj+tqXTLDqhJUM0uznNhV5ksSLBSE+J9fSRk3o928sn034yCSsUlVHc83VNWxu2
+    EIEd8I9qw54SD4AThSWNJYIwClrzKeAgs3eEPJkyYj0A9w0LVk7h7/gZp/lQyCbnZHOjQN
+    VtF7zVfMgP6ZiIPs0Pr9Q0qlJwBQ8iHr90gpe9g6dQRihlr0nitnMCaQy/kyngxrwABzKU
+    soa9NlH0Cg/96nM5jshCZB6Z/2a0fxg+lb1vl20ryj84FzY/dBpFIhRa446NuCMi1GAmtF
+    fiztRvgsGmlWsg0CtG0Xd2cji7WeEkSUbI3OZNfUfSTWyudbFObIHTgMDrdqDkLJjx13tY
+    tQqDXPE7P0+0WBc7T49O8dCkwhD/zjulQS6h6WS1I5/duiyH+eX39azcd6/ypGViqiH+Yl
+    yP9m88P0Zt9oljgtNrWI9W0aROjUgWm4W4Otd6R0LB6SWOlaCjbVm9oQvpWP7TcC2ehkAv
+    EzpuKmo+hfRRBaCFrL5oTMLLNGuVcZsv2aTG1qfClsAuIr0tRcCZZxmVCdnA
+X-ME-Proxy: <xmx:ZSgra8lFO3p5GIjo_ObnFt989ncTvGeLavwA3lAbvnvOcsyJRlewrA>
+    <xmx:ZSgra1SCfJykmW_MF9W6J02_rJqe-32MOjUQsDMBO8sSCC3Lcgm-Jw>
+    <xmx:ZSgra6NDIcoPTCSVpV3hduEXItqBUOCw8_CJeJPtII53gcGGxyHCdQ>
+    <xmx:ZSgra-VRHS-hcBnLJPXq9_9_8SJROlyHq9V4AkqHdcsVfWtrAhDATQ>
+    <xmx:ZSgra_ASTiPb6050ELMShHXZQfB1WDyAVZhR0Ko8lHQ-3KdzOm1BRshM>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 19:10:00 -0500 (EST)
+ 22 Dec 2026 20:48:20 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
-To: Christian Sagstetter <christian.sagstetter@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 2/2] ls-files: tailor --error-unmatch
- diagnostics to the listing
-In-Reply-To: <xmqqv74krhyl.fsf@gitster.g> (Junio C. Hamano's message of "Wed,
-	23 Dec 2026 08:52:50 +0900")
-References: <CAFsHQ-YVrmrDqsCoY77q8K0mR3CF5rO7M7rkC9Rw3vJCLgbjSA@mail.gmail.com>
-	<xmqqv74krhyl.fsf@gitster.g>
-Date: Wed, 23 Dec 2026 09:09:58 +0900
-Message-ID: <xmqq4ic4rh61.fsf@gitster.g>
+To: Matt Hunter <m@lfurio.us>
+Cc: git@vger.kernel.org,  Colin Hinton <colinlewishinton@gmail.com>
+Subject: Re: [PATCH v3 1/3] fetch: refactor get_follow_remote_head() setup code
+In-Reply-To: <20261208022943.3357950-2-m@lfurio.us> (Matt Hunter's message of
+	"Mon, 7 Dec 2026 21:29:12 -0500")
+References: <20261018235508.848-1-colinlewishinton@gmail.com>
+	<20261208022943.3357950-1-m@lfurio.us>
+	<20261208022943.3357950-2-m@lfurio.us>
+Date: Wed, 23 Dec 2026 10:48:19 +0900
+Message-ID: <xmqqh5g4ojh8.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -127,87 +127,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-> When no single category describes the listing, refer to the selected
-> files and suggest checking the options. This avoids guessing why a
-> particular path failed to match or scanning the worktree again.
+Matt Hunter <m@lfurio.us> writes:
 
-Nice.
+> In the next patch, we will extend followRemoteHEAD lazy evaluation to
+> cover values configured by individual remotes.  We already have function
+> get_follow_remote_head() which performs the parsing for this setting,
+> but will need to setup a specific invocation to it, based on the
 
-> +static int report_unmatched_paths(const struct dir_struct *dir)
-> +{
-> +	int show_index = show_cached || show_stage;
-> +	const char *fmt, *hint;
-> +
-> +	/* A combined listing need not describe just one class of files. */
-> +	if (show_unmerged || show_killed || show_resolve_undo ||
-> +	    (dir->flags & DIR_SHOW_IGNORED) ||
-> +	    (show_others && (show_index || show_modified || show_deleted))) {
-> +		fmt = _("pathspec '%s' did not match any selected files");
-> +		hint = _("Check the path spelling and the file selection options.");
-> +	} else if (show_others) {
-> +		fmt = _("pathspec '%s' did not match any untracked files");
-> +		hint = _("Use --cached instead of --others to list tracked files.");
-> +	} else if (show_index) {
-> +		fmt = _("pathspec '%s' did not match any tracked files");
-> +		hint = _("Did you forget to 'git add'?");
-> +	} else if (show_modified) {
-> +		fmt = _("pathspec '%s' did not match any modified files");
-> +		hint = _("Check the path spelling and look for unstaged changes.");
-> +	} else {
-> +		fmt = _("pathspec '%s' did not match any deleted files");
-> +		hint = _("Check the path spelling and whether the deletion is already staged.");
+"to set up".
 
-This hint is overly long.  Can we shorten the message, or line-wrap it?
-The advise API natively supports multi-line messages so
-
-                hint = _("Check the path spelling and\n"
-                         "whether the deletion is already staged.");	
-
-would work when you really need to have such a long hint, but it would
-be much better if you can come up with a more concise way to say the
-same.
-
-> +	}
-
-We may find some corner cases we need to address later, but this
-establishes the pattern to follow, which takes us to the place we want
-to be in the longer term.  Good.
-
-> +	if (!report_path_error_fmt(ps_matched, &pathspec, fmt))
-> +		return 0;
-
-> +	if (advice_enabled(ADVICE_LS_FILES_ERROR_UNMATCH))
-> +		advise("%s", hint);
-
-At this point, you do not do anything but call advise() once you
-determine that the advice class is enabled, so you probably want to use
-the advise_if_enabled() function instead here.  The same comment may
-apply to [PATCH v2 1/2] as well.
-
-> @@ -672,8 +679,7 @@ int report_path_error(const char *ps_matched,
->  		if (found_dup)
->  			continue;
+> configuration in effect for the current remote, further complicating the
+> main logic in the do_fetch() function.
+> ...
+> diff --git a/builtin/fetch.c b/builtin/fetch.c
+> index 1f76ae624262..fa45a460cb1b 100644
+> --- a/builtin/fetch.c
+> +++ b/builtin/fetch.c
+> @@ -187,20 +187,38 @@ static int git_fetch_config(const char *k, const char *v,
+>  	return git_default_config(k, v, ctx, cb);
+>  }
 >  
-> -		error(_("pathspec '%s' did not match any file(s) known to git"),
-> -		      pathspec->items[num].original);
-> +		error(fmt, pathspec->items[num].original);
->  		errors++;
->  	}
->  	return errors;
-> diff --git a/dir.h b/dir.h
-> index 83e0f648a8..1aeb7ccd2b 100644
-> --- a/dir.h
-> +++ b/dir.h
-> @@ -393,6 +393,9 @@ int simple_length(const char *match);
->  int no_wildcard(const char *string);
->  char *common_prefix(const struct pathspec *pathspec);
->  int report_path_error(const char *ps_matched, const struct pathspec *pathspec);
-> +/* fmt takes a single %s for the original pathspec element. */
-> +int report_path_error_fmt(const char *ps_matched, const struct pathspec *pathspec,
-> +			  const char *fmt);
+> -static enum follow_remote_head_settings get_follow_remote_head(const char *setting)
+> +static enum follow_remote_head_settings get_follow_remote_head(
+> +		const struct transport *transport, const struct fetch_config *config)
+>  {
+> +	int ret = BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
 
-Annotate the "fmt" parameter with a printf format attribute to let the
-compiler help authors of new callers catch their mistakes.  Then you may
-not have to add an extra comment.
+Shouldn't this be declared as enum follow_remote_head_settings to match
+the return type?
 
-Other than that, looking very good.
+> +	const char *setting = NULL;
+> +
+> +	/*
+> +	 * See remote.c's handling of remote.<name>.followRemoteHEAD
+> +	 * for the analogous, still-unresolved case.
+> +	 */
+> +	if (transport->remote->follow_remote_head)
+> +		return transport->remote->follow_remote_head;
+> +	else if (config->follow_remote_head_seen)
+> +		setting = config->follow_remote_head_raw;
+> +	else
+> +		return ret;
+> +
+>  	if (!setting)
+>  		die(_("missing value for 'fetch.followRemoteHEAD'"));
+>  	else if (!strcmp(setting, "never"))
+> -		return FOLLOW_REMOTE_NEVER;
+> +		ret = FOLLOW_REMOTE_NEVER;
+>  	else if (!strcmp(setting, "create"))
+> -		return FOLLOW_REMOTE_CREATE;
+> +		ret = FOLLOW_REMOTE_CREATE;
+>  	else if (!strcmp(setting, "warn"))
+> -		return FOLLOW_REMOTE_WARN;
+> +		ret = FOLLOW_REMOTE_WARN;
+>  	else if (!strcmp(setting, "always"))
+> -		return FOLLOW_REMOTE_ALWAYS;
+> -	warning(_("unrecognized fetch.followRemoteHEAD value '%s' ignored"), setting);
+> -	return BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
+> +		ret = FOLLOW_REMOTE_ALWAYS;
+> +	else
+> +		warning(_("unrecognized fetch.followRemoteHEAD value '%s' ignored"),
+> +				setting);
+> +
+> +	return ret;
+>  }
+
+get_follow_remote_head() is called only once, inside do_fetch(), where
+both 'transport->remote' and 'config' are already dereferenced and
+guaranteed non-NULL.  Moving the priority order (per-remote setting,
+then fetch.followRemoteHEAD, then the built-in default) into the helper
+preserves behavior identically, which is nice.
