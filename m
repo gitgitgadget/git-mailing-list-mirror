@@ -1,125 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009702;
-	b=hsAGDE33cTENHC0TS+/ObJQyp524kTzQ4ONONThzWRm5m7QCqJo2jccWNZ7qe1yuduhX
-	 3uEiP1kXBsqdKDZfBijkS6qOd0ZhblcUtRkoj9DNShw6VrZXuP/e/Ygt73VKlOcg2fret
-	 P8N667euyAkClFuFoyLt5X3j+0rhic+tmlomzpaoz+JqIdC/HdCtEO/92ElmIT0e0kh9a
-	 W3ErxbDZr8wG+xBV2sukQPpTMJC7o7/6qtxfZV16CBDy5xrzI2SJxPExChPCBoe7YK5La
-	 ApIvHDqNGqBZGTvLj/A0L3nX25fzox2AYVCy8Dh+JwNxI7726NwDUFnjsuubN5jHeKw==
+	t=1798010244;
+	b=kC4JJl/ET6VpIMNAb++Bv8AFBG6fKgcE7F9lylJ46yAZ3amM45gWjyLXR5SSopyzOAXX
+	 3+/rhrNRB+jkmH9dlMY+xYdiVkji4KWXZZvqC+WslWS/t3+bFnJ4Rr1Ew7eKiTEXiHdOQ
+	 ZXtqMoCd+XB9atC1SBrZ0l87o2WjU5kBEve1OazEX8SM6Nf76hnbf+D6SVGbqy5G1P2O2
+	 hni6UX24HQ1ThzCetI24jTt6+PPb97xeUOCmnYWJauyZg31tFwka/QZjj4TYJW7AMBrik
+	 swgurV2BrinIq6dKKF2CJiJRwrnb3E/y9z+mVyImKWvTqinz1Q0gIRYp9QQbc+pYbrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009702;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=sMCa6FxVm/MwrKty0FSwGxAxaFs7ma2ga14hRBMhBIU=;
-	b=FFGEtkF/JRwDUGF+GYX6aIpo08xy3PdDYghGs5KnSf7HL83IXLqKfSrcbgfgPn9MagZw
-	 NXF7oRdS2Fa6t9RtHb+EGZitUPFKX0gre78AnBq87eUtOoJey4VQmfdp+MIPRHx6B768S
-	 KlJV24XHHSm/DXZYW4G3ZdPJJ1ihSo0vWL+sAajLI/iTuDkSjx4j+cdUaK9edhfQVG+SC
-	 RJ0LgVu1VRgIDnatPJHniX/1RpEQbnTym3X2wgBAINbXefgSkpPbZhf6A3s10oRLeyXs3
-	 pIkT2Sr9SKnCdZ1R/BAtcWensd/vNHm+cXi8ExqZkw/RofbcCmIK6bIs6M/FDPnnqgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010244;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
+	b=yoTIsANhYAPF+lDDmN/EMsTnGefo3Aft2AoGCeyaUipsuIlmSf8lR6u7V57fB6uKxXPy
+	 jCLniPNg3ZyHqYnQb9hSbp0ybogovTK/+IDeMprhWpgUwAEv8XV9MMRmmfLNGpnoaU/c6
+	 RKUC80Jdzgbx5vv/5lKliakRjoYyq64B+4GGCgMU2dMVp8hquGhPyhiFARpaMKsymNcEG
+	 hv3ZGQX42rPzvWGfO2JUuwfr1oi8/XP1xphzxryzJGqLpFY2Y57GbUb3gramTX2ma3Hxh
+	 gJ6hSLuaxxgzPZZvz2z3IyPNcCfHLT/3v9/ZRqVRnWvwS4pKuVgLH4hi6w23oIvHXAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=iQARUxKs;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tBTMAf6V;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrtFkquC;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA472606A336
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA472606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D32606A338
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D32606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=iQARUxKs;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tBTMAf6V
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 242F3EC0302
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 02:08:21 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-01.internal (MEProxy); Wed, 23 Dec 2026 02:08:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798009701; x=1798096101; bh=sMCa6FxVm/
-	MwrKty0FSwGxAxaFs7ma2ga14hRBMhBIU=; b=iQARUxKsmWV3BKMuqbM9onwtxk
-	u0UPGN+Q1VfwypvxmFvFyKperu7fzZGqE8RMQJXpgdIRJikY0KmueNmcMhJci06r
-	YoFkIFqpI2ODD2xUgOoJHvMsA1ACLVj/E3+EfEWwiPYHMZHvgVLbvF8OBY9rxFQw
-	ult1Fb+CYpRNpiLPfw4Pmk7ba9Hoj4yDOjW3Ljnm42HSj4o8ZCxxMKBnZWIQfAfH
-	bEFVsQxnzZiBwGC5I31Gtg6/fflTjo46XDgtfKvdf4ri3HR1kqR27fveDqXb4zcf
-	fBnKoIjkaNM34Eg0ZNg9e4Xq2feHQYPZEQ0Pse4Gm0GbBdM/W9Fsb7+ZFiMw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798009701; x=1798096101; bh=sMCa6FxVm/MwrKty0FSwGxAxaFs7ma2ga14
-	hRBMhBIU=; b=tBTMAf6VWc2vXWQB6Km6tW4ksQrePCuOOpbaVJBiobSfH1xEDhj
-	uRX8ac75Ywuto8hiQ812UBzXNwoY+0ZiVv3aPw0rt8n4MqWkwhF+CjHQAu/6ExCF
-	msvIPWitYDNZ+8vtdrHIR2xa2kAUg6R9uMcI5fxkaZwo/64poG4Uo5Uji1tvaPYE
-	YGlww8DSAtsPdip1bckdea8NNOjJywFIFW3i/JL3tyEf4p4Eev31NXcAVDFGJrS7
-	Lht9n3FGGzhKP6MMwC29ei8w2YskwFvyymDlPR7l/0oM53jFbYFq8S29Zw5mpRWG
-	68NenJap/xy7Z6PDeUpu3muDRcOtkoK0e0Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798009701; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Rfs9qVdIaFvgctw2SMUKz2woOjivmpyt1rX9IE+AGiH99g5
-	EH0dmRnJOBmg7Dd74O1z+BtmiEeIh72G/z8yZq2rSlzMJJSmc0E8KMBLpby4i21i
-	KGju/duLLYErGRA7usHfjs2QnqiET5064x6bRwb90ek6nj5cQyAcj5kiobzHlbcs
-	jsvFOlOAyZTJBCoht7dRNpah9oBFK6ioN/Y/TmdTqxczKrcNJdckJLFMiF2aa3ks
-	RoPAYO8QTv616YCCTrvHPOPjDzetZcAq5AQVv27+94lsBkN87Yj/61A9z1+S7BO+
-	D/mtxF1A4IDmjZzZWB78UOEPka2etQziV4AAdvA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:jKZ2KypE0gnEtRG1GgUBIvojY+0Kxr8Rx15XRgd5iK0=:tEeq/Yr6/BUJM0PMmBf2suGH7Y02RfC8z7N32iUjulo=;
-X-ME-Sender: <xms:ZXMraz8m0AtQehZVBFQ-9Y8RMuRRjkuglxFds3AYRyOx12b3O59SfA>
-    <xme:ZXMra-zdeXyCFYWUhfJxMbLf-aIXNmrFLZ05-b23G2eEjvaZJdrxNfbG0kz4-z3Nx
-    bPC6AEb4nfDvkvUJxKW6qRv372FGZGnj93CCoW3iDp6SJYFufnvptk>
-X-ME-Received: <xmr:ZXMra3NDYk7xgccXt_RRwymPw1lqFu042RyTUlouExuvdXs5GNVnEjG2yaPIqBIwVuIQKYC5CDoGM_Fo2qqlL9K9wdiZQwEVow>
-X-ME-Proxy-Cause: dmFkZTFO1EgZ7TjcvH4tnnS4V4QHCJNcA6aFwx9OHEs3btn5Ki127TWubD5QDupcYVgUHt
-    d+MIMaNyvZe+srsAI9Cyrq0fBgi1VERbxJh1MkHbFkmdOS/g70quXps4EfsrWWLJBvDA9S
-    f6+3/Vzr7czEf4wdAlAiM5FrNa7E1DaDXRCg6G7+gJIvAY/G9echFS1WEfCjgLhmclUqKH
-    r2hxJ4Oma9wjsYR8ofT2HwVanVAFMzWWdkE/4pQCTf0qrJhszWeRV7TKUjz56WbBecaz7L
-    MxxAoWsCadOMvocZUtl4iYyITmypxNR0R1O8M8KE/lWsJPlxGtVcDY6f6QInUtmXco5hhk
-    8C2h/vtyh0goAz28vmNOMNJ/vYKqRYFT4/Buo1h2/95sZK0D1Kc677vw/DT8xRQ4+3rBTg
-    qYDxs6kAciAXhcxT+mtedzjvCfpAlgb2LtN+9ESlLExfKX0sACPDYvIp5F9MZ1R66vJD8A
-    Vu+IKSuzLnqITh36pkZLVSrE2d3iE0ewtyD8NwrUHdKJ25rieQJZjPd6HtiT3x/83g9b1i
-    6mApkC3GF9BrIXyB7Kfu4EAZSB6XHHCZ2FDkzTmCq+SN3M/4W3G6WGgqSFAFtAc3sf5c0L
-    rEFLEbrTlMyBDQQ5Da4Un9f/kmgeXB21svDQzBM4FwHIKl6LPRxRr8OQLMnw
-X-ME-Proxy: <xmx:ZXMra78nXQWXDT5UR-PW0Dx3rJx9USPGp3nossNVbD2x54-TCyhSdQ>
-    <xmx:ZXMra84UsmiFNVJAFObIvlbEoNBJWj5LuE0v_1nVLM70gkApzotVyQ>
-    <xmx:ZXMra57tI0WpjnCKqD8kD0n__Gi0YrJ4aSiAgELfe5R7FG79eAI5VA>
-    <xmx:ZXMra9pwM0z09_Hw8Ej2M_qLwoiL8krsK2AQUGIuJKvinJAwdj_dFA>
-    <xmx:ZXMra6rclCpcWSmJPaDFI0FgVOaBrfzF9VNWcZ0QM56h6YwUEXRq6CgF>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 02:08:20 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Phillip Wood <phillip.wood123@gmail.com>,  "D. Ben
- Knoble" <ben.knoble@gmail.com>,  Matt Hunter <m@lfurio.us>,  Kristoffer
- Haugsbakk <kristofferhaugsbakk@fastmail.com>,  Harald Nordgren
- <haraldnordgren@gmail.com>
-Subject: Re: [PATCH v18 3/7] fetch: add remote.<name>.fetchRefmap
-In-Reply-To: <c712f718e70633c768af752b83e7ead0207ea0c1.1797980386.git.gitgitgadget@gmail.com>
-	(Harald Nordgren via GitGitGadget's message of "Tue, 22 Dec 2026
-	22:59:42 +0000")
-References: <pull.2412.git.git.1789829246437.gitgitgadget@gmail.com>
-	<pull.2412.v18.git.git.1797980386.gitgitgadget@gmail.com>
-	<c712f718e70633c768af752b83e7ead0207ea0c1.1797980386.git.gitgitgadget@gmail.com>
-Date: Wed, 23 Dec 2026 16:08:19 +0900
-Message-ID: <xmqqbj6ch3to.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrtFkquC
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so1081243a91.3
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 23:17:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798010243; x=1798615043; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
+        b=TrtFkquC+AP/n888LT+Sb4O/l3unF0u1ZKT1aEaAon1Fe70zEUFVZTp2eIv/lLbqMq
+         hcSzOptUfaBtcql9/RGZ/gWPGRYfqlNzIrarDNC/i/ASuOJsBbaeMEuVcgmZwnOry0Hb
+         uG36L0oTNg2iBSsuJM8yulMXuDuyNkNz9nHe/myfCZ7uLq1hbtER/PuZwsq8HG2iBzzj
+         Wr4qwfNnpvrn6ZF3Z77V3uQUHPZstfiXmT8IAt9ifc8vTOXK80tCRfoToNpwG7NscZLc
+         Y8cEBwpgEAMulOix25Nry499R5D2hiwRXqyteCXbJEchSfHBH1gPCVhLr3in2/QxmpCi
+         34jA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798010243; x=1798615043;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jxXdCrKOhkeNNJEO7vqX6P4JG/aS8bHg0kXtLARtU44=;
+        b=QgD7b3JdXC10mPPznTZKO46iYgoyO7ZYUQk/8yRHZU4hpMofmSahPpximqKsdmdP78
+         bQp7+6PN/cKeo9zQCZ7ullvqeJvcIA/bRslSJ5ngTeXGP5hpZC9ZSUkbPmWu3YcyQMLC
+         GRYfq0gs86eTkeIy5psH6yk8E9oYFdNjS8AY5Leb3T49d9A+Oj9apI4L3SvBMHxfB77Y
+         pLG265jslVHR8iplinLRuGe+UVEI6gAnksTjjn2mt0KyQBaUq7JppT5y4+4PKtVWZHCk
+         QIdSgvphbpp1zBhS77UcAn8pf5RMITLlz48GgeGVBuV/sO3Y9IY7xtaP1owO0bJgnknX
+         bHjg==
+X-Gm-Message-State: AB4q+uHfcyDnKuzasxru2bNK9wVXAIe1dgzFJ41zvb9S1Yy8uzm02JIa
+	Cyz86N4buPJppyFMgND38eVUGQeI7MxRheUqi9w96JS/HIThp+KqL/UVgetagqoP
+X-Gm-Gg: AZFdTZctZPnIzIxYu8TU2KU+DYG/zBqgKJtfIVL5tkwbgwy/TjLUorsi3HjDRi82nhN
+	UaMLVHslbZ5ogbWzenzTUCY4zX68pSXq7eMB77h+lNRc34kC2WvX/+ARwqtG9hK0/oXzJDZJ2hg
+	d83lqg0qBm7j03IRvEOuRUBlTcVuRWjbAhENgLRhw4TLaxySNGlPuNWMGdQFQRGwKjJusqt4wT8
+	St8xTWMWftvo4ILl0ITHCI83qHcOBPYjiSp/0LDUhKvfnuiyfFVc4Abs+fd1nVfc/1sfOg6v+SG
+	IKB+5XZTJ9011WaK+/Iiy9togBaJcoaNOiuhXVN8guuopU8aVqXSwTBEZNryWql8HYwh5/YAZzU
+	n0x88RX87uLtdJuhQnPn1Bgi0MK7nnXnTecc9srOqcBbIbwarqu8b1TyycuAyaDnp4fBgs+KOvW
+	MDr3pTyRKToLedCP7CJ+VTdhWEOy7Ob7Ru7Bi3aKFVrBtPuJ1dTTVpMlHPUYLlm1UKfSoFiMkbu
+	ZZdyQQ9/2GkMY5ZlXLLB8Z054PEElMcgizIlGY625C3P4InFZLqKSliIWv5OxFoJ05p/IPi9c+8
+	hnh5iWV8f8acf366/VWS0JuZEveKMY9SzSypmUZDQgJgn+qJdFL/NvSyfYLQBCpC0GAtNy3VDVm
+	uenzHAOGgfhyINgfmuw==
+X-Received: by 2002:a17:90b:3c84:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bbbb7c7013mr4045287a91.41.1798010243425;
+        Tue, 22 Dec 2026 23:17:23 -0800 (PST)
+Received: from buddy ([2409:40d2:102f:1d30:b0fa:40c4:8ed2:1984])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm20636605a91.1.2026.12.22.23.17.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:17:22 -0800 (PST)
+From: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	avarab@gmail.com,
+	claus.schneider@eficode.com,
+	divyanshuchandra9027@gmail.com
+Subject: [PATCH v3] t/lib-submodule-update.sh: use test_path_is_* helpers
+Date: Wed, 23 Dec 2026 12:47:16 +0530
+Message-ID: <20261223071716.80395-1-divyanshuchandra9027@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222063429.74690-1-divyanshuchandra9027@gmail.com>
+References: <20261222063429.74690-1-divyanshuchandra9027@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -129,100 +99,135 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
+Raw "test -f" and "! test -e" assertions fail silently, making it
+harder to diagnose failures in submodule update tests. Replace the three
+standalone "test -f" assertions with "test_path_is_file" (which reports
+the missing file) and the two standalone "! test -e sub1" assertions
+with "test_path_is_missing sub1" (which reports the unexpected path via
+"ls -ld").
 
-> +static void filter_prefetch_refmap(struct refspec *refmap)
-> +{
-> +	if (!prefetch)
-> +		return;
->  
-> -		free(old_dst);
-> -	}
-> +	for (int i = 0; i < refmap->nr; i++)
-> +		if (refmap->items[i].dst && refmap->items[i].dst[0])
-> +			move_dst_to_prefetch(&refmap->items[i]);
->  }
+Leave the two "test -f" checks inside "if" conditionals unchanged:
+test_git_directory_exists() expects "sub1/.git" may or may not exist
+and branches on either case, so an assertion helper does not fit, and
+test_submodule_content() already reports the more targeted
+"Submodule $submodule is not populated" diagnostic.
 
-Unlike filter_prefetch_refspec(), filter_prefetch_refmap() leaves
-refs/tags/ entries in place, so if a refmap includes refs/tags/* it
-would map tags under refs/prefetch/.  At the same time, later in
-get_ref_map() ...
+Suggested-by: Junio C Hamano <gitster@pobox.com>
+Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+---
+Changes since v2:
+- Squashed v2 1/2 (test_path_is_file) and v2 2/2 (test_path_is_missing)
+  into a single patch, as suggested by Junio.
+- Removed the accidental blank line between Suggested-by and
+  Signed-off-by in v2 2/2.
 
->  static struct ref *get_ref_map(struct remote *remote,
-> @@ -544,6 +558,12 @@ static struct ref *get_ref_map(struct remote *remote,
->  	struct ref *rm;
->  	struct ref *ref_map = NULL;
->  	struct ref **tail = &ref_map;
-> +	/*
-> +	 * The --refmap command line option, if given, takes precedence
-> +	 * over remote.<name>.fetchRefmap.
-> +	 */
-> +	struct refspec *effective_refmap =
-> +		refmap.nr ? &refmap : remote ? &remote->refmap : NULL;
->  
->  	/* opportunistically-updated references: */
->  	struct ref *orefs = NULL, **oref_tail = &orefs;
-> @@ -554,6 +574,8 @@ static struct ref *get_ref_map(struct remote *remote,
->  	filter_prefetch_refspec(rs);
->  	if (remote)
->  		filter_prefetch_refspec(&remote->fetch);
-> +	if (effective_refmap)
-> +		filter_prefetch_refmap(effective_refmap);
+ t/lib-submodule-update.sh | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-... filter_prefetch_refspec() discards any item with !rs->items[i].dst,
-so for a remote using destinationless fetch entries (such as the "cabal"
-example with fetch = master and fetchRefmap) those entries are dropped
-from remote->fetch before get_ref_map() loops over them.  It is a minor
-limitation of --prefetch on such a config, and does not affect the
-fetchUpstreams path added later.
+diff --git a/t/lib-submodule-update.sh b/t/lib-submodule-update.sh
+index f591de6120..4046fc605b 100644
+--- a/t/lib-submodule-update.sh
++++ b/t/lib-submodule-update.sh
+@@ -741,7 +741,7 @@ test_submodule_recursing_with_args_common () {
+ 			git branch -t remove_sub1 origin/remove_sub1 &&
+ 			$command remove_sub1 &&
+ 			test_superproject_content origin/remove_sub1 &&
+-			! test -e sub1 &&
++			test_path_is_missing sub1 &&
+ 			test_must_fail git config -f .git/modules/sub1/config core.worktree
+ 		)
+ 	'
+@@ -756,7 +756,7 @@ test_submodule_recursing_with_args_common () {
+ 			rm -rf .git/modules &&
+ 			$command remove_sub1 &&
+ 			test_superproject_content origin/remove_sub1 &&
+-			! test -e sub1 &&
++			test_path_is_missing sub1 &&
+ 			test_git_directory_exists sub1
+ 		)
+ 	'
+@@ -770,7 +770,7 @@ test_submodule_recursing_with_args_common () {
+ 			git branch -t replace_sub1_with_file origin/replace_sub1_with_file &&
+ 			$command replace_sub1_with_file &&
+ 			test_superproject_content origin/replace_sub1_with_file &&
+-			test -f sub1
++			test_path_is_file sub1
+ 		)
+ 	'
+ 	RESULTDS=success
+@@ -789,7 +789,7 @@ test_submodule_recursing_with_args_common () {
+ 			test_must_fail $command replace_sub1_with_file &&
+ 			test_superproject_content origin/add_sub1 &&
+ 			test_submodule_content sub1 origin/add_sub1 &&
+-			test -f sub1/untracked_file
++			test_path_is_file sub1/untracked_file
+ 		)
+ 	'
+ 
+@@ -958,7 +958,7 @@ test_submodule_switch_recursing_with_args () {
+ 			: >sub1/ignored &&
+ 			$command replace_sub1_with_file &&
+ 			test_superproject_content origin/replace_sub1_with_file &&
+-			test -f sub1
++			test_path_is_file sub1
+ 		)
+ 	'
+ 
 
-> @@ -403,11 +412,17 @@ static int get_ref_states(const struct ref *remote_refs, struct ref_states *stat
->  	for (ref = fetch_map; ref; ref = ref->next) {
->  		if (refname_matches_negative_refspec_item(ref->name, &states->remote->fetch))
->  			string_list_append(&states->skipped, abbrev_branch(ref->name));
-> -		else if (!ref->peer_ref || !refs_ref_exists(get_main_ref_store(the_repository), ref->peer_ref->name))
-> +		else if (ref->peer_ref ?
-> +			 !refs_ref_exists(get_main_ref_store(the_repository), ref->peer_ref->name) :
-> +			 !stored_through_refmap(states->remote, ref->name))
->  			string_list_append(&states->new_refs, abbrev_branch(ref->name));
->  		else
->  			string_list_append(&states->tracked, abbrev_branch(ref->name));
->  	}
-> +	for (const struct ref *rm = remote_refs; rm; rm = rm->next)
-> +		if (stored_through_refmap(states->remote, rm->name) &&
-> +		    !refname_matches_negative_refspec_item(rm->name, &states->remote->fetch))
-> +			string_list_append(&states->tracked, abbrev_branch(rm->name));
+Range-diff against v2:
+1:  7f8fc5a427 ! 1:  9845f32598 t/lib-submodule-update.sh: use test_path_is_file instead of test -f
+    @@ Metadata
+     Author: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+     
+      ## Commit message ##
+    -    t/lib-submodule-update.sh: use test_path_is_file instead of test -f
+    +    t/lib-submodule-update.sh: use test_path_is_* helpers
+     
+    -    Raw "test -f" assertions fail silently, making it harder to diagnose
+    -    failures in submodule update tests. Replace the three standalone
+    -    "test -f" assertions with "test_path_is_file" so that a missing file
+    -    is reported clearly.
+    +    Raw "test -f" and "! test -e" assertions fail silently, making it
+    +    harder to diagnose failures in submodule update tests. Replace the three
+    +    standalone "test -f" assertions with "test_path_is_file" (which reports
+    +    the missing file) and the two standalone "! test -e sub1" assertions
+    +    with "test_path_is_missing sub1" (which reports the unexpected path via
+    +    "ls -ld").
+     
+         Leave the two "test -f" checks inside "if" conditionals unchanged:
+         test_git_directory_exists() expects "sub1/.git" may or may not exist
+    @@ Commit message
+         test_submodule_content() already reports the more targeted
+         "Submodule $submodule is not populated" diagnostic.
+     
+    +    Suggested-by: Junio C Hamano <gitster@pobox.com>
+         Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+     
+      ## t/lib-submodule-update.sh ##
+    +@@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
+    + 			git branch -t remove_sub1 origin/remove_sub1 &&
+    + 			$command remove_sub1 &&
+    + 			test_superproject_content origin/remove_sub1 &&
+    +-			! test -e sub1 &&
+    ++			test_path_is_missing sub1 &&
+    + 			test_must_fail git config -f .git/modules/sub1/config core.worktree
+    + 		)
+    + 	'
+    +@@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
+    + 			rm -rf .git/modules &&
+    + 			$command remove_sub1 &&
+    + 			test_superproject_content origin/remove_sub1 &&
+    +-			! test -e sub1 &&
+    ++			test_path_is_missing sub1 &&
+    + 			test_git_directory_exists sub1
+    + 		)
+    + 	'
+     @@ t/lib-submodule-update.sh: test_submodule_recursing_with_args_common () {
+      			git branch -t replace_sub1_with_file origin/replace_sub1_with_file &&
+      			$command replace_sub1_with_file &&
+2:  173e507aa1 < -:  ---------- t/lib-submodule-update.sh: use test_path_is_missing instead of ! test -e
+-- 
+2.53.0
 
-This nicely handles the v17 feedback on online "git remote show".  Note
-that if remote->fetch happens to contain a refspec with an explicit
-non-local destination while fetchRefmap maps the same branch to an
-existing remote-tracking ref, the earlier fetch_map loop puts the branch
-in states->new_refs and this loop also puts it in states->tracked.
-
-> +	repo_config_set_multivar(the_repository, key, NULL, NULL, CONFIG_FLAGS_MULTI_REPLACE);
-> +	for (int i = 0; i < rs->nr; i++) {
-> +		char *ptr;
-> +
-> +		strbuf_reset(&buf);
-> +		strbuf_addstr(&buf, rs->items[i].raw);
-> +		ptr = strstr(buf.buf, old_remote_context);
-> +		if (ptr) {
-> +			strbuf_splice(&buf,
-> +				      ptr-buf.buf + strlen(":refs/remotes/"),
-> +				      strlen(rename->old_name), rename->new_name,
-> +				      strlen(rename->new_name));
-> +		} else if (rs->items[i].dst && *rs->items[i].dst)
-> +			warning(_("Not updating non-default fetch refspec\n"
-> +				  "\t%s\n"
-> +				  "\tPlease update the configuration manually if necessary."),
-> +				buf.buf);
-
-Style: if you need braces on one arm of if/else if/else cascade, use
-braces on all of them.
-
-The "else if" condition handles refspec items without destination
-cleanly.  When called for fetchRefmap, the message still says "fetch
-refspec", which may or may not annoy users, but we can address it in a
-separate follow-up topic after the dust settles.
