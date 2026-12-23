@@ -1,121 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005502;
-	b=h22dDHyxqbcFcXOUmVtnbKlNaMclLLaCITykbMhV2gL6cSz1bmiOfVLiBjtV8Kg8X+Uh
-	 MPHTOXVTxsRL7Edb51No7xqhyCH6wSSobQ7SQFnJORuWdPqU2zgJH2tZWJJuJ8uilhhX/
-	 bHiP8WkUpO+EeMRba5eNee6ZTeXjCmh5rTMABpLmv8+2YSifNFJd6DyNYpNE/F1n2uzT3
-	 F8tjuF+xsqnIAlDqtuLn6NxxcAw/FOnFgjT1jF0MFDw2lWaB6WwD3MJ8TJRubcY2+X5hp
-	 4W4dZRgcRGtCDBw02ufNSY2HhTGWS3VW11NDggDjGEbp4qEIQhQSiNBngaxSS4/FkqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005502;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=tXwVPPpPSMquom+aOYQllb9lLrSqJ/UL+UsUg3//J88=;
-	b=rbehGF/NMMy2kCW+BsRsgZkqsXuMcv1U6+ZNdOXU930/yoHKGI6N44Ujlillm3eCUsXe
-	 yAeCd7PomlOCpEFkFE+9lN7/EekcvuKIePCLE0SeW+hpzwC9SWrh9vMQ49miiCwJh1uR3
-	 4tmeL8W8AHGRKubOTM3IbA4pw/q4ItdCkjYXC0qCSj/tVqdUkmu1XdW52gNj8hEvWbLq6
-	 ZJel6/QaQWT16UCLAEDDj1F5GgTBd6Hk3tLcN/EzEJawDAddvUZhXSz17BYSuM4Tl5Ttx
-	 7drJQ6WPeMrCVfpsbhuWJO27lUpyCugddIysQzJKo3w6axLmb2Q8R9TE22OKUXZPJQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=joALcZn6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Yv62rBLm;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798008146;
+	b=V/OLGQ+9e8SoCffVFzaP2TEw8C+ZlKUhXsj338H6QMnB9tigIYkTf+RcLK2Bl1ixqE0q
+	 CHStuGyB+G41GJ2FTVSyy2YRQqmGq4XGwONH/NUDKnbHgR/uZQbDIGU+SLVjWlU2MbacB
+	 ADsiA/LtBsdaE8UUnfd7v+CQKImD/0W5NAtZ5/+uByO8hmjaiwxZ/wFz+F7Gsngk0Q5oM
+	 44fLGOwssRpXnF7IIzN2gyGydlk1CnuwSJflNh8ZGtySTc8NI4YSI1e8bqrrMBSDqCzs6
+	 9b/OU+YxABSPNTC83QBcCO1+Wd5wUgRHhANvtdxSFzIgD9DjQoXIHwUWCHrwjDtEq9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798008146;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=ngedKs8e8Y8mx6fU14ZSFq8sARV0qcALO5jMrj5OomI=;
+	b=NX3lLLtXwJS0aicGjfFf5OrcStJTAG4JlrLkVai02MIGJr9J08rBQGjGx74gDrEfMoe+
+	 BKAlgMrU6QAzBlWPskIQzUtW13U0wymTOLmgTv1n9vRcGMmHWxW1rUsVb4b0UvEm1lQh6
+	 zgBYxH1fe+T5BiGa1y20LLRzeHojzXqCpi8VGNdKTRjpRWQX1HLUec0+OMEbICxYbrAam
+	 uuix1ufl+b/k08JNk2ZhpkXA+TS50wVbKicUK2Dz6LJNOOqfKsG3hzN3aTpo/QZSbDDe4
+	 ML8pZRR5bpeX3VhS8umDk3gHsHCPppwUyS8HIwCnHtjQ5oXhfCahsO2bQsYE3Ea2PZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HBXPK4M8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBCE606A31A
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 05:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBCE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EAD606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 06:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8EAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=joALcZn6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Yv62rBLm
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3B3EEEC02EB
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 00:58:21 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-05.internal (MEProxy); Wed, 23 Dec 2026 00:58:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798005501; x=1798091901; bh=tXwVPPpPSM
-	quom+aOYQllb9lLrSqJ/UL+UsUg3//J88=; b=joALcZn6HrxQdr04dWxASouiSU
-	f+0EwVumD8+DNAPvjvZ6B1HymSI8aVnnd8bpr/M7PuktBTFr4ACsgslnNY9htBHC
-	QAdJKGaYr/nHnw2/ezec3mGZEAPHV0npcP9qiBdzX6+G//PSkl7iLDYfp/93ut0q
-	43ll6oDQ/5LgMTS/lpksq3Kjnz23rWgwICYmAKxwv8SDx9XrY7RjqeKvYHjtjG6m
-	jynyTOsgJmoblXdYA3+dI4efWzYZXaW1muaqplbqmEYPuX1tW/nEqiCe19ejsgdp
-	Hd9bvH8Y9vJfkIjMlJ7xeeuav/LPEafQFtHNm9KjC1J9FsrhU7mrFMLg99nQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798005501; x=1798091901; bh=tXwVPPpPSMquom+aOYQllb9lLrSqJ/UL+Us
-	Ug3//J88=; b=Yv62rBLmBogoUiPJ0wRaq/zHhNDGtjFSXl3NUDIXbcqG4c9H9Ff
-	HAjf6xbLCvxHNVNJbmi244G8aBdzuwAdq+zz4GRr5BuWqMo9k907ySNLVkGqHFzU
-	lS1TXIw2j7tRtM3LH0oMerqHBEh59w5QobboIiVTEP1FxOl7Frj6JgGwDnVHd7BZ
-	PbDjg9/AX9G4VGUw0ZjKUIqof3khZ7loHd19aGT+Fh4+dJQofCT3q0l6sW7HBUlR
-	IX3j5xLxR47/9/tV1KSUogXprtVv+Ll7EQjLKO4q+YNWbJ2AedZrH1DZCVns00aK
-	3qDAL3aNsOgykfmAQ7w3PaQLFPxRjV4iXRQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798005501; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:S63Yvnp5pkM9wdgg3o2HUnwK4zJyPtwF9JXQRxwZYhnSF17
-	ZVFVgEJ85lAQd8UTNXGdKBuTRCxAs0tSJvNHjj6LcYcMP1bq1cCG/MKHoGw6OUYb
-	HIwLDnJg+SdXngzI3FY1zDi6UQJkZgDOq+sPib52kCXCGWMvW3OAGP60gKsGn66Y
-	dum150Wal0STFKByvvfGUeZBcICzcRse3AqO6uAnb3i6X1D3QYRHladAVMONyBSY
-	WUY98roPA9DXW8vVodHUC2SnJ+ll9QIR/03TCCuT55G8o/2fr3r/7UhtJJb5OL4I
-	/3f3LlX+ENubSD6wfPHjaRVtkAcNP9i97sEvXxA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:F9J3JhARvOHxSFRXLpDMKxBAsQezO6+YURHgrx+2z90=:EXTt9nFobo/3680QFUknGhk679YJWaxZqqkUSqj3gYA=;
-X-ME-Sender: <xms:_WIra0qoOKy7JUkTxZUcuQ3kxMIfqNNujgcwRPlS_aw7IkCXK_UBng>
-    <xme:_WIraxrkuO5mHgZmZnufeAWfD6ET3_oaI6apoyBU85KFhylhN9h_UNvq6e6NgL2Eo
-    L5kWwStLjljc46Kdi-w1s5pSJA0t4ouu_rIWyOXD48fPr7wW-Vt81c>
-X-ME-Received: <xmr:_WIra-OIigPII9rtnI3nHDBsjorSiDRIVIebg6ZvQTuln0A6e9s7PH2z3Zt4r257yfN9p8Y0B2JkSwzU8bqPgJHd1MQRYBnSxA>
-X-ME-Proxy-Cause: dmFkZTFdJCKunNmxbHhkto1J4VlqEisGm3jaRoIbFn044T3FItli9hHQtYaS6pQ0wAW5wJ
-    ewRQzqn4uxSfd9isGSdpBQ6+FZQG64hYoKl0uvlHzXoaQd963g2JGDOZFPkfnZbxQHEoGb
-    eVidBnvNr3DPAFPWtcMJrPAjaTo9maEVhdN1JnlYmU1v1GYYsQqSC+g7a7zrS4jrOsrU8F
-    fqkYrPR3o2UpCcpGfmcyEfOwntNUJWCcDTXWO0HtHePpEgTBhfH2hlzyfw7ZHxxpF3wr96
-    StjGt/lhOl7uKvvPtJ6gsdAhLAH6UcF7DN4BefEnVqPRVKPG6bHT2xYGc0DAw9s1pSHTID
-    8VrmMeN/bRHCTdsTc0BCsuhWrwKTUvcY/vXSakcgjlaIwE7mY/XsneH0KaRn9l/RXhyROs
-    co+0upxhw2+kRsF6kOBWDHCJdBJOf9DNE2t0JPU0fPQBJnvtGDWa02YA9fbNwtevIWYNmJ
-    i14IOAKWzg7Sbjnz00OtkJxf31dhYX85ekeEOSZ+owZrwttFr1SeQDyu5IsYyEmeFyNSXG
-    Odd4cJBwLdo+QEb8dJF2HytshE8cwezJU+N6RiGp/AnrUvNCAmm0ubiX1di6JZZPDAnVOU
-    PfryWzDygA8xCGy6eaX+jg0Wzwvf4hMWqrhHAg7vMnOBDyjGbN6qqMQADORg
-X-ME-Proxy: <xmx:_WIra6xIXN054AAGc8Mkn5eg6aZJVAwJcnCY3WukxdTwzAN9jcvJ9Q>
-    <xmx:_WIra_uuZv2JFxtGqgF6fxt3cjdtccxs6kmrDBjeYk7JrjjOkTVtaw>
-    <xmx:_WIra75Q6G3njnKgLPCKJdw_n5r5L8Yg5JMFKmlK4EOpZ9ILuHezOg>
-    <xmx:_WIra2QoiD9ZaOf2muEaDYhg0G3tGSAc_66Fpls6YVq4LlNYxq0D4g>
-    <xmx:_WIra_8eoEC38nhylvz-HgqGOye1b6Ki-4ZoG15uxbNxV3N0ySvhCwVd>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 00:58:20 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: git@vger.kernel.org
-Cc: "Matt Hunter" <m@lfurio.us>,  "Windl, Ulrich" <u.windl@ukr.de>
-Subject: [PATCH v5] gitignore: rewrite wildcard description
-In-Reply-To: <xmqqy09hztro.fsf@gitster.g> (Junio C. Hamano's message of "Tue,
-	22 Dec 2026 15:58:19 +0900")
-References: <07b3498d83424cac87221724b371839a@ukr.de>
-	<xmqq5wyjxgyn.fsf@gitster.g> <xmqqh5hx4jz3.fsf_-_@gitster.g>
-	<xmqqcxrowzjn.fsf_-_@gitster.g> <xmqqy09hztro.fsf@gitster.g>
-Date: Wed, 23 Dec 2026 14:58:19 +0900
-Message-ID: <xmqqfqvoh72c.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HBXPK4M8
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-926505c05cbso4380406d6.3
+        for <git@vger.kernel.org>; Tue, 22 Dec 2026 22:42:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798008144; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JuN3dhbT47vW5g20tlKLwdQgG+sABxYTOWjR6OC4S9dlO8aRqQtw+id5HiIA6GLzvL
+         d7cfN5Nqtgs2z7BxvlDRb0Bvp0FDwh0x/1S3oOufp5qbhH8VtEdf2jUU2EgFrVcZdu2m
+         wmg4j0tSHOLNf92X9zLBiImGlpR3R9rTyKJu4lNjJ7D1/hPNZy5UIgwjcUxhr0KLPA39
+         lFaX3u9eepSRa3YHDaC0fXG+Qo9WTL2Yzh/IrsjDlCojO+u1yx0LzVYDsn3P3DFYot6l
+         KjanHcHNQFooxYvAEs+M73Av/w8GwajaGHwl8FL/h60hkzdU6KXR0b41JYnSQZMIpg1O
+         Usow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ngedKs8e8Y8mx6fU14ZSFq8sARV0qcALO5jMrj5OomI=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=Nf6EOSxahPAVkS5jNf3DPpj3QFrc5lfkIj4UEQSPDez761KUuRpBiFQEMt8OvvXtkT
+         eelx9GQtSeleHXKOZVKm+syWIBB7/NyWpCDlrxH1g6LYRy/NZ25hOO+LVuO8kHPiMqTM
+         YDOYc5JonSDRDuGHfKBNNjPCNjFu80rcZGylPdKNPf6QTF2655SIaSPjbNOhT9cGPFUH
+         4KPDn/eKgLaFedDnp4VgkALRE5hjjKeVd12qCgGKUPbQ5WdWCirLchiDWLfU55zuuJmZ
+         mol9A6HftOfsp8WeAVkU6R/9JDuVyDmfLFTWV56Zro4lAlkJbETIGplErSbNCpgRLfEJ
+         fppA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798008144; x=1798612944; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ngedKs8e8Y8mx6fU14ZSFq8sARV0qcALO5jMrj5OomI=;
+        b=HBXPK4M86sXGab9Y1R865lVGArkQNvP2lP50UK9l+zNnir8jwLH+9xualbIm+YJMUt
+         rCTkp1QCPNGjAsHR405Gg5fyLO0n0TDhRcFlLDh1VkEKxaW284AjLpd3xI63EgIvDewX
+         K36aKdu0u5NBhb019R84M34jWS7Rc4FqlCrpwCSJPJtQd0a6ISbpxu1BmiSgtGpaFu20
+         aQAnZDQC3rIcL3O9rPxpsK1577rvIKpxKClPYR//a3FjRiZYbR1dNeQhc6VRF//bq57Y
+         4Y2vAKObwXsEIg61Cn3mvVAmV8kpi6cDhpW3ExYHXo6rUdTVenHR/nDCe5g4RF6uEA+E
+         TcRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798008144; x=1798612944;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ngedKs8e8Y8mx6fU14ZSFq8sARV0qcALO5jMrj5OomI=;
+        b=olwSvtExi3cLW4zZNdXbZuoh/CoG4Dx1Xbts1GU0gJFxiBEyN26L+Tg1hbacpOL+ev
+         s9NcVIvMOyjTi99qK7qEwdSNhmv9aq7tHSj8IxhmVn0DEFBFWGAR+gsIozpvbwpuqlu3
+         RN5pIlwNZMBcbgjWTihD71gCYjIj+yzv8tLZfOzVKmngB7xfu2l5ETdmhHIgk7kqXlE9
+         E3PJREdyh7YLPj0qhrqWkft+WEsbfZVgkZKyssc5++WGP71fgCEH6Z/8s8SU0KqK2pR7
+         XVZ4KZoQmxquLEnQSDC2pbyeqtJAnfVB87vK7cQYZjaekegD90jaQ0B8vxM8lNH97+dq
+         nFZQ==
+X-Gm-Message-State: AB4q+uHTrbAxzMHFHXtKRflCXtcvIl+dGS9Q3gY7EUQ0FT9bf6oDbE/0
+	mvhPlmPQYtNpfxPJN20uGdjQ3D7QssQkT7tKKhlGMI5jqGxXkU5hRLFwbmbEedHxv5+qbGGqGKz
+	4xDjC97sCbJFzv/K430Y6doaDlafSHB57qQ==
+X-Gm-Gg: AZFdTZcUziXUgu9emd2zwmnvJ1tkNr6fSq1cbFtYhZNvsQi97iUxusKsDGJr+08PjxP
+	zELDY/IDBSRYz/i3Egh/kVWlth2UXDZYgw3jRItMQw0Nke7wdI3/3m+CdsnUo46RILj24mC22Md
+	qymz15tKA2LXAdTZEkxX2lSM+Y6wivDYPVyK1rqsK1NBesOijYxEdV2e5xSJWgklAxhlI/jI/Qv
+	5GZHB6B/Q1RNrnGQUYYRxFa/3bv2eMvGkyKcvHndO9IBEWfkgidX5m8UXqXVS0B7Delb1L2YNqV
+	pbhNSZAKBiY+/JhHlxWDO2CqKwjVV2YPpgnBObSjBGlWXLOSiMw117j40z78VLXoJQZq3m/EfT6
+	sk5jvqoQclQzFG1BZqogXQroK3R+JQQmSU9JVjHUwxL8xYtUIPYYiACUwJ6v26NcnbFpg9Vdb0T
+	MM
+X-Received: by 2002:a05:6214:4992:b0:924:880c:7ebc with SMTP id
+ 6a1803df08f44-9249fdd827bmr81988176d6.45.1798008143786; Tue, 22 Dec 2026
+ 22:42:23 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 22 Dec 2026 22:42:23 -0800
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -125,89 +102,47 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+From: "peng li (miaobyte)" <miaobyte.ai@gmail.com>
+Date: Tue, 22 Dec 2026 22:42:23 -0800
+X-Gm-Features: Aa3M54rFQdxyi7dhMrDDzTF2tGqurTzMWTGb5r1fmPoKv0NGvZoS4LSDfjgdwXs
+Message-ID: <CABBU8buS=VUayc5snk7Ug-d3tnL7kWbHh7dmrxyNXAgBgWAmBA@mail.gmail.com>
+Subject: [RFC] basechangefs: Maintaining downstream changes without long-lived forks
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The documentation for '.gitignore' makes reference to fnmatch(3) and
-FNM_PATHNAME to describe how an asterisk "*" and a question mark "?"
-behave.  Even though it spells out that these wildcard characters do
-not match a slash, it does not say if an asterisk matches an empty
-string (it does).
+Hi Git folks,
 
-Rewrite the section so that the readers would get a more complete
-picture without requiring them to know what fnmatch(3) and glob(7)
-say.
+I maintain a few local changes to a much larger upstream tree. I want
+to open the downstream repository and see just the files I maintain,
+while still being able to build and edit the whole tree.
 
-Helped-by: Matt Hunter <m@lfurio.us>
-Signed-off-by: Junio C Hamano <gitster@pobox.com>
----
- * The only change is the one we discussed during v4 review thread, to
-   clarify that '*' does not match string with '/' in it, not just a
-   string with a single '/' character in it.
+I wrote basechangefs [1] to try this with two Git working trees and a
+FUSE mount on Linux and macOS. The only command is
 
- Documentation/gitignore.adoc | 33 +++++++++++++++++++++++----------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+    basechangefs mount base change merge
 
-diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
-index 7979e50f18..2c738a2569 100644
---- a/Documentation/gitignore.adoc
-+++ b/Documentation/gitignore.adoc
-@@ -110,16 +110,29 @@ PATTERN FORMAT
-    and `a/frotz` that is a directory (all paths are relative from
-    the `.gitignore` file).
- 
-- - An asterisk "`*`" matches anything except a slash.
--   The character "`?`" matches any one character except "`/`".
--   The range notation, e.g. `[a-zA-Z]`, can be used to match
--   one of the characters in a range. See fnmatch(3) and the
--   FNM_PATHNAME flag for a more detailed description.
--
-- - A backslash ("`\`") can be used to escape any character. E.g., "`\*`"
--   matches a literal asterisk (and "`\a`" matches "`a`", even though
--   there is no need for escaping there). As with fnmatch(3), a backslash
--   at the end of a pattern is an invalid pattern that never matches.
-+ - An asterisk "`*`" matches any string (including the empty string)
-+   except those containing a slash "`/`".  A question mark "`?`" matches
-+   any single character except for a slash.
-+
-+ - A pair of brackets that enclose characters matches any single
-+   character from the listed characters, and a range notation inside
-+   them, e.g., "`[a-zA-Z]`", behaves as if all the characters in the
-+   range were listed there instead.  Wildcard characters "`*`" and
-+   "`?`" lose their special meaning inside a pair of brackets.  E.g.,
-+   "`[*]`" matches an asterisk and nothing else.
-+
-+ - A bracketed list can be negated by having "`!`" or "`^`" as the
-+   first character in the brackets.  E.g., "`[^0-9]`" matches
-+   characters that are not ASCII digits.
-+
-+ - Neither bracket construct (negated or not) nor a wildcard matches
-+   the slash "`/`" character, which is matched only by itself (e.g.,
-+   the pattern "`a/b*`" matches `a/bc` but not `a/b/c`).
-+
-+ - A backslash ("`\`") can be used to escape any character.  E.g.,
-+   "`\*`" matches a literal asterisk (and "`\a`" matches "`a`", even
-+   though there is no need for escaping there). A backslash at the end
-+   of a pattern is an invalid pattern that never matches.
- 
- Two consecutive asterisks ("`**`") in patterns matched against
- full pathname may have special meaning:
+I pull upstream in base and commit my edits in change. The merge
+directory is a live view with no storage of its own. By default it
+reads change first, then base. Editing math.rs through merge puts a
+full copy in change at the same path. If upstream updates io.rs, I see
+it in merge as soon as I update base.
 
-Interdiff against v4:
-  diff --git a/Documentation/gitignore.adoc b/Documentation/gitignore.adoc
-  index 0cfbeb4ac6..2c738a2569 100644
-  --- a/Documentation/gitignore.adoc
-  +++ b/Documentation/gitignore.adoc
-  @@ -111,8 +111,8 @@ PATTERN FORMAT
-      the `.gitignore` file).
-   
-    - An asterisk "`*`" matches any string (including the empty string)
-  -   except for a slash "`/`".  A question mark "`?`" matches any single
-  -   character except for a slash.
-  +   except those containing a slash "`/`".  A question mark "`?`" matches
-  +   any single character except for a slash.
-   
-    - A pair of brackets that enclose characters matches any single
-      character from the listed characters, and a range notation inside
--- 
-2.98.0-196-gaf14816ded
+The part I'd like feedback on is what happens when upstream also
+edits math.rs. My copy still wins, so I can miss a change that a
+patch series or a branch rebase would have brought to my attention.
 
+I record the initial upstream commit in change/.basechangefs. I'm
+considering recording the upstream blob ID for each file when it's
+first copied, so I can flag files that need review after a pull.
+Different files may have been copied at different upstream revisions.
+
+Has anyone used an existing Git workflow that keeps only the edited
+files in a separate repository and handles this well? In particular,
+how would you track an upstream rename when the old path still exists
+in the downstream tree?
+
+[1] https://github.com/array2d/basechangefs
+    The README shows both workflows side by side.
+
+Thanks,
+miaobyte
