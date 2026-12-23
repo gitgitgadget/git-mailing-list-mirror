@@ -1,94 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012199;
-	b=uJyQZcJRO3PTxmjTpNY55rL+D1uXdlUW3bMIkljozmVgnOSph+bquhAjp3mhBZWO6x9e
-	 9HpHCpoxLGRXfwu+zVuewLs/Wcbicod+pqeaw4GB5/nSmPp/D3MNJd1wXxsZXN8RrpGVy
-	 zFc+Fpc+fSwZDGF8r1QhUfGoqGFhuWliA4qZf5OlS55AdWH6oEtDxQwas4GjE1/M2ePkK
-	 6Z5rtsSyqpvbL6yApJX2tJRjNYDSuMsoEb7WCZO7t/bdMfZ2Tbw1u0rPQWACYxz66+BAW
-	 nXhChOKcR5ksgki8Xes/khbM/pK27PVoPo8G/vjpM6ZlRsa8FnulrNY93njnyCUImDg==
+	t=1798015702;
+	b=JhUvneEmCbgzmXBwWjg4TZCRe6060LUlBgSJy5Gn72d5Apud7V5JxGQWA4CBr98tGMsy
+	 1gp6MlRaryaA+E2ftTPQTkyLvqvdNkavEiwo5ZU5hSLcqbLAEQNlbQ7ldORbXTnCJhZmq
+	 dG6/7ZyehhkHvX1qDSmDsDM+cQKfsVF8HAuNsoS/FxaYVy86lkpxERCupUgOufHWY5/cG
+	 tDqq9/k+8n92CTVL8O4TJfPy8nJT2N8p/8mgvsR/JiyB3equmxzDBiFKMq6fkQnG4lCWt
+	 xNWem01EUL+yrDEZlqs8VKDShJs7q7zJhUE+o04H2cv42tPn7RGWdMBHnZhc6A/9Kuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=oTE7f/xRIEi8cP9xe9zlhOY8GGnVZMShYzvKb25BSPQ=;
-	b=4elgCW7iCEHzK2Mueo/T7EueY8yjDN1IBNd2RK+R4QxHod4pCFUHRbDTCMbN38D1lUe1
-	 i1NR9rdu7eQ4B0SDpkkHFFwbxYwv31XlNkwPhMS2MqCD4mCBz5bYB5N39N6GJEMkRuuKe
-	 h4C5LlzQhxcB8raFekki4aOGj6nvlHYeDCiictdEr/ZWY1QQa3xRCycQIkDT5TacxS5Ol
-	 APFsRtYBVZFPVwkhQ6nWhdRYQjCdvq1KalSJTzerLksLg2N90gAV4d3QbUMUPBxQIal2v
-	 DxKXNU8afMeUyOnVGgYgs67l8/jDoddacM48Q5jmqBtNeumNmr9bZHJ0d35OimWseZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015702;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=JEYIJskILrJ5n7JGd43DVSJwSQuhpFbeD1yukTpkW0w=;
+	b=OBY59CekP/4MSSrfSBXPloRIfJp1GTY8sEQqZuNfVMNF46N9RF3l2Ewucx0YvRHamxCM
+	 UGW1ckV4BIeroXLT8PzLligRf0RxMuGzr+XJ3iuiiFwHfrJ8MOD2xKUwrqN8b4ZzJrbh8
+	 DByxmYeM6iUeODwMccMzsDdhDjF6CdmFglgKszobpzDAHL6DuMAkE0c/W3JY8NxoUAjS0
+	 V+yz2/DAr0TvrpyY9GhgGDJmDvwiq/ltS4LSG3UVEZyantAwbMcknV1giSGJXk67D6lsi
+	 cMPLFo/ZsaMk7MUTC0Y3XSPBWyZaf90HJxb6v4NvyBpwm6TOqugSGNe0aZbc+enI+oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d6/Mb/3o";
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QcgeaVqZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="HtvEh/o/";
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B6D606A338
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B6D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D610C606A31A
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 08:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D610C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6/Mb/3o
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921d2f3d65dso15421656d6.2
-        for <git@vger.kernel.org>; Tue, 22 Dec 2026 23:49:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012197; x=1798616997; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oTE7f/xRIEi8cP9xe9zlhOY8GGnVZMShYzvKb25BSPQ=;
-        b=d6/Mb/3ojrVfpK1ZMPPZEQaYOlt46ScRprZILWBAEpEh2kw7KCrEvdOxAQtCXTvPCt
-         z3SYnVs5SUjKs/b4TKlhQnQ0gK9Xf2EsEj/XSxxUFGMEcA+po5zg479RcPCG8fngMpdX
-         Y06Hb5oP7yEAZGnCo5fpgkfVdABysP9891tQjLHJStDGmIuZnsSzn67gkLOVAGISCs6z
-         lyRRMCOgx+8sj88PcCFxgPtMOhXZ96Hwjgc08+6vDcSFDyyg5qd+IgMfO39t/dcxO8iy
-         qqRhCp3zcSkizLS0O+vi516Xqsd2fTyP/DmXlp2aQzOcy2TqtntoVs0sBxuFdmSoXlEZ
-         qhUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012197; x=1798616997;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oTE7f/xRIEi8cP9xe9zlhOY8GGnVZMShYzvKb25BSPQ=;
-        b=vaXNkRzauIe3tns92+HJPigMxauoddY8tx6mHPuFk/PCnlS0TTobAWuccztRzBwo08
-         5Z3LjWNjTatR9Ts+HIAGjPbhsNpXFTEXfcpb9j6pY5pu/MrRhmyYXxUp5mCZLny+LE4s
-         F85hdMwDkSoNZ3wdCN5sucJPXQzvM6DWBOr1GL/XsnMuZhaPzenrkcjwxEY5oA2R0R1y
-         gAfFCSQbbhhkiaZZTMNyxOEusQZaJcRJpwXAzG1DpdDPYGUKQgmkAQw1e6W0uPDCb5St
-         SsDMkqxosH1Cj0DT0Np0Np5jeGrIaTn9cybCk0mkTAh/584H//LsOundMiitXmpSLXzF
-         aw1w==
-X-Gm-Message-State: AB4q+uFGNrIAzRoSfVVytXeEHjE+5gvujJX9WzoGHtHjc4Xfkq0c4Zo5
-	/D59qQs+dOkQ3Q0NqYd0uzgX50opXnTrHE0hAHThfw1B9i67EA4gUDksaunrTA==
-X-Gm-Gg: AZFdTZdj1jz8qpIC/FQF6Agn30718d4oP+iUMxl50Qi2Z6PM7zeFGeAm03urVGmlX6w
-	5Wd4QJzh7ffdg2wOoF3Z1xOW5+C7wUPA+pTWAJgOaOrxsFCNoiGEQieW4x4bpFJqB/9pZjknWWf
-	ejzujI52wuk/Cn41YMzrXmOgJYq1aPqC3Z1RYzUSpH+pkC6L9+E74EJTNPRIMEJni2mAvIVvV9A
-	T90G6Gqq0xeB5m1bz1Od1T/yfbDb56X9P9X0siqrt0rDWcTVJvsoQmtwnardMUzhiVB1TAECoOy
-	q/cX3OSbvNNXoGZuG1uI753aUMYcfU6FBMMsELcqFmo5hS8agIVCOAA2T0+jlFDA334iH61uC/N
-	COKCwQnbzOIQrPbe1h4SVWHvj5tj5A6rvEcIK8zSQ0fXSXQZUp6O8Jry7oAHaogYU3fnmJYaDUL
-	TJGw6zlY3S/vtxu48QPm5uiJjmLorL6qBtRwPRVlfOvAtHQLVvkC1ZUOZNpU+jRFrkEYZhKIsUk
-	TYMm1n8wghYf8laFFfsJJiKrTcswbDpe4WWH6PBzpylRuaXCeqiOmMa/vwAG9CTXajvfb6AXUPN
-	nTcyTcAYIcssHKNtl313yzz5NXLoFpe5OUsIwfVSq/KuHll2Y8a1s6Zrazh3J3gCfnjqBHFyT3T
-	t
-X-Received: by 2002:a05:6214:1c44:b0:926:5308:88be with SMTP id 6a1803df08f44-92653089a3cmr13906776d6.39.1798012197351;
-        Tue, 22 Dec 2026 23:49:57 -0800 (PST)
-Received: from [127.0.0.1] ([57.154.235.244])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef160c6sm104725856d6.15.2026.12.22.23.49.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:49:56 -0800 (PST)
-Message-Id: <2229a9d3bfb7a4e4569258f3e4ca5f7d342f2dad.1798012195.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2219.v6.git.1798012195.gitgitgadget@gmail.com>
-References: <pull.2219.git.1789385483.gitgitgadget@gmail.com>
-	<pull.2219.v6.git.1798012195.gitgitgadget@gmail.com>
-From: "Qin ShiCheng via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Wed, 23 Dec 2026 07:49:53 +0000
-Subject: [PATCH v6 1/3] pack-objects: reset kept-pack cache for cruft walk
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QcgeaVqZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HtvEh/o/
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 0F95DEC02F9
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 03:48:21 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-01.internal (MEProxy); Wed, 23 Dec 2026 03:48:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1798015701; x=1798102101; bh=JEYIJskILr
+	J5n7JGd43DVSJwSQuhpFbeD1yukTpkW0w=; b=QcgeaVqZMjUN2uk4nGZ/y45VEY
+	/rPKQzrIjZPR+EbWBx4SWJjrR5d0g2fMyLrqjuqZ04+QpEw/ZDmLosXdSBgb9hnK
+	/wvXQVKbpqZdwC57PHwsxf0Ynbk1tcc9uku4oR7bnjDAsAs5zvE9JcTc7h5Ow1PY
+	hzDIWejBmUrz8ANuNIyBfMvSQc0udgGhAIWQO5m5U7sYlbd7dGSeFI5TgKXnaX2b
+	jIxcNBrLCVdyMJ13Su7j2OMEmyEO6HAf0Vf1Z4hkfuo4O7PqXUvRoPn/fH7hRGQu
+	yvYvH2ieHQC/hZQ0VRjRiV+tyj9+pYS5bvNal8pFAuSBeKQNPBLM9ut7xspA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798015701; x=1798102101; bh=JEYIJskILrJ5n7JGd43DVSJwSQuhpFbeD1y
+	ukTpkW0w=; b=HtvEh/o/tcnddmnHtXojJjneEF1TDLXp0MAlhr8IdBg0iG1Z0Gh
+	vRghhJThURjKUqX7qilHqhvZRU/zbvUqA3G6Xou0ULnwsA+O/hRd6xv05z7b3j0B
+	vhCyGLlt1Ll/tjTrLZZWUO26/c/SwskIDPSLCJMBzGBVd5wfV3uJbCoQtF2YIINv
+	iI2nmFCjZc3CRVfCpV6IqUNHPeZsoePxFZaCKOaqZiDr2I0M2rE0ksSVZMYswf+a
+	a6JYdP6tOFAGyeVWordzmWHQITTUC1SQ5zf0hNvjknVfiu4KNkNOrLLAo0w/niVB
+	V1pPyIi3Z49p0smvnlwgtebIGjC28nOFHTw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798015701; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:bGH4bjc5AqwTC2I+XaQp2+RyJh9lfwVmsghkojgFD+FH5c6
+	1/2N0dFpkOa/IRYTpxUuxYxGkAoylQ77vFSI7rVpEmfP0EVzxN8lCQl3k1WY4NII
+	ahXMJyL5+LQi7TyfS597RfNttpZ7lP9xmKjFkug4gCg5XgffSntTlvedDZHv7+xS
+	/wyYxcjPSktBn1X++ZnsqfYYdAT03VE54PloTbpC8IfmN/oxipIht/+UAIGUQXis
+	TIK5QOgqchA14XmzJ36ou87Y1NWIyw0Is9OMvmO0ha7pR7N0WR3LNVDiRcsPTs5p
+	hGzjLFFqXnA5XW90sko5WO4Zcyk9N51501hLGPA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:Br2QhZvyGCwMq0OTV9R7LwxWXjyUSzTqmpOfZAf1Xpg=:OeYfGQujswtnL9prCIqecWZh5e2q4z1O9fVBxXD+tOY=;
+X-ME-Sender: <xms:1Iora6TeO2GX0FsrzSkJgQaNieDcAqGOuCoRMF3dOgzuCEk1pLoiKA>
+    <xme:1Iora2oK4sLXVLlCObzX5JewzOzZnIzaat0BjIXTMhbg4YyLRAGvbpo2MuQGQarhU
+    b--6j-06W3-sv9zC7FvyE2AE5kB3vxs5rxmlZq88E-8s8gM1Ul_J70>
+X-ME-Received: <xmr:1IorawI-ZDgm6PDGluUsZQhSrEr8_GonHF-RPhnDtOk_-EwnurV2Npi6RbwRvzKKBKOVxQmLsdxdnn2iYPQymp8aU4g6MwDm4w>
+X-ME-Proxy-Cause: dmFkZTGJ75SDjDbMQN7x8P/M78nDIle+UfYyXVq6nvXvSowdkUGtz5aluztqf5hnoWFDFB
+    EupkTNPwi61+3Sp1RsfChrbrqNbdxLL4r7FmHWKA9G7GeRB8fbv4YbMJSnRrqkn/qnApWm
+    nRLpZ2iPMwRF89jBHyiK6GrNVal2peqsa0duyvUe8D9s4axuxfP7pF/ajpLutqy8FKi0Ww
+    s1c2k9SnhEQOHU6aE3mo561qLT4g3O90GO/EuW86b+u9c2iZqAcSvfyQpXantyv3C6s8Ye
+    pidFScdtF30IAGTWicqWOykhc3dhMBkxWs5qW8XilXvXYbPYQ98zG4GP67pgtv7Wv1kZfI
+    /prn3r0qDJFyeL61dBvdKI16NWdQP1Y7GpO5BFuli4EmhKgSy5MXjJOahe/MR1qMG9CF64
+    pmBaHLTFgzG5nVE9+O0Qls+b8wRCpGzeSelEGZVNciCFTdXXnYRSF92IeaNj9QlAHHmr77
+    pYBRhaUbnBXVnRQShZ7kMnJv/4FzzrnNvdmbg0xqnYuDOAnT6bSKInsYByzBypH9Epuf6U
+    IfCRMv6mEY5PRtN6/MYmFjYlO80DaaTrbM4uwlhoku2JvLjvHdXScMG6hdshn8fAd7wCap
+    sCPO6k7ZmRb8GXzQr3hrzF5VCx3FhymQhuv87YljhtPUMPDyfOA6CHtK4wWg
+X-ME-Proxy: <xmx:1Ioraxpd3X0AmR0oxaY3SRT9KbWCCxGHYAM-kPAZ-X0rgUCUEXHQ_w>
+    <xmx:1Yorawy98w3Don95w-Kjid16aK_jlPyRZVfPELt0ONs6pUWRHRF3HA>
+    <xmx:1Yora9OfrJ_NYXQ6Tkr3EOUqCplOZuJEz8wafzRJVoHKUfW-7wcDOw>
+    <xmx:1Yora97m1LqqLmlC3_nA3uVAynMpqnx7mCvhp8AOdZ4mHPBVAUPMSA>
+    <xmx:1Yora85jD69anNafqGJ-wuY9gyZFsqf8gzWqsyUV_EOh0EJvLpKRVY5N>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 23 Dec 2026 03:48:20 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org,  Aniket Gupta <aniketgupta3001@gmail.com>,  Harald
+ Nordgren <haraldnordgren@gmail.com>
+Subject: Re: [PATCH v2 4/7] push: do not take a push of another branch for
+ the current one
+In-Reply-To: <8ebc1b2cbae1e61c59706ba08cffb7340353401e.1797980313.git.gitgitgadget@gmail.com>
+	(Harald Nordgren via GitGitGadget's message of "Tue, 22 Dec 2026
+	22:58:30 +0000")
+References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
+	<pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com>
+	<8ebc1b2cbae1e61c59706ba08cffb7340353401e.1797980313.git.gitgitgadget@gmail.com>
+Date: Wed, 23 Dec 2026 17:48:19 +0900
+Message-ID: <xmqqy09gfkmk.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,385 +128,55 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Patrick Steinhardt <ps@pks.im>,
-    Taylor Blau <ttaylorr@openai.com>,
-    Junio C Hamano <gitster@pobox.com>,
-    Justin Tobler <jltobler@gmail.com>,
-    qeesung <qeesung@live.com>,
-    Qin ShiCheng <qeesung@live.com>
+Content-Type: text/plain
 
-From: Qin ShiCheng <qeesung@live.com>
+"Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-When writing a cruft pack with an expiration, pack-objects first
-collects the recent objects and then walks from them to rescue
-whatever they reach, expired or not. A pack the caller did not list is
-marked kept while collecting, so that its objects are not copied into
-the cruft pack, and unmarked before the walk, so that the walk can go
-through it.
+> From: Harald Nordgren <haraldnordgren@gmail.com>
+>
+> When "git push origin other:topic" is rejected as a non-fast-forward
+> while "topic" is checked out, the hint says that the tip of the current
+> branch is behind its remote counterpart. The current branch was not
+> pushed, and pulling into it does not help the push of "other".
+>
+> Give the hint about the current branch only when the current branch is
+> what was pushed. A push of another branch to its name gets the hint
+> for other branches:
+>
+>   hint: Updates were rejected because a pushed branch tip is behind its remote
+>   hint: counterpart. If you want to integrate the remote changes, use 'git pull'
+>   hint: before pushing again.
+>   hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 
-The walk does not see the unmarking. Whether an object sits in a kept
-pack is answered from a cache that is built on first use and only
-dropped when asked about a different kind of kept pack. Collecting
-builds it while the unlisted pack is still marked, the walk asks the
-same kind of question, and so the unlisted pack stays in it: the walk
-stops there, and whatever lies beyond it in an expired pack is left
-out of the cruft pack, to go when that pack is deleted. Whether that
-happens depends on whether the question changes along the way, which
-"--honor-pack-keep" can cause when there is a ".keep" file around.
+Separating this fix out makes both the existing advice and the follow-up
+patches much cleaner.
 
-Drop the cache after unmarking. Only packfile.c is to touch it, so
-add repo_invalidate_kept_pack_caches() there, which drops it for every
-object directory.
+> diff --git a/transport.c b/transport.c
+> index 4491443b28..61dd52cf17 100644
+> --- a/transport.c
+> +++ b/transport.c
+> @@ -891,6 +891,12 @@ int transport_summary_width(const struct ref *refs)
+>  	return (2 * maxw + 3);
+>  }
+>  
+> +static bool is_push_of_head(const struct ref *ref, const char *head)
+> +{
+> +	return ref->peer_ref && (!strcmp(ref->peer_ref->name, "HEAD") ||
+> +				 !strcmp(ref->peer_ref->name, head));
+> +}
+> +
 
-With the cache gone, the walk goes through every pack but the listed
-fresh ones, as was intended, including packs borrowed from an
-alternate. It has to: an object there may refer to a local one, for
-example when two repositories borrow from each other, or when "git
-repack --filter-to" has moved some objects to an alternate and left
-the ones they refer to behind. Without "--local", whatever the walk
-finds there is copied into the cruft pack, which can make it a lot
-bigger. This is what already happens to loose objects of an alternate,
-and to reachable objects with "git repack -a". With "--local", which
-"git gc" uses, nothing is copied. Either way, the walk may now go
-through a history far bigger than the repository's own, as it already
-could when there was a ".keep" file around.
+In remote.c:match_push_refs(), pushing the current branch by name sets
+peer_ref->name to "refs/heads/<branch>" (matching head), while pushing
+"HEAD" or "HEAD:<branch>" sets peer_ref->name to "HEAD".  When another
+branch is pushed onto the name of the current branch (such as
+"other:topic" when local "topic" is checked out), peer_ref->name is
+"refs/heads/other", so is_push_of_head() returns false and we choose
+REJECT_NON_FF_OTHER in transport_print_push_status().
 
-In a partial clone, that history may lack objects that are merely
-promised. The walk skips missing objects anyway, so do not let it fetch
-them, one at a time, as "--stdin-packs" already avoids doing. It may
-also run into a commit that is gone from the alternate but still in our
-commit-graph. Leave it out, like a missing blob, instead of failing to
-read it later.
+Pushing "@:topic" leaves peer_ref->name as "@", so it is treated like
+another ref rather than HEAD, which seems to be one of many fallouts
+of giving unnecessary synonym "@" to "HEAD".  Not a new issue introduced
+by this patch, though.
 
-The walk also goes through packs given with "--keep-pack" now, whose
-objects are to be left out. Turn those into "open" kept packs, as
-"--stdin-packs=follow" does for its "!" packs: the walk goes through
-them, and their objects are still left out. This is how an unlisted
-pack with a ".keep" file is treated under "--honor-pack-keep". As with
-any kept cruft pack, an object in one of them is still copied when a
-fresh cruft pack is listed and the object is to get a newer mtime.
-
-With "--keep-pack", the walk and the check that leaves the objects of
-such a pack out ask about different kinds of kept packs, so the cache
-is rebuilt each time they take turns, as already happens under
-"--honor-pack-keep" whenever there is a ".keep" file around. repack
-never gets here with "--keep-pack": it lists the packs it keeps as
-fresh ones instead.
-
-The tests walk from a recent commit to an expired one through a pack
-pack-objects is not told about, through one given with "--keep-pack",
-and through one of an alternate holding trees whose blobs "git repack
---filter-to" left behind, with and without "--local". Two more check
-that the walk skips a commit only the commit-graph knows, and that it
-fetches nothing in a partial clone.
-
-Signed-off-by: Qin ShiCheng <qeesung@live.com>
----
- builtin/pack-objects.c        |  32 +++++++-
- odb/source-packed.h           |   3 +-
- packfile.c                    |  18 ++++-
- packfile.h                    |   7 ++
- t/t5329-pack-objects-cruft.sh | 137 ++++++++++++++++++++++++++++++++++
- 5 files changed, 191 insertions(+), 6 deletions(-)
-
-diff --git a/builtin/pack-objects.c b/builtin/pack-objects.c
-index 87c3102e62..9244d2330c 100644
---- a/builtin/pack-objects.c
-+++ b/builtin/pack-objects.c
-@@ -4208,7 +4208,7 @@ static void add_cruft_object_entry(const struct object_id *oid, enum object_type
- 	} else {
- 		if (!want_object_in_pack_mtime(oid, 0, &pack, &offset, mtime))
- 			return;
--		if (!pack && type == OBJ_BLOB) {
-+		if (!pack && (type == OBJ_BLOB || type == OBJ_COMMIT)) {
- 			struct odb_source_files *files =
- 				odb_source_files_downcast(the_repository->objects->source);
- 			int found = 0;
-@@ -4223,7 +4223,8 @@ static void add_cruft_object_entry(const struct object_id *oid, enum object_type
- 			 *
- 			 * This only applies to missing blobs, not trees,
- 			 * because the traversal needs to parse sub-trees but
--			 * not blobs.
-+			 * not blobs. It also applies to commits, as they may
-+			 * have been parsed from a stale commit-graph.
- 			 *
- 			 * Note we only perform this check when we couldn't
- 			 * already find the object in a pack, so we're really
-@@ -4311,6 +4312,7 @@ static void enumerate_cruft_objects(void)
- 
- static void enumerate_and_traverse_cruft_objects(struct string_list *fresh_packs)
- {
-+	int prev_fetch_if_missing = the_repository->fetch_if_missing;
- 	struct packed_git *p;
- 	struct rev_info revs;
- 	int ret;
-@@ -4339,10 +4341,24 @@ static void enumerate_and_traverse_cruft_objects(struct string_list *fresh_packs
- 	/*
- 	 * Re-mark only the fresh packs as kept so that objects in
- 	 * unknown packs do not halt the reachability traversal early.
-+	 * A pack given with --keep-pack must not halt it either, but as an
-+	 * "open" kept pack its objects are still left out. The kept-pack
-+	 * cache was built while the packs were still marked, so drop it
-+	 * too.
- 	 */
--	repo_for_each_pack(the_repository, p)
-+	repo_for_each_pack(the_repository, p) {
- 		p->pack_keep_in_core = 0;
-+		if (p->pack_keep_in_core_open)
-+			ignore_packed_keep_in_core_open = 1;
-+	}
- 	mark_pack_kept_in_core(fresh_packs, 1);
-+	repo_invalidate_kept_pack_caches(the_repository);
-+
-+	/*
-+	 * The walk skips missing objects, so do not fetch the ones that
-+	 * are merely promised.
-+	 */
-+	the_repository->fetch_if_missing = 0;
- 
- 	if (prepare_revision_walk(&revs))
- 		die(_("revision walk setup failed"));
-@@ -4352,6 +4368,8 @@ static void enumerate_and_traverse_cruft_objects(struct string_list *fresh_packs
- 	nr_seen = 0;
- 	traverse_commit_list(&revs, show_cruft_commit, show_cruft_object, NULL);
- 
-+	the_repository->fetch_if_missing = prev_fetch_if_missing;
-+
- 	stop_progress(&progress_state);
- 	release_revisions(&revs);
- }
-@@ -4388,6 +4406,14 @@ static void read_cruft_objects(void)
- 
- 		if (item) {
- 			item->util = p;
-+		} else if (p->pack_keep_in_core) {
-+			/*
-+			 * Only --keep-pack marks a pack as kept this early.
-+			 * Make it an "open" kept pack as well, so that its
-+			 * objects are still left out once it is unmarked
-+			 * before the traversal; until then this has no effect.
-+			 */
-+			p->pack_keep_in_core_open = 1;
- 		} else {
- 			/*
- 			 * This pack wasn't mentioned in either the "fresh" or
-diff --git a/odb/source-packed.h b/odb/source-packed.h
-index e8a7b08fbb..1f216712ce 100644
---- a/odb/source-packed.h
-+++ b/odb/source-packed.h
-@@ -25,7 +25,8 @@ struct odb_source_packed {
- 	 * Should not be accessed directly, but via
- 	 * `packfile_store_get_kept_pack_cache()`. The list of packs gets
- 	 * invalidated when the stored flags and the flags passed to
--	 * `packfile_store_get_kept_pack_cache()` mismatch.
-+	 * `packfile_store_get_kept_pack_cache()` mismatch, or explicitly via
-+	 * `repo_invalidate_kept_pack_caches()`.
- 	 */
- 	struct {
- 		struct packed_git **packs;
-diff --git a/packfile.c b/packfile.c
-index b32b4cd75d..213f930edb 100644
---- a/packfile.c
-+++ b/packfile.c
-@@ -1881,6 +1881,21 @@ int packfile_fill_entry(struct packed_git *p,
- 	return 1;
- }
- 
-+static void invalidate_kept_pack_cache(struct odb_source_packed *store)
-+{
-+	FREE_AND_NULL(store->kept_cache.packs);
-+	store->kept_cache.flags = 0;
-+}
-+
-+void repo_invalidate_kept_pack_caches(struct repository *r)
-+{
-+	struct odb_source_files *files =
-+		odb_source_files_downcast(r->objects->source);
-+
-+	for (struct odb_files_dir *dir = files->dirs; dir; dir = dir->next)
-+		invalidate_kept_pack_cache(dir->packed);
-+}
-+
- static void maybe_invalidate_kept_pack_cache(struct odb_source_packed *store,
- 					     unsigned flags)
- {
-@@ -1888,8 +1903,7 @@ static void maybe_invalidate_kept_pack_cache(struct odb_source_packed *store,
- 		return;
- 	if (store->kept_cache.flags == flags)
- 		return;
--	FREE_AND_NULL(store->kept_cache.packs);
--	store->kept_cache.flags = 0;
-+	invalidate_kept_pack_cache(store);
- }
- 
- struct packed_git **packfile_store_get_kept_pack_cache(struct odb_source_packed *store,
-diff --git a/packfile.h b/packfile.h
-index ed3378c457..0ead9e2821 100644
---- a/packfile.h
-+++ b/packfile.h
-@@ -143,6 +143,13 @@ enum kept_pack_type {
- struct packed_git **packfile_store_get_kept_pack_cache(struct odb_source_packed *store,
- 						       unsigned flags);
- 
-+/*
-+ * Drop every packfile store's cache of kept packs, so that the next call
-+ * to `packfile_store_get_kept_pack_cache()` rebuilds it, e.g. after
-+ * changing which packs are kept in core.
-+ */
-+void repo_invalidate_kept_pack_caches(struct repository *r);
-+
- struct pack_window {
- 	struct pack_window *next;
- 	unsigned char *base;
-diff --git a/t/t5329-pack-objects-cruft.sh b/t/t5329-pack-objects-cruft.sh
-index 12cda06373..de8be1cf96 100755
---- a/t/t5329-pack-objects-cruft.sh
-+++ b/t/t5329-pack-objects-cruft.sh
-@@ -332,6 +332,143 @@ test_expect_success 'cruft trees rescue sub-trees, blobs' '
- 	)
- '
- 
-+# Build the history "packed", "old", "mid", "new" in the current repository:
-+# "packed" is in the pack named in "in", "old" has expired, "mid" is in the
-+# pack whose hash is in $mid and "new" is recent. The objects of packed..new
-+# end up in "all.objects".
-+cruft_chain () {
-+	test_commit packed &&
-+	git repack -Ad &&
-+	basename "$(ls $packdir/pack-*.pack)" >in &&
-+
-+	test_commit old &&
-+	test_commit mid &&
-+	test_commit new &&
-+
-+	git rev-list --objects --no-object-names packed..old >old &&
-+	while read object
-+	do
-+		test-tool chmtime -1000 \
-+			"$objdir/$(test_oid_to_path $object)" || return 1
-+	done <old &&
-+	git rev-list --objects --no-object-names old..mid >mid.objects &&
-+	mid=$(git pack-objects $packdir/pack <mid.objects) &&
-+	git prune-packed &&
-+	git rev-list --objects --no-object-names packed..new >all.objects
-+}
-+
-+test_expect_success 'cruft traversal goes through a pack it was not told about' '
-+	git init repo &&
-+	test_when_finished "rm -fr repo" &&
-+	(
-+		cd repo &&
-+		cruft_chain &&
-+
-+		# "old" can only be rescued from "new" by walking through
-+		# the "mid" pack.
-+		cruft=$(git pack-objects --cruft \
-+			--cruft-expiration=750.seconds.ago $packdir/pack <in) &&
-+		test-tool pack-mtimes "pack-$cruft.mtimes" >actual.raw &&
-+		cut -d" " -f1 <actual.raw | sort >actual &&
-+		sort <all.objects >expect &&
-+		test_cmp expect actual
-+	)
-+'
-+
-+test_expect_success 'cruft traversal goes through a --keep-pack pack' '
-+	git init repo &&
-+	test_when_finished "rm -fr repo" &&
-+	(
-+		cd repo &&
-+		cruft_chain &&
-+
-+		# The same, but with "mid" in a pack given with --keep-pack:
-+		# "old" is still rescued, and none of the objects of that
-+		# pack are copied.
-+		cruft=$(git pack-objects --cruft \
-+			--cruft-expiration=750.seconds.ago \
-+			--keep-pack=pack-$mid.pack $packdir/pack <in) &&
-+		test-tool pack-mtimes "pack-$cruft.mtimes" >actual.raw &&
-+		cut -d" " -f1 <actual.raw | sort >actual &&
-+		sort <all.objects >all.sorted &&
-+		sort <mid.objects >mid.sorted &&
-+		comm -23 all.sorted mid.sorted >expect &&
-+		test_cmp expect actual
-+	)
-+'
-+
-+test_expect_success 'cruft traversal skips a commit only in the commit-graph' '
-+	git init repo &&
-+	test_when_finished "rm -fr repo" &&
-+	(
-+		cd repo &&
-+		cruft_chain &&
-+		git commit-graph write --reachable &&
-+		gone=$(git rev-parse refs/tags/old) &&
-+		rm -f "$objdir/$(test_oid_to_path $gone)" &&
-+
-+		cruft=$(git pack-objects --cruft \
-+			--cruft-expiration=750.seconds.ago $packdir/pack <in) &&
-+		test-tool pack-mtimes "pack-$cruft.mtimes" >actual.raw &&
-+		cut -d" " -f1 <actual.raw | sort >actual &&
-+		grep -v $gone all.objects | sort >expect &&
-+		test_cmp expect actual
-+	)
-+'
-+
-+for opt in "" --local
-+do
-+	test_expect_success "cruft traversal goes through an alternate${opt:+ ($opt)}" '
-+		test_when_finished "rm -fr repo alt.git" &&
-+		git init repo &&
-+		git init --bare alt.git &&
-+		echo "$(pwd)/alt.git/objects" >repo/.git/objects/info/alternates &&
-+		test_commit -C repo base &&
-+		test_commit -C repo old &&
-+		tree=$(git -C repo rev-parse old^{tree}) &&
-+		blob=$(git -C repo rev-parse old:old.t) &&
-+
-+		# Move everything but the blobs to the alternate, then let
-+		# "old" expire: its tree is in the alternate, but its blob
-+		# is in an old local pack.
-+		git -C repo repack -a -d &&
-+		git -C repo repack -a -d --filter=object:type=blob \
-+			--filter-to="$(pwd)/alt.git/objects/pack/pack" &&
-+		git -C repo tag -d old &&
-+		git -C repo reset --hard base &&
-+		git -C repo reflog expire --all --expire=all &&
-+		test-tool chmtime -10000 repo/$packdir/pack-*.pack &&
-+
-+		# A recent unreachable commit in "repo" keeps the blob, but only
-+		# if the traversal goes through the tree in the alternate, which
-+		# it has to do even with --local.
-+		outer=$(printf "040000 tree %s\tdir\n" $tree | git -C repo mktree) &&
-+		git -C repo commit-tree -m recent $outer >/dev/null &&
-+		git -C repo repack --cruft --cruft-expiration=1.hour.ago -d $opt &&
-+		git -C repo cat-file -e $blob
-+	'
-+done
-+
-+test_expect_success 'cruft traversal does not fetch promised objects' '
-+	test_when_finished "rm -fr server cache.git repo.git trace" &&
-+	git init server &&
-+	test_commit_bulk -C server 3 &&
-+	test_config -C server uploadpack.allowFilter true &&
-+	test_config -C server uploadpack.allowAnySHA1InWant true &&
-+
-+	# The commits of "server" are in the alternate, without their trees.
-+	git clone --bare --filter=tree:0 "file://$(pwd)/server" cache.git &&
-+	git clone --bare --filter=tree:0 --reference cache.git \
-+		"file://$(pwd)/server" repo.git &&
-+	tree=$(git -C repo.git mktree </dev/null) &&
-+	commit=$(git -C repo.git commit-tree -m recent -p HEAD $tree) &&
-+
-+	GIT_TRACE2_EVENT="$(pwd)/trace" git -C repo.git repack --cruft \
-+		--cruft-expiration=1.hour.ago -d -l &&
-+	test_grep ! "\"fetch\"" trace &&
-+	git -C repo.git cat-file -e $commit
-+'
-+
- test_expect_success 'expired objects are pruned' '
- 	git init repo &&
- 	test_when_finished "rm -fr repo" &&
--- 
-gitgitgadget
-
+Looking good.
