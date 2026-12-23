@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798041563;
-	b=lQocfK9hYrK9RcUsfS+r3q4itl0pGS0Bp3mOfWJSVptO2X2IWvArOhwUv+qYgZPynZ/4
-	 B5pGqZfTEDRlOZapDNds7LWRZTIaEwIl8A285VowyCnXuWspE5Tn8TubgJpKOvQBQBdce
-	 dJGgj5S3jf967QOG/7rW4F3DRuisk05h4lPb/9l5w0Vw/EG0PevF673fs51DWtgeIMuH3
-	 0zyHKhVCZiQvNOhVx77zRVjyIEsoqTFkUXBRTYUKlO6NQuDfBuYJ62VKvUf9nTlEDFl05
-	 pijqvR/3MTi6uPv8KiMCj+BmrP8MYvXRx3imMvkhJCJzt0d/pqnVZHiXqQ614bD01Zg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041563;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798041659;
+	b=I1kTCYgy5yAww3rxJanWYQcEkBAda93gDyiTnDZvFNkhIrzjJ749kJmQnc1BF/7ocJve
+	 zLfqMXlynODOqlD72BBF/4N182AwG6EtXb66Wfhgl6WfSGWQL6am6GqHHwvZhaVniP48r
+	 dJkoSOtVR6++JVxgREp56WA8nwDoVqfRPyUtAvxiZBXgehdtVklGc8oE8QHTmC/G1hoOB
+	 lxYfJg11tCozV3IqNpkQg89rxBgaK2j1vWmwAdLJn5GuGoC50HYMMBmfwnKyNCh7KK6ZV
+	 6K4FoOkz4BLvvCx4jWu/DqLT3fZ0Wi4cvQtPdsnfdWvCQngq7RQxzorYYCz9ACuAXXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=akDzbKqtMcSlk1dj1lXSM38fM7nwxzqlPQMkPoJViMs=;
-	b=iLa8yIhojqhDGk7QeBN+ROSflfeFKnRrxqjCh4a8Atc7t1LwEu+xFYzikrNq/Yj41T9A
-	 qBlpwCLEl5QjUs8jl6OkAN/tRFr1Fa4/CqruCQsAV2CNxAjvazBrwSEpF+Jc9UUKAtQG7
-	 mOq9/YkcIlyfBXOCsnOmeZp+G0DR4fYXMsjFqO03beHzF3fP/9nbNPsos6qt3VVBzG3Ev
-	 tNwPr4FphYjycQx0zLW+RCBJHQwKx4tSxIETYPwz41BJDzcyQ6cx9uAai0acOFdCFIiLP
-	 iYP9JDN4aQpgj100NkPzXpwejWV0zvuWf138LaTAVY92+ddoQ5Y1UFCVoUnHfjjWwAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsGhnRyN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WykHjdCpd1Y/TVXGw6MvGCkDyyBHqZ9K35RirX84eEs=;
+	b=FWA5Fptq/aahpooTCisiZyPnHaKM/MHPU/8xpckVYdqDFyXfMV9XEUOiwPwdnq+PHx7c
+	 dt/2gt7adg8oqnu4BMjZmT3Xye3pYiDOR+cIWqvG2EvpAFsMhe0Zi+opZXb+MrbvToG4a
+	 7dbLai4eXeIJ+iXLQjiED9MWgKhCed0aeE2pyKHr/STsCAB7RGlyd+ENwASVPO5CADXSl
+	 JVVz5uVgbUsbcRuAlOnc3kPBTZn+uAblwRt3xHBd0p6gWxDf2hhFOB8nrX/5zBqocHVxe
+	 1aZAahzNLpJXejcoPOsTxsGaJeltbUHx12HE76Hiu4DeNZZHc5yC+el+m7QvB4Km1ZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jaspermayone.com;
+	spf=pass smtp.mailfrom=singlefeather.com;
+	dkim=pass header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b=d3SiNjt1;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470E2606A31A
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 15:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 470E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D62606A31F
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 16:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D62606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaspermayone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=singlefeather.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsGhnRyN
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-681ea3db2b7so1768837d50.3
-        for <git@vger.kernel.org>; Wed, 23 Dec 2026 07:59:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798041562; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JCziQCL/fIkmE/aJcZVuWnF6Il1sAcgQPkzYKlzINWm1IzBXszseV6JCFAJQ1Oac6u
-         ZQuucYpOu5p4lPZC6Mq6mCfNoT8Jgrg1r10At/JTF9ISoxxlOsWc1KydyuLiGXtmy71t
-         bK/iPA286l+Vz3QDgxl69U7lNKTXKM6g6Rfl5SnpW52x+rYrjN92cAOO20V5sY9xZa/0
-         AOzLGgxCBJlJaL/FKDtgiD0i0DDNF/BgwFGjjxKfnR4xWwWlM2lOwXVltH7JOYU73H7w
-         YBoV/dhBi3CRlKv3I8qr+B1+kNvrGUu/uWB3ghBbRJHSThYM+wrG3Ih8ZW+yYHUpd7pT
-         Dbgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=akDzbKqtMcSlk1dj1lXSM38fM7nwxzqlPQMkPoJViMs=;
-        fh=I6uZfWyYz9nnWekr64wTr1x+9xO6Ee4g2BLRAsF6KIc=;
-        b=o16BhntlbrOGGlLiV4S6g8IOcwp3OeZPYmDYWNesNFKB6Dp8qxGxDwhwz2GWrgaPak
-         r6wP5Lp/CaUaVN9P1Aykwn7e8oYu6Q0QFVF13vgRhlkuTpHDJQaR1E+TwrIVdNta5AbB
-         HUyIps2PCSaYUmLHSeY83iHUuV7VbLxfMDBPaPY9STp/WUAKZNLLzoLHNaZ+FD7ktMMV
-         64ERiGUQMUGUD0ABMF280+b+gOxCECXUuaXZLdfjOrK9ttH1x5TTvdeLL2E4REbsWfAH
-         kmJaU7BVRpasDucv20YeZAPg9PhJb14pDbP5BGztnM62cPYElI7+odap7tvnalX82ha7
-         8Azw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=jaspermayone.com header.i=@jaspermayone.com header.a=rsa-sha256 header.s=google header.b=d3SiNjt1
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94bc68130cfso191665085a.2
+        for <git@vger.kernel.org>; Wed, 23 Dec 2026 08:00:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798041562; x=1798646362; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=akDzbKqtMcSlk1dj1lXSM38fM7nwxzqlPQMkPoJViMs=;
-        b=DsGhnRyNcY0dmwwhDubq4w7Uk3ultBGd2UoAQWRmX5o1it+I6vPCfXUOpN3gu04v0t
-         YKIaM6wDAfSydWMtToQ7ObcfFK3XrlVGv2GvbLUX7lmr6klBVGSaB+ozSJoJOxxuCzLN
-         vR369Ii/w6540B1SL0BaFopiFYe1qgt7tBRiLHxmWhaopq6iUn3u6MIe5ffjSWTQ43xj
-         l0FBEY65m54RFlE1wExKRZbEtReaPxu4n/BNmLqPRS/Z7y6f3fXCP89JmX4fuyQ/arAv
-         buYx0tAN08a/5um12lTP+toJBPUCiApxzyhyoRo3bfQIYmDSn9nyZYOgXjEQv4mdivTy
-         vYrA==
+        d=jaspermayone.com; s=google; t=1798041658; x=1798646458; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WykHjdCpd1Y/TVXGw6MvGCkDyyBHqZ9K35RirX84eEs=;
+        b=d3SiNjt1agNslyH921n+bQpjqyAAknIa4FY6CfoPmBCBUP8iYOx6ycZ0SxH/WvEjAF
+         vIo8MRkN2Hon0yCGWxn7Dryn2/rmKKE7js6Ry9K3O3px0sl2fQH6j4RVAza/kUe62iog
+         VOmL/QlEv5vwRhhbSh8gBG13KoMpbDVJmcjtBDBXKiyrWroEa+AZlmgOrglcoADpNwkp
+         2BHtjrnegcjY6brzwjsYw9K73eFINbf5AmIuClh5eVPjRJfD6El1Re1A4CWZNSsz7Xlx
+         en/Slyp6/FO1Q6JtyUlXTEaGxNZJIWlZG3m4V9fL397GzSVe+ZsjurB1+yanGEoXAF8U
+         S8Uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798041562; x=1798646362;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=akDzbKqtMcSlk1dj1lXSM38fM7nwxzqlPQMkPoJViMs=;
-        b=YBbDdB5s52TSTDXDdBIpd2a4xAxBsO79YDIsMIVu0pA3NusvKncsg/5Zi3etXiCmaj
-         RSc+u2mwdlgPyDFjLufXpr47a0nubq96YCoZTIeZw1oBSlDf8umSAVsWIPjT/xc7v82Q
-         Z2zhMdfnW50420/8tdMT2bFqSKQ9h6OY3r8HKCUF+NnXvtmHNrzXMWicklccI5hKtNeC
-         TajmMZzE51FSuTznBqiZMAwmRLJjL9/yJpO2RXx9naN6SjKG2Vn957gXTpdmaTBsMnIl
-         1qP+pHPs2LXfb+jZTpQbCqgnw4kE9TL+UXDkGEIWgsnzFrfC3LQbhAdn5nUGlmsX3Orb
-         gekA==
-X-Forwarded-Encrypted: i=1; AL+hErG0KRqtbTyUrln2zIVSv6b90ROsm5mOnILQdbCvre+KnunsK3zLXvl2/lQPhJaeB5C9ync=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGU+WvfEo5iw/eQYC2iMPpzaovlfG+7c8nKRrX8Kes7ld+yr3nR
-	m4mrkCpIO/MMV8byi6fQHCTGbtK9VP1wFGAI6buFjoSGIeA4oHvLE7JXafRHZdRvAbYlvx/yxK6
-	pj8HQvegPz0N4QEmaVj5+/XRSLO6WyOosrR66XNQ=
-X-Gm-Gg: AZFdTZdcu/STVLUFBE+H1ZH1NPYZsJ47yI0t1aqUH3QcxhP7sQ3FniKxjC06hzlMMzv
-	G9mQR8M2cVlzoTh8D1C5DIA7Ozuh1P8kFc9Hg+RsOK2QQSoKJlkRcobs+b7y9PEttRQum+n8Sop
-	LW9O7FJ3rgK3QZv2FAWZHRqT4A5pnTAVZIs+IewsvAcTtxRbu4m0a+bwbdNvJoa5gdzd/vBbS/k
-	HaPZRnc0lyU4v2UHgfEb65ouo/wh4loMDJ8TdiYuzsSJEKE325TrFmHbdJO5d1q6E+mx26y8ZdJ
-	BZbktRKHiayVlDJqVXABlJWLAd0UseYkiAjhos3kaQXp4OxDzHP3xqbd6fzK7DF2HSj3431KdXj
-	8pn6E8gVGnF3OVGqzw4a4cvPBXlc/vf+f5jOyxSvhxAnd2vnhAI6mzap+YqC9J1ZIq0O6biKnur
-	uvsWKjiSQW/Po/F/4T
-X-Received: by 2002:a05:690e:120e:b0:682:22ad:d7a4 with SMTP id
- 956f58d0204a3-68222addd90mr514990d50.18.1798041562238; Wed, 23 Dec 2026
- 07:59:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798041658; x=1798646458;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WykHjdCpd1Y/TVXGw6MvGCkDyyBHqZ9K35RirX84eEs=;
+        b=evHgcFfEoY0RuKLlzFXzDzfPkooS5ZZtSwswd+qWNivtGJeDMBRvLojTH1IIltQ/bm
+         TaNE0+hJzf4jmErW0QXs1AVbrXbKRJO71kgC/leVBBb7pPffOmINBG6LmwdUWQFpd0+E
+         iHocSuIqgDJDRzk6apm5xs3B/wDMtm8oM/FyP+s13k9MmhU+lHI90wFRb/HCXg616Yho
+         MOIf9seR5PiECROxNGWeYdoAEUSH/6QDmKeUpz8/HeTFC0BUDiwGDPPJQ6VEwvs8arUP
+         zdFDIfqrYNNKO5e5lmhZRN7ATIjvNf1HMAHM4dVX4CVxfAEBhYQKiBVUDlAH2GOnIWIT
+         /arg==
+X-Gm-Message-State: AB4q+uHOmichWFx1hY1rKk+PhFLIvh3CWEzwtdOwo6VmauRu97ZpMOKm
+	C+Zleqpvl7i2rYOfCX/vhbFslHewp5Xl7R0XYN4tnuLAjZOpRy+EEjmTdEfR2PSLJ9av5FxAXWp
+	MtAta3KPysvF4Vdt5or3NO0015I+hRYDiz7kSQNv34tVWHrJWNL2/Po53a66mOI7k9MxbiTfUmJ
+	SB5ehMN95REXfURCQSiQl4SuhaCzNYWtSM0MJRVR9dImIOx0vDjOVoSSRtPPLY6poBlQ==
+X-Gm-Gg: AZFdTZdXi9xxQwNyVW6S4cZw+xcT91k4kjlQ9BebdiKX6YCzehki2smnK1N2rEe7pBv
+	jReqNGkWOpqMbrbQYnsD4V90T8WBCuLACogWCcOHSrAwwYm5pvJVJ4oFhGjqmb0BICjXSwma2tO
+	HaUxFrTKMw2qBx5+B5+d2JGaLdMLhwmEau+h91DVcB7mmQl+sCwCyMZSYA1OAmLfYbsCZRZ9B5O
+	kwCAmTk4V99zgEPa5HTa00ytSvyd2+cD9reQ817EAEMxY+pyNuiitOr3a3hrHQXQ8r9qvSg/n56
+	TWWxXcHJ4h4eM1zRYxh0IuftUCnpPQeC7w8PPDUu0ClXSGfpkW3J1LG2NkjvzOETN7WzTGBeKFs
+	XMjEq8fihiF8SPaP0x/MJ+O262FVni4PLvl4ibm1AIzbz6lywZK7j7N9dTLeTLlTfzfOFgwv4bK
+	3+5DbRqj5ULIud9g/xrgqkhRRfd6QC5RIjyGoLqu0rOhS1TEZ1r9JGlUR3je+UV9aez8e2l+wfe
+	WzOQtYsFDtGc8pO7yeHnp4NYWkPRnV/mIJA0jySa4OxG9mZ+XKeN6ShAAxNFshc/1pBrpqQRjd3
+	+ILj9yGWYLqubT2EkKa4FCpJuepvJ7escL4FhVxQuGUSvjC5pJniOJpqTxtfgSBUIh/DLEqkpEK
+	c9JNPK9vct3zto5WmcbSasg5s1FmJCPfbmP7el6HPMpYNfq+ZuPnMvBs9qIfWXv94/EQdMqtkLJ
+	BzzwPNWZDvydYQVviGFAn1FVujETYjBCDO8Mg5vJtGN7pRkoVbJvJ9tUK/9vbm5Ujnpymt/zTSr
+	0gDqiBM0edhdykCfaJlQcNM6PHJwhTX350NtprCSfArAbLQVQvZ1GmHDFKtBelYVzrtEa2yVnPq
+	YkoCqu7APpE=
+X-Received: by 2002:a05:620a:c52:b0:957:74ac:2b34 with SMTP id af79cd13be357-95774ac5dcamr474245985a.12.1798041657167;
+        Wed, 23 Dec 2026 08:00:57 -0800 (PST)
+Received: from remus.wildebeest-stargazer.ts.net ([2606:1440:221:a602:20b2:5b36:4ac0:b8b0])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953486285aesm898561985a.28.2026.12.23.08.00.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:00:56 -0800 (PST)
+From: Jasper Mayone <me@jaspermayone.com>
+To: matthias@urlichs.de
+Cc: git@vger.kernel.org,
+	iayaou@groupbees.fr,
+	avarab@gmail.com,
+	gitster@pobox.com,
+	ps@pks.im,
+	stolee@gmail.com,
+	haraldnordgren@gmail.com,
+	Jasper Mayone <me@jaspermayone.com>
+Subject: Re: [PATCH 3/3] worktree remove: accept submodules unless something would be lost
+Date: Wed, 23 Dec 2026 11:00:53 -0500
+Message-ID: <20261223160053.82621-1-me@jaspermayone.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261223153621.3834-4-matthias@urlichs.de>
+References: <20261223153621.3834-1-matthias@urlichs.de> <20261223153621.3834-4-matthias@urlichs.de>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,72 +108,29 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2384.git.1797865631248.gitgitgadget@gmail.com> <xmqq4ic4cd50.fsf@gitster.g>
-In-Reply-To: <xmqq4ic4cd50.fsf@gitster.g>
-From: Aaron Fareed <aaron.fareed@gmail.com>
-Date: Wed, 23 Dec 2026 21:29:11 +0530
-X-Gm-Features: Aa3M54o8-pTRCbBJJ29qd3BRgP9sYzhExZeFOHTtV2OgndP6x_5zpdwbN3C2S4Q
-Message-ID: <CADzKWVoOfE=dmQ3mpiMdvq1AkQR_Z_ua7caS2rZ3xDSUFd=WOw@mail.gmail.com>
-Subject: Re: [PATCH] MyFirstContribution: fix check-docs errors
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Aaron Fareed via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 7:28=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
-wrote:
->
-> "Aaron Fareed via GitGitGadget" <gitgitgadget@gmail.com> writes:
->
-> > From: Aaron Fareed <aaron.fareed@gmail.com>
-> >
-> > Following the "Adding Documentation" section verbatim causes
-> > `make check-docs` to fail in two ways:
-> >
-> > 1. The boilerplate manpage template uses an `OUTPUT` section header,
-> >    which is rejected by `Documentation/lint-man-section-order.perl`.
-> >    Replace `OUTPUT` with the standard `EXAMPLES` section.
->
-> Are you sure about this?
->
-> Documentation/lint-man-section-order.perl does not reject OUTPUT (it
-> ignores both OUTPUT and EXAMPLES, and 17 existing manpages use OUTPUT
-> and pass make check-docs).  Replacing OUTPUT with EXAMPLES fixes no make
-> check-docs error.
->
-> During your journey to follow the tutorial, you may have gotten a build
-> failure or check-docs error, but I am not sure if OUTPUT/EXAMPLES is the
-> cause of the issue.
+On Wed, Dec 23, 2026 at 04:36:20PM +0100, Matthias Urlichs wrote:
+> +	worktrees = get_worktrees(&subrepo);
+> +	check_no_operation_in_progress(worktrees[0], git_dir);
 
-Thank you for verifying this. I ran `make all doc` and `make
-check-docs` changing
-`EXAMPLES` back to `OUTPUT` but this time with my second point resolved;
-registering 'git-psuh.adoc' : 1, in the manpages dictionary so
-lint-docs-meson passes
-inside Documentation/meson.build and it compiled with no errors!
+Nice to see this reused for submodules. One small thing: the second
+argument is the name that goes into the error, so a bisect in a
+submodule is reported as something like
 
-And you are absolutely right, the other builtins' manpages have
-`OUTPUT` inside their `.adoc`.
-The issue I ran into stemmed from point 2.
+  '/src/super/.git/worktrees/wt/modules/sub' is in the middle of a bisect, use --force to delete it
 
-I'll drop the `OUTPUT` to `EXAMPLES` change in v2.
+The submodule path (display_path in check_submodules()) would be
+easier to act on, at least for a populated submodule, since that is
+where the user has to go to finish or abort the bisect.
 
-> > 2. `Documentation/lint-manpages.sh` requires every built-in command
-> >    to appear in `command-list.txt`, causing `make check-docs` to fail
-> >    with `no link: git-psuh` until the reader updates `command-list.txt`
-> >    in the following section. Add a note explaining this so readers are
-> >    not confused by the expected failure.
->
-> Have you built with meson (or "make -C Documentation lint-docs-meson")?
-> In addition to command-list.txt, Documentation/meson.build also needs to
-> be told about the new command, so the new NOTE: entry is incomplete,
-> isn't it?
+Also a heads-up, Cc'ing Harald. In the --delete-integrated thread he
+proposes "git worktree remove --delete-merged <upstream>" and
+"--delete-integrated <upstream>", which remove every linked worktree
+whose branch has landed and keep the ones "git worktree remove" would
+refuse [1]. His current text says worktrees with submodules are kept.
+With this series a clean, pushed submodule no longer blocks removal,
+so those worktrees would go too. I think that is the right result,
+but it would be good if the two series agree on it.
 
-Yes, this was the exact check that tripped me up =E2=80=94 make check-docs =
-failed on
-lint-docs-meson because git-psuh.adoc wasn't listed in
-Documentation/meson.build then.
-
-I'll update the NOTE (and the commit message) in v2 to mention both
-command-list.txt
-and Documentation/meson.build.
+[1] https://lore.kernel.org/git/20261221142443.73517-1-haraldnordgren@gmail.com/
