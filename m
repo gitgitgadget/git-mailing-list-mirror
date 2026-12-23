@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991104;
-	b=dbxNVnHeGvTQW9oZvpTe34iSQTLb1Z3H4BYCw6Yf8Z6BAXx+0+T4h2EuFoaKdVJxBh+J
-	 aFjrXee9CoP8Z5irDkwesQUXrwk3yGYuOsy81POFiOdCBk7y2ZP2V/h4Dem+wjwlUDQbW
-	 8ROmevrwaP0lr3DiLp9UdPNWbBPXDm611knmfLHceFDE3tdtIAJT0xqfZRmKTmJ64yvad
-	 kEdoKsOS/yjNueqQZwPdkRG6JuTIIHvWxP5/cMs6pfZHD9cweYcvaBudc+LfLnnWPkEw4
-	 SN9sOBjM3JzgF+t64JcJuwRbgAx8uvBl5Bszmk96DH1+jnv0aNhoZ4Af7FjcSetabrQ==
+	t=1797991106;
+	b=qV0GuNev2fy3EepkmkYHvykFcH0eBAQ2WwhjnDaHFKhO6wl5hK2RWlK3jfNqwDTSHvx5
+	 Joygmy7WVncvleLNLpaXQWTvux8Zv3/nFcZ1BwanSva77CrIbDL/pkgEzQfWDqi3G0WSf
+	 ZkR03ErCWbYr5NoyYVQ0nixv0tU0mcHdmb5b1kaUjnzwusK14I100Q21YdImqeYO+00+K
+	 YQ2XaABzKfr9MhOwKgEY9ReBROfqcptGZ0AmqcKkrIjRuVnE0ABqImQ2Gv3hYK/+evZzw
+	 SFuwOPTQzJgxftL2AZr0BkNNj0t/hefiGc7oqgTbfdtvPruBcfO9mOJOGH+gUOGdMKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991106;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=FwM3rNh6xLLnEqPu2Po7ez4EWHgnotxiKch463GllfM=;
-	b=nDrzDiJnPY5pzb0XkgGyOgPLiuObHcoAqJb2vdvo07YSVhP678S5c4mxVL4qskhK5zrG
-	 O0dXhtEvNAJZJyssLRIlduHvjHtVca0GxmWA80CuCh6pmk3FbVuYjYUtR31fraCSxZjeE
-	 YmbNDfjnF/MccY1nmH2P9+yJiHq0EH6c2oDRWeo/fPkywEL94w+EWzLqujIstZU6QPExR
-	 Flh+fTgACcNXR1hgvCCLmHWUBNens1dYLShBnXQ8AO6v/LUpOE6evC4G8goNXnTbbcDe8
-	 Cemst0iSrd0o+saLWG8IZ3/WK2gmNpfjiRvZkX88+vzrO+EvKUTIT9/dJ1SvVQqQwbw==
+	bh=uxYQN8FxNjAoSo4SnCTQvNRGILuWtYczH/UpNQtrnI0=;
+	b=K9QOCLvvysLnNKjrZezWFC8BwC8gF7oau1Murleq7hunFQKvysXUqbzBwvNeNXNaLnBr
+	 4GLeBRDFRP1tLzC7fy2K046lAeDqc0DP1D1B+eysgWUlFpzatX/XBb6/RXgEDzxzstIr7
+	 qK+qxpoG0y8SH5WD0AlN6m+ZCrgu6FuTevdUaPWDESghKFtJcp/EWcPeFc4IbdycZDuht
+	 bOyJ1rhjbfjWvFWkDSJaQMOe/xD2qnAKHfq/3TvEkIWEKv0nGtDDKP+jzi2ydU48/0DxN
+	 MtaxIAAoLxdWIRREqwEemvMdpoNJO3PH+50YRmZ+v+PbrbdNG+qIVSQle09R+nD4/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Hg0jgdNE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="oRz1/r19";
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=sTWrLiaj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uuxDTT0K;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1108C606A333
-	for <git@vger.kernel.org>; Wed, 23 Dec 2026 01:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1108C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363D5606A33B
+	for <git@vger.kernel.org>; Wed, 23 Dec 2026 01:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 363D5606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Hg0jgdNE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oRz1/r19
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3E8411400273
-	for <git@vger.kernel.org>; Tue, 22 Dec 2026 20:58:23 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-04.internal (MEProxy); Tue, 22 Dec 2026 20:58:23 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=sTWrLiaj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uuxDTT0K
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 50F29EC03FC
+	for <git@vger.kernel.org>; Tue, 22 Dec 2026 20:58:21 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Tue, 22 Dec 2026 20:58:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797991103; x=1798077503; bh=FwM3rNh6xL
-	LnEqPu2Po7ez4EWHgnotxiKch463GllfM=; b=Hg0jgdNELbyeXiysHVFR+byMi+
-	TUHsrAeaqVI9DV5aHvDhjaymq5UuWlXPom+M2xeFErE3M7xkqyh8uXlVN/1rob6T
-	8mKvKNvBfsvkjLBYycw0oy2k3kvaklw43ofTccc+zCIaUxL+3CpROTVehuqM7Pj6
-	0dXiAA06icdJXEgG9RlUZSnPpaURrRj2nvOpTymyyHxHKFbT2zHkShavbZjTG3uw
-	AAtY619J7mrUc8vB9qjghtmTJwsg06PDm59Zch92BA28HLoLXm7LeAzFWmgpQiVq
-	ijXinQMlJDZyXrnTkIDerramwHfSVYV0mZWOxtv1Wk+te1inXBz0PxytDf4g==
+	:subject:to:to; s=fm3; t=1797991101; x=1798077501; bh=uxYQN8FxNj
+	AoSo4SnCTQvNRGILuWtYczH/UpNQtrnI0=; b=sTWrLiaj2jFT4tV7S56YkINufk
+	bXeWE4L56eOHGxt1rQMQS2lCXbS0o7yIMlQTp2nxWp7V1wyfDFPfUWH+6e7tOTYQ
+	pdd+wZH68tvhhSs51070V9mNEeC4LNRtNwPXrV0lCq77HxRxY1CAGUJ0z+sbyHm8
+	IdWXYtty5QF06fv8PS/FPjZ2q8vKKdGsCvTNXHe8amU71PI6mMTlaYJwBa1N01SH
+	nGQj4K5GnRjLHQjQ97KEXJjCEOlNZ90rSDPAaRSjGoP7P8tbjgr5hsZzpW0VNOQd
+	FWDZnDrylAVw7kva29olrfU+LyYgW7nt9hiunhvfWn1CcDytyI1MT7RihSRQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797991103; x=1798077503; bh=FwM3rNh6xLLnEqPu2Po7ez4EWHgnotxiKch
-	463GllfM=; b=oRz1/r19FnI8tUFWIeFO26/RijAWmDA1TKHq2b8mP8h1X2I1+pD
-	WVeYV7FkH23q3kv7j2GvxDjsfvZ8y2cf2jvJJO3+vKt6Yt+pAIwDWI2dow5ARsMa
-	3pNWZDR9Octm7YZ/j1KSn8jAzZlh9XY11zUkHp8CTuCTatOgJxPrNo0cOflUZCxv
-	9Ew5xzn6ETzKbMKVtYVYrSQejv+sK1t9R0usRYSKZo6m5Y444ODgjF5IrQ6dAfmb
-	GEVGkyyE5Yx41u2GT2bS8TEv7aXXrbper0weqepT4Ifm5JVRJy5boB7UGUzXUnfp
-	cGnG2hIFVlvrZMQeNeplu+TdPOlOasKqY7A==
+	1797991101; x=1798077501; bh=uxYQN8FxNjAoSo4SnCTQvNRGILuWtYczH/U
+	pNQtrnI0=; b=uuxDTT0Kma562hPrFpvQT+GlJwL1ivWnoLarlMty0IlOOE/vm+3
+	v5f1XqNQOswr0bXPXPOZParpg9fNEolPPN5k46YtXvy4z9nDj1RZeAP+A8Skosmj
+	jOmUisDPu5HoqmXN+ga4i32YZzCevWlNVOdDMIkGOVP3JFirU30aSgDtwATPKePO
+	sskRJiSmEY0PI+pCVhEBBvO14eNW8BiMhVx0oAg0t0om9evHgF3wI+i3apSRHOuD
+	IAF6v1K4/ro1oXJRbnGSzUOBnqM0J2cW74Z/4KMBecGvF1L57dDOLJLm8DjbVDZN
+	pEaOxD0JIAEbRqXJhtWI37JM4oiJmmEBSCA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797991103; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1797991101; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:iWbnEJtKnas3o41If9pBb3m/8DL4f6Uvj27Lk4ZnsjY5J0X
-	oeXRiIub1qtb4kdoT6cqzP7sn+UXAK2WPRxxvgktyaYaY1fyy6z66uooau7Ik5AH
-	EX9RSyTPBMAyVi7XfWUkiYDU5LmRJUlfTHHC6GQFtjR7OtxLpcd7+AU+cfzwTM+G
-	1yK1Qk58SGCmXUl51z4gEdeZs2X0bLsNCW+N64YHaL0vQGjnGLHRYIW588cgU7rn
-	odxFxXuwN485fZScSH1Mg8sqnTs8Yji84yHiJZPLKX0CPtnCIZFzHcTHo59bhPy8
-	Bs0jUIlvg6F7dYvbaD3fFzrD5QbIkhA7Vx+5sKA==;
+	s=fm3:rsa-sha256:jl0Ghqh8d+/1Cr9TrVIfcRz5EH9KNe0XErPTjVx0DKyNsAj
+	BQARXKAV036U2wXQOu9Gyl6oDH/JGWOXaHy/m8Kuq3cVBvUsQ8Ew8uNWxGC0EplH
+	rGqizH4GPHEsXWnKzkubtUaKR5/MHFOXX2TqBpOksFYeTRq4VNl+L3WVcKsGkDLc
+	CYnxpyivRwqAdOP1U4axMOzqhXC/0wlhxsiFXceYUt0HjUIpnv4TfObusUxfVlXJ
+	lMBzCQAZ6cxAkllt+on0vrevwecqHewEKDPXDlvZGTtGWQlyjR3L10pAUrUtEddX
+	hKi4C9B1yceg89i1bLXvbgFVFzh5bG+vRZwnCfA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:JUVFivaRJa8w/XEL/QcpmTXLNtmpjeDus2hTdMwXrRo=:m5GK+dhE83oj6BxEERHgjDrz8mvIXj4mEjK2c58QuTg=;
-X-ME-Sender: <xms:vyora5Q6ei7qKIFbmjbJtdR7o7QaENwZnZ1A4SCBXNdYp9zI2Z7TLw>
-    <xme:vyora5ypSlbCo0Cm0xJtQ0MKGLCseaG-NLrnO7BPabjKLF6D8GkgJzA7aggB20sGk
-    _z7uvN6u8mnUDsapyDfvm2Hsf7NCUkxf1so5rRXC6V3dsKDs7E2IqM>
-X-ME-Received: <xmr:vyoraz1t5uPl_arQT0gThOG6sv0Y4O7jbAv29nqNNCovZRiiU2_VM6z6GQTEkB680fcAxmwyNr5XUZ1JgLo_Fm9rl0B0e_cXxg>
-X-ME-Proxy-Cause: dmFkZTF2o9GvU5+MAWqOBZJXh0NFo0DqoI+4vI9X1zDFNE5Hb85a4yLUlSds9LxGgLcsue
-    GxpP+0xgVYx+38PYAvw12g0qKRXIGsdperULiCBaIRjW5grAO50voznJ4fMItd+dYrtKur
-    mxfIHbQh/tKD7i2c4qCtiybPLVNcJVBv2JubQQUjNRVSFP+lEWMZGdkSQ8CGif/SSxXH17
-    j9rY97BHHNLUb8bxHXGWSVqmK0djl06kgmkQkqWABQIfNZCAV5qL2rk69GW2pAHFI7VlD1
-    tChPkGrYVDsGQypoyYPBdR1JA2wcFPQdJxzgi5i0/Y+yUNEtO75+cxcGIrSpqnzhSVd4JO
-    FA7R2df9f1qCKBr1GR1VnknnUzuloY09/bM0Ath3xZu0tIVhSJYATlJXjhfNu7R63xHbE5
-    TfgpZTo6umVaH0SaBJniDdtwJRTHqOk3ejEmoOKwK+JQmkbUYnIR2VoIusTVzDN95yVyq9
-    KOubMOgOsGP0VesoULEedeb40AK/PDYfz/N8T5NaKTSlRECFzbY9Ba27/ecjI7GrQzJOQR
-    7W/aWwq5DDhTHtXhmEy7CNK2RSLZUsPlNg1SPVAk5p6+PP+JmXazbwngd8KLdwyMXGKGsm
-    /N6rmTDTYslYCGLHAa9pe4jQjpEQR2capNJ+0W2/C3+7awyi9bb7i5x0s3/Q
-X-ME-Proxy: <xmx:vyora_5enYI4wc5f2VBgmDQbBK57HBh5RF02p3YyCLQ9EZBOnivzRA>
-    <xmx:vyora-XbwoNULTl7ZwTKAknI_EXT-yEqsW6NAFvhbO6nhuNQe6YTtg>
-    <xmx:vyora2CsOcd0SjNsTrZw4a8CJYEGCztlxc2LS_E5_jgr-53IqAu4PQ>
-    <xmx:vyora16411T61WRnQcNVf4hFUVhjXQobAgXTpVMU4J4ERWx84In8mQ>
-    <xmx:vyora9HHxw6atA5h28BHNwE8-PR6zRKgv5eOkoPFPhzx93JlgAmRA2Vx>
+Message-Instance: m=1; h=sha256:e6Bjr2o1LveuhPjWISphEoR4JB6Bivrg6rT4y+zu5YQ=:8edPRfNm6HSQxH6XutSoNKBtNDTZv8zClKpx/+mNnik=;
+X-ME-Sender: <xms:vSora8dkbb9OTUHatzsiFySSs48FNcelZifcvCQ-5FLsKhmh8REowg>
+    <xme:vSora1NzwaZEuXunniCMTndGGjMw_WgOCaBkTU36gXH9X-ZnfFKlh31oJBvYi6jdt
+    1qQVfHC6IHU475efCkjoMhbtjN3d3U4AQuf-TNywa1MCApBQDC6Zg>
+X-ME-Received: <xmr:vSorayi6aIb6Yg_OzUl5p5jxUubNR4lfA1jKXMD1AkiaNslTSVqPlX7uPbg76wxR9vEXctNBNVOhRY8OWHf6xSdzHgA8axHagA>
+X-ME-Proxy-Cause: dmFkZTFoW+IadIYOsYeQMM5zpcq+jVJ7ObyBeTVZsxnXcqtYTtf3n302Mo9zhVibNG5vdl
+    T+vX5YqiFGu93/HWOQvsk+rtfJp3K/zY4Ps7X7hLH64Boo9FeQkrusjnfe49b39fTxgSdY
+    lj4tkt6YsLR6MSoHggtXXeA2C0+PZ73zNkRkYDRwNr1A0aRozGqNf2zWsTSkl8aqyGwRvl
+    4IDwJlSeK/mM228GHG9fC1cByHCAAqf2uArAYRfMJiUkzfHh7zZKbv911rbH0FRnMVRCvR
+    dEADYWqaGx5vajEPER01B1uhlr8AY1ZsBwUMyZmNNCwuAISHgZnaxRK8bAkR8OtW4XMLqK
+    4IRnU4Ry5Ix4vROWMMzM5OBjZPHk0lg8w/GCnsVXjOFbGFfDSUEMvOX0DXcuqz/IyjUy9M
+    hJlXNHDY0cCPOtXzpAMP/UDG0fwdlEaHOof1J7U7ff2qjz3d89sx/1KPjAK60+GWRPJmBS
+    12rWieN7oNv5yCGMQOpk2lKUNIe6ar5NF79VaxkD4GMVUwtxxMSsR6SrNCM7oUtGX/uV14
+    OviwsBx881sdRk4KxwZqS22iiC1KVSvFX8gHsx4uYb62Vw2zsRMOIt3/hhqLzJq3Yfrtoz
+    xX77/feTtorCTZeWbDG2ZTjzbDiaabkgzc35V99DErF0P7hsC/SL1Gj1zmWA
+X-ME-Proxy: <xmx:vSoraw1B13d79tG9mUg-WfgcnS7NwgmvQUV4UVoCMB7fA8jsIh1rVA>
+    <xmx:vSora0iWVVZwk_HBuuD8V0R9liGrzL8kmP3GWB5l_Adc6ZveRxbBxg>
+    <xmx:vSora4f6a_D3dATqEfNF8WDNGPpyp98i70SfevCaZPUeJQAJhhET1Q>
+    <xmx:vSora_kIbu-AchxDUmhUDotGdZ5JZAXQoi38mSu7F2HKpp-BWAnEdQ>
+    <xmx:vSorayR7tyyxW_vz0HQ846vEuIFBnaw64--yPkL91NxJj8AH1GhXqtX4>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 20:58:22 -0500 (EST)
+ 22 Dec 2026 20:58:20 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: Matt Hunter <m@lfurio.us>
 Cc: git@vger.kernel.org,  Colin Hinton <colinlewishinton@gmail.com>
-Subject: Re: [PATCH v3 3/3] doc: remote: fix style for warn-if-not-<branch>
- value
-In-Reply-To: <20261208022943.3357950-4-m@lfurio.us> (Matt Hunter's message of
-	"Mon, 7 Dec 2026 21:29:14 -0500")
+Subject: Re: [PATCH v3 2/3] remote: defer remote.<name>.followRemoteHEAD
+ validation
+In-Reply-To: <20261208022943.3357950-3-m@lfurio.us> (Matt Hunter's message of
+	"Mon, 7 Dec 2026 21:29:13 -0500")
 References: <20261018235508.848-1-colinlewishinton@gmail.com>
 	<20261208022943.3357950-1-m@lfurio.us>
-	<20261208022943.3357950-4-m@lfurio.us>
-Date: Wed, 23 Dec 2026 10:58:21 +0900
-Message-ID: <xmqqwlp0n4g2.fsf@gitster.g>
+	<20261208022943.3357950-3-m@lfurio.us>
+Date: Wed, 23 Dec 2026 10:58:19 +0900
+Message-ID: <xmqq1p78oj0k.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -128,27 +128,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Matt Hunter <m@lfurio.us> writes:
+> Git emits a warning for an invalid remote followRemoteHEAD value during
+> any command that loads the remote's configuration, such as 'git push' or
+> 'git remote -v', even though only 'git fetch' ever consults the value.
 
-> Throughout the git-config documentation, parameterized portions of
-> strings are consistently shown within angle brackets.  Eg, the 'name'
-> portion of 'remotes/<name>/HEAD'.  A quick search for '$' shows it only
-> being used in shell examples to denote a shell variable name or the
-> beginning of a prompt.
+A later paragraph notes that "git remote set-head" also reads this
+setting, so saying "even though only 'git fetch' (and 'git remote
+set-head') ever consult the value" avoids contradicting yourself later.
 
-Not quite true for Documentation/config/ as a whole, where '$' also
-appears in environment variables like $GIT_DIR, regex examples, and
-command templates like $ARG.  That said, this is the only config value
-placeholder using "$branch" instead of "<branch>", so the cleanup makes
-sense.
+It may also be worth mentioning two other effects of this change.
 
->  In addition to the values supported by `fetch.followRemoteHEAD`, this setting
-> -may also take on the value "warn-if-not-`$branch`", which behaves like "warn",
-> -but ignores the warning if the remote's `HEAD` is `remotes/<name>/$branch`.
-> +may also take on the value "warn-if-not-`<branch>`", which behaves like "warn",
-> +but ignores the warning if the remote's `HEAD` is `remotes/<name>/<branch>`.
+ (1) remote.c:handle_config() used to pass 'value' directly to strcmp(),
+     which would dereference NULL on a valueless boolean config entry
+     like "[remote \"origin\"] followRemoteHEAD".  Storing it via
+     xstrdup_or_null() and deferring validation to
+     get_follow_remote_head() turns that into a clean "missing value for
+     '%s'" error, and only when "git fetch" actually needs the setting.
 
-This matches `remotes/<name>/HEAD` right above it and the style used
-across the rest of the config documentation.
+ (2) when remote.<name>.followRemoteHEAD is set to an unrecognized value
+     while fetch.followRemoteHEAD is also configured, the code used to
+     leave '.follow_remote_head' as FOLLOW_REMOTE_UNCONFIGURED (0) and
+     do_fetch() fell back to fetch.followRemoteHEAD.  Now
+     '.follow_remote_head_seen' is set, so get_follow_remote_head()
+     warns and returns BUILTIN_FOLLOW_REMOTE_HEAD_DFLT (create),
+     matching normal last-wins overriding semantics.
 
-Looks good to me.
+>  static enum follow_remote_head_settings get_follow_remote_head(
+> -		const struct transport *transport, const struct fetch_config *config)
+> +		const struct transport *transport, const struct fetch_config *config,
+> +		const char **no_warn_branch)
+>  {
+>  	int ret = BUILTIN_FOLLOW_REMOTE_HEAD_DFLT;
+> +	char *key = NULL;
+>  	const char *setting = NULL;
+>  
+> -	/*
+> -	 * See remote.c's handling of remote.<name>.followRemoteHEAD
+> -	 * for the analogous, still-unresolved case.
+> -	 */
+> -	if (transport->remote->follow_remote_head)
+> -		return transport->remote->follow_remote_head;
+> -	else if (config->follow_remote_head_seen)
+> +	if (transport->remote->follow_remote_head_seen) {
+> +		key = xstrfmt("remote.%s.followRemoteHEAD", transport->remote->name);
+
+make_remote() always populates the '.name' member of 'remote' via
+xstrndup(), so formatting "remote.%s.followRemoteHEAD" here is safe.
+
+> +		setting = transport->remote->follow_remote_head_raw;
+> +	} else if (config->follow_remote_head_seen) {
+> +		key = xstrdup("fetch.followRemoteHEAD");
+>  		setting = config->follow_remote_head_raw;
+> -	else
+> -		return ret;
+> -
+> -	if (!setting)
+> -		die(_("missing value for 'fetch.followRemoteHEAD'"));
+> -	else if (!strcmp(setting, "never"))
+> -		ret = FOLLOW_REMOTE_NEVER;
+> -	else if (!strcmp(setting, "create"))
+> -		ret = FOLLOW_REMOTE_CREATE;
+> -	else if (!strcmp(setting, "warn"))
+> -		ret = FOLLOW_REMOTE_WARN;
+> -	else if (!strcmp(setting, "always"))
+> -		ret = FOLLOW_REMOTE_ALWAYS;
+> -	else
+> -		warning(_("unrecognized fetch.followRemoteHEAD value '%s' ignored"),
+> -				setting);
+> +		no_warn_branch = NULL;
+> +	}
+
+Clearing 'no_warn_branch' in the fetch.followRemoteHEAD branch also
+keeps "warn-if-not-<branch>" restricted to per-remote settings, while in
+the per-remote branch skip_prefix() sets '*no_warn_branch' to point into
+'.follow_remote_head_raw', which remains alive on transport->remote
+through set_head() and until remote_state_clear().
+
+> +
+> +	if (key) {
+> +		if (!setting)
+> +			die(_("missing value for '%s'"), key);
+> +		else if (!strcmp(setting, "never"))
+> +			ret = FOLLOW_REMOTE_NEVER;
+> +		else if (!strcmp(setting, "create"))
+> +			ret = FOLLOW_REMOTE_CREATE;
+> +		else if (!strcmp(setting, "warn"))
+> +			ret = FOLLOW_REMOTE_WARN;
+> +		else if (no_warn_branch &&
+> +				skip_prefix(setting, "warn-if-not-", no_warn_branch))
+> +			ret = FOLLOW_REMOTE_WARN;
+> +		else if (!strcmp(setting, "always"))
+> +			ret = FOLLOW_REMOTE_ALWAYS;
+> +		else
+> +			warning(_("unrecognized %s value '%s' ignored"), key, setting);
+> +
+> +		free(key);
+> +	}
+
+We can see that the variable 'key' is used as a dual-purpose variable,
+in that its value is *only* needed in only two cases (either !setting,
+or the setting is unrecognized), yet its non-NULL ness is used as a sign
+that an error exists.  The variable is heap-allocated on every fetch
+with followRemoteHEAD configured, which feels wasteful.  I wonder if we
+can lazily do this, perhaps after we see we need it in an error message?
+Remember which of remote.*.followRemoteHEAD or remote.followRemoteHEAD
+needs to be reported in the early part, and use that as a substitute
+for the NULL-ness of the key, or something?
