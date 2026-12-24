@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093137;
-	b=Kk9jNYU6iDiSFDaZmtNzTCnuO+GAwpW+Netnu3F6gujHJjHJVnCCNDxLnsDHndkLbuHQ
-	 kSZRlm70KBqbojmCBrTb3LCpeeuWRVIHgHzT9MGziyQDKuypNJqOTdR/2Arb3dZwoGnI0
-	 pXFNyIUBoYfj600nRUwZ36umM8zfmZ3eZijH6sCSIso7OKJkIpwvxXBlPzMEJ7JFbnmic
-	 OUhPzTNhXJuVmRyv/uXQ2tjSMPihyjbDED1umFNSyXkQfhxewchUVKlxwCnrC2dJbUv+Z
-	 oZ+y88rSY4FIuj6IovheSAjEIPRcffqvHkeR0yKFHUWXZxY8vsgI+W+Qi58EXETxAbQ==
+	t=1798093163;
+	b=VoPkjYFNqHbuH6LZ0CJM0/P2K9sjO/EbCMpW/po9ryOXnnNHhiBRujFdOrsL17yq5NzK
+	 aPnyjhHVh0ypw/o4/ZUw3y+4F+Wai7cQNpzzyouppRjrZfveCRyrh8At4eSOmnR7psE14
+	 GGiVIF4qlRh8Kawx1ZCmalM2L+XbOeE1HHcX46I5EtR00l/SLCDdm3I0KQd4TsCukp7xT
+	 t+FX6Cksofk4j9HPgqSs+EnCKlZtDUGIDJrtYe6FcggcBVtwkeqEQYUMbl5Ns27t5njQO
+	 DY4feSuWGdwzA/eCATOLSGOfNAHgs1JCxljpykHV0eD8zXpyJ1f4ftpWDja3IPBa/Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+hNB/NGIUpNP+YdittdewNHZL/prgFDvWJV5iQs9Dlw=;
-	b=Gc78ZJrALXzHsWTrhdVJdxSx6xyWUvRLlnM1l4I/O1xDKaaQWbq7DDf9Hwl+6ZGj0Mw/
-	 rUjp84vRvg+8njzyAGLFX/Av/KTvhdIFkyXoXixP6BoaGcu1SpB8gXPUOQgd3pTEsKPym
-	 QtDKFxLI/M2fSkTUELHPxTlWHw1O5I1B0vTJdHaturSr4oIuDpOa4aDLx6V97jqN3p4Jb
-	 p58o221BxLQ2sg0gYyjF3j5PJUE+EIma67L+SVX7AEx046ltHwHElFAe1Ota6dGh04YzM
-	 m/1aCKSRyKvhhXrXetp/UPxnAgANhdUKoTXylDQw4WP+wpBWYGsLEkiKT3hoWKLsQOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093163;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=mrZiJJ3J92mTgN8ygSg6H8VMAi7DZKmcysMprgx45mU=;
+	b=3eo6m3xtMK29WPEGmwja1kkiQnig8NK0rhSaT2+qozi5g3zowFVuhzN8oBQHaDjGV4mt
+	 Nfv1jADFkVch4eYp1sLiQgJ7a8nBRxRnHeuCdkOfl5CJf8pe2tdDEfhjFmMSy4XHxTJ/3
+	 xPeNIxgPPNfFxGssjVn3Yy2U8sujGlAwnS8aNlKQcv7eMReNDEi64a72ZG1woI1S6z+TI
+	 JpqTXVXi9f1PKvDHvl25J3pYNUF+qvc1NKh/3dIwtRzanRNWSElJ4S9WFbv9CmoAjAKP3
+	 FPlL3QqTsOurAJNvmpmRZ1Y4U3Xp+han8CcvKWiZvXzNayKlLZ6MrK42wqGxzIo+beA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDdMvmKX;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dmarc=pass header.from=iotcl.com;
+	spf=fail smtp.mailfrom=iotcl.com;
+	dkim=pass header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=B00S6taZ;
+	arc=none smtp.remote-ip=91.218.175.122
+Received: from out-122.mta0.migadu.com (out-122.mta0.migadu.com [91.218.175.122])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D0D606A31A
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 06:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D0D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409DB606A31A
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 06:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 409DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=iotcl.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=iotcl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDdMvmKX
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2654558c88.1
-        for <git@vger.kernel.org>; Wed, 23 Dec 2026 22:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798093136; x=1798697936; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+hNB/NGIUpNP+YdittdewNHZL/prgFDvWJV5iQs9Dlw=;
-        b=uDdMvmKXC7TOa3BaHlUgAa6lig912IMHtwPp/ChBO1EKHlMLqqqY6NMx72hwGXM6if
-         T9seUh19h27il4EiseuVVJGk5ZEwJQVFc/5TJsJBemXfOF+k6aYPVyFVxyZQqvpKRiJx
-         uDPx4yoTRuq8qTti+OdshpyDLQw4RIJzR4PCR0fn43MKK0j+ISl5io/1AYQbtcaejK1u
-         fwrwDpr/LY+r98FDS2lPyJNXbb5d7R/iEx5iAS632YBgGTg4rASyvXUKU953xu51iBEm
-         QmAHww7EeuVzDC/DsCvrIPhe7//cwpJ4/wGHI0c+xbS8SHvBcJ2CXBGiYtHoJOqbXNpr
-         P+vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798093136; x=1798697936;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+hNB/NGIUpNP+YdittdewNHZL/prgFDvWJV5iQs9Dlw=;
-        b=tj4YdD3Lw/mTlwAZZtuzWmnYJ+qSEu61PzQSTFSSxpE05Da3geR/uHVR7ERNJGg5ik
-         gpDJmBFoehVF9zk0I8UBm2H3wpoCrMsCGFt305yIwZia4BSF0DQ1MBD5vgb2znXyTyqq
-         2ZdbJw8unhU0ZeYholyED8KJnkNtmf4YW/LxxHv7Ym1CLg+DmcXDboMrhlduH4vX2wxB
-         gGYcHe3SmNXR2CRbGzMFGcYqJaypTM5lY0v9L6BpG1z5XnkdOhBn2eV+jE6NQ3AZywN+
-         sU6Fhdvof/I9KSBXUBPVFTown8WQHITBeek7xWP48oGrT9XRyQXfXxyKYkWWJbhp8IQM
-         SNbQ==
-X-Gm-Message-State: AB4q+uHDEGG+WWu64oSS6Q9K0Ibb6R63P7I4EJ8UK1qPfzMm60s2PXjY
-	XU1DYr57afD/LHR5tuELemZ5CrY/W5URqnlBDHzR6QdvDLEOeiTE8WcG
-X-Gm-Gg: AZFdTZdhbnZvDTDcmZjhjkqdp428mM33DAyg1fvQ9sUHqF9X29EWvfcPfcO008Z3NFH
-	yo1WEWgFPg06rK9fzlKHAN87NJxoOkiJIbMlK3N1OrVmcGYsQ6mrk5wzRdtxxh6RHVetwhgoY4T
-	O9UhLxzEwVoiKrk3xCVMJUTozAJiGB1UbhWxiFWcb6R3C5ktU7qU5stsdxR+qqUW9vTR+14k8gv
-	H8snpcGE79sEr/PQOgrZ49NtvDfEeyiUTjRajM4hDHGtD7A3jRoHThfMisPknJb1KvJmn042yOp
-	NzvUoirkAurmfSR81qfNgBCI726QkVkU2B/SvZhGNCFy7wgtZRie1nVWJClDbIbzTvv2Hw3fewQ
-	EFB8S/daEsA6ve9yO11rGJsLHhdCOaFiWXbN1QaEJNIeudLKMifE0t0yLTjVc6xl6BLKjbHo1Od
-	YYyviC8JaUdGXGan1TNJFptd84x+hDjVeq11KLBbJr4L9kxQ8+f5dSt9sff66Nx3PfbLB8si7dI
-	DH7Bn7J0q4IB5jMqfpU26+eDOqCah+R8jykJBqOm9DdEf3TuBAQW5k06fCFMGMoOslz4hNysv7b
-	zjtiH11F+DefWT8b92+r+/ouC5XeZzqymlKYfzmWSqaIVTX3Dy7izHwVGJvibMR9cuwTQJJpwvE
-	o4g+Xy4X9vHjoPwXmFtmgUS+S2g==
-X-Received: by 2002:a05:701a:69a1:10b0:1c4:a5a9:e3c4 with SMTP id a92af1059eb24-1c9b669b77fmr7119278c88.11.1798093136178;
-        Wed, 23 Dec 2026 22:18:56 -0800 (PST)
-Received: from localhost ([14.99.126.172])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm46573737c88.14.2026.12.23.22.18.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:18:55 -0800 (PST)
-From: Senthilnathan <ssenthil1490@gmail.com>
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org,
-	Senthilnathan <ssenthil1490@gmail.com>
-Subject: Re: [PATCH] rev-parse: accept --glob as a separate argument
-Date: Thu, 24 Dec 2026 11:48:49 +0530
-Message-Id: <20261224061849.521532-1-ssenthil1490@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <xmqqcxqr5jt8.fsf@gitster.g>
-References: <20261222065551.238819-1-ssenthil1490@gmail.com> <xmqqcxqr5jt8.fsf@gitster.g>
+	dkim=pass (1024-bit key, unprotected) header.d=iotcl.com header.i=@iotcl.com header.a=rsa-sha256 header.s=key1 header.b=B00S6taZ
+X-Envelope-To: git@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1qZ4sqRW3mJxj59rcFhs5UUGuWZBDCIaYEgGADAmFwo=;
+ c=simple/simple; d=iotcl.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798093159; v=1; x=1798697959;
+ b=B00S6taZ4Fx+yQJ1BvUAYV2Am8cv5XeHIGlQD6SYtLSHPXXg2jMRh7blJM0KbNtNB/w/ALex
+ sgwkEgj9yLfONk1PnAgwZrSQZ1RxzxvCFBFi5rDsKYPt+wTimgXpH1Lu1Ff9qaSzCL3RcUIddgf
+ 8jVB1/BHTqDx2leuUIZ9rfDw=
+X-Envelope-To: git@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 86a7f90a9087838a;
+	Thu, 24 Dec 2026 06:19:19 +0000
+X-Mizu-Trace-ID: 86a7f90a9087838a
+X-Migadu-Flow: FLOW_OUT
+From: Toon Claes <toon@iotcl.com>
+To: dua junaid <duajuned2000@gmail.com>, git@vger.kernel.org,
+ git-security@googlegroups.com
+Subject: Re: Vulnerability Report : CLICKJACKING
+In-Reply-To: <CAN-2=S-CjVRCDeWhvSpXOVuSHfTLaiHin5G_u3Gg20X8DXo6_w@mail.gmail.com>
+References: <CAN-2=S_KmfvgJ+RN6rGpxvoAGtJ43F+F0yKwuCXbrphCgr1fnQ@mail.gmail.com>
+ <CAN-2=S8VZjwWZ8cR_TawZUB_9mwOm+wZOQKOmZiPQ-hJ+w9Q4A@mail.gmail.com>
+ <CAN-2=S-CjVRCDeWhvSpXOVuSHfTLaiHin5G_u3Gg20X8DXo6_w@mail.gmail.com>
+Date: Thu, 24 Dec 2026 07:19:15 +0100
+Message-ID: <871p7742vw.fsf@dev.null.iotcl.com.invalid>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,53 +65,58 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Resending as plain text; the list rejected my earlier HTML message.
+dua junaid <duajuned2000@gmail.com> writes:
 
-Junio C Hamano <gitster@pobox.com> writes:
+> Hi Team,
+>
+> I hope you're doing well.
 
-> Is "--glob" the only surviving one that does not take both forms?
-> From a cursory look, in the past 16 years or so, we seem to have
-> acquired more options like "--prefix" that take only the detached
-> form like "--default".  Don't you want to extend them all, or do some
-> of them have good reasons not to allow taking the other form?
+Hi, well, I'm okay.
 
-I checked the remaining value-taking options, and I think the useful
-distinction is whether the argument is required or optional.
+> As we are approaching the end of 2026, I wanted to follow up regarding my
+> previously submitted vulnerability report and the pending bounty decision.
 
-For options such as --short, --abbrev-ref, --branches, --tags,
---remotes, and --show-object-format, accepting detached values would be
-ambiguous. For example, in
+I'm sorry we didn't respond sooner, but we have been swamped in reports.
+So while we appreciate people reporting issues, we just have been
+understaffed to process them.
 
-    git rev-parse --short HEAD
+> I have invested my time and expertise in identifying and responsibly
+> disclosing this security issue to help strengthen your platform's security.
+> I believe that such contributions deserve proper acknowledgment and fair
+> compensation.
 
-HEAD is a revision rather than an option value.
+I understand the efforts you've made and I agree reporters are entitled
+to acknowledgment. But I'm afraid we cannot offer any compensation. We
+currently don't have any sponsors funding this.
 
-> --short and --abbrev-ref took both "--opt=val" and "--opt val"
-> forms
+That said, you're report is about the Git website. While you didn't do
+anything wrong, it might be easier for us if you would report this issue
+through GitHub advisories:
+https://github.com/git/git-scm.com/security/advisories/new This allows
+us to keep focus on this mailing list about Git itself, it puts the
+report closer to where the project lives, and there are people on that
+project that don't have access to this mailing list.
 
-One small historical detail I found while checking d08bae7e22 is that
---short and --abbrev-ref recognized the bare and "--opt=<value>" forms,
-but neither consumed the following argument. Thus this optional-argument
-distinction already applied at the time.
+> With the year coming to an end, I would appreciate it if your team could
+> finalize the assessment and consider issuing the bounty reward, along with
+> any additional year-end recognition or holiday bonus you may offer to
+> security researchers.
+>
+> It would be great to resolve this matter before the holidays and close 2026
+> on a positive note.
+>
+> Could you please share a clear update on the bounty decision and the
+> expected reward amount?
 
-For the required-argument options, I could not find a compelling reason
-to retain the restriction to either form. The main compatibility concern
-is that an undocumented spelling which is currently treated as an
-unrecognized/pass-through option may become recognized. I think it
-would be better to keep those changes in logically separate patches so
-that this effect is explicit and independently reviewable.
+As said, we don't have any bug bounty program in place at the moment.
 
-> There is the opt_with_value() helper that is _almost_ there to allow
-> us to unify these two if statements
+> Thank you, and wishing your team a wonderful holiday season and a
+> successful 2027.
 
-I plan to use opt_with_value() as suggested, without changing its
-semantics, and extend the required-argument options to accept both forms.
-The optional-argument options would remain unchanged. I will include
-tests for attached, detached, missing, empty, and option-looking values.
+Happy holidays and thanks for helping making the web more secure.
 
-Does that direction sound reasonable?
-
-Thanks.
+-- 
+Laters,
+Toon
