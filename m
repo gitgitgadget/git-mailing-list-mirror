@@ -1,122 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130303;
-	b=MW6Q29IDR4gi+iJOp+pHMcx4Nk1aRKBPd2SxvpcwRjD6wnTGg0B2XOKP2gqrsHlzZx5P
-	 lAHD3V7XfQHTGHe9soyseg+NoAxk3K2WEULbevit/wUEo132tQBVANWfeTj0kWHIPh65l
-	 JUuSAm2L1GmNfHRzM1prRJDDyYzForfgj/F/Latmq/ZobqKvNZK1yc/dN5wa31lYJtPCq
-	 c3w+vXAuDoPbb8+SEhA1+rx4I4hkffTxfAkx0bE6hZcTTYGiQAyHhqzEA26utiAI2Ve5I
-	 fw3zd2zNNym1Rht4rlj9tCHfrDnx71PxESG9+lINKV9wawyjtsw0PWRDh5+dG1VphvA==
+	t=1798134161;
+	b=lyTocVEtFhBaYaL/frQW5ysfbi9JTsuSyhpXqMhj8s26sRObMnOtlr6v2fnf1NwF+UAS
+	 Bkc8md9fig27IP4oF/2L94HUT4xswFJDChikbSh4xuvlkxgHwmocEIS3394lZwA66Gvrz
+	 +BJByoEmI78yKHjxdhatqtn4Lu00VcyGl5ttOFGCX7WBTuO+c7fbqcZtOoVjSN5fOh6tU
+	 flLK7Cw18SGnoT3dbWoJG6Y7eLgi19f09RBYOf92AVDc9s5sv4gP6mQWMZrqYpeQ2ta2u
+	 SBaBXPfen2VcpuRdU2jXo44iWg06ki2bLdKdXkCqIzuiifHOouJ+un5fWdnbMot8hZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130303;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=kEWtaqJHLoeFzG6JfomN1vyMRp4+DfPaZrhlT3hgAZY=;
-	b=aO7gjGdtiQaauO8oUUqsuSNNvbv61zlnWiAtmwlEWRweJYN2qEK0jAnDh47GtTqAX+Tq
-	 foAPSUj4jpc0664ApBGyvlgm+2q4X/WpsrzWnYDsz1z5TPmonCgqNcEZhm2LgfdULRBdP
-	 ADf8mwWrBmW4SwN1z8deSfC1bCImFWs68MYLL1JrEa7cbMAgwHg9c55eUWdje83JAbA5d
-	 aLD6teukeD7qaRHNinR5KaEBtIGcelTVKC5tYvkII2xCAj3DOSizXfQ6OfXmz5bz2a7ES
-	 mF7SiKaoniMH25ssxi32of40kmfpq34Z0u0voFkHcqXiC48gItLwfedVIFJIaW6qoMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134161;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sPvaArhikaT+0goNMy227vOHAfkI9V1u7FRjFBOA0xo=;
+	b=aNmg6qz+q+GboXeYG52VR4Vt3BFs96LG8/izhOBUcFSZe1s1Q81hm175ylVJl7Pt9feb
+	 l+xCH2MzWiz94YUKTEYqfl266jA+lq0jMZfGp06x37fIVB50dRcNeSTD0fBS1LSgTHjMU
+	 cvSMh4jgl79Olm1dwPHbKMQfQa5Fd8VSmiCANMhK5OLpKJomrqWKSkePN3ve3+p2ULkev
+	 R8qG4DVfg9G1iPqQjx3HHXwHnQMaY5PHUhtKFOp+SUcw4I+/itXCv5+FxdOHUkM0hgVvJ
+	 ng+2tnmnyY2gTYWmdYlzbkEOToMZexxF4eBAdQZeHoUhr3S2H53g5LquTFrNxHEtFuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="Q/r6/ZTI";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f1PeunDn;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	dmarc=pass header.from=aigeus.net;
+	spf=pass smtp.mailfrom=aigeus.net;
+	dkim=pass header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=a5I2kfhq;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86C4606A31A
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 16:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F6F606A31F
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 17:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F6F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aigeus.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aigeus.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Q/r6/ZTI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f1PeunDn
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id C491A7A0158
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 11:38:21 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-06.internal (MEProxy); Thu, 24 Dec 2026 11:38:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798130301; x=1798216701; bh=kEWtaqJHLo
-	eFzG6JfomN1vyMRp4+DfPaZrhlT3hgAZY=; b=Q/r6/ZTI7Zs2eocxSk+mi6+qCA
-	7/7liN5lUz9qycF9KmEZpnSALmETyBzzbdui3D+IB3t3n/bjL6JJ5rHfri2CaTWl
-	BdXPWrS+h2PC9sxYgANZJPI4TtDWIBZ0Wx0t8dL2LPORMSMfnxjb/rjLRQ2QvvCU
-	jUj1SFSWj0voR/Wf4U+UVDH4cZy4RmEs9Xa/nTPhUpT0AtdrUQmnaIxaXQXLgEda
-	uwtqprHQMZ9oXe89FmVM48rQXr99yUTG+EfxAMsD8eQ9MhDe00UgIlfrFkep70/B
-	uJkpQnNeXS5nfbrNKYxt9+qMOR+MyzE5cxLZeqVhhCsNzLWXUScuMoouDsIw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798130301; x=1798216701; bh=kEWtaqJHLoeFzG6JfomN1vyMRp4+DfPaZrh
-	lT3hgAZY=; b=f1PeunDnx9dCE0p6FtPW6u7FZcS9/hkI8otjL2wjhaNOjshZWOz
-	5kUgAs9DTa0IylUPKARj4Ttqg1abg1VFGSf04LHvbP5UnnwnavxSgeRu1FYQHpSb
-	sjKTjwUvhoR+YRiclLSBLNMRjW9zA9EldcG0sNcdFyRZ9kn/VAGMkbJvaTDRfbxE
-	9N7q+LVWHKcY2VdqJ+invbjKqIgM3dIJGKVV81tHx6mNjIKY3xhvH91H4siIMtPT
-	4QQvm7jX/BNJJvpkdlt4vSYOC6NrcjW95vqSRg6pF+Rd/XbelhIvkmLEOoTw6uO1
-	/tmJaWt9PzK1xYFGxcYgJ6gM3a5KckgOy8Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798130301; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:nbmh6y/fEo8rEZqVbHTv8s2io+xdZ7StHYDDYPqdSOZmljK
-	tuLxtC+f2RpOBmIcg/8k5xCBzMjXo9d+ARavIh68saVZsY19BNPdxJX4J/ilKBcW
-	ehc+ajREEHYqXuvOOr5tp2SRv7lQgDEezv/XMgSUlooZiHKOFjozTIbDqFjS3aNj
-	2bZN2MBIpxqFG4gvvvjgTWa6PALVLqbx7m++L/P/M6s3oq9VaRQZKM7aJe0oaOfY
-	gHn/uGRupFX1UTZGQMyf/9M3oGwUSThG8Nef9oU9qYiyoGqHUNv6VEWxcz/UvusR
-	J3yVSsL1DKIBz0LvoyhjNslHyTHIFq9Ak3INTxg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:vVue263g8bUjmFrU8i3UzNrcPQ37phHOmPlkKgWR8gU=:4oFGGj/FF/Ay4I5Pv/MxwRFlRcxOvAxtZUjVVjhKTmU=;
-X-ME-Sender: <xms:fUotayHG-OO56KLElWZz-_KqTbN49m2vWal3lVGEyBl5oxHTtLBMiw>
-    <xme:fUota6PohvKDSIG5YIidDeEkRkzW0bDdKksobsNouQ6X286abIoTZLGr7uvUDur9f
-    QrmqgRTY5-UkJPlkTEttC7KTL4X_40ndlleurMKbMSStrHvJhcbZyg>
-X-ME-Received: <xmr:fUota0cSyusTUb8JZOaqtIdo7FSrnqaY6orfRuKHyNZgzanvxXb6vJ_40ri-i92dNGg5w_whcbX-r2PwYCLBwBA3E2qY0vcIhg>
-X-ME-Proxy-Cause: dmFkZTEkDWou4iFubfVWwMfI7FysFV1cqDYnRCpL9EvXcBe8OY45f9wSyrp+9vWOkuZ7MW
-    RYqoh8qA5vqtG+0Tz8dooAU7CFhE/q+BZi8WJhUKY/epmGtB4R6LgTIbNPxWRg57ZKsqjn
-    mMesQ6yHysfWF/SvFFkh4JqTT3Si0ngLupMXeJyoZ1C+az+CJT938F9Slq1WV19Vfjo3ei
-    OsfNgqeYYqg05XrtBxL6Zxnjl2SilPwmZg+cnsLXyjWD7bGkGZXD+rixlwdZIQrVQ5AfgU
-    XwFkpqfCxLeOr+NYsa7kq4FMVCwaFFVgz4fmJ2zqECEXsuqhuKyBtbDuqadk8MLJLlt6sQ
-    4oVLprMido7Jv476J4kmtF/Fh0Z/KMAfd0wxj2uC6Su/l5xB3FvHkzhr2wCIXKcxi/BX5U
-    gxjjl8nBXpeQ3JgvkTz0hJSDuaz2TZySRauFxz0UR5Ah7KoApLJ3N67xnByHEX71x63hSg
-    ooBsBcS5ZoVql0lDMAltWRV+6FwbVERcJL5N503cHTDh2OE3njSQTVcjj9vS/qkVrFWKem
-    jJu15IZDULb2hJzXtkrCVPKA3dt6S1N3CsKdvPiGGe5iC4zsjhyxxWcoBzSJDmmDuDPPlT
-    K4JM0n7nRaRm068V8d0dVHldK9rxkrZf5XRIR3SfBw2d/DUPoERwJqbvGVMA
-X-ME-Proxy: <xmx:fUota3u8iuKfvbXA1tEjooX6X6dZ0YQaAFOY33p8X5DfGzLmDYPk2g>
-    <xmx:fUota1l_4rpNgKYqc9uIM7CBZlOPUHizEP0VOWotVx326W1xnMRJ1w>
-    <xmx:fUota5yI4qi9utTFtm4YOdX7ZZCUZC34XzG0Pg3V_70eVwn5SpN3OQ>
-    <xmx:fUota3OaOf1Nmn6oNOSsAJfRdwbv3Js9IGxKp8HRtyYQ7pnYdfIwWQ>
-    <xmx:fUota8rxlIT486-nFgOuNdNCY1azqqLjgEUxq0zsg29T6ieId6kxGqus>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 24 Dec 2026 11:38:20 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Abhishek Agarwal <agab0323@gmail.com>
-Cc: git@vger.kernel.org,  Juri Berlanda <juriberlanda@hotmail.com>,  Patrick
- Steinhardt <ps@pks.im>
-Subject: Re: [PATCH] shell: give custom commands their full path as argv[0]
- again
-In-Reply-To: <20261221130808.787818-1-agab0323@gmail.com> (Abhishek Agarwal's
-	message of "Mon, 21 Dec 2026 18:38:08 +0530")
-References: <GVZP280MB117888E6E482D2BC9104E98ED8492@GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM>
-	<20261221130808.787818-1-agab0323@gmail.com>
-Date: Fri, 25 Dec 2026 01:38:19 +0900
-Message-ID: <xmqq8q1e63d0.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=a5I2kfhq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aigeus.net;
+	s=protonmail2; t=1798134157; x=1798393357;
+	bh=sPvaArhikaT+0goNMy227vOHAfkI9V1u7FRjFBOA0xo=;
+	h=From:To:Subject:Date:Message-ID:From:To:Cc:Date:Subject:Reply-To:
+	 Feedback-ID:Message-ID:BIMI-Selector;
+	b=a5I2kfhqHEUBFXOSu6yTX9QqeAfnrTo9ggTHner+EJvfB9jzOCvDJjt5sFSreO6wQ
+	 vnkorSEBbq8Zw/Go+AWGixYbVgXzzqQAiSPffGr9gVfGWWq2a/Lggd+oTI+Uf77n1f
+	 xRzf/3NnE8DT9Z6qdt/VAC+pDcCDCVEOzY7U8ZVN5rXDzV9JrSyrUdVF8tfo3qZbuN
+	 p6W9P6cFwxMUL0xfHfWDYyE6HWic/dDn7ywm1WP//ioAeW2jIiBh8XPQnfbpkilV8l
+	 VwoYzgtxDNTqVIM3iOUid8P9Tysj0+K1+G51Kyd6Z0oQt1J//3T+fVs4UQ5M5Zl4gg
+	 TTVcMmxVvVbNw==
+X-Pm-Submission-Id: 4jwGR04St5z1DFT5
+From: Aigeus <info@aigeus.net>
+To: git@vger.kernel.org
+Subject: [PATCH] apply: reject /dev/null without a mode line
+Date: Thu, 24 Dec 2026 20:39:15 +0300
+Message-ID: <20261224174200.3b2b025531ff@aigeus.net>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,77 +58,194 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Abhishek Agarwal <agab0323@gmail.com> writes:
+gitdiff_verify_name() only recognizes "/dev/null" on a "---" or "+++"
+line when patch->is_new or patch->is_delete has already been set by a
+"new file mode" or "deleted file mode" line. Otherwise it passes the
+line to find_name(), which strips one leading path component and turns
+"/dev/null" into the name "dev/null".
 
-> diff --git a/shell.c b/shell.c
-> index 76333c8068..699b6a1b43 100644
-> --- a/shell.c
-> +++ b/shell.c
-> @@ -218,6 +218,7 @@ int cmd_main(int argc, const char **argv)
->  	if (count >= 0) {
->  		if (is_valid_cmd_name(user_argv[0])) {
->  			char *cmd = make_cmd(user_argv[0]);
-> +			user_argv[0] = cmd;
->  			execv(cmd, (char *const *) user_argv);
->  		}
->  		free(prog);
+So a git-style header without the mode line:
 
-OK, Patrick's leakfix was about leaking "prog" that was overwritten by
-the result of make_cmd().  The code around this location before the
-leakfix used to look like this:
+    diff --git a/f b/f
+    --- a/f
+    +++ /dev/null
+    @@ -1 +0,0 @@
+    -1
 
-		if (is_valid_cmd_name(user_argv[0])) {
-			prog = make_cmd(user_argv[0]);
+is applied by renaming f to a file literally named "dev/null", and
+"git apply --check" reports no error. The same two-line header without
+the "diff --git" line deletes f, and with the "deleted file mode" line
+it deletes f as well. The creation form ("--- /dev/null" without "new
+file mode") fails with "dev/null: No such file or directory". A
+"--- /dev/null" before "deleted file mode", or a "+++ /dev/null" before
+"new file mode", is silently accepted and the /dev/null is dropped.
 
-This assignment lost the original "prog". user_argv[0], however, still
-pointed at the same piece of memory.  But that is immediately lost.
+Remember a /dev/null seen on a "---" or "+++" line while the matching
+flag is not yet set. At the end of the header, report the existing
+out-of-order error if the flag was set later, and otherwise reject the
+header as an unexpected /dev/null.
 
-			user_argv[0] = prog;
-			execv(user_argv[0], (char *const *) user_argv);
-		}
+Signed-off-by: Aigeus <info@aigeus.net>
+---
+ apply.c                    | 50 ++++++++++++++++++++++++++++++++
+ t/t4133-apply-filenames.sh | 59 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 109 insertions(+)
 
-Patrick's leakfix was about preserving the contents of "prog", so
-replacing it with a new variable "cmd" (which uglily masks a separate
-"cmd" in the outer scope, though) was the only thing it should have
-done.  I do not see a good reason why it stopped overwriting
-user_argv[0] with the result of make_cmd().
+diff --git a/apply.c b/apply.c
+index 627f2fcebe..e8ccb9c876 100644
+--- a/apply.c
++++ b/apply.c
+@@ -46,6 +46,8 @@ struct gitdiff_data {
+ 	const char *patch_input_file;
+ 	int linenr;
+ 	int p_value;
++	int old_dev_null_linenr;
++	int new_dev_null_linenr;
+ };
+ 
+ static void git_apply_config(struct repository *repo)
+@@ -946,6 +948,20 @@ static int gitdiff_verify_name(struct gitdiff_data *state,
+ 			       int side)
+ {
+ 	if (!*name && !isnull) {
++		if (is_dev_null(line)) {
++			/*
++			 * The ---/+++ line names /dev/null but the header has
++			 * not (yet) said this is a creation or a deletion.
++			 * Remember where it appeared; a later "new file mode" or
++			 * "deleted file mode" line is reported as out of order,
++			 * and without one the /dev/null is unexpected.
++			 */
++			if (side == DIFF_OLD_NAME)
++				state->old_dev_null_linenr = state->linenr;
++			else
++				state->new_dev_null_linenr = state->linenr;
++			return 0;
++		}
+ 		*name = find_name(state->root, line, NULL, state->p_value, TERM_TAB);
+ 		return 0;
+ 	}
+@@ -1388,6 +1404,8 @@ int parse_git_diff_header(struct strbuf *root,
+ 	parse_hdr_state.patch_input_file = patch_input_file;
+ 	parse_hdr_state.linenr = *linenr;
+ 	parse_hdr_state.p_value = p_value;
++	parse_hdr_state.old_dev_null_linenr = 0;
++	parse_hdr_state.new_dev_null_linenr = 0;
+ 
+ 	for (offset = len ; size > 0 ; offset += len, size -= len, line += len, (*linenr)++) {
+ 		static const struct opentry {
+@@ -1436,6 +1454,38 @@ int parse_git_diff_header(struct strbuf *root,
+ 	}
+ 
+ done:
++	if (parse_hdr_state.old_dev_null_linenr) {
++		if (patch->is_new > 0) {
++			if (patch_input_file)
++				error(_("git diff header has \"---\" before \"new file mode\" at %s:%d"),
++				      patch_input_file, patch->extension_linenr);
++			else
++				error(_("git diff header has \"---\" before \"new file mode\" (line %d)"),
++				      patch->extension_linenr);
++		} else if (patch_input_file)
++			error(_("git apply: bad git-diff - unexpected /dev/null at %s:%d"),
++			      patch_input_file, parse_hdr_state.old_dev_null_linenr);
++		else
++			error(_("git apply: bad git-diff - unexpected /dev/null on line %d"),
++			      parse_hdr_state.old_dev_null_linenr);
++		return -128;
++	}
++	if (parse_hdr_state.new_dev_null_linenr) {
++		if (patch->is_delete > 0) {
++			if (patch_input_file)
++				error(_("git diff header has \"+++\" before \"deleted file mode\" at %s:%d"),
++				      patch_input_file, patch->extension_linenr);
++			else
++				error(_("git diff header has \"+++\" before \"deleted file mode\" (line %d)"),
++				      patch->extension_linenr);
++		} else if (patch_input_file)
++			error(_("git apply: bad git-diff - unexpected /dev/null at %s:%d"),
++			      patch_input_file, parse_hdr_state.new_dev_null_linenr);
++		else
++			error(_("git apply: bad git-diff - unexpected /dev/null on line %d"),
++			      parse_hdr_state.new_dev_null_linenr);
++		return -128;
++	}
+ 	if (!patch->old_name && !patch->new_name) {
+ 		if (!patch->def_name) {
+ 			if (patch_input_file)
+diff --git a/t/t4133-apply-filenames.sh b/t/t4133-apply-filenames.sh
+index 43d67f2108..08b5ed84df 100755
+--- a/t/t4133-apply-filenames.sh
++++ b/t/t4133-apply-filenames.sh
+@@ -204,6 +204,65 @@ do
+ 	'
+ done
+ 
++test_expect_success 'reject "+++ /dev/null" without "deleted file mode"' '
++	echo 1 >f &&
++	test_when_finished "rm -f f" &&
++	cat >dev_null_new.diff <<-\EOF &&
++	diff --git a/f b/f
++	--- a/f
++	+++ /dev/null
++	@@ -1 +0,0 @@
++	-1
++	EOF
++	test_must_fail git apply --check dev_null_new.diff 2>err &&
++	test_grep "unexpected /dev/null at dev_null_new.diff:3" err &&
++	echo 1 >expect &&
++	test_cmp expect f &&
++	test_path_is_missing dev/null
++'
++
++test_expect_success 'reject "--- /dev/null" without "new file mode"' '
++	cat >dev_null_old.diff <<-\EOF &&
++	diff --git a/f b/f
++	--- /dev/null
++	+++ b/f
++	@@ -0,0 +1 @@
++	+1
++	EOF
++	test_must_fail git apply --check dev_null_old.diff 2>err &&
++	test_grep "unexpected /dev/null at dev_null_old.diff:2" err &&
++	test_path_is_missing f
++'
++
++test_expect_success 'reject "--- /dev/null" before "deleted file mode"' '
++	echo 1 >f &&
++	test_when_finished "rm -f f" &&
++	cat >dev_null_before_delete.diff <<-\EOF &&
++	diff --git a/f b/f
++	--- /dev/null
++	deleted file mode 100644
++	@@ -1 +0,0 @@
++	-1
++	EOF
++	test_must_fail git apply --check dev_null_before_delete.diff 2>err &&
++	test_grep "unexpected /dev/null at dev_null_before_delete.diff:2" err &&
++	echo 1 >expect &&
++	test_cmp expect f
++'
++
++test_expect_success 'reject "+++ /dev/null" before "new file mode"' '
++	cat >new_dev_null_before_new.diff <<-\EOF &&
++	diff --git a/f b/f
++	+++ /dev/null
++	new file mode 100644
++	@@ -0,0 +1 @@
++	+1
++	EOF
++	test_must_fail git apply --check new_dev_null_before_new.diff 2>err &&
++	test_grep "unexpected /dev/null at new_dev_null_before_new.diff:2" err &&
++	test_path_is_missing f
++'
++
+ test_expect_success 'reject "+++ /dev/null" before "deleted file mode"' '
+ 	cat >new_before_delete.diff <<-\EOF &&
+ 	diff --git a/f b/f
+-- 
+2.56.1
 
-If execv() returns on failure, cmd goes out of scope without free(cmd)
-before die("unrecognized command '%s'", argv[2]), which is technically a
-leak.  It is not nice to die with "unrecognized command" in the first
-place, as the failure was to execv() the command we did recognize.
-
-To fix them all, this block may need to become something like
-
-	if (is_valid_cmd_name(user_argv[0])) {
-		char *cmdname = make_cmd(user_argv[0]);
-		user_argv[0] = cmdname;
-		execv(user_argv[0], char *const *)user_argv);
-		die_errno("execv failed: '%d'", cmdname);
-	}
-
-perhaps?
-
-> diff --git a/t/t9850-shell.sh b/t/t9850-shell.sh
-> index 27cc49bbd1..c18c6fb8e4 100755
-> --- a/t/t9850-shell.sh
-> +++ b/t/t9850-shell.sh
-> @@ -35,4 +35,14 @@ test_expect_success 'shell complains of overlong commands' '
->  	test_grep "too long" err
->  '
->  
-> +# A script sees its own path as $0, so let the shell binary print argv[0].
-> +test_expect_success SYMLINKS 'custom command gets its path as argv[0]' '
-> +	mkdir -p git-shell-commands &&
-> +	# BusyBox runs the applet named in argv[0], so the link must be "sh".
-> +	ln -s "$SHELL_PATH" git-shell-commands/sh &&
-> +	echo git-shell-commands/sh >expect &&
-> +	git shell -c "sh -c ${SQ}echo \$0${SQ}" >actual &&
-> +	test_cmp expect actual
-> +'
-> +
->  test_done
->
-> base-commit: 03b41523c576f26ad34085378717a0c1b287470f
