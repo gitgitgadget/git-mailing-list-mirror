@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108985;
-	b=FWT56oyUX85AS9KhQDN9tBD2w76tFHxtTdJFQL5U0QvuGAl15qVkdXlvlNnmyUlSKyaa
-	 66JGvwQMUHcmEjK++XyrPrvajsThp6YOPnAj60+iJBEglFJxeU6vhb5mFqS2ZMOmduLZk
-	 BydWHkcrFYJ0ywV2wbGtvgDiK2sXmUKFqfSXL7Ofcz9fhW2v9yOPreg13ejea2/piGT85
-	 5cdIPFZiT2Osix/NBc0DXrIBPVXfeV9kkEqnGa30tnOeNVGgRnG7x989n5ZUOLVuAu4rB
-	 NbzbPNgNMWwSpKr838ioNPYH7e/WbvOfLZKHDiWoFnXHDTfRIEdrmf83FkhCPhssW+A==
+	t=1798108986;
+	b=0+3DzmBPAy4Ir604tiJeXOg6qKwROyL6L72eprrzhEKHdEh5qwdRNT94Zd5cs60jJYan
+	 oYJ6G4xr/X1DMRydF2GOL30KRbtiJG+VUpV4TcZyw66NP8Wsfp+yVG9zm6Okc3W7ACiHy
+	 /VnPv+laHQhCYCC5kS0gC2LmJRftvDRQ+ZOpVwiyKCKA4bX7D7DG4MvnBkFzFx9rBtrJ9
+	 XoiVU7nz3lLCk0/0WtNVcrp2vJwzCIoy7Ei9BdE2mHgrHDMue752ctD8rgYRv/DBAtdqD
+	 VaDb6yqrN/DuzFBygNUc8pDSC8zf1MBK6hnxMpYPIn7J/VqWTPgCiICcP11UymuN+cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=CzNgTF1Ye6LSqpSBJlJGdtSKgm5j5n6bfX8DJyG3PqI=;
-	b=Ta+vjxGk3gnWXqaySrr/6NloUFHULqJSAWlM5/xOyTfUqIHUiLZlOiwnUQlY6pTN8qQ3
-	 Gm5Kd/lZr9dLyGI9bb8IiGa/ONpLaFEY7h28Rghp7v26Zr4dtsqsaPTCkaEf1KlJGfqoW
-	 sNLh7UB+skDmsvSaEzr2xQ1oj7finFxxv7zm2IpXBRMsVyNQSSA7RR78nKrLTqwmWAhTt
-	 F2KCk7KFOLAoSOgWjWVBOe+3ldeRJhPGZrOxE+x3929EIjdJscFtNEsIZMWZXgmGznNNd
-	 q/QPESfryzUq0N28pGbk83UQqYUTdSlAvNA53z8JhpP12WQu0O3cjvMqq22skmQp1jg==
+	bh=+W4LZYO30CYMD0da7euLBHCdxalNqm0ujDflYj4vvgY=;
+	b=gP0Af2OTn48g8AzLdfiydZuYjd0rSczYgCde2Llj51GUJiMBtd96k49flz0eo+DkqzwB
+	 NFLXUlsoYMZmoEotNQiGUoGRxiS6GnmN9mO2nXgCIrQsWNPm1FNwXPKq7NMuBz2ZBMo4u
+	 NVPJrigVUpBFg2rfeQet2KE5M7qe4qNR9y3DzAUXUl2VwaXvVkU17ehjdvkvsyrmMlWkr
+	 8EWgGTdOMZfXuRU7Bw+eluZ8DfSBpJlOxpMh+gSLqL+HES67FDD/Rrrt0p368stI2PqW1
+	 Q5HvJCBi5eOK61xjFNX7gcjk+Dp0+jUTC7grGK+3N9uOXavJRoiGm3W5Oc3G0W87K6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MqPbuPSr;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxF7fl9w;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE59606A69B
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 10:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE59606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1EA7606A68A
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 10:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1EA7606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MqPbuPSr
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso1293353a91.2
-        for <git@vger.kernel.org>; Thu, 24 Dec 2026 02:43:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxF7fl9w
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1329682b3a.2
+        for <git@vger.kernel.org>; Thu, 24 Dec 2026 02:43:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798108984; x=1798713784; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798108985; x=1798713785; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=CzNgTF1Ye6LSqpSBJlJGdtSKgm5j5n6bfX8DJyG3PqI=;
-        b=MqPbuPSrynOpQX9Ovu3j1pQpM7beO1OxOOPExW+kPrZL6hDkuj9dlQO7aJnrhxZkaz
-         noUGZDnOnWXbwwOI488eI68XJ0aciXbwn5T9XMCqQ3IaiVWBpwI/b/DN6+7wxRq9HOQN
-         Yu7OSkF5OBrGG3KNFfjxqgVXaHvj+4O2o3WKT16+xRGojpBObRfuvDFsaHyfXsdPYnIQ
-         PneTsZtHEovYspmQhh91qs7mqfi9eXW8lEQfh+1QEpTCtESSvwW8lw512Ext/PH6ZD7d
-         QOaWZXHnwo/cPD1Lj1+fA4TPqkpHmTS49wAzgSwTTxAqypyDKShenhNZok7YJyIVUxs4
-         c9aQ==
+        bh=+W4LZYO30CYMD0da7euLBHCdxalNqm0ujDflYj4vvgY=;
+        b=KxF7fl9w3+/VDWJvgJLnxZPC7vIlJ3ngy84IfIBHxQDVTFTZJSjyinE1u9UXkvSkjH
+         bwntEuRM9Q7z4BA3w3H0UksSJLiLnx5Ye0ZDCpFGhLvlOChrBspjgNcRlOKDQegoYMzD
+         2cleHOiWj/wCBgoDO3IFyrVaJFfAyJ7vUWr21/hC77EuJzmmJfz3not5eyzCB+vL4rAw
+         mp1JScxTkdbQ7Wgf6AY56LCxepLJeT0gR9UtH+KSp7T1mRPQa/lat06YtIwvo3tMD7+M
+         mK22x5iBYHp4O8cj0HhRpAyF3TwHQHMJeMgMHDFnNDnmm9STtS8ykhUKkcFC6jtgE0EV
+         4nCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798108984; x=1798713784;
+        d=1e100.net; s=20260707; t=1798108985; x=1798713785;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CzNgTF1Ye6LSqpSBJlJGdtSKgm5j5n6bfX8DJyG3PqI=;
-        b=2YyL40Ao5GiXlLKNZlGJZfPF857OYI5nDnud5PFfESTzZRnkP+45dzVlA94q2dFXBi
-         FxL6V/w8xFfnYUed+eAQBkSI8Am9uYP2GKX44UJPjuvOwm7s7O2aytJnRxPi6RwqYA9V
-         0xTcPGFz15jZHVZ6rjuld3H6HOg9oHA0eRsqtN7+BNiad5sZ/03CmVC/rj9nTSxh1WjB
-         9db3GWoLjG840lfK4TbQZY4GCv7dhwz2lBElBFUyruf/8+k9gmcQSZDCI6Xxv5S6RTwK
-         ZPadI2yiYMYle2VTHtBc7SNUv3zZz0OkqkQaD3yqpBEvaIbco0x3iN51yFwjTCrfsX5x
-         fcWA==
-X-Gm-Message-State: AB4q+uH/LlHCINxKPudI4WyAjA31fF90cJqs2Fyy69M5TJBl6MbN+2nx
-	tMCKMCD99UBuvqCN09Vwr2CEgk9HsKuYBCmAGhmkOSbxqpuJQfk4EUTXze/2h2af
-X-Gm-Gg: AZFdTZeeTEeWxzyJ9Lj3Agf9fWNXED22Fovm6d1PFft3l2eAWgpR4wGZtlXS4Nfoa1S
-	rrs944bgT7zWTc0s3IgSNd8DukUfCHN/Sie6WUsn0ANzWr7k3P/ya3zu+Zn8F6ik/q2z9Cv/gi8
-	9+3aMr0FG88V9ixdVLp58wnoMMoCSDa/BjjBRJb9iMDlaE3Ge89p4iF6/cB4XGYaMG1vkpNDvsF
-	jXawP5+Zql3DbRpSrhgPB4bttNbualS3Mf2ovbEJSqJEWqZivAXTTUiQeX1KC8zTMM7oE0mse/u
-	rYNArftTO3Lu6zgafjfJUKnjC+O4PIm0nPtIwtVz+aDJaYzcBPE+vQWvauTw2E/tIAEZiT5rvF6
-	91EMsNoXYM/Hom1w7YKrz1no34KEB7Xar7S24D+GlqVI16wSnH5z2JAyuW7AgekbVbpaaZ1ngWB
-	6QFhx1hKdYtDf2yahm4oT2mqcLwqnBk9syHqozHO4xLPRDoiVDd68xONO03nN5bCxgGzymDm8Yu
-	WcFtb8TfY5G8ErEraO7KLlyzTtnJzVT2nCvCy6O+LZxivWxknwYqgmKU8+gtcT/vmJLR20Dxifx
-	z8yE+zchmQCCaDpzZpgj3Fy1ncFotl45ZlXIc3PP7OzcqEw1tSvAO4g=
-X-Received: by 2002:a17:90b:562f:b0:3bb:7f33:58e3 with SMTP id 98e67ed59e1d1-3bbbb48237bmr6780479a91.40.1798108983811;
-        Thu, 24 Dec 2026 02:43:03 -0800 (PST)
+        bh=+W4LZYO30CYMD0da7euLBHCdxalNqm0ujDflYj4vvgY=;
+        b=Iqy0fYTx7pszZDrY+AycGDLhLFPw0/0DLtqR/3+7EY9MidDo2CAqh+fGqV8L4cy5M2
+         E2pScNhMNYzhKS+w96k1bbVyVcdft1ck0UT5vRGkkVy/mHv71dz//twX0RWr91hHpw2t
+         s2Td0BHvDgNbSHOKGxJJpAJ+st+Qem6HN3Jk1rt6A9+BZcRxPd57x/Oj3cHijQisdDo7
+         51SkF8fN/J6PrrKJDG0/zvDEq7mu9bf05ME5wQYYaWuFU3Ia5ct9dXP2wj7hBx9vrnNy
+         OjFxjatIgwdp6wjUo1MIRGgCSSxsPudCXljbkkllHgKMRIdQBfdx7xjChUiGyMbkNvuD
+         xKrg==
+X-Gm-Message-State: AB4q+uFDXN1IAqrS0hhvPRPh9fn+5eBZxXeRK48YhvLNv02cBAWFrqZJ
+	8Fg9nRlPX2WmUdkJs4tqA5iCaCcAIxSBmKJquF1U/Jbob9qlw320gASvUqFKvj1G
+X-Gm-Gg: AZFdTZe5toBgbrptI8pC7uvXOGIVr6d4mVtpZgUZPP/7KlcaWas0ls8kgJ8tsX46N4+
+	vU+eaOpsaJ0f5qBb1sXFGTh3YjxV4XAqf6KakCfnWpsUG4/DD7Ca/1RUlUt2zRtF+HscTDNbKYq
+	tdM2pH/4zFEE2Yi9CIqXOtszf6DiHx+WpMB4ism5h47ZOb5cxzuAMCjCv6fwyEiPXll/h0XAoZB
+	c0/5X2yyzTNvZtCuAMlHbciny5fS8bVudGw+Yf5inSE0YasCBIZ86vkiVY/FJoPtoVKvTBK/O9G
+	/jDp7p6GGJMoWLHHRXkcSSgqGjbnGLyKXN1hZ3N6PEhaWAMw59RlP844quSEaKfGnVCOWudPuRq
+	3nIMnARMRkqPK7WyjdvhXGK89VNHQ534wPA3EwEepXK89JJnzEsIpJWmE4iKLt///mOhv4jTs/O
+	/zGz+x9U7aQr2tCtGxV3fbNawRyUiuM0M8GU44mSI/NHnatN4pTG5FhySIzt2GYWzKp02VCvQa5
+	R3gXt8gqdZqgsYzE/fAooEEeBVIJbfRzefEVXB7jkfnLqQvpeRWNY0GPfTNbrgPKo6NVhEzYNVx
+	tuMncVjMZUcIrGMS2BiMo4/gJORv66nRNypa4QUJ/OdUg9v9cCA70FbL+mzJ5xbQ3g06AfJGuVl
+	o
+X-Received: by 2002:a05:6a00:4aca:b0:8e1:8f12:3129 with SMTP id d2e1a72fcca58-8f274da6862mr7084465b3a.10.1798108984987;
+        Thu, 24 Dec 2026 02:43:04 -0800 (PST)
 Received: from [127.0.0.1] ([20.120.252.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cf3csm13006535b3a.39.2026.12.24.02.43.03
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm13045885b3a.55.2026.12.24.02.43.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:43:03 -0800 (PST)
-Message-Id: <8328821072696d7862ec8005aa60d11ac5f2639a.1798108979.git.gitgitgadget@gmail.com>
+        Thu, 24 Dec 2026 02:43:04 -0800 (PST)
+Message-Id: <7f7453cd055dc67f4a32faeedaac486c979f54d5.1798108979.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2425.v13.git.git.1798108979.gitgitgadget@gmail.com>
 References: <pull.2425.git.git.1790667030497.gitgitgadget@gmail.com>
 	<pull.2425.v13.git.git.1798108979.gitgitgadget@gmail.com>
 From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 24 Dec 2026 10:42:49 +0000
-Subject: [PATCH v13 03/13] branch: let delete_branches() name where a branch
- landed
+Date: Thu, 24 Dec 2026 10:42:50 +0000
+Subject: [PATCH v13 04/13] branch: let --dry-run preview -d and -D
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -109,169 +109,174 @@ Cc: Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
 
 From: Harald Nordgren <haraldnordgren@gmail.com>
 
-A later commit lets "git branch" delete branches whose commits are not
-in their upstream but whose changes are, such as after a squash merge.
-Their tips are not reachable from the upstream, so the merge check in
-delete_branches() would refuse to delete them, and the output should
-say where their changes went.
+"git branch --dry-run" only works together with --delete-merged and is
+rejected with every other option. Someone who wants to see what
 
-Let delete_branches() take a map from branch names to the upstream
-commit where each branch landed. A branch in the map skips the merge
-check and is reported as
+    git branch -d topic
 
-    Deleted branch topic (was 1a2b3c4, landed as 9f8e7d6).
+would do before running it has no way to ask.
 
-No caller passes a map yet, so there is no change in behavior.
+Accept --dry-run with -d and -D as well. It reports the branches that
+would be deleted and leaves every ref in place:
+
+    $ git branch -d --dry-run topic
+    Would delete branch topic (was 1a2b3c4).
+
+A branch that cannot be deleted, for example because it is checked out
+or not fully merged, gives the same error as without --dry-run.
+
+The other operations, such as creating, renaming or copying a branch,
+have no preview. --dry-run with one of them stops with a message that
+names the operation:
+
+    $ git branch --dry-run -m foo bar
+    fatal: --dry-run is not supported for branch renaming
 
 Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
 ---
- branch.c         | 56 ++++++++++++++++++++++++++++++++----------------
- branch.h         |  7 +++++-
- builtin/branch.c |  2 +-
- 3 files changed, 45 insertions(+), 20 deletions(-)
+ Documentation/git-branch.adoc | 13 +++++----
+ builtin/branch.c              | 17 ++++++++---
+ t/t3200-branch.sh             | 54 +++++++++++++++++++++++++++++++++--
+ 3 files changed, 72 insertions(+), 12 deletions(-)
 
-diff --git a/branch.c b/branch.c
-index b8ac74a0ce..82bcf9a1b4 100644
---- a/branch.c
-+++ b/branch.c
-@@ -1010,7 +1010,7 @@ static void delete_branch_config(const char *branchname)
- }
+diff --git a/Documentation/git-branch.adoc b/Documentation/git-branch.adoc
+index a803c24858..8efc4faed9 100644
+--- a/Documentation/git-branch.adoc
++++ b/Documentation/git-branch.adoc
+@@ -23,7 +23,7 @@ git branch (--set-upstream-to=<upstream>|-u <upstream>) [<branch-name>]
+ git branch --unset-upstream [<branch-name>]
+ git branch (-m|-M) [<old-branch>] <new-branch>
+ git branch (-c|-C) [<old-branch>] <new-branch>
+-git branch (-d|-D) [-r] <branch-name>...
++git branch (-d|-D) [-r] [--dry-run] <branch-name>...
+ git branch --edit-description [<branch-name>]
+ git branch [--dry-run] (--delete-merged <pattern>)... [<branch-pattern>...]
  
- int delete_branches(int argc, const char **argv, int kinds,
--		    unsigned int flags)
-+		    unsigned int flags, struct strmap *landed_commits)
- {
- 	struct commit *head_rev = NULL;
- 	struct object_id head_oid, oid;
-@@ -1025,6 +1025,20 @@ int delete_branches(int argc, const char **argv, int kinds,
- 	struct string_list_item *item;
- 	int branch_name_pos;
- 	const char *fmt_remotes = "refs/remotes/%s";
-+	static const char *const msg_templates[2][3] = {
-+		{
-+			N_("Would delete branch %s (was %s, landed as %s).\n"),
-+			N_("Would delete remote-tracking branch %s (was %s).\n"),
-+			N_("Would delete branch %s (was %s).\n"),
-+		},
-+		{
-+			N_("Deleted branch %s (was %s, landed as %s).\n"),
-+			N_("Deleted remote-tracking branch %s (was %s).\n"),
-+			N_("Deleted branch %s (was %s).\n"),
-+		},
-+	};
-+	bool dry_run = flags & DELETE_BRANCH_DRY_RUN;
-+	const char *const *use_msg = msg_templates[!dry_run];
+@@ -236,10 +236,13 @@ silently skipped. Delete it with `git branch -D` if you want to
+ remove it anyway.
  
- 	switch (kinds) {
- 	case FILTER_REFS_REMOTES:
-@@ -1109,6 +1123,8 @@ int delete_branches(int argc, const char **argv, int kinds,
- 		}
+ `--dry-run`::
+-	With `--delete-merged`, print which branches would be
+-	deleted and exit without touching any ref.  Useful for
+-	sanity-checking a wide pattern like `'origin/*'` before
+-	committing to the deletion.
++	With `-d`, `-D` or `--delete-merged`, print which branches
++	would be deleted and exit without touching any ref.  A branch
++	that cannot be deleted is reported as an error, the same as
++	without `--dry-run`.  Useful for sanity-checking a wide pattern
++	like `'origin/*'` before committing to the deletion.  Other
++	operations, such as creating or renaming a branch, do not
++	support it.
  
- 		if (!(ref_flags & (REF_ISSYMREF|REF_ISBROKEN)) &&
-+		    !(landed_commits &&
-+		      strmap_contains(landed_commits, bname.buf)) &&
- 		    check_branch_commit(bname.buf, name, &oid, head_rev, kinds,
- 					flags)) {
- 			if (!(flags & DELETE_BRANCH_SKIP_UNMERGED))
-@@ -1125,28 +1141,32 @@ int delete_branches(int argc, const char **argv, int kinds,
- 		free(target);
- 	}
- 
--	if (!(flags & DELETE_BRANCH_DRY_RUN) &&
-+	if (!dry_run &&
- 	    refs_delete_refs(get_main_ref_store(the_repository), NULL, &refs_to_delete, REF_NO_DEREF))
- 		ret = 1;
- 
- 	for_each_string_list_item(item, &refs_to_delete) {
- 		char *describe_ref = item->util;
- 		char *name = item->string;
--		if (flags & DELETE_BRANCH_DRY_RUN) {
--			if (!(flags & DELETE_BRANCH_QUIET))
--				printf(remote_branch
--					? _("Would delete remote-tracking branch %s (was %s).\n")
--					: _("Would delete branch %s (was %s).\n"),
--					name + branch_name_pos, describe_ref);
--		} else if (!refs_ref_exists(get_main_ref_store(the_repository), name)) {
--			char *refname = name + branch_name_pos;
--			if (!(flags & DELETE_BRANCH_QUIET))
--				printf(remote_branch
--					? _("Deleted remote-tracking branch %s (was %s).\n")
--					: _("Deleted branch %s (was %s).\n"),
--					name + branch_name_pos, describe_ref);
--
--			delete_branch_config(refname);
-+		char *refname = name + branch_name_pos;
-+		struct commit *landed = landed_commits ?
-+			strmap_get(landed_commits, refname) : NULL;
-+
-+		if (dry_run ||
-+		    !refs_ref_exists(get_main_ref_store(the_repository), name)) {
-+			if (flags & DELETE_BRANCH_QUIET)
-+				;
-+			else if (landed)
-+				printf(_(use_msg[0]), refname, describe_ref,
-+				       repo_find_unique_abbrev(the_repository,
-+							       &landed->object.oid,
-+							       DEFAULT_ABBREV));
-+			else if (remote_branch)
-+				printf(_(use_msg[1]), refname, describe_ref);
-+			else
-+				printf(_(use_msg[2]), refname, describe_ref);
-+			if (!dry_run)
-+				delete_branch_config(refname);
- 		}
- 		free(describe_ref);
- 	}
-@@ -1342,7 +1362,7 @@ int delete_merged_branches(const struct strvec *upstreams,
- 				      FILTER_REFS_BRANCHES,
- 				      DELETE_BRANCH_SKIP_UNMERGED |
- 				      DELETE_BRANCH_NO_HEAD_FALLBACK |
--				      flags);
-+				      flags, NULL);
- 
- 	if (!ret && !(flags & DELETE_BRANCH_DRY_RUN))
- 		clear_deleted_upstreams(&protected_branch_names,
-diff --git a/branch.h b/branch.h
-index e9e584e2b9..5ac7efdaaa 100644
---- a/branch.h
-+++ b/branch.h
-@@ -3,6 +3,7 @@
- 
- struct repository;
- struct strbuf;
-+struct strmap;
- struct strvec;
- 
- enum branch_track {
-@@ -180,10 +181,14 @@ enum delete_branch_flags {
-  * branches (FILTER_REFS_BRANCHES) or remote-tracking ones
-  * (FILTER_REFS_REMOTES). 'flags' is a combination of delete_branch_flags.
-  *
-+ * 'landed_commits' maps the name of a branch whose changes are already
-+ * upstream to the commit they landed as. Such a branch is deleted even if it
-+ * is not merged. It can be NULL.
-+ *
-  * Returns 0 on success, or 1 if any of the branches could not be deleted.
-  */
- int delete_branches(int argc, const char **argv, int kinds,
--		    unsigned int flags);
-+		    unsigned int flags, struct strmap *landed_commits);
- 
- /*
-  * Delete the local branches that are merged to their upstream, for the
+ `-v`::
+ `-vv`::
 diff --git a/builtin/branch.c b/builtin/branch.c
-index e64d9d7a8a..ff1d92451f 100644
+index ff1d92451f..09a8953e66 100644
 --- a/builtin/branch.c
 +++ b/builtin/branch.c
-@@ -689,7 +689,7 @@ int cmd_branch(int argc,
+@@ -587,7 +587,7 @@ int cmd_branch(int argc,
+ 			N_("delete merged branches whose upstream matches <pattern> (repeatable)"),
+ 			PARSE_OPT_NONEG, parse_opt_strvec),
+ 		OPT_BOOL(0, "dry-run", &dry_run,
+-			N_("with --delete-merged, only print which branches would be deleted")),
++			N_("only print which branches would be deleted")),
+ 		OPT__FORCE(&force, N_("force creation, move/rename, deletion"), PARSE_OPT_NOCOMPLETE),
+ 		OPT_MERGED(&filter, N_("print only branches that are merged")),
+ 		OPT_NO_MERGED(&filter, N_("print only branches that are not merged")),
+@@ -650,8 +650,15 @@ int cmd_branch(int argc,
+ 	if (noncreate_actions > 1)
+ 		usage_with_options(builtin_branch_usage, options);
+ 
+-	if (dry_run && !delete_merged.nr)
+-		die(_("--dry-run requires --delete-merged"));
++	if (dry_run && !delete && !delete_merged.nr) {
++		if (rename)
++			die(_("--dry-run is not supported for branch renaming"));
++		if (copy)
++			die(_("--dry-run is not supported for branch copying"));
++		if (!noncreate_actions)
++			die(_("--dry-run is not supported for branch creation"));
++		die(_("--dry-run is not supported for this operation"));
++	}
+ 
+ 	if (recurse_submodules_explicit) {
+ 		if (!submodule_propagate_branches)
+@@ -689,7 +696,9 @@ int cmd_branch(int argc,
  			die(_("branch name required"));
  		ret = delete_branches(argc, argv, filter.kind,
  				      (delete > 1 ? DELETE_BRANCH_FORCE : 0) |
--				      (quiet ? DELETE_BRANCH_QUIET : 0));
-+				      (quiet ? DELETE_BRANCH_QUIET : 0), NULL);
+-				      (quiet ? DELETE_BRANCH_QUIET : 0), NULL);
++				      (quiet ? DELETE_BRANCH_QUIET : 0) |
++				      (dry_run ? DELETE_BRANCH_DRY_RUN : 0),
++				      NULL);
  		goto out;
  	} else if (delete_merged.nr) {
  		ret = delete_merged_branches(&delete_merged, argv,
+diff --git a/t/t3200-branch.sh b/t/t3200-branch.sh
+index 44336eef81..55dda3b265 100755
+--- a/t/t3200-branch.sh
++++ b/t/t3200-branch.sh
+@@ -2211,9 +2211,57 @@ test_expect_success "branch -d still deletes a deleteMerged=false branch" '
+ 	)
+ '
+ 
+-test_expect_success '--dry-run without --delete-merged is rejected' '
+-	test_must_fail git -C forked branch --dry-run 2>err &&
+-	test_grep "requires --delete-merged" err
++test_expect_success '--dry-run with -d and -D deletes nothing' '
++	setup_repo_for_delete_merged &&
++	create_merged_branch merged &&
++	(
++		cd repo &&
++		git checkout -b unmerged --track origin/next &&
++		git commit --allow-empty -m "unmerged work" &&
++		merged=$(git rev-parse --short merged) &&
++		unmerged=$(git rev-parse --short unmerged) &&
++		next=$(git rev-parse --short origin/next) &&
++
++		test_must_fail git branch -d --dry-run unmerged 2>err &&
++		test_grep "cannot delete branch .unmerged. used by worktree" err &&
++		git checkout --detach &&
++
++		test_must_fail git branch -d --dry-run unmerged 2>err &&
++		test_grep "not fully merged" err &&
++
++		git branch -D --dry-run unmerged >actual &&
++		echo "Would delete branch unmerged (was $unmerged)." >expect &&
++		test_cmp expect actual &&
++
++		git branch -d --dry-run merged >actual &&
++		echo "Would delete branch merged (was $merged)." >expect &&
++		test_cmp expect actual &&
++
++		git branch -d -r --dry-run origin/next >actual &&
++		echo "Would delete remote-tracking branch origin/next (was $next)." >expect &&
++		test_cmp expect actual &&
++		git rev-parse --verify refs/remotes/origin/next &&
++
++		check_branches <<-\EOF
++		main
++		merged
++		unmerged
++		EOF
++	)
++'
++
++test_expect_success '--dry-run is not supported when not deleting branches' '
++	(
++		cd forked &&
++		test_must_fail git branch --dry-run new-branch 2>err &&
++		test_grep "not supported for branch creation" err &&
++		test_must_fail git branch --dry-run -m new-name 2>err &&
++		test_grep "not supported for branch renaming" err &&
++		test_must_fail git branch --dry-run -c new-copy 2>err &&
++		test_grep "not supported for branch copying" err &&
++		test_must_fail git branch --dry-run 2>err &&
++		test_grep "not supported for this operation" err
++	)
+ '
+ 
+ test_done
 -- 
 gitgitgadget
 
