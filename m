@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108991;
-	b=e7hnG1OHmOOZr3OikoO4o2LtpwaZdDw0s/wkwKmSCu8HqyFcW44v8ImliuprhXraU6Kf
-	 0R/sN5AFQhEnyHBW1N8Ldwf8CXxraMs3hCE5UP3OCOg9cTpHayYZqLHvfX6GKW8M8ldhC
-	 QPIXSLf9UNAZzGqVwil1ryNEOlGOP55jwb27URi0EyFsmSfHulxN6RRjQe92d1jziDmGj
-	 y5G0n3EQ9aX2V0oEjSkPPo0FhEIybBs/UFGm/Rs5hsloMl02U+XwWoZ1Wqtgy6oiROK2t
-	 BQo7A209qrJzGxGURo50RJfXeoQ88QPhuawHq533disbh+ash9rkDLKI4+C7fRRVhag==
+	t=1798108992;
+	b=Qye+lfJK8UXyum1G6Jwo/uvueY/jAEEu3BTagJ8DopcMSpQSyp4scESPT1tc3A/zieO5
+	 EXnHsG2Mq9DsnA2mgs/8MdCtFZi77C0HNcXuVD+LuWOIuK0YEsLnBRwBVyYlgfSA/TlGU
+	 uRf8sh6UG0p948amldhyFFrHdnjSDagn1dM6escpbv+dH9/phPJbRGg41RZ8rLNOSM7iQ
+	 91BKS2PFE2eniAocCRwmTtlXZKY1Vs5z8Hnc+sHBKU7iSRJTZKdI21haP/4aRyVpwCYMt
+	 MiJZazF9wdqcJdXdV3NqJNcR7sa2pp0T0DB6+DMzVslOW1O3QDV2LA+MHvp/HiTWezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=1fT534ydd6HL3dCPFxvR7IKvgrJ5NJsFoR1Aor5SkZ8=;
-	b=T7tqaWTGm+ZHzCcEe3Pn8A8gkqcvyVh70+6cymRvLBQOYfyPzfQnIfJsVBPyRjJKYkKJ
-	 4iB1Wlsd6kK1bXL6AUl9kjgh+fk3t763dQ63v1k1UpNwmEZ0gPWQO4hm/HBSZfjoeOBiw
-	 tcrGe193QULHAt87E3CiIqjQUYR02BnhrAOmkKUQWWztLQgkSdkC8SpThXdKMg2uA62mJ
-	 K12AwPQK0zhx5UMeDlp21qYDRXK3KzaHPA7V14JeepeAb2NpMaUfe0hFMgp37FPUuYmRS
-	 BbG8vbn57uQbp1ccH3odjeF2304zhaIEW61WCK6+gxtVDkMAghpIhAZRvDdho+GdVEw==
+	bh=xlFd/FI0QVCmUCVFKHoPWGC9jbyaCP3v4IVJGmE/D2g=;
+	b=ivr5WY4jOuB19YTk4m5U1kwVvK3SI9ADhnwj9NFrt73/Qq6OBIPsHjlsQIqJc2oY090G
+	 gi6bjRVwW84dZz7Gdync6FpfwNXodC9gGtHvvDebogXyM0sl+tLXWhlZrjcpE7TSVBrjc
+	 fVgHTDOATYMs/rRWFVAoKnASgtPv/B+sL6wuno2wDsAa0W1IeFBNFdqp0iuqbmNMh0Awl
+	 N4i0ngTKxUrb0Hfls03+u+1UO8EBDtuvcPPDaJZwxQock1T1uJPexaYivZXkqTCQNDI7F
+	 uC+9dlN+mfRDNTj0hy0NxBmqGcPnBrP0ge9Ga643dVwMEZ9F/aOP5bn9NVSz4HjLGNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNW3ILzK;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCaCb6uc;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3479B606A68B
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 10:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3479B606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EAA606A682
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 10:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EAA606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNW3ILzK
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so1583305a91.0
-        for <git@vger.kernel.org>; Thu, 24 Dec 2026 02:43:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCaCb6uc
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso980066a91.3
+        for <git@vger.kernel.org>; Thu, 24 Dec 2026 02:43:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798108990; x=1798713790; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798108991; x=1798713791; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=1fT534ydd6HL3dCPFxvR7IKvgrJ5NJsFoR1Aor5SkZ8=;
-        b=GNW3ILzKHAk5hSTE9EHoGJU/7feHRUoNiqjBxbWLiBvVDKnIVv1dGKNtj2qeUmhWaZ
-         v4/5r7eMnRYIU3XRy07xVSmKzodt9uUlip13HO0NRm+FURiH6q1jFcQidUppqY7aZcqn
-         5HUcFCltvwQBuquCJYyKGkNIunbfEb0vXnJ7bbTmHzCiFyAHp2rNMMxNW93JPsIaQFyA
-         ebcl6l/wbUD/8KTbrrGVDlWktkGy0qTkvpjqN5eUhyy/nyWSnyn165DcYyNHV8MmMSuN
-         07GhwLyT1hjZ+gcG+SbpqQ2rB4fTH7hVe5XFFn+qVzWYlUBNy+l3pH7vhiuW2AKl/zSg
-         Yk5A==
+        bh=xlFd/FI0QVCmUCVFKHoPWGC9jbyaCP3v4IVJGmE/D2g=;
+        b=YCaCb6ucRZB8k9Baxp6QHaFODVvrp23tLIo0cqzHBsRQetPChPBSHzMw2rjq9aXMwP
+         RPMPGQISk9RjIdm9lEYptuul4OBuD2lopTJG1D9ooYkWzudJzwJ1z+Vs1mNV0tTgkXvS
+         tiMHBivd1s01YrEF1ZLA+69OtM8BFYlKDWB2fPeVABll/r1cvHYIbiKPTxWI4l5SAqHX
+         TxF66wcdSj2hc4lR2UMQUaNnhhxpNX9F+jcWP9U75ZeuEV6P3MswpK+GJeD3f+jykXu4
+         Gx977npHUicczeyksgb3r5nPJAFsHcRl7oX5z8s8JbP2SXYp9RC7LS9ix92SugnBRdLg
+         DNQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798108990; x=1798713790;
+        d=1e100.net; s=20260707; t=1798108991; x=1798713791;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1fT534ydd6HL3dCPFxvR7IKvgrJ5NJsFoR1Aor5SkZ8=;
-        b=bWAz0Tsn035OnS+GNCOHLFseplhkMsLTofyw89sBlygRrEhd/C1FMGQkiJSQr4129Q
-         RC3VjQDZ+q0Tgyk3IdSi1zLG6TbND9E+ReJ063VicO3wdy5nn1KPbr0nbNtvxR3SzalH
-         GlaDD9wxRIcw/2eu5oMMKx41QdtoVNmXvoMPfp/GuipOyb/oZ5QEkkQTuc5W8HLhwGzF
-         gMJVCGnqqddbrj+GDKk8dw5sG8pSj1Er0Ugo0Whj7kb6QsnzUGxgYvkMjaYL9IgWToNe
-         bqKL/G5tF6+Li5T9jj6xukXzExz2HqXidE/y3K0avfvDivTy/zPUxFqH3pa5LJOAIGRH
-         q9KQ==
-X-Gm-Message-State: AB4q+uGA97i6yKLeKWzpwc+vUv81jTZorxGIEeXwIohCkvkGzXksSiop
-	J9EhMxE7nJ+EwkXf4DorI8sLStp5x61CKPcIYaUdB8t2Hx6+NbTC2lerzmImTzsf
-X-Gm-Gg: AZFdTZdldil/BscQ/BH6KgVKrN0+RYhcQDkmm/c+6CyJmtwNxih2AAm/IpSON184cce
-	PE9UItLkI/YfL/hAIQSFhBcBFfZj55pUN0WDEDtcIgw88Wx4sN46ETltIDc28zTysNDGFJYQN8E
-	3D6v4x7XGcyuCT+eq/JGCJ273JcSsUiTvUte4UcsEFg03JXO5AZnh6nzylGmdQ/NzE1qwK8sHpx
-	CF8ZtHUVwqfp2o3+HMF/rkkRGPklk6L5bRsCm0jOpENjzgph0XUbgMjARYuO+r4bXFboIH1IG1m
-	NxeG2JkTRCRG96EqEmNwZD014Uuo4FtYjCr27Hd+s3t3eKIQSH1LZ+ujAloGNGF74gcmGySsUxC
-	4Z/ydaBF7NxOHF39Shzp0ND6Fmon/efuhBk6Ao2xn5YGsyHiJ1hPBbLGMJcL0llqL0g7/LAWUG6
-	ToLDcykd8DToEIL74X2bcLIaPKNKdEa0TNRKiVDnzLMU6zHaMDrxIIEaT3e0CXMWIZhqFbR/SGu
-	gQGPZ044qjzSgritJHg3517qZuKzQbGRTxSA7WlLyAgrriJ/vsYG6wLEZfGb0oXRLSeOXqB57PC
-	JxAosmd+qev8EvZ0zVWnOgCq8Mlu/SQhJLwyaZu6mL0V5YWq6oJgYdk=
-X-Received: by 2002:a17:90b:3849:b0:3bb:7551:85ce with SMTP id 98e67ed59e1d1-3bbbb420f74mr6656712a91.23.1798108990295;
-        Thu, 24 Dec 2026 02:43:10 -0800 (PST)
+        bh=xlFd/FI0QVCmUCVFKHoPWGC9jbyaCP3v4IVJGmE/D2g=;
+        b=LgcmWCESvEO5dHYM5GMYfC02wAotpnDeHTThNa6S8jbMRQqN97MgNQoK2Ibz1ZspCM
+         hHAm/CEpFXroUvrMWvZ7k+RyscOqeTtS5Mm27kFsW+xWld5vJ4Wd4VEFkCvQG+2FdFRB
+         SJ8TzFak2+XReVY+ILpPcTSrIzs9zGt9I5Zfy3kDaihNqSyysv0RhoE8UPfnmCtl7TGf
+         hUV/YPCaqD2G0JYMjAt9V11dDPWXj1UCIhm0gkz+PcnQtG2hIb3pVQTnhr47OKqMNzTU
+         iTTU/MNpQrK6EfNvaLXBTgHAQDw/cB8ls5QLVcq73JJ6wvUPDUvQyLehZM4jNDfxWEUY
+         Ll6g==
+X-Gm-Message-State: AB4q+uEdihH+N/wihbFiduF+kjazUdJwW92u1hiYCrV3Olo6yNP7GPG1
+	MNU4SxYBAWGGsSZJHdZeHMNPp4TJ/rcFdiM+UMcPtxgxmm2ikmhli+hEiRbtkEfB
+X-Gm-Gg: AZFdTZe1/DUuE+Bs8v3GCATGxFu/Mt4Pog/fRVmpSElXeuaE2EN6+N/jHSJXTdnUjeD
+	c8tWufmJXWV7Ds9OJVUnGxL7ZKl5CR1Qb86iU9+XjQaNXvnvCTmLAUej5/ppSlMobvDFkcw297G
+	j6+NbFjw5IPPLC3oTCDmRXA3q3yOb4PRoSt0qZY75vnyeYYyWmC6FZBvpYKqbsO59mjuOkaTheQ
+	/imtIAotTt5waoEXsXp+WPygKyC0W1X5B5lU9ICtqTenN4ZXS+Rc4nO6FiX6/3KzMrL7soNvdLL
+	KJ5HExEPblXvvNmNCsUTcCYhlRSCir8OIgmWIQ63/05WoI0t9EltquP0qZSkBGXpspV83qJ3FBU
+	rcTCuxaYRWwy3PjX4oKUv9d1kRjB4fcd1dL04WCeFAzKI8GY2Roz6bIF48zH31R+pZcNlUMwolH
+	JRo2MVOjvLpSvlcE7PJDS+OTN9rvMCfdZlzhQ6BeBp7NDmFFAfAajuaCF3EwTTMCx4xMmvOzMRV
+	paqtGf1zMuekZtXqnDiAQ8GuX8WA7sObDyjWaXSJPBFPgGuGr0a+r50uOVM83aJxP8HeMhZCH/k
+	dO7CSQgfI5PKk/EViHH0ZP6hp7LCUZAJCIO9ulugbP8pSDHSMeGgQGoG
+X-Received: by 2002:a17:90b:5584:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3bbbb7b6fe1mr7770521a91.61.1798108991287;
+        Thu, 24 Dec 2026 02:43:11 -0800 (PST)
 Received: from [127.0.0.1] ([20.120.252.248])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm5966747a91.6.2026.12.24.02.43.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm10966270a91.11.2026.12.24.02.43.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:43:09 -0800 (PST)
-Message-Id: <f2ff08911a3dee17fbe43f0465ea08316d230e0a.1798108979.git.gitgitgadget@gmail.com>
+        Thu, 24 Dec 2026 02:43:10 -0800 (PST)
+Message-Id: <5c08f1f754c8ceb41ec59742378f3c1d4cd424f4.1798108979.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2425.v13.git.git.1798108979.gitgitgadget@gmail.com>
 References: <pull.2425.git.git.1790667030497.gitgitgadget@gmail.com>
 	<pull.2425.v13.git.git.1798108979.gitgitgadget@gmail.com>
 From: "Harald Nordgren via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 24 Dec 2026 10:42:55 +0000
-Subject: [PATCH v13 09/13] worktree remove: add --delete-branch
+Date: Thu, 24 Dec 2026 10:42:56 +0000
+Subject: [PATCH v13 10/13] worktree: let other callers check what blocks a
+ removal
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -108,431 +109,242 @@ Cc: Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
 
 From: Harald Nordgren <haraldnordgren@gmail.com>
 
-Someone who keeps one worktree per topic creates each one together with
-its branch, using "git worktree add -b topic ../topic". Taking the pair
-apart needs both "git worktree remove ../topic" and "git branch -d
-topic". If the branch turns out not to be merged, the worktree is
-already gone by then.
+"git worktree remove" refuses a worktree that has submodules, and one
+that has modified or untracked files. Both checks are private to it and
+end the command when they fail. Removing several worktrees in one go
+needs to know which of them have to stay, and why, before it starts.
 
-Add --delete-branch to "git worktree remove" as the reverse of "add -b".
-The branch is deleted the way "git branch -d" deletes it:
-
-    $ git worktree remove --delete-branch ../topic
-    Removed worktree '/src/topic'.
-    Deleted branch topic (was 1a2b3c4).
-
-A branch that is not fully merged is kept together with its worktree.
---force only applies to the worktree, so it does not delete such a
-branch either. A branch that is also checked out in another worktree is
-kept too. The worktree the command runs in is never removed this way.
-
-Also add --dry-run to show what would be removed, and --quiet.
+Make the checks available as worktree_has_submodules() and
+worktree_has_changes(). "git worktree remove" and "git worktree move"
+refuse the same worktrees with the same messages as before.
 
 Signed-off-by: Harald Nordgren <haraldnordgren@gmail.com>
 ---
- Documentation/git-worktree.adoc | 14 +++--
- branch.c                        | 73 +++++++++++++++++++++++---
- branch.h                        |  7 +++
- builtin/worktree.c              | 41 ++++++++++++---
- t/t2403-worktree-move.sh        | 92 +++++++++++++++++++++++++++++++++
- 5 files changed, 208 insertions(+), 19 deletions(-)
+ builtin/worktree.c | 67 ++-----------------------------------------
+ worktree.c         | 71 ++++++++++++++++++++++++++++++++++++++++++++++
+ worktree.h         | 11 +++++++
+ 3 files changed, 84 insertions(+), 65 deletions(-)
 
-diff --git a/Documentation/git-worktree.adoc b/Documentation/git-worktree.adoc
-index eee645d4c2..630204ffd0 100644
---- a/Documentation/git-worktree.adoc
-+++ b/Documentation/git-worktree.adoc
-@@ -15,7 +15,7 @@ git worktree list [-v | --porcelain [-z]]
- git worktree lock [--reason <string>] <worktree>
- git worktree move <worktree> <new-path>
- git worktree prune [-n] [-v] [--expire <expire>]
--git worktree remove [-f] <worktree>
-+git worktree remove [-f] [-n] [-q] [--delete-branch] <worktree>
- git worktree repair [<path>...]
- git worktree unlock <worktree>
- 
-@@ -201,6 +201,12 @@ To remove a locked worktree, specify `--force` twice.
- 	exists. `-B` overrides this safeguard, resetting _<new-branch>_ to
- 	_<commit-ish>_.
- 
-+`--delete-branch`::
-+	With `remove`, also delete the branch checked out in the worktree,
-+	as `git branch -d` would. If the branch is not fully merged, both
-+	the branch and the worktree are kept, even with `--force`. This is
-+	the reverse of `add -b`.
-+
- `-d`::
- `--detach`::
- 	With `add`, detach `HEAD` in the new worktree. See "DETACHED HEAD"
-@@ -249,8 +255,8 @@ mismatch, even if the links are correct.
- 
- `-n`::
- `--dry-run`::
--	With `prune`, do not remove anything; just report what it would
--	remove.
-+	With `prune` and `remove`, do not remove anything; just report what
-+	it would remove.
- 
- `--orphan`::
- 	With `add`, make the new worktree and index empty, associating
-@@ -270,7 +276,7 @@ mismatch, even if the links are correct.
- 
- `-q`::
- `--quiet`::
--	With `add`, suppress feedback messages.
-+	With `add` and `remove`, suppress feedback messages.
- 
- `-v`::
- `--verbose`::
-diff --git a/branch.c b/branch.c
-index aadeb2c0b6..ffa874c761 100644
---- a/branch.c
-+++ b/branch.c
-@@ -997,9 +997,10 @@ static int check_branch_commit(const char *branchname, const char *refname,
- 		if (!(flags & DELETE_BRANCH_SKIP_UNMERGED)) {
- 			error(_("the branch '%s' is not fully merged"),
- 			      branchname);
--			advise_if_enabled(ADVICE_FORCE_DELETE_BRANCH,
--					  _("If you are sure you want to delete it, "
--					  "run 'git branch -D %s'"), branchname);
-+			if (!(flags & DELETE_BRANCH_REMOVE_WORKTREES))
-+				advise_if_enabled(ADVICE_FORCE_DELETE_BRANCH,
-+						  _("If you are sure you want to delete it, "
-+						  "run 'git branch -D %s'"), branchname);
- 		}
- 		return -1;
- 	}
-@@ -1015,6 +1016,46 @@ static void delete_branch_config(const char *branchname)
- 	strbuf_release(&buf);
- }
- 
-+static struct worktree *removable_worktree(struct worktree **worktrees,
-+					   const char *refname)
-+{
-+	struct worktree *found = NULL;
-+
-+	for (; *worktrees; worktrees++) {
-+		struct worktree *wt = *worktrees;
-+
-+		if (!is_shared_symref(wt, "HEAD", refname))
-+			continue;
-+		if (found || is_main_worktree(wt) || wt->is_current ||
-+		    is_worktree_being_rebased(wt, refname) ||
-+		    is_worktree_being_bisected(wt, refname))
-+			return NULL;
-+		found = wt;
-+	}
-+	return found;
-+}
-+
-+static int remove_worktree(const struct worktree *wt, unsigned int flags)
-+{
-+	struct child_process cp = CHILD_PROCESS_INIT;
-+	bool dry_run = flags & DELETE_BRANCH_DRY_RUN;
-+
-+	if (!dry_run) {
-+		cp.git_cmd = 1;
-+		strvec_pushl(&cp.args, "worktree", "remove", NULL);
-+		if (flags & DELETE_BRANCH_FORCE_WORKTREES)
-+			strvec_pushl(&cp.args, "--force", "--force", NULL);
-+		strvec_pushl(&cp.args, "--", wt->path, NULL);
-+		if (run_command(&cp))
-+			return -1;
-+	}
-+	if (!(flags & DELETE_BRANCH_QUIET))
-+		printf(dry_run ? _("Would remove worktree '%s'.\n") :
-+				 _("Removed worktree '%s'.\n"),
-+		       wt->path);
-+	return 0;
-+}
-+
- int delete_branches(int argc, const char **argv, int kinds,
- 		    unsigned int flags, struct strmap *landed_commits)
- {
-@@ -1029,6 +1070,7 @@ int delete_branches(int argc, const char **argv, int kinds,
- 	enum interpret_branch_kind allowed_interpret;
- 	struct string_list refs_to_delete = STRING_LIST_INIT_DUP;
- 	struct string_list_item *item;
-+	struct worktree **worktrees = NULL;
- 	int branch_name_pos;
- 	const char *fmt_remotes = "refs/remotes/%s";
- 	static const char *const msg_templates[2][3] = {
-@@ -1069,9 +1111,13 @@ int delete_branches(int argc, const char **argv, int kinds,
- 	    !refs_read_ref(get_main_ref_store(the_repository), "HEAD", &head_oid))
- 		head_rev = lookup_commit_reference(the_repository, &head_oid);
- 
-+	if (flags & DELETE_BRANCH_REMOVE_WORKTREES)
-+		worktrees = get_worktrees(the_repository);
-+
- 	for (i = 0; i < argc; i++, strbuf_reset(&bname)) {
- 		char *target = NULL;
- 		int ref_flags = 0;
-+		struct worktree *wt = NULL;
- 
- 		copy_branchname(the_repository, &bname,
- 				argv[i], allowed_interpret);
-@@ -1088,11 +1134,15 @@ int delete_branches(int argc, const char **argv, int kinds,
- 				continue;
- 			}
- 			if ((path = branch_checked_out(name))) {
--				error(_("cannot delete branch '%s' "
--					"used by worktree at '%s'"),
--				      bname.buf, path);
--				ret = 1;
--				continue;
-+				if (worktrees)
-+					wt = removable_worktree(worktrees, name);
-+				if (!wt) {
-+					error(_("cannot delete branch '%s' "
-+						"used by worktree at '%s'"),
-+					      bname.buf, path);
-+					ret = 1;
-+					continue;
-+				}
- 			}
- 		}
- 
-@@ -1138,6 +1188,11 @@ int delete_branches(int argc, const char **argv, int kinds,
- 			goto next;
- 		}
- 
-+		if (wt && remove_worktree(wt, flags)) {
-+			ret = 1;
-+			goto next;
-+		}
-+
- 		item = string_list_append(&refs_to_delete, name);
- 		item->util = xstrdup((ref_flags & REF_ISBROKEN) ? "broken"
- 				    : (ref_flags & REF_ISSYMREF) ? target
-@@ -1177,6 +1232,8 @@ int delete_branches(int argc, const char **argv, int kinds,
- 		free(describe_ref);
- 	}
- 	string_list_clear(&refs_to_delete, 0);
-+	if (worktrees)
-+		free_worktrees(worktrees);
- 
- 	free(name);
- 	strbuf_release(&bname);
-diff --git a/branch.h b/branch.h
-index 7308d4c607..353b70a28d 100644
---- a/branch.h
-+++ b/branch.h
-@@ -175,6 +175,8 @@ enum delete_branch_flags {
- 	DELETE_BRANCH_NO_HEAD_FALLBACK = (1 << 3),
- 	DELETE_BRANCH_DRY_RUN = (1 << 4),
- 	DELETE_BRANCH_INTEGRATED = (1 << 5),
-+	DELETE_BRANCH_REMOVE_WORKTREES = (1 << 6),
-+	DELETE_BRANCH_FORCE_WORKTREES = (1 << 7),
- };
- 
- /*
-@@ -186,6 +188,11 @@ enum delete_branch_flags {
-  * upstream to the commit they landed as. Such a branch is deleted even if it
-  * is not merged. It can be NULL.
-  *
-+ * With DELETE_BRANCH_REMOVE_WORKTREES, the linked worktree that has a branch
-+ * checked out is removed before the branch is deleted, with
-+ * DELETE_BRANCH_FORCE_WORKTREES even if it is unclean or locked. The main and
-+ * the current worktree are never removed.
-+ *
-  * Returns 0 on success, or 1 if any of the branches could not be deleted.
-  */
- int delete_branches(int argc, const char **argv, int kinds,
 diff --git a/builtin/worktree.c b/builtin/worktree.c
-index 203456bd23..ed71b36e29 100644
+index ed71b36e29..5116aaad7d 100644
 --- a/builtin/worktree.c
 +++ b/builtin/worktree.c
-@@ -17,6 +17,7 @@
- #include "path.h"
+@@ -18,13 +18,11 @@
  #include "strvec.h"
  #include "branch.h"
-+#include "ref-filter.h"
- #include "read-cache-ll.h"
+ #include "ref-filter.h"
+-#include "read-cache-ll.h"
  #include "refs.h"
  #include "remote.h"
-@@ -41,7 +42,7 @@
- #define BUILTIN_WORKTREE_PRUNE_USAGE \
- 	N_("git worktree prune [-n] [-v] [--expire <expire>]")
- #define BUILTIN_WORKTREE_REMOVE_USAGE \
--	N_("git worktree remove [-f] <worktree>")
-+	N_("git worktree remove [-f] [-n] [-q] [--delete-branch] <worktree>")
- #define BUILTIN_WORKTREE_REPAIR_USAGE \
- 	N_("git worktree repair [<path>...]")
- #define BUILTIN_WORKTREE_UNLOCK_USAGE \
-@@ -1427,11 +1428,16 @@ static int delete_git_work_tree(struct worktree *wt)
- static int remove_worktree(int ac, const char **av, const char *prefix,
- 			   struct repository *repo UNUSED)
+ #include "run-command.h"
+ #include "hook.h"
+ #include "sigchain.h"
+-#include "submodule.h"
+ #include "utf8.h"
+ #include "worktree.h"
+ #include "quote.h"
+@@ -1252,43 +1250,7 @@ static int unlock_worktree(int ac, const char **av, const char *prefix,
+ 
+ static void validate_no_submodules(const struct worktree *wt)
  {
--	int force = 0;
-+	int force = 0, dry_run = 0, quiet = 0, delete_branch = 0;
-+	unsigned int flags = DELETE_BRANCH_REMOVE_WORKTREES;
- 	struct option options[] = {
- 		OPT__FORCE(&force,
- 			 N_("force removal even if worktree is dirty or locked"),
- 			 PARSE_OPT_NOCOMPLETE),
-+		OPT__DRY_RUN(&dry_run, N_("do not remove, show only")),
-+		OPT__QUIET(&quiet, N_("suppress informational messages")),
-+		OPT_BOOL(0, "delete-branch", &delete_branch,
-+			 N_("also delete the branch checked out in the worktree")),
- 		OPT_END()
- 	};
- 	struct worktree **worktrees, *wt;
-@@ -1440,6 +1446,12 @@ static int remove_worktree(int ac, const char **av, const char *prefix,
- 	int ret = 0;
- 
- 	ac = parse_options(ac, av, prefix, options, git_worktree_remove_usage, 0);
-+	if (quiet)
-+		flags |= DELETE_BRANCH_QUIET;
-+	if (force)
-+		flags |= DELETE_BRANCH_FORCE_WORKTREES;
-+	if (dry_run)
-+		flags |= DELETE_BRANCH_DRY_RUN;
- 	if (ac != 1)
- 		usage_with_options(git_worktree_remove_usage, options);
- 
-@@ -1461,13 +1473,27 @@ static int remove_worktree(int ac, const char **av, const char *prefix,
- 		die(_("validation failed, cannot remove working tree: %s"),
- 		    errmsg.buf);
- 	strbuf_release(&errmsg);
-+	if (!force && file_exists(wt->path))
-+		check_clean_worktree(wt, av[0]);
-+
-+	if (delete_branch) {
-+		const char *branch;
-+
-+		if (!wt->head_ref ||
-+		    !skip_prefix(wt->head_ref, "refs/heads/", &branch))
-+			die(_("'%s' has no branch checked out"), av[0]);
-+		ret = delete_branches(1, &branch, FILTER_REFS_BRANCHES, flags,
-+				      NULL);
-+		goto out;
-+	}
-+	if (dry_run) {
-+		if (!quiet)
-+			printf(_("Would remove worktree '%s'.\n"), wt->path);
-+		goto out;
-+	}
- 
--	if (file_exists(wt->path)) {
--		if (!force)
--			check_clean_worktree(wt, av[0]);
+-	struct index_state istate = INDEX_STATE_INIT(the_repository);
+-	struct strbuf path = STRBUF_INIT;
+-	int i, found_submodules = 0;
+-	char *wt_gitdir;
 -
-+	if (file_exists(wt->path))
- 		ret |= delete_git_work_tree(wt);
+-	wt_gitdir = get_worktree_git_dir(wt);
+-
+-	if (is_directory(worktree_git_path(wt, "modules"))) {
+-		/*
+-		 * There could be false positives, e.g. the "modules"
+-		 * directory exists but is empty. But it's a rare case and
+-		 * this simpler check is probably good enough for now.
+-		 */
+-		found_submodules = 1;
+-	} else if (read_index_from(&istate, worktree_git_path(wt, "index"),
+-				   wt_gitdir) > 0) {
+-		for (i = 0; i < istate.cache_nr; i++) {
+-			struct cache_entry *ce = istate.cache[i];
+-			int err;
+-
+-			if (!S_ISGITLINK(ce->ce_mode))
+-				continue;
+-
+-			strbuf_reset(&path);
+-			strbuf_addf(&path, "%s/%s", wt->path, ce->name);
+-			if (!is_submodule_populated_gently(path.buf, &err))
+-				continue;
+-
+-			found_submodules = 1;
+-			break;
+-		}
 -	}
- 	/*
- 	 * continue on even if ret is non-zero, there's no going back
- 	 * from here.
-@@ -1475,6 +1501,7 @@ static int remove_worktree(int ac, const char **av, const char *prefix,
- 	ret |= delete_git_dir(wt->id);
- 	delete_worktrees_dir_if_empty();
+-	discard_index(&istate);
+-	strbuf_release(&path);
+-	free(wt_gitdir);
+-
+-	if (found_submodules)
++	if (worktree_has_submodules(wt))
+ 		die(_("working trees containing submodules cannot be moved or removed"));
+ }
  
-+out:
- 	free_worktrees(worktrees);
+@@ -1375,40 +1337,15 @@ static int move_worktree(int ac, const char **av, const char *prefix,
+ static void check_clean_worktree(struct worktree *wt,
+ 				 const char *original_path)
+ {
+-	struct child_process cp;
+-	char buf[1];
+-	int ret;
+-
+ 	/*
+ 	 * Until we sort this out, all submodules are "dirty" and
+ 	 * will abort this function.
+ 	 */
+ 	validate_no_submodules(wt);
+ 
+-	child_process_init(&cp);
+-	strvec_pushf(&cp.env, "%s=%s/.git",
+-		     GIT_DIR_ENVIRONMENT, wt->path);
+-	strvec_pushf(&cp.env, "%s=%s",
+-		     GIT_WORK_TREE_ENVIRONMENT, wt->path);
+-	strvec_pushl(&cp.args, "status",
+-		     "--porcelain", "--ignore-submodules=none",
+-		     NULL);
+-	cp.git_cmd = 1;
+-	cp.dir = wt->path;
+-	cp.out = -1;
+-	ret = start_command(&cp);
+-	if (ret)
+-		die_errno(_("failed to run 'git status' on '%s'"),
+-			  original_path);
+-	ret = xread(cp.out, buf, sizeof(buf));
+-	if (ret)
++	if (worktree_has_changes(wt))
+ 		die(_("'%s' contains modified or untracked files, use --force to delete it"),
+ 		    original_path);
+-	close(cp.out);
+-	ret = finish_command(&cp);
+-	if (ret)
+-		die_errno(_("failed to run 'git status' on '%s', code %d"),
+-			  original_path, ret);
+ }
+ 
+ static int delete_git_work_tree(struct worktree *wt)
+diff --git a/worktree.c b/worktree.c
+index 62b866c1a1..81dbe5f68f 100644
+--- a/worktree.c
++++ b/worktree.c
+@@ -5,10 +5,13 @@
+ #include "environment.h"
+ #include "gettext.h"
+ #include "path.h"
++#include "read-cache-ll.h"
+ #include "repository.h"
+ #include "refs.h"
++#include "run-command.h"
+ #include "setup.h"
+ #include "strbuf.h"
++#include "submodule.h"
+ #include "worktree.h"
+ #include "dir.h"
+ #include "wt-status.h"
+@@ -431,6 +434,74 @@ done:
  	return ret;
  }
-diff --git a/t/t2403-worktree-move.sh b/t/t2403-worktree-move.sh
-index 85793f9460..e7d667882c 100755
---- a/t/t2403-worktree-move.sh
-+++ b/t/t2403-worktree-move.sh
-@@ -246,6 +246,98 @@ test_expect_success 'not remove a repo with initialized submodule' '
- 	)
- '
  
-+test_expect_success 'remove --dry-run keeps the worktree' '
-+	git worktree add --detach dry-wt &&
-+	test_when_finished "git worktree remove --force dry-wt" &&
-+	dry_wt=$(git -C dry-wt rev-parse --show-toplevel) &&
++bool worktree_has_submodules(const struct worktree *wt)
++{
++	struct index_state istate = INDEX_STATE_INIT(wt->repo);
++	struct strbuf path = STRBUF_INIT;
++	bool found_submodules = false;
++	char *wt_gitdir;
 +
-+	git worktree remove --dry-run dry-wt >actual &&
-+	echo "Would remove worktree ${SQ}$dry_wt${SQ}." >expect &&
-+	test_cmp expect actual &&
-+	test_path_is_dir .git/worktrees/dry-wt &&
++	wt_gitdir = get_worktree_git_dir(wt);
 +
-+	echo work >dry-wt/untracked &&
-+	test_must_fail git worktree remove --dry-run dry-wt 2>err &&
-+	echo "fatal: ${SQ}dry-wt${SQ} contains modified or untracked files, use --force to delete it" >expect &&
-+	test_cmp expect err &&
-+	test_path_is_file dry-wt/untracked
-+'
++	if (is_directory(worktree_git_path(wt, "modules"))) {
++		/*
++		 * There could be false positives, e.g. the "modules"
++		 * directory exists but is empty. But it's a rare case and
++		 * this simpler check is probably good enough for now.
++		 */
++		found_submodules = true;
++	} else if (read_index_from(&istate, worktree_git_path(wt, "index"),
++				   wt_gitdir) > 0) {
++		for (unsigned int i = 0; i < istate.cache_nr; i++) {
++			struct cache_entry *ce = istate.cache[i];
++			int err;
 +
-+test_expect_success 'remove --delete-branch undoes add -b' '
-+	git worktree add -b pair pair-wt &&
-+	pair_wt=$(git -C pair-wt rev-parse --show-toplevel) &&
-+	pair=$(git rev-parse --short pair) &&
++			if (!S_ISGITLINK(ce->ce_mode))
++				continue;
 +
-+	git worktree remove --dry-run --delete-branch pair-wt >actual &&
-+	cat >expect <<-EOF &&
-+	Would remove worktree ${SQ}$pair_wt${SQ}.
-+	Would delete branch pair (was $pair).
-+	EOF
-+	test_cmp expect actual &&
-+	test_path_is_dir pair-wt &&
++			strbuf_reset(&path);
++			strbuf_addf(&path, "%s/%s", wt->path, ce->name);
++			if (!is_submodule_populated_gently(path.buf, &err))
++				continue;
 +
-+	git worktree remove --delete-branch pair-wt >actual &&
-+	cat >expect <<-EOF &&
-+	Removed worktree ${SQ}$pair_wt${SQ}.
-+	Deleted branch pair (was $pair).
-+	EOF
-+	test_cmp expect actual &&
-+	test_path_is_missing pair-wt &&
-+	test_must_fail git show-ref --verify refs/heads/pair
-+'
++			found_submodules = true;
++			break;
++		}
++	}
++	discard_index(&istate);
++	strbuf_release(&path);
++	free(wt_gitdir);
++	return found_submodules;
++}
 +
-+test_expect_success 'remove --delete-branch keeps an unmerged branch and its worktree' '
-+	git worktree add -b unmerged unmerged-wt &&
-+	test_when_finished "git worktree remove --force unmerged-wt && git branch -D unmerged" &&
-+	test_commit -C unmerged-wt --no-tag unmerged &&
++bool worktree_has_changes(const struct worktree *wt)
++{
++	struct child_process cp = CHILD_PROCESS_INIT;
++	char buf[1];
++	bool has_changes;
++	int ret;
 +
-+	test_must_fail git worktree remove --force --delete-branch unmerged-wt 2>err &&
-+	echo "error: the branch ${SQ}unmerged${SQ} is not fully merged" >expect &&
-+	test_cmp expect err &&
-+	test_path_is_dir unmerged-wt &&
-+	git show-ref --verify refs/heads/unmerged
-+'
++	strvec_pushf(&cp.env, "%s=%s/.git",
++		     GIT_DIR_ENVIRONMENT, wt->path);
++	strvec_pushf(&cp.env, "%s=%s",
++		     GIT_WORK_TREE_ENVIRONMENT, wt->path);
++	strvec_pushl(&cp.args, "status",
++		     "--porcelain", "--ignore-submodules=none",
++		     NULL);
++	cp.git_cmd = 1;
++	cp.dir = wt->path;
++	cp.out = -1;
++	if (start_command(&cp))
++		die_errno(_("failed to run 'git status' on '%s'"), wt->path);
++	has_changes = xread(cp.out, buf, sizeof(buf)) != 0;
++	close(cp.out);
++	ret = finish_command(&cp);
++	if (ret && !has_changes)
++		die_errno(_("failed to run 'git status' on '%s', code %d"),
++			  wt->path, ret);
++	return has_changes;
++}
 +
-+test_expect_success 'remove --delete-branch needs --force for an unclean worktree' '
-+	git worktree add -b unclean unclean-wt &&
-+	echo work >unclean-wt/untracked &&
-+	git worktree lock unclean-wt &&
+ void update_worktree_location(struct worktree *wt, const char *path_,
+ 			      int use_relative_paths)
+ {
+diff --git a/worktree.h b/worktree.h
+index fbb2757f5b..93a3d3c172 100644
+--- a/worktree.h
++++ b/worktree.h
+@@ -129,6 +129,17 @@ int validate_worktree(const struct worktree *wt,
+ 		      struct strbuf *errmsg,
+ 		      unsigned flags);
+ 
++/*
++ * Return true if the worktree has populated submodules.
++ */
++bool worktree_has_submodules(const struct worktree *wt);
 +
-+	test_must_fail git worktree remove --force --delete-branch unclean-wt &&
-+	git worktree unlock unclean-wt &&
-+	test_must_fail git worktree remove --delete-branch unclean-wt 2>err &&
-+	echo "fatal: ${SQ}unclean-wt${SQ} contains modified or untracked files, use --force to delete it" >expect &&
-+	test_cmp expect err &&
-+	git show-ref --verify refs/heads/unclean &&
++/*
++ * Return true if the worktree has modified or untracked files. Dies if
++ * "git status" cannot be run there.
++ */
++bool worktree_has_changes(const struct worktree *wt);
 +
-+	git worktree remove --quiet --force --delete-branch unclean-wt >actual &&
-+	test_must_be_empty actual &&
-+	test_path_is_missing unclean-wt &&
-+	test_must_fail git show-ref --verify refs/heads/unclean
-+'
-+
-+test_expect_success 'remove --delete-branch keeps a branch that is checked out twice' '
-+	git worktree add -b twice twice-wt &&
-+	git worktree add --force twice-wt2 twice &&
-+	test_when_finished "git worktree remove --delete-branch twice-wt" &&
-+	test_when_finished "git worktree remove twice-wt2" &&
-+
-+	test_must_fail git worktree remove --delete-branch twice-wt 2>err &&
-+	test_grep "cannot delete branch ${SQ}twice${SQ} used by worktree" err &&
-+	test_path_is_dir twice-wt &&
-+	test_path_is_dir twice-wt2 &&
-+	git show-ref --verify refs/heads/twice
-+'
-+
-+test_expect_success 'remove --delete-branch refuses a worktree without a branch' '
-+	git worktree add --detach detached-wt &&
-+	test_when_finished "git worktree remove detached-wt" &&
-+	test_must_fail git worktree remove --delete-branch detached-wt 2>err &&
-+	echo "fatal: ${SQ}detached-wt${SQ} has no branch checked out" >expect &&
-+	test_cmp expect err &&
-+	test_path_is_dir detached-wt
-+'
-+
- test_expect_success 'move worktree with absolute path to relative path' '
- 	test_config worktree.useRelativePaths false &&
- 	git worktree add ./absolute &&
+ /*
+  * Update worktrees/xxx/gitdir with the new path.
+  */
 -- 
 gitgitgadget
 
