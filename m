@@ -1,89 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798143464;
-	b=s+k7WDtwjBlPzdt9uZsqEXrh9zNsPha9vGJkueSYOWZ1WEbxrGWPQ5xl/w+gtONleyso
-	 nFuoNA3J/qFRZzzYch3vEXdYA+zF4mgm3y/OvPKMvFYbFXFBo4Rpm493wbzh2KcWrzRoY
-	 laMtqWgcI6TL4ptHRZJye+FmiCSsEDMnUIxYD+qO+Z93gNERrpKoYLE0TDNNKWh8yOVn1
-	 EelIMW47POXE5PFmxNK0mNo59V7JiKCGsN7EFfjcdzJedz1AU5hzl7/Q2dLrvf6H/y5UP
-	 rPDwEvFTu1oZgNZz1Hgw82vIZR8O82ZmISvHaIU8dBngah5BDyJiiH8FJ3xuIU6cIqw==
+	t=1798146860;
+	b=qiVw5F00/AmOKmFrdogmmk9MOwkXkawdtcK/Y78CDwwl7JaG4Gyrrp9vlpWDqN3l1K7e
+	 fBh4sC+xdafDyXGIa6uoUeVZz85gYZcSP0vAn7uVWd9YtYUWR3XBhVHonzoC+YgtGr07n
+	 lCOD0fDLn93InGLVFBRJDvZ45P/EMCcDEHymL7hz9dtnX4EpoxcTKFKP4Zo7HjUeWe7zn
+	 ZQZCuWESZRfUnHB3Wnj5Svg01Kya2QXiSwMm0bdEKIfnxBgp/AlhAS2CoNDGn3B7nsVlR
+	 sJ7WTaMBor7CGGkcSc/x141PyDnfjo5L6FDcwNvpNS2US70iKzDioiNjK/X+IaGB9bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798143464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=epyxRUi3ErusRrXG5ETOCIxOTHEgLsGEM0eavszYLco=;
-	b=srckCSMunrkwhGMpp1VmUnDWEd6tibw85fcZfTt2Cr6t40UsA5zl/nlgtx5Rkrdv4w1s
-	 WZHA7layD2NzwJ7TG8RuP4Xc/qvBJbNLWpbLvzavHrCao6WtccX4TB9fmT4mOd3lH2hpb
-	 gl1xKsZfRwMuZYT9mDJMajpkxLTAUwmCRb/wFVHP7EQ9+z9ZSX46sBBJ3eNQEgWcHlxS1
-	 rtqQY+LIQj9bEdnBE2WEzhZABOJPJTk7H69v/3MkRhRzPCuTiXojK+LHn9Ak3L84+DGT1
-	 Hmyp33b3S2nKkdEjrwlx9Fh3UjaNe+whCxWKFe+luhISirKH2tKxt71/aMhoCD6G1hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146860;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=5tWJUJG6SnYBuBZeZZq8cJ7glHx18gRawtEfzjWMsRI=;
+	b=bTfh2S3UJGeOJw/v873/znAWyi2b667jCl0knnV+TcCCiyx90etgUvqkJ0vEe0DaPiPn
+	 WwQq9JzRwO40B0VnwNPmbYPUQZg+iCuCuGFBVGB6LpSLEWXXW86LfvAjrZfzwlK1GOGPX
+	 Kz0YN8kFvCpBgVNZIY/AEDljQ2JgZu2axlM6jt2lrcPsxRvG7j3DEkhDdgSlEyntwCe9j
+	 6tyPidTJFWBarwv27l6fLyvuKui5PFNNMzMID5uz+lwu8X7LxqekuGOvjZ5eKd6lfJ/OP
+	 DcUKmoHELEWfw4B5eWj1qS7sBvYRCC8uphf5eCeGJrR2V4Njqwv85a9Duwi6fQOmB6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnAwWjnP;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UYRIg7LZ;
+	arc=none smtp.remote-ip=57.103.78.27
+Received: from outbound.st.icloud.com (st-2002e-snip4-4.eps.apple.com [57.103.78.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4713E606A31A
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 20:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4713E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029B9606A6A9
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 21:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029B9606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnAwWjnP
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so1085857b3a.2
-        for <git@vger.kernel.org>; Thu, 24 Dec 2026 12:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798143463; x=1798748263; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=epyxRUi3ErusRrXG5ETOCIxOTHEgLsGEM0eavszYLco=;
-        b=CnAwWjnPccbm09cGbcTvbeEeeDoO5Ei1N72RxEQkQbgSY8K5IPG9kYNPeuxgWrRD7u
-         59vaa8YMNRbOZAX/9S+9G61c82Rl8ThrXF/vW3ySSjc+AlkN+fNywjd6EHBkYDFV0/K4
-         /g2/n8OrMRkEqrB+NqIzKDiAvzHMe2yc59qtiMWBDoJjRrLc2m8Tl/kKWzkeUDf9X6f0
-         Ec68bjOlKvWflkmc04h7jogmewl9DscpYKTk22WeJPHAbUWwreJn5L+pNxuCMyK7Baf1
-         euU4gHDq6PozqN8vA+u4RhCbrW8mdXivVMTVXHPLX1cds42/O7VctcNYbjv0L6YgvrRW
-         Mm7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798143463; x=1798748263;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=epyxRUi3ErusRrXG5ETOCIxOTHEgLsGEM0eavszYLco=;
-        b=2G/OiXBJII9TGp2JnSaUokbkQrMfbkM9ANCa7XfxqwY0JFrQYTLRd5NCdXy1p+i/aM
-         K5BbFJ+y+0VHUHmZYz2tIcMo0kL8cA3hp2h5v/p9wge9Rd7VMvf5fpxz00xPlNXy1qS7
-         TNL1MkI1lOBhu9AJsO3SbTVY1nD6VIL0MccDnzy6ORzna18rM9UbPcT3djAs58J4h+xH
-         hEZIp6F4KM8M72mrBZVEfjRGQlCStn5/x6/K1tAiHpJByJ37j6AzOcRefGCLW2PrFlTz
-         Rey31QLeIb4ClLI3ppgw5NZUoqPCQ5KEBmFSJus1s0NwgyThiSxAoSfQMt14xEs7j5gE
-         NSkQ==
-X-Gm-Message-State: AB4q+uGXv0hPlI9azOewRm+0qDidQfhcanc9Ze7TapLdkNtPQPg1qWJE
-	oQUsun8MnORkTXtRCqPd4TppcDvzg2oYy5Pr1o+caiGa4jAWbEerVm1ntfcViRi49Q==
-X-Gm-Gg: AZFdTZfF/HoW2LrEnT4ion1Zq84bpMmyJI61WlsdkNJ4h3v3fSeG6wDYLbvm4QZCki7
-	CHxNcAE3P/IftLbsANBX64FJOFP0GhEDKg/JszDIzihUf5XRPutQPIp0ivJYt7rvLOLEeIw4t0i
-	O1JUD1MsnJh6CI0/K/jHxs4jy/wB3F9mpoPnl110YviHuE0D0zI7tqEOk2NTgw1t9RmxbvMrgo4
-	lrD/jt13zxQItcSm7tBqNs7hggqtRgWFuGXvyeL2xa3cz05sAh5sWhgHQc/JvFsR8oVQEmmjbxQ
-	LYnG4GfgKllXw/xMkxFOHYxaYBQPg4i3aD9a+38FNIFg2FnYkLN30KEelwGADbGag66ej7/eI4q
-	heS4bZyxUr4OIcCbTKnh4iWcstmwpM0H493JJhSOvUhl8hjK36ODXbZeKe2pzfxhwdJtpHyq0YI
-	CJDIhUl04xycAIRUAV4cgdAGq7YlcQ+MKxqjiMOXBucJlBDgOqGFWDIH9VTSol2NRrRSFuts1yy
-	QS7tnh0G9XAkW6il6Hf2tjCvJEmrbKNc43LuvuhT1T69+VYG50KmTBdHp7WaLZG4Wj0HS4XQntU
-	eIjhoihFqII6/ErPGANB5Zue1tmYa24DXqDc2Rs+BMAoA+cTBYS6kbuacn5+cGlGNFA3U0HtCOE
-	hNxAOX4bSyhIV9Q==
-X-Received: by 2002:a05:6a00:98d:b0:8f2:3e59:6fb6 with SMTP id d2e1a72fcca58-8f274db0378mr8597226b3a.20.1798143463370;
-        Thu, 24 Dec 2026 12:17:43 -0800 (PST)
-Received: from elmon ([2401:4900:8856:8223:a3ee:f220:5a91:25ac])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm13910559b3a.45.2026.12.24.12.17.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:17:43 -0800 (PST)
-From: Ashwani Kumar Kamal <ashwanikamal.im421@gmail.com>
-To: git@vger.kernel.org
-Cc: gitster@pobox.com,
-	Ashwani Kumar Kamal <ashwanikamal.im421@gmail.com>
-Subject: [GSoC PATCH] t1006: use resolved OID in %(rest) tests
-Date: Fri, 25 Dec 2026 01:47:10 +0530
-Message-ID: <20261224201710.40758-1-ashwanikamal.im421@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UYRIg7LZ
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPS id 04B5E18004D3;
+	Thu, 24 Dec 2026 21:14:17 +0000 (UTC)
+X-ICL-RepId: 01a2a9e7-9c02-7c21-99d4-067749826e20
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798146859; x=1829682859; bh=5tWJUJG6SnYBuBZeZZq8cJ7glHx18gRawtEfzjWMsRI=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=UYRIg7LZI8g/LwDllQBKTjcc5CLjAjIhPJI0RMloe/oH90/KJXa00taXel8zkLHqDwTSi5SPtQLsukwpbKH7deLHgWmOP1k4KSow96CIAgq578sjTa+1mFx08bPH/6VH++yJjSOq+7CrQqKFbJ1RP+Zzx3QHc2PjhztnrAKGBN1dmqUJPpnsXW4XytD3MDLUIP1E2U6kKdX0XQHqdeoH7Nkuiu3C05IeO00/MW8O5YjGSdvp4OREI1Sy4e+9s3NWNL7TrcgBfqISCinC6rMBhXXNzB+s1pcPrIPaw8AgQKJYnRt2oaIMbWj1+W9lm+evKa7mG449LSvD2teRdk+tmw==
+Received: from smtpclient.apple (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPSA id 328DB1800137;
+	Thu, 24 Dec 2026 21:14:17 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+From: Khalil Al b <kh_b11@icloud.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,49 +54,48 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (1.0)
+Date: Fri, 25 Dec 2026 00:14:04 +0300
+Subject: Re: [PATCH v2] doc: document gc.auto fallback for maintenance.auto
+Message-Id: <FAC092C6-ACD8-46B8-9F61-D4F13A2B2622@icloud.com>
+Cc: git@vger.kernel.org, gitster@pobox.com, ps@pks.im
+To: contrib-git@wolfgangfaust.com
+X-Mailer: iPhone Mail (24A446)
+X-Proofpoint-GUID: jLv4P8FPAE_ey9e90Ra9i0Zfi2BA5VhS
+X-Proofpoint-ORIG-GUID: jLv4P8FPAE_ey9e90Ra9i0Zfi2BA5VhS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX6huKPnjolqAl
+ YtiLul1s9woG120N7ocg6H8BfP4NH72XrPT6OyJyJBqSbOHHAwL74uRyC2t/7IY3myPXJ+XKE+h
+ FTAZDgtHB5r+TnLTVpFJgtcHPl85KF0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX+1hKoKJzCtDI
+ 9ZOXc9wCf6yvWwX2pHTDEhk8S9whtk4YL1hA79zYNxl3N1A7sAJSGqPEZyN+nevbK2HuUF3iy/W
+ DZ/9J4mcCVuMvythEhLNIMM2J1yrFh9kpJOpqfFowNtZDmesyg7QP4X5ST0n5r8Nt+GLySBoGza
+ EzvmCeefXlpe5dTwh+Dk+3/DceNE9nySWAGnVQXLM1BBlFQ86pBg5qbhM/NxZqrDefctmolrM2V
+ OzCiDg7V2ujvwCeATEui7nub9I6lxO3/RnhVAAxCIbBWt+w5LvopWWYmqvST2w7EWtettbgUN9C
+ arqyYP8Ec90mK/hGs+JPx8d4+JFZs9+U2qqeQx6mf2idySUBZuya1WHj9P2RKU=
+X-Authority-Info-Out: v=2.4 cv=W5CtxhWk c=1 sm=1 tr=0 ts=6b2d8b2a
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=Axe_tEkZjvMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=c8vfPlyRl1mTKFn8zNL0:22 a=swJqQDZ2nBgzo9bayqaB:22 a=HyzYxv5D6p1NO4_E8OwA:9
+ a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABPTGKX7Nt3FY9g7g7ZGlibwYJyTXJcSmuhrchx4eycNmb9of8lFt2smSwqAmfUJ
+ PLKZ9shwp3U0kmSYVh3EezWZmGKsgP1oHgJomzqwS6nqiHkQutFGckgz0tVBom/3eYHSB1
+ jLH7yI1ujMuLQ819VLJy6x6FTWstb1cu+KUlnEIvhgrAE/15XTRNkqz9B1W7V9zZkgJdTA
+ dAEaxV0ZnqYBYUSarExj6zWZqkVo5wKfF2RprWyKzAOK4rVy9t9Z8IlVkvvurdBdLPpI6U
+ nf4kQ11HJw9ga5oybLpClBvUjsOd538PNBJYASbjmNpsWYyl5BLDkTNA5VBpTT+9XIST61
+ 1Zwg0XuueNW9wvKYJ0hmJn9ovGqcu2kRGLjSlhuGw5xCAaqaIIYsHqEuc9iDZGVAIdVSz+
+ dyrgy+S38G+raG984S1ODlgVrmtFC2y6aoB0xoWevqerfPElr4jrnVvIcA0l3HhVyKLUKq
+ n9L3l+7UKsSidW0CvhIh34xtHZrJbBmE7IwzQh8XQ9pUVY75kOqdsSUA3Bcisw/eSmWA+h
+ wtxnHakChmOre48m9Wtv/5qwfgYA1qsoFwBWCj1enHS0wtg7jlvB1F5zLq5gO8y3aZeTiu
+ BnO7d+8mJm4v5Ni6Fv0EkMdiBpkzW4febmLb42uVmY08zGLIFjs/AX+2tZhIRGUXi4ZXUl
+ NT335NVFog28Fomz8bTA7FiL6FwTp+GC/LeAcY8WtZ7TBD0+UWtxzUDG4yjjI2LgbFXek1
+ +P88EstR1UKXfm1iVA9v7ipv3reHsbC+cgXSAiZ6qralT+7mfV1DaSPiw8o9MOza1o0R4w
+ 1xggARBKutQFaHrtwK9egAh312OUFi4uV3LY2dWcpAS+nr7+/G8NZdkGcDYYy327CjBjq8
+ UVsmBs9U+6sUuOH6n7YWtnm3p1NRkBnlwquWAlFw/aNCKA3Udme3slMlCamrbat6ghlCLp
+ 5gdG+Kx+QRB8/9tJA6Y531d3X7wOmS2f6/FkQK2IvXsTLYBzq1uUzN1d0c0ZFgqDzJr9V3
+ t+Sqi3fCv0Ch1PO8X36cEQUi24Eqi4+98UQf1pfrCilUyDg4Fki83qrJoLmXKfBY0ThdG+
+ GgMT91dpHcvEC1RigcvuFpuFud8wOqIKY/3PxLJdgy22/SDxO+g1+7gth+DgopXy//eFjv
+ bb+TM8Lk3MTLRm2iq387+eZY+Nh8+CWD5xP227z8Y/8WOy2eQ/lrnwFGDBNb378QofEIIh
+ 6ttCjaMj
 
-The '--batch-check with %(rest)' test in run_tests() feeds the raw
-object name to cat-file. Object names containing whitespace cannot be
-used with %(rest), because the input line is split at the first
-whitespace boundary. This forced the test to be marked as
-test_expect_failure for such object names.
-
-Use the resolved OID instead, which contains no whitespace, so the test
-exercises %(rest) for all objects. This removes the FIXME and avoids an
-expected-failure test.
-
-Signed-off-by: Ashwani Kumar Kamal <ashwanikamal.im421@gmail.com>
----
- t/t1006-cat-file.sh | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/t/t1006-cat-file.sh b/t/t1006-cat-file.sh
-index f2b24dd278..461bd79ce8 100755
---- a/t/t1006-cat-file.sh
-+++ b/t/t1006-cat-file.sh
-@@ -183,18 +183,9 @@ $content"
- 	test_cmp expect actual
-     '
- 
--    # FIXME: %(rest) is incompatible with object names that include whitespace,
--    # e.g. HEAD:path/to/a/file with spaces. Use the resolved OID as input to
--    # test this instead of the raw object name.
--    if echo "$object_name" | grep -q " "; then
--	test_rest=test_expect_failure
--    else
--	test_rest=test_expect_success
--    fi
--
--    $test_rest '--batch-check with %(rest)' '
-+    test_expect_success '--batch-check with %(rest)' '
- 	echo "$type this is some extra content" >expect &&
--	echo "$object_name    this is some extra content" |
-+	echo "$oid    this is some extra content" |
- 		git cat-file --batch-check="%(objecttype) %(rest)" >actual &&
- 	test_cmp expect actual
-     '
--- 
-2.98.0
-
+DQrigKvYo9mP2LHYs9mE2Kog2YXZhiDYp9mE2YAgaVBob25l4oCs
