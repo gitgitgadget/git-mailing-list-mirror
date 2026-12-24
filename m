@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798079175;
-	b=r+g8Orph5Pjt45OcyEq9dL9ADIZGt8ztVo2lr2dw8rSncwB3jbJjuSa72C08yosh9639
-	 FfMJw35EMMlQlWkQopTfBGCke28yVFkPHoXTs5KWlJirrNWvATamv87uF8P6Eqavx2Wv/
-	 f2veRF1JOo7EuoPWd3FGheU3GHCr8SO2P3qA2ZcUukByLkKkopSVki87rleUc3Sg2t2md
-	 h0orndtTtOXyYWGbplOGPQSF0cr3ICnwOuQ/9Kl8SBSadce9rkhbUpHaAhqY9aNNe4APQ
-	 zTGDl6eb2IxnGgLoRHakEo+8HXICyMSDpUMod4YANsVKftPK/RmOBPNqTopXFaSPk7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079175;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798083613;
+	b=dhtedhxkBWjWKzdPXXJTa63rYHacfJbdE8I7vAuJDm5aHuTbJwD/siecsR3qnEbrU+OY
+	 TLSWaWDuugZ735wjhB0TqXfUh8EZ9prNuDN7u/kIY/2bwLTMVKD0xMaSrl1uVjnCrOq94
+	 tvKUCSo4WZxkMSBvJic0JveTI0DMt7GOFCmS17MYq4lqw6wQouF8SN5AN1c6eMhc/sZ2n
+	 Zsuqt8SxUZkmSYlL83CTSfifQNFEcc4IBS0Ed17Eu+Swi8/OnUAahLzA+mn3K9HeSnii9
+	 Nv2eoaMXg7Sg+h2JpHcVncF45mDWvrtESoSUuNjPeV+Qcah8DjUdZQQaJU/D3SOKhcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083613;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gvUUW5ECdYII+/k6vyoQffHDdpKMsqX24YbCYXgZWR8=;
-	b=T80FgOivtPLXJiWypIRB3hNTdgWw9tETv8vG9DN5mMQjiCj4g8yau1yIMMsb0EJT5kAF
-	 ooOOaNr7y3PdGV68LHwA09rPkqAZqwugOnd9bnytXFIhyCWNeptbNj8Kxkn7HopGx9SNs
-	 uTSUxlyZYoOd4/hGXq19vhyVL83YRKRURReiNlXF/Ra30NiTY1XlFLB9ZAdfv10tosByE
-	 AvDb4b7hbFE1nDv0/QAtY13xpnoZXGz8xC2FEWipb2//rg38uwyK+UTo8rCpfA2uH9JZp
-	 m3DZSpXeJUqKkvYM/ZlDpztu1B/vSBzsP7JoKwL7p0eWEoYEkb/s7kAHfLSka0JoJEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9DSfRS2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=A2nnkhotz530F/qRNdtmg79SEw9Bb5MGzhKR1rsS69c=;
+	b=v0qBGUbq5r1A4a6ytZ28knSEIzjESRLr6Ol3fddEQW7gguWDWrbxvOZhAMAB2h52WuCd
+	 RDFrqBzEcKeqUjwx3B2HiF/3ReoTKl2uN7sRuGk2y3uOuS5v0YotnKDn7Q67/KYwX8/NJ
+	 lsXRhwla0IBR5pQU0CxwzIK/k4DDLHlxY2uYkTmehRBnNhSmriLmDOB2CUTwhENiIQDst
+	 ifB39Os/gkf8IiwktI6g2r+PyTQvGGkNQaKhr7FMCnuSe8KAI5rcMhMgx5uo5dBh6Poux
+	 hrJlIljYEcnPHGEcQR+3/c/r708M8tkD0ayPoqqaVZBAUI7YfNgu6YmDut+axeTbBWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kitware.com;
+	spf=pass smtp.mailfrom=kitware.com;
+	dkim=pass header.d=kitware.com header.i=@kitware.com header.a=rsa-sha256 header.s=google header.b=Zn0Zgdvi;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E3606A31A
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 02:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991E3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B8B606A31A
+	for <git@vger.kernel.org>; Thu, 24 Dec 2026 03:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kitware.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kitware.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9DSfRS2
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-560a9616537so7615101cf.3
-        for <git@vger.kernel.org>; Wed, 23 Dec 2026 18:26:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798079173; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MBoJaBqMskvL4OTZOTAJxyZZ2FMAomsNgG9ksbjGhr0tWS6Okkfxp0RaJDa9wJPb+E
-         XPnP2zsy7DX7MBpknS1dyRlFrIMAbjFNFiRnCnpw/kd3Lty13Dugp/4LEU+KNFZPM9Dm
-         3jNEoGR/+3HUCQYMxVqUI4FfVuKSmV0gjhcSD98K8eNX44dLt+6o9nnlDKREB64+N9hQ
-         OvhurRQ30LF22AVhbIGHf1mjq0Fkn9nXqzuDRxlzF4paEx7n2iO9vBT2kI2Hk2v0YcXJ
-         qjKpDgmAvrmFna0z9QHTwvvEMKPT7KBlDT3N4bzYEkF0LE8ZzSf09ImT2NEHUg+0oK2V
-         AGOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gvUUW5ECdYII+/k6vyoQffHDdpKMsqX24YbCYXgZWR8=;
-        fh=LDz8+MQNJGTxhFzPmyNsDep39mVx1aKE/MRvyRlnPTk=;
-        b=CVlCVBdkANhbgXA3ug4I9an/Js7pFTwhWQ7sugdfnh7GzNPR28Vtbw3PGXbP6Ib/2T
-         OpYHzR1HuDufRXe1rU1wSWTnSt5onYyWeYd0VoqsTq8HeI8a5rMUpvmJoRugJKCr+cGI
-         MAC0K2EUjWiZbesZ+B9knKkVWplPYOCdZDq4cPe+wWRPRgPQGh/KaKcTN2ZTVoazuwIa
-         Ty1Ze0X3XmSQNAb38RaDHKBp0Db/FbJyVxEGDZAZap997sM9VIMf7YhFFYKrq/B7/vju
-         s5ZSpPi2q2OwIzDYw3w3pUvaPnWBB7aThVjCuRcNUW/SwSbD603ruBJuuA6DXWRhsqeE
-         NkDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=kitware.com header.i=@kitware.com header.a=rsa-sha256 header.s=google header.b=Zn0Zgdvi
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-924848e9a9dso27555626d6.0
+        for <git@vger.kernel.org>; Wed, 23 Dec 2026 19:40:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798079173; x=1798683973; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gvUUW5ECdYII+/k6vyoQffHDdpKMsqX24YbCYXgZWR8=;
-        b=x9DSfRS2y0BJCbJONHVQ4YpWuUQVqkyaOMwb+xScKoxgFw8qyRQkkPCFH8aSxIteaU
-         SjgQK7k1f3rxmz+2TCLS2gc3ioDW9VeP8I2QqGAJ2cSxfKHl4B90KVpahP7sQqeSAEH0
-         7KV7darh17r9QOTIN//eET3EJ6Y2Pvyzx4/KljWcfv5kcqkNpatDn2dwRfliTqmYv7EF
-         E5vYMDpo+ri8RkbLtcZGVxbZ3B9aBHuFWQqdyhB9oydo5tpNojszTqoSHhXBth29JG3t
-         HlFEddLyhQTIFSJfISUUuZkDFURCw9Df9V/yKOpWqt3gjmDZ1yj3wpq/8AL3skMN09sO
-         PWew==
+        d=kitware.com; s=google; t=1798083612; x=1798688412; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=A2nnkhotz530F/qRNdtmg79SEw9Bb5MGzhKR1rsS69c=;
+        b=Zn0ZgdviczFTmaQyfi8zQvENUghE2tt01qR5ze6vUKkMQwZaAszCo5rUwYzbIJRNOR
+         nHRdF8aMCYAa3ew2L5VBcl4F8IvVAfNyiiCrr02bqEN1Cu2YS+gmWRuM3WP8LShtRx41
+         IlX+qT1q+wgvuCCiejciVnKlbj8iG0TGW23EY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798079173; x=1798683973;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798083612; x=1798688412;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gvUUW5ECdYII+/k6vyoQffHDdpKMsqX24YbCYXgZWR8=;
-        b=l5LR+gFx9AJnv/FCUKyXG2lg4yzS8ZkH3asL5uwYRGnIeqgmKGgSLYphlZH4GLLYWT
-         j9OWC7lz8I0xsTyVSKpqCJyu/uHMWMDAsICY33QSBYnd9J5z/5xzjCwKF0Ktrj7zGKl8
-         XvH+rtoA24+JO34/pUdcPAXZakjTAivSEE2HUqIavG+Ab1IfHuSrCCiYqfWhH2h8vq9X
-         bwKsx8ak5Aysrr7PkH3kegauazSUpq7+ibYVHH+nuJOLyfw9iwMLvRLLeWwUPvHRWIVM
-         bLMgDXTBtkLO3U1xriHP86kor5JGxebhxpu/NWebwOuAn9amWxoDXBK5SivHlARbgzH+
-         f6mw==
-X-Forwarded-Encrypted: i=1; AL+hErFEtmIIvH78EYl4pHPUPRA5TtVHrnRu7Z3rah5RaxCK4dH7DeRLxUUlgPbvXN9+k+/nWlI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa9D0OYKro7TpOAQ/ENWXQuPvx8xXXFYae64zztlBPb1omYkih
-	STQsoBpTTAvUnUDKKMMp2HpAA0nDGmSboFYxkczxqr+lh/YD1fm8ycmEBpqYsp6dRWPpZG/Nm85
-	3aIpeL84kx8A/1jGFPwz1KpupbcW5Teo=
-X-Gm-Gg: AZFdTZcGwAZiUFGJtp/vPRUqATv04TtVC0FMPCXCa1MAdlN9fwyDB+8Ps28hDWx+clY
-	xgJ3iaIbT1v+appeFZ/Dt5n7dsAgXhTiOHZisMC0ZUf/kpCMsoVeMLK+OB/ysOF61ZtgjvNv9HA
-	cZvI+WImot47FKeQmLQbap/XQuLbYre5pMEruOi8SLVBsoXVqz8bwdjbXWAlx7wNbAP0/o+5AnM
-	jNltjfLTQz6WQ4rx8Jurznd0iQXoBswnezIvjxZVk56HnE/3wxiwshvxmS0cIQZxSZkZZS+S4IK
-	xgB6xLahgNHg+dVELO9r6zwtbQfmTOxfia+5QmI3BrVLJmx/KVylH0uTTjN9qAYJpqpDGuvgyyy
-	SCTuwPzZ/Ej11Zbj3+sccoub4gm7fbVHRdUAa+m4KvevyebFR+wrV22+AckEezNSirAeKiIJJsw
-	j3KpxXMZn5fuL7aCmk09XQSLfvLhqT26iF5HW/ifvke7a5+Q==
-X-Received: by 2002:ac8:5f92:0:b0:560:a273:adc8 with SMTP id
- d75a77b69052e-560a273af3bmr63043241cf.34.1798079173660; Wed, 23 Dec 2026
- 18:26:13 -0800 (PST)
+        bh=A2nnkhotz530F/qRNdtmg79SEw9Bb5MGzhKR1rsS69c=;
+        b=TmKPLZ24buk3y1AvxbNmmFwzprmokeqxBLe77DwE+/Z+rRls7yvrDIsVIVOPhdHguB
+         W9zyW3tiZ6RQLwMEYYLlPDlN17lVijAC2xUAfGC1WOnaZudgjV/c/BErrP0C8p2KQMx5
+         H0KXa8kxwDc29YfGH9CsncFdCuPontGdVXxUUgzDSSMjxCRDw+dra2JM7Rlcijozk8Zw
+         ufPopkxuwiNsGJJs1PoBtVFmYY3atg/MjvtO6+LXPwXySHD65x96GrNpovreqC5bstC3
+         IdhFH1eZvDdKEQpUc//6ARFK106Ycnes2nFX1ow9Z1d0hC1j7SbosXhw1NDlUwObHn5j
+         vT4w==
+X-Forwarded-Encrypted: i=1; AL+hErHl/3tOcDeKBPC8V1ZdJcRUwwtWXrHXnEb0G+VAYyzGV+cbho06DconHZoUmvojpK5bxoQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSrm9Wn6ARKpBxHtj2y7o0O9Z32uFoV9DTVLuThDB7wsd1gJPD
+	ECNX7waVv+fsukHBYCsEYXJRptoEhn1CW6xEZ0lvKWL8/UJwiLltmlvK955sEbYyFg==
+X-Gm-Gg: AZFdTZeJXfu8uz7RPabk0QuMhrIQPOdlZDVwahSf8On9EOpB5wsaGgY0nfSdPkumJK6
+	J7CT5C2XYtMYEu3AX9fVy+OzX1k3P2C/R92CkxyFDRnY3N6ZmSuUrofzsgZDYGo2ggiGI9g+Lnq
+	6be3qLHFxmUTko+mUtD6MCCRAqi4QSYyXpwKknvlhlMr7d8rncT8vltnrHaJZBzr50+gOY6PLKs
+	NsYY4yj2Kfd3z4WcdRUBi17cJnEnuDjNPQyF5T9daiJGXrbYWOrCPKDCDJPmI6fu8mTdeqYGP0Y
+	QVVvyL5IxXqsWpEkN9QZQ6mkXbybsb7koMgyJ7xJezjz/i21DvE2IZFZ0i3b3zjOjbvyD1bGZi+
+	wOKuszbeSxOTXiiaROqmNdOnJCbhnzrnKo+AD/4DuMn9oQeaHkAzfXEAPuQIf7ezuf99D0hkB74
+	Z1/qybJfFkRhs4gZTNhno1n0tZ8IRsKusSFecyofYsjjLeXukY9pYJ5Vi22JwqlFWvJeSdxhFlj
+	P82XIp+5wxqwqz9Lv30p+HGCGzu8ElaZXyqkAKyqNs7o1m8H05FLA5I0u3NhSEcVaSQsdV9Cx4c
+	QJjvaEbv691dMAZpzVqmCOwRHcoa1IpN7NCNLiA=
+X-Received: by 2002:a05:6214:1944:b0:926:4f71:9094 with SMTP id 6a1803df08f44-9264f719208mr98587196d6.13.1798083612170;
+        Wed, 23 Dec 2026 19:40:12 -0800 (PST)
+Received: from localhost ([2603:7083:85f0:25f0::1bb2])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm50645966d6.31.2026.12.23.19.40.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 19:40:11 -0800 (PST)
+Date: Wed, 23 Dec 2026 22:40:04 -0500
+From: Ben Boeckel <ben.boeckel@kitware.com>
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Kristofer Karlsson <krka@spotify.com>, git@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH] describe: count the distance correctly when commit dates
+ are skewed
+Message-ID: <ayyUFK6f5aEngRnG@rotor.lan>
+References: <20261031065525.19883-2-torvalds@kernel.org>
+ <auiGP4XhObUzC9vD@pks.im>
+ <CAHk-=wijLfduoJyOM+AW6FS6c02cuEFRAuQWLE+uf7SGhj8jXA@mail.gmail.com>
+ <aumKXUS7_x0i7ZU1@pks.im>
+ <xmqq5wyd4epv.fsf@gitster.g>
+ <xmqqo6awzgk2.fsf@gitster.g>
+ <CAL71e4MwD+OgY156_3NvO8rSeR-_PyXTfKRSj2KR-3BteBXCOg@mail.gmail.com>
+ <xmqqtsk4k6mr.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,53 +102,47 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2386.git.1797913158736.gitgitgadget@gmail.com>
- <xmqqh5g4sz1w.fsf@gitster.g> <08658fb8-6d51-4c87-8296-1351dc7861d2@nyanhelsing.io>
- <CAF5D8-vktWt-KXQu7NqY+ANPQ+atdDE_5JkkN4C6wJVTe3a05w@mail.gmail.com>
-In-Reply-To: <CAF5D8-vktWt-KXQu7NqY+ANPQ+atdDE_5JkkN4C6wJVTe3a05w@mail.gmail.com>
-From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
-Date: Thu, 24 Dec 2026 11:26:02 +0900
-X-Gm-Features: Aa3M54r0_D4BfkcyFCXIgJzXa_fdp6099bfba5PujsXAdzDbA3wJ0B2Ur-jKTaQ
-Message-ID: <CAF5D8-u5mCv-atJtqJ4fJoe_CfDwuOUwoNL4dLR2ukvR6odxmQ@mail.gmail.com>
-Subject: Re: [PATCH] submodule: respect worktree config when updating core.worktree
-To: Nyan Helsing <me@nyanhelsing.io>
-Cc: Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org, Haihua Yang <yanghh@gmail.com>, 
-	Adrian Ratiu <adrian.ratiu@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <xmqqtsk4k6mr.fsf@gitster.g>
+User-Agent: Mutt/2.4.3+94 (92af99c1) (2026-12-18)
 
-On Thu, Dec 24, 2026 at 11:17=E2=80=AFAM Yoichi NAKAYAMA
-<yoichi.nakayama@gmail.com> wrote:
-> On Wed, Dec 23, 2026 at 11:20=E2=80=AFPM Nyan Helsing <me@nyanhelsing.io>=
- wrote:
-> >  > or are they pretty much independent issues that mixing them
-> >  > together is a bad idea?
+On Wed, Dec 23, 2026 at 12:39:24 +0900, Junio C Hamano wrote:
+> Kristofer Karlsson <krka@spotify.com> writes:
+> 
+> > I think this is a bug -- we can't have a git option here...
 > >
-> > I think a single topic makes sense, with this fix as its own patch.
-> > Yoichi's series handles worktree-specific submodule settings in the
-> > superproject, while this patch fixes core.worktree in the submodule
-> > repository itself.
+> >>   test_expect_${outcome} "describe $describe_opts" '
+> >> + $env_override \
+> >>   git ${indir:+ -C "$indir"} describe $describe_opts >raw &&
 > >
-> > I tested the patch on top of yn/submodule-worktree-config (bbf99fea66).
-> > The code change applied cleanly and I only needed to reposition the
-> > regression test. The regression still occurs with Yoichi's series
-> > alone.
->
-> Nyan's patch concerns `extensions.worktreeConfig` within a submodule
-> (a repository located under `modules/`), whereas my patch concerns
-> `extensions.worktreeConfig` within the superproject. Since Git handles
-> submodule configurations and superproject configurations independently,
-> I believe it is appropriate to treat these as separate patch series.
+> > ... because then this expands to "-c core.commitGraph=false git",
+> > which fails with "-c: not found", so describe is never actually
+> > run.
+> > ...
+> > the same as one that gives the wrong answer.  I am experimenting
+> > with some type of way to improve that, will send as a separate
+> > topic if I get anywhere.
+> 
+> Did anything happen since this exchange?
 
-Just to clarify my reasoning, although both patches address
-worktree-specific configuration in the context of submodules, they
-modify different repositories and different sets of configuration.
+I made a related patch for this issue:
 
-Nyan's patch handles configuration in the submodule repository
-itself, while my series handles submodule configuration in the
-superproject. I think this distinction makes it reasonable to keep
-them as separate patch series.
+    https://lore.kernel.org/git/cover.1797912638.git.ben.boeckel@kitware.com/T/#u
+
+It works for v1 and v2 commit graphs (I suspect this patch under
+consideration fails with v1, but have not tested it; the patch series
+contains test cases for such).
+
+While kicking a `--keep-committers` bot to the curb is fine, if there
+are a series of rapid merges (as there are with our bot which does
+backport-merging and then `-s ours` "syncup" merges from older into
+newer branches), the dates can be within the 1-second resolution Git
+stores. See the rest of the patchset's thread for history (first
+reported in Aug 2023).
+
+I can adapt it to handle `--exact` and `--no-exact` if desired.
 
 Thanks,
---=20
-Yoichi NAKAYAMA
+
+--Ben
