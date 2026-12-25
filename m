@@ -1,122 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174884;
-	b=PtoqF9NtJ4uRDSZaqbRT9Ap9xBh0iK0mKJMVrj6RT4lwdqWarGpCnze007dFRfOxS4ru
-	 P3IBuyHlwyrnKAUvYb3UloE0CzHIOKSNE61zs4QEDCzxLUh6q9dMpNExq/xdsHMgJZo1L
-	 gGeTZFgb/YZe+cH28rRhQWvShr+d3vd2yvtp+5ZZJEil82aAfcy+zOYobu1mq1yxt9tdy
-	 udPRGYEIKWa9uo4Gw+DzElQsxWAhw5OOlPQfhUXrC8dFZTw0ifepWvWQKXnOM5w5eklBL
-	 VnBegjXnQBKW1nCXmkWNb3feg4CXOBTUZM8+W6vT/XmMUPeASU0xbUepfrP0QHDXLxg==
+	t=1798178194;
+	b=jyzQy040BXC9bpPUpZcezTwdpEdRmr2aPr52WKBn7qaMj+HzeR9QUn59Y4STiHDInUFT
+	 I8yvCpnFukbWS7i+WM3xFgE2++KkAJQcyFA1Vl0gij5KWAvOh8OBVStJai63PZyMzRCSK
+	 aHiKLc8MTcVKtPK1gga40SStThs4cmdCYemEFGER2v63aceC8DiHq1U9+8wiE1TYLZGIl
+	 7Ke4f/kH8PTXa6ukJ9H4PY+Cdz7bjisW/c/DphNH3kcLMX6z9t6aGKuf02r/gwBKsN/u1
+	 4X3IkgZACROJvB1tCTLQwWTn/PMosCvMDwHm62hBncdXaRr3hbJ8J9FCbYpgd8Rl1pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174884;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=5Uc1iGH/xxqBNp7de4dWNZGO0+G3TznnCjtldo4XzFE=;
-	b=Ojp4gh+OTSw4aOgIcOS9HuUTTNYEVUel27+ps4nK5RsB7IHl67fyAnoOhKwkopuSWoVR
-	 uFmdanL/mAWw/NN4iBVigWBfgYgdemZ+4QcHC+XIuhjcJKG9yZvt6DMcj+b66tyocIVpz
-	 ZIhGpRHRx9coJ/tXGLC+wPDuTBb8qjWoAu7/qhQ/8dmI/mo/DenhgHystwMOl1JAmrjpq
-	 Fbt0nXmBSPX5NWQ61nbUsJAYx4R6QrppAKxlmPR4HVdBX7Sg1gHG2IEVpmaoPwbPbLswg
-	 tiK57GLlyC6THcxWosfwbpu5LiPzPoe8QVFwS+TDjAH2n1vpsxrNLV8hnGtRlEEgLEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
+	 References:From:Date:Subject:Fcc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=OKdaDzLHIP3ZHU0Qhrv5AzaN1xeG16fiP8Do9rP06V0=;
+	b=fCjs14k6NDg1rBpHKyJyHl0R83R7SwRpdZWCkkkjCVgxviWnmK7NbL9y6d+z0fDbvtY2
+	 LwgolVlHN4XwWpmAq5abUrLYDpg72wurp3RuWWrXf9jdKrD0CvEYGq3L/dD75MOdENXDS
+	 Fpw/CyuwdGjYWATgKSd7TmhWcx4AZhF7ANlOmVAjZw+XDXobdE4XtBl6yMGwP/CUf73B4
+	 SOGCdbCav2Ovsb8bxf35XuNW08IP1R09wW3e5hV+AhQ/M2fs71VGCW8hbMTDmBKk7q885
+	 nBrPV5AxHpuYfqYkdEx/fL5X3Sa+lRTMuhvhRVToCzrhVQrOCyxLZqVyoX+XbC+iGYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="Zz/ycYLe";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bjd5PMSG;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldHzUPfm;
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F09D606A31A
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 05:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F09D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35311606A31A
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 05:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35311606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Zz/ycYLe;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bjd5PMSG
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 6E0DC1D000FB
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 00:01:23 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-03.internal (MEProxy); Fri, 25 Dec 2026 00:01:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798174883; x=1798261283; bh=5Uc1iGH/xx
-	qBNp7de4dWNZGO0+G3TznnCjtldo4XzFE=; b=Zz/ycYLeCe/qtsI5SueDiDlWyC
-	GnbpuACugAFcFYL14hMaWTNYbvwwxmcmtagIbAK4+ZxCsf30UUd93t2/s5Au+iFI
-	JRHHwPndiLFeJFwShaXnyV3XOyKEGN9Vh+Wg9tgTt7i1afb9tk34+t+9m7HdPRj4
-	SyMOFQyTqJErMq/u6Sp7fKjDHSJ5yIJDKtJA6FmcHfNBSVlz3vpQCjUGVjKujOLu
-	75j0cWnMcDTjoG1RfGbRqW9OjID8wHdAEzrYceUuh2fdu48X9jNLKPZeMxGKvBly
-	1QQ+z8soM+RI5O7OUUqR8dGVNNIp5ZL2T0m6MXQxZCbAnfg9SiC+HbVsoTNA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798174883; x=1798261283; bh=5Uc1iGH/xxqBNp7de4dWNZGO0+G3TznnCjt
-	ldo4XzFE=; b=bjd5PMSGWSBagiIs3/0TdYIbUOMjWGK2o6hCj+yX/8yUqmyAw/V
-	Z9+oiyjE9OFBT7aszK8g4AhlTOl6tqY5T6J4Lbq6y9bMo3l4WmYeRlvEZeGEcOGD
-	/grBVAA+3NLxgPRorYjyW7VTFDkfatquvSNw1aYKMAOOmUj8Dwtvw2IxYfZZaL8H
-	Z/kYUw0rCEtG7TH+rWC8rnS7CAOAmypjn/i0UgCpKJIohRgtbqRYIJsYSZOpRURv
-	wUIdB3/BYGBv2lD6FiQzv6UaDem5TcMic5Ia8UpGlcb9IjimTT2EkOZYEF5jGa6+
-	v5n9NDXaW6CXHxQjo+Te+NzifloXCYLO7Bw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798174883; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:VRufMn9FVnqxJ+UsY9u0cgGVhQ/XYB8CXyxSWf0ArAQzFl/
-	KWiZ48XEoQQBHpcDqsMO2Y7dvJigKrsFzspq/8Wh8A3YqRk5C5fqY8b178j95s9Y
-	cC5m12BMUJK6Hsqx+QG7UAJBTc7xGJO7n6ckt+PfCiOA5Nj1Wphrl+VleJyjTF9Z
-	hsTDxnVjqZq/YlfOH7RjSK06RlYDm/b0bpLlBa3AmftpMgx0qrMOnFOLOzzRRVZL
-	55qamq52nExHjT9TTKqc/ScgEJ6q7Ly8TBTwsLEjJpAnWBKwgcH9ODnE3Xdwv1R9
-	0MvgcAS4HKkHRtI4g/ztr/lInUANoa8xrOFHhmg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:OBMRirVEFGWF33GF7GtBNfB+cFKylQ4jCZT1PgmfLbw=:5MbX4HB8weRjCx4mCgz36GII6q/fadPo7HJ2duaytGM=;
-X-ME-Sender: <xms:o_gta3To24yzeO9FfNk8uvm8Hqa2O0qbjNjyLbX4BgaHjbbp54cPwA>
-    <xme:o_gta_zxmNK4jc3bqIAb7OlfFccixGDZAcweHlZYIKqRCc662vwn_NrbNlS2fBYWS
-    qAGiEGogCQMSnTvU9rfFDx3nID3-cySMwSyadcoa33c0ZCMYAGwbqs>
-X-ME-Received: <xmr:o_gtax1-wR5d66qDPNGcM7z2b8vY6jcpKYKRgCLSa_VrCcLNnnAUxV7NniJZISrm6CO7KQ2sMMH85qsFBaioIj8vk700c5uMiA>
-X-ME-Proxy-Cause: dmFkZTEQGtbkrp1icCMVsw+P6LOB4VYVr8Kgsz5rz8Si9bK4JoRJVXIwQfL0FPU01PSmre
-    l3e9OVG9/X5v4nzSguOdVfCF4qgUY0HHBkx01BPctCicvzGA/kxUlFLaf8GVJSihuHKX63
-    KqAnV+FloFJeva3yjySA/GX0QFX6UYcyzS/Q3pT8o7n4nIFzwL1LHZKyvTJCAYfZ9+ZqqD
-    i3P6kbVQiv8jEVOX4jlCGC8Pth00B284P7vaoMbJMYnJfsm3fDAQzUUhxSYuLmAW8xYDIj
-    cId0DsmuM0GeCMb/XKp1/n6PPcprfqx3KC6/iiX6ciWu1kBP/AfEoFVh1SM1HTZHSSmHR1
-    TmtrK7PnCzwbFdul/DlD++txpOq9COUogEknKGKnBSFqrbqDwzF/Gm3Ep58yq3boCThRlM
-    LNmKVS2cbBDKtfNFXRyVr1UyaKl0/GsbBR7l6Xc7wPeAn5tiqmhZkmfyRx7or+FiaZFvE7
-    DOtyhUTwlHflpaNaHv3DXYToA4FZGYcPORydoupsHBYQyMC3OVPJ6yxZvnvXgD7bOdlEEi
-    SA3t6oVRgod2KEH7kljpgQShqtb9tmixz8mNqoK+LvbMFMlQdkPcpvZrTFyzgnEKu6gXuI
-    khCOOGZv2tVXfx5hYgJt3jHM1lY6ZrXsNq2SwoM1WLchvs06lKxU3RjsY5eQ
-X-ME-Proxy: <xmx:o_gta17OjDFGreFgHsxq4wTTDJIepb3X-blZQ3FKMkeTjURzbPWTSw>
-    <xmx:o_gta8WHRQrw0qjed7pwHiXbrQz9h3x88jxG5z1bNxTcjp6SBvuPuw>
-    <xmx:o_gta8AayCXO94kOZHqclIZCvqBvuLtca58ssMkFXfTaPGaAByUncQ>
-    <xmx:o_gtaz73Jo_o2yiF-56M8BBLjKxo1J_Ps0ZVY2-UFtr8q3bmDnQxng>
-    <xmx:o_gta5WKp4BgPoNJqv-FVuMtfEZnALVIGstRpzFMT7r5Cm6tdZjE_Mj4>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 00:01:22 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: git@vger.kernel.org,  Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Subject: Re: [PATCH v2 0/6] object-file: move logic related to the loose
- backend
-In-Reply-To: <ax-x0AkqaGf3QXyk@pks.im> (Patrick Steinhardt's message of "Mon,
-	14 Dec 2026 10:07:28 +0100")
-References: <20261102-pks-odb-loose-cleanups-v1-0-fbbc86c29693@pks.im>
-	<20261207-pks-odb-loose-cleanups-v2-0-7783957b8d65@pks.im>
-	<xmqqmrq8iv23.fsf@gitster.g> <ax-x0AkqaGf3QXyk@pks.im>
-Date: Fri, 25 Dec 2026 14:01:21 +0900
-Message-ID: <xmqqecb62btq.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldHzUPfm
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-866668b9765so1552446a34.3
+        for <git@vger.kernel.org>; Thu, 24 Dec 2026 21:56:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798178193; x=1798782993; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OKdaDzLHIP3ZHU0Qhrv5AzaN1xeG16fiP8Do9rP06V0=;
+        b=ldHzUPfmeEgZWIss6Q7qtwR0MoS/d2NlWnze/opampJ6nJggopeFRQwLnYZGdI6JwQ
+         Om7ZDw7Tn7VoQUDKY8Bk9Rz9iAB2yMnsClTz90tVsZpfqJgFeLloGQLQTt2PRVlJZfBe
+         qyi5E963LfIttSlOeD775UvXAhpp0FcGcXPmSnPrfRtVhmApZZpIDjRZc2PE8qX2RG2i
+         1z7bAX7ugJ+9FQFAs/5Fntd8bJU+FoM1bUxIEMZKgQSnYSmNg01VL3OmWsm03LYgrmJM
+         4mBtKo9fYFWPhd+vuJL694fb7Mp8OJLaUT5tghbF1DdFP84bGIuU5Yu54srK8U0b8bTj
+         YszA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798178193; x=1798782993;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OKdaDzLHIP3ZHU0Qhrv5AzaN1xeG16fiP8Do9rP06V0=;
+        b=LYkfvojTdPX+jYF7O0nKSsj9Nr8Eo8LIEjZNidHKvmY2np/vcSmUadHOZ1KZugjp2n
+         yGd5q5xcR4bWsOn+hoJdEgjFZ65VSFvhdPOCPMq9nj5aNiubHea+TddsGnAYo9y0ELX8
+         eDD5EGK5E4ly+9Ft7dAU4eNAaRiKp4hcewkpsp1XITdx9xn6hVRla3GH8DgSmXVKi1Pd
+         UFlnQc/xfa/WLCZ0mNKrB2LwIeZnrIWnefmVp4QdNX3NnKw4ps7pXaRYPAAmL4HpsYG5
+         ODFyWPa00vQifQyx1WDat8ARUaB3L6SblG4toYn8Bty1dSjYLHLJfBMTuhQSMwQPlfT6
+         5ocA==
+X-Gm-Message-State: AB4q+uEqrH/Kl5c7oQUEA/EQLc3eh6yGmvbUL2DhooxYskspStl5m2+J
+	Oq6waOCGImOTXLLORO2uvaWuqt2WCkTvXInRtggg/NZoE2v3uvTW9m+uI2XjzA==
+X-Gm-Gg: AZFdTZet8lxAKylG6AGCrztdPU7HKjCIfHr4FX7WExLsSyYb9GXSA88BqCCEC2QtF7+
+	vaNNq7NgyNDI6TzrbASXvfUu1XbpQ7V1Hq7n5Efz1i1lNHEFdx2dDjGevMRnO5Mv0ogDrI7WCcN
+	hENxc1l7IDXZZXWrWCZAiCXLVVe6S8MBBtl4RhiiK5+DAW0U31QhoQAFURmKU7VPjrQhniEcNKo
+	VWBiqmEEGewbLilf3lUK4xPj7svxOTXr3mEmT4+ehGCV8LM5DCgXoITg/cVN3zjWt35ATm1US3w
+	TK7D7bc67X3mP/xifHlM/W+73h8UiPclEkNeMO5OoZBvy/r2G4z+DO24rF4M8XaG0CYUOg18bEP
+	Gx9f5/YGKeRxfQ4/CHYQZ9LeyAhj1FNEPWAaRYz0YJ/SfxcbX04v5VlN5ftZLjeHuoReTOtD0y6
+	6cb2u9uxoe4BKCfieR+vAKyluBuHVDB2GKAJBGymx0j4AfSN9rvPC/X1kl+76iZpbwbVkOaohQA
+	caedGsaCamhMwNB+Lj8gUhzvyBMq/j1kC235/tXJbKROJUeRnGug8h+0XV/tinqVKpZX3WnfvFg
+	31qRgZtMgk7sqB4gnIQyA+S0doA/zyGQ3f6ggcTui5glSNrSlgs=
+X-Received: by 2002:a4a:ee06:0:b0:728:559:c802 with SMTP id 006d021491bc7-73ac40fac10mr7831811eaf.29.1798178192980;
+        Thu, 24 Dec 2026 21:56:32 -0800 (PST)
+Received: from [127.0.0.1] ([9.234.23.69])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665a34eb0csm16610694a34.11.2026.12.24.21.56.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 21:56:31 -0800 (PST)
+Message-Id: <pull.2384.v2.git.1798178190192.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2384.git.1797865631248.gitgitgadget@gmail.com>
+References: <pull.2384.git.1797865631248.gitgitgadget@gmail.com>
+From: "Aaron Fareed via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 25 Dec 2026 05:56:30 +0000
+Subject: [PATCH v2] MyFirstContribution: fix check-docs errors
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -126,23 +96,111 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+To: git@vger.kernel.org
+Cc: Aaron Fareed <aaron.fareed@gmail.com>,
+    Aaron Fareed <aaron.fareed@gmail.com>
 
-Patrick Steinhardt <ps@pks.im> writes:
+From: Aaron Fareed <aaron.fareed@gmail.com>
 
->> I think I resolved them correctly.  A tip for those who try to recreate
->> the merge at home is
->
-> I'll keep the base as-is for now in that case, but let me know in case
-> you want me to rebase this series. Thanks!
+Following the "Adding Documentation" section verbatim causes
+'make check-docs' to fail.
 
-I think this interacts with ep/loose-object-size-checks and
-bc/restrict-hex-to-lowercase now, and they probably can graduate before
-this gets merged to 'next', so let me mark the topic as 'On hold' at
-least until the former gets merged to 'next', at which point you may
-want a new iteration that is based on the then-current 'master' with
-'ep/loose-object-size-checks' mergeed in.  I am not sure how ready the
-'object names use [a-f] not [A-F]' topic is.
+'Documentation/lint-manpages.sh' requires every built-in command
+to appear in 'command-list.txt', causing 'make check-docs' to fail
+with 'no link: git-psuh' until the reader updates 'command-list.txt'
+in the following section. Register 'git-psuh.adoc' : 1, in
+'Documentation/meson.build' so 'lint-docs-meson' passes.
 
-Thanks.
+Signed-off-by: Aaron Fareed <aaron.fareed@gmail.com>
+---
+    MyFirstContribution: fix check-docs errors
+    
+    dropping the 'OUTPUT -> EXAMPLES' change and updating the 'NOTE' and
+    commit message for 'Documentation/meson.build'. Also changing the
+    quotations from Markdown to plaintext by using single quotations (' ')
+    as per guidelines.
 
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2384%2Faaron-fareed%2Ffix-myfirstcontribution-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2384/aaron-fareed/fix-myfirstcontribution-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2384
+
+Range-diff vs v1:
+
+ 1:  bd8e5a4852 ! 1:  506ee8cfb3 MyFirstContribution: fix check-docs errors
+     @@ Commit message
+          MyFirstContribution: fix check-docs errors
+      
+          Following the "Adding Documentation" section verbatim causes
+     -    `make check-docs` to fail in two ways:
+     +    'make check-docs' to fail.
+      
+     -    1. The boilerplate manpage template uses an `OUTPUT` section header,
+     -       which is rejected by `Documentation/lint-man-section-order.perl`.
+     -       Replace `OUTPUT` with the standard `EXAMPLES` section.
+     -
+     -    2. `Documentation/lint-manpages.sh` requires every built-in command
+     -       to appear in `command-list.txt`, causing `make check-docs` to fail
+     -       with `no link: git-psuh` until the reader updates `command-list.txt`
+     -       in the following section. Add a note explaining this so readers are
+     -       not confused by the expected failure.
+     +    'Documentation/lint-manpages.sh' requires every built-in command
+     +    to appear in 'command-list.txt', causing 'make check-docs' to fail
+     +    with 'no link: git-psuh' until the reader updates 'command-list.txt'
+     +    in the following section. Register 'git-psuh.adoc' : 1, in
+     +    'Documentation/meson.build' so 'lint-docs-meson' passes.
+      
+          Signed-off-by: Aaron Fareed <aaron.fareed@gmail.com>
+      
+       ## Documentation/MyFirstContribution.adoc ##
+     -@@ Documentation/MyFirstContribution.adoc: OPTIONS[[OPTIONS]]
+     - ------------------
+     - ...
+     - 
+     --OUTPUT
+     --------
+     -+EXAMPLES
+     -+--------
+     - ...
+     - 
+     - GIT
+      @@ Documentation/MyFirstContribution.adoc: You can also check that the documentation coverage is good (that is, the project
+       sees that your command has been implemented as well as documented) by running
+       `make check-docs` from the top-level.
+       
+     -+NOTE: `make check-docs` also checks that the command is listed in
+     -+`command-list.txt`, so it will report `no link: git-psuh` until you
+     -+add `git-psuh` to `command-list.txt` in the next section.
+     ++NOTE: Open `command-list.txt` and add `git-psuh` alphabetically above
+     ++`git-pull` with `mainporcelain` and `info` attributes so it appears in `git help git`
+     ++and `git help -a` and clears the `no link: git-psuh` check. After doing so, open
+     ++`Documentation/meson.build` and register `'git-psuh.adoc' : 1, in the manpages dictionary
+     ++so `lint-docs-meson` passes.
+      +
+       Go ahead and commit your new documentation change.
+       
+
+
+ Documentation/MyFirstContribution.adoc | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/Documentation/MyFirstContribution.adoc b/Documentation/MyFirstContribution.adoc
+index 6603c7127b..4a0d382b63 100644
+--- a/Documentation/MyFirstContribution.adoc
++++ b/Documentation/MyFirstContribution.adoc
+@@ -557,6 +557,12 @@ You can also check that the documentation coverage is good (that is, the project
+ sees that your command has been implemented as well as documented) by running
+ `make check-docs` from the top-level.
+ 
++NOTE: Open `command-list.txt` and add `git-psuh` alphabetically above
++`git-pull` with `mainporcelain` and `info` attributes so it appears in `git help git`
++and `git help -a` and clears the `no link: git-psuh` check. After doing so, open
++`Documentation/meson.build` and register `'git-psuh.adoc' : 1, in the manpages dictionary
++so `lint-docs-meson` passes.
++
+ Go ahead and commit your new documentation change.
+ 
+ [[add-usage]]
+
+base-commit: be38539fbd77a80afb21fa2096ac8d85c762a077
+-- 
+gitgitgadget
