@@ -1,51 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.27
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146860;
-	b=qiVw5F00/AmOKmFrdogmmk9MOwkXkawdtcK/Y78CDwwl7JaG4Gyrrp9vlpWDqN3l1K7e
-	 fBh4sC+xdafDyXGIa6uoUeVZz85gYZcSP0vAn7uVWd9YtYUWR3XBhVHonzoC+YgtGr07n
-	 lCOD0fDLn93InGLVFBRJDvZ45P/EMCcDEHymL7hz9dtnX4EpoxcTKFKP4Zo7HjUeWe7zn
-	 ZQZCuWESZRfUnHB3Wnj5Svg01Kya2QXiSwMm0bdEKIfnxBgp/AlhAS2CoNDGn3B7nsVlR
-	 sJ7WTaMBor7CGGkcSc/x141PyDnfjo5L6FDcwNvpNS2US70iKzDioiNjK/X+IaGB9bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146860;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=5tWJUJG6SnYBuBZeZZq8cJ7glHx18gRawtEfzjWMsRI=;
-	b=bTfh2S3UJGeOJw/v873/znAWyi2b667jCl0knnV+TcCCiyx90etgUvqkJ0vEe0DaPiPn
-	 WwQq9JzRwO40B0VnwNPmbYPUQZg+iCuCuGFBVGB6LpSLEWXXW86LfvAjrZfzwlK1GOGPX
-	 Kz0YN8kFvCpBgVNZIY/AEDljQ2JgZu2axlM6jt2lrcPsxRvG7j3DEkhDdgSlEyntwCe9j
-	 6tyPidTJFWBarwv27l6fLyvuKui5PFNNMzMID5uz+lwu8X7LxqekuGOvjZ5eKd6lfJ/OP
-	 DcUKmoHELEWfw4B5eWj1qS7sBvYRCC8uphf5eCeGJrR2V4Njqwv85a9Duwi6fQOmB6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UYRIg7LZ;
-	arc=none smtp.remote-ip=57.103.78.27
-Received: from outbound.st.icloud.com (st-2002e-snip4-4.eps.apple.com [57.103.78.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798162159;
+	b=bxp1iifNUXvjrz89FpiaV2RtxI1yGZ5yfcKvH9nKlR46jf8a5/PfHxJXnYJh/OdtzB/C
+	 9EOv24LDv9vwukE0mhjJsDlwJXUvO3Gdu1ijzgVEOENLiAg7ACHh60NoztEdPeCtqtjZN
+	 fDJKCfJzQNnO9vdNzk5J+OR6IVleaY2dVOZshoDVbtzOY5B/zgJfQuFP66ZVqVdqIqBwP
+	 1oHc5xD/LC0iwi4/9ftY76Ws88KMRFZajuB3fTkoxAj6mTopXLZtw0R+hH341ZumHXapi
+	 3XsYmJ35hT4d7qHwgM0QZZGlZfS1HVwrdH0kVzaZePSxLrW3KoUcCBWnPnMboGL25vg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dwggIZrbga7csbTyD6ydu8uSxQa80YebbY8KqUGML18=;
+	b=FTbtlwjaHygZ4UKlnhvGFqGWqT9L7z40HnNZRtJcjftnZ+LCJzpEi/vMgKJ23bg7qCcU
+	 ZOkZl3LQr0jne6EQix1WTaWIijnKpL2t8dBJBU94LXaSEylsiK3Wr9XZw5tvmg8emfVy8
+	 CYXZ5TzVhohg93IqxJX+G+gX9ujQe7YIC2XTrd3VykSvQu+7HRwkFROm4dwjuBTnKXPYW
+	 TdP+ePgagmCh6z+jdALo54UUUiwHsOxV6tKupTR19uo/4mKIFyqnUH3cuE46UQKlcpJ/f
+	 doBeuhEMtm9N3e2a2FtVU30sM5+RFPmh1do+iA1EmcwgYTzRaJ/BVrbf2Uk8Z3hHb3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAOhHYUg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029B9606A6A9
-	for <git@vger.kernel.org>; Thu, 24 Dec 2026 21:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029B9606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738EF606A31A
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 01:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UYRIg7LZ
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPS id 04B5E18004D3;
-	Thu, 24 Dec 2026 21:14:17 +0000 (UTC)
-X-ICL-RepId: 01a2a9e7-9c02-7c21-99d4-067749826e20
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798146859; x=1829682859; bh=5tWJUJG6SnYBuBZeZZq8cJ7glHx18gRawtEfzjWMsRI=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=UYRIg7LZI8g/LwDllQBKTjcc5CLjAjIhPJI0RMloe/oH90/KJXa00taXel8zkLHqDwTSi5SPtQLsukwpbKH7deLHgWmOP1k4KSow96CIAgq578sjTa+1mFx08bPH/6VH++yJjSOq+7CrQqKFbJ1RP+Zzx3QHc2PjhztnrAKGBN1dmqUJPpnsXW4XytD3MDLUIP1E2U6kKdX0XQHqdeoH7Nkuiu3C05IeO00/MW8O5YjGSdvp4OREI1Sy4e+9s3NWNL7TrcgBfqISCinC6rMBhXXNzB+s1pcPrIPaw8AgQKJYnRt2oaIMbWj1+W9lm+evKa7mG449LSvD2teRdk+tmw==
-Received: from smtpclient.apple (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPSA id 328DB1800137;
-	Thu, 24 Dec 2026 21:14:17 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
-From: Khalil Al b <kh_b11@icloud.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAOhHYUg
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c530a7692bcso381060366b.2
+        for <git@vger.kernel.org>; Thu, 24 Dec 2026 17:29:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798162158; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D+bMOhfexNUxKi8P+5OM58oY4uPvXW5F7jkHqPFGG2Br8ITTjYTzUEVECcRIsNOTki
+         O6UcBE/j6v1VL7v+XDOgdSFAeaT5HdBygiRUrDMqKswoHKJVvf345BLRe8kRbTSRAhPL
+         Y9Qwl4qtrKPd9CjBUQ53SLq9D/r4pq7EpbXSQIBr9XVV+Ad12qPVnp55fK5ZwMWWrdby
+         xEduE4+KkyqCVu/CYzYpsBWM9iXGNPQp5ZondVAx1sM2dK8RvDSo3+pCdvc+Afw82mqM
+         jMv6K5GwaUL4OaLmJLnwa1ffGYueWkicrBWdvuoWXipcm3G/sHO0Ywlt+yYnDzaOdV3U
+         o2jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dwggIZrbga7csbTyD6ydu8uSxQa80YebbY8KqUGML18=;
+        fh=R9V4IS+v4KnPURmcxeVAwyNyLzsoLBeskKm2DWrQFIo=;
+        b=NmKcYOutSRjiumoM3mIz7kb7qIerbhrLjbm28T4hnjtRn4OVREkSL8gDl9cUHr9iX0
+         vDQXnZJBK+qcPTmH0edgWqKbsAs2VDbXMoTnap642J77JShwwqeG7P0chnZgjwndVoMM
+         SVAz7YjJhoUXsJRJvFW216xaGBOM4MoTYfSUUJHL7GvqrGNMz847/gHwp/jkuMDWCnbr
+         y5UkENCBSoNjQH8y381QUQmFmnhgfLHOj/X/KPKoKbBr1zSpdnPTUmrcZBTmpWOc9cb3
+         m5IqNPN8nca9zjLHiKLX7KKoZ7y/Efn1dm4iKIgt82tvmz1W06GEipjKODhieGnjKSCJ
+         CPKQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798162158; x=1798766958; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dwggIZrbga7csbTyD6ydu8uSxQa80YebbY8KqUGML18=;
+        b=EAOhHYUg2+fXxfD08ypGJgF3uGOdX+Hkh4juOV2MgtdulbfErit8NKCyKxqfaSpqAv
+         VGTmm+8/DtFIXYIIZ95fjeSYLr/oeuAONF3tHAw+s5ZDkQlkSSZZ6HOMBH+J96rgupL3
+         59ch9KoIaUWBUm0JaDC1mPAl/udqydE0zziC6+WrIwWSIug7rZjQ9nvgSI+36Kw6diVN
+         obsmqPCRwQ8MrBGDJpiTPyWPlxQSX6lqymYbQoOAm20virLsPjdlR6vfpp/70T0aphNG
+         rfMV/cGepL8JdS2s/qmOLiRuuP+vQ3vA9leDrqBfxPdT3/6DIAswF2FdTZFNjQOyhaYz
+         EAgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798162158; x=1798766958;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dwggIZrbga7csbTyD6ydu8uSxQa80YebbY8KqUGML18=;
+        b=yXMiqGvmnszpKWfg35ldwnC241jPc8Cj/hq4qLiMYXRKRVqX8+cZrDpGqM+8bsqJDQ
+         h1aqdz4kimUWY8l4+WnOXZlSMDNhIo6yGgZwV2eJhvUnVu4abtt6UH3nYMBZVUmmwKJB
+         CFpPKF9PzvqT+FxKnleX5/bRP4eV/1lSYBFnZBIYYXb7bWnbMts2oGXXCyi1I4a+il1P
+         p0ZWPvnyces3TjKfCGD1T4dxAnCWSDt6PIOvPqjaqXKSbZpyI6d54EFGp3RHj0FxWoVe
+         LCdZE1fXBh1poZuAZixKAU3GdrqnVRmR201F5j9BU3kkdSz9wiDsru6j+bjodjR73YTI
+         Dd5Q==
+X-Forwarded-Encrypted: i=1; AL+hErE8XMFHd1tguqkytCOYDkW1/O6UUK9/aKKJv4VptNQvjNsLy898+Dag1grGIw2wOh+d1dM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd9O9OvAJ6QfenGUoUo/+SyyHkaIk7Xw3Ioa9nroZdyN9hm6Kw
+	ryq4Nfpn+Mv7Nh7TPsMKY9B6/u2mU8sxwkwFOwehG1jAlR03G+4UGaqgBYDCBNmoYXLBwrf1b2+
+	Qc0GCQq9uxRV+gZq4MEnpjnrfb4iSRr4=
+X-Gm-Gg: AZFdTZcvWDyub1sZcGC4FwNG/lkBV6kgIqRZBRX54B9iNucCOAkV4UaX49cuHR0k3+7
+	Nw/Fx5AwbV7CWQACZHqAaJVVbnhgVf2dqLPGyBYXYD/4l4oOKjfEFNs2Y13GVq6/4yGsEjqEc4U
+	pYYYNtFPIyCeEaPDlkCvxH6sZpd0GziAU8vwzqsEAC3911PHGo9Tbh8Dy7+JN8ew5oCpkJP0QCW
+	jb2JKMwpKkib3P2c6pc7Aw3bnn/M5WywifGZCigKXaIsRfeYpKdjubI1a5/XeJ5iMaR+eYDLweJ
+	BT2gXM1dxVFqIE7sIuHrpo0W/Tw8mhPgtWn9lCCh1f8tMGpXTLYeiWd398Pk57UUMo8iQA1mEOM
+	X38y7bSdOzvGaxpcSsxKjmEcaZC03iJc1A8gfmxK+knmse3Fpztl7VV+0xT/ZoxFOCNI2xzaprP
+	05Naxy
+X-Received: by 2002:a17:907:d649:b0:c52:3373:80bb with SMTP id
+ a640c23a62f3a-c59ea5fda54mr594991866b.6.1798162157628; Thu, 24 Dec 2026
+ 17:29:17 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -54,48 +104,72 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Fri, 25 Dec 2026 00:14:04 +0300
-Subject: Re: [PATCH v2] doc: document gc.auto fallback for maintenance.auto
-Message-Id: <FAC092C6-ACD8-46B8-9F61-D4F13A2B2622@icloud.com>
-Cc: git@vger.kernel.org, gitster@pobox.com, ps@pks.im
-To: contrib-git@wolfgangfaust.com
-X-Mailer: iPhone Mail (24A446)
-X-Proofpoint-GUID: jLv4P8FPAE_ey9e90Ra9i0Zfi2BA5VhS
-X-Proofpoint-ORIG-GUID: jLv4P8FPAE_ey9e90Ra9i0Zfi2BA5VhS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX6huKPnjolqAl
- YtiLul1s9woG120N7ocg6H8BfP4NH72XrPT6OyJyJBqSbOHHAwL74uRyC2t/7IY3myPXJ+XKE+h
- FTAZDgtHB5r+TnLTVpFJgtcHPl85KF0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX+1hKoKJzCtDI
- 9ZOXc9wCf6yvWwX2pHTDEhk8S9whtk4YL1hA79zYNxl3N1A7sAJSGqPEZyN+nevbK2HuUF3iy/W
- DZ/9J4mcCVuMvythEhLNIMM2J1yrFh9kpJOpqfFowNtZDmesyg7QP4X5ST0n5r8Nt+GLySBoGza
- EzvmCeefXlpe5dTwh+Dk+3/DceNE9nySWAGnVQXLM1BBlFQ86pBg5qbhM/NxZqrDefctmolrM2V
- OzCiDg7V2ujvwCeATEui7nub9I6lxO3/RnhVAAxCIbBWt+w5LvopWWYmqvST2w7EWtettbgUN9C
- arqyYP8Ec90mK/hGs+JPx8d4+JFZs9+U2qqeQx6mf2idySUBZuya1WHj9P2RKU=
-X-Authority-Info-Out: v=2.4 cv=W5CtxhWk c=1 sm=1 tr=0 ts=6b2d8b2a
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=Axe_tEkZjvMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=c8vfPlyRl1mTKFn8zNL0:22 a=swJqQDZ2nBgzo9bayqaB:22 a=HyzYxv5D6p1NO4_E8OwA:9
- a=QEXdDO2ut3YA:10
-X-JNJ: AAAAAAABPTGKX7Nt3FY9g7g7ZGlibwYJyTXJcSmuhrchx4eycNmb9of8lFt2smSwqAmfUJ
- PLKZ9shwp3U0kmSYVh3EezWZmGKsgP1oHgJomzqwS6nqiHkQutFGckgz0tVBom/3eYHSB1
- jLH7yI1ujMuLQ819VLJy6x6FTWstb1cu+KUlnEIvhgrAE/15XTRNkqz9B1W7V9zZkgJdTA
- dAEaxV0ZnqYBYUSarExj6zWZqkVo5wKfF2RprWyKzAOK4rVy9t9Z8IlVkvvurdBdLPpI6U
- nf4kQ11HJw9ga5oybLpClBvUjsOd538PNBJYASbjmNpsWYyl5BLDkTNA5VBpTT+9XIST61
- 1Zwg0XuueNW9wvKYJ0hmJn9ovGqcu2kRGLjSlhuGw5xCAaqaIIYsHqEuc9iDZGVAIdVSz+
- dyrgy+S38G+raG984S1ODlgVrmtFC2y6aoB0xoWevqerfPElr4jrnVvIcA0l3HhVyKLUKq
- n9L3l+7UKsSidW0CvhIh34xtHZrJbBmE7IwzQh8XQ9pUVY75kOqdsSUA3Bcisw/eSmWA+h
- wtxnHakChmOre48m9Wtv/5qwfgYA1qsoFwBWCj1enHS0wtg7jlvB1F5zLq5gO8y3aZeTiu
- BnO7d+8mJm4v5Ni6Fv0EkMdiBpkzW4febmLb42uVmY08zGLIFjs/AX+2tZhIRGUXi4ZXUl
- NT335NVFog28Fomz8bTA7FiL6FwTp+GC/LeAcY8WtZ7TBD0+UWtxzUDG4yjjI2LgbFXek1
- +P88EstR1UKXfm1iVA9v7ipv3reHsbC+cgXSAiZ6qralT+7mfV1DaSPiw8o9MOza1o0R4w
- 1xggARBKutQFaHrtwK9egAh312OUFi4uV3LY2dWcpAS+nr7+/G8NZdkGcDYYy327CjBjq8
- UVsmBs9U+6sUuOH6n7YWtnm3p1NRkBnlwquWAlFw/aNCKA3Udme3slMlCamrbat6ghlCLp
- 5gdG+Kx+QRB8/9tJA6Y531d3X7wOmS2f6/FkQK2IvXsTLYBzq1uUzN1d0c0ZFgqDzJr9V3
- t+Sqi3fCv0Ch1PO8X36cEQUi24Eqi4+98UQf1pfrCilUyDg4Fki83qrJoLmXKfBY0ThdG+
- GgMT91dpHcvEC1RigcvuFpuFud8wOqIKY/3PxLJdgy22/SDxO+g1+7gth+DgopXy//eFjv
- bb+TM8Lk3MTLRm2iq387+eZY+Nh8+CWD5xP227z8Y/8WOy2eQ/lrnwFGDBNb378QofEIIh
- 6ttCjaMj
+MIME-Version: 1.0
+References: <20261222101909.696-1-herroyalpriestess@gmail.com> <18ff2805-7b99-4fa8-9afd-8ceb1d7ce820@gmail.com>
+In-Reply-To: <18ff2805-7b99-4fa8-9afd-8ceb1d7ce820@gmail.com>
+From: Cynthia Uche <herroyalpriestess@gmail.com>
+Date: Fri, 25 Dec 2026 02:29:05 +0100
+X-Gm-Features: Aa3M54qKhsQaQ9t1aZv3_QoiqGF76VFMktEiM8EknzYLgee1rO2pbbyzciY32Vg
+Message-ID: <CAOcE0w+9onGe56r8BYt4ofQgRBTHmo-=3j5DF-L+zArsOqwoMQ@mail.gmail.com>
+Subject: Re: [Outreachy PATCH] doc: update stale cmd_* signature examples
+To: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Cc: christian.couder@gmail.com, siddharthasthana31@gmail.com, 
+	usmanakinyemi202@gmail.com, git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-DQrigKvYo9mP2LHYs9mE2Kog2YXZhiDYp9mE2YAgaVBob25l4oCs
+Thank you for the review, Kaartic.
+
+On Thu, Dec 24, 2026 at 12:16=E2=80=AFPM Kaartic Sivaraam
+<kaartic.sivaraam@gmail.com> wrote:
+>
+> Nice. I suppose we have one other place where we show cmd_foo() without
+> the repository parameter. It is in cmd_checkout() in
+> Documentation/technical/api-trace2.adoc
+>
+> If possible, it would be nice if you could also fix that place. But it
+> isn't a blocker per-se for this patch.
+>
+
+Ah.
+My grep only matched signatures that had `prefix`, so it missed this one.
+I agree that it's best to update this alongside the others. I'll update onl=
+y
+the signature there and keep the_repository, since the example is about
+trace2_def_repo().
+
+> >    *
+> > + * `repo` is the repository the command operates on. It is `NULL` if
+> > + * the command does not use `RUN_SETUP`, and also when `RUN_SETUP_GENT=
+LY`
+> > + * is used outside of a repository.
+> > + *
+>
+> I think this reads a bit trickily and also doesn't cover the case where
+> RUN_SETUP may get demoted to RUN_SETUP_GENTLY. This can happen when we
+> pass '-h' or '--help-all' as the only argument to a command.
+>
+> Given this, I wonder if the following reads more accurately:
+>
+>    * `repo` is the repository the command operates on. It is `NULL` if
+>    * the command specifies neither `RUN_SETUP` nor `RUN_SETUP_GENTLY`.
+>    * It is also `NULL` if a `RUN_SETUP_GENTLY` command is run where no
+>    * repository is found. A `RUN_SETUP` command normally dies in that
+>    * situation, but when its only argument is `-h` or `--help-all`, it
+>    * is called with a `NULL` `repo` instead. Such a command must not
+>    * dereference `repo` before handling those options.
+>
+> What do you think?
+
+This is a much clearer explanation and it covers the RUN_SETUP to
+RUN_SETUP_GENTLY demotion case, which matches what git.c's
+run_builtin() does.
+Thank you.
+
+> --
+> Sivaraam
+>
+
+
+--=20
+Cynthia
