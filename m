@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184303;
-	b=0POgWxg3weDMm7Fa3eC8IA3AdHvfgMYBfbp58A0VZe9wFlfbxE+LZQIDrvDEMEKZ2x/T
-	 C1YildgJKA7rZcqzrCRlt8J6ICNTvaDacsILjgvTlArDLz/AsQfIgKqLWQ8GDQwXePS9A
-	 Y+hBlZUQmB1Sp7/PyXzMfrdA7gr0xCPXsJyUjjnnahwrUjvLeyzN6en9lYM2LMYv4jgzM
-	 KX9SrgZAFtngTvAb5bF5w/SaoTEsVP6anEcYE0xcdRvpxtEsTG5fvyzqRIUUPAVpUVnn0
-	 NCcDdTouraLuNhJh6ZrZYRbRZWWwz9hCz3PCxs8Sz1H4hAUe925Iiit1rXm7AUurrbw==
+	t=1798184305;
+	b=muLG+BGfT58Q20biBuocTyp3wcnc6OuAh8PfTxNCAmjbA21wSo0MuQWfDHAU5ouoLsf5
+	 bzBm9Lckk8HYSplOhTqshGX6nzbDeiSss932HixlCp57qOL3an7R0qnMyEb3xxvHFV1aF
+	 Ek4WfypPh0/5AhLxWC+rOfLMOSTqjubHDJoFcyKfi7kh+6SX5pGN59qHmfBcMdUa+K5vM
+	 iobJXL9XinwllK59ycRFUxjBApszR2iuG+LEF1mftoRFyseNXZyx2GJa1LvpYdghjZbSm
+	 qK2h0VO7KwKp8UpBUHZ9XFJnLGynK28JJE0ksf6b7UTj6/+tRc2XN3wFAT3ust5Smjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184305;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=51LD10cW1VChgRHhWujZ3pntDG3FvwDiyeHTX7kxsSs=;
-	b=kHK8x0Z9qqdDzBSp1iaX3MehLeXkEMG27T36ULI7IDk6SMWvFekEu7Zzw69mvwRNNlWp
-	 8Q8QL+7wGm1pFkQoQji75NxFpmPziQxB8SCIbGJnlIDBpIknKa/7OJZwYJa385FW+VyAl
-	 vG1tcPmZDzApuksMrUUPs2v7HJ2omnO3ENgRhXh/Yh5qrxz9z7TRO/a6Ti4UvfB4DXCS/
-	 ZGntYmoj9WMuBe3QtG26si0FQOYWnbrR+cHM4TwjvOiFVrXwi8R8tIfa5Pe/xqzYDACyL
-	 /OhBjgDYXPy5LhNrhSH+uXvGkNuJAkIW7Nu/cEaX9gIqvYuQSjhGUDC8eChIgl9C+pA==
+	bh=K8zk2f2y6oyWEEdt808OcSG+WhL65Rn5d3lWRhHfhhA=;
+	b=rjlgzYi7sNgRaq2a7i18uLVkTnZYZEgFczholWohXl0dnHBrcm+oZUkIRpqUtW/1Rmhe
+	 Mruauvuxy0BbLrLnbxbHnO/TSQThdeoonqAmbY9/KQuf+4u5W1z4ojqFkICsMO5xVxCnO
+	 yWIMrSN8XSfr+TpslZiskRzHp2OH0z5l6bQpTd38I4M43Eg7g3lB5tGR6hbLd6qzKeIbA
+	 Ds+IEHvN+b1iNuG4/zz5tCCqqlem7CU1kwhPuffiQ2u8blStEPXdFyJ/lPRane59xWg/Q
+	 mMgUrQRBoGDvKMS6LyR+0Xd5j6+FCHxhZnMIFsTk4oz3f3pdqCXD4O4S4F6ERo+2Vyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="Cef4HJ/a";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hLa+e+P7;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TlCOZ4Iw;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XN0arD1Y;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB635606A324
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 07:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB635606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E0E606A327
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 07:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E0E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Cef4HJ/a;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hLa+e+P7
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id EE36C14000F9
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 02:38:21 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TlCOZ4Iw;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XN0arD1Y
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id CCEADEC01C2
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 02:38:23 -0500 (EST)
 Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 02:38:21 -0500
+  by phl-compute-05.internal (MEProxy); Fri, 25 Dec 2026 02:38:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798184301; x=1798270701; bh=51LD10cW1V
-	ChgRHhWujZ3pntDG3FvwDiyeHTX7kxsSs=; b=Cef4HJ/arXDsb+j6WeJ+RWjuT6
-	ebp7qbJ9wvJKaaXpLHtNch6pWsz5JE3M5DdeHTweJi9rwudMgK46GU73laHQyE7K
-	96cTYenq0693po5rTAH+IzxtdqTLNNxP59hGNe0S4r1GzfhQjNANgIlS2hKTqa4o
-	h++F7M8SnT/pmE5EOlFWX3o/rb4dbhCDfv911BsRO7dFplT9qXgNoPt0tFf2E+Xq
-	GCcTq8+dRC1kXG/1uUJum7opn9yKytyFL5hFq+WLNURgUWXhE6FU799//4k3JM4c
-	4uUCvL96gBIpVTSQcxGN1pd1c/pj8Hvf8idGVbIaai+pxKyR+uO8BwWAdy4Q==
+	:subject:to:to; s=fm3; t=1798184303; x=1798270703; bh=K8zk2f2y6o
+	yWEEdt808OcSG+WhL65Rn5d3lWRhHfhhA=; b=TlCOZ4Iwz0YT7ByUyYG+FkW/qP
+	aEv2x4xznfw5kByYuhWvZ04ErsPf4L9CaQgVbhfyKsMMAqhaqIPoABm3OvYqIUJS
+	Ei4NU3LdkAfD5uzCLtopZRyHfo4qByzJZ59c86Nuqitf5S3dBbN5Vt45SPZeZ51M
+	mXv7gCy6m/ltcDbpYoiX4E2lKnNLsePLweISkXtIaV/RTQ/mmUUJdtZrEW4BmrQO
+	U3QrieLd5LLHgp3dwNFNYa4AzLtXcO1uawVobenm8Q4OpXrZuGKdgRAOyS7nBYYw
+	mInZ+aUTZ8wdDvyfw7J68jyjcaZpiwNBkkkc0ylt+iOt7i4enDasLLu45sEw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798184301; x=1798270701; bh=51LD10cW1VChgRHhWujZ3pntDG3FvwDiyeH
-	TX7kxsSs=; b=hLa+e+P7j4+T9pcXXwQQDlnf/3zEmULmTXppVGMKviZ1Wn3o0pG
-	BE1qox8puYWRApHgq9sbFvV3qgHIPXuKxOo1PIkoXJFnAPG+27+EzMZBqDMjz/Z9
-	piTmsby/lJ3tZBCZ5hghvlAwCI2vMIf2Yt+TsfhVWjxDh2iAwHs83XaznFu3pe/i
-	SSRAVLO1VQx2awW6plYDfxmkW6Gb9rAORnNyzHbzGf4vbT0MpLmdaNx3QsZzexOn
-	QRfW9eE7B+5ayaKZU2Agj4p+hjUIMYP773mMmb8v7pcpFqc77g00Tuu0vVxL5DeN
-	WRWJLID6pDiVLFK+pOtQcohvpCUrEM56I4A==
+	1798184303; x=1798270703; bh=K8zk2f2y6oyWEEdt808OcSG+WhL65Rn5d3l
+	WRhHfhhA=; b=XN0arD1YY7dfAJ4nCmuQEM7kLkKfIWYJwkAvclmNHkra1PeCJ8O
+	yS7AMXReupQ469eSjFK4ZpqubWnZ749/9kHO0vDKRKaUdM/euINUT1K0Afd+HPbN
+	+UI7CYJ5xIVLeq36sPAwOdmhrNUlrQnYcOtIqAFRZ/RZkoMjrwvYItUgucdAvR6K
+	2s4UrdY819JfIflM0iodlKCcpOKE6UEMOFCvk8WivpsZ9ODLwNRNAa1gU4euQvJh
+	jJ3/mWN7EmOEg4hYZqumvwTvlCyW44SmbCx6kEPBJmyOveK5pcR4Q+0oqj96FutM
+	WyUdbgCleSjceYaffsOulwfAvBVhONsYmCg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798184301; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1798184303; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:qINiVOLQ1UaKETWv0gHQkWTrOF4kEQQ+l6gUv8ssIy3ll/H
-	8gOVZpF1Vn4wuZfFuqwwLgGLIp0aeqGM2NtcdDtM+hL6fW962VTdYyqcWgDuc0Md
-	KlIbt6U9YV0emBdTjTPM96p1hqRKXVd5rO8JKjRr1a3LRG86HQn0mZbUdlbjAVrT
-	PlKGGB6Vf/0A4Hp46VfWqLuHZvjGSxjucQyiRC6ZirM+c7iIas6188o4VcbIbMgf
-	J57Hnqp3JtuJNSaKQ8fvLa1OctLsuI4Erhs9rzLfSJye7lEnI2Uuk6Cat99fb+7o
-	whT9v5x9HtlAlY4x+i7HeVkDuC7XZlu7HlOh0Og==;
+	s=fm3:rsa-sha256:VKWmDIColpO1McxAr4RNWQGFtWyKm8e/OGsWijK/a2HMFsz
+	d2oyfhMTcQ1G3hQDfcbAALAMeI+haWC0xcagdqbLVVI/HRGI2oJuZqJSH7euCN76
+	oyUJIb+HjRos+rf/uPSVF9luUfcfAMKJi16XohxVsMCB664sd3YXAxen7QSQcPwm
+	+lhE2rkkv8y0sJL9VW2Bd2rD9lddmpoZ+iKMftpyOWTmMF+wZY8Ss2omefjRrsSW
+	+h7VlQUNEU7H0eifwRSIjOOSSp7Z5VEYvQbikfaxTg4uBwtIVYeD+w8RmZPMx7j8
+	sGTEgwiB6fOep02XSaoZlghwoZIJLB9aDWmIacA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:IsXX6tf7Jx4zwtqB+DxOGrbGcrEziAQlPOespt5/aoA=:FjP1HZsRo5dqo12i2YlwbVaamTG1jczSewurlZKF+ls=;
-X-ME-Sender: <xms:bR0ua8Evz_Tntcijf4zmMRczJDBjgZzlfwLLyCZOHaeST1YBv57LzQ>
-    <xme:bR0ua5D8e7zJdz7BkWEc8AFLRy0Rn8fhGgtWx0G4qN9XYIT7hoyCA_hGfhOgRf37t
-    23gA-Jr3vTMcXYeCndbK6GBDdkXkMFdcRSOA31PCUUac5jcqHt-sg>
-X-ME-Received: <xmr:bR0ua_9DN6PbU1l-1Y9H1QaFYmRTV5vc6sqyiaBQo2zPhpDVIaG_67JugQCBM93Vb90XRDIklkCewmAjeLidHi32_94B1i6Z-Q>
+Message-Instance: m=1; h=sha256:2ysiAN1/ADL4bEYrDCmCe5ilwKsDF84XIQhj5qGebOI=:jAz4WRXddzfP0kicwPPY2ebTQfLDg4Ecc9NgpdF9lz4=;
+X-ME-Sender: <xms:bx0ua9a45Btx1IlXCroZBHyGvZtYaYxCSs80o5TvcCaZSghP6t5SVg>
+    <xme:bx0ua4E4LE8dhXuhC-BrPLL0srqBUdYIfW25EDre-FsgrYO9h3s2yNhGL8puHz6se
+    IXJ9O_pqmR8VRjD59qRGJ6L2z9Ky13CmlBtYODxCdRPOC_1FLJR9Lw>
+X-ME-Received: <xmr:bx0ua5xPR66fxaAp6PXDWkxRc6VY4SZomWK5jvLkSzxVvrTRuOLCei-gyinpIM3JtKeK3gx-iuLgHtJNvb6InUfTXJ2jGoPtkQ>
 X-ME-Proxy-Cause: dmFkZTEb51Y+hG5VIzysES0gbgoZhgb7b49wc+4mNOqsn16QOcFw9MFOHoSAhD6BgVdfp/
     IxvPRIxoPgGLmKMlYWT6cmZrLA4095/QKYpHeyxkQ7g5wzKLrMwp4ewnFLx7yBEPGAd6gL
     Mdes6pLZ+2J1HbUnh73FJTK+Fv7/BAJvVrxjc/C8mqAwYG9ied/YOuiaNItWKv3u5AUvmf
     9YEVPBntODhOpEtL5DvBrov3zPVW4h8hDixgWeHI+vgUfTvaF+N9iA6TJHBpGhV2ne6HSq
-    z8P/HeGMFumkPXtMUZpQvG7SBuVagVKhQnmxUj+ORNNqpur1l2pZ8ugH/55gBwv6wbZ9RP
-    IZxWfoXwyW/jKf4+0XATwPYrQjpnn3+v9YO6Ary4+l1lOrHTNvSfsr0lW/gKT6E948izbo
-    X6INuy4YiR6Hu4KwncqFuPRcf1Aarih1WANpO0drSm+17El3ubGz4GxKVCvFmlbenbL2Y+
-    hKKykTaAVLnKv5if04kcQeC1OPoKb8RtWhxqp0W1B1ImPJhZoVEgcIM6n4bwf+bLRfpgLB
-    rfHs+hSN05pgCzG3xKW8Rbj8L0sv7zoS6EPtq/oGafTnr5Jf1dFYwSw7/P0K2XOXBK+ML9
-    Vckfsnfj9iLRbBu9kWrBx82R6m9h7eUZwOKmb35QQXeeIU1DNyl/CEV98Xyw
-X-ME-Proxy: <xmx:bR0ua1B9oNpxAiMiGZ1AIj5AC1C7mDGJH9Vx9Fps5OsdalkogJobrg>
-    <xmx:bR0ua0QKIZNHUTpN6EtvIj68OsIFGbKCbw9CGatezA_Q5k-fWEMUfQ>
-    <xmx:bR0ua8uVKlLBRWxUeHvWJ71bCb5BhjZ33MtpWXPwyqzmwKnX587Lag>
-    <xmx:bR0uaw2g4m0J4SftVGThoCJIwziVn9mx8xRqDWqog53-D7Zvm7eAig>
-    <xmx:bR0ua0PGuDclwqvC_eiXXI3QcaY16n8LZWzuiJ7jAWdZROa7c1Z71DoL>
+    z8P/HeGMFumkPXtMUZpQvG7SBuVagVKhQnmxUj+ORNNqpur1l2pZ8ugH/55gBwv6wbZ9m5
+    SQLXR/ULrK2ipyTCb6PYtB5m/vET3+P1pap3fpYyojfbpVjxVlS6GPL0vYKDREAGCt8wsQ
+    hREk+7NdGrkf/wFpXtRVe8Xzeg73zREld6SAXf3/x2LgzuvQUoBWfRYOURZAzL+Z2vE0lK
+    Yr5PIAPFVvrrXVs4OIb5jg2TcshIQTIwx7HTDgB5vAJmB/Lcm2DDzFwhEtqeFbZSbIrdOC
+    nvVC5EamxdBtwIfUUTynWrMKzWf9KK3bNkMvx3ddtWzdKEfg8E1x4/c86lihLfg/YBv8eO
+    vCG8ihSrzFtvk/ZGjReFJ74N7TYmxd7dtoDDds1A3CmFHy4Mi0Y6snJSQa4g
+X-ME-Proxy: <xmx:bx0uayl9oNXD94msKVT71djlzi3b5QDFWWuWsHXH87-MrGoUVSD_ZA>
+    <xmx:bx0ua6nvCXwlAsgBb3kBNTlW4DRz0ssOUYjGRq1mRnzDdzofuH0ytQ>
+    <xmx:bx0ua8z_iMoLgNKcRwuTjo0n9XXrk-EqVObwYpgObbX6nhA3AwryOg>
+    <xmx:bx0ua3qoPhiXMHSqDrAyzSwcuirara5uh86b6x3l2Qro7UeqQ4j5TQ>
+    <xmx:bx0ua67AjP0l-eYJgj2Lm2S8f_kPea429mbpYs5SRunUy4u7H7aCnv8h>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 02:38:21 -0500 (EST)
+ 25 Dec 2026 02:38:23 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: "Ju Liu via GitGitGadget" <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org,  Paul Tarjan <github@paulisageek.com>,  Johannes
  Schindelin <johannes.schindelin@gmx.de>,  Ju Liu <ju.liu@shopify.com>
-Subject: Re: [PATCH 2/2] fsmonitor: stop interning Linux watch paths with
- strintern()
-In-Reply-To: <b5b43cbb62892e3fda2e26feb424a6e6812ffe0f.1797009244.git.gitgitgadget@gmail.com>
-	(Ju Liu via GitGitGadget's message of "Fri, 11 Dec 2026 17:14:04
-	+0000")
+Subject: Re: [PATCH 0/2] fsmonitor: stop leaking path strings via strintern()
+In-Reply-To: <pull.2358.git.1797009244.gitgitgadget@gmail.com> (Ju Liu via
+	GitGitGadget's message of "Fri, 11 Dec 2026 17:14:02 +0000")
 References: <pull.2358.git.1797009244.gitgitgadget@gmail.com>
-	<b5b43cbb62892e3fda2e26feb424a6e6812ffe0f.1797009244.git.gitgitgadget@gmail.com>
-Date: Fri, 25 Dec 2026 16:38:19 +0900
-Message-ID: <xmqqqzf5zu6s.fsf@gitster.g>
+Date: Fri, 25 Dec 2026 16:38:22 +0900
+Message-ID: <xmqqmrptzu6p.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -131,80 +128,12 @@ Content-Type: text/plain
 
 "Ju Liu via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> @@ -63,13 +63,13 @@ static int watch_entry_cmp(const void *cmp_data UNUSED,
->  static int revwatches_entry_cmp(const void *cmp_data UNUSED,
->  				const struct hashmap_entry *eptr,
->  				const struct hashmap_entry *entry_or_key,
-> -				const void *keydata UNUSED)
-> +				const void *keydata)
->  {
->  	const struct watch_entry *e1, *e2;
->  
->  	e1 = container_of(eptr, const struct watch_entry, ent);
->  	e2 = container_of(entry_or_key, const struct watch_entry, ent);
-> -	return strcmp(e1->dir, e2->dir);
-> +	return strcmp(e1->dir, keydata ? keydata : e2->dir);
->  }
+> A long-lived git fsmonitor--daemon accumulates hundreds of megabytes of
+> unreclaimable memory in busy worktrees because both fsmonitor_batch paths
+> and Linux inotify watch paths are interned with strintern().
 
-Passing lookup strings through 'keydata' avoids assigning a const char
-pointer to '.dir' or casting away const.  Because all current callers
-pass the '.ent' member of an actual struct watch_entry, computing 'e2'
-before testing 'keydata' is valid, though computing it only when
-'keydata' is NULL would be even safer if a future caller ever passes a
-bare struct hashmap_entry as the key.
-
-
-> @@ -146,13 +148,14 @@ static void remove_watch(struct watch_entry *w, struct fsm_listen_data *data)
->  	if (w1->cookie)
->  		BUG("removing watch for '%s' which has a pending rename", w1->dir);
->  
-> -	k2.dir = w->dir;
-> -	hashmap_entry_init(&k2.ent, strhash(k2.dir));
-> -	w2 = hashmap_remove_entry(&data->revwatches, &k2, ent, NULL);
-> +	k2.dir = NULL;
-> +	hashmap_entry_init(&k2.ent, strhash(w->dir));
-> +	w2 = hashmap_remove_entry(&data->revwatches, &k2, ent, w->dir);
->  	if (!w2)
->  		BUG("double remove of reverse watch for '%s'", w->dir);
->  
-> -	/* w1->dir and w2->dir are interned strings, we don't own them */
-> +	/* w1->dir and w2->dir share one heap allocation owned by the pair */
-> +	free(w1->dir);
->  	free(w1);
->  	free(w2);
->  }
-
-Throughout the callers of remove_watch(), the '.dir' lifetime is safe
-regardless of which map 'w' came from.  When fsm_listen__dtor() or
-handle_events() passes an entry from '.watches', hashmap_remove_entry()
-unlinks 'w1' without freeing it, so w->dir remains valid for strhash(),
-the BUG() diagnostics, and the '.revwatches' removal before w1->dir, w1,
-and w2 are freed.  When rename_dir() passes an entry from '.revwatches',
-'w' is 'w2' and stays valid until free(w2) at the end, while the pending
-rename entry holds its own xstrdup() copy of '.dir'.
-
-> @@ -447,6 +451,7 @@ void fsm_listen__dtor(struct fsmonitor_daemon_state *state)
->  	struct fsm_listen_data *data;
->  	struct hashmap_iter iter;
->  	struct watch_entry *w;
-> +	struct rename_entry *re;
->  	struct watch_entry **to_remove;
->  	size_t nr_to_remove = 0, alloc_to_remove = 0;
->  	size_t i;
-> @@ -478,6 +483,8 @@ void fsm_listen__dtor(struct fsmonitor_daemon_state *state)
->  
->  	hashmap_clear(&data->revwatches); /* remove_watch freed the entries */
->  
-> +	hashmap_for_each_entry(&data->renames, &iter, re, ent)
-> +		free(re->dir);
->  	hashmap_clear_and_free(&data->renames, struct rename_entry, ent);
->  
->  	FREE_AND_NULL(state->listen_data);
-
-Freeing each pending rename entry's '.dir' before
-hashmap_clear_and_free() covers both stale renames on normal shutdown
-and partial setup if fsm_listen__ctor() fails, since the caller invokes
-fsm_listen__dtor() on cleanup.  Reusing 'iter' after the earlier watches
-loop is also fine because hashmap_for_each_entry() reinitializes it.
-
-Looking good.
+Replacing strintern() in both fsmonitor_batch and the Linux inotify
+backend is a clean fix, and splitting the shared batch storage change
+from the Linux-specific watch handling makes both patches easy to
+verify.  No remaining strintern() or memintern() calls exist elsewhere
+in the fsmonitor code, which is nice.
