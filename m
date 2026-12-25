@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199871;
-	b=vdw4aGPOHTAcVDtUBsNQCf8xNRh4xp1NoAza2N5xJv81ezIhQKfgeXQfgegB/dFNWyA5
-	 LskT38Q5kmrypOuT2U09BLGKh6vYTvpKRmvwmIGKpOdkkFlpp6koPmfy5IR99x9wtl8aV
-	 eJ4XvjqVbALhRVDzXuvfKIoY8u8kHsr2fXhiCtWfnOknWzxo5rOz22e1n4pwRsSflcFzM
-	 NLldxtHq0mWODB5eLzLDW8YPBLS7EfFv2ROKFxNPV+ZqYABwBvoctrCgef4Y3pR/pcBYw
-	 yjc9SVhKcIM6FxSiZTni7Nr5VKuxrbHeFsrrw6SJ91bIBQ0LFnr6piaFkGFApeUfIeQ==
+	t=1798203430;
+	b=f4wCE0JWlrXRQ8HUHEXegYfJ0VDtiHP0wQSR8L4AATABcf4o5SKgpLWNxLjeZ7eZrnwI
+	 7lp82CErZ3jPB9A5YPKjsVDH5Ibd4Rx1AfUIy/eRqitFaV6bewakRVWOlgewfrmvu4gr5
+	 4UDyTucKrRgKb+JqxtpGxYe//AwHkgiMwXOc8n8T3qw6RQvXHwDJRQkHS7S0dNyb7d2UN
+	 77pBTtRtU/q5RNgqlmOlTFJnuFLYicFksLEBzNO5GP3yulJdNPlGWl4qP1RbHdnrD/khA
+	 28PnZepj51eoIAPD0PG6gGtZAEuoJ3Tb6Hi370si0CMUH2ZTbrFnc2XzX9fZHG+UmiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203430;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5ZenQvmURY670CxUOrRYXEZMrpyzIcMfM/T9/4l/rxg=;
-	b=L06Wnq/Ajfd7/KrcEecmlDBM/q94+9u/mpwv9fj1jBNNoj4lTnTjKfXabNInfO+UwauJ
-	 yrT+gEQdo95EoQuPVwd8et6kA1S07PK9fuhzt8F+lWSSxggF+FziHtEb3LpCUk9eWEmnF
-	 JvdTPmx8A1vYe4aodAmZJfwyZqdsYRo+PniQKirZR01xinG2BYhTfC128o6vmQYgW59+z
-	 SniZe3fjuGm74sPbXrU6kV0KA4K0Or5Al3VBJtwvKumvFEpQXxzppNFmC4SEgr0K2VZeT
-	 Te02ITRa7d9I/74nmVRAbWG5aaZEgpIsQ4zNDKMWJYtZjJLO/mIgEl/nRM9PG3pH4dw==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wYKj1wSwhbs5u3EfYQt5IRwhwvQ/6wQw7xlbKs9ZnNM=;
+	b=SnoBXV6g7W5Mhrt+E1J1tci3D+1mKrBPde9coPxV63UrLIkTlUTSTh7Y/Y63wxfFVAII
+	 MJoeU5nOxEldwQaNTlHdWMf6UVzlp3M8zdduHbQ1E9tMUtBc76gvNjT4eZ2KniQqLiHZC
+	 5i7QQCD5YGjOLIuEVqLvn+fzm7J7ajxjDZVaS2Pk4Wi9ulQ0fIX6FtaUD3IVCvexGESUB
+	 uQyIT+W4d0fcX+oeObaUkecYH1qUaedRDTVolB4+OJUm2PwyK1qxgUwwkd51rPB1s5MZw
+	 xVtxlFn7hC/s+e/DSS1EmL8k51r0hiQYo+nUva1Od1DQYBI4ctD7Jk7uHub0Tz6Ca6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qr4feLDC;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5UFaU9i;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEF9606A31A
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 11:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEF9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AA6606A31A
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 12:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81AA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qr4feLDC
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c566cf8359cso556454666b.0
-        for <git@vger.kernel.org>; Fri, 25 Dec 2026 03:57:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5UFaU9i
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f723cd65f8so16796015ad.0
+        for <git@vger.kernel.org>; Fri, 25 Dec 2026 04:57:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798199869; x=1798804669; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ZenQvmURY670CxUOrRYXEZMrpyzIcMfM/T9/4l/rxg=;
-        b=qr4feLDCNSefuW2/JVHl1nhYlVNewcKBsmTlwu+1rBh2exQLSpXQTqtzyASl+rBTHa
-         GB8T5eIjytyDf5GhW/Y5DHCEXkvVYDy5zNWqczzwDp2xwk698LYhsDEdpCu9JY1YbJFz
-         yFKWRlcJ6Gis2pC50wBV16xkg6VBFwRCPyDYTCxONhvRwnUCNbxog/KQINQ3kQObFBWZ
-         Ht/K0JfPiggk7THqKe1kHcQrcfDh/xv9rDaRvWtIjrrxxSLJVZ3JOK1lMO87JlNx38G8
-         YVZHM2FYLwe+BXcuC8F+UadvJtrr4v/yNmdv4igswd2HkEHnEc8YQ/Tujl4tS7b7k6na
-         7Xvw==
+        d=gmail.com; s=20260707; t=1798203430; x=1798808230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wYKj1wSwhbs5u3EfYQt5IRwhwvQ/6wQw7xlbKs9ZnNM=;
+        b=J5UFaU9iyEwH6UVnADrm1+vlXCsZ0iXrkipQnx7sr7SLWv8lVpg0Pk3AfQA9caIWFH
+         SCqgewJFuQHY4zsHj+XX3ZVnK705SwWMTe/+Kg+/MpbUh0Pbxo/YthpZ14srpP0zzr+w
+         NaGL7QzwTbG4A55PYAQSiY+1yLQhTubdqumvrj4SA+Wh27jI6ZUNcdBsP6CwrAPXqb7J
+         MO8DkYRvWxdbImtN65x5KHzYRt+PrEC/OgOjanxsjjP/qoVCcWBfytMv+P6Vh0L5MyoY
+         AJEpJEkp7w6DA9rax42FtEkcgBZ0jlTU3HWmwdXCtuw+wI1SDWmH36EmF24DPdMhHbro
+         KjeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798199869; x=1798804669;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ZenQvmURY670CxUOrRYXEZMrpyzIcMfM/T9/4l/rxg=;
-        b=S9IUl5IssJ17B7jo9F26IKAAdFjy3ILoOKKKhgKEybWX8/j0J46SXI9Yld3nnsaGyj
-         /ZZk7VSym2pymt79tCl14PKCV3d3rDMdF+TjX7zqsdjrr/h1/i01lwf9ogVR+z1GPRXj
-         TwCOqyZqsjJicuSfqjAyFnaZ1hujRwkKfD7jzMhbHpoXYfe39f9siCBBPQvBjI4Xp3Un
-         3Mpuq/plWSSDdyOW4kVhDongRbSuklsM8PoEEPK/ThOva1zztQJcbsr8lgyR5qlVuJkO
-         1SxM12T3+iiNGJAwdNo4pERHRyeG3SBCKEHLyBgT8Z2LeffJYT2wUZrQL1ow3X7Gb42u
-         jsxA==
-X-Gm-Message-State: AB4q+uFdUBpfL5SEyUKNFwTZWasjeTFvOokI/+rE+m7UDzARHkRJvCLz
-	+bNvHSwS8t54Txqt8vhVq8nVsrmK1ITzmj49kJmm+2Eru1ucknMK84X8
-X-Gm-Gg: AZFdTZc6t+zQ67tB1cHytAE9ApPgbTRWRYuMzXEmEbG2fJLcdBlQsVsMgp1Q1AD9iVB
-	VNqEmwh1IknujeZxQryNsvE37NYqLXoavDkaK2cZiS53OslC55AroJuPcm7gdtSDG0frx0HQEIs
-	mzEdPcQS+OnrYHuX4jj0e31FmNkz+NhEN2n/PNmgLzzQcmKuftZ+jtoMJBQrpTw45pVPrZ1vNFL
-	KvG1D8N/rxDiRSX7XbweYe5zg+lHczqsHHrdMU2IB/x/xvDDxACGXAo1JP/SDVNpoupMAfvckaV
-	cq64RX2KEErLRluo8C5XnMXgfge2fdJ7ZoI71akxX+ygWlIgPlcL8bG934Ly1V0JLn/5cZYZo8f
-	CeYjoNrPnafiaZDdMEFXCX2DdlsLawtAoTzJlZW/xhFcUT1+0Mh52YAl1u4w2H/mRF43WIf6kf0
-	7bl3Vgdw6/3xarYwfMnwOMYNmuNlxBXAvXNWmcZAyyVGoiJMqHpYS0DNIJeEIoJCRH6XVyKm/GB
-	PaAH2dcesDWBoAZkNILiixeQBXtbmBV6Gtxfl6LrSY1znX48BShvkxnkRRie/3oHrKUrGmsf3v7
-	nrBzaDqOYemO3ngh4TXOXqVN6Ti7WOHIghHi38JYYm9bX8BmsAMm2kDeWAR+l7ZVetB4WBqv/T6
-	OXNcguDVtoFW+c5cvoy1mzSs=
-X-Received: by 2002:a17:907:c28:b0:c56:b3da:c0d1 with SMTP id a640c23a62f3a-c59ea7f8808mr758984966b.19.1798199868923;
-        Fri, 25 Dec 2026 03:57:48 -0800 (PST)
-Received: from Haralds-Air (82-183-58-214.customers.ownit.se. [82.183.58.214])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm3544065a12.12.2026.12.25.03.57.48
+        d=1e100.net; s=20260707; t=1798203430; x=1798808230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wYKj1wSwhbs5u3EfYQt5IRwhwvQ/6wQw7xlbKs9ZnNM=;
+        b=i8gorrdELrDpjdFvPpLVS8ITZ4p/s7HKSLUwPZOA9qV12kiFeICROuWdJ0rq9FIVej
+         sgEQU1OPDm8mFlDWNkW70Ta7bW/75brm9BdUnlIRJPGyFjQEp/Duxax5S/oJ/nLYWLMM
+         nRW1g6R8jjGeznCWE9Yn+PQB0k0i4/swlavizpJRGM56E3s3GOeLqF3pLuObdb/3NljM
+         Vm4Kdlt4h06t41rBq0JrQW/za35FuTG5ssKeyGKMQHL1F+JGirtAsQqwJw260N264ixt
+         xq9/CwOLq/v2HkCyziru+XCJVzSZbTI2JKw91AsnZ0dtaRFLUlgMEWMSS6Cj8iP6Okyc
+         /FRA==
+X-Gm-Message-State: AB4q+uFi9iaiggSc7ryX8Zj77I7THsQgmETxE3M+r5LAVHTYAz8a/vsX
+	BTX7yvT67mbOE4rzyCrpyzo677zlO6HC1d9ls6fiBCaKWtYocOUQPgltmKEVYv4v
+X-Gm-Gg: AZFdTZdnZgdtt0tHWtEtdP3JzRE4rBCmCEF5/lbgXCc0JU+Wu53a1zuUHQb8acYYFgG
+	0WdO9qCCQN34vpt2KvorxSa5t/v7QHDpK4l2tkCxgtQDCpOsdJW3C5DSgCpBqBLt+kpiACpEHmg
+	7o6e3zO4mh+c2f3/vR1zKS03K8ZDnJoIxfLdvpqhyyNQyJ54bYSzXm3j+dsxoN8UlB+FkukVoIG
+	UxOkVeUA4yyLwLHz83jesvZkP8mtKY2FlS7UQ8Vso4dl6SEIkF+x1f0lMQlCiWOGhZTtDVQCdYs
+	oQ9X02w0n6Kok/TzGHtH2w2tmawNJ0Hb1z7RsrKne880mQeBZkiwDYX7WZEHkrgpLNs1pdeFECZ
+	TRXOpU6ddvr2G0cRloD9MR/gz6YaZODofp+4YakAUBmfyUP+z1c7IH2tYEZYfZL44TzCYwN9a3s
+	tI5zqFkG6upYnQeQ0Ytikn/APez8aWIoyydO7++aKhjsgMM6HPcf0TNb8SvSkI+maAeuX88yanq
+	+HXbeBuVtOMm3/KR9SFiscIUJTm1u9x6947h9U5jObOLjPYP6lJpxLSnjIl39825oEcah5eItQK
+	Dql363LwRPxDpyQdL6N0jduiB5SzNCIbVKz/Z5neslcc1qfpMxVfZ1wZBhsce2R/4kv5T+sY8b3
+	/LBS3vc5MBT2OYhfXq3fpYZaxXa/tt8Wud04=
+X-Received: by 2002:a17:902:ec84:b0:2f7:2d9d:e3cb with SMTP id d9443c01a7336-2f772280520mr78021835ad.37.1798203429722;
+        Fri, 25 Dec 2026 04:57:09 -0800 (PST)
+Received: from buddy ([2409:40d2:12ab:d034:e25:a046:bbd4:6d4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm132994695ad.52.2026.12.25.04.57.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 03:57:48 -0800 (PST)
-From: Harald Nordgren <haraldnordgren@gmail.com>
-To: Jasper Mayone <me@jaspermayone.com>
-Cc: git@vger.kernel.org,
-	Junio C Hamano <gitster@pobox.com>,
-	Kristoffer Haugsbakk <kristofferhaugsbakk@fastmail.com>,
-	"D. Ben Knoble" <ben.knoble@gmail.com>,
-	Phillip Wood <phillip.wood123@gmail.com>,
-	Tuomas Ahola <taahol@utu.fi>
-Subject: Re: [PATCH v12 8/8] branch: let --delete-merged remove the worktrees of merged branches
-Date: Fri, 25 Dec 2026 12:57:46 +0100
-Message-ID: <20261225115746.38516-1-haraldnordgren@gmail.com>
-X-Mailer: git-send-email 2.98.0.432.gb1f93576b3
-In-Reply-To: <20261223160241.87169-1-me@jaspermayone.com>
-References: <pull.2425.v12.git.git.1796837344.gitgitgadget@gmail.com> <58d75ada680f0faacf9f0b81ca28363bcd92940c.1796837344.git.gitgitgadget@gmail.com> <xmqqa4lzdn8k.fsf@gitster.g> <20261221142443.73517-1-haraldnordgren@gmail.com> <20261223160241.87169-1-me@jaspermayone.com>
+        Fri, 25 Dec 2026 04:57:08 -0800 (PST)
+From: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+To: git@vger.kernel.org
+Cc: gitster@pobox.com,
+	aaron.fareed@gmail.com,
+	gitgitgadget@gmail.com,
+	Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+Subject: [PATCH] generate-cmdlist.sh: handle tabs in category_list
+Date: Fri, 25 Dec 2026 18:26:30 +0530
+Message-ID: <20261225125630.116648-1-divyanshuchandra9027@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,25 +95,107 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jasper Mayone <me@jaspermayone.com> writes:
+When command-list.txt uses tabs between attributes, category_list()
+breaks the generated command-list.h.  Because tr only replaces spaces
+with newlines, tab-separated categories stay joined in one macro and
+mixed spaces and tabs can leave a tab-only line that becomes "#define
+CAT_ ...".  Meanwhile, print_command_list() and every other parser of
+command-list.txt already accept both spaces and tabs.
 
-> One thing from my own repos that might matter here. In my biggest one,
-> 64 of 66 branches have no upstream configured, and --delete-merged
-> skips a branch without one, so neither option finds anything there.
-> Would <upstream> only match branches whose configured upstream fits
-> the pattern, like it does for "git branch" now? If so, it might be
-> worth saying in the docs, since worktree branches are often made
-> without tracking.
+Replace the "cut | tr | grep" pipeline in category_list() with a POSIX
+shell loop using "read" and "for", keeping LC_ALL=C sort -u.  This
+matches how the rest of the script splits attributes on IFS and avoids
+three external utility invocations.
 
-Yes, it is the same rule as for "git branch": only a branch whose
-configured upstream matches the pattern is picked, and one without an
-upstream is left alone. I can say that in the "git worktree" docs too.
+Add a regression test in t/t0015-generate-cmdlist.sh.
 
-For a branch without an upstream,
-"git worktree remove --delete-branch <path>" still works. It falls back
-to HEAD, as "git branch -d" does. And once the branch has an upstream,
-for example from "git branch --set-upstream-to", the pattern options
-pick it up.
+Reported-by: Aaron Fareed <aaron.fareed@gmail.com>
+Signed-off-by: Divyanshu Chandra <divyanshuchandra9027@gmail.com>
+---
+ t/meson.build               |  1 +
+ t/t0015-generate-cmdlist.sh | 37 +++++++++++++++++++++++++++++++++++++
+ tools/generate-cmdlist.sh   | 10 +++++++---
+ 3 files changed, 45 insertions(+), 3 deletions(-)
+ create mode 100755 t/t0015-generate-cmdlist.sh
+
+diff --git a/t/meson.build b/t/meson.build
+index 17dc1a044c..73b4a2239d 100644
+--- a/t/meson.build
++++ b/t/meson.build
+@@ -95,6 +95,7 @@ integration_tests = [
+   't0012-help.sh',
+   't0013-sha1dc.sh',
+   't0014-alias.sh',
++  't0015-generate-cmdlist.sh',
+   't0017-env-helper.sh',
+   't0018-advice.sh',
+   't0019-json-writer.sh',
+diff --git a/t/t0015-generate-cmdlist.sh b/t/t0015-generate-cmdlist.sh
+new file mode 100755
+index 0000000000..207f313ec6
+--- /dev/null
++++ b/t/t0015-generate-cmdlist.sh
+@@ -0,0 +1,37 @@
++#!/bin/sh
++
++test_description='tools/generate-cmdlist.sh whitespace handling'
++
++. ./test-lib.sh
++
++HT="	"
++
++test_expect_success 'spaces and tabs produce the same command list' '
++	mkdir -p src/Documentation &&
++	cat >src/Documentation/git-test.adoc <<-EOF &&
++	git-test(1)
++	===========
++
++	NAME
++	----
++	git-test - Test command
++	EOF
++	echo "git-test mainporcelain info" >src/command-list.txt &&
++	"$SHELL_PATH" "$GIT_SOURCE_DIR/tools/generate-cmdlist.sh" src expect &&
++	for whitespace in "$HT" " $HT "
++	do
++		printf "git-test%smainporcelain%sinfo\n" \
++			"$whitespace" "$whitespace" >src/command-list.txt &&
++		"$SHELL_PATH" "$GIT_SOURCE_DIR/tools/generate-cmdlist.sh" src actual &&
++		test_cmp expect actual || return 1
++	done
++'
++
++test_expect_success 'repeated tabs and surrounding whitespace are ignored' '
++	printf " ${HT}git-test${HT}${HT}mainporcelain${HT}${HT}info${HT} \n" \
++		>src/command-list.txt &&
++	"$SHELL_PATH" "$GIT_SOURCE_DIR/tools/generate-cmdlist.sh" src actual &&
++	test_cmp expect actual
++'
++
++test_done
+diff --git a/tools/generate-cmdlist.sh b/tools/generate-cmdlist.sh
+index 0ed39c4c5d..52ece8fbce 100755
+--- a/tools/generate-cmdlist.sh
++++ b/tools/generate-cmdlist.sh
+@@ -27,9 +27,13 @@ command_list () {
+ 
+ category_list () {
+ 	echo "$1" |
+-	cut -d' ' -f2- |
+-	tr ' ' '\012' |
+-	grep -v '^$' |
++	while read cmd rest
++	do
++		for cat in $rest
++		do
++			printf '%s\n' "$cat"
++		done
++	done |
+ 	LC_ALL=C sort -u
+ }
+ 
+-- 
+2.53.0
+
