@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209385;
-	b=fwxKkVZSKPGJbuAMQlmOWZ07iy+RizD3v6bTFQDbQbH4DEXBwdurbABOXIr68ECpnzWI
-	 zE/Pf4Wjq+v3mESOb8nXeAU+KLWJhNSqKyEjG+APcD5jNaGuaLOt7JWxOMZgd3gMsJKt2
-	 bhMrSIU9wV/rCLpCm1/4YxwLmKl3ABwbmeh+Od5eWZ5Igzx13NlAWWHfQHrsCjEc+lJTb
-	 xFEKTZTqtl6Pw1nzD+p1XmlWikfOvu/hUaZbZ86oa6q5zNxTKgfEkLXakdxcmDYZjnvl0
-	 MdP/eCPREvv+owUxuLh1k2TIZR6KrpNgBumglTTBfYb0cukiw/dCiM1FHoJhcoX36dw==
+	t=1798209388;
+	b=NgA6ICPCDHbjpLZOOw+cR1+qvaBcqjCR2VTOMnIdiWAe2nCTSHTEOJGy8uvTKv+mvEtq
+	 U8eqwkPk1+tLJYg5CNj1I62czPFJpWMoV1+iBZi9Yd3lYANccq1l4TcapH88+b3APZX1g
+	 3n+UazGO/K6oKIXp1y+lq5GPcJmZoKuF3PWcD2qjpotDhypARyb4W8SYsrXeNKcuUPpZ1
+	 qQrbNhsnFY65r+84oQ1gAoE7w1kl/+ywVqa/bMaWMEWKCTIhPO0yZ0fNEBXK1l92diqo1
+	 3PDgwy04npxi5o62v8WuFwn72IDtWHBg3Os3ektUeRr+/E6f5oOhnDYcRhXaNC30Sbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yx6a1ac/IKHLjK7gLnr9lFpG08oI8alYNZH0o2a+oGY=;
-	b=mtNV6kxljJQgW757peaX2dly4vSQz+gX6laRZfagnBI6hSWjhB6WGh9mfuiTFSg19KLJ
-	 5mh9GZY7bqxtLkkIJxDJfirwk9KhGuzZ2zu2uLbNPFalmra1qXXtkVwANPrKTrX0nkDXF
-	 l2jqY0lRgcqbz0VfyNk6OOd/F9qHJe+4denaN2jwc1r/1q75zbuC5O8yn2bj3hltCLEQ4
-	 DchZi6eL9BucCEOB9D9fCaaPZtf66kydseEBU2VSMJbiTdsmNtZCxnUFyxpb5BveeQRg/
-	 +AFdckHkd0mKmVT/ScvZW/FGCmVuJbgCdqAAP7tpot0JoC+HgEtt5fQvnomAKCzmpaw==
+	bh=aOJh5/Kk8QMOPrupIDCCkRf2mqg5gIA7Fd7EULIVYD4=;
+	b=s8XUTuw1fTy9pkE8JLqB2wQuHa2lls+FOjaPUeLKDuGJwDtrmP5k/wKOdACjpP22xW5r
+	 0fDWHiQgA1fjTyhYLqPC6Cd/6JSe7hle7odrMxgreWgJeUZ446AQNui/acM461Qimku1j
+	 dxUhoknf5sdV/UCd+xTUHr7jOJDqNiRraPeVULMCvpFEXSlQ1QKsiAGX9dr7AyyaFF7Gd
+	 jdLkgErgESrUqf+pkUZxs3md892TkqUI2JgNlqeM/cvh69C9KvgaKZIBFKYMD7hP8lAgu
+	 JRlFg6qESevDrQYT0ba2d4Iya8bIwjGwNaeuWFdGFzcQN8Leon6kyPoMRAfOZ1THTmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlM9llNV;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmzdjbSK;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ADF606A31A
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 14:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1ADF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A102606A31A
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 14:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A102606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlM9llNV
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab8092b33so5670608eec.1
-        for <git@vger.kernel.org>; Fri, 25 Dec 2026 06:36:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmzdjbSK
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so4137160eec.0
+        for <git@vger.kernel.org>; Fri, 25 Dec 2026 06:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798209384; x=1798814184; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798209387; x=1798814187; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yx6a1ac/IKHLjK7gLnr9lFpG08oI8alYNZH0o2a+oGY=;
-        b=wlM9llNVLF6zTiVC8RrIUq9ATEQbJ+oVJDXhI42fvFyZPz3O6rmVSDkeX4CXizPFS3
-         +k/xPW1jESvpTOXMQ5Q1Xm2/QoyaviXPS5VZZnYQO900R1k+s0i6G0z3/2H8H7DSqWhG
-         xh+20AuF82b7D3uJLT6nOBCO3zAKHJWwWFzcKDpHID2ocn+rHCKmM8jRFZBEGttbM7ux
-         pgDoWWhJJUdcgMb4YqLoIiRPD2emskeNUdd4uZkqYpbPu4zcO2udxgrclC/lLDAgGwog
-         +sOH0JJrmwSsr1H7sZtr+4D25FBk2iAz8jQ/rTxvG25nXhGjPravxqxGQyA0SZk5Si6U
-         deNw==
+        bh=aOJh5/Kk8QMOPrupIDCCkRf2mqg5gIA7Fd7EULIVYD4=;
+        b=QmzdjbSKH2k4+z5uwgPpSfxanyapGg7PUwO+FrBwnTc/qnwQeuPsQUrLgxKwyQHv1I
+         w6mNHH/4zaPCd78XMW8NpRQU2xsaEgnO4ldyKpSO8Nr8LNKP4EdT0JsItj1b8tvToNZ3
+         lzh+XWtMGr5suzUqubsZS8XjAg2Ai26VK+xNBBh6sWIqbd2z9erfKWz/kbZlNSI2GNej
+         18RhYbM1gCZ/hz2N3ecm69PzD6ijW5mlmtwpN1hXlpczWINwCmR2oswsxDhSIzYtomp3
+         Cs8fUVIF9pHCrhMc6OxKZhR3TKjAzN3crC1I4z289w90YOJ0WRI0Bv/p7Ljli9DlPANY
+         +8zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209384; x=1798814184;
+        d=1e100.net; s=20260707; t=1798209387; x=1798814187;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yx6a1ac/IKHLjK7gLnr9lFpG08oI8alYNZH0o2a+oGY=;
-        b=uNDKLhOxYA8O9bsq8/ndjyUN4Oh6earvknBaZsCc2n97irwuq4WvwjG+yYfp2qqBWc
-         wZx2iZ8a2/QtxCnA2V2aX/rUe7+Ge7Y3dtAtYStvTt05woLu+xmdQnL//YXIQhzdOfIB
-         c+JF7tpQ4pgfqPz+wgIn46zET5XFfQ3jcQ+kugC7xTlcnfoE1kIzVhEtrRIS/1WgY4qw
-         7VCNiEcTm3r+j7rbVRorBjFaTH2mMZZDM6RvHyVUeNy0r/1XL/+RvysFZzO+kuH9FXOr
-         WgrG6qDZb2Dwl4MGXqlpLcu4UJVqdH0RxE4aKvtyEFRideEYFaPXBxA46Q9a0Nng1Ktz
-         RTpQ==
-X-Gm-Message-State: AB4q+uESVO+klAprZ7rUWoALSrlF7BQZi+FQRP9S0Mn+QetCxEKdYdmA
-	yQrCN4Q3cpPMtbX8XQSvjP1WoXnSmTRXUH9CG2y0XtpZB4xdKnuuMs71pl+0vw==
-X-Gm-Gg: AZFdTZcUfjfhzJ65/VCe7e/uPy+JowT015++X82HKDgbEEdj/1OAiByjPhBrcQyOsyE
-	Iyvj4lO9ADh0ehh2cQLeZ8GybtMXc07ctW5LarDMWPMcOUnH/Mov7bOtn/USRMnZ8516KGZKR5b
-	8ABOpuUdxk+BZpPpZQCzi6RtuPCrn+jU7fk0pWTreIP9y4xdFJxtQhgNqvmHDY7yDUKFF+qixNC
-	8fbpjrttH2erQS+m2QAezaVtSw104nq6/Sv1hPtRzcsVpIw9zdtaHtO8aHqDw2d4oqzkgUnOIUu
-	sDh9+tjmqEH995dDCjNOOaR7nyrXuwXRqpib1oLybEJSrSQnMQXukh5Arc39un+nemSXu+UQVqQ
-	ua6UhYIviCEcJZyoabPVAzq81f5hLcpaAIQuHKFwPnY2vSCuC1XxjNQompC+S4DuvVxLP2kLFf7
-	pzider+CACnIZyTcpbwhI6maEEbnruOluqcrVMR52uOTMITFwNn8xQzzbVbvF9jHpAsubTiRAsl
-	A8er/i26tpaFrb02z+wGek0jH9L1NTO3EA7B3GA4iaatwWtiZPNUAP7RtLi8JxQGn/kB1hmkvLl
-	oTxgJ9xsQ6Gpd6fXHbA99cQt3N9W56Il9ZP88leYg23ny+Mp06XJzmChaheNzhoVhQw/GL6c/Y2
-	2IxLtv/+RNnTNTl6otGKo49f5CsEvQoS0Q6b8vfDH
-X-Received: by 2002:a05:7300:7256:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38b2787b77dmr16415234eec.11.1798209383520;
-        Fri, 25 Dec 2026 06:36:23 -0800 (PST)
+        bh=aOJh5/Kk8QMOPrupIDCCkRf2mqg5gIA7Fd7EULIVYD4=;
+        b=pkLpa+rxc05lRD3GXklbzAdaOBLFZ2mlQRZROVSLurqhTSnDgA6v2eWsNZB8XE4SLr
+         nvckMfb+1NZWiYdEV59zlhQSFOcNj0CcF7+TdrGvM/Yc49Rya3GbD5416xeNK6m4LE/b
+         am1sKhtdtoUsHy0adjb3do9rypWiMWMcXqab71PBMeADNRBw//5RRPQ0G+R/tQ6KzlzY
+         VCk2KxhJrhHT+7DxXkjJnDzFrxus/pnGbl8NSVjKVGDrarP2bhinGs+q6sYizzeJ2oWO
+         h0pF/zutlVyfYrTivJ0Q3A3phMXF+mKj/jX1Kze48A17f/wRCtgky/++jNhFnTpE2x1w
+         fSXA==
+X-Gm-Message-State: AB4q+uErn1RhPRW6Tcr5pfDckT98og7NcYT7jb+xq3MgMn8b13m6tfFc
+	qmQcknwQP+eBUAq4znf8IiOSpHpGyoxJy3iGiz0vSRpnDQEE53ZHXuiICvbLRA==
+X-Gm-Gg: AZFdTZeDvqQi0uYDclGWbWYXspNJzKBeKNxTRsddTmKg/dgyp2zaI0ko3JpSHD2+Fg+
+	UAnK7MNAFJ+8ewV4CZIPGoKWa7HWsym6XLBvJs7iwqwN9KVRrTIxX9MJ4YwMzus8T2GRSK/ohbu
+	A4skhZGiIlvGhPG4wPVe9qwbFuRC19enlCG90Jg0CPg0+F+yv5ppjGJPhV5QlLv/ENiFRCqCUns
+	Cijttu+a0QYGgO+yr7B/mnDFU/J8pSDGMgVKnUxm/cyveIO3KUMl8dtPQlOvO+u28fiW/Wqu1ij
+	2FYYtc3u5leZit7uH1ZkDqH5rKQS2fJCgYc3NplbDZ+Bl4TxRD+1hsGG6MrDzxZKG5injDeWaKm
+	oH8Q0XBXX0PvNSkBvNS+L3hNsOCfMhUkHfrjieVQ/HuCYwirla4GnT4q8ek33qXywp3HZu/o9eu
+	j+VX8te/wRcs/pdkRMi9qjYPdyBvoqWGEJrs39cD4jdc+ggDmgcKJejT/AYANa+f71RN6roSz7Y
+	qBybr7Y0IkNUsvnvjPU9f1LngtrJrf/oI6f+cWL24PtsP+Rf9+5cmNCo3xzrmq+ymJmNorZLrvu
+	BonuZKHfQze5kk05l6Mfo4ug89BEaBidkdn1F5WLaQtlyV2rUGkPzzTGerCqS3RRGT/pnI/hUQk
+	HopRH9nHxA5Sh/BLZm+yiKXr7C4LrxnmEp8M+swr7
+X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr16571453eec.12.1798209387010;
+        Fri, 25 Dec 2026 06:36:27 -0800 (PST)
 Received: from localhost.localdomain ([106.51.119.32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm33965577eec.0.2026.12.25.06.36.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm33965577eec.0.2026.12.25.06.36.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:36:23 -0800 (PST)
+        Fri, 25 Dec 2026 06:36:26 -0800 (PST)
 From: Aniket Gupta <aniketgupta3001@gmail.com>
 To: git@vger.kernel.org
 Cc: Patrick Steinhardt <ps@pks.im>,
@@ -85,12 +85,13 @@ Cc: Patrick Steinhardt <ps@pks.im>,
 	Junio C Hamano <gitster@pobox.com>,
 	Phillip Wood <phillip.wood123@gmail.com>,
 	Nikita Bobko <nikita@nbobko.com>
-Subject: [PATCH v4 0/4] history: refuse to rewrite branches used by other worktrees
-Date: Fri, 25 Dec 2026 20:06:12 +0530
-Message-ID: <20261225143616.96847-1-aniketgupta3001@gmail.com>
+Subject: [PATCH v4 1/4] branch: move checked-out branch state into struct repository
+Date: Fri, 25 Dec 2026 20:06:13 +0530
+Message-ID: <20261225143616.96847-2-aniketgupta3001@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261219133346.87129-1-aniketgupta3001@gmail.com>
+In-Reply-To: <20261225143616.96847-1-aniketgupta3001@gmail.com>
 References: <20261219133346.87129-1-aniketgupta3001@gmail.com>
+ <20261225143616.96847-1-aniketgupta3001@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -102,335 +103,405 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"git history" rewrites local branches even if another worktree has them
-checked out, is rebasing them or is bisecting them. This series makes it
-refuse to do that.
+branch.c remembers in file-scope variables which branches the worktrees
+have checked out, are rebasing or are bisecting. It fills them from the
+worktrees of the_repository, so they cannot describe any other
+repository.
 
-One side effect: the branches are now looked up before the editor
-opens. If the editor moves a branch that is being rewritten, the
-update fails with "cannot lock ref" and nothing changes. The files
-backend already did this, and reftable used to follow the move.
+Move them into a structure that struct repository owns, fill it on first
+use from the worktrees of that repository and free it in repo_clear().
+branch_checked_out(), branch_checked_out_worktree() and
+branch_bisecting() now take the repository to look in. All callers pass
+the_repository, so there is no change in behavior.
 
-Checking again at the time of the ref update, as Patrick suggested, is
-not part of this series. A worktree that starts using a branch after the
-check, for eg while the editor is open, goes unnoticed.
+Suggested-by: Junio C Hamano <gitster@pobox.com>
+Signed-off-by: Aniket Gupta <aniketgupta3001@gmail.com>
+---
+ branch.c         | 101 +++++++++++++++++++++++++++++------------------
+ branch.h         |  22 +++++++----
+ builtin/branch.c |  12 +++---
+ builtin/fetch.c  |   5 ++-
+ ref-filter.c     |   3 +-
+ repository.c     |   3 ++
+ repository.h     |   5 +++
+ sequencer.c      |   3 +-
+ 8 files changed, 100 insertions(+), 54 deletions(-)
 
-jm/worktree-rebase-bisect-checked-out has since been merged, so this is
-based on master at b8df996a24 (The first batch of Git 2.99 cycle,
-2026-12-24).
-
-Changes since v3:
-
- - New patch 1 moves the checked-out branch state of branch.c into
-   struct repository, as Junio suggested.
-
- - New patch 2 fixes the --update-refs=head hint that "squash" already
-   prints on master. It was shown even if that mode would fail too. The
-   same advice in git-history.adoc now has a condition.
-
- - Patch 3 (v3's patch) suggests --update-refs=head only if HEAD
-   contains the commit, as Junio pointed out. The hint of "squash" is
-   also left out if another worktree uses the current branch or a rebase
-   is in progress in the current worktree. The documentation of
-   --update-refs=head is reworded to match.
-
- - New patch 4 refuses to rewrite a detached HEAD during a bisect,
-   because "git bisect reset" would leave the rewrite on no branch.
-
-Aniket Gupta (4):
-  branch: move checked-out branch state into struct repository
-  history: suggest --update-refs=head only if it can work
-  history: refuse to rewrite branches used by other worktrees
-  history: do not rewrite a detached HEAD while bisecting
-
- Documentation/config/advice.adoc |   7 +-
- Documentation/git-history.adoc   |  21 +-
- branch.c                         | 124 +++++++---
- branch.h                         |  29 ++-
- builtin/branch.c                 |  12 +-
- builtin/fetch.c                  |   5 +-
- builtin/history.c                | 193 ++++++++++++++-
- ref-filter.c                     |   3 +-
- repository.c                     |   3 +
- repository.h                     |   5 +
- sequencer.c                      |   3 +-
- t/t3450-history.sh               | 391 +++++++++++++++++++++++++++++++
- t/t3455-history-squash.sh        |  32 +++
- 13 files changed, 757 insertions(+), 71 deletions(-)
-
-Range-diff against v3:
--:  ---------- > 1:  3b1cdd7cf5 branch: move checked-out branch state into struct repository
--:  ---------- > 2:  d7aa9eaab8 history: suggest --update-refs=head only if it can work
-1:  935bdb3548 ! 3:  e8a56cd0f2 history: refuse to rewrite branches used by other worktrees
-    @@ Commit message
-         away.
-     
-         Mention --update-refs=head with the existing advice.historyUpdateRefs
-    -    hint, except when --update-refs=head would refuse as well.
-    +    hint, but only if HEAD contains the commit and --update-refs=head would
-    +    not refuse as well. Apply the latter condition to the hint of "squash",
-    +    too.
-     
-         Reported-by: Toon Claes <toon@iotcl.com>
-         Reported-by: Nikita Bobko <nikita@nbobko.com>
-    @@ Documentation/config/advice.adoc: all advice messages.
-     -		cannot be rewritten as a descendant of the squashed commit, to
-     -		tell the user about `--update-refs=head`.
-     +		Shown when `git history` refuses to rewrite a local branch that a
-    -+		worktree uses, if `--update-refs=head` would avoid the refusal.
-    -+		Also shown when `squash` cannot rewrite a local branch as a
-    -+		descendant of the squashed commit.
-    ++		worktree uses, or when `squash` cannot rewrite a local branch as
-    ++		a descendant of the squashed commit, to suggest
-    ++		`--update-refs=head` if that would work.
-      	ignoredHook::
-      		Shown when a hook is ignored because the hook is not
-      		set as executable.
-    @@ Documentation/git-history.adoc: empty.
-     +refused: a rewrite gives the commits new IDs, so bisect could end up
-     +reporting a commit that is no longer on the branch. With `branches`, the
-     +command refuses to run if it would rewrite any such branch. With `head`,
-    -+only the current branch is rewritten, so the command refuses only if
-    -+another worktree uses it. In both modes the command also refuses to
-    -+rewrite `HEAD` while a rebase is in progress in the current worktree.
-    ++the current branch is the only one it can rewrite, so no other branch is
-    ++checked. In both modes the command also refuses to rewrite `HEAD` while a
-    ++rebase is in progress in the current worktree.
-      
-      EXAMPLES
-      --------
-     
-      ## branch.c ##
-    -@@ branch.c: struct checked_out_branch {
-    +@@ branch.c: struct checked_out_branches {
-    + 	struct strmap paths;
-    + 	/* Like "paths", without the "update-ref" branches. */
-    + 	struct strmap worktree_paths;
-    ++	char *current_worktree_path;
-    + };
-      
-    - static struct checked_out_branch *checked_out_branches;
-    - static size_t checked_out_branches_alloc, checked_out_branches_nr;
-    -+static char *current_worktree_path;
-    - 
-    - static void register_checked_out_branch(const char *prefix, const char *name,
-    - 					const char *path,
-    -@@ branch.c: static void prepare_checked_out_branches(void)
-    + static void register_checked_out_branch(struct checked_out_branches *branches,
-    +@@ branch.c: get_checked_out_branches(struct repository *r)
-      		if (wt->is_bare)
-      			continue;
-      
-     +		if (wt->is_current)
-    -+			current_worktree_path = xstrdup(wt->path);
-    ++			branches->current_worktree_path = xstrdup(wt->path);
-     +
-      		if (wt->head_ref) {
-    - 			register_checked_out_branch("", wt->head_ref, wt->path,
-    - 						    BRANCH_CHECKOUT_KIND_CHECKOUT);
-    -@@ branch.c: const char *branch_bisecting(const char *refname)
-    + 			register_checked_out_branch(branches,
-    + 						    "", wt->head_ref, wt->path,
-    +@@ branch.c: void checked_out_branches_free(struct checked_out_branches *branches)
-    + 		free(branches->items[i].path);
-    + 	}
-    + 	free(branches->items);
-    ++	free(branches->current_worktree_path);
-    + 	strmap_clear(&branches->paths, 0);
-    + 	strmap_clear(&branches->worktree_paths, 0);
-    + 	free(branches);
-    +@@ branch.c: const char *branch_bisecting(struct repository *r, const char *refname)
-      	return NULL;
-      }
-      
-    -+const char *branch_used_elsewhere(const char *refname)
-    ++const char *branch_used_elsewhere(struct repository *r, const char *refname)
-     +{
-    -+	prepare_checked_out_branches();
-    -+	for (size_t i = 0; i < checked_out_branches_nr; i++) {
-    -+		struct checked_out_branch *b = &checked_out_branches[i];
-    ++	struct checked_out_branches *branches = get_checked_out_branches(r);
-    ++	const char *current = branches->current_worktree_path;
-    ++
-    ++	for (size_t i = 0; i < branches->nr; i++) {
-    ++		struct checked_out_branch *b = &branches->items[i];
-     +
-     +		if (strcmp(refname, b->refname))
-     +			continue;
-     +		if (b->kind == BRANCH_CHECKOUT_KIND_CHECKOUT &&
-    -+		    current_worktree_path &&
-    -+		    !strcmp(b->path, current_worktree_path))
-    ++		    current && !strcmp(b->path, current))
-     +			continue;
-     +		return b->path;
-     +	}
-    @@ branch.c: const char *branch_bisecting(const char *refname)
-       * 'force' can be used when it is OK for the named branch already exists.
-     
-      ## branch.h ##
-    -@@ branch.h: const char *branch_checked_out(const char *refname);
-    +@@ branch.h: const char *branch_checked_out_worktree(struct repository *r,
-       */
-    - const char *branch_bisecting(const char *refname);
-    + const char *branch_bisecting(struct repository *r, const char *refname);
-      
-     +/*
-     + * Like branch_checked_out(), but ignore the checkout of the current
-    -+ * worktree. A branch that the current worktree is rebasing or bisecting
-    -+ * is still reported.
-    ++ * worktree of 'r'. A branch that the current worktree is rebasing or
-    ++ * bisecting is still reported.
-     + */
-    -+const char *branch_used_elsewhere(const char *refname);
-    ++const char *branch_used_elsewhere(struct repository *r, const char *refname);
-     +
-      /*
-       * Check if 'name' can be a valid name for a branch; die otherwise.
-    @@ builtin/history.c: static int parse_ref_action(const struct option *opt, const c
-     +	return ret;
-     +}
-     +
-    -+static bool head_mode_would_refuse(struct repository *repo,
-    -+				   const struct string_list *used,
-    -+				   const char *head_target)
-    ++static bool head_mode_would_refuse(struct repository *repo)
-     +{
-    -+	return (head_target && string_list_has_string(used, head_target)) ||
-    -+	       rebase_in_progress(repo);
-    ++	char *head_target = refs_resolve_refdup(get_main_ref_store(repo),
-    ++						"HEAD", 0, NULL, NULL);
-    ++	bool ret = (head_target && starts_with(head_target, "refs/heads/") &&
-    ++		    branch_used_elsewhere(repo, head_target)) ||
-    ++		   rebase_in_progress(repo);
-    ++
-    ++	free(head_target);
-    ++	return ret;
-     +}
-     +
-    -+static void collect_used_branches(const struct commit *commit,
-    ++static void collect_used_branches(struct repository *repo,
-    ++				  const struct commit *commit,
-     +				  struct string_list *used,
-     +				  bool *rewrites_head)
-     +{
-    @@ builtin/history.c: static int parse_ref_action(const struct option *opt, const c
-     +			*rewrites_head = true;
-     +		if (decoration->type != DECORATION_REF_LOCAL)
-     +			continue;
-    -+		path = branch_used_elsewhere(decoration->name);
-    ++		path = branch_used_elsewhere(repo, decoration->name);
-     +		if (path)
-     +			string_list_append(used, decoration->name)->util =
-     +				xstrdup(path);
-    @@ builtin/history.c: static int revwalk_contains_merges(struct repository *repo,
-     -	if (get_revision(&revs)) {
-     -		ret = error(_("replaying merge commits is not supported yet!"));
-     +	if (action == REF_ACTION_BRANCHES)
-    -+		collect_used_branches(original, &used, &rewrites_head);
-    ++		collect_used_branches(repo, original, &used, &rewrites_head);
-     +
-     +	while ((commit = get_revision(&revs))) {
-     +		if (commit->parents && commit->parents->next) {
-    @@ builtin/history.c: static int revwalk_contains_merges(struct repository *repo,
-     +			goto out;
-     +		}
-     +		if (action == REF_ACTION_BRANCHES)
-    -+			collect_used_branches(commit, &used, &rewrites_head);
-    ++			collect_used_branches(repo, commit, &used,
-    ++					      &rewrites_head);
-     +	}
-     +
-     +	if (action == REF_ACTION_HEAD && head_target &&
-     +	    starts_with(head_target, "refs/heads/")) {
-    -+		const char *path = branch_used_elsewhere(head_target);
-    ++		const char *path = branch_used_elsewhere(repo, head_target);
-     +
-     +		if (path)
-     +			string_list_append(&used, head_target)->util =
-    @@ builtin/history.c: static int revwalk_contains_merges(struct repository *repo,
-     +			error(_("cannot rewrite branch '%s' used by worktree at '%s'"),
-     +			      branch, path);
-     +		}
-    -+		if (action == REF_ACTION_BRANCHES &&
-    -+		    !head_mode_would_refuse(repo, &used, head_target))
-    ++		/* "rewrites_head" also tells us that HEAD contains "original" */
-    ++		if (action == REF_ACTION_BRANCHES && rewrites_head &&
-    ++		    !head_mode_would_refuse(repo))
-     +			advise_if_enabled(ADVICE_HISTORY_UPDATE_REFS,
-     +					  _("Use --update-refs=head to rewrite only "
-     +					    "the current branch and leave such branches "
-    @@ builtin/history.c: static int setup_revwalk(struct repository *repo,
-      	if (ret < 0)
-      		goto out;
-      
-    +@@ builtin/history.c: static int resolve_squash_range(struct repository *repo,
-    + 		 */
-    + 		ret = error(_("the following branches cannot be rewritten as "
-    + 			      "descendants of the squashed commit:%s"), branches.buf);
-    +-		if (head_mode_can_rewrite(repo, tip))
-    ++		if (head_mode_can_rewrite(repo, tip) &&
-    ++		    !head_mode_would_refuse(repo))
-    + 			advise_if_enabled(ADVICE_HISTORY_UPDATE_REFS,
-    + 					  _("Use --update-refs=head to rewrite "
-    + 					    "only the current branch and leave "
-     
-      ## t/t3450-history.sh ##
-     @@ t/t3450-history.sh: test_expect_success 'raises an error with unknown argument' '
-    @@ t/t3450-history.sh: test_expect_success 'raises an error with unknown argument'
-     +		done
-     +	)
-     +'
-    ++
-    ++test_expect_success 'no hint if HEAD does not contain the commit' '
-    ++	test_when_finished "rm -rf repo wt" &&
-    ++	git init repo --initial-branch=main &&
-    ++	(
-    ++		cd repo &&
-    ++		test_commit first &&
-    ++		git checkout -b topic &&
-    ++		test_commit second &&
-    ++		test_commit third &&
-    ++		git checkout main &&
-    ++		test_commit on-main &&
-    ++		git worktree add ../wt topic &&
-    ++
-    ++		test_must_fail git history drop second 2>err &&
-    ++		test_grep "^error: cannot rewrite branch .topic. used by worktree at" err &&
-    ++		test_grep ! "^hint:" err
-    ++	)
-    ++'
-    ++
-    ++test_expect_success 'squash gives no hint if --update-refs=head would refuse' '
-    ++	test_when_finished "rm -rf repo wt" &&
-    ++	git init repo --initial-branch=main &&
-    ++	(
-    ++		cd repo &&
-    ++		test_commit base &&
-    ++		test_commit one &&
-    ++		test_commit two &&
-    ++		test_commit three &&
-    ++		git branch mid HEAD~2 &&
-    ++
-    ++		test_must_fail git history squash --no-edit base..two 2>err &&
-    ++		test_grep "^hint: .* --update-refs=head" err &&
-    ++
-    ++		git worktree add --force ../wt main &&
-    ++		test_must_fail git history squash --no-edit base..two 2>err &&
-    ++		test_grep "^error: the following branches cannot be rewritten" err &&
-    ++		test_grep ! "^hint:" err &&
-    ++		git worktree remove ../wt &&
-    ++
-    ++		test_must_fail git rebase --exec false HEAD~1 &&
-    ++		test_must_fail git history squash --no-edit base..two 2>err &&
-    ++		test_grep "^error: the following branches cannot be rewritten" err &&
-    ++		test_grep ! "^hint:" err
-    ++	)
-    ++'
-     +
-      test_done
--:  ---------- > 4:  1369fa7d81 history: do not rewrite a detached HEAD while bisecting
-
-base-commit: b8df996a24bc06948c56486b388fbc1434fcb18b
+diff --git a/branch.c b/branch.c
+index 021193f04c..0d2dd7bf35 100644
+--- a/branch.c
++++ b/branch.c
+@@ -386,11 +386,6 @@ int validate_branchname(const char *name, struct strbuf *ref)
+ 	return refs_ref_exists(get_main_ref_store(the_repository), ref->buf);
+ }
+ 
+-static int initialized_checked_out_branches;
+-static struct strmap current_checked_out_branches = STRMAP_INIT;
+-/* Like current_checked_out_branches, without the "update-ref" branches. */
+-static struct strmap checked_out_worktrees = STRMAP_INIT;
+-
+ enum branch_checkout_kind {
+ 	BRANCH_CHECKOUT_KIND_CHECKOUT,
+ 	BRANCH_CHECKOUT_KIND_REBASE,
+@@ -404,38 +399,48 @@ struct checked_out_branch {
+ 	enum branch_checkout_kind kind;
+ };
+ 
+-static struct checked_out_branch *checked_out_branches;
+-static size_t checked_out_branches_alloc, checked_out_branches_nr;
++struct checked_out_branches {
++	struct checked_out_branch *items;
++	size_t alloc, nr;
++	struct strmap paths;
++	/* Like "paths", without the "update-ref" branches. */
++	struct strmap worktree_paths;
++};
+ 
+-static void register_checked_out_branch(const char *prefix, const char *name,
++static void register_checked_out_branch(struct checked_out_branches *branches,
++					const char *prefix, const char *name,
+ 					const char *path,
+ 					enum branch_checkout_kind kind)
+ {
+ 	char *refname = xstrfmt("%s%s", prefix, name);
+ 	char *path_copy = xstrdup(path);
+ 
+-	ALLOC_GROW(checked_out_branches, checked_out_branches_nr + 1,
+-		   checked_out_branches_alloc);
+-	checked_out_branches[checked_out_branches_nr].refname = refname;
+-	checked_out_branches[checked_out_branches_nr].path = path_copy;
+-	checked_out_branches[checked_out_branches_nr].kind = kind;
+-	checked_out_branches_nr++;
++	ALLOC_GROW(branches->items, branches->nr + 1, branches->alloc);
++	branches->items[branches->nr].refname = refname;
++	branches->items[branches->nr].path = path_copy;
++	branches->items[branches->nr].kind = kind;
++	branches->nr++;
+ 
+-	strmap_put(&current_checked_out_branches, refname, path_copy);
++	strmap_put(&branches->paths, refname, path_copy);
+ 	if (kind != BRANCH_CHECKOUT_KIND_UPDATE_REF)
+-		strmap_put(&checked_out_worktrees, refname, path_copy);
++		strmap_put(&branches->worktree_paths, refname, path_copy);
+ }
+ 
+-static void prepare_checked_out_branches(void)
++static struct checked_out_branches *
++get_checked_out_branches(struct repository *r)
+ {
+ 	int i = 0;
+ 	struct worktree **worktrees;
++	struct checked_out_branches *branches = r->checked_out_branches;
+ 
+-	if (initialized_checked_out_branches)
+-		return;
+-	initialized_checked_out_branches = 1;
++	if (branches)
++		return branches;
++	CALLOC_ARRAY(branches, 1);
++	strmap_init(&branches->paths);
++	strmap_init(&branches->worktree_paths);
++	r->checked_out_branches = branches;
+ 
+-	worktrees = get_worktrees(the_repository);
++	worktrees = get_worktrees(r);
+ 
+ 	while (worktrees[i]) {
+ 		char *wt_gitdir;
+@@ -447,14 +452,16 @@ static void prepare_checked_out_branches(void)
+ 			continue;
+ 
+ 		if (wt->head_ref) {
+-			register_checked_out_branch("", wt->head_ref, wt->path,
++			register_checked_out_branch(branches,
++						    "", wt->head_ref, wt->path,
+ 						    BRANCH_CHECKOUT_KIND_CHECKOUT);
+ 		}
+ 
+ 		if (wt_status_check_rebase(wt, &state) &&
+ 		    (state.rebase_in_progress || state.rebase_interactive_in_progress) &&
+ 		    state.branch) {
+-			register_checked_out_branch("refs/heads/", state.branch,
++			register_checked_out_branch(branches,
++						    "refs/heads/", state.branch,
+ 						    wt->path,
+ 						    BRANCH_CHECKOUT_KIND_REBASE);
+ 		}
+@@ -462,7 +469,8 @@ static void prepare_checked_out_branches(void)
+ 
+ 		if (wt_status_check_bisect(wt, &state) &&
+ 		    state.bisecting_from) {
+-			register_checked_out_branch("refs/heads/",
++			register_checked_out_branch(branches,
++						    "refs/heads/",
+ 						    state.bisecting_from,
+ 						    wt->path,
+ 						    BRANCH_CHECKOUT_KIND_BISECT);
+@@ -474,7 +482,8 @@ static void prepare_checked_out_branches(void)
+ 						     &update_refs)) {
+ 			struct string_list_item *item;
+ 			for_each_string_list_item(item, &update_refs) {
+-				register_checked_out_branch("", item->string,
++				register_checked_out_branch(branches,
++							    "", item->string,
+ 							    wt->path,
+ 							    BRANCH_CHECKOUT_KIND_UPDATE_REF);
+ 			}
+@@ -485,27 +494,43 @@ static void prepare_checked_out_branches(void)
+ 	}
+ 
+ 	free_worktrees(worktrees);
++	return branches;
+ }
+ 
+-const char *branch_checked_out(const char *refname)
++void checked_out_branches_free(struct checked_out_branches *branches)
+ {
+-	prepare_checked_out_branches();
+-	return strmap_get(&current_checked_out_branches, refname);
++	if (!branches)
++		return;
++	for (size_t i = 0; i < branches->nr; i++) {
++		free(branches->items[i].refname);
++		free(branches->items[i].path);
++	}
++	free(branches->items);
++	strmap_clear(&branches->paths, 0);
++	strmap_clear(&branches->worktree_paths, 0);
++	free(branches);
+ }
+ 
+-const char *branch_checked_out_worktree(const char *refname)
++const char *branch_checked_out(struct repository *r, const char *refname)
+ {
+-	prepare_checked_out_branches();
+-	return strmap_get(&checked_out_worktrees, refname);
++	return strmap_get(&get_checked_out_branches(r)->paths, refname);
+ }
+ 
+-const char *branch_bisecting(const char *refname)
++const char *branch_checked_out_worktree(struct repository *r,
++					const char *refname)
+ {
+-	prepare_checked_out_branches();
+-	for (size_t i = 0; i < checked_out_branches_nr; i++) {
+-		if (!strcmp(refname, checked_out_branches[i].refname) &&
+-		    checked_out_branches[i].kind == BRANCH_CHECKOUT_KIND_BISECT)
+-			return checked_out_branches[i].path;
++	return strmap_get(&get_checked_out_branches(r)->worktree_paths,
++			  refname);
++}
++
++const char *branch_bisecting(struct repository *r, const char *refname)
++{
++	struct checked_out_branches *branches = get_checked_out_branches(r);
++
++	for (size_t i = 0; i < branches->nr; i++) {
++		if (!strcmp(refname, branches->items[i].refname) &&
++		    branches->items[i].kind == BRANCH_CHECKOUT_KIND_BISECT)
++			return branches->items[i].path;
+ 	}
+ 	return NULL;
+ }
+@@ -526,7 +551,7 @@ int validate_new_branchname(const char *name, struct strbuf *ref, int force)
+ 		die(_("a branch named '%s' already exists"),
+ 		    ref->buf + strlen("refs/heads/"));
+ 
+-	if ((path = branch_checked_out(ref->buf)))
++	if ((path = branch_checked_out(the_repository, ref->buf)))
+ 		die(_("cannot force update the branch '%s' "
+ 		      "used by worktree at '%s'"),
+ 		    ref->buf + strlen("refs/heads/"), path);
+diff --git a/branch.h b/branch.h
+index a4e0cbda15..40101454af 100644
+--- a/branch.h
++++ b/branch.h
+@@ -105,26 +105,34 @@ void create_branches_recursively(struct repository *r, const char *name,
+ 				 int reflog, int quiet, enum branch_track track,
+ 				 int dry_run);
+ 
++struct checked_out_branches;
++
++/*
++ * Free what branch_checked_out() and friends have stored in a repository.
++ */
++void checked_out_branches_free(struct checked_out_branches *branches);
++
+ /*
+- * If the branch at 'refname' is currently checked out in a worktree,
+- * then return the path to that worktree.
++ * If the branch at 'refname' is currently checked out in a worktree of
++ * 'r', then return the path to that worktree.
+  */
+-const char *branch_checked_out(const char *refname);
++const char *branch_checked_out(struct repository *r, const char *refname);
+ 
+ /*
+- * If a worktree has the branch 'refname' checked out, or is rebasing or
++ * If a worktree of 'r' has the branch 'refname' checked out, or is rebasing or
+  * bisecting it, return the path of that worktree, or of the last one if
+  * there are more. Otherwise return NULL. Unlike branch_checked_out(),
+  * this ignores the branches that "git rebase --update-refs" will
+  * update, because no worktree has them checked out.
+  */
+-const char *branch_checked_out_worktree(const char *refname);
++const char *branch_checked_out_worktree(struct repository *r,
++					const char *refname);
+ 
+ /*
+  * If the branch at 'refname' is currently used for bisecting in a
+- * worktree, then return the path to that worktree.
++ * worktree of 'r', then return the path to that worktree.
+  */
+-const char *branch_bisecting(const char *refname);
++const char *branch_bisecting(struct repository *r, const char *refname);
+ 
+ /*
+  * Check if 'name' can be a valid name for a branch; die otherwise.
+diff --git a/builtin/branch.c b/builtin/branch.c
+index b536b619bb..296ed8217c 100644
+--- a/builtin/branch.c
++++ b/builtin/branch.c
+@@ -285,14 +285,14 @@ static int delete_branches(int argc, const char **argv, int kinds,
+ 
+ 		if (kinds == FILTER_REFS_BRANCHES) {
+ 			const char *path;
+-			if ((path = branch_bisecting(name))) {
++			if ((path = branch_bisecting(the_repository, name))) {
+ 				error(_("cannot delete branch '%s' "
+ 					"used by worktree at '%s' for bisect"),
+ 					      bname.buf, path);
+ 				ret = 1;
+ 				continue;
+ 			}
+-			if ((path = branch_checked_out(name))) {
++			if ((path = branch_checked_out(the_repository, name))) {
+ 				error(_("cannot delete branch '%s' "
+ 					"used by worktree at '%s'"),
+ 				      bname.buf, path);
+@@ -856,7 +856,7 @@ static int delete_merged_branches(const struct strvec *upstreams,
+ 
+ 		if (!skip_prefix(branch_refname, "refs/heads/", &branch_name))
+ 			BUG("filter returned non-branch ref '%s'", branch_refname);
+-		if (branch_checked_out(branch_refname))
++		if (branch_checked_out(the_repository, branch_refname))
+ 			continue;
+ 
+ 		branch = branch_get(branch_name);
+@@ -1189,7 +1189,8 @@ int cmd_branch(int argc,
+ 
+ 		strbuf_addf(&branch_ref, "refs/heads/%s", branch_name);
+ 		if (!refs_ref_exists(get_main_ref_store(the_repository), branch_ref.buf)) {
+-			error((!argc || branch_checked_out(branch_ref.buf))
++			error((!argc || branch_checked_out(the_repository,
++							   branch_ref.buf))
+ 			      ? _("no commit on branch '%s' yet")
+ 			      : _("no branch named '%s'"),
+ 			      branch_name);
+@@ -1239,7 +1240,8 @@ int cmd_branch(int argc,
+ 		}
+ 
+ 		if (!refs_ref_exists(get_main_ref_store(the_repository), branch->refname)) {
+-			if (!argc || branch_checked_out(branch->refname))
++			if (!argc || branch_checked_out(the_repository,
++							branch->refname))
+ 				die(_("no commit on branch '%s' yet"), branch->name);
+ 			/*
+ 			 * Check the advice up front to avoid the ref
+diff --git a/builtin/fetch.c b/builtin/fetch.c
+index c646bc6698..5045a947da 100644
+--- a/builtin/fetch.c
++++ b/builtin/fetch.c
+@@ -990,7 +990,7 @@ static int update_local_ref(struct ref *ref,
+ 
+ 	if (!update_head_ok &&
+ 	    !is_null_oid(&ref->old_oid) &&
+-	    branch_checked_out(ref->name)) {
++	    branch_checked_out(the_repository, ref->name)) {
+ 		struct ref_update_display_info *info;
+ 		/*
+ 		 * If this is the head, and it's not okay to update
+@@ -1527,7 +1527,8 @@ static void check_not_current_branch(struct ref *ref_map)
+ 	for (; ref_map; ref_map = ref_map->next)
+ 		if (ref_map->peer_ref &&
+ 		    starts_with(ref_map->peer_ref->name, "refs/heads/") &&
+-		    (path = branch_checked_out(ref_map->peer_ref->name)))
++		    (path = branch_checked_out(the_repository,
++					       ref_map->peer_ref->name)))
+ 			die(_("refusing to fetch into branch '%s' "
+ 			      "checked out at '%s'"),
+ 			    ref_map->peer_ref->name, path);
+diff --git a/ref-filter.c b/ref-filter.c
+index 2bf3938c12..cc7c1e72b9 100644
+--- a/ref-filter.c
++++ b/ref-filter.c
+@@ -2360,7 +2360,8 @@ static int get_object(struct ref_array_item *ref, int deref,
+ 
+ static char *get_worktree_path(const struct ref_array_item *ref)
+ {
+-	const char *path = branch_checked_out_worktree(ref->refname);
++	const char *path = branch_checked_out_worktree(the_repository,
++						       ref->refname);
+ 
+ 	return xstrdup(path ? path : "");
+ }
+diff --git a/repository.c b/repository.c
+index 47e0a59cad..8cd684aaf4 100644
+--- a/repository.c
++++ b/repository.c
+@@ -1,5 +1,6 @@
+ #include "git-compat-util.h"
+ #include "abspath.h"
++#include "branch.h"
+ #include "repository.h"
+ #include "hook.h"
+ #include "odb.h"
+@@ -429,6 +430,8 @@ void repo_clear(struct repository *repo)
+ 		free(repo->promisor_remote_config);
+ 	}
+ 
++	checked_out_branches_free(repo->checked_out_branches);
++
+ 	if (repo->remote_state) {
+ 		remote_state_clear(repo->remote_state);
+ 		free(repo->remote_state);
+diff --git a/repository.h b/repository.h
+index efbd8b1f8b..c79d0ddc8a 100644
+--- a/repository.h
++++ b/repository.h
+@@ -44,6 +44,8 @@ struct repo_path_cache {
+ 	char *merge_labels;
+ };
+ 
++struct checked_out_branches;
++
+ struct repository {
+ 	/* Environment */
+ 	/*
+@@ -167,6 +169,9 @@ struct repository {
+ 	/* Repository's remotes and associated structures. */
+ 	struct remote_state *remote_state;
+ 
++	/* Branches that worktrees use; filled in on first use by branch.c. */
++	struct checked_out_branches *checked_out_branches;
++
+ 	/* Repository's current hash algorithm, as serialized on disk. */
+ 	const struct git_hash_algo *hash_algo;
+ 
+diff --git a/sequencer.c b/sequencer.c
+index e0bfc6305a..43e91fde71 100644
+--- a/sequencer.c
++++ b/sequencer.c
+@@ -6656,7 +6656,8 @@ static int add_decorations_to_list(const struct commit *commit,
+ 		memset(item, 0, sizeof(*item));
+ 
+ 		/* If the branch is checked out, then leave a comment instead. */
+-		if ((path = branch_checked_out(decoration->name))) {
++		if ((path = branch_checked_out(the_repository,
++					       decoration->name))) {
+ 			item->command = TODO_COMMENT;
+ 			strbuf_commented_addf(ctx->buf, comment_line_str,
+ 					      "Ref %s checked out at '%s'\n",
 -- 
 2.54.0 (Apple Git-157)
 
