@@ -1,119 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184305;
-	b=muLG+BGfT58Q20biBuocTyp3wcnc6OuAh8PfTxNCAmjbA21wSo0MuQWfDHAU5ouoLsf5
-	 bzBm9Lckk8HYSplOhTqshGX6nzbDeiSss932HixlCp57qOL3an7R0qnMyEb3xxvHFV1aF
-	 Ek4WfypPh0/5AhLxWC+rOfLMOSTqjubHDJoFcyKfi7kh+6SX5pGN59qHmfBcMdUa+K5vM
-	 iobJXL9XinwllK59ycRFUxjBApszR2iuG+LEF1mftoRFyseNXZyx2GJa1LvpYdghjZbSm
-	 qK2h0VO7KwKp8UpBUHZ9XFJnLGynK28JJE0ksf6b7UTj6/+tRc2XN3wFAT3ust5Smjg==
+	t=1798184306;
+	b=EAcwGKzAXCYywCeGmJdbwgsUmqUHrSAbAc0y47Mvm5mzAcAxkjMgXtuH8YuJ9UAHvE99
+	 /WNudTYA9m0rJnYaDgbzx9VpJTBbjZ5uF2QL89R7XdA1B72JofnNR8qWSdMIV4TkeWA3c
+	 ckx5Z4E2SpxAd27FPuBngKNu24wpLaWJS14kloj5/PfwDZSMtzab+QVVZkLV7fSS0F3FF
+	 fYo7f6JGhI5wvSngY5JMgrDaEwmkqhxxpnWKDzupp2GWZmyrrwFNywY8/8xgfTs0qiHza
+	 /tE1IsTKI7TeKBA9lo7vXJYA25yzZU0gBU8rEXp9+HsKQcxrdx/tGGW36QEdpsYb3hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184306;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 User-Agent:MIME-Version:Content-Type;
-	bh=K8zk2f2y6oyWEEdt808OcSG+WhL65Rn5d3lWRhHfhhA=;
-	b=rjlgzYi7sNgRaq2a7i18uLVkTnZYZEgFczholWohXl0dnHBrcm+oZUkIRpqUtW/1Rmhe
-	 Mruauvuxy0BbLrLnbxbHnO/TSQThdeoonqAmbY9/KQuf+4u5W1z4ojqFkICsMO5xVxCnO
-	 yWIMrSN8XSfr+TpslZiskRzHp2OH0z5l6bQpTd38I4M43Eg7g3lB5tGR6hbLd6qzKeIbA
-	 Ds+IEHvN+b1iNuG4/zz5tCCqqlem7CU1kwhPuffiQ2u8blStEPXdFyJ/lPRane59xWg/Q
-	 mMgUrQRBoGDvKMS6LyR+0Xd5j6+FCHxhZnMIFsTk4oz3f3pdqCXD4O4S4F6ERo+2Vyg==
+	bh=+oTfSOs4BiNiV2Zv5l0WkeDPK9KaSkOgiJLXFWWuyU4=;
+	b=2E8khtRXL+l4nJSC5y1ITXTm9RxH5/5Bv0JOvii1RnmQAblTdncfD90VlX6aFAizVh37
+	 p+JbVNQsWLgvg9qF7FFsPgNF+wEakUaUCQiGkwOuKv//jMHq+MPg7MSrJ9a0Mfo/gboXx
+	 fmu0J6lAGGcxFKJyGEmNeOTu3Mmm6AU4kFFOZ5ShrEcksfkOXbPDUDqDjb/pxk56N4JEB
+	 WJmSTWJVi+a0nzoSuofFNqhnRw2vAq8rVIpDsOdfkg8afeMZKJcU3eu9XZ3vuv2gzwkep
+	 f8ypswanh8NlpTaG1ikcInvehBrDyIf4EhXVw+4tzwzMJpkI+izI5T2xE12hKkGJ0ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pobox.com;
 	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TlCOZ4Iw;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XN0arD1Y;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UZdX7+7C;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3JIwYCx+;
 	arc=none smtp.remote-ip=103.168.172.149
 Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E0E606A327
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 07:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E0E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B2E606A320
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 07:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B2E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=TlCOZ4Iw;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XN0arD1Y
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id CCEADEC01C2
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 02:38:23 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Fri, 25 Dec 2026 02:38:23 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UZdX7+7C;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3JIwYCx+
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id ACF2AEC01C2
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 02:38:25 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 02:38:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
 	:cc:content-type:content-type:date:date:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798184303; x=1798270703; bh=K8zk2f2y6o
-	yWEEdt808OcSG+WhL65Rn5d3lWRhHfhhA=; b=TlCOZ4Iwz0YT7ByUyYG+FkW/qP
-	aEv2x4xznfw5kByYuhWvZ04ErsPf4L9CaQgVbhfyKsMMAqhaqIPoABm3OvYqIUJS
-	Ei4NU3LdkAfD5uzCLtopZRyHfo4qByzJZ59c86Nuqitf5S3dBbN5Vt45SPZeZ51M
-	mXv7gCy6m/ltcDbpYoiX4E2lKnNLsePLweISkXtIaV/RTQ/mmUUJdtZrEW4BmrQO
-	U3QrieLd5LLHgp3dwNFNYa4AzLtXcO1uawVobenm8Q4OpXrZuGKdgRAOyS7nBYYw
-	mInZ+aUTZ8wdDvyfw7J68jyjcaZpiwNBkkkc0ylt+iOt7i4enDasLLu45sEw==
+	:subject:to:to; s=fm3; t=1798184305; x=1798270705; bh=+oTfSOs4Bi
+	NiV2Zv5l0WkeDPK9KaSkOgiJLXFWWuyU4=; b=UZdX7+7Cw+S1nSaU7ppzsPkw7k
+	kZ2VZ34hGHY1fD/D8nCl2eHB45dEu/+0v6/ND23PSkZS1vY+sdfwHu8rdMfDTFch
+	t+vscef4wpzSUwE2Eg3ZYvyY8jSRTu9QSYyEaDJIxinlV1tHth9dk1ZYpIejXQSB
+	nSRd8dSUvmG+8GtR2DtDe9Y1uNZ5BRS930m1s0dF4CKm5QqOU05s1c+x3xVDKaic
+	7aEo5/Gw2yTWWPMy39wKzk5kmVsVVzvjRMCRjcH1uhKOGIUIuZdzXymXQS6+6xXn
+	nYZUJLsUSH0vxW6w623jOMlsvbKa2pgYdZbWUuZuzgY6bYulMY89zJnDhmgA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-type:content-type:date:date
 	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798184303; x=1798270703; bh=K8zk2f2y6oyWEEdt808OcSG+WhL65Rn5d3l
-	WRhHfhhA=; b=XN0arD1YY7dfAJ4nCmuQEM7kLkKfIWYJwkAvclmNHkra1PeCJ8O
-	yS7AMXReupQ469eSjFK4ZpqubWnZ749/9kHO0vDKRKaUdM/euINUT1K0Afd+HPbN
-	+UI7CYJ5xIVLeq36sPAwOdmhrNUlrQnYcOtIqAFRZ/RZkoMjrwvYItUgucdAvR6K
-	2s4UrdY819JfIflM0iodlKCcpOKE6UEMOFCvk8WivpsZ9ODLwNRNAa1gU4euQvJh
-	jJ3/mWN7EmOEg4hYZqumvwTvlCyW44SmbCx6kEPBJmyOveK5pcR4Q+0oqj96FutM
-	WyUdbgCleSjceYaffsOulwfAvBVhONsYmCg==
+	1798184305; x=1798270705; bh=+oTfSOs4BiNiV2Zv5l0WkeDPK9KaSkOgiJL
+	XFWWuyU4=; b=3JIwYCx+bisOL/58XSLm+QYoOmACvHYiKNqbunjgOoQ6ULym4NV
+	92uY9zsaLLNJzKpFoonuNVkvfOH87woCyPy/Kc5Vf9lEiJUofx8aIwMUL/O2RgdQ
+	vlpYNy1MlEkFwQ/smppCyNQRSPlQ3CkOdBAwkWiQjfeOPwzgVN28jXh6PfxP76DC
+	i+/zSTlGGne7e65kywZtE8H+tKWsnauuKUZrfPTI2nW4TT5J1yIelNU4EpGKkc4l
+	7jNevMh4E4uDIP2pHFFTLOtytRKHlGKkSwK6IFR//Hg9kxfNABI9X5SFkuCwwmCT
+	jgj38mtf3S2TAzrM3BM5CGu3k5heiHg7itg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798184303; d=pobox.com;
+DKIM2-Signature: i=1; m=1; t=1798184305; d=pobox.com;
 	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
 	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:VKWmDIColpO1McxAr4RNWQGFtWyKm8e/OGsWijK/a2HMFsz
-	d2oyfhMTcQ1G3hQDfcbAALAMeI+haWC0xcagdqbLVVI/HRGI2oJuZqJSH7euCN76
-	oyUJIb+HjRos+rf/uPSVF9luUfcfAMKJi16XohxVsMCB664sd3YXAxen7QSQcPwm
-	+lhE2rkkv8y0sJL9VW2Bd2rD9lddmpoZ+iKMftpyOWTmMF+wZY8Ss2omefjRrsSW
-	+h7VlQUNEU7H0eifwRSIjOOSSp7Z5VEYvQbikfaxTg4uBwtIVYeD+w8RmZPMx7j8
-	sGTEgwiB6fOep02XSaoZlghwoZIJLB9aDWmIacA==;
+	s=fm3:rsa-sha256:YV0p5Ovu1+zzuawUmbE/RFTDqjh7+JO4YUzsCgGFNqSqUYm
+	v/G94+LJEkB+ghvSPv3ULuxSUHNuOHqez+aMeFwWlrDPmGwTxsUF/EgmlM5uhNpc
+	EOptjRDvyKI1nNHr/Z8uOChu5j8Una36K7CekTCIoxqIr3fEKdXqBewe5zeQOIer
+	GVE62FKdBHzjSYUgy7PONlQ+VjB8CBt1oXNzpSTs93RVsOYK/fciibxU9iZoD9i0
+	RdbVENad1UlD1/hP/g7xsXuA/WmNTlmnekoUcNVyVrmIpLpBMecjXrXq9dzBkZec
+	nAJrl0OPINVQhntUEyNFk2XtRXC6AcESzdFNCyg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:2ysiAN1/ADL4bEYrDCmCe5ilwKsDF84XIQhj5qGebOI=:jAz4WRXddzfP0kicwPPY2ebTQfLDg4Ecc9NgpdF9lz4=;
-X-ME-Sender: <xms:bx0ua9a45Btx1IlXCroZBHyGvZtYaYxCSs80o5TvcCaZSghP6t5SVg>
-    <xme:bx0ua4E4LE8dhXuhC-BrPLL0srqBUdYIfW25EDre-FsgrYO9h3s2yNhGL8puHz6se
-    IXJ9O_pqmR8VRjD59qRGJ6L2z9Ky13CmlBtYODxCdRPOC_1FLJR9Lw>
-X-ME-Received: <xmr:bx0ua5xPR66fxaAp6PXDWkxRc6VY4SZomWK5jvLkSzxVvrTRuOLCei-gyinpIM3JtKeK3gx-iuLgHtJNvb6InUfTXJ2jGoPtkQ>
-X-ME-Proxy-Cause: dmFkZTEb51Y+hG5VIzysES0gbgoZhgb7b49wc+4mNOqsn16QOcFw9MFOHoSAhD6BgVdfp/
-    IxvPRIxoPgGLmKMlYWT6cmZrLA4095/QKYpHeyxkQ7g5wzKLrMwp4ewnFLx7yBEPGAd6gL
-    Mdes6pLZ+2J1HbUnh73FJTK+Fv7/BAJvVrxjc/C8mqAwYG9ied/YOuiaNItWKv3u5AUvmf
-    9YEVPBntODhOpEtL5DvBrov3zPVW4h8hDixgWeHI+vgUfTvaF+N9iA6TJHBpGhV2ne6HSq
-    z8P/HeGMFumkPXtMUZpQvG7SBuVagVKhQnmxUj+ORNNqpur1l2pZ8ugH/55gBwv6wbZ9m5
-    SQLXR/ULrK2ipyTCb6PYtB5m/vET3+P1pap3fpYyojfbpVjxVlS6GPL0vYKDREAGCt8wsQ
-    hREk+7NdGrkf/wFpXtRVe8Xzeg73zREld6SAXf3/x2LgzuvQUoBWfRYOURZAzL+Z2vE0lK
-    Yr5PIAPFVvrrXVs4OIb5jg2TcshIQTIwx7HTDgB5vAJmB/Lcm2DDzFwhEtqeFbZSbIrdOC
-    nvVC5EamxdBtwIfUUTynWrMKzWf9KK3bNkMvx3ddtWzdKEfg8E1x4/c86lihLfg/YBv8eO
-    vCG8ihSrzFtvk/ZGjReFJ74N7TYmxd7dtoDDds1A3CmFHy4Mi0Y6snJSQa4g
-X-ME-Proxy: <xmx:bx0uayl9oNXD94msKVT71djlzi3b5QDFWWuWsHXH87-MrGoUVSD_ZA>
-    <xmx:bx0ua6nvCXwlAsgBb3kBNTlW4DRz0ssOUYjGRq1mRnzDdzofuH0ytQ>
-    <xmx:bx0ua8z_iMoLgNKcRwuTjo0n9XXrk-EqVObwYpgObbX6nhA3AwryOg>
-    <xmx:bx0ua3qoPhiXMHSqDrAyzSwcuirara5uh86b6x3l2Qro7UeqQ4j5TQ>
-    <xmx:bx0ua67AjP0l-eYJgj2Lm2S8f_kPea429mbpYs5SRunUy4u7H7aCnv8h>
+Message-Instance: m=1; h=sha256:gWDTbgTXc62TCZa+XFpEuOXKQjEffD81dsV0kUnM7to=:Iqil9uPw7+D+brKqGzjCp73PhEH9+9S08rkkntfWyq4=;
+X-ME-Sender: <xms:cR0ua_Q7cVmiEpoRLz20FhCDX7cV47ah9ZTMl04D6ixPoae4bh6M2w>
+    <xme:cR0ua0cAdaW0SeGrQoq3hpa9IKY5ss_coUGXIGtoj7bOM80mPmRIeG_cm3g_gZQVK
+    _3pjIahWeysKl_LkWANloX0owT-HR8Ur5klc4sx1w8hRm8HoOcpPA>
+X-ME-Received: <xmr:cR0ua-pCSK2S6Ip2m1EEHSgoks3Qy5kIc93WnDdQU1p_EIuZYZJ6FJHx20uHl4aULeZXwnW7Fvo1KAvSMTanU1pqlwbbM-zVYw>
+X-ME-Proxy-Cause: dmFkZTFiZpVDFJ8UnHrv+CJu0p5s0J2f4wpri7poj/YVcWZZcSC/5Z0qKiF6NPtdAV3kaO
+    D99MkuZmZAzgLCJxR1wZ0uLb4z18gJn3so/10C7JrQdrZvJmKtsu/xgTHqP5XIXWFnDOHF
+    5U9tRPj9uxZXIyU/PCg+t9Gz6wzuO4U8IAvwdJoF0iDkCT//H586Zqvwg4PZKYlJxSSXLz
+    OmZjubwDAzg6r+Q028gsKG3lXyPUaznKw6G5AwLP4BbUHfhY92Us7WwqdsjQ8tHT2K+dgZ
+    8GKUiiweaBzVl37YCK+WVv6UBNbTAj3pYvp+w2iAWzpr0milSPMZS2oyCa20RalU/zuLOg
+    Ys4tDAnEwgBUirUTobZyc527eVPJ+tUgwfPCiknVLJZIaTUAoLlWdWdQjJvIU16qwwsJIJ
+    /V0Uuf7ig1EhB1mJaA0uDUL0d+hp7+1Qn/vSde9pHnrMWpUOAeKhDzlHIApjbdcme0ACVL
+    Z7JMXdglxOnERnUvlCIrW9JGFsvLLqPOnjlj5Azt8/HouzXHv/+l9yzNgxCzsFPPa16x6F
+    TldTOHAfAAQDa5xQwW+szKvtRD5T+LYTX6Gc0E4baprbotNvNF1vdzvK2s6hwA+Iq23EZp
+    E91wDFQqmq1+28e/GCK0kLd0SjAzP7CLVjaP+XFISk/AJQF4s5c9ockBcTKA
+X-ME-Proxy: <xmx:cR0ua18piDPd_lFBp0BbgGLYLZZkgNiT9MVBUVT3xZSUvpq6KkQEOA>
+    <xmx:cR0ua6fGLjLLCU2k3ghuSHRpmAxAu1TfWaGFJYIUwqQCZ1PUfGxLTA>
+    <xmx:cR0ua_K9iOfeyaH7IdB9tUvTYcWBHyraDeYJpdgpWpocDzclqQXy5g>
+    <xmx:cR0ua6jCAHXhOg4CvzT_j7lDXqmVFfJlhMOc7hZFUAQeXCPzhMxCHg>
+    <xmx:cR0ua2xMa-dICHMcjVhb8ipagT82rRsgEbTi4Bc-7jecsxqAD_7myv5Q>
 Feedback-ID: if26b431b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 02:38:23 -0500 (EST)
+ 25 Dec 2026 02:38:25 -0500 (EST)
 From: Junio C Hamano <gitster@pobox.com>
 To: "Ju Liu via GitGitGadget" <gitgitgadget@gmail.com>
 Cc: git@vger.kernel.org,  Paul Tarjan <github@paulisageek.com>,  Johannes
  Schindelin <johannes.schindelin@gmx.de>,  Ju Liu <ju.liu@shopify.com>
-Subject: Re: [PATCH 0/2] fsmonitor: stop leaking path strings via strintern()
-In-Reply-To: <pull.2358.git.1797009244.gitgitgadget@gmail.com> (Ju Liu via
-	GitGitGadget's message of "Fri, 11 Dec 2026 17:14:02 +0000")
+Subject: Re: [PATCH 1/2] fsmonitor: store batch paths in an owned buffer
+ instead of strintern()
+In-Reply-To: <e3916b1cdcce08eed0226977723b3110bdc21dcf.1797009244.git.gitgitgadget@gmail.com>
+	(Ju Liu via GitGitGadget's message of "Fri, 11 Dec 2026 17:14:03
+	+0000")
 References: <pull.2358.git.1797009244.gitgitgadget@gmail.com>
-Date: Fri, 25 Dec 2026 16:38:22 +0900
-Message-ID: <xmqqmrptzu6p.fsf@gitster.g>
+	<e3916b1cdcce08eed0226977723b3110bdc21dcf.1797009244.git.gitgitgadget@gmail.com>
+Date: Fri, 25 Dec 2026 16:38:24 +0900
+Message-ID: <xmqqik0hzu6n.fsf@gitster.g>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
@@ -128,12 +131,96 @@ Content-Type: text/plain
 
 "Ju Liu via GitGitGadget" <gitgitgadget@gmail.com> writes:
 
-> A long-lived git fsmonitor--daemon accumulates hundreds of megabytes of
-> unreclaimable memory in busy worktrees because both fsmonitor_batch paths
-> and Linux inotify watch paths are interned with strintern().
+> @@ -481,26 +477,17 @@ void fsmonitor_batch__free_list(struct fsmonitor_batch *batch)
+>  void fsmonitor_batch__add_path(struct fsmonitor_batch *batch,
+>  			       const char *path)
+>  {
+> -	const char *interned_path = strintern(path);
+> -
+> -	trace_printf_key(&trace_fsmonitor, "event: %s", interned_path);
+> +	trace_printf_key(&trace_fsmonitor, "event: %s", path);
+>  
+> -	ALLOC_GROW(batch->interned_paths, batch->nr + 1, batch->alloc);
+> -	batch->interned_paths[batch->nr++] = interned_path;
+> +	strbuf_add(&batch->paths, path, strlen(path) + 1);
+> +	batch->nr++;
+>  }
 
-Replacing strintern() in both fsmonitor_batch and the Linux inotify
-backend is a clean fix, and splitting the shared batch storage change
-from the Linux-specific watch handling makes both patches easy to
-verify.  No remaining strintern() or memintern() calls exist elsewhere
-in the fsmonitor code, which is nice.
+We used to use the familiar <alloc, nr> pair to manage a growing array
+of .interned-paths[] array, but now we just use a single strbuf and
+appened new tokens at its end, separated with NUL.  We still keep nr
+because...?
+
+Because fsmonitor_publish() compares the count of these strings with
+MY_COMBINE_LIMIT and decide to call fsmonitor_batch__combine().
+
+        /*
+         * We try to combine small batches at the front of the batch-list to avoid
+         * having a long list.  This hopefully makes it a little easier when we want
+         * to truncate and maintain the list.  However, we don't want the paths array
+         * to just keep growing and growing with realloc, so we insert an arbitrary
+         * limit.
+         */
+        #define MY_COMBINE_LIMIT (1024)
+
+The comment still talks about the paths array, which no longer match
+reality.
+
+>  	strset_init_with_options(&shown, NULL, 0);
+>  	for (batch = batch_head;
+>  	     batch && batch->batch_seq_nr > requested_oldest_seq_nr;
+>  	     batch = batch->next) {
+> -		size_t k;
+> +		const char *s = batch->paths.buf;
+> +		const char *end = s + batch->paths.len;
+>  
+> -		for (k = 0; k < batch->nr; k++) {
+> -			const char *s = batch->interned_paths[k];
+> -			size_t s_len;
+> +		while (s < end) {
+> +			/* Each path is stored with a trailing NUL */
+> +			size_t s_len = strlen(s) + 1;
+>  
+>  			if (!strset_add(&shown, s))
+>  				duplicates++;
+> @@ -903,9 +888,6 @@ static int do_handle_client(struct fsmonitor_daemon_state *state,
+>  						 "send[%"PRIuMAX"]: %s",
+>  						 count, s);
+>  
+> -				/* Each path gets written with a trailing NUL */
+> -				s_len = strlen(s) + 1;
+> -
+>  				if (payload.len + s_len >=
+>  				    LARGE_PACKET_DATA_MAX) {
+>  					reply(reply_data, payload.buf,
+> @@ -917,6 +899,8 @@ static int do_handle_client(struct fsmonitor_daemon_state *state,
+>  				strbuf_add(&payload, s, s_len);
+>  				count++;
+>  			}
+> +
+> +			s += s_len;
+>  		}
+>  	}
+>  
+> @@ -925,6 +909,8 @@ static int do_handle_client(struct fsmonitor_daemon_state *state,
+>  		total_response_len += payload.len;
+>  	}
+>  
+> +	strset_clear(&shown);
+> +
+
+Because 'shown' is initialized with strdup_strings set to 0, its entries
+hold pointers directly into the pinned batches' '.paths' buffers.  As
+long as we do not add to .paths buffers once we start populating shown
+strmap, we should be safe.
+
+Clearing 'shown' here before reacquiring '.main_lock' ensures those
+borrowed pointers never outlive fsmonitor_free_token_data() or
+fsmonitor_batch__free_list(remainder).
+
+The existing strset_clear(&shown) under the 'cleanup' label remains safe
+on both the trivial-response path and this path, since hashmap_clear_()
+returns early when the table is NULL.
+
+So, overall, except for a somewhat stale comment on MY_COMBINE_LIMIT,
+the patch is looking good.
