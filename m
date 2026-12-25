@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184407;
-	b=5mWrVTokMtW/P88WDt8jnC4J0Ckecuc9A/Nz2yBzb7WsfevhXi/C3RMMMIdWEssfOtQ/
-	 vWseE1YA/s31gEaoDgBLYZuDE6GZbIPW89ACQ/uD+g+nN72NdI+QptXYkSHm96oRVJAeJ
-	 dpKFFCFoYm735853o8yWqnReoVWEdnyROlFPO5fB9MbBh10ccko799YuioKEkMK1WQnXy
-	 CX61GAgcykKo4oRKbMx0pAvuAGusiyxAL6vpKosVEbZDtIhghiJH2Q7OEMvnbC+gZHHiu
-	 3kXenSyQGIEkO3z92pMnHAHeNoew8FnwqBSp2eWqH25NU+1IRy0Ql8D9Jj/vRHbpx4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184407;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XP/IXSna9c6VCJKrZXBctSayloH1o+ITgyIwEee3qsQ=;
-	b=vUxU0WnHFDG8B8Gr0zZ52lfaEZ1lgl8fP6THx9YtNW0PNyDoE+E1zOV+XrN3tKuWzNo1
-	 4tfFzJ9wlXQE2A8PFUNcK67aGUviBbAmTguUQt3EnDgn4/+AxVB1J9qWHURsI24eWjhLI
-	 pCLGhb9H80IK6kpio+7ft0o7N1MltWBwjYn/Rz5tCx+6XtF0ZMCqH02la0JMhvSqGQdSH
-	 29x9F5CM6u6Lo/S+mOPtX3CLH3zY3RW7ueHC1NyTB0WZCaFnvoVbihY7+Zgjc0LjVeQvO
-	 D+hJv+xec6UW8hU3dkfqVos9+unXNO7PS2kmuOPzYo2FezpgJisF4sjJLXdDWpo3Luw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aigeus.net;
-	spf=pass smtp.mailfrom=aigeus.net;
-	dkim=pass header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=B9OrsWKO;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798189478;
+	b=g2aEAB89ULG/2as1w3Hr5UoH1z+wwvkna4HYlXYZtqhVSbHS+9txd0Z/NHi8bmbgGuJM
+	 Dz/0dpbfhRE/ByUM5xq1ZVhQ/GQL8ZvQ1XSflqt5Rf1Buv9m8/yy07k2mis9MI0jGvC7k
+	 +yPv+M+UF181+reH6a5HwDfE9hRajLmMRfVU7unz/PQD9v1gZ6pMol/oa0TDFibXuA4on
+	 KELTNy8R2FCDLF5JGz15YI1cIuUairpkjDelACLUD2622+NJz9c5tO2C+jPznFoCLpP6Z
+	 y4k9+QJg4EIvua35VEF1GuoMSShm6VQY0DYzt75ZY7HaDgP9YpU3CJ4pZs9Lr/fIN7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=BJaLTzOgR3YE0WazEnHcVVdFMiXQKbWeSceu0/y9DJo=;
+	b=xWwoYvSNO4DcA8iMz8GJaTtDbHD/Dcrxx59GolxrAGFaPkKeD9VJ5ZHKx6KWAi2w6d7H
+	 CFxbgZpxVzSdEmjescHFK6tB3/DwXjTS99QHU3V3CpAhMQs5vh5x9o0oU4+ixFBX16jdO
+	 9KuLNzNbABFVi9oLf8neWD1u6xAB4vjWbcS37qK3CgLaBe/zw3cZM9C5Knrqv/VuAUHlP
+	 pqVrjePe9qDl1acRglVz3YVT4aZNNANzCgp4vLeI7oVOekasYzDvUFeLH7fz2/N4ZCbbf
+	 C7hT7V7P8EpUtJQ/pPWuzsyivrtXqfjUYJDCWvZg9ZgCv+BFHoYYqVpytUl5LOb9iYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJEruEDO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BA5606A31A
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 07:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BA5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aigeus.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aigeus.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5605606A31F
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 09:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5605606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=B9OrsWKO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aigeus.net;
-	s=protonmail2; t=1798184402; x=1798443602;
-	bh=XP/IXSna9c6VCJKrZXBctSayloH1o+ITgyIwEee3qsQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=B9OrsWKOI8pQdJgpSoxOe62QK3PGsD3Io9CXFmgBW54wBfSS+k6R9hkL4ohYrv4ga
-	 OGfNN5rzunkiWx30X0my4/+ZOUUxgzs5L1uY4CRgRsD+VL0PfLrC/PXPEWzeLm+zXJ
-	 0/bI6wBDZraDpQSBWHhtGCxcFrDP5Huhzo47Ih7hoxRvM3pzeqwg2lH4++0nTkCTcf
-	 ma27jdWhXX2gZf0kToamjOf4vovd5wgzTfq6p6dl/aDDNyY+HRjLZ5RmKyeG6rI7ZI
-	 t+Fct8Ebtf7mIcIWPkp1era9AanOHlzH+AAkGlMRj/ofSxJ+6SAtQx8LTBGR95QCam
-	 N0ZkC7yEe65jg==
-X-Pm-Submission-Id: 4jwd1F2nZsz1DDX6
-From: "Aigeus" <info@aigeus.net>
-To: "Junio C Hamano" <gitster@pobox.com>
-Cc: git@vger.kernel.org
-Subject: [PATCH v2] apply: reject /dev/null without a mode line
-Date: Fri, 25 Dec 2026 10:36:13 +0300
-Message-ID: <20261225073613.3b2b025531ff@aigeus.net>
-In-Reply-To: <xmqqzetu2chj.fsf@gitster.g>
-References: <20261224174200.3b2b025531ff@aigeus.net>
- <xmqqzetu2chj.fsf@gitster.g>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJEruEDO
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c50f9a4c51so7377611fa.0
+        for <git@vger.kernel.org>; Fri, 25 Dec 2026 01:04:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798189476; cv=none;
+        d=google.com; s=arc-20260327;
+        b=COLZ3meAny4ze8JzsPeqhV/OTM3WPw0ViQ+vY1Gzbt+VU2PzcPKbo07pGJ4zAyBFPW
+         8X55dH0tOIAp7J3KEXhjvKg1BVSnefryVKQWJoxYDqNANz7xPSLr4OvA+PViRxSMHVQq
+         XF7wE+Gfs7dB2F5CByUV4EYtgGqh4AKDf/R7mnUaBiKnFtVUDzl0y+hUnwh3aqLTdQEo
+         vm7cFokcXGo45e6X7IgIMF1fRyarl3J63hiFgAfiyIExEKayqk6FUudlgR5Hb0+kaydP
+         ehmhXmTJHUCSU5UG1pq8cWgSzfLFS/QwgrNLcKIdaI6oKoU07cdDbzmooozYqiq2yf4F
+         /ZDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BJaLTzOgR3YE0WazEnHcVVdFMiXQKbWeSceu0/y9DJo=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=WTviTaJhp3yP2HwLkcBL+QeWNt99paKdTuHXTHdgjAjhL0gmnnYCZ2d18eTtn6DNgI
+         ZDq64lRJ9DBtYO2216bTKKYpKr+1lTZdM+3vt9QY8AtoiDyyPC2I4zuHz9RDYd/oVWY/
+         +6I9Wv5FycPmN8/w6TyNLPFxAkPcwykuuMmcxxjhdxJ3cd5ilcDKZGiWgEZ44vXxhcnM
+         uMK6mK4fOVNKF4M4PecztCyV4ykwdNl4sID3Da9kYV5h2iS6nfp0fJxw+vtWnoMj8rAe
+         LGZaHJ6zd1NcIGnnSmocsNnbjcRRfuLx9NQRem30u5bKWDtsayK16AdvLnw+LIOUt2vO
+         VEUg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798189476; x=1798794276; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BJaLTzOgR3YE0WazEnHcVVdFMiXQKbWeSceu0/y9DJo=;
+        b=xJEruEDO0saOsMDsQQdyIhQuldGtqLohERzxW/ak8c3/b+Dxt+2vzDXHpjrgXrH+rZ
+         scV3MlwGAvRHkbuaZRaWhNQKQXd/r8dcDyNNu1f7bXDiOav3aWQdgvzEx1MsSD7pn0df
+         LcMZJWbprbWOQcpY+J+qY7G7bY7l4GZOwuXaCnOJGgPi5rg10hC89N8joPdXOsPx1BiV
+         9xh6x+colX2/MZ2LQREfebZDoO8G4Gf4MC2VDrYh8Ysj8scyFR+UAtyiQ8/ZBJhG3DQ7
+         tL9wRB6FhlpIJASRhmrGrHNGM5T8ScFQwkc8QBQuhGl5zweMc1YraqJCzQMzCPrmReyb
+         YczA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798189476; x=1798794276;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BJaLTzOgR3YE0WazEnHcVVdFMiXQKbWeSceu0/y9DJo=;
+        b=G5JAsKi4knct4wjN/NfcKDYc6PzQ90/CVpsC7hJRkd9w8HQLW1TFcQMFrbpRvykvak
+         CGKsxDAPpRQ2pxvv3caWRaAGFy9thFBw25x6pfr/6Lm7uOEB62zsugknQHSs+1riOOaj
+         Q6W4YU48ftszcIISuyNg5QMCHH+aQE+QFq6FJ8kkvg9rIFWABe68oEwL/E3ooshqyox6
+         IqlbpvRrs/Ih5XuuSB0NOk7l2UkrHNVKssOthCwsEdUUAaFrY8euOCLaFH5wHawzvqOu
+         TD6Net1xL+yFVcLbv7I9+i+gZFPQGu5UV5gh6covRl0iCO8sriKIleEanVhprd+EfNyJ
+         F9Yw==
+X-Gm-Message-State: AB4q+uHWEOnqGBuNTKLisKEKrPCQVr7D2rUNDIC5NeZvmYOgYze7+4Cr
+	hqDmYa1pdl5qQpTi3X57EQuBd9DPVEFLImPLC8jGPFNVOzVLvW1i0GSxAt3j2iCLpL7kA6lVpyD
+	lkqW9PcGv+WNdr+91I7r3+B92TY3HTwvgTMZJBF26fg==
+X-Gm-Gg: AZFdTZf9bRTkjNMRl9jsCTeBHPY7M2XfqFFN0IPBRRytIdVV2DtUdeVSwnB8psEwSmQ
+	9tYBaPYW5jVRK6VDqigUuZKveSvjY5gzA+/1QgqW+uYHLo0WNXpja4p4OsxQtPyOhSAuvldb7eK
+	daroBk7Lzb7VLfSX04e8VUXLAB8bPnQqUbQu4/79xR4ZgOtnNuJQ59HiCkgURT+P1UojsdX/cwY
+	i2aG8hzm62ABSQAMdGhuOB4mokEi28djTiDj5jTgZF7RzZkq/5eYwGYpJ/ORN+cAPWTvdmZSQ2y
+	ar0QBldsGhGYRHl0eFUGKfSCbfJowzfuNWnMRl1tnuM52UKGJ4WEhUJDQ9n4A40zvoJc99+l8kV
+	gGnCsrAm7I1SwdjHf3gaSianFjerHDv8K3umKlWifDmpuuLZaOv25BbBeWfIB2d5KWeLlS3Y4te
+	mbmCcPyPrEVX5LFm4yqcSYbL4gB+Nw33IONkAP7DfdgXWn8fNS01OEWQkH59/fvP9JJ3RlOFI1k
+	b+hONRsU2l8urQvxMQFWtrBar4LbVgRBw==
+X-Received: by 2002:a05:651c:1474:b0:3c4:6a3a:c6a1 with SMTP id
+ 38308e7fff4ca-3c46a4a0a73mr14801941fa.15.1798189475687; Fri, 25 Dec 2026
+ 01:04:35 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -63,215 +101,56 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Dimitri Kurashvili <dimakura@gmail.com>
+Date: Fri, 25 Dec 2026 13:03:59 +0400
+X-Gm-Features: Aa3M54qkS7yIhlRdWDI0Q1MnMK54hvBbo-aJ_3Cy8EC09Qzk9p-Fpxfd_0hStlo
+Message-ID: <CAAe1NTGzu7aFqY3MGivE54PdbmEcHNBGTd-a6sMNODNpymbBXA@mail.gmail.com>
+Subject: [BUG] reftable: writing another worktree's ref stores a name git
+ cannot find
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-gitdiff_verify_name() only recognizes "/dev/null" on a "---" or "+++"
-line when patch->is_new or patch->is_delete has already been set by a
-"new file mode" or "deleted file mode" line. Otherwise it passes the
-line to find_name(), which strips one leading path component and turns
-"/dev/null" into the name "dev/null".
+Subject: [BUG] reftable: writing another worktree's ref stores a name
+git cannot find
+What did you do before the bug happened?
 
-So a git-style header without the mode line:
+  git init --ref-format=reftable main
+  cd main
+  git commit --allow-empty -m one
+  git worktree add ../linked
+  git update-ref worktrees/linked/refs/bisect/good HEAD
+  echo $?
+  git rev-parse --verify worktrees/linked/refs/bisect/good
+  git -C ../linked rev-parse --verify refs/bisect/good
 
-    diff --git a/f b/f
-    --- a/f
-    +++ /dev/null
-    @@ -1 +0,0 @@
-    -1
+What did you expect to happen?
 
-is applied by renaming f to a file literally named "dev/null", and
-"git apply --check" reports no error. The same two-line header without
-the "diff --git" line deletes f, and with the "deleted file mode" line
-it deletes f as well. The creation form ("--- /dev/null" without "new
-file mode") fails with "dev/null: No such file or directory". A
-"--- /dev/null" before "deleted file mode", or a "+++ /dev/null" before
-"new file mode", is silently accepted and the /dev/null is dropped.
+update-ref exits with 0 and both rev-parse commands print the commit,
+as they do with --ref-format=files.
 
-Remember a /dev/null seen on a "---" or "+++" line while the matching
-flag is not yet set. At the end of the header, report the existing
-out-of-order error if the flag was set later, and otherwise reject the
-header as an unexpected /dev/null.
+What happened instead?
 
-Signed-off-by: Aigeus <info@aigeus.net>
----
+update-ref exits with 0, so the write looks successful, but the ref
+cannot be read back: both rev-parse commands fail with
+"fatal: Needed a single revision".
 
-Changes since v1:
-- Factor the two /dev/null checks at the end of parse_git_diff_header()
-  into a single check_dev_null() helper and put braces around all
-  branches (review by Junio C Hamano).
-- The line counter starts at one, so zero is a safe "not seen" value.
+Anything else you want to add:
 
-On the name: "Aigeus" is a pseudonym I have used for a long time, and
-many people know me by that name.  It identifies me and is not meant
-to mislead.
+The ref is saved in the right table, the linked worktree's own, but
+under its full name instead of the short one, refs/bisect/good, which
+is what git looks for when reading:
 
- apply.c                    | 54 ++++++++++++++++++++++++++++++++++
- t/t4133-apply-filenames.sh | 59 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 113 insertions(+)
+  $ strings .git/worktrees/linked/reftable/*.ref | grep bisect
+  worktrees/linked/refs/bisect/good
 
-diff --git a/apply.c b/apply.c
-index 627f2fcebe..b0a1202839 100644
---- a/apply.c
-+++ b/apply.c
-@@ -46,6 +46,8 @@ struct gitdiff_data {
- 	const char *patch_input_file;
- 	int linenr;
- 	int p_value;
-+	int old_dev_null_linenr;
-+	int new_dev_null_linenr;
- };
- 
- static void git_apply_config(struct repository *repo)
-@@ -946,6 +948,20 @@ static int gitdiff_verify_name(struct gitdiff_data *state,
- 			       int side)
- {
- 	if (!*name && !isnull) {
-+		if (is_dev_null(line)) {
-+			/*
-+			 * The ---/+++ line names /dev/null but the header has
-+			 * not (yet) said this is a creation or a deletion.
-+			 * Remember where it appeared; a later "new file mode" or
-+			 * "deleted file mode" line is reported as out of order,
-+			 * and without one the /dev/null is unexpected.
-+			 */
-+			if (side == DIFF_OLD_NAME)
-+				state->old_dev_null_linenr = state->linenr;
-+			else
-+				state->new_dev_null_linenr = state->linenr;
-+			return 0;
-+		}
- 		*name = find_name(state->root, line, NULL, state->p_value, TERM_TAB);
- 		return 0;
- 	}
-@@ -1352,6 +1368,34 @@ static int check_header_line(int linenr, struct patch *patch)
- 	return 0;
- }
- 
-+static int check_dev_null(const struct gitdiff_data *state,
-+			  int dev_null_linenr,
-+			  int is_mode_set,
-+			  const char *line_name,
-+			  const char *mode_name,
-+			  int extension_linenr)
-+{
-+	if (!dev_null_linenr)
-+		return 0;
-+
-+	if (is_mode_set > 0) {
-+		if (state->patch_input_file)
-+			error(_("git diff header has \"%s\" before \"%s\" at %s:%d"),
-+			      line_name, mode_name, state->patch_input_file,
-+			      extension_linenr);
-+		else
-+			error(_("git diff header has \"%s\" before \"%s\" (line %d)"),
-+			      line_name, mode_name, extension_linenr);
-+	} else if (state->patch_input_file) {
-+		error(_("git apply: bad git-diff - unexpected /dev/null at %s:%d"),
-+		      state->patch_input_file, dev_null_linenr);
-+	} else {
-+		error(_("git apply: bad git-diff - unexpected /dev/null on line %d"),
-+		      dev_null_linenr);
-+	}
-+	return -128;
-+}
-+
- int parse_git_diff_header(struct strbuf *root,
- 			  const char *patch_input_file,
- 			  int *linenr,
-@@ -1388,6 +1432,8 @@ int parse_git_diff_header(struct strbuf *root,
- 	parse_hdr_state.patch_input_file = patch_input_file;
- 	parse_hdr_state.linenr = *linenr;
- 	parse_hdr_state.p_value = p_value;
-+	parse_hdr_state.old_dev_null_linenr = 0;
-+	parse_hdr_state.new_dev_null_linenr = 0;
- 
- 	for (offset = len ; size > 0 ; offset += len, size -= len, line += len, (*linenr)++) {
- 		static const struct opentry {
-@@ -1436,6 +1482,14 @@ int parse_git_diff_header(struct strbuf *root,
- 	}
- 
- done:
-+	if (check_dev_null(&parse_hdr_state, parse_hdr_state.old_dev_null_linenr,
-+			   patch->is_new, "---", "new file mode",
-+			   patch->extension_linenr) < 0)
-+		return -128;
-+	if (check_dev_null(&parse_hdr_state, parse_hdr_state.new_dev_null_linenr,
-+			   patch->is_delete, "+++", "deleted file mode",
-+			   patch->extension_linenr) < 0)
-+		return -128;
- 	if (!patch->old_name && !patch->new_name) {
- 		if (!patch->def_name) {
- 			if (patch_input_file)
-diff --git a/t/t4133-apply-filenames.sh b/t/t4133-apply-filenames.sh
-index 43d67f2108..08b5ed84df 100755
---- a/t/t4133-apply-filenames.sh
-+++ b/t/t4133-apply-filenames.sh
-@@ -204,6 +204,65 @@ do
- 	'
- done
- 
-+test_expect_success 'reject "+++ /dev/null" without "deleted file mode"' '
-+	echo 1 >f &&
-+	test_when_finished "rm -f f" &&
-+	cat >dev_null_new.diff <<-\EOF &&
-+	diff --git a/f b/f
-+	--- a/f
-+	+++ /dev/null
-+	@@ -1 +0,0 @@
-+	-1
-+	EOF
-+	test_must_fail git apply --check dev_null_new.diff 2>err &&
-+	test_grep "unexpected /dev/null at dev_null_new.diff:3" err &&
-+	echo 1 >expect &&
-+	test_cmp expect f &&
-+	test_path_is_missing dev/null
-+'
-+
-+test_expect_success 'reject "--- /dev/null" without "new file mode"' '
-+	cat >dev_null_old.diff <<-\EOF &&
-+	diff --git a/f b/f
-+	--- /dev/null
-+	+++ b/f
-+	@@ -0,0 +1 @@
-+	+1
-+	EOF
-+	test_must_fail git apply --check dev_null_old.diff 2>err &&
-+	test_grep "unexpected /dev/null at dev_null_old.diff:2" err &&
-+	test_path_is_missing f
-+'
-+
-+test_expect_success 'reject "--- /dev/null" before "deleted file mode"' '
-+	echo 1 >f &&
-+	test_when_finished "rm -f f" &&
-+	cat >dev_null_before_delete.diff <<-\EOF &&
-+	diff --git a/f b/f
-+	--- /dev/null
-+	deleted file mode 100644
-+	@@ -1 +0,0 @@
-+	-1
-+	EOF
-+	test_must_fail git apply --check dev_null_before_delete.diff 2>err &&
-+	test_grep "unexpected /dev/null at dev_null_before_delete.diff:2" err &&
-+	echo 1 >expect &&
-+	test_cmp expect f
-+'
-+
-+test_expect_success 'reject "+++ /dev/null" before "new file mode"' '
-+	cat >new_dev_null_before_new.diff <<-\EOF &&
-+	diff --git a/f b/f
-+	+++ /dev/null
-+	new file mode 100644
-+	@@ -0,0 +1 @@
-+	+1
-+	EOF
-+	test_must_fail git apply --check new_dev_null_before_new.diff 2>err &&
-+	test_grep "unexpected /dev/null at new_dev_null_before_new.diff:2" err &&
-+	test_path_is_missing f
-+'
-+
- test_expect_success 'reject "+++ /dev/null" before "deleted file mode"' '
- 	cat >new_before_delete.diff <<-\EOF &&
- 	diff --git a/f b/f
--- 
-2.56.1
+In v2.98.0 this happens in write_transaction_table() in
+refs/reftable-backend.c, which writes u->refname as it was given.
+
+The same happens the other way round, when the linked worktree writes
+main-worktree/refs/bisect/bad.
+
+Reproduced with 2.45.4, 2.56.1 and 2.98.0 on Linux. I found no earlier
+report of this on the list.
+
+If you agree this is a bug and nobody is working on it yet, I would
+like to write the fix.
