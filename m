@@ -1,94 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167081;
-	b=KFsUH+c08AUyK7x0wtjKVjd800/zp4igdiTDGFHW5WOWPazdEwiHolQKUTkxohpe+VhK
-	 Fl6d9il5CxWwriE8JZkSCeqvTYQ+19e78QYMHvMVPjXFks5rpBvcHi3HIHLqhOZr4QgjY
-	 Ty2y0NTGHlVzE29GXLhS+ti/Xi6qg24cjp+jHWmWaS37Fd+eDVpQbpYohqcFZ3pAFRP8z
-	 73GY5y97F4UNTLAi52FGVpdPS2Im7KoRba2vCzlzGm0LrmPI9qM3lp8M1RE81xVZFPRl0
-	 EgYH6XTyshwjplw4URJHWnGB9Ep1CSHAHX8NpzR2a8TQt6F0n+OttWEgywCEtOojdsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167081;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=4Uk4ipzMwijXbvoWfVNGFkaM/O1QetWbf1FJTD0PAxE=;
-	b=Lqz+tMFb6PXaieHvkM46o8b6x8+yvXVquBuvvofYCXNPJSfm/hW/4xWD41fC7E8P+9AE
-	 91qvEQHZDgOkbvfMeloAxoZXslDqZO3/Y1h9DeU9hmVO9khQAyjZZ16k4Jdowtn2AU3jJ
-	 AvcuOfpW9beNdi6AGmdcyHbINJkcKMJv+Ga++eSnbw4hBscXKg8rbCABySH8UA9VGHe3Y
-	 WnTERAYhM3QosbkQPHnGO4AoTv1y2No5YQQxS2U85to20tmf3iyGMznUQsVhPscF2kpT2
-	 rioMxNzugIjFjMdLgLxvxvu718zSc4iMQ37zGwicrBk6llovKw4vvCit15ONtX/h6VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf7LuPd5;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.87
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798171729;
+	b=Lo5Em47lKcKYTStVU/fouAvgawDSw17IeKNmyP/Z9DYwdW3HQ6D4E6aQKSKvr8p5/Gtq
+	 C7A76hmgcje1wBsc1OSk/QTyEtsaVHCYsSu3QMleIx5KexCiPzYC1DUYZzpT1z6sMag8z
+	 RcKPI0KTPo/zrtBoxoRpUI/SNQDVbAMuDf14Pt9z0OvWfOYhT5tZqIHZXpgiR58HUiQms
+	 4OPn8dM5PWa96ePN8pET+tCU6Zcsax5ebwRmPVuiCUxpWAKV4VaoodntpdysIoZP4QEUB
+	 IWbasRLagFKdXPMqMyRFfxeCLDjQaDligFHK0AKiZ9UFuyO9SWC+C+NyEyKLXac1tjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798171729;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-exchange-messagesentrepresentingtype:x-ms-traffictypediagnostic:
+	 x-ms-publictraffictype:client-request-id:request-id:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=J7EJx+noReGu5erFor+O75ngmx7uWO+/VRTDPur7JzE=;
+	b=UxLscaVJfw8tGFQRV1iwtwLOrHKpQZaLhAuDiKpy8tKqIBMaTurqFDubfIvYKE8Gd/Hb
+	 wY2ggUe59nUJo5trcx5cDOuwo6+GHVZ49+5yHcRoc/wp6YcvgPuwYDgzoLpGwi3Wy8F9Z
+	 RM7Sb0LR7pKX0k/JEO9rNUXW9hKXBMJCmWX/C5UPSbOYms0UZddZGlPpzvczjHmJSi6y4
+	 pqg1dlnhvjk+aoVzHcv+EsOYCZ0CdEX2QHuv055B6NcJEVO00pgOcKhhZEUzq2ERAuKpg
+	 4M0MEF2rXWUvTagi2n9OTgvGpeVk9EDOZBYyz1w5F3BY+tgfC81Ra9Ma+XODpQFzizg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=live.se;
+	spf=pass smtp.mailfrom=live.se;
+	dkim=pass header.d=LIVE.SE header.i=@LIVE.SE header.a=rsa-sha256 header.s=selector1 header.b=Jegt+BDV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.87
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazolkn19013087.outbound.protection.outlook.com [52.103.46.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36105606A337
-	for <git@vger.kernel.org>; Fri, 25 Dec 2026 02:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36105606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40549606A31A
+	for <git@vger.kernel.org>; Fri, 25 Dec 2026 04:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40549606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf7LuPd5
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-866c37181a4so130611a34.2
-        for <git@vger.kernel.org>; Thu, 24 Dec 2026 18:51:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167077; x=1798771877; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4Uk4ipzMwijXbvoWfVNGFkaM/O1QetWbf1FJTD0PAxE=;
-        b=Pf7LuPd5Z9mlaRWb6YM5DPUDtNQqY8mg4nAcx4TFQh5x0y6yDYqPNxx+xn33Keyc0B
-         tfveBJ8qycB1qmsx4WVbKq3Lq8TsKG4tS8LtEu8TFe+8zs7kUfOREL7lag9Q+b8nlvSj
-         S129XdHVYdbiLV8vd9WjZciVoyJlHehZRI/ejdzg9vmz/h7612+jsbAviLfnpQL6iFKG
-         yzjDsdq7ym6CLa0fd2XFyrBFrr2iCTx+pl3y0gA29UGScWHI5pzWfneD88LBqVDkqqBK
-         VzBtKlaiGpXXYSAVy7VbskB8ST49IhA5Kq+KV3jgx3LvWqweXvp/XIXcYDPeEz6PRZ0S
-         mv9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167077; x=1798771877;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4Uk4ipzMwijXbvoWfVNGFkaM/O1QetWbf1FJTD0PAxE=;
-        b=RPFdhMI2jtsMckfO2vsRGZANObXuHu+3T1tJG/ogE8GT9q8sjSeyyFlnYQgp/AWVuv
-         1ZoLaPnnboV3UwrkvM0Db6VUa9LfgdsKo0xn/VnO693erS7BDFpioZY36XEuzUtbJqbE
-         4oJYMsbpG4w6LNDK8McKIH+4jKloeFathqXW6MxFfCJtvkZBsnDvyShza7wljK4+sZlp
-         afyW17HC0/TGoxfu6B3URc7GuIP9207BZvb7yd2G74cPR48n3RFxhWecj3WIu/U8aMVs
-         e4wSxPn3ND9tkw1rRxB/WdlVPhdfxNA8IEKHF+AIu1+rd44NlIq1ZpIu46XAeHtB/wi7
-         MjQQ==
-X-Gm-Message-State: AB4q+uGvdOrOqv9wWjHlREaFFTBkft5vtEKOEC1XV/O5xBkSn3IjfR2Y
-	FkBxkrnP1+R+3dGLidxnAN4eCHLGazZto07RtqFrbUAdRe4LJq5lkxEhAGOe3a4A
-X-Gm-Gg: AZFdTZdcQ9ZOCt8t+MLRMDxEYnToKffkqbMUfqXgj1xKCuaebgxltX6ivXttFpnkRYc
-	VbAT4vn7d0JxexPFPlLzQxmiLnh5feNFeKwR+soCUTqdUob40p4XfVdjgmef55DYkNOOwwtC5Mg
-	v0ToxgyhKKE0/j/EYC9UWXGH6ARq/di0bC0g/EBH5BKlZKuySEUU7ZJmiLCP5Ks+x4YSR2AJh5y
-	oqYiI3lhZ7Y5DtWOGY3ORJUC2beBcwWGPNS/PN6THAbDS4yhglI305QnTh7UXKglDjftajQIrZj
-	zPHSVfWLFoNULmJ9qTY0iHIvzVk9xwUVk96ncHYWY5Psg58GNquqqaMuKFBma1xzWekFApNmE1z
-	FOfBVNjouDkUxzTw4InVUoyId+0cgStKmP1Dz4mqFUvUBATtxeYiBpKEpJjQoP9mBF2oT5qDt5/
-	VbSljwPX5ciBjx/0SbxU2fY6LEjRzdcyLBwGoYkQVms1GNDxPrD0GtbliVxl16W/o/WR11KXkEq
-	YawCuv/kV2pILjtPBcBIuIKLo04IRw+FU57dsxHuNvHB6IoR3bKC3Ni/9ctNBLk+fjyOolx5ti+
-	Td6rGvIAYLVjbJstgk+18MtoQmPkItQNbYAjAKUNxKjhdsDQbM5OPq5zijuWEhMaHetEgMR0dSw
-	=
-X-Received: by 2002:a05:6830:7181:b0:81c:b9c6:16cc with SMTP id 46e09a7af769-8668402da0amr9390164a34.6.1798167077131;
-        Thu, 24 Dec 2026 18:51:17 -0800 (PST)
-Received: from [127.0.0.1] ([20.15.206.237])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm18526680a34.4.2026.12.24.18.51.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:51:15 -0800 (PST)
-Message-Id: <pull.2386.v2.git.1798167074196.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2386.git.1797913158736.gitgitgadget@gmail.com>
-References: <pull.2386.git.1797913158736.gitgitgadget@gmail.com>
-From: "Nyan Helsing via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 25 Dec 2026 02:51:14 +0000
-Subject: [PATCH v2] submodule: respect worktree config when updating
- core.worktree
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=LIVE.SE header.i=@LIVE.SE header.a=rsa-sha256 header.s=selector1 header.b=Jegt+BDV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d1SvPxhzvfCubrGh0gVRG6XT5n4vSp7aflZ/gQCM5XlpWJdbKbqcZ2HiZ5e9s/nU3LdM3Ln0Nh28Uq7Pn67WJcQAuizAfSt+H0AVD/88qpA4lWZSbyufNLsPwe/nuyyotc8lgxJK1yxlW0JuQ5fJjCKY2L5QSU8tyFoz3+4PiBx0SYUa1fNxWNp4IbwYMCPdY+gi/qnELeQ7SynGzA2qf5VjBVsx4vo/tXBYg+F6B45TTsbE+Z5T4gE7V3ta78OHu6C2Ae7PFWa0YGtsb7SgRFEMw8Ah1LwJSknZQh/WMgxlf0i2eMv7BD/gPRaPAKwLhWyUj9Th5gzC6EITzIfyMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=J7EJx+noReGu5erFor+O75ngmx7uWO+/VRTDPur7JzE=;
+ b=ar7M46vwdymrFK19QnYlbqCj+AUAhMq6m4XvIfpw7YKbhQpx3ApUo+6NGUQ5YSokT/jN/7vRHyzvgPRa5/XUUqg+jh1Om1faE+yQGA/9H6XuWnjcXlqHSYgecLjCA6hBgaHFAMywvQmJ7sQ8fkEjnM4/vK6H6mWsPTvz0Pmq97JDm6TSHRvaPmg6qpn9zVob1tyru8HbTE/k8Q40BLjTsSRZ6MoL1AUGzQ//ibU7KqYscehZvk87b+c7M6opN6duRifwIAPfw46/gUZjTU+gevu/65LGJ3d8EfHjsXgeXM1uN2de8M4cUv9UridCbUQxsgV1GqzDeldTmRTCX1M93g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=LIVE.SE; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=J7EJx+noReGu5erFor+O75ngmx7uWO+/VRTDPur7JzE=;
+ b=Jegt+BDVrCPjcf2pMo946+rVvteiKK3Tb0E2ImLf9fARz3/mWPsAgGrDYvyC7wXxiPLBrxg4E7uup5dRZVSVgEytX1oIbKmtHGZB7rgNvQaXdMX48z/pBZ3A+HgzzokVha8m6DnkHi+zWoo2d/KiCnks9vyZCwjoRahM4t4LwE9qwemmsYtF5KPhZ43Qq1IsoSsLwbCfpjlQLZWzb7oFJ4bq7O6dD5d6ocitUf7yP8SzXE9pDK7+oinJPIlCUU4njLH5ZG4kwyyw+c2t9m4cR/pw9zG7QbqRwjrL/WFzNEmtulhibcnG1psQ/UciC2sFfhCFjCrZzQU6gbDLI8goAA==
+Received: from VI0P192MB2992.EURP192.PROD.OUTLOOK.COM (2603:10a6:800:2b7::5)
+ by OSMP192MB2492.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 25 Dec 2026
+ 04:08:46 +0000
+Received: from VI0P192MB2992.EURP192.PROD.OUTLOOK.COM
+ ([fe80::ada5:a197:30d2:9b70]) by VI0P192MB2992.EURP192.PROD.OUTLOOK.COM
+ ([fe80::ada5:a197:30d2:9b70%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
+ 04:08:45 +0000
+From: Ilian Nilsson <ilian.nilsson@live.se>
+To: "git@vger.kernel.org" <git@vger.kernel.org>
+Subject: Working with 300+ repositories: for-each-repo and submodule status
+ run serially
+Thread-Topic: Working with 300+ repositories: for-each-repo and submodule
+ status run serially
+Thread-Index: AQHdlCV5hJ518GohpkChAnvY+XB25A==
+Date: Fri, 25 Dec 2026 04:08:45 +0000
+Message-ID:
+ <VI0P192MB299249D54C49223FAA502636F325A@VI0P192MB2992.EURP192.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: VI0P192MB2992:EE_|OSMP192MB2492:EE_
+x-ms-publictraffictype: Email
+client-request-id: 9466a18e-16db-485e-91e6-19d7a510e68f
+request-id: 2e118483-69df-4ebf-fa91-08df623cc52e
+x-ms-office365-filtering-correlation-id: 2e118483-69df-4ebf-fa91-08df623cc52e
+x-ms-exchange-slblob-mailprops:
+ znQPCv1HvwUXBahuwteIkQeW30lJPuxOrfDxeeShk1LafoX6Eu+Io+CSNWVE4R0VoZK5T2idNd4sdNxwyrRLs+L6DT4x4I0FQUUP59A0NtF2bv18F/VZhvpXrj/xeRJ/M4kwmFnFn4vAF6KLdvrMmG+tROXkDxu+uzDKOkbZQKuEaFr7wSV8I7RN8s3dt+zhYYuyn+zkCpgD5CdHKYiDVeOY+dX6NaJIIbo7AjY7lauiQBeybl+/7YU7tBdBQFxVmA0ZCR1VyX1MMpm4iTCgb1JqEK0klt1DRvgBtNm+Nl3jpOp5TP8tVJebTYiyGlfQIi2aC5sB5HHQ+w+C+A6AxY/Bl231rZpfzwyMVwORbQSS8IPdP+yGp8Nk+3bhGTESCQE9q5l77+PDi/keki8qdWT089RKC8nsw+nBFQGFU5rzZmXcOLzIFy76F5kWhyNghS/1h4+QM91y6zq3UZj2hLcSyWr2PMgtQmghNpRA7Zs4gG7Wa+rndn+VqQ1KapjuhvtDyDChpqyuBALGVPforlLx7O0BQ+skzdXe9iLlBkojpNPjiLM83o9uHwjTxFdG7eJjZyUJJ/v2Xpzz0FnEud53boGoK8n961Z0svXiBViQNj3ONhg/wo/1ooYAJKoS1zlGqtyO1a2DDwbTwyFPzHo2Ueg15rly8V15qa6aftlLRbj+XYpvkH4PG/YfaJRTfNAV90zMtN4/TcGdHKoK4XMXpAZ1CINwYg2I/so0plO3BNy98xMijYSDWGZGbhAcfHuL9t9NNT8=
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|55001999006|15080799012|20031999006|39105399006|25010399006|37011999003|24021099003|15030799006|24071999003|261223233016899003|4140399003|12121999013|8062599012|31061999003|19110799012|8060799015|40105399003|56899033|440099028|3412199025|102099032;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?uhlDaaJ/5xBy1Ae7803MRu7BP2awZxhtEiZk3qJIufLuSQNQMORUGfullO?=
+ =?iso-8859-1?Q?QEDatIEJl1usqBZmGJ4JGiQNKe1pV1AmsB4cv2PiW4WC4VcNHYntSfqmgn?=
+ =?iso-8859-1?Q?26/5zGsiElwJDXPo3NRFmO1ipkdqRt9LHgRGCwDFNpBQdnP8I/aOOp1LWt?=
+ =?iso-8859-1?Q?aSIO+39wizP4cJ35XcDGlOs3wdCLo4Mj+IcWSpJbQw9TQ2I1ypX2Ai51z9?=
+ =?iso-8859-1?Q?VhPGdAvafYfHGQ1zScmFlkGvPWFiyMvcWHGInH1Uj6m6xV91K00aixARFd?=
+ =?iso-8859-1?Q?L7VzNHYe0YKTAb+6Q8i43Qs3B7u62ZuguZNdYi9+LcCJ+PUi6ANIUFws0o?=
+ =?iso-8859-1?Q?FO4nEIQpOVOByloHYj9AFXfMcB/IVNszf3dUnt6gkS+1Qe5YeL4EFJesI9?=
+ =?iso-8859-1?Q?zDwDerbTafpmAh2zSwZ/mxZhorSs5StJbBapNenrxjdHiXPSX4rcXnAYQH?=
+ =?iso-8859-1?Q?D8FoG6wi9xYNb8xH5w+jhXgtr4a0WdoV3iuETaYZugBgXodAbBmE0gkxuY?=
+ =?iso-8859-1?Q?peSCjdxnuNzjmhndmcdziBwHUR+fpsB8NI20FfgE0G/mKaOt4CYNcJwwze?=
+ =?iso-8859-1?Q?2uB8U6AE9G6J+0sp6MGtzRNnHRkbZgtviqk1zKT9ioczn7Hi6Rmf9EtKa8?=
+ =?iso-8859-1?Q?93z92WiwzcIUqMUBtQpkE2+7T9qfNqG1OG+vHOr95pl42nvTPuRqfDonLf?=
+ =?iso-8859-1?Q?atHwAbD3hqAD6sSL39vTz+/UpjPtxSZXPFpIUDuF1/RHLYsAG1tLuPs/LY?=
+ =?iso-8859-1?Q?i1bVmFGn3JuL0xirMTjjVgYOQVqH0bZ3iBjcUQXw+Kpq5C1L5Ycltqesps?=
+ =?iso-8859-1?Q?k7HTtQYhgvcNWtRGtQsvwnS4Sgkpxtqm+eTTEpnzRd81srhlLAzqwGN9iE?=
+ =?iso-8859-1?Q?LKf/dQCxQJWTXfFOaCUU3z86fQdEvT7K9XN/PnFVeN3AKQ1MvBaiTTG4RB?=
+ =?iso-8859-1?Q?CQTKdZ2PnFHynceOmyVBLB/t2TnIKdx8jxrkW+zGc3pNU4TEWpFixixPMc?=
+ =?iso-8859-1?Q?WfBP1c/C634z8/NVFisCPINNbKjzN8hZSFBCBvNw0HFK0aKN/zxqlkXWgy?=
+ =?iso-8859-1?Q?oWVL75ruufSeUqSlYX4VOGeRXX+/bA9U1pJEJ+m5+YlDrsVvNwjoNohbjV?=
+ =?iso-8859-1?Q?k/uNJsIP0RMSWDJMGE+PcOEiPDkzsbyO0yaGh99YyS8f630DCY?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?fJyfiX4LLoPnyCQ7r+DGFigvM1Lpk6waw0CK2kYS1P9L/MpnsdqGuU4G0+?=
+ =?iso-8859-1?Q?YgYeeLSg7SH5rinkQaZNYdf3PMj6xpj6zE91uGGIaJfgIc6oZ81TpYbm9P?=
+ =?iso-8859-1?Q?U51xhstykmQcQH8bUt0qNPxaDdS6ufnUaGT9hUUCBdDakOoEZHcAluYNq/?=
+ =?iso-8859-1?Q?J/38vCVc3ma1MqYmtPIlA9BfsfDplEAspU0YwUYP8gxomK0DSXgOVjNcLl?=
+ =?iso-8859-1?Q?KaYglyldbvZYciXyqHB4uDQk9ED4lcS2mQ14jo6+3EA9k/FPkUEuTNw58D?=
+ =?iso-8859-1?Q?jteEOr2EOwHNZkUfiunx2ASp3s+g9p3KqlrrOj5+eOAg3jPp0/D1DqxTSR?=
+ =?iso-8859-1?Q?bMuvgVVVv/gXuvFNKUOyIRvT5O4o/eNrUPOZP9xTzRjoGOZtpW/KiJahF0?=
+ =?iso-8859-1?Q?BJXPlys/qTkhb+/AoVGSCWBG+d03rdvp42xdohPNo0Yvh8c9GvRNTty5fM?=
+ =?iso-8859-1?Q?SVBtydRcoe/Oo2o36SasYVLDZH63xMNYH+43RnSjsw8RNBPSdwP1vjQ8/x?=
+ =?iso-8859-1?Q?64KjwyY7BywQ0FPfCaT7seyYuAR9klcf7GEKBUT/ZCL2Jd+7U0bfkfcFIq?=
+ =?iso-8859-1?Q?yBgGLZQIh3MgSFyCnBh8uh2B0qR3LJT+RQNEQEmtllZkHbQZUmoravT1EJ?=
+ =?iso-8859-1?Q?a/YO/M+W9A31LC/rrHsXoBLUT6kwtzcTOONwUKURVckYVWKhULAQ4S2a4a?=
+ =?iso-8859-1?Q?t6Nt4eF0whhxpuiLcIGVSzrAKXEc2OgXnwcmjA77uQa5KZiCFsC+kuArnS?=
+ =?iso-8859-1?Q?T6CDPC4eMxGiA7gC/D08l85+pXPYUciXkuWG41RnDAWTo7G0RXAtr+jH/m?=
+ =?iso-8859-1?Q?HqE8jCtXamCXX1I2eAXiY4pp6LcFnH5Ht6Y8sHg7c8beb+zC2H9BZy2fSi?=
+ =?iso-8859-1?Q?1p2/KLonKln+z+VPKfKSdEglmz1LfFHQs9Ma+4Q05vqhHqSNBI/qDh/MoL?=
+ =?iso-8859-1?Q?APUzPpKzSYIQ3jJWp4kvBA8zpXqekC7LTDai+wKGG7ESBXnr/AFbtGUayT?=
+ =?iso-8859-1?Q?r1GoSnw0HnHOJUbG4vmr50orKfje4F/V9iCeiP2Ar0LmraxZysMPWEh1IS?=
+ =?iso-8859-1?Q?iDAaKqDISXBIL7m8J7LsimhuXMqmNlfc0bgYhc0CxxhIQIf9aTVmTlm766?=
+ =?iso-8859-1?Q?hmzXLN/UC5o3bB5XNBKyELdGhN0YcnW2Grm31AWu/UldylSLhYM1eb9OQS?=
+ =?iso-8859-1?Q?7xDO8xKB/5LDnnWMa2igwflGnMVDZcFZkT588wyWtRICwtGpHnMG7ETFyE?=
+ =?iso-8859-1?Q?R1e81qJZ8CLSjFdgCnRL2eUCH5TVVwRYuMvM3LW65FgMpH1+95Oy2jWG1X?=
+ =?iso-8859-1?Q?MtfEXPNTOJQAHt8OsqoWruL2LDc4KnTI3b0c0W/PQHUO2rwkQzRv5568cc?=
+ =?iso-8859-1?Q?hg6cuAgJ6wbBbNywejDh7Tw6p27hyGkpTHD60UVd3MhrrelbTKoAc=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -98,158 +152,54 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Haihua Yang <yanghh@gmail.com>,
-    Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>,
-    Adrian Ratiu <adrian.ratiu@collabora.com>,
-    Nyan Helsing <me@nyanhelsing.io>,
-    Nyan Helsing <me@nyanhelsing.io>
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4fb8a.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VI0P192MB2992.EURP192.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2e118483-69df-4ebf-fa91-08df623cc52e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 04:08:45.5487
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSMP192MB2492
 
-From: Nyan Helsing <me@nyanhelsing.io>
-
-When a submodule has extensions.worktreeConfig enabled, updating
-the submodule writes core.worktree back into the shared config.
-Linked worktrees then resolve the relative path against their own
-Git directories and can end up treating repository metadata as
-their working tree.
-
-Use repo_config_set_worktree_gently() on the submodule repository
-so the updated path stays in config.worktree when enabled. This
-keeps the existing shared config behavior for other submodules.
-
-Signed-off-by: Nyan Helsing <me@nyanhelsing.io>
----
-    submodule: respect worktree config when updating core.worktree
-    
-    Related earlier patch:
-    https://lore.kernel.org/git/pull.2035.git.git.1756397539285.gitgitgadget@gmail.com/
-    
-    This patch selects the config file based on extensions.worktreeConfig
-    via repo_config_set_worktree_gently() and includes a regression test
-    covering the linked submodule worktree.
-    
-    Changes since v1:
-    
-     * Return die_message() through the existing cleanup path when updating
-       core.worktree fails, as suggested by Junio C Hamano.
-     * Tested on top of yn/submodule-worktree-config (bbf99fea66). The
-       regression fails with that topic alone and passes with this fix
-       applied. Both t2405 and t7425 pass with the combined changes.
-
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2386%2FNyanHelsing%2Ffix%2Fsubmodule-update-worktree-config-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2386/NyanHelsing/fix/submodule-update-worktree-config-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2386
-
-Range-diff vs v1:
-
- 1:  1aa2bfd7ea ! 1:  62e84ec9a4 submodule: respect worktree config when updating core.worktree
-     @@ Commit message
-      
-       ## builtin/submodule--helper.c ##
-      @@ builtin/submodule--helper.c: static int ensure_core_worktree(const char *path)
-     + {
-     + 	const char *cw;
-     + 	struct repository subrepo;
-     ++	int ret = 0;
-     + 
-     + 	if (repo_submodule_init(&subrepo, the_repository, path, null_oid(the_hash_algo)))
-     + 		return die_message(_("could not get a repository handle for submodule '%s'"),
-       				   path);
-       
-       	if (!repo_config_get_string_tmp(&subrepo, "core.worktree", &cw)) {
-     @@ builtin/submodule--helper.c: static int ensure_core_worktree(const char *path)
-       
-      -		repo_config_set_in_file(the_repository, cfg_file, "core.worktree", rel_path);
-      +		if (repo_config_set_worktree_gently(&subrepo, "core.worktree", rel_path))
-     -+			die(_("could not set '%s' to '%s'"), "core.worktree", rel_path);
-     ++			ret = die_message(_("could not set '%s' to '%s'"),
-     ++					  "core.worktree", rel_path);
-       
-      -		free(cfg_file);
-       		free(abs_path);
-       		strbuf_release(&sb);
-       	}
-     + 
-     + 	repo_clear(&subrepo);
-     +-	return 0;
-     ++	return ret;
-     + }
-     + 
-     + static const char *submodule_update_type_to_label(enum submodule_update_type type)
-      
-       ## t/t2405-worktree-submodule.sh ##
-      @@ t/t2405-worktree-submodule.sh: test_expect_success 'unsetting core.worktree does not prevent running commands d
-
-
- builtin/submodule--helper.c   | 12 ++++++------
- t/t2405-worktree-submodule.sh | 14 ++++++++++++++
- 2 files changed, 20 insertions(+), 6 deletions(-)
-
-diff --git a/builtin/submodule--helper.c b/builtin/submodule--helper.c
-index e06a724ad9..a8c6481a53 100644
---- a/builtin/submodule--helper.c
-+++ b/builtin/submodule--helper.c
-@@ -2745,30 +2745,30 @@ static int ensure_core_worktree(const char *path)
- {
- 	const char *cw;
- 	struct repository subrepo;
-+	int ret = 0;
- 
- 	if (repo_submodule_init(&subrepo, the_repository, path, null_oid(the_hash_algo)))
- 		return die_message(_("could not get a repository handle for submodule '%s'"),
- 				   path);
- 
- 	if (!repo_config_get_string_tmp(&subrepo, "core.worktree", &cw)) {
--		char *cfg_file, *abs_path;
-+		char *abs_path;
- 		const char *rel_path;
- 		struct strbuf sb = STRBUF_INIT;
- 
--		cfg_file = repo_git_path(&subrepo, "config");
--
- 		abs_path = absolute_pathdup(path);
- 		rel_path = relative_path(abs_path, subrepo.gitdir, &sb);
- 
--		repo_config_set_in_file(the_repository, cfg_file, "core.worktree", rel_path);
-+		if (repo_config_set_worktree_gently(&subrepo, "core.worktree", rel_path))
-+			ret = die_message(_("could not set '%s' to '%s'"),
-+					  "core.worktree", rel_path);
- 
--		free(cfg_file);
- 		free(abs_path);
- 		strbuf_release(&sb);
- 	}
- 
- 	repo_clear(&subrepo);
--	return 0;
-+	return ret;
- }
- 
- static const char *submodule_update_type_to_label(enum submodule_update_type type)
-diff --git a/t/t2405-worktree-submodule.sh b/t/t2405-worktree-submodule.sh
-index f5c94d490b..f444c85283 100755
---- a/t/t2405-worktree-submodule.sh
-+++ b/t/t2405-worktree-submodule.sh
-@@ -91,4 +91,18 @@ test_expect_success 'unsetting core.worktree does not prevent running commands d
- 	git -C main/.git/worktrees/checkout-recurse/modules/sub log
- '
- 
-+test_expect_success 'submodule update keeps core.worktree specific to the main worktree' '
-+	git -C main/sub config set extensions.worktreeConfig true &&
-+	git -C main/sub config set --worktree core.worktree "$base_path/main/sub" &&
-+	git -C main/sub config unset --local core.worktree &&
-+	git -C linked_submodule/sub rev-parse --show-toplevel >expect &&
-+	git -C main submodule update --checkout &&
-+	git -C linked_submodule/sub rev-parse --show-toplevel >actual &&
-+	test_cmp expect actual &&
-+	test_expect_code 1 git -C main/sub config get --local core.worktree &&
-+	echo "../../../sub" >expect &&
-+	git -C main/sub config get --worktree core.worktree >actual &&
-+	test_cmp expect actual
-+'
-+
- test_done
-
-base-commit: 853bdae27a93482a3a1a93da3d4aff6e287877b3
--- 
-gitgitgadget
+Hi,=0A=
+=0A=
+I work with several hundred repositories and looked at where Git 2.98.0 spe=
+nds its time in that setup. Two places run strictly one repository at a tim=
+e. I'd like to know whether you would welcome changes there.=0A=
+=0A=
+1. git for-each-repo=0A=
+=0A=
+It waits for each child before starting the next. Scheduled maintenance use=
+s it, so one slow remote during prefetch delays every repository after it.=
+=0A=
+=0A=
+With 300 small repositories on a 2-core Linux machine, and a simulated wait=
+ of 0.2 s in each, a run took 61.7 s. An experiment with 8 parallel jobs to=
+ok 7.8 s. For plain "status", 2 jobs took about 0.43 s instead of 0.78 s.=
+=0A=
+=0A=
+Would a --jobs option make sense, and a way for "git maintenance start" to =
+use it?=0A=
+=0A=
+2. git status with many submodules=0A=
+=0A=
+run_diff_files() starts "git status --porcelain=3D2" in one submodule at a =
+time. With 300 small submodules, git status took about 0.75 s. An experimen=
+t that ran 2 at a time took about 0.41 s with the same output.=0A=
+=0A=
+I know Calvin Wan proposed a series for this in 2022. Is there still intere=
+st, or was there a reason to leave it?=0A=
+=0A=
+A small documentation issue as well: the "SUBPROCESS BEHAVIOR" section of g=
+it-for-each-repo says that a failure stops the run, but does not mention th=
+at --keep-going changes this.=0A=
+=0A=
+To be open about it: I used an AI tool (Claude) for the analysis, the exper=
+iments and this email. The experimental code was written by it too, so I am=
+ not sending it as patches.=0A=
+=0A=
+Thanks,=0A=
+Ilian Nilsson=
