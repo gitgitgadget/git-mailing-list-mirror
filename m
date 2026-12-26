@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798316647;
-	b=rXWIYEPAQScrbjMKK9QaNOigbA3YKhFyzAT/UM94/LGhJDVpVjglYMvoqLDmBfUxXspB
-	 r8oFXyKW3l/3I596evrI1248QwU3T3SWQlAnojxvDXtIqOnEKmn9bZjpMthf51eQH8zVw
-	 i4EFFPJ1m6ugG43n4vGv5VJIoHej1xCyU1E2rOy50Jp8+OO6hoNIlspNTk91DsY/Xzr77
-	 m7Z09XXEZ7m0CxsoF0UDcG1vNn6tgUN3gF5nCw+FLITw8xuf06nXH1CO1+Dfumj4mSYx5
-	 s1bIajGz05YFWrRFQ9bVDmvZPguQrDIopAzuwptb9DTbrNARUdDemjkIPZGYVLeroxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798316647;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:From:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=YksRS/pwXSO5INbnoAlEdEmGRuoZ6SNxdUa+pBinCc8=;
-	b=lrx1AEgqD+kW5PufrSl/f1IW1bnj4D5jCWxyHwKTRG56dN12j0FCxJ8IYPY9q8UPxwkg
-	 fD6sz660UBwxe6uWB02vN2DVSwcNpq2yXrZYuIIQeFm6R2VF1qNvCuktMLt6hp/1REei1
-	 9pJwJfl0UbLFgLtUgcfEUrdww5WhTVH+Ih8lK/5bz8VI34iJE/++65QUx7F3mNfTLCIYr
-	 F1ZakbRbDRnMAVYziLg5Nae06Vlh7vucU1nrAZsNHe5PLz2QjeHVJH6+uGvV5dKdnhf/T
-	 8YsjHKtrwlR4c+X/NGU2NmT9GGpx6CNsFQVZMZAYFJSsu8m5u8Sf9WSUka2A0SXWghg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=l.s.r@web.de header.a=rsa-sha256 header.s=s29768273 header.b="ME/Z3Ld8";
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798318106;
+	b=2gBWx2/++gqFuTFr0+d+XuFAxXgB+jpZbhXer9COUrn1UHS9HL+MzfT49N0nZlhP/dUq
+	 bQany2SmhBmZy/JcJNn9v9zYuktUtih9MkuZ3hFrQL4ix2fwy+xDYOgdQypkKqmFnU/d5
+	 jn0G3a7CuUDXaykWuhqoP9kjhvYrPYJpSvwlOYObrZ+nAcHSnKMnHgBSVnHmniWz/Mctx
+	 ohbdqj6t8aclejMFYKHs1DYmL7sx+qW1nyRixhlQRVsSMFCvW3fZAhBqaCdYaywRE905P
+	 Iix7Qn9Z6ZgQYjZpOlqKA8j5mk8VPfuGBCfwQjDTg3owJer6imkDSaLSWFsrWhrrhKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
+	b=odF6f7monyb/8gKf64sTqipSxD9639KJ/Eu7kJaxVcBcr+JP3G3ePDeZMHoK3/OXFFI8
+	 Gm5JRVBfNVDJ1oqYsxLrXd7RXI2hEohyQj3lGrKxvT9UIO77JqZUUou0Wwvr4D47Ct5Yd
+	 AnPotRdhb5PAb3ymJ9gMnwm7qzQFm93gf4YzmDUsVDHkGwjXFGHuhsvFyVqksnlHmLHMI
+	 /7MSWyGEhaD0VxVY1hEUaQmZD42B+divmiNJzms64CNkLpm6GWdY9WyXka4S9bJPJXvvD
+	 L98wfAubJAQvrP1GltFZQp/X2nSn21roXhdRrvGi91bQy7sfe1QW6z+QpLYCHI+klAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg9w0iyD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FC5606A31F
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 20:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2727606A31A
+	for <git@vger.kernel.org>; Sat, 26 Dec 2026 20:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2727606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=l.s.r@web.de header.a=rsa-sha256 header.s=s29768273 header.b=ME/Z3Ld8
-DKIM2-Signature:  i=1; m=1; t=1798316637;
- mf=PGwucy5yQHdlYi5kZT4=;
- rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:UQDM+y2nUF6aJoeUBvrBebtiq/WV
-   M3VGqqSMHKUeaNr3k9tb3TFVgLGQ9qnKltNkbBq/uPSSFjIq7fjM4O2Kydtq/u9aZbBe31XHAnr
-   N+lmhaIKeut0JOpbis7BKCTvCsI2ibIipIwRJjuP4oqB49J/48Kv6RuRBxcayFk8k0dFyJfXGDh
-   +DTdZeHDrqWIhX2C1G1FQHjJ82UIulIhgpnIY3nX4uALz6mzoA94JWFdupDmGCVGNExYc8Mh1mJ
-   O2Dub4znaJVDEswUeOwWwDvynQncHlWCqKA3xWUDk50qVecliqCNSSnBjYHCTXo5lRU4sqkdyzB
-   izGQoddEEvWkrg==;
-Message-Instance:  m=1;
- h=sha256:
-   t9j5d+N7yDuN/sMJCXNdKQlBrKwWwTtk65aL2FQeDHs=:
-   drDx7EKs7m1yZ9N/5KMwbw60yTFeUwtu46heFQsWfRY=,
-  sha512:
-   z1EaiEZ4b9zHLUn34LpG4vuIsmNdR/bgE3yn4RdVW13s9uE+u3dY4W/P7XaLUHydPeUV/vOi2wqD8h/n87G/Gw==:
-   9qvBHB8082qCuzzZA8fnevhJggB703U3zIdqYlpDE4eqoe8KXgKHfKShtU9NYZ/EwYtTtQVPdB5hf5fAcSmeSw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798316632; x=1798921432; i=l.s.r@web.de;
-	bh=YksRS/pwXSO5INbnoAlEdEmGRuoZ6SNxdUa+pBinCc8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Cc:
-	 Subject:Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=ME/Z3Ld8U3jgwEOSeyBy86p0Qhf/K2j/Zaeiyjmb7umnuqCc7tMrhigUzms3VpQ2
-	 vJn2odJecvhmPQ5PFrHKIIFn/qgPxQAiFQpoTxznAdvz1ua/aZhCy9A2au3JVmEVz
-	 wfdZQnwrWeVlcP4ew5sYSYZXXY7AYjrKZZuiBqALeRhgC8B94TXQCw0nA8grSI1Zx
-	 E1C+r+DJiBqq3CjDS32xwfmi3DUv5rAPbsb14kbVw/i9m9lo6IP9cGlPz/6xK6ED8
-	 zGtYF56rtxaLi52Xf5165HPEqC+8Bniku4UuOqkTq4k9SMP18MT+U5RPxWFu5viRI
-	 ELtt+PGK2vTMaIw1Tw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MlL9z-1yBdw52xzB-00kXHs; Sat, 26
- Dec 2026 21:23:52 +0100
-Message-ID: <9c4b9d44-193c-465f-8bb2-608737ba0631@web.de>
-Date: Sat, 26 Dec 2026 21:23:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg9w0iyD
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5608e3fb864so49162581cf.3
+        for <git@vger.kernel.org>; Sat, 26 Dec 2026 12:48:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798318105; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XLDStaU3bbdQhbpqljCpwzt3tvXcS1ZXZtKgWtWMO/6c55ROBcwcSTjDOdVWYm0AbI
+         Ma54LgIBRJE9ak6VMXoRsyzjXJ+2Pjgpkoku3WIY9xp9NLLOLySfefI5f1QZEz4eifXn
+         FsPnmPujTJBn8Auh5IUGHFbescQIbTnWuW0eZA8m/ZGi/66WnxsgmfQDJwDr3boAJujF
+         BTCk7Dr0Or4zaM+IAxPyj9ZU1n7Y4+pQ3ETp/MCWJctx4AOTQOnHcWap0kbhYRyTxyqr
+         WmUjXCkPnPABz/ur7kN511fTX1LTyEmAMRY9XYrim6knpPZAqDL+zV8ysZIExAd1PvH4
+         ZgtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=XczfTNFvZ7396HSS7XWrq9FPL8czXnjQP7FZ9aMnPr8r8tMXA1JLVCCjEzOaZJdcaF
+         JGmbS630BWSY12qYSC3+47hSnL6U2r/Z7KUWM0SZyaUHwoGWBj0+v6unrnPhypc4MLLB
+         6i+2l4qI+dke3WZZNCobstHAEzuPbiv8Z1QtK11jzJen8d8x7jyPb0Dpxt9rm+YhFDSB
+         wzgM69QdF5dlre+gcQt1BHEmFPoYsd1ZQbm5V0ggR9tYVH+7guQy6XvHVIkNuQmX1z5d
+         qFCkfTKHDi8ndkvR1V9b5TdEmSMrI3vHdZqrL47V+O6JJtzk2hwoSxBuJwLpin4iK1ak
+         Wpow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798318105; x=1798922905; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
+        b=lg9w0iyDayoQZ0L/niKJMJIwMoNVezlG3TbGNQUNj0U+BHYVvWi5w1eij/tZUCsW1a
+         XBTyv+rN275gJ7Dzx+8qtylK6rOI01UMt5CcZl6ndIWS8q54op1SIY900hYxoE3JZ9FA
+         BEbYPeJV10AYqPOjPsXJ4dvqdgMxzfNJ1UhbzFNQAY49ZPRtpX3X+KKSRFznkDmckHPS
+         58nhzxUiMh6zRcWIhk/V/jGbyCqUrWinPY5ytJ/tE93KoJXq9UUsRQcLZWMJfJxuk2qk
+         +sWz/mD8jyT1g5D1wOz8f3Mju1J7p+AMMlGthDB6WKeoBjpGugv8QV8atJmyyHlsn7r0
+         GJkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798318105; x=1798922905;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
+        b=WhDLyOW9oImGpAt5jdxTHSR+xLyjTw8uWwnHptuQBMmbqe+cLxQTDwNZwjTgSMDk/J
+         zkLFyTIzyvCewUZI+bZjonj+h6p0kaqpejIELSkBIXqFngDGPn5CT8P+GZ7wpG/181gz
+         Oequ3q/euVlIXZTSaui5FXEfw+xA07aNv+w0sJxgKbwM/LAwrO/6x3cRTKw8jUw1gw7f
+         Np7a/sVeMauUpDMUj+xwjbFTrSOcEawhOik9FMGTeoRM47OVJYOrLiL9JvUXB3wxC50H
+         H/RgJnctOY04wIPh5sC2We4yr49QLWSOLX7lwiHEPmec/W7f7EU02jkdLyKjSlnrmOev
+         Q4Hg==
+X-Gm-Message-State: AB4q+uHnO3/n4p5PUA6EWZtaOhLnxsnq8q79XooagLH/iivqL7kuLUL5
+	E1VJ6VXofa/Yjyu1GpRY0tYxWjUDoJemp43xv31AiXG2vM3JBXBfRKrgFV2b384yH88AeMFxBu0
+	ofhkKOooHiVFyXNuVjtpVs8Ih/ZIoG2NjUItgFlbOFPN9hMw=
+X-Gm-Gg: AZFdTZeIUF364aeTee1RooYI5cJtvtl6MWpJpNWRoTka587bhvHdnqDe60OLHZltzv7
+	sZr0YYA8/gTEpBmJeUD5XP/pbBC1PrgGdtz5+hrTC2W+ivW3j31JJeEsfwTtFYngE515QBvSGAq
+	8/WAAblaq9a3hdgLn8a4EhQkyQxzCgfi85kcyaJt4xSpci5kiTibLa1QfF20xSYFclnQo9en72r
+	OiCA1v7OghTvKr6F2RVoLGeNPYQTrfYBS/fpUA0qRHFKifD9V9sjuAGEzXa6bCPjiOctJ5Oe9AD
+	LlnXt5Mi0WyKqEiwHZVYahS07+5BKlGuhoeAwSFHD1B5Ub2BZ/DRPrbP80SBLpjzlPkicYfPF7j
+	Zoslpp4LXkb0NZ3JJff0R56azYc+3+u2TqrXNli+/xQhXq6a5PaOPNww6W+JrFkrObWZClVTW/E
+	z6EgEKoOnV9VzdRCLEaKtpY9XQAlCBTK3PT+qynP21sRSC6POYr+n0CGXphIDO8iQK7Cogo2HWS
+	SJdyJH9tnNHCxxrFhSQ2Bs=
+X-Received: by 2002:a05:622a:489:b0:55e:af3a:ff58 with SMTP id
+ d75a77b69052e-5608f48ed87mr238375611cf.51.1798318104657; Sat, 26 Dec 2026
+ 12:48:24 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -79,214 +101,186 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: Git List <git@vger.kernel.org>
-From: =?UTF-8?Q?Ren=C3=A9_Scharfe?= <l.s.r@web.de>
-Cc: Jeff King <peff@peff.net>,
- Johannes Schindelin <johannes.schindelin@gmx.de>,
- Olly Betts <olly@survex.com>
-Subject: [PATCH] grep: fix matching of ^$ at end of file
-Content-Type: text/plain; charset=UTF-8
+From: Daniel Clark <djbclark@gmail.com>
+Date: Sat, 26 Dec 2026 15:48:12 -0500
+X-Gm-Features: Aa3M54r7glJyG56E3ca50IkhyarESwVRFfdmDxwMb-yemeXl2FvQ7Gd7kTcy__I
+Message-ID: <CAL_n8HL9JnoJp4wAao5zns2gdg-VzQfGDw70SfSOixSv5ptZsw@mail.gmail.com>
+Subject: [BUG] git status (and other commands) SIGSEGV on macOS when the index
+ file is truncated
+To: git@vger.kernel.org
+Content-Type: multipart/mixed; boundary="000000000000d2cf6e06638f8f63"
+
+--000000000000d2cf6e06638f8f63
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:qbYP/M57OEupv2nY4jwFPQws/BZM18oQ5gshF+Q397DzaNPOU/4
- DQjJkYI9/fH/BJYRz+V3oxv23T+x1d2JM6TjmrOxa8PPkN2aIVBRD5rhk1saPaz6ZTiU6nz
- Z/j5tGqlpwBKBsHOLgdEDbess0GUWtztbaHL8I7jPTC2DmmMK3gp9D6lFq8wLWwQiibfkEw
- fWEN1YIIHwq2Cql6M7B2Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:yuBAM545ObE=;EVt2IQKW27ZFWTzWKoD+X9q8Rr/
- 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
- uhAuXns66OMHWx6L1yudC/NR
 
-grep_source_1() finds matches in two ways: It splits the buffer into
-lines and passes them individually to match_line(), and it passes the
-whole buffer including any newline characters to look_ahead().  Both
-use the same compiled regular expressions.  To get the same results,
-regcomp(3) is handed the flag REG_NEWLINE and pcre2_compile() the flag
-PCRE2_MULTILINE.
+Thank you for filling out a Git bug report!
+Please answer the following questions to help us understand your issue.
 
-A corner case differs, though: If the buffer ends with a newline
-character, then
+What did you do before the bug happened? (Steps to reproduce your issue)
 
-  - look_ahead() lets $ match both before that newline and before the
-    end of the buffer,
-  - match_line() lets $ only match before that newline, because it
-    doesn't get to see the end of the buffer,
-  - look_ahead() lets ^ match after that newline with regexec(3),
-    but not with PCRE2 (that would require PCRE2_ALT_CIRCUMFLEX),
-  - match_line() does not get to see that newline, so it doesn't
-    let ^ match after it.
+Run the following in a shell (also attached as repro.sh). It builds a
+fresh repository with dummy files and then cuts the index file in half:
 
-This causes look_ahead() with regexec(3) to let ^$ match an imaginary
-line following the newline at the end of the last actual line;
-look_ahead() with PCRE2 and match_line() in general only let it match
-actual empty lines.
+git init repo && cd repo
+i=3D1
+while [ $i -le 300 ]; do
+echo content > "file-$(printf '%03d' $i).txt"
+i=3D$((i + 1))
+done
+git add .
+git -c user.name=3Drepro -c user.email=3Drepro@example.com commit -qm init
 
-Fix that inconsistency by disregarding a trailing newline unless it is
-the only character of the last line -- we don't want to change the line
-count.
+size=3D$(wc -c < .git/index | tr -d ' ')
+dd if=3D.git/index of=3Dtrunc bs=3D1 count=3D$((size / 2 + 7)) 2>/dev/null
+cp trunc .git/index
 
-An empty line at the end of the buffer is handled consistently already
-because it matches the same regular expression that would find the
-imaginary one, but once it's processed there's no data left and
-grep_source_1() ends the search loop.
+git status
 
-Reported-by: Olly Betts <olly@survex.com>
-Initial-patch-by: Jeff King <peff@peff.net>
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>
-Signed-off-by: Ren=C3=A9 Scharfe <l.s.r@web.de>
-=2D--
-Initial discussion and patches:
-https://lore.kernel.org/git/20250113062601.GD767856@coredump.intra.peff.ne=
-t/
-https://github.com/git-for-windows/git/commit/b7a9905f756b42aa4d2bafc07c48=
-9fa69e4fffca
+The truncated index keeps its original 12-byte header, so the header
+still claims the original number of entries, while the entry data stops
+in the middle of the list and the trailing checksum is gone.
 
- grep.c          |  2 ++
- t/t7810-grep.sh | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+)
+The same crash happens with a real truncated index from a repository
+whose index was damaged by an interrupted write: git status,
+git status --short, git diff and git ls-files all crash.
 
-diff --git a/grep.c b/grep.c
-index f9a26e30b69..56b419c80e0 100644
-=2D-- a/grep.c
-+++ b/grep.c
-@@ -1649,6 +1649,8 @@ static int grep_source_1(struct grep_opt *opt, struc=
-t grep_source *gs, int colle
-=20
- 	bol =3D gs->buf;
- 	left =3D gs->size;
-+	if (left > 1 && bol[left - 1] =3D=3D '\n' && bol[left - 2] !=3D '\n')
-+		left--;
- 	while (left) {
- 		const char *eol;
- 		int hit;
-diff --git a/t/t7810-grep.sh b/t/t7810-grep.sh
-index d323927e54b..465efd5aabe 100755
-=2D-- a/t/t7810-grep.sh
-+++ b/t/t7810-grep.sh
-@@ -1993,4 +1993,22 @@ test_expect_success 'grep of revision in partial cl=
-one batches prefetch and hono
- 	test_line_count =3D 0 missing
- '
-=20
-+test_expect_success 'grep finds empty lines' '
-+	git grep -c "^$" hello.c hello.ps1 >actual &&
-+	cat <<-\EOF >expect &&
-+	hello.c:2
-+	hello.ps1:2
-+	EOF
-+	test_cmp expect actual
-+'
-+
-+test_expect_success PCRE 'grep -P finds empty lines' '
-+	git grep -c -P "^$" hello.c hello.ps1 >actual &&
-+	cat <<-\EOF >expect &&
-+	hello.c:2
-+	hello.ps1:2
-+	EOF
-+	test_cmp expect actual
-+'
-+
- test_done
-=2D-=20
-2.98.0
+What did you expect to happen? (Expected behavior)
+
+git should notice that the index is corrupt and die with an error such
+as "fatal: index file corrupt" or "fatal: unknown index entry format",
+as it does for other kinds of index corruption, instead of crashing.
+
+For comparison, "git fsck" checks the index checksum and reports the
+corruption cleanly on every platform tested:
+
+error: bad index file sha1 signature
+fatal: index file corrupt
+
+What happened instead? (Actual behavior)
+
+On macOS, git dies with SIGSEGV ("Segmentation fault: 11"):
+
+$ git status
+Segmentation fault: 11
+$ echo $?
+139
+
+On Linux x86_64 the same repro does not crash. There git happens to die
+with an error, for example:
+
+fatal: unknown index entry format 0x32300000
+
+The exact message depends on whatever bytes follow the mapping.
+
+Analysis
+
+The crash is in index reading, not in any later step. The macOS crash
+report and lldb both show:
+
+load_cache_entry_block + 140 (reads the entry flags with ldrb)
+do_read_index + 1216
+read_index_from + 136
+repo_read_index + 96
+cmd_status + 392
+
+Exception: EXC_BAD_ACCESS (SIGSEGV), KERN_INVALID_ADDRESS
+
+do_read_index() loads istate->cache_nr entries from the header without
+checking that each entry lies inside the mapped file (before the
+trailing hash). Once the reader runs past the end of the file, it keeps
+reading the zero-filled remainder of the last mapped page as empty
+entries. When it crosses into the next page, what happens depends on
+what is mapped there:
+
+- On macOS (Apple Silicon, 16 KiB pages) the page right after the
+index mapping is unreadable (protection "---"), so the read
+faults and git crashes.
+
+- On Linux x86_64 (4 KiB pages) the next mapping happened to be
+readable (locale data), so git reads unrelated bytes, eventually
+sees an invalid entry format and dies with an error.
+
+So the out-of-bounds read appears to be present on Linux too; Linux
+just does not always fault on it. A bounds check against the mapped
+size while loading entries would make git report the corruption
+reliably on every platform.
+
+A zeroed .git/AUTO_MERGE file was present in the original damaged
+worktree, but it is not needed to trigger the crash: the truncated
+index alone crashes, with or without AUTO_MERGE (valid, zeroed, or
+absent). With a healthy index, a zeroed AUTO_MERGE did not cause any
+crash in testing.
+
+Anything that reads the index can crash this way, for example
+git status, git diff, git ls-files, and git add.
+
+[System Info]
+git version:
+git version 2.56.1 (Homebrew)
+git version 2.54.0 (Apple Git-157)
+cpu: arm64
+sizeof-long: 8
+sizeof-size_t: 8
+shell-path: /bin/sh
+uname: Darwin 27.2.0 arm64
+compiler info: Apple clang version 21.0.0 (clang-2100.3.34.2) libc info: n/=
+a
+$SHELL (typically, interactive shell): /bin/zsh
+
+Also tested, no crash, error instead:
+git version 2.47.3 (Debian), Linux 6.12.94+ x86_64
+git version 2.52.0, 2.53.0, 2.54.0, 2.55.0, 2.56.1 and 2.98.0,
+built from source, Linux 6.12.94+ x86_64
+
+macOS version: macOS 27.2.1 (build 26B131), arm64
+
+[Enabled Hooks]
+not applicable
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+| Daniel Joseph Barnhart Clark =E2=8E=84 djbclark@gmail.com
+| Freedom Included: Effortless, Flexible Devices
+| dub.sh/gnupg =E2=8E=84 djbclark@ on following: gnu.org
+| fiefd.com =E2=8E=84 freedomincluded.org =E2=8E=84 github.com/frdminc
+| github.com/djbclark =E2=8E=84 https://maynardchess.club
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+--000000000000d2cf6e06638f8f63
+Content-Type: text/x-sh; charset="US-ASCII"; name="repro.sh"
+Content-Disposition: attachment; filename="repro.sh"
+Content-Transfer-Encoding: base64
+Content-ID: <f_my4w4i0q0>
+X-Attachment-Id: f_my4w4i0q0
+
+IyEvYmluL2Jhc2gKIyBNaW5pbWFsIHJlcHJvOiBnaXQgcmVhZHMgcGFzdCB0aGUgZW5kIG9mIGEg
+dHJ1bmNhdGVkIGluZGV4IGZpbGUuCiMgbWFjT1MgKEhvbWVicmV3IGdpdCAyLjU2LjEsIEFwcGxl
+IGdpdCAyLjU0LjApOiBTSUdTRUdWLgojIExpbnV4IChnaXQgMi40Ny4zIC4uIDIuOTguMCB0ZXN0
+ZWQpOiB1c3VhbGx5IGEgY2xlYW4gZXJyb3IgaW5zdGVhZCwgYmVjYXVzZQojIHRoZSBieXRlcyBh
+ZnRlciB0aGUgbWFwcGluZyBoYXBwZW4gdG8gYmUgcmVhZGFibGUgdGhlcmUuCnNldCAtdQpHSVQ9
+JHtHSVQ6LWdpdH0KVE1QPSQobWt0ZW1wIC1kICIke1RNUERJUjotL3RtcH0vZ2l0LXRydW5jLWlu
+ZGV4LlhYWFhYWCIpCnRyYXAgJ3JtIC1yZiAiJFRNUCInIEVYSVQKY2QgIiRUTVAiIHx8IGV4aXQg
+MQoKZWNobyAiZ2l0OiAkKCIkR0lUIiAtLXZlcnNpb24pIgplY2hvICJvczogICQodW5hbWUgLXNy
+bSkiCgoiJEdJVCIgaW5pdCAtcSByZXBvICYmIGNkIHJlcG8gfHwgZXhpdCAxCmk9MQp3aGlsZSBb
+ICRpIC1sZSAzMDAgXTsgZG8KICBlY2hvIGNvbnRlbnQgPiAiZmlsZS0kKHByaW50ZiAnJTAzZCcg
+JGkpLnR4dCIKICBpPSQoKGkgKyAxKSkKZG9uZQoiJEdJVCIgYWRkIC4KIiRHSVQiIC1jIHVzZXIu
+bmFtZT1yZXBybyAtYyB1c2VyLmVtYWlsPXJlcHJvQGV4YW1wbGUuY29tIGNvbW1pdCAtcW0gaW5p
+dAoiJEdJVCIgc3RhdHVzIC0tc2hvcnQgPi9kZXYvbnVsbCAmJiBlY2hvICJiYXNlbGluZSBzdGF0
+dXM6IG9rIgoKIyBUcnVuY2F0ZSB0aGUgaW5kZXggaW4gdGhlIG1pZGRsZSBvZiB0aGUgZW50cnkg
+bGlzdC4gVGhlIDEyLWJ5dGUgaGVhZGVyCiMgc3RpbGwgY2xhaW1zIHRoZSBvcmlnaW5hbCBudW1i
+ZXIgb2YgZW50cmllcywgYW5kIHRoZSB0cmFpbGluZyBjaGVja3N1bQojIGlzIGdvbmUsIHNvIHRo
+ZSBmaWxlIGlzIHBsYWlubHkgY29ycnVwdC4Kc2l6ZT0kKHdjIC1jIDwgLmdpdC9pbmRleCB8IHRy
+IC1kICcgJykKa2VlcD0kKChzaXplIC8gMiArIDcpKQpkZCBpZj0uZ2l0L2luZGV4IG9mPSIkVE1Q
+L3RydW5jIiBicz0xIGNvdW50PSIka2VlcCIgMj4vZGV2L251bGwKY3AgIiRUTVAvdHJ1bmMiIC5n
+aXQvaW5kZXgKZWNobyAiaW5kZXggdHJ1bmNhdGVkIGZyb20gJHNpemUgdG8gJGtlZXAgYnl0ZXMi
+CgoiJEdJVCIgc3RhdHVzID4iJFRNUC9vdXQiIDI+IiRUTVAvZXJyIgpyYz0kPwplY2hvICJnaXQg
+c3RhdHVzIGV4aXQgY29kZTogJHJjIgpbIC1zICIkVE1QL2VyciIgXSAmJiB7IGVjaG8gInN0ZGVy
+cjoiOyBzZWQgJ3MvXi8gIC8nICIkVE1QL2VyciI7IH0KaWYgWyAkcmMgLWVxIDEzOSBdOyB0aGVu
+CiAgZWNobyAiUkVTVUxUOiBjcmFzaGVkIHdpdGggU0lHU0VHViAoYnVnKSIKZWxpZiBbICRyYyAt
+ZXEgMTI4IF07IHRoZW4KICBlY2hvICJSRVNVTFQ6IGRpZWQgd2l0aCBhbiBlcnJvciAobm8gY3Jh
+c2gpIgplbHNlCiAgZWNobyAiUkVTVUxUOiBleGl0ICRyYyIKZmkKCiMgRm9yIGNvbXBhcmlzb246
+ICdnaXQgZnNjaycgdmVyaWZpZXMgdGhlIGluZGV4IGNoZWNrc3VtIGFuZCByZXBvcnRzIHRoZQoj
+IGNvcnJ1cHRpb24gY2xlYW5seSBvbiBldmVyeSBwbGF0Zm9ybSB0ZXN0ZWQuCiIkR0lUIiBmc2Nr
+ID4iJFRNUC9vdXQiIDI+IiRUTVAvZXJyIgplY2hvICJnaXQgZnNjayBleGl0IGNvZGU6ICQ/ICgk
+KGhlYWQgLW4xICIkVE1QL2VyciIpKSIKZXhpdCAwCg==
+--000000000000d2cf6e06638f8f63--
