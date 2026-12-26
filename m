@@ -1,51 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292855;
-	b=1fhGQvvpTPG4Xu8l+e1TXTLayZ71HWDFanVGFk+Th+9+kdQs9swaw5k6Yle4zu71+QnH
-	 sGK35rXsnb0YAiKspD20tJQiy+9HGjQHqatP3InRKqYQgcggTpohkvlpdZuEntHk2BRji
-	 jLwlaV+GjsUbWjWrfTcn7Bi8gHMPMIrxTf3z82r8iAfWiTk9+nATZuF/DsQQbICD1PK+t
-	 hCGkYxBZZOqQzbi+ZXoYASpO2HeS3IqdvpN7T8bUZVF2Qw2cHtE6dEJHsx+x8jhBEyJcs
-	 HbpXdGe39FO7n8bk1zMQxNufW4XWaYo6jTSp50AXiECFJe6KgVIBIxrd1A3HZnP9kuQ==
+	t=1798293748;
+	b=StSFJf0PcPbppqDiUIT68CiHG6K2LhvVKb/z5iiZpnMmcOmqwYIF6PU2w6bcu6pioaBO
+	 iDBG5aMfEcn4FOznDDM3IzSWDjEAUpec+Vomc5BytyLMF724CIsrqloEs+TWgLr/Lnznk
+	 guQiSoiixuaM1DdQjzzNcgmRRpLPqoc0s9Ar04LDuNzHXKTVFmDhNvmbBW6TU8uJ4Scv3
+	 fDvrG2GtlHKekfsSeXm5cSwCvPP8/AoYTvLifJx2xwS2tp/VA0iWVBtrHzCbrvg/6V43Q
+	 74loBHbynQyY4HNVEKClPq3lExizPX0363Nj9dxyzE1fj4da6rRCDpebWPk+bGtAKCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292855;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=oQVrm4JM1X0wDCMXvmOHv4D9tQl39pOLC72bTquZ9bE=;
-	b=wKJAh2r4TXOqXY0GS3Nyy2oJx8ieHp4396fxmPjDFxD2U2f17IPWzudnpZhdkllZA/MP
-	 5oRg90vn5D8h30tARdQmX3oWdkMct8+biSXal0qCXIUHOLxgYt2IBWBio+B5+VgBCsxvC
-	 zPs6Gw8Aj1KVtOPOlnquMoYd9hX7tIKjbWqzOteLKGrYp++5cpNLlnGaB0ivp8EL8GsXH
-	 HK48cr4hDx9ib9WH1I8pdH62tViycROUD9qJOm4Z5TcCsl792up8TyLoQbBY0iZTAzvbA
-	 GXEP3t0E2oPOE9KwxZeFyX9Qqh60nJZ6vh5F6kaeB1vsbm7KTAHQi3O5LCbyaZB4SqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293748;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kwAhDHH7L7EAkyVM6qWSz2OcRZ3fn3ijKTC0t7mRXto=;
+	b=BtuaCcBEtyBOWPHqJCjwJ5lMe550NtbddK73pHD25WB4CB4ous64aATS2H/Od0/SmEqH
+	 qppYN/UiIFkUXwjtJU99u0K1gk6aXct1LRR4gQC9fjPg0IaOZBpqaA34wXlqIAE0jU3NL
+	 cBLakXOQ2kY/rZtDwoXoXNGmibqFxyQ59RWsG3tpI94FxqfuiA+hHL1advPIbVtD7nsvN
+	 SfcialsfzXUR+lPTs8Qjf35o9Uamr1wd9M+HfkJcPCtS1yACBjP5whjKD843xIpY5qtnY
+	 J7aML3TFOQbJ8sTH5teu4djPtn2j92YlTBAqnK+sqpnUMseWJPuBSO0aHciTIrE2LMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=Jv4PJWBW;
-	arc=none smtp.remote-ip=57.103.89.84
-Received: from outbound.ci.icloud.com (ci-2004i-snip4-1.eps.apple.com [57.103.89.84])
+	dmarc=none header.from=kdbg.org;
+	spf=pass smtp.mailfrom=kdbg.org;
+	arc=none smtp.remote-ip=213.33.87.14
+Received: from bsmtp.bon.at (bsmtp.bon.at [213.33.87.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4493606A31A
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 13:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4493606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=Jv4PJWBW
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-2 (Postfix) with ESMTPS id 51AB418000C6;
-	Sat, 26 Dec 2026 13:47:33 +0000 (UTC)
-X-ICL-RepId: 01a2b29b-5220-7432-a3ab-9aa6c5fa32c7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798292853; x=1829828853; bh=oQVrm4JM1X0wDCMXvmOHv4D9tQl39pOLC72bTquZ9bE=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=Jv4PJWBWvJ4dWUShrTbUj5rzH7HJBrspz+80+DYaBA/GfsR/iDxFZRUP/y8MtYi6EFNI9SR1v2ZkQ+V7sPYrSEHQl5E2VMqviw10iQG7qtF8yje0sphiMnUn02CmAJGjICEunBjy0zRQYNYLMh4Xy402uardW+BXaetkT15/4ZJMkWq/PL3T6WmkJLCOj37w7qSUT0JrvxztP+ElKhPynnTew7ERv6sIe3HfD6DvmTd1o0JisfGYA+/0eMMNjj/n/sW7D0AKWNg/6To3ClsDRLm5wotc0G9cDUOStgOHHakK11wjuafEWz9xgFLXo4kkQs7dXCPGbSBGFbVHLKbtAQ==
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-2 (Postfix) with ESMTPSA id BB95918000B8;
-	Sat, 26 Dec 2026 13:47:32 +0000 (UTC)
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-From: Rocky Leonard <rockyleonard02@icloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7A0606A31A
+	for <git@vger.kernel.org>; Sat, 26 Dec 2026 14:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E7A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kdbg.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kdbg.org
+Received: from [192.168.0.111] (unknown [93.83.142.38])
+	by bsmtp.bon.at (Postfix) with ESMTPSA id 4jxPRs3Q4NzRnm0;
+	Sat, 26 Dec 2026 15:02:17 +0100 (CET)
+Message-ID: <c031a0e8-8664-49b3-b714-f32211932c4f@kdbg.org>
+Date: Sat, 26 Dec 2026 15:02:17 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -54,48 +43,178 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Sat, 26 Dec 2026 08:47:21 -0500
-Subject: Re: [PATCH v3 1/2] ls-files: use the advice API for --error-unmatch
-Message-Id: <4DD27932-31B4-4692-9B3E-8DD252F6CA4A@icloud.com>
-Cc: git@vger.kernel.org, gitster@pobox.com
-To: christian.sagstetter@gmail.com
-X-Mailer: iPhone Mail (23G71)
-X-Proofpoint-GUID: gHyWbR-lApn6lIXdTjqtqQoaYK3QBFxm
-X-Authority-Info-Out: v=2.4 cv=M9fYuCws c=1 sm=1 tr=0 ts=6b2fc575
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=Pd-CszRC0rEA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=fajnDIswKVxD1YtQT70F:22 a=D0kUTowvKtqSzddxsic5:22 a=YPKi6sGXXs_AdLeIGfsA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: gHyWbR-lApn6lIXdTjqtqQoaYK3QBFxm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX0/oXAiBaIfgv
- crEYrb1EpPCpp613CLmV4ryi6Z5V3Tv/yAB5pWFXFCSfC1wdQwK25DW4wHV/JyYxDDNFZJyJlCC
- hT5AOSUTJ7sfC6bTRDlqy1vYExfEzJk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX+tTFhYNT68pk
- FS0szdz+rFlNzU4+mUe8yLGeAkDlZsWJAR1DmBKt/gHss0wdBJMoZlU3gVqfYhFwyW2D3pCWjn3
- zsVD5yOiVViZ/xGj6B99SdTlwTxEUj0HHe6J66273+hN2bpsLDjua5e5GOGtU+YZU70kpAp88a/
- 1lhIZE+awwFdg0dK3C7dpPwITD/hW7Z5MvWa+yuRlYv4Fl+hCzA2X3iTbIaEvKqAtcPB7wJoSSt
- vyx0LoTIR46pNRVNpWAyQkyRPs3A7eEDzvHzxF3A8vB8g2fUiCfiKQIcM63SmlFbyY3MJCu9xk0
- ik+YZS2juIpKsAvMNYWKkQPyLyQXC5CCWJcD8d9gHboUAG5aiu69ZxSixXcxVQ=
-X-JNJ: AAAAAAABbwcL3AkhGiat6c+HnpZgqRZxe4EQgvo/Q8b/8Uzzx2z2i2zUqK+JxRLscUajuK
- vjPQsKy9GnlHmpxAISSCDwNiwb/QJtPiHSloSpabi9iv9F4r0gknC0ejUFNJuqvbVeBVx4
- 301+nt2Us2ytHZExlM6pcQOzEBKaByOPOt3Ld71WOoJwoPO3acB3fWXuSdhoXZfOXnZg1+
- i865w1QGtGlfnjRSmR/ZSnwOA3Sf0C20tfgQt+CtEHR0wd709VNEXzwQaaI7yEVyVlU6+w
- 8jgMusSV3U1vIwHpKR3TWtsGf2TIVSj3Wf+yCJHMYMbDwsyRB/dLRtnLXxJqlAKLKa4nCP
- 48t6xB/DpdzMLc/+yTLfh3nWF0vyaQreeYQ8TGowQFH+VQnuzREUO1F/VOi3yoZUgZG90R
- v5Cn1RZhC1im2EZmPLGqmMhTWNa5RDxx4FDlQnPnwVnIU/A36zQIPXaaZCtJXISd2tmQyr
- 5UanUOSfTsf8r7brjqQMZrq3MkhLjmkjmUOB48ytqFuF1lGx2RjGmNhwZ9Yx8azo3oUVGM
- sdFCyegr7foP+cbj1HmjKNVE0ax0xExuVvej9J1CPCTobi/x7362O7mFpJu0aXlVpQquHJ
- bxsE+uRwvrxQC0jFFd4UYuJWRBXoYOtRJ4W1yIp+ruNSCG6O0+y4O97TnMTGMyNBGwVZvz
- YZ123orhPRvxtWF/n4vNN806izsepjPOBjRdWQ/LMGnaKRNODgrbSVsxxpvUAMFcn2p2QG
- edOu1tFLfGW8nV/7gHcpixK/JG7tpEZNbXa2Ujs8SYTdy35IiFkxcbz/cGiP0Bk2lf+73c
- 57/r6CL7vvoYrjGItB3NU0QwuOyMhyrK/42QxdWIcAl71asSgznIKBtk5VlS15zcN9HtzK
- lpRbKiPq/qWuTlj2PmqmIUkAWpFbKZgynqwxjPdRNKRLu8+HEAMJ8OmE2xqYmuPfQ7hL+W
- WhLwi/9iC5rFI+Ftf3gUA9ZPsq/KwAyqWaX3jw12rztZzacgWG4fT4kqk4aptXSbGDgjNX
- oRVXkDSuGmwL5RIOXvBKS3mOEa5yl8ozZEXPNsSKjsyUr8MetVbrBjF7vX/Vw67TJZziL3
- Dhum5KkGlj14e4+HQqhq8PtWmUiYOgAQVAGJfpEYkbX+Gu0eDwTDSWWN+doiWM02NE2laA
- HEziW23ttqc3i6aftuil4C5w82Ej7iZN7d1llVcg==
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mingw: avoid lstat() after writing checkout files
+Content-Language: en-US
+To: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>, git@vger.kernel.org,
+ Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
+References: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
+From: Johannes Sixt <j6t@kdbg.org>
+In-Reply-To: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Am 22.12.26 um 19:25 schrieb Alexandre Zollinger Chohfi via GitGitGadget:
+> Since 34779c535c
+> (Windows: Skip fstat/lstat optimization in write_entry(), 2009-04-20),
+
+These two lines are wrapped oddly.
+
+> Git on Windows calls lstat() after closing each checked-out file instead
+> of using the stat data from the open handle. This is because Windows may
+> update the file's timestamps when the handle is closed, making an
+> earlier fstat() potentially inaccurate.
+> 
+> That extra lookup adds up during large checkouts, especially on NTFS
+> with Defender enabled, where each lstat() costs around 140 microseconds,
+> compared to about 20 microseconds on plain NTFS.
+> 
+> Windows provides a way to prevent further last-write time updates
+> through an open handle. Setting the last-write time to -1 with
+> SetFileTime(), as documented by Microsoft for FILE_BASIC_INFORMATION,
+> makes the timestamps read from that handle final.
+
+So,
+https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfiletime
+says this:
+
+> To prevent file operations using the given handle from modifying the
+> last write time, call SetFileTime immediately after opening the file
+> handle and pass a FILETIME structure that has both the dwLowDateTime
+> and dwHighDateTime members set to 0xFFFFFFFF.
+This sounds like not even a later write operation is going to change the
+timestamp of the file. Is this appropriate for the use-case? In
+particular, for the consumer of the stat information it only looks like
+the write operation was completed earlier than it actually was.
+
+As long as we only open, write, and close any and all files
+sequentially, this should not make a difference, I think. Under this
+premise, it shouldn't even interfere with the racy-Git logic.
+
+> 
+> Use this to read the stat data before closing checkout files, avoiding
+> the subsequent lstat(). If freezing the timestamp or reading the stat
+> data fails, fall back to the existing lstat() path.
+
+OK.
+
+> 
+> For regular files, Git's Windows fstat() and lstat() return matching
+> values for the fields used by the index: size, mode, modification time
+> and creation time. This was also verified on 1,080 files ranging from 0
+> to 16 MB, with the values matching both immediately after closing and
+> several seconds later.
 
 
-Sent from my iPhone
+> diff --git a/compat/mingw-posix.h b/compat/mingw-posix.h
+> index 2d989fd762..8a69ac742f 100644
+> --- a/compat/mingw-posix.h
+> +++ b/compat/mingw-posix.h
+> @@ -374,6 +374,13 @@ struct mingw_stat {
+>  int mingw_lstat(const char *file_name, struct stat *buf);
+>  int mingw_stat(const char *file_name, struct stat *buf);
+>  int mingw_fstat(int fd, struct stat *buf);
+> +/*
+> + * Stat a file that this process has just written, such that the result stays
+> + * what lstat() sees after the file is closed. Returns -1 if that cannot be
+> + * promised, and the caller has to lstat() the file after closing it.
+> + */
+> +int mingw_fstat_written(int fd, struct stat *buf);
+> +#define fstat_written mingw_fstat_written
+>  #ifdef fstat
+>  #undef fstat
+>  #endif
+> diff --git a/compat/mingw.c b/compat/mingw.c
+> index 0c8179f345..f9c6aba8a9 100644
+> --- a/compat/mingw.c
+> +++ b/compat/mingw.c
+> @@ -1391,6 +1391,26 @@ int mingw_fstat(int fd, struct stat *buf)
+>  	}
+>  }
+>  
+> +int mingw_fstat_written(int fd, struct stat *buf)
+> +{
+> +	HANDLE fh = (HANDLE)_get_osfhandle(fd);
+> +	/* -1: leave the last-write time alone for the rest of this handle's life */
+> +	FILETIME keep = { 0xFFFFFFFF, 0xFFFFFFFF };
+> +
+> +	/*
+> +	 * Windows only promises that the time stamps are right once the
+> +	 * handle that changed the file is closed, which is why fstat() is
+> +	 * not trusted (UNRELIABLE_FSTAT). Ask the file system not to update
+> +	 * the last-write time again through this handle; then the value read
+> +	 * now is the one that lstat() would see after the close.
+> +	 */
+> +	if (fh == INVALID_HANDLE_VALUE ||
+> +	    (GetFileType(fh) & ~FILE_TYPE_REMOTE) != FILE_TYPE_DISK ||
+> +	    !SetFileTime(fh, NULL, NULL, &keep))
+> +		return -1;
+> +	return get_file_info_by_handle(fh, buf);
+> +}
+> +
+>  static inline void time_t_to_filetime(time_t t, FILETIME *ft)
+>  {
+>  	long long winTime = t * 10000000LL + 116444736000000000LL;
+> diff --git a/entry.c b/entry.c
+> index 03959a6c2d..fd63f99e64 100644
+> --- a/entry.c
+> +++ b/entry.c
+> @@ -118,11 +118,13 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
+>  int fstat_checkout_output(int fd, const struct checkout *state, struct stat *st)
+>  {
+>  	/* use fstat() only when path == ce->name */
+> -	if (fstat_is_reliable() &&
+> -	    state->refresh_cache && !state->base_dir_len) {
+> -		return !fstat(fd, st);
+> -	}
+> -	return 0;
+> +	if (!state->refresh_cache || state->base_dir_len)
+> +		return 0;
+> +#ifdef fstat_written
+> +	return !fstat_written(fd, st);
+> +#else
+> +	return fstat_is_reliable() && !fstat(fd, st);
+> +#endif
+>  }
+
+So, you define a compatibility function fstat_written() that is used if
+defined. If it's not defined, then use a different compatibility
+function fstat_is_reliable().
+
+Notice that this is the only use of fstat_is_reliable(). To me this
+looks like we should replace fstat_is_reliable() by fstat_written().
+Something like this in git-compat-util.h:
+
+#ifndef fstat_written
+#ifdef UNRELIABLE_FSTAT
+#define fstat_written(fd, st) 0
+#else
+#define fstat_written(fd, st) fstat((fd), (st))
+#endif
+
+Then we don't need the conditinal compilation in fstat_checkout_output().
+
+> +test_expect_success 'checkout-index -u records the stat data of the written files' '
+> +	git init stat-data &&
+> +	(
+> +		cd stat-data &&
+
+Can we not just reuse the current repository instead of making a new one?
+
+> +		echo small >small &&
+> +		test_seq 1 200000 >big &&
+> +		git add small big &&
+> +		git commit -m files &&
+> +		rm small big &&
+> +		git checkout-index -u -a &&
+> +		git diff-files --quiet
+
+Do we need --quiet here? If the test fails, it is usually helpful to see
+the output.
+
+> +	)
+> +'
+-- Hannes
+
