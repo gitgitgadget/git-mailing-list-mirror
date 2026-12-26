@@ -1,40 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293748;
-	b=StSFJf0PcPbppqDiUIT68CiHG6K2LhvVKb/z5iiZpnMmcOmqwYIF6PU2w6bcu6pioaBO
-	 iDBG5aMfEcn4FOznDDM3IzSWDjEAUpec+Vomc5BytyLMF724CIsrqloEs+TWgLr/Lnznk
-	 guQiSoiixuaM1DdQjzzNcgmRRpLPqoc0s9Ar04LDuNzHXKTVFmDhNvmbBW6TU8uJ4Scv3
-	 fDvrG2GtlHKekfsSeXm5cSwCvPP8/AoYTvLifJx2xwS2tp/VA0iWVBtrHzCbrvg/6V43Q
-	 74loBHbynQyY4HNVEKClPq3lExizPX0363Nj9dxyzE1fj4da6rRCDpebWPk+bGtAKCg==
+	t=1798295169;
+	b=sfWvLxYQPD3XouuV3PpCh/zn5w4HCqlIhslb+CvD3Plg8OZpUwASMUQksuMlfpVW0pTi
+	 uIMgJtlNUNOW1v4Yf0UY+ZbKgseFQNfV/ca68rVoYo/FQnfxnpGWmVlSfRZN3S8xiIMAt
+	 4Zmzw0wlsY9yaEW+UppgH8WFMcXqQ8vuMqyArmdSEHFgkpSLiL3hIh9ml2Yzh07GBmBoG
+	 iYTKIAJ9L6rH1tJy/scRryoCdAqvj0p7W85AV44VW+1gczB73WZX6UkPxXwMQ+WyxlviP
+	 EyNrXHiEQ6wkXo0wPYqlpikkSldMlvdrywsfJYdjVuHYaU2gki+POEeWDqCi+x7ygSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293748;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kwAhDHH7L7EAkyVM6qWSz2OcRZ3fn3ijKTC0t7mRXto=;
-	b=BtuaCcBEtyBOWPHqJCjwJ5lMe550NtbddK73pHD25WB4CB4ous64aATS2H/Od0/SmEqH
-	 qppYN/UiIFkUXwjtJU99u0K1gk6aXct1LRR4gQC9fjPg0IaOZBpqaA34wXlqIAE0jU3NL
-	 cBLakXOQ2kY/rZtDwoXoXNGmibqFxyQ59RWsG3tpI94FxqfuiA+hHL1advPIbVtD7nsvN
-	 SfcialsfzXUR+lPTs8Qjf35o9Uamr1wd9M+HfkJcPCtS1yACBjP5whjKD843xIpY5qtnY
-	 J7aML3TFOQbJ8sTH5teu4djPtn2j92YlTBAqnK+sqpnUMseWJPuBSO0aHciTIrE2LMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798295169;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HVhCBjEIsI2nQFBLRgdsrn/81bMpe/Le5AsCDnXCJJ8=;
+	b=uHu5CIBiuVL0dI3lh/AieqEZd0dOJvDpIbNou8ss4/kF2+5+Q7nuTjBInbOSFcMWjScq
+	 CRv1DfG2GhMUbI2WCXS1TfMgws9dKO/6Y3styXLmWjbDN2T15sPMk6eK9qLghyoPgdVzm
+	 BW8YsN3cqXbVzFPJipGo2yMTY9jRKdhxxH0xLu0PtnByzvaF4E84vdT87U0LnFnrkqZTj
+	 Q+pfGxcc/th79aCkgtnwjkXsVAwJqwvIWyH6ZqGKRss3ZqB9z1LRPN3PLP83179oERuQG
+	 HMKH0dpHGi6vNZuhEf6sN8uNRsmRG/SabjRdvBO6zbs+IGcTCclkBOpUND7zCX2B1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kdbg.org;
-	spf=pass smtp.mailfrom=kdbg.org;
-	arc=none smtp.remote-ip=213.33.87.14
-Received: from bsmtp.bon.at (bsmtp.bon.at [213.33.87.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=TNiGL9jh;
+	arc=none smtp.remote-ip=91.218.175.226
+Received: from out-226.mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7A0606A31A
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 14:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E7A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kdbg.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kdbg.org
-Received: from [192.168.0.111] (unknown [93.83.142.38])
-	by bsmtp.bon.at (Postfix) with ESMTPSA id 4jxPRs3Q4NzRnm0;
-	Sat, 26 Dec 2026 15:02:17 +0100 (CET)
-Message-ID: <c031a0e8-8664-49b3-b714-f32211932c4f@kdbg.org>
-Date: Sat, 26 Dec 2026 15:02:17 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01998606A31A
+	for <git@vger.kernel.org>; Sat, 26 Dec 2026 14:26:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01998606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=TNiGL9jh
+X-Envelope-To: git@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=r+Q/BzdF58UHUVA+DILLNpnXQpLXGmS517RArAqLKLo=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798295165; v=1; x=1798899965;
+ b=TNiGL9jh6ajp7T4O6MzNMT5bpelt1qsWe3KjWJxbp51zp10deceh+aoHgzido9jgGQeMezRF
+ 6Yd8bKeIEET738nn+wK6qrxWWo8dqgp4kRtqPF0Q+w6AXgNJwXYhLNRS3OMa+/CQvb0muj2r1qI
+ 5ueumHQucWFxeUaBm3/6P9xqpyBwhjrGaqhs+BCcInVZhtLoWHiaas42TmoDZOUMsC5WquJbO0/
+ RXCeO/iod4/YJRfWJJZ+dQdpRPUxOkD5uUnQtoCM2kYPB/bYRbtBDc+dt6jbslwnKZEFaYlzzKU
+ tKxFgu8Id1gMnM1N+gVnbpa7dRZr0vGBBDO9pYopFqiOw==
+X-Envelope-To: git@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 32257cbd9c45d594;
+	Sat, 26 Dec 2026 14:26:05 +0000
+X-Mizu-Trace-ID: 32257cbd9c45d594
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 26 Dec 2026 22:26:02 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Aaron Fareed <aaron.fareed@gmail.com>
+Cc: Aaron Fareed via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org
+Subject: Re: [PATCH] MyFirstContribution: fix tabs in `command-list.txt`
+Message-ID: <ay_OenUzW5m4P71j@wyuan.org>
+References: <pull.2394.git.1798023498629.gitgitgadget@gmail.com>
+ <ayvw_LHJgVmF_kEx@wyuan.org>
+ <CADzKWVpKJAhTANB9Y7bH+R7yNLAGE3ayvzWUhqVjd+zeG3chNQ@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -44,177 +67,43 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mingw: avoid lstat() after writing checkout files
-Content-Language: en-US
-To: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>, git@vger.kernel.org,
- Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
-References: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
-From: Johannes Sixt <j6t@kdbg.org>
-In-Reply-To: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <CADzKWVpKJAhTANB9Y7bH+R7yNLAGE3ayvzWUhqVjd+zeG3chNQ@mail.gmail.com>
 
-Am 22.12.26 um 19:25 schrieb Alexandre Zollinger Chohfi via GitGitGadget:
-> Since 34779c535c
-> (Windows: Skip fstat/lstat optimization in write_entry(), 2009-04-20),
-
-These two lines are wrapped oddly.
-
-> Git on Windows calls lstat() after closing each checked-out file instead
-> of using the stat data from the open handle. This is because Windows may
-> update the file's timestamps when the handle is closed, making an
-> earlier fstat() potentially inaccurate.
+On Sat, Dec 26, 2026 at 11:06:49AM +0530, Aaron Fareed wrote:
+> > On Wed, Dec 23, 2026 at 10:58:18AM +0000, Aaron Fareed via GitGitGadget wrote:
+> > > From: Aaron Fareed <aaron.fareed@gmail.com>
+> > >
+> > > When adding `git-psuh` to `command-list.txt`,
+> > > the tutorial requires spaces to align and separate attributes.
+> > >
+> > > If tabs are used between `mainporcelain` and `info`, the build script treats
+> > > `mainporcelain<tab><tab>info`as one single category name, generating that
+> > > broken `#define` and redefining `CAT_mainporcelain`.
+> > >
+> > > The example snippet in `MyFirstContribution.adoc` actually has two tabs
+> > > between mainporcelain and info even though the sentence right above it
+> > > tells you to use spaces.
+> > >
+> > > Replace the tabs in the `git-psuh` example with spaces so it matches the
+> > > surrounding entries.
+> >
+> > Ah makes sense.. The only nit is, can we encourage the use of ''/"",
+> > instead of `` in changelogs? I seem to remember Junio mentioned this
+> > once elsewhere that we are writing in plain text, not markdown
+> > format.
 > 
-> That extra lookup adds up during large checkouts, especially on NTFS
-> with Defender enabled, where each lstat() costs around 140 microseconds,
-> compared to about 20 microseconds on plain NTFS.
-> 
-> Windows provides a way to prevent further last-write time updates
-> through an open handle. Setting the last-write time to -1 with
-> SetFileTime(), as documented by Microsoft for FILE_BASIC_INFORMATION,
-> makes the timestamps read from that handle final.
+> Hi Weijie, Thank you for catching the single-quotes vs. backticks
+> formatting, and sorry for the delay-
+> I originally replied on the GitHub PR before realizing GitGitGadget
+> doesn't forward PR comments to the list.
 
-So,
-https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfiletime
-says this:
+Thanks :-).
 
-> To prevent file operations using the given handle from modifying the
-> last write time, call SetFileTime immediately after opening the file
-> handle and pass a FILETIME structure that has both the dwLowDateTime
-> and dwHighDateTime members set to 0xFFFFFFFF.
-This sounds like not even a later write operation is going to change the
-timestamp of the file. Is this appropriate for the use-case? In
-particular, for the consumer of the stat information it only looks like
-the write operation was completed earlier than it actually was.
+> Since Junio noted that fixing tools/generate-cmdlist.sh directly is
+> the better long-term solution (and a fix for that is already
+> being discussed on the list), I am retracting this documentation patch
+> and closing the PR.
 
-As long as we only open, write, and close any and all files
-sequentially, this should not make a difference, I think. Under this
-premise, it shouldn't even interfere with the racy-Git logic.
-
-> 
-> Use this to read the stat data before closing checkout files, avoiding
-> the subsequent lstat(). If freezing the timestamp or reading the stat
-> data fails, fall back to the existing lstat() path.
-
-OK.
-
-> 
-> For regular files, Git's Windows fstat() and lstat() return matching
-> values for the fields used by the index: size, mode, modification time
-> and creation time. This was also verified on 1,080 files ranging from 0
-> to 16 MB, with the values matching both immediately after closing and
-> several seconds later.
-
-
-> diff --git a/compat/mingw-posix.h b/compat/mingw-posix.h
-> index 2d989fd762..8a69ac742f 100644
-> --- a/compat/mingw-posix.h
-> +++ b/compat/mingw-posix.h
-> @@ -374,6 +374,13 @@ struct mingw_stat {
->  int mingw_lstat(const char *file_name, struct stat *buf);
->  int mingw_stat(const char *file_name, struct stat *buf);
->  int mingw_fstat(int fd, struct stat *buf);
-> +/*
-> + * Stat a file that this process has just written, such that the result stays
-> + * what lstat() sees after the file is closed. Returns -1 if that cannot be
-> + * promised, and the caller has to lstat() the file after closing it.
-> + */
-> +int mingw_fstat_written(int fd, struct stat *buf);
-> +#define fstat_written mingw_fstat_written
->  #ifdef fstat
->  #undef fstat
->  #endif
-> diff --git a/compat/mingw.c b/compat/mingw.c
-> index 0c8179f345..f9c6aba8a9 100644
-> --- a/compat/mingw.c
-> +++ b/compat/mingw.c
-> @@ -1391,6 +1391,26 @@ int mingw_fstat(int fd, struct stat *buf)
->  	}
->  }
->  
-> +int mingw_fstat_written(int fd, struct stat *buf)
-> +{
-> +	HANDLE fh = (HANDLE)_get_osfhandle(fd);
-> +	/* -1: leave the last-write time alone for the rest of this handle's life */
-> +	FILETIME keep = { 0xFFFFFFFF, 0xFFFFFFFF };
-> +
-> +	/*
-> +	 * Windows only promises that the time stamps are right once the
-> +	 * handle that changed the file is closed, which is why fstat() is
-> +	 * not trusted (UNRELIABLE_FSTAT). Ask the file system not to update
-> +	 * the last-write time again through this handle; then the value read
-> +	 * now is the one that lstat() would see after the close.
-> +	 */
-> +	if (fh == INVALID_HANDLE_VALUE ||
-> +	    (GetFileType(fh) & ~FILE_TYPE_REMOTE) != FILE_TYPE_DISK ||
-> +	    !SetFileTime(fh, NULL, NULL, &keep))
-> +		return -1;
-> +	return get_file_info_by_handle(fh, buf);
-> +}
-> +
->  static inline void time_t_to_filetime(time_t t, FILETIME *ft)
->  {
->  	long long winTime = t * 10000000LL + 116444736000000000LL;
-> diff --git a/entry.c b/entry.c
-> index 03959a6c2d..fd63f99e64 100644
-> --- a/entry.c
-> +++ b/entry.c
-> @@ -118,11 +118,13 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
->  int fstat_checkout_output(int fd, const struct checkout *state, struct stat *st)
->  {
->  	/* use fstat() only when path == ce->name */
-> -	if (fstat_is_reliable() &&
-> -	    state->refresh_cache && !state->base_dir_len) {
-> -		return !fstat(fd, st);
-> -	}
-> -	return 0;
-> +	if (!state->refresh_cache || state->base_dir_len)
-> +		return 0;
-> +#ifdef fstat_written
-> +	return !fstat_written(fd, st);
-> +#else
-> +	return fstat_is_reliable() && !fstat(fd, st);
-> +#endif
->  }
-
-So, you define a compatibility function fstat_written() that is used if
-defined. If it's not defined, then use a different compatibility
-function fstat_is_reliable().
-
-Notice that this is the only use of fstat_is_reliable(). To me this
-looks like we should replace fstat_is_reliable() by fstat_written().
-Something like this in git-compat-util.h:
-
-#ifndef fstat_written
-#ifdef UNRELIABLE_FSTAT
-#define fstat_written(fd, st) 0
-#else
-#define fstat_written(fd, st) fstat((fd), (st))
-#endif
-
-Then we don't need the conditinal compilation in fstat_checkout_output().
-
-> +test_expect_success 'checkout-index -u records the stat data of the written files' '
-> +	git init stat-data &&
-> +	(
-> +		cd stat-data &&
-
-Can we not just reuse the current repository instead of making a new one?
-
-> +		echo small >small &&
-> +		test_seq 1 200000 >big &&
-> +		git add small big &&
-> +		git commit -m files &&
-> +		rm small big &&
-> +		git checkout-index -u -a &&
-> +		git diff-files --quiet
-
-Do we need --quiet here? If the test fails, it is usually helpful to see
-the output.
-
-> +	)
-> +'
--- Hannes
-
+Yeah, I saw that, and I was showing my ignorance again :'(.
