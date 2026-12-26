@@ -1,40 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798276803;
-	b=SNJ0KzkqZBxb0v8M0t5BdKDAfrbHwjh/OpodmVDNwucRmfu7kd/6m2ofTQFC9qdRbyW4
-	 x+cbBdzfEPsq7tXVhZWehrTM8Wijnb9s8Qg3SxhLPFvy4WYAhbfOGUJEiDrzS/hfVYdyk
-	 vM/0zY3CGYQs90PQL62X/FkGw+19LpD2Yac2wvUUFgfF0MLOC7i3WqXTUmHV/2L8Fy9hE
-	 jlOJAiuogg9Og17bKV/jpKg/Yp9juiekkTcMgqd+dkks9fQFY0d7babg+dERZWNyOuHsV
-	 reGbdCw4wRQcmSTGboikFVogD6SriM79qMgbYyc+V5bqIcsOXLMmAzVGmg/0AlWdDAA==
+	t=1798277238;
+	b=OnlCqfxL/nOJH+1d4P3wwQslf2ml1ErwXZIxvJm9w2dyzHy+EvSPHDzwqz0md8ROzaWX
+	 fKSwXhukU4XzA9nWbElCwxl9DrD9hAreSgkKmd7lkU5nq6PlYFNlae92D/XBrQexN1JF0
+	 zbnBfiafmQyCXKs+rD5v1zlbr7Qdu+5+xufwF7SkbUYRK+16ud87cPV2T9F6UZiAkSh6F
+	 BaCNYzDY61SW6vvQb39N11tEtdJZ87YXt5HhfZwirDOuUwwB/8kxNPbfXtvP9drupoq8b
+	 f2hRGnApipThulBAIiwQMhenpyFyDdrTNeaJ55+0tU3t5wqU3/B2c3aqF/4p3JQEYBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276803;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yPXr3HSTjmAgQBvNAO/qkqW8jTaJBujtpm9hBq/z5yY=;
-	b=HfG6/Iffo0p4NAUv0vo/bF7k5x6XR3sut8V5AiCJFFg3t5VzPZLE9PTpxI3nKPrSuyHX
-	 J09UqVILMDFOdXL25vOvoC5Iqt5luKoTsM4cX1xyE7yelOuEC8Kf1DravZNMn3gG+QJZY
-	 MhwnP2IbIsVbBnAd6SL/5Ntir2BKFy3EwbWfCUbqkjfvsox+WIuiX9kJSONOPeDE4l7yQ
-	 viUAt0hc95k+utQt6CZxmCpEiikQOcauTlFg2AVyVGfuJqQNRtmW2yOipfe5VuKTP3Q+B
-	 /gccnjNrqlP47CofaABRQZ718c00EsjB06Y7Cr/1oo6ydnzPFVgNrCQ+NHYKJVUg0mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277238;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:From:
+	 In-Reply-To:Cc:Date:Message-Id:References:To:X-Mailer;
+	bh=d1MMJlo6yZgcSD20F35/HKW7h/gIjlApvGGaMF5SgbQ=;
+	b=1BnbJDyea5WItwncxtcwYmYXjGzltoUO4pW3s2YFrDkBiV6DcHtsqY/RWorNs+jaxbvR
+	 W6PNP5V6THIdjcluSWNd7tcTJF0yRs+eZrTMJS1J96ctdsd4rYCxebMcG25k0yI62C0ze
+	 cOdYKym9WQ/MDTvYZB1KKyB4Aq2Idh2du83Wb/gI0JNCgwRQhjQOfN9Njdcjwu0X53ICG
+	 gV+0b3dokjZQN6D3RAYnJgumalY7EOHyaQ4J9MyF7/1qqvM/30stdvLq6RgOT5buzHbUM
+	 KfkOkQlQvrpqxl9EARSlpHWOWrI57hCnoQszYOViIUP+HOkR0SrKzORNgitRUI8Xrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kdbg.org;
-	spf=pass smtp.mailfrom=kdbg.org;
-	arc=none smtp.remote-ip=213.33.87.15
-Received: from bsmtp1.bon.at (bsmtp1.bon.at [213.33.87.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kfUiuYzu;
+	arc=none smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E9D606A31A
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 09:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kdbg.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kdbg.org
-Received: from [192.168.0.111] (unknown [93.83.142.38])
-	by bsmtp1.bon.at (Postfix) with ESMTPSA id 4jxHB16gKvzRpKW;
-	Sat, 26 Dec 2026 10:19:53 +0100 (CET)
-Message-ID: <e12f8771-0f0a-4a98-94c8-e11c7f6ffd96@kdbg.org>
-Date: Sat, 26 Dec 2026 10:19:53 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D16606A31A
+	for <git@vger.kernel.org>; Sat, 26 Dec 2026 09:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D16606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kfUiuYzu
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681d486e02cso2468719d50.0
+        for <git@vger.kernel.org>; Sat, 26 Dec 2026 01:27:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798277237; x=1798882037; darn=vger.kernel.org;
+        h=to:references:message-id:date:cc:in-reply-to:from:subject
+         :mime-version:content-transfer-encoding:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=d1MMJlo6yZgcSD20F35/HKW7h/gIjlApvGGaMF5SgbQ=;
+        b=kfUiuYzuwtckYa3Xg0AOqxBhlKNAG4Eyt//37+qQIHIukf2adazjodIXtM6wHqj9dQ
+         yuCST20Zf5DwM1fvYBTC9TDuZBuPj/GAh4KD/WkV/e54DWtMleHqnJkr5lwT0KLI51e+
+         GJXoawS3CVUBmpfar2zCd/GhY9srv+p+N9CeEwBcJSJYcdmzf4o1aPH3mjGu3RjCebL4
+         W71VG68i9PITS7XHHZxKGk1idpJZcZ56XDuHQ4IRh6KVC008dTpC+W8copnZYbh2NhgN
+         nr+2Nl7gyV5tCO1KW5D00om8PcVxP1wvshomVR1EXwoDErnjRzrJuE2PhrbybVzfKx1R
+         cuWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798277237; x=1798882037;
+        h=to:references:message-id:date:cc:in-reply-to:from:subject
+         :mime-version:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d1MMJlo6yZgcSD20F35/HKW7h/gIjlApvGGaMF5SgbQ=;
+        b=UebPo0llIf25fLZwdrC3uEHKNsPovpsLx1Tv5v+v7GK2wS+NS482pxAfQooo0AsZpE
+         v2xofjMPkQdDtRRZmckwLXfJPCxnUkgmmhwwzZ4brirA0RqIn5AC4mH1ePKNXtdSS2pI
+         7+78zqRWjjBAiItztsn/BhgXaT/BYw4kIgCCLWaMAHOEjl2jdZZytBiPCVS0HMW6irUL
+         H1xn1lUU+2tMWvuB4bD5ahsNPRKsimojuy0X0ZcSSYQXXShXKsr2RV20k9YPqsMORwz/
+         1UhiZ7wvpgrERfwj5+LXpxfsI+cNImj837UsOt0q/xfPc6ZaZ0gd1VVrg+1sAPAo2rp+
+         Nx0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHmTbZx9srMEFjppmHQ0zE5eIaWbLpF4Vmr4DyqE08vbCFcGNz9Vi+/8N2RNNLz9nYJDlQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIR84wnps0EiPzxtQVoblNhzArX/xE/ueZXKfxeEhe7TJ4Y/38
+	YLj/7R3cH46Lo746jUxG8zTXrnYpz1lVbjZpUYdqHZw2MVhfzqUKQQVtlR3SSuSd
+X-Gm-Gg: AZFdTZcoSYEFKFSF1NPCqeVGfTy6j3ri7mg+8sGAqMD+HP1S4P39FBiIjc9c5sQnA91
+	qLZ9q95s1PygHlgGlXofZLYQNKTRapwjFp86a8P2JRKU1L8BO6Ew324lEiuoU8xUZXSBTzYrinv
+	vC+i9k226Q2LbgAckmOymgRvRNTT9wCWJmcck2LjA3NgFKALF61n2zqYL9YWOn3Ze2xj7cqxZZL
+	Q+/mwF8Da5Jp+yZDLwLtz2gRRMDI5jt/DoqCu9vV8Vk0DlQSNo+CKucvH7pcG20hb93weTEv8I1
+	2kjuISgESOEacEKIkRTmjsXrbwNV4ON31CRNzUjhWdRySxrlggEhG2oJDcEOY7G4WELG6BMGmat
+	6kwAVndEPLrvVjZOGbYoqXgKppSsPiycpovhw51yNmRTtwimU7gkrGQkeXHRy5mF6NGxW7wSpRd
+	4zgaiEPqJMyb16pLlgrw7abpJJzvgkc7LxkMMKAoKfjIbMrDZr8WUsl77jpvtpGOoOAmKas34ud
+	r18dC6DNp6GkvMtuNZNuuYcDPsjOPmwKpqbFgAvFwEjrGxl70aeFUAr80wkMZ18I4u4wJ4BcvG6
+	UKE/KWbttKHmgLv3OP9q28Rt7D5Mm/M0j+Oge6Y4H1I04LjvV52xJJlciN//OfzmBMoNEFekfP1
+	ImDkYmmL9vzyICJtWqxOW45tShcH19bXLVVawEWIwTJ+wKTlH6+lJHNFy29pvz8kth00u13YFJn
+	coNO/cyAqIFhOYwaq6q5OOgHA=
+X-Received: by 2002:a05:690e:168e:b0:681:e799:8826 with SMTP id 956f58d0204a3-6820ebd4001mr4503514d50.82.1798277237188;
+        Sat, 26 Dec 2026 01:27:17 -0800 (PST)
+Received: from smtpclient.apple ([2605:a601:9d46:600:817b:502f:c3a3:c39f])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e00facc4sm8942917d50.22.2026.12.26.01.27.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 01:27:16 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -43,103 +91,45 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mingw: use CreateFileW to create checkout files without a
- separate lookup
-Content-Language: en-US
-To: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
- Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>,
- git@vger.kernel.org
-References: <pull.2390.git.1797963931758.gitgitgadget@gmail.com>
-From: Johannes Sixt <j6t@kdbg.org>
-In-Reply-To: <pull.2390.git.1797963931758.gitgitgadget@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH] generate-cmdlist.sh: handle tabs in category_list
+From: Ben Knoble <ben.knoble@gmail.com>
+In-Reply-To: <361ebf76-263a-48a7-a734-d329ef4057ff@kdbg.org>
+Cc: Divyanshu <divyanshuchandra9027@gmail.com>, git@vger.kernel.org,
+ gitster@pobox.com, aaron.fareed@gmail.com, gitgitgadget@gmail.com
+Date: Sat, 26 Dec 2026 04:27:04 -0500
+Message-Id: <1ADF845D-1081-41C3-B176-FD9A4C84ACB6@gmail.com>
+References: <361ebf76-263a-48a7-a734-d329ef4057ff@kdbg.org>
+To: Johannes Sixt <j6t@kdbg.org>
+X-Mailer: iPhone Mail (23H131)
 
-Am 22.12.26 um 19:25 schrieb Alexandre Zollinger Chohfi via GitGitGadget:
-> Commit 6fa50cc4a1
-> (mingw: special-case `open(symlink, O_CREAT | O_EXCL)`, 2025-12-17)
 
-BTW, these lines are wrapped oddly.
 
-> added a path lookup before exclusive file creation on Windows. This
-> prevents `_wopen()` from following a dangling symlink and creating its
-> target, but it also adds an extra filesystem operation for every file
-> written during checkout. On NTFS with Defender enabled, that overhead
-> adds up when checking out large repositories.
-> 
-> We can avoid the extra lookup by using `CreateFileW()` with `CREATE_NEW`
-> and `FILE_FLAG_OPEN_REPARSE_POINT`. This creates the file only if the
-> path does not already exist, without following symlinks, in a single
-> operation.
+> Le 26 d=C3=A9c. 2026 =C3=A0 03:46, Johannes Sixt <j6t@kdbg.org> a =C3=A9cr=
+it :
+>=20
+> =EF=BB=BFAm 26.12.26 um 07:20 schrieb Divyanshu:
+>>> Hm. Sometimes those utilities are faster or slower, depending on
+>>> the system and the case :) I don't find that description compelling
+>>> for why to use shell, even if it is accurate.
+>>> OTOH, matching the rest of the script may be a good idea.
+>> Fair point. I'll drop the claim about avoiding external utility
+>> invocations in v2 and focus on your point about matching the rest of
+>> the script.
+>=20
+> Not really a fair point, I must say. I seriously doubt that invoking an
+> external program is faster than string manipulation, no matter how fast
+> external processes are. However, there *is* one platform where external
+> processes are orders of magnitudes slower than staying within a single
+> process (Windows), so arguing for reducing external processes is just as
+> reasonable as arguing for consistency.
+>=20
+> -- Hannes
 
-Nice!
+Even when it=E2=80=99s a single external process that might do less
+manipulation per line? I suppose based on =C2=AB  orders of magnitude =C2=BB=
 
-> diff --git a/compat/mingw.c b/compat/mingw.c
-> index 0c8179f345..17cb094f10 100644
-> --- a/compat/mingw.c
-> +++ b/compat/mingw.c
-> @@ -832,6 +832,50 @@ static int is_local_named_pipe_path(const char *filename)
->  		filename[9]);
->  }
->  
-> +/*
-> + * A worktree file is always writable. Unlike _wopen(), CREATE_NEW with
-> + * OPEN_REPARSE_POINT can reject an existing link without a separate
-> + * attributes query. Leave special paths and errors to mingw_open().
-> + */
-> +int mingw_create_checkout_file(const char *path, unsigned int mode)
-> +{
-> +	SECURITY_ATTRIBUTES sa = {
-> +		.nLength = sizeof(sa),
-> +		.bInheritHandle = TRUE,
-> +	};
-> +	wchar_t name[MAX_PATH];
-> +	HANDLE h;
-> +	int fd;
-> +
-> +	if (!is_valid_win32_path(path, 0) || needs_hiding(path) ||
-> +	    is_local_named_pipe_path(path) || !strcmp(path, "/dev/null") ||
-> +	    xutftowcs_path(name, path) < 0)
-> +		goto fallback;
-> +
-> +	h = CreateFileW(name, GENERIC_WRITE | DELETE, FILE_SHARE_READ | FILE_SHARE_WRITE,
-> +			&sa, CREATE_NEW, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
-> +	if (h == INVALID_HANDLE_VALUE)
-> +		goto fallback;
-> +
-> +	fd = _open_osfhandle((intptr_t)h, O_WRONLY | O_BINARY);
-> +	if (fd < 0) {
-> +		/* Undo only our own create, before giving up the handle. */
-> +		FILE_DISPOSITION_INFO disposition = { TRUE };
-> +		int saved_errno = errno;
-> +
-> +		if (!SetFileInformationByHandle(h, FileDispositionInfo,
-> +						&disposition, sizeof(disposition)))
-> +			warning("could not remove incomplete file '%s' (error %lu)",
-> +				path, GetLastError());
-> +		CloseHandle(h);
-> +		errno = saved_errno;
-> +	}
-> +	return fd;
-> +
-> +fallback:
-> +	return mingw_open(path, O_WRONLY | O_CREAT | O_EXCL, (mode & 0100) ? 0777 : 0666);
-> +}
-> +
->  int mingw_open (const char *filename, int oflags, ...)
->  {
->  	typedef int (*open_fn_t)(wchar_t const *wfilename, int oflags, ...);
+I=E2=80=99ll assume =C2=AB yes =C2=BB.
 
-If you look further down here in the implementation of mingw_open, you
-will find that we already invoke different helpers depending on the
-flags passed to the call. I think that it should be possible to have the
-above code in yet another helper that is used when we see (O_CREAT |
-O_EXCL) among the flags. (There is even a comment addressing the O_EXCL
-case.) Then we can limit the change to just compat/mingw.c and do not
-need all the other scaffolding that is invented in this patch.
-
--- Hannes
-
+As always the devil is in the details :) and correctness is more
+important to me here than my personal aversion to shell read loops.=
