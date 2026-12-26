@@ -1,105 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798282816;
-	b=3ShqTqpb+f1gOsaEArxd0XIxy3nraDqp0Ez/dNJvL4IJgaJwnMxKerzjhiOhj7v7JWSJ
-	 pFl6EoumCbKadDzgcW/8afWHXZf53UmK3z00TvRvfdCxiDmGe47eJzvObotKlbMZoNveM
-	 eP0WYX5k3dFxIaOHQ0L1kvb6VuJunVA7deZCE1MDS73V3fsxizwaXcFl/XcuJ6OYdxxIF
-	 ZBjJnQHl5YVSPF0fJArsHdYO+kAdI6Ad8VI+DwG7B/DzCzyfsIjWfSIhRI6rteJRKZcN9
-	 BZuFH/CYiludZPq2DGTFR44+8zxy6zDg8GXGDEDO2vplVmmfpTtHEktAgCYg+5dnjKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798282816;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=eIbNb/Qu4eD00OfK9dQyIz1NEyXpGdp1yNiE6VgxETo=;
-	b=uSr9wts0ZL8ljrSsm6lmdEBRrF09UpNkfCLA6f9NAC8UpdxsYUjwGU74zYna3ecUhVtf
-	 yHyo357yhMXppiwLrdNptLQu2DO6EE6vPd/Hp7ULqJyB/flZaVVGN8wkFmQw0EIqBVahK
-	 mKqr8wAd3TcdhkIhipoZrsr5PZXaDobNQUUF+NQ3GFUlKKCn7RoBlGeKdrRuPMd7gmJ8e
-	 rAEoRrx1mz+1gNNKyqC+zAx/Z2Ma123uC0CpCdGnA3/e2pwtDNw3EqvEKEtT/sxMzQSFE
-	 NfVecwadP7LOJ4gm+yXDole7n83+nfOje+NLReYkhsSDQ3gkU/eNRedkadsSn3jXtCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCACfHFf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.84
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798292855;
+	b=1fhGQvvpTPG4Xu8l+e1TXTLayZ71HWDFanVGFk+Th+9+kdQs9swaw5k6Yle4zu71+QnH
+	 sGK35rXsnb0YAiKspD20tJQiy+9HGjQHqatP3InRKqYQgcggTpohkvlpdZuEntHk2BRji
+	 jLwlaV+GjsUbWjWrfTcn7Bi8gHMPMIrxTf3z82r8iAfWiTk9+nATZuF/DsQQbICD1PK+t
+	 hCGkYxBZZOqQzbi+ZXoYASpO2HeS3IqdvpN7T8bUZVF2Qw2cHtE6dEJHsx+x8jhBEyJcs
+	 HbpXdGe39FO7n8bk1zMQxNufW4XWaYo6jTSp50AXiECFJe6KgVIBIxrd1A3HZnP9kuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292855;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=oQVrm4JM1X0wDCMXvmOHv4D9tQl39pOLC72bTquZ9bE=;
+	b=wKJAh2r4TXOqXY0GS3Nyy2oJx8ieHp4396fxmPjDFxD2U2f17IPWzudnpZhdkllZA/MP
+	 5oRg90vn5D8h30tARdQmX3oWdkMct8+biSXal0qCXIUHOLxgYt2IBWBio+B5+VgBCsxvC
+	 zPs6Gw8Aj1KVtOPOlnquMoYd9hX7tIKjbWqzOteLKGrYp++5cpNLlnGaB0ivp8EL8GsXH
+	 HK48cr4hDx9ib9WH1I8pdH62tViycROUD9qJOm4Z5TcCsl792up8TyLoQbBY0iZTAzvbA
+	 GXEP3t0E2oPOE9KwxZeFyX9Qqh60nJZ6vh5F6kaeB1vsbm7KTAHQi3O5LCbyaZB4SqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=Jv4PJWBW;
+	arc=none smtp.remote-ip=57.103.89.84
+Received: from outbound.ci.icloud.com (ci-2004i-snip4-1.eps.apple.com [57.103.89.84])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCA9606A31F
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 11:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCA9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4493606A31A
+	for <git@vger.kernel.org>; Sat, 26 Dec 2026 13:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4493606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCACfHFf
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-560713a86a8so1055661cf.1
-        for <git@vger.kernel.org>; Sat, 26 Dec 2026 03:00:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798282815; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hSsGr9aey5gzT9iVJ8T/xkiQwNb2mFgQgTxvRvYFoIJByr8lzzeWGlMl3WKWAm1Ycl
-         NTKVUKpt4avTDsItx3EJfEH0CoWfMytZecjihLM1BFc9g/JJhQ1gMaK8AeCj47zsyE6T
-         ftIEFH8SHyhbJ5upjxolz2fPH85B8ZcW/1a/PxI7QnKq9K0xspVh2Qy2nQ+bY/PMmanQ
-         z03HDbmyNKVpogQlLpISop0+CN+dW70GSBmCprJ9k55UE3u71vudYYvpAWKteSg6Hf5y
-         tJol94FAF2kuwASJL3+pr4ii3pI023YEvoQpwsl/5UjjVdkEGXfG8XeaoPbgzsNkivoB
-         miuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=eIbNb/Qu4eD00OfK9dQyIz1NEyXpGdp1yNiE6VgxETo=;
-        fh=oDqfHHEcxeXCO4p8OORkHqW8Z+jlzJAI79QHkFTCE7s=;
-        b=qir8lQ6plaFXTYRSSn2JlirwrxsyiIcoaOHN9HnP9YkggUYXK/g2WUAr6Nz/rvPxPN
-         DUjpsVs/X8CpoH2Cim59Mldd7EBeKk3b80Ho/CrljNqebMrvBOXu/uDY5FkKejNPGHME
-         zJttBVVHKMsRnN+kvb8nnB7hcYtlhL9Qr//u/ldEGWTohMYiZWZ5VlayPmPeAG9rqakF
-         XIpMssm4QPwmUCLM4n1HGIIfMcKDW5RCHbyVcV3bpDdKqd/2FO8dacs9fHX8PD1T6Rkb
-         8gS31z0iERcL/X5CCpvTZYFAn9+xeD2dHPEdOpWFoYP+b/QVieeNTk5fK6ZMzG8Mu6Pw
-         1CMg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798282815; x=1798887615; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eIbNb/Qu4eD00OfK9dQyIz1NEyXpGdp1yNiE6VgxETo=;
-        b=ZCACfHFfVJd8TSt9+haNXtd/R54931zQKrK8CquTYu3qOclaZTurmQAVgaKXqhWvxF
-         t75DG1qp6xohQFGLy5PhcrqsBA+l+q1hPWGf7dJcj8xuEs9RskytTgtvmmu3FEbVL+cz
-         fDl3NSwKTkYnBEJVUTBQWRIAJdfxG/Ar7OS7ZQJygk8KQXOD+Y8YZBL5ss2EXHIMw1R2
-         itVWaUvRGmzkdliyd7SdCVUBnRDbKqy7qmmja2SvGONnYRU8uNk29DIjYUzrUxJHPKuy
-         noGukUKun1b/sB4Cr2zXz3UgrGx0177qQEO4nw87OPubWYtKstJFHP5XERI3fV8j7f5E
-         kLhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798282815; x=1798887615;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eIbNb/Qu4eD00OfK9dQyIz1NEyXpGdp1yNiE6VgxETo=;
-        b=F+1KKcgHayrf4loLrTo4ivW3NHNI/491v84lSA3XzGF8vmn26zwtE3JYCR1uP7zocu
-         RazlInlXRGzjInVN1janCv4ZjoP3gIwHuT+shFPyxyu+MDwXC1zlqEhXvorB/LtphaVI
-         LGth4CfvUFiT5OI/8llA14hBqrICuqUMlZ/8hSqZJDq27k+yyGvUCe6p7U7GeW2WMsIG
-         TSYhXpH0EI36rf5emPAi4/YaDBn+qAohJ490XIeO7RnsIRWc09Ibjr8dCCLZQaZ3m2Px
-         IFPhon0e+kt0uxaqbIdodaDl79dEkVBPoMipV0LdkiPUunDYHjrV3x8+gu8Pvof8e26u
-         lX9Q==
-X-Gm-Message-State: AB4q+uEd+xviuQtmHZZbEYgIjAiMBoMnvv6xLVcGphSaNJG2sJoHKLPU
-	R/8snj+DsvjX2Le9FBuEj+Fax/p9CzQtCEaNmy5qokkPxbcz0+l8Kfbi/WOg/1Z4WdNNZt9alhY
-	G58Obqs384lsQoDgRAhzViJj5zuSfNR8Ae5pp2F6gYp7z8eb1Q+UmJ1O8oj/D1Q==
-X-Gm-Gg: AZFdTZfvcWA4fM6XySGYU+QJNHO0bpy5/Nb5kiBrK4gsZOcWugioP41MadfAw8AoX0s
-	1TEW+JeU1t2Tc3RuNymIuOtSnIMqPr+sPAkrcImjdVCVrz5zHVsEtfrhM0ontr0Q1zH12vopeTR
-	0wBzSX7oOQYcUKqyuBFuCjWkjev5MbJntuKh3h4iyPXMtuNYqN9f63R+p3hkMQpAb3V2Wjzj15M
-	u7CsdCOoD11vkWMLbQGm2f3VfyIooTRlB64QWVKEVLGxbgU8xRuQg0KgfqRdVELs3K3bmfExYLH
-	aBYWCCZzUdrOFClJP6jZPlSesw8llfXW/f3Ysoo+/JeiEXsVK4UBGBxu2f/YR4wwgc3m+UfojjJ
-	83kdVZRnHoWQPI4hgAh6jW1WBAZgP2pYplFEd3OLunvV9MabvrgrB/e/V9CK2T0xUN19zQAvgln
-	UqUoFNFWTn6qsinst9wPWtQw1NLShD9Tsg7FRxRs/0niBjRvDJ5tu8qjRsazhfq+qhVm++5rkRN
-	Vol7pNZINQf0PEUcyuonLNkCwL3Z7/qb1qxrOBiNTtQ8b54O6IC0uHNC05s6m1+99ZwuHo=
-X-Received: by 2002:a05:622a:8ca:b0:55e:acdd:e93e with SMTP id
- d75a77b69052e-5608d71bcadmr53662001cf.8.1798282814636; Sat, 26 Dec 2026
- 03:00:14 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 26 Dec 2026 03:00:12 -0800
-In-Reply-To: <xmqqh5gcyjcy.fsf@gitster.g>
-References: <20261119192316.2688525-1-dmnk@google.com> <20261216135211.24676-1-dmnk@google.com>
- <xmqqh5gcyjcy.fsf@gitster.g>
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=Jv4PJWBW
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-2 (Postfix) with ESMTPS id 51AB418000C6;
+	Sat, 26 Dec 2026 13:47:33 +0000 (UTC)
+X-ICL-RepId: 01a2b29b-5220-7432-a3ab-9aa6c5fa32c7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798292853; x=1829828853; bh=oQVrm4JM1X0wDCMXvmOHv4D9tQl39pOLC72bTquZ9bE=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=Jv4PJWBWvJ4dWUShrTbUj5rzH7HJBrspz+80+DYaBA/GfsR/iDxFZRUP/y8MtYi6EFNI9SR1v2ZkQ+V7sPYrSEHQl5E2VMqviw10iQG7qtF8yje0sphiMnUn02CmAJGjICEunBjy0zRQYNYLMh4Xy402uardW+BXaetkT15/4ZJMkWq/PL3T6WmkJLCOj37w7qSUT0JrvxztP+ElKhPynnTew7ERv6sIe3HfD6DvmTd1o0JisfGYA+/0eMMNjj/n/sW7D0AKWNg/6To3ClsDRLm5wotc0G9cDUOStgOHHakK11wjuafEWz9xgFLXo4kkQs7dXCPGbSBGFbVHLKbtAQ==
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-2 (Postfix) with ESMTPSA id BB95918000B8;
+	Sat, 26 Dec 2026 13:47:32 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+From: Rocky Leonard <rockyleonard02@icloud.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -108,29 +54,48 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: Dominik Maier <dmnk@google.com>
-Date: Sat, 26 Dec 2026 03:00:12 -0800
-X-Gm-Features: Aa3M54oFESIMkBJSF3l78AhZqWPV9Az5qpPoIhZEbHHyBikTZ3r7LsmGEu7L2ME
-Message-ID: <CAE7N4SpqZ=Mr3nUkv-yauRnk-2exKdQis3sNuEWfXPnRTUaf3w@mail.gmail.com>
-Subject: Re: [PATCH v3] filter-branch: check hex oids in state-branch map
-To: Junio C Hamano <gitster@pobox.com>
-Cc: git@vger.kernel.org, Patrick Steinhardt <ps@pks.im>, Grant Moyer <dev@grantmoyer.com>, 
-	Michele Locati <michele@locati.it>, dmnk+artist@google.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (1.0)
+Date: Sat, 26 Dec 2026 08:47:21 -0500
+Subject: Re: [PATCH v3 1/2] ls-files: use the advice API for --error-unmatch
+Message-Id: <4DD27932-31B4-4692-9B3E-8DD252F6CA4A@icloud.com>
+Cc: git@vger.kernel.org, gitster@pobox.com
+To: christian.sagstetter@gmail.com
+X-Mailer: iPhone Mail (23G71)
+X-Proofpoint-GUID: gHyWbR-lApn6lIXdTjqtqQoaYK3QBFxm
+X-Authority-Info-Out: v=2.4 cv=M9fYuCws c=1 sm=1 tr=0 ts=6b2fc575
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=Pd-CszRC0rEA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=D0kUTowvKtqSzddxsic5:22 a=YPKi6sGXXs_AdLeIGfsA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: gHyWbR-lApn6lIXdTjqtqQoaYK3QBFxm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX0/oXAiBaIfgv
+ crEYrb1EpPCpp613CLmV4ryi6Z5V3Tv/yAB5pWFXFCSfC1wdQwK25DW4wHV/JyYxDDNFZJyJlCC
+ hT5AOSUTJ7sfC6bTRDlqy1vYExfEzJk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX+tTFhYNT68pk
+ FS0szdz+rFlNzU4+mUe8yLGeAkDlZsWJAR1DmBKt/gHss0wdBJMoZlU3gVqfYhFwyW2D3pCWjn3
+ zsVD5yOiVViZ/xGj6B99SdTlwTxEUj0HHe6J66273+hN2bpsLDjua5e5GOGtU+YZU70kpAp88a/
+ 1lhIZE+awwFdg0dK3C7dpPwITD/hW7Z5MvWa+yuRlYv4Fl+hCzA2X3iTbIaEvKqAtcPB7wJoSSt
+ vyx0LoTIR46pNRVNpWAyQkyRPs3A7eEDzvHzxF3A8vB8g2fUiCfiKQIcM63SmlFbyY3MJCu9xk0
+ ik+YZS2juIpKsAvMNYWKkQPyLyQXC5CCWJcD8d9gHboUAG5aiu69ZxSixXcxVQ=
+X-JNJ: AAAAAAABbwcL3AkhGiat6c+HnpZgqRZxe4EQgvo/Q8b/8Uzzx2z2i2zUqK+JxRLscUajuK
+ vjPQsKy9GnlHmpxAISSCDwNiwb/QJtPiHSloSpabi9iv9F4r0gknC0ejUFNJuqvbVeBVx4
+ 301+nt2Us2ytHZExlM6pcQOzEBKaByOPOt3Ld71WOoJwoPO3acB3fWXuSdhoXZfOXnZg1+
+ i865w1QGtGlfnjRSmR/ZSnwOA3Sf0C20tfgQt+CtEHR0wd709VNEXzwQaaI7yEVyVlU6+w
+ 8jgMusSV3U1vIwHpKR3TWtsGf2TIVSj3Wf+yCJHMYMbDwsyRB/dLRtnLXxJqlAKLKa4nCP
+ 48t6xB/DpdzMLc/+yTLfh3nWF0vyaQreeYQ8TGowQFH+VQnuzREUO1F/VOi3yoZUgZG90R
+ v5Cn1RZhC1im2EZmPLGqmMhTWNa5RDxx4FDlQnPnwVnIU/A36zQIPXaaZCtJXISd2tmQyr
+ 5UanUOSfTsf8r7brjqQMZrq3MkhLjmkjmUOB48ytqFuF1lGx2RjGmNhwZ9Yx8azo3oUVGM
+ sdFCyegr7foP+cbj1HmjKNVE0ax0xExuVvej9J1CPCTobi/x7362O7mFpJu0aXlVpQquHJ
+ bxsE+uRwvrxQC0jFFd4UYuJWRBXoYOtRJ4W1yIp+ruNSCG6O0+y4O97TnMTGMyNBGwVZvz
+ YZ123orhPRvxtWF/n4vNN806izsepjPOBjRdWQ/LMGnaKRNODgrbSVsxxpvUAMFcn2p2QG
+ edOu1tFLfGW8nV/7gHcpixK/JG7tpEZNbXa2Ujs8SYTdy35IiFkxcbz/cGiP0Bk2lf+73c
+ 57/r6CL7vvoYrjGItB3NU0QwuOyMhyrK/42QxdWIcAl71asSgznIKBtk5VlS15zcN9HtzK
+ lpRbKiPq/qWuTlj2PmqmIUkAWpFbKZgynqwxjPdRNKRLu8+HEAMJ8OmE2xqYmuPfQ7hL+W
+ WhLwi/9iC5rFI+Ftf3gUA9ZPsq/KwAyqWaX3jw12rztZzacgWG4fT4kqk4aptXSbGDgjNX
+ oRVXkDSuGmwL5RIOXvBKS3mOEa5yl8ozZEXPNsSKjsyUr8MetVbrBjF7vX/Vw67TJZziL3
+ Dhum5KkGlj14e4+HQqhq8PtWmUiYOgAQVAGJfpEYkbX+Gu0eDwTDSWWN+doiWM02NE2laA
+ HEziW23ttqc3i6aftuil4C5w82Ej7iZN7d1llVcg==
 
-On Thu, Dec 17, 2026 at 07:02:37AM +0900, Junio C Hamano wrote:
-> > - Rebase onto master (2b8f67cf02) and cover non-hex target entries in
-> >   t7003.
->
-> Extended coverage of tests is very much appreciated.  I assume the
-> rebase was due to new conflicts with the updated codebase?  Which
-> updates?
 
-The rebase was done automatically; no conflicts, so it wasn't
-necessary, sorry.
-
-Thanks for picking it up! :)
-
-Best,
-Dominik
+Sent from my iPhone
