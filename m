@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351967;
-	b=wHa3/XE1sWaEJHBnG5/zlJcdzm6G7yCqINv+wpAceGmKkvnDA+qrmMtGXotcJX4FRC57
-	 prHFiWm03cPLpwUoCzZ1QJXRCWpKMCpPIxd5I3DTqbIJyaM1UmdGW3yhKyuc67G+pspcA
-	 LedESu9Id17rA4XUf/BoCjFmvhj4cNYZy35ZBxnLQacM1LwULbJ6zBtcnvSZ3zV26dvmk
-	 3q0CUf8zHY3h+lq/FaPO5Y/Ai3DxJxKI9akwvmc19+oRS9n09hxCbsroS4u98MYb/MQZ9
-	 K1/gugWgnkTyw6RuDp7ON6Igk11fTztQoCBHgxoaA4OyNICYWN1oZeBo0nizyH2kBPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351967;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798357072;
+	b=YtERGkY+2F+bT3rfWlkj5dss0vS1bAJP4RBxsyi2LfTVYWJP+7BKzFHRDzUFwjP6fhOB
+	 Je4lWV7Ud34wC7t8NgIbPo4Por1kJrq8rloBnHc+ITd6292ykorDyz7Cqp+rkOLdQqUHK
+	 AerfXhz0SDSnIGOOw4fblASy6uErs0L4m8BUv4dcOFlVN1pDhDWdjZL3gI8qFVUfcXqlJ
+	 t7YsvalNNJzHgcfUvq2mafpa7i2MvOcyFncUOtlCQSLaQ079ZnmNDut1Gc7DLNZO/xJIT
+	 2pcCR/IQEZ/gIt+kulupwC0C+d8B5bm/dE/M862+pnnXwdDAKx5MPV6UeMvud+kimWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+r3QOQUVaxEGFGYxxHnSyqUCqFSTAPA8rdwy3icrtTE=;
-	b=YmFeOO+POyTCmMee+nkQqraBtzy9QsHRWwr89FMoWpMDYEa+NO+BMyB2omTzgBiUzLvw
-	 KulHu9ZbbG+WgBHuw37KXowWAV4oxGwN+wvR8l7RFXk/igg8Llp0g9709K9kA9kFJLazx
-	 JeHIyPa3V0Pf/mfJRcn7whPm+V4Ih6vPP8zG5yVqucaBmKqi6RDbqj+5WGpJZ5L3m1wqj
-	 JiT4P13ztWP8vwLY9hgfkPJwZ7qhCkzj9GWvw4Bjlc4ZAD7PIFJaVs9R8+4LHhmg/BS1y
-	 y8b52HEFxg/xhdWYS7EAOAJShKd4KTuHEiXZW6KBGl+U22im/8ffLLdwQoZ0UU4xsZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=7BwGPSUUacUYxl/7eIkleO6mMXoNvpDvqNakW26s/KM=;
+	b=b/xEk0xtY5nvrNGiJWAdfg4Fsui7OXwz5lYxxHjxpgam0OpnDJjm5OYMLZ/cknKtxS+i
+	 0vPwkNIxtioPWGqy8/r/PW8hYu4xoeXzApsw+xKHAz26jkLtXpMpN3DJLHSGq09efjhOO
+	 VQfYA/On9eUu781mFzJGfEe6XyQmrZKypj+R14gvKUej6DWc2pHsOS+GPDmMNKqcE0mug
+	 /ua6qKfD1Gs5wWwnQU8D0SjE7QVbnuFM+5seciHhEws9LKE3vyRBKYoFfXm9C2lk2rYft
+	 bnbX/jydMp+pc+abAnsbSsAC5q0A0BMdrKHPR/lYNk7UsPQZouD78GD5RRyeIZvZHzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K7ZMaqfI;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tC00tUn1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3835F606A327
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 06:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3835F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76922606A31A
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 07:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76922606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K7ZMaqfI
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-95284f2cf2aso449744985a.1
-        for <git@vger.kernel.org>; Sat, 26 Dec 2026 22:12:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tC00tUn1
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c5c5ed6aeaso2658336e87.2
+        for <git@vger.kernel.org>; Sat, 26 Dec 2026 23:37:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798357070; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eNp2nCdJqTjioPW3y6V62xoFtYkXa4VsxAiPVxGriPss7D6LHlWidd4iH6U51OmVRJ
+         AOdAq6xR/OZ9NIfoZDw8Dt46vTJ/5PprekyxSQkp1iaWHG1nWOUSFvuH0naWoFF41iOA
+         NFiMyzsvj6+4XCLMK5noFTCBL5AB7gQrTOXI7uRbK/S7DIlZOb5lUoAVOHrnFiSAPLln
+         s79LR3GNPOnQ6lJdNjegeslpZ0LsW99gk3IEtg3mjCbeyVx4CB8aygA5VQOrZbm71upk
+         p2NiTqcMc/SlKMsra8Sf2cX5mIynJ/67DWdjAywuMN8SHg/+ffsSQaPi0xSOsfIenzNb
+         P7EA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=7BwGPSUUacUYxl/7eIkleO6mMXoNvpDvqNakW26s/KM=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=DseA5dqBU8uFT93rg1pgYppemOPDFXWJ3I2zLjeBc+DvoyAw2N/r2D0JAzhcL33rDW
+         0v/w3CrYjlGtIXGEI4YVDip+TGrO+Ppn5G7BSye1ufe25RpV2iMmgZGlnJuucah2WW0B
+         tS6+bYOu1BaaJv0OJU2R9ws7UIOe1OMeCV94OH3V6VGsrhbsrSsB9byw0Z0YdYd/rSn+
+         wSCmm5l/m5nBVtIb5R1w4GBC4xUTlI0eaRHsSQdcJuVL/hNJF4OepqyoTzRhoSoNgXBQ
+         zigfWUspyIs5I1ru5aQGsi3fmul28VO9YcmmSfqu52Yt6VnXmVmBAvC9sqNu/St+mHUD
+         tSFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351966; x=1798956766; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+r3QOQUVaxEGFGYxxHnSyqUCqFSTAPA8rdwy3icrtTE=;
-        b=K7ZMaqfIpHCCMEnI3i9vZCRWfMIwy6osSsRrWstg9ehK4PEPQwDYEeZkfrddJP4Eti
-         78MitTB/iyiqBwS3NTjTkjLa2DNlJ5jcA5NYrkGfMQje5za+B1ExpC1DKijk2vYAcHLW
-         X65wzXQlG/hXowzMCydrb7rG9/UyBaoisvxKUPjLcnoJIQzpgW7bH4VKYhJXrgWrXYUq
-         lT/C7d/qEaBcCP8r7Jkw0eAg5JsoA8lEQroZ6VOkUeTQhyIwuAoS4btGefbNpC1GyByX
-         kLVE2l2Yqi3a0T4JXxSxtOeAsk3DGmee+WoaWrqS8lqRfigTEZAUnfeX1xwJQebaoY31
-         exYg==
+        d=gmail.com; s=20260707; t=1798357070; x=1798961870; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7BwGPSUUacUYxl/7eIkleO6mMXoNvpDvqNakW26s/KM=;
+        b=tC00tUn1/Tj1S6CJiKMyRmP86juo0Sn/xs15O4Z+sSF17j/JaRrMTcnlER0R4uIzMq
+         MJostZhB7BbA8P6Q4gvhZH9XYfKyezT06KikCWSggK/10u+xAxOpYOD8BiX8mQ3HLLWz
+         3PtsC9dlpJmN6RVSo7dNQ0CqWsNanHXpoiaVWE22Raf59cGpPrGoV7l6LM6UxogxxPXs
+         8P7N6GJHR6TJRGgFDaiMdddNonncjhtna6CcwzXujyihKl6Pg33HQVEnWc6upd0zlaUm
+         rpoH878nnlwdno0ev+3bMfEZntT0xHfroMPy651NvCnVUdFCrN6XYv8EPg+3smvnh/DV
+         CYHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351966; x=1798956766;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+r3QOQUVaxEGFGYxxHnSyqUCqFSTAPA8rdwy3icrtTE=;
-        b=bp9CbW7vYmWTtpcdLCmvfmBca54LM2r54Mh5NvKHWfxjJD5ihXlHT6Pwb40saYS+tM
-         TSrhthqafLKXqxxh1y7UNTOawiBgKGwr2QVIRsuByQsIUBeLFrg1GR+t0D4BeRqzwXO2
-         O0XJMWJt+F7uTEM4JwcNWDdUeR9RJa1qWyzHM89mdz0LakMXKgmvk7zRYXzXULYblJ2P
-         sWom6nV55ICE3pncb+Hk6czjMaZy67Ki/MQTmv207NxJn4eElp9OM6UbFQIW3R74qbpw
-         aRe+yNc/AHslIIBjampVUsy+yhWgj2IZe5EIilqTJ01w6ue/OVMWII0Irktes4mS9U+R
-         qusA==
-X-Gm-Message-State: AB4q+uHRaaGsqiguYXFVL1JOdag687aiDBTCE3KwS5RO56S8q7/RcMHF
-	YRQMqmC8SrXxHAIMDNzhM9TJh27WIjyki0wVBkOhcOwtnsOYKIoNQAJfqMurQ5o=
-X-Gm-Gg: AZFdTZfw2byzuiemBTsEyJpldFSpYte3xrMEueRz4qgYYinUjzjZyrxbn0YLhGxJsWv
-	EIj31D8mHjDfqWlNZLKCb13JdWL4+dusb/4dTxdTyuhLXPPYCMm+R6H5oHp2cBawCyLmx1FmfSr
-	vtUbTVoZeEHheu3oG46qDlW5fDbiSotQGq9tT1rG1hV/AdHyeenK2YavXJS2wN4COLFPFxM1qgq
-	GE8CaplnRzXG0SFZOs+kC9EvFGGrYBQa2f7Y/+PEHUuV7xDv1h3UAzomD3+rkj2wH+0M3VreiL0
-	Zc4gnd8OOPnB/OmSEzIBCIP1JFCc1kazXh/otcuxDGDwdyD7DmMG0Q10Z6tipkjfGDIME6Hgui0
-	kE+G86XqFK3vGmpxhICYcz2GRECtQnbmuIK6mMxyi/zTG9KJXBLFJ/XTpCSgUjA/chdyFHiEqL/
-	NYebekLuLMNz1PNP7ylMChD01jUolRK0JNpevvwiy4TUtSiXP6LVFsojMzKs0g+HDbKzkMhY3/O
-	KQosGOWztHd4/kS1Aud3jw/5GmB1guVK2+h6TVXI9c+d30OOJGoT1nFH6+2LaJh2trGJ+Cg4NWr
-	5ieLjvpoyYhxuGf9LIlSD4jiVt7rgLvTUZtCjj9NrJP9PfPnQpZeUMbfDXx3CCNpDHCFWAHMmSI
-	myh4riyxYzSRnJE4l2EGy4YfmdcC4k6KbCi90jWix0iJ1ADMH4LknmHBJg2p3f+S97p9DXCwWXh
-	7zmS2/d8xCKbPvZLo0/CcUdnL7whx1Au8WYDKR8EuDT7MumdAzCw==
-X-Received: by 2002:a05:620a:31a7:b0:95b:d226:2acd with SMTP id af79cd13be357-95bd2262b6fmr1385267985a.68.1798351966172;
-        Sat, 26 Dec 2026 22:12:46 -0800 (PST)
-Received: from Darkbattle (pool-98-116-248-70.nycmny.fios.verizon.net. [98.116.248.70])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm88958596d6.38.2026.12.26.22.12.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:12:45 -0800 (PST)
-From: Ayman Bagabas <ayman.bagabas@gmail.com>
-To: git@vger.kernel.org
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Patrick Steinhardt <ps@pks.im>,
-	Karthik Nayak <karthik@nayak.im>,
-	Elijah Newren <newren@gmail.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Neeraj Singh <neerajsi@microsoft.com>,
-	Taylor Blau <me@ttaylorr.com>
-Subject: [PATCH 2/2] chunk-format: stop using `the_repository`
-Date: Sun, 27 Dec 2026 01:12:08 -0500
-Message-ID: <20261227061213.2073-3-ayman.bagabas@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <20261227061213.2073-1-ayman.bagabas@gmail.com>
-References: <20261227061213.2073-1-ayman.bagabas@gmail.com>
+        d=1e100.net; s=20260707; t=1798357070; x=1798961870;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7BwGPSUUacUYxl/7eIkleO6mMXoNvpDvqNakW26s/KM=;
+        b=ABlJrMpdkEAlL915ci+9GeVkbONk6zo/4mBrqffwAKpcwsy7q/FmH7la6C3vIObZAC
+         uuwzvryQkmAKbPlzI+NOIoAXUgPq37SyJcglJi+jeVE4TpPW+4wQdWy1Fra+kAwJC0GS
+         FyzhSWWzMVmjXR6EB+LL9Pkk02ll5AxXGqGQo4hHrRM2++7uv6F+YIxBibAHr2oUfy+a
+         XUJE1PMUEp5H6dLEmm33ae3SXtgvpLN808+kTNZkB5Xa0DI3r7Bbm+biKG+SAcEXJzZJ
+         sX1QpJee0mk/Rdts4XIK2PoYbjxKVRcZLMuVbSpd5+o+hoz5p7Wge+hRptGv2f+Hxaoz
+         smUw==
+X-Gm-Message-State: AB4q+uHnd7Fm4GM8jvHtRgkxzQY0Cz7Z34MQCX5r88Juop4mq7DNDeB/
+	CTOHffREfnZDo/aOk+jeRKi1nnZr36yU827CPBEMkM9tUwKyA3SM+jfBd8LDbVHTW+kkkry1Jqh
+	eZUFBpU61buyPwISf1p5LrGqURDEx8W9N00jE
+X-Gm-Gg: AZFdTZcdzzdZWg8guSaV1yGLkGf+LMZBJIaH72WZvnkEqo2F6FrjUuZrW5COzDXcfe/
+	4x7mWOwS8BWlQNfqspZKHQ9czSD7ZKklncVXOv5r1gJt9pPhNI9K/bgDZKQfiyk2weqEWEE6gyp
+	IRBPThr60245pLvxWQiBSNcwUM7Klf99AX890udfO/dAyc87YfzDtGuMleWB+GZuk18aZzTHfw6
+	AgLjfJmnYEDMEzqQDFl2//JhLCKKT/VQcpRwN3Q99uGAOHn75HtamZXi/l+bXh1ggTcg1RMdqno
+	PyuuQczgm7yrQLSG3eAQ+BYGF0fRFAzk28KqAU/OaLrAEg/LA17J/dMpMGPsPzwUhmAg4VVU0GE
+	UAhrqWlqjfgpScnISc89bg72DYCv7rHKymJ2k/WL7ul4vuJbLXV4O80inR38A5L8Wq9WtkZVHKT
+	NIiYIySoMraHigpQ==
+X-Received: by 2002:a05:6512:118d:b0:5c5:ce0b:13aa with SMTP id
+ 2adb3069b0e04-5c5ce0b1453mr2506793e87.2.1798357070376; Sat, 26 Dec 2026
+ 23:37:50 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,100 +100,70 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Marnix Van Soom <mvsoom@gmail.com>
+Date: Sun, 27 Dec 2026 08:37:14 +0100
+X-Gm-Features: Aa3M54qfpw7ScLvfNTLEaTLEK1JGQJvBqo3HJshIuxOVLZ6Xes0PFC8NSjgvuz4
+Message-ID: <CAJ3cHLwmS3+hQGtQzn8sKF2=uYHCj7VfNxd06TTHb5reH+_d2Q@mail.gmail.com>
+Subject: [BUG] push into a partial clone with receive.fsckObjects fails when a
+ neighbouring blob is missing
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-write_chunkfile() only uses `the_repository` for trace2. Pass the
-repository from the commit-graph and midx writers instead and drop
-USE_THE_REPOSITORY_VARIABLE.
+Hi,
 
-Signed-off-by: Ayman Bagabas <ayman.bagabas@gmail.com>
----
- chunk-format.c | 7 +++----
- chunk-format.h | 3 ++-
- commit-graph.c | 2 +-
- midx-write.c   | 2 +-
- 4 files changed, 7 insertions(+), 7 deletions(-)
+A push into a partial clone is refused when receive.fsckObjects is set
+and a tree in the push refers to a blob that the clone does not have, even
+though the promisor remote has that blob and can be reached.
 
-diff --git a/chunk-format.c b/chunk-format.c
-index f657fc4b56fc..062b788623d8 100644
---- a/chunk-format.c
-+++ b/chunk-format.c
-@@ -1,4 +1,3 @@
--#define USE_THE_REPOSITORY_VARIABLE
- #define DISABLE_SIGN_COMPARE_WARNINGS
- 
- #include "git-compat-util.h"
-@@ -62,12 +61,12 @@ void add_chunk(struct chunkfile *cf,
- 	cf->chunks_nr++;
- }
- 
--int write_chunkfile(struct chunkfile *cf, void *data)
-+int write_chunkfile(struct chunkfile *cf, struct repository *r, void *data)
- {
- 	int i, result = 0;
- 	uint64_t cur_offset = hashfile_total(cf->f);
- 
--	trace2_region_enter("chunkfile", "write", the_repository);
-+	trace2_region_enter("chunkfile", "write", r);
- 
- 	/* Add the table of contents to the current offset */
- 	cur_offset += (cf->chunks_nr + 1) * CHUNK_TOC_ENTRY_SIZE;
-@@ -97,7 +96,7 @@ int write_chunkfile(struct chunkfile *cf, void *data)
- 	}
- 
- cleanup:
--	trace2_region_leave("chunkfile", "write", the_repository);
-+	trace2_region_leave("chunkfile", "write", r);
- 	return result;
- }
- 
-diff --git a/chunk-format.h b/chunk-format.h
-index 3b6ed9e205c8..e5d7ac934671 100644
---- a/chunk-format.h
-+++ b/chunk-format.h
-@@ -5,6 +5,7 @@
- 
- struct hashfile;
- struct chunkfile;
-+struct repository;
- 
- #define CHUNK_TOC_ENTRY_SIZE (sizeof(uint32_t) + sizeof(uint64_t))
- 
-@@ -30,7 +31,7 @@ void add_chunk(struct chunkfile *cf,
- 	       uint32_t id,
- 	       size_t size,
- 	       chunk_write_fn fn);
--int write_chunkfile(struct chunkfile *cf, void *data);
-+int write_chunkfile(struct chunkfile *cf, struct repository *r, void *data);
- 
- int read_table_of_contents(struct chunkfile *cf,
- 			   const struct git_hash_algo *algop,
-diff --git a/commit-graph.c b/commit-graph.c
-index 9e2223865ce6..605118ba3700 100644
---- a/commit-graph.c
-+++ b/commit-graph.c
-@@ -2198,7 +2198,7 @@ static int write_commit_graph_file(struct write_commit_graph_context *ctx)
- 			st_mult(get_num_chunks(cf), ctx->commits.nr));
- 	}
- 
--	write_chunkfile(cf, ctx);
-+	write_chunkfile(cf, ctx->r, ctx);
- 
- 	stop_progress(&ctx->progress);
- 	strbuf_release(&progress_title);
-diff --git a/midx-write.c b/midx-write.c
-index 3038bbfad260..b8ccd46cdf8d 100644
---- a/midx-write.c
-+++ b/midx-write.c
-@@ -1683,7 +1683,7 @@ static int write_midx_internal(struct write_midx_opts *opts)
- 
- 	write_midx_header(r->hash_algo, f, get_num_chunks(cf),
- 			  ctx.nr - dropped_packs, ctx.version);
--	write_chunkfile(cf, &ctx);
-+	write_chunkfile(cf, r, &ctx);
- 
- 	finalize_hashfile(f, midx_hash, FSYNC_COMPONENT_PACK_METADATA,
- 			  CSUM_FSYNC | CSUM_HASH_IN_STREAM);
--- 
-2.54.0.windows.1
+To reproduce:
 
+git init -q --bare server
+git -C server config uploadpack.allowFilter true
+git -C server config uploadpack.allowAnySHA1InWant true
+git init -q -b main work
+head -c 2000000 /dev/urandom >work/big
+git -C work add big
+git -C work commit -qm one
+git -C work push -q "file://$PWD/server" main
+
+git clone -q --bare --filter=blob:limit=1m "file://$PWD/server" partial
+git -C partial config receive.fsckObjects true
+
+echo two >work/small
+git -C work add small
+git -C work commit -qm two
+git -C work push "file://$PWD/partial" main
+
+I expected the push to go through: the only new file is "small", and
+"big" is a promisor object. Instead I get:
+
+remote: error: ref updates forbidden inside quarantine environment
+remote: fatal: could not fetch 2f6f27b9... from promisor remote
+error: remote unpack failed: unpack-objects abnormal exit
+! [remote rejected] main -> main (unpacker error)
+
+It looks like unpack-objects --strict asks for the type of "big", which
+starts a lazy fetch, and that fetch runs inside the quarantine of the
+push, where it may not update refs. The same blob is fetched fine with
+"git -C partial cat-file -s <oid>".
+
+With receive.unpackLimit=1 it fails too, but with another message:
+
+remote: fatal: did not receive expected object 97e53ab3...
+error: remote unpack failed: index-pack abnormal exit
+
+Without receive.fsckObjects the push works.
+
+Seen with v2.98.0 and with next at c2804fe747, on Linux x86_64. I did
+not find an earlier report, but I may have missed one.
+
+An AI assistant found this while testing a server that keeps a partial
+clone, and it helped me write this mail. The script above was run as it
+stands. I don't know Git's internals well, so please take the paragraph
+on the cause as a guess. I am happy to test a patch.
+
+Thanks,
+Marnix
+
+--
+marnixvanso.om
