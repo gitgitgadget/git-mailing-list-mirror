@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798375914;
-	b=xSzb6c9Bqu1xDRlc2YN9l+vECBSYmAHhVY7r/nQrfBo75S4hx1NQwcBQ+bKo6XWJHigk
-	 OJCL7VW9O49POLij7Okn7/Otqpb2Xa15dOOll0aJk9n90swSzXZWWUWO0ZWEubpub/0En
-	 K6UyhKaJ/QPTH197jL3Gct6pPoDw4Nxd8jTLWwkyzsSmwivwccoq5LS3jJAggIVDvxyi5
-	 qNhZaO9DuijbW6TopQgiZ0Dtl/JB5zkyWDKM+4QbHbc7QnxfnE42gMmi6BYkTkkTMpNu0
-	 2lZ32p75tZ3SlkAVB12gnMOj4Q4d6zLXHpDzMAtymKOkeqwCuB2dXGO1urwaZgT84bg==
+	t=1798375916;
+	b=knH8Rtvb7gF5njNcW3Cz6xJdU/lOJ3sxG6M1/PMBFbMIDyFLW1EcgoyjJD3CvhmV4t3A
+	 pd4ncn8a6LGL77ApgpalbsckON5vQyYsH79E9tcQhYsqi0ehpeySIth3V+ufpHsgGoGGo
+	 ndgggWwTEvC8kEjjvaKh/zPc0LKYw25twonkYcMuxoB+DpJfV0dQeZaT9QLyto8xdq2/3
+	 546OFpjYmBlx3T+4VsTGeDL06Mh95uv+F5aI0JEK56hLeUIDx1kvfCzK4kG7vps7cdNh1
+	 k9yh6fhEZWTPbz5IEkbu7yW3lzFAIJBnGqJH/HSgoTzNO2VDlhWaK8ZmyJjjcLZq/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798375914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798375916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jmoIPmZ06GX5v8UAiLmlBaCj1UWtZuRQFsPxG9Fik5A=;
-	b=JBZZjxvqOIXWKnOX3rjFdqlVtSO3kBRt2drYI/e1KwmIQv9i3ahhLpHjpWAagcwK8MdB
-	 /T5776qtwuXOafIra6TKbBIIBzy0XIpuOG+yAl4k75ueqbqi6+yqHrZLc6VeejgDWMUBT
-	 nd6lmVL/eMbMGVBMipTqetf1ElhxHh+coInAOKzce++3xvSPzRco1rLbQwW48QxddxLMV
-	 krmvvueoqQ9+3kcv9LGQZ/0+wzX5lGkqZIQEq8Oy9DrjqBSguDpi2pI4zsywyqY6CA2tp
-	 oQJZDBK/6z3qIjLRjdtKlvuRfROepb8OZM+5NItzFRvcBDjiOZRFTvvk9EKqmVK5rng==
+	bh=pwrgtfF70M+IVFMoT9HQEUwWRDa5uL5vgILO2wX+Gzg=;
+	b=vngZ7C/hc7mVVYBeo8mWaLeJpSIC+vZVaJX6Muyvw1r57n00dpb5nvLMQpATPAEyoIbc
+	 JfinueUDhZVubqwb0qHTG6Jji3UBmdfCAkr+mAecAIadI5jIRgft3MxK1zm+mcVVA/bw2
+	 JPVfWcpxc9UxnbKMZnw+ym13ZeqDFQFoHJHGAkn36gV6gK7Ei2yMfcvOuWR6fqEg3kTdJ
+	 xS5RS4+TOQEQVw3a1XQeZzds1bIinczKhuTmSbnYdv8NmVLHt+XvwxizBWbSfmE1BTshW
+	 J5iYN885cSb1qa7S/NX4cDBPXBRtM0v1r32y2geeuWdGKjibJ6tiOOjdRHKmzw5PFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WOCOw0xj;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8zmhQwD;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6C6606A326
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6C6606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C76606A337
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C76606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WOCOw0xj
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so42441865e9.0
-        for <git@vger.kernel.org>; Sun, 27 Dec 2026 04:51:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8zmhQwD
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so26091325e9.1
+        for <git@vger.kernel.org>; Sun, 27 Dec 2026 04:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798375913; x=1798980713; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798375914; x=1798980714; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jmoIPmZ06GX5v8UAiLmlBaCj1UWtZuRQFsPxG9Fik5A=;
-        b=WOCOw0xjqi9jVI9hx1ESVkKjz14ZYdITYui3LKa1EBBCb+Gy5DwpTmcbNUM37Su+Nu
-         u4BQNG4vrrHrp4ECYv0YxRv7X7D/t8ycu56wq330OXfQQPsJHObXBPCEzJzaViiWCGy8
-         iqpwo9mJKEgrdzVEhVr31aLZl+TaX9pPg6F0rqh6VikBzy5x95fbPs+hRoLSG88HmvU0
-         AFGADU/oyOlQhJZVe6lTJycsZO5ZzBgBepJFfoNqbw11EMIEXFpi2NPNuOEzvA9JLmyv
-         86uI/K9s+cWR0AeXoPY/GX1zsDdt1cOstLC9eMQwEFYgEZBLtPzG8CBlJwEtjA8SuPLj
-         MTZw==
+        bh=pwrgtfF70M+IVFMoT9HQEUwWRDa5uL5vgILO2wX+Gzg=;
+        b=r8zmhQwDaM2y9Rp9B+Wn8dZikL5Z/DIsMQg5uiKYQZBWWg+CQaBZNYS6naOaXPBOAl
+         uB1VY/n6kQOXwGN8v1179QTu5FnxgBacFIi2XsDuZwknYonfXfaB+W8ImWnshpck1TmK
+         9KmX7kHCHeYjOI2giERoFB2azxtEZ/qkf69qrqMinI0F05ayb7EPCf00Iv5iq+AzR8to
+         /mul3Pwwve3zUT6IAucxbQ+yrSnSxHEuOQ6ryaUubFzbXICRpZrc3rZfBNV3RgfXI5rS
+         WssZfJbTlydMZae6ONWyQaNp6ilss/zrMdGrBbAgZQ07zTkbLNvvQ0kMvfWSoJg3ewrE
+         huYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798375913; x=1798980713;
+        d=1e100.net; s=20260707; t=1798375914; x=1798980714;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jmoIPmZ06GX5v8UAiLmlBaCj1UWtZuRQFsPxG9Fik5A=;
-        b=GF2O/p5nKx8qUPnK2z36KdxgM6o/C4E4hGLxeC9IB22futpgWrDcggTOc3XiOUfO9T
-         2jGEO53yAuhLkZSyUYGW0p34bHGPkEZGGinpofNM9GtiKQq4v73O1iRkPMov+cUlCYNM
-         kM06W+m3/UGvhmr4K5TF2wP1GCElCHkHGh0TklbOwXwAK2tX/4OQgwnwxN2XlAXP1kIi
-         FoKMyonTA9dP6MC4J+lXYQC/ZBxO6eHD04075wRkCKY0Ln7XVsANLU7y4nrler+mxB9h
-         yMXJgKlFymBDsSYXVPYWAN2ZFfhzDMRd2ZgjIX18Xy1GQuW7p+S0O96Bk1/r9UvzPW1a
-         K4ZA==
-X-Gm-Message-State: AB4q+uGI56ki+6fu7VzgMXXDtn5p98TPW8QwKLZQLFXioNW581qSERrw
-	Zo6ZDsAYgl31GCjAcs+L5KepAnHFbxEE1eODKpPltRriQfVpb/HtFqq3hUlRgw==
-X-Gm-Gg: AZFdTZcUyGY1cukgbnJaH6AOVJCWPmBb0w4OiKkZexXa3FGqPkfuEnSoH679NUaK1hk
-	99uuNtqVCFFF5TUyLlacq4mvJsdRNwy+AVPkwe8hQYapvvuzRCvVnNpVpB9tKt32mentLpM2iGv
-	VvzRV3F6XMvzCgKdU8N9EJ++2HU9e9idNBqd2OKQ7XOgoVgUj1lwAYHUJ/rkgKZBB3Uf6D2quRr
-	EoGjhbSTE3VnvEBwN6ttQqVXsuqyczr6BZDdnEV3X6pyOwASvhHp5p2pWNt/5SnH3zvTFxuj08d
-	YE3YrtYUzXFl4gN/c6YYeSHhj8Dw82MjKb3329gaVp+y7BSSfxB+OQZ9X0Tf7fBDgoyQCIrTz61
-	oQ0Y9ZYH9Z8dSiqMcZ/ZYB5jdwbnh617ZkZbixuc5jhiU+p+LhQdgpyHPUwk1g5gdaw7jvu6oRc
-	VKHuswjB87rcaX5UF7OHUV8HAi6FwIR5ev/xA8JEn/Er6m4PRwsytLPDGRqUUfwP3zCyCrA9v7F
-	+RlrnTYaSqbmu17d89aHVtssKz/csI4Ue8+nJpom3KC67SbhFBk7J/Hl4iYrhOU7cLX89kXrXr5
-	fAU2EDfoagiAWYC2zYPvuFBlrrSvvCH15d8Gao3ZqVFknuz1c9xQUyAVb+hoRZg1IUVzeg9eoJv
-	IXTqdOXF4OIjw7mB5
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr260945765e9.23.1798375912835;
-        Sun, 27 Dec 2026 04:51:52 -0800 (PST)
+        bh=pwrgtfF70M+IVFMoT9HQEUwWRDa5uL5vgILO2wX+Gzg=;
+        b=gW9YVknPZO1TEf/pCBbCdDHLQtU34tNtbtXiinyhhPbniokntD3Uda7G3MQ6wtAnqA
+         Mvww06+Vnzct4nYG1W08PhvxkYTySPKtPSTNS0s0E3INsO9lAsx7J8CKdSYxrmVnp2+r
+         j1eZTzE9lgQY8SWl/S576zN2qml60NZnRvNmkypyk94L9+Nn6SokxxpwLXLIaNCV4JmE
+         MZM38qXEv9O/MTrPR0C/zt+Oca0iqil71vdAnilSShtzNoumqDhNDP0A2p51mKgpg+Fb
+         S/3Nxalq6nI8k4OC5w05tZ0CBL4hhG+lPqrI+7baJr/ARrOXWPK061uu/idbc3Np6UlW
+         BngQ==
+X-Gm-Message-State: AB4q+uHKzIJisn0ruxviRFKNSFZiDJnIh1HBUKUTyClg3Sxiz4kZGYxC
+	gBv+MyvBBfvgkVrPrjHwznpubtwm2IQAueMsbGrTbv2D08qBvC6XiqJOhV71zA==
+X-Gm-Gg: AZFdTZfDaDtsO9iB2ILHizQyGMlXJxiCtqROCOa7s5QE4fK462uhg6hgKyx0sc3fbSU
+	CJG5drt4eiZbPbHWxXLmMUKY2+HHeAe9n1ZJEAvg8XuX9Po+cC9TOOGsJZd2XEQAX/zvTyH+wIc
+	bWS7YljrMcb1/3/4XPtvWXPZ6ADpyBg2bt3rkoPpqvFO6mnfhRQiq6YWhXhOR+hwE5VWP2OQXT0
+	6SCIHVMoDAmzOOl/jXB60dqAocRPXZLc1ZSCXqIhSFem4Dl6twOSabBbAjXda7RMq8i7hpN9olz
+	AUI3SosTOwfSuYnZbe/MiS9znq6a99An71XQIu+oP1y1wWghcEntoS14Hg7TntJXiQRDe4nc09A
+	dgc/+Y63Ele2purKZlY03hOtz+sn86TiisVuhogm/SFomRYZkERny/vKQ6KB7wTa5hipxjcMgAd
+	WdJuGi3XNZFzGaWtq0Jwhqlca3JZVlBWVUcv+4Qe0op3nMAKlwiRSJR+nc2rVAAcHgfTpnki3qZ
+	LuhcipLwZrBU66G008MMAU92Zf+uyVeJFQcfoqZWYnC9VQ1qK+ykNnEdiQh57bjBNj1037fB9Fy
+	5nnKUukfOPVrXZnlK2/lVALE0hfVfZJBXpZKecwSaoISdKr9GfKzGV/gXiSiKc2AgrEh7ek=
+X-Received: by 2002:a05:600c:8709:b0:4bd:bba8:3ca1 with SMTP id 5b1f17b1804b1-4bdcf88fc41mr278425485e9.3.1798375914145;
+        Sun, 27 Dec 2026 04:51:54 -0800 (PST)
 Received: from ubuntu26lts1.example.com ([146.70.182.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm467123385e9.1.2026.12.27.04.51.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm467123385e9.1.2026.12.27.04.51.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:51:52 -0800 (PST)
+        Sun, 27 Dec 2026 04:51:53 -0800 (PST)
 From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Elia Pinto <gitter.spiros@gmail.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	Jiang Xin <zhiyou.jx@alibaba-inc.com>,
-	=?UTF-8?q?=C3=86var=20Arnfj=C3=B6r=C3=B0=20Bjarmason?= <avarab@gmail.com>
-Subject: [PATCH v2 1/4] object-file: use size_t in check_object_signature()
-Date: Sun, 27 Dec 2026 13:51:41 +0100
-Message-ID: <21ec1983fbf80483eb69a3e80df4087a218b75ca.1798375572.git.gitter.spiros@gmail.com>
+	Jeff King <peff@peff.net>,
+	Patrick Steinhardt <ps@pks.im>,
+	Junio C Hamano <gitster@pobox.com>
+Subject: [PATCH v2 2/4] fsck: use size_t for the size of objects to check
+Date: Sun, 27 Dec 2026 13:51:42 +0100
+Message-ID: <05d878c333bb4f514a35e261fc40cab8b192cf61.1798375572.git.gitter.spiros@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798375572.git.gitter.spiros@gmail.com>
 References: <cover.1793444420.git.gitter.spiros@gmail.com> <cover.1798375572.git.gitter.spiros@gmail.com>
@@ -102,50 +100,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_object_signature() takes the object size as an "unsigned long",
-although its callers have a size_t from odb_read_object(), and
-hash_object_file() already takes a size_t. Where "long" is 32 bits but
-size_t is 64, as on Windows, an object of 4GiB or more is hashed only
-up to the truncated size, so a valid object looks corrupt to
-parse_object() and to commands like fsck and index-pack.
+fsck_object(), fsck_buffer() and the helpers below them take the
+object size as an "unsigned long", while some callers have a size_t.
+Where "long" is 32 bits but size_t is 64, fsck then checks only a
+prefix of an object of 4GiB or more, for example of a .gitmodules
+blob.
 
-Use size_t, as the callers already do.
+Use size_t throughout, including the loop index in verify_headers().
+index-pack and unpack-objects still pass an "unsigned long" to
+fsck_object(). They are fixed in a separate series that builds on
+this one.
 
 No test, as it would need an object of more than 4GiB in memory, and
 it would only fail where "long" is 32 bits.
 
 Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
 ---
- object-file.c | 2 +-
- object-file.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fsck.c | 18 +++++++++---------
+ fsck.h |  6 +++---
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/object-file.c b/object-file.c
-index 4c3e9d960e..b3e1e17369 100644
---- a/object-file.c
-+++ b/object-file.c
-@@ -111,7 +111,7 @@ int format_object_header(char *str, size_t size, enum object_type type,
+diff --git a/fsck.c b/fsck.c
+index 8f68112b6d..32b339e6e3 100644
+--- a/fsck.c
++++ b/fsck.c
+@@ -614,7 +614,7 @@ static int verify_ordered(unsigned mode1, const char *name1,
  }
  
- int check_object_signature(struct repository *r, const struct object_id *oid,
--			   void *buf, unsigned long size,
-+			   void *buf, size_t size,
- 			   enum object_type type)
+ static int fsck_tree(const struct object_id *tree_oid,
+-		     const char *buffer, unsigned long size,
++		     const char *buffer, size_t size,
+ 		     struct fsck_options *options)
  {
- 	const struct git_hash_algo *algo =
-diff --git a/object-file.h b/object-file.h
-index 9ad79bbde0..d83391bac5 100644
---- a/object-file.h
-+++ b/object-file.h
-@@ -92,7 +92,7 @@ int format_object_header(char *str, size_t size, enum object_type type,
-  * what we expected, but it might also indicate another error.
+ 	int retval = 0;
+@@ -826,12 +826,12 @@ static int fsck_tree(const struct object_id *tree_oid,
+  *     case hit the newline we found here as the end-of-header. This makes it
+  *     OK for them to use helpers like parse_oid_hex(), or even skip_prefix().
   */
- int check_object_signature(struct repository *r, const struct object_id *oid,
--			   void *map, unsigned long size,
-+			   void *map, size_t size,
- 			   enum object_type type);
+-static int verify_headers(const void *data, unsigned long size,
++static int verify_headers(const void *data, size_t size,
+ 			  const struct object_id *oid, enum object_type type,
+ 			  struct fsck_options *options)
+ {
+ 	const char *buffer = (const char *)data;
+-	unsigned long i;
++	size_t i;
  
- /**
+ 	for (i = 0; i < size; i++) {
+ 		switch (buffer[i]) {
+@@ -948,7 +948,7 @@ static int fsck_ident(const char **ident, const char *ident_end,
+ }
+ 
+ static int fsck_commit(const struct object_id *oid,
+-		       const char *buffer, unsigned long size,
++		       const char *buffer, size_t size,
+ 		       struct fsck_options *options)
+ {
+ 	struct object_id tree_oid, parent_oid;
+@@ -1010,7 +1010,7 @@ static int fsck_commit(const struct object_id *oid,
+ }
+ 
+ static int fsck_tag(const struct object_id *oid, const char *buffer,
+-		    unsigned long size, struct fsck_options *options)
++		    size_t size, struct fsck_options *options)
+ {
+ 	struct object_id tagged_oid;
+ 	int tagged_type;
+@@ -1019,7 +1019,7 @@ static int fsck_tag(const struct object_id *oid, const char *buffer,
+ }
+ 
+ int fsck_tag_standalone(const struct object_id *oid, const char *buffer,
+-			unsigned long size, struct fsck_options *options,
++			size_t size, struct fsck_options *options,
+ 			struct object_id *tagged_oid,
+ 			int *tagged_type)
+ {
+@@ -1182,7 +1182,7 @@ static int fsck_gitmodules_fn(const char *var, const char *value,
+ }
+ 
+ static int fsck_blob(const struct object_id *oid, const char *buf,
+-		     unsigned long size, struct fsck_options *options)
++		     size_t size, struct fsck_options *options)
+ {
+ 	int ret = 0;
+ 
+@@ -1251,7 +1251,7 @@ static int fsck_blob(const struct object_id *oid, const char *buf,
+ 	return ret;
+ }
+ 
+-int fsck_object(struct object *obj, void *data, unsigned long size,
++int fsck_object(struct object *obj, void *data, size_t size,
+ 	struct fsck_options *options)
+ {
+ 	if (!obj)
+@@ -1261,7 +1261,7 @@ int fsck_object(struct object *obj, void *data, unsigned long size,
+ }
+ 
+ int fsck_buffer(const struct object_id *oid, enum object_type type,
+-		const void *data, unsigned long size,
++		const void *data, size_t size,
+ 		struct fsck_options *options)
+ {
+ 	if (type == OBJ_BLOB)
+diff --git a/fsck.h b/fsck.h
+index e77935c8a9..2a075a5572 100644
+--- a/fsck.h
++++ b/fsck.h
+@@ -196,7 +196,7 @@ int fsck_walk(struct object *obj, void *data, struct fsck_options *options);
+  * Blob objects my pass a NULL data pointer, which indicates they are too large
+  * to fit in memory. All other types must pass a real buffer.
+  */
+-int fsck_object(struct object *obj, void *data, unsigned long size,
++int fsck_object(struct object *obj, void *data, size_t size,
+ 	struct fsck_options *options);
+ 
+ /*
+@@ -204,7 +204,7 @@ int fsck_object(struct object *obj, void *data, unsigned long size,
+  * struct.
+  */
+ int fsck_buffer(const struct object_id *oid, enum object_type,
+-		const void *data, unsigned long size,
++		const void *data, size_t size,
+ 		struct fsck_options *options);
+ 
+ /*
+@@ -212,7 +212,7 @@ int fsck_buffer(const struct object_id *oid, enum object_type,
+  * exposed fsck_object() internals for git-mktag(1).
+  */
+ int fsck_tag_standalone(const struct object_id *oid, const char *buffer,
+-			unsigned long size, struct fsck_options *options,
++			size_t size, struct fsck_options *options,
+ 			struct object_id *tagged_oid,
+ 			int *tag_type);
+ 
 -- 
 2.53.0
 
