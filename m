@@ -1,124 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374861;
-	b=ve8mCo+lGip3Lc3RrhDpL3ymSd9rpVtjT03b061sG5oquLOiKcMcO/gkDQsbVI4/5/Z2
-	 PS+hVtnj5RvOvBgzxN9dtL+w0b9lH1T10tts/0zyFuTiL5kCKiQClOasRF+/gIqiQinRE
-	 vIyQ30UsR1k6VhvL1Vjjf8mPpA/eVU6c/Jr8fR1ZbuNF0L3B1QTnS2+vlpRP+0zcb3aSf
-	 dhcJUol23p0/Q2eI54RVIDWozTdvpNJUMWIy/rjJOvMS7Vk+YgVKmMy5Uh0MveoiKReoe
-	 Aa1Zu8nPcyDUxYsVLxgrpodC0HWjVTCdxj689eUHSW+Ekop7ApCZB2VKyrgL594uFjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374861;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vVCReRnODDOaI+gzcq74VMsAttKa5LTxTbTvNaLiWU8=;
-	b=y3ZGqgYqNuFy6aBoSdf32E24CV46HxhSs5Hx1I/5JdFHW806zNNZ9Soq6pTrd5fTLrQy
-	 qey8jsDMuJiSAfXV8JcKlGnXEAyW9694Vs4//QdM+zoQ2KU/3BYaJButkfrg9/CNlbm8i
-	 mWskeyCjnPmcQ3LhRQvdisqytdnRJlxlKqxsPce86Q6MmoNT5Sp23m3BwG1Ih3w8OrZPm
-	 I3lqAMtJVdanIQlXKYr7F5KsuWtLedX1IQOEx9h8yJixp+VQrKEDAMlQusVzhbM/TUO4w
-	 rny8Nx4wmwHSze+UQcNJNUlXdY1C0S1lH8mLTrvlulAzL8ITL5/4K8ddiRSD93U1mnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=oWgMYA7t;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3dcBykAj;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798374915;
+	b=T3huDOp6xhUsnkgx4PoEiU9fu2Mq8eKdkh3rk+Ik4YUtad9JB4WYzJqcxkyvacEGt1+v
+	 rUU4FUjpIQeu6dDo5K9eH2n5UOQH4ipyxDGwl5r6VywwIX7e86/iXMnR68YejJR6B3z3x
+	 SFEIemEthQk/+v9qULvite8svbBbL8JPKh4EbPu8t9GKKNYqGvuWVtGD8w/J/kiTMogSF
+	 pOuayRXrUqpaWGv9Cm8WWJq7OaGViIT7o02rL02bPkmBvmqzLu/fKsMBx5ZwuN5Q+NAli
+	 CD6TEEpg1yPSjQvmUscHHTZcBVNHwVHASUpjSDMc5IkF2AsXa+OLSa3x7Afh2fuW0sA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374915;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OstRp3BqT95EGrxrhKHFpJyI+tgxQITwEXG47JoaGYY=;
+	b=NqE970nusdi24eLErIxCZzRwCnPAot+gJih41OS30pemTPcaqvuRQ1M2tKA4iUzRqGFj
+	 4uMuaTol95Vre4uZOBdnDYubVlFUvT5r5KfFbegdLeQQM8+6yODbMG4riZ6/GAuaxJ45R
+	 0zmHUwxitWa0bzhYhDpJ0vBcpFHCBZpUAWJeSHFFvOQ3B7jO7YfTrZZ2tFp9DkS+6AkGc
+	 PzDd8seOgLJnKg3J0kOSDEWbNh4IibrlprvxjDIyWc83/Gfzwr1xBEoJmgJCurRKiP6VD
+	 I8kH9CxNsMm6k2nQGN87A/uQqECllYiWwuitIQlkqJp8ieSyzgcYpxXXw/ige74aixA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8+jV+Yc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCBF606A31A
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BCBF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C34606A322
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C34606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=oWgMYA7t;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3dcBykAj
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.phl.internal (Postfix) with ESMTP id B912BEC018B
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 07:34:19 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-11.internal (MEProxy); Sun, 27 Dec 2026 07:34:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1798374859;
-	 x=1798461259; bh=vVCReRnODDOaI+gzcq74VMsAttKa5LTxTbTvNaLiWU8=; b=
-	oWgMYA7tdpMNbfM9S1FjLbT9nexDSkS2VgVAPhEpae22ez58e7Ao5sK12/VYG4Sh
-	ejjaZKvSLwIdaCVPhenufKNKfdh3A9ZBe1vYzK9JqRO7ZcJVgXKrrsOjvSGqp1Jj
-	eRosBcKAFZU/L3YTf3/Q7kRHFNSHbWV6Tjw6n+1q3zywZVSXwyGg3jkkKdSzyjqw
-	bj/UjE6mdcI1mncXhSjijSUEdksyCnXrpbACnfZaCPS5FCyO/eVXV1RkhUX5W3vE
-	CTe/UN8S64Q3jJpGdly40SnU4wKFDXwdd3yTF16XhZrHvkFjhZdT0+bs0CVpfGBF
-	iMXPuay4fbqe14826v5ODA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798374859; x=
-	1798461259; bh=vVCReRnODDOaI+gzcq74VMsAttKa5LTxTbTvNaLiWU8=; b=3
-	dcBykAjz3gr+BUgz6ZyEq/kb9gL9EPNRm3CU7+KULaDUsiyapZbqdtuI4jxftZS/
-	BLDf++00p3g3AJheSYABeixhhwsZq9fbF4lXnCqWMsNXc+13C+XePb4NMb0tqpFq
-	QjS9rcvcq6XWtHPJ725v9YjgczUNcj51O6Iih9qhMNaNqNDVm3+QCo2QZKZ3qFxR
-	rhigDN5zLpLL8DXGswJIpLDilfSAnyXHLTSpFhZMz41fVMa5y8YDJSYDpHwq+7vH
-	8dVVvnwKsDzqhDGv7SkzI6qah40g5+X8J6srKatCllrLIc0N1rc4kuOxXGho/WA9
-	c11JRrR00ngKiE5PXOS5g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798374859; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:eGZ4aVGcrCX2aBFlkzwRTdYYSG3jDYA/AMIHPKteqku98YD
-	Xe2xmTjJp5W4fzg1q//ByiVtyOdg/9lEQNSskiGAH30FkejXljOu0sItola10s/o
-	xR6O9h8PAgl548uDInGNxOXc3DYae3uUgGk4z9Kl54TSx9c+N2cdd0gRMwWu/MAf
-	EJW0DMxTFiLtHtr7jxUkiOWDXyKBT9oKpUNdv1RJrYmYGa4JaYWBqLShyg2cReFH
-	/QU+65HPi2cp+6+c7bOA/Xf0o9CWPtEtc77OevLj3lX9vAdwkBT+BPL2v8SzEMgZ
-	QMX9ti5YJwwKB7wndY4DiRgRbi1JAbLssYuvyDA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:koJWNyJWmEt9joRky2jBj7H7lYDV0ReMNAss5E7JHc8=:HFsOG8ZFHluMAkqLmHnlBCrp3mEaO4HVtB2wFncJaQM=;
-X-ME-Sender: <xms:ywUxawSj16sNe-EdFDta3kdqMY--MVdhKX1FYPH_oOGrOeouS03w6w>
-    <xme:ywUxaxdCZ57w-sqJ1SpARpIOsaAwX2Vf25bbj4lc4yknL-rCi8zSD_UCEcD6MZuJa
-    hG2kGRH0lzuZzQhoeen6ThGHCAxqVEB_Pv9LGfYpnPtrEJ4c8ubZUc>
-X-ME-Received: <xmr:ywUxa3ooT195GPImgl4GvN_1Y5GeHZ6NT2cjZ_d_mWxSrdu6gFolNNc3MCygFsdMq1sDpSDA0bUZQCAGuD-U8BT3Xx2K9onJnA>
-X-ME-Proxy-Cause: dmFkZTFSReJDHsaIpDFyAXoMdfzxu5vR/fvcbTYlad0WtQWt+vHROso4T8PQiDbi+JSoF0
-    THTIBF1aDpDhBt5Ll6/dClmwBHK71l5ZYqDvF6DcFANKZ7zQ7MmXS50SMKNKwxhXqGSOxz
-    yqRRQVRZGHXPZoL/94sGT4cdMXBM8u1yDEraybxurZFfkn8n+4dlfjY0FIrmIle5A6Kpyn
-    IY+uncJPHgg1x8elLiMpJ3bBRb7Bu/SpdybFBOWuymRsrUpcGoAWQGwdu5Ihqhb7DDQ+bp
-    oBZyn4E1cr68otKdrDn2JuHdJdieE6HHzslIou2lPe/SdTQMO2IWrtct42UGnCzCZ5AGDy
-    bHmsj62A+dy/08o3iSVj5fDashtfcj6tPTq8pHwq0ognknp9gqsgoapalEqu/cJW9/kcfq
-    78iGewlLENdTRhyl2BO8Q6xF2x1hkVH8dyPYhW8QR86fsLHMKwRNwfi75KXn98gisxMPLI
-    bXb9SnH8Ls2YFhAvCYbRTVLXxWAaSfNnTS2BPQQx+7jdOlhxedI2pQdqh4QKrIMIyu8Whh
-    FTyqcvNVQqaPgJKmhvvGIIeQkCTe1y+5OL5SbUbQcGSim0u+m/9eURTtVkjVxwPu+15W06
-    AjBSKrRF03z3dA+Ee42p6zkxjIFsqJzAp9e9e8A6l8U+90SsWDLagXdVGifg
-X-ME-Proxy: <xmx:ywUxa69Hd7PZMrbGKqQ94sUzGcDx0s4S7Xa5R5MQQVXQ3h-J4y0twA>
-    <xmx:ywUxa7eO-tHa4vHNXpspU3ICKr6ixThmYgJOSPKY_GCrQ-RoaNVmXQ>
-    <xmx:ywUxa8JMy1XxNyFCzQDrGTT8bl1qYhXaJ9BEuJzPhvAKLatJh32rTQ>
-    <xmx:ywUxazhxZjvZJylev_TLxOgIvxcPzXQspRmwvjAgc0YqESNE0GWYUg>
-    <xmx:ywUxazjfuxf09F1hQ_5iDb5OjM_OLoqs3HbcD6W8ja3a-xn1V_b7sJXe>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 27 Dec 2026 07:34:18 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: =?utf-8?Q?Ren=C3=A9?= Scharfe <l.s.r@web.de>
-Cc: Git List <git@vger.kernel.org>,  Jeff King <peff@peff.net>,  Johannes
- Schindelin <johannes.schindelin@gmx.de>,  Olly Betts <olly@survex.com>
-Subject: Re: [PATCH] grep: fix matching of ^$ at end of file
-In-Reply-To: <9c4b9d44-193c-465f-8bb2-608737ba0631@web.de> (=?utf-8?Q?=22R?=
- =?utf-8?Q?en=C3=A9?= Scharfe"'s
-	message of "Sat, 26 Dec 2026 21:23:52 +0100")
-References: <9c4b9d44-193c-465f-8bb2-608737ba0631@web.de>
-Date: Sun, 27 Dec 2026 21:34:17 +0900
-Message-ID: <xmqqfqvinbqu.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8+jV+Yc
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9247e3a4c23so32654466d6.0
+        for <git@vger.kernel.org>; Sun, 27 Dec 2026 04:35:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798374914; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YmnYT3+ne+EhmwPiTODp1CtZWcxeg4vJUJGUpW/boy3PKGssoW3y+GmkdJ5m3MJg0L
+         KgSzrZSa7ISjIYre/AY+m7DlJB0kyVHFcfFMDdkfq4X7sHWDB1ObVsk2i/shPcsobw44
+         cra2g1UwbEevuAwDLHnmBuDyVI/sqLdnMlKg8EIqbHWBmAs2E48D30m46+QvxDwxLMUN
+         ccWdVAKHy5sS/gKZJLnCrB6PAyeUsYfOmugfQsiLhLrtQhwq4fZoheE+IYLrri9WoN6e
+         7JTWkHgEUwM9w/wN+IXa0A+EfQP4XvwAIuzF9O/yNb9hZwbQg1qgVeg8IQCM3jYawo3o
+         NSyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OstRp3BqT95EGrxrhKHFpJyI+tgxQITwEXG47JoaGYY=;
+        fh=BS/KpLKMo61eDwqdjsS0BQtxKHQVQ8Ba117DnMkzi1M=;
+        b=ay+UODCynEp5UxANCU+pUfEN6vIOFGv6ZcJm8DjJD7xSsOUV+2n38VXJ9ozQxvJVF0
+         XgI37B037eW3Bl2arCgDmuj0OnHoZGrIUW3EWKzDlyB6FEqCjLB5so0lvNAr0rltmceQ
+         21kY4ckgoo6H3lXk1LK7BsW5aTxn5YqmDhfDyN+IhFOj6uaKlINty++CE6i9e4e9/pNN
+         BuDGk/wCQ/byrbbaLIqeiNlDrEWP5UxJbXdGCmHSS4al56/Ni0ymJvakhJaGc9Uldo5I
+         wueDu62OI8EIQ2/4p+yfYPKLJ+1L2ACnw769VsW4XZeW1OoDZzfAEMGkyP5GOsCKUlGE
+         rB+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798374914; x=1798979714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OstRp3BqT95EGrxrhKHFpJyI+tgxQITwEXG47JoaGYY=;
+        b=m8+jV+Yco5DELQOKoO5oxhUE8w3H1mYB/tnJg0KQS8xbyIRo4ZEe/d9INNuX5k1Ypq
+         MdaModwiNNQ2+wqc7teaHFggZSERCbMUIqKR1qNZzVElRIfyvENpy3z3tqYAgkKUijk6
+         6lH2UM0/e6C3Cl30KdzmxDAP3NChaMJL6XVXPaklGyVJ8cAYHRU870cPPvul1CtC4uaU
+         JjBNnU9Gc3BS46H3xU1Prj8af93/yrpcxrG1uFET1MrlWu21KYFlAxfK7B0gWKgr+Tgt
+         dy20LA4el5aRIK8a5BbwpaAUcdWbCiZQ9p1bEooIR/EHAAVeR7T0xk0jhCg7j9mMoAOx
+         tbKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798374914; x=1798979714;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OstRp3BqT95EGrxrhKHFpJyI+tgxQITwEXG47JoaGYY=;
+        b=SmONGz84m+82xD8JQ9AD8bh9ax62CeE40OZklX/CxxgO1MZjfYfRNkVMay4vW0S13Q
+         Jhj/3JFaF5N8ADkcQcwgtttMNHcWlNw1UILeUxqrSQbZ34diSLtVRwCB1rSiHAOsfO24
+         +SjTube08pDNfDi/C2ih01YFUlu/2Lbduk0Yt+ADQleX4rtCNk6MhnA9HmUyxo4fK+2e
+         tna00MfOJbpcgIlgCuhw7mdTCzbiSE9sv405or8I+72aGuHIqxhpQ4G0g0yto2FjsIOF
+         KS6/09Khq53I44Y1PYLqL0i31WmJFR0+BTRX+PKdP23y5DE50PLAAVx8VXS8Ip5AV7Hx
+         pM7w==
+X-Forwarded-Encrypted: i=1; AL+hErEdlTsozBxMpF1OtQvyxf09Jm6aQecg0wksXJub4Ziz9bCrv7jLtdehG59Kj4gbaDhlouU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs7ZVhpOVoMFt3Tl5DCPD8bEJNLkukXX1JfpfmIbxV1iYDG/3N
+	fv1yk7tJ638L5Np3/UmuzTVSA0C3FsPJL9w4A+cKsazDYlL/xyseTJozlKSmclLvP8M6UR+Xy03
+	Jvucg3y9+wIscAu3GaSoWVD/tuHMbm6s=
+X-Gm-Gg: AZFdTZd7fBgM+wtMQZhUT+bG637aTAYi188/PleoSmnAf6Tt2GrYDQSlibKQwH46LcC
+	3i99/aRvAjwDdVvo5jEm+1cYzpcov6sVTiFtQGs2lERQ10r5AV1weYOGcN9Rehdse0sf+J48DOp
+	wk0AwOjpXQcRNV2PxVM5F0oVoOXvzlLBFgro2s/+GeBsonMUvtIu5y3D7Ht/qvo+E19ueZu90W1
+	18i2bjysbRRSoF6NB9PHE2hdrqZIlhwF7q1RB5ZkTzgiNe5LwFxDfD5TfV9MG9KvzfBdT6piWok
+	PoXqBI/bt+i/gW2qXXGiQY9Qi5lVB73nALbiwQLH4j7eY1uPF+r/zkEDRlsWBS99fWGDtelACqh
+	cYYKD8j3+stZ8xSXj8HzAfBRqnbFoFNtPvhMoYry8XZ594hRL/tRJCD6pbN/82RMofB1ctndRVX
+	qBkFZ2tFeEeBguWlR+yMDjXA5Hrw7ZtzdNqE1HKFWSbnPi4yU=
+X-Received: by 2002:ad4:5f8b:0:b0:91e:9d18:6a61 with SMTP id
+ 6a1803df08f44-9249fb79725mr299738206d6.5.1798374914314; Sun, 27 Dec 2026
+ 04:35:14 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -128,90 +105,84 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <pull.2225.git.1789269613.gitgitgadget@gmail.com>
+ <pull.2225.v4.git.1797521669.gitgitgadget@gmail.com> <39b747bd8163e43e56f3a45352d976ea195e8c6a.1797521669.git.gitgitgadget@gmail.com>
+ <xmqqy09nrw5g.fsf@gitster.g>
+In-Reply-To: <xmqqy09nrw5g.fsf@gitster.g>
+From: Yoichi NAKAYAMA <yoichi.nakayama@gmail.com>
+Date: Sun, 27 Dec 2026 21:35:02 +0900
+X-Gm-Features: Aa3M54oke_HSP7Uj5rj0bW4AysKTV9hBqGz721xU_OcUiQVTy_srxzS9BdH5gOA
+Message-ID: <CAF5D8-u5C7qVe4Kg6kEcLCU7NFc59fFXoJCYRJtU=kMiJFA9=g@mail.gmail.com>
+Subject: Re: [PATCH v4 5/5] worktree repair: avoid breaking unrelated .git
+ file and gitdir
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Yoichi NAKAYAMA via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org, 
+	Eric Sunshine <sunshine@sunshineco.com>, Caleb White <cdwhite3@pm.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-René Scharfe <l.s.r@web.de> writes:
-
->  grep.c          |  2 ++
->  t/t7810-grep.sh | 18 ++++++++++++++++++
->  2 files changed, 20 insertions(+)
+On Fri, Dec 18, 2026 at 2:32=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
+> >  t/t2406-worktree-repair.sh | 57 ++++++++++++++++++++---
+> >  worktree.c                 | 95 +++++++++++++++++++++++++-------------
+> >  2 files changed, 114 insertions(+), 38 deletions(-)
 >
-> diff --git a/grep.c b/grep.c
-> index f9a26e30b69..56b419c80e0 100644
-> --- a/grep.c
-> +++ b/grep.c
-> @@ -1649,6 +1649,8 @@ static int grep_source_1(struct grep_opt *opt, struct grep_source *gs, int colle
->  
->  	bol = gs->buf;
->  	left = gs->size;
-> +	if (left > 1 && bol[left - 1] == '\n' && bol[left - 2] != '\n')
-> +		left--;
->  	while (left) {
->  		const char *eol;
->  		int hit;
+> > +     /* find the last separator */
+> > +     while (dotgit_contents < id && !is_dir_sep(*(id - 1)))
+> > +             id--;
+> > +     if (id =3D=3D dotgit_contents || id =3D=3D id_end)
+> > +             return 1;
+> > +
+> > +     prefix_end =3D id - 1;
+> > +
+> > +     /* skip repeated separators */
+> > +     while (dotgit_contents < prefix_end && is_dir_sep(*(prefix_end - =
+1)))
+> > +             prefix_end--;
+> > +
+> > +     /* check for "/worktrees" */
+> > +     if (prefix_end - dotgit_contents < prefixlen + 1 ||
+> > +         strncmp(prefix_end - prefixlen, prefix, prefixlen) ||
+> > +         !is_dir_sep(*(prefix_end - prefixlen - 1)))
+> > +             return 1;
+> > +
+> > +     strbuf_add(worktree_id, id, id_end - id);
+> > +     return 0;
+> >  }
+>
+> The backward scan handles trailing and repeated separators cleanly
+> without reading past the start of dotgit_contents.  However, it does not
+> reject "." or ".." as the extracted worktree ID.
+>
+> Imagine a .git file contains "gitdir: /path/to/repo/.git/worktrees/..".
+> get_worktree_id() extracts ".." and returns 0.  Then infer_backlink()
+> formats ".git/worktrees/.." with repo_common_path_replace(), which
+> leaves ".."  intact, and calls is_git_directory(".git/worktrees/..").
+>
+> Because ".git/worktrees/../HEAD", "objects", and "refs" resolve to the
+> main repository's .git directory, is_git_directory() returns 1.
+> repair_worktree_at_path() then resolves inferred_backlink to
+> "/path/to/repo/.git" and calls write_worktree_linking_files(), which
+> creates a stray gitdir file inside the main .git directory and rewrites
+> the worktree's .git file to point directly at .git before
+> repair_worktrees() runs.  Oops?
 
-Decrementing 'left' here hides the final '\n' from the rest of
-grep_source_1().
+I investigated the cases involving `.` and `..` as worktree IDs.
 
-Wouldn't that break the expectation of the show_function peeking loop
-for "git grep -W", though?  Later in grep_source_1(), when show_function
-is set, we run
+These turned out to be pre-existing issues. With the original code,
+`git worktree repair <path>` could incorrectly infer the Git directory
+for a linked worktree when its `.git` file contained either `.` or `..` as
+the worktree ID, resulting in an unintended `gitdir` file being created.
 
-	if (show_function && (!peek_bol || peek_bol < bol)) {
-		unsigned long peek_left = left;
-		const char *peek_eol = eol;
+I think it makes more sense to address these cases as part of the
+current patch series, since the existing changes provide a better
+place to handle them, including the error handling. I'll add a
+separate commit to address them.
 
-		/*
-		 * Trailing empty lines are not interesting.
-		 * Peek past them to see if they belong to the
-		 * body of the current function.
-		 */
-		peek_bol = bol;
-		while (is_empty_line(peek_bol, peek_eol)) {
-			peek_bol = peek_eol + 1;
-			peek_eol = end_of_line(peek_bol, &peek_left);
-		}
+I also found another pre-existing issue where `git worktree repair`
+can leave duplicate `gitdir` files after repairing worktree links. I'll
+include fixes for both issues in the updated patch series.
 
-		if (peek_bol >= gs->buf + gs->size ||
-		    match_funcname(opt, gs, peek_bol, peek_eol))
-			show_function = 0;
-	}
-
-Let's imagine that we are running "git grep -W" on a file containing
-"match\n \n" (gs->size is 8).  Because the buffer ends with a space
-followed by a single '\n', the patch decrements 'left' to 7.  Line 1
-("match") hits and sets show_function to 1.  On line 2 (" "),
-end_of_line() now stops at the trimmed end and returns with 'left' == 0
-instead of 1.  match_line() returns 0, so we enter the peeking loop
-above with peek_left == 0.
-
-In the first iteration, is_empty_line() returns 1 for " ", so peek_bol
-advances to peek_eol + 1 (gs->buf + 8), and end_of_line() with
-peek_left == 0 returns peek_eol equal to peek_bol.  From the next
-iteration on, is_empty_line() sees bol == eol and keeps returning 1
-forever, hanging "git grep -W", no?
-
-A quick addition to the tail of t/t7810-grep.sh should be sufficient to
-see if I am misreading the loop.
-
- t/t7810-grep.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git c/t/t7810-grep.sh w/t/t7810-grep.sh
-index 465efd5aab..ba3a1a1ae1 100755
---- c/t/t7810-grep.sh
-+++ w/t/t7810-grep.sh
-@@ -2011,4 +2011,12 @@ test_expect_success PCRE 'grep -P finds empty lines' '
- 	test_cmp expect actual
- '
- 
-+test_expect_success 'grep -W skips trailing whitespace with final newline' '
-+	test_when_finished "rm -f trailing" &&
-+	echo match >expect &&
-+	printf "match\n \n" >trailing &&
-+	git grep --no-index -h -W match -- trailing >actual &&
-+	test_cmp expect actual
-+'
-+
- test_done
+Thanks,
+--=20
+Yoichi NAKAYAMA
