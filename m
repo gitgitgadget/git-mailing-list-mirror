@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798414186;
-	b=tSWprHNFsP2jxSQaK+yvtZ2nnuAXV/qVgMP/eN95J96qMXmhVnEVkP+sjRiavtOyTa7u
-	 tE7AzccPDXGQTSaFXdsxeolzs9n3wQlwnXWN6y9huFDN+6jiQoire6xKWHvgg8gTf1Ezw
-	 ncNPcoTS0afiknwodL0RgCD1NJk8yuzxu86GznyASNGBIfkwfi+J8XTm3luoTk79O21G0
-	 zWT+EaxSwkxSyZwTbeZVPPd6sI4gMMVoAWBYqNd/uYTp8lRihQq3yeiZeU70yWtakGkfz
-	 MNElxYWea+/RTstbwyiCOfnInSvicJr0IfajTmSRjz5okM6lHYIsece5l5aeA3bjnrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414186;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798415889;
+	b=O+uWaALJVTsl6xCzlJF2YLjgTjKzoGo8HWa2u5yRGMLsUxBPl/KYSLZhisDnDhREejmN
+	 on6wZ/T/JGNayCFcP54gvEjEfkrgqgZZRMoux+1zwtpBiTdZpRCKXfT9tVtXKMsLb9wF8
+	 pRG5yls2ueABgY4kZ/2XKgkLboGJZOyBO9iG8sr0jMIauBjMfrgG7Wq3Y/baMMB/9mOU+
+	 Zq8Mels3611vp/p5Ae/XUWZ0ejGq4H+yd7RB3cHJPMy61ETSqBl7gF8B4V5vyplZtYLpw
+	 nsKO3zwsbALyD5hYgTcEw3ChTWS/KK8A347NStdD7C4uqBUYLa3HMqsFtDrGrMeVv9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415889;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rgvKUOydvDLAVNn6XxIrzMMiYXWymoVfHdZsFRpC3cM=;
-	b=EZBpw55GbBVaIN+H28crUlDJZpjJGztPL6wzPy3IMsjEEpcENBHKRAmGnmEFnThY/5JD
-	 0xgmK1Xstzg1OpDCw1zCEUmmpzn9TCqsG/Zwa7v6mrv/Q6A+OEOCy1oLhBSy4esYOXhH1
-	 utgbFOevQsYLntRE//W81KthVPFxtc/paKidLUaxhdziz8M1ElGCr6WG4NU88Hv4VVsF9
-	 FsKagyK60EiyJ2g9uxgL/GrsxelBnJAwn/Griq85IK69uygt692YuLy2zqOTgoiB30JpK
-	 AGF7l+OcSFV8lL8vWxyKsiIW5O3Vzks9xKmmDu/McMdGLtSPb+Z5JKZxeK8A4KoNkZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
+	b=qdtXX452wJtKy1l5kHjE6gACO9eg52asGo0mp4huhe6Y7FZhygeHJ21v3LZGL2QFsfZx
+	 FqyER7Ohiw6YGe1WDUdsCdOTl/+OD+T18nOZw+QfQ3wHjON4y+PJLPipJMxdUMAva81+m
+	 kD7QoEJSHr7Z4Cy2G1h9sZ0cwoBvryY3Uaj33SUP6LkP080+sOYMG1/P9D8sAZMAlTavZ
+	 GbkcKFYeUcK9JuErFbQw2B1NElvNVoSpGxtC19qIuySMpDExOIBfUezRWayhWMYtyxFv4
+	 NgYs7GgLD4TVZVtE/IhxT/Q7sOGghfywB8320wj6AWw3L2hdoWm6kDqAUXsgri2MkyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H41M98cC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzvyenvW;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47202606A31F
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 23:29:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47202606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745C4606A31F
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 23:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745C4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H41M98cC
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6825281c88.1
-        for <git@vger.kernel.org>; Sun, 27 Dec 2026 15:29:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798414185; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y4qJuvfYBF/6u7A7f40M3Mkmj9kbrOqNgLHQhZSYUlrp1zqySCPs/RdJp4g6YWiZF+
-         qpSs3Q9vjtgdiDsu1GvqnluvC+9vEo2+RGuKEKVX7LguEdFdBX3JC0cBPVpcYOBpMtAH
-         EB3ky6XsFvyLwxq6yOUc+YHCgVsBAbL02Vy0VaAT5UPkayWJWxjW8N5TdWxIzBJqANnP
-         ellkTc9M1RxSeurEIzmduqerfy8yAsaBopBc9CEmKPSVua2qmTlSdkfxPlQxkuuMzsMh
-         J8vdjopJWCv6CmqwoJk5AjvhnE63xlqNHywYpjnaABBGNCv45Olols4W4ScfNVfRgcim
-         EikA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rgvKUOydvDLAVNn6XxIrzMMiYXWymoVfHdZsFRpC3cM=;
-        fh=ykRMaW472fzAUVR2HXzkz96Z8C/1lr8QDuggu4dQ3ug=;
-        b=PJB1EOSJ4oQd0BEdMtMl9tQuJ14S7WEo6CDwqCiJW5aJNNqpRRXHy6FioH3q7Lbdl1
-         6tppj/XdsFj6RZngqxr8VNpaZNTcKlEoOj30ZdcW2IvaYO7WkdZchNXnHedRJZz1KZ/8
-         fQUzgrWExfe/hKmMD+4YYbquuXo6qzeOmveUjkFn6PFgHigPHIj+2sLdi7widyCkZnW+
-         b6wUriH9a6wgI1knmOLSu/+MWK3CGQn+CQBSLQKvLBFQ8X0ihwzciBGOXmft1TUPi9mK
-         Sf/6en5F9Vqo4voESXnZiCzhdKaSqqO9p6uVeZh7XJFOPzvpme4QmdLb1DYwCW6rJ0/B
-         RlBw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzvyenvW
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f16b711e33so200491f8f.2
+        for <git@vger.kernel.org>; Sun, 27 Dec 2026 15:58:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798414185; x=1799018985; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rgvKUOydvDLAVNn6XxIrzMMiYXWymoVfHdZsFRpC3cM=;
-        b=H41M98cCE0+TkZF/uGtu1WYXB+zXUBp8feOCPizhxBdYoyomsqSQXB3eMUcYID1NrO
-         fe7OH8vSSZZ9wwkKnxg1iIAkhzf94XFJ+tHEda5JikKWU39LVeyaGr/R/K7sguF9dDYB
-         Q4+ItRXVAE+sUMMTqdfHpAsaCWZ+lve0f6Gb9PQTBr+b9R1gbbOnXW/fW/BezWPB0bGd
-         xntkp2ieg/LQRWHffr9noSTB2x/KYxEwpLU41woaAXCkS/fjbcWr56DG3q3cEPfPbytg
-         RX71lU1Xc2je3co5z98JZ/WtxT62eIExBqiV+/Wms4Tl/4qNxSoLPas8IwG9vuplWY+6
-         KfWQ==
+        d=gmail.com; s=20260707; t=1798415888; x=1799020688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
+        b=FzvyenvWq81IX7CmNayLRQhLI4ImMqU+HXoH6QzwIP2xisLsFuMHBbrSzq/5dGRPHK
+         nRG/raYhJuN7F4Rijc7GJKyY5M1a+va8pt59ukh6mnhtdE60y6HmaPq+1DDraQ/WIEP6
+         20fifTXLywQC3BpgTAl6TMqtcbucX1nTrOy7jFecrHRKylV3vCJ156Ho8fSaPoAn9804
+         1vCX6O/AJJOtxbQ+kyv+ZBoIwR91we0XuwsDDRddInjHwx5OcgxsvJD0tyVDAfKGaK4Y
+         myJlKLYox3/5/fNMXRxdS1dgQ0gUC9uL0snjj/I3l3lRYbnoSdmZef9krH3rwiSkflsI
+         ralw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414185; x=1799018985;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rgvKUOydvDLAVNn6XxIrzMMiYXWymoVfHdZsFRpC3cM=;
-        b=2vY+Yn7SiXKCSmNTZ/ij4PgwADigz0yRz0AuOjyIRT/Nsv1c+j8Ubaw6lZwnMvQW23
-         Dip04nTcK8eG/u9MoHvFmfoaLqfK+pyNTL98hdbbgZfO4haNgLgs6wrpldlJHIApUgGp
-         lwMGRBwbmtHMMIe0vmazs6sUfW43XyJfr22I2ojMUXkyyzyxtisSuXqBvvWqPwwNcWo9
-         Qdo7qheFI4Qp14QFxZe+8DZD9ws6FaqNpaIKjpCW1VD8SkkYvM4pVZCzeC9V4ofCt65x
-         /JusV/BeeGwEFjTeb2C21Ev2GW/XMKs0riNqPHEVuWNTIpzuuSJwBjBuSmDZQT+sO34O
-         nGrQ==
-X-Gm-Message-State: AB4q+uH2ODrIt/LmK92vOURlFgYdqku2KikDr6zTV3mpDFtss+wx84GE
-	s+1/yLtbCLGMwQtETc3Hu0g/5ELpnCLgPEXEEBuwaauSDQ4BMAzYjRzRqBzPZGNM2YZEE6ktYIC
-	H4A4UTO4YelacSCw9aiSNZSqDyOgWU8PLzyLm9x7PZaes
-X-Gm-Gg: AZFdTZfEgg/7GT1IU5jvcjYVk52B2pptclose/2t/XGNOQCiawRjPUsO2FgWVTLGIyz
-	2um6atCQKaXSIdEBZXWTpdpJK3iXJocx27fANyLkEPgh8dWffjqa8EwXs8H4PvQxcpCiq1IA0o8
-	XgC3poXZ7kdZbQ+GXIO9nekagvqL5xX4AiaeutnLozVGcVZRwXAUx0U27Mk/v84k49syyYPvSMo
-	tkBpeolweHB0BSGeKlyckBIOdmRTBllzpNr+cG6FRiLNq5Iwng9us1jU7DIOVGFR77Rfc/+WXsH
-	TwlPBF9orGN0p/KOOa18A6FukeRWgD/H5hEr8wH8W9qZxvOsmhpI38+kuXT7IqcwezjgIO2FtCK
-	xOtPTnF+Shh4hWWyzUET8T5wO5vowU5RDJkyVa+AV0nnAmDdFjWjG5dYJ5AliahhZWfPV2hxsWS
-	H5iOLbT6bZ0mlTYQ==
-X-Received: by 2002:a05:7301:1e90:b0:38d:3bb6:c2e9 with SMTP id
- 5a478bee46e88-38d3bb6c67dmr7826908eec.16.1798414185110; Sun, 27 Dec 2026
- 15:29:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798415888; x=1799020688;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
+        b=QcQAXNvqiv8AVh1An0BYIyOZwZbpA9ucfN9SKQviPvuK1MIj+a+oqtK6y+utHE0J7Q
+         8MLoRjIAK2ti+zCIwRReSezsU0aKm4ORq+oJWQ0IKJcFrw+ySCzjaoRYos0nIhTVQ/1L
+         dZJi2Hsd3bJh5CHvt9XIdpiuVXf9tLwIhdjgp54VbYHgJXAVloMUbcf8EKkEv1ac/G5R
+         xU8QCalSF1Xx0XUNerCo7SpR91SaAEyeo+pz8F67xwrriPpx2pWUxw6NcS5MxYLBzjDo
+         W0DYO6xd0/V3QuZCwPzJFOfiYaTVmgAg7NK01yPGbsBnCVb5D0UB4LEC6xlnP2OdkA1v
+         IzTg==
+X-Forwarded-Encrypted: i=1; AL+hErFVna61ailQefRA+Ul6aDFi8ExzyukM0wCFmaDJ7/00DGmw0fwmQy357Q58eWSYwWCZdcQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWyhxho3KQZp0K1CawovlGCvMf5g1N8RyV6BI7E/JDgd5zlKFj
+	mPh4Y3xl4gIvLzE2Dg6UfK62SD75wiUd4Nb4v9u7ZbDKkA5WuCSnOKWm
+X-Gm-Gg: AZFdTZf3pRSOwX/9h4hANYgloeprAxecH57CsSXbXK/mXeixSY6ZesNLmCOmp60b0Sd
+	aE6gA6rgYn67pHFBNvYr8DWjp2929gCkbWdcXXSlCJzmK+TwLhwyAMnPjdwqZdP6mYkEVXfkUEl
+	Z20PunGqjpaDLihgN1mIh8JwRQrmleWdvcc4Mj0bI6VR2dnJkm+zNfdIIhWTGuBtgUlGKXOsci5
+	etkiTvSGykXh6XWyeiSVhSLwe9vx+yMJBpv3Xiebrsn59f6FADFP6MsETHU9coTmSpK3fs6gKdS
+	f24zMvhJwtRQvMTVRXJVD+R6OGEIFso7+sxN8AmqgQZ77EmOf+qlNvyyDPH6L/VlnD54X3/E/xD
+	3+4Qadh5vd26t2KZ01vE7u2Wy0KiJADsUltxOG32QR9draDYyEOpCFHi6sAzAwOBtBZjoR1lD3c
+	8lG4kEBiZhCCNpfONzLi3tx9nNq4LHTSlX3HkjrsmeyRdiwqQ/Yu14CONLP9wakNtpuIW520/Xr
+	BdhZcCkmWZUjL03Eahj/87FAkB+w1/bFqTBYxcWI7hZF/d9CV7VKjhAWFnyGx/ttYZw8ajArM1i
+	rB47iBD5jfWw0nfHTNGIQivJVyarqwOiZjdJKTub+RSxsFXOz2vY0y1HhfK7/eUQCmmeCmja
+X-Received: by 2002:a05:6000:2c06:b0:4f1:4c5a:43f5 with SMTP id ffacd0b85a97d-4f14c5a4474mr19683471f8f.49.1798415887451;
+        Sun, 27 Dec 2026 15:58:07 -0800 (PST)
+Received: from GODS-GIFT.localdomain ([197.211.57.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm54475394f8f.58.2026.12.27.15.58.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:58:07 -0800 (PST)
+From: Cynthia Uche <herroyalpriestess@gmail.com>
+To: herroyalpriestess@gmail.com
+Cc: christian.couder@gmail.com,
+	git@vger.kernel.org,
+	kaartic.sivaraam@gmail.com,
+	siddharthasthana31@gmail.com
+Subject: [Outreachy PATCH v2] doc: update stale cmd_*() signature examples
+Date: Mon, 28 Dec 2026 00:56:35 +0100
+Message-ID: <20261227235635.3310-1-herroyalpriestess@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261222101909.696-1-herroyalpriestess@gmail.com>
+References: <20261222101909.696-1-herroyalpriestess@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,125 +99,114 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
-From: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
-Date: Sun, 27 Dec 2026 20:29:41 -0300
-X-Gm-Features: Aa3M54q2CvOlI8PnrL8HpYQUq-fwUD-GAHGonT0BcQh3XWTEm-OBRjAo3Tgmjiw
-Message-ID: <CAGdrTFho33R4RrSC-9pddQkLxdH-JJQOxFmBndZvKqkbh7bD+w@mail.gmail.com>
-Subject: Re: [PATCH] parallel-checkout: skip lstat() for files in newly
- created directories
-To: Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 3:25=E2=80=AFPM Alexandre Zollinger Chohfi via
-GitGitGadget <gitgitgadget@gmail.com> wrote:
->
-> From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
->
-> [...]
-> diff --git a/entry.c b/entry.c
-> index 03959a6c2d..3a1c9ba6e1 100644
-> --- a/entry.c
-> +++ b/entry.c
-> @@ -439,6 +442,22 @@ static int check_path(const char *path, int len, str=
-uct stat *st, int skiplen)
->         return lstat(path, st);
->  }
->
-> +/*
-> + * Is the path in a directory that this checkout created, and that is st=
-ill a
-> + * directory? Then nothing but other entries of this checkout can be the=
-re.
-> + */
-> +static int in_new_dir(const char *path, int len, const struct checkout *=
-state)
-> +{
-> +       const char *slash =3D path + len;
-> +
-> +       while (path < slash && *slash !=3D '/')
-> +               slash--;
-> +       if (slash - path <=3D state->base_dir_len)
-> +               return 0;
-> +       return parallel_checkout_is_new_dir(path, slash - path) &&
-> +              has_dirs_only_path(path, slash - path, state->base_dir_len=
-);
+2ac93bfcbc (builtin.h: update documentation, 2026-01-09) added the
+`struct repository *repo` parameter to the cmd_*() prototype in
+builtin.h, but several places still show the old signature:
+api-parse-options.adoc, MyFirstObjectWalk.adoc, api-trace2.adoc and
+a paragraph in builtin.h itself.
 
-Initially I was worried this change could cause something similar to
-CVE-2021-21300 [1], but since we call has_dirs_only_path() here, which
-uses the lstat-cache that is invalidated on rmdir(), I think there
-should be no harm here.
+Update them to match. In api-trace2.adoc, the example is
+hypothetical and keeps using the_repository, so only the signature
+changes.
 
-> +}
-> +
->  static void mark_colliding_entries(const struct checkout *state,
->                                    struct cache_entry *ce, struct stat *s=
-t)
->  {
-> @@ -510,6 +529,22 @@ int checkout_entry_ca(struct cache_entry *ce, struct=
- conv_attrs *ca,
->         strbuf_add(&path, state->base_dir, state->base_dir_len);
->         strbuf_add(&path, ce->name, ce_namelen(ce));
->
-> +       /*
-> +        * A file going into a directory that this checkout created can o=
-nly
-> +        * collide with another entry of this checkout. Queue it without =
-the
-> +        * lstat(): the worker opens it with O_EXCL, and a collision brin=
-gs it
-> +        * back here, after the queue is written, to take the path below.
-> +        */
-> +       if (S_ISREG(ce->ce_mode) && !state->not_new &&
-> +           in_new_dir(path.buf, path.len, state)) {
+Also describe the `repo` parameter in builtin.h: when it is NULL,
+and that a `RUN_SETUP` command invoked with only `-h` or `--help-all`
+outside a repository gets a NULL `repo` instead of dying, so it
+must not dereference `repo` before handling those options.
 
-Should we also check `parallel_checkout.status =3D=3D
-PC_ACCEPTING_ENTRIES` to fast-track the fallback path?
+Helped-by: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
+Mentored-by: Christian Couder <christian.couder@gmail.com>
+Mentored-by: Siddharth Asthana <siddharthasthana31@gmail.com>
+Signed-off-by: Cynthia Uche <herroyalpriestess@gmail.com>
+---
+Changes since v1:
 
-> +               if (!ca) {
-> +                       convert_attrs(state->istate, &ca_buf, ce->name);
-> +                       ca =3D &ca_buf;
-> +               }
-> +               if (!enqueue_checkout(ce, ca, nr_checkouts))
-> +                       return 0;
-> +       }
+* Also fix the cmd_checkout() example in api-trace2.adoc, as
+  Kaartic suggested. The example is hypothetical and keeps using
+  the_repository, so only the signature changes.
+* Reword the paragraph about `repo` in builtin.h, to cover the case
+  where RUN_SETUP is demoted to RUN_SETUP_GENTLY for -h and
+  --help-all.
 
-Nit: maybe we use a goto or extract this to a function to avoid the
-code repetition?
+v1: https://lore.kernel.org/git/20261222101909.696-1-herroyalpriestess%40gmail.com/
 
->         if (!check_path(path.buf, path.len, &st, state->base_dir_len)) {
->                 const struct submodule *sub;
->                 unsigned changed =3D ie_match_stat(state->istate, ce, &st=
-,
-> diff --git a/parallel-checkout.c b/parallel-checkout.c
-> index a0dddfd0bf..54666c6197 100644
-> --- a/parallel-checkout.c
-> +++ b/parallel-checkout.c
-> @@ -13,6 +13,7 @@
->  #include "read-cache-ll.h"
->  #include "run-command.h"
->  #include "sigchain.h"
-> +#include "strmap.h"
->  #include "odb/streaming.h"
->  #include "symlinks.h"
->  #include "thread-utils.h"
-> @@ -29,6 +30,7 @@ struct parallel_checkout {
->         size_t nr, alloc;
->         struct progress *progress;
->         unsigned int *progress_cnt;
-> +       struct strset new_dirs; /* Directories created by this checkout. =
-*/
+ Documentation/MyFirstObjectWalk.adoc           |  2 +-
+ Documentation/technical/api-parse-options.adoc |  2 +-
+ Documentation/technical/api-trace2.adoc        |  2 +-
+ builtin.h                                      | 12 ++++++++++--
+ 4 files changed, 13 insertions(+), 5 deletions(-)
 
-Should we clear this on lstat_cache_aware_rmdir(), just to be on the
-safe side? It shouldn't matter much for the current implementation,
-but I think it's a good measure for future-proofing.
+diff --git a/Documentation/MyFirstObjectWalk.adoc b/Documentation/MyFirstObjectWalk.adoc
+index 76e635b93a..78198837ea 100644
+--- a/Documentation/MyFirstObjectWalk.adoc
++++ b/Documentation/MyFirstObjectWalk.adoc
+@@ -67,7 +67,7 @@ We'll need to include the `parse-options.h` header.
+ 
+ ...
+ 
+-int cmd_walken(int argc, const char **argv, const char *prefix)
++int cmd_walken(int argc, const char **argv, const char *prefix, struct repository *repo)
+ {
+ 	const char * const walken_usage[] = {
+ 		N_("git walken"),
+diff --git a/Documentation/technical/api-parse-options.adoc b/Documentation/technical/api-parse-options.adoc
+index c0ebe50e1b..8e26707334 100644
+--- a/Documentation/technical/api-parse-options.adoc
++++ b/Documentation/technical/api-parse-options.adoc
+@@ -88,7 +88,7 @@ Steps to parse options
+ . define `builtin_foo_options` array as described below
+   in section 'Data Structure'.
+ 
+-. in `cmd_foo(int argc, const char **argv, const char *prefix)`
++. in `cmd_foo(int argc, const char **argv, const char *prefix, struct repository *repo)`
+   call
+ 
+ 	argc = parse_options(argc, argv, prefix, builtin_foo_options, builtin_foo_usage, flags);
+diff --git a/Documentation/technical/api-trace2.adoc b/Documentation/technical/api-trace2.adoc
+index 918e517c2e..67c37d523c 100644
+--- a/Documentation/technical/api-trace2.adoc
++++ b/Documentation/technical/api-trace2.adoc
+@@ -881,7 +881,7 @@ Command Details::
+ 	information can be sent to Trace2 as it is discovered.
+ +
+ ----------------
+-int cmd_checkout(int argc, const char **argv)
++int cmd_checkout(int argc, const char **argv, const char *prefix, struct repository *repo)
+ {
+ 	trace2_cmd_name("checkout");
+ 	trace2_cmd_mode("branch");
+diff --git a/builtin.h b/builtin.h
+index 4e47a4ebd3..473d40cc17 100644
+--- a/builtin.h
++++ b/builtin.h
+@@ -97,8 +97,8 @@
+  * How a built-in is called
+  * ------------------------
+  *
+- * The implementation `cmd_foo()` takes three parameters, `argc`, `argv,
+- * and `prefix`.  The first two are similar to what `main()` of a
++ * The implementation `cmd_foo()` takes four parameters, `argc`, `argv`,
++ * `prefix`, and `repo`.  The first two are similar to what `main()` of a
+  * standalone command would be called with.
+  *
+  * When `RUN_SETUP` is specified in the `commands[]` table, and when you
+@@ -108,6 +108,14 @@
+  * convert a user-supplied pathname (typically relative to that directory)
+  * to a pathname relative to the top of the work tree.
+  *
++ * `repo` is the repository the command operates on. It is `NULL` if
++ * the command specifies neither `RUN_SETUP` nor `RUN_SETUP_GENTLY`.
++ * It is also `NULL` if a `RUN_SETUP_GENTLY` command is run where no
++ * repository is found. A `RUN_SETUP` command normally dies in that
++ * situation, but when its only argument is `-h` or `--help-all`, it
++ * is called with a `NULL` `repo` instead. Such a command must not
++ * dereference `repo` before handling those options.
++ *
+  * The return value from `cmd_foo()` becomes the exit status of the
+  * command.
+  */
+-- 
+2.98.0
 
->  };
-
-Thanks,
-Matheus
-
-[1]: https://nvd.nist.gov/vuln/detail/cve-2021-21300
