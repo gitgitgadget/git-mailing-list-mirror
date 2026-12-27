@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798318106;
-	b=2gBWx2/++gqFuTFr0+d+XuFAxXgB+jpZbhXer9COUrn1UHS9HL+MzfT49N0nZlhP/dUq
-	 bQany2SmhBmZy/JcJNn9v9zYuktUtih9MkuZ3hFrQL4ix2fwy+xDYOgdQypkKqmFnU/d5
-	 jn0G3a7CuUDXaykWuhqoP9kjhvYrPYJpSvwlOYObrZ+nAcHSnKMnHgBSVnHmniWz/Mctx
-	 ohbdqj6t8aclejMFYKHs1DYmL7sx+qW1nyRixhlQRVsSMFCvW3fZAhBqaCdYaywRE905P
-	 Iix7Qn9Z6ZgQYjZpOlqKA8j5mk8VPfuGBCfwQjDTg3owJer6imkDSaLSWFsrWhrrhKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798318106;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798342351;
+	b=EkTzwbNeoUcrILEq4/zDy3XGytCLe6V2Gxv3jIXnQWTCvig95aknwCIKDRyqcgNU29qz
+	 c8Fmvsmz5GeGw9gnlGlN9vV4JLXRSOAvKDW8Zlvh73Eb4720/JXYZ57cxsXF1LVPGS8ZJ
+	 N/4NIYeRHQnwEQ7fYRzX1DYWXCRZL6x9MXUGkxb9VWQkQ0mMY9jOmuwOpEit6vpVplCKd
+	 M9TChaKAhd4qeuXsxT8ununWbrMETo2nhNp7/iXLf4UK8BMpObVhRqmt+jnMwjIgojWom
+	 rU2WtENoYG0cumKsNj3QXQEO46QiJD8UMTrYbIXYP0s6/e/QSMIA4RknXQM248fh86w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798342351;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
-	b=odF6f7monyb/8gKf64sTqipSxD9639KJ/Eu7kJaxVcBcr+JP3G3ePDeZMHoK3/OXFFI8
-	 Gm5JRVBfNVDJ1oqYsxLrXd7RXI2hEohyQj3lGrKxvT9UIO77JqZUUou0Wwvr4D47Ct5Yd
-	 AnPotRdhb5PAb3ymJ9gMnwm7qzQFm93gf4YzmDUsVDHkGwjXFGHuhsvFyVqksnlHmLHMI
-	 /7MSWyGEhaD0VxVY1hEUaQmZD42B+divmiNJzms64CNkLpm6GWdY9WyXka4S9bJPJXvvD
-	 L98wfAubJAQvrP1GltFZQp/X2nSn21roXhdRrvGi91bQy7sfe1QW6z+QpLYCHI+klAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jt7o2UJfGv1f2Zo0nGfugR09wWbeToRQi6W+IEa+nLs=;
+	b=002UjcPnAFTgOF+SOLN8S0HAYPl/pkmVobdcnnhg2KaN9FBIrf9aAR6J6hBaY+Qj+4ZZ
+	 77fcoNlJpcd149ZpVNypRDCTVU89VQbb8aS63xR6DeuiATfV0nyhy1gsYpwmcHPdsqGAD
+	 n+IWmyUY2TCAnhNTkDDhpB4YDQQ5hHCwB1a+RX8y6zIdXz2AtZDA4uKHDnKrYaMZ/kiUK
+	 hDYhJEBTXxTSwokl0OqE5SWDQ7YPNVVWUHIB0HMTciM12aXtD3h7wwYHaqZdskaPlzj48
+	 2hev10BqEHgb2YS9fnEVCBjXncyKz7TPURm1toiHTEhnR/P6h7NOKeghQNDOI+z/v9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg9w0iyD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGALi5G;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2727606A31A
-	for <git@vger.kernel.org>; Sat, 26 Dec 2026 20:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2727606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7819C606A31A
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 03:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7819C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg9w0iyD
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5608e3fb864so49162581cf.3
-        for <git@vger.kernel.org>; Sat, 26 Dec 2026 12:48:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798318105; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XLDStaU3bbdQhbpqljCpwzt3tvXcS1ZXZtKgWtWMO/6c55ROBcwcSTjDOdVWYm0AbI
-         Ma54LgIBRJE9ak6VMXoRsyzjXJ+2Pjgpkoku3WIY9xp9NLLOLySfefI5f1QZEz4eifXn
-         FsPnmPujTJBn8Auh5IUGHFbescQIbTnWuW0eZA8m/ZGi/66WnxsgmfQDJwDr3boAJujF
-         BTCk7Dr0Or4zaM+IAxPyj9ZU1n7Y4+pQ3ETp/MCWJctx4AOTQOnHcWap0kbhYRyTxyqr
-         WmUjXCkPnPABz/ur7kN511fTX1LTyEmAMRY9XYrim6knpPZAqDL+zV8ysZIExAd1PvH4
-         ZgtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
-        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
-        b=XczfTNFvZ7396HSS7XWrq9FPL8czXnjQP7FZ9aMnPr8r8tMXA1JLVCCjEzOaZJdcaF
-         JGmbS630BWSY12qYSC3+47hSnL6U2r/Z7KUWM0SZyaUHwoGWBj0+v6unrnPhypc4MLLB
-         6i+2l4qI+dke3WZZNCobstHAEzuPbiv8Z1QtK11jzJen8d8x7jyPb0Dpxt9rm+YhFDSB
-         wzgM69QdF5dlre+gcQt1BHEmFPoYsd1ZQbm5V0ggR9tYVH+7guQy6XvHVIkNuQmX1z5d
-         qFCkfTKHDi8ndkvR1V9b5TdEmSMrI3vHdZqrL47V+O6JJtzk2hwoSxBuJwLpin4iK1ak
-         Wpow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGALi5G
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so1976306a91.3
+        for <git@vger.kernel.org>; Sat, 26 Dec 2026 19:32:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798318105; x=1798922905; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
-        b=lg9w0iyDayoQZ0L/niKJMJIwMoNVezlG3TbGNQUNj0U+BHYVvWi5w1eij/tZUCsW1a
-         XBTyv+rN275gJ7Dzx+8qtylK6rOI01UMt5CcZl6ndIWS8q54op1SIY900hYxoE3JZ9FA
-         BEbYPeJV10AYqPOjPsXJ4dvqdgMxzfNJ1UhbzFNQAY49ZPRtpX3X+KKSRFznkDmckHPS
-         58nhzxUiMh6zRcWIhk/V/jGbyCqUrWinPY5ytJ/tE93KoJXq9UUsRQcLZWMJfJxuk2qk
-         +sWz/mD8jyT1g5D1wOz8f3Mju1J7p+AMMlGthDB6WKeoBjpGugv8QV8atJmyyHlsn7r0
-         GJkA==
+        d=gmail.com; s=20260707; t=1798342351; x=1798947151; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jt7o2UJfGv1f2Zo0nGfugR09wWbeToRQi6W+IEa+nLs=;
+        b=kxGALi5GvqecYKDAbVBdL7phrBuc/Z4INc4to7PF1hSjfcZ/9T0iFEnQMg1JsP3FNM
+         EQKQykiDhC35aECSf24gF2Ko8vmMWJMj/28mXoWKb/odbZD+qE7/I5wE9IQ6WoCgkbIC
+         SeOAVV+fqMTZMDIVhgSZ12zQ1Q9DZ2fX60Xw0V0GW0R2D3H/7UL6wv/McRuS8IGXNCbr
+         Z9JUz8PjqGu5bxEGoji5+6a9ZTXVnA4f8n3B19Em/LBebChdxG3hB4PL30nF+A5nxDJ4
+         DWhLBpARLA5BcC45a7ezMyctciCY9lypMNm2F8DUoDx3fJ4307zr2Rp8Np8rW7Wcr/L1
+         VxyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798318105; x=1798922905;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B0hWa2RxqAjX+S0Sg8J8tLvH6wVM3Xu7OgaqhaSb0YA=;
-        b=WhDLyOW9oImGpAt5jdxTHSR+xLyjTw8uWwnHptuQBMmbqe+cLxQTDwNZwjTgSMDk/J
-         zkLFyTIzyvCewUZI+bZjonj+h6p0kaqpejIELSkBIXqFngDGPn5CT8P+GZ7wpG/181gz
-         Oequ3q/euVlIXZTSaui5FXEfw+xA07aNv+w0sJxgKbwM/LAwrO/6x3cRTKw8jUw1gw7f
-         Np7a/sVeMauUpDMUj+xwjbFTrSOcEawhOik9FMGTeoRM47OVJYOrLiL9JvUXB3wxC50H
-         H/RgJnctOY04wIPh5sC2We4yr49QLWSOLX7lwiHEPmec/W7f7EU02jkdLyKjSlnrmOev
-         Q4Hg==
-X-Gm-Message-State: AB4q+uHnO3/n4p5PUA6EWZtaOhLnxsnq8q79XooagLH/iivqL7kuLUL5
-	E1VJ6VXofa/Yjyu1GpRY0tYxWjUDoJemp43xv31AiXG2vM3JBXBfRKrgFV2b384yH88AeMFxBu0
-	ofhkKOooHiVFyXNuVjtpVs8Ih/ZIoG2NjUItgFlbOFPN9hMw=
-X-Gm-Gg: AZFdTZeIUF364aeTee1RooYI5cJtvtl6MWpJpNWRoTka587bhvHdnqDe60OLHZltzv7
-	sZr0YYA8/gTEpBmJeUD5XP/pbBC1PrgGdtz5+hrTC2W+ivW3j31JJeEsfwTtFYngE515QBvSGAq
-	8/WAAblaq9a3hdgLn8a4EhQkyQxzCgfi85kcyaJt4xSpci5kiTibLa1QfF20xSYFclnQo9en72r
-	OiCA1v7OghTvKr6F2RVoLGeNPYQTrfYBS/fpUA0qRHFKifD9V9sjuAGEzXa6bCPjiOctJ5Oe9AD
-	LlnXt5Mi0WyKqEiwHZVYahS07+5BKlGuhoeAwSFHD1B5Ub2BZ/DRPrbP80SBLpjzlPkicYfPF7j
-	Zoslpp4LXkb0NZ3JJff0R56azYc+3+u2TqrXNli+/xQhXq6a5PaOPNww6W+JrFkrObWZClVTW/E
-	z6EgEKoOnV9VzdRCLEaKtpY9XQAlCBTK3PT+qynP21sRSC6POYr+n0CGXphIDO8iQK7Cogo2HWS
-	SJdyJH9tnNHCxxrFhSQ2Bs=
-X-Received: by 2002:a05:622a:489:b0:55e:af3a:ff58 with SMTP id
- d75a77b69052e-5608f48ed87mr238375611cf.51.1798318104657; Sat, 26 Dec 2026
- 12:48:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798342351; x=1798947151;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jt7o2UJfGv1f2Zo0nGfugR09wWbeToRQi6W+IEa+nLs=;
+        b=O82M86UrxJP6zBPxh3UosrLGMtpA5KY+SBfnr6xIYFDPMrVvg8MdjBRm7tEG4LWdw1
+         yl071BgOuikfKc/alcYSzZKz9HPBQ6AOWAkfJ0UU9nqUWrBA5ruJdJhItvZwEu7WKSXi
+         sZlZjFGH1FDcgp7AwEzjTsk7Pa2ag7F0BUu6dKUNiHHhvZ7S49nwSZGRo60oj/jLTHDX
+         1ePIYPB0SebfpeAoFpFjbhfsRnQZlRkTsc1l7CN/MqTB/pQzyoSrdWwtsUPOtXYn7syd
+         7mEl7l4Mp9YZbYaJqH1/Xq7f/k9XWSuGSougEgonMrzYNSNF489myvz9bpz0LDiPltzx
+         fY0w==
+X-Gm-Message-State: AB4q+uHhBzCGyCZdpK3KoP1bzJ4trA+qCDE4e4dm2b2cKBGHWZ4uevt9
+	mYuu+HlKQmr8k+ZnhlI2v0c/gS3aHvYRQreosWSfoJMLTcGlaGeOZtpi1xE7cPno
+X-Gm-Gg: AZFdTZcGYmKse/ZS8L6hgtbvW902XJEW0yqb7F03tb8lCon+tsXx/i7OQQOe5s/jBnL
+	unf8wK5HhFI9SqYqt/wWO2dhhn5mrbDI/unzQ6zu5Az8MKXmVKI6HI4utxfQM59tKZyeTz9jUb9
+	jQJf/iObEEq/6CO0TVfXuXq1el9tngfp0NHe5fJppjXPuETts8tiTSfK/UIyhy96j9XYCxmC4Bo
+	dwlqvZaza/Xg79c1jIKuMxI2ZesdxMgwoDRT1HjUKNcJtO/edHedbVtvYoc2W0fnFoBdEBxBBkd
+	wwZhdvPxD+b4LE0dGqxwFbpoXIvTJgwc74pagpyc7ceNqSCLWa/fVZG/xZYAeF7oX0EFxcBllWX
+	WF06Nnn0oXtI28r6E10B+9petox3P+9ak5LQSidFP4Nuh4GiJkZfF1BPfvv55vnlchYfBunsLTt
+	c6jZHz45dgJVLKbfzR1+oUwTJDxdNadRxlpLHUw4/AHXQfBiC0su5azMuKSURR4YQAYJia2tQfH
+	KFoJnbWzItEEvBtEyZsrNr3qYC5KNiVFnCHmFjs3ghUQp49UbgN+THOTMT/s08h3UFK76dzMiT6
+	kSfFsYPsfgWlUCHBlAKAZjdpWuiqmoCmSbu4nM4OgW1DYvaMfDbRmiW5sP2+yHC5z8lIbGsd
+X-Received: by 2002:a17:90b:2ed0:b0:3b9:be4d:1113 with SMTP id 98e67ed59e1d1-3bbbb486bf5mr11098465a91.12.1798342350567;
+        Sat, 26 Dec 2026 19:32:30 -0800 (PST)
+Received: from aeron-host ([103.177.178.109])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm20220251a91.4.2026.12.26.19.32.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 19:32:30 -0800 (PST)
+From: Abhishek Agarwal <agab0323@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Juri Berlanda <juriberlanda@hotmail.com>,
+	Patrick Steinhardt <ps@pks.im>
+Subject: [PATCH v2 0/2] shell: custom command argv[0] and error message fixes
+Date: Sun, 27 Dec 2026 09:01:37 +0530
+Message-ID: <20261227033139.91818-1-agab0323@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221130808.787818-1-agab0323@gmail.com>
+References: <20261221130808.787818-1-agab0323@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,186 +97,95 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Daniel Clark <djbclark@gmail.com>
-Date: Sat, 26 Dec 2026 15:48:12 -0500
-X-Gm-Features: Aa3M54r7glJyG56E3ca50IkhyarESwVRFfdmDxwMb-yemeXl2FvQ7Gd7kTcy__I
-Message-ID: <CAL_n8HL9JnoJp4wAao5zns2gdg-VzQfGDw70SfSOixSv5ptZsw@mail.gmail.com>
-Subject: [BUG] git status (and other commands) SIGSEGV on macOS when the index
- file is truncated
-To: git@vger.kernel.org
-Content-Type: multipart/mixed; boundary="000000000000d2cf6e06638f8f63"
+Content-Transfer-Encoding: 8bit
 
---000000000000d2cf6e06638f8f63
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Since 2.48, "git shell -c" gives a custom command only its name as
+argv[0], and no longer the path "git-shell-commands/<name>". Juri
+reported that Gitea, run through a symlink in that directory, does
+not work anymore with Git 2.53 [1].
 
-Thank you for filling out a Git bug report!
-Please answer the following questions to help us understand your issue.
+1/2 is the fix from v1. 2/2 is new and comes from Junio's review [2].
 
-What did you do before the bug happened? (Steps to reproduce your issue)
+Changes since v1:
 
-Run the following in a shell (also attached as repro.sh). It builds a
-fresh repository with dummy files and then cuts the index file in half:
+ - 1/2: the variable that holds the path is called "cmdname" now, so
+   it no longer shadows the "cmd" of cmd_main(). The log message
+   mentions it, and says more clearly what the test does. Two style
+   fixes on the same lines: a blank line after the declaration, and
+   no space after the cast. The test is unchanged.
 
-git init repo && cd repo
-i=3D1
-while [ $i -le 300 ]; do
-echo content > "file-$(printf '%03d' $i).txt"
-i=3D$((i + 1))
-done
-git add .
-git -c user.name=3Drepro -c user.email=3Drepro@example.com commit -qm init
+ - 2/2 (new): if execv() of a custom command fails with anything but
+   ENOENT, die with that error, and not with "unrecognized command".
+   It also frees the path that was leaked on the way to that message.
 
-size=3D$(wc -c < .git/index | tr -d ' ')
-dd if=3D.git/index of=3Dtrunc bs=3D1 count=3D$((size / 2 + 7)) 2>/dev/null
-cp trunc .git/index
+2/2 differs from Junio's sketch in two ways. The message says "cannot
+exec '%s'", which is what run_command() prints for the same failure
+in the interactive mode. And it keeps "unrecognized command" for
+ENOENT instead of reporting the errno for every failure, because that
+is what somebody gets for trying a command that is not offered, and
+the old message looks more useful to me there. The interactive mode
+does the same. The price is that a dangling symlink or a script with a
+missing interpreter is still called unrecognized. If the errno message
+is preferred everywhere, that is a small change.
 
-git status
+I made it two patches so that the regression fix stands on its own.
 
-The truncated index keeps its original 12-byte header, so the header
-still claims the original number of entries, while the entry data stops
-in the middle of the list and the trailing checksum is gone.
+Like v1, this is based on v2.56.1. t9850 passes after each patch, also
+on top of v2.98.0 in a SANITIZE=leak build.
 
-The same crash happens with a real truncated index from a repository
-whose index was damaged by an interrupted write: git status,
-git status --short, git diff and git ls-files all crash.
+[1] https://lore.kernel.org/git/GVZP280MB117888E6E482D2BC9104E98ED8492@GVZP280MB1178.SWEP280.PROD.OUTLOOK.COM/
+[2] https://lore.kernel.org/git/xmqq8q1e63d0.fsf@gitster.g/
 
-What did you expect to happen? (Expected behavior)
+Abhishek Agarwal (2):
+  shell: give custom commands their full path as argv[0] again
+  shell: say why a custom command cannot be run
 
-git should notice that the index is corrupt and die with an error such
-as "fatal: index file corrupt" or "fatal: unknown index entry format",
-as it does for other kinds of index corruption, instead of crashing.
+ shell.c          |  9 +++++++--
+ t/t9850-shell.sh | 22 ++++++++++++++++++++++
+ 2 files changed, 29 insertions(+), 2 deletions(-)
 
-For comparison, "git fsck" checks the index checksum and reports the
-corruption cleanly on every platform tested:
+Range-diff against v1:
+1:  197203223d ! 1:  7e55bc237c shell: give custom commands their full path as argv[0] again
+    @@ Commit message
+         Put the full path back into user_argv[0]. Leave "prog" alone, so the
+         leak stays fixed.
+     
+    +    While at it, rename the variable that holds the path from "cmd" to
+    +    "cmdname", so that it no longer shadows the "cmd" that cmd_main()
+    +    already has.
+    +
+         The tests that run custom commands use scripts, which see their own
+         path as $0 whatever argv[0] is, so they did not notice. The new test
+    -    lets the shell binary print its argv[0] instead.
+    +    uses a symlink to $SHELL_PATH as the custom command instead, and lets
+    +    that print its argv[0].
+     
+         Reported-by: Juri Berlanda <juriberlanda@hotmail.com>
+    +    Helped-by: Junio C Hamano <gitster@pobox.com>
+     
+      ## shell.c ##
+     @@ shell.c: int cmd_main(int argc, const char **argv)
+    + 	count = split_cmdline(prog, &user_argv);
+      	if (count >= 0) {
+      		if (is_valid_cmd_name(user_argv[0])) {
+    - 			char *cmd = make_cmd(user_argv[0]);
+    -+			user_argv[0] = cmd;
+    - 			execv(cmd, (char *const *) user_argv);
+    +-			char *cmd = make_cmd(user_argv[0]);
+    +-			execv(cmd, (char *const *) user_argv);
+    ++			char *cmdname = make_cmd(user_argv[0]);
+    ++
+    ++			user_argv[0] = cmdname;
+    ++			execv(cmdname, (char *const *)user_argv);
+      		}
+      		free(prog);
+    + 		free(user_argv);
+     
+      ## t/t9850-shell.sh ##
+     @@ t/t9850-shell.sh: test_expect_success 'shell complains of overlong commands' '
+-:  ---------- > 2:  633b480f4c shell: say why a custom command cannot be run
 
-error: bad index file sha1 signature
-fatal: index file corrupt
+base-commit: 03b41523c576f26ad34085378717a0c1b287470f
+-- 
+2.56.1
 
-What happened instead? (Actual behavior)
-
-On macOS, git dies with SIGSEGV ("Segmentation fault: 11"):
-
-$ git status
-Segmentation fault: 11
-$ echo $?
-139
-
-On Linux x86_64 the same repro does not crash. There git happens to die
-with an error, for example:
-
-fatal: unknown index entry format 0x32300000
-
-The exact message depends on whatever bytes follow the mapping.
-
-Analysis
-
-The crash is in index reading, not in any later step. The macOS crash
-report and lldb both show:
-
-load_cache_entry_block + 140 (reads the entry flags with ldrb)
-do_read_index + 1216
-read_index_from + 136
-repo_read_index + 96
-cmd_status + 392
-
-Exception: EXC_BAD_ACCESS (SIGSEGV), KERN_INVALID_ADDRESS
-
-do_read_index() loads istate->cache_nr entries from the header without
-checking that each entry lies inside the mapped file (before the
-trailing hash). Once the reader runs past the end of the file, it keeps
-reading the zero-filled remainder of the last mapped page as empty
-entries. When it crosses into the next page, what happens depends on
-what is mapped there:
-
-- On macOS (Apple Silicon, 16 KiB pages) the page right after the
-index mapping is unreadable (protection "---"), so the read
-faults and git crashes.
-
-- On Linux x86_64 (4 KiB pages) the next mapping happened to be
-readable (locale data), so git reads unrelated bytes, eventually
-sees an invalid entry format and dies with an error.
-
-So the out-of-bounds read appears to be present on Linux too; Linux
-just does not always fault on it. A bounds check against the mapped
-size while loading entries would make git report the corruption
-reliably on every platform.
-
-A zeroed .git/AUTO_MERGE file was present in the original damaged
-worktree, but it is not needed to trigger the crash: the truncated
-index alone crashes, with or without AUTO_MERGE (valid, zeroed, or
-absent). With a healthy index, a zeroed AUTO_MERGE did not cause any
-crash in testing.
-
-Anything that reads the index can crash this way, for example
-git status, git diff, git ls-files, and git add.
-
-[System Info]
-git version:
-git version 2.56.1 (Homebrew)
-git version 2.54.0 (Apple Git-157)
-cpu: arm64
-sizeof-long: 8
-sizeof-size_t: 8
-shell-path: /bin/sh
-uname: Darwin 27.2.0 arm64
-compiler info: Apple clang version 21.0.0 (clang-2100.3.34.2) libc info: n/=
-a
-$SHELL (typically, interactive shell): /bin/zsh
-
-Also tested, no crash, error instead:
-git version 2.47.3 (Debian), Linux 6.12.94+ x86_64
-git version 2.52.0, 2.53.0, 2.54.0, 2.55.0, 2.56.1 and 2.98.0,
-built from source, Linux 6.12.94+ x86_64
-
-macOS version: macOS 27.2.1 (build 26B131), arm64
-
-[Enabled Hooks]
-not applicable
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-| Daniel Joseph Barnhart Clark =E2=8E=84 djbclark@gmail.com
-| Freedom Included: Effortless, Flexible Devices
-| dub.sh/gnupg =E2=8E=84 djbclark@ on following: gnu.org
-| fiefd.com =E2=8E=84 freedomincluded.org =E2=8E=84 github.com/frdminc
-| github.com/djbclark =E2=8E=84 https://maynardchess.club
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
---000000000000d2cf6e06638f8f63
-Content-Type: text/x-sh; charset="US-ASCII"; name="repro.sh"
-Content-Disposition: attachment; filename="repro.sh"
-Content-Transfer-Encoding: base64
-Content-ID: <f_my4w4i0q0>
-X-Attachment-Id: f_my4w4i0q0
-
-IyEvYmluL2Jhc2gKIyBNaW5pbWFsIHJlcHJvOiBnaXQgcmVhZHMgcGFzdCB0aGUgZW5kIG9mIGEg
-dHJ1bmNhdGVkIGluZGV4IGZpbGUuCiMgbWFjT1MgKEhvbWVicmV3IGdpdCAyLjU2LjEsIEFwcGxl
-IGdpdCAyLjU0LjApOiBTSUdTRUdWLgojIExpbnV4IChnaXQgMi40Ny4zIC4uIDIuOTguMCB0ZXN0
-ZWQpOiB1c3VhbGx5IGEgY2xlYW4gZXJyb3IgaW5zdGVhZCwgYmVjYXVzZQojIHRoZSBieXRlcyBh
-ZnRlciB0aGUgbWFwcGluZyBoYXBwZW4gdG8gYmUgcmVhZGFibGUgdGhlcmUuCnNldCAtdQpHSVQ9
-JHtHSVQ6LWdpdH0KVE1QPSQobWt0ZW1wIC1kICIke1RNUERJUjotL3RtcH0vZ2l0LXRydW5jLWlu
-ZGV4LlhYWFhYWCIpCnRyYXAgJ3JtIC1yZiAiJFRNUCInIEVYSVQKY2QgIiRUTVAiIHx8IGV4aXQg
-MQoKZWNobyAiZ2l0OiAkKCIkR0lUIiAtLXZlcnNpb24pIgplY2hvICJvczogICQodW5hbWUgLXNy
-bSkiCgoiJEdJVCIgaW5pdCAtcSByZXBvICYmIGNkIHJlcG8gfHwgZXhpdCAxCmk9MQp3aGlsZSBb
-ICRpIC1sZSAzMDAgXTsgZG8KICBlY2hvIGNvbnRlbnQgPiAiZmlsZS0kKHByaW50ZiAnJTAzZCcg
-JGkpLnR4dCIKICBpPSQoKGkgKyAxKSkKZG9uZQoiJEdJVCIgYWRkIC4KIiRHSVQiIC1jIHVzZXIu
-bmFtZT1yZXBybyAtYyB1c2VyLmVtYWlsPXJlcHJvQGV4YW1wbGUuY29tIGNvbW1pdCAtcW0gaW5p
-dAoiJEdJVCIgc3RhdHVzIC0tc2hvcnQgPi9kZXYvbnVsbCAmJiBlY2hvICJiYXNlbGluZSBzdGF0
-dXM6IG9rIgoKIyBUcnVuY2F0ZSB0aGUgaW5kZXggaW4gdGhlIG1pZGRsZSBvZiB0aGUgZW50cnkg
-bGlzdC4gVGhlIDEyLWJ5dGUgaGVhZGVyCiMgc3RpbGwgY2xhaW1zIHRoZSBvcmlnaW5hbCBudW1i
-ZXIgb2YgZW50cmllcywgYW5kIHRoZSB0cmFpbGluZyBjaGVja3N1bQojIGlzIGdvbmUsIHNvIHRo
-ZSBmaWxlIGlzIHBsYWlubHkgY29ycnVwdC4Kc2l6ZT0kKHdjIC1jIDwgLmdpdC9pbmRleCB8IHRy
-IC1kICcgJykKa2VlcD0kKChzaXplIC8gMiArIDcpKQpkZCBpZj0uZ2l0L2luZGV4IG9mPSIkVE1Q
-L3RydW5jIiBicz0xIGNvdW50PSIka2VlcCIgMj4vZGV2L251bGwKY3AgIiRUTVAvdHJ1bmMiIC5n
-aXQvaW5kZXgKZWNobyAiaW5kZXggdHJ1bmNhdGVkIGZyb20gJHNpemUgdG8gJGtlZXAgYnl0ZXMi
-CgoiJEdJVCIgc3RhdHVzID4iJFRNUC9vdXQiIDI+IiRUTVAvZXJyIgpyYz0kPwplY2hvICJnaXQg
-c3RhdHVzIGV4aXQgY29kZTogJHJjIgpbIC1zICIkVE1QL2VyciIgXSAmJiB7IGVjaG8gInN0ZGVy
-cjoiOyBzZWQgJ3MvXi8gIC8nICIkVE1QL2VyciI7IH0KaWYgWyAkcmMgLWVxIDEzOSBdOyB0aGVu
-CiAgZWNobyAiUkVTVUxUOiBjcmFzaGVkIHdpdGggU0lHU0VHViAoYnVnKSIKZWxpZiBbICRyYyAt
-ZXEgMTI4IF07IHRoZW4KICBlY2hvICJSRVNVTFQ6IGRpZWQgd2l0aCBhbiBlcnJvciAobm8gY3Jh
-c2gpIgplbHNlCiAgZWNobyAiUkVTVUxUOiBleGl0ICRyYyIKZmkKCiMgRm9yIGNvbXBhcmlzb246
-ICdnaXQgZnNjaycgdmVyaWZpZXMgdGhlIGluZGV4IGNoZWNrc3VtIGFuZCByZXBvcnRzIHRoZQoj
-IGNvcnJ1cHRpb24gY2xlYW5seSBvbiBldmVyeSBwbGF0Zm9ybSB0ZXN0ZWQuCiIkR0lUIiBmc2Nr
-ID4iJFRNUC9vdXQiIDI+IiRUTVAvZXJyIgplY2hvICJnaXQgZnNjayBleGl0IGNvZGU6ICQ/ICgk
-KGhlYWQgLW4xICIkVE1QL2VyciIpKSIKZXhpdCAwCg==
---000000000000d2cf6e06638f8f63--
