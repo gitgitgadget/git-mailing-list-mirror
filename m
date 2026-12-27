@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373697;
-	b=lLjfkWJYh/TzRt6cgcxGdPpnVK4sY72zPXkpS2boeBd2d8uNEXPTp5X5Ux598PBfOVxr
-	 S527kbAbEYWrsudyGvZC6DqJT3wnWnSYO/73/r5POrV+/vnOuf+HqECsO1cFdPXp4olUr
-	 RvPkoNJb/U18gyZTA6pZ//dnL/9cpXnZs/sbMnzcRFwTXi2nzn/CY78aDjil884qnLqAa
-	 ZzglX2EZ+7rkNhE+RT3icj+BF44CcSLSD+QNIMjxPuoODmN4uXgIXeHQbodTBkfMsQB20
-	 Hl2J4fNxzi0wugPkH64+ZygTWi9h/xeYSWPvTkmQS4bqt3AIIEdN6Pmx4x9fRFUQghg==
+	t=1798373699;
+	b=o7O04cOdjKxJ8zdpX/5oDbx1dNAt614UX8Sq6TjMiLGpQBex6R16eWE2RoF6//PkB1xw
+	 dM7bjNLFlsg/qq/Uup7G5aKGefBPSqcElTd7mO7+xtlFecTw0gp38BRtE4NAbNvOQFrHc
+	 s0TyPlmo+13V+XLla7fk61zllyFX/9V91Uoh4SaYZf1AaVFoedMw3sc5XP36EqZ9nm4C5
+	 QchZPmjmVD4qFMDAJbl+uPGi+00x4ib1Y7fsZndpcFEC8mPSSqnxJ8LTEnjrQJ5Ovlr4s
+	 Az+D6pLpkFlyrIFQsiS6ok2gOhw3/xOVCC/rR+QLD3Pkizi//C/PvUxuAE6FYAjieKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=j4IzJT05URCkUZXD6oN1mfsRAAS3rZ/IUF4KNOwm5SI=;
-	b=z4aP0D2PMwj6KbIrll33Gb1XmlJG7FkRxCi+2HlJE3BgIMIpmeVReZ88TrM60FM1N3BK
-	 hI/EVA3Ni/ZLIx5c8XMZKLdYPl3QokBzvWCdkLL+nr7Vo++dVrajdBAfJZR0/QbvA88P+
-	 YkLcFXDAE4fO4KZbxwn8R2B1siLSGJBt/S/PRO+sqAmNYwfeGSrq420PPeknkatA8RYLQ
-	 dwm/pJWicjL6Lg90xcZHwUJ7+bDL7kEtp9S/TU4tgw0E2GKsd9HzOHNPg9YpMmX46ZGX+
-	 ZJGtm2QS/8asA4zbocrB8NRtrhjt5jI0wDBv7rbQ0vKiJpWCSkiAoJOxNjNr0R4IJGw==
+	bh=ucl15oQKVBMvcFJlvIKC1pNAbPrDfXMF53JPNc35I2U=;
+	b=LpEQ8xWD0AU6BKJsuDu/glP84l9TtnJmXxqT9MSCQlENcdmTf1quRXIt+Ca56oTFZgIj
+	 rL4OToKvrb2B5f2zXtkvjXTb74kTbfssnGKkJnnZARXxGVeQ7qXtwDgmuemTrnD8FD63R
+	 tqbIvgkkjJdF9hoVdotLF7TFGM7e4NbtveuG3NOKEuryFioPY86vgeLuo2qyXzmEU26cb
+	 SSnbYpwsC1x3/6EGvuwJovXxki6nmykmjlgTWE9jfMoi/DIHIeW6Gs3DPEo6ZN+CG5K2b
+	 dTA9ZiP6p/k+MYj0FF/GxO8KfqUlbwthvMJdABUQiL3yGwgeVjZaS/TzOurxNT8hljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnEQZK1b;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0UlhrDz+;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA7F606A322
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:14:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA7F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42810606A32E
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 12:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42810606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnEQZK1b
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f154008758so1591446f8f.0
-        for <git@vger.kernel.org>; Sun, 27 Dec 2026 04:14:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0UlhrDz+
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff4679153so3819887f8f.2
+        for <git@vger.kernel.org>; Sun, 27 Dec 2026 04:14:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798373696; x=1798978496; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798373698; x=1798978498; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j4IzJT05URCkUZXD6oN1mfsRAAS3rZ/IUF4KNOwm5SI=;
-        b=jnEQZK1bhGb4SyfcHnzzIwmdDs8ylck0WMxdFkfnAVq+8iPHG3nWGQrRB0nQNVz315
-         Upcw626Ds51gjcfGGMd4QBdz+OfgNFvQVhqyjlvfp97zeg/pPLLfI2Bi0+v8gaDxPNrL
-         dRGZGTvxTU4HTZeXxMzvJattKEFFE8kdtwqrws+MF3FMACUTNw6F5retynK+HT+isgEG
-         tGOz3yBBKrxOEcMwia96HwSBLebCl3EQ3YFH9FvMrunmJyywFO+iwIUtMBkbqbuucyjA
-         xEO+D7FmQ+po44v9qqYdi0acMCcOvZN85aoAqfnwVYGue34+B0xhgAy9YYFJSJ3w56/F
-         gYCw==
+        bh=ucl15oQKVBMvcFJlvIKC1pNAbPrDfXMF53JPNc35I2U=;
+        b=0UlhrDz+lUZqzi+6l11o+duGyeVjv1wx1b89wJoqqdsosMCkWrGMNRfuG42PAihbIY
+         GSYmkXVd4AcBPSxIPBDm2X6GsfyJ6IjlBoR1FI29RYPoLaXsnMj1SX8uLT9MDwaV6xTi
+         I7QOv6G7LD358QIey/Gw5jck0aV/EfzSzksY/QdvQGI+j61XzyYrcGMQMd3y1Q6Rrcbq
+         u6Y3fobmqQWw43rz+4oENGKmEX4TwYp8Wi1GpaCspZKC6Hd4UsLDNVXkURN+6HXzoLD8
+         5XYiQtA6nKmYPQ/0VcM63XmvakXXqQ4cnUL4cpK8BK5HFuTVrBeYAGZVd1OLz9mp4SvT
+         lLOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798373696; x=1798978496;
+        d=1e100.net; s=20260707; t=1798373698; x=1798978498;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j4IzJT05URCkUZXD6oN1mfsRAAS3rZ/IUF4KNOwm5SI=;
-        b=Z4DDWnp1DF9rznMjpbgpgzxtFcDoOWrcxUyQKLwsoIOf3MUgzRlwlAGvAJkpZwlIvO
-         uiAtHS4Gzh8eipaogSjkFPwwvdWVFyxLqCbk8SQqxNeNyb0Yb9i3K3Kqk5ry/NZO2DCT
-         hXy3b4gAW2BmfJL08HNcjDgLXZBTTPk4+r0qgbiMB3BZW5GY6OuzKAtqNL87tPEh+M84
-         7W+u126n2hVm9DiOEExrDChXYhHmKvQ1syDeDi1cK40wBfw5XfgfsZIvLRwcbNZsSS/w
-         iQeKxzCEH/JN0J7YOU7xm4fam491cX3zPc/T5NdOK/tQ8cYrPQ3kT/3DRuJchQBMW1iu
-         uAeg==
-X-Gm-Message-State: AB4q+uGKSrBrR0lk6/umES1RPQWaecPSpwzSftbf0dmB2tunKIpTj2cE
-	Sw2wkvaC+yxuAi7mSdSP5+cx2DH/mJuA8NsfUJVkiJtfcJoiSNv0UNC2vjomyA==
-X-Gm-Gg: AZFdTZdfu/I8OCV+lKAgFN1HzhvuzRDZGhzkqqb5bN5EizNwpTSjkMTsHQ0FqsPxe9p
-	1D4AMcoidJ3kBim/vR3zlcJ+QFPa3tAukkbIRwFZ3kSdcB9VucPdoXA/PsyU/FrbI9okGVsrypY
-	04lO6iIFk2mqRQQpG9RJKLFF4ggVSBJVyhhQ+8SNrj9VBOqtPDof5juYEpehO6Xk3Ud2mGL96jG
-	IxR+u60+ie3h3xfOUJLQxX68lQfrkzXPHdHbWpMgSYISL37/jlrqfajXanEYwNJiHVzMVVith1p
-	p3q5P/KYPGdsfdDFqRQ8DaRZP5vhlGwvZVrUYQQzeB/rbYCDRHyKo4ycmtXQ8kFRISEs1f3wAW1
-	8vPmka2nL144rAN98DTg1HvhCjTCDPFoveZl3Lp+UH4MrkgbTBgU9nU9tiapcFK/WKDP8Ggl4Kh
-	Nj7zhh+Y0CA2z2ZF0ywQ4TanLmL8Y0sVhXJSmJyHN2024wsYFh6klWG2/+Wolu/tHl1sx9qrOBY
-	c1z/PsOcE8Tx6EytDS7NQCaRHisSMDxQL7flSRa1HMD9NNuomTd0h9/tNod2IVYqpN8TX8wXcfd
-	VOHMHYohyqf8bc7jCm7Yl1tIpXAYxRyUqrgRV7MaOv2CTTgrJPpe8hZSHQi/H2pXIm1LNJA=
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr265832095e9.22.1798373695857;
-        Sun, 27 Dec 2026 04:14:55 -0800 (PST)
+        bh=ucl15oQKVBMvcFJlvIKC1pNAbPrDfXMF53JPNc35I2U=;
+        b=Je/aVIhaLw2aqfTQyw+v6TlzhLldQQ4fr0EF9exEyYJ0S0CZpyKqLO+gffPwRMfxQK
+         NcY0/aJi7YK51z9TAybvPjTmQWgpsn4ndB4PeSPq2mDw3bwxMqe43AKe5UTZMGipobts
+         vnnTllEkOnLlYq+RE6OsDFbJAD/vr3nNhLdmK035WsfbBx5mpLXMpnoIOj2AEBEJ/P+S
+         I1OL/eNr50hwmX1utVYleayKVmv3/SSozwW5zY+noj4xOGhT0fGtch5mBOPnZkcr6SEB
+         GXZP5Q2fnrPT8yRmLyH1ne08rySJyxp6tSBFXupcCQmd0mrByCH0USIFD3cyE4UkhUCa
+         zRFA==
+X-Gm-Message-State: AB4q+uGHZYFs4/B1f3iU7Huhe0uDmQeYBh7Dg0aifg6qwS6tz4A0c/5l
+	KY4kqnAkJlJrAAZx0UeDo7RHKesch7+yvFXAiuIYS48ytliyua4pefqUxYBO1Q==
+X-Gm-Gg: AZFdTZdTxMxL1om2sWUbnl9xIadgBiumDAV/qRKRd1tX3pj0ZdD7n1SvbqdIE+1maBw
+	7ZF7eFM3fOcJXlQaE5WeWXre856EguKucEsbtAf9pCbvbqaOxNSQ0kIpfY7bFYjWWq23Ya7UAkL
+	IVLnA9rR0pls31OSgPOLWn5IByjcj9g1r3tldleWPpNvWlJVDcgTaT8UxsXrrsta9V+tCE5V0tM
+	9LWQ+itER/WQsWEmDQg2wAtl1oSEolTlvaJzcbetbkCmZmDAd3hbB0QQj/0foD2KQtbD8WaY2VF
+	26lbkJtQdUCuf8RNnNRp6Cv2vpwnoI5wv0nfwXzLd8Pvmxcg0GpW9X4g4StMogIquu9jacatRfR
+	5wgqtcrF1kjvdsEKHhA9m/QGfSZ9W/MwUGv1rOwWmFTTcxQGNCDwHMmVS/tKTmVCN3svJQnFLfe
+	L/kPDkRvgclX8Q/QzjzL34UwoKSCmi4kMKeWXFHS0iHRWH+do/VU4u2qEZYbWfU/EQ+p3Emn2x4
+	OaxC+KxvFdREprdiDugTpR5LR+cuOUeqKzukpZYMvX4g61hgsxQEC4/3Q2zxhMKbSqEM2K3UMeI
+	Q4fWEHPfXh5zzDJxLM7d6Rr7TaIf7Eh5/NjDYQEE6Q4Z2+xGxJqCtcrnYu4yfvfRa5zUqkRDlvj
+	/QbDoKZPVpFcogD6/
+X-Received: by 2002:a05:6000:2301:b0:4f1:4e90:4d24 with SMTP id ffacd0b85a97d-4f14e904db0mr15400375f8f.37.1798373697553;
+        Sun, 27 Dec 2026 04:14:57 -0800 (PST)
 Received: from ubuntu26lts1.example.com ([146.70.182.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm35066770f8f.13.2026.12.27.04.14.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm35066770f8f.13.2026.12.27.04.14.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:14:53 -0800 (PST)
+        Sun, 27 Dec 2026 04:14:56 -0800 (PST)
 From: Elia Pinto <gitter.spiros@gmail.com>
 To: git@vger.kernel.org
 Cc: Elia Pinto <gitter.spiros@gmail.com>,
-	Jeff King <peff@peff.net>,
-	Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v3 3/5] meson: retry open(2) on EINTR on macOS
-Date: Sun, 27 Dec 2026 13:14:42 +0100
-Message-ID: <a9e5cd648101fcb7e5fb8a1890efa23fbc207c30.1798373497.git.gitter.spiros@gmail.com>
+	Alex Riesen <raa.lkml@gmail.com>,
+	Brad Smith <brad@comstyle.com>,
+	Patrick Steinhardt <ps@pks.im>,
+	Junio C Hamano <gitster@pobox.com>
+Subject: [PATCH v3 4/5] meson: define DIR_HAS_BSD_GROUP_SEMANTICS on FreeBSD and OpenBSD
+Date: Sun, 27 Dec 2026 13:14:43 +0100
+Message-ID: <415716014c9619a33086b056ba30c3a3da780577.1798373497.git.gitter.spiros@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798373497.git.gitter.spiros@gmail.com>
 References: <cover.1796971361.git.gitter.spiros@gmail.com> <cover.1798373497.git.gitter.spiros@gmail.com>
@@ -100,35 +102,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On macOS, open() can fail with EINTR when the timer of the progress
-meter interrupts it, and checkout then fails at random. Git retries in
-that case since bbabaad298 (config.mak.uname: enable
-OPEN_RETURNS_EINTR for macOS Big Sur, 2021-03-01), but meson never
-defines OPEN_RETURNS_EINTR, so Git built with meson on macOS has the
-problem again.
+On FreeBSD and OpenBSD, a new directory already inherits the group of
+its parent, and an unprivileged user cannot set the setgid bit on it.
+Git handles this with DIR_HAS_BSD_GROUP_SEMANTICS, set for FreeBSD by
+81a24b52c1 (Do not use GUID on dir in git init --shared=all on
+FreeBSD, 2008-03-05) and for OpenBSD by d584219107 (config.mak.uname:
+update settings for OpenBSD, 2025-06-01). Meson never defines it, so
+"git init --shared" fails on these systems, and so does t1301.
 
-Define it on macOS. The retry costs nothing when open() does not fail,
-and compat/open.c is already built, so nothing else is needed.
-
-This is not tested on macOS.
+This is not tested on a BSD.
 
 Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
 ---
- meson.build | 1 +
- 1 file changed, 1 insertion(+)
+ meson.build | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/meson.build b/meson.build
-index f0bc077839..d0457979d0 100644
+index d0457979d0..e7b076c5cd 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1300,6 +1300,7 @@ if host_machine.system() == 'darwin'
-   compat_sources += 'compat/precompose_utf8.c'
-   libgit_c_args += '-DPRECOMPOSE_UNICODE'
-   libgit_c_args += '-DPROTECT_HFS_DEFAULT'
-+  libgit_c_args += '-DOPEN_RETURNS_EINTR'
+@@ -1303,6 +1303,12 @@ if host_machine.system() == 'darwin'
+   libgit_c_args += '-DOPEN_RETURNS_EINTR'
  endif
  
++# New directories inherit the group of their parent directory, and the
++# setgid bit cannot be set on them by unprivileged users.
++if host_machine.system() in ['freebsd', 'openbsd']
++  libgit_c_args += '-DDIR_HAS_BSD_GROUP_SEMANTICS'
++endif
++
  # Configure general compatibility wrappers.
+ if host_machine.system() == 'cygwin'
+   compat_sources += [
 -- 
 2.53.0
 
