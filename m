@@ -1,87 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798399836;
-	b=mauMEo+JNBNqvUPammwWg1N7UcK847mLg5x6s8ZchaH76futI/nAwdxnlzHsJpkh5mp1
-	 iWoRCz8+o5Zd4OwuAvj75ap0fffQYw6v21a8ndXoD/5cdp1CN06VH0GDKie0uyBhbWAAq
-	 OsTQAsaJjZzK05HYCVYvZdLra9zrCd+5+dZ6ty+P37he/tZnrmggWPuUl1PPQYDC5F4+I
-	 r/totzoGbHUBuen4L3DWF2bSmSHL+IhNPYaakdM4jHyORUSnzaGbzrcoQpjdJRzfgiJ29
-	 3WLcUwtbcQO/lgX1+nqNAwDcqSRACuk5+IpcgvuCdUZIqxaAoASdiqeQJXLpBLtD/Mg==
+	t=1798407684;
+	b=y1bE6KwfFVaSMczG8fo+/dLVdaI8+XpoDygutQXWwbwyIG1N0OptPIiJ1bVB4eExgQfn
+	 N9Eou7IZc4IkoH3BsLarJpye28G5A15+LZzPHHyeSxTP26rhAa7HFwT7859MBL55IV3h0
+	 oVojtwR/qw8yAMmLAdvUPamzOkoo5uQavdaXfmZO7BGdzQg9h4nqWjyPOSlWwXD+K/BPo
+	 Yv+s4NrtZkbJ81eIq29HS6dQdv9t7ssSRQ+ttPRhIEPhrie14o45Q88TsvmBXiTwx8hd6
+	 itGcor6pJVzAz1nSchBL2O67EZJbuNnZTd0m8knt6hsByxnidqKIHeA54QeV+50cOkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RB1Qs4sDIaEAhvgs4KDsWHmu/AFr0UFiFdPXZS9ztNw=;
-	b=d412V1Dh/kTc/46gt4i9vjcFnGcoW9hzQSTO3jv+tIhvKx7teGXXOigM/M0ROvNaGc19
-	 /cVUjmt42oEOOielvAyO54r4UpxPf6KxlrXQlLhA4htW4vZkbVOvOD5b9aBoMji/L5QXK
-	 UCRIGnxEO1qvkHYl88GwMUCnIxg2C/ESvkie+dRQtmV66oqHy3X72Mnngt4c2EpG5oFJl
-	 QVxW/QjPl4lXcp/cU7dWWmfci7tMUgGi3FX8u4XhHhyLDT2s/YvX+ZP8lwOKD9Dj/Fxj3
-	 VKg0kgLLJ11mqjPA9xTLB83qrrfV8W6Fd/uwP7VwB/lD1H+so/C4odNtUlAfK9cCEMQ==
+	bh=RL8qKtEwZ5KIN/3pc52Wvdyi7DdO4aRKMMzEd93NJTM=;
+	b=MNB4XD2C3OT+ZQ2TuGxfcVuNzZo/Lc1gEM/P0uLJdxt82CIJBGQjWfy2O67Dx1qATL6J
+	 a/11TbYzeEdNlsGt2tt1Jz/uPhSjyMzmzr8JOHGeb5ZIDwZJvRI3Y2iZVBAR563fcbrw1
+	 pw8a8OSbdAFIQQT5g8DJGFOlfGG2MmxzN2SCiRhdakHnhXtXqmN3KnYr/9ppyclErO+Rv
+	 ZTx5tbhef+Ekw+DMb+X9osKnCBJnP4KveVJFVPgaXPPQXdTA9p+xgU1e+8+eu/ZWB9gY7
+	 TN6/8wLixMzpkgHrB7xO6TXatFjMh7R7DeTnxa00+T34cW+zYtFD9eQSs8jZq3stbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGd9Xzlp;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztrPugLg;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAC4606A31A
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 19:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BAC4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFD4606A31F
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 21:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEFD4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGd9Xzlp
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef23c94113so3013334f8f.1
-        for <git@vger.kernel.org>; Sun, 27 Dec 2026 11:30:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztrPugLg
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f151f8c807so2177570f8f.3
+        for <git@vger.kernel.org>; Sun, 27 Dec 2026 13:41:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798399835; x=1799004635; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RB1Qs4sDIaEAhvgs4KDsWHmu/AFr0UFiFdPXZS9ztNw=;
-        b=sGd9Xzlp0gWBnjBkURvIbgjpyiFrabRl6zbBfaJrUU29hD6BagU4rox/jbzunibIpw
-         kZl77gHrFm0BG07H6WrGHXFibrBY1uYSgwz+zvCqU69BY77tXaYMt/GUHfuVp8aEzr/P
-         BnLkqJQJGd/2Xl4YSeo68Sx36RMSgfA3P8k8gKdSWIWGqbRY9paOkxuVuqpI9AnB8FMm
-         DZmXnqLLeYBl/gOLCNOYkUzis0khV8p0Qa3zKzL2kOO8+kcZU12YX//rdaYmj+bccQKI
-         Lb8lviKAER5bpf9WzK0hxjcwbeN2Eok/YI6N8+MDyFSZAJNkyxMx1LDe6dU909ZO2sel
-         IRPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798399835; x=1799004635;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798407682; x=1799012482; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RB1Qs4sDIaEAhvgs4KDsWHmu/AFr0UFiFdPXZS9ztNw=;
-        b=quaf5FhvlnIV99+DqbRZVGwe2oTLXGLdDb7LVZB/f1VPGGhu1g6ZvXPpa9IeiMhcv8
-         DEuyw6S91sGXhJA5UqzjfXFogEPBy+4AhimGG3CXCrwHrEa8hu3iX6OnRxZtVZ+GYfr6
-         Y+5Uw6Zd9Y1WxZLvYNghagCn0OVMjhwNLk50FN1bd/jZGZ/PuWmmKkuasIYU0QBfb+Js
-         /T4n0KeWvYoPBKP1SHgoPS0mLTGcqIqJXFdUeOT139GdN900eay1W7nkOOu+jVe3fUQQ
-         0qnODfizvmF99VXjRqTEPB7862pXi2QTSEj9e+JLj6zLLpK9mwovhnP1WqX4c86tRd9W
-         auUg==
-X-Forwarded-Encrypted: i=1; AL+hErGeKKZNvOW/zLCNvE9MGQgaC18d56D2IQ71drOubTUWTeWtErEHyEGEBmjcEtN1mJqCIuM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEL8I1G3M17FpUKf0RbMFJxXUoHILrW8hVU18tlN7QCeribmg63
-	MciCyh/RVeqk7xLuTo7xw16UOlHwwRtyXhR/5inLMin3VK0+et+/Xblq
-X-Gm-Gg: AZFdTZde0e9YqbxoKjtJgPkjWIyX/5yexxWXZZnpBbmo1WlbLcjlUTdy7z8CNM3pUz4
-	grws5JFJOqg08feVxBwmON4AFcMNPakLpi0+DBYfEUNzg3fIijQ1eT5CuCLnf5igs1a1WAdf5Ms
-	ECUgxTxhGJ+bU3pStyen2LJEBjjol8BEIDy4p962VFWQNxFo1EMHPcLIXJDdbobmgPA7Jm1yN4m
-	nH0CMFPlWzlRo+RkRtCKtc0wrDKuB1hBy+SdnE8U/e8/GFegEcCjLhcVEXQlJuyTYNJPcPlmI+R
-	WLwOAwvPnihZmB5rH77UBCHNUOKNx5RzfNJdLsMKIO6KIbdm+Oen/32uZDePXr9730Iqm6Y6Azw
-	vvByvfwI0kYR//jFMtnb1P/3BjJZLaP7BYuQRTSbX2g6HoVdKJ6jzPmOP00GQwpFsnPcUX+UsAt
-	ZAGH1U3/xHXvvE5hh9uZUgMAYkMF31WXEcfbmW9Q4DDCazdQuboE5hQx/9k0yEyPVA7aAVziSBP
-	ojkPb8T4XCFSGm62fwz/d1AJVA55LnrJafTe+AvV91SMI2Nj8yC5ypts2j7v+ABCC4dlxgPP33h
-	KySIfA83g3iqF2+x+AJGzyRpT/DH61O3ENaRSNp0gbi+3Cqt0AI7CuP7W2Pr4LY=
-X-Received: by 2002:a05:6000:2b85:b0:4e8:8dcf:f279 with SMTP id ffacd0b85a97d-4eff7c2258dmr18713863f8f.22.1798399834540;
-        Sun, 27 Dec 2026 11:30:34 -0800 (PST)
-Received: from [192.168.40.98] ([149.13.196.140])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm32436109f8f.18.2026.12.27.11.30.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 11:30:33 -0800 (PST)
-Message-ID: <dff58c24-7c86-4c81-a15a-4265007dc410@gmail.com>
-Date: Sun, 27 Dec 2026 19:30:31 +0000
+        bh=RL8qKtEwZ5KIN/3pc52Wvdyi7DdO4aRKMMzEd93NJTM=;
+        b=ztrPugLgMUT28Mf7mzVbCgzlTHOXhyIRV5tvsvmn4xqyVABaovBKdxUYaSOrQEvvcL
+         NjR9Ex09c4XFpJytbxZjIZfFfRG2Iftb2nCpS/GmEUpcThWB8/1ihsxtKvQCALdJfFUe
+         k/2cggXnYDUFcchRv228qR7xeiGJTbSMD6dqerHsGJjTh2RuMUQSAW4Ci/fYxLorQLhf
+         A1cJBLm2e1ditxaao2AooaiSG7Y4BBC/pIdYXKvK2C9DR+Gft9Ke9cmhHLXYV7Wwxw9I
+         jlJuu5kiYX2dzyttQ6nAozjzLg+dHmez87aUIPdjS2KN8LPWFuf1QPXocEOf7H+kUAzj
+         4TKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798407682; x=1799012482;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RL8qKtEwZ5KIN/3pc52Wvdyi7DdO4aRKMMzEd93NJTM=;
+        b=2c+EA49InI/rWHlY5ye6zo/38GFo0150RMny5f/BVclfxooFYNRwCjGHIMMbRM7qcw
+         dBLxa2V6RuetQz4nFLszHJTmfEBs0WjuQEyr9uQPAV6CGaQRRuepNnCU2gEIQzlClXmj
+         +YEB+td5sX9FHy2w0dZsWCpio7gJuiQFI83XqtJrajm65NTJ37uHAix4vS9tRA6ghMhz
+         obF4VBA/Z+VevNF+thmHJ4Mi9VzqP1Jw6yauoEbLARqEYb7zFdB7L4a4XmV1B3b5qs6W
+         4+mGpA7d2JD2Jn5g1AMPx9IirI8mZg/wXtiQSfOA6JN6lcoJ2iEQP6k2smIwoEvldSs/
+         9Lsw==
+X-Gm-Message-State: AB4q+uHbwFLVtA4jwrAv8PKEXI8HszKAfd2h4dCWAta9nip4lEppEgUe
+	ysYlzFzMxWKZTWLK/UhEdO/I7OBqnTQnZsNO2OAG1gjuX/SxxYh0Eeb97E0INg==
+X-Gm-Gg: AZFdTZdflyuZo5SZl+3HI4p8A8YUAwroAyPINQZ+BsygwwC89g9fg31ro48Z84cCaDz
+	lDPbYj7AG9gDawbPU4qOvbifDF2timnUzf03U6W+SKTC8lgWwxpENj2NSBAkBOkbH5ofElYrSAy
+	KpluXU7mCeLGo5RsNtJAJN8gTA00f+efIqP5a8ddErNTviFvin9vpLxZu/VpsdU29rbR5iFyRSW
+	Onqceftm87M3ZIAwFuAYCOI0Z+Qzl489gZ/xvtK8F3dob7npiF9wgiIkmlhFjCp65c0fiodnayY
+	uH1vhl9zfwzCa8ytFjBGJIzyrOzJDjcCcPDEJr1SxwYFFNtW+KraWWG36X+rSFoSN3n9uvEyHCb
+	DVhZQpLjvEr+J4IiZHJ95TjGYzzHR+p7/rqu/okod4wroLmBMu9JlLuGTIY2h5YjUuNJSgbYDo1
+	9WruTljb+yCcYFGSyVw8eT4KMB8LtlF+u03qhMSH7CBLuaQdte+bVQwpF08f33M8u402Ob9j1Y+
+	xBw9Qj2FM1xEaIbUhocxiVDD5xeXldLjsOGxxRddOHOqFiASgvb3smXAhJaZwZnzDO5aDJWldDl
+	91IoROkgzIK7qUlws/nYNtfkfzq2k6XO1Irih9wHmg77EAKHgdJlvKvy
+X-Received: by 2002:a05:600c:6387:b0:4bd:ca55:718c with SMTP id 5b1f17b1804b1-4bdcf8b637bmr267377015e9.25.1798407681739;
+        Sun, 27 Dec 2026 13:41:21 -0800 (PST)
+Received: from u.ad.analog.com ([213.122.29.133])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm661386955e9.5.2026.12.27.13.41.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 13:41:21 -0800 (PST)
+From: Andy Koppe <andy.koppe@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Jeff King <peff@peff.net>,
+	=?UTF-8?q?Ren=C3=A9=20Scharfe?= <l.s.r@web.de>
+Subject: [PATCH v2] pretty: add %(body:trailers=<bool>)
+Date: Sun, 27 Dec 2026 21:41:00 +0000
+Message-ID: <3eb6dcb78653dfc02509b47c5eef20d892fa1bd2.1798406988.git.andy.koppe@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <4e6e2c256ef7d13dfc31cf0235f6163cc1509fca.1795153464.git.andy.koppe@gmail.com>
+References: <4e6e2c256ef7d13dfc31cf0235f6163cc1509fca.1795153464.git.andy.koppe@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,95 +97,301 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Phillip Wood <phillip.wood123@gmail.com>
-Reply-To: phillip.wood@dunelm.org.uk
-Subject: Re: [PATCH v2 2/7] status: say when the push branch was rebased
- cleanly
-To: Harald Nordgren <haraldnordgren@gmail.com>,
- Phillip Wood <phillip.wood@dunelm.org.uk>
-Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
- git@vger.kernel.org, Aniket Gupta <aniketgupta3001@gmail.com>,
- Junio C Hamano <gitster@pobox.com>
-References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
- <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com>
- <71fe3b4b4c56fb1ccffd18a9380a40a7f846b339.1797980313.git.gitgitgadget@gmail.com>
- <fbb0ee4b-04a3-42b5-b9f0-1206c0b6f8be@gmail.com>
- <20261227161115.24235-1-haraldnordgren@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261227161115.24235-1-haraldnordgren@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 27/12/2026 16:11, Harald Nordgren wrote:
->> This seems to be based on cherry-pick detection which means that we'll
->> report that a branch has been cleanly rebased even if the commits have
->> been reworded or re-ordered. I'm not sure what the practical benefit of
->> this change is. When I run "git status", what I want to know is whether
->> there are remote changes that I could incorporate into the local branch,
->> or local changes that I could push. If there are changes that could be
->> pushed then I want to know whether I should use "--force-with-lease" and
->> if so, what parameters to use with that option. Knowing whether a branch
->> was cleanly rebased or not does not change any of that.
-> 
-> The clean rebase is how status tells that the push branch has nothing
-> to incorporate, so that it can suggest the force push.
+While pretty formatting has the "%(trailers)" placeholder for extracting
+the trailer block, it does not have a complementary placeholder for
+extracting the message body without trailers. That can be useful for:
 
-Right, but we should also be suggesting a force push when the local 
-branch has been rewriten, or there were conflicts when rebasing, so I 
-don't think tying the advice to a clean rebase is a good idea.
+- Hiding trailers in a compact log format.
+- Reflowing the body with "%w" without affecting the trailers.
+- Coloring the trailers separately from the rest of the body.
+- Getting the body without trailers in scripts and UIs without having
+  to post-process "%b".
 
-> But good point
-> about reworded commits. When somebody else rewords the pushed commits
-> and I rebase my old copies, status reports a clean rebase as well, and
-> the suggested force push throws the new messages away.
+Add a "%(body)" placeholder that is equivalent to "%b", with a boolean
+"trailers" option. With "trailers=no", the trailer block as found by
+"%(trailers)" is omitted.
 
-If we wanted to detect a clean rebase, I think we could use range-diff, 
-but as I said above I don't think it is helpful to do so.
+The blank line separating the trailer block from the text before it is
+dropped too. Content after the trailer block that "%(trailers)" ignores,
+such as comment lines or an old-style "Conflicts:" section, is kept.
+When there are no trailers, "%(body:trailers=no)" is the same as "%b".
 
->> We can see if there have been local and/or remote changes since the last
->> push/pull by looking at the reflogs for the local branch and its push
->> ref. We walk the reflogs until we find when they last pointed to the
->> same commit at the same time. Lets call that commit "C".
->>
->> If C matches the push ref then there have been no remote changes and we
->> can recommend "git push". If C is not an ancestor of the local branch
->> then we should recommend pushing with
->> "--force-with-lease=<remote-ref>:C" where <remote-ref> is the name of
->> the ref that gets updated on the remote when we push (i.e. @{push}
->> mapped by the inverse of the fetch refspec).
-> 
-> Yes, we can use the reflog for this. The hint for a rejected push later
-> in this series already looks for the remote tip in the reflog of the
-> branch, and status can do the same. With the remote-tracking branch
-> still at C, a plain --force-with-lease expects C already.
+The placeholder name matches the "%(contents:body)" field of
+git-for-each-ref, which also excludes the subject, and the option syntax
+follows the options of "%(trailers)" and "%(describe)".
 
-No, it uses the value of the remote tracking ref when push is run which 
-may, or may not, be the same as C. An unqualified "--force-with-lease" 
-does not prevent remote changes being overwritten.
+As an example, "%w(72)%(body:trailers=no)%w()%C(dim)%+(trailers)%Creset"
+reflows the message body but not the trailers, which are dimmed.
 
->> If C does matches neither the local, nor the push ref, then there are
->> local and remote changes. If C is an ancestor of the local branch then
->> we can recommend
->> [...]
->> <remote-ref>"?). If C is not an ancestor of the local branch then we can
->> recommend the user runs something like
->>
->> 	git range-diff @{upstream}..@{push} @{upstream}..HEAD
-> 
-> Status suggests "git pull <remote> <branch>" in both of these cases
-> today, and that can stay. I would keep the rebase and range-diff
-> suggestions out of this series.
+Signed-off-by: Andy Koppe <andy.koppe@gmail.com>
+---
+Thanks Junio for the review, and apologies for the delay in getting back
+to this.
 
-So long as there is a formulation of "git pull" that does the same as 
-the rebase command that's fine. However, in a triangular workflow, if 
-there are remote changes and the local branch has been rewritten then 
-"git pull" is likely to create a mess; so I'm not sure we're doing users 
-any favors by suggesting it. I that case I don't think there is an easy 
-alternative to inspecting the changes and rebasing manually.
+Changes in v2:
 
-Thanks
+- Tests create their commits with "git commit-tree" instead of
+  "git commit", so they no longer change HEAD and don't need a
+  "git reset --hard" cleanup.
+- Added tests for repeated options (last one wins) and for an invalid
+  boolean value.
+- Moved the tests for malformed options after the functional ones.
 
-Phillip
+ Documentation/pretty-formats.adoc |  3 ++
+ pretty.c                          | 58 ++++++++++++++++++++++++++++
+ t/t4205-log-pretty-formats.sh     | 63 +++++++++++++++++++++++++++++++
+ 3 files changed, 124 insertions(+)
 
+diff --git a/Documentation/pretty-formats.adoc b/Documentation/pretty-formats.adoc
+index 2ae0eb11a9..39d66d9f73 100644
+--- a/Documentation/pretty-formats.adoc
++++ b/Documentation/pretty-formats.adoc
+@@ -301,6 +301,9 @@ tags are added or removed at the same time.
+ +%f+:: sanitized subject line, suitable for a filename
+ +%b+:: body
+ +%B+:: raw body (unwrapped subject and body)
++++%(body++`[:trailers[=<bool>]]`++)++:: body, like `%b`. With
++	`trailers=no`, the trailer block (see `%(trailers)` below) and the
++	blank line before it are omitted.
+ ifndef::git-rev-list[]
+ +%N+:: commit notes
+ endif::git-rev-list[]
+diff --git a/pretty.c b/pretty.c
+index d8a9f370f6..c67c9160c7 100644
+--- a/pretty.c
++++ b/pretty.c
+@@ -997,6 +997,36 @@ const char *format_subject(struct strbuf *sb, const char *msg,
+ 	return msg;
+ }
+ 
++static void format_body_without_trailers(struct strbuf *sb, const char *msg,
++					 const char *body)
++{
++	struct process_trailer_options opts = PROCESS_TRAILER_OPTIONS_INIT;
++	struct trailer_block *trailer_block;
++	const char *trailer_start, *trailer_end;
++	LIST_HEAD(trailers);
++
++	opts.no_divider = 1;
++	trailer_block = parse_trailers(&opts, msg, &trailers);
++	trailer_start = msg + trailer_block_start(trailer_block);
++	trailer_end = msg + trailer_block_end(trailer_block);
++	trailer_block_release(trailer_block);
++	free_trailers(&trailers);
++
++	if (trailer_start == trailer_end) {
++		strbuf_addstr(sb, body);
++		return;
++	}
++
++	if (trailer_start > body) {
++		/* Include the preceding blank line in the chunk to cut. */
++		while (--trailer_start > body && trailer_start[-1] != '\n')
++			; /* back to the start of the line */
++	}
++
++	strbuf_add(sb, body, trailer_start - body);
++	strbuf_addstr(sb, trailer_end);
++}
++
+ static void parse_commit_message(struct format_commit_context *c)
+ {
+ 	const char *msg = c->message + c->message_off;
+@@ -1251,6 +1281,14 @@ static int match_placeholder_bool_arg(const char *to_parse, const char *candidat
+ 	return 1;
+ }
+ 
++static int parse_body_options(const char **p, int *trailers)
++{
++	while (**p != ')')
++		if (!match_placeholder_bool_arg(*p, "trailers", p, trailers))
++			return -1;
++	return 0;
++}
++
+ static int format_trailer_match_cb(const struct strbuf *key, void *ud)
+ {
+ 	const struct string_list *list = ud;
+@@ -1771,6 +1809,26 @@ static size_t format_commit_one(struct strbuf *sb, /* in UTF-8 */
+ 		return 1;
+ 	}
+ 
++	if (skip_prefix(placeholder, "(body", &arg)) {
++		int trailers = 1;
++
++		if (*arg == ':') {
++			arg++;
++			if (parse_body_options(&arg, &trailers))
++				return 0;
++		}
++		if (*arg != ')')
++			return 0;
++
++		if (trailers)
++			strbuf_addstr(sb, msg + c->body_off);
++		else
++			format_body_without_trailers(sb, msg + c->subject_off,
++						     msg + c->body_off);
++
++		return arg - placeholder + 1;
++	}
++
+ 	if (skip_prefix(placeholder, "(trailers", &arg)) {
+ 		struct process_trailer_options opts = PROCESS_TRAILER_OPTIONS_INIT;
+ 		struct string_list filter_list = STRING_LIST_INIT_NODUP;
+diff --git a/t/t4205-log-pretty-formats.sh b/t/t4205-log-pretty-formats.sh
+index 894d88c39b..daa5b675eb 100755
+--- a/t/t4205-log-pretty-formats.sh
++++ b/t/t4205-log-pretty-formats.sh
+@@ -662,6 +662,69 @@ test_expect_success 'set up trailer tests' '
+ 	EOF
+ '
+ 
++test_expect_success '%(body) is equivalent to %b' '
++	git log --no-walk --pretty="%(body)" >actual &&
++	git log --no-walk --pretty="%b" >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body:trailers) is equivalent to %b' '
++	git log --no-walk --pretty="%(body:trailers)" >actual &&
++	git log --no-walk --pretty="%b" >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body:trailers=no) omits trailers' '
++	git log --no-walk --pretty="%(body:trailers=no)" >actual &&
++	cat >expect <<-\EOF &&
++	This commit is a test commit with trailers at the end. We parse this
++	message and display the trailers using %(trailers).
++
++	EOF
++	test_cmp expect actual
++'
++
++test_expect_success '%(body:trailers=no) ignores Conflicts: section' '
++	commit=$(printf "subject\n\nConflicts:\n\tfile.c\n" |
++		git commit-tree HEAD^{tree}) &&
++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
++	git log --no-walk --pretty="%b" $commit >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body:trailers=no) keeps text after trailers' '
++	commit=$(printf "subject\n\nbody\n\nA: b\n\nConflicts:\n\tfile.c\n" |
++		git commit-tree HEAD^{tree}) &&
++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
++	printf "body\n\nConflicts:\n\tfile.c\n\n" >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body:trailers=no) is empty with only trailers' '
++	commit=$(printf "subject\n\nA: b\n" | git commit-tree HEAD^{tree}) &&
++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
++	echo >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body) uses the last trailers option' '
++	git log --no-walk --pretty="%(body:trailers=no,trailers=yes)" >actual &&
++	git log --no-walk --pretty="%b" >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body) with invalid boolean is left as is' '
++	git log --no-walk --pretty="tformat:%(body:trailers=bogus)" >actual &&
++	echo "%(body:trailers=bogus)" >expect &&
++	test_cmp expect actual
++'
++
++test_expect_success '%(body) with unknown option is left as is' '
++	git log --no-walk --pretty="tformat:%(body:bogus)" >actual &&
++	echo "%(body:bogus)" >expect &&
++	test_cmp expect actual
++'
++
+ test_expect_success 'pretty format %(trailers) shows trailers' '
+ 	git log --no-walk --pretty="%(trailers)" >actual &&
+ 	{
+
+Range-diff against v1:
+1:  119b91876e ! 1:  3eb6dcb786 pretty: add %(body:trailers=<bool>)
+    @@ t/t4205-log-pretty-formats.sh: test_expect_success 'set up trailer tests' '
+     +	test_cmp expect actual
+     +'
+     +
+    -+test_expect_success '%(body) with unknown option is left as is' '
+    -+	git log --no-walk --pretty="tformat:%(body:bogus)" >actual &&
+    -+	echo "%(body:bogus)" >expect &&
+    -+	test_cmp expect actual
+    -+'
+    -+
+     +test_expect_success '%(body:trailers=no) omits trailers' '
+     +	git log --no-walk --pretty="%(body:trailers=no)" >actual &&
+     +	cat >expect <<-\EOF &&
+    @@ t/t4205-log-pretty-formats.sh: test_expect_success 'set up trailer tests' '
+     +'
+     +
+     +test_expect_success '%(body:trailers=no) ignores Conflicts: section' '
+    -+	test_when_finished "git reset --hard HEAD^" &&
+    -+	printf "subject\n\nConflicts:\n\tfile.c\n" |
+    -+	git commit --allow-empty --cleanup=verbatim -F - &&
+    -+	git log --no-walk --pretty="%(body:trailers=no)" >actual &&
+    -+	git log --no-walk --pretty="%b" >expect &&
+    ++	commit=$(printf "subject\n\nConflicts:\n\tfile.c\n" |
+    ++		git commit-tree HEAD^{tree}) &&
+    ++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
+    ++	git log --no-walk --pretty="%b" $commit >expect &&
+     +	test_cmp expect actual
+     +'
+     +
+     +test_expect_success '%(body:trailers=no) keeps text after trailers' '
+    -+	test_when_finished "git reset --hard HEAD^" &&
+    -+	printf "subject\n\nbody\n\nA: b\n\nConflicts:\n\tfile.c\n" |
+    -+	git commit --allow-empty --cleanup=verbatim -F - &&
+    -+	git log --no-walk --pretty="%(body:trailers=no)" >actual &&
+    ++	commit=$(printf "subject\n\nbody\n\nA: b\n\nConflicts:\n\tfile.c\n" |
+    ++		git commit-tree HEAD^{tree}) &&
+    ++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
+     +	printf "body\n\nConflicts:\n\tfile.c\n\n" >expect &&
+     +	test_cmp expect actual
+     +'
+     +
+     +test_expect_success '%(body:trailers=no) is empty with only trailers' '
+    -+	test_when_finished "git reset --hard HEAD^" &&
+    -+	printf "subject\n\nA: b\n" |
+    -+	git commit --allow-empty --cleanup=verbatim -F - &&
+    -+	git log --no-walk --pretty="%(body:trailers=no)" >actual &&
+    ++	commit=$(printf "subject\n\nA: b\n" | git commit-tree HEAD^{tree}) &&
+    ++	git log --no-walk --pretty="%(body:trailers=no)" $commit >actual &&
+     +	echo >expect &&
+     +	test_cmp expect actual
+     +'
+    ++
+    ++test_expect_success '%(body) uses the last trailers option' '
+    ++	git log --no-walk --pretty="%(body:trailers=no,trailers=yes)" >actual &&
+    ++	git log --no-walk --pretty="%b" >expect &&
+    ++	test_cmp expect actual
+    ++'
+    ++
+    ++test_expect_success '%(body) with invalid boolean is left as is' '
+    ++	git log --no-walk --pretty="tformat:%(body:trailers=bogus)" >actual &&
+    ++	echo "%(body:trailers=bogus)" >expect &&
+    ++	test_cmp expect actual
+    ++'
+    ++
+    ++test_expect_success '%(body) with unknown option is left as is' '
+    ++	git log --no-walk --pretty="tformat:%(body:bogus)" >actual &&
+    ++	echo "%(body:bogus)" >expect &&
+    ++	test_cmp expect actual
+    ++'
+     +
+      test_expect_success 'pretty format %(trailers) shows trailers' '
+      	git log --no-walk --pretty="%(trailers)" >actual &&
+
+base-commit: b8df996a24bc06948c56486b388fbc1434fcb18b
+-- 
+2.98.0
 
