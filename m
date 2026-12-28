@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450365;
-	b=CwCtAjgd2JxPwvnAJU0ROTGDb8iJzbD7uDct77i/ePQeBcAFAhez57EwEjCEUN7ofS8j
-	 oEYI+0GXZQ43DhvTayXoZE/kDXwjGwbJO5OMw0C5ry+sewRcZc+gb0m8YJ3A3xiX6+P95
-	 Q1/Utu26GlOGf8LCf+f3dV9CUYyC8itAw/g8kmfBLduWwSooPbj+OX7f0GZdKgTytab7l
-	 zBTJw6ZJgUd1Ma+C/ZZTsJJqHwSNTJdahvi9Vz5YDl5ywNyaule6sRcVNIlDY8Dr2Mt3a
-	 XufjZXKkFDXR6r6ndvInbMP1x+lABGCU/uxKQ6mso0HPd0obq30s3AEjdb0xVJ9ecbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450365;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798453577;
+	b=3OpVmXnuXrLsHTC+jyPVtKs0DkB1PIGx/lNowXddjmunJamP1SkYXOz06RdQ/RvkJJN5
+	 0zPb21zgbaCq1eXClAsoZ4aQsH+G6FyuZdzCQDc8olRBLvQGiIDHd5nLdS5N98kruaRwh
+	 pDtMytBXcYkxoDS8eL/DC7haYNTT+V2HC0zatN9VA3MC1EDTl1nTbLvNvDwr8fuWh8zSA
+	 3zQn4QCWGLLmB9wrvjpa5kJbVMBxl6bkAo8JINnvZ+MkV7zpOrtKfd9rY+w4/1G8e4e+u
+	 Byr20X/CFOz/QugTjrjRRI+BS6nmYJuvkj33MqEeThf2B25S80EjltX+ONM/DX9Atyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=VTURUXKqqKEchsCsq3GGBqMFzSRNcAGdYQLfbptsFSM=;
-	b=JTCvD6OGxPJ0uTdN0Rf1JkdmENzz+D8tD1i9w6b1DqFBG7IOQhMt40NcV2t4guZamyJK
-	 IGQVcNYU5zEX6IDcmtHQM4QUK1eqE/rlFnEDFMF7hqb5VHJwrhkQDZXUVztTgEwy8LB1Z
-	 dtDkwJ7BOFBd+tgCKV8h4AP0nTFREYCLPqNG6hdRqAOZfFe3Y+IOm7WWtVqj6ia5t6chg
-	 yPE03I4SHRB2wun4ZN+IOXH0cdpQtixc3WqzeNTSptI3yWXK8dgLhiZRnObrZBImEpC2a
-	 iQkVbDPD/5ByEYY9n9FAfIdCOAHHQfnBFZY4UCn2gGUN+RR57rlZKst+ympJIwiS5fQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6VCbVxqHINFePvl7HZj18SOS6z8rtsYjBdgUdJA0COU=;
+	b=cr7mzA50mRJXEFE8JfAfRQJmft9YjIL7YPxw7HiMXw94z3mjrycWMXk5t3utPNDPcTKD
+	 1SWMT25jMFILMZRwofObsHsfESxUS/3l56PmijewJy8H2d5BUPO1MJswBM3VojD5do3X+
+	 yggJOrErEBs4xnIVQDbhj9QAsdNREiOrmtRw9UfrvXlHfFRtpwDBHLcGPLqHrkx0GWbkF
+	 mgjh6XEcAAlw6ptfJz8fGx6AGeBS9MRTZRr854Fp+kwCfzUPb3BjxUEzkgxhxLH+Shwnj
+	 6z9uzZXSXcKEIsRovf1nHsRkQtoLGvoERJ0+OT6nXVYed/ZVY1aJoMYZc4yDO+ntwnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pATEeEiY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvcksbNH;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B42606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 09:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B42606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD12606A31F
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 10:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD12606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pATEeEiY
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1d6231bbce7so3648970c88.0
-        for <git@vger.kernel.org>; Mon, 28 Dec 2026 01:32:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450364; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OZvTdSfRF93ts9vvK7lKzKaZnkdiRvSCzYPSi+xbv8B8LJ/HlrfLSa0EVTzuhUu592
-         MWyqAT7a7jXvwEAQw9g+cKPWHcxyPIcIUPfoecubofm/3HHUSoh2Rb3x1cCrPTMKNtsM
-         jcdpztRXVtiIjSc/DPcVbR0wc425/u2WMDM4AwN7bKCjuseFIhI+3Tn6W1vasTG//iS8
-         SkNbAIGuLAwdEjk2k4nTyyPf4/orS26SKSmOxTgePrTeDn1d1744yOqI3SZRDzdZQTQN
-         S76bWADWlc8zVuEgC7pAogXrW2Olaow+gnQfZHCRaGerp4F8HnV/GMtc6nrBXPKXJL4q
-         jCWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=VTURUXKqqKEchsCsq3GGBqMFzSRNcAGdYQLfbptsFSM=;
-        fh=WJh2CIzw7CeS434G8bRI1nhYbsQTe5HaEjGh71m/jRQ=;
-        b=MtBLBlyKaHYBr3M0cCj+TCeXmPyLOEL/Jrr1qWmABocHRr5ElVZl02YnDh1anJvfub
-         5lAfb2DRE2KqZC5/jW1US30txHQu7JJ+0GkkHV20YAAPQ5lMZ/J6JZtMFp3x0YMKQT37
-         4x3Xguh9qACzFH9Yg1P+JCgRlakGJhaCPh5vl61G7xFvSCl7poAxBf7ih8JnrFx+DRbm
-         HOWkd56/Fi8rf3K2fVl3IW9yPEZQZuYwG+gdBsQuIU3qhZp37O7hRxaK0KICWlQZMYcK
-         sfK7sOzKMqn5S5rqOlSjZ2i2MJF9pkLqj/YRGG2DQHIbjDcn7/1rgQKHGNa/kpqkvG17
-         fatQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvcksbNH
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce145bdbso3091964f8f.0
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 02:26:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450364; x=1799055164; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VTURUXKqqKEchsCsq3GGBqMFzSRNcAGdYQLfbptsFSM=;
-        b=pATEeEiYchlqoTuxnZjUiBC+Ygr9pBMG4m/tUnw+koqdXYKjF6bLMgbUBilqtPwS7o
-         H3k6EDlMwwNFUlPq8U947y4MGFmcCgXFxmLtje0uunZQrSezRb4FFTYAvcRc3cL73owe
-         0+e+dxv0EwutWl2mSfazzwjfMNBC/atgqPmXB5UWeNN10jTqUAJqcMvR83BaVitl9xFp
-         wb1avHnsIlpG2RfLMIdto7x4m2pPTyTcuIGTDcAwN+6zRZ2/51ur/cABY0rfD8mgUi9s
-         ajy/5DHwiU0xJjRYBmnhf6VMOvx86YbpuQlGNNZmPFrUTypq8AQ4RHf2WA9FqTHXaoTc
-         /a2g==
+        d=gmail.com; s=20260707; t=1798453576; x=1799058376; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6VCbVxqHINFePvl7HZj18SOS6z8rtsYjBdgUdJA0COU=;
+        b=mvcksbNH+UPBfXY3Fzyp2cu/PhriEeh08w1DZh8yKBK9GjfmA1t0DzyaI8R7lm1xMv
+         wMpeMjCGWEwNlFqqs09olGYumTKx4rKXgyh5rX3KGaMphwJrZOSWLfyudoav3tZkCEBf
+         KDBz7rdYMYtjQP0o20NhLl5grdXrRKd8huWgmW9ANl6tLrri/PpTD7elSF4tpys4XmwE
+         2fJwpJrWNAZXpHfdUlXZTdZ0n1KfosKYI1ZeD+jsNeMDjyQNmCdCHguhmvIwDywRu4f6
+         yeXkrfg3ud5CEjhgZODWVJhnwsZt1DVlpSMT3KXmlSZY2h+dYNFyhqobrNOS/X7DOXY5
+         0juQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450364; x=1799055164;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VTURUXKqqKEchsCsq3GGBqMFzSRNcAGdYQLfbptsFSM=;
-        b=bN4O9bSz1uAIMXrTgvxQrdaj131rpNvxJqqVEUl7Mv6dM6LXB5+JK+KZU2G0GQljJq
-         8gNfq5EeL/ArecEFBtXjDxBLR77YlwtPgOKrEbVUoJ3oJylwW/itNHoEhQDgnGZIdgt+
-         BqpWP6GcFPFSAzlSOj2rxGp/1p+qGcsB4KcosHxZgKvdpW13B9iD9ohPfOlR4Kysk4A1
-         e0iJKbdzByy/vLppFh/zpM9K33R0UnOTUGK0IexdV5Ct/BqS5FVfog+vWNPuNKn1eB+m
-         zNLO0AqPNf/MgoZxbIVTNuN+llWRTiyhOHZ/1ppBvGfC41sH6eRjYAc9iMZqZoGsEPEC
-         PiiA==
-X-Forwarded-Encrypted: i=1; AL+hErHeLRka0VLnXDwgXrBoBoPgF/9Fy58QuJrKo5xhyLgLq/L7OnjGa6oGQYnbO5I9XDuzCwA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTtYPfIReWZdVrpGot01e5n/eeAcqiyGt8EPgg2R7gBMuzd9Xa
-	eo4uAu5FlNBghI3rVF4Nip5ClENlbUz0QrVCkwp+CpYHsoa7TZ7xTlXwgADol8FZP9mubs4W+jL
-	dpXvd42HCn2/t3NIj8UE3iMcQw+pcFoY=
-X-Gm-Gg: AZFdTZcNnkSzxBN2vZm7uLBtWRSOiz8nD3/73OK91+gQ9hw6ru1dqMvHj6KuWjlZJwC
-	GNFJjhp53vh+AQmhUlmLExdUepqB6GMoyIyxlB9P2jFFyhDQx8yr26mbSiLjMwZX+GVXktIIsb8
-	ORb/yMxO0VMBf35tiT9JuBRemZgqZSo4j6SmabrdnJKo8foVkUDHcn1W/3/2cAmWQ+E0kbgY0c4
-	m0AfgT9lVJhdnO68pq9KWzEZuWMx8//DkTpYaei9ergyVDY4YJQCCpMP1iv7CJ2Y2YbB67mtlyj
-	QBePDovs2E0Uip/miB6dAj6hTqK4Fd3tj7kHLeXY+xp+RgW0emDNMZ45e2QqG75x4DjEZh4D5Dt
-	I5sfhxMyZKUAmO1OCsEGTaFc+0EDppudVuGX8eQvzo0YO/i4KYbAQiTbyXKu6Gomq+ca7s3zGUm
-	m8sCBR8aZxoa9VyM1qYzIzWIdY8zCWigMnAvoaAO1Y0sjrybCaTpaKCF7/jTX+QYbwy7gOZcxk3
-	DcBouNlE+5vK4iXunVDEnKLSs3dEkySov6Dt6IgMJozUst/GauivWw=
-X-Received: by 2002:a05:693c:41dc:10b0:38c:6400:f717 with SMTP id
- 5a478bee46e88-38c6400f907mr18884854eec.6.1798450364140; Mon, 28 Dec 2026
- 01:32:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798453576; x=1799058376;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:reply-to:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6VCbVxqHINFePvl7HZj18SOS6z8rtsYjBdgUdJA0COU=;
+        b=rC+PSuypeeOn9MqeX09pVjtCLjHmYSayxQT3SRudnO76Jm6AVdHi2QnQYXGovJ5PES
+         JPHKy5Xp7Q9wWnyZEO12/3xjhgo8KMNjpAyoLp9yoPbWrP/JrcPYva/LSxafnoqcShQl
+         RwixYUteG+6Dde8c8wfWfEJrFztfLckfXyLDEfWo2Vzxk+G5iQWJUV0c/PdloF7Z/cy8
+         16tFEcJrrYUqBxwEnB72bvQ4NWpCOc6vP8a7FBVFNtQ2lUC2+klzZehIzVHE38ZIueZN
+         1MMPKAzOC2PmWMLtO44ZPxSnwki0GPiiMXFRI36HGqJXQ3eL0vzJ1U1Z2jCpmWjqvyj+
+         sAjg==
+X-Forwarded-Encrypted: i=1; AL+hErFetaCh54YeMpdNQ3XWc8WtmPux/kzAjTq6laDVxCsuc67x4M7eD+mIia8gWiifcTFy0ac=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFygRywDIYyvRHH23kqfCH9lsjk9PF4+m+nWJey7UgNxFqgD7Pa
+	BpmSOGD0Rp+36B6lEfJ+FgjGSEiFMSkpO276W5ejBvlKBVdYpFCv2ZrwXQdnNw==
+X-Gm-Gg: AZFdTZcoZad83UlMfuwSV76epjP0374sCdEJjRuIIdfNeUBYwZncoN0/WtuIgq8CUwt
+	PIIhi2+4A+hiPYjVtZatA2RjCUBE+tThJX4kPDRKk8s5z+UjviNy8AZmUfBkQ+vqL1CM+HLYslD
+	JMZWB+Ccqg+9IPK6YIIHhFFZztkG3tnKOHxq2geaCBTuWhOgfj6f55ta8TPYUdRxuhcFe2nDkTT
+	2mureVJ20NHq4OOkXphHO4nb36+eI5kQkGfBoaS2jxMHw7VMt9T+QLHUGkeiksnYEQGeUYdZWxB
+	EMDbK5+lXK8SG8HvF5oYvyC8ZP2EzRjmceFDKynrzO333za2smRoBITR12aqJ2llr1IcuA3gWX1
+	Ej+LVarAWz7+grpyKL3UzLt5XJCzjsojoXA0zHOKeLqcYNcCe2ZLmxFkUgXqRE5ZyxwEaDNr2JJ
+	jd9sqyKdriHnVgj0mITAOZ+pL3t378q2yuIYFjIlYCCz+HW3Al0VG4W0I9xlF8Ak0LEYPxK/Tnb
+	gOQzvAgjEYJ1PHiwjXnlawFXiB01fGMV1ntMMD0UotvH5l7DfqDvG+9fMo8WVqh+xjMgS5upaA0
+	7TNSsrYgdCcrXgLAZHH4BLJGeIuHt8+snV93lvopE9zKch8W7Tsq0ObeI0v3YHo=
+X-Received: by 2002:a05:6000:240f:b0:4f1:5c53:aceb with SMTP id ffacd0b85a97d-4f15c53af0cmr13059495f8f.44.1798453575535;
+        Mon, 28 Dec 2026 02:26:15 -0800 (PST)
+Received: from [192.168.40.98] ([149.13.196.140])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16fd8fdc8sm860952f8f.12.2026.12.28.02.26.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 02:26:14 -0800 (PST)
+Message-ID: <4ca7c371-ed07-49aa-a0c5-4eca52133e80@gmail.com>
+Date: Mon, 28 Dec 2026 10:26:11 +0000
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,55 +91,72 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2397.git.1798255681328.gitgitgadget@gmail.com>
- <E4BA6859-4617-4446-8FBA-06F8286FB0F2@gmail.com> <CACTEQEmrW35=fUAunMymh8mjvr711Y3y8KRXvO93sPOC3E5GLQ@mail.gmail.com>
- <CALnO6CATTOVqDqgspExSC7HttSGYKXgw3-ZTKpkfcQAqp6Ef+A@mail.gmail.com>
-In-Reply-To: <CALnO6CATTOVqDqgspExSC7HttSGYKXgw3-ZTKpkfcQAqp6Ef+A@mail.gmail.com>
-From: Sumit Kumar <sumitkanpur2005@gmail.com>
-Date: Mon, 28 Dec 2026 15:02:32 +0530
-X-Gm-Features: Aa3M54pgtY7UsBs8g1RpH31I2Z7uOtFGAaD9ZSZr4o5ekYiQ6j-hyI_IyaoDOAQ
-Message-ID: <CACTEQEmcpAEnhXZ3c74R6vPtsnCWsd73n20EiFC69-866JGW=g@mail.gmail.com>
-Subject: Re: [PATCH] rm: avoid rereading trees for every path
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: Sumit Kumar via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+From: Phillip Wood <phillip.wood123@gmail.com>
+Reply-To: phillip.wood@dunelm.org.uk
+Subject: Re: [PATCH v2 2/7] status: say when the push branch was rebased
+ cleanly
+To: Harald Nordgren <haraldnordgren@gmail.com>,
+ Phillip Wood <phillip.wood@dunelm.org.uk>
+Cc: Harald Nordgren via GitGitGadget <gitgitgadget@gmail.com>,
+ git@vger.kernel.org, Aniket Gupta <aniketgupta3001@gmail.com>,
+ Junio C Hamano <gitster@pobox.com>
+References: <pull.2437.git.git.1791270504.gitgitgadget@gmail.com>
+ <pull.2437.v2.git.git.1797980313.gitgitgadget@gmail.com>
+ <71fe3b4b4c56fb1ccffd18a9380a40a7f846b339.1797980313.git.gitgitgadget@gmail.com>
+ <fbb0ee4b-04a3-42b5-b9f0-1206c0b6f8be@gmail.com>
+ <20261227161115.24235-1-haraldnordgren@gmail.com>
+ <dff58c24-7c86-4c81-a15a-4265007dc410@gmail.com>
+ <20261227222508.23282-1-haraldnordgren@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261227222508.23282-1-haraldnordgren@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Ben,
+Hi Harald
 
-Congratulations on the newborn!
+Everything below sounds good to me, I think we're on the same page
 
-> we repeat those reads for each of the 100 files?
+Thanks
 
-Yes. Under strace, "git rm 'a/b/*'" reads each of those three
-trees 100 times before the patch, and once after it. I'll use your
-example in v2.
+Phillip
 
-> But I may not have understood the original sequence?
+On 27/12/2026 22:25, Harald Nordgren wrote:
+>> Right, but we should also be suggesting a force push when the local
+>> branch has been rewriten, or there were conflicts when rebasing, so I
+>> don't think tying the advice to a clean rebase is a good idea.
+> 
+> Agreed. With the reflog check the hint covers any rewrite and no longer
+> depends on a clean rebase.
+> 
+>> If we wanted to detect a clean rebase, I think we could use range-diff,
+>> but as I said above I don't think it is helpful to do so.
+> 
+> I would still like status to tell a clean rebase apart. After a clean
+> rebase there are no changes of my own to push, only a new base, and
+> after an amend there are. Without the wording both read "1 and 1 not in
+> 'upstream/main'". We can make the check as strict as range-diff, so
+> that the commits have to match one by one, in the same order, with the
+> same changes, messages and authors.
+> 
+>> No, it uses the value of the remote tracking ref when push is run which
+>> may, or may not, be the same as C. An unqualified "--force-with-lease"
+>> does not prevent remote changes being overwritten.
+> 
+> Good point, I can fix that. The hint can spell out
+> --force-with-lease=<remote-ref>:C as you suggest.
+> 
+>> So long as there is a formulation of "git pull" that does the same as
+>> the rebase command that's fine. However, in a triangular workflow, if
+>> there are remote changes and the local branch has been rewritten then
+>> "git pull" is likely to create a mess; so I'm not sure we're doing users
+>> any favors by suggesting it. I that case I don't think there is an easy
+>> alternative to inspecting the changes and rebasing manually.
+> 
+> I had that wrong. For a diverged branch, status only suggests "git pull"
+> against the upstream. For a push branch that is not the upstream it
+> prints the counts with no hint, and that can stay.
+> 
+> 
+> Harald
 
-It already checks all the files first and then deletes them all, so
-there is no read/delete/read/delete today either.
-
-> In that case, wouldn't the gap between reading the "c" tree and the
-> last "c" file be even longer?
-
-It can be, but a tree object never changes, and HEAD is only looked up
-once, so that gap is harmless. What can change is the file on disk, and
-that check still happens at the same point as before.
-
-> So perhaps the concern is that "git rm conflicted" must work in this
-> case, but the diff-index check would say we can't throw away the
-> changes?
-
-Yes, that's what I meant. If both sides of a merge changed "f",
-"git rm f" works today, but diff-index lists "f" as "U", so we would
-have to handle that case specially. And you're right that our side
-normally matches HEAD there, my wording was confusing.
-
-About the manual: the text below that example says the null side is the
-one from the index, and here the left side comes from HEAD.
-
-I'll change the commit message in v2 to drop the diff-index part. The
-code stays the same.
-
-Thanks,
-Sumit
