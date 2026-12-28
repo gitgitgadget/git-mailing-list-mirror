@@ -1,95 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415889;
-	b=O+uWaALJVTsl6xCzlJF2YLjgTjKzoGo8HWa2u5yRGMLsUxBPl/KYSLZhisDnDhREejmN
-	 on6wZ/T/JGNayCFcP54gvEjEfkrgqgZZRMoux+1zwtpBiTdZpRCKXfT9tVtXKMsLb9wF8
-	 pRG5yls2ueABgY4kZ/2XKgkLboGJZOyBO9iG8sr0jMIauBjMfrgG7Wq3Y/baMMB/9mOU+
-	 Zq8Mels3611vp/p5Ae/XUWZ0ejGq4H+yd7RB3cHJPMy61ETSqBl7gF8B4V5vyplZtYLpw
-	 nsKO3zwsbALyD5hYgTcEw3ChTWS/KK8A347NStdD7C4uqBUYLa3HMqsFtDrGrMeVv9g==
+	t=1798417683;
+	b=Qzy7N6QUCCFQDTmuBKR9lXzeSXw6Bc55ZQ8oXUrXFXtgr1TZTlg0pcD3uHswzmQSj/RL
+	 rZb9/Li8V/Sf6RKAqCjQjY2JH6/ieuWfLu0wZBKTv+jEFVoIl9HzurntiikGzPMt+7QzT
+	 BWh3wPdFow/Gk9w26N9JEgIPj7eEUNvR4f2dtdwy7l+vJQHJ61ndfDjioEEfAHtsQYZi3
+	 iGNtHpSsuloWh6s60jKPa9/GnQNc5vO+yvjRntDSmtXIz5TjBwKJQXQwV4V8iAs9zW2vA
+	 uaQErc8OkbH4i/mR4sR6b+beFM0iutTS9b6DwtVUBA7bZQ/Bno3hYzmt1npnUe9ke1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
-	b=qdtXX452wJtKy1l5kHjE6gACO9eg52asGo0mp4huhe6Y7FZhygeHJ21v3LZGL2QFsfZx
-	 FqyER7Ohiw6YGe1WDUdsCdOTl/+OD+T18nOZw+QfQ3wHjON4y+PJLPipJMxdUMAva81+m
-	 kD7QoEJSHr7Z4Cy2G1h9sZ0cwoBvryY3Uaj33SUP6LkP080+sOYMG1/P9D8sAZMAlTavZ
-	 GbkcKFYeUcK9JuErFbQw2B1NElvNVoSpGxtC19qIuySMpDExOIBfUezRWayhWMYtyxFv4
-	 NgYs7GgLD4TVZVtE/IhxT/Q7sOGghfywB8320wj6AWw3L2hdoWm6kDqAUXsgri2MkyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798417683;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1tRmGyriltV0p2wtvlkl2Ffuakm29cL3LOdPixXvPmA=;
+	b=zAcOqufM/PI4csIjfjQezR2VlwBNTC6N0ZbR38nXCNPp12vigzvIJdvL7lyiKUR/b9ht
+	 GSqzOiv3SAbzCq+siuDsCSpv+wlmsZlkMJObBsGHR8qDuC/HoP8n6tuWnq1zeCVKLckaC
+	 lHPSEAfp+otMkBbs9NLs7xDC31jrsns3QbJScf5xy+amn8hIpxq9Hh/UZr4VL0h1Evg0c
+	 FydEMBH1r/cYLEsHZ/60n3pvHGK1YnbUQFHXY7btY2LOeAc7fJ0M+YwKaCgj9di87Vive
+	 VvyLy9rgSqw8G0lic2vikq+4Ip1aNw+1G/A7fOZ6BxeN/1LJWdS5mJj8uj1odZzrBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzvyenvW;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Rd6sgz9x;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2m3w7l9q;
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745C4606A31F
-	for <git@vger.kernel.org>; Sun, 27 Dec 2026 23:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745C4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA383606A31F
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 00:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA383606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzvyenvW
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f16b711e33so200491f8f.2
-        for <git@vger.kernel.org>; Sun, 27 Dec 2026 15:58:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798415888; x=1799020688; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
-        b=FzvyenvWq81IX7CmNayLRQhLI4ImMqU+HXoH6QzwIP2xisLsFuMHBbrSzq/5dGRPHK
-         nRG/raYhJuN7F4Rijc7GJKyY5M1a+va8pt59ukh6mnhtdE60y6HmaPq+1DDraQ/WIEP6
-         20fifTXLywQC3BpgTAl6TMqtcbucX1nTrOy7jFecrHRKylV3vCJ156Ho8fSaPoAn9804
-         1vCX6O/AJJOtxbQ+kyv+ZBoIwR91we0XuwsDDRddInjHwx5OcgxsvJD0tyVDAfKGaK4Y
-         myJlKLYox3/5/fNMXRxdS1dgQ0gUC9uL0snjj/I3l3lRYbnoSdmZef9krH3rwiSkflsI
-         ralw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415888; x=1799020688;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fkRe/Z9fLdqH+fbFHtsEaiE9cjU1blJyWDzAAVdn2Nw=;
-        b=QcQAXNvqiv8AVh1An0BYIyOZwZbpA9ucfN9SKQviPvuK1MIj+a+oqtK6y+utHE0J7Q
-         8MLoRjIAK2ti+zCIwRReSezsU0aKm4ORq+oJWQ0IKJcFrw+ySCzjaoRYos0nIhTVQ/1L
-         dZJi2Hsd3bJh5CHvt9XIdpiuVXf9tLwIhdjgp54VbYHgJXAVloMUbcf8EKkEv1ac/G5R
-         xU8QCalSF1Xx0XUNerCo7SpR91SaAEyeo+pz8F67xwrriPpx2pWUxw6NcS5MxYLBzjDo
-         W0DYO6xd0/V3QuZCwPzJFOfiYaTVmgAg7NK01yPGbsBnCVb5D0UB4LEC6xlnP2OdkA1v
-         IzTg==
-X-Forwarded-Encrypted: i=1; AL+hErFVna61ailQefRA+Ul6aDFi8ExzyukM0wCFmaDJ7/00DGmw0fwmQy357Q58eWSYwWCZdcQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWyhxho3KQZp0K1CawovlGCvMf5g1N8RyV6BI7E/JDgd5zlKFj
-	mPh4Y3xl4gIvLzE2Dg6UfK62SD75wiUd4Nb4v9u7ZbDKkA5WuCSnOKWm
-X-Gm-Gg: AZFdTZf3pRSOwX/9h4hANYgloeprAxecH57CsSXbXK/mXeixSY6ZesNLmCOmp60b0Sd
-	aE6gA6rgYn67pHFBNvYr8DWjp2929gCkbWdcXXSlCJzmK+TwLhwyAMnPjdwqZdP6mYkEVXfkUEl
-	Z20PunGqjpaDLihgN1mIh8JwRQrmleWdvcc4Mj0bI6VR2dnJkm+zNfdIIhWTGuBtgUlGKXOsci5
-	etkiTvSGykXh6XWyeiSVhSLwe9vx+yMJBpv3Xiebrsn59f6FADFP6MsETHU9coTmSpK3fs6gKdS
-	f24zMvhJwtRQvMTVRXJVD+R6OGEIFso7+sxN8AmqgQZ77EmOf+qlNvyyDPH6L/VlnD54X3/E/xD
-	3+4Qadh5vd26t2KZ01vE7u2Wy0KiJADsUltxOG32QR9draDYyEOpCFHi6sAzAwOBtBZjoR1lD3c
-	8lG4kEBiZhCCNpfONzLi3tx9nNq4LHTSlX3HkjrsmeyRdiwqQ/Yu14CONLP9wakNtpuIW520/Xr
-	BdhZcCkmWZUjL03Eahj/87FAkB+w1/bFqTBYxcWI7hZF/d9CV7VKjhAWFnyGx/ttYZw8ajArM1i
-	rB47iBD5jfWw0nfHTNGIQivJVyarqwOiZjdJKTub+RSxsFXOz2vY0y1HhfK7/eUQCmmeCmja
-X-Received: by 2002:a05:6000:2c06:b0:4f1:4c5a:43f5 with SMTP id ffacd0b85a97d-4f14c5a4474mr19683471f8f.49.1798415887451;
-        Sun, 27 Dec 2026 15:58:07 -0800 (PST)
-Received: from GODS-GIFT.localdomain ([197.211.57.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm54475394f8f.58.2026.12.27.15.58.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:58:07 -0800 (PST)
-From: Cynthia Uche <herroyalpriestess@gmail.com>
-To: herroyalpriestess@gmail.com
-Cc: christian.couder@gmail.com,
-	git@vger.kernel.org,
-	kaartic.sivaraam@gmail.com,
-	siddharthasthana31@gmail.com
-Subject: [Outreachy PATCH v2] doc: update stale cmd_*() signature examples
-Date: Mon, 28 Dec 2026 00:56:35 +0100
-Message-ID: <20261227235635.3310-1-herroyalpriestess@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222101909.696-1-herroyalpriestess@gmail.com>
-References: <20261222101909.696-1-herroyalpriestess@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Rd6sgz9x;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2m3w7l9q
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 3239B1D000CA
+	for <git@vger.kernel.org>; Sun, 27 Dec 2026 19:28:02 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-03.internal (MEProxy); Sun, 27 Dec 2026 19:28:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1798417681;
+	 x=1798504081; bh=1tRmGyriltV0p2wtvlkl2Ffuakm29cL3LOdPixXvPmA=; b=
+	Rd6sgz9xA1yXXR93RoMVZejJyTH4OxO1YtImjsSCm7sK9/hSMk8dSmZF8QkLZWsP
+	fAgnZ5SXiSGVtac9SmFkNeB4isC0cOY4egfeTwaS8ca4GrLBZ6Xs2lUCLlW0tmPn
+	euUr7g/NoPX5tmHjF5UTVs8LyuL68kb4erdIFiRgH/vajxUDSApXM9b1T8PKi+lQ
+	3/uKZatsv+UN1rw1MAbiS8Whe7k5BL7PiTAQhSKSTIgQ3cGv9oEJb4eoiENkIT4Z
+	jeshjx2+u8XhYiF79N1yKW99aWej/Ta7Ex0pHX7eqwpfsifxRVjUfIufdQSXdsin
+	HaR5PyaxkrbCCAud3TNfbA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798417681; x=
+	1798504081; bh=1tRmGyriltV0p2wtvlkl2Ffuakm29cL3LOdPixXvPmA=; b=2
+	m3w7l9qq2pI1k3RuE7OiQG9evYYWnDJjKnoN4UFtAilEoCqN6hF4t6b1XottqQMo
+	aVKxnPUPOIN36C3y+KmIwnq4h2+p7dqHvMjA40ZDGG9W6R4MSJ/E/RPbn0EhqPN9
+	iuq0cMVSzRUmS+f1yrBe8c8HLXRNvQdD5YgnH0wih9BzTDIeMDVOfOSsIujOth17
+	v/f8t6R2Dp2FcqL8USTE28hJH+WLtnP+4V4vLP3srvMhCGEAFLO476kT0a5WSMy3
+	YsDSjsxI+7rfQ5lrXRyWwEcjsk8q0+dDIOn9ejG24CFwZyd8VNdknWOl0C2/6l/F
+	+xXMXLR73yKGCpL/Gh2EA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798417681; d=pobox.com;
+	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
+	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:NY7xgbTL4QIdjZp6eNTfx0gQMmks1mzYKr2lt65w4SHU1iy
+	3VBC5eF0OdvOVkRNYHk6iaJsUS6oujSvYLQE69LuxRSAcUsc7pGzhS1H053n4kOU
+	JSfEP7lAAzcZZvDfQany+sx563lNr47TrKnH6AMOZc4bSGLr7TY7yojthH+6qHCo
+	0JHT2aWdJURxJRm9nBkpIlqlzJU1BB9CtXUerrPdM5S2VKgQCo09K+2z1+IfbEmH
+	6BeT0ZEXump0XdDMdwTaITdOHV5Lrn/GtfF6YOECRMHS88tHFGJQRZoxM6Ua4fTw
+	KKyFdpk+6+dcCIMur9XmPUk1lqzPNMLEloOzCFw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to,
+	user-agent;
+Message-Instance: m=1; h=sha256:ZLsyHYzOx9G2PyVt0ItX4q9IDtKwEkNEmF4HGRAzU8s=:pWm5YDDl7NOUiSvsS+iiCDFZRmbByRrmnLdZFfNAmEo=;
+X-ME-Sender: <xms:Ea0xa8aCIQvXDE1qei6texUOHlhqe-vvROuUV0a8DdpkQXZfKRlEVg>
+    <xme:Ea0xa7HTuxI6aRSvWjS37TTZ8pGme3tA25-BkYYh-5xoMeq4Hfup04BqE9GOinB00
+    o3MPcdkU3ygNA9pfnoqHgK-fWr2MlNBw6IxRToIphB_qnpW8x30jho>
+X-ME-Received: <xmr:Ea0xawyDGah_cu3IRipNnfCIomEbMZDP19JmJOchCFdiBvUNgoP3UTtKVd6idc_xeRa68MQYIJby-qddztwZab8Mq6Kam9kgvg>
+X-ME-Proxy-Cause: dmFkZTEOMbHczn6g3JK/HKLaivvDKutXjOhdy0E+J7250sXxy0xS2avAW9LepMJ5aiVOxK
+    nq385bk2GOBasPdyfdyqYbXLXk5+JCVjXiLJVrIsW2ayTM8WWhqfknXg/4KpOpbLJTi6g9
+    FmOxt2LSefeHnAYHdZ7kOD/gcz26RFJxpyT0N8K/lhCO476nboXNCGhuBZ8PWDrBMBNsZh
+    hNQz0hlx8NWBkfPup/biqGdKgKQ+w3WT53aWKBX0pGDgdUAJCs4DB9KWpKJK8n6nJzYu9D
+    /EzvQo8c9CF4kj4Mm/mc6xwMEliUodf2uLhrYdOChAeBKD/NcAkYgD6UJPsGYg1tu1LGNA
+    GQEya8T+xLuFvDUQ1AZ2Gcs7lIfmjy0VLJxuqEmoLw5ba6g+BmwMLzyO98jmrNGC1r6yTE
+    4E31vbwAKFKAtdUTp8ECZTwZzgvfu8RMm+OnnCm9WcMlg39rBfW9XRmU4xLsQrnonTqcg0
+    FazpP71BR+WGgnTfGcwbR24hdfBZOj/LbS3jccBh0tvszSk7mD8hEpEtddd4ZBJkAdNrxS
+    8qI/LWYL8Be42M+NyWE/Ef6Aaj+G76UWAS8ZaqlPFnACwo3DaLu93mJVdUfndULwdoY2ih
+    rnY6pfbQmQ/fa5ZMS7avJxDDeq4/lsaAQY9kwbOqvP6iIs7WDqVJjvI3fliA
+X-ME-Proxy: <xmx:Ea0xa9kDl5mgCfkY8Mj2hREaCsDuIqvWmbfg16t_bdFWses_HIvCjA>
+    <xmx:Ea0xa5loQzMQfDoBzZ9YQekJkba5KhOy_boZDNrFOk7pdmW1No0sgQ>
+    <xmx:Ea0xa_wd6Q2jx6LoDa3KO8gpeO0eznrxM1V07Ly7_aOAEVWuSeXhDA>
+    <xmx:Ea0xa-qiipfEg6ZzC7Sm--aMUFQebNhoaWmQPVrzAevTsJ9k5bY-eQ>
+    <xmx:Ea0xayoX-qIg4BGAA2-uq-jc2aeVdTKQaNtZrZmAiZHyS4KHnK5avLqK>
+Feedback-ID: if26b431b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 27 Dec 2026 19:28:01 -0500 (EST)
+From: Junio C Hamano <gitster@pobox.com>
+To: =?utf-8?Q?Ren=C3=A9?= Scharfe <l.s.r@web.de>
+Cc: Git List <git@vger.kernel.org>,  Jeff King <peff@peff.net>,  Johannes
+ Schindelin <johannes.schindelin@gmx.de>,  Olly Betts <olly@survex.com>
+Subject: Re: [PATCH] grep: fix matching of ^$ at end of file
+In-Reply-To: <196a6d1c-988f-4cf8-9b0d-c8e540229c36@web.de> (=?utf-8?Q?=22R?=
+ =?utf-8?Q?en=C3=A9?= Scharfe"'s
+	message of "Sun, 27 Dec 2026 13:58:56 +0100")
+References: <9c4b9d44-193c-465f-8bb2-608737ba0631@web.de>
+	<xmqqfqvinbqu.fsf@gitster.g>
+	<196a6d1c-988f-4cf8-9b0d-c8e540229c36@web.de>
+Date: Mon, 28 Dec 2026 09:27:59 +0900
+Message-ID: <xmqqwloul04w.fsf@gitster.g>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -99,114 +130,53 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-2ac93bfcbc (builtin.h: update documentation, 2026-01-09) added the
-`struct repository *repo` parameter to the cmd_*() prototype in
-builtin.h, but several places still show the old signature:
-api-parse-options.adoc, MyFirstObjectWalk.adoc, api-trace2.adoc and
-a paragraph in builtin.h itself.
+René Scharfe <l.s.r@web.de> writes:
 
-Update them to match. In api-trace2.adoc, the example is
-hypothetical and keeps using the_repository, so only the signature
-changes.
+>> Wouldn't that break the expectation of the show_function peeking loop
+>> for "git grep -W", though?
+>
+> Yes, this patch needs c11430e9031 (grep: avoid hanging on trailing
+> whitespace with -W, 2026-12-19), currently in next.  I should have
+> mentioned this dependency, sorry.  In my lazy mind this issue is already
+> solved, it seems.  So this patch is both two years late and a few weeks
+> early. :-|.
 
-Also describe the `repo` parameter in builtin.h: when it is NULL,
-and that a `RUN_SETUP` command invoked with only `-h` or `--help-all`
-outside a repository gets a NULL `repo` instead of dying, so it
-must not dereference `repo` before handling those options.
+But I am afraid that even with dl/grep-function-context-eof (which
+breaks out of that loop when '!peek_left'), this patch still leaves a
+subtle mismatch.  The additional test in the message you responded to
+may no longer fall into an infinite loop, though.
 
-Helped-by: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
-Mentored-by: Christian Couder <christian.couder@gmail.com>
-Mentored-by: Siddharth Asthana <siddharthasthana31@gmail.com>
-Signed-off-by: Cynthia Uche <herroyalpriestess@gmail.com>
----
-Changes since v1:
+'peek_left' hits 0 at the final '\n' instead of one byte later.  The
+loop stops with 'peek_bol' one byte before gs->buf + gs->size.  So
+"peek_bol >= gs->buf + gs->size" is false, match_funcname() returns 0 on
+the empty range, and show_function stays 1.
 
-* Also fix the cmd_checkout() example in api-trace2.adoc, as
-  Kaartic suggested. The example is hypothetical and keeps using
-  the_repository, so only the signature changes.
-* Reword the paragraph about `repo` in builtin.h, to cover the case
-  where RUN_SETUP is demoted to RUN_SETUP_GENTLY for -h and
-  --help-all.
+That causes "git grep -W" prints the trailing " " line instead of
+skipping it, no?  Without this patch, only "match\n" was printed, but I
+am seeing the following failure.
 
-v1: https://lore.kernel.org/git/20261222101909.696-1-herroyalpriestess%40gmail.com/
+expecting success of 7810.269 'grep -W skips trailing whitespace with final newline':
+        test_when_finished "rm -f trailing" &&
+        echo match >expect &&
+        printf "match\n \n" >trailing &&
+        git grep --no-index -h -W match -- trailing >actual &&
+        test_cmp expect actual
 
- Documentation/MyFirstObjectWalk.adoc           |  2 +-
- Documentation/technical/api-parse-options.adoc |  2 +-
- Documentation/technical/api-trace2.adoc        |  2 +-
- builtin.h                                      | 12 ++++++++++--
- 4 files changed, 13 insertions(+), 5 deletions(-)
+--- expect      2026-12-28 00:21:06.147786422 +0000
++++ actual      2026-12-28 00:21:06.155786472 +0000
+@@ -1 +1,2 @@
+ match
++
+not ok 269 - grep -W skips trailing whitespace with final newline
 
-diff --git a/Documentation/MyFirstObjectWalk.adoc b/Documentation/MyFirstObjectWalk.adoc
-index 76e635b93a..78198837ea 100644
---- a/Documentation/MyFirstObjectWalk.adoc
-+++ b/Documentation/MyFirstObjectWalk.adoc
-@@ -67,7 +67,7 @@ We'll need to include the `parse-options.h` header.
- 
- ...
- 
--int cmd_walken(int argc, const char **argv, const char *prefix)
-+int cmd_walken(int argc, const char **argv, const char *prefix, struct repository *repo)
- {
- 	const char * const walken_usage[] = {
- 		N_("git walken"),
-diff --git a/Documentation/technical/api-parse-options.adoc b/Documentation/technical/api-parse-options.adoc
-index c0ebe50e1b..8e26707334 100644
---- a/Documentation/technical/api-parse-options.adoc
-+++ b/Documentation/technical/api-parse-options.adoc
-@@ -88,7 +88,7 @@ Steps to parse options
- . define `builtin_foo_options` array as described below
-   in section 'Data Structure'.
- 
--. in `cmd_foo(int argc, const char **argv, const char *prefix)`
-+. in `cmd_foo(int argc, const char **argv, const char *prefix, struct repository *repo)`
-   call
- 
- 	argc = parse_options(argc, argv, prefix, builtin_foo_options, builtin_foo_usage, flags);
-diff --git a/Documentation/technical/api-trace2.adoc b/Documentation/technical/api-trace2.adoc
-index 918e517c2e..67c37d523c 100644
---- a/Documentation/technical/api-trace2.adoc
-+++ b/Documentation/technical/api-trace2.adoc
-@@ -881,7 +881,7 @@ Command Details::
- 	information can be sent to Trace2 as it is discovered.
- +
- ----------------
--int cmd_checkout(int argc, const char **argv)
-+int cmd_checkout(int argc, const char **argv, const char *prefix, struct repository *repo)
- {
- 	trace2_cmd_name("checkout");
- 	trace2_cmd_mode("branch");
-diff --git a/builtin.h b/builtin.h
-index 4e47a4ebd3..473d40cc17 100644
---- a/builtin.h
-+++ b/builtin.h
-@@ -97,8 +97,8 @@
-  * How a built-in is called
-  * ------------------------
-  *
-- * The implementation `cmd_foo()` takes three parameters, `argc`, `argv,
-- * and `prefix`.  The first two are similar to what `main()` of a
-+ * The implementation `cmd_foo()` takes four parameters, `argc`, `argv`,
-+ * `prefix`, and `repo`.  The first two are similar to what `main()` of a
-  * standalone command would be called with.
-  *
-  * When `RUN_SETUP` is specified in the `commands[]` table, and when you
-@@ -108,6 +108,14 @@
-  * convert a user-supplied pathname (typically relative to that directory)
-  * to a pathname relative to the top of the work tree.
-  *
-+ * `repo` is the repository the command operates on. It is `NULL` if
-+ * the command specifies neither `RUN_SETUP` nor `RUN_SETUP_GENTLY`.
-+ * It is also `NULL` if a `RUN_SETUP_GENTLY` command is run where no
-+ * repository is found. A `RUN_SETUP` command normally dies in that
-+ * situation, but when its only argument is `-h` or `--help-all`, it
-+ * is called with a `NULL` `repo` instead. Such a command must not
-+ * dereference `repo` before handling those options.
-+ *
-  * The return value from `cmd_foo()` becomes the exit status of the
-  * command.
-  */
--- 
-2.98.0
-
+Because look_ahead() is the only one that feeds the remaining buffer
+directly to patmatch() (while end_of_line() and the main loop in
+grep_source_1() already stop before the final '\n'), would it work
+better to leave 'left' untouched in grep_source_1() and adjust
+look_ahead() instead, I have to wonder?  That way, two invariants that
+the loop that peeks for trailing-whitespace for -W do not have to be
+broken (namely, end_of_line() leaves left >= 1 before a final '\n', and
+left aligns with gs->buf + gs->size).
