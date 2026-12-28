@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469346;
-	b=GHWgFMBVftuzR784OzVTfwpRR6XLw1qVqIYaGBFq6eRQdWnXV5quEvMV36nG+lYDswSi
-	 vSv62tWlVMfldhvAcH/kQGIbTU4/R7ZSSZlGzlM77asv8Xogu6gQAAHhL0T6UliqENvlp
-	 JqS9c1hOlyrPmtBg93VUZKlw6a+RmRAtrfgI3Czs7tOeRXAaK0OPZZyRP0wdPe/j0nDXn
-	 0/IXy7VzoGNFRWSt+pOcHzoGzXnd80YYmGJhDJ88reNWTL8tAFn/1HEPKxY2NMO+rpJou
-	 T7Vp+mdqht9m3AjrZLHK9eiij93H+/yn4E1lOleY8PoS9vUuKESRIheW3ANA88iinDw==
+	t=1798470023;
+	b=AdIUensWxihGGAxlLfwgURznuiDggdTWJ6ahXNg7UfGh1tOsLUgEAx/KLpXLmJeqWOD2
+	 m5ffXOSfhDP88p8whUHajKCkkt+y8hHTf7LKKGZ8CT1qyMC1GLoWp5QKFLL2IeXsUMdoT
+	 OFJhadX0WrMvtJoDFTcmcIECn7/aLEJ7VAa+EOnsm1/0z6bBD8Npj9yahFJ4xTekPn8lE
+	 wfiXIW6OmcxqMHSmlxj05f/S2grQFlnuq62Pq2+evY9U7D1ioIx6faNoLZZH3Mt8XZemi
+	 4ib3Po8CzkRb437pggOKIxO4ZMDjDDTxv2eyXCEtLzOZJDFLUzHim7qT14EnKZW78UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470023;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HSSE6WQQZhzI9OOhPWfOrVa/OaGtHl9b+DxUNJ+6Z88=;
-	b=MVjTYuHayuK07D0RWW40YT7/w25/GmHKRPtwAQJQAbzTz7LH6H7FPiBa+YkqYjzXs4jy
-	 Lc/MyJ11GvMDNypp3kmxvZ8EZw7Q0WbQLIWGjMQkwdxcukrz/ykCWRY6K+k4BY4yVbu0e
-	 ISJ6+0RBjDQC0bJW5I+zkB8BJ+bSrgzzjuOEymhfRWkjkPY/17v6EMOKTZaHUsfFAle0N
-	 gHJNyFP4s3MhFjzPT4BtnT1p2ZToZ8CPZzLLsjRdjTpD7byAwXPR/AlsgsqIE251nY5oR
-	 3GwMvzyFtJQV7lBQl5TKsnc/TaWBbfyPWBHCARTOHn8a6c5NtBSgBYedYQ6PwzS4B6g==
+	bh=Bytl8UIand+7mFuRrlj9go8FiUwl3YrkxiUGEeBkI24=;
+	b=yYwxOwUuXeJMCREn4mvf4fMU065hRC8p8gq3tpIG/5Txn/eB0wMF4Lpu9GYRM+ehACOP
+	 A9UlNIXgONzWQh5fNX404M1lFbSx16ueY3CtSgwD/hj8XxRYUxnHHYv8wStwKSV1cBc+V
+	 VydjpatTzJRUc2nO2XGpU+cUd56w3TknSZpjhgf+kjm4teAIcH6h18wGuUlPVZRRDcGSa
+	 LnJnSrFbC2QPS/4CO1+GuQejzDHYVRIyYtU/9dWhanVnKy1IM1qBuXzZQ4zjO0CN6jDeN
+	 5FtCt2v1cUFC7JBVZ/ABILCBZ6t0vyBWMYNrbG+qf7IP4Lx9RQaBuKtY7n1K48lWT/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An0fsVAo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVeeFFdc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3C9606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 14:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BAF606A686
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 15:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An0fsVAo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D52C1F000DB;
-	Mon, 28 Dec 2026 14:49:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVeeFFdc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E750A1F000D9;
+	Mon, 28 Dec 2026 15:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469346;
-	bh=HSSE6WQQZhzI9OOhPWfOrVa/OaGtHl9b+DxUNJ+6Z88=;
+	s=k20260515; t=1798470022;
+	bh=Bytl8UIand+7mFuRrlj9go8FiUwl3YrkxiUGEeBkI24=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=An0fsVAoPBhr7UO3xAnKKz149F+DlswRIpXWOS9B3NgFA0hcMDScrVGQ2leZE98+i
-	 84zfqATgc/0FFqFpQcYQ74Vri4JtNmP3a+iu0J5AjgBXSRBruLEpfp1moPaXhxcemU
-	 t6aUTLvbo215fasjKADa/WXvebCTlNam+t64K1dZS+JHQZRbMpI4gr/YRpa3IJNK9j
-	 8FzbyTmP6mNj/66DSVtNKjyGAf6OfrnoIGzCYjOgCwFpWBaE9UFlcOCQkxnZO2BY+5
-	 9MPQJ1sEBsWieWjrahU5cK8ZGowThpv58s6ANYqFKo9W5nDWA0NPCt6FFDWzzAUOMv
-	 kAGxUz5Wc5ceA==
-Date: Mon, 28 Dec 2026 15:49:03 +0100
+	b=oVeeFFdciID5o/zRL0FupJp8DSBfZBukYKQqgL0Qh5UtYhhD0EKi/rG3ZztWrr26/
+	 om7fUvhtRsBc2rnkYSHlrvZuCRUi1UfO9Pm3fQtNYVXmURMuZH8BTP6fK6VZSwoDAp
+	 mhqEZoY61jTou4FQHZci5HpFi6wzt4gPtepTqbqiOOFlcFvxfcwoi/IBK0+JYgnApw
+	 GWfrxLoCD5eGg4m6FVklL7bA8mf4nhsYKGXZKt0Th6qbwJGVDz+CKaQX1WSJdVke/A
+	 8LHSMZZfLncdpEeUWrsVtVxCYaSiTNzXd+fh3UM5krrce5RErt4P04qx/s8Yyg1I1y
+	 QxtSKzeqz3e1w==
+Date: Mon, 28 Dec 2026 16:00:18 +0100
 From: Alejandro Colomar <alx+git@kernel.org>
-To: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>
-Cc: git@vger.kernel.org
+To: Michal =?utf-8?B?U3VjaMOhbmVr?= <msuchanek@suse.de>
+Cc: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>, git@vger.kernel.org
 Subject: Re: [bug] git-blame(1) shows author date instead of commit date
-Message-ID: <azJznXX_mNY7Ql9B@devuan>
+Message-ID: <azJ3cRroBReeHHWb@devuan>
 References: <azJknePGPM0Bpn3s@devuan>
  <azJvehatLCvkmvZ4@ugly.lan>
+ <azJ1jp4dd6lsDrkZ@kunlun.suse.cz>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -57,120 +58,100 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bpxkvycqkarimdls"
+	protocol="application/pgp-signature"; boundary="cvizlxbfli5t4ep7"
 Content-Disposition: inline
-In-Reply-To: <azJvehatLCvkmvZ4@ugly.lan>
+In-Reply-To: <azJ1jp4dd6lsDrkZ@kunlun.suse.cz>
 
 
---bpxkvycqkarimdls
+--cvizlxbfli5t4ep7
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+git@kernel.org>
-To: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>
-Cc: git@vger.kernel.org
+To: Michal =?utf-8?B?U3VjaMOhbmVr?= <msuchanek@suse.de>
+Cc: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>, git@vger.kernel.org
 Subject: Re: [bug] git-blame(1) shows author date instead of commit date
-Message-ID: <azJznXX_mNY7Ql9B@devuan>
+Message-ID: <azJ3cRroBReeHHWb@devuan>
 References: <azJknePGPM0Bpn3s@devuan>
  <azJvehatLCvkmvZ4@ugly.lan>
+ <azJ1jp4dd6lsDrkZ@kunlun.suse.cz>
 MIME-Version: 1.0
-In-Reply-To: <azJvehatLCvkmvZ4@ugly.lan>
+In-Reply-To: <azJ1jp4dd6lsDrkZ@kunlun.suse.cz>
 
-Hi Oswald,
+Hi Michal,
 
-> Date: 2026-12-28 15:17:30+0100
-> From: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>
+> Date: 2026-12-28 15:43:26+0100
+> From: Michal Such=C3=A1nek <msuchanek@suse.de>
 >
-> On Mon, Dec 28, 2026 at 02:46:38PM +0100, Alejandro Colomar wrote:
-> > git-blame(1) should be showing the commit date, as that's the relevant
-> > date when walking the chain of commits.
-> >=20
-> i would generalize that, and therefore link back to https://lore.kernel.o=
-rg/all/CAP9es6tyaGwfTguz5zgBmE5xN7MLDN3-rxRfo_JJBf79RCNzgg@mail.gmail.com/T=
-/#u
-> (yes, again).
+> On Mon, Dec 28, 2026 at 03:17:30PM +0100, Oswald Buddenhagen wrote:
+> > On Mon, Dec 28, 2026 at 02:46:38PM +0100, Alejandro Colomar wrote:
+> > > git-blame(1) should be showing the commit date, as that's the relevant
+> > > date when walking the chain of commits.
+> > >=20
+> > i would generalize that, and therefore link back to https://lore.kernel=
+=2Eorg/all/CAP9es6tyaGwfTguz5zgBmE5xN7MLDN3-rxRfo_JJBf79RCNzgg@mail.gmail.c=
+om/T/#u
+> > (yes, again).
+>=20
+> I think you do not want the dates but the commit order here. Dates are
+> just some metadata that can be filled in arbirtarily. Yes, in most
+> workflows it is advised to use a date sometime between when the change
+> was authored and when it landed in the git tree but that's only advisory.
 
-Thanks!  I agree with your point in that discussion you've linked to,
-except that I'd use 'CommitDate:' as in --pretty=3Dfuller.  That is, by
-default, I'd show this in git-log(1):
+Commit dates are the commit order in a branch without merges.  That is,
+it is monotonically increasing (technically, two commits could have the
+same exact commit date, and thus not represent the order, but that is
+unlikely, and it would be obvious, so it'd be easy to check both).
 
-	Author:     Alejandro Colomar <alx@kernel.org>
-	CommitDate: 2026-12-28 15:00:00 +0100
+>=20
+> And there is no well-defined commit order either in repositories that
+> have merges. If you use rebase workflow to have no merge commits then at
+> least the order of the commits is well-defined, and you could have that
+> shown to see the order you wanted.
 
-And with --pretty=3Dfuller, we'd show everything (as is done now):
+The commit date is indeed the commit order for such repositories; we
+don't need to invent a new field that represents the same exact
+information in a different format.
 
-	Author:     Alejandro Colomar <alx@kernel.org>
-	AuthorDate: 2026-12-28 15:00:00 +0100
-	Commit:     Alejandro Colomar <alx@kernel.org>
-	CommitDate: 2026-12-28 15:01:28 +0100
+And for repositories with merge commits, the commit date still
+represents very useful information.  Even though it doesn't guarantee
+a commit order (as you said, order is not well-defined there), the user
+may know that some subsets of the repository have a well-defined order,
+and use that information.
 
-This is consistent and clear.  The fact that it's not very compact
-shouldn't be a big problem.  git-log(1) is otherwise not very compact.
-
-Another related place where the author date is being used and where the
-commit date would be more useful is --pretty=3Dreference.  I reported that
-some time ago:
-<https://lore.kernel.org/git/aYNITpLKCEYFOOsw@devuan/>
-
-	$ git log -1 --pretty=3Dreference
-	3ceb274d1d58 (etc/cpplint/cpplint.cfg: Split exceptions to one per line, 2=
-026-12-28)
-
-That date should also be the commit date.
-I'd also reformat that, to quote the commit message (as is usually done
-in other projects), which will differentiate the date from the commit
-message better.  Also, since the date has a fixed length, putting it
-before the commit message would provide better alignment when showing
-more than one reference.
-
-Compare:
-
-	$ git log -2 --pretty=3Dreference
-	3ceb274d1d58 (etc/cpplint/cpplint.cfg: Split exceptions to one per line, 2=
-026-12-28)
-	207a2f3457f9 (CONTRIBUTING.d/git: '.man' is another common suffix for man(=
-7) files, 2026-12-26)
-	$ git ref -2
-	3ceb274d1d58 (2026-12-28; "etc/cpplint/cpplint.cfg: Split exceptions to on=
-e per line")
-	207a2f3457f9 (2026-12-26; "CONTRIBUTING.d/git: '.man' is another common su=
-ffix for man(7) files")
-
-(ref is an alias of mine)
-
-I still think git-blame(1) is the place where using the author date is
-the most confusing one, by far, precisely because git-blame(1) is meant
-to be used for walking the commit chain in a directed way, and the
-author date is completely irrelevant for that.  In the git-log(1), I
-could understand (but still disagree with) some argument in favour of
-the author date.  In git-blame(1), there's no argument in favour of the
-author date; it's clearly a bug.
+What we know is that the author date is completely irrelevant in
+git-blame(1), and not too useful in git-log(1).
 
 
 Have a lovely day!
 Alex
 
+>=20
+> Thanks
+>=20
+> Michal
+
 --=20
 <https://www.alejandro-colomar.es>
 
---bpxkvycqkarimdls
+--cvizlxbfli5t4ep7
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsydtkACgkQ64mZXMKQ
-wqkslQ//f/RURubn7UczZYUkO7al+i1hxzX5xwNJ8Xv0/W0XlSUEvQwD7yDsCz6w
-GJkXMlNwVDi9Z7YElhTpvYNlwdDEvoKUDjEpd1WtEzr7ItJbPJ0AiwzvjdfBqJNr
-DJiTSVv7AswtFk/XsIqTEh9SiPWFI50pSYnGSCYqV2FPXJGsQ5WSAl6SLmVHQak0
-nAyscyRQYX85aOCY666weWV0vWbp6n8yi1S6asK7XNwd1D3nbeP8eqhazMw09R7p
-4D5tUBcZbx6DkKJPPxGfyxlASF/cqEY8JwlC+0+vmqZeevljBI8/bJNgA+K9tvu5
-Iq7UOmcvyYyksDv1nCenI+Dart4S9hsQNro77eA9QWLHbhlFF4YwvOI19IvnhwOw
-U3oJ91GRX8zI4YoiQM+4ZDYeOZmS3j4IHWKmJOwX/FiE5jm3qrQdKzaKQCYxg/ur
-bVIOXcGDFILwF7u2LFQvtF/3laISo4g+Gl+3WDEolKlgO/sgR7roRAu0cXCl7nQ0
-BRlV4w+DSR6SbAFbZ/EapVosooF5m+ETnZW3WNirfOWMAQ5/L59FtdchgA23BknO
-Epu2pPQICiYfm/GA4MZ4RYR4v71wWLRhazrSQoLd5GevyF0zAown9VqaujtoETOc
-NhGMGmpSI2f5SJKWeoMjyCarofGc9+B7zLHUU3xaascdgVopD+A=
-=yuW7
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsyeXwACgkQ64mZXMKQ
+wqlathAAmeHg9dDgbbG/Uw9ANLejLrcc8VkEIlc5KI78fo2dPuIRHt50ujV3Gqnc
+4yf8BAmtEB5myrW8gaX8P+MtWLY363+TKXPVHr+jZ99IUJXfBS1g03+dS02wFQ2Z
+0HoCY1AbVJsrGXaFsr5sTfMrl0WzctwFTj+BvLeLiJnh6HHjDA8v49ZCBtNi2Zqw
+vprT1OC40xDO0NqfBOm9P4mkRGKjyfu8Xagnc5Wj8RpL8VPCLJaxSsfmKGz/3VWy
+u5GkboQPyGTTCUt8gho0ZABS8CnWLGBJQIqWdoGlitrfq6DoTv59hRaX5xoyz9b0
+BZxRxHBEMn9igcyZ3A93abkFavSPJiuPDsgmdhGy4BBbBiDdtlGmL8uvxRevkAg4
+3nZBOQYyd65axromM5fF5jN2nodA/KVDVedRNmZovGvHq7bt+L86xODtGEll3uq9
+BB/y6BHHnBpTauQrSubcxzaIZDqRwZp4zvAmv8oOXwbr6Hn4MiCb6PcLBNg0YUyr
+VEcvPwT55k/VM3h/999VbM0B4jtB2HzqNWiUp26PkJ+f2+EGtUkpDM/2qHnSF+Nr
+xygo4nWXagZDRJ71PraYEZz5cK5Z5mau2ZjJEeGLcDnObisNdfddiXoDdnWqlkPh
+pCDvcmNDzFQQH84yjglxqeHnNQlqy4MfcAZnZM7wf6QyjlZDCvE=
+=OPPe
 -----END PGP SIGNATURE-----
 
---bpxkvycqkarimdls--
+--cvizlxbfli5t4ep7--
