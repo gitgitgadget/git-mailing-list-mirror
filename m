@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473583;
-	b=jKdaG7I8cY1knt59qf8Wf3FbxL1rqA+RdYyggqpTsxQVVH7HAEBFYstc3WDQvt3+Wk7K
-	 3IAcMAf7lsJ6lyWSaiXfsK0Esp33YyWXW2nCaBR03XffkQL+sakOJcYfs5zf3+48BzX9B
-	 dheKr089EH1Twg9itdwB8J/tdhPHxWP5du6jXPS2EeWJhd8dKfd3DrVhzB0klhdZFXN7M
-	 z76+ms07M1QhKnMvx/ZAT6WAeaUBMwErKALO9nVsWzcels1DSkw1owWunlE5fvGs/3PoX
-	 zhPn2vYD9e8IswPcLKN2wlmRXdPXEYW+GXWp++sLzWzCE7fbe4RZfphd8AgV0ObYKWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473583;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798473679;
+	b=YeKwoVBj4yuVeJo03MENj/kLH8hrBALmQ6RKOU2+nArrSXn08ZJ5Wxj03I5Dn8/USvKs
+	 PblzhW4egetXNmEBPSc9wXw58/mSz2alnIJq2KHGOHonUKI41QDpIgxoRgiHEzqEeL//4
+	 w1h1l5ovPujoMXbrWFOcaod2xiBfhDu1tQOTm+9lE9kP++TW0jFi4HPt2ddm9Ll8F95ol
+	 mkrkYyvGyGN2WTtqe7z9t9R5XxOf/BGCLjjXzsN4tN2xxrwTBSiy2aL9Ae7xB8e0nnbiC
+	 zAJHMTLvC4t9hM99QgK0DQiN2GTBQdzAl7DBtZFwJiHOLHBUy7vQg81zV4X0i2MJ+mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=sdaNPAnNHuLzcdO+69SAJH8aJiRpwFAOlgIY0lNjpvg=;
-	b=I9muY/dPiNVXZmisFh3EAKAM3myqkAJRQq3xKxhoOZZF0gBaroOlsXhYTUWislaJvkcN
-	 XXwbWqIC3IGfBvaW8yaJURob2pOGxfE+2Qth9966FJL0NR8KsFLxuKbPVo+i2nanZuq9p
-	 mZaRZNWriwb/LCDJmsZkSd32oY7CdPniZMcY9Gkdm65TA49AsBGH9JTnfWF5w4e7FTdPy
-	 xWbxfkRu45MF70TDO+Dg3MnsxS9mYj5yFbWHBST54PRpwk6PR8pPHJ3cLzvTbH/ULvHP2
-	 voLO5xqCcT8Cl4zQ9wVR1gt66BHXGSwQQZWWfcfccFcJPIoZ9mtWGRx4hPl92zAs37g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=xg76nz8mHPUCzYElZwB4IAQVFhKbujUofWVGwW+SZXU=;
+	b=qawD0zm/ZsC1xN67NA/s+4sIickb4atQDQhQzVAGC7G1KbzjafYWD+EVZnf3NuDXTj61
+	 RG6ZBMEofn1S/XSJnW4jC9LjyWg0BR9xCkd7X2kVGiJaGGs/PQwVGW/snfJv70OIcPuQy
+	 Svd6Yk+1rDhlTl6GaRzOH4G6smNf0wDF/U/Y3BnXQnrdMNJFGB0t/GGmk3QsovPMDmdyR
+	 SrRbSJDONLiwp0LSZUnRcGpalWA+YSAQqsLuzMYIfhIri1yh83ewlXODPtyQ2LdaJQ8Yl
+	 CKajBaqeE8sPBPTJev1hnHC4EzzUbDyNvTNulOogw8EERptiB+LGgt+Ly9Bzkwukt9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aetdMXG4;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzRjAfB2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21392606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 15:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21392606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412EB606A31F
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 16:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412EB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aetdMXG4
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so1305369eec.1
-        for <git@vger.kernel.org>; Mon, 28 Dec 2026 07:59:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzRjAfB2
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bc1dd7bf43so593409a91.0
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 08:01:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798473678; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Qo2tbZYoTVmBUy1yVutdpRZf/quLEg/PXjYJZ2DJsJzrwcYBQ5FpLD16VbGgTA4ZcQ
+         LR3plPib7s0JzOrYVgA2yVKYnN8K6wAfJWFspV+mm1RM3P2Mx3HuC5xE8+EQj+oEpBIV
+         hKEqSOKg3Eb3tpJG91Isdlbks1xWzTvNeGxstBajmR8iQJXsg4cjprOhVDOaoD1p1L+8
+         H38RnYrpo9Nsl8b1ZryiZAgzMRPOds7y0qPUw+DPTAEMaxD/mhPc7wGjxjzkldAtf9Iy
+         WJbCFTk+L1xmb7Dw7uuXrc2lPAzPbDkUCXI2MHdomOCcc/tIKAWqjFxWBZ6JUTPc924O
+         Kiog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=xg76nz8mHPUCzYElZwB4IAQVFhKbujUofWVGwW+SZXU=;
+        fh=J4ckeEU3rDNUHr3bm0Pakia2PJ5R3R6YnIYdS+YR+rI=;
+        b=PgeW+6h1Nlo9vSeIK9bXIU/9LFGZnPxolOI++JnSfVlRHsxo6SGuyHiHfpzaj+XmDE
+         TbI+O+jcs7pZaeYfStmhD8UwiPsVZcv1p+x8u/cyAN9iyW7lQinkbVTY+gho4mPxfwlm
+         c94QuSRzdAKU34M2nm6pMoIGKn5OzQndAqS9fs9Qhj61b6XHZDmIhHObHVySdJtU0Q4h
+         PWcND9BLoFQ2Tbtc4t8g23VIbbXKBoNfba08xaXFBe7DUzO8WN7Cqc+D5M7QPXBlXALJ
+         apIR58RVQFWg9MfFGWXkB6qvbflt7Z0FYlaNUzCcK+FYLNHb6z/rFXbvnGJCQW9xNJ4e
+         c02Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798473582; x=1799078382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sdaNPAnNHuLzcdO+69SAJH8aJiRpwFAOlgIY0lNjpvg=;
-        b=aetdMXG40e03Ev/QPP3v5o9LnTSAt6HF/GFUF7azzw7DpBqnjs5jiezzxShsR7BZ4m
-         wYv7oDq5Jlb/cyNC82ohDaHRxLvv4p7ahNvdvlBICvrJ1g6y8VEz9yHFGP08IWGN3SUW
-         ZtOs15G+2iGFx/Vh8anj2T25Mc8tCw/wX7IdtNIz8YNa/yuveDJMqOLDTZNnkfXCCdo0
-         ly+Jr/OEpCeBe8ZVZ5jBUvOS1REs7YlyEN+iB1/bn+PDw//8YJYZkj5muBDpGRcv4iOg
-         lK65tycjZzgpwr8BAV0Hm628KXei/JXw/27pUv3siIQPPQvoOL6522xTQMpdWHepzd6O
-         kP2g==
+        d=gmail.com; s=20260707; t=1798473678; x=1799078478; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xg76nz8mHPUCzYElZwB4IAQVFhKbujUofWVGwW+SZXU=;
+        b=ZzRjAfB23CTne8IBT3DYaANdqmmLM7hXxS2niFoDgyWzlEJI7UxhvFbPmR6+64yXfM
+         unzVoZpSHBuESfttJRj+FJHJCi3cACBZNvfBicYnPit8vxkhTegSvp4X2jTCVCkzL/4J
+         f8mlDAlIxWpzI42bbA1FrpwBoR5kFoq6gw/sFjPaJzfk55xlBd5mOI9AAVZDIfGCc+O1
+         usziot/vF7JRw20XKBCGvk+jCNEb4I5TmcmUQIbadTaOKTRFawFokv7GYF9XvSZDEl7Y
+         0FbA1EWlLaldp3rgAwiQ2LINOR/u5nQkefj3EthaJJeSMHRtAk7d/tSw1wjQHxswbP9b
+         fhFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798473582; x=1799078382;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sdaNPAnNHuLzcdO+69SAJH8aJiRpwFAOlgIY0lNjpvg=;
-        b=Cpc8Cbg57ee4CzS4kQxNrJk/MVFiazL5BQvFcykNh8XFpWRcj65ZHnk9cQ4/l4ie5z
-         tJfjNvlNRJgpC1MNR9MYrcJup8rdX8FschMhNfhIg23tHBsHfIqNPIeUI4FbAuA3B94A
-         bjSQTQaUp9tdF7tl3qFqkV1YRZRTDc0/PqNZO1rE4/miB+q+K4PLb1u3Gx76QSe2VZdj
-         WsnPUd+g8MyfuBVu1U8PydrZ9OfR+inD3ux0EbulqF6V76qKIaasve9rN6t/YfuL2KS4
-         twSmOYDZXT3mk+whARgnMxmlQLobkdxJs0fbFQ5hKIpvGclKUf3QvTJ0IXGDDZCuJVK3
-         +7PA==
-X-Gm-Message-State: AB4q+uHLPtQDeg3KKb9MYKv0oNcRyszjlWEGOMnbKX/JyIf1gOh7Lah+
-	WSLyHtlWQUjCsFnNuKwOIygesLKWWHKYnAepg+4AziXd8iq2IrgiZL0BMiEA4Bc=
-X-Gm-Gg: AZFdTZcI9gUDXnRgp0wrbZ7J+5uefC2ABv2JL+L4DLTGDcOWX0Wu/R10/kM+mDK0MqQ
-	fHA3wCSVf7UGkGpqt6l1FOs6vZD3UYX70whDx1BH6WBgxE8tyyC7mGY9wjniVzLA8zinaIj7z2L
-	R9UjbVjPI9ua/U8oNAFfDg3cULjMp249DRTDZsgesGueXcz1sDURnKbYVOEbtyEc0uQPNxJfDk9
-	snDR+PwGtImIDK3NvXiG2yULHmD02tp5q3CAxxWuIk3A1PyAeSwTIvQePFn8Wwft6obDIV90gk9
-	ej86NbRZLEOIpURFZ01UjxXTyQ2g1tdHsxr0SE/inWAQHEmNs5pnuNMpgIQvrD8SXZ0+m0M0DTM
-	9FIvoK5ge4oLCSnvSuhiOVChUE7nctxvf1yCjv2szb8NaqXRRqdb00DZjj2QrVj+EdXewky58Kd
-	1IEiaPGeAS/LG0zEunSOglWuDcd0S277+fPif5t6FBeWsqdOXfLz4tb6oDFOkVJy2humeGudDHn
-	eqPh9kTWKPYas8/Pqjh5VHr2AITPFzRaOHfXw72manQwuYSr9cOg0DsjC2JP7pD4pCTa8XB7PxJ
-	xyrLODO6DnNDYjOJ2kJFSzjBgl8UJctzgtfg4kpi1SV6ia9RbZf+KUIMI8eQiFrP33iRQ29nGrn
-	DDq42
-X-Received: by 2002:a05:7300:fe0b:b0:38a:5399:166e with SMTP id 5a478bee46e88-38b1830dd23mr27260536eec.24.1798473582136;
-        Mon, 28 Dec 2026 07:59:42 -0800 (PST)
-Received: from ayush-15-fb0xxx.. ([2405:201:200f:9940:528f:b9d3:fa15:7e1f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm64630723eec.0.2026.12.28.07.59.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 07:59:41 -0800 (PST)
-From: Ayush Andure <ayushyqxv@gmail.com>
-To: git@vger.kernel.org
-Cc: Ayush Andure <ayushyqxv@gmail.com>
-Subject: [PATCH] t2203: avoid suppressing git's exit status
-Date: Mon, 28 Dec 2026 21:29:14 +0530
-Message-ID: <20261228155914.229622-1-ayushyqxv@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798473678; x=1799078478;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xg76nz8mHPUCzYElZwB4IAQVFhKbujUofWVGwW+SZXU=;
+        b=l4MdsXipXHYZPs458F+kGgW/9Fz95Dxdn8oO1xrHEdr2/HRuycvntO0i3uddQIGXM1
+         kRdnM5eKXiXkTXaOEZ7m9tYNrx7lc2kYqDcTHmC8ZdHnA4nmOqqNVwZNpOaPI9SRfSNM
+         u5fQNdOn99VdTAltqAg3+4gHrbIgTWP2VpWuoY1OEdWbKha4H9l+n5VdF9N+/diJ//C0
+         k5UGOTPv2RMjhoWYiTdLmCo4l+7JNrruKh22NCaCUr2GKbBcYq7NgmFtJj6HxvAubZTy
+         CZ6BXBz9NjDXkZ+2NceGbjemr+z5bRZAWeN7wqBCG4aQokEvb2k52918PQNifT6md4wA
+         p+fA==
+X-Gm-Message-State: AB4q+uEsUvbVOmYoYR+Z2KTwDzI6VgrHzJSak4ucWrzoSCDLTs73AXzG
+	d0bjoYXXd4wmwKSiXiocZtl/H08yDzGqyIAXvFX4dJmfoJz8Lnu8x2iiGr1zBP9tsaUiIUsmm9A
+	c0RW+HnQmAfY/zNYYwhJv4BNgUBD6J3rIw+f9VKVK+Q==
+X-Gm-Gg: AZFdTZdAzzO6i6mPoRH4x40b8eW/xbtr1YQdXTY/IAfGH39sBRrEPpb1U+ZvDI7JEtS
+	xz8XBAekP3gVcdCM8tmw3MUkOh1O5oU/MHqIQg+LD/cTsUsjUoIWVB6yQjLaqPNelIS9AdRPTzo
+	7vIBG1RfACpEoROuZ3QaIDfxl/NAHf8pzNsUGu9Jz2+Zz3uzskPTZqVooabPcL9blIStFTJtXct
+	MmH6LZs57GXnL1OFy/0IEWNle//upaJ+j05Q9vr1Z2H2Je2kYtuSla+eQUkg4j5wBFrnYKI5NCe
+	0kO660T38hohM1+c7m1UTmVnW2ggf43/amIWVXP+yb9wH3rPefKRzBob3wbEwhChKNLUECL+DOb
+	s8xJ6VBpbLkUimvro6EgLzyN5aP7vZ+7lLSWyQvOwalgO8B66rq+wm2Y=
+X-Received: by 2002:a17:90b:384c:b0:3bb:c4b9:3ae9 with SMTP id
+ 98e67ed59e1d1-3bbc4b94901mr16013074a91.26.1798473678311; Mon, 28 Dec 2026
+ 08:01:18 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 10:01:17 -0600
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -92,38 +101,32 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: hx axd <hxaxdcs@gmail.com>
+Date: Mon, 28 Dec 2026 10:01:17 -0600
+X-Gm-Features: Aa3M54rk1qxqU9lLHk-kQ8-KT65TVPEIy7-dli0Ehsiu9q81oIhRF13xVik9l3E
+Message-ID: <CAMHfz2WDSKURRdPMxgjtUX+Zpie8aNrTryzihpUTOoPg3Np43g@mail.gmail.com>
+Subject: Re: [BUG] fetch.pruneTags makes "git pull" from a local upstream
+ merge every tag
+To: Nick Overdijk <nick@astrant.net>
+Cc: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-running git inside a command substitution that is piped to
-"wc -l" loses its exit status. write the output to a file
-instead and check it with test_must_be_empty and
-test_line_count.
+> With a configured remote the setting is harmless: the same
+> layout cloned, topic tracking origin/main, "git -c fetch.pruneTags=true
+> pull" fast-forwards to "branch 'main' of <path>" as expected.
 
-Signed-off-by: Ayush Andure <ayushyqxv@gmail.com>
----
- t/t2203-add-intent.sh | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+I can reproduce this with branch.topic.remote set to a file:// URL
+instead of "." on b8df996a24. With just one lightweight tag, even
+"git pull --ff-only" exits 0 and fast-forwards topic to the tag.
 
-diff --git a/t/t2203-add-intent.sh b/t/t2203-add-intent.sh
-index 69fef7e646..ee8feefabe 100755
---- a/t/t2203-add-intent.sh
-+++ b/t/t2203-add-intent.sh
-@@ -70,9 +70,12 @@ test_expect_success 'i-t-a entry is simply ignored' '
- 	git add rezrov &&
- 	git add -N nitfol &&
- 	git commit -m second &&
--	test $(git ls-tree HEAD -- nitfol | wc -l) = 0 &&
--	test $(git diff --name-only HEAD -- nitfol | wc -l) = 1 &&
--	test $(git diff --name-only -- nitfol | wc -l) = 1
-+	git ls-tree HEAD -- nitfol >actual &&
-+	test_must_be_empty actual &&
-+	git diff --name-only HEAD -- nitfol >actual &&
-+	test_line_count = 1 actual &&
-+	git diff --name-only -- nitfol >actual &&
-+	test_line_count = 1 actual
- '
- 
- test_expect_success 'can commit with an unrelated i-t-a entry in index' '
--- 
-2.43.0
+In my test, main, the tag and the remote HEAD were three different
+children of topic. With fetch.pruneTags off, FETCH_HEAD listed only
+main. With it on, FETCH_HEAD listed only the tag.
 
+Giving the same URL a name via remote.origin.url and setting
+branch.topic.remote to origin was enough to get main back. Even
+without remote.origin.fetch, Git fetched the tag and marked it
+not-for-merge.
+
+I'd like to work on a fix that keeps the configured merge target
+in both cases. Is anyone already working on this?
