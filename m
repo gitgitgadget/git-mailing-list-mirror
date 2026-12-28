@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454307;
-	b=PfpS+x2GxAy1FjLfAJ55Wt6hen/jaU6oji2dVySAVaCdKukJKn3nLkvxgn47ytwOrbDC
-	 FhYICrxpjKFeSyeQGjMcckwGaTG2qJGmyLNt9d/NL+hBg8PezbMrNmPkqyD+NFNL/BDjT
-	 j9/2uiXO/sIweUSScdMoow2aLaqmyos9zo8Mibn1o3mlhI0e4wp+qtpEIp3ay9Cq2DyVv
-	 S6dRsLNBsCQjXEJmlECxI8TnsWGVA3uA9Op2Dqv/5s8gk683scOvOnHv0YQArQ80cS9Aq
-	 XhRNTvclUpUmTzomP7Gt3eXz3rVqScOz2QKxnj4/uunPOVqhLOrwkkWxhNqDagrPAQA==
+	t=1798454310;
+	b=44GroVlFHo9lYqme0OzIhN0lPL4zma+RdTCx5PK/ZTH/BHdPJ9uIRblqzjo3Wn0O5SSa
+	 qDaIl7irTmhRuImZYGBnaUiPD+t+44fBPVu7vkWupWj86WPlL576sF+oHEKzDz0E4v5dz
+	 c5TCFtcq01NESKgG4h2nLIl+6Pb5FV9oQCKAeBpJrqS/hiKQ/Bhf2dWvDYMnV0KAorM7+
+	 FxhSLM+BKaGj2UUs8FnH0gTCzvx7kaWyNI0Lc8Tw32yq9foeLekP1f+gBa7l8++J922Zd
+	 zCYgKaOX+3cV1rScVvdc3TF05wbpICyHq6xbqyt/Bmnn5Kiolibzs/V0Z0rJh/m7c4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C8iMR7kW6aA+kg7eEbIwT4RoIxsCbQdEDm3C3Tf4C7s=;
-	b=v6PAJ757ybu0C02HIvhXgFM4DBxwz9FOGH48zpgcI0kOJc0Ya5bE3iTIA2iE/+S4pLx7
-	 UIiYMT0WgCAIvl49YNvsoTsbo48EXL9AF+xRZKftEZoz8xh/JVItTnHbV+v/QG/XCSTPF
-	 BgcdoNzN5tn2dM+b6TlDEHIF6zX9YkYFD6+vDM0hewxKi8T7TDjY1sTuWGeXEJKcEHsDl
-	 /sy6Wp8FkzI3Cr6KjUle2T7niCIPeph63+yAiHDJ2Tm0wuaP0jCxdBO6Lja5OIeo+QAFk
-	 Rf0mEe17hDpaQHLwJIxp7HD1tGPFZKmvJgRSl9ZN1cqsfuCELYOvAAAFk1rP7iGqU/w==
+	bh=v3Mh9XeCu+jV6TgZwYaxrz6qfTO8ypM1U8el4I5+N8M=;
+	b=TvDqLInzj2YbRjdW2F1tDxe5NM4IVuonkLkKIMcfuxsyJCi4EbA/D+4nom6S2mSz6Nog
+	 BGjXPIPAZe9o7utRiSwn7MO29LvH7rQL0Pq0UTWxjl/njYzf1jtjaI26NXWFHrLw9Gj3A
+	 5bVqtJJ4MH9F7fUZPAT3UIb4psoii8SdHSoi6Mf0n5t49x2/oRZ9ARblwCaH7r3eOSYpn
+	 8TQPh7vyQT8F02VQwj+iA1lk4YaIuslLdpeCKQ229enbiXX+SGt0f6FW02eWLajITYtjR
+	 7fJBMxJ0Y2fLRqif06QsaMP2dDylwX5ExbrEjl7zU9R1CFLVOeRw/c7016KnTi0KU7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSVYtx2g;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3Dj6zZT;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947C5606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 10:38:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947C5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EB4606A682
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 10:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EB4606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSVYtx2g
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd84544573so34957155e9.0
-        for <git@vger.kernel.org>; Mon, 28 Dec 2026 02:38:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3Dj6zZT
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so27013105e9.1
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 02:38:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798454305; x=1799059105; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798454308; x=1799059108; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C8iMR7kW6aA+kg7eEbIwT4RoIxsCbQdEDm3C3Tf4C7s=;
-        b=TSVYtx2g9dunxx3X86XMiWqqONtl2YWFyhiDgW1IcH3PNlw013mjsCaurreYzJlF1w
-         lgx8uaCP1dqc/ExfLTzpZDCljf7BnBmmrTyQa6+MhWQSlxVAKgIBaYDnJeDuftLmMyxK
-         +fnfN9oP073E+ncsy5Gf/J+VmWYtUPWiq5B9Wdc6aS1HbdEaN4KsWKdBrDsd8nP/fw6L
-         vcWvjnUUkEBL9ChltQDUXs5wqs8VNvdlMVeOCtrkOhDXH7kmpzlbyBuZ5EN1yUITKSfm
-         PxE/qWSPlGH1I1y0hYL+D4fD71xscVwWXhEW3PY6iXHUFmCHtlbuWkSEvYMLbt6UnQNM
-         U9nA==
+        bh=v3Mh9XeCu+jV6TgZwYaxrz6qfTO8ypM1U8el4I5+N8M=;
+        b=y3Dj6zZTfcS2aZjdVJRkhGtwIwTDm+S0CYpijlTeZcOEfs5ttB/x65SBQ48paKV9Sf
+         DsqJ4ytqMfWYme4evn75WxnZzFMDxHMrFO/nr1yh6LdJhDPQWfcLOXiyc4hqHZWLUTFb
+         jrp936gfFqy4yn/rUaYvebiayVJ5fS618EiJVH/iIXqQTXzXGrr1O2daVUN17n7Xw2ca
+         y3kqM2oHm0RuuOD7tbJ8MDHh4MyTMq4ABNSiEwgZmO8tL+bnM3qkwjXCaOxaFPltd3AA
+         NMbAdfHoIC1gXggC1xfxIDKMYfyD0pxH5rdcyu/eAZhRxjBvd8x2NktCSjEkl/U5ZKfi
+         MFnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454305; x=1799059105;
+        d=1e100.net; s=20260707; t=1798454308; x=1799059108;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C8iMR7kW6aA+kg7eEbIwT4RoIxsCbQdEDm3C3Tf4C7s=;
-        b=z4YaYA/kT33r9F4bSdeVeheoqsABW296EKdmHECzdvuc6tT9yS1yrnrH/GgsZSfbYx
-         R1by6ykfBEXdHVvsWJJ8i5iB0dkZ4jHd8hWiPvTA1GWVO1Ul75INmpMJXcvrkS7lpJ5/
-         zA26n9MpMKdOefvbp7EewSIicBrxy1cdMLtNzYvXFUo0x/typYAts4il/q8lVzn2PSkZ
-         fRKdf7BUmyrzV6n2LgUabUOhKjvXzzuP7dHA7N1So1jKy778tRvK0FeUFg0R1rUD7c62
-         QTmbwECoa/W94XCs4KluarL3CP+g8W2adrfguG9C5pUfrsgalC8+gKHfkz8OfJhiv3AR
-         kI6w==
-X-Gm-Message-State: AB4q+uGyK5ZjppD9iURXjonQDlvdaUAFIxIb+3v0fTzDKdh/u3Df93o+
-	vfwzLkMvQj4ZItbcSa+VGRxS8SclzN1l+CpJEE91Tx6ohgduN2r6bcPMAqsS1pSK
-X-Gm-Gg: AZFdTZdBcOOjvK8geZj87YjsMikvtF3jtvD+8gUoHhArTYgbFs+a0R42XIv1zye9X9g
-	uvimX7vlqvpJjUGGpOOswGn+lyAw+aYz875JHS4OR7zOAE6fGxsXhX3kxHl2cv1wbolQm+P/m6H
-	PmmYDEoD+DnLFuUwi/2ZoYbMGsDk0KgsG0mbIdxIzqZdeL8AzqLhmxsjoYUEkQLkoJGAeCW/T1S
-	39NdzJnKwROEKhYENNl5cmDky7mtWWcIXvzvcU5xCNrG6bqWsUjZE4SQeZVhFWrPyFK+331vIAa
-	2ktIdnHArk4dtkevRZe3Cb9rEAd7aosS3DIgh3/0IX8qC+GdtRz8wtDMuubN6B8HuLPNh7KgV1R
-	kyTA2KwWnPJRFBxKup9sxhRQnU6yisdUJpKAu6E+Y0ehm3nS06BoLcK9LwIF/PmClDOYPpnLAH6
-	jzmERBaafu7Kx6t56SbD/7EFMtVhQl58UDE0LzWTbyKjzpaxOPX+p7Jky7HNP8+76hibzlrgMCG
-	5dD+uLrB+07uDNQEEAxibQlW6UNqPR85KNcVoLBQs6OlL0p7B51yrahsolTwtXoHxcHe+4+HEyW
-	CyMlFl98xk1dLbMNTQRRq1ZvU0nyDxvhq/pZI63ArvjipWqhlrqEJjKjp1fGgWrhw30SXzagBJU
-	aQC0ntuI/5tw6UhRYGpq9KozTSgO+1DRfssOEkhX0s2llEhdEIc7+uprxTWzTBHF8JBqUNeC4x9
-	jpTcZ4FOSncWaBPsgtAcX5nQApE/y+TeS1wXbphH6f/JcyacEB
-X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr323545265e9.19.1798454304921;
-        Mon, 28 Dec 2026 02:38:24 -0800 (PST)
+        bh=v3Mh9XeCu+jV6TgZwYaxrz6qfTO8ypM1U8el4I5+N8M=;
+        b=naDsY1FUrVEoXWC3AVSbmHrpAHUtDtNpVbPSbjcc4rWo1EFhYWiteO9L7eQJyPorbQ
+         RuZzXVFbNRTjXE0LtH2U9Ta/Zcsr6y7KLfXN0TMDCKThGv4w853czdBHaxBlgsdJAn7H
+         ru77D+4kUHDfj6CGXqGpCCHtAKVrfzrQAvXiTEHyW+1Zbn0sBivv9LhSEoytpxmmWi7e
+         E/0t2DNol8AwtEf9lJBnrNzHHyTAuBuDcXsRwxYNbX4CIh13AcUYMIFiRA7i29zkI8wt
+         ifrQi7dm5P+tdGr0huqOC59WodKuR01DGGnVGKtZgpAIexlHnhx6sUWmOpQmj7eApbz5
+         owdw==
+X-Gm-Message-State: AB4q+uECLOWlsKrldYKT+OeTz3lfS/q2m8MBW8vdp79co1BQ75+PoLuK
+	oFiukl7e7AK4FYQI145i9lg3yM7wUlyNtukHY6R2hr/Z+Ta4TIrwnYQeZyvn5fsl
+X-Gm-Gg: AZFdTZfNtqRyPdTWjsGN8GXwzbZ2/2RqXZnRlbRo66pqBizTQC8SEoa8sT0fuJGEoka
+	YPGPjI95kxw4Y6TZRwyJQdgyFdI7it6ALJewKG0O1ehCdNSajYS6DnDE1oWwjg3JTCx/Xr/pRy/
+	fdDjq/k9o+2IxvFeWHZld0vroRfVrmgzcJGgbU6sxxtvo7BoIZSBHQoaqGjUaoiFdqbsxLBToqs
+	bcGsebnCdsHWz1vWwausCxg1rVlbnYxvIrB0mphiB6niuKRoPfRBNi24qy6j4XHPMQEmb01DfwA
+	UmjgoqQflssY/teFn0z/VkPgQIyK7Z2+KXx+5tn53v1oa/dLBbocGValp6ozoAcCeYiU8l9wEle
+	NNIYujES7gJeCf/t+Rs6AdeqnZj32NIMzCwTwzqGfHH6tZsJKs7Bby35X9tHrb9yA5K8T7DuYcX
+	aK14nCrp48QzScnJUs5wrS0xWviWaJadwcSuiflDPm04HPVjrVMRF2CQ3z2g4M+QOs33MCsgCy7
+	08sPbw6sFkVOWidnnYl2GazXaH0D63p64VX8VaX3V0158m3jMamfW1oCtYFYydcsv1HGXvZb8v/
+	vzi97BR2kjeokzpaGSAwXF5ff2SbQ2IlCaTF62zsTw+Ae/5QQ5B8GddgmvdT8xL9IGk/TDWvEVP
+	wekI2FxINRwP5fqz9pLVq2l7rTQ2PHcKI4ee00GiygsAi3bxRmTyom7kx9Cbo87LesqNPtEWyUz
+	PyhcN/7lWU9NXfZZdBKi4XVlh0iPK+UqiKi7QRYI0bkFOs4BQc
+X-Received: by 2002:a05:600c:3e19:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdcf8b913bmr298889565e9.26.1798454308535;
+        Mon, 28 Dec 2026 02:38:28 -0800 (PST)
 Received: from localhost.localdomain ([102.88.166.8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm549174075e9.2.2026.12.28.02.38.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm549174075e9.2.2026.12.28.02.38.27
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 02:38:24 -0800 (PST)
+        Mon, 28 Dec 2026 02:38:28 -0800 (PST)
 From: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 To: git@vger.kernel.org
 Cc: usmanakinyemi202@gmail.com,
 	kaartic.sivaraam@gmail.com,
 	Okhuomon Ajayi <okhuomonajayi54@gmail.com>
-Subject: [PATCH 1/2] blame: use get_oid_hex_algop() to parse MERGE_HEAD
-Date: Mon, 28 Dec 2026 11:37:50 +0100
-Message-ID: <20261228103751.38465-2-okhuomonajayi54@gmail.com>
+Subject: [PATCH 2/2] blame: stop using the_repository
+Date: Mon, 28 Dec 2026 11:37:51 +0100
+Message-ID: <20261228103751.38465-3-okhuomonajayi54@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261228103751.38465-1-okhuomonajayi54@gmail.com>
 References: <20261228103751.38465-1-okhuomonajayi54@gmail.com>
@@ -101,33 +101,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_oid_hex() relies on the global the_hash_algo, which may differ from
-the hash algorithm configured for the repository passed to
-append_merge_parents().
+the_repository is a global that points to the main repository.
+blame.c uses it in several places to read objects, parse commits
+and look up HEAD.
 
-Use get_oid_hex_algop() instead and pass r->hash_algo to it, to ensure
-object IDs are parsed using the repository's hash algorithm.
+However, these functions already receive a repository through
+their arguments. Using the_repository instead means they may
+operate on a different repository from the one passed by the
+caller.
+
+Use the repository passed through the arguments instead. Since
+git blame always uses the main repository, its behavior remains
+unchanged.
+
+Also remove USE_THE_REPOSITORY_VARIABLE, as blame.c no longer
+needs it.
 
 Mentored-by: Kaartic Sivaraam <kaartic.sivaraam@gmail.com>
 Mentored-by: Usman Akinyemi <usmanakinyemi202@gmail.com>
 Signed-off-by: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
 ---
- blame.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ blame.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
 diff --git a/blame.c b/blame.c
-index 126e232416..40521d7b8e 100644
+index 40521d7b8e..9f23546b82 100644
 --- a/blame.c
 +++ b/blame.c
-@@ -158,7 +158,7 @@ static void append_merge_parents(struct repository *r,
+@@ -1,4 +1,3 @@
+-#define USE_THE_REPOSITORY_VARIABLE
+ #define DISABLE_SIGN_COMPARE_WARNINGS
  
- 	while (!strbuf_getwholeline_fd(&line, merge_head, '\n')) {
- 		struct object_id oid;
--		if (get_oid_hex(line.buf, &oid))
-+		if (get_oid_hex_algop(line.buf, &oid, r->hash_algo))
- 			die("unknown line in '%s': %s",
- 			    git_path_merge_head(r), line.buf);
- 		tail = append_parent(r, tail, &oid);
+ #include "git-compat-util.h"
+@@ -255,7 +254,7 @@ static struct commit *fake_working_tree_commit(struct repository *r,
+ 		switch (st.st_mode & S_IFMT) {
+ 		case S_IFREG:
+ 			if (opt->flags.allow_textconv &&
+-			    textconv_object(r, read_from, mode, null_oid(the_hash_algo), 0, &buf_ptr, &buf_len))
++			    textconv_object(r, read_from, mode, null_oid(r->hash_algo), 0, &buf_ptr, &buf_len))
+ 				strbuf_attach(&buf, buf_ptr, buf_len, buf_len + 1);
+ 			else if (strbuf_read_file(&buf, read_from, st.st_size) != st.st_size)
+ 				die_errno("cannot open or read '%s'", read_from);
+@@ -277,7 +276,7 @@ static struct commit *fake_working_tree_commit(struct repository *r,
+ 	convert_to_git(r->index, path, buf.buf, buf.len, &buf, 0);
+ 	origin->file.ptr = buf.buf;
+ 	origin->file.size = buf.len;
+-	odb_pretend_object(the_repository->objects, buf.buf, buf.len,
++	odb_pretend_object(r->objects, buf.buf, buf.len,
+ 			   OBJ_BLOB, &origin->blob_oid);
+ 
+ 	/*
+@@ -1043,7 +1042,7 @@ static void fill_origin_blob(struct diff_options *opt,
+ 			;
+ 		else {
+ 			size_t file_size_st = 0;
+-			file->ptr = odb_read_object(the_repository->objects,
++			file->ptr = odb_read_object(opt->repo->objects,
+ 						    &o->blob_oid, &type,
+ 						    &file_size_st);
+ 			file_size = cast_size_t_to_ulong(file_size_st);
+@@ -1253,7 +1252,7 @@ static int fill_blob_sha1_and_mode(struct repository *r,
+ 		goto error_out;
+ 	return 0;
+  error_out:
+-	oidclr(&origin->blob_oid, the_repository->hash_algo);
++	oidclr(&origin->blob_oid, r->hash_algo);
+ 	origin->mode = S_IFINVALID;
+ 	return -1;
+ }
+@@ -2447,7 +2446,7 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
+ 
+ 			if (sg_origin[i])
+ 				continue;
+-			if (repo_parse_commit(the_repository, p))
++			if (repo_parse_commit(sb->repo, p))
+ 				continue;
+ 			porigin = find(sb->repo, p, origin, sb->bloom_data);
+ 			if (!porigin)
+@@ -2610,7 +2609,7 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
+ 		 * so hold onto it in the meantime.
+ 		 */
+ 		blame_origin_incref(suspect);
+-		repo_parse_commit(the_repository, commit);
++		repo_parse_commit(sb->repo, commit);
+ 		if (sb->reverse ||
+ 		    (!(commit->object.flags & UNINTERESTING) &&
+ 		     !(revs->max_age != -1 && commit->date < revs->max_age)))
+@@ -2707,7 +2706,7 @@ static struct commit *dwim_reverse_initial(struct rev_info *revs,
+ 		return NULL;
+ 
+ 	/* Do we have HEAD? */
+-	if (!refs_resolve_ref_unsafe(get_main_ref_store(the_repository), "HEAD", RESOLVE_REF_READING, &head_oid, NULL))
++	if (!refs_resolve_ref_unsafe(get_main_ref_store(revs->repo), "HEAD", RESOLVE_REF_READING, &head_oid, NULL))
+ 		return NULL;
+ 	head_commit = lookup_commit_reference_gently(revs->repo,
+ 						     &head_oid, 1);
+@@ -2810,13 +2809,13 @@ void setup_scoreboard(struct blame_scoreboard *sb,
+ 		if (sb->final) {
+ 			parent_oid = &sb->final->object.oid;
+ 		} else {
+-			if (!refs_resolve_ref_unsafe(get_main_ref_store(the_repository), "HEAD", RESOLVE_REF_READING, &head_oid, NULL))
++			if (!refs_resolve_ref_unsafe(get_main_ref_store(sb->repo), "HEAD", RESOLVE_REF_READING, &head_oid, NULL))
+ 				die("no such ref: HEAD");
+ 			parent_oid = &head_oid;
+ 		}
+ 
+ 		if (!sb->contents_from)
+-			setup_work_tree(the_repository);
++			setup_work_tree(sb->repo);
+ 
+ 		sb->final = fake_working_tree_commit(sb->repo,
+ 						     &sb->revs->diffopt,
+@@ -2874,7 +2873,7 @@ void setup_scoreboard(struct blame_scoreboard *sb,
+ 			;
+ 		else {
+ 			size_t final_buf_size_st = 0;
+-			sb->final_buf = odb_read_object(the_repository->objects,
++			sb->final_buf = odb_read_object(sb->repo->objects,
+ 							&o->blob_oid, &type,
+ 							&final_buf_size_st);
+ 			sb->final_buf_size =
 -- 
 2.56.0
 
