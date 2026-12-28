@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.102.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495860;
-	b=x7xifBabi9pj5ofCB2X9FFCJhJk+tXQOx3xblrJG3JaE46QXHDJ/FjDP0g3vHMYt5k4v
-	 ELynDueHQby6/AFmrp2gCsXP24t+LITgR2sHI9TigiszD7255KoXe2FUZQTjB64CbS3BM
-	 Z+DOnkOYK5mfKxReUbsbMum6OlNFGQQ/f1UatAZmkg00xVkx2pobqEvV64kEjWcC2bIfE
-	 oBMUJvvm3SbUsfN56UCGI4R1HD3MvgZFv8XXHL1tFuq0gBxqUewu9A9vB3IboYhyrUkip
-	 cz+74ozHry8321G+fo1Xt9EHafad6se5FxV0QjLj5S6p/NX54hbjPlrZ7sPuNt4xBdQ==
+	t=1798496098;
+	b=CYTxC7MlLzu9IkwtbwT/i5fVcELO1qwpJL3fMFkOEgnCFdlgSgSNjaHFZwKRLkF8QSBN
+	 FF2hdGc3zSD1dmuO1fhof/MlGB680iRpfsHDg6NXIqSKqfljGKmhrLb9mOYeEde/VHGJ3
+	 cZXhHpQZjz1iPaQpgUudjtLp0hbRT+Mbi+egbp7dEoy5/dLBrONKMJ+PgbNxkwTGW6aBM
+	 zDUjdA72r2nxOpgSOpii0J6mHnB0grz0W9KO7Zmk/tIYE9mod6JytnoMQc8YHwXE9TKI7
+	 FOuiHfZ/z1w3m/oHX3OEW7DZlwntnUx2hUDWyLqabN6VnBHI8IQZVZqzSl9uz3Pn4RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495860;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=1mVIUmYEvxH2UzAuwBsK7qCdMGDDmtuZRzEnQEDwRY4=;
-	b=qSHS26lPQinin4bAKyFhTYFIcQwg06sYmC7LPf0mHt78u76+SycxpRHy2irkkwLY0iTU
-	 EnUv5FgbT/pZGqwGjV6Id0wySzS89t1Dkip98fr2qQ1eeFcrc8C8IG24creP+LKmE5l43
-	 0boAMQPj4nCyQ92n1ymNUOjphyhol8qBnYeWzAirOofpCTwnc/SnanQNylZFqoWago8+O
-	 XhXlnSkihy8UWRQdwyuCCg/UHgXGP1iIcfHVeJOwIdLaOxc2CYUl5ZJ3bq5lxg/OEUzQ/
-	 RuJqbfKg1hgxmE+CayFg+p3Hw+knicKzWRxBaWNaRf8Nz5/cZn8JOxMytZr9PCF73/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496098;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent;
+	bh=6g0TvOaiCfRiSp4rOzbhE0rR0ZlLn1jltSsZNhbMOP8=;
+	b=bb7WYdXqC+lVTpLdANqDgY4qGrWVotzUtJo7ebpkzRwncETczMNU6gJgDEpJZ608nUwy
+	 +rEpeMHjgTxKtLZcHdgJAbni57GyGffqQ+2bgxqIv3SgvynNZrgGgzLq/LBhy9IFyTLeF
+	 hiFQOfCiptTQU2QDU/eeHXILnihEYoOj4BuqXWCc/36QEpi4j3bymPfwMPiVZjdr9UJrw
+	 1XOe+PHXUF0k2yCxbRx3LhiHEcgAni0ZQpyccy9g4A04Fe0mnv7fYLeiXQajoRgfNju10
+	 jdqYIlT25BT3K9ASXK/VpaQf5AL7MW9iP55UWkOrDsvzLm3/GqwwNw248j5DNLJ6g5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=z2nTPDnF;
-	arc=none smtp.remote-ip=57.103.68.136
-Received: from outbound.mr.icloud.com (mr-2002h-snip4-5.eps.apple.com [57.103.68.136])
+	dmarc=pass header.from=crustytoothpaste.net;
+	spf=pass smtp.mailfrom=crustytoothpaste.net;
+	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=AZeTCKp5;
+	arc=none smtp.remote-ip=172.105.102.174
+Received: from injection.crustytoothpaste.net (injection.crustytoothpaste.net [172.105.102.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99FD606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 22:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99FD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056F7606A31F
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 22:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 056F7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=z2nTPDnF
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-7 (Postfix) with ESMTPS id 5CC6C180015D;
-	Mon, 28 Dec 2026 22:10:58 +0000 (UTC)
-X-ICL-RepId: 01a2beb4-ee66-7d26-9659-e5d3cdbe020a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798495859; x=1830031859; bh=1mVIUmYEvxH2UzAuwBsK7qCdMGDDmtuZRzEnQEDwRY4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=z2nTPDnFqLKXzXiMww8Vm0o2TJkcIONv06CksTFIlEIjCaH+2RNX3uNwe69TbVpEch8rnbTgmvwaPy3SirHGkST0pT8jOx3gPTF8E0FTVCMTzt2FyzVF5azlCxsjI4y6MQq2+acN8AChDd4gykKyTvKaLmo7b8VYiL1ELdf85n3Y/em2XUQLPsV1sBBXI5PrzTkEttYkrQ/XaUmaNaHWf+DTJYaeiiMXHhXbTugIjPyTGbnKQlVtKrt+Jt/ba0z9uB9uIO9hBlotkpLANPMt/ksAzImogTCgK+U+noKJ4Ah+SnIYViDdhlc+eTTIBG2J4QTnbEGd3jbJXKFFQeIvHA==
-Received: from Mercad-LOQ (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-7 (Postfix) with ESMTPSA id B4AB018012C7;
-	Mon, 28 Dec 2026 22:10:56 +0000 (UTC)
-From: Mersad Shahidi <mercvd@icloud.com>
-To: git@vger.kernel.org
-Cc: Mersad Shahidi <mercvd@icloud.com>
-Subject: [PATCH] doc: fix typo in SubmittingPatches
-Date: Tue, 29 Dec 2026 01:40:50 +0330
-Message-ID: <20261228221050.1486-1-mercvd@icloud.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	dkim=pass (3072-bit key, unprotected) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=AZeTCKp5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
+	s=default; t=1798496091;
+	bh=Mazeqmvnnj57fDGj/5MG0baSpjUcrZdXIl00MmYj1v0=;
+	h=Date:From:To:Cc:Subject:References:Content-Type:
+	 Content-Disposition:In-Reply-To:From:Reply-To:Subject:Date:To:CC:
+	 Resent-Date:Resent-From:Resent-To:Resent-Cc:In-Reply-To:References:
+	 Content-Type:Content-Disposition;
+	b=AZeTCKp57IaTDdC2bV1pX87WBSPK3k8QmGDg9cOozmkiCwf8HaKjbhN8n3Cdd9hKY
+	 zBua/AQ6ss3kFY2lEiT5rdRMS2f/Aemw0tot+lTsyZA1/kKkiZUJTZPDuQ4gAZ07oZ
+	 d+i7fEm1bBMVcIO1+tScUmEgC29ckcnvT7hVbT5OhZFoQ0N7WGYhLqmn/z42Ve6ptR
+	 bKgSq1LgT138wYpFWbB/3E+PiJ6TgWwFvo2WvsCHVQXvceB0ZZXToQSz3uhoTfxich
+	 i+zNxmnoJwveFPqeIjCeKTs6ax2Byk/bm5kccBmR8JXJUKOd675dcP4h/OWkdC9AY0
+	 ybqQICzCBS8iWY4U5CAgag0XVhun1/rvxeGjwFE8s/qPcJJQ2FTKF4To+osbDQrjOu
+	 9rw+WTYByy2J867zp4rBmVd5F4wCafJ+4gUvgiQz4lPI+zzUDkYS5xxOSOmA0nXXZa
+	 gd4q4sPTN/6BEMg7C/7uA8A8xbN4GbFtpWa2c8IEmgl2aAC6OXW
+Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:d579:a846:9cd4:13aa])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384)
+	(No client certificate requested)
+	by injection.crustytoothpaste.net (Postfix) with ESMTPSA id 4783442ADD;
+	Mon, 28 Dec 2026 22:14:51 +0000 (UTC)
+Date: Mon, 28 Dec 2026 22:14:50 +0000
+From: "brian m. carlson" <sandals@crustytoothpaste.net>
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org, Elijah Newren <newren@gmail.com>,
+	Jeff King <peff@peff.net>, Phillip Wood <phillip.wood123@gmail.com>
+Subject: Re: [PATCH v2 0/7] Git 3.0: restrict hex object IDs to lowercase only
+Message-ID: <azLfWVw4V-hyfMIa@fruit.crustytoothpaste.net>
+Mail-Followup-To: "brian m. carlson" <sandals@crustytoothpaste.net>,
+	Junio C Hamano <gitster@pobox.com>, git@vger.kernel.org,
+	Elijah Newren <newren@gmail.com>, Jeff King <peff@peff.net>,
+	Phillip Wood <phillip.wood123@gmail.com>
+References: <20260729233215.398654-1-sandals@crustytoothpaste.net>
+ <20260907195941.1024289-1-sandals@crustytoothpaste.net>
+ <xmqq7bivmwct.fsf@gitster.g>
+ <xmqq5wwnwqj8.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -59,72 +78,85 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA4NyBTYWx0ZWRfX+hxg/Bfsvjf3
- K3bxM3/lrb/ObrOK7BZekW96Kfjm19j3WfuFeA8CYe6pTgjpZkDjrbb6OLixLBsQnzLsB5Z8kXu
- iqHj1Ii6XF/uU8EeUDSJbiJ212o7ygg=
-X-Authority-Info-Out: v=2.4 cv=XLKl2ghE c=1 sm=1 tr=0 ts=6b32de72
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=J_htAEvrHoEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
- a=66zDSPFCUvy2ELiaIz_N:22 a=NEAV23lmAAAA:8 a=v3ZZPjhaAAAA:8
- a=s_E3qNnCvU7dgOZgSZQA:9
-X-Proofpoint-ORIG-GUID: koV9MVufBEX8yy-lGxxjckZi5JmsafJ7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA4NyBTYWx0ZWRfXzaI4Swvlh7B9
- /gGYPggCpYMLC03DSMrVDeslg2LYoG0m6W5s0A9ueWFgcKWoFkAZTVcI4Q6Z64r9tpz4Nkb28if
- lZ0dAcsqdquk1PvWdKF88FP0RDi4TC0rYmQDOfqpODA6kixM7e8l6nzcA/RlpNYqfbboxgTEbg+
- jq1DdM6Ca00tcog+PJxw2vHEfTSS0TXklhTZ8vn71oSbP6r9wy1jeDRBwgHUNWaCS8emktpcZt8
- Bcfs4FltDo5e4teArC5ihzlKLmc2jtSmCapKyWrr4MwN8zN6LANQ6udDc9Vu7IDtkkqto+ZVrIw
- mOkiTTUebeEUMcjhY9Y4ESm9QzAPpEodQgxYw3CgO1GDNLvHDGFjboKgu1X/9g=
-X-Proofpoint-GUID: koV9MVufBEX8yy-lGxxjckZi5JmsafJ7
-X-JNJ: AAAAAAABruVDPEvJpUgw8Ik32WiuG1mYu7xbBLsxFGtDcsaFpGQP4k/NyArYHFQWlcOCSJ
- vZV0e5IKyQzccsxAeUcsz7LX7C/lODtxsPNotELnaNLAPDbT//3UqQJwodsi1fvMpLKtT+
- PYFICeAHiq3nFqu0H6rIM5fOPP+wx9MEPx5EAFH9COInGi2iL606KFTtv6uCrUddZ7QuLD
- KP4Jh4zgRADKJWAC/lL8349xtohwQ3vlwX0LEmdUqqF8hJfx6Sp/Wey6OGOwRPb3VWN4mc
- mMInPn9spdgXGLr7jrpmV/nWz4nashx6OTTCiSElaCXnjlRmgcNeKVibY31cI2bMed0IVh
- dxi5uiipKYccJoiwcs077iW2YU0VWI/Eret09o59fnqNRYfEMOVtH+x76LbVc4a79euHyF
- 0eNnsY8vxjFf5/66G9cuuE44ksU5RdbrT3W71q/ps/jpL2LzPEjQ4WOe3h3RLSi0p4IaBt
- v9ICtXe/a1VEW685ev7A0ETApQEohpu7j6MyUtFErDEAUF0INwjIAvpjFN217GBGenap/9
- aP0phuLf+9mTJnr3FYr40UYzpxdU928RD2cfiTn+9egLsj33u3tWcjHosIZ789Pkurfojy
- OPRJnQInBj8oVS+LfPIH2kV6SR+z7jBl30rMuHEctcMs3MQMuLI9h234taSNSJMIxJTGFs
- UC/HcDDXAkbUUVwmUzmszbEmVtvBIxsnws1f8K+JQS5bNHNXnsBs1ZAhSVNCrXaETZ7NnS
- okrguy452GYqFensP4g1yCsVskpc7laBsOLWu1/mLaKWjSLZFsZ/WTP2K+f/4u/0iKSagr
- 0jihFAqodoKE7WT4DPjBJy1ugrGXSdzdCB7MfLvum8GVm7fXzB8j29jhKUEpGJ23Cul/Wi
- 2VMUR7Qn7YAkIY9kBIx63hGBtYv96k2c1LIfzUwRpnWoW883JToriSLt9U0mRRttkRT/zs
- oMt0uc/PrCHusu0F1Z08GJSynemgwPChmWvHhpE9n1co8cs8WMup7iKKti+JKzN2lfYBFV
- UXsRsPffTRlbQRBkZ5zLgiNAHONlDGQTLOZiS9iObCsY76DErYXTZYjQt2Md5Ggsjtzea9
- rk1kRpWRkDlLmczu60skHwAFUPln/KGAzY43PB5PkdEnvZCqUko+Wsdf/P376aTWPcAHaY
- Q97bCuDw52GG8=
-X-Apple-Category-Label: MjEwOTgwMDA2Mjc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ZP/4VJ/1NSrooxIu"
+Content-Disposition: inline
+In-Reply-To: <xmqq5wwnwqj8.fsf@gitster.g>
+User-Agent: Mutt/2.4.1 (2026-07-04)
 
-Fix "Contibutions" to "Contributions" in the notes about the
-git-gui and gitk-git repositories.
+--ZP/4VJ/1NSrooxIu
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Mersad Shahidi <mercvd@icloud.com>
----
- Documentation/SubmittingPatches | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On 2026-12-20 at 22:11:55, Junio C Hamano wrote:
+> Junio C Hamano <gitster@pobox.com> writes:
+>=20
+> > "brian m. carlson" <sandals@crustytoothpaste.net> writes:
+> >
+> >> As far as I can tell, Git has always emitted hex object IDs in
+> >> lowercase, but our object ID parser accepts both uppercase and
+> >> lowercase.  This leads to much software relying on hex object IDs being
+> >> broken because it doesn't handle uppercase object IDs and this can even
+> >> lead to security problems when people assume that an object ID has a
+> >> unique hex form.
+> >
+> > As far as I can recall, this had quite a lot of discussion during v1
+> > (or was it RFC?) but nobody seems to have been reacted to this
+> > round.  Can anybody give it an eyeball (or two) and tell us that the
+> > iteration now is in line with what was discussed during the review
+> > of the previous round, so that we can mark it for 'next'?
+>=20
+> So I did re-read these patches and found some nits.  Except for [PATCH
+> 4/7] that forgets to turn a few _MIXED to _OID, they are all minor.
+> Even though the same person reading the same thing twice does not add
+> much review coverage, after 6 weeks the memory from my previous review
+> has mostly expired, so it would be better than nothing.
 
-diff --git a/Documentation/SubmittingPatches b/Documentation/SubmittingPatches
-index 3238a33..a79f44d 100644
---- a/Documentation/SubmittingPatches
-+++ b/Documentation/SubmittingPatches
-@@ -880,13 +880,13 @@ repositories.
- 
-         https://github.com/j6t/git-gui
- 
--   Contibutions should go via the git mailing list.
-+   Contributions should go via the git mailing list.
- 
- - `gitk-git/` comes from the gitk project, maintained by Johannes Sixt:
- 
- 	https://github.com/j6t/gitk
- 
--   Contibutions should go via the git mailing list.
-+   Contributions should go via the git mailing list.
- 
- - `po/` comes from the localization coordinator, Jiang Xin:
- 
--- 
-2.47.3
+I'll reroll with some changes.  My apologies for the delay, but my folks
+were in town for the holidays and I prioritized spending time with them
+over getting back to this series.
 
+> Not that the implementation and its explanation were the harder part,
+> but the decision to take the flak for potential breakage of existing
+> projects that have been using some hand-crafted tools that record
+> textual object names in uppercase hex was.  So I'll make an executive
+> decree and declare that this new and retroactive restriction is what we
+> want to do and any such project needs to rewrite their history, once
+> this gets into a mergeable shape.
+
+Certainly there could be some such objects, but it's very likely they're
+broken with other implementations already.  I think it's extremely
+unlikely that people are using them in objects because they almost
+certainly don't interoperate with at least some other implementations.
+
+> Now that I mention it, do we even have such a tool?  'fast-export' piped
+> to 'fast-import' may not cut it, as the referring object changes its
+> object name once the uppercase hex in the textual reference in it (e.g.,
+> "object" in an annotated tag that refers to another object, or "tree" in
+> a commit that refers to its tree) is normalized to lowercase hex, and
+> the code may not be anticipating such a change.
+
+fast-export and fast-import should have marks that can handle this case.
+We know that except for submodules fast-export and fast-import can
+handle the entire case of rewriting between hash algorithms by default,
+so there should be little reason to be concerned that it can't handle
+the rewrite of other object IDs.
+--=20
+brian m. carlson (they/them)
+Toronto, Ontario, CA
+Speaking for myself only
+
+--ZP/4VJ/1NSrooxIu
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+wr0EABYKAG8Fgmsy31oJEHwMSWKIh6KBRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
+LnNlcXVvaWEtcGdwLm9yZ9K1jMVNZkBHzUvKdX92QotHS/ZSJmxyI2LQty/NWkaG
+FiEECCzmip28ZfuD0cORfAxJYoiHooEAAHp5AQDjL8CmOZGMYKhSV66K8NjAuc04
+jj0cmk9fln/GqJUcgwEAzBv+oxV1z+ZNV9qQzptvHpQmgANFiX32JpDuOjjlPAQ=
+=NmX3
+-----END PGP SIGNATURE-----
+
+--ZP/4VJ/1NSrooxIu--
