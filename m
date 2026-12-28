@@ -1,110 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798489347;
-	b=5gcsCg4wPqVtOJvLVROqLX1g5qQet+U82BgNF/LJR0A2uQCSxtIyYtpiuCVfWGc7HHIx
-	 l63jki5c9YQqimfuh7e7UJw4j8OOFB1Bg76P3Tz1Dj3/KzA3CFq9CpB5v3H1EBV6KR7F4
-	 0muyq4to4UC7XQdbfa8dJrS7rQ13EbCUIqiv8jiz1xZveuhLtSdCUzU0iWZ66sy0hNB+W
-	 CTEc/+YflUO7O/X1hTUJNVeqAM8kVE5cuOEkBK9PxS7MvzFhtwDknDiXg21keQuaWVCU5
-	 EsVHGLNDEd9053UF+Z510/obRCleNHyNcwcCjfs6GyASg/mlvejwSdO9RMYdjrL8mgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798489347;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Message-Id:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uOhBAZh2tXpjrzJLkmMd33ZYrSA9IluSTzGveBNyR2I=;
-	b=MHM0M//w41HtdKJd/MewkbhwDSd8TVk46qJoI8xUl6wX4GAuj0QdTLwXF30+n9iH2ha5
-	 w9g0XXwN30KHbIG3IuTnTAY99F6OVia3iShIf47c06aIliulknuSSc0AvUke4HKLNC6zp
-	 YpapGTOg9wz0IPA3McoWTFb/M5HgjMspwDSpYF22qSUhAng8gOV4iDz8MiS+pXzkXYOAd
-	 Ly9OpxKtXkgJ7ri4J5pp/caXtBCIH6l8pEJmKCRPsVAVsvblpDU+hz8EKBjBSAHOisobQ
-	 Rh9/cm2LINN2kTSkBqUNWDBKa8KACo+yF80lmsEPhA5i3ZT+f/NEejqXWyUfEsZj6Ow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wolfgangfaust.com;
-	spf=pass smtp.mailfrom=wolfgangfaust.com;
-	dkim=pass header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Rw7zBWLh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v32R7y5K;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.199.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798493075;
+	b=ZHpt8wZ44RzU2t7gkv5uTx2YXY04tszIjLBnfk3q3IkO75Tjkk/h6YnNwkOk7VLn203f
+	 LkEessz8XuDSb75Iptw54sYs+EjTgiWOOiL900GSD51icH3sIY3RGhCsJJPxAi4h7vC2H
+	 ClkNGAvrmw/eSErpcfhx0fSYgunBRjLznxJqJn0y5fKBgYHXrFTiubbm2UPxcnON0VEZ0
+	 PH3X1Sgsj3swv2hlwg72yCoeR68jUkr2TdgyOg+vn7u2BHVeA+DY9LRn9SAYRGfh8JwKy
+	 ioYPm99DyRVoJmnlZDkkNr9Hj0+6oijHxALHhkYZOAOk4AmTtWAo5NCM8vI9TyFHp3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798493075;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lw33eOQR/LED266TnZqo457qivY4ZRMsg7/T5ZFYGF4=;
+	b=wUW4njRQQ2UnhC5sF+9rP/HqbE6lUf+FJ8tgk65aWeYMccJYPwZWZrouyFO1M0mYOYr6
+	 kuVjsnuNJZEZOHyP5oXLQ+as76sunmimC/4cOZRJcBvxxgKlUVTVmFQOq8fS/qw3/5QbK
+	 Otg+mHrMqnNMRO8JpwG7XfK/aoNkjbu9rr8wpvIu2OggHl6mWKmp3huHLfzdl6P3ouKI3
+	 mxemiZRqeLrMAYxOlqKjp9lyl+MSP4GwNm/6nYzrKiMVy+nqE0XYZUq04sf93J9nWQcOx
+	 uJm0luRN42NHlbK0KaFkDoXHQDm/T+X7dLcU6knok/zf4QCOKCGlOIXxiGkjP9Q7C8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=NXqCb2gF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.199.117
+Received: from CY3PR00CU001.outbound.protection.outlook.com (mail-westcentralusazon11021117.outbound.protection.outlook.com [40.93.199.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EBA606A31F
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 20:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EBA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wolfgangfaust.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wolfgangfaust.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F96606A31F
+	for <git@vger.kernel.org>; Mon, 28 Dec 2026 21:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F96606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wolfgangfaust.com header.i=@wolfgangfaust.com header.a=rsa-sha256 header.s=fm1 header.b=Rw7zBWLh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v32R7y5K
-Received: from stl-compute-03.internal (stl-compute-03.internal [10.204.2.63])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id F3C587A00DA
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 15:22:25 -0500 (EST)
-Received: from stl-imap-03 ([10.204.2.94])
-  by stl-compute-03.internal (MEProxy); Mon, 28 Dec 2026 15:22:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	wolfgangfaust.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to; s=fm1; t=
-	1798489345; x=1798575745; bh=uOhBAZh2tXpjrzJLkmMd33ZYrSA9IluSTzG
-	veBNyR2I=; b=Rw7zBWLhEkdtDv7xDDS+85g1c/cs2YaQ7V9p7uYYH3Gn0o3VRuh
-	KPgxCJhZ2DvBfwb30sryzk9AMs+S4c1sNKc7wOcy/MbDwvQphMCoThrzxzyRS9sQ
-	U2f8ZTo9XA1raPq11qFZH59blnQHpk/YC2jmZC0/DEUD+QRK17KeHa5UHGYs1SxT
-	r2xqncWpJsWQiSwkoR0CZOy2zlWJRx/N2t/Q8OzZD7sokQaORL/VE8fC3EpEwcFO
-	mYR3+WtYTowrW3+Og4m0sSi+wQMumcvOwwqHwTKKz7Qon+NVvVfdv9zyR0Xe+eLK
-	gL7BTCkmxgx3+bsLAJ20Z8eVtYg0FUPiUkg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798489345; x=1798575745; bh=uOhBAZh2tXpjrzJLkmMd33ZYrSA9IluSTzG
-	veBNyR2I=; b=v32R7y5KygXBXgLNMDxj/GClS0bkA+15cnkGc4NOPb5VEkGmvF1
-	mEw1c2H11mZREuq6xWRdiErCnY1wb0o3irz9WxtjwOsE8twDqeYA1yTVTv8bST3w
-	G8+zQWq2YOHFfTOTeqFXt4JOE6APDekXCZnH6B6tyR1YVxfY6UFfm93OFdcrpEAP
-	dr3dt3GikSdMKTJ3QA6tKPnBp/ZEhX/a4FMLjFGM2TH+4nMhhbq5aNX6RLyQgie3
-	52TYRVI1xDE7Z301tVxyh2oatDHcXEk3DSUNRzS3aCIKOwxY8mGJsuk6e4HPCXRC
-	oDMgf8T/SpuMaGs7NIaevHfS9HNIriUTGug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=wolfgangfaust.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798489345; d=wolfgangfaust.com;
-	mf=PGNvbnRyaWItZ2l0QHdvbGZnYW5nZmF1c3QuY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:ZfrbXNDP+cmci3SL/l+3aWlS1WLZMjth82ki2xDcLUXkwoN
-	0uQE2mEkd2cMvkF59OYg5pBVgXUl4yxFrj2dCuQhaUUX2YvNXoPTYxudjmNJ0Zoi
-	Oz34rssgbLyrCWTTwYhVi5CpUwXZdbATjstVjGANA/+pwR9ashdgn7LujpyJEXFn
-	XeEWBjvEM2iDMY7uGuTfUdslYueVcv8/q7MSWrE1L7PAOf0pqwXhPpVUR8Y22+ED
-	1grcIOf7iJu5R76enuGAV9HyUIIE7Qs64aoIIT7NWM3EbmCd+PFQpbKz8h0as4lO
-	JWKYl6JVYDICEvXPi8dmUuWdK3fdJ8FkYOaXuIQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:bxlOqn7qtpXdKYq5GG3GLT4TaJ66KPG6+g/P8Y67/c0=:uTi/PdPYU47cdXv3SpiHOvOcIr6cnP5ZuM6B7/ZS/mQ=;
-X-ME-Sender: <xms:AcUya5dYTMeUbdrpFmBvKwEgw4k4stppBdHj1q6nryEKSLxzIE94yw>
-    <xme:AcUyayA23OvpnAP9W8boUFGh82zHcFI9CTWqtHK4HhSZp-tmrarBS0NUYOa2hVzjs
-    Gkz3_JOknkmntnqxTpAT89bKJg5czdAK0rW225_58d-9SsyhhVLOCNb>
-X-ME-Proxy-Cause: dmFkZTFfF4MknB/DRKr10VbF1Qu1tQ4tSdkB/pQysOHc/g4k7qAgi0Nc7d9chXHTor+Y4a
-    W047q3tesaGUCYLTvvIFfprWDiihSsdYnJZWbMPYH/NH0aCiTJHNOOjzEVnxEC9Lddrk0n
-    s/ABC6X8zMm1b2rFp60bI9G9qdQ7mqH0QklME7OFLNT55G+YNrdvqHWdD4d9mdhUhNzmje
-    z+SvfbSFZOG76hPx3tX1Io/invuzE2JJ9Z9/LAzMobhbNnxD2m8WnaHRo9KEycaaa/FTeZ
-    djfCIL+luyBUT0N3q8ZkZbYPKS/Q8SVEO+SduRKbGE7amW2dnArj/0cJrEzvV/umnpCxGz
-    FCD4tbSwEUW2bNDeqckPdTVypTo4UNZ9AdowC9HdWOuPrio07F0/u4Ca19aFdWdVlyMb12
-    QZYGQ48dJx76ewmGxsy6M/IYSIA11bd+6mlNVX3sL5tZ2KwuQ26OnWlK9lfOyIuJcSpQtW
-    wKyRoGa9/IaTSFA7CaHQqKgPJ6hAVt9YIVSnmGw4HM3+KZtlDTgJFT+AFm8Ip3ycCTKZPz
-    QsiYmgwuJ3s4v28AmgPilNPMQdGOwInYuvsBJ+KH9MUfa9xybA7rMjzcW0wXXBtb5DAHYK
-    Y9e9KtN8ZcA0snd+MGVOHRepUwI50wqkwzhycwT6/wFMNwjXo0IFWtdpnEng
-X-ME-Proxy: <xmx:AcUya6NLuAwXNtuH_Q15WmQ7xyrrZn5mkBmbd7vTY4Q3L6EYKK8j2w>
-    <xmx:AcUya44nJnv7lmliHkBpVUk7l5aL8CouqQrQ0xOvfwueDYFuVZE5KA>
-    <xmx:AcUya-Jg1fIppcx8NrLAd-YPjO7MUDAbZZmNWNuL6bVVYw1DEjaEsQ>
-    <xmx:AcUyayc56CeR0-q-2dyerkcaQv58hcAJy-Bl_TQLDLxiBnKrl8EmDg>
-    <xmx:AcUya4j8yw9PqW9FKlhHHlWqnRWfqbNjoo-m5JGbkwttPy3-YR2Aydt2>
-Feedback-ID: ifd814412:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 6AB9E1FC0092; Mon, 28 Dec 2026 15:22:25 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=NXqCb2gF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xWPXAnRDqZFoLGMpzcJJASxlmyYuOT5ES/BjJxoIENb8NBIks1Y+jTBFe+BhiwKH6O6I+PfVB3UxQ8SlTaPIcnVnymWHur+y9falCAUKY+RjGo68RhlqcOvKFnfLR0GZ9MmQoqr7Jqc8EHuOBEwJDzIihdFmDKQRusLJHyMZuoHT6x4PW6GjambNqxxFzUc3snLiDVyt1WeHk7+pvHb2/g2LvouS72cB00+nXDUajX+FcJsxXR2/sknHQ0RcOfHLy6HPHDIOGFDNCuIzpMhxooM2A31R37rHiln//7LPgd8Vc9JU5jCG7t9FHAcisDDnVWn4fBQ3r4vLX1nA0GLnvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=lw33eOQR/LED266TnZqo457qivY4ZRMsg7/T5ZFYGF4=;
+ b=e4z1og/8DLhigTv4gX97YthwYdehUVvUikt3HRyhmtuoPfsJMg61h+YVHIRiyeOb1S4x4FXBWLIGdaC038IIlR9dQZDoK9NIT5oVUS6HdEH5Sk+iQRjRt4W/EmffRXLNIeLb4mBYjQ+ty2zV/tVHMx1jUHTLl3/iFPmPSNipoMVFfrVnuaDONs2vAaSEAc5v18PpfLjV9cz7lF0NuI/QR4F/snkmWb/nHiiHDlO3THyGcU2NhhykgkHcgjMY4U6o95B0h3uSClZiTD7RUN0BWEoRUZBZKXgAk0MUgDSQ2FBsAFdo08huYYnTiCWJvzkya1uoQGx87JiiKBikYZ7gYQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lw33eOQR/LED266TnZqo457qivY4ZRMsg7/T5ZFYGF4=;
+ b=NXqCb2gFSdhfPQ+Be2djy2tJYb8y5UEsVLCgOUexeoyZsedCEQhx4ptbwPbl8pgqt3BVGbGpjgCZ/4nReiPtxZ79x9PATCA6lppQnOrmACWtx3WSi3ZVTgPQS/94iefuGGBU0ewAIqQlMFrALJlUgsZKeueA7PGk5KxfQpCqVeE=
+Received: from DS0PR00MB3399.namprd00.prod.outlook.com (2603:10b6:8:393::19)
+ by DSVPR00MB3541.namprd00.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 21:24:31 +0000
+Received: from DS0PR00MB3399.namprd00.prod.outlook.com
+ ([fe80::56d:f98e:f48b:3a9b]) by DS0PR00MB3399.namprd00.prod.outlook.com
+ ([fe80::56d:f98e:f48b:3a9b%4]) with mapi id 15.21.0816.000; Mon, 28 Dec 2026
+ 21:24:31 +0000
+From: Alexandre Zollinger Chohfi <Alexandre.Chohfi@microsoft.com>
+To: Junio C Hamano <gitster@pobox.com>, Alexandre Zollinger Chohfi via
+ GitGitGadget <gitgitgadget@gmail.com>
+CC: "git@vger.kernel.org" <git@vger.kernel.org>, Matheus Tavares
+	<matheus.tavb@gmail.com>
+Subject: Re: [PATCH] parallel-checkout: skip lstat() for files in newly
+ created directories
+Thread-Topic: [PATCH] parallel-checkout: skip lstat() for files in newly
+ created directories
+Thread-Index: AQHdkkHky7F1YhLQKE2sDoIUFwdS6rdt3EhygAUhtpA=
+Date: Mon, 28 Dec 2026 21:24:31 +0000
+Message-ID:
+ <DS0PR00MB33999E3B68F59CC664703FBD8022A@DS0PR00MB3399.namprd00.prod.outlook.com>
+References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
+ <xmqq1p75z9tg.fsf@gitster.g>
+In-Reply-To: <xmqq1p75z9tg.fsf@gitster.g>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=True;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-28T21:24:32.253Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=General;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=1;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: DS0PR00MB3399:EE_|DSVPR00MB3541:EE_
+x-ms-publictraffictype: Email
+client-request-id: 20268975-b056-4455-a098-642901905fce
+request-id: 51c36342-c2bf-4dc5-bbe8-08df6528f621
+x-ms-office365-filtering-correlation-id: 51c36342-c2bf-4dc5-bbe8-08df6528f621
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|261223233116899003|376014|1800799024|366016|56012099006|11063799006|4143699003|6133799003|3023799007|38070700021|22082099003|18002099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|10067099003|7146999003;
+x-microsoft-antispam-message-info:
+ lZvm7AGTul37wUqjtBX4HvCOzKEJHDvGF/pyXKW/FwUO3K1e+1ESU3eUB6pN1rT1Qz9Ae/JfweZGTQQK2XUpzhyaMYhjqAqdB40R2IGh5gx6X5gu1yoKOoYQKbPQi+y1XB3/yj+KUXwl5rTVfuF3YXbtgqx7M+Cfd9ozgFPCZy8ctR8+2RkIHNojBiNiu+14AtRK9eiahlB8Px8OhySyqzuL9XI3bQKtkJDz2SLhicL9E+N4b32cRZrsqxFOHoJQKTExHEG1LWZ1/1WUvEEIF1QoYqNwHOpVeZ/JtA/lR3iBIoRkQ0C/vAq/Cqoi5ihHerMLQj8z1580FZO9dptbeXtCdphUEBwHtQBFO2GoemOQfIUb21jOUZ1ET5ma78jDAQ9FNFp96u2qnAHU/sfQAzvKQYMyQhz3U6ctk98rBKIRZmisK5/YXJQO+mflKTwJzdUchLCj+FzadtO2+yAE202WUCygbAM08CHwnNn8xcfx/ce15eMnOW2GN7t7AH2VEbyih41AY4I8fIH+7uXrTPQLbCLcOEG42NWUAM+sfyHYr2c4bDb8dJcO4sa5Fcb1ORC/sY8thdO26YZ7ascPg9vVHWCiMVLOsbg0/uOxOVGSIPuzYT96olQG7oo5uKp8K9EmsO0x0ROy1sKvYL2S0vd762LaCC4rdJHwXp6yPhq5AwkYomXEfVMxZEL9LvTAN+i8QD71QDFZ7KLTKzj7eWTN6tgfGAK5Fmag/K6xnVw=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(1800799024)(366016)(56012099006)(11063799006)(4143699003)(6133799003)(3023799007)(38070700021)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(10067099003)(7146999003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?6omOpb6QHSF0yJVBe7beUIh00TvGQsjmf8lriD4bomNnKV2GrdTPWBvFWo?=
+ =?iso-8859-1?Q?gXwWq9/zIwEB5iDd1S5lNWotxQua4HFFmR6FKRXf9rsaq6i631KxkXPJfF?=
+ =?iso-8859-1?Q?9VXQPqD0ssLlHUIhHOV37+fbvjy5kx8jpkNhZ4PKfL8vLq4Rmz7VklzvRW?=
+ =?iso-8859-1?Q?xiQ6C10scgYjl/AQXFFwjgiKeWdIbURTM7yb65Pn+RGYWueuTbqxZyC0YZ?=
+ =?iso-8859-1?Q?pqp+ciDXYWJ+Snjgj9ILyXxddovnUKWzzmEveqWPq0ge7GMJ7D4NmHi0Du?=
+ =?iso-8859-1?Q?b589pKIs7k3/W9Lw+GJPcpC7yo7I/YuHnMiDzzE6lEBtARDsWn1qvzduvs?=
+ =?iso-8859-1?Q?KDc4pO2YLHNHtqklZ5uYO8mH2Tf60juKF/ZkpinJ1jiZwv1coa2DQn6KfO?=
+ =?iso-8859-1?Q?RS0LJqEzFLHI9N2cIj7+2FDxnZER7lnXSvm+qaBw+4lt81PWtx+M33itd9?=
+ =?iso-8859-1?Q?h6mtWIB3AdiRssJ92HWIs+iLLxgknHXrp2ld4Mdt6PzGCr90PZBAG28lnM?=
+ =?iso-8859-1?Q?tQbadLbCl2pDLAgXh39+iMjOSk9eQUen/O8Dj2+D/W5Pfnb8SwIGK9xzQE?=
+ =?iso-8859-1?Q?NJDmQnE8BUMi6AB3uf5mTUxhAudOYN+DKM8f05/MNgBxkmbdCtldizyw5+?=
+ =?iso-8859-1?Q?pRxmihrUk2QFQjctDfIISGvwdNOMG947j4/peMzpF9V2D7HnYxvbAY78tf?=
+ =?iso-8859-1?Q?mHFBSQd456Yhk74SRVdbo8fLc89Pzx8MNiZAlqNL0+R0Ycsvy5/81hNnTO?=
+ =?iso-8859-1?Q?FrF0pJ0o4jhrWOM3EWnrWZVSsocLYefk8ZN2EQSWNzXPRKm9M3qqYYrgLQ?=
+ =?iso-8859-1?Q?vevbc5DS9hDcW+zxKrgKl1vJ+xijLXpDN+IeYBjRaOwKm1nnLELS3tzdmt?=
+ =?iso-8859-1?Q?ijJodoGlq6xNcus0HckQjgI9lOrmmG5wRWty3hDMAM8kecyjIUNeBvEfOH?=
+ =?iso-8859-1?Q?E8+4knZ1Za1jSqbvaoptRwCWNjC7KfQqR3XQOVGScJezrvk2DZlntewwhF?=
+ =?iso-8859-1?Q?1pIMJRd9sQ3rXYeK5iVIgIekNOWJdPvnzZ/MiYoGmE/ZCPz3nBoXF54lhW?=
+ =?iso-8859-1?Q?p3fsiuZXFb1+2Im1z53Hc+O0cvi6jVtYmPkFhpVyueI5x6VnG8j9j/RAPT?=
+ =?iso-8859-1?Q?1ySiZ4bpcleqsEfjKfp+t9T7yIW6IvJEAr+wZhPLBRjkKn4zvq+PLg3q3K?=
+ =?iso-8859-1?Q?ozF0iHcpIYpp1irq0q9W4ORUhu3tHTCGmSvJcyiBqDxTaxwWYbKFXpFjK3?=
+ =?iso-8859-1?Q?fqeh9HfcSlV9hOoJCR9b/KsmuEGZQc2xSOSRyby7qVyA5CVwFL73FmQZZS?=
+ =?iso-8859-1?Q?ZwrYCjVdE73nkUW+za2AyL/Bi5+jmXkWjt5zzvojAR0cu5eP92t31Fs1+b?=
+ =?iso-8859-1?Q?hsezTgrdLfBJw0/Aew3xQ0n0Lz2xwvu++UVyzFVacxvtDJsxJvX3jI6U8D?=
+ =?iso-8859-1?Q?0dUNVoKN6ttEzN1OKnSZE62WDdw3nv7F7cRuP0XSRWsPeYYrYFLSbxKVQi?=
+ =?iso-8859-1?Q?hVLkZXG1uhVv7RgE3YIWM8SdQ8Wol9qnXGtpTmq+u9fzjnGrWrOM/3z/YU?=
+ =?iso-8859-1?Q?GvVliBNC880DcbqsThm0/rM74LX0zRmiwISg/Rb2MpPOKkBlZx94w3RTI3?=
+ =?iso-8859-1?Q?KhZf4RfDAryq3LLdeQvQ90fVMmv2F2F55bA7t4SDWH+K/pWc6lUhZMMmB/?=
+ =?iso-8859-1?Q?TG8L8IrnIiC2xw1DVl+An1+6xOESURm4X5Ni1djyZwXp9kTPJvz035H+V7?=
+ =?iso-8859-1?Q?yiODeNl3ZTI4a3VCNE1LMJtbPm1Bh1rLmUP1srNW3tGM9M10b3CQoam9SK?=
+ =?iso-8859-1?Q?IxVqQeKKznXuA9z6KrUI7f6Zqy6zv+c=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -114,110 +149,71 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 12:22:02 -0800
-From: "Wolfgang Faust" <contrib-git@wolfgangfaust.com>
-To: git@vger.kernel.org
-Message-Id: <52be380e-a8a6-44bd-864a-f351afbe3bec@slotsi03m44>
-Subject: [PATCH] rebase: fail when the initial state cannot be written
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR00MB3399.namprd00.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51c36342-c2bf-4dc5-bbe8-08df6528f621
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 21:24:31.1728
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: BWxXW42DeQFX/S3EIuZRkPaeDH4l152cH3MUDAoso4mk1JfmIvmH9qQ2U4xrKStlB/huB3k2JbYURTNlHxHPoA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR00MB3541
 
-When the rebase merge backend cannot create its state directory,
-init_basic_state() reports an error but the command still exits 0. The
-cause is that do_interactive_rebase() initialises "ret" to -1, but then
-stores sequencer_make_script()'s result in it. Once that call succeeds,
-"ret" is 0, so the "goto cleanup" after a later failure returns success.
-
-This was introduced by ade14bffd7 (rebase: write script before
-initializing state, 2025-06-10), which moved init_basic_state() from before
-the call to sequencer_make_script() to after it. sequencer_make_script()
-isn't involved in the diff at all; but its result, stored in "ret", is now
-allowed to fall through because the complete_action call has moved and no
-longer immediately overwrites the success value.
-
-Stop storing that result in "ret" (it seems to be either 0 or -1, so we
-don't need to preserve it) so that later code works as intended.
-
-Signed-off-by: Wolfgang Faust <contrib-git@wolfgangfaust.com>
----
-This fix is trivial, but points to a broader weakness with this
-error-handling pattern: reusing the return value variable for
-intermediate values makes each section of the function look correct on
-its own, but introduces a subtle interdependency such that a failure
-branch may report the wrong value if it happened to be set by some
-previous code.
-
-The commit that introduced this bug is a good illustration: in its
-diff, the assignment to "ret" is an unchanged context line, and the
-init_basic_state() check is moved verbatim, so nothing visible in the
-patch is wrong; even knowing what the bug is, it is still hard to spot.
-This also isn't the only instance of this kind of problem; for example,
-d10543ce94 (object-file: return error on index-pack abnormal exit,
-2026-11-03) fixes exactly the same kind of bug in index-pack, and
-5a563d4ad1 (ref_transaction_commit(): correctly report close_ref()
-failure, 2016-04-25) a related one where the variable started out as
-success.
-
-The simplest way to prevent this seems to be a rule:
-
-    When a function uses a cleanup label to release resources, the
-    variable used to hold the return value must hold the right status
-    on every path that reaches that label. To ensure this, prefer
-    initializing it to a failure value and setting it only once the
-    function has succeeded or failed. Do not use it for anything else;
-    otherwise a later failure that jumps to the label without setting
-    the return value may return a value left over from earlier code.
-
-Many functions already follow this rule, from simple ones such as
-reset_index() in builtin/reset.c to longer ones such as read_patches()
-in range-diff.c (which jumps to its cleanup label from inside nested
-loops and still assigns "ret" only once, just before the label).
-
-Should something like this be added to CodingGuidelines, or possibly
-even be made into some kind of linter rule?
----
- builtin/rebase.c               | 5 ++---
- t/t3438-rebase-broken-files.sh | 9 +++++++++
- 2 files changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/builtin/rebase.c b/builtin/rebase.c
-index 10a306310c..2013dbda39 100644
---- a/builtin/rebase.c
-+++ b/builtin/rebase.c
-@@ -305,9 +305,8 @@ static int do_interactive_rebase(struct rebase_options *opts, unsigned flags)
- 		strvec_pushf(&make_script_args, "^%s",
- 			     oid_to_hex(&opts->restrict_revision->object.oid));
- 
--	ret = sequencer_make_script(the_repository, &todo_list.buf,
--				    &make_script_args, flags);
--	if (ret) {
-+	if (sequencer_make_script(the_repository, &todo_list.buf,
-+				  &make_script_args, flags)) {
- 		error(_("could not generate todo list"));
- 		goto cleanup;
- 	}
-diff --git a/t/t3438-rebase-broken-files.sh b/t/t3438-rebase-broken-files.sh
-index 78d42f4c79..4f34ff5ac2 100755
---- a/t/t3438-rebase-broken-files.sh
-+++ b/t/t3438-rebase-broken-files.sh
-@@ -57,6 +57,15 @@ test_expect_success 'unknown key in author-script' '
- 	check_resolve_fails
- '
- 
-+test_expect_success 'failure to create the state directory is reported' '
-+	test_when_finished "rm -f .git/rebase-merge" &&
-+	git checkout -B tmp branch2 &&
-+	>.git/rebase-merge &&
-+	test_must_fail git rebase --merge branch1 2>err &&
-+	test_grep "could not create temporary" err &&
-+	test_cmp_rev branch2 HEAD
-+'
-+
- test_expect_success POSIXPERM,SANITY 'unwritable rebased-patches does not leak' '
- 	>.git/rebased-patches &&
- 	chmod a-w .git/rebased-patches &&
-
-base-commit: 03b41523c576f26ad34085378717a0c1b287470f
--- 
-2.43.0
-
+Thanks for the review, Junio.=0A=
+=0A=
+> Where does "most" come from?  Do we have other mechanisms to worry about=
+=0A=
+> that would also muck with the filesystem while we check out?=0A=
+=0A=
+"Most" wasn't accurate. In a fresh worktree, Git creates all the=0A=
+directories except the top-level one. Another process could still=0A=
+create files there, more on that below.=0A=
+=0A=
+> Also, how much does the patched code rely on the fact that the operation=
+=0A=
+> being carried out is "a fresh checkout"=0A=
+=0A=
+It doesn't. A directory is only tracked when our own mkdir() succeeds,=0A=
+so directories that already exist still go through the normal=0A=
+check_path() path.=0A=
+=0A=
+> So, is the idea to collect cache_entries being checked out into the same=
+=0A=
+> directory together, run the leading directory check only once, and then=
+=0A=
+> check these entries out?=0A=
+=0A=
+The entries aren't grouped by directory. Each entry still goes through=0A=
+has_dirs_only_path(), which normally uses its cached result. The only=0A=
+thing we're skipping is the lstat() on the file itself.=0A=
+=0A=
+> Doesn't checkout not just create but remove files with CE_WT_REMOVE?=0A=
+> How would it help that workers use O_EXCL there?=0A=
+=0A=
+It doesn't help there. switch processes removals before queuing begins.=0A=
+checkout --no-overlay can interleave them, but if a directory is=0A=
+removed, has_dirs_only_path() catches that. I tested this against=0A=
+2.98.0 and got the same result.=0A=
+=0A=
+> a process external to us (e.g., unrelated scheduled maintenance jobs)=0A=
+> may drop untracked files in it.  Would that cause an issue?=0A=
+=0A=
+No. The worker gets EEXIST and reports a collision, and the entry is=0A=
+retried through the normal path. With force, the file gets overwritten.=0A=
+Without it, checkout reports that the file already exists. I compared=0A=
+this with 2.98.0 across four checkout commands and got the same=0A=
+behavior. My comment was wrong to say that only files from this=0A=
+checkout could be there. I've corrected it and added a test.=0A=
+=0A=
+> Where does the difference between the two come from?  Does this function=
+=0A=
+> need to be thread-safe while the other one does not?=0A=
+=0A=
+No, there's no thread-safety reason. This only runs in the main=0A=
+process. I've changed it to use a static buffer.=0A=
+=0A=
+I also fixed the new collision test, which was failing on=0A=
+case-insensitive filesystems with symlink support because of state left=0A=
+by the preceding test. I'll send v2 with these changes.=
