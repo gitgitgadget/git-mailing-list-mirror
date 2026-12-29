@@ -1,123 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798509203;
-	b=hsQXqhqNT/jlZQPhLwHrm+eEo6wmSAHswqOEvwzuM9SR3TtD3RZNbDpwV4i/hcCmb6ol
-	 kz0/MrYPVqchterO4IpQhlVOHMMbVjvgRGRBqoreIbZAsWgrTVsIU5Y9udM4/xby+H7Or
-	 svh3altqRt27avgzmzj9fbd7WfnJSx3kKNqHxPfc0Zhb8mqp+/gcBzsW9GHcpMpRZgz8/
-	 h/6/zwxU06Jyn8h/evUinVjdWP66etfkJpHCtnU+gKpNZ2Wkqjwvvifn+mctbYQbO7LRL
-	 oYpDOQtNV9qtAoo9l9LOJ07AdtVtFb+dM62wKju1plLOG01BZFjPbhlU+KdLXnkEYgQ==
+	t=1798509376;
+	b=o94WHFfQlUTr8/FgE8Z8B2q0FvFc6BmwNe2FX5fwEMzYz9AJXh6Yqh43tBERrLknkJDa
+	 dCNsFxDHxXT02N5FizXiF6TkpzwK/h62OAFudl1BwxGkK7m3jbd/RpRcUkThDf+yQN5f1
+	 +ZRhUxc6NQpFDn32M+eI8DNr1dBHyucAoRDzTOtAk6s4RViJNZF1sjmCT89+9wEa5d87t
+	 yynUPmnEXA20/y1JV6hNL6CKbTdFyErvpoUDn5gcTfmMQhY/XaXEzYwMRz/bR/H9a+xSR
+	 bLQsQWZ/md3xGR9GGbJK1wOjaaGdHsB5CPHvnG1uVNRQgHyJLDsDdjcJuCScoKUh+pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509203;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=ytogt7TnR2JUSUtZZhVSxYXiQj7pnaB3uEUVME7UuVc=;
-	b=LjlsHhsjv9IHMyqgS42tumEPvqUIWObvlt0oNGqPYSNx6rhuc0yfRwUdjy/oWcs4moxK
-	 /HrJhxNsTFHNaOuP/XXfecq23usmOwHf3X6MzGN2ziQotMS5PVyv6e0tu06paGZPNek2u
-	 N8gZHka26c0Nvfi6DZ5E5JNO6iq3Dygv6wDToCYP4P0IFgXkuJ70+RM+DjldpGZ7vkDch
-	 yRFEoJ37vKjE0CzjCBdXiD2fHISjuuAIQ4NSgrnNIdd8uLqN+jFbTzqI6Oj4Nj/FbP0E4
-	 e+hgOOlmgD3l1G+Y/w8MoD3aSXu3seBDXr+7bPc1/SawwLbZTl76M+8iBNtNgjpXqEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509376;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-ID;
+	bh=QgFWEl3a8S31pjARBjPd31VSoC20BFyf1bshx3z6j+I=;
+	b=U6VKfi99LTnYySw0DB5u9cdyPyM2cTtfds1E5BHuyQEe6m4AfXyBO8zMhyo0dvqj1dET
+	 2oblqkM0KBAoJzQE2aKahyXSw+h9//3jBsUyNHyCPmHbyL6HpxjQsH8sQDs3tF6yi9+eM
+	 TbdTMAWEU44OOxurd1XPmzuCI2nkQR68PccZEuMPC4qA8sp+Mplpdf2wACj84U5nDL5GG
+	 z/26WZCC0MIXK5UTg0Gk4I7+QuqP8UdeKxxS5Lyhs4KHEsNSn/N2rW5CiW/1CHlJYiheD
+	 ffBRLh6VZAlV4q1SC9u1mMKX2tbpwEZXcJmF1/Gg/3pi9XESVXDlyCkuAVT3tERWXaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Q2Ku4ZTI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="V51UR/C5";
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j1+ipouE;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E5F606A31F
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 01:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E5F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455FC606A6BB
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 01:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455FC606A6BB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=Q2Ku4ZTI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V51UR/C5
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 4EDCDEC03CA
-	for <git@vger.kernel.org>; Mon, 28 Dec 2026 20:53:22 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-04.internal (MEProxy); Mon, 28 Dec 2026 20:53:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798509202; x=1798595602; bh=ytogt7TnR2
-	JUSUtZZhVSxYXiQj7pnaB3uEUVME7UuVc=; b=Q2Ku4ZTI3HmD21d+3YA8wytQ8J
-	+exQxig6EnIrWWXBqHVrLF18Sl5lZ6hA0BbMJ9sBXP0d4pmznGNdxiCaeAcdcKE/
-	7SjqEQ/A8XrWdGOXdkLoXSLx3WFho9CpjwdPbdewEknSe4UOzEZBSDsRFCLgAT7E
-	Bxu4OROUTnEuSnZhw11Eu7+83LcXmeeJO6eG0yM4JNAEM1Etm1qknB9LQqw7dK09
-	F3xcnoBoobFmTup6QYYvdqB1KOQkVYdB3rJ+iQ6PgMbMzJvVf8O9jRjcovILyzgg
-	ABAxbBd8uNePjoU2khMWqDRniImWmUpTpr+DLph3sH5n/BF/JO6zV2DmCBYQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798509202; x=1798595602; bh=ytogt7TnR2JUSUtZZhVSxYXiQj7pnaB3uEU
-	VME7UuVc=; b=V51UR/C5APJ3gKj/ieivHiiwfx6/hu00IeIHhu5J2rSe2aALZfL
-	6Gi8U/2WmZpe5/GvQVvR2y65w+R4ZY/8AMt+1MrTCr8pPKnwRAJ4uzI5jKRG+wc4
-	duLNbg2FeYMdZCu+kLg1U+T2y8uPOThfXWWj74sIPHvOdmIjLhirToocKh3IIxg/
-	SbQA2pGzNCXo49tTqYyEkn64SrFLikiZqQHNoFMV3kUfrH56d2LX6I1m2v38HVhW
-	vpjF6K/V88FhGA1Fr045Z/58g8Ghl8XO4aSQ2EGHrohpzCta/Q7pAoCkiFucdjXK
-	G5mVIWWfYzEzY5GBh5CvbKgMf+4yrUV49hQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798509202; d=pobox.com;
-	mf=PGdpdHN0ZXJAcG9ib3guY29tPg==;
-	rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:RwWJlXWSggElaxKRDG1FjRBRLz6vfaD3fo+Hd+3//xLXyiU
-	Uc7e6ReGukV+5LZBd55yiGt6uCjiSVsIyGSMwb6Z1VcMZdeCngWMRq8EDYkmg9oy
-	/g/xAXO+oiUbMIWaPjCWku0D4FUsshYjwuoM/ja6zQvDNPs0+gtQp8TA4MH/6ROZ
-	fLuqVWNGQzcRxF+ujGMfyp9bH1YrE0Rvw5UC3u0d6eu3L7se3H83zobb7eXxilAb
-	fBravxt1ZxJdCcyV14d5QSrJM3h+87dTxzXpRKlsnOiZekhrkYbfX0V8g2oe5gtm
-	yJefiwZpWvnTlbWY8mO8zBomw7HnWKqOjs84ksw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:3/TGWfpvAkkmTK8r4AjRW6ftaOtOZiPQKTo0ob7PbJ8=:ytogt7TnR2JUSUtZZhVSxYXiQj7pnaB3uEUVME7UuVc=;
-X-ME-Sender: <xms:khIza5CTbjizvQ4gq2HmLt2dFskyCz_b5wnvF2hgiY6YTWy8bwpyIA>
-    <xme:khIza7N12T_rZsRcbrFhr8x3NrLY_m5DmA70wLb8bG3zAzfbpM_Z14QsJUprzH4fs
-    VPWj_F1Tf2KHjIGWsl7FGyqPVvDM9gRUV_2bckb3kIcTJqn0fuMGQ>
-X-ME-Received: <xmr:khIza-ZJHZOG53jRxu-OiIqFFQb8PUe-IPGmHm473-ZggehHY4GvP2hFP37vbeZIGqF_FFkZBw1EnwVqww44oGVbF-f_M0YGbw>
-X-ME-Proxy-Cause: dmFkZTGRiBjQ1JNdD5Z/JuYINspw0cuPdDELKdzQ0QiqNRRWdkWLsE/unHtVH7DVq9gSwq
-    OZNO4Pbqkl5YLd5SMZWWpzEgdAx1oXorJQ+egQD7Zt1SK5KAKPiHlQEwE/GCQXWwrQ9Sxe
-    mJ66jP3OgWBUkKO1YDkVhufj0pIlDBVL4mqryDnkELvfnfKbM2L+XL3+b5ErKmUgK9xV3S
-    a26GC12s/DusKB9z+SvDu0Fb9xNTtM0/1fjmTSjYv8Dtpgfcho0MWUa372G3WMsJeQ1v4o
-    NwQIt89GDii5LyQ26xINLK+bBZ3Qbqu6FwqDliR9PgYNiPVtuTZ2GxtkoUrnmCssmj7CnL
-    bCiemBLoWK6zVLdvI0qilCdYN+dMp909bhH0WtzbUiuph9bSZ+2IQMD84y7vo3quj01WKi
-    dklfft5KG2Y0818Z9/6U4HbjKkVfMPsM4taQOkSsUSDCW53Fu7N0MFnOwWbHlzGVzk/M3A
-    OzIXxARgVUFtRs051SbSFvHs5suIDRV4KPrqZuBztin+l410MnQEc4rc9wrgAc+1n7ofcA
-    WJylXrlLQiZHAkyo9DaNnXwE412KpKrUuPive/aSWr4z7qEcGZjR28cQIDoHmm75zbEdI4
-    A2XSKHwimlwHuonP61hAtj4MnyNHhFzTMO2OUdIO9DjKimDjWrqHvaDxC/sw
-X-ME-Proxy: <xmx:khIza6uK0msjbl1gLy4Root3_6K6N3X_k_1odfNvQRHO9XXAE7F5PA>
-    <xmx:khIzawN8VJcbboGH2-jr_5ul0whT8gHDnRLvrrs8rVArROC6Ktk7cg>
-    <xmx:khIzax6eV9Jrj5It6sLj-r6m4uxddyh_YLpU-1E_rWRBf-kOKbbm9Q>
-    <xmx:khIza2S9DR3FG2pEfcBdN5Yh8pdoJO4kKDOdvce0WrG1tdG36RdGAg>
-    <xmx:khIzazp4nD1fnRD0dvD9HZwxejNmeYe8e1J4SjczAJToA4-C39Iz4Z3m>
-Feedback-ID: if26b431b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 20:53:21 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Alexandre Zollinger Chohfi via GitGitGadget" <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org,  Johannes Schindelin <johannes.schindelin@gmx.de>,
-  Johannes Sixt <j6t@kdbg.org>,  Alexandre Zollinger Chohfi
- <alzollin@microsoft.com>
-Subject: Re: [PATCH v2] mingw: avoid lstat() after writing checkout files
-In-Reply-To: <pull.2393.v2.git.1798503527297.gitgitgadget@gmail.com>
-	(Alexandre Zollinger Chohfi via GitGitGadget's message of "Tue, 29 Dec
-	2026 00:18:47 +0000")
-References: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
-	<pull.2393.v2.git.1798503527297.gitgitgadget@gmail.com>
-Date: Tue, 29 Dec 2026 10:53:20 +0900
-Message-ID: <xmqq33rgam3z.fsf@gitster.g>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j1+ipouE
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2f59de176so4030360b3a.2
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 17:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798509376; x=1799114176; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QgFWEl3a8S31pjARBjPd31VSoC20BFyf1bshx3z6j+I=;
+        b=j1+ipouEth1oQ4kYc9qHYtZvEHJj2WxRo07kU0xFkDll3bL9yyu5Oa4LmJINceOKFR
+         xaQpLrbsQTH/4x0R61wzGw30VonpgcBJe7NVzdDCkG8JBMT3tayCfoGTGCCjQLv1MXjQ
+         HHrngcPitZ6ZhZBVtEbb3txjQMeaF1vuDFsNL1LcXtRNvsAZG9FPCMllC8rR57cpU9ng
+         A7xCayNMTJznkF7f6im9/xBGDuV9pKmZt5hw/74arShEMLAEfWbd3ugINKd7GNaLXEW+
+         D2jvQDPATG9sXLbFclueoYSxQK0BpHi4RMOpvlz7IMHQDkyVuqd2Rv5sfmZu1J1oo4+/
+         SsBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798509376; x=1799114176;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QgFWEl3a8S31pjARBjPd31VSoC20BFyf1bshx3z6j+I=;
+        b=y66P0/XSrDzO1QKnKIr+Is2F46NMGcYRe+cy/2SicMvO8JVbR6FTfK6Yd8lXu/YMeI
+         gVPV2FrEyi7zNKtdz9leCV+XB3gLeDHDdlg55NWt4hFllknWgPs95DCLh3KXaG1BqJMQ
+         EIRFjSfpg3sjJNbenKO42PDCivHHHg8UJJioH7FF/+bl9qV4ngNLbr2XMcYg0PgOxG2k
+         m+OA+OxikZM+vgc+uDKhc1AUr8MRe8s6bvA93yQLjAkh9fPq+8CO/2wXdCGSfepiWobD
+         kXt5SqWg96y4uCRNqfUdZ7Pc37zpAZTYnDZ0+ryeKCqgqD9VDHE7rB89ZBNt8rs/EGwc
+         1rCg==
+X-Gm-Message-State: AB4q+uHrbMGNLJoUFakyJYoh4SrC7YixzGRciulvsKsusxkSvrsbwDqQ
+	xI1jpQwm5M4Pw1FWeiPZgXX331kpG0M9xSsZDl97mHpFf2YKXsldJT4ggm6LeQ==
+X-Gm-Gg: AZFdTZcPvHo7sDDxvr4WMo/ihmkAcCUzcgR8So5aVjuUNgAhJxcmar19ohM7WcbpCQh
+	P4oncQ/RntDdNpAaKQuOtH+sI03ObG86vyuwimg6GMGok1NpAbON91reSiLY+iTKXWemiW9Sj1+
+	fAI3L/SiV7Q6LU7W3g0hXYzhLX8/0gFUzwLLpIPBLxjBtVNpwhernjmY7KrDrsdGf4Y+rUsYsSL
+	LNCkxwUEpK+u/R/X8j/sg7nntYiHQopel2p5N+RMa4DpnnQ1bp6La1SQ5Qsn+Mrs6Dt0vWdEvzH
+	5l3y82oLDfqH2ao1h8svdW0x5WeMzZQ0XVfdTq2E5hy89i6A+30YGkkoQTsUMrpPVzSJGXPOU5h
+	MdcNl24YPUbpGb5Mo3HOlEz1IQzakWdP/qk0c0FryQfEWBRS32/OMDKIIjPVQkjuVD+1XO0AtkT
+	tnsaJcUZtcAlEm2aL7JlDh6YAJx7LQnYYdVEav4WnjGjU2NuhtzVnlpSz7BG2z9z5ZDMd1/vYDx
+	/m4a+4e6Avqs2UomY9TlV/7+zhsux4yje+6fL9ip/np+e3EcOBFSlO0RvOdyO+e/PWPR/C9zlFZ
+	eWHqQT2T3ZQPGetyjM/t37KSPZ82CEr2LNNIBb0GEGMa5Uvo1YMmS+4rIOwr+8qy582wP0Jy+Gr
+	OHLrAmT16oUPRBz0uEQ==
+X-Received: by 2002:a05:6a00:a244:b0:890:a995:1f56 with SMTP id d2e1a72fcca58-8f274dd3322mr17760872b3a.17.1798509375536;
+        Mon, 28 Dec 2026 17:56:15 -0800 (PST)
+Received: from [172.26.70.161] ([220.203.38.41])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623bcfasm21189974b3a.18.2026.12.28.17.56.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 17:56:15 -0800 (PST)
+From: Zhenao Chen <huocaijiasuo@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>
+Subject: [PATCH v2] bugreport, diagnose: fix crash with --no-suffix
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -127,18 +90,149 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 09:54:21 +0800
+Message-ID: <179850926128.12708.2872728525324052817@gmail.com>
 
-"Alexandre Zollinger Chohfi via GitGitGadget" <gitgitgadget@gmail.com>
-writes:
+'git bugreport --diagnose --no-suffix' segfaults, and so does
+'git diagnose --no-suffix'.
 
-> The change is limited to Windows. Linux and macOS keep the existing
-> behavior.
->
-> Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-> Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
+--no-suffix makes parse-options set option_suffix to NULL. The
+bugreport report path already checks for that since b3b57c69da
+(bugreport.c: fix a crash in 'git bugreport' with '--no-suffix'
+option, 2024-03-14), but the diagnostics zip path in bugreport
+and the archive path in diagnose still pass option_suffix
+straight to strbuf_addftime(), which dereferences it.
 
-Because an AI bot cannot take responsibility for any copyright or any
-other violation this patch may have made, it cannot be a Co-author in
-the [[dco]] sense; we do not want to see their names listed on the
-Co-authored-by trailers.
+Guard the suffix in both places, the same way the report path
+does, so the archive is named git-diagnostics.zip when no
+suffix is requested. Also document --no-suffix for git
+diagnose, whose usage and documentation did not mention it.
+
+Signed-off-by: Zhenao Chen <huocaijiasuo@gmail.com>
+---
+Changes in v2:
+- Resend via a proper plain-text route; v1 was mangled in transit
+  (tabs flattened, long lines wrapped, part of the diff lost).
+- Commit message: single quotes instead of backticks, and drop the
+  sentence about the regression tests, as Junio suggested.
+- Code unchanged.
+
+ Documentation/git-diagnose.adoc | 6 +++++-
+ builtin/bugreport.c             | 8 ++++++--
+ builtin/diagnose.c              | 11 ++++++++---
+ t/t0091-bugreport.sh            | 7 +++++++
+ t/t0092-diagnose.sh             | 6 ++++++
+ 5 files changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/git-diagnose.adoc b/Documentation/git-diagnose.adoc
+index 0711959e6f..d770d37709 100644
+--- a/Documentation/git-diagnose.adoc
++++ b/Documentation/git-diagnose.adoc
+@@ -8,7 +8,8 @@ git-diagnose - Generate a zip archive of diagnostic information
+ SYNOPSIS
+ --------
+ [verse]
+-'git diagnose' [(-o | --output-directory) <path>] [(-s | --suffix) <format>]
++'git diagnose' [(-o | --output-directory) <path>]
++	       [(-s | --suffix) <format> | --no-suffix]
+ 	       [--mode=<mode>]
+ 
+ DESCRIPTION
+@@ -44,10 +45,13 @@ OPTIONS
+ 
+ -s <format>::
+ --suffix <format>::
++--no-suffix::
+ 	Specify an alternate suffix for the diagnostics archive name, to create
+ 	a file named 'git-diagnostics-<formatted-suffix>'. This should take the
+ 	form of a strftime(3) format string; the current local time will be
+ 	used.
++	`--no-suffix` disables the suffix and the archive is just named
++	`git-diagnostics.zip` without any disambiguation measure.
+ 
+ --mode=(stats|all)::
+ 	Specify the type of diagnostics that should be collected. The default behavior
+diff --git a/builtin/bugreport.c b/builtin/bugreport.c
+index f78c3f2aed..ceaffa61f0 100644
+--- a/builtin/bugreport.c
++++ b/builtin/bugreport.c
+@@ -154,8 +154,12 @@ int cmd_bugreport(int argc,
+ 	if (diagnose != DIAGNOSE_NONE) {
+ 		struct strbuf zip_path = STRBUF_INIT;
+ 		strbuf_add(&zip_path, report_path.buf, output_path_len);
+-		strbuf_addstr(&zip_path, "git-diagnostics-");
+-		strbuf_addftime(&zip_path, option_suffix, localtime_r(&now, &tm), 0, 0);
++		strbuf_addstr(&zip_path, "git-diagnostics");
++		if (option_suffix) {
++			strbuf_addch(&zip_path, '-');
++			strbuf_addftime(&zip_path, option_suffix,
++					localtime_r(&now, &tm), 0, 0);
++		}
+ 		strbuf_addstr(&zip_path, ".zip");
+ 
+ 		if (create_diagnostics_archive(the_repository, &zip_path, diagnose))
+diff --git a/builtin/diagnose.c b/builtin/diagnose.c
+index ec86d66389..1490be7389 100644
+--- a/builtin/diagnose.c
++++ b/builtin/diagnose.c
+@@ -8,7 +8,8 @@
+ #include "diagnose.h"
+ 
+ static const char * const diagnose_usage[] = {
+-	N_("git diagnose [(-o | --output-directory) <path>] [(-s | --suffix) <format>]\n"
++	N_("git diagnose [(-o | --output-directory) <path>]\n"
++	   "             [(-s | --suffix) <format> | --no-suffix]\n"
+ 	   "             [--mode=<mode>]"),
+ 	NULL
+ };
+@@ -46,8 +47,12 @@ int cmd_diagnose(int argc,
+ 	strbuf_addstr(&zip_path, prefixed_filename);
+ 	strbuf_complete(&zip_path, '/');
+ 
+-	strbuf_addstr(&zip_path, "git-diagnostics-");
+-	strbuf_addftime(&zip_path, option_suffix, localtime_r(&now, &tm), 0, 0);
++	strbuf_addstr(&zip_path, "git-diagnostics");
++	if (option_suffix) {
++		strbuf_addch(&zip_path, '-');
++		strbuf_addftime(&zip_path, option_suffix,
++				localtime_r(&now, &tm), 0, 0);
++	}
+ 	strbuf_addstr(&zip_path, ".zip");
+ 
+ 	switch (safe_create_leading_directories(the_repository, zip_path.buf)) {
+diff --git a/t/t0091-bugreport.sh b/t/t0091-bugreport.sh
+index 81ed41742c..14e53ae201 100755
+--- a/t/t0091-bugreport.sh
++++ b/t/t0091-bugreport.sh
+@@ -129,6 +129,13 @@ test_expect_success UNZIP '--diagnose creates diagnostics zip archive' '
+ 	! "$GIT_UNZIP" -l "$zip_path" | grep ".git/"
+ '
+ 
++test_expect_success '--diagnose --no-suffix creates diagnostics zip archive' '
++	test_when_finished rm -rf report &&
++	git bugreport --diagnose --no-suffix -o report >out &&
++	test_path_is_file report/git-bugreport.txt &&
++	test_path_is_file report/git-diagnostics.zip
++'
++
+ test_expect_success UNZIP '--diagnose=stats excludes .git dir contents' '
+ 	test_when_finished rm -rf report &&
+ 
+diff --git a/t/t0092-diagnose.sh b/t/t0092-diagnose.sh
+index 0bc2b1ed5c..fc4451e297 100755
+--- a/t/t0092-diagnose.sh
++++ b/t/t0092-diagnose.sh
+@@ -68,4 +68,10 @@ test_expect_success UNZIP '--mode=all includes .git dir contents' '
+ 	test_file_not_empty out
+ '
+ 
++test_expect_success '--no-suffix creates diagnostics zip archive' '
++	test_when_finished rm -rf report &&
++	git diagnose --no-suffix -o report >out &&
++	test_path_is_file report/git-diagnostics.zip
++'
++
+ test_done
+
