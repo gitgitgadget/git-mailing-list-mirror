@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798503527;
-	b=UE1lw499wdQaWUjrNm0RzqVMHXFknvOKWDvm/XF12IlpiFX3i58A+ENkXA4JFYe8SOfa
-	 vOIyc9/uhObMC5hv7/fbNnLoXVa0u0OOSavoKjkY6PvfmHpZgzY/mDYBwNmmFF6VNKEk8
-	 TQBCjxBjktwgERvx48cAaDV2u1Hw5FJeL7VZCxfqEk9+NYgZLzhl1iAo+dMD4Hoj/5Yce
-	 uL8czSCgB/0mBXGpiNlZiQiB1o1++xj4URvDqcEZ179zTZSl6P+FkRMODAdtIFal1wlLl
-	 4OWyX+a6uM65faCO7yCHwMb/h/Dnw01hUNVXSEZmgUCV3fofcEZvx/Tk6E0aoi5kMQg==
+	t=1798503529;
+	b=gV/aqz8nzBi+YOW1uQsR0sjCJ6lYnhGq7INf/AF3B3d6+ocEb1qiJazNcXXFoLkkcrQF
+	 pII1UrH/9spwmT13VDI9N/ytIfRLBr4dX/S4AiTQZv/2Izr+TAray2OtNixdM46/lfkVU
+	 0QScREdVJRU2KJBiuXVWK0jFSGHax50Xpnk3bAJ642L/wAlMuK79e83tT1UILv4omjnUu
+	 iUnggpjHEa/oz7mLGjbPu6wVzv7KEOIAl5l7cOz2OLKlX04J1s8hA4ALAy1WVFJc/Q0Uv
+	 y9jcEcvk8pJInffeY/llhvBF9rNa9djOVfv+N5muLtnd4ayQ5ouFloZeAwiBeyeaBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798503527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798503529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=OUwraX32HRYM4Mo5YYssKQ4u7hg9xNHbI8G1JdBE0Fo=;
-	b=TIS/kAajJ1jiph9ze4sFJ8bBCsnKdd1mCpuPJCtK8BLj58PNVTJkd8HWblhd41PToSMY
-	 XrXXxkQY8qZuz9c1jJavqMwqvR3L3Fpg4abQYJjuM/2Ve4Lgt9UnuMYCJd/ziamT4XKXz
-	 klI8DPpVj2oYRNawuO9hw3ip/JRZwxb45tfgXTI6MT5pFkKLNDIPwn5yLJhk9i9IsMl1v
-	 cbjgwew03eNH+SDJqJ3LAHjSshSB8qh2Q8/2abn+x3LwuoLPgdd3JhNVtLAtKVNPQ917T
-	 cuP4ZR4xPjHrXsfT7lVTwscFjzgRoGccwcD9frj7b7sD03f5DlBuLSPxIVfID6jzu1g==
+	bh=RQn+L5AfYyq3pbTH3MsudDV4bpCp76FpxgOk1xZLb/k=;
+	b=r7QrDPZeJHz/rZyGgeXk0qwgEMguqNXmPNJX1nbbefowJ/Xqbr50R7j7ODUr4dwsHelY
+	 ldOAMa3P2CL3vkglZho6VpdKUoD3dF2BJMzdnSQdTiHOzhphbI9LJe8DQyLqVZXNdwodJ
+	 bSSKRoLWFDMjPRzc/hWtsJsPAEX17SFk0VGZaaCyIReFtgX9VmK5gCHzj8Zm0jumLbqGW
+	 GzG6Q5d57kqqqIsJvqXRzgYUeC6Hl9LEVddf07CfikNPCbk9LcUd4JMxx2Z0y+7/7+U5k
+	 vinv7QJodo8c/tIUorDo2N7xXyrCBPVu9ujYsPV30vl6F2mLYjuVgyHQSa4th5NKi0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3r9Wrgw;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IflJVbEc;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38743606A31F
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 00:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38743606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B66606A68C
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 00:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B66606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3r9Wrgw
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952e66f8555so706989585a.1
-        for <git@vger.kernel.org>; Mon, 28 Dec 2026 16:18:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IflJVbEc
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a3c08d6928so6514572c88.0
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 16:18:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798503525; x=1799108325; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798503527; x=1799108327; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=OUwraX32HRYM4Mo5YYssKQ4u7hg9xNHbI8G1JdBE0Fo=;
-        b=e3r9Wrgwt4u9QS8gFsV47SnJ3MZzdENcGIvh+/IIjfa8nOolEryuuKnNMFYtDgkx59
-         gz1Zcle4YI00Pk3f5V2nhzddBHUrg7qE5pfcBbjYoPRk24zK/OhGHnrORQhH5anAWxnU
-         CdyZTfGWjsNMkUvmLVp4/7B7kiIAuM88NEa+ndDwzAMsHBlVHwecaYFIpLnTcnindB4K
-         3qhaGftsnBrSfC4COg8Jue0saGdeukiSc0W7Fu7ZRNo0PZgcLiuXddKlF8oW0AUShTkX
-         j6BEUBFTMi2R14ouyHQCx0eOWy0A9Cyvk/vo96wnLsxh4XLrmajJMRE2LoW+Y/fJciMs
-         01GQ==
+        bh=RQn+L5AfYyq3pbTH3MsudDV4bpCp76FpxgOk1xZLb/k=;
+        b=IflJVbEcMM7a8vpngztPdSmWkjRdqADdmPeoNHq33RTYP6Lek38aEQO0yslpF/uTfA
+         FCxnSrRPQw2wOyun3vK8bgQR3Y/wafcLNHTslGazgjgsItRN87cjjof9U6uEA+Mu0LCM
+         w4o18rIBry8IK+k5gKWQZXLYBqT4ExkAmQbWrh60K9tUc5BNycSHuusMtqNC1/bXRTdj
+         CileOJtzrxBo3AGS4+vmbdk/ezhEH80Cl3E15Uet3wUcoujDVNc7HBWH8N+ugPNeSn8r
+         QfQQs2d/YtR1+C3442mE0RRpfDKY9JCI3SfH7pvI8tn4At8SwTHcyVmUSB9Yu/Yj66u2
+         buyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798503525; x=1799108325;
+        d=1e100.net; s=20260707; t=1798503527; x=1799108327;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OUwraX32HRYM4Mo5YYssKQ4u7hg9xNHbI8G1JdBE0Fo=;
-        b=zHWKLRcJ4Qkju3Ll/auveEMeGjxbV+IuYei+Rsw5NRIIcEGiTLbMEnelaqZubc2d2Q
-         x8XCYRA88Mpx0LiIXXIcjQee5Tokn2CNPbM/yMBBcw2zaATLtLAiArsUrh5ocZkF50pG
-         SHpDQEv6Ax9Te97K/bquX3p/Kr3VqBLhxyFji1xLm9187TZTzs2SVIWOXAnXHxjOS5Oo
-         nsZbP53f9UqrJ07EYrLSg98utIwGlTlxR7SeAO/CTcMpHBmKHtQm7TWrsh//nbVB6esy
-         M7oWeEDbbFx3/brNCEFvyCISSddqLQPtvz0wYMU/GqjifUYBrygmRZ6Rsn4l9x0ZDyO5
-         TmLQ==
-X-Gm-Message-State: AB4q+uEtiDE/wVkTE3BjCBetopCc8E3q832TvBz2b8ccCkKJUWUf9T58
-	hjQMfr2dHppNJZQhUr+ZrKqKHreWTNVl9fPZ7F2B7kKZ48a8Z9X+Z1uQHZL9Dw==
-X-Gm-Gg: AZFdTZcCQRIFZKO1+xm6ui34O7KgDkuhy+g5Z74moZPnvvgGeCKc8Nq0WTWDBRJfDcD
-	qA5J1zyJ4FC8L7292L0rrqTC3gTVV8VTrptZ5h3KS+SWH/HesUldeMyO2sjvFQWdDR2iIgDSXI4
-	yqcplL+opQ7pEx0XE1DQixeUd1iTgNjY4v0r5JxWrb7utj4Z0WzAS4bgCPeKXjK87Ag2LtA9Gkv
-	HJKJTCHaKdJ5UzNSRGEG/iHZsOp21P1B6FdI675xmzn0ogZov4RFswyY/X8FpLRb/DSUT1CN125
-	2ONY0jsPfpuXhbyRuu026fl57T4hC7O3ba2MeYCTBnfwS16Myb8NzaY/cub1ls5ma7lf1EV4VrX
-	EjAyAAjRr7ysl+t2zVu1O1ULpXq736p3RsMSS2TffA7aXigpFWdXXhFKJGUPk0AOjrxpvTWmFYb
-	oF1HdHTXAm7+sfuTtEUV7ESkdhww+P+wOQGitkkSq4Nqw4Ldo8RIPrtaNK6sjglgLOIPviAGHI7
-	PA8fuHvCPJkbZa4GAwZVtpUw4R3MR3xRteORxGrMKFcpdRr712qT17DTMkupYGy6Jqe1pxe08N0
-	PN3vA5C7BXDo84uktvVWf2GPAZ8HsOIjmPI6a0JMZ9+sx9x3/CAg
-X-Received: by 2002:a05:620a:458b:b0:949:8fcb:5cc2 with SMTP id af79cd13be357-955a15b8868mr4055021985a.12.1798503524710;
-        Mon, 28 Dec 2026 16:18:44 -0800 (PST)
-Received: from [127.0.0.1] ([9.169.198.75])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm2206179885a.31.2026.12.28.16.18.42
+        bh=RQn+L5AfYyq3pbTH3MsudDV4bpCp76FpxgOk1xZLb/k=;
+        b=x8znCt03aBTOHwIYJVKi4//vByyqwTy1IyyaaXZb0qOT2aOGrvEhJI/pCSpd0b/hZu
+         dcph8MVQui/PH4o85VFLTiqWF4k9tjflKPO59eQJU9mwR9pDev0XP2lYdHlj+/yDqjlb
+         6Hnmw00RanJzTI2207pNq0oMaMikwwvnrB7KM0WyEezIkdSm8rYr+sTMitfT/vw/Fm01
+         AeOnpj4QcQjgzFHGULCk6OrcfMLiBjGMizcjpqhg0NqDv1tH28CTG/5WuOzoiSnctBdG
+         wG2bnAzVp5z28tpehxzj/5eNdMtx7jdSuixq0dshQJYWu2R5dFtJryA32wmf3O4BAXY7
+         0n/g==
+X-Gm-Message-State: AB4q+uG66u2dgX061GaiJG7jfz+Lt+7/QkB3MKvaZrtQRmHjxmEQVjMf
+	ihFRoSZUWh+pHf7GfVLpO9ndbxS7vQAgybPYX7/Ksm5jrOIe4kMv9ne8TeFYqA==
+X-Gm-Gg: AZFdTZdHaxCfXqHbuMn5T5zl3HHbtMBre3DpUAAt+Z+crbghTCU9dkNU6EshnZaToga
+	ZMg/X9wxgp6GJ5Zt/6xyPn4DEcaVbj7sE1IO+8ZNBNe/P4CxUOrCA/3hHxinOUp5xv7L0971zV0
+	sokGuQ/abj+MBUuiMTp0wZBKz4iuzbxX/+T5oJLNVSXByUzmn5KF0PioNj+QZn3lp6ZP6b+KdYr
+	nhqKg9+Wqqc1b5NMpbMFsiLVoEDfpQw4uCwDHba9qGtkQT8v2NrFbMr5hiDZ0RFAiXPFQN4NOEo
+	ZYPFpY9F/t76ZPhxLP2IJWh8J7EVKY0S4o5yvPFQZDo+h1x6Lzp7HBEj3eTrfRFyI7BOFm7gsq6
+	fuUM+st3+0NqkQf4V8tcl5dIfY4ARKtEIrbLkj+Epj1OUjkE2P2rDfjRCHHmOwcvCMY8XG1VSCM
+	HF5ZnfH4VcqCH7jfmGjMA5RG9lIyR8CiEFtEKHzAGd29OrlihJ1wzGD2OkkY+3azVDMjtrKk1PM
+	Mm4WJQhUNT/tgtvghgiGHcY1bTsh0mRkXQlOUpHXiKEeIyRLTK3cYhApq2RaH7XGDzd5L1tAMyb
+	xWhjL5YHPSZkge7TPpXo5dG1Ulv9eVVG8Ru4wy33Os4CsgY8UH4=
+X-Received: by 2002:a05:7022:798:b0:1c4:a969:1554 with SMTP id a92af1059eb24-1c9b7db106dmr29976661c88.30.1798503526961;
+        Mon, 28 Dec 2026 16:18:46 -0800 (PST)
+Received: from [127.0.0.1] ([20.171.2.102])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm83785864c88.3.2026.12.28.16.18.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 16:18:43 -0800 (PST)
-Message-Id: <pull.2391.v2.git.1798503522258.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
-References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com>
+        Mon, 28 Dec 2026 16:18:46 -0800 (PST)
+Message-Id: <pull.2390.v2.git.1798503525893.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2390.git.1797963931758.gitgitgadget@gmail.com>
+References: <pull.2390.git.1797963931758.gitgitgadget@gmail.com>
 From: "Alexandre Zollinger Chohfi via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Tue, 29 Dec 2026 00:18:42 +0000
-Subject: [PATCH v2] parallel-checkout: skip lstat() for files in newly created
- directories
+Date: Tue, 29 Dec 2026 00:18:45 +0000
+Subject: [PATCH v2] mingw: use CreateFileW to create files without a separate
+ lookup
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -98,732 +98,564 @@ List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 To: git@vger.kernel.org
-Cc: Matheus Tavares <matheus.tavb@gmail.com>,
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
+    Johannes Sixt <j6t@kdbg.org>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>,
     Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
 From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
-Before queuing a file for parallel checkout, checkout_entry_ca() calls
-check_path(), which verifies the leading directories and then calls
-lstat() on the file to check whether something already exists there. A
-directory that Git just created starts out empty, so for the files going
-into it, the lstat() normally fails. For nodejs/node, this means about
-48,000 unnecessary lookups out of roughly 52,000 files.
+Commit 6fa50cc4a1 (mingw: special-case `open(symlink, O_CREAT |
+O_EXCL)`, 2025-12-17) added a path lookup before exclusive file creation
+on Windows. This prevents `_wopen()` from following a dangling symlink
+and creating its target, but it also adds an extra filesystem operation
+for every new file. On NTFS with Defender enabled, that overhead adds up
+when checking out large repositories.
 
-Keep track of directories created during checkout and skip the lookup
-when queuing regular files inside them. Before doing so, verify that the
-directory is still a directory and hasn't been replaced by a symlink.
-Forget the tracked directories whenever a directory is removed.
+We can avoid the extra lookup by using `CreateFileW()` with `CREATE_NEW`
+and `FILE_FLAG_OPEN_REPARSE_POINT`. This creates the file only if the
+path does not already exist, without following symlinks, in a single
+operation.
 
-A directory is only tracked when our own mkdir() succeeds, so this
-doesn't depend on the checkout being a fresh one. Directories that
-already exist continue through the original path.
+Add `mingw_open_create_new()` next to the other helpers of
+`mingw_open()` and use it when both `O_CREAT` and `O_EXCL` are given.
+Besides checkout, this covers lock files, temporary files and anything
+else that is created exclusively. Named pipes and /dev/null still go
+through `_wopen()`.
 
-This is safe because workers already use O_EXCL when creating files. If
-a file exists, whether from another checkout entry or an external
-process, the worker reports a collision. The entry is then retried
-sequentially through the existing code, including its lstat() check.
+For hidden files, `mingw_open()` retries without `O_CREAT` after EACCES.
+Skip that for exclusive creation, which must not open an existing file.
 
-The optimization only applies to files eligible for parallel checkout.
-Symlinks, submodules, checkout-index --no-create, and checkouts using a
-single worker continue through the original path.
+For a sequential `git worktree add` of nodejs/node (about 52,000 files)
+on NTFS with Defender enabled, this saved about 6 seconds (median
+difference of 6 paired runs, faster in all of them). The median times
+were 55.8s before and 51.1s after. Creating a single file became about
+120 microseconds cheaper there, and about 15 microseconds cheaper on a
+Dev Drive.
 
-For a `git worktree add` of nodejs/node, the results were:
-
-- Windows NTFS with Defender, 8 workers: 17.5s to 14.2s (17% faster).
-- Windows NTFS with Defender, 4 workers: 22.3s to 19.6s (14% faster).
-- Windows Dev Drive: within noise.
-- Linux ext4 under WSL2, 8 workers: 1.71s to 1.64s (about 5% faster).
-  With 4 workers: 2.07s to 2.00s (about 3% faster).
-
-On Linux, strace confirmed that the change eliminates 48,063 failed path
-lookups without changing any other system calls. The single-worker
-control showed no performance difference, as expected.
-
-Add two tests. The first creates two colliding entries in a newly
-created directory, with one written sequentially and the other queued
-for parallel checkout. The second lets a filter create a file that is in
-the way of a queued entry, standing in for an external process. Both
-verify that the worker detects the collision and that the file is
-handled as before.
+The dangling symlink case is already covered by t4115, which fails
+without `FILE_FLAG_OPEN_REPARSE_POINT` when native symlinks are enabled.
 
 Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
 ---
-    parallel-checkout: skip lstat() for files in newly created directories
+    mingw: use CreateFileW to create files without a separate lookup
     
     Changes since v1:
     
-     * Forget the tracked directories when a directory is removed, also in
-       mingw_rmdir().
-     * Moved the repeated enqueue code to a small function.
-     * Use a static strbuf for the lookup.
-     * Corrected the comments that said only entries of the same checkout
-       can be in a new directory, and added a test for a file created by
-       something else.
-     * Fixed the collision test, which failed on case-insensitive
-       filesystems with symlink support.
-     * Reworded the commit message to answer the questions from the review.
-    
-    The timings were measured with v1. On Linux, v2 makes the same number of
-    lstat() calls as v1.
+     * Moved the new code into a helper used by mingw_open() for O_CREAT |
+       O_EXCL, as Hannes suggested. Only compat/mingw.c changes now, so
+       create_checkout_file() and its override are gone.
+     * This now covers every exclusively created file on Windows, not just
+       checkout, so I changed the subject.
+     * Dropped the two new tests, since t4115 already covers the dangling
+       symlink case.
+     * Measured again with the new version. The per-file numbers come from a
+       small standalone program that makes the same calls.
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2391%2Fazchohfi%2Fparallel-checkout-skip-lstat-new-dirs-v2
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2391/azchohfi/parallel-checkout-skip-lstat-new-dirs-v2
-Pull-Request: https://github.com/gitgitgadget/git/pull/2391
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2390%2Fazchohfi%2Fmingw-create-checkout-files-v2
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2390/azchohfi/mingw-create-checkout-files-v2
+Pull-Request: https://github.com/gitgitgadget/git/pull/2390
 
 Range-diff vs v1:
 
- 1:  3fb6637a04 ! 1:  638a4f051a parallel-checkout: skip lstat() for files in newly created directories
-     @@ Commit message
-          parallel-checkout: skip lstat() for files in newly created directories
+ 1:  d401a2c02e ! 1:  7ba416b051 mingw: use CreateFileW to create checkout files without a separate lookup
+     @@ Metadata
+      Author: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
       
-          Before queuing a file for parallel checkout, checkout_entry_ca() calls
-     -    lstat() to check whether something already exists at that path. During a
-     -    fresh checkout, most directories are created by Git itself, so these
-     -    lookups usually fail. For nodejs/node, this means about 48,000
-     -    unnecessary lookups out of roughly 52,000 files.
-     +    check_path(), which verifies the leading directories and then calls
-     +    lstat() on the file to check whether something already exists there. A
-     +    directory that Git just created starts out empty, so for the files going
-     +    into it, the lstat() normally fails. For nodejs/node, this means about
-     +    48,000 unnecessary lookups out of roughly 52,000 files.
+       ## Commit message ##
+     -    mingw: use CreateFileW to create checkout files without a separate lookup
+     +    mingw: use CreateFileW to create files without a separate lookup
       
-          Keep track of directories created during checkout and skip the lookup
-          when queuing regular files inside them. Before doing so, verify that the
-          directory is still a directory and hasn't been replaced by a symlink.
-     +    Forget the tracked directories whenever a directory is removed.
-     +
-     +    A directory is only tracked when our own mkdir() succeeds, so this
-     +    doesn't depend on the checkout being a fresh one. Directories that
-     +    already exist continue through the original path.
+     -    Commit 6fa50cc4a1
+     -    (mingw: special-case `open(symlink, O_CREAT | O_EXCL)`, 2025-12-17)
+     -    added a path lookup before exclusive file creation on Windows. This
+     -    prevents `_wopen()` from following a dangling symlink and creating its
+     -    target, but it also adds an extra filesystem operation for every file
+     -    written during checkout. On NTFS with Defender enabled, that overhead
+     -    adds up when checking out large repositories.
+     +    Commit 6fa50cc4a1 (mingw: special-case `open(symlink, O_CREAT |
+     +    O_EXCL)`, 2025-12-17) added a path lookup before exclusive file creation
+     +    on Windows. This prevents `_wopen()` from following a dangling symlink
+     +    and creating its target, but it also adds an extra filesystem operation
+     +    for every new file. On NTFS with Defender enabled, that overhead adds up
+     +    when checking out large repositories.
       
-          This is safe because workers already use O_EXCL when creating files. If
-          a file exists, whether from another checkout entry or an external
-     @@ Commit message
-          lookups without changing any other system calls. The single-worker
-          control showed no performance difference, as expected.
+          We can avoid the extra lookup by using `CreateFileW()` with `CREATE_NEW`
+          and `FILE_FLAG_OPEN_REPARSE_POINT`. This creates the file only if the
+          path does not already exist, without following symlinks, in a single
+          operation.
       
-     -    Add a test that creates two colliding entries in a newly created
-     -    directory, with one written sequentially and the other queued for
-     -    parallel checkout. It verifies that the worker detects the collision and
-     -    that the file is eventually written correctly.
-     +    Add two tests. The first creates two colliding entries in a newly
-     +    created directory, with one written sequentially and the other queued
-     +    for parallel checkout. The second lets a filter create a file that is in
-     +    the way of a queued entry, standing in for an external process. Both
-     +    verify that the worker detects the collision and that the file is
-     +    handled as before.
+     -    Add `mingw_create_checkout_file()` and use it in `entry.c` and
+     -    `parallel-checkout.c`. The change is limited to checkout files; other
+     -    callers of `open()` keep the existing behavior. Special paths and failed
+     -    calls fall back to `mingw_open()`, preserving the error handling that
+     -    callers already expect. If the file is created but converting the handle
+     -    to a file descriptor fails, it is deleted through the original handle to
+     -    avoid accidentally removing a different file.
+     +    Add `mingw_open_create_new()` next to the other helpers of
+     +    `mingw_open()` and use it when both `O_CREAT` and `O_EXCL` are given.
+     +    Besides checkout, this covers lock files, temporary files and anything
+     +    else that is created exclusively. Named pipes and /dev/null still go
+     +    through `_wopen()`.
       
-          Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+     -    For a sequential `git worktree add` of nodejs/node (about 52,000 files),
+     -    this reduced checkout time from 50.5s to 46.0s on Windows with Defender
+     -    enabled, a 9% improvement (median of 4 paired runs). On a GitHub Actions
+     -    windows-2022 runner with Defender disabled, the improvement was about
+     -    5%. On a Dev Drive, the difference was within noise.
+     +    For hidden files, `mingw_open()` retries without `O_CREAT` after EACCES.
+     +    Skip that for exclusive creation, which must not open an existing file.
+      
+     -    Two new tests verify that existing files are not overwritten and that
+     -    dangling symlinks are not followed. Both pass with native Windows
+     -    symlinks enabled. Non-Windows platforms are unchanged.
+     +    For a sequential `git worktree add` of nodejs/node (about 52,000 files)
+     +    on NTFS with Defender enabled, this saved about 6 seconds (median
+     +    difference of 6 paired runs, faster in all of them). The median times
+     +    were 55.8s before and 51.1s after. Creating a single file became about
+     +    120 microseconds cheaper there, and about 15 microseconds cheaper on a
+     +    Dev Drive.
+      
+     -    Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+     +    The dangling symlink case is already covered by t4115, which fails
+     +    without `FILE_FLAG_OPEN_REPARSE_POINT` when native symlinks are enabled.
+      
+     - ## compat/mingw-posix.h ##
+     -@@ compat/mingw-posix.h: int mingw_rmdir(const char *path);
+     - 
+     - int mingw_open (const char *filename, int oflags, ...);
+     - #define open mingw_open
+     -+int mingw_create_checkout_file(const char *path, unsigned int mode);
+     -+#define create_checkout_file mingw_create_checkout_file
+     - #undef OPEN_RETURNS_EINTR
+     - 
+     - int mingw_fgetc(FILE *stream);
+     +    Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
      +    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
-     +
-     + ## compat/mingw.c ##
-     +@@
-     + #include "environment.h"
-     + #include "repository.h"
-     + #include "gettext.h"
-     ++#include "parallel-checkout.h"
-     + #include "run-command.h"
-     + #include "strbuf.h"
-     + #include "symlinks.h"
-     +@@ compat/mingw.c: int mingw_rmdir(const char *pathname)
-     + 	do {
-     + 		if (!_wrmdir(wpathname)) {
-     + 			invalidate_lstat_cache();
-     ++			parallel_checkout_forget_new_dirs();
-     + 			return 0;
-     + 		}
-     + 		if (!is_file_in_use_error(GetLastError()))
       
-       ## entry.c ##
-      @@ entry.c: static void create_directories(const char *path, int path_len,
-     @@ entry.c: static int check_path(const char *path, int len, struct stat *st, int s
+       ## compat/mingw.c ##
+     -@@ compat/mingw.c: static int is_local_named_pipe_path(const char *filename)
+     - 		filename[9]);
+     +@@ compat/mingw.c: static int mingw_open_existing(const wchar_t *filename, int oflags, ...)
+     + 	return fd;
+       }
        
       +/*
-      + * Is the path in a directory that this checkout created, and that is still a
-     -+ * directory? Then nothing but other entries of this checkout can be there.
-     ++ * directory? Then there is normally nothing at the path yet.
+     -+ * A worktree file is always writable. Unlike _wopen(), CREATE_NEW with
+     -+ * OPEN_REPARSE_POINT can reject an existing link without a separate
+     -+ * attributes query. Leave special paths and errors to mingw_open().
+     ++ * Create a new file, failing with EEXIST if anything is already at the path.
+     ++ *
+     ++ * When the path is a symbolic link to a non-existing file, `_wopen()` would
+     ++ * follow it and create that file. Not what we want: Linux would say `EEXIST`
+     ++ * in that instance, which is therefore what Git expects. CREATE_NEW together
+     ++ * with FILE_FLAG_OPEN_REPARSE_POINT does not follow the link.
       + */
-      +static int in_new_dir(const char *path, int len, const struct checkout *state)
+     -+int mingw_create_checkout_file(const char *path, unsigned int mode)
+     ++static int mingw_open_create_new(const wchar_t *filename, int oflags, ...)
       +{
-     @@ entry.c: static int check_path(const char *path, int len, struct stat *st, int s
-       static void mark_colliding_entries(const struct checkout *state,
-       				   struct cache_entry *ce, struct stat *st)
-       {
-     +@@ entry.c: static void mark_colliding_entries(const struct checkout *state,
-     + 	}
-     + }
-     + 
-     ++/*
-     ++ * Try to queue the entry for parallel checkout. Loads the attributes of a
-     ++ * regular file into 'ca_buf', and points '*ca' to them, if '*ca' is NULL.
-     ++ */
-     ++static int try_enqueue_checkout(struct cache_entry *ce, struct conv_attrs **ca,
-     ++				struct conv_attrs *ca_buf,
-     ++				const struct checkout *state, int *nr_checkouts)
-     ++{
-     ++	if (S_ISREG(ce->ce_mode) && !*ca) {
-     ++		convert_attrs(state->istate, ca_buf, ce->name);
-     ++		*ca = ca_buf;
+     -+	SECURITY_ATTRIBUTES sa = {
+     -+		.nLength = sizeof(sa),
+     -+		.bInheritHandle = TRUE,
+     ++	SECURITY_ATTRIBUTES security_attributes = {
+     ++		.nLength = sizeof(security_attributes),
+     ++		.bInheritHandle = !(oflags & O_NOINHERIT),
+      +	};
+     -+	wchar_t name[MAX_PATH];
+     -+	HANDLE h;
+     -+	int fd;
+     ++	HANDLE handle;
+     ++	DWORD access;
+     ++	va_list args;
+     ++	int fd, mode;
+     ++
+     ++	/* only these flags are supported */
+     ++	if ((oflags & ~(O_ACCMODE | O_NOINHERIT)) != (O_CREAT | O_EXCL)) {
+     ++		errno = ENOSYS;
+     ++		return -1;
      ++	}
-     ++	return enqueue_checkout(ce, *ca, nr_checkouts);
-     ++}
      ++
-     + int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
-     + 		      const struct checkout *state, char *topath,
-     + 		      int *nr_checkouts)
-      @@ entry.c: int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
-       	strbuf_add(&path, state->base_dir, state->base_dir_len);
-       	strbuf_add(&path, ce->name, ce_namelen(ce));
-       
-      +	/*
-     -+	 * A file going into a directory that this checkout created can only
-     -+	 * collide with another entry of this checkout. Queue it without the
-     -+	 * lstat(): the worker opens it with O_EXCL, and a collision brings it
-     -+	 * back here, after the queue is written, to take the path below.
-     ++	 * There is normally nothing in the way of a file going into a directory
-     ++	 * that this checkout created. Queue it without the lstat(): the worker
-     ++	 * opens it with O_EXCL, and if another entry or another process did put
-     ++	 * something there, the collision brings it back here, after the queue
-     ++	 * is written, to take the path below.
-      +	 */
-      +	if (S_ISREG(ce->ce_mode) && !state->not_new &&
-     -+	    in_new_dir(path.buf, path.len, state)) {
-     -+		if (!ca) {
-     -+			convert_attrs(state->istate, &ca_buf, ce->name);
-     -+			ca = &ca_buf;
-     -+		}
-     -+		if (!enqueue_checkout(ce, ca, nr_checkouts))
-     -+			return 0;
-     -+	}
-     ++	    in_new_dir(path.buf, path.len, state) &&
-     ++	    !try_enqueue_checkout(ce, &ca, &ca_buf, state, nr_checkouts))
-     ++		return 0;
-      +
-       	if (!check_path(path.buf, path.len, &st, state->base_dir_len)) {
-       		const struct submodule *sub;
-       		unsigned changed = ie_match_stat(state->istate, ce, &st,
-     +@@ entry.c: int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
-     + 
-     + 	create_directories(path.buf, path.len, state);
-     + 
-     +-	if (S_ISREG(ce->ce_mode) && !ca) {
-     +-		convert_attrs(state->istate, &ca_buf, ce->name);
-     +-		ca = &ca_buf;
-     +-	}
-     +-
-     +-	if (!enqueue_checkout(ce, ca, nr_checkouts))
-     ++	if (!try_enqueue_checkout(ce, &ca, &ca_buf, state, nr_checkouts))
-     + 		return 0;
-     + 
-     + 	return write_entry(ce, path.buf, ca, state, 0, nr_checkouts);
-      
-       ## parallel-checkout.c ##
-      @@
-     @@ parallel-checkout.c: size_t pc_queue_size(void)
-      +
-      +int parallel_checkout_is_new_dir(const char *path, size_t len)
-      +{
-     -+	struct strbuf dir = STRBUF_INIT;
-     -+	int ret;
-     ++	static struct strbuf dir = STRBUF_INIT;
-      +
-      +	if (parallel_checkout.status != PC_ACCEPTING_ENTRIES)
-      +		return 0;
-     ++	strbuf_reset(&dir);
-      +	strbuf_add(&dir, path, len);
-     -+	ret = strset_contains(&parallel_checkout.new_dirs, dir.buf);
-     -+	strbuf_release(&dir);
-     -+	return ret;
-     ++	return strset_contains(&parallel_checkout.new_dirs, dir.buf);
-     ++}
+     ++	va_start(args, oflags);
+     ++	mode = va_arg(args, int);
+     ++	va_end(args);
      ++
-     ++void parallel_checkout_forget_new_dirs(void)
-     ++{
-     ++	if (parallel_checkout.status == PC_ACCEPTING_ENTRIES)
-     ++		strset_partial_clear(&parallel_checkout.new_dirs);
+     ++	switch (oflags & O_ACCMODE) {
+     ++	case O_RDWR:
+     ++		access = GENERIC_READ | GENERIC_WRITE;
+     ++		break;
+     ++	case O_WRONLY:
+     ++		access = GENERIC_WRITE;
+     ++		break;
+     ++	default:
+     ++		access = GENERIC_READ;
+     ++		break;
+     ++	}
+      +
+     -+	if (!is_valid_win32_path(path, 0) || needs_hiding(path) ||
+     -+	    is_local_named_pipe_path(path) || !strcmp(path, "/dev/null") ||
+     -+	    xutftowcs_path(name, path) < 0)
+     -+		goto fallback;
+     ++	/* Like `_wopen()`, do not share the file for deletion. */
+     ++	handle = CreateFileW(filename, access,
+     ++			     FILE_SHARE_WRITE | FILE_SHARE_READ,
+     ++			     &security_attributes, CREATE_NEW,
+     ++			     FILE_FLAG_OPEN_REPARSE_POINT |
+     ++			     ((mode & S_IWUSR) ? FILE_ATTRIBUTE_NORMAL :
+     ++						 FILE_ATTRIBUTE_READONLY),
+     ++			     NULL);
+     ++	if (handle == INVALID_HANDLE_VALUE) {
+     ++		DWORD err = GetLastError();
+      +
+     -+	h = CreateFileW(name, GENERIC_WRITE | DELETE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+     -+			&sa, CREATE_NEW, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
+     -+	if (h == INVALID_HANDLE_VALUE)
+     -+		goto fallback;
+     ++		/* See `mingw_open_append()` for why we have this conversion. */
+     ++		if (err == ERROR_INVALID_PARAMETER)
+     ++			err = ERROR_PATH_NOT_FOUND;
+      +
+     -+	fd = _open_osfhandle((intptr_t)h, O_WRONLY | O_BINARY);
+     ++		errno = err_win_to_posix(err);
+     ++		return -1;
+     ++	}
+     ++
+     ++	fd = _open_osfhandle((intptr_t)handle, oflags | O_BINARY);
+      +	if (fd < 0) {
+     -+		/* Undo only our own create, before giving up the handle. */
+     -+		FILE_DISPOSITION_INFO disposition = { TRUE };
+      +		int saved_errno = errno;
+      +
+     -+		if (!SetFileInformationByHandle(h, FileDispositionInfo,
+     -+						&disposition, sizeof(disposition)))
+     -+			warning("could not remove incomplete file '%s' (error %lu)",
+     -+				path, GetLastError());
+     -+		CloseHandle(h);
+     ++		CloseHandle(handle);
+     ++		DeleteFileW(filename);
+      +		errno = saved_errno;
+      +	}
+      +	return fd;
+     -+
+     -+fallback:
+     -+	return mingw_open(path, O_WRONLY | O_CREAT | O_EXCL, (mode & 0100) ? 0777 : 0666);
       +}
       +
-       static void advance_progress_meter(void)
-     @@ parallel-checkout.h: int enqueue_checkout(struct cache_entry *ce, struct conv_at
-      +/*
-      + * While parallel checkout is accepting entries, remember that this checkout
-      + * created the directory 'path' (of 'len' bytes), and ask whether it did.
-     -+ * Only the files of this checkout can be in such a directory, and a worker
-     -+ * that finds one of them in its way reports a collision, so the entries
-     -+ * going there can be queued without checking for an existing file first.
-     ++ * Such a directory starts out empty, so the entries going there can be queued
-     ++ * without checking for an existing file first. If something is in the way
-     ++ * after all, the worker reports a collision and the entry is retried.
-      + */
-      +void parallel_checkout_add_new_dir(const char *path, size_t len);
-      +int parallel_checkout_is_new_dir(const char *path, size_t len);
-     ++/* A directory was removed, so do not trust the remembered ones any more. */
-     ++void parallel_checkout_forget_new_dirs(void);
-      +
+     - int mingw_open (const char *filename, int oflags, ...)
+     - {
+     - 	typedef int (*open_fn_t)(wchar_t const *wfilename, int oflags, ...);
+     -
+     - ## entry.c ##
+     -@@ entry.c: static void remove_subtree(struct strbuf *path)
+     - 		die_errno("cannot rmdir '%s'", path->buf);
+     - }
+     - 
+     --static int create_file(const char *path, unsigned int mode)
+     --{
+     --	mode = (mode & 0100) ? 0777 : 0666;
+     --	return open(path, O_WRONLY | O_CREAT | O_EXCL, mode);
+     --}
+     --
+     - void *read_blob_entry(const struct cache_entry *ce, size_t *size)
+     - {
+     - 	enum object_type type;
+     -@@ entry.c: static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
+     - 			  symlink ? ".merge_link_XXXXXX" : ".merge_file_XXXXXX");
+     - 		return mkstemp(path);
+     - 	} else {
+     --		return create_file(path, !symlink ? ce->ce_mode : 0666);
+     -+		return create_checkout_file(path, !symlink ? ce->ce_mode : 0666);
+     - 	}
+     - }
+     - 
+     -
+     - ## entry.h ##
+     -@@ entry.h: struct checkout {
+     - };
+     - #define CHECKOUT_INIT { .base_dir = "" }
+     - 
+     -+#ifndef create_checkout_file
+     -+static inline int create_checkout_file(const char *path, unsigned int mode)
+     -+{
+     -+	return open(path, O_WRONLY | O_CREAT | O_EXCL, (mode & 0100) ? 0777 : 0666);
+     -+}
+     -+#endif
+     -+
+     - #define TEMPORARY_FILENAME_LENGTH 25
        /*
-        * Write all the queued entries, returning 0 on success. If the number of
-        * entries is smaller than the specified threshold, the operation is performed
-      
-     + ## symlinks.c ##
-     +@@
-     + 
-     + #include "git-compat-util.h"
-     + #include "gettext.h"
-     ++#include "parallel-checkout.h"
-     + #include "setup.h"
-     + #include "symlinks.h"
-     + 
-     +@@ symlinks.c: int lstat_cache_aware_rmdir(const char *path)
-     + 	/* Any change in this function must be made also in `mingw_rmdir()` */
-     + 	int ret = rmdir(path);
-     + 
-     +-	if (!ret)
-     ++	if (!ret) {
-     + 		invalidate_lstat_cache();
-     ++		parallel_checkout_forget_new_dirs();
-     ++	}
-     + 
-     + 	return ret;
-     + }
-     +
-       ## t/t2081-parallel-checkout-collisions.sh ##
-      @@ t/t2081-parallel-checkout-collisions.sh: test_expect_success SYMLINKS,CASE_INSENSITIVE_FS 'do not follow symlinks collidi
-       	test_path_is_missing e/x
-       '
+     -  * Write the contents from ce out to the working tree.
+     -
+     - ## parallel-checkout.c ##
+     -@@ parallel-checkout.c: static int close_and_clear(int *fd)
+     - void write_pc_item(struct parallel_checkout_item *pc_item,
+     - 		   struct checkout *state)
+     - {
+     --	unsigned int mode = (pc_item->ce->ce_mode & 0100) ? 0777 : 0666;
+     - 	int fd = -1, fstat_done = 0;
+     - 	struct strbuf path = STRBUF_INIT;
+     - 	const char *dir_sep;
+     -@@ parallel-checkout.c: void write_pc_item(struct parallel_checkout_item *pc_item,
+     - 		goto out;
+     - 	}
+     - 
+     --	fd = open(path.buf, O_WRONLY | O_CREAT | O_EXCL, mode);
+     -+	fd = create_checkout_file(path.buf, pc_item->ce->ce_mode);
+     +  * Does the pathname map to the local named pipe filesystem?
+     +  * That is, does it have a "//./pipe/" prefix?
+     +@@ compat/mingw.c: int mingw_open (const char *filename, int oflags, ...)
+     + 	int fd, create = (oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL);
+     + 	wchar_t wfilename[MAX_PATH];
+     + 	open_fn_t open_fn;
+     +-	WIN32_FILE_ATTRIBUTE_DATA fdata;
        
-      +test_expect_success CASE_INSENSITIVE_FS 'worker detects collision in a directory created by the checkout' '
-     -+	test_config filter.logger.smudge "\"$TEST_ROOT/logger_script\" %f" &&
-     -+	empty_oid=$(git hash-object -w --stdin </dev/null) &&
-     -+	lower_oid=$(echo lower | git hash-object -w --stdin) &&
+     - 	if (fd < 0) {
+     - 		if (errno == EEXIST || errno == EISDIR) {
+     -
+     - ## t/helper/test-path-utils.c ##
+     -@@
+     + 	DECLARE_PROC_ADDR(ntdll.dll, NTSTATUS, NTAPI, RtlGetLastNtStatus, void);
+       
+     - #include "test-tool.h"
+     - #include "abspath.h"
+     -+#include "entry.h"
+     - #include "environment.h"
+     - #include "path.h"
+     - #include "read-cache-ll.h"
+     -@@ t/helper/test-path-utils.c: int cmd__path_utils(int argc, const char **argv)
+     - 		return !!res;
+     - 	}
+     +@@ compat/mingw.c: int mingw_open (const char *filename, int oflags, ...)
+     + 		open_fn = mingw_open_append;
+     + 	else if (!(oflags & ~(O_ACCMODE | O_NOINHERIT)))
+     + 		open_fn = mingw_open_existing;
+     ++	else if (create && !is_local_named_pipe_path(filename) &&
+     ++		 strcmp(filename, "/dev/null"))
+     ++		open_fn = mingw_open_create_new;
+     + 	else
+     + 		open_fn = _wopen;
+       
+     -+	if (argc == 3 && !strcmp(argv[1], "create-checkout-file")) {
+     -+		int fd = create_checkout_file(argv[2], 0100644);
      -+
-     -+	# "d/A" has a filter, so it is written right away, into the directory
-     -+	# "d" that this checkout creates. "d/a" is queued without looking for
-     -+	# a file at its path first, so it is the worker that must see that
-     -+	# "d/A" is in the way.
-     -+	#
-     -+	attr_oid=$(echo "d/A filter=logger" | git hash-object -w --stdin) &&
+     -+		if (fd < 0)
+     -+			return errno == EEXIST ? 1 : 2;
+     -+		return close(fd) ? 2 : 0;
+     -+	}
      -+
-     -+	cat >objs <<-EOF &&
-     -+	100644 $attr_oid	.gitattributes
-     -+	100644 $empty_oid	d/A
-     -+	100644 $lower_oid	d/a
-     -+	EOF
-     -+	git rm -rf . &&
-     -+	git update-index --index-info <objs &&
+     - 	if (argc > 1 && !strcmp(argv[1], "protect_ntfs_hfs"))
+     - 		return !!protect_ntfs_hfs_benchmark(argc - 1, argv + 1);
+     +@@ compat/mingw.c: int mingw_open (const char *filename, int oflags, ...)
+     + 	else if (xutftowcs_path(wfilename, filename) < 0)
+     + 		return -1;
+       
+     -
+     - ## t/t0050-filesystem.sh ##
+     -@@ t/t0050-filesystem.sh: test_expect_success CASE_INSENSITIVE_FS 'checkout with no pathspec and a case in
+     - 	)
+     - '
+     +-	/*
+     +-	 * When `symlink` exists and is a symbolic link pointing to a
+     +-	 * non-existing file, `_wopen(symlink, O_CREAT | O_EXCL)` would
+     +-	 * create that file. Not what we want: Linux would say `EEXIST`
+     +-	 * in that instance, which is therefore what Git expects.
+     +-	 */
+     +-	if (create &&
+     +-	    GetFileAttributesExW(wfilename, GetFileExInfoStandard, &fdata) &&
+     +-	    (fdata.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+     +-		errno = EEXIST;
+     +-		return -1;
+     +-	}
+     +-
+     + 	fd = open_fn(wfilename, oflags, mode);
+       
+     -+test_expect_success 'exclusive checkout creation leaves existing files alone' '
+     -+	echo original >expect &&
+     -+	test-tool path-utils create-checkout-file new-leaf &&
+     -+	cat expect >new-leaf &&
+     -+	test_expect_code 1 test-tool path-utils create-checkout-file new-leaf &&
+     -+	test_cmp expect new-leaf
+     -+'
      -+
-     -+	rm -rf d trace filter.log &&
-     -+	GIT_TRACE2_EVENT="$(pwd)/trace" git -c core.ignoreCase=false \
-     -+		-c checkout.workers=2 -c checkout.thresholdForParallelism=0 \
-     -+		checkout . &&
+     -+test_expect_success SYMLINKS 'exclusive checkout creation rejects a dangling symlink' '
+     -+	ln -s missing-target dangling-leaf &&
+     -+	test_expect_code 1 test-tool path-utils create-checkout-file dangling-leaf &&
+     -+	test -L dangling-leaf &&
+     -+	test_path_is_missing missing-target
+     -+'
      -+
-     -+	echo d/A >expected.log &&
-     -+	test_cmp expected.log filter.log &&
-     -+	test_grep "category.:.pcheckout.,.key.:.collision/basename.,.value.:.d/a.}" trace &&
-     -+	echo lower >expect &&
-     -+	test_cmp expect d/a
-     ++	test_when_finished "rm -rf new-dir" &&
-     ++	git init new-dir &&
-     ++	(
-     ++		cd new-dir &&
-     ++		git config filter.logger.smudge "\"$TEST_ROOT/logger_script\" %f" &&
-     ++		empty_oid=$(git hash-object -w --stdin </dev/null) &&
-     ++		lower_oid=$(echo lower | git hash-object -w --stdin) &&
-     ++
-     ++		# "d/A" has a filter, so it is written right away, into the
-     ++		# directory "d" that this checkout creates. "d/a" is queued
-     ++		# without looking for a file at its path first, so it is the
-     ++		# worker that must see that "d/A" is in the way.
-     ++		#
-     ++		attr_oid=$(echo "d/A filter=logger" | git hash-object -w --stdin) &&
-     ++
-     ++		cat >objs <<-EOF &&
-     ++		100644 $attr_oid	.gitattributes
-     ++		100644 $empty_oid	d/A
-     ++		100644 $lower_oid	d/a
-     ++		EOF
-     ++		git update-index --index-info <objs &&
-     ++
-     ++		GIT_TRACE2_EVENT="$(pwd)/trace" git -c core.ignoreCase=false \
-     ++			-c checkout.workers=2 -c checkout.thresholdForParallelism=0 \
-     ++			checkout . &&
-     ++
-     ++		echo d/A >expected.log &&
-     ++		test_cmp expected.log filter.log &&
-     ++		test_grep "category.:.pcheckout.,.key.:.collision/basename.,.value.:.d/a.}" trace &&
-     ++		echo lower >expect &&
-     ++		test_cmp expect d/a
-     ++	)
-     ++'
-     ++
-     ++test_expect_success 'worker detects a foreign file in a directory created by the checkout' '
-     ++	test_when_finished "rm -rf foreign" &&
-     ++	git init foreign &&
-     ++	(
-     ++		cd foreign &&
-     ++		mkdir d &&
-     ++		echo a >d/a &&
-     ++		echo b >d/b &&
-     ++		echo "d/a filter=drop" >.gitattributes &&
-     ++		git add . &&
-     ++		git commit -m files &&
-     ++
-     ++		# "d/a" is written right away because of its filter, which
-     ++		# stands in for another process that creates "d/b" before
-     ++		# the worker does.
-     ++		#
-     ++		write_script drop.sh <<-\EOF &&
-     ++		cat && echo foreign >d/b
-     ++		EOF
-     ++		git config filter.drop.smudge "./drop.sh" &&
-     ++		git config checkout.workers 2 &&
-     ++		git config checkout.thresholdForParallelism 0 &&
-     ++
-     ++		rm -rf d &&
-     ++		GIT_TRACE2_EVENT="$(pwd)/trace" git checkout-index -a -f &&
-     ++		test_grep "collision/basename.*d/b" trace &&
-     ++		echo b >expect &&
-     ++		test_cmp expect d/b &&
-     ++
-     ++		rm -rf d &&
-     ++		test_must_fail git checkout-index -a 2>err &&
-     ++		test_grep "d/b already exists, no checkout" err &&
-     ++		echo foreign >expect &&
-     ++		test_cmp expect d/b
-     ++	)
-      +'
-      +
-       # The two following tests check that parallel checkout correctly reports
+     - test_done
+     + 	/*
+     +-	 * Internally, `_wopen()` uses the `CreateFile()` API with CREATE_NEW,
+     +-	 * which may error out with ERROR_ACCESS_DENIED and an NtStatus of
+     +-	 * STATUS_DELETE_PENDING when the file is scheduled for deletion via
+     +-	 * `DeleteFileW()`. The file essentially exists, so we map errno to
+     +-	 * EEXIST instead of EACCESS so that callers don't have to special-case
+     +-	 * this.
+     ++	 * Creating a file with CREATE_NEW may error out with
+     ++	 * ERROR_ACCESS_DENIED and an NtStatus of STATUS_DELETE_PENDING when
+     ++	 * the file is scheduled for deletion via `DeleteFileW()`. The file
+     ++	 * essentially exists, so we map errno to EEXIST instead of EACCESS so
+     ++	 * that callers don't have to special-case this.
+     + 	 *
+     + 	 * This fixes issues for example with the lockfile interface when one
+     + 	 * process has a lock that it is about to commit or release while
+     +@@ compat/mingw.c: int mingw_open (const char *filename, int oflags, ...)
+     + 		 * again *without* the O_CREAT flag (that corresponds to the
+     + 		 * CREATE_ALWAYS flag of CreateFile()).
+     + 		 */
+     +-		if (fd < 0 && errno == EACCES)
+     ++		if (fd < 0 && errno == EACCES && !create)
+     + 			fd = open_fn(wfilename, oflags & ~O_CREAT, mode);
+     + 		if (fd >= 0 && set_hidden_flag(wfilename, 1))
+     + 			warning("could not mark '%s' as hidden.", filename);
 
 
- compat/mingw.c                          |  2 +
- entry.c                                 | 55 ++++++++++++++++---
- parallel-checkout.c                     | 32 +++++++++++
- parallel-checkout.h                     | 12 +++++
- symlinks.c                              |  5 +-
- t/t2081-parallel-checkout-collisions.sh | 72 +++++++++++++++++++++++++
- 6 files changed, 170 insertions(+), 8 deletions(-)
+ compat/mingw.c | 101 +++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 80 insertions(+), 21 deletions(-)
 
 diff --git a/compat/mingw.c b/compat/mingw.c
-index 0c8179f345..c36839cd24 100644
+index 0c8179f345..9432f8fdcd 100644
 --- a/compat/mingw.c
 +++ b/compat/mingw.c
-@@ -9,6 +9,7 @@
- #include "environment.h"
- #include "repository.h"
- #include "gettext.h"
-+#include "parallel-checkout.h"
- #include "run-command.h"
- #include "strbuf.h"
- #include "symlinks.h"
-@@ -602,6 +603,7 @@ int mingw_rmdir(const char *pathname)
- 	do {
- 		if (!_wrmdir(wpathname)) {
- 			invalidate_lstat_cache();
-+			parallel_checkout_forget_new_dirs();
- 			return 0;
- 		}
- 		if (!is_file_in_use_error(GetLastError()))
-diff --git a/entry.c b/entry.c
-index 03959a6c2d..72fb565456 100644
---- a/entry.c
-+++ b/entry.c
-@@ -49,10 +49,13 @@ static void create_directories(const char *path, int path_len,
- 		 */
- 		if (mkdir(buf, 0777)) {
- 			if (errno == EEXIST && state->force &&
--			    !unlink_or_warn(buf) && !mkdir(buf, 0777))
-+			    !unlink_or_warn(buf) && !mkdir(buf, 0777)) {
-+				parallel_checkout_add_new_dir(buf, len);
- 				continue;
-+			}
- 			die_errno("cannot create directory at '%s'", buf);
- 		}
-+		parallel_checkout_add_new_dir(buf, len);
- 	}
- 	free(buf);
- }
-@@ -439,6 +442,22 @@ static int check_path(const char *path, int len, struct stat *st, int skiplen)
- 	return lstat(path, st);
+@@ -817,6 +817,77 @@ static int mingw_open_existing(const wchar_t *filename, int oflags, ...)
+ 	return fd;
  }
  
 +/*
-+ * Is the path in a directory that this checkout created, and that is still a
-+ * directory? Then there is normally nothing at the path yet.
++ * Create a new file, failing with EEXIST if anything is already at the path.
++ *
++ * When the path is a symbolic link to a non-existing file, `_wopen()` would
++ * follow it and create that file. Not what we want: Linux would say `EEXIST`
++ * in that instance, which is therefore what Git expects. CREATE_NEW together
++ * with FILE_FLAG_OPEN_REPARSE_POINT does not follow the link.
 + */
-+static int in_new_dir(const char *path, int len, const struct checkout *state)
++static int mingw_open_create_new(const wchar_t *filename, int oflags, ...)
 +{
-+	const char *slash = path + len;
++	SECURITY_ATTRIBUTES security_attributes = {
++		.nLength = sizeof(security_attributes),
++		.bInheritHandle = !(oflags & O_NOINHERIT),
++	};
++	HANDLE handle;
++	DWORD access;
++	va_list args;
++	int fd, mode;
 +
-+	while (path < slash && *slash != '/')
-+		slash--;
-+	if (slash - path <= state->base_dir_len)
-+		return 0;
-+	return parallel_checkout_is_new_dir(path, slash - path) &&
-+	       has_dirs_only_path(path, slash - path, state->base_dir_len);
-+}
-+
- static void mark_colliding_entries(const struct checkout *state,
- 				   struct cache_entry *ce, struct stat *st)
- {
-@@ -479,6 +498,21 @@ static void mark_colliding_entries(const struct checkout *state,
- 	}
- }
- 
-+/*
-+ * Try to queue the entry for parallel checkout. Loads the attributes of a
-+ * regular file into 'ca_buf', and points '*ca' to them, if '*ca' is NULL.
-+ */
-+static int try_enqueue_checkout(struct cache_entry *ce, struct conv_attrs **ca,
-+				struct conv_attrs *ca_buf,
-+				const struct checkout *state, int *nr_checkouts)
-+{
-+	if (S_ISREG(ce->ce_mode) && !*ca) {
-+		convert_attrs(state->istate, ca_buf, ce->name);
-+		*ca = ca_buf;
++	/* only these flags are supported */
++	if ((oflags & ~(O_ACCMODE | O_NOINHERIT)) != (O_CREAT | O_EXCL)) {
++		errno = ENOSYS;
++		return -1;
 +	}
-+	return enqueue_checkout(ce, *ca, nr_checkouts);
++
++	va_start(args, oflags);
++	mode = va_arg(args, int);
++	va_end(args);
++
++	switch (oflags & O_ACCMODE) {
++	case O_RDWR:
++		access = GENERIC_READ | GENERIC_WRITE;
++		break;
++	case O_WRONLY:
++		access = GENERIC_WRITE;
++		break;
++	default:
++		access = GENERIC_READ;
++		break;
++	}
++
++	/* Like `_wopen()`, do not share the file for deletion. */
++	handle = CreateFileW(filename, access,
++			     FILE_SHARE_WRITE | FILE_SHARE_READ,
++			     &security_attributes, CREATE_NEW,
++			     FILE_FLAG_OPEN_REPARSE_POINT |
++			     ((mode & S_IWUSR) ? FILE_ATTRIBUTE_NORMAL :
++						 FILE_ATTRIBUTE_READONLY),
++			     NULL);
++	if (handle == INVALID_HANDLE_VALUE) {
++		DWORD err = GetLastError();
++
++		/* See `mingw_open_append()` for why we have this conversion. */
++		if (err == ERROR_INVALID_PARAMETER)
++			err = ERROR_PATH_NOT_FOUND;
++
++		errno = err_win_to_posix(err);
++		return -1;
++	}
++
++	fd = _open_osfhandle((intptr_t)handle, oflags | O_BINARY);
++	if (fd < 0) {
++		int saved_errno = errno;
++
++		CloseHandle(handle);
++		DeleteFileW(filename);
++		errno = saved_errno;
++	}
++	return fd;
 +}
-+
- int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
- 		      const struct checkout *state, char *topath,
- 		      int *nr_checkouts)
-@@ -510,6 +544,18 @@ int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
- 	strbuf_add(&path, state->base_dir, state->base_dir_len);
- 	strbuf_add(&path, ce->name, ce_namelen(ce));
- 
-+	/*
-+	 * There is normally nothing in the way of a file going into a directory
-+	 * that this checkout created. Queue it without the lstat(): the worker
-+	 * opens it with O_EXCL, and if another entry or another process did put
-+	 * something there, the collision brings it back here, after the queue
-+	 * is written, to take the path below.
-+	 */
-+	if (S_ISREG(ce->ce_mode) && !state->not_new &&
-+	    in_new_dir(path.buf, path.len, state) &&
-+	    !try_enqueue_checkout(ce, &ca, &ca_buf, state, nr_checkouts))
-+		return 0;
-+
- 	if (!check_path(path.buf, path.len, &st, state->base_dir_len)) {
- 		const struct submodule *sub;
- 		unsigned changed = ie_match_stat(state->istate, ce, &st,
-@@ -581,12 +627,7 @@ int checkout_entry_ca(struct cache_entry *ce, struct conv_attrs *ca,
- 
- 	create_directories(path.buf, path.len, state);
- 
--	if (S_ISREG(ce->ce_mode) && !ca) {
--		convert_attrs(state->istate, &ca_buf, ce->name);
--		ca = &ca_buf;
--	}
--
--	if (!enqueue_checkout(ce, ca, nr_checkouts))
-+	if (!try_enqueue_checkout(ce, &ca, &ca_buf, state, nr_checkouts))
- 		return 0;
- 
- 	return write_entry(ce, path.buf, ca, state, 0, nr_checkouts);
-diff --git a/parallel-checkout.c b/parallel-checkout.c
-index a0dddfd0bf..e460215474 100644
---- a/parallel-checkout.c
-+++ b/parallel-checkout.c
-@@ -13,6 +13,7 @@
- #include "read-cache-ll.h"
- #include "run-command.h"
- #include "sigchain.h"
-+#include "strmap.h"
- #include "odb/streaming.h"
- #include "symlinks.h"
- #include "thread-utils.h"
-@@ -29,6 +30,7 @@ struct parallel_checkout {
- 	size_t nr, alloc;
- 	struct progress *progress;
- 	unsigned int *progress_cnt;
-+	struct strset new_dirs; /* Directories created by this checkout. */
- };
- 
- static struct parallel_checkout parallel_checkout;
-@@ -72,6 +74,7 @@ void init_parallel_checkout(void)
- 		BUG("parallel checkout already initialized");
- 
- 	parallel_checkout.status = PC_ACCEPTING_ENTRIES;
-+	strset_init(&parallel_checkout.new_dirs);
- }
- 
- static void finish_parallel_checkout(void)
-@@ -80,6 +83,7 @@ static void finish_parallel_checkout(void)
- 		BUG("cannot finish parallel checkout: not initialized yet");
- 
- 	free(parallel_checkout.items);
-+	strset_clear(&parallel_checkout.new_dirs);
- 	memset(&parallel_checkout, 0, sizeof(parallel_checkout));
- }
- 
-@@ -179,6 +183,34 @@ size_t pc_queue_size(void)
- 	return parallel_checkout.nr;
- }
- 
-+void parallel_checkout_add_new_dir(const char *path, size_t len)
-+{
-+	struct strbuf dir = STRBUF_INIT;
-+
-+	if (parallel_checkout.status != PC_ACCEPTING_ENTRIES)
-+		return;
-+	strbuf_add(&dir, path, len);
-+	strset_add(&parallel_checkout.new_dirs, dir.buf);
-+	strbuf_release(&dir);
-+}
-+
-+int parallel_checkout_is_new_dir(const char *path, size_t len)
-+{
-+	static struct strbuf dir = STRBUF_INIT;
-+
-+	if (parallel_checkout.status != PC_ACCEPTING_ENTRIES)
-+		return 0;
-+	strbuf_reset(&dir);
-+	strbuf_add(&dir, path, len);
-+	return strset_contains(&parallel_checkout.new_dirs, dir.buf);
-+}
-+
-+void parallel_checkout_forget_new_dirs(void)
-+{
-+	if (parallel_checkout.status == PC_ACCEPTING_ENTRIES)
-+		strset_partial_clear(&parallel_checkout.new_dirs);
-+}
-+
- static void advance_progress_meter(void)
- {
- 	if (parallel_checkout.progress) {
-diff --git a/parallel-checkout.h b/parallel-checkout.h
-index c575284005..2ea48ea9e7 100644
---- a/parallel-checkout.h
-+++ b/parallel-checkout.h
-@@ -35,6 +35,18 @@ int enqueue_checkout(struct cache_entry *ce, struct conv_attrs *ca,
- 		     int *checkout_counter);
- size_t pc_queue_size(void);
- 
-+/*
-+ * While parallel checkout is accepting entries, remember that this checkout
-+ * created the directory 'path' (of 'len' bytes), and ask whether it did.
-+ * Such a directory starts out empty, so the entries going there can be queued
-+ * without checking for an existing file first. If something is in the way
-+ * after all, the worker reports a collision and the entry is retried.
-+ */
-+void parallel_checkout_add_new_dir(const char *path, size_t len);
-+int parallel_checkout_is_new_dir(const char *path, size_t len);
-+/* A directory was removed, so do not trust the remembered ones any more. */
-+void parallel_checkout_forget_new_dirs(void);
 +
  /*
-  * Write all the queued entries, returning 0 on success. If the number of
-  * entries is smaller than the specified threshold, the operation is performed
-diff --git a/symlinks.c b/symlinks.c
-index 9e01ab3bc8..b9015d36d8 100644
---- a/symlinks.c
-+++ b/symlinks.c
-@@ -2,6 +2,7 @@
+  * Does the pathname map to the local named pipe filesystem?
+  * That is, does it have a "//./pipe/" prefix?
+@@ -840,7 +911,6 @@ int mingw_open (const char *filename, int oflags, ...)
+ 	int fd, create = (oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL);
+ 	wchar_t wfilename[MAX_PATH];
+ 	open_fn_t open_fn;
+-	WIN32_FILE_ATTRIBUTE_DATA fdata;
  
- #include "git-compat-util.h"
- #include "gettext.h"
-+#include "parallel-checkout.h"
- #include "setup.h"
- #include "symlinks.h"
+ 	DECLARE_PROC_ADDR(ntdll.dll, NTSTATUS, NTAPI, RtlGetLastNtStatus, void);
  
-@@ -346,8 +347,10 @@ int lstat_cache_aware_rmdir(const char *path)
- 	/* Any change in this function must be made also in `mingw_rmdir()` */
- 	int ret = rmdir(path);
+@@ -857,6 +927,9 @@ int mingw_open (const char *filename, int oflags, ...)
+ 		open_fn = mingw_open_append;
+ 	else if (!(oflags & ~(O_ACCMODE | O_NOINHERIT)))
+ 		open_fn = mingw_open_existing;
++	else if (create && !is_local_named_pipe_path(filename) &&
++		 strcmp(filename, "/dev/null"))
++		open_fn = mingw_open_create_new;
+ 	else
+ 		open_fn = _wopen;
  
--	if (!ret)
-+	if (!ret) {
- 		invalidate_lstat_cache();
-+		parallel_checkout_forget_new_dirs();
-+	}
+@@ -865,28 +938,14 @@ int mingw_open (const char *filename, int oflags, ...)
+ 	else if (xutftowcs_path(wfilename, filename) < 0)
+ 		return -1;
  
- 	return ret;
- }
-diff --git a/t/t2081-parallel-checkout-collisions.sh b/t/t2081-parallel-checkout-collisions.sh
-index db45f5f30f..ca06d75836 100755
---- a/t/t2081-parallel-checkout-collisions.sh
-+++ b/t/t2081-parallel-checkout-collisions.sh
-@@ -101,6 +101,78 @@ test_expect_success SYMLINKS,CASE_INSENSITIVE_FS 'do not follow symlinks collidi
- 	test_path_is_missing e/x
- '
+-	/*
+-	 * When `symlink` exists and is a symbolic link pointing to a
+-	 * non-existing file, `_wopen(symlink, O_CREAT | O_EXCL)` would
+-	 * create that file. Not what we want: Linux would say `EEXIST`
+-	 * in that instance, which is therefore what Git expects.
+-	 */
+-	if (create &&
+-	    GetFileAttributesExW(wfilename, GetFileExInfoStandard, &fdata) &&
+-	    (fdata.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+-		errno = EEXIST;
+-		return -1;
+-	}
+-
+ 	fd = open_fn(wfilename, oflags, mode);
  
-+test_expect_success CASE_INSENSITIVE_FS 'worker detects collision in a directory created by the checkout' '
-+	test_when_finished "rm -rf new-dir" &&
-+	git init new-dir &&
-+	(
-+		cd new-dir &&
-+		git config filter.logger.smudge "\"$TEST_ROOT/logger_script\" %f" &&
-+		empty_oid=$(git hash-object -w --stdin </dev/null) &&
-+		lower_oid=$(echo lower | git hash-object -w --stdin) &&
-+
-+		# "d/A" has a filter, so it is written right away, into the
-+		# directory "d" that this checkout creates. "d/a" is queued
-+		# without looking for a file at its path first, so it is the
-+		# worker that must see that "d/A" is in the way.
-+		#
-+		attr_oid=$(echo "d/A filter=logger" | git hash-object -w --stdin) &&
-+
-+		cat >objs <<-EOF &&
-+		100644 $attr_oid	.gitattributes
-+		100644 $empty_oid	d/A
-+		100644 $lower_oid	d/a
-+		EOF
-+		git update-index --index-info <objs &&
-+
-+		GIT_TRACE2_EVENT="$(pwd)/trace" git -c core.ignoreCase=false \
-+			-c checkout.workers=2 -c checkout.thresholdForParallelism=0 \
-+			checkout . &&
-+
-+		echo d/A >expected.log &&
-+		test_cmp expected.log filter.log &&
-+		test_grep "category.:.pcheckout.,.key.:.collision/basename.,.value.:.d/a.}" trace &&
-+		echo lower >expect &&
-+		test_cmp expect d/a
-+	)
-+'
-+
-+test_expect_success 'worker detects a foreign file in a directory created by the checkout' '
-+	test_when_finished "rm -rf foreign" &&
-+	git init foreign &&
-+	(
-+		cd foreign &&
-+		mkdir d &&
-+		echo a >d/a &&
-+		echo b >d/b &&
-+		echo "d/a filter=drop" >.gitattributes &&
-+		git add . &&
-+		git commit -m files &&
-+
-+		# "d/a" is written right away because of its filter, which
-+		# stands in for another process that creates "d/b" before
-+		# the worker does.
-+		#
-+		write_script drop.sh <<-\EOF &&
-+		cat && echo foreign >d/b
-+		EOF
-+		git config filter.drop.smudge "./drop.sh" &&
-+		git config checkout.workers 2 &&
-+		git config checkout.thresholdForParallelism 0 &&
-+
-+		rm -rf d &&
-+		GIT_TRACE2_EVENT="$(pwd)/trace" git checkout-index -a -f &&
-+		test_grep "collision/basename.*d/b" trace &&
-+		echo b >expect &&
-+		test_cmp expect d/b &&
-+
-+		rm -rf d &&
-+		test_must_fail git checkout-index -a 2>err &&
-+		test_grep "d/b already exists, no checkout" err &&
-+		echo foreign >expect &&
-+		test_cmp expect d/b
-+	)
-+'
-+
- # The two following tests check that parallel checkout correctly reports
- # colliding entries on clone. The sequential code detects a collision by
- # calling lstat() before trying to open(O_CREAT) a file. (Note that this only
+ 	/*
+-	 * Internally, `_wopen()` uses the `CreateFile()` API with CREATE_NEW,
+-	 * which may error out with ERROR_ACCESS_DENIED and an NtStatus of
+-	 * STATUS_DELETE_PENDING when the file is scheduled for deletion via
+-	 * `DeleteFileW()`. The file essentially exists, so we map errno to
+-	 * EEXIST instead of EACCESS so that callers don't have to special-case
+-	 * this.
++	 * Creating a file with CREATE_NEW may error out with
++	 * ERROR_ACCESS_DENIED and an NtStatus of STATUS_DELETE_PENDING when
++	 * the file is scheduled for deletion via `DeleteFileW()`. The file
++	 * essentially exists, so we map errno to EEXIST instead of EACCESS so
++	 * that callers don't have to special-case this.
+ 	 *
+ 	 * This fixes issues for example with the lockfile interface when one
+ 	 * process has a lock that it is about to commit or release while
+@@ -910,7 +969,7 @@ int mingw_open (const char *filename, int oflags, ...)
+ 		 * again *without* the O_CREAT flag (that corresponds to the
+ 		 * CREATE_ALWAYS flag of CreateFile()).
+ 		 */
+-		if (fd < 0 && errno == EACCES)
++		if (fd < 0 && errno == EACCES && !create)
+ 			fd = open_fn(wfilename, oflags & ~O_CREAT, mode);
+ 		if (fd >= 0 && set_hidden_flag(wfilename, 1))
+ 			warning("could not mark '%s' as hidden.", filename);
 
 base-commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
 -- 
