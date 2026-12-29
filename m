@@ -1,91 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.33.87.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549277;
-	b=y23ShPzpmTWrUTcE6AEj+MC80PKYMLhz89yS+QnuIRHlWWkYVxYJSbbdMzx/pY0JtJir
-	 BWzDet46CFg7YHSdnKEyNX1HY4VtUyUTZTn0JpwmewB0nGcST1YJejFV82nDNvyh9GTmv
-	 r8FZl7BUN0Jt4wjrEMM1j5TKz5guYQEOfjidcT/K4zRE52qwS95lwBl+R4i1uI0H1lzSM
-	 iInvniiUEU/R6BBiR+mWo5olPWb/9C2/VhspLp3GnhzlYSLbNN8vKvpGEALMjgP+kJCob
-	 QFCKht0Fdw9+Sd01YKOa53GpPhldcbNEw5RpB9a1x0ps6kQqyQeoxiXW3NCPXZmzfFA==
+	t=1798550891;
+	b=hRk+evypVQ1JQxWEPhlsg4F8giSpQ/G26FgPTPqKiX4LwHVYi3v/OJJHOOSNs4JWBPsF
+	 z/JppSNr1ODhY+FuZq8T2oBq5bL0EGh+Q+0RmuFvHwYzAYZA5ZaZH3U3cvjBKWdMKnV9v
+	 167F6iIBR3djG52KYhHApwab29tuDhw2ZleZfK1GwwFcniUgHDIZCUQ0T9hweQVOut9+n
+	 oHIlwIXSUU7xkQ2Q8MrTSJbPiCJqzsCdvnsKmbLsKO+GRoCswMagqTrPeDrG1Ya6RJrVh
+	 vN6qYxdb8lkt7AIPkwqYndgAchZfgiq6Xd4IYP5Xks8y9oxqvheXTq/nyzzrN4PrBuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2oo1ceKhE41KXEEba2eK5b2NLEEfT+NFHi/h4BBdeLs=;
-	b=FTo3SF83x3rWp4sS9R35+HdX/ypQGGemUAsd3ceAWNramHvySvp1s+Z/QPemPiGntT3s
-	 MQdF/KUrfSGHO+omFOaV6XplHJAjVIUSVjIQD2rSxVUDNyOMNqlEn+JNutFA63UOqeraT
-	 gDlnSZ4LtsUjOCYM30d1WscWUeEWQPhmBo85Ca+uzLjztDXpJeWl8Z3qSBH3IxRzc8Grx
-	 jdgqJGkuRUkVrgQXopTl8H2D3TNubMYBrg1AqhIVnTNab0qgovoMxBrS6SU928ExziDAH
-	 mute7JzWD+1vqTkdEEwrP9+K+F3F/ZbPymVxfui5ZkK3VJzkiWx9UX4/G7NdqA3T/cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550891;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WCcO50OnXSjcQO/dYPqfTKe92yHzNfOZiyTQyHRvxJQ=;
+	b=BPv3UqmG5YLPscNMy0Od1LLHbEwWnAxIO0I2NhL1IoIOS3xNG/NrJ1J1lUCTO8Xz2s9u
+	 qWIjTXez1kK+ljCQwiXPK1/VAtnNBxUdgERKQ3ZUZmDO5yBiA6OJIi6YQJyU3XXTxo16J
+	 5XSo3va4sJDFWSc0oqM8LYvMB3M3gs7XDUm3kiXdtPvPdpckhNCWOcD9Q5lhjG682CvEn
+	 kxI/AwkcIUARX6gaVDo2fxCRTmc8bP/8gZZ0SqBcREWSply0ptLTPYJl4D2Pu16sQbVAr
+	 jrvpNlkskcJzo9F9vfzxci36P1L98GvJ0JK+zw8c+EuoVT5jXVQ7xr9PrdBIqW8hgvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cB8DxTsL;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kdbg.org;
+	spf=pass smtp.mailfrom=kdbg.org;
+	arc=none smtp.remote-ip=213.33.87.14
+Received: from bsmtp.bon.at (bsmtp.bon.at [213.33.87.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826D9606A683
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 13:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 826D9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cB8DxTsL
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so48747945e9.1
-        for <git@vger.kernel.org>; Tue, 29 Dec 2026 05:01:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798549276; x=1799154076; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2oo1ceKhE41KXEEba2eK5b2NLEEfT+NFHi/h4BBdeLs=;
-        b=cB8DxTsLmE5euUJfvNQ7HDm2FvymHmbfVdvgTqHmypKDTkJhYbfuP2h5/LfoF+i3IA
-         eDanCfZG3VblpJhjEUQaVZMYvQFAwd5asTyScdr3YMedXhe99bW0qR1ddI/3olAACkZc
-         QZS2tSZW5c+McwTS6Q6O4k3V9tqvygTWzccoLwkiqOrsb3Uq+vZbv35Jmx727n+imEVk
-         05oVlUOByfBykyBjN58DbeSiNjqxgFziiyUgg6dFo/fUnDzx47GeT8VaCNM8eVCPRsm9
-         eGpY3xEqhKGhGbmRcJE2n4+ZYr6Tz96HwzKCUP5Wr529rPCQV4KoxUmLaLIi0DsNTONT
-         NxzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798549276; x=1799154076;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2oo1ceKhE41KXEEba2eK5b2NLEEfT+NFHi/h4BBdeLs=;
-        b=RKJcnRU2HKkNLrD04Owhx+vBQXTUYxoiPg5A4l0i7z1RKijXOWAuLGxfYbIQQC25cJ
-         B6jXbCllzmu2qoMhC5Us6bIj4Pz1UpeHGSJLSiSFGxylXlOz2A487iGewUZXINKjghrc
-         hJkfqdsMnCFFasrXzrVokFQMvLqpsFzWZAfHaCzRm/KtAK5PvXdvprNJRaCWczRVV+2G
-         Kerl4imxvSqt0tuErAvyC/dIEE6XoMgM/uZLG35y5CBc0qdMpANKl1XUYgM5E1w6NQ1E
-         mG0gVG+p13RXGsCKzYXoDF080UROfQG+hPSpgbOzFQ1Rmd8Yyx/V2Gp+5Y1K0PunqZRw
-         L0pw==
-X-Gm-Message-State: AB4q+uHKD0C6tGckiKVbKfa3bw2qpIRa0KSLASvD1tVmQJFz8lBBcb3f
-	IiCstnpHF1O1qcbKpqn/IVkiDabbslmQKoEMIEKFwVR9pSYDIWrxmmPX3mrrwg==
-X-Gm-Gg: AZFdTZfVSdSVN+ChknOhlP3FKB9ygWriiGHspLN50yRdm/qJUuB8oCc4ElZq3gHna0x
-	EWPq8xkhT8En/czCXfud4/5XoaGRX/GdlxAID1KDAVa7M8JujriXGO1neqrfRsllt4HGRykb/lm
-	PhAkRgw1bxso+EqZPA6r+S4LfcwE8VMLScgyOXqET0OGQIqKH+aV5tLX5IoZ7JkS9ppfzrJ7mgy
-	6QsuluqNIiEwsMae31n8eygMzDkT44aUNGdDXBM4tSYzA7NN1Nbt+6yq4T/DAdK2JnB1PQjH+2a
-	/8w2IOWTuLYhFoS9TiI7MAm31LJiPH/F6odTBWhcqSPGu1nYSCv/fapCsiZDi3kzbB6ASfju6s/
-	h172Vi8jnuQDT8BhhP90Dk4q1bgbbboop8AOMwdSWQ7x+wKg6WyjRnyMkU/H2+nV1z9uGV3jc/U
-	hm0rQIB7r4VXQwFJKu6VnOuy6TPT1hLOVDwxhYuiGR0KWGk8Q3uXbxgfF0nKlpDqoRP7eCbYE6l
-	XSz4ZVWR042vJ7QZy7o3qSMCtF8RDDsI0w3Hj1l9uxeINiiQFrGASbiCzihk+N4aHOyWzqpcRCG
-	mzPflAAvjYwRP6yqRaeEkornFD4k+GZ3GsHKAq2JBers9a3NGB2VI+HJQyXVHVsDYP7N5BKP
-X-Received: by 2002:a05:600c:354c:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bdcf8cf479mr405243215e9.19.1798549275596;
-        Tue, 29 Dec 2026 05:01:15 -0800 (PST)
-Received: from ubuntu26lts1.example.com ([146.70.182.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm43894876f8f.32.2026.12.29.05.01.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:01:15 -0800 (PST)
-From: Elia Pinto <gitter.spiros@gmail.com>
-To: git@vger.kernel.org
-Cc: Elia Pinto <gitter.spiros@gmail.com>,
-	=?UTF-8?q?Ren=C3=A9=20Scharfe?= <l.s.r@web.de>,
-	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH] archive-zip: fix CRC of in-memory files of 4GiB or more
-Date: Tue, 29 Dec 2026 14:01:12 +0100
-Message-ID: <ef122fac2d0280aedc08be9483f6a3ef2cc3f37b.1798549052.git.gitter.spiros@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFA1606A31F
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 13:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EFA1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kdbg.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kdbg.org
+Received: from [192.168.0.111] (unknown [93.83.142.38])
+	by bsmtp.bon.at (Postfix) with ESMTPSA id 4jzDXx1mGdzRnlr;
+	Tue, 29 Dec 2026 14:28:01 +0100 (CET)
+Message-ID: <48afd00b-6f80-4477-8b52-d4e56d9c6c06@kdbg.org>
+Date: Tue, 29 Dec 2026 14:28:00 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -95,104 +44,223 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mingw: avoid lstat() after writing checkout files
+To: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>, git@vger.kernel.org,
+ Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
+References: <pull.2393.git.1797963936756.gitgitgadget@gmail.com>
+ <pull.2393.v2.git.1798503527297.gitgitgadget@gmail.com>
+Content-Language: en-US
+From: Johannes Sixt <j6t@kdbg.org>
+In-Reply-To: <pull.2393.v2.git.1798503527297.gitgitgadget@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-zlib's crc32() takes the length as a uInt, which is 32 bits even where
-size_t is 64. For a file that write_zip_entry() holds in memory, a
-size of 4GiB or more makes the CRC cover only the first
-"size mod 2^32" bytes. "git archive --format=zip" still exits with 0,
-but unzip then reports a bad CRC.
+Am 29.12.26 um 01:18 schrieb Alexandre Zollinger Chohfi via GitGitGadget:
+> From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+> 
+> Since 34779c535c (Windows: Skip fstat/lstat optimization in
+> write_entry(), 2009-04-20), Git on Windows calls lstat() after closing
+> each checked-out file instead of using the stat data from the open
+> handle. This is because Windows may update the file's timestamps when
+> the handle is closed, making an earlier fstat() potentially inaccurate.
+> 
+> That extra lookup adds up during large checkouts. Each lstat() costs
+> around 140 microseconds on an NTFS system drive with Defender and
+> several other file system filters, compared to about 20 microseconds on
+> another NTFS drive that has Defender but fewer other filters.
+> 
+> Windows provides a way to prevent further last-write time updates
+> through an open handle. Setting the last-write time to -1 with
+> SetFileTime(), as documented by Microsoft for FILE_BASIC_INFORMATION,
+> makes the timestamps read from that handle final.
+> 
+> Use this to read the stat data after the last write and before closing
+> checkout files, avoiding the subsequent lstat(). If freezing the
+> timestamp or reading the stat data fails, fall back to the existing
+> lstat() path.
 
-This affects files added with --add-file and, from reading the code,
-files with the export-subst attribute. Streamed files are fine, as
-their CRC is computed piece by piece.
+Make a mental note.
 
-Feed crc32() at most 1GiB at a time, the same limit git-zlib.c uses
-for inflate and deflate. crc32_z() takes a size_t, but it only exists
-since zlib 1.2.9, and Git still builds with older versions.
+> 
+> Do this in a new fstat_written(), which replaces fstat_is_reliable(). By
+> default it is a plain fstat(), and with UNRELIABLE_FSTAT it fails, so
+> that the caller uses lstat() as before.
+> 
+> For regular files, Git's Windows fstat() and lstat() return matching
+> values for the fields used by the index: size, mode, modification time
+> and creation time. This was also verified on 1,080 files ranging from 0
+> to 16 MB, with the values matching both immediately after closing and
+> several seconds later.
+> 
+> For a sequential `git worktree add` of nodejs/node (about 52,000 files),
+> the results were:
+> 
+> - NTFS system drive with Defender: 50.5s to 45.5s (10% faster in the
+>   paired run, with improvements ranging from 5% to 10% across runs).
+> - The other NTFS drive: 22.2s to 22.2s (within noise).
+> - Git for Windows with fscache enabled, on the system drive: 46.7s to
+>   43.3s (7% faster, in all 8 paired runs).
+> 
+> Parallel checkout workers use the same code path and benefit as well.
+> 
+> Add a test that checks out both a small and a large file, then verifies
+> that `git diff-files` reports no changes. This guards against recording
+> incorrect stat data in the index.
+> 
+> The change is limited to Windows. Linux and macOS keep the existing
+> behavior.
 
-Add an EXPENSIVE test to t5004 with a 4GiB + 1 file. It uses -0, so
-that no second buffer of that size is needed. Like the test next to
-it, it requires LONG_IS_64BIT, as where "long" is 32 bits the size is
-truncated earlier, which is a separate fix. Without this change the
-test fails with a bad CRC.
+Good so far.
 
-Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
----
-This is the patch I mentioned in
+> 
+> Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+> Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>>  compat/mingw-posix.h            |  2 ++
+>  compat/mingw.c                  | 21 +++++++++++++++++++++
+>  entry.c                         |  6 ++----
+>  git-compat-util.h               | 14 ++++++++++++--
+>  t/t2006-checkout-index-basic.sh |  9 +++++++++
+>  5 files changed, 46 insertions(+), 6 deletions(-)
+> 
+> diff --git a/compat/mingw-posix.h b/compat/mingw-posix.h
+> index 2d989fd762..cf6985e159 100644
+> --- a/compat/mingw-posix.h
+> +++ b/compat/mingw-posix.h
+> @@ -374,6 +374,8 @@ struct mingw_stat {
+>  int mingw_lstat(const char *file_name, struct stat *buf);
+>  int mingw_stat(const char *file_name, struct stat *buf);
+>  int mingw_fstat(int fd, struct stat *buf);
+> +int mingw_fstat_written(int fd, struct stat *buf);
+> +#define fstat_written mingw_fstat_written
+>  #ifdef fstat
+>  #undef fstat
+>  #endif
+> diff --git a/compat/mingw.c b/compat/mingw.c
+> index 0c8179f345..0c1111a6b3 100644
+> --- a/compat/mingw.c
+> +++ b/compat/mingw.c
+> @@ -1391,6 +1391,27 @@ int mingw_fstat(int fd, struct stat *buf)
+>  	}
+>  }
+>  
+> +int mingw_fstat_written(int fd, struct stat *buf)
+> +{
+> +	HANDLE fh = (HANDLE)_get_osfhandle(fd);
+> +	/* -1: do not update the last-write time through this handle */
+> +	FILETIME keep = { 0xFFFFFFFF, 0xFFFFFFFF };
+> +
+> +	/*
+> +	 * Windows only promises that the time stamps are right once the
+> +	 * handle that changed the file is closed, which is why fstat() is
+> +	 * not trusted (UNRELIABLE_FSTAT). The caller is done writing, so ask
 
-  https://lore.kernel.org/git/619bbc7382671d5a2fb9a3e3c716f10d2b25c8fe.1798533559.git.gitter.spiros@gmail.com/
+Currently, UNRELIABLE_FSTAT is defined for MinGW, MSVC, and Cygwin
+builds. With this patch, Cygwin is the only one that requires it. For
+the MinGW and MSVC builds, fstat_written is defined and the value of
+UNRELIABLE_FSTAT is irrelevant. I suggest that we do not reference it in
+this comment.
 
-The two are independent and can be applied in either order.
+> +	 * the file system not to update the last-write time again through
+> +	 * this handle; then the value read now is the one that lstat() would
+> +	 * see after the close.
+> +	 */
+> +	if (fh == INVALID_HANDLE_VALUE ||
+> +	    (GetFileType(fh) & ~FILE_TYPE_REMOTE) != FILE_TYPE_DISK ||
+> +	    !SetFileTime(fh, NULL, NULL, &keep))
+> +		return -1;
 
- archive-zip.c                   | 22 +++++++++++++++++++++-
- t/t5004-archive-corner-cases.sh | 11 +++++++++++
- 2 files changed, 32 insertions(+), 1 deletion(-)
+If the file type is not DISK, we return an error, i.e., we treat the
+call as if fstat were not reliable, as noted in the commit message.
 
-diff --git a/archive-zip.c b/archive-zip.c
-index db4a96553b..a9ee0c27b9 100644
---- a/archive-zip.c
-+++ b/archive-zip.c
-@@ -282,6 +282,26 @@ static int entry_is_binary(struct index_state *istate, const char *path,
- 
- #define STREAM_BUFFER_SIZE (1024 * 16)
- 
-+/*
-+ * crc32() takes the length as a uInt, which is 32 bits wide even where
-+ * size_t is 64, so feed it large buffers piece by piece.
-+ */
-+static unsigned long crc32_buffer(unsigned long crc, const void *buffer,
-+				  size_t size)
-+{
-+	const unsigned char *p = buffer;
-+	const size_t max_chunk = 1024 * 1024 * 1024;
-+
-+	while (size) {
-+		size_t chunk = size < max_chunk ? size : max_chunk;
-+
-+		crc = crc32(crc, p, chunk);
-+		p += chunk;
-+		size -= chunk;
-+	}
-+	return crc;
-+}
-+
- static int write_zip_entry(struct archiver_args *args,
- 			   const struct object_id *oid,
- 			   const char *path, size_t pathlen,
-@@ -347,7 +367,7 @@ static int write_zip_entry(struct archiver_args *args,
- 			flags |= ZIP_STREAM;
- 			out = NULL;
- 		} else {
--			crc = crc32(crc, buffer, size);
-+			crc = crc32_buffer(crc, buffer, size);
- 			is_binary = entry_is_binary(args->repo->index,
- 						    path_without_prefix,
- 						    buffer, size);
-diff --git a/t/t5004-archive-corner-cases.sh b/t/t5004-archive-corner-cases.sh
-index e2ce3ac18c..0c26f756fa 100755
---- a/t/t5004-archive-corner-cases.sh
-+++ b/t/t5004-archive-corner-cases.sh
-@@ -214,6 +214,17 @@ test_expect_success EXPENSIVE,LONG_IS_64BIT,UNZIP,UNZIP_ZIP64_SUPPORT,ZIPINFO \
- 	)
- '
- 
-+test_expect_success EXPENSIVE,LONG_IS_64BIT,UNZIP,UNZIP_ZIP64_SUPPORT \
-+	'zip archive with --add-file bigger than 4GB' '
-+	test_when_finished "rm -f big-added big-added.zip" &&
-+	test-tool truncate big-added 4294967297 &&
-+
-+	# Files given with --add-file are read into memory. Do not
-+	# compress, to avoid needing a second buffer of the same size.
-+	git archive -0 -o big-added.zip --add-file=big-added $EMPTY_TREE &&
-+	"$GIT_UNZIP" -t big-added.zip
-+'
-+
- build_tree() {
- 	perl -e '
- 		my $hash = $ARGV[0];
+None of the callers of this function is interested in the value of errno
+in the case of failure. So, it is OK for now not to set errno on this
+error path.
 
-base-commit: b8df996a24bc06948c56486b388fbc1434fcb18b
--- 
-2.53.0
+Good.
+
+> +	return get_file_info_by_handle(fh, buf);
+> +}
+> +
+>  static inline void time_t_to_filetime(time_t t, FILETIME *ft)
+>  {
+>  	long long winTime = t * 10000000LL + 116444736000000000LL;
+> diff --git a/entry.c b/entry.c
+> index 03959a6c2d..551d607dd9 100644
+> --- a/entry.c
+> +++ b/entry.c
+> @@ -118,10 +118,8 @@ static int open_output_fd(char *path, const struct cache_entry *ce, int to_tempf
+>  int fstat_checkout_output(int fd, const struct checkout *state, struct stat *st)
+>  {
+>  	/* use fstat() only when path == ce->name */
+> -	if (fstat_is_reliable() &&
+> -	    state->refresh_cache && !state->base_dir_len) {
+> -		return !fstat(fd, st);
+> -	}
+> +	if (state->refresh_cache && !state->base_dir_len)
+> +		return !fstat_written(fd, st);
+>  	return 0;
+
+When fstat is not reliable:
+
+- The old code always returned 0.
+- The new code may or may not advance to fstat_written(); if it doesn't,
+it returns 0. If it does, it returns !-1, which is also 0.
+
+Good.
+
+>  }
+>  
+> diff --git a/git-compat-util.h b/git-compat-util.h
+> index e2d7a2d4ad..43a6026a1d 100644
+> --- a/git-compat-util.h
+> +++ b/git-compat-util.h
+> @@ -1017,10 +1017,20 @@ int git_regcomp(regex_t *preg, const char *pattern, int cflags);
+>  # define FORCE_DIR_SET_GID 0
+>  #endif
+>  
+> +/*
+> + * Stat a file that this process has just written, such that the result stays
+> + * what lstat() sees after the file is closed. Returns -1 if that cannot be
+> + * promised, and the caller has to lstat() the file after closing it.
+
+Good.
+
+> + */
+> +#ifndef fstat_written
+>  #ifdef UNRELIABLE_FSTAT
+> -#define fstat_is_reliable() 0
+> +static inline int fstat_written(int fd UNUSED, struct stat *st UNUSED)
+> +{
+> +	return -1;
+> +}
+>  #else
+> -#define fstat_is_reliable() 1
+> +#define fstat_written(fd, st) fstat((fd), (st))
+> +#endif
+>  #endif
+>  
+>  /* usage.c: only to be used for testing BUG() implementation (see test-tool) */
+> diff --git a/t/t2006-checkout-index-basic.sh b/t/t2006-checkout-index-basic.sh
+> index 6538a24c95..bb16500f82 100755
+> --- a/t/t2006-checkout-index-basic.sh
+> +++ b/t/t2006-checkout-index-basic.sh
+> @@ -107,4 +107,13 @@ test_expect_success 'checkout-index --temp correctly reports error for submodule
+>  	test_grep "cannot create temporary submodule sub" stderr
+>  '
+>  
+> +test_expect_success 'checkout-index -u records the stat data of the written files' '
+> +	echo small >small &&
+> +	test_seq 1 200000 >big &&
+> +	git add small big &&
+> +	rm small big &&
+> +	git checkout-index -u small big &&
+> +	git diff-files --exit-code -- small big
+> +'
+> +
+>  test_done
+The logic of this patch is sound and looks very good, but the comment in
+mingw_fstat_written should be rewritten, IMO.
+
+-- Hannes
 
