@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.102.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798575205;
-	b=tV+hcz8AjgFRF2W6iCg1GRp4Dwxaax1fJZ1+rbRV7HueVYq9Jxm7YfkyczjNbS7I3dph
-	 DwdvbiJCQOgS6EUu1ypKT6KuRFXJvWDYLU8S0qIcMV0GeDOllojYyXn/1Ba0zkSDwItVe
-	 duL9XTdBA2l5qeP1DSq9BgCwoOQ/PtXFahC5mmcyjz1FYdXQxUfsEmGSxYEuYqsdYmyST
-	 BUg70MSPTiTRWX1OXsJfpue8rGZl47nyIiCwiYKIv4zJaeUz8YjxN3IC9NIkl9AfaOqmt
-	 wXHVyFRLGtyzz0LwZcI/P847krM7xnYEAcsj+uXPfnlFoJaGgxz76d/00Fet//hC//A==
+	b=SfpPGBEHzJEn7Wu6PYiwNnxH1kJjcNyfODSCISx+EKzZcKgx5J4190ho2t4Sh8Xh9U52
+	 4pz0G3fjz2pIqAF0mhxmbPKgfToQZTzzM9ih+V8zD4mgixrztkUfFfYqgDMNAbf55Cz42
+	 /eSJiQUcEHe1DqNKdN1sXjQdiwRKpO/ceEmEmAXl3OqT09KEVhIVwdJr8o/0lsRE6j2eW
+	 nRE6Imtz6ZLMBkDPx8vyfFYMi8q+iXA3jSoOPneyA4May/JLaWuORDusZ8bdHGfS7nDtr
+	 Fz+FNNPjI7Gcq6c5A/utPDDcBWM6MrlsewJpi10zbGtq4tlyWwqB4LrivES/9kTHliQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798575205;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bymV5Q4566rdX+r2rqVbGPSuosSC9cbIa5TpXg2FJ2E=;
-	b=s0oUtp+kD7pjikyFJXb+6IpB0PQpXzNFAZi0gH1rhWX/I2ApaUMhVBPhXN1OK7y53dCN
-	 F/eKCHOHt4rZ5uolyQaARiIXdDz90fUgv+Qca29/L2BRUlxSgCbjzvqlPLo9QpUUhQm2v
-	 HC5GJpC6+zzJRbMVj0TxWsmRDdz0/ec7/naibyf/mxCNs6HaPefzg5WFw44yp7K9Ap6bM
-	 E2Ppin5CCNpBdGxPeNsSrU8Gvt+V/DrBHoT1j+TaUXFjxTr8pZc/ZvIRLSNBhw1XH8x3/
-	 SQ/AJv7/mV9lNR1GLD1dfW34XUEOnvzhUOv+yrOw1niRvy4wVrVmBLsUyBqoDLMx/Uw==
+	bh=VgPARjiKBxzi66Wz8EK+GunJyAb3AeVX+/0wLZZFMlc=;
+	b=fGcn9Kb0DNmPxtC+HcTFH2XN+eYBHBq9ZaCkXrAW0Y0kF5cOSbun+88Ff/dg0qgTXwk7
+	 FVVgD8+AncY6W6zlPJWkXNUmxoxJebf8ZYsdpMtB4gz6Gbu5JerZ8D30nyTju3HGZpD8v
+	 mr5QzXu75KxSxx6OFYUGkN9nBQOHhTm0D+CEgi77maYEoR/0je9iNrfuaVcf17nXebYOT
+	 lHq3KvCUECrfbZr8LslWPtS/+veyDhXx06aAvs8FpF+dUqJ6wVrgOuzm2hRYFaoRTwfgA
+	 j9YXNVg+augUPVER+5vc7kVBUlZOkwlyduxgh+OFqMLrfT+Y0S3mXQ8AXLGi5faje4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=crustytoothpaste.net;
 	spf=pass smtp.mailfrom=crustytoothpaste.net;
-	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b="acD4hw/Q";
+	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=cIXWQlRY;
 	arc=none smtp.remote-ip=172.105.102.174
 Received: from injection.crustytoothpaste.net (injection.crustytoothpaste.net [172.105.102.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF7E606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BDA606A31F
 	for <git@vger.kernel.org>; Tue, 29 Dec 2026 20:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF7E606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BDA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=acD4hw/Q
+	dkim=pass (3072-bit key) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=cIXWQlRY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
 	s=default; t=1798575203;
-	bh=+SnJtMm7+Sl6pxZntLZbpkR5LgHpMcZmA/rsddu/n2U=;
+	bh=pEZv5PxFnm6oD9Ek1ZVTGmt/5hpU6QIu2cgfdiq8hH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Reply-To:
 	 Subject:Date:To:CC:Resent-Date:Resent-From:Resent-To:Resent-Cc:
 	 In-Reply-To:References:Content-Type:Content-Disposition;
-	b=acD4hw/QlUS3w2NNFA8lGAzJK6EWVEsBc59BwOPJfhzN6irEmpT8FKbnwAnjNil1c
-	 Lm6qLrrwyYfveFRmZeC3VUvHZVdLM0MYm31HEzvkem6kRrgmRLODIWNhhT+OXTEFy2
-	 Zk8F2x018PljKEMNf4n+c35uqLHA6wOxoBJg93vrCyXLQUlQKrsM30b3TamZgXUTmI
-	 mwpBfV+4JACbVitnNkniHWEBJzmq4dNhoaFV7LaPBapgurmG8unyV/v5EUmEdOOzcl
-	 7yyFE2JHDkcwduEEjSpaxsKyGcTOmjFRGTSuwd1ZkE5HaXi9Awkg24F2g8Nl4mAMEH
-	 bkUs6x2dqse2++/fcQJK6Cj8iVltT+MkIipbCJDvOcFQAqOUFPXF0k5yEu79H2J9Yf
-	 o4aqUTjDMqbBJLQ1xYjZ6O19HBdLaJGxvIU2JvtSR97eThZMI8Hr8ulQkkKEIb06PV
-	 LZP2LTDb3foX9nYIjNYBdYx8cWxMnIriG6wEl8olzukJtKddTh9
+	b=cIXWQlRYE9sl4KOI6/eRyNPJYEsO1QPOm4CdsYw6ioq6mEr8d3QtoT5tcOmNItIS/
+	 0vJi0BYsidI+DKco2RJ3VJtMu0Zck1Gio14a6LgkgMNCFQT3YV/BH6WgSzFeGOU0jF
+	 LMSmvhVc2s50RwHN17yGo4lA2+3X8iagilEraHX3LiV7IxiCAucKOes3WPm6I4D85b
+	 VSnTN7uEtj05Gd95xD0ls0siouQ23iabKW2Aeb0wpaILeeg5ByhJwoWTO+VjJwua05
+	 YAWK0h6FZVQoTZsHkfwfDAEuDKsX29YlNCxmKWhy1/EO5W+T/PejyfqOrC9k2W7CMP
+	 t983foyQeLa0GUtqq542NuceKpKZE2UTb7O19haLULeP1ypfpZCICMnnBrkjFFflh8
+	 bgvyxqw1LXvqZyZLJm7ibr/+hVAeSHzC8WLmee7NUZ94LJcocWZ6KdMyTe+hNBjYfl
+	 /ytEOZry3qz2CFw7mTyhAU2exl4UhgKTj3YQ9YRQU/RZzW7S20d
 Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:eded:2c2d:4241:55c2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384)
 	(No client certificate requested)
-	by injection.crustytoothpaste.net (Postfix) with ESMTPSA id 86EB842AE6;
+	by injection.crustytoothpaste.net (Postfix) with ESMTPSA id 9EF1842AE8;
 	Tue, 29 Dec 2026 20:13:23 +0000 (UTC)
 From: "brian m. carlson" <sandals@crustytoothpaste.net>
 To: <git@vger.kernel.org>
@@ -59,12 +59,13 @@ Cc: Junio C Hamano <gitster@pobox.com>,
 	Elijah Newren <newren@gmail.com>,
 	Jeff King <peff@peff.net>,
 	Phillip Wood <phillip.wood123@gmail.com>
-Subject: [PATCH v3 0/8] Git 3.0: restrict hex object IDs to lowercase only
-Date: Tue, 29 Dec 2026 20:12:55 +0000
-Message-ID: <20261229201303.1310038-1-sandals@crustytoothpaste.net>
+Subject: [PATCH v3 2/8] hex: allow specifying hex type with hex2chr
+Date: Tue, 29 Dec 2026 20:12:57 +0000
+Message-ID: <20261229201303.1310038-3-sandals@crustytoothpaste.net>
 X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
-In-Reply-To: <20260907195941.1024289-1-sandals@crustytoothpaste.net>
+In-Reply-To: <20261229201303.1310038-1-sandals@crustytoothpaste.net>
 References: <20260907195941.1024289-1-sandals@crustytoothpaste.net>
+ <20261229201303.1310038-1-sandals@crustytoothpaste.net>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -76,185 +77,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, Git has always emitted hex object IDs in
-lowercase, but our object ID parser accepts both uppercase and
-lowercase.  This leads to much software relying on hex object IDs being
-broken because it doesn't handle uppercase object IDs and this can even
-lead to security problems when people assume that an object ID has a
-unique hex form.
+We have several places where we use hex2chr.  One of those is parsing
+object IDs, but others decode quoted-printable or percent encoding.  All
+of them accept both uppercase and lowercase hex.
 
-This series removes the ability to use uppercase hex in
-object IDs in Git 3.0.
+In a future commit, we'll change some of these cases, so make hex2chr
+accept the kind of encoding to use: lowercase only hex or any kind of
+hex.
 
-A range-diff is below.
+Signed-off-by: brian m. carlson <sandals@crustytoothpaste.net>
+---
+ hex-ll.h     | 6 +++---
+ hex.c        | 2 +-
+ mailinfo.c   | 2 +-
+ ref-filter.c | 2 +-
+ strbuf.c     | 2 +-
+ url.c        | 2 +-
+ urlmatch.c   | 2 +-
+ 7 files changed, 9 insertions(+), 9 deletions(-)
 
-Changes from v2:
-
-* Switch some call sites to HEX_KIND_OID.
-* Update commit messages.
-* Add more tests, including for notes.
-* Avoid implicit casts between signed and unsigned.
-* Replace uses of isxdigit with hex2chr.
-
-Changes from v1:
-
-* Fix incorrect hex range in comment.
-* Update commit messages.
-* Move t5324 fixes to a separate commit and expand commit message.
-* Restore lowercasing in parse_oid_prefix.
-* Possibly other miscellaneous changes which I have forgotten.
-
-brian m. carlson (8):
-  hex: add functionality for lowercase-only hex
-  hex: allow specifying hex type with hex2chr
-  hex: make hex_to_bytes accept kind of hex to use
-  hex: label usages of hex parsing for object IDs
-  object-name: use hexval
-  tmp-objdir: switch to use hex2chr
-  t5324: adjust tests for corrupt commit-graph
-  hex: allow only lowercase object IDs in breaking changes mode
-
- Documentation/BreakingChanges.adoc |  5 ++++
- builtin/index-pack.c               |  2 +-
- color.c                            |  2 +-
- diagnose.c                         |  2 +-
- hex-ll.c                           | 39 ++++++++++++++++++++++++++++--
- hex-ll.h                           | 24 +++++++++++++-----
- hex.c                              |  2 +-
- http-push.c                        |  5 ++--
- mailinfo.c                         |  2 +-
- notes.c                            |  5 ++--
- object-file.c                      |  2 +-
- object-name.c                      | 15 +++---------
- pkt-line.c                         |  8 +++---
- ref-filter.c                       |  2 +-
- strbuf.c                           |  2 +-
- t/t1503-rev-parse-verify.sh        |  8 ++++++
- t/t3303-notes-subtrees.sh          |  3 +++
- t/t5324-split-commit-graph.sh      |  4 +--
- tmp-objdir.c                       |  3 ++-
- url.c                              |  2 +-
- urlmatch.c                         |  2 +-
- 21 files changed, 99 insertions(+), 40 deletions(-)
-
-Range-diff against v2:
-1:  bd1bd60a4c = 1:  1afccfbb23 hex: add functionality for lowercase-only hex
-2:  da59a3b39b ! 2:  f5310ad109 hex: allow specifying hex type with hex2chr
-    @@ hex-ll.h: static inline unsigned int hexval(unsigned char c, enum hexkind kind)
-      /*
-     
-      ## hex.c ##
-    -@@ hex.c: static int get_hash_hex_algop(const char *hex, unsigned char *hash,
-    - 			      const struct git_hash_algo *algop)
-    +@@ hex.c: int get_hash_hex_algop(const char *hex, unsigned char *hash,
-    + 		       const struct git_hash_algo *algop)
-      {
-      	for (size_t i = 0; i < algop->rawsz; i++) {
-     -		int val = hex2chr(hex);
-3:  c7b195232a = 3:  826723721e hex: make hex_to_bytes accept kind of hex to use
-4:  7566ef7c9a ! 4:  de1d64cb35 hex: label usages of hex parsing for object IDs
-    @@ Commit message
-     
-         Signed-off-by: brian m. carlson <sandals@crustytoothpaste.net>
-     
-    + ## builtin/index-pack.c ##
-    +@@ builtin/index-pack.c: static void repack_local_links(void)
-    + 	while (strbuf_getline_lf(&line, out) != EOF) {
-    + 		unsigned char binary[GIT_MAX_RAWSZ];
-    + 		if (line.len != the_hash_algo->hexsz ||
-    +-		    !hex_to_bytes(binary, line.buf, line.len, HEX_KIND_MIXED))
-    ++		    !hex_to_bytes(binary, line.buf, line.len, HEX_KIND_OID))
-    + 			die(_("index-pack: Expecting full hex object ID lines only from pack-objects."));
-    + 
-    + 		/*
-    +
-      ## diagnose.c ##
-     @@ diagnose.c: static void loose_objs_stats(struct strbuf *buf, const char *path)
-      	while ((e = readdir_skip_dot_and_dotdot(dir)) != NULL)
-    @@ hex-ll.h: enum hexkind {
-      static inline unsigned int hexval(unsigned char c, enum hexkind kind)
-     
-      ## hex.c ##
-    -@@ hex.c: static int get_hash_hex_algop(const char *hex, unsigned char *hash,
-    - 			      const struct git_hash_algo *algop)
-    +@@ hex.c: int get_hash_hex_algop(const char *hex, unsigned char *hash,
-    + 		       const struct git_hash_algo *algop)
-      {
-      	for (size_t i = 0; i < algop->rawsz; i++) {
-     -		int val = hex2chr(hex, HEX_KIND_MIXED);
-    @@ notes.c
-     @@ notes.c: static void load_subtree(struct notes_tree *t, struct leaf_node *subtree,
-      				goto handle_non_note;
-      
-    + 			if (hex_to_bytes(object_oid.hash + prefix_len, entry.path,
-    +-					 hashsz - prefix_len, HEX_KIND_MIXED))
-    ++					 hashsz - prefix_len, HEX_KIND_OID))
-    + 				goto handle_non_note; /* entry.path is not a SHA1 */
-    + 
-    + 			memset(object_oid.hash + hashsz, 0, GIT_MAX_RAWSZ - hashsz);
-    +@@ notes.c: static void load_subtree(struct notes_tree *t, struct leaf_node *subtree,
-    + 				goto handle_non_note;
-    + 
-      			if (hex_to_bytes(object_oid.hash + len++, entry.path, 1,
-     -					 HEX_KIND_MIXED))
-     +					 HEX_KIND_OID))
-5:  ee4d2d3422 ! 5:  969d92b2ed object-name: use hexval
-    @@ object-name.c: static int parse_oid_prefix(const char *name, int len,
-     -			val = c - 'A' + 10;
-     -			c -= 'A' - 'a';
-     -		} else {
-    -+		int val = hexval(c, HEX_KIND_OID);
-    ++		unsigned val = hexval(c, HEX_KIND_OID);
-     +
-     +		if (val & ~0xff)
-      			return -1;
--:  ---------- > 6:  626981b828 tmp-objdir: switch to use hex2chr
-6:  f3932cbb4b = 7:  acaf9425da t5324: adjust tests for corrupt commit-graph
-7:  d6b4aff8ff ! 8:  2bf7633a9f hex: allow only lowercase object IDs in breaking changes mode
-    @@ Commit message
-         hex object IDs, so they are more affected.
-     
-         In preparation for Git 3.0, only allow lowercase hex object IDs in
-    -    breaking changes mode and document this as well.  Add a new test to
-    +    breaking changes mode and document this as well.  Add new tests to
-         verify we reject new uppercase object IDs.
-     
-         Signed-off-by: brian m. carlson <sandals@crustytoothpaste.net>
-    @@ Documentation/BreakingChanges.adoc: JGit, libgit2 and Gitoxide need to support i
-        big Git forges.
-      
-     +* Git will accept hex object IDs only in lowercase. The fact that Git has
-    -+	historically allowed uppercase characters in hex object IDs has been the
-    -+	source of a variety of bugs and security problems in software using Git. We
-    -+	don't expect most users to notice any change.
-    ++  historically allowed uppercase characters in hex object IDs has been the
-    ++  source of a variety of bugs and security problems in software using Git. We
-    ++  don't expect most users to notice any change.
-     +
-      * Git will require Rust as a mandatory part of the build process. While Git
-        already started to adopt Rust in Git 2.49, all parts written in Rust are
-    @@ t/t1503-rev-parse-verify.sh: test_expect_success 'works with one good rev' '
-      
-     +test_expect_success WITH_BREAKING_CHANGES 'rejects uppercase revs' '
-     +	UC_HASH=$(echo "$HASH1" | tr a-f A-F) &&
-    ++	test_must_fail git rev-parse --verify "$UC_HASH" &&
-    ++	ABBREV=$(git rev-parse --short "$HASH1") &&
-    ++	UC_HASH=$(echo "$ABBREV" | tr a-f A-F) &&
-     +	test_must_fail git rev-parse --verify "$UC_HASH"
-     +'
-     +
-      test_expect_success 'fails with any bad rev or many good revs' '
-      	test_must_fail git rev-parse --verify 2>error &&
-      	test_grep "single revision" error &&
-    +
-    + ## t/t3303-notes-subtrees.sh ##
-    +@@ t/t3303-notes-subtrees.sh: test_expect_success 'verify same notes in no fanout and 2/2/36-fanout' 'verify_n
-    + test_expect_success 'test same notes in 2/38-fanout and 2/2/36-fanout' 'test_same_notes "s|^\(..\)\(..\)|\1/\2/|" "s|^..|&/|"'
-    + test_expect_success 'verify same notes in 2/38-fanout and 2/2/36-fanout' 'verify_notes'
-    + 
-    ++test_expect_success WITH_BREAKING_CHANGES 'create uppercase note OIDs 2/2/2/34-fanout and 2/2/36-fanout' 'test_same_notes "y/abcdef/ABCDEF/;s|^\(..\)\(..\)|\1/\2/|" "y/abcdef/ABCDEF/;s|^\(..\)\(..\)\(..\)|\1/\2/\3/|"'
-    ++test_expect_success WITH_BREAKING_CHANGES 'verify rejecting same notes in 2/2/2/34-fanout and 2/2/36-fanout' '! verify_notes'
-    ++
-    + test_expect_success 'test same notes in 2/2/2/34-fanout and 2/2/36-fanout' 'test_same_notes "s|^\(..\)\(..\)|\1/\2/|" "s|^\(..\)\(..\)\(..\)|\1/\2/\3/|"'
-    + test_expect_success 'verify same notes in 2/2/2/34-fanout and 2/2/36-fanout' 'verify_notes'
-    + 
+diff --git a/hex-ll.h b/hex-ll.h
+index da1b5239b2..26847c7b2f 100644
+--- a/hex-ll.h
++++ b/hex-ll.h
+@@ -17,10 +17,10 @@ static inline unsigned int hexval(unsigned char c, enum hexkind kind)
+  * Convert two consecutive hexadecimal digits into a char.  Return a
+  * negative value on error.  Don't run over the end of short strings.
+  */
+-static inline int hex2chr(const char *s)
++static inline int hex2chr(const char *s, enum hexkind kind)
+ {
+-	unsigned int val = hexval(s[0], HEX_KIND_MIXED);
+-	return (val & ~0xf) ? val : (val << 4) | hexval(s[1], HEX_KIND_MIXED);
++	unsigned int val = hexval(s[0], kind);
++	return (val & ~0xf) ? val : (val << 4) | hexval(s[1], kind);
+ }
+ 
+ /*
+diff --git a/hex.c b/hex.c
+index 4b7793bb8a..7f4788d5bf 100644
+--- a/hex.c
++++ b/hex.c
+@@ -9,7 +9,7 @@ int get_hash_hex_algop(const char *hex, unsigned char *hash,
+ 		       const struct git_hash_algo *algop)
+ {
+ 	for (size_t i = 0; i < algop->rawsz; i++) {
+-		int val = hex2chr(hex);
++		int val = hex2chr(hex, HEX_KIND_MIXED);
+ 		if (val < 0)
+ 			return -1;
+ 		*hash++ = val;
+diff --git a/mailinfo.c b/mailinfo.c
+index 2879761017..df340d0bae 100644
+--- a/mailinfo.c
++++ b/mailinfo.c
+@@ -396,7 +396,7 @@ static int decode_q_segment(struct strbuf *out, const struct strbuf *q_seg,
+ 			int ch, d = *in;
+ 			if (d == '\n' || !d)
+ 				break; /* drop trailing newline */
+-			ch = hex2chr(in);
++			ch = hex2chr(in, HEX_KIND_MIXED);
+ 			if (ch >= 0) {
+ 				strbuf_addch(out, ch);
+ 				in += 2;
+diff --git a/ref-filter.c b/ref-filter.c
+index 2bf3938c12..1b496071b7 100644
+--- a/ref-filter.c
++++ b/ref-filter.c
+@@ -3569,7 +3569,7 @@ static void append_literal(const char *cp, const char *ep, struct ref_formatting
+ 			if (cp[1] == '%')
+ 				cp++;
+ 			else {
+-				int ch = hex2chr(cp + 1);
++				int ch = hex2chr(cp + 1, HEX_KIND_MIXED);
+ 				if (0 <= ch) {
+ 					strbuf_addch(s, ch);
+ 					cp += 3;
+diff --git a/strbuf.c b/strbuf.c
+index cc29822e7a..14d42c27f0 100644
+--- a/strbuf.c
++++ b/strbuf.c
+@@ -457,7 +457,7 @@ size_t strbuf_expand_literal(struct strbuf *sb, const char *placeholder)
+ 		return 1;
+ 	case 'x':
+ 		/* %x00 == NUL, %x0a == LF, etc. */
+-		ch = hex2chr(placeholder + 1);
++		ch = hex2chr(placeholder + 1, HEX_KIND_MIXED);
+ 		if (ch < 0)
+ 			return 0;
+ 		strbuf_addch(sb, ch);
+diff --git a/url.c b/url.c
+index a59818278f..b4d72f784a 100644
+--- a/url.c
++++ b/url.c
+@@ -62,7 +62,7 @@ static char *url_decode_internal(const char **query, int len,
+ 		}
+ 
+ 		if (c == '%' && (len < 0 || len >= 3)) {
+-			int val = hex2chr(q + 1);
++			int val = hex2chr(q + 1, HEX_KIND_MIXED);
+ 			if (0 < val) {
+ 				strbuf_addch(out, val);
+ 				q += 3;
+diff --git a/urlmatch.c b/urlmatch.c
+index 20bc2d009c..989f1d794b 100644
+--- a/urlmatch.c
++++ b/urlmatch.c
+@@ -50,7 +50,7 @@ static int append_normalized_escapes(struct strbuf *buf,
+ 		if (ch == '%') {
+ 			if (from_len < 2)
+ 				return 0;
+-			ch = hex2chr(from);
++			ch = hex2chr(from, HEX_KIND_MIXED);
+ 			if (ch < 0)
+ 				return 0;
+ 			from += 2;
