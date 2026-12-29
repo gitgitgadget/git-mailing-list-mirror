@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564416;
-	b=MExFyEvtMzNDBXN0nGHf/f1N3Wu+PMIzt4Yi4Xb1urN1D7su1wa1HW4i6dzZuhBgpFFb
-	 wbMKqVJVQiDML6iDjYxYtFjTWOqd6rDY2qKEgounHKtIuqaTerXWB+DZ46q4Joh9dldMY
-	 g0c/gfRftGHDnMLu9lo93aFUYULNKjOzBCbpwIQcBb13gWldP3MXhCs30GgJhzTE0Blii
-	 ZXFSfPxFRqTQ4Ok9wyhNpuFYjNitkiyAfMAlI8K8WGCTGlkpDgF1/adYq638TnVE2rqIa
-	 4mnVP2TP6w2PWgbWYWK5U22o9XInGUqq/BrCBA2Bh7D8OE2l6acT+/ZPNjLE/gj7EQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564416;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798564881;
+	b=Zx7t0crZTf8t4nECXMMJ+bjxJiJaNNLBYcAR1klwPSHdHjzV6iwLT2EPwbL2Lp/nZjqc
+	 GHb1OtXWISTju73wQV5kbtq6aNVod7IUYs9vdjOnkXPTn+lk4+wwxwdupKcA0HZOHBQbo
+	 +GnCPEMsfXQRlcQMrNIfp44qfZE4G6BdZUoD1m8g9S31w45+0ZQIkhl9BwqUvYn1IA6oo
+	 JFNSPtTOEbwDqkAAcoDf5BNn2lGWwaLbDPrzjJBc4U54nLibLoEwAsAMCyin7Kld6025S
+	 gxELN+rHVQmFtSut7AEsXVuGB61ZJmWsX6tOemDIlo7GvZplxuI9tLK6Sw576nicPNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ScTESAXMWpyFp9C4wABZuVHbM7sxIvwiEH0gTk8gzKM=;
-	b=muVX8Gyhj84AqGU2aWC6ObuS4zx+K0FU4Yh7gLdpleiDkIrR8kG1Us5EwUdbeV6Efj0E
-	 tmS21DYbNcT+6AG7HNEg0z4xyKfayss36G1GxDvy3W6ukNPSDH6n/d21ancxdYGNZDPeb
-	 PlTzNZ0TcQSKCGB6UH0mjYsnMkeuHD4Pw8p4DPtB09MwddhTL3I0BwtwK/xUNKx/PQvRT
-	 VO4yUDUa46kTIEKNdzgLzjL0NopzQBmDrQy5bv7M3ve7pDC/KkejVGGGNLgK5nmZge/4k
-	 nvAucaTBiB6Lf47ryKvjVbppwMv8GetFYoUznkSMacj0nHJ/E8mjmNkla58xgPiV9SA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Nao6dUlxQTknKdwCZ54KUBfXMRMVOzi+stomepFPyos=;
+	b=tuq/kpfKKE8SLmQdBbY9MRkxVVvcnu0H0BCcS0Lm+Ms2W0ikOmGqN81ATmQITJQlEqM8
+	 A9pA9wOpJXtb1ZY4DiXkh+rqeQSnsHW+tsO3y7l6A7NtdcuxbQWM9M27g2i33ICrKrdyN
+	 SSPbJ/9MukJH0IFdT7IQkuhBWkEY7YH8TvkmcLcyBnqwbt4CbUOUDOnE6evBtph4Ii7kK
+	 f0/vlYDklgAgJYqaEoFHSVymIFuwRnNSihDfnUBa+tUBrZfPG7E9K7fr7O+UDr9Q8nZos
+	 M1HU04H8R9gFrt+bBZ06WGoKhDmOrCbMjuvN7JeL1RVdcfV0Iip2hD2XM3lJHgk9xCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEJMDswo;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyYZ27gY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB8E606A31F
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 17:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB8E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3BB606A31F
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 17:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3BB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEJMDswo
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so43729605e9.3
-        for <git@vger.kernel.org>; Tue, 29 Dec 2026 09:13:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyYZ27gY
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680956596cbso4242775d50.0
+        for <git@vger.kernel.org>; Tue, 29 Dec 2026 09:21:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798564880; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q79xrOAzxCSBL83UVOiwl2V5a/l4alU0HwakGp1ZAe77OQs6uPP+hmQEqGpvy83eCa
+         BlRs0NdmC5kNfQpmbN4hZD0RYOv4VGHmXvlG126odOclmDpWTjsWk14/7wPsG5Fuecpe
+         QMkqFpKUP7ReymtfhnP1EFVaJKeBkXhfcoc/fo395+IVusbuAKFuoNQjhaWSkIn4F/Lr
+         F5GRShlAb72pK+0UQ24Yk1lY0mHaTtcrD/w398SiYzOdFzYSnbms+uP6seAeGQ2nTEGG
+         zC7Lftb+PYTEysVov+KiqnHpMYyWA61S7Jj7bXABV7dxnLC6sVb0Qd1C3cXOwu32oU5H
+         0U9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Nao6dUlxQTknKdwCZ54KUBfXMRMVOzi+stomepFPyos=;
+        fh=gg2W1ygYoOYLiakjMSTo+9D1jFe7HJVe3TaOdKffdyo=;
+        b=DquVpv1m+2ZsRtMtken81rTzc44SqhR3M6L0HT8U/MmavnAW9iqM8FT0lTOZpCLLM1
+         LqNlRISLm+0CaAVKctRTIlZAUaLQ7Y1AolYRjdHqf7Q+HgU3cUJzcoGdCUN7m2w67Qol
+         kHBLiKkTAaXGEf9Fx3jzDQOpx5GJbF9bO2F2D50DfwSRXr3GJJaKAQd6sJHLlPK7nUh0
+         ZWG7jjx7ka6wSdHxzUtFIz43cQpaxwa9Yu72GXBJv/xUCYY6nBqv74xWMLV5D2K9v3Pj
+         pliggArfLi0c6xcnxz49Otfo/UqfDJOZBm9GCYiMChqq+/eJjn350f7K/hLK/tno/UEY
+         nqxw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798564415; x=1799169215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ScTESAXMWpyFp9C4wABZuVHbM7sxIvwiEH0gTk8gzKM=;
-        b=KEJMDswoqsXdLAOntJu6WnwOjXgZqlLlMnZrlNX490WTHR8BN/n+3EYTLHo1zN9uH2
-         vKxQSzjTlAYKPHvMQQWRX7j6QpcIkNRf/pFSitLPFqkd2wNsBqfuSvlaB1SAwQFeGVQb
-         MUw7xl0z6ovS8Xuny2wrR7bmAabBuLoPfw1yIY4Xs3KluMNfM+HpFf+AQF54+yYw6E6j
-         9eDA2E9nHo8ZDW+IfYOX0pFBzY/8WVASYpH+Xy42FWtJ+eIoGj9jbCUNPdUyz7TFDW67
-         ASQUd94+z/ctZjif9A94zQKSOVtdpIN84YaiKStFoB8PBOpvgwS5TyQGYH69TXX1i7hW
-         zyJg==
+        d=gmail.com; s=20260707; t=1798564880; x=1799169680; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nao6dUlxQTknKdwCZ54KUBfXMRMVOzi+stomepFPyos=;
+        b=ZyYZ27gYh8yAukNVAhZ0VKm2dVzL5VwmuojXIwGCqZJna4khQqv5nKCn8kuuRgluXH
+         jiA9YsymeF1mYpTp4Xf1WOR8rJWRk6sv633o0Asm6gCC6naYiuelT2EaYUlKXEVeBxmn
+         NFt0IndNZ/17b7r/g7Cu7tIohyArOXJn/NeHX187VANrAckB21njrPYv3wqi4LBjP95V
+         R0LooeW7usFIaVNgu86rQSm2sD8Oj6NDY+2k0r45Yt/zUAUfsypnebI1cqf7wNczBe/6
+         w9sYhfZBlwYWm+sM+swV5HRyBs0n4pPbecSnjVPt6SJHbnrDtsiwUF5JFqsnQpd5+jYG
+         e5gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798564415; x=1799169215;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ScTESAXMWpyFp9C4wABZuVHbM7sxIvwiEH0gTk8gzKM=;
-        b=GA+NgVv2IZFi3VUdeumpxZjSO97D28emvijSb72XuC6JIQLfxu1MD4apl+IlusIGeH
-         N/McEpoQe5DINSiHIe7ah0TncPoa+wzpPS7ko8qafgH9EuhwcXW/s6UHXHTCfFebti/f
-         Ui5iVGYdxiB9vRs/Nyt4t0bg/uiMRP7hdL5f35/EbQDx6QMKLH3Ro1Y4GzlOyc2wbg2v
-         oGMF1grE4vstX8KcYW689XAnvkLDA2fgZd5hB30bDUqOGNT/Olof7k2U5omuf1IU9tp6
-         rN19xL/6rJ1A6wu8TkgHE5khfegI2utpiVJ63mx1FBpoxeNz4YCe9W2ivJO52SXp/s98
-         vDTQ==
-X-Gm-Message-State: AB4q+uEvAyOai8ziZBY95iTFYxPXzDLgZS8EcNfuyET+2K4P47mIJ5aK
-	75gi+2Ssz8YpncI6+Qs9ZTjhWznDy/EFYV7l3g5MZy++zNyO+MoebV7UiNJUYg==
-X-Gm-Gg: AZFdTZcVUx+nOC7braiJ12OqBxDzh3wsHMBTRFwm1pRZGWMRCOLXbRzzImdaIZlclhq
-	+srcAyJgi1JkWxrn/TMnQ6zPJCU2fB2HXvlSONc3Mc2nhgzhqrgRBj84Ejc6wMzP+gMyBR4Ua2l
-	cxXZNz5/1ybDSLtxKvufshlzuwq8WjfMTFIMPtceVL90v8a+A7obhXePnXeyalOHnOyaopc09dZ
-	AL4/HDH1NL7HAaWx7cW4VNt4tLAnDGpU+BpE2psaxyRQtoF1ftpxcrVsL/fTTZIcazSJi9rAeO0
-	/9PwISBYn5cz6DXeP5SkjZDAPkUnGQ31tkNyarv/k9z3QY3KbbY7LyThlxH3k+ECvqyb0QcyE8x
-	pWioTkEdrkL2nIYPf9z8JoAhvA+91nIaa9NsUknTLtjqosAYy/lpa0BEEOoQoodJxf6BdF/2U0B
-	G7UCw/DGglO9e+WqVSZP7UUUa/zomv8nUMoCsc0qVBDjFeYUK2JLYH52uzrYROXmX+/zlF25YTP
-	7qcf3N7uun9pwpQ4u0wQbnvv1uz2XrT6psHiLv07vOZ4piWOewNpxjj3xot1vflb7J1zJqy9IOH
-	Cy4v9roLnV9Gm0oA773aO1TU6IIHUxDGhVsgEstgSTlK0D4iUBgH+WhjsrdnKaYbdAtZzwCjNAd
-	kV8UCbJZVGWXlp8SRvcvY9jUuGkfKQfPKycPlZLEL9zxD3gEz69U1aUpqOguCup4Q
-X-Received: by 2002:a05:600c:a086:b0:4bd:c0fe:1d5d with SMTP id 5b1f17b1804b1-4bdcf8b06f4mr391131955e9.20.1798564414484;
-        Tue, 29 Dec 2026 09:13:34 -0800 (PST)
-Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm726222475e9.8.2026.12.29.09.13.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:13:34 -0800 (PST)
-From: Andy Koppe <andy.koppe@gmail.com>
-To: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
-Cc: git@vger.kernel.org,
-	Junio C Hamano <gitster@pobox.com>
-Subject: Re: [PATCH v4] doc: wrap emailed text to a maximum of 72 columns
-Date: Tue, 29 Dec 2026 17:13:24 +0000
-Message-ID: <20261229171324.5779-1-andy.koppe@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261120224227.932-1-okhuomonajayi54@gmail.com>
-References: <20261120110215.42209-1-okhuomonajayi54@gmail.com> <20261120224227.932-1-okhuomonajayi54@gmail.com>
+        d=1e100.net; s=20260707; t=1798564880; x=1799169680;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Nao6dUlxQTknKdwCZ54KUBfXMRMVOzi+stomepFPyos=;
+        b=CICpj5a408RWmVATWzRTqx3CtzNVT3mhmaVqmwA/X1+FkpuICBbzAD8FCL1dsGLdHa
+         RtNAdkfHUrv0fcQq0HNkYdJsBzxmNxvWew9gS7/LKZ0zMhjOvDsr5ASU9wJI++Er86Ld
+         I37a+WKZCq86u+2HwUMsassTpiww3v8d8vdJMCJgpWQwj80OplM6BgsMjnjppZBBr0ez
+         +ss6BTvnVXJYUOHHIBlg9yL2GpzZolSG9INdpPVluJLwlI+IgsMJPXS24PEza8txJ6g3
+         xbhTXy37zm+4j3A6In8CEktg4mMeGn+g3nxUQd63dzGG04QZS02thT7x7OB21lwT8tnY
+         BsEQ==
+X-Gm-Message-State: AB4q+uG8qxbGK606HAPPV3PwdLjb9ZGr/kHo3kVJRJUWZNiE6uDVWLML
+	Q9gcgViB3t3fFExADKAm6dpgiP/Z40Ek0vZ3Zo4yD3EHh0EgRPXxSdg7ko6Ay9nSh/dFzLW9TSQ
+	XKB+emZgAIB7i7uqlXivWmqiLUSLsG0U=
+X-Gm-Gg: AZFdTZcvS67x4/C3Wfv+fdbgwmfBrU94Adu6Qditm0850MMxQvhFOARia2VgjIPKR1j
+	qSbJ/s9ACPlNWpCOmAmbcYTZParPZoUprN14lrBsdRvIgr2GSVM6rqsWZO9xM3PsGPqCPA1TuNK
+	YVqj5S4TqdGoLUY9dWnyBfMbTMzqJiWvdDTZgKgwcYSocJfaSHA4j8lxl3UPXK8ta8mSsWjp+82
+	0jiPqCpjekmLGm4unF52rGBai9xCfcYa0YaSSNUXNkggfp0jQQjA3gMMoXHWN2q1vZ4rGkGICaS
+	bhO3pX7YdR/ymKEQvp/WlXLWRWkyNoUD2suXZzLPorNHoRKmHYTiLnEQTNqddmcfu3fcruoMDpz
+	1ICSZxFZTXSoHQqFEj0qCO8OvPRWr9XGwXaIC5mlVsx3db4C/hrH8N8xAmpcPCNW/q/QW5ROmfO
+	xlwob2RkbHlWENKQMz2r+dT21btJ9cgs3XZWhQFrXNVAg4se7drxSy/bfSPiSqbK4c+br0Vz2iD
+	tvmUq1U1BCgyTii2v9HI/ehjZX/lgxzHzWw7BluEMuq
+X-Received: by 2002:a05:690e:4889:10b0:67d:b995:a5b9 with SMTP id
+ 956f58d0204a3-6820eb4652cmr5270633d50.49.1798564879673; Tue, 29 Dec 2026
+ 09:21:19 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -97,36 +104,37 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261120110215.42209-1-okhuomonajayi54@gmail.com>
+ <20261120224227.932-1-okhuomonajayi54@gmail.com> <20261229171324.5779-1-andy.koppe@gmail.com>
+In-Reply-To: <20261229171324.5779-1-andy.koppe@gmail.com>
+From: Okhuomon Ajayi <okhuomonajayi54@gmail.com>
+Date: Tue, 29 Dec 2026 18:21:08 +0100
+X-Gm-Features: Aa3M54rWDm1OtgH6wjcOCIb7xJ2WI9q1V5OKLs3cw-RhR0hJOGxHYBrTS0t9w1A
+Message-ID: <CAFpMFfBJdrXe3czOjCv0zCk0e7bT1roS+9z3FvfxOtyJNyGhcQ@mail.gmail.com>
+Subject: Re: [PATCH v4] doc: wrap emailed text to a maximum of 72 columns
+To: Andy Koppe <andy.koppe@gmail.com>
+Cc: git@vger.kernel.org, Junio C Hamano <gitster@pobox.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Okhuomon Ajayi wrote:
-> CodingGuidelines, SubmittingPatches, and ReviewingGuidelines do
-> not say how long an emailed line should be, or that there should
-> be paragraph breaks for readability.
->
-> State the limit in each: [...]
+On Tue, Dec 29, 2026 at 6:13 PM Andy Koppe <andy.koppe@gmail.com> wrote:
 
-I don't think the CodingGuidelines need it, as they aren't about emails,
-and their bullet on log messages already defers to SubmittingPatches for
-more.
+> I don't think the CodingGuidelines need it, as they aren't about emails,
+> and their bullet on log messages already defers to SubmittingPatches for
+> more.
 
-> diff --git a/Documentation/ReviewingGuidelines.adoc b/Documentation/ReviewingGuidelines.adoc
-> +- Wrap a review reply to a maximum of 72 columns, matching the commit
-> +  message convention, so it still fits on an 80-column terminal after
-> +  being quoted a few times. Leave a blank line between paragraphs. A
-> +  block of quoted text counts as a paragraph, so leave a blank line
-> +  before and after it, too.
+Okay, I'll remove it from there.
 
-It might be worth clarifying that the limit applies to your own text,
-while quoted text and code shouldn't be rewrapped.
+> It might be worth clarifying that the limit applies to your own text,
+> while quoted text and code shouldn't be rewrapped.
 
-> diff --git a/Documentation/SubmittingPatches b/Documentation/SubmittingPatches
-> +Wrap the prose you send to a maximum of 72 columns, matching the
-> +commit message convention, so it still fits on an 80-column terminal
+Yes, I'll add that.
 
-The 72-column limit for commit messages is only shown by example, in
-MyFirstContribution. Maybe it should be stated explicitly in the
-"Describe your changes well" section of SubmittingPatches, next to the
-50-column limit for the title.
+> The 72-column limit for commit messages is only shown by example, in
+> MyFirstContribution. Maybe it should be stated explicitly in the
+> "Describe your changes well" section of SubmittingPatches, next to the
+> 50-column limit for the title.
 
-Andy
+Yes, I'll add that too. I'll send a v5.
+
+Thanks,
+Okhuomon
