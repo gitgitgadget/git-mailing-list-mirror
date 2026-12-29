@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533647;
-	b=lA9pDmUwBYGJwUOAhu2d12LeJXKAKna7jy2O0CS5tF+qKDcV7OZy2WutFUiMCbFIg4AW
-	 q2NavHfVvSG2cmvHIwqr1SQAlfw77exrlVbbT21Dv65Y6uKrhGBJ3gQkknlWqfNlEhS+C
-	 8aA92woPb2IZe8Yd9r9O4iGyVynxRxM/0sbR2oh350lwpEdDHT0ZNcVWMLPUDNDjA/zmo
-	 t1Up+oODEzUSUJKc6X3XYOR/xwJ6WL6rhV2Te7yapz+p8cDjs/DQHy6EAQ8SFst08/Dyl
-	 xdkvb7CBC+pQMttP4c7gLL1J0GsmDZbyTCbgUDkk3+CaaUATsw0PktYnO9K5JN/edGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533647;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798545391;
+	b=gYXrAUz81Qryz76Eu3zlcB6Kygs9cXPVlUa6bl2yrjPmkGTXn2315DuI0LUO15FeaKdc
+	 DnnPUIv5agWUy4+5S2GdHGXsBQfafw8gjkWAfXrF9bZ3V6u2RHhSoxofxYn+cOcN858RX
+	 KuHXeQKq6UzPiZEvFvy7cZbYniS13rFnVTBaFUEBYU4HOufP2L3VMQpaFiZUXJijUQ//T
+	 aTiGm6ezvyYG5l1RnFEA9rVuv3jaatzBXBF8D5kUZmTtg6zvmxpekp+IqYDb+mDtMFNEZ
+	 3dSKHruTcKqR6QqERHP0fGeJ63G1MuPwh3qh8dMBZ6jpwlX3EMenoCszNr04sXRfvtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bvvBsnRO2Ax2YfovjsOYk+tlQSyF6AmWSAAt6KmS7mg=;
-	b=HS1pPMeplbe7v/3twBJvGJDgGl7QBcXhSPi0cy5y8bfKI/oHpyV2CZj6PDBYKw6vIhND
-	 +RzLYxhIWALmyCW1B8w05s7C0FKI6YYTYbg1tuKbnwzQe7yN8OM0t7X4d55u3GOlmYcay
-	 q2l7ee19aFquI6+7VkbWv31SipmSbZXfmlT+qUcxla0mjjI4YrxMFCx2S54bNj1dz8LeE
-	 wNdqjtP/Li4FR5MsTJ5n0/g54GF1NNYX/i4HgWk1pHkUEMz/8Z+ecpjauqGyNj9hqWF48
-	 i1MztMWEfE7gPBEgRkR/i1rRpjMCoNi7k/XD1SxM1iq3rqwIwxaVu9NMYx9WAxg+RNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
+	b=FVcqZP9QWaZXK7WcnRJJJ7fjrrTjh75I/FEs+nvZCa1MbgU5kTzm2ywmDGjNZ0LATJL+
+	 SFN8b9DKDyklpb44luBfjyldIP064MGp9Y757NhBIqvfvY7DEcj/2Mqi+H3SncCwIy8WE
+	 5ZLD0/msNPFwHzqDB6heAsDT+MhDuZx4KXHqT93IczDT1pOGnbYtpnrLVx0TNnrkXtsor
+	 E973rJHBww+U4QEK80HN79P0hAAp8K7FnQdv57dDTxJW29ZTEO6F5tyEoeCvvtsX9k/8Q
+	 xi5EUy4GR2YUrKs2qzhD0b6ZOcTflDvQ/JPpK5GEYE+CYg8HVmeBoVn5J6+WFkvZcaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGG8aoez;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIAv+XkZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C20606A31F
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 08:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C20606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F19606A31F
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 11:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F19606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGG8aoez
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-49d05d51553so42175275e9.2
-        for <git@vger.kernel.org>; Tue, 29 Dec 2026 00:40:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIAv+XkZ
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so8129661eec.1
+        for <git@vger.kernel.org>; Tue, 29 Dec 2026 03:56:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798545390; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PvqVxJYAnQEgUasx/Q4QsWvSH0H3jMx9IYOkDddUIGjTWPQjgxmnmwbDK0bIHvGavk
+         uDi+lNrGqb+frYWdDibDVPXISEfkrvjM3as4tNtfNVyumndTxT+KRyt77U6fXn3GzOaU
+         lEekTj76AzExsqUiAynkcGrkr+K5yyrCbFJks719KvhNFFxQJC2xWDyJ0B7Le2brvge9
+         y8rZdLqLlQa+hMUPelhPuHH3IIhuIjME8eGe3JL34cV+PubijTahEOP039/y2tjn7/92
+         UsFS3/nU4vLhqA6txs7JA916aWbGqv2orzCtXKnATO5u0vWp1mgQXPexFn72QzxYk6vh
+         4V+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
+        fh=kM6odkf5PU6Sb3fXTdWgXzuuHpI3LyYqUOdWFiayVsI=;
+        b=pjerUjit7I9k1rmPxXReXakW70CeeiIjoO0ay40+VgCsMN6KQ05RVugIaPpZRzy4u6
+         quGfnbrSosLFOt0akL7jhLvoM9be6LkZnr/GjKVUeN1n5qoGyvkHUUmAHpBYYvyLctHQ
+         +XVvgmgYjnxZ+0bIMslR7lB3QohKB6B+fjPMyUbTUgBr+5iA9fuRuOQW66SQ6B6oRwof
+         u6zLq7lr9zIsl9NMkAfgs9y/MwMCbBjtL4BNuOoua3kkM3haP1Ybn1Uxuir5j7njVI/i
+         YUp2MnOxSJi+1zWeoXPMQrvNEOffGDvaBorJJbHFxU196gq+qZ6E+Bx3SktxRAnxMwbM
+         wY1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798533646; x=1799138446; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bvvBsnRO2Ax2YfovjsOYk+tlQSyF6AmWSAAt6KmS7mg=;
-        b=RGG8aoez9195VGYaRDneblelP+JCs2OzhkO8+XwHwIIjbc6tbJ1hnReSvWmqpP53zc
-         woG9gRz7jpBghk5M9AEAHsvsTZmnIMqr4Wth1uaoxciNnZTsz4VPUTICM+N6ipxsUCaZ
-         W5vrbco9zSyLKSRN4RoDf/tB8soUo6z5QZNbK4IYjCMjHlVFfiIDJ3guCGvRFzQBzDfd
-         2RXzK5U533RUEADhyGQkdBBKR4wb1NqFyhmBSJ9g2I2pnLba7KzDyB8cMCRnvOQnYp+w
-         uGH4GAQjE+dPMK5joSEagtZOdyowkoiCBjVCjhYCrdkHayeNnbfX75QAypg4vOQalrLI
-         IQ9w==
+        d=gmail.com; s=20260707; t=1798545390; x=1799150190; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
+        b=NIAv+XkZppzKVx987m9McgfbcQNAY7fEsfW5i69JXKU2jukSwMei7Gv84FFFOkxaux
+         nnU4DcLaY2U33zukTMtUuTlH/FVd1Cd02Uo5biKCo//mQe1NMDEvICqhER+Hf3U9hexV
+         JXrqDtbzuQ4ghEGz/NGkvSTwijk0lLoct160kJ98ZsqhQhbNphrUPwmkqc1OdcmxKyu4
+         7IDS4zNH3wThAP+WKS48m0Su+rIpFdSGjUSbTq8a7rzxATnsEY1hHyNsJUS/tUmvl6mu
+         zZKRDy8anDngBd7NyXfHqzIYqAHpBQ72EhPZvjetR8BJiIqfUOhNjj7SMSW7UR0N9/Ju
+         heXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533646; x=1799138446;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bvvBsnRO2Ax2YfovjsOYk+tlQSyF6AmWSAAt6KmS7mg=;
-        b=MIMGzKoUMOAW8OrQacc5ybSQWorVGDNu8QwymtPyJBOyqB+LNYX40FE2Om8vb88+Kl
-         7UlQbfpuepIivmZLII2C1C1b0BiNrvXF91svY4k36BmFuDNKLJzlBfSMpHn/RmPT5dE1
-         ThEDRNdMNCKxcnD6aIg1nCVhQypjH2lcPX8dcpo81nwtFi9P4yrxbCA8jlwmBNQPWOSd
-         3ps+Da41UerGaeEogdixUlOi+Sh1+o2Yql+XkrPO6unb68iP2VATtIIubHaBvZxWw2Qd
-         HCiCcHyQNBtrxjyYzoiS47gTC1Ey+zvZPnbme0WznoB+cXFE0YlKVs+qwy1KBCoVRZP+
-         naTg==
-X-Gm-Message-State: AB4q+uE+f+N2rcI1vdFF3NxDz//MOjVhpXCYDuImMpOoJ+/qFFpt58I/
-	b/GcjbtM2qpMIMHFbLbA0HF3kdTiVgsIZnGcgBthtMZyc0A4uFiTi0rwmPBGuA==
-X-Gm-Gg: AZFdTZdRVwZU+fzdU52aenKXtunODtaKayPttaVfqzmXYaQdDWfDB7Hvj457ON3UjcV
-	0HIRwwmETUHtJquPvnF8intCCOJNUKVU7R9W1svNKFm/P7hyryz4rwyidMs6QGBSCzF8XpnSICG
-	chfMsegEEYa+UdsSwZ+nttSl4BipLdosuDR1XCZ1Bbsbph6pOAS7Jd8vSjbLYAhJLjxVSXVnGsq
-	PqeD94/Pb8sBFrzPPbGruE6cye8DzhCtKm1Kj2ZcBpUz2tv6XX6sFWxTVbkRqx1JEsfH81yntbs
-	rgL94d6PNsYjA3fW8RaEkpkaFXONyHc/Dju/ywdPs6o0yyudC/Gr6fvVkJFdOxFotBAfJkC161S
-	kRCRbNgp+DWSPgkrx6VGHqt8pCVWczegIE2PvAn5MmfhdtBRzaE7sn3IVsNAjNz2OwvPbKZjQTN
-	q+sVz1CXXh0IXIauzainqTfdYGPq9JjJpLYVoNO7LnDrZmWK8+cBDBA34nvasjJjQDvn9ccljUA
-	k3BUG7XIyfI46jqIu0rejGHc/7aYbjTDfHNvGjj3KHUst3/pmGlLnJZ0fcvZ97PC0iBQ7w3q5TO
-	SMmIWK+fnQqR4h85lF8bhCHhCrz7I4oEoc/r4nBhpURscxdL9xxh5aUlETJf6JfxXzEhBA==
-X-Received: by 2002:a05:600c:37c9:b0:4bd:c36a:5583 with SMTP id 5b1f17b1804b1-4bdcf8c0f59mr342890455e9.15.1798533645401;
-        Tue, 29 Dec 2026 00:40:45 -0800 (PST)
-Received: from ubuntu26lts1.example.com ([146.70.182.7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm785149385e9.7.2026.12.29.00.40.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 00:40:44 -0800 (PST)
-From: Elia Pinto <gitter.spiros@gmail.com>
-To: git@vger.kernel.org
-Cc: Elia Pinto <gitter.spiros@gmail.com>,
-	=?UTF-8?q?Ren=C3=A9=20Scharfe?= <l.s.r@web.de>,
-	Johannes Schindelin <Johannes.Schindelin@gmx.de>,
-	"Matthew E. Luallen" <m@sph3r3.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v2] archive: use size_t for the size of archive entries
-Date: Tue, 29 Dec 2026 09:40:35 +0100
-Message-ID: <619bbc7382671d5a2fb9a3e3c716f10d2b25c8fe.1798533559.git.gitter.spiros@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1793524457.git.gitter.spiros@gmail.com>
-References: <cover.1793524457.git.gitter.spiros@gmail.com>
+        d=1e100.net; s=20260707; t=1798545390; x=1799150190;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
+        b=N8HH3PYzRpsnsE0lizAj2oCixdLdcGSjR56Ik+sY78RRJGIGbXzPatPNHukFQJJrAd
+         4NukVP8gkZAw86seINsSz+amBevuY1sguvE8O08QYKVMW5LQ/3gWTc5fHwUBMOxY6JQx
+         TsV4zAJmGAyxADuBpRhfIm9XY//zMsOBduYSfv0UFO3Oop42dsZwCXAl+HyHS72HOZoa
+         CX8pmNGaNaT58IKZmbwAaUmL7BWNHF8eNbNpvt7x3M3EvvPcFmgEdQx+78Z1ZabdjaN/
+         +4YV/BGsHEcYzh8GRXxfXmU/W3ghf5XGOw38FPvKIgg8q3EL/JYfP5H6nbXyF+gxPkAk
+         jmaw==
+X-Gm-Message-State: AB4q+uF21qSbK3GO3+fmUpY0K+Iqfp3P9/RpdxelXLsKKUgMwSaXQwDO
+	DcTNaXuyYoYheqHHsJ17tYQU15TJ1Zg7LzHRVnJKxS4aZ6SDG1NZqzXyCEJNms3qL07Z1HJyxRF
+	o69ftjB6TK9JWJSmQW/Bs4tWEqSz/mWs=
+X-Gm-Gg: AZFdTZcjOX6A1nPloWmKotB/efoak3stSk4xvtJhi8EgibxrBzhYngCURKyvOfVN02l
+	x9y23L+xdjR0Pu88YQKebIV0OstlHQVGkIwESD01gywsR6E5qmehCWRmfPNxcMtsyXZa19J1qa7
+	GClQZk/v62cCCUUc3d1wYm0Kjwz6yEizJZw/b0LRxdiXFS86q0AvNRNJfswyKECyhHQV8ruE7fl
+	qfi7RljC/kK+1i4FNehNQqyrdcnmwfpJb0yrnis3s0/dFxYCH3o1QFJyjgluxQTeo2Yvm+ib41E
+	ssSgztALBxvHrFu9nIF4f8aY38YI/xOx7wu4KK7M0o/IabslAg+fQLeml1Y3C8Iq78BVkTo7EvO
+	OF8JpVsbbIkrcdAsO2vxiYE7biEG1NHMHFR15oHsLamWZUCRilQDPi1yMHZ4IKhpaENVmFbbJMa
+	CVMDU5L4qGON8MLg==
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id
+ 5a478bee46e88-38b277f529amr33120133eec.32.1798545390092; Tue, 29 Dec 2026
+ 03:56:30 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,212 +103,74 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com> <pull.2391.v3.git.1798522136132.gitgitgadget@gmail.com>
+In-Reply-To: <pull.2391.v3.git.1798522136132.gitgitgadget@gmail.com>
+From: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
+Date: Tue, 29 Dec 2026 08:56:27 -0300
+X-Gm-Features: Aa3M54pe4bybb8Ij-cJ6SZK70JU4GHisZC2j-wO-Lgakp9R-MKscec3FkYz5AzI
+Message-ID: <CAGdrTFhH9CxzWGPco8AGcBUEF_hE3Zcc8mDzzPQuZc8drQ8PDA@mail.gmail.com>
+Subject: Re: [PATCH v3] parallel-checkout: skip lstat() for files in newly
+ created directories
+To: Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, 
+	Alexandre Zollinger Chohfi <Alexandre.Chohfi@microsoft.com>, 
+	Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
 
-The callback that writes archive entries, and the tar and zip writers
-behind it, take the size of an entry as an "unsigned long". Where
-"long" is 32 bits while size_t is 64, archiving a file of 4GiB or more
-goes wrong, and "git archive" still exits with 0.
+Em ter., 29 de dez. de 2026, 02:28, Alexandre Zollinger Chohfi via
+GitGitGadget <gitgitgadget@gmail.com> escreveu:
+>
+> From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+>
+> Before queuing a file for parallel checkout, checkout_entry_ca() calls
+> check_path(), which verifies the leading directories and then calls
+> lstat() on the file to check whether something already exists there. A
+> directory that Git just created starts out empty, so for the files going
+> into it, the lstat() normally fails. For nodejs/node, this means about
+> 48,000 unnecessary lookups out of roughly 52,000 files.
+>
+> Keep track of directories created during checkout and skip the lookup
+> when queuing regular files inside them. Before doing so, verify that the
+> directory is still a directory and hasn't been replaced by a symlink.
+> Forget the tracked directories whenever a directory is removed.
+>
+> A directory is only tracked when our own mkdir() succeeds, so this
+> doesn't depend on the checkout being a fresh one. Directories that
+> already exist continue through the original path.
+>
+> This is safe because workers already use O_EXCL when creating files. If
+> a file exists, whether from another checkout entry or an external
+> process, the worker reports a collision. The entry is then retried
+> sequentially through the existing code, including its lstat() check.
+>
+> The optimization only applies to files eligible for parallel checkout.
+> Symlinks, submodules, checkout-index --no-create, and checkouts using a
+> single worker continue through the original path.
+>
+> For a `git worktree add` of nodejs/node, the results were:
+>
+> - Windows NTFS with Defender, 8 workers: 17.5s to 14.2s (17% faster).
+> - Windows NTFS with Defender, 4 workers: 22.3s to 19.6s (14% faster).
+> - Windows Dev Drive: within noise.
+> - Linux ext4 under WSL2, 8 workers: 1.71s to 1.64s (about 5% faster).
+>   With 4 workers: 2.07s to 2.00s (about 3% faster).
+>
+> On Linux, strace confirmed that the change eliminates 48,063 failed path
+> lookups without changing any other system calls. The single-worker
+> control showed no performance difference, as expected.
+>
+> Add three tests. The first creates two colliding entries in a newly
+> created directory, with one written sequentially and the other queued
+> for parallel checkout. The second lets a filter create a file that is in
+> the way of a queued entry, standing in for an external process. Both
+> verify that the worker detects the collision and that the file is
+> handled as before.
+>
+> The third one replaces a newly created directory with a symlink, and
+> verifies that the next file for that directory is not written through
+> the symlink.
+>
+> Assisted-by: GitHub Copilot (Claude Opus 5.5, Claude Opus 5.6)
+> Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
 
-A file above core.bigFileThreshold is streamed. In tar its header then
-records the truncated size while all of the data follows, and in zip
-the size fields are wrong. Either way the archive is corrupt.
-
-With --add-file the file is read into memory, and only a prefix of it
-is archived. The archive looks fine to tar and unzip, but the file in
-it is truncated, so nobody notices.
-
-Use size_t for the entry size, so that the existing zip64 code sees
-the real size.
-
-Shrinking these types to 16 bits and archiving a 70000-byte file shows
-the problem in all four cases (streamed or --add-file, tar or zip),
-and that this change fixes them. A real test would need a file of
-4GiB or more on a platform where "long" is 32 bits while size_t is 64,
-so none is added.
-
-Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
----
-This was 1/2 of "archive, apply: do not truncate files of 4GiB or
-more". I dropped 2/2, as the same change to apply is already in next
-as 56b7e5d753 (apply: use size_t for the size of files to create,
-2026-12-15) by Christian Couder.
-
-The code is the same as in v1, rebased on master. The message is
-rewritten and now also covers --add-file.
-
-Files of 4GiB or more that are read into memory still get a wrong CRC
-in zip on every platform, as zlib's crc32() takes the length as a uInt.
-That is for a separate patch.
-
- archive-tar.c | 10 +++++-----
- archive-zip.c | 16 ++++++++--------
- archive.h     |  2 +-
- 3 files changed, 14 insertions(+), 14 deletions(-)
-
-diff --git a/archive-tar.c b/archive-tar.c
-index 2da6e55484..dadf011d46 100644
---- a/archive-tar.c
-+++ b/archive-tar.c
-@@ -66,7 +66,7 @@ static void write_if_needed(void)
-  * queues up writes, so that all our write(2) calls write exactly one
-  * full block; pads writes to RECORDSIZE
-  */
--static void do_write_blocked(const void *data, unsigned long size)
-+static void do_write_blocked(const void *data, size_t size)
- {
- 	const char *buf = data;
- 
-@@ -102,7 +102,7 @@ static void finish_record(void)
- 	write_if_needed();
- }
- 
--static void write_blocked(const void *data, unsigned long size)
-+static void write_blocked(const void *data, size_t size)
- {
- 	do_write_blocked(data, size);
- 	finish_record();
-@@ -220,7 +220,7 @@ static size_t get_path_prefix(const char *path, size_t pathlen, size_t maxlen)
- 
- static void prepare_header(struct archiver_args *args,
- 			   struct ustar_header *header,
--			   unsigned int mode, unsigned long size)
-+			   unsigned int mode, size_t size)
- {
- 	xsnprintf(header->mode, sizeof(header->mode), "%07o", mode & 07777);
- 	xsnprintf(header->size, sizeof(header->size), "%011"PRIoMAX , S_ISREG(mode) ? (uintmax_t)size : (uintmax_t)0);
-@@ -258,11 +258,11 @@ static int write_tar_entry(struct archiver_args *args,
- 			   const struct object_id *oid,
- 			   const char *path, size_t pathlen,
- 			   unsigned int mode,
--			   void *buffer, unsigned long size)
-+			   void *buffer, size_t size)
- {
- 	struct ustar_header header;
- 	struct strbuf ext_header = STRBUF_INIT;
--	unsigned long size_in_header;
-+	size_t size_in_header;
- 	int err = 0;
- 
- 	memset(&header, 0, sizeof(header));
-diff --git a/archive-zip.c b/archive-zip.c
-index db4a96553b..2595013108 100644
---- a/archive-zip.c
-+++ b/archive-zip.c
-@@ -191,9 +191,9 @@ static uint32_t clamp32(uintmax_t n)
- 	return (n < max) ? n : max;
- }
- 
--static void *zlib_deflate_raw(void *data, unsigned long size,
-+static void *zlib_deflate_raw(void *data, size_t size,
- 			      int compression_level,
--			      unsigned long *compressed_size)
-+			      size_t *compressed_size)
- {
- 	git_zstream stream;
- 	size_t maxsize;
-@@ -224,8 +224,8 @@ static void *zlib_deflate_raw(void *data, unsigned long size,
- 	return buffer;
- }
- 
--static void write_zip_data_desc(unsigned long size,
--				unsigned long compressed_size,
-+static void write_zip_data_desc(size_t size,
-+				size_t compressed_size,
- 				unsigned long crc)
- {
- 	if (size >= 0xffffffff || compressed_size >= 0xffffffff) {
-@@ -248,8 +248,8 @@ static void write_zip_data_desc(unsigned long size,
- }
- 
- static void set_zip_header_data_desc(struct zip_local_header *header,
--				     unsigned long size,
--				     unsigned long compressed_size,
-+				     size_t size,
-+				     size_t compressed_size,
- 				     unsigned long crc)
- {
- 	copy_le32(header->crc32, crc);
-@@ -286,7 +286,7 @@ static int write_zip_entry(struct archiver_args *args,
- 			   const struct object_id *oid,
- 			   const char *path, size_t pathlen,
- 			   unsigned int mode,
--			   void *buffer, unsigned long size)
-+			   void *buffer, size_t size)
- {
- 	struct zip_local_header header;
- 	uintmax_t offset = zip_offset;
-@@ -294,7 +294,7 @@ static int write_zip_entry(struct archiver_args *args,
- 	size_t header_extra_size = zip_extra_mtime.len;
- 	int need_zip64_extra = 0;
- 	unsigned long attr2;
--	unsigned long compressed_size;
-+	size_t compressed_size;
- 	unsigned long crc;
- 	enum zip_method method;
- 	unsigned char *out;
-diff --git a/archive.h b/archive.h
-index e5ed3283c5..a92e05032f 100644
---- a/archive.h
-+++ b/archive.h
-@@ -55,7 +55,7 @@ typedef int (*write_archive_entry_fn_t)(struct archiver_args *args,
- 					const struct object_id *oid,
- 					const char *path, size_t pathlen,
- 					unsigned int mode,
--					void *buffer, unsigned long size);
-+					void *buffer, size_t size);
- 
- int write_archive_entries(struct archiver_args *args, write_archive_entry_fn_t write_entry);
- 
-
-Range-diff against v1:
-1:  bfd638278f ! 1:  619bbc7382 archive: use size_t for the size of archive entries
-    @@ Metadata
-      ## Commit message ##
-         archive: use size_t for the size of archive entries
-     
-    -    The archive entry callback and format implementations use "unsigned
-    -    long" for the entry size, while blobs above core.bigFileThreshold
-    -    arrive as size_t.
-    +    The callback that writes archive entries, and the tar and zip writers
-    +    behind it, take the size of an entry as an "unsigned long". Where
-    +    "long" is 32 bits while size_t is 64, archiving a file of 4GiB or more
-    +    goes wrong, and "git archive" still exits with 0.
-     
-    -    On platforms where "long" is 32 bits but size_t is 64 bits, such as
-    -    64-bit Windows, streaming a file of 4GiB or more causes silent
-    -    corruption: for tar, the truncated size goes into the ustar header while
-    -    stream_blocked() writes the entire blob, corrupting the archive; for
-    -    zip, write_zip_entry() overflows compressed_size, producing incorrect
-    -    headers and a corrupted archive.
-    +    A file above core.bigFileThreshold is streamed. In tar its header then
-    +    records the truncated size while all of the data follows, and in zip
-    +    the size fields are wrong. Either way the archive is corrupt.
-     
-    -    This was verified using a 16-bit simulation, where tar extracted
-    -    truncated data and Python's zipfile rejected the output due to bad
-    -    magic numbers or CRC-32 errors.
-    +    With --add-file the file is read into memory, and only a prefix of it
-    +    is archived. The archive looks fine to tar and unzip, but the file in
-    +    it is truncated, so nobody notices.
-     
-    -    Use size_t in the callback, tar writer, and zip writer functions,
-    -    allowing the existing zip64 helpers to handle large files correctly.
-    +    Use size_t for the entry size, so that the existing zip64 code sees
-    +    the real size.
-     
-    -    Triggering this requires processing a file of 4GiB or more on a platform
-    -    where "long" is 32 bits but size_t is 64 bits, so no test is added.
-    +    Shrinking these types to 16 bits and archiving a 70000-byte file shows
-    +    the problem in all four cases (streamed or --add-file, tar or zip),
-    +    and that this change fixes them. A real test would need a file of
-    +    4GiB or more on a platform where "long" is 32 bits while size_t is 64,
-    +    so none is added.
-     
-         Signed-off-by: Elia Pinto <gitter.spiros@gmail.com>
-     
-
-base-commit: b8df996a24bc06948c56486b388fbc1434fcb18b
--- 
-2.53.0
-
+Reviewed-by: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
