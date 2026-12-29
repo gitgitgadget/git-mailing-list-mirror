@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798545391;
-	b=gYXrAUz81Qryz76Eu3zlcB6Kygs9cXPVlUa6bl2yrjPmkGTXn2315DuI0LUO15FeaKdc
-	 DnnPUIv5agWUy4+5S2GdHGXsBQfafw8gjkWAfXrF9bZ3V6u2RHhSoxofxYn+cOcN858RX
-	 KuHXeQKq6UzPiZEvFvy7cZbYniS13rFnVTBaFUEBYU4HOufP2L3VMQpaFiZUXJijUQ//T
-	 aTiGm6ezvyYG5l1RnFEA9rVuv3jaatzBXBF8D5kUZmTtg6zvmxpekp+IqYDb+mDtMFNEZ
-	 3dSKHruTcKqR6QqERHP0fGeJ63G1MuPwh3qh8dMBZ6jpwlX3EMenoCszNr04sXRfvtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545391;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798549009;
+	b=Xr4vKJd96ndZEYC/IT+E99a6EBduzNUv4PkUGDxIUTdle6F6W839/vGcTD1t5MR071oQ
+	 vYHLkzYlI47ADlk0VTqOqPf9Td6Bsfcjz7XggcF8ahijDKqkJzrD4M0FI0orRcQ8GM2dF
+	 lAIh1SX0h+VM4RaCRhcrN7zc0Ah5z6+tMlagyS2rHZJZTbHBZATbSSnyHBNAkBQpYjSxU
+	 ifH1PebcEZXzlWxTKlIyGTeWEdoM3j3mFW1SSD6nDkmQgb6zjCUer6T6n8gZ+lSvsEbTJ
+	 3I1Gpxw21/1A18qeRr4Is3mluALegie9cRbRAFxxoraNvXTWzUqWzAKAb1Dtx06mqpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
-	b=FVcqZP9QWaZXK7WcnRJJJ7fjrrTjh75I/FEs+nvZCa1MbgU5kTzm2ywmDGjNZ0LATJL+
-	 SFN8b9DKDyklpb44luBfjyldIP064MGp9Y757NhBIqvfvY7DEcj/2Mqi+H3SncCwIy8WE
-	 5ZLD0/msNPFwHzqDB6heAsDT+MhDuZx4KXHqT93IczDT1pOGnbYtpnrLVx0TNnrkXtsor
-	 E973rJHBww+U4QEK80HN79P0hAAp8K7FnQdv57dDTxJW29ZTEO6F5tyEoeCvvtsX9k/8Q
-	 xi5EUy4GR2YUrKs2qzhD0b6ZOcTflDvQ/JPpK5GEYE+CYg8HVmeBoVn5J6+WFkvZcaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JsdPfy9OHN0mqaVJh8YyMlasy811ZERL2nWutm757ag=;
+	b=WyzvZ6GRc7LhmBD6FZmd6NBV5nQ91GyxJjEfSVqfNWgPP3rovKvD6kiHIBoP3NNcBpvl
+	 5E2QIr3hW+m8oXkXv/d2T4psbhcP7JeGNDzwDcTzyuFIWQlWqNTvGZWOLgQGq5IvLH1Ik
+	 ajjDbHrIDLHnmoEv9FIfu24aR6+ss73bhcr+dyVcNldmljXMgeEuXIbP74uSyp5OweCz2
+	 nJNJQsQsj377Qiv+BJ2Mw1qJhaNupD9Mkw8SpZ5wGT7Zaj5sfblfKZ5/hYO3yjvIHLH4e
+	 FlS8VfvuSwPLDCtgCp0dT9KdqCFZnlwTC3EpAA8Ck3mQqt6lssdpeiXyvhlvNAaEgjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIAv+XkZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kE2XiSxi;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F19606A31F
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 11:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F19606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574C0606A31F
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 12:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574C0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIAv+XkZ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so8129661eec.1
-        for <git@vger.kernel.org>; Tue, 29 Dec 2026 03:56:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798545390; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PvqVxJYAnQEgUasx/Q4QsWvSH0H3jMx9IYOkDddUIGjTWPQjgxmnmwbDK0bIHvGavk
-         uDi+lNrGqb+frYWdDibDVPXISEfkrvjM3as4tNtfNVyumndTxT+KRyt77U6fXn3GzOaU
-         lEekTj76AzExsqUiAynkcGrkr+K5yyrCbFJks719KvhNFFxQJC2xWDyJ0B7Le2brvge9
-         y8rZdLqLlQa+hMUPelhPuHH3IIhuIjME8eGe3JL34cV+PubijTahEOP039/y2tjn7/92
-         UsFS3/nU4vLhqA6txs7JA916aWbGqv2orzCtXKnATO5u0vWp1mgQXPexFn72QzxYk6vh
-         4V+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
-        fh=kM6odkf5PU6Sb3fXTdWgXzuuHpI3LyYqUOdWFiayVsI=;
-        b=pjerUjit7I9k1rmPxXReXakW70CeeiIjoO0ay40+VgCsMN6KQ05RVugIaPpZRzy4u6
-         quGfnbrSosLFOt0akL7jhLvoM9be6LkZnr/GjKVUeN1n5qoGyvkHUUmAHpBYYvyLctHQ
-         +XVvgmgYjnxZ+0bIMslR7lB3QohKB6B+fjPMyUbTUgBr+5iA9fuRuOQW66SQ6B6oRwof
-         u6zLq7lr9zIsl9NMkAfgs9y/MwMCbBjtL4BNuOoua3kkM3haP1Ybn1Uxuir5j7njVI/i
-         YUp2MnOxSJi+1zWeoXPMQrvNEOffGDvaBorJJbHFxU196gq+qZ6E+Bx3SktxRAnxMwbM
-         wY1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kE2XiSxi
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso44435435e9.3
+        for <git@vger.kernel.org>; Tue, 29 Dec 2026 04:56:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545390; x=1799150190; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
-        b=NIAv+XkZppzKVx987m9McgfbcQNAY7fEsfW5i69JXKU2jukSwMei7Gv84FFFOkxaux
-         nnU4DcLaY2U33zukTMtUuTlH/FVd1Cd02Uo5biKCo//mQe1NMDEvICqhER+Hf3U9hexV
-         JXrqDtbzuQ4ghEGz/NGkvSTwijk0lLoct160kJ98ZsqhQhbNphrUPwmkqc1OdcmxKyu4
-         7IDS4zNH3wThAP+WKS48m0Su+rIpFdSGjUSbTq8a7rzxATnsEY1hHyNsJUS/tUmvl6mu
-         zZKRDy8anDngBd7NyXfHqzIYqAHpBQ72EhPZvjetR8BJiIqfUOhNjj7SMSW7UR0N9/Ju
-         heXg==
+        d=gmail.com; s=20260707; t=1798549008; x=1799153808; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JsdPfy9OHN0mqaVJh8YyMlasy811ZERL2nWutm757ag=;
+        b=kE2XiSxijAyQ8qwK2ZEW258dlJR4zpdSq+nt85qGn3WxJWjX/6LR23QfIMz6aocCPT
+         KOXJuF0PhS3y8ei376GH+MWj11Ptc+YG2gTp2Nt1G6J8RNKuXCsyYKDMH/cQGsGYwN1v
+         izH1cSnQVuRhVgaELDuPpjKp7ifoxnN/kJQ9BnomidO3Z9hA8wwEFBYwTzdVbUTET4aG
+         BTldg85wZI1Xry/LF2Th+lOyGZM9PXITDQTdA8CHz7ZJXL5lgfNmqn8KIobKdhOd7qJK
+         Nv4IhWe/8UcIySw0Q8QO0Sn/mE0C4S1Hcu7+YmRFM0zVwgHIJbM8CvFN3zL/zK/6bdIJ
+         2bSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545390; x=1799150190;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wYj7kpp0u0WJXcV3pL4slALb9ZWtG/OfQl4Fgbh+xf4=;
-        b=N8HH3PYzRpsnsE0lizAj2oCixdLdcGSjR56Ik+sY78RRJGIGbXzPatPNHukFQJJrAd
-         4NukVP8gkZAw86seINsSz+amBevuY1sguvE8O08QYKVMW5LQ/3gWTc5fHwUBMOxY6JQx
-         TsV4zAJmGAyxADuBpRhfIm9XY//zMsOBduYSfv0UFO3Oop42dsZwCXAl+HyHS72HOZoa
-         CX8pmNGaNaT58IKZmbwAaUmL7BWNHF8eNbNpvt7x3M3EvvPcFmgEdQx+78Z1ZabdjaN/
-         +4YV/BGsHEcYzh8GRXxfXmU/W3ghf5XGOw38FPvKIgg8q3EL/JYfP5H6nbXyF+gxPkAk
-         jmaw==
-X-Gm-Message-State: AB4q+uF21qSbK3GO3+fmUpY0K+Iqfp3P9/RpdxelXLsKKUgMwSaXQwDO
-	DcTNaXuyYoYheqHHsJ17tYQU15TJ1Zg7LzHRVnJKxS4aZ6SDG1NZqzXyCEJNms3qL07Z1HJyxRF
-	o69ftjB6TK9JWJSmQW/Bs4tWEqSz/mWs=
-X-Gm-Gg: AZFdTZcjOX6A1nPloWmKotB/efoak3stSk4xvtJhi8EgibxrBzhYngCURKyvOfVN02l
-	x9y23L+xdjR0Pu88YQKebIV0OstlHQVGkIwESD01gywsR6E5qmehCWRmfPNxcMtsyXZa19J1qa7
-	GClQZk/v62cCCUUc3d1wYm0Kjwz6yEizJZw/b0LRxdiXFS86q0AvNRNJfswyKECyhHQV8ruE7fl
-	qfi7RljC/kK+1i4FNehNQqyrdcnmwfpJb0yrnis3s0/dFxYCH3o1QFJyjgluxQTeo2Yvm+ib41E
-	ssSgztALBxvHrFu9nIF4f8aY38YI/xOx7wu4KK7M0o/IabslAg+fQLeml1Y3C8Iq78BVkTo7EvO
-	OF8JpVsbbIkrcdAsO2vxiYE7biEG1NHMHFR15oHsLamWZUCRilQDPi1yMHZ4IKhpaENVmFbbJMa
-	CVMDU5L4qGON8MLg==
-X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id
- 5a478bee46e88-38b277f529amr33120133eec.32.1798545390092; Tue, 29 Dec 2026
- 03:56:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798549008; x=1799153808;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JsdPfy9OHN0mqaVJh8YyMlasy811ZERL2nWutm757ag=;
+        b=klcGVP+xCijjubI4KjzibP1v3UEGNRhPkiZf6ETqtIUq+7/CTv3ivHegmZHv2jNeoS
+         R2Dya5SgK+S4C//0gwdlcCH5rd1uRBFdSGbPk/Tb4HzViBB6YXbmVlSV15gBSgVJ2GUh
+         kj4TFNuT3bJXELm631tp1UgbKji9o/WPmDDOQp6EQX9nMH33U9s170v8bwmqyi0cMqzr
+         lrVxCbFhEVXT+8QUSwFHDkM/aLnYsc3KrD/TKR8N2ptnIZ8lvxL3BeLl7cc8hCwHwJ6/
+         MMeyJRXxEoTE4QyEGCf0bMlxdW87tyW9lyCw2sivk4DR9NVLvdNQdFEi25W9rosL8N7o
+         xaLg==
+X-Gm-Message-State: AB4q+uGVP7P1sdcljEQ8mTAAsV8gGiryAskFBFIzkz6fyW8DnWiLU/M3
+	9jy5cBeWRDzRk072pS+c05Vvl0rnu7XZK7dInZpnrdbyW20lvOWnmfji
+X-Gm-Gg: AZFdTZesKTIBhzL5bh6lfa3BLjuFzK4NP3npYFAPy4+ylkZUSd1MB4Kw5CsfvCrJboR
+	WhByKf/sclkDSme31ySCP3QY736/Sk8By3bHL0NE9gM87i1ZzzGTn2KsYx/9tIjlj0MDa8HZtx4
+	epbQCFO4MANoqy5CP31ebZOgX8M6bMGc9KVZqT9n42Oy0PQxbLbMxoy6TQlKjpdkBvfgW2e42W2
+	fDETvS5S6vfEgU4KPSCgjqPxlszMPTezYZ9KeYWEoiJybyIesjb72ChaY9yIB/ueP4QvusKQduq
+	0OPK2NaAt2el2YLSYZJdZCnUSKTVtNNUsbuIRuCB3RV8JRoEMPZPiyYTg+o7ILALvy80d9rMe/Z
+	RQbBqLhFYfXUkx0aRIN5GmWxeYAGGIRYBnI+BHAIay0M62Kdi2oR34NhlfeQBO24LmPKaIw0Zrn
+	BZ1cisjKQLKbLyhON5scKuTU//NyDKkPDjlgr1JhqA9WbyQG/frqEV2CTRQ443WVH7vCBXrNgmf
+	urLJ16BaOqKb7k7BwM6Kk7PNV+kLY735P3iHlI8SRXoQHDzkOCE4hSUrj+LknwCzblks/0Dz4gj
+	JWNDLNIRMP66dXdQBpQuPTD9U7kDiWX9WxfKVCXYKebfJqbS7yDigpM57+qYGdYG0dmupgeCzBx
+	a34O+hPWXYFeSo8jhl3/a+kTTQ834YeRcr3+AUQQCMRU=
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr373869035e9.24.1798549007465;
+        Tue, 29 Dec 2026 04:56:47 -0800 (PST)
+Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm535226435e9.1.2026.12.29.04.56.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:56:46 -0800 (PST)
+From: Andy Koppe <andy.koppe@gmail.com>
+To: Junio C Hamano <gitster@pobox.com>
+Cc: git@vger.kernel.org,
+	Jeff King <peff@peff.net>,
+	=?utf-8?Q?Ren=C3=A9?= Scharfe <l.s.r@web.de>
+Subject: Re: [PATCH] pretty: add %(body:trailers=<bool>)
+Date: Tue, 29 Dec 2026 12:52:56 +0000
+Message-ID: <20261229125256.3401-1-andy.koppe@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <xmqqse0qlyuk.fsf@gitster.g>
+References: <4e6e2c256ef7d13dfc31cf0235f6163cc1509fca.1795153464.git.andy.koppe@gmail.com> <xmqqse0qlyuk.fsf@gitster.g>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,74 +98,84 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com> <pull.2391.v3.git.1798522136132.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2391.v3.git.1798522136132.gitgitgadget@gmail.com>
-From: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
-Date: Tue, 29 Dec 2026 08:56:27 -0300
-X-Gm-Features: Aa3M54pe4bybb8Ij-cJ6SZK70JU4GHisZC2j-wO-Lgakp9R-MKscec3FkYz5AzI
-Message-ID: <CAGdrTFhH9CxzWGPco8AGcBUEF_hE3Zcc8mDzzPQuZc8drQ8PDA@mail.gmail.com>
-Subject: Re: [PATCH v3] parallel-checkout: skip lstat() for files in newly
- created directories
-To: Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, 
-	Alexandre Zollinger Chohfi <Alexandre.Chohfi@microsoft.com>, 
-	Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Em ter., 29 de dez. de 2026, 02:28, Alexandre Zollinger Chohfi via
-GitGitGadget <gitgitgadget@gmail.com> escreveu:
+Junio C Hamano wrote:
+> Andy Koppe <andy.koppe@gmail.com> writes:
+>> +	opts.no_divider = 1;
+>> +	trailer_block = parse_trailers(&opts, msg, &trailers);
+>> +	trailer_start = msg + trailer_block_start(trailer_block);
+>> +	trailer_end = msg + trailer_block_end(trailer_block);
+>> +	trailer_block_release(trailer_block);
+>> +	free_trailers(&trailers);
 >
-> From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
->
-> Before queuing a file for parallel checkout, checkout_entry_ca() calls
-> check_path(), which verifies the leading directories and then calls
-> lstat() on the file to check whether something already exists there. A
-> directory that Git just created starts out empty, so for the files going
-> into it, the lstat() normally fails. For nodejs/node, this means about
-> 48,000 unnecessary lookups out of roughly 52,000 files.
->
-> Keep track of directories created during checkout and skip the lookup
-> when queuing regular files inside them. Before doing so, verify that the
-> directory is still a directory and hasn't been replaced by a symlink.
-> Forget the tracked directories whenever a directory is removed.
->
-> A directory is only tracked when our own mkdir() succeeds, so this
-> doesn't depend on the checkout being a fresh one. Directories that
-> already exist continue through the original path.
->
-> This is safe because workers already use O_EXCL when creating files. If
-> a file exists, whether from another checkout entry or an external
-> process, the worker reports a collision. The entry is then retried
-> sequentially through the existing code, including its lstat() check.
->
-> The optimization only applies to files eligible for parallel checkout.
-> Symlinks, submodules, checkout-index --no-create, and checkouts using a
-> single worker continue through the original path.
->
-> For a `git worktree add` of nodejs/node, the results were:
->
-> - Windows NTFS with Defender, 8 workers: 17.5s to 14.2s (17% faster).
-> - Windows NTFS with Defender, 4 workers: 22.3s to 19.6s (14% faster).
-> - Windows Dev Drive: within noise.
-> - Linux ext4 under WSL2, 8 workers: 1.71s to 1.64s (about 5% faster).
->   With 4 workers: 2.07s to 2.00s (about 3% faster).
->
-> On Linux, strace confirmed that the change eliminates 48,063 failed path
-> lookups without changing any other system calls. The single-worker
-> control showed no performance difference, as expected.
->
-> Add three tests. The first creates two colliding entries in a newly
-> created directory, with one written sequentially and the other queued
-> for parallel checkout. The second lets a filter create a file that is in
-> the way of a queued entry, standing in for an external process. Both
-> verify that the worker detects the collision and that the file is
-> handled as before.
->
-> The third one replaces a newly created directory with a symlink, and
-> verifies that the next file for that directory is not written through
-> the symlink.
->
-> Assisted-by: GitHub Copilot (Claude Opus 5.5, Claude Opus 5.6)
-> Signed-off-by: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+> Calling parse_trailers() with '.no_divider' set to 1 at the subject
+> offset mirrors format_commit_one()'s %(trailers) branch, so both agree
+> on where the trailer block starts and ends.  It does populate and
+> immediately free the trailer list, which looks a bit curious.  I guess
+> this is because trailer_block_get() is file-local to trailer.c, which is
+> not available to us here.  We could expose it as a helper function if we
+> wanted to, but the trade off there is unclear.  I'd say we can leave it
+> as-is at least for now.
 
-Reviewed-by: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
+I had looked into that, but decided not to entangle this change with
+trailer API design (and documentation improvements). In my measurements,
+trailer_block_get() accounted for about 75% of the time spent in
+parse_trailers(), so available gains are limited.
+
+Nevertheless, I do have a small follow-up that makes the third argument
+of parse_trailers() optional, so callers can pass NULL to skip building
+the trailers list. That would be used here and in the fast path of
+format_trailers_from_commit(). I can send it separately once this one
+has settled.
+
+>> +	if (trailer_start > body) {
+>> +		/* Include the preceding blank line in the chunk to cut. */
+>> +		while (--trailer_start > body && trailer_start[-1] != '\n')
+>> +			; /* back to the start of the line */
+>> +	}
+>
+> Do we need an "else" clause here, IOW, can trailer_start be less than
+> body at this point?
+>
+> The caller in format_commit_one() does
+>
+>> +			format_body_without_trailers(sb, msg + c->subject_off,
+>> +						     msg + c->body_off);
+>
+> where msg+c->subject_off is "msg" and msg+c->body_off is "body" for us.
+> IOW, "msg" is the first line of the first paragraph in the commit object
+> body (which is taken as "commit subject"), and "body" is the first line
+> of the second paragraph, with each paragraph separated by blank lines.
+>
+> trailer.c:find_trailer_block_start() clearly says that the first
+> paragraph cannot be trailers and skips it, so we should be safe.  There
+> is no need for an "else" clause there.
+
+Right. The if() itself is still needed for when the body consists only
+of trailers. The blank line before the trailer block is then the one
+separating it from the subject, which isn't part of the body, so
+stepping back to it would make trailer_start go before body.
+
+>> +test_expect_success '%(body:trailers=no) ignores Conflicts: section' '
+>> +	test_when_finished "git reset --hard HEAD^" &&
+>
+> This is not quite right way to set up test_when_finished.  You are
+> assuming that at least up to your "git commit" things will not break and
+> you will successfully create one commit, hence HEAD^ is the right place
+> to go back to.  If you fail before managing to create the commit, then
+> the following tests will run in a repository with one commit before
+> where this test started.
+
+Good point. I changed to using commit-tree in v2, to avoid moving HEAD.
+
+> It might also be nice to exercise "trailers=no,trailers=yes" and an
+> invalid boolean value such as "%(body:trailers=bogus)".
+
+Done.
+
+> Overall this looks nicely done, except for these minor nits in the
+> tests.
+
+Thanks!
+Andy
