@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798510647;
-	b=giEhsjuCFvoBPAcjqXA7OEu2nfMpFSYO8x8vUM4/01A3AwQyAzOW4qP2ukA3HwdjUi6i
-	 3GsOPb9Beu0HwYxRn4hhUZj1zsvvO/Qx3ckddJz0nvX0UWMh44HVjWsE7ZfLUpb46GUDf
-	 kWOhY1WYo9reuCStDnLOyby6UBf7FWVyhOz2cu5c9QK7jU+IWl/Mvl/YyiEhuopbbL/TM
-	 PjbrBZ2tk4JIZ/AK4S1kMEBa72+P9LUoy1C18wNDh8aiyXCUoYpVKtrp+oCjxMBfyq3fb
-	 NEButRusfdOFgkA7KOfVn0GWih+c7ekB0GaYl+XlSVZP0bObxASkWCG2c7VjUkdx5dQ==
+	t=1798514193;
+	b=Qq2H9e6g5Qqfer7HaSgAU63gBa7wlt+U1/av/k4mbOOo9nAsyTnHmf6yOzJ1ZgahpAw9
+	 lSCCqLWfhpzsgMo80wpO7diefZmfyd94exUTTSQ3U0u4M12f76+MMOSIWXo+eHnAnvKXZ
+	 /gcNvyezviTgFc/Y8Cfd/FN98MprMQbXYeHoU0ieHqfHBWLqPqFlF18r80qusvYWPQJUP
+	 BLTMV9JoMyj4IOW2ArHxVUjm2vvVKML8BuvcqK8wMtT4wXCW+LRrYA+G3ribyphEP6I2H
+	 LOqVGbnxQo9a1wI+HvcX4XPDBAshdU7eXdGK/rHTtjnX9txYErYrKTRdVFY1mbLlpvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514193;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LRVaN9erwXiFmbAi8zc4s6HOuqPzlA/zEve5qZAMkaQ=;
-	b=DeSw4pqW3kQy16Zc/o5b9Tf6gnANfhr2qDiZzMsfoFX/1H1abWsC6d9VzfXAC+nB2gqP
-	 fWo6RqQtoHiLG2VFQLNXutvnajp2mAyI+pR+u84FVRo16C07vnjw4FOyMrGO+UBelRVwB
-	 6j0dMCBylbB511d4CGwX+dAI6DSIkCmmTt1wte5JA29y3oth6R8dDrJbqJBRQL+bmGYRj
-	 odbEe+VI/jcqL6TAbs4VjvSygYfWvoGNw2w4e/Ij/DA++88HfE1sz77MdhdDfYqwL4oNY
-	 82jrdbFjB5b4zcE1ZTHF2I2xlcf5M3/Jz+2uUrBLbuIiagmF3QPjGYZHkW4mtBD8Tmw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=a1rKZkLwVe18mcTzcEA3dmUe7ObNf/6oeQ+MfQKyoII=;
+	b=fzAKylEOmsz7vtrgy5g2/DldQzpkTp8NQvNso05KUSGKhEBDNSK2JBTRa9PgOG4j53K4
+	 tr2z/pPsfW3vNiVRcc/HlH8Tx4w+PUG7K4KWHT9/T72wtSLLdVYYE/Ctgc0YEFwsrK14w
+	 yzzO6ObkPgVtuyCfybQGa5gay1Xlob70I5zzrrnbNXqrz4Dxy5YmkwcGUZ9jnbuZvFdQB
+	 L0b2Gs5KNFvOpxB8+eValLH7GMUGqWTDuNcxwCLg/8tuSwH0hToTbAXvo5DttX6Br9cur
+	 28yS2Q5HxMLFFnsMD85xzkci/fl8b3LZe55hUymEYUUCCjzZKhagKY7g77ucXgrhEXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahVYdtxj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dx8FyEIr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91856606A335
-	for <git@vger.kernel.org>; Tue, 29 Dec 2026 02:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91856606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67429606A31F
+	for <git@vger.kernel.org>; Tue, 29 Dec 2026 03:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67429606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahVYdtxj
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38af265f23cso12877108eec.1
-        for <git@vger.kernel.org>; Mon, 28 Dec 2026 18:17:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798510646; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dx8FyEIr
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efb90d8790so3703949f8f.0
+        for <git@vger.kernel.org>; Mon, 28 Dec 2026 19:16:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798514192; cv=none;
         d=google.com; s=arc-20260327;
-        b=TvvR0RUgJtLQrAQ6tcbP2tl16lF9xm1mCtCb1WPS/OgbcllcZmcKRDjR7z2IrNwZKx
-         lyxt7e3arQFZjOJ8OriaskAW7ZXxIj9W1B2372nlUJmf1wz0ZfuI5mTOcWvQq4835DQ4
-         Cc7/A4/u5d0LBUQyF+QXGC9w9YyxXApqNlzHR/0m5mq/bYgYXK3SwyuVoELR4RE+WKYk
-         MWIuQeg9yubVG6HwNIbVDg2o1jtzZtu8nUQvGoC9N5JaZAswYx5eY8jv3BAeRJlke5K4
-         apU5oBKJoQurz7AXfpNElu09FDL1Qry+hzbtU6v0VL7gLVG0DyEcpNOSW9iPtpIlokaf
-         79Ug==
+        b=Izmb+g96eJ4G9HVq0sNTIrpNvGNp4xWP8+H0FlYbKGpCDQ1ScxAuxdCwS0ssCkPyG5
+         SmPhIjKc+ZWJuGFi55SG4S60IivZwHWDzX75q87ABgxqSzZRJB4i/hkHjearCKgyLw93
+         sTsMJgG2XVU/UgeL4vJOzYrMCQt8kZqttsboFpqnTo8lbBca47Qz0o7ngu0e1PRyP3zJ
+         aBE/+YtboudGcRr63FGv8KQBciOb0cGNsPAbowXjeMxZMJ2sAadWd+KDpUBYeS9dzsn0
+         TRzvHlyReIB8Hg9wEDCjuFBFrzkKDD1oAldPEAnc0BH6IVdnP/YVHWx15LhmXsHPL8qz
+         V5Pw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LRVaN9erwXiFmbAi8zc4s6HOuqPzlA/zEve5qZAMkaQ=;
-        fh=ykRMaW472fzAUVR2HXzkz96Z8C/1lr8QDuggu4dQ3ug=;
-        b=fii2oVwA0KtYwkdmKUIa8nKZLCRgWVwD6SJxugQ4y5o4XJ5uQ5HT3pjdsSwFuRosFI
-         H10W3NLhmonlkAeqIJqOJBCOG9qAIYN9+LVsN//xkBTbR3BzpNdGbLPVCzZCeEcXbMWS
-         QPKCCPI5dnORMVEhiwnmvW42eJi/rIH/ATbyUJGF+YnlgB6JUerggCTh7Uy1z7J3VJtt
-         Z4eub7jiSewRui8Pe1hrP6CD/BjQ28nUpm4+wR9Tfxb8l3SM8g/gn6aHMwmPoePjqyma
-         TJUCrvJa9IGKRM4EgeVeYa48lS5jkFb8ZDayuVKnXFLpKGSdpmCtiqjWQSVt8eju7zal
-         MaUg==;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=a1rKZkLwVe18mcTzcEA3dmUe7ObNf/6oeQ+MfQKyoII=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=U64IJWNOm92RnqhEGn8PecrkTiPpSBTSJ4MXWZ+PQgdsb8nGA/y03YRvSp1KuaWdib
+         OLmQ1x+sB/tPwJ09yfX4VU4Hx5uqOtxf1UfYgz8RXhGzo/HqLQOtdbu9SbBFt78V7yfH
+         RjI8hdpjU7RJKnS+jcWBFt5wVI2GkCQkNQTCfZoyISEvrUa7wDcQ5onwPRVRXpQdouEk
+         eloLH8rq8E7Cv6M+QFNeqSAT1zQacQcr+2GRTatPhx7hDCn69S5Y4YzOVdTXjEFIlbDI
+         AtMdXtJhox2oMHMqt0bZn4Z0sChOAPBACzaWa7uhc/78EJyT9upUQLriYCOfnYcj0JvG
+         R0iw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798510646; x=1799115446; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LRVaN9erwXiFmbAi8zc4s6HOuqPzlA/zEve5qZAMkaQ=;
-        b=ahVYdtxj8RG/+Kw7OASc9/3Q1mIY24XnF1BxnOnvRGsZ3QdC9pe7fkJAKZWrZa91dN
-         HbuGlpT0NIiyUVvcroHIMjOyrAZDGKCVL4DnYB7BxplqZCNc3dnvy19HQb/+DnUGPBNe
-         7YqU+v1vrrD0OuGJeO/0NDgPJz7dPsLMowNebPC93beKe+KU6inHhAkELE3pPDWoYESE
-         zbS5/UDV04DgtoT5ZgW5q+/Pw4jlPJj5rx6djWmKpPL5kBkt2NMyRtdWJRo7gxdMhvuF
-         idh+ehzxj3R4m3IzFs7bd63e9i0ljjhyPQ8JT1nWbr8PmsIGTp6ldaeYhx9hfwxmx0De
-         RWyw==
+        d=gmail.com; s=20260707; t=1798514192; x=1799118992; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=a1rKZkLwVe18mcTzcEA3dmUe7ObNf/6oeQ+MfQKyoII=;
+        b=Dx8FyEIrBfKHjTAx1GwfyvNbpbaoCj9jrHb+5dVIsWwBFhQEwDE6ABCDqh3G+zc2So
+         i/dMzEXDCZJuLBluuRnkw2o+fVnCQ4SJI+eFO4rry6OEgfK5mBo3iMUEPuYNr90IxXav
+         tiMw1huZs0VLkLMfPIGUZG5nPwLej6xBe5I9/3JUd2TpW1MHTY4LsmN/9uH7v9vT9YQF
+         NureQ+nu49uhr1kRqZRInDRZ6RsJtUXcWX6ytn/tBNKLiRwtyjRfnk993W0JQ9O+AhDF
+         FbzqXy4dMDVvSDAlgojhzakrcWLZHnh4ypzKZGbjo61beZCkUXCwICtVlk+O0RpzpFQl
+         9tWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798510646; x=1799115446;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798514192; x=1799118992;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LRVaN9erwXiFmbAi8zc4s6HOuqPzlA/zEve5qZAMkaQ=;
-        b=SiB8GI0vgrH5txyiytKVLk9utHZwCyXTRbqh3LsNSIuWjOsI2Yw6BypNCIDW9mMRMN
-         qEXGsF2UWH5fMOdKkLksqVWVRFkLGMlosr8Z+79CjSxrdf2z62GlVPS2R4MrJwA8xmlI
-         g4D8GytaC2Fls47AW9BS1uNomMjw5f5wDWwZquSb/dqGlrtM2xBMItvIFML/2svBvBNJ
-         CyUeO3BBGGEvnVM+JMgQ7gE4yCjUGy7r3O92rlS4IUk3u/G+BJdAQ/yxd6i4kNqA6nNX
-         nk1IpZvsMTBzr48SP4qrj2beP1DGSaJzFy0+3QAoYM6NV62UN9TQBZ9Z24vvvp5Btv5D
-         FAZA==
-X-Gm-Message-State: AB4q+uGfBNUvwLAQeBNQbWuFVcpy7q8HvBIn/hrDhMUv95qJ9XHz5Czp
-	2VVS8F6JwKfEq2UKbkKrAuE2p/IuScpiDNoiHp2wnjakQNg+xUTEC7TU9Ky4E2chcZuSQGHskM5
-	SuzzIg6imjMC/4I40eFxwtjj+Raf++t8=
-X-Gm-Gg: AZFdTZcc0txy96vtYI+CEtSI0dZs10Coh9ukZ40BI4ZfTYM73ITf4vK/4UCRN53ga3Q
-	gDQKoN79hPS7rUq+rPw+px4o/MPFDkrqRKs6ElRI22Gc15OifSBtszjIb5xuNgfUwIC9JoaORVA
-	MJXRRbO2vSXMDSyuDHKcgOuJtmaH8BycW9HS+MpSw4FFknoLwY8sb8ZiEUKNQ9cIRpOEl7Aj0RV
-	uY1SagBh66x8+kRcPB2uhA4dHkYMd9PxvemsE5OZAwQ0gc7gdw2xH3Wfg9A4yMzxFJWJHEF3I2U
-	wEkWZvE3vi6Bt8+c6qgeaEihsggmMeRVuZN/vvvC5cCN4FKoDbx7aQB/ILBzCkxOyzClXGT1OLS
-	DRjLioJ0uyXqpKxW2XM7u7zv/C+2+PMPvIKswXjf8rCUlDLNA04zy5v2zl4JM0L15ALVfz9+3Tv
-	1luFgm9DfFF0NF
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id
- 5a478bee46e88-38b27835666mr32478361eec.25.1798510645622; Mon, 28 Dec 2026
- 18:17:25 -0800 (PST)
+        bh=a1rKZkLwVe18mcTzcEA3dmUe7ObNf/6oeQ+MfQKyoII=;
+        b=FG7cgtY8tSZ/JiCLmqaygoIIxmIgJdmKVl4NCfsCGm73LQnNwAOpMGxVqRMpEspVEx
+         UofGL0XHXUN2DoTObdHIExflPnjXK6dntsjh7kAH5xArvuiowcBEuU4SpD/8/rD0s4Cv
+         ZoTS0ZasLQhJrG0bVWMkQYSK0oVJsGSbwnpBYwKYUQqP4rw8ZRqHSq8JI7tjJOFRximv
+         tSJrZjAJJLAi3P+vc7NWfR9mAPjM0+989WfvZxI1M+m97AQfRE6nz9HYc/3eH1HdA2og
+         1q2pslHsa0Ucg7nOLrntBA1ADJAgO4FyPRg8akPL3M05fuTwNFcyKtIexT6Q17WTyUDj
+         FxOA==
+X-Gm-Message-State: AB4q+uGcN1T1vyH/zLI4Nkn+ZA5/0xhgc9XTNJScPltrWr1INg4pquXb
+	r31dMcIjJNN7MvTN4VegIdQ5+jt6zkYq3evpk321ggDBj9YoloyLO/IFJI9Sp4ByQK+qtmHdKZD
+	UZnjyw2nIuxl//lu8DpEbSZou4I0tVAc/5nlM
+X-Gm-Gg: AZFdTZe40jXwzgUDe5iGHqR9aJUD38xkecz5N3THie83bSYGwjOBPJTmo5no0FB22pJ
+	TK841NlAYGuZPcHH+9WKaTU0YsosJnnf4xWohQ65zMfHz92NfhS4C2gIpV5VOPxK4pM0YX09zgn
+	8oNBxEPR5JkZ7P3wPzc799WkTkeG3/JHhTYt3xtELEeZn2992Nor+TsXOxwQUeBUY6LleOg8BbK
+	EKLdQjGpNTbf7r6zGb9BtR7xklbTvPzW09T5iLKFTG9AMW4RVK8yd9QA+gL3U8vlMLAri/f2s7d
+	/077DHFpiTGlXP69vJCV8m3r2LeKsFFmLDYBZRs97GkceTcfF7pYDtvPmHBy9F7JYV6d3Mko4Mk
+	8GizJ3GEbEXkWT1g/teYJpIojaesQpb6zKlWvVMniQxox+PCbkXZ62tJioQ==
+X-Received: by 2002:a05:6000:2510:b0:4f1:6e31:7f08 with SMTP id
+ ffacd0b85a97d-4f16e3180b9mr5325746f8f.5.1798514191710; Mon, 28 Dec 2026
+ 19:16:31 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -104,95 +99,102 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <pull.2391.git.1797963952483.gitgitgadget@gmail.com> <pull.2391.v2.git.1798503522258.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2391.v2.git.1798503522258.gitgitgadget@gmail.com>
-From: Matheus Tavares Bernardino <matheus.tavb@gmail.com>
-Date: Mon, 28 Dec 2026 23:17:23 -0300
-X-Gm-Features: Aa3M54q4PRB3qWUH8MUjn7DWR-62w5cs-qf51_Aa6xb9V6l2nNAsllfaXz6RS_w
-Message-ID: <CAGdrTFgCoVOob0B_s46TV2bKNx-sFTCU99v4u6Uu3qefQJeXGg@mail.gmail.com>
-Subject: Re: [PATCH v2] parallel-checkout: skip lstat() for files in newly
- created directories
-To: Alexandre Zollinger Chohfi via GitGitGadget <gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Alexandre Zollinger Chohfi <alzollin@microsoft.com>
+From: Seth Phillips <sethphillips97@gmail.com>
+Date: Mon, 28 Dec 2026 22:16:20 -0500
+X-Gm-Features: Aa3M54qvHVaroTZTF95KqYP_MVTjlKuNS2ZGQFijYdCuSQeDeyJC84BJGjm8suE
+Message-ID: <CABbF-9Py3QhVqZLZ53V7BKo7pvvFULATNdVLHpd4gRnq115w5Q@mail.gmail.com>
+Subject: [BUG] clone: failure deletes files added by another process
+To: git@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 9:18=E2=80=AFPM Alexandre Zollinger Chohfi via
-GitGitGadget <gitgitgadget@gmail.com> wrote:
->
-> From: Alexandre Zollinger Chohfi <alzollin@microsoft.com>
-> [...]
->
-> +void parallel_checkout_add_new_dir(const char *path, size_t len)
-> +{
-> +       struct strbuf dir =3D STRBUF_INIT;
-> +
-> +       if (parallel_checkout.status !=3D PC_ACCEPTING_ENTRIES)
-> +               return;
-> +       strbuf_add(&dir, path, len);
-> +       strset_add(&parallel_checkout.new_dirs, dir.buf);
-> +       strbuf_release(&dir);
-> +}
+Hi,
 
-create_directories() already NUL-terminates path, so we can skip the
-strbuf here.
+When a clone fails before checkout, Git can remove files that another
+process created in the destination while the clone was waiting for
+the remote. I reproduced this with a single untracked file and, in a
+second test, with a new local commit.
 
-> [...]
-> diff --git a/t/t2081-parallel-checkout-collisions.sh b/t/t2081-parallel-c=
-heckout-collisions.sh
-> index db45f5f30f..ca06d75836 100755
-> --- a/t/t2081-parallel-checkout-collisions.sh
-> +++ b/t/t2081-parallel-checkout-collisions.sh
-> +
-> +test_expect_success 'worker detects a foreign file in a directory create=
-d by the checkout' '
-> +       test_when_finished "rm -rf foreign" &&
-> +       git init foreign &&
-> +       (
-> +               cd foreign &&
-> +               mkdir d &&
-> +               echo a >d/a &&
-> +               echo b >d/b &&
-> +               echo "d/a filter=3Ddrop" >.gitattributes &&
-> +               git add . &&
-> +               git commit -m files &&
-> +
-> +               # "d/a" is written right away because of its filter, whic=
-h
-> +               # stands in for another process that creates "d/b" before
-> +               # the worker does.
-> +               #
-> +               write_script drop.sh <<-\EOF &&
-> +               cat && echo foreign >d/b
-> +               EOF
-> +               git config filter.drop.smudge "./drop.sh" &&
-> +               git config checkout.workers 2 &&
+I tested Git for Windows 2.55.0.windows.3, x86_64, Windows build 26300,
+using the bundled sh. Each test uses a fresh temporary directory and
+a local repository. No network access or credentials are needed.
 
-Even though checkout.workers =3D=3D 2, only one file is eligible for
-parallel-checkout, so we fall back to sequential checkout here, no? I
-think we should create another file to really exercise the parallel
-workers here. Also add a test_workers_in_event_trace call to ensure
-parallelism.
+Minimal reproduction
 
-> +               git config checkout.thresholdForParallelism 0 &&
-> +
-> +               rm -rf d &&
-> +               GIT_TRACE2_EVENT=3D"$(pwd)/trace" git checkout-index -a -=
-f &&
-> +               test_grep "collision/basename.*d/b" trace &&
-> +               echo b >expect &&
-> +               test_cmp expect d/b &&
-> +
-> +               rm -rf d &&
-> +               test_must_fail git checkout-index -a 2>err &&
-> +               test_grep "d/b already exists, no checkout" err &&
-> +               echo foreign >expect &&
-> +               test_cmp expect d/b
-> +       )
-> +'
+The upload-pack stand-in runs while clone is waiting for a response.
+It writes a file in the destination, verifies it, leaves a marker
+outside the destination, then fails without sending any refs. This
+makes the ordering deterministic without sleeps or a second terminal.
 
-Perhaps we could also test something like `git checkout-index -f D/x d
-D/y`, where d is a symlink, to exercise the added
-parallel_checkout_forget_new_dirs().
+#!/bin/sh
+set -eu
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+d=$(mktemp -d)
+cd "$d"
+echo "Scratch directory: $d"
+git init -q --bare src.git
 
-Other than these comments, LGTM
+cat >fail.sh <<'EOF'
+set -eu
+echo notes >dst/notes
+test -s dst/notes
+touch verified
+exit 1
+EOF
+
+status=0
+git clone --no-local --upload-pack='sh ./fail.sh' src.git dst || status=$?
+test -f verified || { echo 'Test setup failed' >&2; exit 2; }
+echo "Clone exit status: $status"
+if test -f dst/notes; then echo present; else echo missing; fi
+
+Actual result
+
+The marker check succeeds. Git reports that it could not read from
+the remote, exits with status 128 and removes dst, including dst/notes.
+The script prints "missing". Only clone itself writes to dst/.git.
+
+Expected result
+
+I would expect clone to report the transport failure and preserve
+dst/notes. If Git cannot safely distinguish what it created, could it
+leave the directory in place and warn that cleanup was skipped?
+
+Variant with a local commit
+
+For a closer match to the incident, replace the three lines from
+"echo notes" through "touch verified" in fail.sh with these lines.
+Keep the final "exit 1".
+
+cd dst
+cat .git/HEAD >&2
+git symbolic-ref HEAD refs/heads/main
+echo work >tracked
+git add tracked
+git -c user.name=Test -c user.email=test@example.org commit -qm work
+echo notes >notes
+git rev-parse --verify HEAD >&2
+test -f tracked && test -f notes || exit 2
+touch ../verified
+
+The initial contents of .git/HEAD are 'ref: refs/heads/.invalid'.
+After the commit, rev-parse prints the new commit ID. The clone then
+exits with status 128 and removes dst/.git, dst/tracked and
+dst/notes. The script again prints "missing".
+
+Background
+
+In the original incident, an HTTPS clone appeared to be waiting for
+authentication. A coding agent treated the partial repository as an
+abandoned clone, changed HEAD to a local branch and continued working
+there. The directory disappeared during shutdown. I could not identify
+the deleting process in that incident. The tests above reproduce the
+loss on transport failure independently of shutdown.
+
+I see that t/t5600-clone-fail-cleanup.sh tests removal of a directory
+created by a failed clone. In builtin/clone.c, remove_junk() recursively
+removes the Git directory and work tree. Would it make sense to check
+for unexpected work tree contents before removing either directory,
+at least when the failure happens before checkout?
+
+Thanks!
