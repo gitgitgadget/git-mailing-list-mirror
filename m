@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652108;
-	b=bF6aNF+kijfZ6hU68hzyv0v60n9p5xOHqznamvIRZgiOFuSPnw8rRv/8x+H++H9v4Cb4
-	 2QpIDoKscTxVeffBeeBPoC80QgqGrIiSiN5dOi8QBBKxoGqliEfB7dIyjBFRB4UV2ohgy
-	 v4/9PKDW5rTyvkIPUcfocePj/+IxVk5TheY4v21b8jlqsNRLzu8+aFHqOk9cOpYeGVwQf
-	 1ru1Dx699mrQZygvgcOslDq7jGBaQD1VpGan9pwrhYCV7XFGtXUipX6q3Nz2PZOarmRIz
-	 vLMN46LPx+nlLcQEVVom7CPqIldf0i1BxjmzSSjSSZNz8DaII7Tsq136MdREVQac5tw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652108;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eC8ebfp3alCQUVL/l/9PwJgfAD6jPiY5l7z0sy0IWXw=;
-	b=ZZBNNej0do0fDZtvBGJQCZGocoUvUDiTEy7YMyOvWgMo7I75fIWZOyaRlRxJeoRePQSP
-	 iv9EY6v4iwtdI++S769ORe/Xn86orFDih0i8suK+WPhxk86YlEbF3YIy2m0rWnS9E76cF
-	 EwBH9Ka1r5OWobVJ5N7WXZOhkPR4ZUhP4SqpfIGrwryJzBFSM7o79KdWsM54A8RFXHMBy
-	 FqKB4oNJym1H6f1JhqmxRlC0dsCqPRYxkvFC+wPzO54E/75rQT4P5deQD6+XjGchUk9Pr
-	 pUBCF8xu0h/gMfO54iv6zX9QLgedYyaJ5aMpEKCGcn5fSFowEt90pj/UA3JJj/iTR4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOTRNKCc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798652159;
+	b=vXH0SoFmpuVrYgq11NCKcMmnCw3lyItOK7KO4mlZnAMREvU7QdfOBhRZUAEOZuFO2dRi
+	 JPAp1Tk3oTvSoe3Av1ouWBczbtOmQ0qEO/D8VaNiVnMX1dHRR/r6nsL2veSe5wNtUTtic
+	 T22oryLSl2dFAKT1sIOBgxZA5+gnx0w5AuEh3nXgStF6n9l5S5pRBdSQS1E0uxafe1NQ1
+	 P0FwMv46mqX3JlE/jnk4zHGxJ93iy5aUhwB4PximBPDxlflMycjAEQk+PFbOxVy9qaKoc
+	 yY9Z8PFeQbdmrkB6u7WoiadiDxoa/lNps5kzI5D1bj6cl2L+n+U4GsB1nl4bdLWADiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gPrMq20ngwcIwSbL0rd4k8A6Qnp5vP7bqQzEWJcut6I=;
+	b=MutlfEqfPj6dRscrF5/CuOABTaOglR7J9Wyp6hHGtyoqLYKiBbCIgpQw6ac8SASZddwB
+	 KtXGatk2q/1GwBOmCtgkSrcR0XJngy4HJoWPZfykzlJgF4cxsjaEm2AmIOBjTtICw9kKn
+	 8Dvq0Rvl04MM48ny2sn78Y3z3WQWBKfOz45DVDLvYkPjeWbtAsBkmoBcBDUUbsDyi7x5G
+	 HFWncWfanvz0GqbSBXjXfNaD3rZaVv3JpucatV5JEkzogq1n/P4Mpqgos3413TSKUt236
+	 g2dTu/+1Uu9XKaFu+oq2jRE/XQ+1u2dmNxNdpy/MyNc87FR5JEOtagPPEhZ/V5FSFMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1hXMl5S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06A6606A31F
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25243606A31F
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25243606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOTRNKCc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940371F000CE;
-	Wed, 30 Dec 2026 17:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652108;
-	bh=eC8ebfp3alCQUVL/l/9PwJgfAD6jPiY5l7z0sy0IWXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOTRNKCcMN3gnI6NvQ8PXs9vSUOF97rjNq4OgHS0GzHR+UcQHPTFFrxEC5UTpGrHe
-	 Y9BhOqheRW81ndq8fjTKDcmxssmSBCY6OoX+3/YWoL4PsG07A+rzufkAi5JZprvTP8
-	 PjtIUfuPeFKVs4BkEVtirBtvKqsol+4a41pIgZAaZw8BpvIpLNpg/nNx9eiFi0jekJ
-	 KIRo5Puts78/T8qDq0rm+UEwVyO2PCsw4qPS70GUqmADVC4DFUDXQag/HBVE0AUMJx
-	 Fr8I178fjbi17it9ZAomKgHs3uvYBaeYdB9hO2ra+SQdIEHrLhO23CYETrYgdpwj5L
-	 +7rr8skoKt1Ag==
-Date: Wed, 30 Dec 2026 18:35:05 +0100
-From: Alejandro Colomar <alx+git@kernel.org>
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: git-rebase(1) with <upstream> different from <newbase>, and not
- ancestor of <breanch>
-Message-ID: <azU-ps32-Jxwd8ks@devuan>
-References: <azJknePGPM0Bpn3s@devuan>
- <azRWXZFOhpATedKu@devuan>
- <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1hXMl5S
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso5148246a12.2
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:35:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798652158; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mlp+G0qLBVui8uKCySAd6dPunP/5tWSzrIEgvPQP88BCHVoja5EGHKKb9BBxIRsghV
+         UIJi1e9iQ/cufMXqgnAnEaxXl/vZvKa2t67kSuYbR3pdBW1DR3UsOIR91eaGYNNa9yWK
+         4xBVhucwQtO/+puvIRySaAz8//MGHKTpA6uKTYPc+oNEnKLZsgJzG0fTVOSA7NwIa1Ui
+         KmKuTOu0/XE+QqFWgi731OpxJS5sklHm8PpM8kLQz47ea32q5OEFy54O4qi6TV+mJWIn
+         n12f+PKbXSsK1P9Xj8a4+3+PL6hnerM8ZvjlQcV6yJQ8yoAZxL+7iXWyv2Rik3VAdNH9
+         sH4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gPrMq20ngwcIwSbL0rd4k8A6Qnp5vP7bqQzEWJcut6I=;
+        fh=aP2QgShx32CrwpEv/UtDCBPPCGKitT7r3wh8zm2kQc8=;
+        b=k1dYGmmKTQBbL3+h+3j9kb3Dx3HPqY48DSBneTmHQ9GIqURz1+4UHMVWjCxpu5GkZW
+         maLqeMgEN16clcAlwmFSU+GAGBhXwnzujkgh5XBAH0eMqNXQO0LfNKEQt0+HLcQjMwHM
+         DB/m2A9JowS4wfogsjfJOtW+R769GDf5XKFB8dn6aOGFaGDdpCw8D4bjZs3CYOeLc34x
+         cj/rtUMt3RvjsnJiZLXL0/EseLBC5D9pRcrfJZOp4TAizMOUxxCJhV8T1Bs5VHBO/tIC
+         ZM4MKf/XEZByfwT5pwrxBU4i6rsMVJvz/WksNB7Fi/VWnth6obJ5GYrNF3UoOrcy8J5B
+         zH3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798652158; x=1799256958; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gPrMq20ngwcIwSbL0rd4k8A6Qnp5vP7bqQzEWJcut6I=;
+        b=S1hXMl5SpHJQwpz6RSFvduqoak0D4QTquSaXW4EYO3Rwg52OD+q3ot7ec7UXpvBgLf
+         JS0S74YLH0UnmaOyurvaIBSK3BVM6aFyAQwfXHagfFzFkB+yEDfX3HNtn05SagM2S12X
+         Bl/F0jnWzRHNpwclCdBDSaNAsXMTX4ft6Y7FsmN8D2s9LgCN7MyKWH7UuR3m5zVsJ+A9
+         Q+hGz2E9B+mQ6pXETRtNrdC2aR/Twy05LXjF0EnRwt3kbU7zUrVcnHvO9CK9a0qnER4H
+         w4KZF9Z6J1WbsqfGABAYOeTQfveckh26XoiwigcbSgfHdxIiiZEnCqYSBGpTtZ54SHHn
+         Mu4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798652158; x=1799256958;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gPrMq20ngwcIwSbL0rd4k8A6Qnp5vP7bqQzEWJcut6I=;
+        b=jFc8f9/zeIrB78NItL9w6U1vFPlOxsk6vOxOlBXAnF6WSQEbEZvi4FeYJHyPB5kKUF
+         lUi43b6lvl+Pjq27o3ZgkT0Lj7CpSbivyLxx1b+xyYTnO2BdLHgECLgpxlRzmxMWX4d2
+         9Pl64Pku8q5uMSefIbrUbj5OduxMVjQJYrl1Dj0l2M+ZhHdcpzeFst+WhTIfQDT8dtEB
+         mWJ4IrxjLIIMFnoLm4RQIXVVRvgHqgelcWiLALJoNlgcFEk1kClZw7eCMMHJO0bD5B67
+         +l1z0n9VKOsgLC6RuB4ndYP4cnznR2uJv/pCyyg+ZaqE/T+JHuRi3BLbHuvauT5jSBnk
+         v4pQ==
+X-Forwarded-Encrypted: i=1; AL+hErHa6Kv0j+9piMNkhQzDZldOqITspgJWZxJ7KH7sJ1xrmsHWTS8wjVzjsRxWjYRJHzD2jwE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbZgzgICoyd9fOTtFfr2K9rtU5xmv1jKh3ZnzSHcG8Dat6QQLL
+	+GaD5aCTve9JoNy0Jgom5Ncm7/Hd1l6dOk2/w4diVk/ZoPSYAlcpmeUYvsbb4PtrcGICvvM2IZ5
+	hiVuP8DrjEe5TYRlkBITI5hwKzSG1e6YOKQ==
+X-Gm-Gg: AZFdTZd51Fdt4yQSD74sTuGIPchbWhxQVamuVelTrCg0fSYubiXjAc/1AxXBzNAnuOb
+	0QzidUx+7ROn+tI7POjg7dMUJbih7kaIcEUuG3OVUfgYW90ErandrqkErg9mc5Rgdm8ESZ6aSX8
+	oCvwFviOa+T/ujn1YjaJG/lcZ3nrDmF7XWV7BPh4upGQlapHyHYqdRrm7vQWXbKKFIYWLkoSN6h
+	43M1WtEbYsG1OIy8BywYlo/hAN+WShiOZEJL4YXZoIWr+N8S0xwZJ44a6XeXbZiUy7Ro+plpg2b
+	+AzxsnvR16BQU1XNa8/oWCVDJA2icSfcihBMFsPGHajOblCK8wWuHeOhmiMr6+uGXqi+W4eDMVN
+	d8TSBEvgCrgh5DuBYn7ou8tTDI26je/UHsEEfgozevffRqtTC90caF438LltlV2Ts29ShpS2u5x
+	OzLA6Kwz+hEpIMZvwD6auYQ4ZHg3h97Tl2DSdqcXkqE/13V6vP9dFi2HCyUOAx6bgx9CDIlTWHu
+	vdQh2yq6wAfQi4=
+X-Received: by 2002:a05:6a20:c915:b0:42e:2ca5:8bbb with SMTP id
+ adf61e73a8af0-430ddb14986mr22434645637.51.1798652158410; Wed, 30 Dec 2026
+ 09:35:58 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -58,114 +106,60 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h6x7ewnvbo5n3xc4"
-Content-Disposition: inline
-In-Reply-To: <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
-
-
---h6x7ewnvbo5n3xc4
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+References: <20261120145444.13061eb7@gandalf.local.home> <awC0MJDYS88yEtgm@exploit>
+ <20261123160009.61bf0bce@gandalf.local.home> <CALnO6CBXGn4SneyZvSL6PztGBkFJ9r-PQnv3CkVL9CYvm4F0aQ@mail.gmail.com>
+ <xmqqse0i6mm4.fsf@gitster.g>
+In-Reply-To: <xmqqse0i6mm4.fsf@gitster.g>
+From: "D. Ben Knoble" <ben.knoble@gmail.com>
+Date: Wed, 30 Dec 2026 12:35:47 -0500
+X-Gm-Features: Aa3M54okh9_77kJ8qFfW3wgnhQf4kKbyuG9YlWlj-GONUVVPgC_U-hmzZCfKpr0
+Message-ID: <CALnO6CAL3QDRKkbzTVzKCCmz82oq-dC0=JoHO68SF02=v2F-rg@mail.gmail.com>
+Subject: Re: Prevent git reset --hard from losing data
+To: Junio C Hamano <gitster@pobox.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mirko Faina <mroik@delayed.space>, git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+git@kernel.org>
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: git-rebase(1) with <upstream> different from <newbase>, and not
- ancestor of <breanch>
-Message-ID: <azU-ps32-Jxwd8ks@devuan>
-References: <azJknePGPM0Bpn3s@devuan>
- <azRWXZFOhpATedKu@devuan>
- <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
 
-Hi Ben,
-
-> Date: 2026-12-30 11:36:15-0500
-> From: "D. Ben Knoble" <ben.knoble@gmail.com>
+On Mon, Nov 30, 2026 at 4:22=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
+wrote:
 >
-> Hi Alejandro,
->=20
-> On Tue, Dec 29, 2026 at 8:22=E2=80=AFPM Alejandro Colomar <alx+git@kernel=
-=2Eorg> wrote:
+> "D. Ben Knoble" <ben.knoble@gmail.com> writes:
+>
+> >> I just wanted to update one of my branches to one of my devel branches=
+ and
+> >> did a git reset without the hard and at the end it gives me:
 > >
-> > Hi!
+> > [a large diff between HEAD and working tree]
 > >
-> > What is meant to happen when we use an explicit --onto to specify
-> > <newbase> different than <upstream>, and we specify an <upstream> that
-> > is not an ancestor of <branch>?
-> >
-> > I see it sometimes works as if it considered the merge base of
-> > <upstream> and <branch> as the actual upstream (I'd call it the oldbase,
-> > actually).  However, this doesn't seem to be consistent, and it
-> > sometimes doesn't behave like that.
->=20
-> It looks like the upstream argument is parsed here when specified on
-> the command line:
-> https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282375/=
-builtin/rebase.c#L1669-L1673
+> > Here a simple "git restore ." would restore the working tree to match
+> > the index (which should be equivalent to HEAD), right?
+>
+> Everything in the current index, yes, but I am not sure about the
+> paths that got removed from the index (i.e., the commit you resetted
+> to did not have them, but the index and the working tree before you
+> ran "git reset" did have them).  Wouldn't they become untracked cruft
+> left in the working tree?  When you try to the "git checkout" back
+> to the state that have them tracked, the command may refuse to
+> overwrite them.
 
-All of the links you've shared seem to be broken.  And I cannot find
-that commit hash locally either.  I'm checking current master, which
-seems to show relevant code.
+Right, good points, darn.
 
->=20
-> There is a special case later:
-> https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282375/=
-builtin/rebase.c#L1780-L1785
-> (when keep_base and reapply_cherry_picks are true, upstream becomes
-> onto; when fork_point is on, upstream is relevant for that computation
-> as well).
->=20
-> Finally there's the keep_base special case for onto:
-> https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282375/=
-builtin/rebase.c#L1752-L1757
-> (when true, onto becomes "upstream...branch", which *might* explain
-> the merge-base behavior you're describing?).
->=20
-> The last bit about keep_base + onto is described in the manual, I think.
+> If you said 'git reset $another' by mistake, when you wanted to say
+> 'git reset --hard $another', which actually have happened to me a
+> few times,
+>
+>     $ git reset @{1}    ;# go back to where I was
+>     $ git reset --hard @{1} ;# go back there again, with --hard
+>
+> is how I would recover.  With the first "reset @{1}" the index would
+> match what is in the working tree (so you resurrect the index
+> entries for the leftover files in the working tree), and then "reset
+> --hard @{1}" goes back to where you wanted to go, but with "--hard",
+> the paths that were in the commit you were on but not in the commit
+> you are moving to now gets removed correctly.
 
-The thing is, I've been experiencing what I think is a bug.  With some
-branches, if I try to rebase using the usual `git rebase target branch`,
-it works, but if I do `git rebase --onto target future branch`, where
-future is a descendant of target (and which cherry-picked some commits
-present in branch), it fails.  So, it seems to be that git-rebase(1)
-fails to calculate the merge-base correctly.  And if I instead pass the
-merge base of future and branch as the upstream, then it succeeds.  And
-the way it fails is that it tries to skip commits that are not in
-target, probably because it finds them in future and gets
-confused, and that causes conflicts.
-
-I didn't find a pattern of what needs to happen to trigger this bug.
-I only found that it sometimes works and sometimes doesn't.
-
-
-Cheers,
-Alex
+Nice. You also have the intermediate opportunity to look for anything
+that shouldn't be throw away with --hard.
 
 --=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
-
---h6x7ewnvbo5n3xc4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms1QMkACgkQ64mZXMKQ
-wqnhIQ//RTW8p6vvfgUtRHIZOeCZIzEceu19RIffdcQqW8cAKuHmotnanAkNwpl4
-jNmLkPvTx2SxpSvRd4coQYDHpSuBLp/Iy7qcK7OcNiKKFRPyTACmFD/cIzVEjqUo
-1lb0o/LiO4JzfzomsXiFGDqZIIXEULTZNIn+fQfGLxv2gMtVA77JtFC10GdC7xmk
-ZYwarcH3o57r+g0g0YSBAEiopHe/FBrs2UWcij/H+DMw9rN9YGeT42jvYxyivKZD
-VznZH6VgneTTNzh3VCzI75SdhVUzrtSV+5aIcmDT7DjK283o595xSmrg4p3EClGY
-zT52RxbJ/b7XpbJC1fWq1HgPTWK6fx7Qpp7D0GUakQYDDzCPO95e36uWiBN3guKb
-qRsu1oL/gv7T4fV7+aFOhIPRymlD2N4d/PGpHewp4ukxvhAEx/47Jg37TJJxC9cf
-ko+avMv/iDPiFY1xT7dHOqQQM5tujZ7uf9T8fHJfGK+Nc/XiYnZmv+zCjPpaLHMQ
-Kz1qqEmlUnzFR6aIdc0VOkRhEbF40kzHxA7hseHekqoEpR9KhEKrVDKyCxJC+oOQ
-bbW1lZrYVAZgULHlv6qZjBKIHVd92SR9gN3SkDAKuIYAJQqVDqwyHHvYD23Q+8L4
-hpvtk+yYQYMNj5SB4HJz/Wjm5btDWNLRVTijYttzplEJ7qVaQ94=
-=4XeF
------END PGP SIGNATURE-----
-
---h6x7ewnvbo5n3xc4--
+D. Ben Knoble
