@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798652607;
-	b=ZcIKZWP6u6wDmgiJgfH3kxg1zfiFKhD1vVQc37USDDLAdAjbHhE7nr8yNFYhWXO371WX
-	 erhz6ta4Q7NyduN99dnba0WPp4SPACkdv0G7JWB2ihx95CnYPnWWanmOP2A/0T64ddjV6
-	 4VSCT5EEfD+7m7f6hrHetznRK8W1A9mnGkfQwuajgaxwqhUG6FJKDLjtdA05mPEgFd5VP
-	 fu0FNc/LPpcm5w09zibuMXW2iHCv7hCGZl0tNRj5ETuLAaHYBqxggl2X/KohZDjK26ndy
-	 BA86z7jjVDrz+5c+Cvy7bCg+UnIY/3mAyC8MTPtxWlYykG6FGyWnF+lJn3/XlCoUv9g==
+	t=1798652748;
+	b=xwnTdb1GGqBjaYgbxh1mC2m4OUoiYZn5IGDx5PwFIsO98zgcvKhCNqXX/jNlWcC9pwfy
+	 g+jMzZ6m4/84dwgXkmbWk4bMOtc3Le7UXNILDa34Km4yJk2LZowxqTK7uD4WqQhVaNspS
+	 Pn6GhHZ4OvspMeOYPR8SqC7fddkksFudRipaQTzGs8H3JU24oslKDRfDhSlUVxHIwNDM9
+	 kl4yQ32RiCkrhc3T9mGGfw7iqhzxr7R+irXJI7u9VvD30sG2itt7DWIr4h+Vz4a/ptf+3
+	 lWy1qX0vvF0WnLgG/YWFxhX7CkM9EQZ4TIRZb6rYUWwoQ3IkOioBNEyqVxhW0XAuK3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652748;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8q70BlUHMmgcRz9ETKcP7gUIAuCQn41+Mkxk5AZAbrI=;
-	b=qjUhycuUI1xO5Rukg4vxQHv1E32EOjL1/8LnZm0qgJ1bgHs+gBMwXMD4m9oNHMmzOOVq
-	 7Kld7TPFNrYazalNahujd/WlCicGEylMMVNFkBV/Y1bKS8lOhmlx5NsnY8WTRM7NTuwyF
-	 TTmlmBwJI15N6JrvN9H+/JrWhFOd07pcwRnWcvHfRMIKCwQGk1iC/NK2eFH9D2mDDii6L
-	 5PmKi+d+8Vsxm1hV/BIttMV5JABB0GjUVde/9BlScHn56z83hmH8wxM8hf/AyPheFRHJl
-	 qn9/i0ml+JZgIyIEM6NbfCZNumMrwG9h2S3/emffW9FhRmY/CqB5nniC89YAA3rsY5g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sBq34PZ4SHOho1lqz/5xN+ZUxOiAi7xn7ycZ/73nl2I=;
+	b=uIwGzaASBiB3C8kgvBuMgIoan3ZDuHpmjoGZ83Mq2UFNP8R8t5bA3SYg60SM6pfvRrQu
+	 l3lpAzRxj1lrCSbh/1uR6tzBNSiY6J0AKBwqtLrIuP0NvEPBJ/q3BCqDSCYH56S9L3amu
+	 QToX3nu7JUBAd9eXQQ54kpmcnVLLdT54UbBoeCkOqxDJXfXGZu0oTsD34stf/eo8hWmY5
+	 4fX+anlXuQgsjPwhmkqfJC/Ltk8ehvcyke6voqn95r8MOjKpYY0r3tMbvO+HEsAFiTPIs
+	 4523aJvRvxSUEVh19KNy/7lV+f1UIBuoFX7LR+bSAfQZLhGotLuY+BuGdWvfuWBeXwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMiI3HRu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6J6OKWf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AA2606A31F
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AA2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5590606A31F
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5590606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMiI3HRu
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso5152646a12.2
-        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:43:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798652606; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6J6OKWf
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1186370a91.0
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:45:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798652747; cv=none;
         d=google.com; s=arc-20260327;
-        b=iGfzjioHG5ClLzMbmgxLHZHPGC7ABK9/rlrEbN3WiUXMwGzXbGcA9FmvWqFOVvMy8k
-         Ni9DbTnptgNUZV6yRCB1Iy0fJQUEZuzYAFL4w9X0TM67GAwJk4rE4PdIdthQZiUnv9Nc
-         eSqqN38MKLyoSrw91RYCb1IQSgPdEAjdKXjHaEqg4aZitWk7szmIFDg9f9hlGniPihDp
-         we8ZNLjcEBMtyOV/S1ywCEiB8HKCvrjSo6TWu6rzyZzrZjYcSjKjichEE1W3DrDpHY0L
-         ZDw5N547fzqgUyYjCYurI/dUDeJoXwskcCA/At/JgG04KQ8RzpWayMmuT8eRhoUQwtLN
-         pkQw==
+        b=DiAI1GwfiGnTv1zlxMvrVTAxrxTHRHPpaA0HKA64+mQ2qurmccmI3jmHzmq7lKMjus
+         Gurce2YpEAbpPZU1+zKXKCJl9K0SciZBIhgsBiVVwpOySORH6CbUAjrE2MN5z3RUPqvt
+         95xEvqVkTyTBpQzAn7LOQWbf0aXjz4ke8tw8tTEd/o2XLkoBsN3NWjOK95Ai076Is7+A
+         H3njnMWoOfUwdcD8sVd9fvHhwlYHNhIKrM+ZnxtjWUS7DF92QjkSRUAoym2aTlTrT16C
+         iBGekJe64W+3WiL+rQ2ubfrU6rsQ5Z39+5UxL6Hf1nhPu+DbKcp8dzFNdlWly45oGfKN
+         cE5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=8q70BlUHMmgcRz9ETKcP7gUIAuCQn41+Mkxk5AZAbrI=;
-        fh=Dz7TzSQY+3LZlOqPA/mEy/YexJF8/Q/+EuBcFq10meU=;
-        b=cLU7RReSP8sNsfV8VQLC21Jh1NmZURn+6nQhqzpbphE1r73dPiGDSLOx9fjOArdx1g
-         jbE5GF+KHnCmcarTI9GBBR97zROBlbeb0V7y/AZlsG/chPxI0MlgTpauxZ/C6jsgGSy0
-         oU0djC/Ro/uoiVj98nRMBQ2uPH3Ll7U5A4SmHXjGlE11igBTj3gt9zuSyu/U1K33R01J
-         HwtLEXhAZ0BSEmeGfwfjzrePvGLXQ1oCm5Oa+G5T/fLOcuyW5TRbjHNaUchmFZPTF5oT
-         5y5MuvZBzXvS8ltHVYCKyDH9LxiHwGB8RcH5OuAezg0vyH7wjzb/GVjpXWznRkrda6uU
-         tMnA==;
+        bh=sBq34PZ4SHOho1lqz/5xN+ZUxOiAi7xn7ycZ/73nl2I=;
+        fh=Vj7ZlPadoztRsWraE0LLSDaHLHd3G0MMlrvVgcEKeEs=;
+        b=N8OIvyMNxDuFKwqlflNPFh2dsg9v6lg/QQVSOOC2A4vEcN7Xza8+lOlyCUdlITTxmc
+         mBSqqEIhAgYZeS0vFBgJYPhjk4KjlLNYsrDL3oVTV0Cb5DTprrEbM5H8ET7g1gROZthy
+         5VlZ6ubKClcUOQ4IAP5KnsKu3HjQWX6gFeXre7FieX2GXZbyT9FbGIgCR470eaOl9IyI
+         6PasTOTQkyk/r8fTSxOESkQcC3NOCiBCN9QYP5NUTGqZbR/p3S1MyiJ37tSgZhIOS9/p
+         0lpsNjjZNf0l+lL/waN8K9N2/wUxBmwO+8pcZ4NKV/IFrPvmqQzyXOxAJ8tboCVw59EW
+         UoAQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798652606; x=1799257406; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798652747; x=1799257547; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8q70BlUHMmgcRz9ETKcP7gUIAuCQn41+Mkxk5AZAbrI=;
-        b=ZMiI3HRuSzQXBPLXwJ3mrY7Aj/LxwvcTSg+OYBYnV9kH02KN8kuw6lobFWUSFbLwjL
-         1sWc7GVn8YkhGOW2P6W5wlYr7lvySUoHG9yszQVcU4cAcuzWxWZek+ZbZIh+nZGA1YOR
-         eYDYnI1KBeRo3I9PV9hxDfQ/V0qv5rdU7hmBWdQFWhMh3I5M+KcVW54AIGXVB7RWvyat
-         Az2tqdIzjLVUl24P1JhknOqf5dpii2JfYjY0p3ZvZKTkYO6Zl0P1KwAW3F5l7R3zSfZ1
-         2tl2Y5TBiaPnl71S0XjGtNJiioYYKZlAuE+jVeniRB5OEsMM0LBrAZ9WX+noa/3RYqe+
-         dYnw==
+        bh=sBq34PZ4SHOho1lqz/5xN+ZUxOiAi7xn7ycZ/73nl2I=;
+        b=b6J6OKWfBm78aDUBLaBRDP60Z9HvxGf/SNpLu0C+wWCDVePwPdKyYaVrMI2xTOVe9L
+         CKJ4KrGsMpGaTzLVsLpyk34eWPYvdFxdkC0xBbwByntfKLJeQz96KIGnaohtULqeS9w9
+         YcTFDpc3fPlKI5AJeDxntvTirlYVkQqLnnZjdCoQ7kqDjrxw2N7zrpmKmFSkV0VS2RIN
+         L4EuJOdHeTZD4yqlzR5RkfEA/aJvn79tjvV1igwjgwDhZqOzjLdQPbatJQPdxYZQUtUj
+         1KQ1LJbSYmzkfjwxStCt3pYHM4U2BhqJEke6kI4Xdd2yrOdHcP/ux4h7/aUE0yh+Kfee
+         KIRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798652606; x=1799257406;
+        d=1e100.net; s=20260707; t=1798652747; x=1799257547;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8q70BlUHMmgcRz9ETKcP7gUIAuCQn41+Mkxk5AZAbrI=;
-        b=YFEcg6UTEGWy/vve66h5L5/2WpV7RfF7dAZ7wzzLcCR8eu5SC9XWzRFpl/1X8yDUNH
-         qn6U8kfrhUkLWp6iwuNuS4kXXr6ydFWDhz6J/Y+HrL2LSEj57vmlLZ2Yb5qqn0V4kNe+
-         D6xCEAHFsQ9l24dSQnvP6B5cY50961CpUplxZXJqYr1Su1q4RGZ+yRdoo/xra+WpOLtr
-         tcA9thx7SrSlNldwdxCGfgc9DXbEPF4sen1UMF7NIGQOcwom6B0yVXkkx8Nbeel+JSH5
-         CTGd73JyficL+8kdaQ9T0gRihSYM0RvEY2XX/h7juRBMMeFC89Ww7xEmZzBzYvInuMKS
-         V3eg==
-X-Gm-Message-State: AB4q+uGS1Hba2E2zMs9T/OUgyx+AY4MiPCjWtS/b1dXW/Q64r2COnwve
-	q3SKO9pr+W+oCYVm+dE6HJME3J3RuYX+ZvXmjLhkfIaJs2MB++S1HbPF0VZNYI6+gMhw0HKJSdP
-	kyU3uist1O0bEnl4DeKrSnTk2KRjhyvBGhA==
-X-Gm-Gg: AZFdTZdn7Uu2yNnfYwU3EE7+PVtuAoMAYOXPyM18mAisI0CdavgYLO0JMyBOsASZtwE
-	78KanDY1ORbyKHZoLXJQa1WoxMln5Ti2oy4Grso6UmZiAWsAQ3WJPUSBs4q8Y+WBGZFWDMpRTor
-	Toqf3XtWl6EJY1P7FoL89HQIOLv2DXpgFliZzLA38XozgRlRZ6yiG6sVvbAAfZYehlKXOsTfYln
-	0gdPnbSw1rTf10bGcgyNq4Pk00RxFBJsWzEzEhSPv3QCfLkbG4g7z2Y5FcXYHPI5PyXJtfTRjTg
-	QA8ToSdACOz1UfowVBVJCmEr1iy4VIjo/KPFBgzuaoGYu5geoWeeEjSU/v1XawNWnr4bECxIa/t
-	TdN7dxNRyOvN+p3Lg0yX6q9B9lBcSY/wbfXYCLsFPiu5G14LQDe+eoC57W08wopskSpdEEDml0v
-	LR1dnQYvw6k0Kpe/lMdPszkIusdI/SrlO2XgDX3Y3dTxNcoQsdtG8Qgg+YPXRcYIbYvghFyLISL
-	WtQx2LpBod+WQ==
-X-Received: by 2002:a05:6a21:4ea1:b0:41a:c775:b20 with SMTP id
- adf61e73a8af0-430dd714f67mr25041778637.44.1798652606431; Wed, 30 Dec 2026
- 09:43:26 -0800 (PST)
+        bh=sBq34PZ4SHOho1lqz/5xN+ZUxOiAi7xn7ycZ/73nl2I=;
+        b=iufn0JrcPVjtocg7v2tByRwldaryu3I3G8zdbaecHi/QPYQ+XnpcCqF85jhXEg6c7d
+         jz7npmPaC1uOvA2tVJ6mk/NOWIcki1fCKk43k7GhILSkBRG1Ai0I6I85wlj9wAjRY8gv
+         2S7ES3wCaXkjQX98NJXAmM/XrzH5FL9yULUmB0IlsBi7S8HpYdYgRsDuRFRnK1+4NzrH
+         s09ap7lIHKNJavJoDU+uczlVxMczDIwJTq04eZn33ZrUp1R4jotKLvE7Vc63UGtL3ip3
+         WGY9wEpC69sBONbaELXYJCTnFNqlpePQUvts5Dxitr3zDdcZf+MHUastJc/4pzkd0/Z3
+         dyXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHsL1wUrbhNJ+LcXdNv/5JO8Nkh2qk/KIblR35m/n/LE3GaSAYxwzlXlAwLatCAGfSxdYs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVM7ZpruNh+aQFOA6lIwL8C8PDOYHz9xrFhK5707mj8KPLIFG3
+	dylAwqNUrwwh+TZjYDm2ZaWSRuAnVCRGxyaBWrPpBHyO5zCuMO1RdbkYlVAwnAx5nq4RrU7xiwr
+	j1lR+RJCnoZjeKuXGVZM3cpH69L40DHo=
+X-Gm-Gg: AZFdTZflcFXYDypzYCmJpbRpaWjxf0jymeB8TjnanHZs/V0rzzkTj8e59mgUYGOQwZ2
+	rpjw/sDNg+YjA+IcNK1QZrjhWU5tU0RnD2qaXOkCncVBIcU5tslEjBpdcQneppSe8UdbZ7ikC0o
+	TWFVIjYAbiXnDhYPdB421IpxLlW03ViSNSvMKKkIGrkpGUk4ubgifmf6l4flVOZrW3vN7o1b8Qh
+	08HU1Ay37hO0Y20FYf0z2x+TKmSXx8qxHpOdNLPTsfMdXfWSLq98fU8kqe0nIdzFcBNf5Tuvc8w
+	MhsOl52tOEAyJ/xHH9n2h/4NKyxwk1VfuVRRH/M3I+8vYar8jd63RVLX+cLnJ7kuqpEHoLSPXUO
+	VIZJKZVUARbU794vDpblhmXtrmBmaoSfA0khZUzF/I1ZYJwkidzsoYHrd+xOL2JX+q6Eohs3kNf
+	AH8f+EoyEpLV2OPcr+8Rl5RW7sS58te9JCb4vyBDWIToxF5FdhTxa/sEm7lHrX+0XxQB/kvFVsE
+	ITfnHYfImwdTg==
+X-Received: by 2002:a17:90b:3b8b:b0:3b9:3017:2b56 with SMTP id
+ 98e67ed59e1d1-3bbbb7c3297mr22260848a91.46.1798652747004; Wed, 30 Dec 2026
+ 09:45:47 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,103 +106,63 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <azJknePGPM0Bpn3s@devuan> <azRWXZFOhpATedKu@devuan>
- <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com> <azU-ps32-Jxwd8ks@devuan>
-In-Reply-To: <azU-ps32-Jxwd8ks@devuan>
+References: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
+ <AAA9778E-0D22-46C9-8F37-5E912909AB44@gmail.com> <CACP9AfdrrytU2M9dPjwNKBg=012ECAq+BUyDrxiFOdkFVvBx3A@mail.gmail.com>
+ <CALnO6CARipt-ktCJX8=zE+5nqEo4DtQm_FZG7u9FjY=-F4q0+w@mail.gmail.com> <CACP9Afcx7zqZUVH+cPA++-VSFksRaLqV2+FM-HeSEu7nTbHt1Q@mail.gmail.com>
+In-Reply-To: <CACP9Afcx7zqZUVH+cPA++-VSFksRaLqV2+FM-HeSEu7nTbHt1Q@mail.gmail.com>
 From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Wed, 30 Dec 2026 12:43:15 -0500
-X-Gm-Features: Aa3M54qAvhlQs-iqTPyjjmL4OucfWhLBeMs1tQgduLMpYzQdFYgEwSjmK7BqB98
-Message-ID: <CALnO6CB4QZnM36t4xWwA+DcTg2a_ELd31k1c7Ds=uRveoxDkug@mail.gmail.com>
-Subject: Re: git-rebase(1) with <upstream> different from <newbase>, and not
- ancestor of <breanch>
-To: Alejandro Colomar <alx+git@kernel.org>
-Cc: git@vger.kernel.org
+Date: Wed, 30 Dec 2026 12:45:34 -0500
+X-Gm-Features: Aa3M54rWeTXG3mWczjMYfZwo4R-bN5rV93YSopx_Ge0q5YPX740vN3ixnLzjkNE
+Message-ID: <CALnO6CBNe6qhiZyFY9Sgie+=fiD+sss09n9Vf_-t3bAkYhJhSg@mail.gmail.com>
+Subject: Re: [PATCH 0/3] pathspec: index literal pathspecs for dir, tree-walk,
+ ls-tree, and ls-files
+To: Silvio Ney <sneycampos@gmail.com>
+Cc: Silvio Ney via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 12:35=E2=80=AFPM Alejandro Colomar <alx+git@kernel.=
-org> wrote:
+On Wed, Dec 30, 2026 at 12:09=E2=80=AFPM Silvio Ney <sneycampos@gmail.com> =
+wrote:
 >
 > Hi Ben,
 >
-> > Date: 2026-12-30 11:36:15-0500
-> > From: "D. Ben Knoble" <ben.knoble@gmail.com>
+> On Wed, Dec 30, 2026 at 11:45:42AM -0500, D. Ben Knoble wrote:
+> > Anyway, the first item doesn't hold up for me:
 > >
-> > Hi Alejandro,
+> >     diff =3D(git ls-files t/) =3D(git ls-files t//)
 > >
-> > On Tue, Dec 29, 2026 at 8:22=E2=80=AFPM Alejandro Colomar <alx+git@kern=
-el.org> wrote:
-> > >
-> > > Hi!
-> > >
-> > > What is meant to happen when we use an explicit --onto to specify
-> > > <newbase> different than <upstream>, and we specify an <upstream> tha=
-t
-> > > is not an ancestor of <branch>?
-> > >
-> > > I see it sometimes works as if it considered the merge base of
-> > > <upstream> and <branch> as the actual upstream (I'd call it the oldba=
-se,
-> > > actually).  However, this doesn't seem to be consistent, and it
-> > > sometimes doesn't behave like that.
+> > (Zsh syntax; use <(git...) in Bash) exits successfully with no diff.
 > >
-> > It looks like the upstream argument is parsed here when specified on
-> > the command line:
-> > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d28237=
-5/builtin/rebase.c#L1669-L1673
+> > So I'm still confused ;)
 >
-> All of the links you've shared seem to be broken.  And I cannot find
-> that commit hash locally either.  I'm checking current master, which
-> seems to show relevant code.
-
-Apologies, I think my editor's link generation code made some
-assumptions that might not hold in this case :)
-
-I've pushed the local branch those links were made from and the links
-should work now, though I had assumed the links would generate
-relative to main since those files haven't changed on this branch.
-
-> > There is a special case later:
-> > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d28237=
-5/builtin/rebase.c#L1780-L1785
-> > (when keep_base and reapply_cherry_picks are true, upstream becomes
-> > onto; when fork_point is on, upstream is relevant for that computation
-> > as well).
-> >
-> > Finally there's the keep_base special case for onto:
-> > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d28237=
-5/builtin/rebase.c#L1752-L1757
-> > (when true, onto becomes "upstream...branch", which *might* explain
-> > the merge-base behavior you're describing?).
-> >
-> > The last bit about keep_base + onto is described in the manual, I think=
-.
+> Right, plain `t//` goes through prefix_path_gently() and gets
+> normalized to `t/`.  The difference only happens with `:(top)` (or
+> `:(prefix:N)`), which bypasses prefix_path_gently() in
+> init_pathspec_item():
 >
-> The thing is, I've been experiencing what I think is a bug.  With some
-> branches, if I try to rebase using the usual `git rebase target branch`,
-> it works, but if I do `git rebase --onto target future branch`, where
-> future is a descendant of target (and which cherry-picked some commits
-> present in branch), it fails.  So, it seems to be that git-rebase(1)
-> fails to calculate the merge-base correctly.  And if I instead pass the
-> merge base of future and branch as the upstream, then it succeeds.  And
-> the way it fails is that it tries to skip commits that are not in
-> target, probably because it finds them in future and gets
-> confused, and that causes conflicts.
+>     git ls-files ':(top)t/'    # lists everything under t/
+>     git ls-files ':(top)t//'   # outputs nothing
+
+Gotcha, reproduced. I'm tempted to call *that* a bug: I don't see why
+:(top) magic should change how the end of the pattern works.
+
+> > I didn't (and probably won't) take a close look at the code, but I'd
+> > definitely avoid re-inventing hashmap code in favor of reusing
+> > existing code unless we simply can't make this work otherwise.
+> >
+> > One other thing: I've just realized I have a hard time reading the
+> > performance table. Partly it's the line-wrapping, but I think partly
+> > it's that some of the annotations aren't really explained (what is
+> > "ls-files 10k miss" for example?). Some formatting + a legend might be
+> > helpful there ;)
 >
-> I didn't find a pattern of what needs to happen to trigger this bug.
-> I only found that it sometimes works and sometimes doesn't.
+> Thanks for the feedback.  I'm reworking the series for v2 to reuse
+> Git's existing hashmap, memhash, and mem_pool (cutting nearly half of
+> the non-test code and dropping the custom table, bitmasks, and
+> atomics), document the real-world callers in the cover letter and
+> commit messages, and clean up the benchmark table with a legend.
 
-Hm. So you have target (no commits from branch) and future (descended
-with *some* commits cherry-picked)?
-
-In that case, wouldn't the list of commits to rebase be those in
-future..branch that "do not have an equivalent in [future]", and thus
-you miss those when applying to target? Meanwhile, the merge-base of
-future and branch presumably lacks those commits and thus re-applies
-them to target.
-
-(Seems like keep-base wasn't relevant here, though fork-point might be
-since it's disabled when an explicit upstream is provided.)
+Sounds nice. Hopefully you'll get some other reviewers!
 
 --=20
 D. Ben Knoble
