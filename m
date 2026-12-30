@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798629559;
-	b=mW/nBBKGIZw6q6HSjpAKYl+MC3A9FZmk51IAWFzrWVXF63N8+q60kJQg0WWldYl7cmcn
-	 mUecILgRViLgp8Zpm2Qt0E2MjMT16xzBOC/k6Bw9ebaTWT39NcWdHqnu7VLya6UEsid70
-	 PpQb2IsFoYex1jnHGZUXe/ttCu5AWm/36pWoy1LW5asKWew5DAjUGDuGf1sapl7kCG+JR
-	 LI0zPzwaTkUudlY14dtKo93nxMGSA0Iwu0SFdqlbcS/5kDTKoH5CnP62ZAOLAEn254gDt
-	 DhgAVjrRXV1csqN9IeexEZZeXCr+Jg6E+u68d84eFfzi5QI/IBK6Mwr/QYS9rfvccYQ==
+	t=1798629560;
+	b=ad/xBzzfmWnzyk5iQk8ibwhexjtCGEPccblBci9/A1ij/XoRBhfAZYRmLBV3xKI5iRws
+	 4U0RrF0M/K+WyUYcZ5gVH8GhwbbdS7/daVBI2JkXAi3jwi7Wl9xrk6PzEa4LGHWHR3exE
+	 0EJz8ZMszNDc5YWHdLa/6X8/JVh0bRtGrG1lRURQD9Zh3bNaVi6ZPZLBu1uVs5Ua47+Zv
+	 4j9w0llvkFuhiYqO1Q0nbd7667rz9Kob8fBrqQcJm2ImEiKPtjUk73b4B/aDDRjawtrLm
+	 zV5C9BSZD1hc24wR7Zdjenb0NacCnugHIW+7XYA+NVUJ26kazVnIsnpsQLNILLj56tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798629559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798629560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
 	 References:From:Date:Subject:Fcc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=XDRM9G8OgM79qcoEdSW14npp5/ST1tZDkFOflz/KbFM=;
-	b=RFFGZbVrE11G9qywXKiiu5SUcAVUt1tAyqRtpDon2c+x+VJ/9e7kxD+Tvo3AqTv+mQzo
-	 IhcV67FJ+CdO1xWd8CnVbDSzPNz7YB/GBJqSPWGrwxwkOjAih3MnMseTWXFSGqJ+YEaOC
-	 Wcla5OqVqja9YcsiHH9rPhpRg9ydhs31BfkOM4LcrILv3vi71Osxhf+zjXT8qoGvui8wA
-	 W2rLYsYmt8z31WMohsmIL9Wf2RCRM1MtiU4dSmzOfxANUBk93Y8u4vN/YrEJVUze8Wmdv
-	 jWOuCl4lPl303lcWodFpUsttkhtZxeXNmPsQVg8BC4F+NOiSDQwEUEJ0R2fViFuBwqg==
+	bh=dt+dTg5wLoJSoyQPR2ZG7y4vzzTNm07KssqfIsDLb+I=;
+	b=gVm5a+7rpliGYL4sh10tox32wSfh+7ICdFHjIIj6hWWG724dNKoU0ZwFFgSIZbJ6IsM+
+	 cmbXm/PYAT25r8nBodW8lStIHCanKm30KF3VHgul8Wg6XAqjHvpMLomFlxrXzK+z63bi0
+	 mSQj/XHchM8joyCyD2Edo6rWfnsLPDE5J7pVH9VJ2JU79Ui2i1/FPHkeZViC2rI+Cn6uo
+	 Ak/jJ0GZhYwRAePQbmTq4lCdDodsgFsKHkv6qlhrtMCvlaa+7WJKIdC/JIfgmov+92oNw
+	 WIOP3jbzxOGtXqorIw9plMVlOV4U3U9NII7lI9N+o6luMexyNEZuQnTV50JrYdY4Kgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSTUzCpx;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x5UIra/3";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72838606A688
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 11:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72838606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77923606A684
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 11:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77923606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSTUzCpx
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7470ce351so66187375ad.1
-        for <git@vger.kernel.org>; Wed, 30 Dec 2026 03:19:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x5UIra/3
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso3012839a91.3
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 03:19:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798629558; x=1799234358; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798629559; x=1799234359; darn=vger.kernel.org;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=XDRM9G8OgM79qcoEdSW14npp5/ST1tZDkFOflz/KbFM=;
-        b=kSTUzCpxEKMRG8i7T6pDB22bKRpJ/8X5YizQWYZ6q1Cs3CPY5a5ZX/B9dLIP8kSoba
-         4MydmmjYPLReO8rBvvYv3hrLJA9T4s21a/2E42yrGziEMoNuAttbCPGw5k0Pd3nVq8XS
-         yDw3AwTCpnnQJiPB6R4pD4+kZiGsE//Rma2UpaRc7XLKrlELslb3k/GFtsyyn13JHKeB
-         4d+FgWHHQKA3EvasMAH1af3C72Aua1HkSi5TiMfL+fhLih8RTYNcmYxHgRo4KQjFEmwy
-         leDeSdftpJh3EisvBSVj36tN4KhgvLM+kDDEnxito/3ZY47NQNPmfnsLKYK2WVF7Twoc
-         yZJA==
+        bh=dt+dTg5wLoJSoyQPR2ZG7y4vzzTNm07KssqfIsDLb+I=;
+        b=x5UIra/3/cd1+lVUxdEbfKVHHNa0uYQOxLGSQiiODe/5fn2QMz5sZt+Ajeqp/rgSv+
+         KWYUkLvrz5zvpvB5GeEHFZ9cZywvoA4YqlmBxbN/kouAbUlgRkGU4KpuYVpQ7yYIRGF+
+         7kF1hV+h0fK/7Pn+xILk6elJ3TsHQSM4dhECv2f84/IMS3srEWQglHSwtM2Ba6pvYrFm
+         QMiukNxhNCCSe+J/ezTkPfo2oQY1dD0smmuJGi3vFzKMKzq+X1S+NtWF8T0pndQ8mE6x
+         yh3B2CJ6vDii9VXVusk1CJRYwZALDj7G3H4w4E1c/qyX3vD+UWTmwa+j1cxQXxNm+FUb
+         mSRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798629558; x=1799234358;
+        d=1e100.net; s=20260707; t=1798629559; x=1799234359;
         h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
          :subject:date:from:references:in-reply-to:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XDRM9G8OgM79qcoEdSW14npp5/ST1tZDkFOflz/KbFM=;
-        b=SzZFoBcM1jpHaLkFdiQArCTbevVxPXA8aGb4vF1uijn1JZCLeddkOVfI0q0GhRZt0w
-         5GkmKHOcczUTVB36pDrHgLNgH24BcWNExPJ9WOiHCqqq/AiVx589lWam4qohvHVwVxJ7
-         o2vr8Uu5vtwBj8Y8/F7lyXUs1NWquyV4Iz5MGrJSUJCLmuVBPon0pGZJq6HHFKDDQ6EP
-         M3ZskkVbmKn4HkIbLe34GJDb0JySkNYfwaarpkPB6WuXG0uSYvXvpbUTH9wPIXrHchi2
-         3f8J/SzhjUJ4etrznSJUr9/LwzcBdJ3KHOloAVEuZyz4rBELfmV6fggW26B148EWynf4
-         WB/Q==
-X-Gm-Message-State: AB4q+uHiA7Q9C3Se5CSxLFiUAJRhKApqbNCXGIL9OvvN8rJzx23JlBIj
-	LWayf0TyPNpgcibHHDqDYxDfAujqzlDrFigfuCrUSB4Bk9wSSif18n5T56WYfQ==
-X-Gm-Gg: AZFdTZfrvCXsL7NONJHCk7KfsmEoElQLdJsmW57VPwCksZUY6IxyFPgluB+3eOEVhkP
-	l2S8l5ls7yCbplowmEjXjygmd+aunAVni6pEH0wUYGFQJIwyptRuMSsVmYeAyQHbUBjzjeDPnqG
-	xeiEzQN/isRrhtIFn7DdXFlkqkdIbwTAmi5Jwa86i1249k/eEebwFKEwhtEWKe/9kUc1jE/kySH
-	zkwCbgU3qb3s04QXhqUeDKqKcPDv+JFOhtIr6pJGUFTW3HdpTDhpyh1f977qjgMyADmth9mpHqW
-	pFtLeSEwYGXzrAofxUJ8F2R8BtQRDo9sCTwbo17N9hH0bT87IMBBBbSDw0iC8hPt7r/33RtbLFc
-	5TVSm2cfQ6+Gmj+LlJ5rUfaaNzmlZ6Rg1fk3w97VXdgcPffgXi437gjrp5q/Plv7CAUpOUZGA8h
-	bV0wdlHMDBlUx+KzIPZlBvtYpgV3hTeLNyOjyi7SghLDPJK6A8rPZ86faGVmFyHKR+AYjRNoT7h
-	MPUlM78OqexQ5m4uZBsMBxoICv7oRtHNYPtYDWO+kzJMenFIVZqL2X8kGNIvvoc5IxuPMJgqlV6
-	VO00te2sAe+CXVKbgbxZ8SpU6MkupUZAjCT/jHZ3f0xUEbW7Y54CKg==
-X-Received: by 2002:a17:903:1a4e:b0:2f5:9f8e:73a2 with SMTP id d9443c01a7336-2f7722ffbe4mr207720655ad.9.1798629557495;
-        Wed, 30 Dec 2026 03:19:17 -0800 (PST)
+        bh=dt+dTg5wLoJSoyQPR2ZG7y4vzzTNm07KssqfIsDLb+I=;
+        b=Dw3H6QFR/2tQTpXleRFXLPseVE2/XYfRnFPQwZ4KdsGxcMDj6jKLlws/wVpEskVBpG
+         wAYQHSt2CK2/Vh7g0iOK+cwwPvGGeEfCJpG1AYiX8Eg/ulnQXds9SpuqiIhMoBHkzCnh
+         mAC/VKcRawxdM7LOx9BaCc1lNV31S3fQj1Y/RA7PawSH3n6L3+jJFa4J3BzKQhKX3iik
+         7P5x3t6GLCksC7Vm1RBWhsYkIE0E1NVs2F6UOkiFxvgmQkAbDdODf61b2eWdlasn8red
+         UbylLn/QS1gMJ5oGaacmW6UTXLm5uEs2pCwLesiqCewmyJxmXDTSBGNs/JsSvvM6ElKF
+         6I9w==
+X-Gm-Message-State: AB4q+uF5MMmQ193M27uXGmnCYF80n0/prmfiOM3yZlv6O3Gem9MR4QwF
+	oxs//8S4MU9kR9dYmIV8EdautYYZS0kYUKRPlbshGuRdi3BPYMkdwbJC/hpgfw==
+X-Gm-Gg: AZFdTZdRESN6y9sXyrV6HUB15s08a5Y1HuZbJ5OH1LFdYCgGj1EawERy5bxzQAgKr+a
+	4MWBA8/7N6RmBl0w8ga6JtZCQ79ULC2pmf6Xs1DeMmskVl+iZefbf3l0Byj3HgiU7tlXc6P63+p
+	SKRZ/ytjB3ewKgNwCOy8QOOuMV6qFkkWPaXga4K0cBpSEq2GqLZhmmOsnH8iPc/utHfm9DWegj9
+	3CDMNJTypVVgBCKM2EXpsRnb48stTx1XETlnqX/GmFSTfD+sAMhuT3nZTqlqrssihzdM5DC1ixa
+	ZMXzIGtflYPie7Pl1rH8/3zjdNWGiMNtD8/LnttGekP0YRbVA01aAK3vdGB8JpvHUFxODkM/8nT
+	IIjF2kRO/Toczx2vDfdo3II9aI24CHri0LXiNrhgIiFcqZgt0IX1GJ1pKZCKEdW1yXkknYHMVg+
+	Us2VQb3AnrK3opTadVx3KFCK4iZVBGyDKaXcwTuCnoUQVAqzN025fvcSiAbO1U5cxg7ez0970tS
+	0xx64k3b07cxeYh/47MwyVcO7dYs0p920bwdjp3ZYh0qUmIW3gj5W877nvAgDrXS7yZIvSKJtZP
+	fAS+Z68uiIyAhGLXnpFwQPp5g9PHaJ4qwBlUDHhEr2bOGAZIKtEVY++0Rucp3otbHz5RjqqAWt8
+	=
+X-Received: by 2002:a17:90a:e70f:b0:3bb:6ba7:7c77 with SMTP id 98e67ed59e1d1-3bbbaed31d9mr20601817a91.6.1798629558603;
+        Wed, 30 Dec 2026 03:19:18 -0800 (PST)
 Received: from [127.0.0.1] ([20.57.180.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f741f30a02sm198163815ad.63.2026.12.30.03.19.16
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm52090076a91.15.2026.12.30.03.19.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:19:16 -0800 (PST)
-Message-Id: <0ed52f429fd1f2faeb7c2f356f002acd5fec92ce.1798629555.git.gitgitgadget@gmail.com>
+        Wed, 30 Dec 2026 03:19:18 -0800 (PST)
+Message-Id: <331b6124618a185fb6537b84afc7d5bd0e8c5ef9.1798629555.git.gitgitgadget@gmail.com>
 In-Reply-To: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
 References: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
 From: "Silvio Ney via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Wed, 30 Dec 2026 11:19:13 +0000
-Subject: [PATCH 1/3] pathspec: index literal pathspecs in a flat hash table
+Date: Wed, 30 Dec 2026 11:19:14 +0000
+Subject: [PATCH 2/3] tree-walk: use a lazy ancestor index for literal
+ pathspecs
 Fcc: Sent
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -102,687 +104,394 @@ Cc: Silvio Ney <sneycampos@gmail.com>,
 
 From: Silvio Ney <sneycampos@gmail.com>
 
-Matching a path against ps->items walks every item linearly, so commands
-given many literal pathspecs spend O(ps->nr) time per path.
+tree_entry_interesting() still walks every item in ps->items linearly,
+so commands like ls-tree, diff-tree, and log spend O(ps->nr) time per
+tree entry when given many literal pathspecs.
 
-Build a flat open-addressing hash table over unique literal keys (with a
-single trailing '/' stripped) when there are at least 16 pathspecs, no
-wildcards, no magic outside FROMTOP/LITERAL/GLOB, and no item ending in
-'//' (which cannot be normalized by stripping one slash, e.g. with
-:(top)). Entries store the hash, key length, item index, and whether the
-key appeared with and/or without a trailing '/'. Duplicate keys are
-chained via next[] in descending index order in O(1) per item.
+Build the ancestor directory hash table lazily inside
+pathspec_ensure_literal_ancestors() so index-only callers pay nothing
+for it. Guard initialization with a mutex and atomic acquire/release
+state (0 unbuilt, 1 ready, -1 fallback to the linear loop) for thread
+safety, e.g. under git grep --threads. Under non-GCC/non-Clang
+compilers with threads enabled, read the state under the same mutex.
 
-Length bounds and a 64-bit length mask let do_match_pathspec_literal()
-skip non-matching path lengths and directory boundaries without probing
-the table. It hashes full_name once forward with inline FNV-1a and
-returns directly from entry flags when seen is NULL. copy_pathspec()
-duplicates the index arrays directly instead of rebuilding.
+Walk each path's directory prefixes deepest-to-shallowest so insertion
+stops at the first ancestor already present, with a forward fallback for
+paths deeper than 64 levels. In tree-walk.c, do_match_literal() probes
+base prefixes for exact directory matches, rejects bases that are not
+ancestors with all_entries_not_interesting, and probes base + entry via
+pathspec_literal_find_pair() without copying into base.
 
 Signed-off-by: Silvio Ney <sneycampos@gmail.com>
 ---
- dir.c                             | 207 ++++++++++++++++++++++++++++++
- pathspec.c                        | 152 ++++++++++++++++++++++
- pathspec.h                        |  87 +++++++++++++
- t/meson.build                     |   1 +
- t/t6138-pathspec-literal-index.sh | 140 ++++++++++++++++++++
- 5 files changed, 587 insertions(+)
- create mode 100755 t/t6138-pathspec-literal-index.sh
+ pathspec.c                        | 223 +++++++++++++++++++++++++++++-
+ pathspec.h                        |  36 +++++
+ t/t6138-pathspec-literal-index.sh |  45 ++++++
+ tree-walk.c                       | 107 ++++++++++++++
+ 4 files changed, 410 insertions(+), 1 deletion(-)
 
-diff --git a/dir.c b/dir.c
-index d9572e4886..8d500cdcc4 100644
---- a/dir.c
-+++ b/dir.c
-@@ -496,6 +496,206 @@ static int match_pathspec_item(struct index_state *istate,
- 	return 0;
- }
- 
-+static int match_literal_entry_chain(struct index_state *istate,
-+				     const struct pathspec *ps,
-+				     int head,
-+				     const char *name, int namelen,
-+				     int prefix, char *seen,
-+				     unsigned flags, int retval)
-+{
-+	const struct pathspec_literal_index *idx = ps->literal_index;
-+	int i;
-+
-+	for (i = head; i >= 0; i = idx->next[i]) {
-+		const struct pathspec_item *item = &ps->items[i];
-+		int how;
-+
-+		if (seen && seen[i] == MATCHED_EXACTLY)
-+			continue;
-+
-+		how = match_pathspec_item(istate, item, prefix, name,
-+					  namelen, flags);
-+		if (how) {
-+			if (retval < how)
-+				retval = how;
-+			if (seen && seen[i] < how)
-+				seen[i] = how;
-+			if (!seen && retval == MATCHED_EXACTLY)
-+				return retval;
-+		}
-+	}
-+	return retval;
-+}
-+
-+static int do_match_pathspec_literal(struct index_state *istate,
-+				     const struct pathspec *ps,
-+				     const char *full_name, int full_namelen,
-+				     int prefix, char *seen,
-+				     unsigned flags)
-+{
-+	const struct pathspec_literal_index *idx = ps->literal_index;
-+	const char *name = full_name + prefix;
-+	int namelen = full_namelen - prefix;
-+	int retval = 0;
-+	int full_possible, check_mid_prefix, check_slash_prefix;
-+	uint32_t raw_hash = PATHSPEC_FNV_OFFSET;
-+	int pos;
-+
-+	full_possible = full_namelen > 0 &&
-+			full_name[full_namelen - 1] != '/' &&
-+			pathspec_literal_len_possible((uint32_t)full_namelen,
-+						      idx->min_key_len,
-+						      idx->max_key_len,
-+						      idx->key_len_mask);
-+
-+	if (!seen && idx->has_empty_no_slash && !prefix) {
-+		uint32_t h;
-+		const struct pathspec_literal_entry *e;
-+
-+		if (!full_possible)
-+			return MATCHED_RECURSIVELY;
-+		h = pathspec_literal_hash_finalize(
-+			pathspec_hash_buf(PATHSPEC_FNV_OFFSET,
-+					  full_name, full_namelen));
-+		e = pathspec_literal_find(idx->exact, idx->exact_mask,
-+					  ps->items, h,
-+					  full_name, (uint32_t)full_namelen);
-+		if (e && ((e->flags & PATHSPEC_LITERAL_EXACT_NO_SLASH) ||
-+			  ((flags & DO_MATCH_DIRECTORY) &&
-+			   (e->flags & PATHSPEC_LITERAL_EXACT_WITH_SLASH))))
-+			return MATCHED_EXACTLY;
-+		return MATCHED_RECURSIVELY;
-+	}
-+
-+	check_mid_prefix = prefix > 0 && prefix < full_namelen &&
-+			   full_name[prefix - 1] != '/' &&
-+			   full_name[prefix] != '/' &&
-+			   pathspec_literal_len_possible((uint32_t)prefix,
-+							 idx->min_key_len,
-+							 idx->max_key_len,
-+							 idx->key_len_mask);
-+	check_slash_prefix = prefix > 0 &&
-+			     full_name[prefix - 1] == '/' &&
-+			     (prefix == 1 ? idx->empty_head >= 0 :
-+			      pathspec_literal_len_possible((uint32_t)(prefix - 1),
-+							    idx->min_key_len,
-+							    idx->max_key_len,
-+							    idx->key_len_mask));
-+
-+	if ((uint32_t)full_namelen < idx->min_key_len &&
-+	    !check_slash_prefix &&
-+	    !(idx->empty_head >= 0 && !prefix))
-+		return 0;
-+
-+	/* Single forward pass computing incremental FNV-1a across boundaries. */
-+	for (pos = 0; pos < full_namelen; pos++) {
-+		unsigned char c = (unsigned char)full_name[pos];
-+		const struct pathspec_literal_entry *e;
-+
-+		if (pos == prefix - 1 && check_slash_prefix) {
-+			if (prefix == 1) {
-+				retval = match_literal_entry_chain(
-+					istate, ps, idx->empty_head,
-+					name, namelen, prefix, seen,
-+					flags, retval);
-+			} else {
-+				uint32_t h = pathspec_literal_hash_finalize(raw_hash);
-+				e = pathspec_literal_find(idx->exact,
-+							  idx->exact_mask,
-+							  ps->items, h,
-+							  full_name,
-+							  (uint32_t)(prefix - 1));
-+				if (e)
-+					retval = match_literal_entry_chain(
-+						istate, ps, e->item_idx,
-+						name, namelen, prefix, seen,
-+						flags, retval);
-+			}
-+			if (!seen && retval == MATCHED_EXACTLY)
-+				return retval;
-+			if (!seen && retval == MATCHED_RECURSIVELY &&
-+			    !full_possible)
-+				return retval;
-+		} else if (c == '/' && pos >= prefix && pos > 0 &&
-+			   pathspec_literal_len_possible((uint32_t)pos,
-+							 idx->min_key_len,
-+							 idx->max_key_len,
-+							 idx->key_len_mask)) {
-+			uint32_t h = pathspec_literal_hash_finalize(raw_hash);
-+			e = pathspec_literal_find(idx->exact, idx->exact_mask,
-+						  ps->items, h,
-+						  full_name, (uint32_t)pos);
-+			if (e) {
-+				if (!seen) {
-+					if (pos == full_namelen - 1)
-+						return (e->flags & PATHSPEC_LITERAL_EXACT_WITH_SLASH) ?
-+							MATCHED_EXACTLY :
-+							MATCHED_RECURSIVELY;
-+					retval = MATCHED_RECURSIVELY;
-+					if (!full_possible)
-+						return retval;
-+				} else {
-+					retval = match_literal_entry_chain(
-+						istate, ps, e->item_idx,
-+						name, namelen, prefix, seen,
-+						flags, retval);
-+				}
-+			}
-+		}
-+
-+		raw_hash = pathspec_hash_step(raw_hash, c);
-+
-+		if (pos == prefix - 1 && check_mid_prefix) {
-+			uint32_t h = pathspec_literal_hash_finalize(raw_hash);
-+			e = pathspec_literal_find(idx->exact, idx->exact_mask,
-+						  ps->items, h,
-+						  full_name, (uint32_t)prefix);
-+			if (e) {
-+				if (!seen) {
-+					if (e->flags & PATHSPEC_LITERAL_EXACT_NO_SLASH) {
-+						retval = MATCHED_RECURSIVELY;
-+						if (!full_possible)
-+							return retval;
-+					}
-+				} else {
-+					retval = match_literal_entry_chain(
-+						istate, ps, e->item_idx,
-+						name, namelen, prefix, seen,
-+						flags, retval);
-+				}
-+			}
-+		}
-+	}
-+
-+	if (full_possible) {
-+		uint32_t h = pathspec_literal_hash_finalize(raw_hash);
-+		const struct pathspec_literal_entry *e =
-+			pathspec_literal_find(idx->exact, idx->exact_mask,
-+					      ps->items, h,
-+					      full_name, (uint32_t)full_namelen);
-+		if (e) {
-+			if (!seen) {
-+				if ((e->flags & PATHSPEC_LITERAL_EXACT_NO_SLASH) ||
-+				    ((flags & DO_MATCH_DIRECTORY) &&
-+				     (e->flags & PATHSPEC_LITERAL_EXACT_WITH_SLASH)))
-+					return MATCHED_EXACTLY;
-+			} else {
-+				retval = match_literal_entry_chain(
-+					istate, ps, e->item_idx,
-+					name, namelen, prefix, seen,
-+					flags, retval);
-+			}
-+		}
-+	}
-+
-+	if (idx->empty_head >= 0 && !prefix)
-+		retval = match_literal_entry_chain(istate, ps, idx->empty_head,
-+						   name, namelen, prefix,
-+						   seen, flags, retval);
-+
-+	return retval;
-+}
-+
- /*
-  * do_match_pathspec() is meant to ONLY be called by
-  * match_pathspec_with_flags(); calling it directly risks pathspecs
-@@ -544,6 +744,13 @@ static int do_match_pathspec(struct index_state *istate,
- 			return 0;
- 	}
- 
-+	if (ps->literal_index &&
-+	    !(flags & (DO_MATCH_EXCLUDE | DO_MATCH_LEADING_PATHSPEC)) &&
-+	    (!prefix || (namelen >= prefix &&
-+			 !memcmp(name, ps->items[0].match, prefix))))
-+		return do_match_pathspec_literal(istate, ps, name, namelen,
-+						 prefix, seen, flags);
-+
- 	name += prefix;
- 	namelen -= prefix;
- 
 diff --git a/pathspec.c b/pathspec.c
-index 41c53ff26e..e1c2307d0a 100644
+index e1c2307d0a..23931029c0 100644
 --- a/pathspec.c
 +++ b/pathspec.c
-@@ -592,6 +592,149 @@ static void NORETURN unsupported_magic(const char *pattern,
- 	    pattern, sb.buf);
+@@ -600,7 +600,9 @@ static void free_literal_pathspec_index(struct pathspec *pathspec)
+ {
+ 	if (!pathspec->literal_index)
+ 		return;
++	pthread_mutex_destroy(&pathspec->literal_index->ancestors_mutex);
+ 	free(pathspec->literal_index->exact);
++	free(pathspec->literal_index->ancestors);
+ 	free(pathspec->literal_index->next);
+ 	FREE_AND_NULL(pathspec->literal_index);
+ }
+@@ -616,10 +618,214 @@ static void record_len_stats(uint32_t len, uint32_t *min_len,
+ 		*len_mask |= (uint64_t)1 << len;
  }
  
-+#define PATHSPEC_LITERAL_INDEX_MIN 16
-+#define PATHSPEC_LITERAL_INDEX_MAGIC \
-+	(PATHSPEC_FROMTOP | PATHSPEC_LITERAL | PATHSPEC_GLOB)
-+
-+static void free_literal_pathspec_index(struct pathspec *pathspec)
++static void ancestor_table_grow(struct pathspec_literal_index *idx)
 +{
-+	if (!pathspec->literal_index)
-+		return;
-+	free(pathspec->literal_index->exact);
-+	free(pathspec->literal_index->next);
-+	FREE_AND_NULL(pathspec->literal_index);
-+}
++	size_t old_cap = idx->ancestors ? (size_t)idx->ancestor_mask + 1 : 0;
++	size_t new_cap = old_cap ? old_cap * 2 : 64;
++	struct pathspec_literal_entry *new_table;
++	uint32_t new_mask = (uint32_t)(new_cap - 1);
++	size_t s;
 +
-+static void record_len_stats(uint32_t len, uint32_t *min_len,
-+			     uint32_t *max_len, uint64_t *len_mask)
-+{
-+	if (len < *min_len)
-+		*min_len = len;
-+	if (len > *max_len)
-+		*max_len = len;
-+	if (len < 64)
-+		*len_mask |= (uint64_t)1 << len;
-+}
++	ALLOC_ARRAY(new_table, new_cap);
++	for (s = 0; s < new_cap; s++)
++		new_table[s].item_idx = -1;
 +
-+static void dup_literal_pathspec_index(struct pathspec *dst,
-+				       const struct pathspec *src)
-+{
-+	const struct pathspec_literal_index *sidx = src->literal_index;
-+	struct pathspec_literal_index *didx;
-+	size_t exact_cap;
++	for (s = 0; s < old_cap; s++) {
++		const struct pathspec_literal_entry *old = &idx->ancestors[s];
++		uint32_t slot;
 +
-+	if (!sidx)
-+		return;
-+
-+	didx = xmalloc(sizeof(*didx));
-+	*didx = *sidx;
-+	exact_cap = (size_t)sidx->exact_mask + 1;
-+	DUP_ARRAY(didx->exact, sidx->exact, exact_cap);
-+	DUP_ARRAY(didx->next, sidx->next, dst->nr);
-+	dst->literal_index = didx;
-+}
-+
-+void pathspec_build_literal_index(struct pathspec *pathspec)
-+{
-+	struct pathspec_literal_index *idx;
-+	size_t table_size, s;
-+	int i;
-+
-+	if (pathspec->literal_index)
-+		return;
-+
-+	if (pathspec->nr < PATHSPEC_LITERAL_INDEX_MIN ||
-+	    pathspec->has_wildcard ||
-+	    (pathspec->magic & ~PATHSPEC_LITERAL_INDEX_MAGIC))
-+		return;
-+
-+	/*
-+	 * Trailing "//" (possible with :(top)) cannot be normalized by
-+	 * stripping a single '/', so fall back to the linear matcher.
-+	 */
-+	for (i = 0; i < pathspec->nr; i++) {
-+		const struct pathspec_item *item = &pathspec->items[i];
-+
-+		if (item->len >= 2 &&
-+		    item->match[item->len - 1] == '/' &&
-+		    item->match[item->len - 2] == '/')
-+			return;
++		if (old->item_idx < 0)
++			continue;
++		slot = old->hash & new_mask;
++		while (new_table[slot].item_idx >= 0)
++			slot = (slot + 1) & new_mask;
++		new_table[slot] = *old;
 +	}
 +
-+	table_size = 32;
-+	while (table_size < (size_t)pathspec->nr * 2) {
-+		if (table_size > (size_t)UINT32_MAX / 2)
-+			return;
-+		table_size <<= 1;
++	free(idx->ancestors);
++	idx->ancestors = new_table;
++	idx->ancestor_mask = new_mask;
++}
++
++static int ancestor_table_insert(struct pathspec_literal_index *idx,
++				 const struct pathspec_item *items,
++				 size_t *ancestor_nr,
++				 uint32_t hash, const char *key,
++				 uint32_t key_len, int32_t item_idx)
++{
++	uint32_t slot;
++
++	if (!idx->ancestors ||
++	    (*ancestor_nr + 1) * 2 > (size_t)idx->ancestor_mask + 1) {
++		if (idx->ancestors &&
++		    (size_t)idx->ancestor_mask + 1 > (size_t)UINT32_MAX / 2)
++			return -1;
++		ancestor_table_grow(idx);
 +	}
 +
-+	idx = xcalloc(1, sizeof(*idx));
-+	idx->exact_mask = (uint32_t)(table_size - 1);
-+	idx->min_key_len = UINT32_MAX;
-+	idx->empty_head = -1;
-+	ALLOC_ARRAY(idx->exact, table_size);
-+	ALLOC_ARRAY(idx->next, pathspec->nr);
++	slot = hash & idx->ancestor_mask;
++	for (;; slot = (slot + 1) & idx->ancestor_mask) {
++		struct pathspec_literal_entry *e = &idx->ancestors[slot];
 +
-+	for (s = 0; s < table_size; s++)
-+		idx->exact[s].item_idx = -1;
++		if (e->item_idx < 0) {
++			e->hash = hash;
++			e->key_len = key_len;
++			e->item_idx = item_idx;
++			e->flags = 0;
++			(*ancestor_nr)++;
++			record_len_stats(key_len, &idx->min_ancestor_len,
++					 &idx->max_ancestor_len,
++					 &idx->ancestor_len_mask);
++			return 1;
++		}
++		if (e->hash == hash && e->key_len == key_len &&
++		    !memcmp(items[e->item_idx].match, key, key_len))
++			return 0;
++	}
++}
 +
-+	/*
-+	 * Insert in ascending order and prepend duplicates so duplicate key
-+	 * chains and empty_head visit items in descending index order in O(1)
-+	 * per item, matching do_match_pathspec()'s linear loop.
-+	 */
++static inline int literal_ancestors_load(struct pathspec_literal_index *idx)
++{
++#if !HAVE_THREADS
++	return idx->ancestors_built;
++#elif defined(__GNUC__) || defined(__clang__)
++	return __atomic_load_n(&idx->ancestors_built, __ATOMIC_ACQUIRE);
++#else
++	int val;
++
++	pthread_mutex_lock(&idx->ancestors_mutex);
++	val = idx->ancestors_built;
++	pthread_mutex_unlock(&idx->ancestors_mutex);
++	return val;
++#endif
++}
++
++static inline void literal_ancestors_store(struct pathspec_literal_index *idx, int val)
++{
++#if !HAVE_THREADS
++	idx->ancestors_built = val;
++#elif defined(__GNUC__) || defined(__clang__)
++	__atomic_store_n(&idx->ancestors_built, val, __ATOMIC_RELEASE);
++#else
++	idx->ancestors_built = val; /* caller holds idx->ancestors_mutex */
++#endif
++}
++
++int pathspec_ensure_literal_ancestors(const struct pathspec *pathspec)
++{
++	struct pathspec_literal_index *idx = pathspec->literal_index;
++	size_t ancestor_nr = 0;
++	int i, state;
++
++	if (!idx)
++		return 0;
++	state = literal_ancestors_load(idx);
++	if (state)
++		return state > 0;
++
++	pthread_mutex_lock(&idx->ancestors_mutex);
++	if (idx->ancestors_built) {
++		state = idx->ancestors_built;
++		goto unlock;
++	}
++
 +	for (i = 0; i < pathspec->nr; i++) {
 +		const struct pathspec_item *item = &pathspec->items[i];
 +		int key_len = pathspec_literal_key_len(item->match, item->len);
-+		uint32_t flag = (key_len < item->len) ?
-+				PATHSPEC_LITERAL_EXACT_WITH_SLASH :
-+				PATHSPEC_LITERAL_EXACT_NO_SLASH;
-+		uint32_t final_hash, slot;
++		uint32_t raw_hash = PATHSPEC_FNV_OFFSET;
++		int slash_pos[64];
++		uint32_t slash_hash[64];
++		int n_slashes = 0, pos, s;
++		int overflow = 0;
 +
-+		if (!key_len) {
-+			idx->next[i] = idx->empty_head;
-+			idx->empty_head = i;
-+			if (flag == PATHSPEC_LITERAL_EXACT_WITH_SLASH)
-+				idx->has_empty_with_slash = 1;
-+			else
-+				idx->has_empty_no_slash = 1;
++		for (pos = 0; pos < key_len; pos++) {
++			unsigned char c = (unsigned char)item->match[pos];
++
++			if (c == '/' && pos > 0) {
++				if (n_slashes < 64) {
++					slash_pos[n_slashes] = pos;
++					slash_hash[n_slashes] =
++						pathspec_literal_hash_finalize(raw_hash);
++					n_slashes++;
++				} else {
++					overflow = 1;
++				}
++			}
++			raw_hash = pathspec_hash_step(raw_hash, c);
++		}
++
++		/*
++		 * Pre-size to exact table capacity on first directory seen to
++		 * avoid repeated small rehashes on large pathspec sets.
++		 */
++		if (n_slashes && !idx->ancestors) {
++			size_t init_cap = (size_t)idx->exact_mask + 1;
++			struct pathspec_literal_entry *table;
++			size_t k;
++
++			ALLOC_ARRAY(table, init_cap);
++			for (k = 0; k < init_cap; k++)
++				table[k].item_idx = -1;
++			idx->ancestors = table;
++			idx->ancestor_mask = idx->exact_mask;
++		}
++
++		if (overflow) {
++			raw_hash = PATHSPEC_FNV_OFFSET;
++			for (pos = 0; pos < key_len; pos++) {
++				unsigned char c = (unsigned char)item->match[pos];
++
++				if (c == '/' && pos > 0) {
++					uint32_t h = pathspec_literal_hash_finalize(raw_hash);
++					if (ancestor_table_insert(idx, pathspec->items,
++								  &ancestor_nr, h,
++								  item->match,
++								  (uint32_t)pos, i) < 0)
++						goto fail;
++				}
++				raw_hash = pathspec_hash_step(raw_hash, c);
++			}
 +			continue;
 +		}
 +
-+		final_hash = pathspec_literal_hash_finalize(
-+			pathspec_hash_buf(PATHSPEC_FNV_OFFSET,
-+					  item->match, key_len));
-+		slot = final_hash & idx->exact_mask;
-+		for (;; slot = (slot + 1) & idx->exact_mask) {
-+			struct pathspec_literal_entry *e = &idx->exact[slot];
-+
-+			if (e->item_idx < 0) {
-+				e->hash = final_hash;
-+				e->key_len = (uint32_t)key_len;
-+				e->item_idx = i;
-+				e->flags = flag;
-+				idx->next[i] = -1;
-+				record_len_stats((uint32_t)key_len,
-+						 &idx->min_key_len,
-+						 &idx->max_key_len,
-+						 &idx->key_len_mask);
++		/*
++		 * Walk deepest-to-shallowest: if a directory is already in the
++		 * table, all of its parents are guaranteed to be there too.
++		 */
++		for (s = n_slashes - 1; s >= 0; s--) {
++			int ins = ancestor_table_insert(idx, pathspec->items,
++							&ancestor_nr,
++							slash_hash[s],
++							item->match,
++							(uint32_t)slash_pos[s], i);
++			if (ins < 0)
++				goto fail;
++			if (ins == 0)
 +				break;
-+			}
-+			if (e->hash == final_hash &&
-+			    e->key_len == (uint32_t)key_len &&
-+			    !memcmp(pathspec->items[e->item_idx].match,
-+				    item->match, key_len)) {
-+				idx->next[i] = e->item_idx;
-+				e->item_idx = i;
-+				e->flags |= flag;
-+				break;
-+			}
 +		}
 +	}
 +
-+	pathspec->literal_index = idx;
++	state = 1;
++	literal_ancestors_store(idx, state);
++	goto unlock;
++
++fail:
++	FREE_AND_NULL(idx->ancestors);
++	idx->ancestor_mask = 0;
++	idx->min_ancestor_len = UINT32_MAX;
++	idx->max_ancestor_len = 0;
++	idx->ancestor_len_mask = 0;
++	state = -1;
++	literal_ancestors_store(idx, state);
++unlock:
++	pthread_mutex_unlock(&idx->ancestors_mutex);
++	return state > 0;
 +}
 +
- void parse_pathspec(struct pathspec *pathspec,
- 		    unsigned magic_mask, unsigned flags,
- 		    const char *prefix, const char **argv)
-@@ -682,6 +825,8 @@ void parse_pathspec(struct pathspec *pathspec,
- 			BUG("PATHSPEC_MAXDEPTH_VALID and PATHSPEC_KEEP_ORDER are incompatible");
- 		QSORT(pathspec->items, pathspec->nr, pathspec_item_cmp);
- 	}
-+
-+	pathspec_build_literal_index(pathspec);
+ static void dup_literal_pathspec_index(struct pathspec *dst,
+ 				       const struct pathspec *src)
+ {
+-	const struct pathspec_literal_index *sidx = src->literal_index;
++	struct pathspec_literal_index *sidx = src->literal_index;
+ 	struct pathspec_literal_index *didx;
+ 	size_t exact_cap;
+ 
+@@ -628,8 +834,21 @@ static void dup_literal_pathspec_index(struct pathspec *dst,
+ 
+ 	didx = xmalloc(sizeof(*didx));
+ 	*didx = *sidx;
++	pthread_mutex_init(&didx->ancestors_mutex, NULL);
+ 	exact_cap = (size_t)sidx->exact_mask + 1;
+ 	DUP_ARRAY(didx->exact, sidx->exact, exact_cap);
++	if (literal_ancestors_load(sidx) > 0 && sidx->ancestors) {
++		size_t ancestor_cap = (size_t)sidx->ancestor_mask + 1;
++		DUP_ARRAY(didx->ancestors, sidx->ancestors, ancestor_cap);
++		didx->ancestors_built = 1;
++	} else {
++		didx->ancestors = NULL;
++		didx->ancestor_mask = 0;
++		didx->min_ancestor_len = UINT32_MAX;
++		didx->max_ancestor_len = 0;
++		didx->ancestor_len_mask = 0;
++		didx->ancestors_built = 0;
++	}
+ 	DUP_ARRAY(didx->next, sidx->next, dst->nr);
+ 	dst->literal_index = didx;
  }
- 
- void parse_pathspec_file(struct pathspec *pathspec, unsigned magic_mask,
-@@ -725,6 +870,7 @@ void copy_pathspec(struct pathspec *dst, const struct pathspec *src)
- 	int i, j;
- 
- 	*dst = *src;
-+	dst->literal_index = NULL;
- 	DUP_ARRAY(dst->items, src->items, dst->nr);
- 
- 	for (i = 0; i < dst->nr; i++) {
-@@ -742,6 +888,11 @@ void copy_pathspec(struct pathspec *dst, const struct pathspec *src)
- 
- 		d->attr_check = attr_check_dup(s->attr_check);
- 	}
-+
-+	if (src->literal_index)
-+		dup_literal_pathspec_index(dst, src);
-+	else
-+		pathspec_build_literal_index(dst);
- }
- 
- void clear_pathspec(struct pathspec *pathspec)
-@@ -760,6 +911,7 @@ void clear_pathspec(struct pathspec *pathspec)
- 			attr_check_free(pathspec->items[i].attr_check);
+@@ -669,8 +888,10 @@ void pathspec_build_literal_index(struct pathspec *pathspec)
  	}
  
-+	free_literal_pathspec_index(pathspec);
- 	FREE_AND_NULL(pathspec->items);
- 	pathspec->nr = 0;
- }
+ 	idx = xcalloc(1, sizeof(*idx));
++	pthread_mutex_init(&idx->ancestors_mutex, NULL);
+ 	idx->exact_mask = (uint32_t)(table_size - 1);
+ 	idx->min_key_len = UINT32_MAX;
++	idx->min_ancestor_len = UINT32_MAX;
+ 	idx->empty_head = -1;
+ 	ALLOC_ARRAY(idx->exact, table_size);
+ 	ALLOC_ARRAY(idx->next, pathspec->nr);
 diff --git a/pathspec.h b/pathspec.h
-index fc1b9465ad..695cad9c94 100644
+index 695cad9c94..a0fa5b2226 100644
 --- a/pathspec.h
 +++ b/pathspec.h
-@@ -22,6 +22,70 @@ struct index_state;
+@@ -1,6 +1,8 @@
+ #ifndef PATHSPEC_H
+ #define PATHSPEC_H
  
- #define PATHSPEC_ONESTAR 1	/* the pathspec pattern satisfies GFNM_ONESTAR */
++#include "thread-utils.h"
++
+ struct index_state;
  
-+#define PATHSPEC_LITERAL_EXACT_NO_SLASH   1u
-+#define PATHSPEC_LITERAL_EXACT_WITH_SLASH 2u
-+
-+#define PATHSPEC_FNV_OFFSET 0x811c9dc5u
-+#define PATHSPEC_FNV_PRIME  0x01000193u
-+
-+struct pathspec_literal_entry {
-+	uint32_t hash;
-+	uint32_t key_len;
-+	int32_t item_idx;
-+	uint32_t flags;
-+};
-+
-+struct pathspec_literal_index {
-+	uint32_t exact_mask;
-+	uint32_t min_key_len;
-+	uint32_t max_key_len;
-+	uint64_t key_len_mask;
-+	struct pathspec_literal_entry *exact;
-+	int *next;
-+	int32_t empty_head;
-+	unsigned int has_empty_no_slash:1;
-+	unsigned int has_empty_with_slash:1;
-+};
-+
-+static inline int pathspec_literal_key_len(const char *match, int len)
-+{
-+	if (len > 0 && match[len - 1] == '/')
-+		return len - 1;
-+	return len;
-+}
-+
-+static inline uint32_t pathspec_hash_step(uint32_t hash, unsigned char c)
-+{
-+	return (hash ^ c) * PATHSPEC_FNV_PRIME;
-+}
-+
-+static inline uint32_t pathspec_hash_buf(uint32_t hash, const char *buf,
-+					 size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i++)
-+		hash = pathspec_hash_step(hash, (unsigned char)buf[i]);
-+	return hash;
-+}
-+
-+static inline uint32_t pathspec_literal_hash_finalize(uint32_t hash)
-+{
-+	return hash ^ (hash >> 16);
-+}
-+
-+static inline int pathspec_literal_len_possible(uint32_t len,
-+						uint32_t min_len,
-+						uint32_t max_len,
-+						uint64_t len_mask)
-+{
-+	if (len < min_len || len > max_len)
-+		return 0;
-+	if (len < 64 && !((len_mask >> len) & 1))
-+		return 0;
-+	return 1;
-+}
-+
- /**
-  * See glossary-content.txt for the syntax of pathspec.
-  * In memory, a pathspec set is represented by "struct pathspec" and is
-@@ -53,8 +117,31 @@ struct pathspec {
- 		} *attr_match;
- 		struct attr_check *attr_check;
- 	} *items;
-+	struct pathspec_literal_index *literal_index;
+ /* Pathspec magic */
+@@ -37,12 +39,19 @@ struct pathspec_literal_entry {
+ 
+ struct pathspec_literal_index {
+ 	uint32_t exact_mask;
++	uint32_t ancestor_mask;
+ 	uint32_t min_key_len;
+ 	uint32_t max_key_len;
+ 	uint64_t key_len_mask;
++	uint32_t min_ancestor_len;
++	uint32_t max_ancestor_len;
++	uint64_t ancestor_len_mask;
+ 	struct pathspec_literal_entry *exact;
++	struct pathspec_literal_entry *ancestors;
+ 	int *next;
+ 	int32_t empty_head;
++	int ancestors_built;
++	pthread_mutex_t ancestors_mutex;
+ 	unsigned int has_empty_no_slash:1;
+ 	unsigned int has_empty_with_slash:1;
  };
+@@ -140,7 +149,34 @@ pathspec_literal_find(const struct pathspec_literal_entry *table,
+ 	}
+ }
  
 +static inline const struct pathspec_literal_entry *
-+pathspec_literal_find(const struct pathspec_literal_entry *table,
-+		      uint32_t mask,
-+		      const struct pathspec_item *items,
-+		      uint32_t hash,
-+		      const char *key, uint32_t key_len)
++pathspec_literal_find_pair(const struct pathspec_literal_entry *table,
++			   uint32_t mask,
++			   const struct pathspec_item *items,
++			   uint32_t hash,
++			   const char *a, size_t alen,
++			   const char *b, size_t blen)
 +{
++	size_t total = alen + blen;
 +	uint32_t slot = hash & mask;
 +
 +	for (;; slot = (slot + 1) & mask) {
 +		const struct pathspec_literal_entry *e = &table[slot];
++		const char *m;
 +
 +		if (e->item_idx < 0)
 +			return NULL;
-+		if (e->hash == hash && e->key_len == key_len &&
-+		    !memcmp(items[e->item_idx].match, key, key_len))
++		if (e->hash != hash || e->key_len != total)
++			continue;
++		m = items[e->item_idx].match;
++		if ((!alen || !memcmp(m, a, alen)) &&
++		    (!blen || !memcmp(m + alen, b, blen)))
 +			return e;
 +	}
 +}
 +
-+void pathspec_build_literal_index(struct pathspec *pathspec);
-+
+ void pathspec_build_literal_index(struct pathspec *pathspec);
++int pathspec_ensure_literal_ancestors(const struct pathspec *pathspec);
+ 
  #define GUARD_PATHSPEC(ps, mask) \
  	do { \
- 		if ((ps)->magic & ~(mask))	       \
-diff --git a/t/meson.build b/t/meson.build
-index 17dc1a044c..519fd2e8fe 100644
---- a/t/meson.build
-+++ b/t/meson.build
-@@ -827,6 +827,7 @@ integration_tests = [
-   't6135-pathspec-with-attrs.sh',
-   't6136-pathspec-in-bare.sh',
-   't6137-pathspec-wildcards-literal.sh',
-+  't6138-pathspec-literal-index.sh',
-   't6200-fmt-merge-msg.sh',
-   't6300-for-each-ref.sh',
-   't6301-for-each-ref-errors.sh',
 diff --git a/t/t6138-pathspec-literal-index.sh b/t/t6138-pathspec-literal-index.sh
-new file mode 100755
-index 0000000000..835d8c60c8
---- /dev/null
+index 835d8c60c8..ac5d12baba 100755
+--- a/t/t6138-pathspec-literal-index.sh
 +++ b/t/t6138-pathspec-literal-index.sh
-@@ -0,0 +1,140 @@
-+#!/bin/sh
-+
-+test_description='literal pathspec index correctness'
-+
-+. ./test-lib.sh
-+
-+PAD=$(printf "pad/%02d " $(test_seq 1 20))
-+deep=$(printf "d/%.0s" $(test_seq 1 68))
-+deep_file="${deep}leaf.txt"
-+long_file="long_$(printf "x%.0s" $(test_seq 1 100)).txt"
-+
-+test_expect_success 'setup repository with >= 16 literal pathspecs' '
-+	mkdir -p b/sub dir/a foo foo-bar pad &&
-+	touch a b/c b/d b/sub/e b/sub/f dir/a/file.txt \
-+		foo/bar foo/barbaz foo/baz foo-bar/x "$long_file" &&
-+	for i in $PAD
-+	do
-+		touch "$i" || return 1
-+	done &&
-+
-+	git add . &&
-+	blob=$(git hash-object -w --stdin </dev/null) &&
-+	git update-index --add --cacheinfo 100644,"$blob","$deep_file" &&
-+	git commit -q -m init &&
-+	head=$(git rev-parse HEAD) &&
-+	git update-index --add --cacheinfo 160000,"$head",submod &&
-+	git commit -q -m submod
-+'
-+
-+test_expect_success 'ls-files matches files, directories, trailing slashes, and duplicates' '
-+	cat >expect <<-EOF &&
-+	b/c
-+	b/d
-+	b/sub/e
-+	b/sub/f
-+	foo/bar
-+	$(printf "pad/%02d\n" $(test_seq 1 20))
-+	EOF
-+	git ls-files -- $PAD b b/ b b/c foo/bar foo/bar/ >actual &&
-+	test_cmp expect actual &&
-+	git ls-files --error-unmatch -- $PAD b b/ b b/c foo/bar >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'ls-files --error-unmatch reports missing entry' '
-+	test_must_fail git ls-files --error-unmatch -- $PAD missing 2>err &&
-+	test_grep "did not match any file" err
-+'
-+
-+test_expect_success 'ls-files handles trailing double slash via :(top)' '
-+	printf "pad/%02d\n" $(test_seq 1 20) >expect &&
-+	git ls-files -- $PAD ":(top)b//" >actual &&
-+	test_cmp expect actual &&
-+	git ls-files -- $PAD ":(top)submod//" >actual &&
-+	test_cmp expect actual &&
-+	test_must_fail git ls-files --error-unmatch -- $PAD ":(top)submod//"
-+'
-+
-+test_expect_success 'ls-files handles gitlinks, files with trailing slash, and prefix confusion' '
+@@ -137,4 +137,49 @@ test_expect_success 'rm --cached -r -n works with indexed literal pathspecs' '
+ 	test_grep "rm .pad/01." actual
+ '
+ 
++test_expect_success 'tree-walk matches files, gitlinks, deep paths, and excludes' '
 +	cat >expect <<-EOF &&
 +	foo-bar/x
 +	foo/bar
 +	$(printf "pad/%02d\n" $(test_seq 1 20))
 +	submod
 +	EOF
-+	git ls-files -- $PAD a/ submod submod/ submod/inner foo/bar foo-bar >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'ls-files handles empty pathspec (.) and duplicates' '
-+	git ls-files >expect &&
-+	git ls-files -- $PAD . a . >actual &&
++	git ls-tree -r --name-only HEAD -- $PAD a/ submod submod/ submod/inner foo/bar foo-bar >actual &&
 +	test_cmp expect actual &&
-+	git ls-files --error-unmatch -- $PAD . a . >actual &&
-+	test_cmp expect actual
-+'
 +
-+test_expect_success 'ls-files handles deep (>64 levels) and long (>64 bytes) paths' '
 +	cat >expect <<-EOF &&
 +	$deep_file
-+	$long_file
 +	$(printf "pad/%02d\n" $(test_seq 1 20))
 +	EOF
-+	git ls-files -- $PAD "$deep_file" "$long_file" >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'ls-files handles nonzero prefix and common prefix' '
-+	rel_pad=$(printf "../pad/%02d " $(test_seq 1 20)) &&
-+	cat >expect <<-EOF &&
-+	c
-+	sub/e
-+	sub/f
-+	$(printf "../pad/%02d\n" $(test_seq 1 20))
-+	EOF
-+	git -C b ls-files -- $rel_pad c sub/ >actual &&
++	git ls-tree -r --name-only HEAD -- $PAD "$deep_file" >actual &&
 +	test_cmp expect actual &&
 +
-+	printf "pad/%02d\n" $(test_seq 1 20) >expect &&
-+	git ls-files -- $PAD >actual &&
++	git ls-tree -r --name-only HEAD >expect &&
++	git ls-tree -r --name-only HEAD -- $PAD . >actual &&
 +	test_cmp expect actual &&
-+	git ls-files --error-unmatch -- $PAD >actual &&
-+	test_cmp expect actual
-+'
 +
-+test_expect_success 'ls-files handles :(glob) without wildcards and :(exclude) fallback' '
-+	cat >expect <<-EOF &&
-+	b/sub/e
-+	b/sub/f
-+	foo/bar
-+	$(printf "pad/%02d\n" $(test_seq 1 20))
-+	EOF
-+	git ls-files -- $PAD ":(glob)foo/bar" ":(glob)b/sub/" >actual &&
++	echo submod >expect &&
++	git diff-tree -r --name-only HEAD~1 HEAD -- $PAD submod >actual &&
 +	test_cmp expect actual &&
 +
 +	cat >expect <<-EOF &&
@@ -791,25 +500,146 @@ index 0000000000..835d8c60c8
 +	b/sub/f
 +	$(printf "pad/%02d\n" $(test_seq 1 20))
 +	EOF
-+	git ls-files -- $PAD b ":!b/d" >actual &&
++	git diff-tree --root -r --name-only --no-commit-id HEAD~1 -- $PAD b ":!b/d" >actual &&
 +	test_cmp expect actual
 +'
 +
-+test_expect_success 'ls-files handles many duplicate pathspecs' '
-+	dups=$(printf "b/c %.0s" $(test_seq 1 40)) &&
-+	echo b/c >expect &&
-+	git ls-files -- $dups >actual &&
++test_expect_success 'log handles indexed literal pathspecs for gitlinks and deep paths' '
++	git log --format=%s -- $PAD submod >actual &&
++	test_write_lines submod init >expect &&
++	test_cmp expect actual &&
++
++	git log --format=%s -- $PAD "$deep_file" >actual &&
++	test_write_lines init >expect &&
 +	test_cmp expect actual
 +'
 +
-+test_expect_success 'rm --cached -r -n works with indexed literal pathspecs' '
-+	git rm --cached -r -n -- $PAD b b/ foo/bar >actual &&
-+	test_grep "rm .b/c." actual &&
-+	test_grep "rm .foo/bar." actual &&
-+	test_grep "rm .pad/01." actual
-+'
+ test_done
+diff --git a/tree-walk.c b/tree-walk.c
+index 39856a8270..46a66f127a 100644
+--- a/tree-walk.c
++++ b/tree-walk.c
+@@ -1015,6 +1015,109 @@ static int match_wildcard_base(const struct pathspec_item *item,
+ 	return entry_interesting;
+ }
+ 
++static enum interesting do_match_literal(const struct name_entry *entry,
++					 size_t pathlen,
++					 const struct strbuf *base,
++					 const struct pathspec *ps)
++{
++	const struct pathspec_literal_index *idx = ps->literal_index;
++	const char *base_str = base->buf;
++	size_t baselen = base->len;
++	uint32_t raw_hash = PATHSPEC_FNV_OFFSET;
++	uint32_t base_raw_hash = PATHSPEC_FNV_OFFSET;
++	size_t full_len, pos;
++	int is_dir = S_ISDIR(entry->mode);
++	int is_gitlink = S_ISGITLINK(entry->mode);
 +
-+test_done
++	if (idx->has_empty_no_slash)
++		return all_entries_interesting;
++
++	if (idx->has_empty_with_slash) {
++		if (baselen > 0 && base_str[0] == '/')
++			return all_entries_interesting;
++		if (!baselen && pathlen > 0 && entry->path[0] == '/')
++			return entry_interesting;
++	}
++
++	/* Hash base once, checking each directory boundary for exact match. */
++	for (pos = 0; pos < baselen; pos++) {
++		unsigned char c = (unsigned char)base_str[pos];
++
++		if (c == '/' && pos > 0 &&
++		    pathspec_literal_len_possible((uint32_t)pos,
++						  idx->min_key_len,
++						  idx->max_key_len,
++						  idx->key_len_mask)) {
++			uint32_t h = pathspec_literal_hash_finalize(raw_hash);
++			if (pathspec_literal_find(idx->exact, idx->exact_mask,
++						  ps->items, h,
++						  base_str, (uint32_t)pos))
++				return all_entries_interesting;
++		}
++		if (pos == baselen - 1)
++			base_raw_hash = raw_hash;
++		raw_hash = pathspec_hash_step(raw_hash, c);
++	}
++
++	/*
++	 * If base itself is not an ancestor of any pathspec (and matched no
++	 * exact directory prefix above), nothing in this directory can match.
++	 */
++	if (baselen > 0) {
++		uint32_t base_key_len = (uint32_t)(baselen - 1);
++		uint32_t base_hash;
++
++		if (!idx->ancestors ||
++		    !pathspec_literal_len_possible(base_key_len,
++						   idx->min_ancestor_len,
++						   idx->max_ancestor_len,
++						   idx->ancestor_len_mask))
++			return all_entries_not_interesting;
++		base_hash = pathspec_literal_hash_finalize(base_raw_hash);
++		if (!pathspec_literal_find(idx->ancestors, idx->ancestor_mask,
++					   ps->items, base_hash,
++					   base_str, base_key_len))
++			return all_entries_not_interesting;
++	}
++
++	full_len = baselen + pathlen;
++	if (full_len > 0 && full_len <= UINT32_MAX) {
++		uint32_t full_hash = pathspec_literal_hash_finalize(
++			pathspec_hash_buf(raw_hash, entry->path, pathlen));
++		uint32_t key_len = (uint32_t)full_len;
++
++		if (pathspec_literal_len_possible(key_len,
++						  idx->min_key_len,
++						  idx->max_key_len,
++						  idx->key_len_mask)) {
++			const struct pathspec_literal_entry *e =
++				pathspec_literal_find_pair(idx->exact,
++							   idx->exact_mask,
++							   ps->items, full_hash,
++							   base_str, baselen,
++							   entry->path, pathlen);
++			if (e && ((e->flags & PATHSPEC_LITERAL_EXACT_NO_SLASH) ||
++				  ((is_dir || is_gitlink) &&
++				   (e->flags & PATHSPEC_LITERAL_EXACT_WITH_SLASH))))
++				return entry_interesting;
++		}
++
++		if (is_dir && idx->ancestors &&
++		    pathspec_literal_len_possible(key_len,
++						  idx->min_ancestor_len,
++						  idx->max_ancestor_len,
++						  idx->ancestor_len_mask) &&
++		    pathspec_literal_find_pair(idx->ancestors,
++					       idx->ancestor_mask,
++					       ps->items, full_hash,
++					       base_str, baselen,
++					       entry->path, pathlen))
++			return entry_interesting;
++	}
++
++	return entry_not_interesting;
++}
++
+ /*
+  * Is a tree entry interesting given the pathspec we have?
+  *
+@@ -1055,6 +1158,10 @@ static enum interesting do_match(struct index_state *istate,
+ 
+ 	pathlen = tree_entry_len(entry);
+ 
++	if (ps->literal_index && !exclude &&
++	    pathspec_ensure_literal_ancestors(ps))
++		return do_match_literal(entry, pathlen, base, ps);
++
+ 	for (i = ps->nr - 1; i >= 0; i--) {
+ 		const struct pathspec_item *item = ps->items+i;
+ 		const char *match = item->match;
 -- 
 gitgitgadget
 
