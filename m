@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798629561;
-	b=glDqaBLfZ68oQyn547899XSXS+wQLEx/GXIedOmIZq2afONCwoaILhiCKZ+uLyEfwtxc
-	 bQEs1/H+F0Tyly/whgNFhuEc30BFralEEoOvb/gZg3k7dp8cVRLtBhJGqruZ8oU97ZK9q
-	 qTRnoe/s5GOCoy9gJ6dsUpW3jqJamScY/1+GinPGSeWtYCxP7hdRkp6zbXg1vDMmH0fla
-	 81xW4O2pbTzQTDDkQbY2DLV4CHFKTix+DoxoDnEYakhN0icQAei3Vk78xwOND5fC3JEX0
-	 7XlrsisS7yn40akBLWYNeWey+pfk02PICr0PLVX+jF3ye2WKxPl8hhdJIBtIEMyDc9w==
+	t=1798640182;
+	b=rSpVOe6b8gRdKsgykWwBGSaortPlBFMZNZR3WBVEa+JEuc1V1OkZOUXEn2gtS9fTE8eE
+	 Wx5ZNIynyKWj/djcLsu6qhrzvaAqfeteiluYDRwuDTsiEFBJlplp5waASaNl2RvEts62V
+	 K8tO9DY4q5uuZdpe9nCg7/sCRUTm2Ye76AM94d7nJ+oF33YBgyz5tSv5fcQyuBj32AcCt
+	 TDCem22IaRBo++jL04Fg6ENoPqy/DWg3jEC7q9ltcPZvlsJ15mEZe0zn265vu3WHtR5Q2
+	 dRk2nBdgSifl/IfcAwZVbz52u71L00wClnEYAlIMBMyKnZ8nXDgx9Xyan7CzUVQ2f9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798629561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:In-Reply-To:
-	 References:From:Date:Subject:Fcc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=emNjebpSb2qP5S7l2PNIUiliKgu4ejjskQ8d3a716JY=;
-	b=ogSCnRAfuH26Z5d7qARBQkYyGngPAX451oufvzG8FV4+LUiqsJtWb82LHI6OWOrWaGXL
-	 uSKxooFcccUoPhso8fol+9kdxLKNARyHppx3/AEy2ENeXtrlwrsjLAsN/1dL31Maz2X//
-	 HEsiYeGwVgW8RUhdzCJap5uK2wW/kf79mX9GRESPi9eUyIJWpORosGdzyVqQAmllBtOwO
-	 8FY/nj+VEDkLF8ugrZzJgxFfN4YG3E8KzW6bdHih0VRDPS+dqEKxwH8wTRc2IEETO2U8U
-	 Az+zK+UvnvW3ODPr5dIXYa61wRARmyc1XscbsU/H7Y09G2cEwjH5gMW6qGWikoM/u7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer;
+	bh=PQiZo8BgWjopf/XBwJ//KdpWfjAwmlKzAjZfT56iXiQ=;
+	b=U9JXF7tTwind1LF2vsYj1L2cbX7dYQkgxtkkvwj4pWBn6vCt073DQkCMUXvEZI4XjPVt
+	 yciXqbWy3e4HdwmMIaDgxNjYB3dBjdgqpgbc0aId+Zh6eSky8DsS6lIisC5W5ZPqQcfc+
+	 eRjpLFm/6j5H4dD6fB9K2fm8m2Z1SRy05qHF25yXI1+xYXcJrzS1sVeY0aCx50cdqdjbx
+	 N42VgUum2Qf/iXDscyvbm7A8hTF+Y7lmnvKwRyQe/dg5HQV2vH38J0RQcFRdpvl8qRugv
+	 tKg4eZ2JRwB2UQ8KhftHvJlkzhKdbpxUSs/HjoG61msEPgNnN/5fCASZhcEEytTwniA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mb4XnlEe;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OEbrFOX;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96678606A68B
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 11:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96678606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ED1606A69C
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 14:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89ED1606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mb4XnlEe
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2382bf051so3676964b3a.3
-        for <git@vger.kernel.org>; Wed, 30 Dec 2026 03:19:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OEbrFOX
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b90daf44d5so68377257b3.2
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 06:16:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798629560; x=1799234360; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=emNjebpSb2qP5S7l2PNIUiliKgu4ejjskQ8d3a716JY=;
-        b=Mb4XnlEeySTncMaH1ojUQg82WTWIgSWCO3l6zaRApF3/wiZsPzFfzHT/qq9sfgx7mj
-         OItld/3CRN47wl2plibJn+cDpdMb+zSSmCXvdfCQGt9a2VLHDo6gklGg8Wyc5rSPsvve
-         Bfz+Uct/zixczEyu5gbQZjVFO769ZnddVgdqsj1Nhhf9Gzw0YyS/0HfACVvbUuu6mnsY
-         8a3lZmJ+tHlFnCSxNTONlQrTgBt+Zsf3MVofWYG6rwVatWuMPotQBEZTcGL+MlgRKlWX
-         u3rQPwV50ZDe8H12scE0WHlfuHTjXLJFyZkjOXhDrNDJHa9LIa8dL1/pGCTlpO6GZ+9a
-         efIw==
+        d=gmail.com; s=20260707; t=1798640181; x=1799244981; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PQiZo8BgWjopf/XBwJ//KdpWfjAwmlKzAjZfT56iXiQ=;
+        b=0OEbrFOXCWn46rKXfp5LWe55FGwWb5bhobu5cfBQlsdOlvcPFD8FTQWEYHuzgHG5TB
+         vEf6nT95wXRCbIDeH1HeVS02BxsUimZtyGUjXP+PFG39u5Easf9pNZdeJsZnjTvDdjH9
+         lfUqDDRoa6P8fx6atwa+mQvQdeOgtwBgVii7Wx2cOAcjsjM2VLtl4U13DHeP7JarSgmy
+         6EQwY41O2nKSVswp0Q5EeNAVq0wPjx6WvNRc51pZ31Sj9uk4Fkw+pHRL5cT8qUieFsmB
+         nVOu+OnIXwQDEGuzxHJ6fnzYuyLgPG21g+DJ95Pmhoe395iYU9Z9YWOW6pl8TMeytA+o
+         vF+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798629560; x=1799234360;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:references:in-reply-to:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798640181; x=1799244981;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=emNjebpSb2qP5S7l2PNIUiliKgu4ejjskQ8d3a716JY=;
-        b=DzF9EnHR/WMwt+sIJEh2pVbxvdLfEPC9RivW/PU6aVQuzYUTH58coP0w9L9vbSHMno
-         YJCvhEB2kpR5gxAgIgFxEik5sjGJLdM4syFCUy5Pih09QBZcekVb/RdYbl5w3JtgSOhd
-         WlNJJzg6CyvEvTe9aaNZiYBh4mssJrSZTjhbSTQr5hrIM5cwI9jWqLEqW+nEvGrFxc9B
-         WZdLTPrVQ/uHGtA19yS8qbx4aUX6jG7ly2FtiVsVSgKwjYA+2gzseP9ZRuW/nBlvzufD
-         a/RScoMvrmqnqiVBOskT4RuML6FN1w6VR2ddnPvqOHzZP0k4VOvtF98gi8+dQRnSt7sr
-         m7ig==
-X-Gm-Message-State: AB4q+uHeQuuqwf9C0B2+75yJRVM4UVzcQ6YMI7B4fml/8qcu/53Z/hd0
-	JjUPSwzQYsI/TeTmQ8Im2F8XnEVsEp+64izguLt0HuzZFoM9akdCLwjL+NNd8w==
-X-Gm-Gg: AZFdTZf/pj5SRBoHLIkHwmx7l1grLAFShHHb6f9oRfiHVUaWEPmEAZKSv40Ray1aBCC
-	RACagjOUhELDgfyxIvUlj+JbusvfAU4837v7fhqra6Lyj69TGqzBIQLmz0oMMNre0rtjq/2B9X3
-	w7NX6QFIpgYo+4j2IB7GXejB9paSWYBpuZnjFqZG/oEvsoq7gKrxJ7+zESTg/d/suX2LnZR3gRz
-	zWRFMDiar3H3WE6VNevx4ddFfge9aUuwFin5NrkewR3Py8UelgQr78wpZW37fTdC0is13RoDHNC
-	ec6EQ0ov2EliWmzLBzSCnSv/OqArCjg+MwdMPtQSee+soDtXTenGSRBed+jX1bRmw3soIZWB/M8
-	Ojg+bLM6YZ1Yxwbgh5zMMh1U8g4zox9Wm51myk4xeCw1FaEsTlEqTkatCOfBbvX58VzKmftlsBi
-	4WHA0tphxCTNRASd0yH86Ygd7wRBbzrpmrwyzT15EB7GEPHB8INwJb/yMhgulrlc3VPOB+3C+N0
-	Yn44zwlTlCceQLGI65LKzOI7mQ3L3qxGMC6htQi30FAcl81X0UMyK47V+n+EwYSoLVKJm/Uz054
-	+r4u1QSY52L9Pxe+7hKQJXRREs2cFLnb+qPADoF07coDTUqRBiXJFw==
-X-Received: by 2002:a17:90b:3144:b0:3bb:7591:4a9a with SMTP id 98e67ed59e1d1-3bbbb7bf3a4mr20330867a91.33.1798629559845;
-        Wed, 30 Dec 2026 03:19:19 -0800 (PST)
-Received: from [127.0.0.1] ([20.57.180.167])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm24943137b3a.26.2026.12.30.03.19.18
+        bh=PQiZo8BgWjopf/XBwJ//KdpWfjAwmlKzAjZfT56iXiQ=;
+        b=dAHwgFfwg7Jm79STSRIjCJ8t3m0RkU0Lu8gQZTldLYVAKpBUovPXOHbIU3WJKEdZ85
+         LfBDWszGJNCJJJvF5CEjAVaa0c00J9kIML5ngdQUPeD6zJDKq2/7Qqs35N9AMbdSoVaO
+         LA4/Ee6KzDK8MFl3drPl3ElVaUONz0IwYOnPadkuUmXKXB8H/4TvelhX5W+jr5jVYtpv
+         I6DGT1OdBjOYXDw7GnBTNf+2HqDlAwXYouhQKQ9NpeToE4ntF+kU7fxFwzwcWDgc52Ao
+         aLti2+hZxdiQZZnA5Avfn8Gyon5V9JCwpKUj1lRFBypj94M3WyuEWi+ZpUDCkhEJV0+w
+         4C+Q==
+X-Gm-Message-State: AB4q+uFMMM6oZPmOL1tGfbVzfJyF6V8d4mEqsWHkHZVDJvQR9ID2FsJL
+	Jr5/AQmSRRk1AcyowlbsWaKde1V9B2IF/wceS2cb1G10CaNA57NTP12j
+X-Gm-Gg: AZFdTZc6GuddPZZk5Oh7vz9iNvktBZbIfoGwLVWZ+xTufTJVpXJzDHhgFWLDUEyQX+7
+	C4Pq9IKmrrE3EYTEtt1altUVLheUrhN+g3Hq/Fj2AnP0DR3V8W/Shm94kpqySkQuekEwPsUe8Qk
+	XjZDKvxhGrnadAC6Gkd6DwjZK7g1Jyq4Ydk/ZB9l38d/vL0nZmQEjJfKP9TInSwCjW3CB8fHHmh
+	JLG4KjV9DJI6V/Gbu+MEptG+ru0Kk5nAYY4gk0HwWh7NtTah0FGBBJkACUqCAdwa8YrviFnirdC
+	w05TItoo81WNUkyAuR24HNBP/N4345mRqWfXN4pqr31CR5bm5HbDu198xxNogTIhJ3HaF7TeKmA
+	GG/gW93+LtZRU8rt9y8fdIuxAjZGDBj+A8ur1ucurmOA/E5odGNGYoJ1MRHysGI2UySBzdt3qHQ
+	amXtBEGWM54u82mvg1Zd1SsYydNgOceouErncT8qhs5merFKodXGbRTGw0nLaKa8LqVlv5jUtGD
+	C1wn7osAHoMm+6RlLQv1ooTyEHtWEkozGz2VaKsK16YSHxGbkmFlpzicYjwdZjylP5GL4A26J92
+	Zs9cfjcYk1voyP946eco/SrwXdqvofn2G5X56LEFA/5mQEtz/0u8+wXyq0YYxx3mHhSPDk6NbmM
+	t15WDXL2kiimYKuDeLk5/F3Vtd5tacwQcfzGCjoTIEXHaJsujuuBE/TOoCTMeX29SVVXS5lQUFM
+	P0pYUoDdkVHpl3X0N0TCoAjLs=
+X-Received: by 2002:a05:690c:d91:b0:8b9:45d8:e09a with SMTP id 00721157ae682-8b945d8ec61mr48602017b3.7.1798640181406;
+        Wed, 30 Dec 2026 06:16:21 -0800 (PST)
+Received: from smtpclient.apple ([2605:a601:9d46:600:557e:f1b0:792d:ae0d])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b950888190sm64783067b3.10.2026.12.30.06.16.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:19:19 -0800 (PST)
-Message-Id: <62b8d8fc4eefaa1f29dd0f7f4998ea95da9e439a.1798629555.git.gitgitgadget@gmail.com>
-In-Reply-To: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
-References: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
-From: "Silvio Ney via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Wed, 30 Dec 2026 11:19:15 +0000
-Subject: [PATCH 3/3] ls-tree, ls-files: reuse literal pathspec index
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Wed, 30 Dec 2026 06:16:20 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Ben Knoble <ben.knoble@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -95,167 +91,77 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: Silvio Ney <sneycampos@gmail.com>,
-    Silvio Ney <sneycampos@gmail.com>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 0/3] pathspec: index literal pathspecs for dir, tree-walk, ls-tree, and ls-files
+Date: Wed, 30 Dec 2026 09:16:09 -0500
+Message-Id: <AAA9778E-0D22-46C9-8F37-5E912909AB44@gmail.com>
+References: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
+Cc: git@vger.kernel.org, Silvio Ney <sneycampos@gmail.com>
+In-Reply-To: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
+To: Silvio Ney via GitGitGadget <gitgitgadget@gmail.com>
+X-Mailer: iPhone Mail (23H131)
 
-From: Silvio Ney <sneycampos@gmail.com>
 
-ls-tree clears has_wildcard after parse_pathspec(), so pathspecs
-containing metacharacters missed index construction, and
-show_recursive() still scanned ps->items linearly for every tree entry.
-Call pathspec_build_literal_index() after clearing has_wildcard and
-resolve show_recursive() in O(1) via the ancestor and exact tables
-(checking EXACT_WITH_SLASH to match the existing speclen > len rule).
+> Le 30 d=C3=A9c. 2026 =C3=A0 06:19, Silvio Ney via GitGitGadget <gitgitgadg=
+et@gmail.com> a =C3=A9crit :
+>=20
+> =EF=BB=BFWhen given many literal pathspecs, matching paths against ps->ite=
+ms scales
+> linearly with ps->nr in both dir.c and tree-walk.c, and in ls-tree's
+> show_recursive().
+>=20
+> This series adds a flat open-addressing hash index for literal pathspecs (=
+>=3D
+> 16 items, no wildcards, magic within FROMTOP/LITERAL/GLOB, no trailing
+> "//"), a lazy thread-safe ancestor directory table for
+> tree_entry_interesting(), and wires ls-tree and ls-files -m/-d to reuse it=
+.
 
-In ls-files -m/-d, allow the pre-lstat match_pathspec() filter when
-pathspec.literal_index is present instead of only when pathspec.nr == 1.
+In 2/3 you wrote the trailing // can=E2=80=99t be normalized; I didn=E2=80=99=
+t totally
+follow that restriction? I reread the pathspec glossary entry and
+couldn=E2=80=99t figure out what a trailing double-slash had to do with anyt=
+hing :/
 
-Signed-off-by: Silvio Ney <sneycampos@gmail.com>
----
- builtin/ls-files.c                |  8 +++---
- builtin/ls-tree.c                 | 45 ++++++++++++++++++++++++++++++
- t/t6138-pathspec-literal-index.sh | 46 +++++++++++++++++++++++++++++++
- 3 files changed, 95 insertions(+), 4 deletions(-)
+>=20
+> Benchmarks on a 50k-file repo (plus a 10k-file depth-8 / 200-commit repo f=
+or
+> the last two rows), median of 3 runs on macOS arm64, NO_RUST=3D1:
+>=20
+> ls-files 10k files : 1622.8ms -> 13.6ms ls-files 10k miss : 794.8ms ->
+> 12.6ms ls-files -m 5k : 807.2ms -> 14.1ms ls-files 2k dirs : 345.2ms ->
+> 11.4ms diff-tree 10k files : 88.5ms -> 17.7ms ls-tree 10k files : 830.8ms -=
+>
+> 12.1ms ls-tree 2k dirs : 22.3ms -> 7.5ms log 200c 10k deep : 195.3ms ->
+> 14.5ms ls-tree 10k deep : 656.5ms -> 15.3ms
 
-diff --git a/builtin/ls-files.c b/builtin/ls-files.c
-index 1ef77b59d1..b057b6d4e3 100644
---- a/builtin/ls-files.c
-+++ b/builtin/ls-files.c
-@@ -454,11 +454,11 @@ static void show_files(struct repository *repo, struct dir_struct *dir)
- 		if (ce_skip_worktree(ce))
- 			continue;
- 		/*
--		 * match_pathspec() is linear in pathspec.nr, so prefilter only
--		 * the single-pathspec case. Only entries shown by show_ce()
--		 * satisfy --error-unmatch.
-+		 * match_pathspec() is linear in pathspec.nr without an index,
-+		 * so prefilter only the single-pathspec or literal-indexed
-+		 * cases. Only entries shown by show_ce() satisfy --error-unmatch.
- 		 */
--		if (pathspec.nr == 1 &&
-+		if ((pathspec.nr == 1 || pathspec.literal_index) &&
- 		    !match_pathspec(repo->index, &pathspec, fullname.buf,
- 				    fullname.len, max_prefix_len, NULL,
- 				    S_ISDIR(ce->ce_mode) ||
-diff --git a/builtin/ls-tree.c b/builtin/ls-tree.c
-index d25bbffcdd..157d95013f 100644
---- a/builtin/ls-tree.c
-+++ b/builtin/ls-tree.c
-@@ -69,6 +69,50 @@ static int show_recursive(struct ls_tree_options *options, const char *base,
- 	if (!options->pathspec.nr)
- 		return 0;
- 
-+	if (options->pathspec.literal_index &&
-+	    pathspec_ensure_literal_ancestors(&options->pathspec)) {
-+		const struct pathspec_literal_index *idx =
-+			options->pathspec.literal_index;
-+		size_t len = strlen(pathname);
-+		size_t total = baselen + len;
-+		uint32_t raw_hash, final_hash, key_len;
-+
-+		if (!total || total > UINT32_MAX)
-+			return 0;
-+		key_len = (uint32_t)total;
-+		raw_hash = pathspec_hash_buf(PATHSPEC_FNV_OFFSET, base, baselen);
-+		raw_hash = pathspec_hash_buf(raw_hash, pathname, len);
-+		final_hash = pathspec_literal_hash_finalize(raw_hash);
-+
-+		if (idx->ancestors &&
-+		    pathspec_literal_len_possible(key_len,
-+						  idx->min_ancestor_len,
-+						  idx->max_ancestor_len,
-+						  idx->ancestor_len_mask) &&
-+		    pathspec_literal_find_pair(idx->ancestors,
-+					       idx->ancestor_mask,
-+					       options->pathspec.items,
-+					       final_hash,
-+					       base, baselen, pathname, len))
-+			return 1;
-+
-+		if (pathspec_literal_len_possible(key_len,
-+						  idx->min_key_len,
-+						  idx->max_key_len,
-+						  idx->key_len_mask)) {
-+			const struct pathspec_literal_entry *e =
-+				pathspec_literal_find_pair(idx->exact,
-+							   idx->exact_mask,
-+							   options->pathspec.items,
-+							   final_hash,
-+							   base, baselen,
-+							   pathname, len);
-+			if (e && (e->flags & PATHSPEC_LITERAL_EXACT_WITH_SLASH))
-+				return 1;
-+		}
-+		return 0;
-+	}
-+
- 	for (i = 0; i < options->pathspec.nr; i++) {
- 		const char *spec = options->pathspec.items[i].match;
- 		size_t len, speclen;
-@@ -427,6 +471,7 @@ int cmd_ls_tree(int argc,
- 	for (i = 0; i < options.pathspec.nr; i++)
- 		options.pathspec.items[i].nowildcard_len = options.pathspec.items[i].len;
- 	options.pathspec.has_wildcard = 0;
-+	pathspec_build_literal_index(&options.pathspec);
- 	tree = repo_parse_tree_indirect(the_repository, &oid);
- 	if (!tree)
- 		die("not a tree object");
-diff --git a/t/t6138-pathspec-literal-index.sh b/t/t6138-pathspec-literal-index.sh
-index ac5d12baba..5d8d96eea4 100755
---- a/t/t6138-pathspec-literal-index.sh
-+++ b/t/t6138-pathspec-literal-index.sh
-@@ -182,4 +182,50 @@ test_expect_success 'log handles indexed literal pathspecs for gitlinks and deep
- 	test_cmp expect actual
- '
- 
-+test_expect_success 'ls-tree show_recursive handles trailing slash and literal brackets' '
-+	mkdir -p "dir/[a]" &&
-+	touch "dir/[a]/file.txt" &&
-+	git add "dir/[a]/file.txt" &&
-+	git commit -q -m brackets &&
-+
-+	git ls-tree -r --name-only HEAD -- $PAD "dir/[a]/file.txt" >actual &&
-+	test_grep "^dir/\[a\]/file.txt$" actual &&
-+	test_grep ! "^dir/a/file.txt$" actual &&
-+
-+	cat >expect <<-EOF &&
-+	b/c
-+	b/d
-+	b/sub/e
-+	b/sub/f
-+	foo
-+	$(printf "pad/%02d\n" $(test_seq 1 20))
-+	EOF
-+	git ls-tree --name-only HEAD -- $PAD b b/sub/ foo >actual &&
-+	test_cmp expect actual &&
-+
-+	cat >expect <<-EOF &&
-+	b
-+	b/c
-+	b/d
-+	b/sub
-+	b/sub/e
-+	b/sub/f
-+	foo
-+	foo/bar
-+	pad
-+	$(printf "pad/%02d\n" $(test_seq 1 20))
-+	EOF
-+	git ls-tree -t --name-only HEAD -- $PAD b b/sub/ foo/bar >actual &&
-+	test_cmp expect actual
-+'
-+
-+test_expect_success 'ls-files -m filters correctly with indexed literal pathspecs' '
-+	echo changed >foo/bar &&
-+	echo changed >a &&
-+	echo foo/bar >expect &&
-+	git ls-files -m -- $PAD foo/bar >actual &&
-+	test_cmp expect actual &&
-+	git checkout -- foo/bar a
-+'
-+
- test_done
--- 
-gitgitgadget
+Nice speedups, but=E2=80=A6
+
+> Verified with DEVELOPER=3D1, NO_PTHREADS=3D1 (pathspec.o), the new
+> t6138-pathspec-literal-index.sh (15 tests), and t3004, t3100, t3101, t3103=
+,
+> t3600, t6130-t6137.
+>=20
+> Silvio Ney (3):
+>  pathspec: index literal pathspecs in a flat hash table
+>  tree-walk: use a lazy ancestor index for literal pathspecs
+>  ls-tree, ls-files: reuse literal pathspec index
+>=20
+> builtin/ls-files.c                |   8 +-
+> builtin/ls-tree.c                 |  45 ++++
+> dir.c                             | 207 +++++++++++++++++
+> pathspec.c                        | 373 ++++++++++++++++++++++++++++++
+> pathspec.h                        | 123 ++++++++++
+> t/meson.build                     |   1 +
+> t/t6138-pathspec-literal-index.sh | 231 ++++++++++++++++++
+> tree-walk.c                       | 107 +++++++++
+> 8 files changed, 1091 insertions(+), 4 deletions(-)
+> create mode 100755 t/t6138-pathspec-literal-index.sh
+
+800 lines of non-test code for this special case? Did you have
+real-world workflows in mind that trip over this, or is it fairly synthetic?=
+
+
+I=E2=80=99m wondering if it=E2=80=99s worth the maintenance cost if very few=
+
+invocations pass so many pathspecs.=20=
