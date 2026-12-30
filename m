@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658240;
-	b=xudKfQW1OLRkEXZNcZ/apYby0gjthLEmq/EqvWAeGOF2/0gcno2apUI2/LwV3wJrzRRF
-	 sWaOpJUB6t3M1SnhVRX29CFifGNT0Ysd9FpO6TZ4By7ltH9TEtrz6vv6tM6XOym5I/sDW
-	 xaDzkOanro1X1QW0wRBRo7qDpslmtp2gFxIux8J9fX9WQAioJwjbyLExZvcoRvKCeNhoP
-	 0oLVSu2bYxvUTklbmNnUYE+mawC/vI+fQwGj1cn5cIIWSl0QqQ5UHxAmvjyvKxLtJg6mm
-	 K8E1cA+u7Ej3+MOmgoqqybMihWVKjt1NXK3WjLEXcdKoS0cC88L6DaSdk12vGqd1GiQ==
+	t=1798664138;
+	b=4igia8h5qA+NISy5LieWiCMA6Kx/YwVWSG3vJiGtrd+2x3/S3jRup1fSzGymzhqzJwnu
+	 HwV6ziETgfGlgZk0W33dPQny+jqI4C9Yov1T7K2KMJQVyXoLxz4Xlws4hegXUQNlx4z+u
+	 PQiWTvxDFO5tyrEpaahg2ykjPT2/X4Toy2t/cITfjxnxTHfJ4wAX/cz1XnWERXbw6cZKY
+	 db8M4US/Cpj9leVktVxHnmjafN8ASHXsg2Hq938CAtpAmSrkDxwEUP0lC7by0r2QMElFZ
+	 5a8O3FlwWCMwhNka2YZ5VKNbZiUTwuBFAcXKl5n78V/ILl+oVCrrF+u9GdfbapWhPzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658240;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pECsfJeggB9xlGNT+h6CCiTqo2c+Dpn957xwscW7VW8=;
-	b=5U6HBpq6yK2fMEFlt/1CT5hx0W7ezwwkfXs5ZyOFcFb7VZ348GProTEdMTNDZZnqPOHj
-	 ci6GuaCNsco6jjFev6EaxABpB+AKrw27j68IZTSaZZsX1YiEJnQfnoYO/EBI0Dqggir2t
-	 /82MJt2GgY3F9p4nEUagfYkFXEk/uxNDKWHtgGERp4TtCeBmmG0Gf58BVAVP6e9VLrZ78
-	 74oG9w1V1fxyPMrk/ZaEliAoBX+fl5UpMzg2PKxehH2VMw2EGdDfjtnBgYn9Se3T/oFYd
-	 ahBtNP/K+YU3FXrtS9ZaJ59QRw/Zqn6e3wuAZAEKBkTus6O/frQeZttD9Qgovzw4WxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gKUdEmnPkxBnLsoSMQAmcriBFUHrIKnGTzTSnbkcxMo=;
+	b=hJbxckZOHMKVHOAjbyqA3w8U54xeVz0mV5cJWo+9WHH8o6djEPhPKDlMUqZFuUUaSNsc
+	 bH0Q7+UIWomzgBa/G8I9+aO/mri3uwNlSVohBT9PCJ4Jt44HM1FVIwWZFYNnk9SWX9SG+
+	 6V1/3F99dOdT1Lbp9s7/fI2VFd88NvXdP/VHlVXLRRRhv0e1BGb4Ah0cr2aA7aIATw0Na
+	 epC98B/TbNukxvZqBCZuYYmOj3Wk960EA6t+UBlXXpgVTfGj19UNQdgK9HhahmELyDg1l
+	 1gXO3pTL6TxzlRGgp/lzfWcZMu6+UhxJmjQPs2vtA1VeSKf31At0JkKNm/bpzX1vB8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcyBF0sI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bFNxup9;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FD2606A31F
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 19:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACC1606A31F
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 20:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACC1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcyBF0sI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFB91F000DA;
-	Wed, 30 Dec 2026 19:17:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658240;
-	bh=pECsfJeggB9xlGNT+h6CCiTqo2c+Dpn957xwscW7VW8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VcyBF0sI1mxgT8kSGIdufWO1bpK1LSMAlMrO+PJbeOzeuHDuVKo+kw+jekYHj22Am
-	 vvqno9NVKqGyAU9SMoC7zdKgaF2SsEHvWnRerCfnLR5Ep1H5KSW6o+w4ODwPHZ6VdK
-	 hSNtA8SkLC+kbS3pXUmMLXy9Crha7VIR3jnvzbJArxgV944DqG7qM09SYfJUouVsBk
-	 qJ7xSZhkwkndOpEmciOf31XAd1ce/HY+AnT07g4Q/iQnjiWATi7hyD40zya2o/sUdv
-	 3yHWh3BCLxGGeZ9VmAY4GN5qRVwX6DAwccI+m9Pm2EDm6c3F5AOm90WgTXdnuh/Gy7
-	 cgBQyfRWBnucA==
-Date: Wed, 30 Dec 2026 20:17:17 +0100
-From: Alejandro Colomar <alx+git@kernel.org>
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: git-rebase(1) with <upstream> different from <newbase>, and not
- ancestor of <breanch>
-Message-ID: <azVWVYGTwIPJt-Ik@devuan>
-References: <azJknePGPM0Bpn3s@devuan>
- <azRWXZFOhpATedKu@devuan>
- <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
- <azU-ps32-Jxwd8ks@devuan>
- <CALnO6CB4QZnM36t4xWwA+DcTg2a_ELd31k1c7Ds=uRveoxDkug@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bFNxup9
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ca0025c1so1171110466b.0
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 12:55:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798664136; x=1799268936; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gKUdEmnPkxBnLsoSMQAmcriBFUHrIKnGTzTSnbkcxMo=;
+        b=0bFNxup9XQSlab+uH05JmibOx9bRKR2luWxrEXDmk42w3dSOCDEDtJNLnW2EbzK3nR
+         LflmA9GH1P1rso0e5F8RJBSMyoy88ctS1X7JehulW0Bzctcr1ibjHpE75qCa34JZ+Q7Y
+         djS4JuUNMAxop11p/zYwCh8phzbUHIr+2I6xTM8hVpLPeasDwuwm5trgA4ooqwnaCBdQ
+         O+jX9W3yIdBxahf1KchlIUO4iGh2PQvOWo7qnNPCrPPPb+nvCxNKx7m7tAecEQ/nsmqx
+         ycetnIZNwxkp80vB+etxE4EvPBhgQDN40XmLBKjKyrv9Oqh7ajid3rMLoEDYWwb6yptn
+         aCBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798664136; x=1799268936;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gKUdEmnPkxBnLsoSMQAmcriBFUHrIKnGTzTSnbkcxMo=;
+        b=h1QE8XN4gDbrCf7NIvjSw0xWWgd6FmqfbIa1xzhzaRNLFdF9GZpTSaxEs0G5yGMmnH
+         7nDmYTzt7wdZNpBPt35lddlJDB9L59XE7C6yZhG7osbnB8zI2Fv4qyirOsYgG0hOvViE
+         AtU6xH/0MwrGwqweG30pwMO816VBk/KQCOpqiIwLCtXRDHH+/hClCVnp7QUnXb/5miXr
+         x4Kj3cxsuL/DgokSBoIg7xTb9KHVnv/V5va539mBBR9XRUH7RwcHka5+NEu1jsr0eNWr
+         Ps7veIBvnX6GDB+1mw10K4GxDxIxuzwTPRAccaf4o473KwrbeN2fSbz3EqbQEE++vfPd
+         t+HQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaU2HTd7Ljc04vICD6jjSg+Omi1XpAwDZ4wyAUEKUpTTr41xNcxnAwr2seQleqt4PRIuM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBpWp3PxgaaDjHp1OOTecyToJ4y6tPyegs4fZ1WgvGSjw9L7W0
+	eqR3K9ye/qmIXKEmC5dRki896Wp5uw3msbg9SL43uDTlQ6XAL4hNTXWC
+X-Gm-Gg: AZFdTZcOXmgL6SCPH1kYpXZFZrQiwhGoCqz6EdYdFXp6ueuhfXiNZvH6CJ0t1gAeKFq
+	w7kdX8X2SDy8RALZ3gzCoNt0kWpJf33DinfrFZWcLid0dGUI6v+YpTWFzNk1kZxOOBZwL+GhLL3
+	/7Oujo8mo0gt45FCxwNsKp3BfYatqce290WuHY8JVP6qH3dC0qNCzJLP0DR9EUHYqNRa1lfbhLj
+	eFch1x/U5Lf/1VMPKT7IZ5jfVeKzE9+waaawKUFagH7lF9I+IIsuPO7owlVNjkE8LG8q4K6faDr
+	FJW2eqhlJTSdnpRBY/pHgetEnYAp+MtEb8kxjmdfmcFFK4Oi9Ph79zEjpjlYA6pRKVW9H9hChPS
+	eXWNptwu7vZRyea7aYSP/tjDr6POLmCXTDn9LyNn3vj2dOE3ISwNLsnXZyems4PGGKEVBL/GJD5
+	+79edPjzswBZweGZV+43ruUg7+r00UFra0fOorF9TdMYQ96c/rysBwAbog48TraZvXUkIJ5W/Tt
+	yU1JXdwr+XEiAozoIULpVldG5YN7NQ5t1Csciqbclhf4n7GpQqs7cdf/jOGsU5fdQbMt8gkBh9x
+	rpMhodTLB/mP5WfFMTW0HlYIKZVRWeXiHyDN253pJyWn4D72rDnlFcI=
+X-Received: by 2002:a17:906:478c:b0:c56:b12c:c538 with SMTP id a640c23a62f3a-c59ea81a87amr1718183766b.29.1798664135910;
+        Wed, 30 Dec 2026 12:55:35 -0800 (PST)
+Received: from [192.168.0.172] ([217.71.1.73])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a62b8a92bsm305768866b.85.2026.12.30.12.55.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 12:55:35 -0800 (PST)
+Message-ID: <32728c59-8db9-4ac4-86a6-e45f9ffae21a@gmail.com>
+Date: Wed, 30 Dec 2026 21:55:34 +0100
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -60,225 +92,128 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5icrgjh4nsh3h66g"
-Content-Disposition: inline
-In-Reply-To: <CALnO6CB4QZnM36t4xWwA+DcTg2a_ELd31k1c7Ds=uRveoxDkug@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [bug] git-blame(1) shows author date instead of commit date
+To: Alejandro Colomar <alx+git@kernel.org>
+Cc: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>, git@vger.kernel.org,
+ ben.knoble@gmail.com
+References: <azJknePGPM0Bpn3s@devuan> <azJvehatLCvkmvZ4@ugly.lan>
+ <azJznXX_mNY7Ql9B@devuan> <54fa1f7a-c22d-4c46-a8e4-a8efe940a733@gmail.com>
+ <azURRv5WWu6h6FYP@devuan>
+Content-Language: en-US
+From: Omri Sarig <omri.sarig13@gmail.com>
+In-Reply-To: <azURRv5WWu6h6FYP@devuan>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hi Alex,
 
---5icrgjh4nsh3h66g
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+git@kernel.org>
-To: "D. Ben Knoble" <ben.knoble@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: git-rebase(1) with <upstream> different from <newbase>, and not
- ancestor of <breanch>
-Message-ID: <azVWVYGTwIPJt-Ik@devuan>
-References: <azJknePGPM0Bpn3s@devuan>
- <azRWXZFOhpATedKu@devuan>
- <CALnO6CAy6EUYYzWPUZOLfFeZi1ctFFr78VCbt9MnYmas=5WQeA@mail.gmail.com>
- <azU-ps32-Jxwd8ks@devuan>
- <CALnO6CB4QZnM36t4xWwA+DcTg2a_ELd31k1c7Ds=uRveoxDkug@mail.gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <CALnO6CB4QZnM36t4xWwA+DcTg2a_ELd31k1c7Ds=uRveoxDkug@mail.gmail.com>
-
-Hi Ben,
-
-> Date: 2026-12-30 12:43:15-0500
-> From: "D. Ben Knoble" <ben.knoble@gmail.com>
+On 30/12/2026 15.16, Alejandro Colomar wrote:
+> Hi Omri,
 >
-> On Wed, Dec 30, 2026 at 12:35=E2=80=AFPM Alejandro Colomar <alx+git@kerne=
-l.org> wrote:
-> >
-> > Hi Ben,
-> >
-> > > Date: 2026-12-30 11:36:15-0500
-> > > From: "D. Ben Knoble" <ben.knoble@gmail.com>
-> > >
-> > > Hi Alejandro,
-> > >
-> > > On Tue, Dec 29, 2026 at 8:22=E2=80=AFPM Alejandro Colomar <alx+git@ke=
-rnel.org> wrote:
-> > > >
-> > > > Hi!
-> > > >
-> > > > What is meant to happen when we use an explicit --onto to specify
-> > > > <newbase> different than <upstream>, and we specify an <upstream> t=
-hat
-> > > > is not an ancestor of <branch>?
-> > > >
-> > > > I see it sometimes works as if it considered the merge base of
-> > > > <upstream> and <branch> as the actual upstream (I'd call it the old=
-base,
-> > > > actually).  However, this doesn't seem to be consistent, and it
-> > > > sometimes doesn't behave like that.
-> > >
-> > > It looks like the upstream argument is parsed here when specified on
-> > > the command line:
-> > > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282=
-375/builtin/rebase.c#L1669-L1673
-> >
-> > All of the links you've shared seem to be broken.  And I cannot find
-> > that commit hash locally either.  I'm checking current master, which
-> > seems to show relevant code.
->=20
-> Apologies, I think my editor's link generation code made some
-> assumptions that might not hold in this case :)
->=20
-> I've pushed the local branch those links were made from and the links
-> should work now, though I had assumed the links would generate
-> relative to main since those files haven't changed on this branch.
->=20
-> > > There is a special case later:
-> > > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282=
-375/builtin/rebase.c#L1780-L1785
-> > > (when keep_base and reapply_cherry_picks are true, upstream becomes
-> > > onto; when fork_point is on, upstream is relevant for that computation
-> > > as well).
-> > >
-> > > Finally there's the keep_base special case for onto:
-> > > https://github.com/git/git/blob/3fd958dbe133c1101192ab93c371de0d0d282=
-375/builtin/rebase.c#L1752-L1757
-> > > (when true, onto becomes "upstream...branch", which *might* explain
-> > > the merge-base behavior you're describing?).
-> > >
-> > > The last bit about keep_base + onto is described in the manual, I thi=
-nk.
-> >
-> > The thing is, I've been experiencing what I think is a bug.  With some
-> > branches, if I try to rebase using the usual `git rebase target branch`,
-> > it works, but if I do `git rebase --onto target future branch`, where
-> > future is a descendant of target (and which cherry-picked some commits
-> > present in branch), it fails.  So, it seems to be that git-rebase(1)
-> > fails to calculate the merge-base correctly.  And if I instead pass the
-> > merge base of future and branch as the upstream, then it succeeds.  And
-> > the way it fails is that it tries to skip commits that are not in
-> > target, probably because it finds them in future and gets
-> > confused, and that causes conflicts.
-> >
-> > I didn't find a pattern of what needs to happen to trigger this bug.
-> > I only found that it sometimes works and sometimes doesn't.
->=20
-> Hm. So you have target (no commits from branch) and future (descended
-> with *some* commits cherry-picked)?
-
-After some sleep, I figured out how to reproduce this.  I've created
-a minimal reproducer.  Here's the full git history, which will allow
-understanding it (and reproducing it):
-
-	$ git log --all -p --oneline --graph
-	* 389bdda7cede (future) a: foo
-	| diff --git a/a b/a
-	| new file mode 100644
-	| index 000000000000..257cc5642cb1
-	| --- /dev/null
-	| +++ b/a
-	| @@ -0,0 +1 @@
-	| +foo
-	* a6baf9746daf (main) b: asd
-	| diff --git a/b b/b
-	| new file mode 100644
-	| index 000000000000..d72af314604e
-	| --- /dev/null
-	| +++ b/b
-	| @@ -0,0 +1 @@
-	| +asd
-	| * 75cc3cf9a5a0 (HEAD -> branch, tag: B) a: bar
-	| | diff --git a/a b/a
-	| | index 257cc5642cb1..5716ca5987cb 100644
-	| | --- a/a
-	| | +++ b/a
-	| | @@ -1 +1 @@
-	| | -foo
-	| | +bar
-	| * 722f0f8576d0 a: foo
-	|/ =20
-	|   diff --git a/a b/a
-	|   new file mode 100644
-	|   index 000000000000..257cc5642cb1
-	|   --- /dev/null
-	|   +++ b/a
-	|   @@ -0,0 +1 @@
-	|   +foo
-	* 34d0e1127ca0 init
-
-The first commit, 34d0e1127ca0 ("init"), is just an empty commit, for
-convenience, but could be anything.
-
-The future branch contains part of the <branch> rebased on top of
-master.  A real case where this would happen is when rebasing stacked
-branches.  Imagine I've rebased a branch, and now I'm rebasing its
-descendant, which of course contains the commits of future, plus more.
-
-This is how it fails:
-
-	$ git rebase --onto=3Dmain future branch
-	warning: skipped previously applied commit 722f0f8576d0
-	hint: use --reapply-cherry-picks to include skipped commits
-	hint: Disable this message with "git config set advice.skippedCherryPicks =
-false"
-	CONFLICT (modify/delete): a deleted in HEAD and modified in 75cc3cf9a5a0 (=
-a: bar).  Version 75cc3cf9a5a0 (a: bar) of a left in tree.
-	error: could not apply 75cc3cf9a5a0... a: bar
-	hint: Resolve all conflicts manually, mark them as resolved with
-	hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
-	hint: You can instead skip this commit: run "git rebase --skip".
-	hint: To abort and get back to the state before "git rebase", run "git reb=
-ase --abort".
-	hint: Disable this message with "git config set advice.mergeConflict false"
-	Could not apply 75cc3cf9a5a0... # a: bar
-
-Without having inspected the code more than just a quick look at what
-you pointed out, I suspect what might be going on:
-
-It seems git-rebase(1) is calculating the commits that are already
-applied taking into account <upstream> instead of <newbase>, but since
-the move will happen on top of <newbase>, that feels wrong.  Isn't it?
-
-> In that case, wouldn't the list of commits to rebase be those in
-> future..branch that "do not have an equivalent in [future]", and thus
-> you miss those when applying to target? Meanwhile, the merge-base of
-> future and branch presumably lacks those commits and thus re-applies
-> them to target.
->=20
-> (Seems like keep-base wasn't relevant here, though fork-point might be
-> since it's disabled when an explicit upstream is provided.)
-
-Hmmm, it could be it.  I've never understood what that option does.
-Perhaps it's exactly what I need.  I'll test it.  Thanks!
+>> Date: 2026-12-30 10:02:38+0100
+>> From: Omri Sarig <omri.sarig13@gmail.com>
+>>
+> [...]
+>> As Oswald wrote, it seems that we are replicating the same discussion that was
+>> done on
+>> https://lore.kernel.org/all/CAP9es6tyaGwfTguz5zgBmE5xN7MLDN3-rxRfo_JJBf79RCNzgg@mail.gmail.com/T/#u
+>>
+>> To me, it seems that different developers (and workflows) have different
+>> preferences regarding the date, and this is what causes the different
+>> preferences here.
+>>
+>> In workflow that consider the author-date as the "relevant metadata", it makes
+>> perfect sense to always print this one, and I believe this is why both `git
+>> log --pretty=reference`, and `git blame` are showing it.
+> What workflow makes the author date relevant at all in git-blame(1)?
 
 
-Have a lovely night!
-Alex
+The workflow that Peff and Junio mentioned in the other thread, where
+the author-date is the date that patch was sent to the mailing list, and
+the committer-date is the time the maintainer happened to pick up the
+patch.
 
->=20
-> --=20
-> D. Ben Knoble
+In this workflow, the author-date is the relevant one (much closer to
+the time that someone other than the author looked at the code), while
+the committer-date is more arbitrary, and can be less relevant.
 
---=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
+When looking at the git-blame output, I might want to know when the
+change was created, not necessarily when it was committed.
 
---5icrgjh4nsh3h66g
-Content-Type: application/pgp-signature; name="signature.asc"
 
------BEGIN PGP SIGNATURE-----
+>
+> git-blame(1) is a very specific tool for working on applied patches, and
+> not on mailing list patches.  I work with patches on mailing lists, and
+> still find the author date irrelevant, and very especially in
+> git-blame(1).  
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms1WI8ACgkQ64mZXMKQ
-wqkiqxAAlCQDxN5l/T193YiC0OahyUhWNcHP405Q+kCM02XHt2mkKusKftTnnreb
-x6yjOXEpveeMKWUFXH8dIi+QfpkMpYUwxosm8h97za4sCG6tcH8rtYrPPeOJ2yDo
-r+NoG/Wj9QsnxARvreUWOxnLIdyXrJVUPK53ePb9ampZ9PuMp04pvXRJZtfWeDRJ
-TbeRIy/1HYxfYO4UNsT+rrGAYm7lndWw+VDA5/SkEZOx9xhHn/VWb2uHEyNz1QoV
-VX1oNJhxACWGfmcntYdwxkCCT3vTr8ionmDiU2vSO48wIyG0LvNvTLAfqOGdoprh
-nojXpDZU+ekKr/dmJDTyjAjvy09g7wCTpnCpCM8nD2vwRJ2EgHd4WlYcr4QKH9nO
-uwOs4NK+5/inWB82jE/1Gsj4lGUCyiFN/OtAau0dH6diC35f/PzllbwlQRbpCj3c
-VxIL5CG1AAUA6O0+M4ZIaO5bPKWOCTNkkm/N0EMQXyTmrx7Odi95HRgFFGHtCd0C
-rj5TbHAyQzbKin3Xz1b3FjBD+uDs8GEKnyvnSgdxa8YMqOhrJ5nDT1hr8hhihgzW
-jsWQOrr1ItCh1hIs/XLMF8pDusw4IvQreYjcImYmWLp6KAwBRpAPCUYWky+Y3PEd
-HeKGBZlsfiJnadmQZbMGP2YRMO4AgOBQGFy21ZzF/er/ERjsH1Y=
-=BKYy
------END PGP SIGNATURE-----
 
---5icrgjh4nsh3h66g--
+This is fair, but other people do find it as the more relevant one.
+
+
+> git-blame(1) is meant to work the commit graph linearly,
+
+
+Can you maybe expand on that point?  I'm not sure I understand where
+this is coming from, or why would git-blame be the right tool for this
+task.
+
+
+> and for that we need a commit order, which is represented by the commit
+> date.
+
+
+There isn't any guarantee that committer-date will create a linear list
+of changes to the file you're inspecting.  This will work in a
+rebase/squash workflow, where your graph is linear, however, this is not
+the case when your graph includes merge commits.
+
+An example where your workflow is giving wrong results (using
+committer-date) is the git repository itself. If you
+run `git blame b8df996a24bc06948c56486b388fbc1434fcb18b --
+builtin/add.c` and look at the dates, you'll notice that the 2 most
+recent changes to the file were done in:
+
+- ecdda043e0 (odb/transaction: add transaction finalize interface,
+  2026-08-21) - line 474, for example
+- d0ee845a71 (builtin/add.c: replace run_command() with direct
+  apply_all_patches() call, 2026-07-11) - line 28, for example
+
+Going with your original workflow, you'll run `git blame ecdda043e0^ --
+builtin/add.c` and expect to see the changes done by d0ee845a71 there.
+However, this will not be the case, because d0ee845a71 was actually
+applied to the file after ecdda043e0, through their respective merges.
+
+In this case, both committer-date and author-date are not going to
+enable your workflow.
+
+
+The tool that will enable a workflow of walking the commit graph is
+git-log, as Ben mentioned.  git-log already contains a lot of filtering
+flags (the mentioned `-S`, `-G` as well as `-L` for example), so I
+believe it should provide exactly what you're looking for.
+Can you maybe elaborate on why you find this workflow inefficient,
+compared to the blame workflow?
+
+
+>
+> Please clarify: what is the use of the author date in the git-blame(1)
+> output, in any workflow you can imagine?
+>
+>
+> Have a lovely day!
+> Alex
+
+
+I'm all in for discussing the default/available dates that commands
+should present, and as I mentioned in the other thread, I personally
+also prefer the committer-date everywhere. However, I don't see any
+difference between the blame command and the other date-showing
+commands, so I don't see a reason to make this change specifically for
+this command, while preserving the other commands as-is.
+
+
+
+/Omri
+
