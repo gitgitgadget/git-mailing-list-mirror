@@ -1,102 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798650929;
-	b=UO1JzoqY36iD8qJFGrD3OnY21DO9miyHQwZcUcG55uyeOjhhYKtnWiZP0wA66iTBje/3
-	 +SK9u4ulL67KoeaCSewKcI/zrxuAX2uKxoxEl0ggtZ7rq2w7+ZfyOI0KT+mNdEN8Dax22
-	 9r0GJvC50R/p361GSwT2Ibywy6aCDTW7XEsPREG3fLiN3efXZ6Ls8osQ+yTEBrfdWyCOe
-	 diRlFi4Hx+wxTkzGWmk7Kdr9S12pPH+DuT5F+3q6Q5LCM1lRvrWzwOmAjRROKQ7+Ca+WJ
-	 sDCxSbeWEL69+zt9907P5hJuyRMvWZOF/2HhWVNXqEr6SHMDEV52rdV+u+2173ytx1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650929;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EgsUzBOSCQNN17MUAkkOCpmvx4saGEJyzVjI2ADEv3o=;
-	b=XUPnNMvHc9mPiVRrkO2ILGJMnx3XFMcx8Sd1s32WJ9UDaSOLN6ybHsQ/WUHE+kXMcjX2
-	 D1SOClhkh0AuRoeOiIuvDpZ1s6oNWD18SEoK+vMx8knVhvbUVH9m5jgYsrIcp86+hyvFh
-	 NZClh0UUv6GKSu61LF1kSyWw9jrD0tdquKyu2wQTr/fxqiisl+TsSIgUE6sNUafOirCd0
-	 aDk/F1PumAVDWwzx7JtZhuuAkaMsRt+u9YLZ0SDBLJ5ugCtjad5upi0rR0PyXcDrtnW6I
-	 hs9jiydm6dkbZspc66Pb5esKd3JMMN9/GMOimcJaEzxzltCqyLdw+phNKiVCJEt0A7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YeTvLby5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798651554;
+	b=PtCLZPzCXVff6cjFTQsV5w02rUihB/TJlK/viuiSHwpvbxN5nmXkvHkrZx6aZScDKwUX
+	 s/fshpK9l0H68ukQq4BbZIIlrSXxnCVOSe6hZj5cEEQAR0TPzP5NEKMysOrpqapBNKTdm
+	 xEPqG5kcHmqqGM0fZ8grxNoeGXv1K12L99deMktpPC9H5fRm7I974jBispRNqAvLMEd7x
+	 xbOXuC6uk2lTxoCrTRRA5qK5P0Qz9c20I0M+wpSfgotBnCXF0FhaGf8EIYiQAnR43KXJ5
+	 BNRYXcSfPxnaKN8wtCugGX7Jcm6qI/cpDsDtEJHEqoSwqGuEATY95WxJjDLqk/kBMbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651554;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lJwkw+c2tLZJLjxK5yqLwIluTZ+l6CuqOI6TpZ+dViE=;
+	b=ArvvskqjsQ55n9jWAJFxrCWRt1vwyxlhAx30IV6xA/I4tXDPFce0aB22hvCLCf8fx07A
+	 x77vP0/hlQh3kjGWqWsjjzMCLiKb3PVmKBgRPtsGYPJmMN47I6h6xIKXjS2VlE7i6M26N
+	 ufS1Gj878upKgpStkA0dHZFCEYyMDqUrFzHgCWJw0hUoQ4PMLEoddh8HQbfBt+TC6EOEo
+	 RBa/PNlzz/X0Mkft1wTH2bR/EUZ7fgHELVPZeyZ2YojBZ4sPSlDx+v0Vg6nPtWdahBj0i
+	 731JWXh0al142XijuIZ8LEfnizLwYm4YeidNXxYw1/wb0m6uqeugfUwbNd5EbDjTuNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wh/P2cak";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BDB606A31F
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:15:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45BDB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D0E606A31F
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YeTvLby5
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bc45398fbdso2754457a91.3
-        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:15:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798650928; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i2naAsFEtBdLo2CpL76rmEOIFnjN1M3NCakvLvtG777JjuN+LNgCXvhVCAi88RMgud
-         WC9LxJTjJlZrmy+mhgBn5GYhJsbNj8NkEaaffRTd2pSDKGWFdx2f/wHXcZtJBmQiSYNW
-         KAKJgK54WdKbj6HDdV5LwAY2TNkauQcYQpT4JMuwbMa4t3ofL2eTrosuGUvP1hrkVtBM
-         tkxE0aXXUuxqh8a0wz1t29k5DsoeMVSr5ZyYfhlLbklGZL66UZOPp78XcEFXixHOs9UE
-         E2nL8YsJLinptPkE3QzC8sC6aONwQWZqTsm7SYlfaKy6nliXLECcLwXfbUfGzpXyi15F
-         UF1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EgsUzBOSCQNN17MUAkkOCpmvx4saGEJyzVjI2ADEv3o=;
-        fh=PAG7FjdpHfdkvp0D2KWNxEcPfLpW7j7HYJ+vcLLE6Gg=;
-        b=DS54v4F5VWi0p8PccNgzC5yjbJ01dM5F18ZRKqnPXYi2jD+pKMCn8sAziZUkEhXnV/
-         GNxYt8sXNqMmSwKMkLpdaKwXmrA6+gzGORh1XUWw60bCXCQpW0gkmwXYbWTFRLYeKkiy
-         7qHyf80OzDezIkX/FRAf+FlAos4NPdnM4hxhFTtQiX9mBt7Kbn0jRaWOttZg1oVeD9g7
-         DDz1DOmR0o2y4XSRy1qj5SMsmjpd/EuencvFLIVT7mEsjYHK37375gXuHBcUt9y0PAKS
-         wJsoJasN5NqU4sCCkBNBz2WKUS4IS1gIT0+PRv7gDDIifdRjBapCrF5cPxZDQJiOtawS
-         7B1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798650928; x=1799255728; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EgsUzBOSCQNN17MUAkkOCpmvx4saGEJyzVjI2ADEv3o=;
-        b=YeTvLby5tFonwZa6+USJ7qvAagMboQb+TBBt1CNlzFOQKN0JN75rJzx/fYA8aHn9bv
-         cxJ+PrlQfPnlz24vvkl+8zv2CWsFW4tpE0V1gHh6Rno8D8w2dTizMjOI2O4ZprgBsiYd
-         4DT+kqnH4jwCc0volcRWv8/YW9u+mTJ5O3dinhu66jRZekHY0tgaE9to48vwTB9iXb2q
-         FWfw5fHvvc3acSxRHF5gx0t7uLPkeUFmo0R3mhiKEnt9hFHP1Stl/7TIBFJNI4Vfjiih
-         LqaT3PAYYO6mHKQq2gyCmd5IvlCT43I1F2A0VjP2jbTxr7qxUTW7CCKmHuREppVsBrnN
-         NLfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798650928; x=1799255728;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EgsUzBOSCQNN17MUAkkOCpmvx4saGEJyzVjI2ADEv3o=;
-        b=JVQtQhkMYYYph4RzCIQtQzf3I9oSfM6o8ZJqbEp0GX5CsjGX/Wb8PrMANKDXPMiab8
-         qneoQsiTLxWWAcfRTmZ7KMLxjiwReNKgJYlR5voq6SL6rmLZpWItlBrDCtPOL4LG669I
-         /xNV1yRpFwkxMe0jcgGeoAa0HVhxbxGdpbOBv2JcSUJFKwoFaNXe/ZQk4GMFC7KXdjP4
-         hZf9vEJmJB8pK47HPOr+/RLjRMaBg7kgbsJd3rrXNhHM/ngIATl+D0MxYZbwStqtNFed
-         1vW0SlcLLlU5drvvGUGmHexSExLnjOtgyWWz9ELN5F4VkCkDk4DYG8uGmgUJi8e7oO4g
-         dMcA==
-X-Forwarded-Encrypted: i=1; AL+hErF9Zmuv5OlwOblR/aRYeh5sRAnWS/SXURaRqhgctryowMKgmt4hNk5gVZeWI+USoJLaq4Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTQimf19BoIRFDSDD3+Mi7Oz25kUYlJMT+Kuh2zgdT2ziq8AJg
-	rlHfeLXBGUQ5sN756J4lSNpmKmCDZM+X9J94LmVgl7vTisof91o0ju4om0m5HdTTFF79fRlpjPj
-	5ZaocWn/HaeJWzTu0W8BXTiNECfa0NEs=
-X-Gm-Gg: AZFdTZe5e5LKOFUPt8LM3YhmTYC8mBsZMDgi3dZtKkJJgX6wp98VHmZZeGzFnwXvEZX
-	WwfMO8Dp/GwxLVM5ERjZ9sierCHGiyD2XuD3CyOsoKyXuBz87+6PNfMz5L062jYlnnBSKWUEmSl
-	IaoYl/Fyb0tQFxQMDXNtTLVGsZnhx8CkF5qyeEXasjhsyTBKuYS0k+XIg5dZo60PdGpA/sJ9Brp
-	xQz3Cl8gE/s8v2FmlK2yxtykV5EP//UPnKNyxZzjW/DkeK76RrbFI7qIOBkXUzaSHyn7C8gbXZX
-	T8SVjXVRoj75u2SGJmd0Rx25DsPmO9HGukuFBx0QTa7VntvNh56bzFnNZp1DUlJi3YX5gCbEjRl
-	111CsR08+Z1ea5/lmnY4loXgpcb29VuMde/qiuq9sM41xiipDq22Cb5puBwFShkypNs6WquJHhN
-	ErhMpZqBrsYhetc6yVrvcboky7UhkxuZ5qwzVr2xQCo60MNbOTJAJju+ot2qwG8rqJ6VTK4HsL9
-	8oty1OvDBsxqg==
-X-Received: by 2002:a17:90a:e70e:b0:3bb:c3a0:bdf9 with SMTP id
- 98e67ed59e1d1-3bbc3a0bf54mr21276646a91.18.1798650928472; Wed, 30 Dec 2026
- 09:15:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh/P2cak
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4301F000C2;
+	Wed, 30 Dec 2026 17:25:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798651554;
+	bh=lJwkw+c2tLZJLjxK5yqLwIluTZ+l6CuqOI6TpZ+dViE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wh/P2cakbOr3nWIRpJtiJyGQwAuUHRLaNVzvJpEwkQUBN6yRLSrG29MPLI2zDWjMU
+	 1Q0+Wo4UdTzzJx7O8Ea8MoWB0ezCdMFdr4oKnuWHRXOEN2t+Emae3HoXIP/oR6nHsA
+	 050q61lcnQwo/DdONQKnwsX0tQyeoQRkYZB2hpO9WnDieHRLqQWbKvPHG3CVTE2oqO
+	 wz0a8EiWq7B9r9s05HkpKQ/DpKKluZvBiPB7GvacN0JkgNVCTmSliC7k08qJ8w1GzW
+	 6w4bIOPPIzk9dh++1+oHYmkrDFrC/3y5zURkml4STKSjunqo9Rfh5PcLfFi9R3GtJ9
+	 qwFLYYNSxGpAg==
+Date: Wed, 30 Dec 2026 18:25:51 +0100
+From: Alejandro Colomar <alx+git@kernel.org>
+To: "D. Ben Knoble" <ben.knoble@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [bug] git-blame(1) shows author date instead of commit date
+Message-ID: <azU8K8gMVbzkw8bi@devuan>
+References: <azJknePGPM0Bpn3s@devuan>
+ <CALnO6CBLJf8BH4_zn8gsVE4W87b4sSnLUw93e7CTbxjc9op4zA@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -106,62 +56,140 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <xmqqv74v7ntm.fsf@gitster.g> <CAHwyqnVSi1ujmuxyyi0yLuMDEGid=XHmpqj914cq7VdWSY9fYg@mail.gmail.com>
- <xmqqa4m60ysw.fsf@gitster.g>
-In-Reply-To: <xmqqa4m60ysw.fsf@gitster.g>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Wed, 30 Dec 2026 12:15:17 -0500
-X-Gm-Features: Aa3M54o5YKS8XbV7ZGQlDXoR9WSdX_Y8zVDamGLLOfeD3nQ3ACwWiE4Z5rwfKYo
-Message-ID: <CALnO6CBWxUTqN9+sF0PsrkzPhQ31+kruXNjJoNac_6pRCLs3xA@mail.gmail.com>
-Subject: Re: What's cooking in git.git (Dec 2026, #03)
-To: Junio C Hamano <gitster@pobox.com>
-Cc: Harald Nordgren <haraldnordgren@gmail.com>, git@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="phuhadtyqdogcfka"
+Content-Disposition: inline
+In-Reply-To: <CALnO6CBLJf8BH4_zn8gsVE4W87b4sSnLUw93e7CTbxjc9op4zA@mail.gmail.com>
+
+
+--phuhadtyqdogcfka
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+git@kernel.org>
+To: "D. Ben Knoble" <ben.knoble@gmail.com>
+Cc: git@vger.kernel.org
+Subject: Re: [bug] git-blame(1) shows author date instead of commit date
+Message-ID: <azU8K8gMVbzkw8bi@devuan>
+References: <azJknePGPM0Bpn3s@devuan>
+ <CALnO6CBLJf8BH4_zn8gsVE4W87b4sSnLUw93e7CTbxjc9op4zA@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CALnO6CBLJf8BH4_zn8gsVE4W87b4sSnLUw93e7CTbxjc9op4zA@mail.gmail.com>
 
-On Tue, Dec 15, 2026 at 9:01=E2=80=AFPM Junio C Hamano <gitster@pobox.com> =
-wrote:
+Hi Ben,
+
+> Date: 2026-12-30 11:51:01-0500
+> From: "D. Ben Knoble" <ben.knoble@gmail.com>
 >
-> Harald Nordgren <haraldnordgren@gmail.com> writes:
-
-> >> * hn/status-compare-branches-default (2026-10-25) 1 commit
-> >>  - status: compare against both upstream and push branch by default
-> >>
-> >>  The default behavior of 'git status' has been updated to compare
-> >>  the current branch against both its upstream and push tracking
-> >>  counterparts.  This makes it easier for users with triangular
-> >>  workflows to see all relevant comparisons without needing to
-> >>  configure 'status.compareBranches'.
-> >>
-> >>  Needs review.
-> >>  cf. <CALnO6CBD2aGg_wDZZsT-mWJ99MXYUycx32JfsK8zJXfcmjTBDw@mail.gmail.c=
-om>
-> >>  source: <pull.2458.v3.git.git.1792925493844.gitgitgadget@gmail.com>
+> On Mon, Dec 28, 2026 at 8:46=E2=80=AFAM Alejandro Colomar <alx+git@kernel=
+=2Eorg> wrote:
 > >
-> > Let's abandon this, there is no support except from me and Ben Knoble.
->
-> Considering how much reviewer bandwidth was already invested in these
-> topics, it feels rather rude to unilaterally retract a topic like this,
-> but that is a sunk-cost fallacy.  The lack of review is a sign that
-> other people are not all that interested in these topics, either, so it
-> is unlikely that anybody would step up to take them over, so I would
-> drop these from my tree.
+> > Hi!
+> >
+> > git-blame(1) shows the author date of a commit.  That is confusing, as
+> > that date does not necessarily correlate to the order in which the
+> > commits have been applied.
+> >
+> > Let's say we have the following blame:
+> >
+> >         $ git blame HEAD -- foo.h | grep FOO;
+> >         93c6 (Pietro    2020-07-01 11:41:05 +0200 55) #define FOO_FOO (=
+1 << 0)
+> >         883f (Richard   2022-03-14 15:48:29 +0000 56) #define FOO_BAR (=
+1 << 1)
+> >         2cdc (Alejandro 2023-12-10 22:29:35 +0100 57) #define FOO_BAZ (=
+1 << 2)
+> >
+> > The usual thing to do would be to git-show(1) the most recent of those
+> > commits, and if it's not interesting, git-blame(1) the changes before
+> > that commit.  In this case, the most recent commit is 2cdc.  However, it
+> > could be that 883f would have a commit date that is more recent than
+> > 2cdc, differing from the author date.
+> >
+> > So, we'd normally do:
+> >
+> >         $ git show 2cdc;
+> >         $ git blame 2cdc^ -- foo.h | grep FOO;
+> >
+> > But it could be that by doing that we'd skip over 883f, as it might have
+> > been applied more recently than 2cdc, contrary to what we'd expect.
+>=20
+> If you really care about walking the commit graph, wouldn't you prefer to=
+ use
+>=20
+>     git log -S FOO -- foo.h
+>     git log -G FOO -- foo.h
+>=20
+> instead?
 
-I would still consider this topic useful, though the lack of
-additional reviewers means I'm probably in a minority. Sad, but ok.
+No; git-blame(1) is=20
+>=20
+> git-blame(1) is documented as showing "what revision and author last
+> modified each line"
 
-> Is there something we can do better from now on?
->
-> We want to see topics that attract no interest abandoned at a much
-> earlier stage.  An author assisted by AI/LLM can however keep rerolling
-> a topic with apparent enthusiasm indefinitely to keep it on the "What's
-> cooking" report, once it hits 'seen'.
+Indeed.  But when we have a block of code with a bug, we are not
+necessarily interested in the last modification to a specific line of
+code, but in the last modification of the entire block, so we look at
+the git-blame(1) of the block, and decide which is the last modification
+of the block.  And the commit date is key in finding the last
+modification of that block (unless you're in a repository so convoluted
+that commit dates are meaningless; but in that case you probably are
+aware of that and know how to proceed).
 
-Rerolls sans interest are still=E2=80=A6 sans interest? I don't recall how =
-you
-age out unreviewed topics, but if "freshness" of the topic matters,
-perhaps a topic lacking reviews should not count the timestamps of
-fresh rerolls that also have no reviews?
+And when the last modification of the block is unrelated to the bug
+you're investigating, you'll want to check the *second-last*
+modification to that block of code.  And the way to find out the second-
+last modification to a block of code is to find the last modification of
+that block of code at 'last^', which is exactly what I showed above.
+
+Walking the log as you proposed is a very inefficient way of trying to
+do this.
+
+> ---the author date is therefore the relevant date
+> for that purpose.
+
+What for?  Do you have a use for it?  Like, what do you do with that
+date, apart from contemplating it?
+
+> (Admittedly when walking blame by hand using vim-fugitive, I sometimes
+> use the dates as a proxy for order, too=E2=80=A6 but I'm usually tracking
+> chunks of code by diff, and the first blame is the only time I look at
+> the dates in that case.)
+
+I've often had to look back the Nth-last modification to a block of
+code, where N has grown to 10 or 20 in some cases.  I find this
+essential to tracking git history.
+
+
+Have a lovely night!
+Alex
+
+>=20
+> --=20
+> D. Ben Knoble
 
 --=20
-D. Ben Knoble
+Alejandro Colomar
+PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
+
+--phuhadtyqdogcfka
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms1PpkACgkQ64mZXMKQ
+wqlknhAAs6WI8oc58nZEOVEufk39KIiKDZ2twjXDElXsIQJLMcho9NhZiZ0DJg+r
+15Vwf9HpM8v+dC4Y/c9ur/1q0DRT66S3sfwb4kXdnLW0VUa3kL4+5RrR0KwikDbt
+vyMKqhsuhqwXuAOJCWdqSRK4V4n/JRjqVO4jUNUr7mqurLXmm1K28yhVGTCr9yDt
+BGKtuMq0ckI4n1+DNbqIh6ExV1vmTx8474XHOspXU8adxvckrLLf8qQRgMWsbZql
+EfQIyt/ZBJ/R10zOUlFpHVtfLildMIo+b3+Etto3L3tf9p6AtJ8V08UccnBU38nB
+aEyA1+/jQLqleZtQkAxj0/wP0tEkfeesRDAKInWVGyiZUj+ZUuFmjH2yty0uzIHH
+1rI6sJeuXpUMgYVzQGhY+MY+6s7KvqIN5R1f01ItFNFuY6Nxa0uFsXOjUY/8B5Jb
+gDGHI0FCYcveSKcBcDjwIzYPNrTavMHG17A6E3gdCZRPDzmdKmRdg+MIiQUj99AL
+F7L1Qzt1P9FAFSF7Xnoy6Fcmmg5hS3pEc/eMUdBk1WkD8xjzEOhko3D8g8t3Tr68
+P642di0GyRJpR4wH0NRvyljUgAJkCMFohjpuuwz3YLFSE4lutm+QQ6R/KJGWBkid
+KtLV9flRNTIvSyTWyMuRAZODXTbgrw6atkT/iVfMlle75zW7zSE=
+=A9Us
+-----END PGP SIGNATURE-----
+
+--phuhadtyqdogcfka--
