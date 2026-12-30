@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798650198;
-	b=gvecO33tgxtbMjT5apHBYQTnuDEpaRxLYrbC9q3nYVOBCP3x1niaEnfXGmYN3t2tth0a
-	 EQQbOqhccSgX80LJi2NLSQeQpPerSqXnJBCh7DvRdkN7GwpXs/uBTa4b+DTr6PWhKS4vP
-	 tHN1dHSOUp3J2xztkJudW5LpstdmcmeYdPAdl4MT+UAC6OP0mJBmAzvwuuu+MuheKptgf
-	 TUYMb2b3N4+MdZ198Uv8f/h6GHusNd6RHgT5AZWhqAebCDMx7QZL257WJh2Zcrx52Edf3
-	 2/2S965NWrK4h8wChNi/Uy6mQLYtD3BnSBthPpEciNmfr+Cn0MXfXoQBrgRuCoWSGrQ==
+	t=1798650545;
+	b=YPaZq2dk7EARJysNhT6bWUITwbSj/0DVaxwvA2Ikx2oySIBsVNcjvYenftJPWQn+4DTP
+	 lk28I8sG1qJyuvGvocOKg9H0dH/CRutTwmC7FmNUTwD7hRERZWy9HOa88OqIPeZIVmr1f
+	 DoLBywcNyFL5Pn6niCTA54FOfFH+9L46xvKMWO8WpQRjf+lD3CmSZiHpU6VJGh0LcueJ6
+	 sWCahyuzpKoj1BlP1IDrL5H++42mjU0W40tsV70Fb9x8jKHWbSaEmQSJ6WOKUXMlGYrMC
+	 D4dFdFdWZXPl3Dmrtrm+Byy1MjP6mhpMc1KP0ATR3vM0V+YCxBovBveJcGwV6bZDvtA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DTYns3YYbPMo61hZTBQsvdQJpiTgmnFLY73PkVW1fRY=;
-	b=ha5MvRdIjt7SixS2XgnHWVRcVKG2Scg0eo8nBxg+0BJ/UpnmdKYXi8lLrY4HCCOXldPX
-	 RFo5wHfIs/UjxE2QxDuLJaceAIGcOa3OP+ViIh4DpMzNvJDT1qPdrj2pT1REUTREDNHgn
-	 gf8W4E2NH5mFuoVM1PstsQAjlN0/5TAe0i75cHbcpoMNOOiVVTjPmnEmxgdepU6E89Lom
-	 qJfgpDA2l8/0rBaPMKq3E7UjLbDpb9/AJ3MvNoQDzI55WyTmRiE4uh0hsVaX/tcMof1Sj
-	 LzJMKAfm+AU1qT0cFL0OeTCCd19Rd8zEw42EM/yBHKzFk+7rBGYlxGYDLr3rG1K4t6Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=tJFg2H2drGmDUsHEy/aid5ydr2UZV8zSDNhyIb9g4GI=;
+	b=N2TRzJrqnQpiM5XlsDrHOgXsDt4i1M2etSFIj3JblgPQ4pR/0p8dKPQxLpr2gof9jssW
+	 VV1p2ZlIY3nHgmqAuyl/TQDcYz4UA1Ft0JOEb0V+GuF0IVhaFDYKbsfpSWnNh4no+CbOv
+	 5dgNIeK7X0RBrkQLbnqDA9a8gAPVjfwCbgUHwn8ZoNUGUZHBu1ero8YKW24v5dABIukVe
+	 XmWvadYE1ebMlnmjeEMIscOkG0JGJcSiwoPKiXMWPwCtWxAiV8BaIHBF60k5OcHgIJ/gH
+	 g7l8WYgQo3hBgnxEsZHhBRMOqq0I31c1KektOuF88ykfkaaNkCU9RDhFekeZWEphTdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oaw5mTKB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JN2TgUnR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03131606A31F
-	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03131606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2841D606A31F
+	for <git@vger.kernel.org>; Wed, 30 Dec 2026 17:09:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2841D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oaw5mTKB
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso4584090a91.1
-        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:03:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798650197; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JN2TgUnR
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so8818455a12.2
+        for <git@vger.kernel.org>; Wed, 30 Dec 2026 09:09:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798650543; cv=none;
         d=google.com; s=arc-20260327;
-        b=SFlSEcsSt31aNf+GoPkGyaV1Q0qE/rpLHJxbecOtjzSMsAoPzJrgTTvF5kTrUHPEnP
-         NTQitSEmdX2REQh54rU46nrdTWxW4B11dEYpmRWFkQQaZAp8WNktDPllkym8WtRYVEh/
-         F896QJe/E9P47cxmNxcgIt/4aB3ARiv1Ad84d4tQbDeEn/tWuq4FRpKY5tMuCehGcNXw
-         3Q1wmMxee65m4sTOpnla8PIriveTxmJXGHrJdn6WhrbYXL3AaSMYd0DbkaeIKzVXVdyn
-         ShbGqzEVqAU7LzgdRCi0KciO0H2a4VgfhkIwIgBQ1Ear/QB3Wxu/wldJFYesBQJOfAJu
-         lvlg==
+        b=efu+Evbhksfdt/rjDyz3UfTBQyUs8NS3Vjw+9aTdNfoT9zjAg0NL6M+Cuf1zoHBB97
+         Ufl5hx/ctQRqAGrypfUsiWBMSrRTv6y3RSrVy1mFFEI3vxkDMmj2h2oclhsF8i1jmnKn
+         shx2JvDuXmZKul26t3UaK3FrAVMhHYC2CJlgmcWG9rHDQzLPddURINQxAh4/36v2Ntis
+         1mVb53ra7xcjIX7Flch9xdZRBLG7zxEDR8KlcoTIDaQ70Xtwf6sEkDyyLqzmDIwOGYgM
+         Ec9THFhWVQXyvworauj+DNbN2pyXm/rSM8Ja4dv/W+esxaiE2KcADlVqFyrYWlqk11/x
+         TAfw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DTYns3YYbPMo61hZTBQsvdQJpiTgmnFLY73PkVW1fRY=;
-        fh=eVK+s8W1B31jsQptZiLbfPDnBsfsMYrVPwas0ktQraY=;
-        b=o44jUseuCNKTfis4Et7g8dFgT22I7ZD4eoDPaOLY3nJwLlWtXHV20r7Zh9rCYuIhyE
-         a8qp5+QEAR2UHVyrRcFSx8YZhbc2h/UVr6T4jPpFRmSsUgWezmPYZzoCyzAW6skm8gLy
-         Dq/PShJV0BP6XrnzJ9FkQtykBrGTfR4oY7Qj/9BfKUpfTtmphgYAdW45M48UCdQpWXmG
-         sX1VL/Wm8WG4s1LVVsVStHWGvfczLSEmhEV8TXd7V4mZBwf6iUsvzZLOXwrmQW8bO4o7
-         Kg4f40B05wrUzR5+QZGJsxoLqGFCkZHw6rbWBqj6WembUmVOtGmV/PPTN7j6J3TUx9vn
-         9LVg==;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=tJFg2H2drGmDUsHEy/aid5ydr2UZV8zSDNhyIb9g4GI=;
+        fh=eB5Q8qx2mQjRO5Aik23NdYbXSEZ9Gs8VkjFGYg5BeFo=;
+        b=LptVeZczk16pFZc5nDrTrYyJvNsoqkp+q0ZNsokEv8ZBwQ92xEbe7EgiBB0kKxbviT
+         NYqx6A4f9gpMQbO9ElqzQJIB04aPp5XgOIHgIT+EhvKiTXzqIFnsN/RcsC6Bd4jHFx8B
+         MqNoYORwInB4BZSXIezsOT4BtImMG08qrfbqc2CvqmkGlkG+l2RApWig3yIn7a9kjgpw
+         Po7Fyza5hh2kE3bQoO3K8Vx9Ey+2J77zVdDhPiG7W787j/gk+XoA93IRG6T19sVaXzbH
+         icvMW6pPxV6z/dIq0nC9FtLWlUWlUQoQ2xcLtC9vnhWPbdr6sUfJMYc+Aa5yZeVsulao
+         eTxA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798650197; x=1799254997; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DTYns3YYbPMo61hZTBQsvdQJpiTgmnFLY73PkVW1fRY=;
-        b=Oaw5mTKBHIFntjKzMseEuN8UhcwgtZ3eVNkOBnUnmkMPsmn2DnCNJlufTTO41GaZ+q
-         ZoHiT+MZD5O+XPtsVNukJpUNRLMmSOh+sR2iHCjnIf55eqg6g2HyI6gu07vf3USIBVpX
-         0NSO64u1lN8A3lMemuPdyi4X0pm+rT+eg/B1T6v3oc9yfdVcPibHlOYwrMKCqYmLLmi4
-         /kTZoITydleoX55/E6bCyoB/sdyaqIk03spbXLHCUO2UX0uzG5saYpyKl1BjnsE3jdzX
-         xBNanFOKrqd5ahfMFEPT15RTamGWIVY/x7qr4eDfS6lLNYNgK/zLHuAfx4FM0sS3LNrB
-         GSqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798650197; x=1799254997;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798650543; x=1799255343; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DTYns3YYbPMo61hZTBQsvdQJpiTgmnFLY73PkVW1fRY=;
-        b=FfIeYCXysbaS203fTDclqgHt+ZnqybUHGZNPzQo6teDXNmebY4wVngeqomVAPl5hHV
-         CJ8v5fCP2OMR4FeSSTh0vRhGUGcx/jhIWVoQg+SmLRo7CvYsQDsQ7zhTaC+b1/0xSDfR
-         BjbwevDTrByedCRfA0/QbVUMAFv1/IGq3r+HMKYk5TG+0if51+6+kUsi91i9okv1XjL0
-         qn0p5Y50zdfJW//UQwoGz0LDT2O9jsgbNHTO8jwUb8um/WAWY1BYWyZp/sUq19U/EF3Q
-         2Zh2zXEPoEDfeQv+3UCA9NYSzuwSBrE2IClE5Ca1+75sH0AlVcHX4yhsa0C5xw81ZvDI
-         M1tg==
-X-Gm-Message-State: AB4q+uGstIBzY043xP43mMuY/jn9ANJAfWKnhUEhtYa4WmwgpdYI2EKn
-	NS/UUf4h9AbweMLi6SrjEVPS/D0YJ7bwRp9vGOiXhq1tohJKE1+xIzLFSutlVYyzRSASfDjS07C
-	2XajyI5U0PFJIt1DpiLJoG4bj9fAW/Z6uvA==
-X-Gm-Gg: AZFdTZf9Pf12m+WnLOdUP4GZxfO4SSYBPeZn7LRlek3GXRmK2w+LWRLSeXAfzNKFzbE
-	m/BMzy1+lWNN8wjkaK+oTWeUHoUy67Wm2O38tcKsW8/XwbPsURgeVwycyM4ZSXxrmxUXaMfrGQK
-	USznYp/iskwtkN36UTIG6FmBq9os0NK480w14vX3qtgxAXowmbexw49uTLa+FKcufEYOVfkpgMr
-	OeOaTQnR7W+Ks3V/8449XAh/ZZD7S7Ww75AHMNSkwrcrwd9fg+GhHLR/nY0PDn4x5NZeUIit/6u
-	m8KlwDWCITHTLhYslZWZJOn7XvctQFUscDQMmI7+nkp+5vg4ai3dn1304t0QQmUDW/HJ/ZVkCtw
-	YnAEJUlMzH24nKcN+CUnJbh9sSmYN4g8pn1teKaHmvlvtXTD2gNdEoqld0QfC+jzCs2zdLiiqM1
-	SxOwUIKBfkTdgIcmKVjrwnnR/KNhIJfmREVv46gzvJZuoO2fpHkTR3+5KhspcVmS5Lfw1W1MCmT
-	hBkgOjbljJWUw==
-X-Received: by 2002:a17:90b:4a92:b0:3bb:e6df:b7c with SMTP id
- 98e67ed59e1d1-3bbe6df0cefmr18757983a91.24.1798650197023; Wed, 30 Dec 2026
- 09:03:17 -0800 (PST)
+        bh=tJFg2H2drGmDUsHEy/aid5ydr2UZV8zSDNhyIb9g4GI=;
+        b=JN2TgUnRWnOtlxDM/uPm3lieI7lK4Z84qvoaQw2E/I6Jr5HVp0r7x6BhzgBPjo1kRH
+         Ot6+uYVWvAsIpJnSCXCiGvoH5EX//xgGeSixS8vP2h24KCWTYhobfAingdRxbopTdFlm
+         LuYcGKZs1QfnUXMOyaIaCuHlrLobygomezHlGNx3RhwLlJTXNt77Ef1xiRJD7f2kIw7+
+         cNb8Fl/L3qRUhaiNyWBGB8lS1fEvobZslYRTjd9zOuYxnJa8RG4aKYIM/xTuDVE2l+RQ
+         T4VHkyOOEiopZrFUMMolN7Lhk336TKwtTklTU3rWO7V6KYXNgAD4puRhwsmAwMUu2B4K
+         aFUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798650543; x=1799255343;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tJFg2H2drGmDUsHEy/aid5ydr2UZV8zSDNhyIb9g4GI=;
+        b=oyokJjHq0yTGZ+uvhIDve+clzpkD27473Y3bNqrKhMOHYmZVuCPVHPheomHfcmdfX1
+         X+tj4tvwaWMS+I+1+35kFlllEp0J13yoOOG5k/byS0E4L6f425B9+YzAXdyZ8GbgY+ca
+         l5ANCE6KGbkE+qF7s3V3aNDkRByTCTZAO2nOA+hRBgAMdqCeq8P5DLbfyuzgfbOMxaBd
+         S4cUFJ3NIYCkVIhjGQb4JyBTsVg+fG9PTxSavvigYKRgnHHG9Wu7pqxg6bDAVpKvcx+8
+         7iQ9t3IS/dqMg72TovEfFJswkoluimafQHZ421j7KXHaHHzMbVgEOCgbSVd87itKo/kR
+         IW2g==
+X-Forwarded-Encrypted: i=1; AL+hErFw3/pQdDIuhPQEhPt2bgw19RROiW2W019gUWskutPkNKWD72s5TCrsrgaIm6MNbTwrnfY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElOZI78KtFOghJOnlKy1qGRJCDenMoYLLpnlu1+d+zfpJdtj4p
+	evj+KdZQt1fjv1B70akXxhbMS8OvY9didWXxsX626WLiBNZylYltWZDnSgLMHGSxIAlXz2u3hy3
+	y5HrpVGaTS7aRq6+Yq9ELxZeqq5aIZ3CioMprnNkAgg==
+X-Gm-Gg: AZFdTZdPwJFzmwUFxhQvBv/8b19iyJdeDC4xio4MRo5xJI+wY4kIfMuHrbSfSDFAOrF
+	6UIEs/AyDccN46NQYHdp+hAsGFddKQR8E8Vt6FzaLSu6ZxyM5yAylXYa4DwNnups25bPsV/dLS0
+	13TO9rXMQceIer7AscuYl6lWDi1U98Gw9e6RSdM8/ubNaOQ6Le/UsMN0R58UGsMQeoIDl4pCccE
+	IqcXj7/9R/7YZITDUqesagiYKSbs2dEHYeJCy3Pzn88nmJc5lnKMtVMTSclTh6vt3npkGhfrGtP
+	InHG1DiWhy3HXS3aEkeu4alsfnqaAEvBQGFB0Mt4aDengL/t0mYap9XLA5FiCeA5G/Uiw9sSjqz
+	eaG/3DnjiuNucvu83sn68MTGujOMEyx2Oof05qhpdeNh32OBCw3Mx9HOLH0lrVxFOFf/A75gghf
+	CjC3XdJWzAEJRapRtoipIgmnxzqekfJ8/DFT9G4oFVRYS1/A==
+X-Received: by 2002:a05:6402:510e:b0:6ba:eb4c:aa6f with SMTP id
+ 4fb4d7f45d1cf-6d2ff300388mr12918192a12.10.1798650543185; Wed, 30 Dec 2026
+ 09:09:03 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 12:09:02 -0500
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 12:08:47 -0500
+In-Reply-To: <CALnO6CARipt-ktCJX8=zE+5nqEo4DtQm_FZG7u9FjY=-F4q0+w@mail.gmail.com>
+References: <pull.2403.git.1798629555.gitgitgadget@gmail.com>
+ <AAA9778E-0D22-46C9-8F37-5E912909AB44@gmail.com> <CACP9AfdrrytU2M9dPjwNKBg=012ECAq+BUyDrxiFOdkFVvBx3A@mail.gmail.com>
+ <CALnO6CARipt-ktCJX8=zE+5nqEo4DtQm_FZG7u9FjY=-F4q0+w@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -105,83 +112,47 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAAe1NTGzu7aFqY3MGivE54PdbmEcHNBGTd-a6sMNODNpymbBXA@mail.gmail.com>
-In-Reply-To: <CAAe1NTGzu7aFqY3MGivE54PdbmEcHNBGTd-a6sMNODNpymbBXA@mail.gmail.com>
-From: "D. Ben Knoble" <ben.knoble@gmail.com>
-Date: Wed, 30 Dec 2026 12:03:06 -0500
-X-Gm-Features: Aa3M54qz6qmlfCBnHgbUkV61FtprwK17gQjC8r1szax-5XdXrnOB7xIqt4Itoso
-Message-ID: <CALnO6CAcb+ft=6eSJjpP5f8m+AGAG5Fgu26WV1kxbxZBv=TNWQ@mail.gmail.com>
-Subject: Re: [BUG] reftable: writing another worktree's ref stores a name git
- cannot find
-To: Dimitri Kurashvili <dimakura@gmail.com>
-Cc: git@vger.kernel.org
+From: Silvio Ney <sneycampos@gmail.com>
+Date: Wed, 30 Dec 2026 12:09:02 -0500
+X-Gm-Features: Aa3M54rfRFGCV-QuJ9-eLHetJrD-UksM9qHbAe2Ko7XcohzWh1v_gjePUDztMYA
+Message-ID: <CACP9Afcx7zqZUVH+cPA++-VSFksRaLqV2+FM-HeSEu7nTbHt1Q@mail.gmail.com>
+Subject: Re: [PATCH 0/3] pathspec: index literal pathspecs for dir, tree-walk,
+ ls-tree, and ls-files
+To: "D. Ben Knoble" <ben.knoble@gmail.com>, Silvio Ney <sneycampos@gmail.com>
+Cc: Silvio Ney via GitGitGadget <gitgitgadget@gmail.com>, git@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 25, 2026 at 4:04=E2=80=AFAM Dimitri Kurashvili <dimakura@gmail.=
-com> wrote:
->
-> Subject: [BUG] reftable: writing another worktree's ref stores a name
-> git cannot find
-> What did you do before the bug happened?
->
->   git init --ref-format=3Dreftable main
->   cd main
->   git commit --allow-empty -m one
->   git worktree add ../linked
->   git update-ref worktrees/linked/refs/bisect/good HEAD
+Hi Ben,
 
-This part sort of feels like messing with internals, which happens to
-work with files backend and not with reftables. Do we
-document/guarantee that such a reference path is valid and can be used
-from the worktree "linked" without the "worktrees/linked" prefix as a
-public interface?
+On Wed, Dec 30, 2026 at 11:45:42AM -0500, D. Ben Knoble wrote:
+> Anyway, the first item doesn't hold up for me:
+>
+>     diff =(git ls-files t/) =(git ls-files t//)
+>
+> (Zsh syntax; use <(git...) in Bash) exits successfully with no diff.
+>
+> So I'm still confused ;)
 
-(Perhaps we could do better at rejecting non-sense input, if we need to=E2=
-=80=A6
+Right, plain `t//` goes through prefix_path_gently() and gets
+normalized to `t/`.  The difference only happens with `:(top)` (or
+`:(prefix:N)`), which bypasses prefix_path_gently() in
+init_pathspec_item():
 
->   echo $?
->   git rev-parse --verify worktrees/linked/refs/bisect/good
->   git -C ../linked rev-parse --verify refs/bisect/good
->
-> What did you expect to happen?
->
-> update-ref exits with 0 and both rev-parse commands print the commit,
-> as they do with --ref-format=3Dfiles.
->
-> What happened instead?
->
-> update-ref exits with 0, so the write looks successful, but the ref
-> cannot be read back: both rev-parse commands fail with
-> "fatal: Needed a single revision".
->
-> Anything else you want to add:
->
-> The ref is saved in the right table, the linked worktree's own, but
+    git ls-files ':(top)t/'    # lists everything under t/
+    git ls-files ':(top)t//'   # outputs nothing
 
-=E2=80=A6or at least not pretending to save the ref in the worktrees table,=
- if
-that's not part of a public interface.)
+> I didn't (and probably won't) take a close look at the code, but I'd
+> definitely avoid re-inventing hashmap code in favor of reusing
+> existing code unless we simply can't make this work otherwise.
+>
+> One other thing: I've just realized I have a hard time reading the
+> performance table. Partly it's the line-wrapping, but I think partly
+> it's that some of the annotations aren't really explained (what is
+> "ls-files 10k miss" for example?). Some formatting + a legend might be
+> helpful there ;)
 
-> under its full name instead of the short one, refs/bisect/good, which
-> is what git looks for when reading:
->
->   $ strings .git/worktrees/linked/reftable/*.ref | grep bisect
->   worktrees/linked/refs/bisect/good
->
-> In v2.98.0 this happens in write_transaction_table() in
-> refs/reftable-backend.c, which writes u->refname as it was given.
->
-> The same happens the other way round, when the linked worktree writes
-> main-worktree/refs/bisect/bad.
->
-> Reproduced with 2.45.4, 2.56.1 and 2.98.0 on Linux. I found no earlier
-> report of this on the list.
->
-> If you agree this is a bug and nobody is working on it yet, I would
-> like to write the fix.
->
-
-
---=20
-D. Ben Knoble
+Thanks for the feedback.  I'm reworking the series for v2 to reuse
+Git's existing hashmap, memhash, and mem_pool (cutting nearly half of
+the non-test code and dropping the custom table, bitmasks, and
+atomics), document the real-world callers in the cover letter and
+commit messages, and clean up the benchmark table with a legend.
