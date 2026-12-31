@@ -1,70 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.102.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728271;
-	b=sgqsobWW2Ka1gQkGWEVFvspgFAKxZBoIvRSpntaLIlQexq0i159lLsTIKMx6EmXMMNMz
-	 TdIyjnH5n1SnjTLhXex82sMBRBtQ/jQ5bnFciqamvk+pIIbplE03GLKCJ+04JD/WRKCu2
-	 IIYoBYZu9iBiy6XdfKPPaqbTy6rOeb6JdDzJYQ6X6vrbiaRnblIGilH3wIPO3bfyks+gt
-	 hCIZ1ocCenCPTCJrEqQqFSqjcu73yI4DhKReFBC4C516xoZ6nRdv4QCZxKUX9a90mKJ1A
-	 230q5xWMYoTJcDBwfBLcPt4EcqgNSxp7jfxLnAr2r/fYcjjbPLvj5il1AiCSfakoDrA==
+	t=1798728567;
+	b=SFF4lH4wg66RI/3+pYTt6LxJ0hs6vmjxa4+vgOOj6q6QzLNTwoFYKDA95hKreAVuV/bw
+	 AUwA8wFLgi5Nf+KNLsUP68gmJsmetYaU49iceSbO3G774ENKauW1wZ0moXYYstrgvXyoe
+	 72RjNLzPQIw7S+DqNw0SK7QaJcCXUA17cUumyMvNq7TGAE73wFd5BQv70//RMOMnDiKWK
+	 K0GTbUvV109D8SuC/aRKQ51b13m15yHJ8RxnbG6ZCkJKxiz19lfT1DO6+5Tg3aoIQd06p
+	 GccBdhjPdEIZpOWUw6vOAyKXvKD0PTScY6msfo90Vr/rn98vrRvR8eHDEPffWh+oGmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728271;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=MbPZmdK10jafDPodn+Z6u5kz6hrhQnDiikHHj5NKJPg=;
-	b=OIbz71+EPk45wIRar06N8ySEWyzccqTYOkm4qZdT82aUy7WXmZOorL5Q3trNAamd0e0E
-	 1ePJb9DK39AImT6Z+SPVftRESsMNidsvgQN1ixKB1uIp322vz/ED+Biu3lcMNPUIM5KcV
-	 1bI+yyAh8rtTD/gw5lUFGqxBU1Grkokrma6PaR6KAGpn6dsaO/pdN2HCnwlm1jK6BcVcU
-	 f1BKg66wy2uuREfuerASix8uAHOQ/2azQGGuNmcH2CQKgqehlbohR90xJgMvGAh3NRelq
-	 Q5gJtGFIT16rkqUTjaq1un3DLrE/r1YwD5eukK8+fHIcwwJ+Y97zfv+3ofkW903xpXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XlRwnZKWg/roo75/+6nPZ4SrKtq5zRst7OeGjzjwQNo=;
+	b=aPLFTeNO/w3LSbfVK7LIL1dVtBtgbzva21E0cGQ1Yim88eqHXL7zzIohPHyOSb/IrDhn
+	 4rdKSF6k572vmRgNmT3RCdssJUn5d3o0T4+wV4ruHz0SLX4v/ujcnCC+0mmQaxu0OEo8G
+	 cwjPcodHZ87raQIky/ZFEl/i4wfKbtDkzc7FQsAMOLp+PqLVhcwt4eOs55QzU8ZLyDC/S
+	 Ga9hlDlECHrj09iwH7HEeIgsG0ziLZKbwfjU3ezt2b9aZluB3NRVjQmOCZ/vwYcqfA1Df
+	 iADQuV8Y9+93pHzOzcbNB/kw3Z3L0rQzptpLPTzITITtO1KGmFVYRZiHIeZPj0zylXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crustytoothpaste.net;
-	spf=pass smtp.mailfrom=crustytoothpaste.net;
-	dkim=pass header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=hmvBfoOQ;
-	arc=none smtp.remote-ip=172.105.102.174
-Received: from injection.crustytoothpaste.net (injection.crustytoothpaste.net [172.105.102.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSg6kcKb;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69119606A683
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 14:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69119606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crustytoothpaste.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crustytoothpaste.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1E1606A31F
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 14:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC1E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=crustytoothpaste.net header.i=@crustytoothpaste.net header.a=rsa-sha256 header.s=default header.b=hmvBfoOQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crustytoothpaste.net;
-	s=default; t=1798728268;
-	bh=Lq4UQboROLevwdd1iHOFK19shVsDsAoUE3vz7OWxjWk=;
-	h=Date:From:To:Cc:Subject:References:Content-Type:
-	 Content-Disposition:In-Reply-To:From:Reply-To:Subject:Date:To:CC:
-	 Resent-Date:Resent-From:Resent-To:Resent-Cc:In-Reply-To:References:
-	 Content-Type:Content-Disposition;
-	b=hmvBfoOQanO6ZHR94GarZdt9jKAr19mXQUwHwRcxhvooQaqpD+g1kpxQoZv9GNnmX
-	 tybMpjzr/pB7H8lN0yfZIsUQ96OD2SdTudQ7oa+e+TdZruGCykeMcJ39XDTfDjr7KW
-	 yvYD1Vmkj9Q6eQeQsuadb6OIQLnxdVhHto/g69a8xxhrLD7WjyjXMw8TyRBFHFDlgi
-	 C6PtOOdHDkzWQtV9IalomhVDVjcHZ6O0pQ+3vq6b7whMAoOcYMBGJAoOgqYX9y+FwU
-	 0tRLuIl80s8EfEPOLRe7Qohv1oStLjZHjtWORIzH3pC5RdLQbpPtEwljO4o2OdCdo6
-	 D8Y0YOf3kD7pGv/MbW+dJns0GKedDjraVVDCt7nx4FSULxnZMFuRshKprxgc/8oSuQ
-	 oRStC61WowI99FG7fwrligCUoW3j4H9nFZmU68GVC32i6v5ShEljBoecknPByKHNd9
-	 XAxzT85vRBLJQvpMBeDOkjfkC7g5QVsuQcLnKEYwKyW8o6oQIJF
-Received: from fruit.crustytoothpaste.net (unknown [IPv6:2607:f2c0:f00f:f901:7018:2c95:988e:91ed])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp384r1 server-signature ECDSA (secp384r1) server-digest SHA384)
-	(No client certificate requested)
-	by injection.crustytoothpaste.net (Postfix) with ESMTPSA id DB13342AF3;
-	Thu, 31 Dec 2026 14:44:28 +0000 (UTC)
-Date: Thu, 31 Dec 2026 14:44:27 +0000
-From: "brian m. carlson" <sandals@crustytoothpaste.net>
-To: Ben Knoble <ben.knoble@gmail.com>
-Cc: brsp _editor <bardia.saeidpour@gmail.com>, git@vger.kernel.org
-Subject: Re: [RFC] git log: an option to exclude commits by author?
-Message-ID: <azZqSqcpUNnzDq4P@fruit.crustytoothpaste.net>
-Mail-Followup-To: "brian m. carlson" <sandals@crustytoothpaste.net>,
-	Ben Knoble <ben.knoble@gmail.com>,
-	brsp _editor <bardia.saeidpour@gmail.com>, git@vger.kernel.org
-References: <CANtAg0DBv3dR4XkPZ00eEKL84kBxhDHUHrL2povWbdPHX9EZ-w@mail.gmail.com>
- <F1485E56-95B1-4951-9DED-9EE53449E285@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSg6kcKb
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so5334951f8f.0
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 06:49:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798728565; x=1799333365; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XlRwnZKWg/roo75/+6nPZ4SrKtq5zRst7OeGjzjwQNo=;
+        b=gSg6kcKb5mR7Me0S5REI2yX6P28FHJv502Bg1sAVfR/VKKWTot2C/MtK9qfUTidO1r
+         RegKOfCqRmOHg4fwbQ0b1zo8KGQkVzZujajWWxrtci8aXfcLZfoRy5fB5LCz8tEkJ1L5
+         ZppuMS6arwbjWKC+TV2bAlRa990lMmtOzYJKQ9EiHtN2p8YJVQo0CFQcsaMWQWBe0Cib
+         801tCYr1kWBdZ3g8gN5Ea7bwEcPM+eQEm1Izcu/FheoFuQ+1JhhRlV+X8CExWSla2R+u
+         CnAlF30DmvsTvg66I8wCb+u2kNv7KN/qoCyPD+6BmnpU4Tx/9uHkp8gen97ncMediwZY
+         /doQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798728565; x=1799333365;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XlRwnZKWg/roo75/+6nPZ4SrKtq5zRst7OeGjzjwQNo=;
+        b=eDBK+Fd8QEDGjffxKgqbXjUGSrRk2H4S1xqTfKWBl3yT8HKQnIfs1jW+g4Xt6WLg/4
+         MFUMtk4G5jL9ZkS8fK92e3Lar+5O/T/p3x/vgM9lQE2fzjNYD2AW5Gdn2ZrPz9hFZGGz
+         E2iPgDnfo9HLy22IGb4HBmbXcPwcWKOWeNS0Z69YXcNLCygV5y1NwPXLyokLYgzUNz7J
+         EJybUommb/UqZlNJ/Xev5ZpxwrL3ZQ9ZjX5n/pk9pCTXUJgGb1wFwOczYOWB3TNedgvP
+         acolCHNWjZi6PFVSnlSB+cxH4+gKtB/1UI7Gv1WIDIH7mZDRtXEQKdJ1gbExbXvrYYEa
+         /RJQ==
+X-Gm-Message-State: AB4q+uFxY5psqtlWNZsR1qAdqvm3TXVJEyj6W0IDVQrbSilStn939X9d
+	jccQntb/RoXhnb7zZQe66VUq9m/t6Y9bRjhPpOpvpaWPwMDGNDrQSkAHC8IAuEkc
+X-Gm-Gg: AZFdTZfllv2umKv8W8m3kr/KJpG95Fh/igFxJdT8oBeFu9FMMBfl2tuQ6NYLJXMIupx
+	rzQx55YsD2jEjyko0wQ3DSSdZok9ARk3zFcBtkH/EN+Tj9aVxe0LaTwPlMbDPeKB+w+eUjclULR
+	5RrBsnRASPXPFmfiaG3rAWJelUo9NsFSQgdDaSYNq2Gk+rrp/luc7DHw7+QwJSsOeX86saFpw6Z
+	LkrigDhkfoIWlxUMsvDBVK0XdiKeRvYafhv0OSHHSbEnnQd4xWXpAtJv5htP9A3AILdpJA8TC2L
+	8F7PMi1PpmDBYvnBX1YboXzWv3/dmRf/suktFxqxZYiYOIsIqfHbzxg5KYqZnjwCljxoGPpEt9O
+	1AJlaJtiPnzgTRGvX7VWmdwWqHJ3viPzJB8cxEVR4HwEBpSHFIr8g77bXvI69/+cyW4dWvQeDVp
+	koYfabKvNLubxyinOsfSvJHPYpZP3XeadkcbzIKthnR++kIYfwh7jZOMF7bW+PpV2LUp+QFUBfD
+	GT8bEuyohhlyqUF6ZZ6HaI38w83AJsuBy9um10WR00GDDpYAwX2dTuXIt8sUeT7pZ+uKsF1iMkv
+	zIuIpsDuoODPxAUEH8HRL5J2LiB7XVcDgn0YCmiNsLSWi3UJtDOBXAcm7E9Vt7vPE6PXwp8Qjng
+	wLiOgsjZxvd+apx4mPjqbtdWc4Mz6IUU6ENRE5wF+hj2CDw/ZGVvp+kQ=
+X-Received: by 2002:a05:6000:420c:b0:4ef:f467:901d with SMTP id ffacd0b85a97d-4f00e1d5d63mr44694491f8f.53.1798728564910;
+        Thu, 31 Dec 2026 06:49:24 -0800 (PST)
+Received: from HP ([102.0.122.255])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm78714738f8f.44.2026.12.31.06.49.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:49:24 -0800 (PST)
+From: Tanga Joris <tangajoris@gmail.com>
+To: quark.zju@gmail.com
+Cc: git@vger.kernel.org,
+	gitster@pobox.com,
+	peff@peff.net,
+	ps@pks.im,
+	quark@meta.com
+Subject: Re: [PATCH v2 2/4] repository: add core.indexLockTimeout
+Date: Thu, 31 Dec 2026 17:49:05 +0300
+Message-ID: <20261231144905.1254072-1-tangajoris@gmail.com>
+X-Mailer: git-send-email 2.56.0.388.g09a996e1ff
+In-Reply-To: <20261017073231.3357477-3-quark.zju@gmail.com>
+References: <20261017073231.3357477-3-quark.zju@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -74,55 +100,45 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="SjVsrx3/1k3M6xFf"
-Content-Disposition: inline
-In-Reply-To: <F1485E56-95B1-4951-9DED-9EE53449E285@gmail.com>
-User-Agent: Mutt/2.4.1 (2026-07-04)
+Content-Transfer-Encoding: 8bit
 
---SjVsrx3/1k3M6xFf
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Jun,
 
-On 2026-12-31 at 14:27:51, Ben Knoble wrote:
-> This kind of thing sounds useful, but I wonder where to draw the
-> line on more options. (We=E2=80=99d probably want to teach it to rev-list=
-, too.)
->=20
-> Instead, I=E2=80=99ve been mulling on bring some of JJ=E2=80=99s revset f=
-unctionality
-> over to Git, which would allow these kinds of queries to be ad-hoc
-> (but named if desired). I think that would be far more extensible.
->=20
-> I won=E2=80=99t be able to implement it all, though, so I=E2=80=99m hopin=
-g to (eventually)
-> do a design doc, a minimal poc, and get some help? Right now I=E2=80=99m
-> using S-expressions for syntax, partly to focus on the language and partly
-> because, I think, a leading paren will be easy to distinguish from the
-> current revision syntax. For example, you might write
->=20
->     git log '(not (author argo))'
+> +	if (repo->index->initialized) {
+> +		/*
+> +		 * Index was read before lock. Depending on the callsite
+> +		 * logic, the write might be racy:
+[...]
+> +		timeout_ms = 0;
 
-Ooh, I'm very much in favour of this approach.  I like that a lot more
-than adding more one-off options.  I also like S-expressions for this,
-but of course I'm open to other ideas as well if others prefer something
-different.
---=20
-brian m. carlson (they/them)
-Toronto, Ontario, CA
-Speaking for myself only
+I think no test covers this check. I changed the condition to 0, so
+that every command waits, and all the tests still passed.
 
---SjVsrx3/1k3M6xFf
-Content-Type: application/pgp-signature; name=signature.asc
+"git stash push" reads the index before it takes the lock, so maybe a
+test like this could cover it:
 
------BEGIN PGP SIGNATURE-----
+	test_expect_success 'index locked, stash does not wait' '
+		prepare_index_lock &&
+		echo change >foo &&
+		test_must_fail_with_index_lock git -c core.indexLockTimeout=5000 stash push
+	'
 
-wr0EABYKAG8Fgms2akoJEHwMSWKIh6KBRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
-LnNlcXVvaWEtcGdwLm9yZymw19PLB4gw4NRp0TMdZNYN+02aIVvAC8YBejZUSpaa
-FiEECCzmip28ZfuD0cORfAxJYoiHooEAAD5/AP9prBtldOMXe5A8fFEOBOM0ynBi
-KVca7/mc/pkXmKpZ1QEAwvlVHgW5EyfGBl4z/YbIC+exAqw75iyHJLDJbHLErgA=
-=Qzcz
------END PGP SIGNATURE-----
+> +test_expect_success 'index locked, checkout waits with indexLockTimeout>0' '
+> +	prepare_index_lock &&
+> +	git -c core.indexLockTimeout=5000 checkout HEAD
+> +'
 
---SjVsrx3/1k3M6xFf--
+This one seems to rely on the commit from the test before it. When I
+moved the lock in commit back after the read, both tests failed,
+instead of only the commit one.
+
+> +	all; -1 means to try indefinitely. Default is 1000 (i.e., retry
+> +	for 1 second). Not supported by all commands.
+
+Maybe this could say which commands don't wait, like "git stash"?
+Someone who sets it and sees stash fail right away might wonder why.
+
+Apart from these, it looks good to me.
+
+Thanks,
+Tanga
