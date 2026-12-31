@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706285;
-	b=vp9kRFrr1uFhsIwvi4a17Tnguz3NX5dPSetvAtR+NKW3SdMUVDEWhpc+vx3CDRoD1HoF
-	 Nc/M4HtshqMt9SH7kxS9jx0FBV8jtkPue/hSDVhrhOTiCPwj23vOJ7hd5XW3OfuVv6ioE
-	 9A2odusqlTHMDHcrVJVMR6FAaZcBApuprmZuXDHLWv7yiVyCptjO4MDMIfMbTZtmJanv7
-	 vDfMb+0tPfkzxJj2BcIVonRRjywh3VQDPhCDUTPSnsOCH2X6EIQu1h5mBkYYSjVeeWlwA
-	 lMTxLNnHF4ZnFMHFBNtsoQq5c0zuoJRZbTcy8qwap2+9Hqdd9xGUSODRMMyIfh8ezjw==
+	t=1798708109;
+	b=d1Qa0EzREKSik+Jpu4C7LW7S9jfhaKFcdUCZrW2947cStIoLSgccbty1DoNmk7s2u1c7
+	 X6ZDftiHJC07vuXkno4ZX1qNQP9VCY2UElcw8uGwvSx2hUszuQavMdaeeFUtDtOT9j4xb
+	 UnVBU7DfLsX/WjwIt2+eUXNoXsYP37thV8dokwpC7oglBg+P7nKEEAzq31fWQRTBWWW75
+	 GaNINuL58/evwBxQJ1lUJGk651EZglROxax8pE+lJ7ouWIgZOPm3SejdgOUQ0Pc56XZAy
+	 SfteD8s2/K1fnaeMC9QM7vaI35rEamrz6U0mVX+j3E8gPUNAh7BY8g3uZWeykc9CUAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
-	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
-	 Cc;
-	bh=jqdW2dB9nkInul1vLtLxG/ksotRPumwFVP1gggbIiJg=;
-	b=ANQ6Bsy+74tKSeBbbQl9W2Eclt4fKIEG8/g0BlmTmDYZIDVL4BINQmPjMk68FdHHn9UH
-	 LJZmZGV08xffqpyy+dQVaAYjCOFDs4UzO/PHVqiNCp4n0UCgUgEtY0izpiOaF8f9p4hNd
-	 aIlweLwrYPBIXvr+bkVTSQM7vxHZW16N80sVWRjNsoxaTwWRxgNQ/XC6WSk8czEzlUlAO
-	 bnG/1jR7ZmZJZ9uKXcB0qARlGLftVZ2plmHzCXYcGFsVcRTZKM8d/563mka5vfaVAEsHG
-	 tRGFMUxvv/BUeeSmImh4cL/lcczyXgai1xxI+0tyOUqduIuk8SlvqE5Ne6Z6wAhCpgQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yIzjnEB/VswpQ0uAvT8bd4ErRhMFMkDs9hSBIV+ROsA=;
+	b=SQwVIQBx1Xl7YrwAJKylGD4yT44ZEi8REl2NEJ8VKDTV9y0Dp22JrPcuF6szC3HSFVMi
+	 SFC9yBrJvGWjthcUxEzB1joF6UMIElU0VDqu3iBL237gTzIP/Q+W21waouxYNUlhJds/f
+	 urZaeU33q07JZ9x5yMzwo52W7XEeX/xoQ0rPJnvQ2+bGzzXIf4leOQGrUh53xSxghHa1i
+	 o77p8VJB0Y1jU0jd3UCgRe3pXjcbK0/NPavIK1XsKRY5XXrTjE7NCLE+LfrZHIZhehclF
+	 6Jsl0KCnWriUJ89/Fr82+SxZCuMDlDMOMx5SoDI8AYlkiPZpWQ1DIg4MA/AIwvRHJBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhb6uPsq;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GqQ/o6rj";
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F9D606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 08:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F9D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088E9606A31F
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 09:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088E9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhb6uPsq
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4296603b3a.0
-        for <git@vger.kernel.org>; Thu, 31 Dec 2026 00:38:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqQ/o6rj
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-866709790c8so4498592a34.0
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 01:08:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798706284; x=1799311084; darn=vger.kernel.org;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jqdW2dB9nkInul1vLtLxG/ksotRPumwFVP1gggbIiJg=;
-        b=jhb6uPsqiMzA+xfXA0jAQuOuHsRwmdZ57SIFLueBKBrzs5BpBXhknJo1NMUEgdS81v
-         eZevjljMcU2mQfNafkuOVxk6mAy6cyDqsquCE+ZMcpCMY20cIYrKeKbjjp1UgNqM+fBE
-         zV2tbOQ/q7kQ/dgsIpkV2pSS1uNfUr5oJtv6UA8AMN13btVgBcsMxz6ivZur+V+Bukp4
-         6jUtbivfnUEe/D/uP6pAWx2db6MHNUA9SMuhonFEBWbJ3cS5139e1HrQQZ2s2yGpnQpx
-         NS5eTBqB7ljKsIPbAikvyXXcrouT709Aw+dTbCIgXP+bs7pe2QUXXl7cARBgWAiQZqPE
-         AuxA==
+        d=gmail.com; s=20260707; t=1798708108; x=1799312908; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yIzjnEB/VswpQ0uAvT8bd4ErRhMFMkDs9hSBIV+ROsA=;
+        b=GqQ/o6rjYSUfKxmL5Vhtf/N4rX0BAplM5gWBQrZQPRitw/ImBVEfQNrKhG9ez+ji7y
+         N8LxjTnkHw9TuTDYoIykvWb+iAi0lq87ANtS/q4W+pp6iFTx9wbEEhVCAZqK8wJVowg8
+         3kWYlmn8YbQoygiwNaedgJ4Zq/0/LOdKL4mCqEXKTEVp/gVo0YklaqrEhgbEg9TMyqN7
+         K6N7NHYuaNV+nRuKcVJMpHxoOMPVJzrjOcyxxWZ50n6AuDgXQ++2n8PmDZE51xEpuPf+
+         tZSV1sZqZqE9lqGz3QsSXH3FKjoTkMyrU0NdHT7w6gRUUL6b0qOlItqD+qfYSvqAHIGn
+         W5EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706284; x=1799311084;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jqdW2dB9nkInul1vLtLxG/ksotRPumwFVP1gggbIiJg=;
-        b=lQFoiEVfb1ZzdYWdS5qqGiAl4+IRNhAUgz41ymUu5fvF0nuFOO5hsj4q1Q1+dI+9/7
-         QpR+tg7qvry8bK00CoBQPeuM80fUWXqF42g2OUQrHLHLJt/ZCrYJ2VVhvDpn/UOfGk4b
-         c/1GHUjqbfnUfLddO1A7u0uklTM83L9vWBBeLMrYXseeGZ9Ch/E0bNo32I7RCXl4kmaw
-         pjt7JmCaCNhZgFAWGCHIAxZ3QONovZ38H5Qh3o+QgalerAEbMnvdmK2GH4Y3bTfdkzbc
-         62kNuzfO7EIkPMbxT+xt1rqy3UPp1zAoJCoC4BPtNPg2dgGle/dZ+LkYMfldzSDMdsZH
-         Gpcg==
-X-Gm-Message-State: AB4q+uFi5S9SxQ6juqljuRcblAMcvWZkR37YUdeMpsGemkdGt1VHM2Rr
-	NDswe5tss2wXXKnbeLpi7LVVeO/5WmvAi4c/gRI9jIBhBsyTQwOMqcluM5AOoA==
-X-Gm-Gg: AZFdTZebEr+MdeSpUeOZP3CLO40C1kf1ndb7bE0VGUpRuNt7AhFqDsmWQoaVtljuCTo
-	W9NeFX7aXOZ8dmEgI43jQFj6/EYon66cIgJQDzVdWv0TgQld0DlOpWJA7gAtJ3D7ojFepUkw8Mu
-	4+RR0CLKZrX9u3oXK7JNBF1oGTilykUD2QBANzzEEB4vzSFz6tEUwXfaTWR8H3Z+8gZ/WT3DNs1
-	nUsuqCWi3qdM3sAnF6Bi2b71ChI6+/DSlyHLueaoSaJvT1z/E2oXdijos6e61wuiKt/JjQP/Rpc
-	TAdKosCI03WrmHeKiZeckDt6aQzCBQ+kl74jgOt3kff1py//oi4HcrjjZ32STWAmXWFb6fnAliz
-	xt1Vo9uOog8Ej7+mNG1hiwdc+VAJMl6NmHWotfpjXvluxVu0jgiZQCTMkvCjKADfuTpC/c3Toc3
-	yzOCGMbr+UwYGLqtiRpJEw42O90+NBXFrFlYpmDBubL8tljitoyVkA99sc2z3dNbQVYNA2ZkgJR
-	6tHkuOTvpw6y0QsL/U2ZQlEDyn87SR8277gRp2HJivDeLxh/UyZidQxb0FsQMj/PpGHG8+qW1iE
-	2SSeX7JrKH5EXYh9k5pP3kvW2SF3+aBT4L/Pbi1lw+CqbXBT/gVzMkI=
-X-Received: by 2002:a05:6a00:21c2:b0:8a0:465d:38ba with SMTP id d2e1a72fcca58-8f26fc1fd52mr16253771b3a.24.1798706284015;
-        Thu, 31 Dec 2026 00:38:04 -0800 (PST)
-Received: from [127.0.0.1] ([20.120.231.249])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0efesm26115542b3a.56.2026.12.31.00.38.03
+        d=1e100.net; s=20260707; t=1798708108; x=1799312908;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yIzjnEB/VswpQ0uAvT8bd4ErRhMFMkDs9hSBIV+ROsA=;
+        b=iIYwlTOy2WJ2gxstzVVvAfObYRt/+d6ovHmyZyWYi6bxnWpyJyh8D8s0xcu67eqQkc
+         B45BN6eq9WDJGkdLHo+1ryWbP2J97YuJ4y7EBzTwIeO9gkEHhm0A0ZmlsN6m00/dbeRH
+         Ofi2x7uTAl7OZvD/744mLuTZbRcWDLugngdC80uq4UULfBbTb94ppDzT2U1noM3QAx/S
+         t5g1Bx3HqrUIgT5YVNMu+kzDmcxolev7LJ5UspYc3wakj7oW8kF0h1pwJFQs7XFMWqqq
+         fCZdbWvBzZ7poIo2bnzm43l/Xyl5i7NFNnmR5eW9BSCipKkT/SkGb0vXbSeQgbCrClWF
+         Ixug==
+X-Gm-Message-State: AB4q+uGW3dqUfxp62HlWVkAVxhQWxXgBZXj6AxBX8KT2WsbSUbeT+O59
+	NvBSY9ceJCwWjqs/WSybD/C7hy9fmXSJO4+kQ86JjImFnC9mqykAHkYj7aPp+WNgIGQ=
+X-Gm-Gg: AZFdTZdgB4jf9oflnS5xo3gfE6NLgf6Kk4bxiPYt++qPEwE3qdqaMdjLOI20aqAtHHS
+	wUDF4akXeapH2HK7N/92KC2xYEpNTV3Lsfetrl8Rtcexs817C73gQJvsolnzkG5yIaXRKW2/0y/
+	Jf8gp1m9iW+Xro6u18Z00Hk4fVUBHrWdgIxu2n0QIW/XabySDAwAM61SQ9namxiM/n9ovDBe/4j
+	AwD0cJod+cP+AvPPa1QaNb5ETnzuTMsbNrP6n1b/0h13P2fQ1qvOM2eXTb34+DgDmgBYw+JWz/q
+	HuMUG0U2GkZE/VfXN3JFoKii51C8GF7zUAqpgc4UrXrdax3vpfoaEtm5zASh3ePpHbytSJpyO6q
+	4rZ+TOXOti3EqHkFRve1h3sUe8Mo/Dtsn15Mqzb/pJEUF+2WtfbJuS0+ILGm5mPDtSuk+UjICxU
+	tvkE2ct9XYjq6rZ4CPW/FWElrt13VORWJ8ELUvTw1tee7LkhVLhKWrN2rpr50HH6DpEg+Ql5NN/
+	GHRVg4brFivY0Vb748g9L7eZ7d4fOQcmSNjGNtwSRkBZY05H6BWW9ZlUgwDxejaaZhl4tMWdsXJ
+	RmO8RGt0lmoyNbR/70xkoCkXgeEaiJ9whVehxdajuX08IUxnvs4fHT7yElNQtVj+q9uF+qr+kzB
+	KmaLWdmdiIlanstYI6NDKQf+jlcJnLrGvg7Kdc9/rCRUtnEynDQRkjg9/sE7rEobgYzxmHQ3u5h
+	r2kyEzVdI4n5x+57dHvrNCWKceW+mYh9CgFu1G4y+i9+s=
+X-Received: by 2002:a05:6830:440a:b0:866:9034:3ac1 with SMTP id 46e09a7af769-86690343c41mr23954008a34.24.1798708107950;
+        Thu, 31 Dec 2026 01:08:27 -0800 (PST)
+Received: from argenisleon-ASUS-Vivobook-S-14-M5406WA-M5406WA (106.189-202-145.bestelclientes.com.mx. [189.202.145.106])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665440a4desm34389569a34.19.2026.12.31.01.08.27
+        for <git@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:38:03 -0800 (PST)
-Message-Id: <pull.1260.git.git.1798706282902.gitgitgadget@gmail.com>
-From: "cui fliter via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Thu, 31 Dec 2026 08:38:02 +0000
-Subject: [PATCH] misc: fix typos in source and test files
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+        Thu, 31 Dec 2026 01:08:27 -0800 (PST)
+From: Argenis Leon <argenisleon@gmail.com>
+To: git@vger.kernel.org
+Subject: [BUG] pack-refs --all can lose a ref deleted and recreated while it prunes
+Date: Thu, 31 Dec 2026 03:08:15 -0600
+Message-ID: <20261231090816.275959-1-argenisleon@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -93,130 +93,84 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: git@vger.kernel.org
-Cc: cui fliter <imcusg@gmail.com>,
-    cuishuang <imcusg@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-From: cuishuang <imcusg@gmail.com>
+What did you do before the bug happened?
 
-Fix misspellings in the embedded repository advice flag, the
-proc-receive version helper and comment, and the chainlint here-doc
-fixture. These are the corrections from the original patch that are
-still needed on master.
+Ran "git pack-refs --all" while another process deleted a branch and
+created it again with the same object ID. The script below does this with
+plain git; it needs no tracing or added delays.
 
-Signed-off-by: cuishuang <imcusg@gmail.com>
----
-    fix some typos
-    
-    This patch corrects two internal identifiers and three comments. It
-    renames the flag that tracks whether "git add" has already shown the
-    embedded repository advice and the test helper that negotiates the
-    proc-receive protocol version. No behavior or user-facing text changes.
-    
-    I revisited the original patch and used typos-cli 1.35.5 to check which
-    misspellings were still present on master. You can reproduce the check
-    before applying the patch with this command.
-    
-    typos --isolated builtin/add.c builtin/receive-pack.c \
-        t/helper/test-proc-receive.c t/chainlint/nested-here-doc.test
-    
-    
-    I reviewed all eight matches in context. The same check reports no
-    matches after applying the patch. The patch also merges cleanly with
-    seen (007e7417ce).
+What did you expect to happen?
 
-Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-git-1260%2Fcuishuang%2Fmaster-v1
-Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-git-1260/cuishuang/master-v1
-Pull-Request: https://github.com/git/git/pull/1260
+The branch exists: "update-ref" created it and exited with 0.
 
- builtin/add.c                    | 6 +++---
- builtin/receive-pack.c           | 2 +-
- t/chainlint/nested-here-doc.test | 4 ++--
- t/helper/test-proc-receive.c     | 4 ++--
- 4 files changed, 8 insertions(+), 8 deletions(-)
+What happened instead?
 
-diff --git a/builtin/add.c b/builtin/add.c
-index f565d4d0bc..d310e9d722 100644
---- a/builtin/add.c
-+++ b/builtin/add.c
-@@ -326,7 +326,7 @@ static const char embedded_advice[] = N_(
- static void check_embedded_repo(const char *path)
- {
- 	struct strbuf name = STRBUF_INIT;
--	static int adviced_on_embedded_repo = 0;
-+	static int advised_on_embedded_repo = 0;
- 
- 	if (!warn_on_embedded_repo)
- 		return;
-@@ -338,10 +338,10 @@ static void check_embedded_repo(const char *path)
- 	strbuf_strip_suffix(&name, "/");
- 
- 	warning(_("adding embedded git repository: %s"), name.buf);
--	if (!adviced_on_embedded_repo) {
-+	if (!advised_on_embedded_repo) {
- 		advise_if_enabled(ADVICE_ADD_EMBEDDED_REPO,
- 				  embedded_advice, name.buf, name.buf);
--		adviced_on_embedded_repo = 1;
-+		advised_on_embedded_repo = 1;
- 	}
- 
- 	strbuf_release(&name);
-diff --git a/builtin/receive-pack.c b/builtin/receive-pack.c
-index 4f8f58950a..f5be72991b 100644
---- a/builtin/receive-pack.c
-+++ b/builtin/receive-pack.c
-@@ -1214,7 +1214,7 @@ static int run_proc_receive_hook(struct command *commands,
- 
- 	sigchain_push(SIGPIPE, SIG_IGN);
- 
--	/* Version negotiaton */
-+	/* Version negotiation */
- 	packet_reader_init(&reader, proc.out, NULL, 0,
- 			   PACKET_READ_CHOMP_NEWLINE |
- 			   PACKET_READ_GENTLE_ON_EOF);
-diff --git a/t/chainlint/nested-here-doc.test b/t/chainlint/nested-here-doc.test
-index 9505c47a34..72c9ff65f9 100644
---- a/t/chainlint/nested-here-doc.test
-+++ b/t/chainlint/nested-here-doc.test
-@@ -1,5 +1,5 @@
- test_expect_success 'nested-here-doc' '
--# LINT: inner "EOF" not misintrepreted as closing ARBITRARY here-doc
-+# LINT: inner "EOF" not misinterpreted as closing ARBITRARY here-doc
- cat <<ARBITRARY >foop &&
- naddle
- fub <<EOF
-@@ -10,7 +10,7 @@ formp
- ARBITRARY
- 
- (
--# LINT: inner "EOF" not misintrepreted as closing INPUT_END here-doc
-+# LINT: inner "EOF" not misinterpreted as closing INPUT_END here-doc
- 	cat <<-\INPUT_END &&
- 	fish are mice
- 	but geese go slow
-diff --git a/t/helper/test-proc-receive.c b/t/helper/test-proc-receive.c
-index 8eccc34216..7f54a0b63a 100644
---- a/t/helper/test-proc-receive.c
-+++ b/t/helper/test-proc-receive.c
-@@ -34,7 +34,7 @@ struct command {
- 	char ref_name[FLEX_ARRAY]; /* more */
- };
- 
--static void proc_receive_verison(struct packet_reader *reader) {
-+static void proc_receive_version(struct packet_reader *reader) {
- 	int server_version = 0;
- 
- 	if (die_read_version)
-@@ -161,7 +161,7 @@ int cmd__proc_receive(int argc, const char **argv)
- 			   PACKET_READ_GENTLE_ON_EOF);
- 
- 	sigchain_push(SIGPIPE, SIG_IGN);
--	proc_receive_verison(&reader);
-+	proc_receive_version(&reader);
- 	proc_receive_read_commands(&reader, &commands);
- 	proc_receive_read_push_options(&reader, &push_options);
- 
+The branch is gone once pack-refs ends. No command reports an error.
 
-base-commit: 566b6997dd4710b625c0882cf10a7443bf52d183
--- 
-gitgitgadget
+What seems to happen (deduced from behaviour and a system call trace; I
+have not read the source):
+
+ 1. pack-refs renames the new packed-refs into place and removes
+    packed-refs.lock.
+ 2. Another process deletes refs/heads/a, which also removes its line from
+    packed-refs, and creates it again with the same ID, as a loose ref.
+ 3. pack-refs locks refs/heads/a, reads the loose file, sees the ID that it
+    packed, and deletes the file. The value is no longer in packed-refs.
+
+Results with git 2.98.0, files backend, Linux 7.0, ext4:
+
+  100, 1000 or 5000 other loose refs    lost in 20 of 20 runs each
+  5000, with --no-prune                 never lost in 10 runs
+  5000, recreated with another ID       never lost in 10 runs
+
+This report and its script were prepared with the help of an AI assistant.
+
+    #!/bin/sh
+    # "git pack-refs --all" can lose a ref that was deleted and created
+    # again (same object id) while it prunes. No tracing, no added delay.
+    # usage: prune-race.sh [NUMBER-OF-LOOSE-REFS]
+    n=${1:-5000}
+    dir=$(mktemp -d "${TMPDIR:-/tmp}/prune-race.XXXXXX") || exit 1
+    cd "$dir" || exit 1
+    GIT_CEILING_DIRECTORIES=$dir; export GIT_CEILING_DIRECTORIES
+    unset GIT_DIR GIT_WORK_TREE
+    git init -q --ref-format=files r && cd r || exit 1
+    A=$(git -c user.name=a -c user.email=a@example.com \
+    	commit-tree -m A "$(git write-tree)") || exit 1
+
+    # Many loose refs, so that pruning them takes a moment. They are pruned
+    # in reverse order of name here, so "a" is the last one.
+    i=0
+    while [ $i -lt "$n" ]; do
+    	echo "create refs/heads/r$i $A"
+    	i=$((i+1))
+    done | git update-ref --stdin || exit 1
+    git update-ref refs/heads/a "$A" || exit 1
+
+    git pack-refs --all &
+    # wait until the new packed-refs is in place and its lock is gone
+    until test -f .git/packed-refs; do :; done
+    while test -f .git/packed-refs.lock; do :; done
+
+    git update-ref -d refs/heads/a "$A" &&
+    git update-ref refs/heads/a "$A" "" || {
+    	wait
+    	echo "no result: a could not be deleted and created"
+    	exit 2
+    }
+    before=$(git rev-parse -q --verify refs/heads/a)
+    wait
+    after=$(git rev-parse -q --verify refs/heads/a)
+
+    test "$before" = "$A" || {
+    	echo "no result: a was gone at once"
+    	exit 2
+    }
+    if test "$after" = "$A"
+    then echo "ok: refs/heads/a is there"
+    else
+    	echo "LOST: refs/heads/a was created, and pack-refs removed it"
+    	exit 1
+    fi
