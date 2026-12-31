@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703676;
-	b=x5ZnXYdtTQVH03/9IFCuGKntBBz1kosKgBWJUgYD3tzhLXE249c2rCPRkfsU0gWXLuCw
-	 n1gb8R1VfcD/KDXwKttD+TwrB1G+NCP40BwDuVPmsa7ka7sNRHl0U7o3ww01eoM/gQVuk
-	 VYRwruG62TFCOVcb2p0+sH0r02jLeVhQjRXXPR5zDqoktsrcQDOMZf/gAMdTg57HdRSC/
-	 HryFBhMNK1L9+u9kcF/4tMcrX5u/3sUqbLTdWPw/a6elvmJ57aWxG90wJ68ododCAFNGP
-	 7/+D5mar9Xjygcdu5w8FLrLMot56GIBT79xNY4Ymb60TzfFJkJflXlbmC5dN/nfaHNg==
+	t=1798705512;
+	b=A6K4Q97zdQDxWSfEWfCckAlTz5bzMDtedH4fcteKvydGDstQSgqTdNDgZs5/CvLXYuDd
+	 WqI104hTiImU6ZeR6nBFhV3Py7hA4Vo7Pne895QX7Mo1k0ZFK9h4G+DjnhWRdHBmsiixz
+	 BuwrxqKi+3/5fv94q58hItGFYoJhkXjyRdJXbIgm5d0UrnPyBTJ3Bld1K23bJdbxe1nGV
+	 NKlWhwc2Y8+Yl5v0GpJ9vWT28+jk9TPv9AEgQlzXGXpIE8DzkGy7HVVS8r5WWJQqUNTLu
+	 DaXOauDPmbDD43QoiEhvSLSk8w7TmsCEOKBcSBCyxvPVX3iUBX8YCRbKrSBTyg6ZC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703676;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Dh6uZrT1erHmGLNOMol0ZNFGQwrYSkweFU1f+0L8IoE=;
-	b=eSPXXsRtWmLmSC++CWH5AxwnY9948P/Rne5dcOa1ZafCp4ZySiktQwzBt/YOQKO5kzUY
-	 QU8S4t2VqWc9Ituhn0IJ1vgcyVP0hiucX9OC0hzowK2KcNvPmmadakOEwdrPaB3KF42Ja
-	 4Eu3g57vyKP0L5rd4IEnbo78Pxtw9rAU/SjXYO8OfBxlPB1oXkuK8cBTsLgFZyX0x+KmK
-	 JrOGBFm5qiz58G5PxMIdChDH1pHlaMVIL4C9IqJih7cLFmy69GVu9jCUTxRFHup+y0oy2
-	 lRcf1QB/z87vdSOTC9Fft4JDyLOH6F7L/D72jgf18rQWxt9/odsffrZazqMFKtmpA0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705512;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AyHTppoHrqr2CrwZbPnPwAFkxhR22PWQZMRCqVvDtfs=;
+	b=5Qf55JERZOt0G4KK85G924nKeAaPq6mRwxDolDt98k+2PMnm63H8nvRUT9cWFkn4wkwB
+	 LDkAi0F8P70LyhDmebdFvwXc9/xfm2ihai5Y44xs6i5uV8DdB6K2hAcM+pugYjt9AHQHv
+	 Ep+UqyC/g5Q+5PnF95ARw+AYJXThJeE2mxI0jPo+wJLk4c+jO4qAx+BJBbh5bBmOEvPor
+	 WlhiL6iZomOFnUyWzXY5QU6E8T+TLwbp5yRcYO16e+TYQj0dUFIzyi3b+AsUNUQqr9nf4
+	 ydWPOe0BXYMMqmiyeC0B1ANlGhD0AiKzZjQdUygUjmTHBNmb1FOWUiBmofO8qbCcFrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aigeus.net;
-	spf=pass smtp.mailfrom=aigeus.net;
-	dkim=pass header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=QaRRqGqW;
-	arc=none smtp.remote-ip=79.135.106.113
-Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H01EGPCi;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98771606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 07:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98771606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aigeus.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aigeus.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3C8606A687
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 08:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F3C8606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=QaRRqGqW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aigeus.net;
-	s=protonmail2; t=1798703673; x=1798962873;
-	bh=Dh6uZrT1erHmGLNOMol0ZNFGQwrYSkweFU1f+0L8IoE=;
-	h=From:To:Subject:Date:Message-ID:From:To:Cc:Date:Subject:Reply-To:
-	 Feedback-ID:Message-ID:BIMI-Selector;
-	b=QaRRqGqWUUtcvtMcBy0ge5YYXhVU6e7mA2tnab/XXD5MIJQtA2uIW8f8tihaiKOeW
-	 xwtWQtoPqjMJwCWVxENR5c1uNKhEv1kaZ+g6PFggjdLZJlLHvj6fZm0fTt/ZC17LDc
-	 8mI6WH1QYWtiphrP6oJE7bYcMzZBo6NNrYwgvMs1IUGcBjloe0ErF8VsOS+M7QGRXJ
-	 JKjw107zsDDQlyU1qk3WqnQRMFF45VOrw26kJHayP1nG3epdH5NtmlepJAZJZIAyUc
-	 Mr1XuEEcGvWYaeFq/bwSGeaTEmz159qLSwMX0F3+Haw+iOoggukR1N193TxUsjmV84
-	 NjpHXBED68ftg==
-X-Pm-Submission-Id: 4k0K3C62Y7z1DDLP
-From: "Aigeus" <info@aigeus.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H01EGPCi
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f23caebb97so5250604b3a.3
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 00:25:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798705511; x=1799310311; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AyHTppoHrqr2CrwZbPnPwAFkxhR22PWQZMRCqVvDtfs=;
+        b=H01EGPCinzEH37UgH6DlyQl1B395nBdTaPCIPNshX+kw4b0aHLtoIwngSp0f888+T0
+         bM9PKU644WBFbMozlZUnuPRMgfV8Tlenc927axOpB6d5snVY6r+uV/vqeKQA3MGGIYyK
+         Egdf34gg99WZ0QVQ4irOWR6fYSBGAq2wa/6aWVGMxJJZb+e2GzcFfbq3HXSnGCZbhaXz
+         1HZhdgpMliozwvFbSrInBlpjDApCF94WSHdEUmnUEgFC2xxJRKzmRYizlLG7p/hRjBzP
+         rsFHB1Ec8vq6gh830DQjYU/xuZiE55j6LBCQ0l2P6Gkc89LoXftrj4Xz8W3qPOoDVvyO
+         6Lnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798705511; x=1799310311;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AyHTppoHrqr2CrwZbPnPwAFkxhR22PWQZMRCqVvDtfs=;
+        b=AzwDPPLTTxIfW+v+OPD4iQgioBGOgUBy+RiuCiW5IumFfWHLbfGlc68L0TZMX10RxC
+         R5Utbb/KvRODeg5U+dH9PuykksYRzcVNOxEdd52UAAjcDOLO5l0SsomJCcznjVGCVHz7
+         Ng6p96DD3OlqtHQcmrJlniTJEVemuSseWjOmbZJnX9qzDum9AcjeOaiDwGzdQ76x+zWs
+         BwUJQQ8v+xzbOHU+jxNxf+QCKNmGj6+PTKKCgp/XGkX/DrNhARJAJW1AbtUh8e2WHn0i
+         CPBjqD2spdykZyJ80yBv9uyrX1OWqfExVjXuSLJRUmN/KA+VzVvaNWvy/DtFKqo032DE
+         o2/A==
+X-Gm-Message-State: AB4q+uFwA6hqTaxLfvCkw3RMUSv8srRMsq1C9LH6cCbcemTOKRUF5Z96
+	OEsl83l6gAxOW6ClpIC9v9TqSKxATQOnR+vPxgnfYl78GNv9cBsa7qLXX9eBk6mp
+X-Gm-Gg: AZFdTZe+ChwoilpaEG/QdjB9K5hmkOqMVexlUBJ4YrnSyTxW+3B0Y/Vj+Z5GwoB3lZH
+	z9Z/AsPOaSnQwTdwMGV7c2fmmTLu72zD4fB6jkqM9paLQrbnxDO4usVHxkl4e9v1W8sVLlz2qNi
+	3o44wmtiFipSc6NYFMfVyQGhkTo0fzSCR12q98M0PPE6+NsIMTRj/ozo/CInt+l4wdqCOTqXwHG
+	5O4tRfaXNNoam/YflG8vFYBLnZe85o8g/WifGTs7AeqPTMUb7mCh/K6JmhD/0UzzEfJEr+2zl+n
+	gCgNW4JO56jDPjggUoeI8r3dAIJ7GTKAIKBhvnXj6piJTm2oNeIPv2LAwFxpWLQ8nr0bYEIp5An
+	58iVM+bnxmu9lhSFBXT7mt4o2Ov0JjvYshm96n2mqij3RG7Icwa66c3j8bYsncmvoNAPZAE4JtU
+	BKSsGLzmzQ2yzPpNJQSeQpgsmksqeRU85KqqtnkAKBPw9/yM1KFVBMnLNSzww8PF4YhJ3i3ljSb
+	SMZ6xozH3PdgGa4elnE8WuJTNrRdZrzWojD7t2fXS8IKxpff5WhtUsVgBKu02uEpOgNDZ37Wfgf
+	TUJ26jG9QLB8nICYNq8NxoZnYZxAsVRZg1B66XR5mAWykPbmuhXrazolHlcHX4bJ1N4tJBroeBu
+	PgT7FX0l9Mbe4K1CM4sfYmOinr1VS4OLWjcR70wU8FxOYpOcXMXX2
+X-Received: by 2002:a17:90b:4a47:b0:3bb:f479:e26c with SMTP id 98e67ed59e1d1-3bbf479e358mr19923016a91.61.1798705511502;
+        Thu, 31 Dec 2026 00:25:11 -0800 (PST)
+Received: from VAISHNAVI.bbrouter ([45.118.158.62])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm30770183a91.4.2026.12.31.00.25.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 00:25:11 -0800 (PST)
+From: Vaishnavi Jha <vaishnavijha006@gmail.com>
 To: git@vger.kernel.org
-Subject: [PATCH] reftable/table: release block on first-key decoding error
-Date: Thu, 31 Dec 2026 10:54:09 +0300
-Message-ID: <20261231105409.2d08e36f2273@aigeus.net>
+Cc: vaishnavijha006@gmail.com
+Subject: [GSoC PATCH] t3400: avoid suppressing git's exit code
+Date: Thu, 31 Dec 2026 08:24:29 +0000
+Message-ID: <20261231082429.30683-1-vaishnavijha006@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -58,100 +92,32 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-table_iter_seek_linear() copies the iterator and reads the next block
-into that copy.  When reftable_block_first_key() then fails to decode
-the block's first key, the function jumps to the cleanup label without
-releasing the block it just read, leaking the block buffer.  The
-success paths below already call table_iter_block_done(); do the same on
-the error path.
+In a pipeline, only the exit code of grep is checked, so the test
+could pass even if git log crashed. Save git's output in a file
+named actual first, so that a failure of git log is noticed.
 
-Add a unit test that writes a two-block ref table, corrupts the first
-key of the second block so that decoding it fails, and seeks past it.
-With a leak-detecting build (SANITIZE=leak) the test reports the leaked
-block before the fix and is clean after it.
-
-Signed-off-by: Aigeus <info@aigeus.net>
+Signed-off-by: Vaishnavi Jha <vaishnavijha006@gmail.com>
 ---
- reftable/table.c                |  4 ++-
- t/unit-tests/u-reftable-table.c | 50 +++++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+), 1 deletion(-)
+ t/t3400-rebase.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/reftable/table.c b/reftable/table.c
-index ea1e410684..4d1b868e50 100644
---- a/reftable/table.c
-+++ b/reftable/table.c
-@@ -325,8 +325,10 @@ static int table_iter_seek_linear(struct table_iter *ti,
- 			break;
+diff --git a/t/t3400-rebase.sh b/t/t3400-rebase.sh
+index 0e7ef33eb1..f61784a293 100755
+--- a/t/t3400-rebase.sh
++++ b/t/t3400-rebase.sh
+@@ -81,8 +81,8 @@ test_expect_success 'the rebase operation should not have destroyed author infor
+ '
  
- 		err = reftable_block_first_key(&next.block, &got_key);
--		if (err < 0)
-+		if (err < 0) {
-+			table_iter_block_done(&next);
- 			goto done;
-+		}
+ test_expect_success 'the rebase operation should not have destroyed author information (2)' "
+-	git log -1 |
+-	grep 'Author: $GIT_AUTHOR_NAME <$GIT_AUTHOR_EMAIL>'
++	git log -1 >actual &&
++	test_grep 'Author: $GIT_AUTHOR_NAME <$GIT_AUTHOR_EMAIL>' actual
+ "
  
- 		if (reftable_buf_cmp(&got_key, &want_key) > 0) {
- 			table_iter_block_done(&next);
-diff --git a/t/unit-tests/u-reftable-table.c b/t/unit-tests/u-reftable-table.c
-index 1e4378b2eb..d497d91243 100644
---- a/t/unit-tests/u-reftable-table.c
-+++ b/t/unit-tests/u-reftable-table.c
-@@ -295,3 +295,53 @@ void test_reftable_table__new_with_truncated_table(void)
- 
- 	reftable_buf_release(&buf);
- }
-+
-+void test_reftable_table__seek_invalid_first_key(void)
-+{
-+	struct reftable_ref_record refs[20] = { 0 };
-+	struct reftable_write_options opts = { .block_size = 256 };
-+	struct reftable_block_source source = { 0 };
-+	struct reftable_ref_record ref = { 0 };
-+	struct reftable_iterator it = { 0 };
-+	struct reftable_table *table;
-+	struct reftable_buf buf = REFTABLE_BUF_INIT;
-+	char names[ARRAY_SIZE(refs)][24];
-+	size_t off;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(refs); i++) {
-+		xsnprintf(names[i], sizeof(names[i]), "refs/heads/branch-%02d",
-+			  (int)i);
-+		refs[i].refname = names[i];
-+		refs[i].update_index = i + 1;
-+		refs[i].value_type = REFTABLE_REF_VAL1;
-+		cl_reftable_set_hash(refs[i].value.val1, i, REFTABLE_HASH_SHA1);
-+	}
-+
-+	cl_reftable_write_to_buf(&buf, refs, ARRAY_SIZE(refs), NULL, 0,
-+				 REFTABLE_HASH_SHA1, &opts);
-+
-+	/*
-+	 * The small block size makes the ref section span several blocks.
-+	 * Corrupt the prefix length of the first key in the second block so
-+	 * that decoding the key of the block that the seek reads fails.
-+	 * Seeking past the first block must release that block instead of
-+	 * leaking it.
-+	 */
-+	off = opts.block_size + 4;
-+	cl_assert(buf.len > off);
-+	cl_assert_equal_i((unsigned char) buf.buf[opts.block_size],
-+			  REFTABLE_BLOCK_TYPE_REF);
-+	cl_assert_equal_i((unsigned char) buf.buf[off], 0);
-+	buf.buf[off] = 1;
-+
-+	block_source_from_buf(&source, &buf);
-+	cl_must_pass(reftable_table_new(&table, &source, "name"));
-+
-+	cl_assert_equal_i(reftable_table_init_ref_iterator(table, &it), 0);
-+	cl_assert(reftable_iterator_seek_ref(&it, "refs/heads/branch-19") < 0);
-+
-+	reftable_ref_record_release(&ref);
-+	reftable_iterator_destroy(&it);
-+	reftable_table_decref(table);
-+	reftable_buf_release(&buf);
-+}
+ test_expect_success 'HEAD was detached during rebase' '
 -- 
-2.98.0
+2.53.0
+
