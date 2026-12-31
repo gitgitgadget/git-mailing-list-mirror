@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727284;
-	b=meDWnT3sbKcSFEazv/+wdFrZZDMujd9vXaF75T34Ncd4CH50Zqt09AsQQPkpi60boBjn
-	 jmOuEyj/cIj8pAJS0TToK2a9iZoLNscC+2BuiOOYdtfAAS7mbnhMTArfeuPqfDkazhKeG
-	 0/CJ2jNyTBKKPoYp/Gv7L8Ys8FcxpUumrw6R1tOA6/5vN2uCanH6E5ud01n8Bb9Nf3ne7
-	 BCiPdCIF62w3TLm5goBR/0I8ik4QE091f7ofCAs76JmC+3yBuBgLc80Zz1e68M1bOQmV0
-	 iYGkUmYZ67BBtkgSS0FELKTh+3LYrP6NQgb2rCuIYZQI+gw7NKIwRSvcR41BTv3WV0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727284;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.128
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798727712;
+	b=Xfr9GvwtVZt1Yq2j31C4e00ZeLRoDFCLMczPtj+Pn7DJo9BhpSV6QXJO0gIHXb/9OWXl
+	 djoKuq0qjH+/1nCBITRQXFbSPlz+cV+B9WqAEuM/Zvgb2ohhrHNO463ptHXHD8yEJrlT7
+	 Oo/GSoDvpL63NcEHUcKCiqQn8jP6XYPBmJxB0y1kHPmuifbBVzWB4ku8sBa/4m6wTKEOh
+	 yXoGKJkNsmDnNoY05h/evGwU6il/7tXqAYdMZaf9GemPIN8kp51j0MHUOo/EqaV2PSFx4
+	 SwtvhZg8HMjfGRhEKprzfRNqnkKq8mvVkfQkM11r4XPrhkInFsyV6tSs5MZubX6uvgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798727712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer;
-	bh=lkwVy4QBQYtrQ3oIwnKbp5lnsBX+rTo1VX+xEXM9XuQ=;
-	b=dIp/2CN01ou0E9N5+592DA+5kfBtsPpEdMo2m6GUn/9U9T/5Vt9DEyuzU6DLX2k88WzO
-	 0ex/TWa+dHt5x+fpPwmYqjRZTdItg1CvkuC5mTB5frDujXR+8vL9QRpYpiebrozyUbj3Q
-	 3AuVTyZkmJBDEz9B2LhzUWg5L2FPnn1rA/sjqpahsLh+5JfSJW9U46lrXs9m6g3lqd1hP
-	 qOKCP79X3dneIx5FnjZSyyUCsRA89yoh9MMMWlBRj1L2GnXJHwIsWD5+JmuZuHp1EQcyF
-	 BrQ2zUwG4Xh9A+FOw1tXD6ziMRKCra3D2SQ25f9ATM2CkTZpyVAJBiK2ibbOxMwrnHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
+	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=zAe4ueVnX6MyzoqdboNL7oXMBXmT6RvfzgQD+KynWz0=;
+	b=yx1VWvJdhdMNHJwP3p/ImGMnP30IAivPXrys79vjStJqvZNFIQhW5DYtfXOWqn0tlbrJ
+	 1hnrH4OTgefSX5N/tcXzxQVcs7+FbdVjlXDEPkeKoHyTEmLzo3aXzy6Gq2/wccGZLnjt3
+	 7raXgkM7Y6PoeCxBvui5fCRaSFdJWN2wwF9qDlI7yoPR1fpZrV5podieoyueqR76LGrCn
+	 FtN2fjJ+W1oAW5l+OQMp4Tm7k147QlQPY3QOse8PzM/k0XV2M109LZC3fyxOvZnuYBzVr
+	 xtJ7WiNVqkfs0a9XGqv3taIu5W5cB0+SBB+XE1QGsP7RzIqejBu4KDkMK0+AApyMQSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDppKkBq;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6G7r1PD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30668606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 14:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30668606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309A7606A683
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 14:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309A7606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDppKkBq
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b90d6e5074so71866547b3.3
-        for <git@vger.kernel.org>; Thu, 31 Dec 2026 06:28:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6G7r1PD
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3bc15456ac1so1894667a91.1
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 06:35:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798727711; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f8WWywt1ei7lGomfiTFdqOCMyvIppm8GIqrVg/RdAwT4oiiyonISBituixexszVE9h
+         lrWyNmWXxZUcaWKF531d5B1BT5RA9tyZb/fzk5aWFlWUbKI+MwbomoFIaRycvrH34jsg
+         6pGAhSSPa4Hki9mRlTekdLP/u7rjklu1ltrSWo+NZVOeQgNIry4KT5NKwP7hwJADwLRx
+         AyqDEMAoOL5IXFJav7A2tYCWVZ/ZhGfk0hBhi7to0CmusonAlFvUJItywNGszxIQgb+f
+         x8igroD1RCOUB4gZm+WNBivrv04ZuKOxD2fpvjR20kT61+DiBTg6vhJmvYOqXHdnUsPz
+         Y81g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=zAe4ueVnX6MyzoqdboNL7oXMBXmT6RvfzgQD+KynWz0=;
+        fh=IV53Pg90enUx6eDpdyFud2kNnw5w4sMFeV+4po7C3SI=;
+        b=XIe6S6UeSR4NQ3b5HW7bdCAJG0j5ySIeNN3Dy4y8N34qIDJWvkDwKz6OOZfjeKz2TT
+         v5dTPNdpK6r59/N8cfVEfWHLRiqcD715GGP/1ULEHVxSTonM2ldvf6pD3bzvyTikiY73
+         w5mQjjs8dZsJCeGotZWK+khuU0HJzGA5512HGRQ2QPCr2wJGtK/fzvUYQPC5jFB54+Lh
+         ttHDGqWHie/MQXLK2dMqEBoObn1BP9W+i5pPL27NUlDLxBwUtgcwUc5GvQzXCCW5sCQe
+         RKWWokYjgQnFjJLTA5lwzTfEDHf7crqOZEILnoysSgAEl0Fqs5Lb+X7OYtSwAf9C+1/N
+         kWRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798727283; x=1799332083; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lkwVy4QBQYtrQ3oIwnKbp5lnsBX+rTo1VX+xEXM9XuQ=;
-        b=JDppKkBqT+NXsL7L/MohsgxjCHnPrgRuO9dfgRehVrzfCq/KwInlnxhhUk5BYKeLNj
-         zGkR5r6dfnjiPwYwV7OD76pXwAcpCuIn4MOHl+6yp0pm3pbX3owVFWu3Und9GMjgYxi+
-         6HssM12LruqJBm1XAJoHVoon7bn0bCr/aOhmXGu4+opn7vkOCHxIZovI8P4b+qUaAFWo
-         d/bCTzsidXEQFdjMtgK3UZTLBqkNaZ+YYXf1Z+j9tZ7UrJJfVxeinoHh5Gflb6+wyxYg
-         u+X1iMOipK34U6Z9nWkyzOWKTx07UbVeES3DU3HbrF/DU2K3YvcIu46UQK6pWTBnRMTB
-         XqHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798727283; x=1799332083;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798727711; x=1799332511; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lkwVy4QBQYtrQ3oIwnKbp5lnsBX+rTo1VX+xEXM9XuQ=;
-        b=Avo4KRjE0l2nm1KM6Eji79RIEfsfaAloTxpWZOkwEF+mUm7Y/s6WXMAYTWfPYUkU3L
-         gP4dhaI6gwj+n9YCRoSnCGKlX1PovDMkB83lhy5q7ghMJOr6EmNk0NgrVjB16ha2qElz
-         GoBm/7eug73FZbJZiwPc5KWgF/TC8EM6PVO9FD3GU0QOf0btNezYdi2ctOdYJd+4ewgK
-         mGLSVjTLxPzBs+YdENfcX2gcgJr1WbS6r7B+M4MSgbUlxDiF9fMITjX8fR2PYE/nGCls
-         LdHCAeFJyJ5IXorH76WQu+K1t4j2tMjoTj4e+W2pDMlLYA6q64dAtKW9Jp0zprnQUCa6
-         Ovqw==
-X-Gm-Message-State: AB4q+uETHNE5esVBPmjIICO5rgZdQZrQlRLykG4tDTkd1YR7tCuidJHY
-	dXdNOeGItxwOHuAWE7UjPpZP4zw3UZQ5LtdhGIpPnGj7Rcu2cvUzXam+24/OV1RQ
-X-Gm-Gg: AZFdTZcKY0l7gOot7WpNHoqfbNIZPLdAH3GtgFeiwpn2uqMh+A/mwYUwkMkucoF0TOz
-	P8LyrNnFeL4yoTk8PcUip6T5mq86wvOMEBZeEE1UsfSHd40bKcykhttQETyPPFCBrRmGzrIu41h
-	XM9cWylxTR2XETAgznecUAgMhcLEQOLMGJ3sJTYQuHG8CRfE/+HNtoh5swRqFHMrGcAx4Rh7CdE
-	7QUm6jJsQ8avfa/Dp4HDgoMpepNSaJ+Re6+iZklzLq5yxlaGAbmiiDL1cgzeXl7GnCCLb86pWC1
-	bIe+9tXeP10g0vIMvEBx2njyb6iofzT/XMSBeW8yZc1bfrhDKTr31AqGy55jNYSt1g6/YBC+VMu
-	rCtNFfQu6NzkH3JO4HRaqEuKqD9U61MhOWPER3SS7nck8+/ssRfjXSOl5/9Vd3hE4i90ao3lW76
-	Oru+jX77bDzwI7h7Kjf8Lp1HjeS/vM7RjSe3C2jT/JZZc9x3gBMte7kDFZ/oAfy8Ux2dYZK8F2F
-	KYoX2WxGfe62lF49Hv8cQhmFts3xQPgXvudFDWd46uayAmArOvwfkYjq1pDXwbuEj0ahpWpc0x8
-	vLz1s8DJcyTaoS2iMGzvLqYJrrBNEiqrf5K+PmFJU9B3aSeBiG/+7cb2p43GOqHAqTx9ZQZbmb4
-	KKjuZD6AE/i0dDaRH897t1UloO8MmAvJbAsZfOyjOGFBUCu/WVvsVB7BX9NbQZncR0YWh9RIf71
-	KFDin62+lWcnTm8W09sHD5Of8=
-X-Received: by 2002:a05:690c:6612:b0:8b5:6e9:2156 with SMTP id 00721157ae682-8b91923d773mr76205377b3.46.1798727282831;
-        Thu, 31 Dec 2026 06:28:02 -0800 (PST)
-Received: from smtpclient.apple ([2605:a601:9d46:600:752c:a7cc:a06e:8a0e])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94d680dsm16272911d50.15.2026.12.31.06.28.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:28:01 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Ben Knoble <ben.knoble@gmail.com>
+        bh=zAe4ueVnX6MyzoqdboNL7oXMBXmT6RvfzgQD+KynWz0=;
+        b=h6G7r1PD4yabqeqmtxBbY3XwndedGX0EA/awoyX/PJvoCUNEO/KEPqJ9I8F1e8BVGd
+         FQnSAi2gV7lgM3vhf3abjm1+TM4AQxK0lwQ7zX0cXDVlRzpfOM09TVcHaxE94zGDFIfw
+         w02G5sIOK6h/tIroqKQU+aejofEqPBc0iEyxJA/LjzmfjhrG4RZmbV/rgIibarnvTNCy
+         OPM3SqkCtbCCjcqQKvK6YmODsAPEyd2NMUpqDcupHEVbzEJajTSD+4SclJ1658C1Pm+v
+         8+w+Y+vRxTEfD0T1vpOxmNzNsWEkQ/2jv+slMqgQ58Vkw5elFELQccesv9Aw5r4Irmj0
+         CiNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798727711; x=1799332511;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zAe4ueVnX6MyzoqdboNL7oXMBXmT6RvfzgQD+KynWz0=;
+        b=cmoxcHUmbxthH9jsKUUvOPQb2YWMAfTL+TBXnfQHetY/29moIVo2Y+e+SUiNAr/QAk
+         FM/yiq9cqgWc8W6iJoC6Xkg6f4iCd0Od3ELb8RYufbPcXcqGQpPdr/lbObPdE3VuMnzS
+         4iwbhNWb+dKUNebdQarOmx0tGqZwZwVplGHLKYRViORTq+hokBVkUuj5svzjU+ttT/dl
+         SYagq9cvO137/H5y12YgkJzQejtOBrYTKE4mqLJob+/0dDz9MpIxaRV+/Sc0kgW2LlEY
+         rc2SUPwhzmYE2UWVQCkiEa9QKHT2Mncr+vlqf7q8BUEW+BHujSdw4KE9XaMfNsF2FLUS
+         Exrw==
+X-Gm-Message-State: AB4q+uEo4FtBuJ4WA0UVl6hjcXdIOZFWKQ/35j3gcJPysf0ejuMJKPWq
+	zxORTui42QfCejti1jTILu0t+Qw1Hx6vdLsysM3HB6V0oM3H3PP3vZUtG2EsLJe/oEAVHTce58F
+	R/pJgY5m5Z8MwZicX74x3+a806Gcz4tvZgZBjmxfWHQ==
+X-Gm-Gg: AZFdTZdphRxEc46DON8c5hKhP2eGt63A7c5VMtBXIzhpcew3XW1oWH3QfSNkBEjeiMj
+	SF19yfVkzeMLJCOnbWPCxzT506zbi01j7k219jBBuxAml6O871ndWwHITkFFFxKXSQsF8McdyvW
+	HDLrgrJ5yFAlolpt1xyXNVSEgGvwDo9M8IjaaDwtrL2gW82cueGd176Bc5DgjsHfwUjl8965iB5
+	D25Q5ELbkJF+aOMkBnQ1svy5XPdqxEbS0jD+oCFpXGIWmcSRK7I9tXJ+z0k0YxfagqEXILFNGaN
+	stdGT3ry6zZHg5SO3mnbJGFGt0ibdw+nWncJVRQ+imNtguSyKuEtlfXe0C996COhGS8yNCEo4bz
+	C2TIA7XO5LMkKL/2wOJigIBpjtxMAHJw996dRbcOtN4e0H96tkBoRy7CToUE=
+X-Received: by 2002:a17:90b:3c83:b0:3bb:ac94:3435 with SMTP id
+ 98e67ed59e1d1-3bbbb4404d1mr23256164a91.15.1798727711098; Thu, 31 Dec 2026
+ 06:35:11 -0800 (PST)
+Received: from 292824132082 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 31 Dec 2026 09:35:09 -0500
+From: hxaxd <hxaxdcs@gmail.com>
+In-Reply-To: <20261231090816.275959-1-argenisleon@gmail.com>
+References: <20261231090816.275959-1-argenisleon@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,51 +106,60 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [RFC] git log: an option to exclude commits by author?
-Date: Thu, 31 Dec 2026 09:27:51 -0500
-Message-Id: <F1485E56-95B1-4951-9DED-9EE53449E285@gmail.com>
-References: <CANtAg0DBv3dR4XkPZ00eEKL84kBxhDHUHrL2povWbdPHX9EZ-w@mail.gmail.com>
+MIME-Version: 1.0
+Date: Thu, 31 Dec 2026 09:35:09 -0500
+X-Gm-Features: Aa3M54qC3Wu9YzlqFQstPvyEZFOMiv4TNPnmQhhzLnIkJhW6hqR6OQX83Wk6gIM
+Message-ID: <CAMHfz2ULeGMqFinU+DzbLmB13LrneLVaFLwgzzCN3-HeG2tfww@mail.gmail.com>
+Subject: Re: [BUG] pack-refs --all can lose a ref deleted and recreated while
+ it prunes
+To: Argenis Leon <argenisleon@gmail.com>
 Cc: git@vger.kernel.org
-In-Reply-To: <CANtAg0DBv3dR4XkPZ00eEKL84kBxhDHUHrL2povWbdPHX9EZ-w@mail.gmail.com>
-To: brsp _editor <bardia.saeidpour@gmail.com>
-X-Mailer: iPhone Mail (23H131)
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Argenis,
 
-> Le 31 d=C3=A9c. 2026 =C3=A0 04:25, brsp _editor <bardia.saeidpour@gmail.co=
-m> a =C3=A9crit :
->=20
-> =EF=BB=BFHi,
->=20
-> Have you ever run into this? One of our repos is updated by a bot
-> (argocd-image-updater). Out of 1424 commits, only 296 are not from
-> the bot, so plain "git log" is hard to use. I always wanted to see my
-> own commits or even just the human commits , this idea came to me when
-> i saw the git log showing just the argocd commits which was hard to
-> sort .
->=20
-> This works today, but needs PCRE and is easy to get wrong:
->=20
->    git log -P --author=3D'^(?!.*argocd-image-updater)'
->=20
-> I would like to suggest:
->=20
->    git log --exclude-author=3Dargocd-image-updater
+I reproduced this on b8df996a24. With 1,000 other loose refs,
+refs/heads/a disappeared in all three runs of your script.
 
-This kind of thing sounds useful, but I wonder where to draw the
-line on more options. (We=E2=80=99d probably want to teach it to rev-list, t=
-oo.)
+This race appears to date back to 2006, when two changes to ref
+handling came together. When 9688460152 added "pack-refs --prune",
+it checked the OID under the loose ref
+lock to avoid removing a ref that someone else had updated since
+it was packed. Shortly afterwards, c0277d15ef taught delete_ref()
+to remove the packed entry as well, so deleting a loose ref
+wouldn't cause an older packed value to reappear.
 
-Instead, I=E2=80=99ve been mulling on bring some of JJ=E2=80=99s revset func=
-tionality
-over to Git, which would allow these kinds of queries to be ad-hoc
-(but named if desired). I think that would be far more extensible.
+In your example, the delete removes the entry that pack-refs just
+wrote. By the time prune_ref() locks "a", the new loose ref has
+the expected OID, so the check passes and we remove the only
+remaining copy of "a".
 
-I won=E2=80=99t be able to implement it all, though, so I=E2=80=99m hoping t=
-o (eventually)
-do a design doc, a minimal poc, and get some help? Right now I=E2=80=99m
-using S-expressions for syntax, partly to focus on the language and partly
-because, I think, a leading paren will be easy to distinguish from the
-current revision syntax. For example, you might write
+I tried checking the packed entry after preparing the transaction,
+while holding the loose ref lock. If the entry is missing or points
+to a different OID, the change skips pruning that ref.
 
-    git log '(not (author argo))'=
+For the regression test in t0601, I used the "preparing" phase of
+the reference-transaction hook to delete and recreate "a" after
+pack-refs writes the packed file but before it locks "a". The test
+fails on b8df996a24. With the change, "a" survives and Git still
+prunes the loose copy of "z". Your script also passed all five runs
+with the change.
+
+The extra lookup adds some overhead even without concurrent writes.
+With 50,000 loose branches, "git pack-refs --all --prune" took
+about 150 ms longer (median slowdown of 4.5% over 10 paired runs).
+With 10,000 branches on tmpfs, the median slowdown was 5.9% over
+20 pairs.
+
+Given that cost, I'd like to look into this a bit more before
+sending a patch. If packed-refs hasn't changed since we wrote it,
+we already know what's in it. The part I'm unsure about is how
+to check that cheaply without missing a rewrite that happens to
+leave the file the same size.
+
+I'd welcome your thoughts on the trade-off, and any suggestions
+from the refs maintainers and others on the list about how to
+avoid the extra lookup in the common case.
+
+Thanks,
+hxaxd
