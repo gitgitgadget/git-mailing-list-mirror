@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744787;
-	b=r8/EwUMrRk1KaFb7S2YA63xgYoa1vtcz+dRJ49/N8NwtNOB64rvqAbw3Ul4QMB9s76Au
-	 T8ONJK0ZKXqei1yWg6K9hUgTeOsR2rVmglvmbQaMayMzPoBDqTObDGvXDzI8StjkftlmL
-	 vMaf27Sv9zfcK3KVueV6Yzgq5+VuC7bMAEpZkAtSkHRxewFuw/1PJbGfoVphrDgbfjuzw
-	 oenoRyzuzBDuQMXZqrn9JvXf00JxsYjhT6Rkqb3KY8k+I5KPEJvlCmIlIrbm74ZbxVMCl
-	 4Udigc3AS5oJnCZxTCfzx1MvhVjY84OQpBmT2jtDbmbFayRm4pr5aaGEixUDtBgTW3g==
+	t=1798751102;
+	b=mx0JKT0dpv1DefXxcsJci7pXm+IqiNjAbfukuhEQp07zpU7RGIJW3+0+KoRGVgUxzWBW
+	 d7hf6EoXb3QG3D+7oeLg3NndiywK3/MV+7+574bHoaAdWBAr+/029NBTlFe/BJ20F4jPY
+	 sTZaS4WPeN+B2dqgMt3NwFbF0+KT8THvBYxzAPXybGakLXJD/X3LchFYJq0wMFLZPfIWi
+	 4QbDTdc3n6XfuSAkbQ6xBKF78D7/eq7gdm4HA7XolGFZqD02hmhv/epx5cjap+s0iE12H
+	 nNmBJqpkXhGfrWElvs7Qc6eoX2Xs7Fh2k5yNa/KzeG3LfyJ1Gk4Ecrf9xOYEEHVQSFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LCPJbKUzPa9k61vjcQGJMOeAdh/HIyUNpJT8KfzIRB0=;
-	b=1KCfxa4dr7AtICM03rzxkdMTqJ6dkyWF2fI+8SKodhzjfKh/Wpu4PmpgYRkSqFG3CwbO
-	 h5pbzKv5/nv7Nxu1Dgc1YQ6CMlM2r94F4ooWRSSLi+hF2N1wjGfXlZc8yqCw+znwYwGU2
-	 b5SBrPBuT651i9ervH6EnrWih5DrkAqESCquf5VwY2qRXPEkUs2Nmcc0RkXls1Jb/wZqU
-	 0rK/rBtAgI5GQeFr3P5mhE67h5DsCEpQSyM3xYmJpt9XEVwudIZLm4GbGWELzwVufQCF2
-	 Ka9YEu8i9DkUME/OELFelmrrAObW8szz1b7LLqwEg9YjDpv7hoixty4HsWCza81udXg==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OydAycWKg21N+yV0pjx2AxTw3y48EVhLdnPgMuVcT40=;
+	b=O/N11g0w4ACs6IwX3G51Hf6s4uqWDROr+cAgEY5bdj553V1RWjV+bv0+ldNGyfO1ehhh
+	 EAZNcejEkA9N3iBo9wwpnnr+Ogk0Zet66j/lILgY4Qy3aStsQneRhRhVdBVDthaLq5Tm4
+	 1hewJdjVKUIcS2Mf8IuNY7wIqA/QG7cr/4B+itJ9eaNHUdvgPdfsZVcR+5w2EZstzBmgm
+	 w/ph1Rcxuc6dMd/tJ+CkKQWRjLR8nsXeoqRo6HBxgJ1uLLGuD3FF/1dGinr6E6LF4UZTi
+	 7nbaJNzgX+icHuQMryfKfQR8xoF8Fe7Rhz4HzLQgdq3bkbIaEnU+UVMvhWAh14BFXbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYc+xHUx;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KDB7/Y8L";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF258606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 19:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF258606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710AD606A31F
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 21:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710AD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYc+xHUx
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so75770645e9.1
-        for <git@vger.kernel.org>; Thu, 31 Dec 2026 11:19:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KDB7/Y8L
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso32298505e9.3
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 13:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798744785; x=1799349585; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LCPJbKUzPa9k61vjcQGJMOeAdh/HIyUNpJT8KfzIRB0=;
-        b=UYc+xHUxz8OvXZgLXCqDpGX7kxSQC2HYZLd9CmbhLvuSWE2efBhkgaKaLjeegBBRCp
-         fD0gOmEv80C7fgfXvS3CVi5O2rnxgW+silBgc9GljsPP5/OMsS5y/irz0kaKYUpIdirM
-         smtuV2ivBL1FsiGMda/smFJ391TDRemOXFYkyByziC8hh7EGIoUnYvX3dn/RJs/l2CTL
-         BeA8ll5r+6WKe6SHae2ddoJ8PILQAbEIQ6w5Yo4a3JwGcwbpBgVmISXjKPXTShwDm9Kp
-         tNNGc7YKnCspg9v3kVSSkPLoiwTgjl4pc7eZA6+YCgOHo+R4HZLFxHwgfz1W1BFHHP4I
-         3bEg==
+        d=gmail.com; s=20260707; t=1798751101; x=1799355901; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OydAycWKg21N+yV0pjx2AxTw3y48EVhLdnPgMuVcT40=;
+        b=KDB7/Y8LbINyQhipUEW9t3P8bjGregoIwLFLjDSRJpdWJ072D3EyTgRo0aa/+gxUZV
+         Gz4sfEv7iLTq+gaWmRnmRKsnVwT/+QSwEX3Rccj0S3/A2eSERRC1d9mNszbN2xCEXWuR
+         x3hHMHxwpeXXFapQY4IL1msViwYmYses3l+RxYA2swBewV/ZFCFS1TMLzoQhYQ3xp7pq
+         e4vkFhmkPAowuGOXbsYJRi14OYPD04L8OHInRhurVBU5y+kuo2StP39cY/zPlJPHyiCx
+         XtX67EhKUcYW2TqEdQ5GdMUw4jZflfJ7AQDis3zjvI8g7hJrMw7IaEskWAqbdCTISID6
+         r/oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798744785; x=1799349585;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LCPJbKUzPa9k61vjcQGJMOeAdh/HIyUNpJT8KfzIRB0=;
-        b=Yqa2SrPWM17hr1B2OLBSvlzZR3Sfpk65yMluSUgf6P5NHyZnsmRUfSa5Sv8SdY7yx/
-         tO67uaAHDz4n7qSemv5eFbPV4GYrdF7d1ZVT2j+BuncW3+myA2dxU/VitS7ZLd48JLsA
-         fYCUyQCIW3OdUBajBezKKt6XWx8S/gOJZHP57MekzgHo8I4/j59xJoVWK341LcHt67jp
-         uoPfaGtlyy14byXiHlD15ium+fPbMK7IAOwpSJjDFXbN/aDNfCUmRBOA/4TdVjI6eZmR
-         NJ4sARjnIDByvO7C9Bnuow616q+vNwFD5gWXw6tJMH2U0foRWPEH3qJr7O43JBlk09Qe
-         OZIA==
-X-Gm-Message-State: AB4q+uGCjpCcd3n6lpNr8DjO1JeRJIEEgSEdvvhh2dB7XxYJ1GQ9S4fL
-	ni4D8HYcyAhOHAMJfGpuajMmxwbrl9kRg1HTdQYJ0okVJacBJ9f8Vg9o
-X-Gm-Gg: AZFdTZdxYsJk2kDXyQ9N/SrX0mLSk74tThXwAKyyXmlxIcHVcbbAU4pOpqTApOeNBY1
-	foz3/65cCifBmOF3zr1cDcoTVSiVWkZZhqDzCW35HksxFsHmsaLBWX2N/EUV+44wCbe3Igrhwvm
-	KMtVr6o0bXX13I1W0qUxV+xcfvGvkdffaEVJTNf0tNRTbD35laRy+4weC7dq+dJ5qQrRbLTfl/1
-	7NNxaO+wdffE4ABW50FdAk7NX0d9DQO1ivUXfLIhcIXLSCUp/RfWNfC9QUYRzB3GU5Yu5+iCMyh
-	AcDQmiSvuspj8R8JONJlBWarxLag6gUCro1/2z7KGL7K+wXbTSB1pxEc8gExnBs4Q5bycCUJVno
-	qw3rCntYb+Mrqu6AEYz226HRb1PRBVoUnynrlqyUnDpG11kpYoe4qrX7e/2fGY4/BQkbNxMtkab
-	TifS3gBfE/FZ90lm4/p+CEYt5/sJCBYO2m9fGIbrW7YHzVnma83Pl56YgAnbkCYDOYPdM+RUxnx
-	lmf/R1+DobqHLnY9J+QpQ9Kzhc3PMGyEburM4Cq2fS7AQ/a8jev7xtFQ5SCfs+x0P8thzrOmo5d
-	CLTMxidTcSwlQbKDEmPTV8WyK5PhAEpLmUsD9q6cQA0hAnBfzxGq5+8gf9pEEx2bDcxxptBFP7J
-	767a9Rz59+/B43jh4pf5RDHyMqizgFLntQWHyc/aoTr4=
-X-Received: by 2002:a05:600c:a11a:b0:4bd:7f96:5eff with SMTP id 5b1f17b1804b1-4bdcf8914f9mr363556975e9.10.1798744785133;
-        Thu, 31 Dec 2026 11:19:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798751101; x=1799355901;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OydAycWKg21N+yV0pjx2AxTw3y48EVhLdnPgMuVcT40=;
+        b=an/4gxpuzDwZCIke6UWBRHawIdORW4TIkvvgByHJIx42NmILuBz6SWKH/qq04f+/66
+         ksTNCA68ISxNAFnCUhV/w5G7NM3v8i0KBjNqGk8rj7Suk69SFhO1Z1iTEkkDR+Pl4FBQ
+         nJ9X0/53q52tXx/MgtTxZyqZO3dHm1t8dKud2c4oKMoqTu+0qsRQFwCp4cW0Y/2JlYtd
+         tswNH1miFfvtuW+jETz+36/IEj7jFW2mY660KKJgrUpSLUy76dq7Nkb9lOzCnAUnh1WP
+         HXqg7WbsAOkhuJOR38nCAiR95Bu/ClR3cMOuIiaJU7fz7bEWfb37lnFu0Z9OiTVXclwF
+         B9bQ==
+X-Gm-Message-State: AB4q+uG7ZNRgM1wJXH+uE4zMxPQlaZYUXnO5PkW++qr8CNjy9cN3+hIQ
+	Jvk+lxt1Gjf1EN/3fOwY4H+26cm60d1y95MRKRl2NrzabDq5eA/kL44pganzsE6e9ZY=
+X-Gm-Gg: AZFdTZe5xQ6yrFi56YyNnwM9sMFRlzqs0MIuj1q8iy2KBTeV79winBR9oO05OFwhOcR
+	FcDPUY6ATpNyfIm2neLIp+L4CMLKNA4jD+Ewu0fd6n8+INh1sLDyUquii2Sgo80KZLMtIlWb45b
+	EMlBQK7BwXWkcXdQfe+ESFaqDDPmyeMMqqhfn4mzquRTvxrRJ++ubBCwfneecBZDjy5GrJm2l3o
+	QtKluRBhX+VjEqYixEOuCyN8brvfK9SnC94Olyi0vNZuEzp02q7Ia/AV25GNZjNnkvAkFzeBNoK
+	XPv7bwTMO2sRHSIaRtPlY8zwfYglyAgqKqK0bt8Crtjytoko7xtvkNZNDFvVkXNUE+pqN05/JWk
+	w1Nm+zI3RLKx26v+wgPqxPXxqPyOUuV1FwDibbBlrWdy5RWadz7AA/bVW/+8RM63l8w5s9aB7m/
+	Bc1ORiUrURzKEi+P0gQWxdQ1F/DLp/sD5evqp2VA33iGu96qEon79taxLhN/EvOZSyLADWedESc
+	Pdg2YwSZUX29APYGsnREmZMEgl0yorIIgi9LxuUCGyRY6piIBdscQ9uScOirRsrL4XRsTpnCj5a
+	VyoTetm5zQ8recL5C+RYMSmC8kZmRoe+NO7EX8KHpO3r6FT6Y8/j+MCfpbZIfN8N2zCcUG0jdtW
+	5DgB+D+tsLw1Y15i1Lxzmnbl0nqG8Ddx2ug9eFIe/sSA=
+X-Received: by 2002:a05:600c:8b84:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bdcf8c0617mr436879365e9.35.1798751100631;
+        Thu, 31 Dec 2026 13:05:00 -0800 (PST)
 Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf3baa405dsm297684755e9.14.2026.12.31.11.19.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm832631915e9.11.2026.12.31.13.04.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 11:19:44 -0800 (PST)
+        Thu, 31 Dec 2026 13:04:59 -0800 (PST)
 From: Andy Koppe <andy.koppe@gmail.com>
-To: Tanga Joris <tangajoris@gmail.com>
-Cc: git@vger.kernel.org,
-	gitster@pobox.com,
-	l.s.r@web.de,
-	kaartic.sivaraam@gmail.com,
-	christian.couder@gmail.com
-Subject: Re: [PATCH] git.c: set up gently for the completion helpers
-Date: Thu, 31 Dec 2026 19:19:22 +0000
-Message-ID: <20261231191922.1484494-1-andy.koppe@gmail.com>
+To: git@vger.kernel.org
+Cc: Junio C Hamano <gitster@pobox.com>,
+	Tao Klerks <tao@klerks.biz>
+Subject: [PATCH] push: use upstream name only on its own remote
+Date: Thu, 31 Dec 2026 21:04:40 +0000
+Message-ID: <636cf74a8127853451527eff9ab91bd77116db75.1798750889.git.andy.koppe@gmail.com>
 X-Mailer: git-send-email 2.98.GIT
-In-Reply-To: <20261231120956.1145243-1-tangajoris@gmail.com>
-References: <20261231120956.1145243-1-tangajoris@gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -101,49 +93,76 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Tanga,
+With push.default=upstream, "git push <remote> <branch>" pushes to the
+name of the branch's upstream, even if that is on a different remote.
+For example, "topic" here implicitly gets origin/main as its upstream,
+so the push updates main rather than topic on remote "fork". With -u, it
+would also change topic's upstream to fork/main:
 
-Thanks for the patch. I tried it on top of its base commit, and the
-helpers now work outside a repository for all the parse-options
-builtins. I also checked that the new tests fail without the git.c
-change and without the NO_PARSEOPT check.
+    $ git switch -c topic origin/main
+    $ git push fork topic
 
-> Treat --git-completion-helper and --git-completion-helper-all the
-> same way, for builtins that use parse-options.
+The same behavior without the branch argument was called "totally bogus"
+and fixed in 135dadef71 (push: error out when the "upstream" semantics
+does not make sense, 2012-03-30), by refusing the push.
 
-Treating them like "-h" also skips setup_work_tree(), so e.g. "git add
---git-completion-helper" now works in a bare repository, where it used
-to die with "this operation must be run in a work tree". That's a nice
-improvement, so perhaps mention it here?
+The mapping for named branches was added later in fc9261ca61 (push: also
+use "upstream" mapping when pushing a single ref, 2013-12-03), but
+without checking the remote.
 
-> +	help = argc == 2 && (!strcmp(argv[1], "-h") ||
-> +			     !strcmp(argv[1], "--help-all") ||
-> +			     (!(p->option & NO_PARSEOPT) &&
-> +			      (!strcmp(argv[1], "--git-completion-helper") ||
-> +			       !strcmp(argv[1], "--git-completion-helper-all"))));
+Skip that mapping when pushing to a different remote, so that the branch
+is pushed to the same name instead, as with other push.default modes.
+There's no need to refuse the push when the branch is named explicitly.
 
-This condition is getting a bit hard to read. Maybe split it up with
-intermediate variables? For example, this passes the tests:
+Note that the mapping is also skipped when pushing to a URL instead of a
+named remote, even if it's the URL of the upstream's remote. Without a
+branch argument, such pushes are refused.
 
-	const char *arg = argc == 2 ? argv[1] : "";
-	int want_usage = !strcmp(arg, "-h") || !strcmp(arg, "--help-all");
-	int want_completion = !(p->option & NO_PARSEOPT) &&
-			      (!strcmp(arg, "--git-completion-helper") ||
-			       !strcmp(arg, "--git-completion-helper-all"));
+Signed-off-by: Andy Koppe <andy.koppe@gmail.com>
+---
+ builtin/push.c          |  3 ++-
+ t/t5528-push-default.sh | 12 ++++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-	help = want_usage || want_completion;
+diff --git a/builtin/push.c b/builtin/push.c
+index 83359f1408..7660bf2610 100644
+--- a/builtin/push.c
++++ b/builtin/push.c
+@@ -94,7 +94,8 @@ static void refspec_append_mapped(struct refspec *refspec, const char *ref,
+ 	if (cfg->push_default == PUSH_DEFAULT_UPSTREAM &&
+ 	    skip_prefix(matched->name, "refs/heads/", &branch_name)) {
+ 		struct branch *branch = branch_get(branch_name);
+-		if (branch->merge_nr == 1 && branch->merge[0]->src) {
++		if (branch->merge_nr == 1 && branch->merge[0]->src &&
++		    !strcmp(remote->name, remote_for_branch(branch, NULL))) {
+ 			refspec_appendf(refspec, "%s:%s",
+ 					ref, branch->merge[0]->src);
+ 			return;
+diff --git a/t/t5528-push-default.sh b/t/t5528-push-default.sh
+index 0c009f3543..d31cf4bc2b 100755
+--- a/t/t5528-push-default.sh
++++ b/t/t5528-push-default.sh
+@@ -94,6 +94,18 @@ test_expect_success '"upstream" does not push when remotes do not match' '
+ 	test_must_fail git push parent2
+ '
+ 
++test_expect_success '"upstream" maps named branch for matching remote only' '
++	git checkout main &&
++	test_config branch.main.remote parent1 &&
++	test_config branch.main.merge refs/heads/foo &&
++	test_config push.default upstream &&
++	test_commit upstream-mapping &&
++	git push parent1 main &&
++	check_pushed_commit HEAD foo repo1 &&
++	git push parent2 main &&
++	check_pushed_commit HEAD main repo2
++'
++
+ test_expect_success '"current" does not push when multiple remotes and none origin' '
+ 	git checkout main &&
+ 	test_config push.default current &&
+-- 
+2.98.GIT
 
-Also, due to the argc check, subcommands such as "git remote add
---git-completion-helper" still die outside a repository. Is that
-intentional? If so, it might be worth noting in the commit message.
-
-> +		nongit git $cmd --git-completion-helper >out &&
-
-This only checks the exit code. Maybe also check for a known option in
-the output of one command?
-
-Regards,
-Andy
