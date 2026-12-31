@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703669;
-	b=YtjmMi7j7ILPNUCrnQpjVyiVJTFmMd6fTY5Vbgx2gsmBjuF7Fivd3ZNbAmopC5kTCFSy
-	 aTxvAmYdXA385tObWg6urQ2xmHiiN3tlCyPeQN/g17euoHYTLpa7q6dQiKsRHU6Dv32Vg
-	 y+2RcRnNkd6+7cPDYyTeeRFJuKtcnqCeZx0oZha0SREsAOVS63yQT/T+JGHVibrxmGJtR
-	 WxSSM6IGHQ6QxejNwFVO/Nag7ytGnv0Dlm8qrunNHeAHmE6qsOJmYLOf4gTUyOHtK1vSF
-	 99B5KdkSQ86gNiy/Qief/Flxr+9gNKA+GzJHUwwH8DvMf6UNoBFlZ3myAfmPN+eHNeQ==
+	t=1798703676;
+	b=x5ZnXYdtTQVH03/9IFCuGKntBBz1kosKgBWJUgYD3tzhLXE249c2rCPRkfsU0gWXLuCw
+	 n1gb8R1VfcD/KDXwKttD+TwrB1G+NCP40BwDuVPmsa7ka7sNRHl0U7o3ww01eoM/gQVuk
+	 VYRwruG62TFCOVcb2p0+sH0r02jLeVhQjRXXPR5zDqoktsrcQDOMZf/gAMdTg57HdRSC/
+	 HryFBhMNK1L9+u9kcF/4tMcrX5u/3sUqbLTdWPw/a6elvmJ57aWxG90wJ68ododCAFNGP
+	 7/+D5mar9Xjygcdu5w8FLrLMot56GIBT79xNY4Ymb60TzfFJkJflXlbmC5dN/nfaHNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703676;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Subject:Date:
 	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IiMhMr21LjlQ18TGTYred0sFXsBOvptHhvCv86aJEsw=;
-	b=Ti1k3TWm0Y3xCyfY5EUvRRggOfJNNBa4WdLnlvNpQqYmHhDZEYpqTAihev+WlC6N1uz9
-	 BkDfq5R5efjfHEy5tm8mmkLG29PS43KRGrwlfmXf/N8GTkiD+KZrVX3UG39Lg/z0YOZl+
-	 +bPnJSHuiWA68V80dOd74Y7Ll8+ko5R3YPNoRqOc5ag0oBEj6jU4nzOuonnHWadHphcpR
-	 PJ3k8xW8SO/a+3mcajjrFsTC3auhwBayCIa9IUvKoUYw9KciGzsDncXaoBNfTNLf64bCn
-	 tpRhlhLiLMosvXLuF7RF4s2QMr0z1omd+sbTemwIXShVkKqIF+n3G7dyuww+hAmBrhw==
+	bh=Dh6uZrT1erHmGLNOMol0ZNFGQwrYSkweFU1f+0L8IoE=;
+	b=eSPXXsRtWmLmSC++CWH5AxwnY9948P/Rne5dcOa1ZafCp4ZySiktQwzBt/YOQKO5kzUY
+	 QU8S4t2VqWc9Ituhn0IJ1vgcyVP0hiucX9OC0hzowK2KcNvPmmadakOEwdrPaB3KF42Ja
+	 4Eu3g57vyKP0L5rd4IEnbo78Pxtw9rAU/SjXYO8OfBxlPB1oXkuK8cBTsLgFZyX0x+KmK
+	 JrOGBFm5qiz58G5PxMIdChDH1pHlaMVIL4C9IqJih7cLFmy69GVu9jCUTxRFHup+y0oy2
+	 lRcf1QB/z87vdSOTC9Fft4JDyLOH6F7L/D72jgf18rQWxt9/odsffrZazqMFKtmpA0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aigeus.net;
 	spf=pass smtp.mailfrom=aigeus.net;
-	dkim=pass header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=JyBpnusY;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dkim=pass header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=QaRRqGqW;
+	arc=none smtp.remote-ip=79.135.106.113
+Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0182606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 07:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0182606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98771606A31F
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 07:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98771606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aigeus.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aigeus.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=JyBpnusY
+	dkim=pass (2048-bit key, unprotected) header.d=aigeus.net header.i=@aigeus.net header.a=rsa-sha256 header.s=protonmail2 header.b=QaRRqGqW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aigeus.net;
-	s=protonmail2; t=1798703666; x=1798962866;
-	bh=IiMhMr21LjlQ18TGTYred0sFXsBOvptHhvCv86aJEsw=;
+	s=protonmail2; t=1798703673; x=1798962873;
+	bh=Dh6uZrT1erHmGLNOMol0ZNFGQwrYSkweFU1f+0L8IoE=;
 	h=From:To:Subject:Date:Message-ID:From:To:Cc:Date:Subject:Reply-To:
 	 Feedback-ID:Message-ID:BIMI-Selector;
-	b=JyBpnusYSWkIky1NEFAbZNaYXK+D+bhGwbQERwGB/hU2msx7YUTI0LtB4qIR7LE6j
-	 cRDiWEh0LX2Lo5TxjDaaep2O7LdcOYllzVQ6Nsvtgs9K4+5r0EfYuUv66Rhxxe8QL8
-	 k3GNJZq8LYvF2d8m5bMHDHYtTBnqYHGRHOz/fOxruozWav0z2xLxKruFKTunmoprAY
-	 6x2AceBT1dCokmoPk8nIOVCFLKfKBULIwpOJAYl0/k55FKGWwibv6DlV2Qdn3sfIQm
-	 8wPutfOiVs5EfHBp2eC95ymlgVqJvJilsvb/PbJ0TjPsOxggKXMdIV9h5kZ4kZc7xG
-	 eW8Q/quHtvKBg==
-X-Pm-Submission-Id: 4k0K345bnMz2ScNb
+	b=QaRRqGqWUUtcvtMcBy0ge5YYXhVU6e7mA2tnab/XXD5MIJQtA2uIW8f8tihaiKOeW
+	 xwtWQtoPqjMJwCWVxENR5c1uNKhEv1kaZ+g6PFggjdLZJlLHvj6fZm0fTt/ZC17LDc
+	 8mI6WH1QYWtiphrP6oJE7bYcMzZBo6NNrYwgvMs1IUGcBjloe0ErF8VsOS+M7QGRXJ
+	 JKjw107zsDDQlyU1qk3WqnQRMFF45VOrw26kJHayP1nG3epdH5NtmlepJAZJZIAyUc
+	 Mr1XuEEcGvWYaeFq/bwSGeaTEmz159qLSwMX0F3+Haw+iOoggukR1N193TxUsjmV84
+	 NjpHXBED68ftg==
+X-Pm-Submission-Id: 4k0K3C62Y7z1DDLP
 From: "Aigeus" <info@aigeus.net>
 To: git@vger.kernel.org
-Subject: [PATCH] date: fall back to epoch for pre-epoch local dates
+Subject: [PATCH] reftable/table: release block on first-key decoding error
 Date: Thu, 31 Dec 2026 10:54:09 +0300
-Message-ID: <20261231105409.6156072f2548@aigeus.net>
+Message-ID: <20261231105409.2d08e36f2273@aigeus.net>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -61,83 +61,97 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A commit object may record a positive timestamp with a negative timezone
-offset whose local time lies before the Unix epoch, e.g. "300 -0700".
-gm_time_t() dies on such a value, so
+table_iter_seek_linear() copies the iterator and reads the next block
+into that copy.  When reftable_block_first_key() then fails to decode
+the block's first key, the function jumps to the cleanup label without
+releasing the block it just read, leaking the block buffer.  The
+success paths below already call table_iter_block_done(); do the same on
+the error path.
 
-    git log
-    git branch --sort=-committerdate
-    git for-each-ref --sort=-committerdate
-
-abort with "fatal: Timestamp before Unix epoch: 300 -0700".  The ref
-sorting formats the commit date even when the output does not ask for a
-date, so a repository containing one such commit cannot list its refs.
-A Gitea pull mirror ran into this (go-gitea/gitea#40892) and worked
-around it by sorting on :unix.
-
-show_date() already falls back to the epoch when time_to_tm() returns
-NULL.  Move the pre-epoch check from gm_time_t() into time_to_tm() and
-return NULL there, so the same fallback applies to a negative offset
-that pushes the local date before the epoch.  Other date formats and
-the date_overflows() aborts are unchanged.
-
-Add check_show tests for "300 -0700" in t/t0006-date.sh.
+Add a unit test that writes a two-block ref table, corrupts the first
+key of the second block so that decoding it fails, and seeks past it.
+With a leak-detecting build (SANITIZE=leak) the test reports the leaked
+block before the fix and is clean after it.
 
 Signed-off-by: Aigeus <info@aigeus.net>
 ---
- date.c          | 19 ++++++++++++++++---
- t/t0006-date.sh |  2 ++
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ reftable/table.c                |  4 ++-
+ t/unit-tests/u-reftable-table.c | 50 +++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
 
-diff --git a/date.c b/date.c
-index 7d7675059b..2d04428209 100644
---- a/date.c
-+++ b/date.c
-@@ -67,8 +67,7 @@ static time_t gm_time_t(timestamp_t time, int tz)
- 		if (unsigned_add_overflows(time, minutes * 60))
- 			die("Timestamp+tz too large: %"PRItime" +%04d",
- 			    time, tz);
--	} else if (time < -minutes * 60)
--		die("Timestamp before Unix epoch: %"PRItime" %04d", time, tz);
+diff --git a/reftable/table.c b/reftable/table.c
+index ea1e410684..4d1b868e50 100644
+--- a/reftable/table.c
++++ b/reftable/table.c
+@@ -325,8 +325,10 @@ static int table_iter_seek_linear(struct table_iter *ti,
+ 			break;
+ 
+ 		err = reftable_block_first_key(&next.block, &got_key);
+-		if (err < 0)
++		if (err < 0) {
++			table_iter_block_done(&next);
+ 			goto done;
++		}
+ 
+ 		if (reftable_buf_cmp(&got_key, &want_key) > 0) {
+ 			table_iter_block_done(&next);
+diff --git a/t/unit-tests/u-reftable-table.c b/t/unit-tests/u-reftable-table.c
+index 1e4378b2eb..d497d91243 100644
+--- a/t/unit-tests/u-reftable-table.c
++++ b/t/unit-tests/u-reftable-table.c
+@@ -295,3 +295,53 @@ void test_reftable_table__new_with_truncated_table(void)
+ 
+ 	reftable_buf_release(&buf);
+ }
++
++void test_reftable_table__seek_invalid_first_key(void)
++{
++	struct reftable_ref_record refs[20] = { 0 };
++	struct reftable_write_options opts = { .block_size = 256 };
++	struct reftable_block_source source = { 0 };
++	struct reftable_ref_record ref = { 0 };
++	struct reftable_iterator it = { 0 };
++	struct reftable_table *table;
++	struct reftable_buf buf = REFTABLE_BUF_INIT;
++	char names[ARRAY_SIZE(refs)][24];
++	size_t off;
++
++	for (size_t i = 0; i < ARRAY_SIZE(refs); i++) {
++		xsnprintf(names[i], sizeof(names[i]), "refs/heads/branch-%02d",
++			  (int)i);
++		refs[i].refname = names[i];
++		refs[i].update_index = i + 1;
++		refs[i].value_type = REFTABLE_REF_VAL1;
++		cl_reftable_set_hash(refs[i].value.val1, i, REFTABLE_HASH_SHA1);
 +	}
- 	time += minutes * 60;
- 	if (date_overflows(time))
- 		die("Timestamp too large for this system: %"PRItime, time);
-@@ -82,7 +81,21 @@ static time_t gm_time_t(timestamp_t time, int tz)
-  */
- static struct tm *time_to_tm(timestamp_t time, int tz, struct tm *tm)
- {
--	time_t t = gm_time_t(time, tz);
-+	int minutes = tz_to_minutes(tz);
-+	time_t t;
++
++	cl_reftable_write_to_buf(&buf, refs, ARRAY_SIZE(refs), NULL, 0,
++				 REFTABLE_HASH_SHA1, &opts);
 +
 +	/*
-+	 * A positive timestamp can fall before the Unix epoch once its
-+	 * timezone offset is applied (e.g. "300 -0700").  gmtime_r()
-+	 * cannot represent that on every platform, and dying here would
-+	 * abort the whole command for a valid commit date.  Signal
-+	 * failure so that the caller falls back to the epoch, just like
-+	 * it does when gmtime_r() itself fails.
++	 * The small block size makes the ref section span several blocks.
++	 * Corrupt the prefix length of the first key in the second block so
++	 * that decoding the key of the block that the seek reads fails.
++	 * Seeking past the first block must release that block instead of
++	 * leaking it.
 +	 */
-+	if (minutes < 0 && time < (timestamp_t)(-minutes) * 60)
-+		return NULL;
++	off = opts.block_size + 4;
++	cl_assert(buf.len > off);
++	cl_assert_equal_i((unsigned char) buf.buf[opts.block_size],
++			  REFTABLE_BLOCK_TYPE_REF);
++	cl_assert_equal_i((unsigned char) buf.buf[off], 0);
++	buf.buf[off] = 1;
 +
-+	t = gm_time_t(time, tz);
- 	return gmtime_r(&t, tm);
- }
- 
-diff --git a/t/t0006-date.sh b/t/t0006-date.sh
-index 2a33aaa327..6ef1799519 100755
---- a/t/t0006-date.sh
-+++ b/t/t0006-date.sh
-@@ -54,6 +54,8 @@ check_show iso8601-strict "$(echo "$TIME" | sed 's/+0200$/+0000/')" '2016-06-15T
- check_show rfc2822 "$TIME" 'Wed, 15 Jun 2016 16:13:20 +0200'
- check_show short "$TIME" '2016-06-15'
- check_show default "$TIME" 'Wed Jun 15 16:13:20 2016 +0200'
-+check_show default "300 -0700" 'Thu Jan 1 00:00:00 1970 +0000'
-+check_show iso8601 "300 -0700" '1970-01-01 00:00:00 +0000'
- check_show raw "$TIME" '1466000000 +0200'
- check_show unix "$TIME" '1466000000'
- check_show iso-local "$TIME" '2016-06-15 14:13:20 +0000'
++	block_source_from_buf(&source, &buf);
++	cl_must_pass(reftable_table_new(&table, &source, "name"));
++
++	cl_assert_equal_i(reftable_table_init_ref_iterator(table, &it), 0);
++	cl_assert(reftable_iterator_seek_ref(&it, "refs/heads/branch-19") < 0);
++
++	reftable_ref_record_release(&ref);
++	reftable_iterator_destroy(&it);
++	reftable_table_decref(table);
++	reftable_buf_release(&buf);
++}
 -- 
 2.98.0
