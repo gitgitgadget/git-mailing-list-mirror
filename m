@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738825;
-	b=yKbQ05mrlzMAXgrj4L6LiaoTqFpZE9PAXrkMiVhGNVoL6xk/E2KmtI346L6cHZ6EtCsB
-	 FXPQtL0KBq2RnJDHMmj+hurUwPpFGsozIgdLJfta5xOHPXd++COUKuKTrvWOJTfzru9eU
-	 giqUTaSzITi9bspiUSDB0x4j9eryQCgqw8vVOhMzyYE8fWtLPDgoy3EyHPU3lKW2bAuDp
-	 7nHxgSqpNmWGb+Uznn5eZCvX7ARHDB2V3UwoL0kZ/173XYUBiwj/PSYAHKJkVVfAGJa6f
-	 dhxW0BO1YxlSFnukUlExC6+qZCWDkW4SH5KCkmKg3/KEwhUmA27+D3onwCfxsaEzfrg==
+	t=1798738826;
+	b=KGtJoWoDPAKfxQ7GfuHz4nkWg03FndN2UZw0sGGT8KoR4xHTWApRWoKkFsWyVQUI0BiA
+	 J+LvgZQacUUC87pNek89vo4agSWvy9eJpg/yDI88dIaZbVAFfJ9oKBUBJHPsIBc5KeZ4D
+	 lA99IKuWoHFFAdYOpOCjIhNHxrxcwlvbiT2NvhBHUCa/DsETg909UQUsXgJWk4LkriFU6
+	 MPtHteWM7Yohaeh1GDnbFEuqDNlNPv4Xiqi1HB3xxKxoRnkWNxtlau5OTjgixAqFGR7bt
+	 plQasXuEcBZB6jWfHGiy/KHIPFGArhc43Afm+jH02QsBQQI30lsOziuVDRMEONE8juQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=o4mG3Yqf4zj/GH8QBXbVmYke/WBSz72YSEF+Jj9VoyA=;
-	b=JIMqZ8ZXWtZnkpIU+/QO3Hf1gkkKNpbUuRg3Nhj020gO1DC857cCAF4m0wLtQ5zxvAZ5
-	 9JVbkwcEEkdm/H15B7qsuAa6zA3yy9UlXkWsf+rFd3L+/ucehIZ8aIpNi/qpc6lGliy+4
-	 JyPlkTSSiNVLAvYukzRwJyop3TCrm9NORwT11D/l6WFYBLJ9Sz6ROPy9RrbGKzcZIwRFe
-	 g3MyxwtvoMHLgElpv2l5/KpGPLMLfnRj80nrasYtBk4mHwLjjuexFG+SXqaLJTMnbM/UM
-	 h6kIWak0iAsvIiLqOcHi+CqhhBrn0WAt4n/eJYiNnbMQBJTtKCh/LmOkb+5L6livfZw==
+	bh=TfzSVgsm5oVF4W8ytyuXMJJm1+obDa/YG64Gxd2ZQWM=;
+	b=GwztIYF0Tw+OjWrgBvhFaMuSW8sX92xWRwpoCyYCMpHYGrZVA5+XWsAEr54p22gv0dTQ
+	 Kq2aK/6qB87c4fxD6DpK2NJduF8qRQDPkLGsze9i2O5DUIll6BTj38QAGsuN6diRcpVc/
+	 tLvVp7tph5cbhrkS9hDBlQzrddPbfQisHJzfDwDjBV0TvIyLSmLGSnb5qRjejpkngM1hs
+	 +VO5jKZ49EcIJ6sRxJbsqJAskzq0xbyA3mOIhe1MPUe9Tb++kxfP1VgERDMsJs565757u
+	 4lkrHiHYJqZmUE2XwxeVRuqpmCakaJ4R8mzg6Am72Wa0G8GRf9TmyfrCgJ6RGVCGYPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APFCny48;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qezLwfld;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DEA606A31F
-	for <git@vger.kernel.org>; Thu, 31 Dec 2026 17:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05DEA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9941606A687
+	for <git@vger.kernel.org>; Thu, 31 Dec 2026 17:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9941606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APFCny48
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so53417055e9.1
-        for <git@vger.kernel.org>; Thu, 31 Dec 2026 09:40:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qezLwfld
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so5381835e9.0
+        for <git@vger.kernel.org>; Thu, 31 Dec 2026 09:40:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798738823; x=1799343623; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798738824; x=1799343624; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=o4mG3Yqf4zj/GH8QBXbVmYke/WBSz72YSEF+Jj9VoyA=;
-        b=APFCny48xY0pY7aksN4zHOr3LzFjFyScpaFYTfych8wtryI+dIFXdXnGvA5LebumYJ
-         Pje1PnZQb/IR+dJk8Y2WNFfZLJba2N9L9Rdv5aXV1auzPTEL+KTI/qu8G2io95c6hD/2
-         +q6YwK6KLbU5RWn2lrqxHmzGp9SEj4WwY1izjFu6Vo/snOyh95/0fPVsxyQ8alKIQ1ev
-         yR5wUGdzb4pFoXlBDDrGxYT97MZSlfEXTg0jqnHKMFFuac1T1sL1Jnwlb0nCpUgEg0Ou
-         lZbTfw/Tf5RaGMkbb+/tL/hxoYABQx8upN7Ky+WsTRAE0h4Im90OTPwOPGY4w+O7+kjZ
-         7QJA==
+        bh=TfzSVgsm5oVF4W8ytyuXMJJm1+obDa/YG64Gxd2ZQWM=;
+        b=qezLwfld2W6UMZXgQeQUYT2Ae0ImErgb0Ant2cmTMN9jo0YvxVSXWp45pf+pSOG8dQ
+         LABmWrL8JHCDeYGNCtsIgvt2Zp71kOI4YMutgXbPkX/q/VvmMS2+GpEN4De1kZlHgRsK
+         18VxUMhBkZPXCE1a+tL9ih0sTcN9M5W9w/GKbz7Pcj1ytQJz2XZR1mhHWP16OplnLUAC
+         ceC9PrDemW44YO/1VyZIBerh6PKXPgjfHLegzuY3/jzrpgXkLuiqCtCJoNSVzH3eFaRE
+         hL3MOuKKnLS9gRFPFb4O66HYDCe2YCh8y+ZkbPo5Yo8ukRr6MWBN/d4gQR0eeEKNe49J
+         i9Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798738823; x=1799343623;
+        d=1e100.net; s=20260707; t=1798738824; x=1799343624;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=o4mG3Yqf4zj/GH8QBXbVmYke/WBSz72YSEF+Jj9VoyA=;
-        b=nsHli+VR4kjPfYBLOQWCOTcKIT7WkEFFM2ngbQ1JTlMYTbU8usy9z0803lmNGag8x3
-         i4cnYMH+ThxiPrBvDmBkX9TDBhuWqx92LrjlX2Mn7CXBtu8eqBiefQGyIIvgk0vv8Rxt
-         xk0f8XuIpgg2C3SYFp1kzID7H/0YOjpwvptd18dtsZK/pcIxMuTUq6pW425E3Fq2jwyq
-         QIJ0INXXGJsxMu3Aib277xKQpy+Afs24GNT6r7JtLoe+uAPnEBzfatZVUYAIpnCxebot
-         SG/6507lFfWZlfExq/laQSA6mVFLNIZBswsfiekjCp+i3trMD+8BcUSeq1ZJr28ekHFL
-         r1TQ==
-X-Gm-Message-State: AB4q+uH7OqixD4kyVlhzPtdlLxU0kOIjB53e1hSNG9msXEemU9Omayfg
-	/xsLVD+40hzOtC3yEDlsQd6BFFgtLrQiv6AhlE433HWMIPw2hysiU1I6
-X-Gm-Gg: AZFdTZeU2bOqMLt94c3ngvZsfiBWYvTjp8lQYficyK/6OXLfsWwxJgLC2u5bFRayx4y
-	D5vZMqdQFJ1bAWc/mFmd5W3eKmtlnqqHkL7irQbK6lMrYaF0fNb4lSGegXXSaFI/vPv4eiZqza7
-	MMFgf/6s0+KfluP03/n9p8VwdcMB02WGMZrfL40OQDchRFNqZ7ZhEeqlBsBpWveKYqtDJkM7gdF
-	FP2lJsOLP+065k3KAGNICm9ulvCSzBmbs5sOwgGuudPZwXXaihD2ELDqgWufKS32UpTkPMVmMDI
-	TyjrYLQKv8iv8SxTnasQc18k8sE8tjmfOZ30dZ0FNiuKU8rfy+ZS1LzFo0eXz90F2pvJe8HdlHD
-	RhU33vSvrYLUylT6G8seyn35ABX3iYIRlFiEUdSa+Hf5VE1nFPmmlHAofpQm8dqaHwyTNLT8XRW
-	7OQ6V/zwHJsioAKD5EzF01txiUdoBQqn+wsXNaaA5kTz8t8C/pf/ZXkV+fVidYB8Oc4a/kTcTex
-	UUID5KVOMMjOh5Rs53US+nJpLDXae5WzXa1mu4EyBO5V/wnQLrAR9tQJPMhMIK8p9qyReZ6gJyC
-	erYCCCBg9So6B8KDnYZSoubCh3pL0SkwGrbaHETRfHM1wB7OtW/SI2sQ6X0uuIkgwt9iLRPrX5K
-	jr5qwWBh0F7XHBa17wHHlJqJxH1tQ/uDLKaJ1DZVOgPs=
-X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdcf8c0e83mr440859055e9.35.1798738823167;
-        Thu, 31 Dec 2026 09:40:23 -0800 (PST)
+        bh=TfzSVgsm5oVF4W8ytyuXMJJm1+obDa/YG64Gxd2ZQWM=;
+        b=f4OVvN3g3DlbozYWCdImsGHJsqgPGmBfM5/+XErekKUlXnb1IEUsexG4LNVcwebN2D
+         +v5jEP8Zi7mdiqGuLglPRc0SvZNq7ntx4KxyfI1bmPC69gpEFl1PV3Z7vPE6Gvk6Hd3g
+         x1Is65TKfN0sgWxmkC7ulB9pehU1IJViRb2bUSMNMknfNT9z5jXh1BTzOl0IeK45F97F
+         yYxWpMEUXMFsZXwJhNZRSu3OCWboxRpPD1KoyinZiNXI1GzXM4qEob1A/z7pd1AqvZbv
+         22dW9itZIbXVhtXEf8wqWpQCdAmL1F1wCVtU/vJ58FOss46EtNVUoNIWYNJdEzdyfcgz
+         +mXg==
+X-Gm-Message-State: AB4q+uHdj/pvlhyD5TC1wsYyQwsIC9PV+pZbnR+ZItLGI9zrYNdl96hx
+	umJfmKroDCPt2Bsx5N11jTotaPxq0nvyHdHGyJVSbNEKZZDO9b/mAKsRg3ok2XkY6Bk=
+X-Gm-Gg: AZFdTZfLn4zDoiDMFCTu8BrqSW/vs5cJJbze1kvNuBLiYTh/0a6owdMXenKMowJ1T1Y
+	prMLQ5UvgNPFcodx47JTa55b4TCCkvSzSeS3PkW3jqLLbbTEV7gjnWoqmDftlKYgdiMCKrBjlAL
+	ukXlA3yhFE/vqKnZTwxSDnAR3T7jPZCJjMtoXNTVWN8F0Erqe/TYbhvC87QJ69XiajBYdHQvytY
+	T+oA+7dJKvzYVhA+YgSpQVFYQWe/+/DY/hQdwz1IvrzylYhryFHrMGh8tNa22oG6VANr0L6xaiI
+	hkVF9nch+J8hum22yE0Mk3RoMU7o/WNIFe1SjDVjWQwyGq3iBku0iZA/pY35Kr39HCmb5WhvcsI
+	r1CKHzzOhtEq/pieDVQ5tktFukjFf8HE58e3iKimpsW7+AdtW7+2y5DecYUEKilDvhoKD0FrsXv
+	xMnF/0wk4FUsxHI7l1CCgYz7Q+xc1RU0xQ/ign4PqBLkDyz5J8rVywpzMyca+Q7GHhNY4D55qGS
+	WQxmpk34Qd1L1HPh3M1l5iK5+EXKzAVcuz1VXIEiR7QEDrNcEIhpwC42PCTGRijSWQ5G+AwCMtt
+	3ln8MqJbGTR+ewRG5aKlR7hC5uwObnfw8yfxwkDxhbQIhxEuSrnkHvXluF9FZRQK2Fyl5xJ3t7D
+	7/8YzOpdWz5886qaRJbUO3KYdGehts4nKWzRiOroQdQE=
+X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr478437925e9.22.1798738824063;
+        Thu, 31 Dec 2026 09:40:24 -0800 (PST)
 Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm1031269865e9.13.2026.12.31.09.40.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm1031269865e9.13.2026.12.31.09.40.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:40:21 -0800 (PST)
+        Thu, 31 Dec 2026 09:40:23 -0800 (PST)
 From: Andy Koppe <andy.koppe@gmail.com>
 To: Tyler Cipriani <tyler@tylercipriani.com>
 Cc: git@vger.kernel.org,
 	Junio C Hamano <gitster@pobox.com>,
 	Patrick Steinhardt <ps@pks.im>,
 	"D. Ben Knoble" <ben.knoble@gmail.com>
-Subject: Re: [PATCH v7 1/3] push: check pushed ref for --force-if-includes
-Date: Thu, 31 Dec 2026 17:40:02 +0000
-Message-ID: <20261231174003.1423122-1-andy.koppe@gmail.com>
+Subject: Re: [PATCH v7 2/3] push: fix --force-if-includes non-branch advice
+Date: Thu, 31 Dec 2026 17:40:03 +0000
+Message-ID: <20261231174003.1423122-2-andy.koppe@gmail.com>
 X-Mailer: git-send-email 2.98.GIT
-In-Reply-To: <20261018203255.2343005-2-tyler@tylercipriani.com>
-References: <20261018203255.2343005-1-tyler@tylercipriani.com> <20261018203255.2343005-2-tyler@tylercipriani.com>
+In-Reply-To: <20261018203255.2343005-3-tyler@tylercipriani.com>
+References: <20261018203255.2343005-1-tyler@tylercipriani.com> <20261018203255.2343005-3-tyler@tylercipriani.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -103,56 +103,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Tyler,
-
-Thanks for working on this. I ran into the bug when pushing with
-push.default=upstream from a local branch whose upstream has a different
-name, and this series fixes it. t5533 passes for me at each of the three
-commits, and its new tests fail without the series. The other push tests
-I ran pass as well.
-
-> Allow deletions, e.g.:
+> When a --force-if-includes push is rejected due to lacking a reflog to
+> consult, the advice is misleading:
 >
->     git push --force-if-includes --force-with-lease origin :main
+>      ! [rejected] HEAD -> main (remote ref updated since checkout)
+>     error: failed to push some refs to '<remote>'
+>     hint: Updates were rejected because the tip of the remote-tracking
+>     hint: branch has been updated since the last checkout. If you want
+>     hint: to integrate the remote changes, use 'git pull' before
+>     hint: pushing again. See the 'Note about fast-forwards' in 'git
+>     hint: push --help' for details.
 >
-> A deletion has no source ref, so no branch reflog can be checked.
-> Existing tests already enforce that deletions should work with
-> force-if-includes.
+> But a `git pull` will not fix this rejection.
 
-I noticed this came up in the v3 review, but allowing all deletions
-isn't the existing behaviour. The "should allow deletes" test in t5533
-does a "pull --rebase" first, so it only covers a branch whose remote
-tip has been integrated. Otherwise, the deletion is currently rejected
-with "remote ref updated since checkout", whereas with this patch it
-goes through, losing any commits that were fetched but never looked at.
+This can still happen for a branch that has no reflog, for example with
+core.logAllRefUpdates=false. The push is then rejected with that same
+message and advice, and pulling and trying again doesn't help.
 
-Could deletions keep checking the local branch of the same name? 3/3
-would then need to handle them explicitly, because deletions skip the
-fast-forward rules, so the failed check would be ignored.
+Checking refs_reflog_exists() for the resolved branch and setting
+"unverifiable" if there isn't one fixes that for me. The advice would
+need to be a bit more general then:
 
-> +	name = refs_resolve_ref_unsafe(get_main_ref_store(the_repository),
-> +				       remote->peer_ref->name,
-> +				       RESOLVE_REF_READING, NULL, NULL);
+> +	N_("Updates were rejected because what you are pushing is not a branch,\n"
+> +	   "so there is no reflog to check against the tip of the remote-tracking\n"
+> +	   "branch. If you want to push anyway, specify the expected value with\n"
+> +	   "'--force-with-lease=<ref>:<expect>' or use '--no-force-if-includes'\n"
+> +	   "to skip this check.");
 
-This causes a minor regression: with topic as the previously checked out
-branch, force-pushing "@{-1}:topic" works without this series, but is
-now rejected, because "@{-1}" isn't expanded to the branch name here.
-Using repo_dwim_ref() instead could fix that.
+Maybe start with "Updates were rejected because there is no local branch
+reflog to check against the tip of the remote-tracking branch."?
 
-> [...] But if ref
-> does not resolve to a branch (e.g., a detached HEAD, a tag, an oid),
-> then we reject the push.
+> +		 * "unreachable" implies the local reflog does not reach the remote
+> +		 * tip. "unverifiable" implies no local branch reflog to check; i.e.,
+> +		 * detached HEAD.
 
-Rejecting these makes sense to me, given that there's no right reflog to
-check and that fast-forwards still work following 3/3.
+Nit: This should be "e.g." rather than "i.e.", because a detached HEAD
+is just one example. Tags and object IDs are "unverifiable" as well.
 
-Would it make sense to move 3/3 to the front though? As it stands, 1/3
-rejects fast-forwards from tags and detached HEADs that currently work,
-until 3/3 allows them again. I tried that order, and the push tests I
-ran still pass at each commit.
-
-Nit: The paragraph on non-branch sources in the commit message is a bit
-repetitive and could be shortened.
+The description of --force-if-includes in git-push.adoc could do with an
+update as well. It should say that the reflog of the branch being pushed
+is checked, and that forced pushes of non-branches and of branches
+without a reflog are rejected.
 
 Regards,
 Andy
