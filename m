@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844443;
-	b=AoU/gT2Vi+9okexTwXVxGKRm8L6SbuhlfeZLnlEHnBV8+ijz0QEOMMoh9jj3jxLK04wn
-	 sb63kVq5amUrsyiQID4gygO4Up851AqeAiAz08JqWqyLDz0YPzvQPQKuEVWKKsbZqs/Ty
-	 2yzXDmhSH18BYmJmbRXwOwz//sZblqnKpnd7V33H5IfuYXJ1AK47D/J8ZdjR+hAbZGMN+
-	 JqDL32n1GKoMpHnSvNOQBw58RaiPjI9iWyM+izbPfZ6hTvWs3UTVKJ1VCvSCtx34lwxYH
-	 UAiVN0FCRRwD1YK0hCmT1sRY4mNm1XoBkKszJKnnUHemJYkGll7Woinuaq2V1b88cfA==
+	t=1798845795;
+	b=NOE/HGEYeV1zvqHslcbhkeeZ37oDtu/c0h3spZ/AtYPIaJ0eLddhqES3rXKyrwtTtSmS
+	 TYCCydwa+Pm0LsjRJPTT0X48fhAszbZv6C1bsXPl5U+rhcXKvdapHXoeR3yhbMVWsWXm8
+	 pGWrMkBpJtIs5Z9rHSTwtBL4MiTy7T9guayIrFqYtMGjHr7OML3GnOB+C+aN7SPeixtxg
+	 jwEFac7XQ9E3tPOHOB661Mq51+uI9mgJYelXtLERDGVozwG+RTqG/0TKxwc7qvtoQuNts
+	 7nEfFg1NGbhsUv2JmPYON5A/QVskhIHEACDb7H7Dh3fsTB3hT6Viv5+icSBUvnEy49w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Aynd4O0wqtDhNVccBjJPg3GpvCpwQUAtrqS8zdSbJy8=;
-	b=toQG4jCoI7PR+IAcc0wnN4i2kkfwksGeIjNxIAk6NA8If25ynJ7AuRsI++1FSL0doOAZ
-	 tHBzpMU/fMV2T3pNI0VVPgeMH4eUKrG2MilLhF3PCpWa8n+VQ84IZ4FvJhmmLXFavYmvE
-	 gQnBVmzygbh2OXYBSQ6cRGFNjov+uM09L9rSkleKHB36HlOmZ3aWO7lv6z1O6lBvoXyfh
-	 1MUoK+OCXsIC8+VDJnVZRGk2pJIRhIdE5MyykNsu+cdIvwc+lvzaORf+EfeciQfN7jrqw
-	 LZY3/R3UY95H2Q4DAdVEVfTsAv5BNZ5Oo08Dhfva2vrAPk8JspWFcUjcEgswjXHR2NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798845795;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Provags-ID:X-Spam-Flag:UI-OutboundReport:
+	 Content-Transfer-Encoding;
+	bh=xFOczK3aHfs6Ny6oRsa0SnaiJ2fuKUO0RIHvJmGxIL4=;
+	b=zYtWZbRCK8ow2ZwMPTSt/6vKaOYY9qXLZRTManm7wmebk+tiF6K3eaIMWY9D8eQa6y27
+	 DozsYQWEBQWr4hKvtXG/dizs1NzmTCtr3155bP6+VFZ3tS+HTAAQ6SGvELLJZPH9O8dWq
+	 mt2/hYwd2ftunu2kjV3jQN198lxmxJySzfS9tI6rnC8tiVCr5rI5C1rK6dOAWlntSJ30F
+	 raNHKmRz8nAlF/EWftZKVp9AvjmUHKKo+fq+BCVWzB0CzBHwGUKhAMoOGhle37e3n3D6r
+	 69sATBwtVkIHmvMXODUFfMM3YAXAJ8mjpq+CgP0+hg5GA8ca60AtvyqpuUXnSBQIs3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S/MZW1Ew";
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=oswald.buddenhagen@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Xencts2a;
+	arc=none smtp.remote-ip=212.227.17.20
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE6E606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 23:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FAB606A31F
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 23:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FAB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S/MZW1Ew
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f7607efdb3so79590955ad.3
-        for <git@vger.kernel.org>; Fri, 01 Jan 2027 15:00:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798844442; x=1799449242; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Aynd4O0wqtDhNVccBjJPg3GpvCpwQUAtrqS8zdSbJy8=;
-        b=S/MZW1EwO94IYBQzHFaOWwAHzDDWkyeMM7MsLabJe8Ynlxe2ZOsIvUvgN4Io5DlTju
-         3OMf5eIuu4BVow8lXOcxoA2DZKcNRrlaVLFJYkRtnEYTLQrfViSjQBZEpIsrjXkE9t43
-         gesE1scQ9CeP8L0+TDYUyoHh1+zQ7r3oforTUD8mRrUvMKs8E6pg+mKAXobRVah+t7gA
-         0yGrk0FG0Cu+Tkmc85Qrg51mRIbkmYVcbxj2zjdES2eSWY8EwyoKl/1oGna44xT5mBkk
-         0z66v2Q7X+C7NcOQyp0nTVUrCs+ICzw9+ceMpyPoGiP7IuHG5DfPasdVzE66OVF5iXW6
-         yHBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844442; x=1799449242;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Aynd4O0wqtDhNVccBjJPg3GpvCpwQUAtrqS8zdSbJy8=;
-        b=y2GfkAvywFLgFSPtjg4q4NFN+KpPK/pWFGke2veeTa5ZR/5H21nQFq7kmEs4iBNFJp
-         9OU8idaMOFiw05pNnyNgTRyQYZv49jRae6cSMjS27r4EkCoiPObm3m38KSPOMO3OoHPp
-         foU3EUX6dZp/UNmS3JvtSfPXcT6UjIxw5WB8u/69hdyaYvc8h6efVVx7rvJflJv2fjPT
-         YnMetLzQjVNlPHH9fjAywJH10MCYVL+nBY5A/I9C9w1is8E8QKQ6a8cN+vOKX/gFp0Qv
-         2knAjgT7qfxuzoGYPWdjBEpZOni7MReV3RYwsfUhLVxSwAhNL3fp+DdUrkbU0Te/gUSI
-         fpHg==
-X-Forwarded-Encrypted: i=1; AL+hErEYGNfiwDD8EIOd/ysWHBaCvjhuZXBKqYrG63bEGc/I9/qEAlclA/J2k3uBtw2uxTEeEgY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmVWOL2KSgxrLZ/ya0ogN2hcM+IIkO7kvgIPoBfvrasTvmWbov
-	LDrU/FXi6O4bt34JHPmq1nZ6qEDFkAozY4H1ojZCcVoeSrT79rSLxyJ8
-X-Gm-Gg: AZFdTZenY6umzTI5/C5PEUXleZgj6FOS4JGwWqB7oSGUG2mQYMcTVJLVi2va6HmWdFt
-	V3jpdqPp73TOyZzbh7h1HnEjxkf5ypT5Yb9kIpupqoIlxL1qxSELwTob9cExEsa+uJ8TDRXjx9L
-	Oddzw0+yLS1UmU7lDagJQYXdn+oeJggh9UR5g3bqulEh6uYPRUuwmMf11ET4oKys7OwjOJyJW1d
-	Dr+Tn5HAAOXjWk3UmHej5dN1OJYHAd4aMpfKlshb9MRjgZgVnJXg78DKIz6a7syJlVPF6ebkWxL
-	kUAJ+e+bO+SzVkpzgz6Qp2b+t8AIuectesytn04h3qNbe4VfceCCAmxppN/71P4mhR9kP2wxJFe
-	qRG0paai0eP+V6X4lj5+aLx94hJPXSmn8O5vMu3N9XlrGR49cQPKl2QsDfONXJAFJun62/d01jY
-	R/Q+xnkbZ1H/1WaJoXm+VOHPh+/h+smbrqlvRYn4hK5saO2uEqb5ypUYhACSwnVfUWCxIB8UGg4
-	JVPfZvuYh7W3VgpBMg1yi6tVprCgnqmzTnjmASDxb6Axv0+/MTxcqaSjIHTeM+EcFZpk49ZPPFN
-	VnHzGQkhIqxKdGfAD7QkhwRVw1jukMZU1jlR+9qP/+Dz4fXFSuPrAM/OowTWvEp9o/kMtXbm/LX
-	6Pj77cy5Qr15BpuoTzB3fIMdRYlb1jErmPk/WzJnbwPLtQSU=
-X-Received: by 2002:a17:90b:4fd2:b0:3bb:bd87:d2d7 with SMTP id 98e67ed59e1d1-3bbbd87d42fmr23597166a91.44.1798844439432;
-        Fri, 01 Jan 2027 15:00:39 -0800 (PST)
-Received: from google.com (233.131.125.34.bc.googleusercontent.com. [34.125.131.233])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm35376691a91.4.2027.01.01.15.00.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 15:00:38 -0800 (PST)
-Date: Sat, 2 Jan 2027 00:00:35 +0100
-From: Jonathan Nieder <jrnieder@gmail.com>
-To: Ian Jackson <ijackson@chiark.greenend.org.uk>
-Cc: Nicolas Sigounis <nicolas.sigounis@gmail.com>, git@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=oswald.buddenhagen@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Xencts2a
+DKIM2-Signature:  i=1; m=1; t=1798845792;
+ mf=PG9zd2FsZC5idWRkZW5oYWdlbkBnbXguZGU+;
+ rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:dK1hutKbgtW6xg5Q88OsEIHtAYLn
+   yzWIuJBaM1tpRfP8jhwPeezDoyUub/sUizUpFPPawcIUIZtzE3KYDi6tN3gc0XrTbZwxdpJVyXl
+   BUBGwTXrKeeBaNP4llelzI8mz2yzOppbG2lx+I/DSdY5g1n/Oq8GOgnKlkRlmXaIEk7yFRrjGXO
+   t8m9to+lfevrlJjljWKDrIwoQUstchJAnLnJJMZT3UQMiKSVb8wHijdCZ0lIHnIIdWRUauB84Vm
+   gWBhQlykvDPwZw9lwF9G2ELzqOrQ83Qqf3H1VWCyrLJMeJLJMMdHX/NsuttVYNxUZ3r7yKrLOes
+   UGnvIG1bzCO7NQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   x9H8hhOGM6EtlBbTmkYrltFlFzEDQWsrBRnDsJ2OnqU=:
+   xFOczK3aHfs6Ny6oRsa0SnaiJ2fuKUO0RIHvJmGxIL4=,
+  sha512:
+   cK4KkrsRQLOPNYZl9IWR4fujBuZj3g4emi1UeEGzWfFbiPZMSp9i3iL9Keaa9tetSiY+fXpnKEtJ/DkiXICLLg==:
+   sF4rcPJ4wPrti1JkJBy0YCWeISH6LyjWNXlLngIDVQljie3AcemUANvRUFhR8zaAlEmqjXVTYB8uP8ZwDGrj2Q==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798845785; x=1799450585;
+	i=oswald.buddenhagen@gmx.de;
+	bh=xFOczK3aHfs6Ny6oRsa0SnaiJ2fuKUO0RIHvJmGxIL4=;
+	h=X-UI-Sender-Class:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:In-Reply-To:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Xencts2aDarSEggoaYepf1EolA3Xl/outsvXoJSMYBGrl1DBQPW2fbkzvswoalEq
+	 Cm/4R/NwSBOqUCNLfaQVh9qjyfzBn5nYxg/z7SfvjsdP7/QPfLJHtRDqSScWSIb/g
+	 B1q/aPeV5KIJEsYaURvCRsC+qaz0tkuOlRHipnJuBJ8SYx32kJLqhfcK9NfnUcq4T
+	 zzHyxnRzfI0GFviscudQakwn6tsAN37FCJLE8rGQuSPSpOAeEleMpAey723LpkupO
+	 0DkKKPWcZLhrOJg8JcEO7KdvNJgxWYQU+prKBluIfVLHXZGPYeFUwYV25lY6gqm6/
+	 ksXJN1yV6Dxa/S6OAw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MTzb8-1xt9sb1Uaw-00J4hq; Sat, 02
+ Jan 2027 00:23:03 +0100
+Received: by ugly.fritz.box (MasqMail 1.0.0, from userid 1000)
+	id 1xjlxe-NiX-00; Sat, 02 Jan 2027 00:23:02 +0100
+Date: Sat, 2 Jan 2027 00:23:02 +0100
+From: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>
+To: Jonathan Nieder <jrnieder@gmail.com>
+Cc: Ian Jackson <ijackson@chiark.greenend.org.uk>,
+	Nicolas Sigounis <nicolas.sigounis@gmail.com>, git@vger.kernel.org,
 	Paul Gevers <elbrus@debian.org>, Jeff King <peff@peff.net>,
 	Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: [PATCH 3/3] verify-commit: stop ignoring SIGPIPE globally
-Message-ID: <azgwEwND5aTzt592@google.com>
+Subject: Re: [PATCH 0/3] Re: git invokes hook scripts with SIGPIPE ignored
+Message-ID: <azg1VrDEvSTfgpEe@ugly.lan>
 References: <27294.41562.886194.838010@chiark.greenend.org.uk>
  <CAGaRcztnmmkuZ7_caz98vfGVVVyDUcOsEpELJyqPQu4sBVoeeQ@mail.gmail.com>
  <azfiZKc1uG1DfxMu@google.com>
@@ -102,113 +95,121 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
 In-Reply-To: <azguoXE0xfcm2UAs@google.com>
+X-Provags-ID: V03:K1:Rg57LBVn/3gNOfqHuagNvHMWQM6/iwITi0mxdXFDUGeciwm/Hkj
+ N+ZHqFK8r88Sz1FbuWDvmBl1RheyYeWfyi4xJAk/+NdzYo1l98QCj3O1QlxwbNMOyIaWrAZ
+ JY9FKiwzHH4uxDHsjk8MeGTCD9w2ZBRdw4yvfIve0AWPUU1zg2JzKrMenJZQm57qNiGqkcW
+ JE3w9q4aq+BawvyvPFb8Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:dDL08zwmZS8=;Gdsc8FN+eZUXeV94L/ezC9A6wkM
+ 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
+ 9tQi6br1vSmo=
+Content-Transfer-Encoding: quoted-printable
 
-Similarly to the GPGME library, verify-commit sets signal(SIGPIPE,
-SIG_IGN) for the entire process to avoid dying when writing commit
-payloads to gpg --verify.  Because this bypasses sigchain, the ignored
-disposition bleeds into the rest of the process (breaking the usual
-Unix exit-when-no-one-is-listening behavior) and into child processes
-such as gpg.program.
-
-Meanwhile, since d281b45d754 (builtin/verify-tag.c: ignore SIGPIPE in
-gpg-interface, 2016-04-05), gpg-interface.c already does its own
-SIGPIPE ignoring surrounding pipe_command() calls. The only exception
-is the ssh-keygen -Y check-novalidate call in
-verify_ssh_signed_buffer().
-
-Wrap that check-novalidate pipe_command() call with
-sigchain_push_ignore(SIGPIPE) / sigchain_pop_ignore(SIGPIPE) to match
-its neighbors, and remove the global signal(SIGPIPE, SIG_IGN) - this
-way, child processes do not have to be affected by git's SIGPIPE
-handling preferences.
-
-Signed-off-by: Jonathan Nieder <jrnieder@gmail.com>
----
-That's the end of the series.  Thanks for reading.
-
- builtin/verify-commit.c  |  3 ---
- gpg-interface.c          |  2 ++
- t/t7510-signed-commit.sh | 37 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 39 insertions(+), 3 deletions(-)
-
-diff --git a/builtin/verify-commit.c b/builtin/verify-commit.c
-index 62398acd721..f3aabf9f32a 100644
---- a/builtin/verify-commit.c
-+++ b/builtin/verify-commit.c
-@@ -74,9 +74,6 @@ int cmd_verify_commit(int argc,
- 	if (verbose)
- 		flags |= GPG_VERIFY_VERBOSE;
- 
--	/* sometimes the program was terminated because this signal
--	 * was received in the process of writing the gpg input: */
--	signal(SIGPIPE, SIG_IGN);
- 	while (i < argc)
- 		if (verify_commit(repo, argv[i++], flags))
- 			had_error = 1;
-diff --git a/gpg-interface.c b/gpg-interface.c
-index 8b3967e9c70..2e6c0a49879 100644
---- a/gpg-interface.c
-+++ b/gpg-interface.c
-@@ -525,8 +525,10 @@ static int verify_ssh_signed_buffer(struct signature_check *sigc,
- 			     "-s", buffer_file->filename.buf,
- 			     verify_time.buf,
- 			     NULL);
-+		sigchain_push_ignore(SIGPIPE);
- 		pipe_command(&ssh_keygen, sigc->payload, sigc->payload_len,
- 				   &ssh_keygen_out, 0, &ssh_keygen_err, 0);
-+		sigchain_pop_ignore(SIGPIPE);
- 
- 		/*
- 		 * Fail on unknown keys
-diff --git a/t/t7510-signed-commit.sh b/t/t7510-signed-commit.sh
-index 0c9a26d1d32..acf7cc9b264 100755
---- a/t/t7510-signed-commit.sh
-+++ b/t/t7510-signed-commit.sh
-@@ -472,4 +472,41 @@ test_expect_success GPG 'commit verifies with non-UTF-8 commit message' '
- 	test_line_count = 1 lines
- '
- 
-+test_expect_success PERL,!MINGW \
-+		'verify-commit invokes gpg.program with default SIGPIPE' '
-+	test_when_finished "rm -f sigpipe-gpg sigpipe-gpg.out" &&
-+	write_script sigpipe-gpg <<-\EOF &&
-+	while
-+		case "$1" in
-+		--status-fd=*|--keyid-format=*) ;;
-+		*) break ;;
-+		esac
-+	do
-+		shift
-+	done
-+	case "$1" in
-+	-bsau)
-+		cat >/dev/null
-+		echo "[GNUPG:] SIG_CREATED " >&2
-+		echo "-----BEGIN PGP MESSAGE-----"
-+		echo "fake"
-+		echo "-----END PGP MESSAGE-----"
-+		;;
-+	--verify)
-+		perl -e "
-+			print qq(SIGPIPE=) .
-+				(\$SIG{PIPE} || qq(DEFAULT)) .
-+				qq(\n)
-+		" >sigpipe-gpg.out
-+		printf "\n[GNUPG:] GOODSIG 0000000000000000 Test\n"
-+		exit 0
-+		;;
-+	esac
-+	EOF
-+	test_config gpg.program "$(pwd)/sigpipe-gpg" &&
-+	git commit -S --allow-empty -m verify-sigpipe &&
-+	git verify-commit HEAD &&
-+	test_grep "^SIGPIPE=DEFAULT$" sigpipe-gpg.out
-+'
-+
- test_done
--- 
-2.98.0.rc2.309.g53c45e8dc2
-
+On Fri, Jan 01, 2027 at 11:55:20PM +0100, Jonathan Nieder wrote:
+>Anyway, I've found this conversation (and especially [1]) very
+>helpful: how about this?
+>
+https://lore.kernel.org/git/auRZNlHezwALJOD5@ugly.lan/T/#u also seems=20
+pertinent.
