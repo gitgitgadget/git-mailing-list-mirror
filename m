@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798394;
-	b=MCUgYyWl627qrQjC5l7q2IUXdOr33LaPPEdoItoseY48aGs6IxMwXbzUww4KUmQGL/mp
-	 VoLeAT8G58bCuk6WM5Zh8WicEIDEAa7j/GAjyw+GPwWKGHfRaPIC47Kj/z6pl4ZVLDyTY
-	 b+NCfQLRDDQgZ407qCaMF+wcfqmas4aw3tN7tTs0PhQ3jgTXTDyHToUMoj9BcgaEUkfOL
-	 43Hu7LNXHl8nQ8070MwjwLRHwKjqPLrlDgGLJ0ThnnBrq1J7Ar/VZSvPzYpi6st0MeXnm
-	 X/s+fgvpbIBtIg30c2jG0/K4aIXcOr+wJMul3yrXm4UvzY0nV8Mpmn3qWjd3J8fQLmA==
+	t=1798798401;
+	b=Vrorw+EWHtqPQhg0NwSZxWkZKUr51WCdsTLdxr0kou0Awbdtw9GVeFh5942yvn+cFUJC
+	 yf13/ldaCLFk7cWbY0GWDEkRhcig0mVyA4W5FmwBdWt6pz1XMwibJRMnWTnMAh3cXiFUm
+	 tFm+ZWYVt2Kl2U8wrH1NsdVGOd5OvbJ2MoLPtcIzC8iP6yKBJ95Y8iZlhcbFnE3asfx/O
+	 /SGVsn9xatG6KL9AXqyVuL6QYodzlh/nAb59hPCuAzR3HDtxYgO+D3CXZj8Oc5CsjVOOC
+	 FXCZ1ttacPQ3lq5xvRQvXFPzj3fdaVZk/0j2wqhUq5CDsN0y3lt6Ndt7sALU6PyB55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LwdrXRO37ALI/hX3l1B+VvCmvI8v+yw3GVrzxmN2OZo=;
-	b=w6rchC3xy+USr5oVn/YrLnxStBTHmZ+GZCgcoCMsR6FSknRxMrg2rUl2I3ki6Uw4hEmz
-	 nHxJRvf0gi8zpAiXgQ8+7LWlwm5P2sDe/frAtIM6saouq5HjazUZLWJBmsMijtBXbCIHR
-	 clC/NsSrluN5wnvyAm+bdopQdC7DMy5jjmE7E6SubZxa4DWYNQk5pH42xpz/h5r3bRee7
-	 hpfbwxAsNp/65lc/vzbKsoqo4dTU3Y/VdHl38RjTAWnfY2WMCAdPTnPR5Sl2NHrjICXa2
-	 zq8Fl2STcv4HOzoMEjkBVKbhq1yTMHvCfQjMNWnqlTHKwKnlZpZdG9Mfq7LbJJzyx0A==
+	bh=zCGgUVjxmSOrm1XfvhPbKNGGqRbak+u2mnKptoQxy9g=;
+	b=B/rYzym9pBf03SyO3DhwC1Awu4jUMtKw6K7XuCxSFvRHaa20ELJUkIqXT6vFO+y9KzOW
+	 i+VKuckyhb+FUWNIQEXKwT0/s6ah8taGvmV2fdNpYxMCPTIYhLdkgCKCKdrWGGQrBC9+K
+	 LVtQnoRABUA1vFH8WnXT4DjIzG9YYIWHdRpfJ/NJXHxryRnpDIRYRMnB69qfMhkskuvS6
+	 zPQs6SvxDOT8NGG1j7aGEHADaNnU3Y8JJg5Chi500RZtqPTyKx/NkWKNktKWB7ra+DiuF
+	 znQ4jqlIKeURvlzkWPvQtDeT6hB1FWRZP6UYO5FZGeqHZH9r0nBmKW07G8Lvp6cBs+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqozDsGE;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPrWAhF;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9803A606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 10:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9803A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61851606A31F
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 10:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61851606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqozDsGE
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso4657853f8f.3
-        for <git@vger.kernel.org>; Fri, 01 Jan 2027 02:13:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPrWAhF
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efce28383aso5320456f8f.1
+        for <git@vger.kernel.org>; Fri, 01 Jan 2027 02:13:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798798392; x=1799403192; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798798400; x=1799403200; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LwdrXRO37ALI/hX3l1B+VvCmvI8v+yw3GVrzxmN2OZo=;
-        b=VqozDsGEHK1ctUvJxKqw7NpvQ7s9RkEV+WWTr0DwnifIk/j6xsSwyYge1jwiqXyWKR
-         xFCNOQsui+D1nak3iKsIcX3NxEqg4EHblsCMjba/9g8gWIepxFRnl3YUSrkXxQh8XB06
-         fgkJARdzDppybSHQOz7t1+xv78ITMoauV5fhgoO6GzM0qUeMIVAtyc0G07jGvh7uDuim
-         5hE5Itg4YbZgXnjNC7VoUo0MSJsrVV/V7epiIJUdSX3g5C7dVOjM+6Efkr404/9BokTO
-         UdhlN6qCkK6RcdeD5Mtq9f8qaMuztWWl/lKIwzlGcQOWcqWr+aeabmzYX911/RR326vg
-         9g6g==
+        bh=zCGgUVjxmSOrm1XfvhPbKNGGqRbak+u2mnKptoQxy9g=;
+        b=gfPrWAhFEN8G+qVRfSVcpC7JaRQdw9QcLn7RQ4NGlahnLhIfLMVe7IbWxV2ZBolqIw
+         ZgXJO+zWn2ea8yZYOJTFdm9IYbMB+ECp0DuAWa7AgD3jTfaMeyGEUtlraiypdQRt71lU
+         NnyNGjdISh+xN7bGa9TamZZcVv/ErL8Ghnz77lqx9qYq0M6RbPA8rHhg/iBWEDevJrRs
+         9yP9geP8P3hb0LNggWXuhzodsQbr8TEe8kF5nfbMskHlFG59S80iMC/3GxENuuB4a8s3
+         LDDmmZ3BhgffYZJVL65ykMvcjO0pdmLImULvzLlk8xoFN/t823fF3K5YX1JghEREk5IT
+         uLhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798798392; x=1799403192;
+        d=1e100.net; s=20260707; t=1798798400; x=1799403200;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LwdrXRO37ALI/hX3l1B+VvCmvI8v+yw3GVrzxmN2OZo=;
-        b=ijihpQmJAAzj9yeCyRvUYu8xvYKkkRVIW3KyzxcC19Mn9IF2X7oacEXlbM0+V0D3dZ
-         czL7LiQxQxtzQpFkv2FdB0jAQPqVbrzvD+tSivNMCvqcK/1B4myHL2QRUoUn/ZDkmNUx
-         jXQlmcjBSgENPqYaPPsoo/MDlk8DKU9ukG4/PXQPNZJHJXSzQMax1/s6r5e28UzW3y13
-         zVSxB5LdoBFg3L8728E67OLdNGeyzg5rNRzj1qHTkF6Tq+qcJWSOO6wdlf4E4VFNxUOC
-         PrrIKABo4j/B7ju15xM9BeF1HhoaBjPqCOHGOsXeu6AjBFO1gcQvlex6yvGsqMks5fdd
-         eGaQ==
-X-Gm-Message-State: AB4q+uH9rV40hWenDCvG7jaPAbalPkGOi9ht/C7s1wXeU//gIWBuWXjI
-	Ggt/glkDYX6s5oA+kCMbjDcXhTEfDO+dTh/R2mzkWz9MFME05995lg/UVI1wlvJtVWE=
-X-Gm-Gg: AZFdTZdYHtebjCJx/ItVYrOmPLGHhmxBOfTptPF4bVjXM+N3zky5irXIC3AvKruTPkA
-	Poc/AHXrR/AnA5C+tJi/Mp9NphX3XypjkLkYTNkvdpO8hTAdEW4f31HghHkyPUNUPJftYJxm9hG
-	aUyVV40jgCCmmtQzBerfooEGj76VAU4yS+6kRL44YVW9lyhZ/HLOsgPqE3p+TaIHIiII4c1JvL2
-	MRhMbz2+OSBrmVPUTTShaziL9hI+4mPyaFdZIPMcAv0FlwFw7+3tP7FJZdNT1LYObYMX9Zehjyi
-	QZFrYK9l2xk9rFhUigM016X/5Vj8u0ttlOo352XuWQaJLEAZaR+s4bc0XCIlxDqXxX0Ke9XWmW/
-	Dj3gGWNXKjTAHapO5aComighPAYt4Djkj7y/rRZrS6qOM1M9pZXL+Gp36iwV1faAteu4lxrME8a
-	FJn0/o2cP60kyit64RrXwEIUzoSFcLIhFggGxkoeO8evEGM8kn9BYxUiYaVHGhM6soVMHGzcQEI
-	FkN7sklmF/KVEd7o39L8zhQVlkibKk3E6n42tmyMFNfQPVSnWzl8FzlmjBAyQbQRCYe7leAE/L0
-	aAAwTTSjSBFQe5cFekm0qW54lTfkg/fhO2BHmSmU+rK+E397pLdspOUwK17ojPiL/E9EaQHRpko
-	PoAo6UhAoj/zSaCwQMAKE49XPkoPfHur/F2kY2v10qyA=
-X-Received: by 2002:a5d:5848:0:b0:4f1:8a0d:7b4e with SMTP id ffacd0b85a97d-4f18a0d7ebamr1592917f8f.20.1798798391682;
-        Fri, 01 Jan 2027 02:13:11 -0800 (PST)
+        bh=zCGgUVjxmSOrm1XfvhPbKNGGqRbak+u2mnKptoQxy9g=;
+        b=XRz2og+ivw4aY+Yd6/dzHjEgXm/rk3s997Ottc6D8U8uSf9c+iq1aXD7WIUeVCMHz4
+         rXDGXL2YVnb2BCExZqyXvhnTnVjcZGQkDe1W4w1rEh0H/qDj3Q7Jb7KatuU13rRs7VxV
+         55rwAj+NJ/A+UGbvITCiiiLfUVQxzqwLUJpCGR6yBkAbaFUUo8xufJLkOHYL/Go7VVb+
+         M5RlleUwIfjOh13uwkidIKPAfoupufDq5SthEgqgTp/X1RZnQKTSg0Q4ilmaonPrVU4K
+         OPjzEjC7XnNus3yWSsthRhuSpRekOHgIFOFyBwKWJJ7WiPoGLeX/m9QE8jkukLjFd+gO
+         k6mg==
+X-Gm-Message-State: AB4q+uFzt5yqhLIt8Low0izqoxaevZoqZZI0JNbp7D58Yyr+wrqwUjRr
+	UIWzuvOtDGJmJj7J5e0WsSSxTEgXgukjhn9ksfjEEZpfUr5+OZMYYl+Z2jFIaq6rcWc=
+X-Gm-Gg: AZFdTZe9lYfMpUUa9W1u4/fTO/zSTCpm0SSZzH/NwrnVOC9kOlkoofrmnSdI65b/mJY
+	T9spIlim9JlUtdOBIsCaDexfr4dKQOn3UFWrxGvrZv6X61NvcFLfrC8vFvFRtQQt9el/BAZs6uB
+	ZZOwM3gfKnUpIf2XsG83m7/YeifWKmHnbxC1iq6Z18xpr1g4aKLJSMv7zgSBq7y4CgNEfmggr1P
+	anX7hisZPCPDmv4vkaApiFKzxanygntxodxcStfLeRAwP2MlheTYzFkTvBvD1M4K9iuOi7Ch8+C
+	HDOvjiX0eeN33AS6z+oUbHhvRSg1cpQnX2alKQA6xNo9d6v3yOSQgjf6+PbCvxRIPvifWLVpQvP
+	PeaELL0Cl9qfrYsyauSCCmgamZUrF7GxpR5nAOqeoMXfof195wd3AUj78Wryitng9rlo5nsB5o4
+	5h+DKKDkbNySjAgpvO6jZDTmXOlGE+xvfRSlPWrBQX5JPI1mz1Pvci0E849clmf5i798/SWtiNM
+	fDAQH23LKxaAjXBYB620+p/Hw+kvBQ1Elj0rrPGEX63z51R0Wpn7hPIFY2nTgyGINCsxnjgIRdY
+	EAV2zO+Q/NZcHrG/Za+khbJO476aC4+HVE1p82ztB20t+GMvCqCyds6rveZlvZmbWfuMgyWshmy
+	MPRzh/NvXebM8fSgTiqBlzTEDyQVLfCZB5stqxvBd8Bo=
+X-Received: by 2002:a05:600c:4e43:b0:4bf:4e0a:b563 with SMTP id 5b1f17b1804b1-4bf4e0ab737mr14895755e9.23.1798798399681;
+        Fri, 01 Jan 2027 02:13:19 -0800 (PST)
 Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm29118271f8f.22.2027.01.01.02.13.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm29118271f8f.22.2027.01.01.02.13.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:13:10 -0800 (PST)
+        Fri, 01 Jan 2027 02:13:19 -0800 (PST)
 From: Andy Koppe <andy.koppe@gmail.com>
 To: git@vger.kernel.org
 Cc: Julia Evans <julia@jvns.ca>,
 	=?UTF-8?q?Jean-No=C3=ABl=20Avila?= <jn.avila@free.fr>
-Subject: [PATCH 1/2] doc: explain default upstream for new branches
-Date: Fri,  1 Jan 2027 10:12:54 +0000
-Message-ID: <c507f0ad79dabc9fd02130dde8a8b765b86c3ed6.1798797975.git.andy.koppe@gmail.com>
+Subject: [PATCH 2/2] doc: don't claim that guessing implies --track
+Date: Fri,  1 Jan 2027 10:12:55 +0000
+Message-ID: <04ba3a2e19bb1993b879ae80ff66eb4699fff7b1.1798797975.git.andy.koppe@gmail.com>
 X-Mailer: git-send-email 2.98.GIT
 In-Reply-To: <cover.1798797975.git.andy.koppe@gmail.com>
 References: <cover.1798797975.git.andy.koppe@gmail.com>
@@ -99,93 +99,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Creating a branch from a remote-tracking branch makes that the upstream
-of the new branch by default. The documentation of "git branch" explains
-this, but "switch -c" does not mention it, "checkout -b" only says that
---track and --no-track can be used to set the upstream, and "worktree
-add" only mentions the default under --track. It is also missing from
-the examples of automatic upstream setup in the "UPSTREAM BRANCHES"
-section shared by the fetch, pull and push pages.
+The documentation of "checkout", "switch" and "worktree add" says that
+guessing a branch from a remote-tracking branch of the same name is
+equivalent to creating it with --track. However, --track would override
+branch.autoSetupMerge, whereas guessing respects it.
 
-Explain the default and how to change it for all three commands,
-pointing to that section for how upstreams are used, and add the missing
-example.
+Guessing has worked like that since it was introduced in 70c9ac2f19
+(DWIM "git checkout frotz" to "git checkout -b frotz origin/frotz",
+2009-10-18), so correct the documentation rather than the code, by
+dropping --track. The upstream is still set by default, as for any
+branch created from a remote-tracking branch.
 
 Signed-off-by: Andy Koppe <andy.koppe@gmail.com>
 ---
- Documentation/git-checkout.adoc | 8 ++++++--
- Documentation/git-switch.adoc   | 6 ++++++
- Documentation/git-worktree.adoc | 6 ++++++
- Documentation/urls-remotes.adoc | 3 +++
- 4 files changed, 21 insertions(+), 2 deletions(-)
+ Documentation/git-checkout.adoc | 4 ++--
+ Documentation/git-switch.adoc   | 2 +-
+ Documentation/git-worktree.adoc | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/git-checkout.adoc b/Documentation/git-checkout.adoc
-index 2aefea0228..66dd2653cc 100644
+index 66dd2653cc..66f330d34f 100644
 --- a/Documentation/git-checkout.adoc
 +++ b/Documentation/git-checkout.adoc
-@@ -52,8 +52,12 @@ to print out the tracking information for the current branch.
- 
- 	Create a new branch named _<new-branch>_, start it at _<start-point>_
- 	(defaults to the current commit), and check out the new branch.
--	You can use the `--track` or `--no-track` options to set the branch's
--	upstream tracking information.
-++
-+If _<start-point>_ is a remote-tracking branch, it also becomes the
-+upstream of the new branch by default. This can be changed with
-+`--track`, `--no-track` or the `branch.autoSetupMerge` configuration
-+variable. See the "UPSTREAM BRANCHES" section in linkgit:git-pull[1]
-+for how upstreams are used.
+@@ -42,7 +42,7 @@ exactly one remote (call it _<remote>_) with a matching name and
+ `--no-guess` is not specified, treat as equivalent to
  +
- This will fail if there's an error checking out _<new-branch>_, for
- example if checking out the `<start-point>` commit would overwrite your
+ ------------
+-$ git checkout -b <branch> --track <remote>/<branch>
++$ git checkout -b <branch> <remote>/<branch>
+ ------------
+ +
+ Running `git checkout` without specifying a branch has no effect except
+@@ -189,7 +189,7 @@ explicitly give a name with `-b` in such a case.
+ 	matching name, treat as equivalent to
+ +
+ ------------
+-$ git checkout -b <branch> --track <remote>/<branch>
++$ git checkout -b <branch> <remote>/<branch>
+ ------------
+ +
+ If the branch exists in multiple remotes and one of them is named by
 diff --git a/Documentation/git-switch.adoc b/Documentation/git-switch.adoc
-index d6c4f229a5..a0eee2ee59 100644
+index a0eee2ee59..d3e9ee8946 100644
 --- a/Documentation/git-switch.adoc
 +++ b/Documentation/git-switch.adoc
-@@ -69,6 +69,12 @@ that is to say, the branch is not reset/created unless `git switch` is
- successful (e.g., when the branch is in use in another worktree, not
- just the current branch stays the same, but the branch is not reset to
- the start-point, either).
-++
-+If _<start-point>_ is a remote-tracking branch, it also becomes the
-+upstream of the new branch by default. This can be changed with
-+`--track`, `--no-track` or the `branch.autoSetupMerge` configuration
-+variable. See the "UPSTREAM BRANCHES" section in linkgit:git-pull[1]
-+for how upstreams are used.
- 
- `-C <new-branch>`::
- `--force-create <new-branch>`::
+@@ -100,7 +100,7 @@ $ git switch _<new-branch>_
+ 	matching name, treat as equivalent to
+ +
+ ------------
+-$ git switch -c <branch> --track <remote>/<branch>
++$ git switch -c <branch> <remote>/<branch>
+ ------------
+ +
+ If the branch exists in multiple remotes and one of them is named by
 diff --git a/Documentation/git-worktree.adoc b/Documentation/git-worktree.adoc
-index 2c9b37de9f..36c93f388a 100644
+index 36c93f388a..b0a0115094 100644
 --- a/Documentation/git-worktree.adoc
 +++ b/Documentation/git-worktree.adoc
-@@ -207,6 +207,12 @@ To remove a locked worktree, specify `--force` twice.
- 	By default, `-b` refuses to create a new branch if it already
- 	exists. `-B` overrides this safeguard, resetting _<new-branch>_ to
- 	_<commit-ish>_.
-++
-+If _<commit-ish>_ is a remote-tracking branch, it also becomes the
-+upstream of the new branch by default. This can be changed with
-+`--track`, `--no-track` or the `branch.autoSetupMerge` configuration
-+variable. See the "UPSTREAM BRANCHES" section in linkgit:git-pull[1]
-+for how upstreams are used.
- 
- `-d`::
- `--detach`::
-diff --git a/Documentation/urls-remotes.adoc b/Documentation/urls-remotes.adoc
-index 6878bbe093..311091221d 100644
---- a/Documentation/urls-remotes.adoc
-+++ b/Documentation/urls-remotes.adoc
-@@ -129,6 +129,9 @@ but Git will often automatically set the upstream for you, for example:
- * If you have the `push.autoSetupRemote` configuration option set,
-   `git push` will automatically set the upstream the first time you push
-   a branch.
-+* Creating a branch from a remote-tracking branch, for example with
-+  `git switch -c topic origin/main`, will automatically set the upstream
-+  to the remote branch.
- * Checking out a remote-tracking branch with `git checkout <branch>`
-   will automatically create a local branch with that name and set
-   the upstream to the remote branch.
+@@ -76,7 +76,7 @@ exist a tracking branch in exactly one remote (call it _<remote>_)
+ with a matching name, treat as equivalent to:
+ +
+ ------------
+-$ git worktree add --track -b <branch> <path> <remote>/<branch>
++$ git worktree add -b <branch> <path> <remote>/<branch>
+ ------------
+ +
+ If the branch exists in multiple remotes and one of them is named by
 -- 
 2.98.GIT
 
