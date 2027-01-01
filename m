@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828838;
-	b=h5eqK6NfX5GjzMAZYgxfuWFiPFjsr8pOjAZzAEFKz7zrJTDsr+3ZWCT37PMaYrAUK5ZY
-	 OjzzWxh5kvtrFrMY1x4MizzcGDGGq9/oJ/PSzTThpTC7zQ+i6I/TjQa/R3cUhJIuO+6ty
-	 vVfEFtk3Ctiy3qiCAyyzCQWROwpFThmm6KzPyYE0YJD9UxSEh7N7BlRzgIGoEy2yI5oVH
-	 sDgpcSCV+G+6SxeojnI8YySFSWTlRtPQj+LMQyU3yM7buNuDz4fELs7juHC4dpPM5E6Rs
-	 vAs/S50f4KtGDZKXX3Dj6WE1M1T4IBhacbKAANVtgByv5Gzdk/2qt4BiPgHodPElMOw==
+	t=1798829792;
+	b=tPVA/VpgqXQURvYPz8JOLwJFYmRc9+NCGqhPieBAW/ukwNgtbBhxaMx96Hzo1WJZheSU
+	 3PtsNjBKgKoZDUaA87ydIXTDp61/UV3Jx2mmKU4iaYm9AoLVdfvAR+GtKKnbca7Bi4yH5
+	 OnBD2bz2JjE1CocyJZbTBaNyhP1Uq1T392xWwaz7DJgMFOUkfj5RoowV8n2bPVI6eH6vy
+	 miZ3Bsq4gRbJ8x3ffIaBijzsw+SpkW7MVEmAdBhNkSrID/rXQxDXctQfZeR6H/fmB22Qb
+	 GjKh+c4gb+ghCcGJMFdD+SEoH+l3tYCPfwjlw1L+28tA6CGIzcYeK1zJlgngBgV0tMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer;
-	bh=FlpTN13iBvV+pj2P0ct2hXDhTkmx4p4Eij4jr+pyKwU=;
-	b=Hy5Ct0aZcXOp/T6vo6L7s6uVUKQM0wUOSnii3b29MNHaFbeAKYEBuAodIx9W9unz30Nx
-	 yTUfjj+XSAlyamRFJg6TJKOOZQcLzaNfiia6TP5eUInZD+Hr9OUOmEhngrg+BqyuAQSy7
-	 uBYXFqWHQq9f6JDGdn8oI8YEw++VIEezRBxt98V2/2ODv/e3prVDA8WoHeNgKXEsgk0e8
-	 7lgruLAa50OiEAb8k2sbQ8hE2yJexCC98eO4Yq30keH+ILMVPTFV+LYkOWZ6U+JyXmoDN
-	 XeGr0YaTmusMyJm5Mw5WGVhMREqd+XXfx/YBgSRYYTDTbFPMlaeAECDZjvrFxJN3O2A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 X-Unsent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fbdLpYj3XSbIQwWTpC6TBBlQQHz4L2JGw3ho12jGmBA=;
+	b=Zvx64+Plko9vzhMfleVAFv4vGYf7CeWlkxPCof5syJrXrT67sZIGeHzvwv2PHZ8bSf89
+	 lWgf6ZKoDjrzX9hDKh2Pl9cvIhglhcvClyyGbGrlLVtyhK+vE+HqjK/zPq1vaUeMsvuXG
+	 RnHODHQI32Ok+R/nB1LaUUxSzERWD3I7q39brrvvRhhV1M8P/297nSd3BTcso/Z/XduoO
+	 uaIX8INxObWjmjmMconWn7df1PusrvJ+kuLGr0uWJtxapYK80aVzVbhjjci1+0iwpYHlL
+	 lBiA2dh64enEeXMbMRZXf8EUPlrH+yf7xkPiViMPG2j1aQfxMkczy0PrqftrqB3TRig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdRfVch7;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSkw+pc4;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EDE606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8EDE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85244606A31F
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85244606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdRfVch7
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6825419e42fso3923524d50.0
-        for <git@vger.kernel.org>; Fri, 01 Jan 2027 10:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSkw+pc4
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f16819c856so3603443f8f.1
+        for <git@vger.kernel.org>; Fri, 01 Jan 2027 10:56:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798828837; x=1799433637; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FlpTN13iBvV+pj2P0ct2hXDhTkmx4p4Eij4jr+pyKwU=;
-        b=jdRfVch70b+oGRiqA1ikjodEVA2kZ6wreh0bVu6YjZTaoxlotnI+f2jDSUjpvbE/8v
-         y9KFWtTh2R9Ip03nMFmuSMTmUK7JkbInedSBBS01VQ5+lc3grJxooTr4TNwtE1nHyJtR
-         N220XmnZUrrdpffQBMzEpcOHsSgQvSLOYiLL9I11YanZL4Aft85UR1OXd7voP9oWqn+u
-         nXQERWks+CJEG686G0Oq90RlUXTwaTAD1hiaQueGracAeJ14yJG9CQmz86fNAY3TW7B/
-         RZE0bfGq0H+OZCnMX35F5/ojAkhaxw5bPtsBZY6+VpZlkrUymZJYhOBz4U5EB/B0zlkN
-         FAew==
+        d=gmail.com; s=20260707; t=1798829791; x=1799434591; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fbdLpYj3XSbIQwWTpC6TBBlQQHz4L2JGw3ho12jGmBA=;
+        b=cSkw+pc4ScordmXQ/03txzbAKQ6F7twoU2eCb4yltzGY343mCW9xYPjjn3oFpaJHN6
+         AwNHkLRBj/07S7/8ZAa1ZP/2WkqKnsSONEfeCrTrIACvpOI0qxXUFSadmergCkq2SwYF
+         Vv5zNCElo+8om2gKYrUGrzvaVDSnc8qteTEmowIBeQKft+0dOH/zb6dAQxHM720izvCu
+         sYMBPfV8ry25b4eNhd2wilntTLRjSRMGO/cb17yjirXjPAZgRxfn2x9P6AyEV7od8LJQ
+         awY8BDtbBbyYkdIgXRvfmrFzT0AeI3WkKp6k7pR+2ME42GmWtnYMeTJfBVcEyY2xuksG
+         zUkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798828837; x=1799433637;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1798829791; x=1799434591;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FlpTN13iBvV+pj2P0ct2hXDhTkmx4p4Eij4jr+pyKwU=;
-        b=hfxnVd8pPatGT0ei+pes7TfOimjtWsgY64xcdIjmpnwNIvl8uUhhmbfRFq8dpz61Ei
-         KYBldqx7+bKgM9wEOqGeMQB0Eg8IW9mp+uVnR+mGwj8+mT3Nx4z1SxduADuPG1ZTyV9Y
-         UPEO0ygq0MelfKuU0ok4Xl1DeHIv4fM2Oe4z3C5k+BHK28QNmN7h9tSODe1n6wQOROD5
-         YPF2JSNA7KUlpKFHeElBcopf6fUa+GpNIFkxDxHr2vV8eO14yLDKTyi0Cijl0YDgwDvX
-         pmxCwdSU4/Y30SpYd5469/ZeOULCzPMFTmewiXDQktyiO5ygymgKf86+OmnEcNbs8OLD
-         Tw5g==
-X-Gm-Message-State: AB4q+uGGpLubbWBOupNlHdNlWXyhpHc+KZKtusgus8s6ObhCOhz1sTzD
-	8lid0FQOeTFXI/Vy5btOqpwSaYxD0DZkhl42HvLiBfpN9T8rt35oNnnJ1hhGmg==
-X-Gm-Gg: AZFdTZdwUNKP5Cf9uoGeFqcTopZbRRALu20EdKNHZLf6ll6yKZhOtEe3DhKkJxxmeZy
-	mRD7io7yho8Jg6eZ0Ol1dC2YYpechO5KDQcXx5gY/YJAKF3Hw5yv6EQidOd0jEpRQAmlt5dYzpf
-	BYff/VpVGlcdJJv7VK8+JI/YWVkqBAA6+G+yugFqSEU3JBQLF5F3WDC86oJGJjvYQNAaW0wjVrh
-	OCYac+i46B15SazyG+1Bn0T/kX7rBCkIJXj4Jm/Yy2aLc2o1YcKTMoD+a73tFBOnrV2Wk+jHbKX
-	WQlLd4RdqiKY+o4KwcLYCH+udiIiM47OErlctWe5Tl+4ToczsFUgbSQn+nraKikiJdgXgqWPN6S
-	jrbMW/yedxsO/uSo4J3mgQ1es9G59dQEame5n7yTqAyaByUgvUxNA3X83TAOrCkO+pbaS1Srgiv
-	eyyYcI89HK2L2nYwHmqAhp95v79i5hDIkeQI1PZoRJ04aIFiK+u8VVAN4vQbqzZy/tdT0Chfpbz
-	wFMZmGY/4DtxvcYxinyVHYHxVpLuLKmbn/Q2S7yCf1D0+VBH7lAxw7vht16UPwJMsgFzRdra7gk
-	DQw4+2W6sa+IUpTT/oeL0//bO7/4GISsEvCIOfbY7BgHnTAoT05IqJuCOa8yQ3vf86gLa756VNM
-	qV5aoZiCgCKJ1PffATB/rxRUcQnkR/AxSxJtjb76Fs2L7qJ3JR0U8CU8tehweCSbFyGZBaiICek
-	qfk8Sl2cSUkW+vF2YgQk7/0Q==
-X-Received: by 2002:a53:ac96:0:b0:680:c641:6219 with SMTP id 956f58d0204a3-6820eb8711emr9400282d50.61.1798828836601;
-        Fri, 01 Jan 2027 10:40:36 -0800 (PST)
-Received: from smtpclient.apple ([2605:a601:9d46:600:7d3d:2e5d:af0c:6503])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm17739914d50.13.2027.01.01.10.40.35
+        bh=fbdLpYj3XSbIQwWTpC6TBBlQQHz4L2JGw3ho12jGmBA=;
+        b=ySihJdOWsOWpSG8qjcVGXVPhbfHbbc8hIXguyeqP86ekkgrsxF2nMtG/CcU4g0qyzk
+         5Ck3LyZyNWZIKQsstjSZDRmKy8+YTOor400pifHh5cqWEzAYaracG/gawbhdnMFfnO6c
+         FZ4gaPI/RhtBt8gd4j+Zp2XE2+/BKPn+OsneVeh1f6a39U2dkTb7LyEIn0taCQ2XF0LW
+         J7pEw96r+OioYJDgjFIyHx+W4pChYJwmEUDq8GUfwNQ3UNBk0nWNyoMtADFd6Tgjyzi3
+         zjRcljtPKlvz4ACRR75BQM5cYk19WgiGrktzZZPKbDq10WqeAgcuVhzIOU6iBlsZb2wj
+         eyjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYpEV8Bjx07qr63Ngh4JAQ+XWVBRxKF01haMnvGp7QeEqp/Updz/sA5CYkv55HVAL5EPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuJYmbFE8x0567vzswNh69liquZmQpdijD1qav7YUhUC2d49hJ
+	7po7JFzu6fltzp/2mcnW2k7kSEcaBZ3z837aTuAen4AMLXxce/6Mi4zM
+X-Gm-Gg: AZFdTZc1067oB6rwn6VSYXUItj+mezqZEDB1VVkbMNe065NbrEuX0io58mDnPvBbs1o
+	ibyA84gSLdyY4+F1mJYF+9e4L14EiFRCKjgSo5bncq7HtOc1bh8g+cvZUGBo9b99dOkq+oqjeRh
+	nz1t+KRKp/NQ7qV5bet7VB320q/7A1l4w12LnBaUPA49LArwzPXJOvEGuR98yqr+RoGMnMgGLkB
+	uA+QCQTYPhapwzoIhqh0yTuV6w3bVM8hrJxcbEMk9X/CUAQkTiQJ/Z+ZA7MBIGEyOMtUoUpQFrY
+	rbC5zPYaJ20BQIgB7t6JbonZNITBfpoGoTRC365zmYiIHk5OX0r1foHfeKabVX5GfKEmgVV2fKm
+	ttd/vI1SdE6Uhj1Ba3jNh554ayoxYWziIWLpIpqE2vkxTcAoxLp7xVd+J8nt3KdbguoGtz9YtSc
+	XB4LLdr+dAq70qUUJBy+V3UnACkwT1sBmCkTIgWmQ5K4toc+ZrWqoApCoNsJkTyX4u+D4mWPfgy
+	Ee8LS8R30No9fDK+2L3PmVkrJmohARaxNJOa0fAmND/SkXVXQxEKGuUwMnAGe7xdyA8NeyDTWCx
+	C29JXyZhQ/E3MmVwP383Vji6ofwmNfEVBlVsV+tGwpeCFelCoV23YLfzwVDk6fuDNdsNQr1zJwz
+	K4MLbrlrechniauubMFoAOShcKzpHRM3X8nEWdnh6RJM=
+X-Received: by 2002:a05:6000:2109:b0:4f1:490f:d653 with SMTP id ffacd0b85a97d-4f1490fd7a1mr38511491f8f.12.1798829790789;
+        Fri, 01 Jan 2027 10:56:30 -0800 (PST)
+Received: from u.ad.analog.com (sgyl-40-b2-v4wan-169439-cust3365.vm6.cable.virginm.net. [92.234.157.38])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm54917802f8f.2.2027.01.01.10.56.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:40:36 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Ben Knoble <ben.knoble@gmail.com>
+        Fri, 01 Jan 2027 10:56:30 -0800 (PST)
+From: Andy Koppe <andy.koppe@gmail.com>
+To: Balu via GitGitGadget <gitgitgadget@gmail.com>,
+	git@vger.kernel.org
+Cc: Balu Kodeboyina <kbalaanajaneyashivakumar@gmail.com>,
+	Balu <balu.kodeboyina@gmail.com>
+Subject: Re: [PATCH] branch: allow renaming a misnamed branch with -m
+Date: Fri,  1 Jan 2027 18:56:19 +0000
+Message-ID: <20270101185619.1537094-1-andy.koppe@gmail.com>
+X-Mailer: git-send-email 2.98.GIT
+In-Reply-To: <pull.2404.git.1798813577728.gitgitgadget@gmail.com>
+References: <pull.2404.git.1798813577728.gitgitgadget@gmail.com>
+X-Unsent: 1
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -91,67 +100,41 @@ List-Subscribe: <mailto:git+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH] doc: git-pull: remove reference to pull.squash
-Date: Fri, 1 Jan 2027 13:40:25 -0500
-Message-Id: <1C81D348-6613-499F-B49E-2A974DD7253F@gmail.com>
-References: <pull.2406.git.1798820221444.gitgitgadget@gmail.com>
-Cc: git@vger.kernel.org, Ivan Baluta <ivanbaluta.dev@gmail.com>,
- Julia Evans <julia@jvns.ca>
-In-Reply-To: <pull.2406.git.1798820221444.gitgitgadget@gmail.com>
-To: Ivan Baluta via GitGitGadget <gitgitgadget@gmail.com>
-X-Mailer: iPhone Mail (23H131)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Balu Kodeboyina wrote:
+> `copy_or_rename_branch()` already has a `recovery` path intended to
+> allow renaming a misnamed branch away, which works for names like
+> `HEAD` or `-dash` that fail branch-name checks but still pass
+> `check_refname_format()`. However, branches whose names fail
+> `check_refname_format()` itself (such as `broken...ref`) still fail:
 
-> Le 1 janv. 2027 =C3=A0 11:17, Ivan Baluta via GitGitGadget <gitgitgadget@g=
-mail.com> a =C3=A9crit :
->=20
-> =EF=BB=BFFrom: Ivan Baluta <ivanbaluta.dev@gmail.com>
->=20
-> The documentation lists 'pull.squash' alongside 'pull.rebase' and
-> 'pull.ff', but 'git pull' does not read 'pull.squash'. With
-> 'pull.squash=3Dtrue', a pull can still fast-forward the current branch,
-> whereas 'git pull --squash' leaves HEAD unchanged.
+"git branch" has rejected names like "broken...ref" since 03feddd6e
+(git-check-ref-format: reject funny ref names., 2005-10-13), and
+"git update-ref" since a2f9fe92e (lock_any_ref_for_update(): do not
+accept malformatted refs., 2007-01-29). "git branch -D" can already
+remove such refs.
 
-A quick =E2=80=9Cgit log -G pull.squash=E2=80=9D only found 59b28f928b (doc:=
- git-pull:=20
-clarify options for integrating remote branch, 2025-10-15), adding
-Julia on CC.
+Is there a practical scenario where renaming a badly named branch
+matters? If so, it would be good to have it in the commit message.
 
-I suspect this was an unintentional addition :)
+If renaming such bad branches is worth supporting, "git refs rename"
+should also support it for other refs.
 
-> Remove 'pull.squash' from the list of configuration variables.
->=20
-> Signed-off-by: Ivan Baluta <ivanbaluta.dev@gmail.com>
-> ---
->    doc: git-pull: remove reference to pull.squash
->=20
-> Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2406%2Fi=
-vanbaluta%2Fdoc-pull-squash-v1
-> Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2406/ivanba=
-luta/doc-pull-squash-v1
-> Pull-Request: https://github.com/gitgitgadget/git/pull/2406
->=20
-> Documentation/git-pull.adoc | 3 +--
-> 1 file changed, 1 insertion(+), 2 deletions(-)
->=20
-> diff --git a/Documentation/git-pull.adoc b/Documentation/git-pull.adoc
-> index 88f4fd3926..c40e38cf33 100644
-> --- a/Documentation/git-pull.adoc
-> +++ b/Documentation/git-pull.adoc
-> @@ -33,8 +33,7 @@ There are 4 main options for integrating the remote bran=
-ch:
-> 3. `git pull --no-rebase` runs `git merge`.
-> 4. `git pull --squash` runs `git merge --squash`
->=20
-> -You can also set the configuration options `pull.rebase`, `pull.squash`,
-> -or `pull.ff` with your preferred behaviour.
-> +You can configure the default behavior with `pull.rebase` and `pull.ff`.
->=20
-> If there's a merge conflict during the merge or rebase that you don't
-> want to handle, you can safely abort it with `git merge --abort` or
->=20
-> base-commit: 03b41523c576f26ad34085378717a0c1b287470f
-> --
-> gitgitgadget
->=20
+The only current way I've found to create a badly named ref is
+"git symbolic-ref", which checks the name of the target but not that of
+the symref itself. Even worse, it doesn't then allow deleting it:
+
+  $ git symbolic-ref refs/heads/broken...ref refs/heads/main
+  $ git symbolic-ref -d refs/heads/broken...ref
+  fatal: No such ref: refs/heads/broken...ref
+
+This patch wouldn't help with that, because "git branch -m" deliberately
+refuses to rename symbolic refs, per fa58186c9 (git branch -m: forbid
+renaming of a symref, 2008-10-29). So rejecting bad names in "git
+symbolic-ref", but allowing them with -d, might be a more useful fix.
+
+Regards,
+Andy
