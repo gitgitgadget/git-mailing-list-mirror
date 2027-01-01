@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798826886;
-	b=QKi5eRi/vaqaB9+abnqgDuQ32uis1t/srQ3eoHnU2abt27+NBjb03aA2QScKpoDrEKSJ
-	 Tsdoj90cFiljLM4Jl2fGkRR7CPrQGSOfITRogjRAa7kg/ohC5LNmeZV6ZNbR2QXC0yQBq
-	 JsomEhdTOgOsbbOgnNFXca+mRVZLQAmqhW9pWRRBQbZ/nHilXkyLNkcWhYL3/I9GhxhxD
-	 yCzzB+MK25YgbedSjSX3SmVe0K/1poiP+5w+2djCLC1hpr+vf5A5wHykDdomKOR72Zz2n
-	 QGbmi0qKqK+ztSQnQpIKov4KzrdsD9rDjMBPURrwvYizoKwjL5b1dvUPTX55Rdz6akw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826886;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798827142;
+	b=Gf3Au7+sCGqBiNoWcrQfmdyxzwmhjw0BEiG/UMdpAhqBCUqVTjUah+fcnNcMtHE/OYb9
+	 hng8pWeE0dBLFO2gKztzpohZvoi7Sb714mBy1XOSaHDJJOHsQ2g/DDGRea0GOX0shCGHg
+	 1jnWM4Tqmsu86L8jZS/jm+mrGvGtaifYr6RZDbFvzj6TMsd61GARzujThc1Ym7w9cCeVM
+	 Y5/6Ojm63i8/QlUkn8NjjfRqLxfQPb7OeIgTXZQoILY6YcqwqSTgbo/7rSMOc24ZZiGTX
+	 BNeMqz0qdWmjppzCwdptquD/R2RtdaAKV3AeQORut5ISIEKrKqMwAHl8Do+9EwAvt6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
-	b=NrbvcX0uZzvgiMgolBEvmsX/Br4yBcIF+E9vz7OoaW9acNNaIinyYKiHq+Gafn/nRP6F
-	 4EDpoKqOHFmLkGoeRkTlVC7GyvY0HxV+Sd20BpMkZ9unNEsPkBXyO7I+rEAUyi6+UH0l8
-	 hvdbsfEgl9k2WKqsOzPxxJHOWSrPsZxK45SnxvdN3C/TU4mD8ZJ40YyrD7EukAyV3HoJA
-	 x1Z7dO5FzQtlHNgGfN9J0IscfHG0kYcdDcEY7vA6bUT02Swrf4nI2P77oG29phTqOPqzm
-	 v0+V9lnUUCyxOmXgZ4SOOmHfMzEALQSFS52dgSwfVbFcqqrDJKhSPYjr2hL85QgHwrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=FtKJUXanHvIHboSn1wjKPhu6NxiLxJ3NPe/7N5csGxg=;
+	b=ZPXZTCfHNi5bBPs0p3pW1U/JnC/Z+Dq9ZLTsaSz5dTEnl2qC3apbMZedkdU49Vk6vusg
+	 u5BJXQfUk33RpiDPKfcxVIroP8SpSHTjHHSZTvaQKJrmTeyVi3/cTfIfuwT4h7uIPKK8X
+	 6H6YUMfw7kWvBL5wEqUba5nbFSJbD8f+bKQCNh0Pr4wznbX+8kjZDWuEee25PZIeXN/Q7
+	 ezqEgD27YdgwVxjvid+Sn25i8E4dFh5kSLop4Is7oUTqjLCV56mSx09EQV1EDlShx8wc1
+	 8GBQYLOkhVrdvPeAP+wbUBhv4GaD3Oe9doB08wGYAVeKoFnErbw4kZhg+KQzskWY9Aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6x8Uri5;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OVmzHWuF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F29606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F29606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8631F606A684
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8631F606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6x8Uri5
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso5442707b3a.1
-        for <git@vger.kernel.org>; Fri, 01 Jan 2027 10:08:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OVmzHWuF
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1d46385cc95so6449267c88.0
+        for <git@vger.kernel.org>; Fri, 01 Jan 2027 10:12:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798827142; cv=none;
+        d=google.com; s=arc-20260327;
+        b=okYlrlg1sEMaY7aCvFjdZIkRI3KRo1MD9d4ir3D5mc2sUEp5n3JfmY33B4/m9hcB47
+         rJSZuafdWBEzcEh8681ezu24VPzqZxflwWMZ0mnTwPzeiUJ+Q2aQP6UWqxoaDzR/6W4x
+         Pv9tSgLjqFgavrsDmvql18iw7a2pAyUdY6YeT1eCS4f/2nRU7bCKHYFTRcNuNqEZIZt7
+         fN00keVVL4zWS0cDbG2GIskt+iJnX6niiw8wZ/8+b6sD99QP5WqEr6BLfIYc3HwC2uFy
+         Ry13Rz2w1EF4gvoCGCPt4PKTK3FPE4uCuH+Ct4OvJkhc+zI/Lvs8CGVHge/+juuBeIJ1
+         xQpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=FtKJUXanHvIHboSn1wjKPhu6NxiLxJ3NPe/7N5csGxg=;
+        fh=AdLvfp5rDLFEqEXBqPWoMWgsTSDK6pd8NZNu0VEubK4=;
+        b=Kc06cWStgORhToyojC43Qmti+3PXzrIVtfDYk629rQVJrtlJ9ufknuaN9UnQqHgOEm
+         n/xweF8yHpy0kEc9w1Jy6ILavltuHYI89AM6dIMrEDNaLbUebZFeBuCZdha8zogyWdel
+         T24sMjnAT0dwE5l6GGFRiJZJfWql7SWWgI9KneNOVU8dvKHGyzLDMsiDResta5LdnqNw
+         Ytzo5jZWF8iRJAcoIucEOoC2AYDDui9Jjx+zHRE7tyfJKl3v4R49xfUn2NtTBSF5B+RS
+         0JrxbsxRvgxG2VqtFikXMl+0Mv/I+V6tWuAN/0Q4L4sFh26ekTbHMzJqA3MDT0BSxMGl
+         L9WQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798826885; x=1799431685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
-        b=P6x8Uri5uV9htsKmUR9j5J2T3+s3Nt6+Jpi1raf3W5D9hFwfzNnrJN+LzuxFgyDJrE
-         9TpWfi3uVadZuCxlIihBg8oFfah+uam9TxKgCTDkiPkmJP8cKEx7CiYHFhd6NduJiTRP
-         QRjpp3ViGsLXQK9o0qvhMpKiGREyb5H0bgkCvwdJ0mwta9r4kJPqKx77mq91lVdPSkir
-         os6S2fi62jYewORYVLwsH2qdJylmRBRvp0+5loCY2qf9N9Mh24nzVfQouOoVN798heDk
-         p+1BcE12GVYHIVo16S7AEnJx/08s8XqySrKHtnnRuvuJ6aGKQj0qiPJy+DUTT+6hRrTv
-         2HIA==
+        d=gmail.com; s=20260707; t=1798827142; x=1799431942; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FtKJUXanHvIHboSn1wjKPhu6NxiLxJ3NPe/7N5csGxg=;
+        b=OVmzHWuFjfqpzY/p79eIADE6QFtNS/tqA8X+czjqQqo1iXShlenB62+onkWv19vmi0
+         zCpXUjX788FFWClasB4rOFjoKtUV8/AWM/XqjtMqEDp6PalFE4o+fqLqOnH2LyBGfMte
+         3pK3fEsY3keC45hor+CweDwte2FD9OmaTtaK3b7ZmLndVWHoltEO+h1y8S38FlmnjYtS
+         83y09Ofrk9inGV8CH5AxpV9ENuo3GiKT8XLnFR2wlW7qUy6Es85c5j2l22y+sdZzAmaT
+         2dIcxcHn0ctjhNodpZz3ZwZpK0RDXYEaxSDMZ0r4TSQ9Fi8pAXDX9wQkE5JOVMuw7Lor
+         Ve2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798826885; x=1799431685;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
-        b=opdCWaAwgexkdPYDnJhy6vRzQm5eJoRNwhl400NerhStbz3N5gjAjO+NJy5YK7MCDE
-         ZZIa3TrcvxBR+Jo265xM5FKPzKyShZB9ougDzouORQjXiq9jN3EOiK/dR2gsAWc+QXtY
-         BTPVOoXxhmKaNsVc6qNGIs1qg0XsAFt25eXsEIR6bZRLQXifBfdoxldQ5RJ0k//AQhhP
-         C9vhse4xy+UInvHJ60dWqAI0nF9fnQEGixIM+ODKyXANrgadKLNQ97DNM/BwbmgWg4KX
-         0w53x9e7CLQopilCL2a1YQU1yU2KgMbYEZLodQ76O5q+HfRX1L4q4CsrcO6uhD6M9/8n
-         2IIw==
-X-Gm-Message-State: AB4q+uFPPcYexftg2zsYzwKiVvlcjyTgaHOk30xVsiiCMXWvHLGTJyBg
-	FWxjqRQ9ywdWmFslfUF25xnfbfQn/vrznroQaLG0xavqE941pu/eE5165ypweOtw
-X-Gm-Gg: AZFdTZew/x8sYO0U+NoakZISWFu9CDbN+QI3Jm7JhL5dADurRPtuaOJWMeLcbkUgNRB
-	z/VwQc56OMw3zxrqayFdjOy0jaJZdnM8o/o8hCJIngWWLTM4NC001yk5FzvPKStHFUNnB5k9zW9
-	HV7wzGPFTsUH4W/1pRqFF4X4rG78ATmKHA1yVzdsJnqts/YfpMOxMUOJvNL0L+fM9EzhGTjR9tQ
-	mF8OwM2b4qUfkE4Bhgt5k8xrzg9vZQMRPdkFPHmrCVxIuZlrbSmxUWuTDfFUXqsmCgIzYkXtzss
-	8SYzlKXZQ72sFHcReRQ6X+B8QguEu6iq7O4GnVEUstTRU0AlFYPe/BM0j+ttCuNIt4tFYRtHw09
-	lasqryhXx/bWcr1fYv93lcGD7BzOPoAtWWlZvN9tP7O50mQIE3sMgwH0uI/VMCbR5gcSJaaO7Ms
-	Vfag1BmRWULMcMlliLW/1ag+LTrLFSrtBoJgVTfQtUxXe0pYIIOHCudhQkNrog7LBCALgpX0/Ir
-	RqeaZ/eZ9ubOyzyD5z8oDkS31Cpxhd8DMOCRKqmlQTRoEhijMXILJLG0j6Pk7kRDEoAVF/PU7tu
-	Btb40RIJhFML9bFOaREiHjYDyGuV3tt0rSlZEkGxVt6OalTuD8K6aR/mGW0H+S4YeAoPtNPI7oL
-	8PRULQQ==
-X-Received: by 2002:a05:6a00:2291:b0:8e1:8f12:3131 with SMTP id d2e1a72fcca58-8f274d9a4c2mr18477871b3a.9.1798826885368;
-        Fri, 01 Jan 2027 10:08:05 -0800 (PST)
-Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm29350225b3a.44.2027.01.01.10.08.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:08:05 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: git@vger.kernel.org
-Cc: Seth Phillips <sethphillips97@gmail.com>,
-	Junio C Hamano <gitster@pobox.com>,
-	Elijah Newren <newren@gmail.com>,
-	Jiang Xin <worldhello.net@gmail.com>,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH] clone: do not delete files in the work tree that clone did not create
-Date: Fri,  1 Jan 2027 18:07:43 +0000
-Message-ID: <20270101180743.1824024-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CABbF-9Py3QhVqZLZ53V7BKo7pvvFULATNdVLHpd4gRnq115w5Q@mail.gmail.com>
-References: <CABbF-9Py3QhVqZLZ53V7BKo7pvvFULATNdVLHpd4gRnq115w5Q@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1798827142; x=1799431942;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FtKJUXanHvIHboSn1wjKPhu6NxiLxJ3NPe/7N5csGxg=;
+        b=ERd4eM2eeUEo0hgAl7zZZ9D9V6dM3Eg+qzkhQ9YFnoaO4Q7NtMmd1P0qDbH5hOxZ2f
+         lWqS3NrIOaPOs+ABS6Teg+K3LljZ8Mt9oNOwMUygFT5LNeScpXsYnhLIy/WIHl5F2nhk
+         PxvJk2UdYXEGFFGdvHVl/e9IF/xdfLKkgCKuEdUWRlTE9B3SB4OW14xU43xuDlXl1HUx
+         tsIu19IR3Ws0ckkmXTY1xIIbJ8xEArog29nQJ9Nb5LAA2twV1jM8zyv+0Xk4d5XbRHjb
+         bZRQwvQf+1JwP7Mk3TmwgUnZfxeUv0Gvjy9kOafFEMKVJGVl3KfB03MPTvnGNGP+EJHY
+         Ar9g==
+X-Gm-Message-State: AB4q+uEHGexNWOkpK6GK8sWMcJKyAXJnL1iZG+oaDPpfSP+NMiadtB00
+	DxnadMJkHGLJfAxm2YvvhfuGxwPzVVmyWSsgmfp3o/aG2bCpki2JZvLKarMSY9ljFyZvAIimpGZ
+	sl7yWblYkDuI/cFRSW+e9Gb7LGoYgmFObVBWoUek=
+X-Gm-Gg: AZFdTZcRWebcWvWW/soR4+05NUQc4URlgwFZSBEQe+yyhiPoX0qQ1PrwrxzD/AWqP4b
+	CO8kfUMel2sKYycbMIPArOSPf/dCCf/QcqTGEpqPFzIa+g8kwJl6zkfY3Pk6cf6++cesagMfoJ0
+	W7EO4Ur1wqwx3vKh+qhjvk5jaC4VZ/kA7FanQ6gnhhWKXekrVnkKOK013eGgj05qisObeZHh4u2
+	yHoJV0zybYJvPFjbkU7vhh1PZ8zj0ID85tSQ9Rwpedvumf2x1zzi/mJTVU6Yltve18+UBF1EQQ/
+	VBM3vHr+lYMZjVV+KsN4d4HACherOGlKR7uYKwmfSsJUSBf30dJMRZIeW8uz+oSnCM1aYO/9FP+
+	HPNGHnYStCsrcFxSQ2n8hh42T9bJVNxHZD+26j6Cl8xVqDBF4iuqVfHi1rg==
+X-Received: by 2002:a05:701b:451a:20b0:1bb:163b:d71a with SMTP id
+ a92af1059eb24-1c9b76f9574mr28549973c88.6.1798827141476; Fri, 01 Jan 2027
+ 10:12:21 -0800 (PST)
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -100,110 +99,29 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Rex_ Leo <sarkerranjan4@gmail.com>
+Date: Fri, 1 Jan 2027 23:42:09 +0530
+X-Gm-Features: Aa3M54pYgl56fBiS3WIBgsNvfX9u912iPCi0Colgjhatui3jjQ1RwOxbA966kwY
+Message-ID: <CAJhLtypOcpW0NZvWZCfM4LiV86DRR7+tzOE9WN+Yh=6ShvjORw@mail.gmail.com>
+Subject: [GSoC] Is anyone working on t7606-merge-custom.sh?
+To: git@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When clone fails before checkout, remove_junk() removes the work tree
-recursively. Clone has put nothing there but ".git" at that point, so
-anything else in it was written by somebody else while the clone was
-running, and it is lost.
+Hi,
 
-Remove only what clone created: the git directory, and the ".git" file
-with --separate-git-dir. Then remove the work tree with rmdir() if clone
-created it, and warn if that fails. As a pre-existing empty directory no
-longer has its contents removed, remove ".git" in it entirely.
+My name is Dibyanishant Sharma Sarker. I am currently in first year in
+the college and also new to open source. I would like to apply for
+GSoC 2027 with Git.
 
-Files that are added inside the new git directory are still removed.
+For my microproject, I want to work on t/t7606-merge-custom.sh. This
+file still uses "test -f" and "! test -e" in five places. In this
+project I will be replacing them with test_path_is_file and
+test_path_is_missing, with these two checkers we will get to know
+where is the failure.
 
-Reported-by: Seth Phillips <sethphillips97@gmail.com>
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
----
- builtin/clone.c               | 16 +++++++++++-----
- t/t5600-clone-fail-cleanup.sh | 32 ++++++++++++++++++++++++++++++++
- 2 files changed, 43 insertions(+), 5 deletions(-)
+I have built Git on my computer and this test passes before my change.
 
-diff --git a/builtin/clone.c b/builtin/clone.c
-index 3df93a3f2a..e3d4b3d366 100644
---- a/builtin/clone.c
-+++ b/builtin/clone.c
-@@ -418,6 +418,7 @@ static const char *junk_work_tree;
- static int junk_work_tree_flags;
- static const char *junk_git_dir;
- static int junk_git_dir_flags;
-+static char *junk_gitlink;
- static enum {
- 	JUNK_LEAVE_NONE,
- 	JUNK_LEAVE_REPO,
-@@ -449,10 +450,13 @@ static void remove_junk(void)
- 		remove_dir_recursively(&sb, junk_git_dir_flags);
- 		strbuf_reset(&sb);
- 	}
--	if (junk_work_tree) {
--		strbuf_addstr(&sb, junk_work_tree);
--		remove_dir_recursively(&sb, junk_work_tree_flags);
--	}
-+	if (junk_gitlink)
-+		unlink(junk_gitlink);
-+	if (junk_work_tree &&
-+	    !(junk_work_tree_flags & REMOVE_DIR_KEEP_TOPLEVEL) &&
-+	    rmdir(junk_work_tree) && errno != ENOENT)
-+		warning_errno(_("could not remove work tree dir '%s'"),
-+			      junk_work_tree);
- 	strbuf_release(&sb);
- }
- 
-@@ -1193,8 +1197,10 @@ int cmd_clone(int argc,
- 		if (real_dest_exists)
- 			junk_git_dir_flags |= REMOVE_DIR_KEEP_TOPLEVEL;
- 		junk_git_dir = real_git_dir;
-+		if (work_tree)
-+			junk_gitlink = mkpathdup("%s/.git", work_tree);
- 	} else {
--		if (dest_exists)
-+		if (dest_exists && !strcmp(git_dir, dir))
- 			junk_git_dir_flags |= REMOVE_DIR_KEEP_TOPLEVEL;
- 		junk_git_dir = git_dir;
- 	}
-diff --git a/t/t5600-clone-fail-cleanup.sh b/t/t5600-clone-fail-cleanup.sh
-index 34b3df4027..0f7944480d 100755
---- a/t/t5600-clone-fail-cleanup.sh
-+++ b/t/t5600-clone-fail-cleanup.sh
-@@ -106,4 +106,36 @@ test_expect_success 'transport failure cleans up directory' '
- 	test_path_is_missing broken-clone
- '
- 
-+test_expect_success 'failed clone keeps files it did not create' '
-+	test_when_finished "rm -rf src.git dst dst-git" &&
-+	git init --bare src.git &&
-+	test_must_fail git clone --no-local \
-+		-u "f() { >dst/notes; return 1; }; f" \
-+		src.git dst &&
-+	test_path_is_file dst/notes &&
-+	test_path_is_missing dst/.git
-+'
-+
-+test_expect_success 'failed clone into empty directory keeps files it did not create' '
-+	test_when_finished "rm -rf src.git dst dst-git" &&
-+	git init --bare src.git &&
-+	mkdir dst &&
-+	test_must_fail git clone --no-local \
-+		-u "f() { >dst/notes; return 1; }; f" \
-+		src.git dst &&
-+	test_path_is_file dst/notes &&
-+	test_path_is_missing dst/.git
-+'
-+
-+test_expect_success 'failed clone --separate-git-dir keeps files it did not create' '
-+	test_when_finished "rm -rf src.git dst dst-git" &&
-+	git init --bare src.git &&
-+	test_must_fail git clone --no-local --separate-git-dir dst-git \
-+		-u "f() { >dst/notes; return 1; }; f" \
-+		src.git dst &&
-+	test_path_is_file dst/notes &&
-+	test_path_is_missing dst/.git &&
-+	test_path_is_missing dst-git
-+'
-+
- test_done
--- 
-2.43.0
+Lastly, is anyone working on this file?
 
+Thanks,
+Dibyanishant
