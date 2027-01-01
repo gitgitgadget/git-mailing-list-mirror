@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798808872;
-	b=ASdNP1+AbJNc73djQO3EfimVaQsYOwkTddYx4UEhYKKU7CqO5e1IXy7VzYasVDZNe4FS
-	 Wn+CAer4ig83rXX9VA3S4bUZ3O9j8JHGxSx7GVLZ2vMQZpw908X8OnS6JLgOh9DBzXr2b
-	 PBWrUT5ON6kl2WCP/aS53F040dmMVg3AOU5N512t0H29lOCK+7UTk34JFs+nw/Vh7fVpd
-	 mNfhdNY3BO5POD3mp/VG+CArJvq7BYSL6+0N8wv+/NY2SQEZIPNcaY/Kyst/4pPg0V74I
-	 xA82ilw/32hc/bcFA1XAO6pXTq6jRwJ4NTRDoNvpr3S/3oYlx1tELdMV+3E9CbRZznQ==
+	t=1798813580;
+	b=FR2wv0Q2CdAV3Hc/IcIuD9TTbst+ya+NKpJuzuzHp0Ix59ppXlMhG2lr4Oj9rNBjH4jd
+	 gBUuGMmJhUxib2bxknZ0yKXtyYduPaXtO5e5ZFtRGhY8QEeHRfTtFyx5qE/mSPkdMst/F
+	 jfvUaygouJn0egLj4U8NEeoxy2Rd01ZH/K38qzo/BLrM5Nslbe01wgI4jJBPW1whs0Rb7
+	 dp6uFWRkbMM7LeOJR5MZmhiuom7vHTAU1FtoB3PdH7xzE8l0fR5SHay4/oJy470n4xAGz
+	 qYXrDKMq+mOapmzHBrhThWBEFx3DdrvYWWX8fDJmxBQKi8jvTkgCNotBKow68QzdsxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798808872;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=g5u8ug9amfi3IwhH4tjAgP3fnSbSmsfkUiuvvMb01no=;
-	b=lEAHmz0aaPkBAH5JWRkvuCjBNctvIa0XnAPWL64hKxb571tMMPuDGhpYfhk3pj/10Qoa
-	 5If3GRmRBLAIbejVLQFRkHDx9AHUsaDn7vc2N7ys24KmVREyBopQb/BhWRLOh4LhEmN16
-	 0fSvvoN4ciVQdMRIfacYHY6F37P8f7+LecwoHS9B/G21aX1orHsd3O3ZgiiUGRqiuuPAT
-	 nbG91DPedFsYv2MVOPhXqaUl605fBxjD8lXNALusQE3Bf+/BgGdRpanExPJsvQKYEF3uN
-	 TXQKZJvvjtFQbR2tsmrBo/iuy2eSRkzEPnuFIba2sm7S/z34qCH1XLSmby5mvPszfLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813580;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-Id:From:Date:
+	 Subject:Fcc:Content-Type:Content-Transfer-Encoding:MIME-Version:To:
+	 Cc;
+	bh=tpkKX3PwZDripdbJIJg1+6fpScOEMXark8/5sDsOMgw=;
+	b=A34+tTKqh+P8XsKxzhn+TtJSfWDPi32dH9w9VjzCA9simWeVFvH6iu9Z2b8fNo1c3U54
+	 Z8gk74ww48fhjuqJjxBGYsWnRJ+iGYuP1H9HeRL635vu3RsXLKlVXuOspwplVBPWakp0b
+	 5SDNYSPDyMJrU63r9el6wwE19S9+QX0I21cCGVo6hMi/PsbSk1kd0aDXRrXa3KVvReXJc
+	 GpSx3nVsvsQ8c9d4/txUaVBSkWJPJdQb0vyyPC779X6zgZwiaTnjlOv48B1Bg1reBAUgo
+	 1YY/3kymKI04g1BB0LI0XksKcBfzlb1MAvyIFSzn8N933D1ggdXhxYYVARPWm9Qxcxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=oswald.buddenhagen@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=D7DP2LPV;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pq25M5sJ;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CE5606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 13:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8CE5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0380B606A31F
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 14:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0380B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=oswald.buddenhagen@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=D7DP2LPV
-DKIM2-Signature:  i=1; m=1; t=1798808869;
- mf=PG9zd2FsZC5idWRkZW5oYWdlbkBnbXguZGU+;
- rt=PGdpdEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:nNs61/VZnebGM7R++oMYvtH9P7S+
-   aN1WNT5eOllgSyuqlOTB6j5rADYlVbE42xDhOYLuDqd1XkrmQXfZf5q3Wvv7EGRTMzUMqVzpAq4
-   3KjFm2t2CGJkyZsA7FF6fe4cWq7jGPnfHzAHf+kaI0HAP9xObJtSujpJs72ztY2er3zQx4UPHGQ
-   ag8mTR+SP8QQE9NUfpJOMdT+m93vz6G7D2+JJaLtEgVy1YIZx9l7//wHRTABOOAmvt97MkrA8LM
-   8MG/9Uw6c3j84UUIlZEp2Yp1FrZqxm+as+YcJOfWX2jWLO2oKAY0GZiKbAdLEWnvd14PODwRDKI
-   KWDT69N7n8BOrw==;
-Message-Instance:  m=1;
- h=sha256:
-   GtoS4r82NfFa/b/tycOJhMJ0RIb9G6aAbYlKowWw46U=:
-   g5u8ug9amfi3IwhH4tjAgP3fnSbSmsfkUiuvvMb01no=,
-  sha512:
-   YOJRcO+LcqC84kaCZvU29K/NwJAamNY629YFQ8UNrSZ/pH4g0NBFUbmuECt/iPWJcGy5MHa400X6McCasICpwQ==:
-   cA/7v5sXTSi1OOli8JBYNzQqCzzJncSlRTlkql7Cj4AIVm+isK3JoRCRB1F2TYOdtXMH9fvzFkPZLV91MSviow==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798808869; x=1799413669;
-	i=oswald.buddenhagen@gmx.de;
-	bh=g5u8ug9amfi3IwhH4tjAgP3fnSbSmsfkUiuvvMb01no=;
-	h=X-UI-Sender-Class:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:In-Reply-To:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=D7DP2LPVTJYxjKHagriSfZaUnR9nNFhzEUXR8Nmn7BTNKjCWwCxVqR7EB4gH5FPS
-	 YhHgO5sfH2kYgt9DtJd1OcoKfv1PADcM/9EmOmoX1VcHheAGk9zMfRgwfc42MFKOh
-	 qzdCNNMDh3qRGSz/AmLhFnoXTn75IKhRZEJrqH1SDBUzoVX+YJNNeUfbHByRXcb0T
-	 LCYnGeaZu4jazxFPqQ5QszSSviI+1BdB6PaZgpguxewO/1psZdxiMiG29nWtwt5r9
-	 cHXCSSx01RXvXWRjDd6FfTKcgcMPS+nDPFmi3gttqhctAooZ2Flm+kg54np6Z3WgD
-	 NlIkVABn9Jker9nD0Q==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MNbp3-1xyHtu3M8h-00X1ao; Fri, 01
- Jan 2027 14:07:49 +0100
-Received: by ugly.fritz.box (MasqMail 1.0.0, from userid 1000)
-	id 1xjcMH-6m4-00; Fri, 01 Jan 2027 14:07:49 +0100
-Date: Fri, 1 Jan 2027 14:07:49 +0100
-From: Oswald Buddenhagen <oswald.buddenhagen@gmx.de>
-To: brsp _editor <bardia.saeidpour@gmail.com>
-Cc: git@vger.kernel.org
-Subject: Re: [RFC] git log: an option to exclude commits by author?
-Message-ID: <azelJdV0ZJbNIhwh@ugly.lan>
-References: <CANtAg0DBv3dR4XkPZ00eEKL84kBxhDHUHrL2povWbdPHX9EZ-w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pq25M5sJ
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so2469188eec.1
+        for <git@vger.kernel.org>; Fri, 01 Jan 2027 06:26:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798813579; x=1799418379; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tpkKX3PwZDripdbJIJg1+6fpScOEMXark8/5sDsOMgw=;
+        b=Pq25M5sJBYbqOpp/UPCb33IVbAtAdcbiwme4E8t5TzLD4JoVUsx9B4MUiGSkzLv41Q
+         lFAOOxg1HOE1iDMtPQSq/VC/bOo5S7s0t44qQ6dMVjnNMPiODg6o+wLJwFyawCNpdlzi
+         WQZarMUeHzP3C5xowUII+m6FOsZdpZPS4UBK3ZSxlp/u4aNi48luk1eVTskquJzk0xuQ
+         1Z6ykrwEK5Gn2ekgQgZZxP6ema42vlH6mN+sKJK4okiWTzHQVdSkg9TunerS65kxhp04
+         0toQ2yxl+cWhAn2MKsE12QtlFsoq7x1ED0Fi8M6HIxRQ+2NtBoJpZWzH83/8D9O09kht
+         xaZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798813579; x=1799418379;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tpkKX3PwZDripdbJIJg1+6fpScOEMXark8/5sDsOMgw=;
+        b=mzipr89PEoTnF9XwO+zGoMPWJYECtga0+6YKpOHh/KGcwMRGR9/kl/NNWIPJMrA5y/
+         ZlZNJ6InELIZSZ7lEKwNClwKygEWFpZBdu1IQp6pv8dryhwP//LwOJYH9w9PU2n5qQKr
+         L+tEk974J0JtW7hVUVgbW861OqKwZy0Ay8wTXgOKeKv//QkHmvqL5kOrqd1+ANnxrjFH
+         FW522lDFFRPG6iLp6NGpiZgl2YI2qkQtIuX3Te4/PF/jUhfq3GR0VfzqX6rPnyqrle7S
+         YS8mrUJmlKeiB16S1iN52zL/sg8Mo7P2qTALDKHFeBJJ2SGX/M7kwa/ZB+Tw8KJhr2AP
+         fkUA==
+X-Gm-Message-State: AB4q+uF+TGllcMV1BIWjEsPKTh+iUMIF7ixmB4Eolg8z9Lm+VDFjNreO
+	dfDrv/5ZwlW8QeF9CTMCWB8mzLE+4OceIP+fCvCOEg4qll1kZ8NMlW+zwMoKUg==
+X-Gm-Gg: AZFdTZcJGWnXfstSEKFw3+cLYH9YRcqrahRYrbBzlsgnqT/y1mzC63RXEuK6Mp7XKjH
+	Ne/h7DuaQzHcqAtY9C2EMZfqulqkFGI0iVvdkhRnx4WYpxzjDlTfhj5PnMUbpf+6Vg65HqU1Esv
+	V8qiE9rONGpcu49p45tDAdbnOK2tlK8IZQwmQEiGU7Gr7jQbKmn3QE/uj0P4U8RLjEL1dUREnw/
+	sGOXCWSCcoxY6lS1RyaBX8FaX07KxZevzuM/mR2KSUSCtlp/lWRptjvusiYzR3LVSLCwYSiGF1H
+	QY3r2pICB57KelNqdlZgEAvuJZ9WZY65ECJHVhtZgrh0/exkyNiFkSj1iYQpEURKlmc8LYHhvcQ
+	vCF9wf8/9wZilyNWv/5p1vyNf1HU2hVItGmHMSHzWgSfS19KBBqFJpABGDzj2Hr/lXSpMBVdkg/
+	HfurLbv9/hUKOAqp/9O6Y/t00+avWb2PFSs/VceVkLLblFr6sXysYbiau4O2eadRoJqW0hQ0yKm
+	JTZ5fdHMTWsDKao0Hqw6sSvPfu81I1+6Qa+ag0EDvFIBM1q9pMtPMBiUombDBEouVjBhrKm1Za/
+	iz2y/XvZHkUfZO4GjjRv4DqrIFVMi8rODvCCE3SPhPVBCAyK0MhKkw==
+X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr46856637eec.14.1798813578846;
+        Fri, 01 Jan 2027 06:26:18 -0800 (PST)
+Received: from [127.0.0.1] ([20.169.113.182])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm103350424eec.16.2027.01.01.06.26.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 06:26:18 -0800 (PST)
+Message-Id: <pull.2404.git.1798813577728.gitgitgadget@gmail.com>
+From: "Balu Kodeboyina  via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 01 Jan 2027 14:26:17 +0000
+Subject: [PATCH] branch: allow renaming a misnamed branch with -m
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -87,119 +93,148 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <CANtAg0DBv3dR4XkPZ00eEKL84kBxhDHUHrL2povWbdPHX9EZ-w@mail.gmail.com>
-X-Provags-ID: V03:K1:3P6paAkqAjUA22EMgcHjKwiqe2qB5hwrHfVrdEhk3umG9FqF+fl
- ApJNgMYggVpiWJh5vkOB5lv0gjbpGNB5TTc03TaaeeuaiRMLOfxqi2iz07e8e8R44ynwYCl
- v7v62ZeL2teXjdGZHiwnFjGbT12dJIq4cfMfwKLUXKV3Q2ahxlgLxo0lOrK87WuF36oHIDQ
- k/SrH9ytdRgeBgUJVDXtQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:nI+I+xBHChA=;KukPwOVL+kiEYhTcW6aC++JrbWQ
- xOsDqiSp+QV3thghSShYASrrZ78A+iuOYzeBWQ6rtgXQ4F2vapR/5gSfoumkxkUCe3HxiKCN1
- 9f8CKt1IsAxqBI+v6GAEN5uNYuFzBtlIKAGT58OlaHKzQYxljC5OLE6ieL2TkdJDsgYfxBcxU
- sGpcHTrt31ARHNGrFJPu9OtkrqX3fWwgAqC4OLxOi1iX3+SpoRJRvrfpWwuzCVQro0PRx2XgB
- e1XcgQxGvI5wB8FuoDfhfloBvgGPveJe+tSxxYHMgt+c1E0OLmiDy6sU49aEQCIP9OCQduyFk
- QY2W761N6PKt44UO+IgNyW58yC1jQpAUxqJCiMpctoi41g/VsEuyJyLjcypnV/DapB9ekKrcW
- WAuq3RPoNdbd+Fm/RckeuWZlmL/HeSUiij+BIUTJJnEIhObEaSX4jbqpjP7XvRD1/itQbg4Fx
- JneIvv+ozso9Nji4NTMW0Ju3stFusC4o8j1fmYc4FCCy2eaBNmW4DjkNeC2VbIRxQ0AMqxV+o
- k11CBxcbGz6ttbLaAGYpO5jNulgcAlbAGk/NZBUBrPpTHNTgQ+OEy4KP6M7K3/4ehHrJOB0Wn
- VimVv2s7666O96nKMF2cl+1vfcfiSJC49mISXIqRHjk3gRzoJ3OQmjK8V6btHTlqmETEMN3yZ
- 0H8ov1G6R4zR+eGnL7p0M/7W14CEL8shTEaIOgz0oiHT6+NqfqP+Hnz2nd2BqJIU218BfcJgx
- MgLpv4dQLyLZJB8OfBQj0xYYPWgU0rt5ZEbpR5+MoXIcsKV1vwR5Lt1o0awWC/+/2KsfF4EC8
- AgKtD3jr/x/b9KMppPYukjPwFNq8LPEXAq4HC+5pkF22/nx9ZHrv/GMuAeN/fEVFUeCaIoRCA
- dUTV55sRFylf5Oq3km+DMNNBpIy/Y6ewTBAlSIDM4z9D0KUzdK+PYhZ4xONB9POkQiZmS2XBq
- Z5YgmEoBrnN4QyTkquzJhAoLbW7EX+q1Vj5Xc9UaW3bWKaHmMpjHVxfyIrAf2SfyBZe/Vrjy1
- sLNrCm+7HL6V50WxgQosVtKyzyfvNSyhgpNgMpvZ/fnIZigsfjdXCj2h3nEzubjGVof0AE2wA
- Nh8ywPiDiLqfrF3vNfnOZU7p7HJDIn4Q3Khe3ThkfVP9LbhuK51y5Wm4GVkfjt5m557T/93HH
- pckyFOdkJPNPkGKvC6iNAguuJUOjzsWYFzSEnjAjwJA+vI61VV2y1Rd9dNnaAEb8YFekClhN2
- h8nayFMDEeE+I+M1ZzgcknQ1G7Wj7cUtinU0wXa/UgLbqXOJ84FiWDJsrrw49nzZH3E2E65iI
- fDha4VAHMzqzsHBkQLaffeyJU4nitOJqT6HyC6fJCIOpF489HIltZakfYM/pk082/vqvAQI2D
- u0HKWlajUIazsxZmqG+lmXbdt53/xyFFycUElYYiJyGs3cxv5BAYDRm026MYMzggQ+zD4ZkWD
- CdIMW8RKfL0ubu8BZm2MBNWz6drpX4ojlRpUS7Z+3mXRidREdU7AQTGu5kPUfn+UzEFVEgfOx
- JHFZZz36U9sjeZgo4Rz5HQrQw+Y1WrkQJuTA4DgLaTKh2rQ2qOmRqYcwfq0BR9GzjlyuNLs+L
- j3u/UaspjXyxt5xevkE87SGPx6GsdfDj5Z81yHRfZugjZllDnCyo6mDVWR4+EvWPSUwW2OIgc
- eZVog/KgzmGSJl85fiDLlOYI003Q273CDJSTRjHyHTwxjomkQqLTHFd/Sm6mFxLUFbGXLC98Y
- A0WFWmlaS1lM0JG4CD2mONYOgtzeAo0XriptHRJeApgQyT3wflF74KPL9I/6aarzAfFPRsZqe
- Ae7GMOiCEU/T8CqisH0qrbBIUv9O9ibie35oZRpMBveh9UMcdvc9t5GmQPM3kgqk2azu8T4WW
- JmDoktnFg4cdYOdXsnnVObd2GYqETxvgfpKriAHh4i4McX5Z2P8k9vhrzMwnvLpzOSSUi5LcN
- +aBlfRckZ9hJG8sczysCAur69rkk7MvXMWCQ+3WttRc1xsFaC7vk9eqMPNHt1JoOeUE60LE9M
- ePyxonKUBSeBsKLJMlNPg1/Gh0wBL7RYtY/hWsHzUTitKsoU5KYWZu3HbW66ELf0ijDObq6+W
- uVXHL8Q25L4AjxXYDJ4GY1Uw1e8Yh/x/8xL5OtpyreNA+hh3mFsTMDkVkVzHQY/A30xPNGOEK
- Xc8zAM/Xnqq7xdVsLSZCx7FjSJmbPZQ+piiFlsAk8qx5/6b/Trwt6vNKEAus+6+PwS7WgXIvh
- ckyfgve4XDIy6wtCql2C7O6a7XCq36vDyG8WW1Nm3bEa2snc3IytXpl342Zx1gVwws7ge0a9Q
- wHWf66BjFbmoa7YlCSYv1RtKMBhaoQ2Hg531f9LADj0m5CfuiIc0MbO3LYNkI3nN980Th50ID
- OtbICMQwFifV5+/Le5i2KzQ3JRCSDQ0rDG3lsf18Dx+XrYo3cP4rNaIuaHHVbW1JxA31i5JR1
- COWAp2YhQLh6EAEuQfj2A5oHmewIDA3SIIkvNUab1UwvrUpVMyey/BsQLuCLxNlAUn5uiUcLh
- uhKHFGE9pbEq8jDghlkjqUU8a8jX81CnHU9/i/Cb/z6dDRhhBzf/Cvh6gQwogXKpiuQsVebEQ
- BP65emoieZdJgEaW1uiFgguPOrPNKysO+7DCKZF/HrVGWbWocg2N6rauULmSIg0wghiZ+OgAj
- CXmXxNZX1qlunYUXWnESF2OsZYV3xegyaTKkV8QOenrpLWmvGLvdiV6rFlqiStsv0dWJlwArw
- FmNsn8o3ojYwQ8jhSuVEO+KWMxaFjprt326WkxG10aspPRTi1nSDSnTQxgb6jgjWQOMajMIbG
- R8saeTZ9kN6EeRQjRzMbqMUi2AF145lSvtQXvTvT3+6onGwi1z/W1lpJ8bmHNXoIiaRqE6lpV
- ZjEkcGhEoWFP9Gnm/W3B2pik3GHEKRKMZM2zEOujOoyYBBRUyHBq3WEh+IiFJrHEnmJp3bTJQ
- W7ztuPi4MD/k6mNXxn7v/e1kwdqbhuvwms5h/+9RdT2utJi9IT0S+kEzeP9lvC4WDS6Z0jwTf
- TslUhaOW3sdDWHZz5uyMw1FqVFOfTfG38ZV/91S3KL+RP/4g4DhR0/YFAmlHNlgfxUwB5R0yh
- +EfURhyP/GJhKhBC31wmdoc0g/6Z0lAbMpue43PxBInXcZLL0nIdGKrqCPs8CNGB96OGSTbZ1
- IkRDfNQHA/5bNwYwAg5+v0Vv3YCC8BW96dc/ibQG14x+x4YStANV65/RUZQlQQTAB4hKyF3ie
- v6svQG42aUrkQGnESPQA4hkm56NYoL4KSRx2d6tjQUXpnlbcLwMihX6uoxIgGfJhaqO1A2F+q
- jnx+1NJBdwzrFZUKEKmTNUu9qmRLgmVX9wven8ZhKgPmn9t+oIaxok4sxWCg537fNo2xAcK/8
- QYJdqUDBlF4O92yHBgYGoh45Z6QJe0g8LiS9tL6ZNttJjQp69IwRXSPti9d2pYg5MEUMmLHDr
- gv073FYRkGFsGh0upInME0xe8Dto5jmZMMNlWZWHjm+28lm4qOq9SY+ZrNZv6u1Z8Jpmoxvk2
- 8PhauaBTqZEV/zpefejbhhpFCfkMVybh+FfFSrTIpNEzttWJ09ZiGKxz4lK6vRlMOguEJXSwO
- aCnMalPSNCuW1sZdGJ4bvZdmKuRvYXIRpFhyNTKTi7dMzB/GqFFiV6HaXzrzozF4mwL9A24sE
- dkAixGAz5dzd1G6zjYpYcesCE7F/iG2wgGWUGuYaIlYl4KMgsc+OE8d/er4NFI+y9klUlAHnV
- kXQvL71N/b858WSBjnGWRpBzysxUgzcCihS28dKvvwON1ig3Gti/d5hzBZtl+jGGIQCtMqO98
- Sr5Q67qn+hUzK6/YyzW91jIdY2SSxXfNBPOVv+xuuB62jO18vu7CulwbJeiijqcqYCR4pdhQK
- YSAvhKW0Yqkss9J8O3LxYaobfEAWtGZc8t7z1ZpojsFwwDaZODCbw/0qxI8TTbqo6uiDGVtXL
- viU1g+G9qs+EFWHye3ZnU4naZo8ivNBbvRpSt8aUHgnOx/ESmi6J3FMMD9iFVtmeh5IsQp7ko
- 4g7wNylRyokxXfqgWtl4ybkmY/WjoMFV0NyfTKsBJ72B8fk03zNHCJuXwnkBoyoQ15OY/taI/
- SfnODWIKNsOkYaZMMqkjYjhZVM6vO378dzUWoHzISQUMXPUg6+MmQsKiKO5VnLJikRXg159KW
- wgpHD4Bdqwg4TbvfbJLa1ZKG1oHJDs/bMJ4mPTRHNZrBzvgS5oSENHIJfyzvgg7wXlF185ob/
- Cu3+/2pSR9zyhUsSy0yB1i2fQOK2UYys2UCfP0FLrgblzdcEkDnkNFyKh2Hohuk8rP0Fd+I53
- n9GHBTZ1e62J7GJXMf7tI9pK1+pBnDGXFEBg7LplHHuxwP74syqsuZ/TcC+AkQjERn/2EBNkz
- J5ToD2XA3YIdrQhs67UMCrkCAQzro3hYDopjkZeHBRG1GAILPXRWbo7l+1c0q+Swk0c8SGTlR
- OTDPup34jMUxpIwpOcSznVS7jygzxUdWNgrKu0FJH2w8OQ4IUxVt4OGbIEvV/KU/wu7AaJrs7
- K9rKj1lPxCnQNeoqonwBk3es7nHGcleudCL4BpXK63jTj4jrfk9sNtvrJO9FkkXcGbNjAkJbc
- fGUEDwY6MyMLOpkVlh7OOZvKGuCwt4th0k+313tC5P2mdzqpSwn1DkQMGLvyoTSPj/goHUVAr
- X0BacNzmLy1eva4W8AQ4kW5iPeqM/Cii/rDcUMjlMdJTBFuUyUZl67e9E6u9yvTHxhgWasPfv
- W0WEuGBtvKqG9rt5757Ry77Chl8Ls3mhN16VWATLZJPPQv2wlAKZJOVty+uhyMln1gd3bNfPI
- 0YTLNhyprX2sHvz7Z1rV9aoOzZjAk0RoaCF5G3Qspp694kkBCIhgtbUwh8Nd2foS75eHcN3+u
- m06WyGFSVfNIWqVeloSgr1Jl+dNIJpZfJ9EEmzf9RD8+5pUHR5mZClW33PWPT+S5fP5aRs5qU
- NY9Sr0Jw+AiIiYjOUkA53Lx4bZPXSwKopSPCclB+0aselqACVPUoVKwVacXcchw5qi2tIHMQo
- dLh4o7BHbEKI4yMsmjvQQr+t1cjx9oYQN4YFrq79x8dpcYw0wvSZt9O0ZkK3FCTfS2nGkhCx+
- rIbOrFySciYPtrWrN6C4s3AVuDh9jUqAzlnLN1WPjcoPQj+REeYs8BkNBFcVljz95sTJEUXFt
- hL2F4iVZJJ+QMafd8mMAd+hGyeQur5yh0LHPIMQ1fnq89yeSHx7gyGGV4yvo1yJUeH6FgVZcj
- UKJQovfJFEKzmwkKe2ZggH4aYf7NvJNYMQFaeVOAol6LdSuWHA65akBwhLpdPuFru3Q6A7ZeB
- d6xLWfIfIyzqUAl1B9pYpYeWK/15bVx8/Ut3E7xAy1KeP9ElE9wcoy+b9Tw/JXGecXsIgxHAe
- hbGYzuBEmWRnwDbCP/k372lXcOswQQxnPTTIEtc0XMmwRvKas626VNfoI2KQw8ghqd2PwbrI+
- mO41Is6+I9MPafSORlVSSlM8MhbsreRGNDHhK0Ed8ZVJRxKt8SFwUQXdOELPszYYNa3J+cik/
- YgjW1+4dFPjXlbahKNfI+gRRbsyBWrDX0ioAVjKzwuc7cQh0yFXwgvP0Uxnn2q7plvGA77XI4
- fhaRBXFlU6Y3Xe8ZHby6+njOaLG1U9fbYeir0sEv5gcGNd9/LHMuecsN9GeAQq5EKLa0M2sUx
- tpmfvHGDIGYMinNPKmJ+SOSP7EgR5Njv8yFkQIunAOJctiVqd1K/HDNTenb4rSLL0v06q68sm
- /kZXJR0aa5Dr7CJ7eWuLvxLDvG8QLgWdSTM7tcNHjCOulfptF2pHHuoGWSzPjGAcxmt56shly
- TXCjG+aRr+6LyEfWWoCC4dFbDBHExigQwR64c86AEpGxHDtV6uaQMiBLnpsOcGsunAG+1WIJI
- U8KifsBrpypeUecFxOHIaGeJ7obcg8/4N3hkIY6kQ1Lge0dYMdz2Ojm8Sqaoqhv+FgYxQMcP4
- KJPP37HhW4ba+/eHpTHzpurWrZE7ug/Ub7Nm5Fr7GOrsLaIAgtoWKMMvbZEb35XVmFzc2UJfQ
- r+X153nKzESbY3jWeluDSP6hdMHK2ITQe8/UoaZHenhu3Jeq77ZnT/Rzagkmp/XS5UQnurxUX
- 9Ia/+rzOgNHjE9rNIbnNFCzt33wKvXhYazUz7M1QlY1cMQoz1rnOlSBDzR7WVlKUBGtW10ray
- I+wC9xTYMVkddG9CUpgH5Y5w9LJRtCJAN9CIZ3UsEtLIHod6TDJbqE+xnM6rufdIW8yJ07xPo
- Mf8xMZ2yLgNcnTEupFXLpiDgb+FwgsbD9wxML0lejrrJk4dAUtSmkT9Nsxvh7v4e+UGTOCkpD
- nUfHkAs2i8aTPwAgQ1GAzQYtrs33aNxR6EScbexTO3ntsdXA4zBPCSjlNvc1p6KvWK2rCP51v
- c/xTrFBLfhf1EboL5X7emFXB41yGPOjnuIncOsQw1OhtFeXSZBQJK9eCP1WS+ehp+9j2sfkYk
- ZuAEZFVeStfy8T47A0aGNqUHIeQ2SEmsmheqW+RaWTRPIImRGOhC0WLWViFQGmgJr7mI6mTuL
- unkgrnXPqSsNXJBmdb4fI6jhyVW2HzWHnKt1I/oE2zjD5pvhpYWqktzv/NdjN/zpPuIZn5vM1
- SX641Ko733lSF2dmXFTUJ1KWxfFAfDc6NR8tXLajeg0R7J6B0EgWjEXigfWZtG+XMdXaLNtO5
- JplU0Kg63PfrgviEZ12WaiseH7QjHz7Sat8wxgY4bFIbT1DZIacNJAnafW3HQDJxdC64I+fUt
- EEO8w1Xc+xsw4WvqqSyWWtRubGqgczlWE/fihwA5e7HTEutVy9WlxzhjEpfU1f1TVNtJYISqk
- MvSDH8RhAMyfbdAwDmJ3anfmkL1a28L+CP5bG+t91yhPiEQ4ZPxgyho9Ymr31Do0ltQd12OdL
- ZlwRzJufEzJl/7YRFQj3xgM+3o7O5lQzEozvNzS2g4aO94Iiz9b8vj3pfBwQiyYwAzcdUfUNh
- ancXtsiDd6TaOorJ+Y6wYSrKcTNZosIHLD4aCyDVbBkZCWqnI2JWt2cZoiDIuVwWPZT2blNfC
- xyzuxNS85ADdgRpeYTmquEsOhFnBzppbuw9WKDq8r7L4h5Yh2XqWvEucEql17E1IjuPLbKQsJ
- GOHaA3QuDFCXzwbpJm8G3OnEE48bgEhIuONDEvG4uXk9RyW4Ypw8K/srgHpUfz5g==
+To: git@vger.kernel.org
+Cc: Balu Kodeboyina  <kbalaanajaneyashivakumar@gmail.com>,
+    Balu <balu.kodeboyina@gmail.com>
 
-On Thu, Dec 31, 2026 at 12:55:17PM +0330, brsp _editor wrote:
->Have you ever run into this? One of our repos is updated by a bot
->(argocd-image-updater).
+From: Balu <balu.kodeboyina@gmail.com>
 
-yeah. https://lore.kernel.org/git/aB3NDl518qJmQrJQ@ugly/T/#u
+`copy_or_rename_branch()` already has a `recovery` path intended to
+allow renaming a misnamed branch away, which works for names like
+`HEAD` or `-dash` that fail branch-name checks but still pass
+`check_refname_format()`. However, branches whose names fail
+`check_refname_format()` itself (such as `broken...ref`) still fail:
 
+1. `copy_or_rename_branch()` checks `refs_ref_exists()`, which calls
+   `refs_resolve_ref_unsafe()` without `RESOLVE_REF_ALLOW_BAD_NAME`,
+   causing it to exit with `fatal: invalid branch name`.
+2. `files_copy_or_rename_ref()` also calls `refs_resolve_ref_unsafe()`
+   without `RESOLVE_REF_ALLOW_BAD_NAME`. Moreover, `refs_resolve_ref_unsafe()`
+   clears `*oid` when `REF_BAD_NAME` is set, which would corrupt the
+   renamed branch to the zero OID.
+
+Check existence in `copy_or_rename_branch()` using
+`refs_resolve_ref_unsafe()` with `RESOLVE_REF_ALLOW_BAD_NAME` (which
+still enforces `refname_is_safe()`), skip the redundant `refs_ref_exists()`
+check when `recovery` is set, and read the source ref in
+`files_copy_or_rename_ref()` with `refs_read_raw_ref()` after verifying
+`refname_is_safe()`.
+
+Update `t1430-bad-ref-name.sh` to expect success for `branch -m` on a
+bad ref name and add a test ensuring `branch -m` still rejects
+path-traversal names outside `refs/`.
+
+Signed-off-by: Balu <balu.kodeboyina@gmail.com>
+---
+    branch: allow renaming a misnamed branch with -m
+
+Published-As: https://github.com/gitgitgadget/git/releases/tag/pr-2404%2FBalukodeboyina%2Fbranch-rename-bad-refname-v1
+Fetch-It-Via: git fetch https://github.com/gitgitgadget/git pr-2404/Balukodeboyina/branch-rename-bad-refname-v1
+Pull-Request: https://github.com/gitgitgadget/git/pull/2404
+
+ builtin/branch.c        | 10 ++++++++--
+ refs/files-backend.c    | 17 +++++++++++++----
+ t/t1430-bad-ref-name.sh |  9 ++++++++-
+ 3 files changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/builtin/branch.c b/builtin/branch.c
+index b536b619bb..fd51a2ab4b 100644
+--- a/builtin/branch.c
++++ b/builtin/branch.c
+@@ -621,7 +621,12 @@ static void copy_or_rename_branch(const char *oldname, const char *newname, int
+ 		 * Bad name --- this could be an attempt to rename a
+ 		 * ref that we used to allow to be created by accident.
+ 		 */
+-		if (refs_ref_exists(get_main_ref_store(the_repository), oldref.buf))
++		if (refs_resolve_ref_unsafe(get_main_ref_store(the_repository),
++					    oldref.buf,
++					    RESOLVE_REF_READING |
++					    RESOLVE_REF_NO_RECURSE |
++					    RESOLVE_REF_ALLOW_BAD_NAME,
++					    NULL, NULL))
+ 			recovery = 1;
+ 		else {
+ 			int code = die_message(_("invalid branch name: '%s'"), oldname);
+@@ -642,7 +647,8 @@ static void copy_or_rename_branch(const char *oldname, const char *newname, int
+ 		}
+ 	}
+ 
+-	if ((copy || !(oldref_usage & IS_HEAD)) && !refs_ref_exists(get_main_ref_store(the_repository), oldref.buf)) {
++	if (!recovery && (copy || !(oldref_usage & IS_HEAD)) &&
++	    !refs_ref_exists(get_main_ref_store(the_repository), oldref.buf)) {
+ 		if (oldref_usage & IS_HEAD)
+ 			die(_("no commit on branch '%s' yet"), oldname);
+ 		else
+diff --git a/refs/files-backend.c b/refs/files-backend.c
+index a87d0ab861..cbc732b3fa 100644
+--- a/refs/files-backend.c
++++ b/refs/files-backend.c
+@@ -1713,7 +1713,10 @@ static int files_copy_or_rename_ref(struct ref_store *ref_store,
+ 	struct files_ref_store *refs =
+ 		files_downcast(ref_store, REF_STORE_WRITE, "rename_ref");
+ 	struct object_id orig_oid;
+-	int flag = 0, logmoved = 0;
++	int logmoved = 0;
++	unsigned int flag = 0;
++	int failure_errno = 0;
++	struct strbuf referent = STRBUF_INIT;
+ 	struct ref_lock *lock;
+ 	struct stat loginfo;
+ 	struct strbuf sb_oldref = STRBUF_INIT;
+@@ -1732,9 +1735,14 @@ static int files_copy_or_rename_ref(struct ref_store *ref_store,
+ 		goto out;
+ 	}
+ 
+-	if (!refs_resolve_ref_unsafe(&refs->base, oldrefname,
+-				     RESOLVE_REF_READING | RESOLVE_REF_NO_RECURSE,
+-				     &orig_oid, &flag)) {
++	if (check_refname_format(oldrefname, REFNAME_ALLOW_ONELEVEL) &&
++	    !refname_is_safe(oldrefname)) {
++		ret = error("refname %s not found", oldrefname);
++		goto out;
++	}
++
++	if (refs_read_raw_ref(&refs->base, oldrefname, &orig_oid,
++			      &referent, &flag, &failure_errno)) {
+ 		ret = error("refname %s not found", oldrefname);
+ 		goto out;
+ 	}
+@@ -1851,6 +1859,7 @@ static int files_copy_or_rename_ref(struct ref_store *ref_store,
+ 			oldrefname, strerror(errno));
+ 	ret = 1;
+  out:
++	strbuf_release(&referent);
+ 	strbuf_release(&sb_newref);
+ 	strbuf_release(&sb_oldref);
+ 	strbuf_release(&tmp_renamed_log);
+diff --git a/t/t1430-bad-ref-name.sh b/t/t1430-bad-ref-name.sh
+index 1ed4c7d2c2..9c1c4733f9 100755
+--- a/t/t1430-bad-ref-name.sh
++++ b/t/t1430-bad-ref-name.sh
+@@ -108,7 +108,7 @@ test_expect_success 'branch -m cannot rename to a bad ref name' '
+ 	test_grep ! -e "broken\.\.\.ref" output
+ '
+ 
+-test_expect_failure 'branch -m can rename from a bad ref name' '
++test_expect_success 'branch -m can rename from a bad ref name' '
+ 	test-tool ref-store main update-ref msg "refs/heads/broken...ref" $main_sha1 $ZERO_OID REF_SKIP_REFNAME_VERIFICATION &&
+ 
+ 	test_when_finished "test-tool ref-store main delete-refs REF_NO_DEREF msg refs/heads/broken...ref" &&
+@@ -119,6 +119,13 @@ test_expect_failure 'branch -m can rename from a bad ref name' '
+ 	test_grep ! -e "broken\.\.\.ref" output
+ '
+ 
++test_expect_success 'branch -m cannot rename from non-ref in .git dir' '
++	echo precious >.git/my-private-file &&
++	echo precious >expect &&
++	test_must_fail git branch -m ../../my-private-file renamed &&
++	test_cmp expect .git/my-private-file
++'
++
+ test_expect_success 'push cannot create a badly named ref' '
+ 	test_when_finished "test-tool ref-store main delete-refs REF_NO_DEREF msg refs/heads/broken...ref" &&
+ 	test_must_fail git push "file://$(pwd)" HEAD:refs/heads/broken...ref &&
+
+base-commit: b8df996a24bc06948c56486b388fbc1434fcb18b
+-- 
+gitgitgadget
