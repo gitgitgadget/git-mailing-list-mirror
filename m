@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798826650;
-	b=Tntb5yuOLmbKlGkhbRqe8qdEg7XRf5zBuP4By0Z1yJzFNz5jHt1eFGYizE6TJZpxBWYN
-	 J9nxu4RXX78IqZytDYvHXizy7y3G3hG1pEwx1MOZFpoTnAcPg3aimb8tKE8ODbD5u0gNB
-	 94iEgvvPdrjYxS18aWt+p9Xu5JF01L9PfHAtygNEBBlS0W1kk5XxveIrfTYyszlC1AUJo
-	 M+L0W6yRACb1mjxNZyi3hiP/j9Pi3DhRrSL0FR2ni4Eo04FluyHM4UTEDtb7NHycmdxfj
-	 Itz3uf6ARna5RT44/LqMee/yu3DcV+xjPh0leC2Sg6eJAoj717YmPFzTboDfiJIfmXw==
+	t=1798826886;
+	b=QKi5eRi/vaqaB9+abnqgDuQ32uis1t/srQ3eoHnU2abt27+NBjb03aA2QScKpoDrEKSJ
+	 Tsdoj90cFiljLM4Jl2fGkRR7CPrQGSOfITRogjRAa7kg/ohC5LNmeZV6ZNbR2QXC0yQBq
+	 JsomEhdTOgOsbbOgnNFXca+mRVZLQAmqhW9pWRRBQbZ/nHilXkyLNkcWhYL3/I9GhxhxD
+	 yCzzB+MK25YgbedSjSX3SmVe0K/1poiP+5w+2djCLC1hpr+vf5A5wHykDdomKOR72Zz2n
+	 QGbmi0qKqK+ztSQnQpIKov4KzrdsD9rDjMBPURrwvYizoKwjL5b1dvUPTX55Rdz6akw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826650;
-	h=DMARC-Filter:DKIM-Signature:Received:From:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:Date:To:Cc:Subject:In-Reply-To:
-	 References:X-Mailer:DKIM-Signature-Warning;
-	bh=ZgyybKUO3yxlvA/Nv/J4slTUNoV53SYOHGAMP5wcoag=;
-	b=wifRCj+qbh9FDU6hTOcHW1Zhnr0v7i63Q7fRLlcK9qUxPmdKSZRGZKbQW7TdpvJzAsux
-	 LtgAvh23s8Orb36wLWQVy3S/veqOVbUIicowww3hPRxk9g10fE4aCDKagOBI01vF4HLA8
-	 ihoRl5HHj7vSaqmfjG4fB852CbmPUAvlB8bovSTQdNhfSKAgDqVdPvc2/JzrI2I4K09gX
-	 UIthVuuXEpogIwHsAcA6/Y+Sa08ECif3acDkNAOnXa85+pXPYpPoq7sBVgdblzCQyuWJ9
-	 3w8Vu82l+Yv7YoDLYAu+P0+QeYVV8j207IWv1yt4ublOJmgNDeDoMn9+K4BdAxFvnqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826886;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
+	b=NrbvcX0uZzvgiMgolBEvmsX/Br4yBcIF+E9vz7OoaW9acNNaIinyYKiHq+Gafn/nRP6F
+	 4EDpoKqOHFmLkGoeRkTlVC7GyvY0HxV+Sd20BpMkZ9unNEsPkBXyO7I+rEAUyi6+UH0l8
+	 hvdbsfEgl9k2WKqsOzPxxJHOWSrPsZxK45SnxvdN3C/TU4mD8ZJ40YyrD7EukAyV3HoJA
+	 x1Z7dO5FzQtlHNgGfN9J0IscfHG0kYcdDcEY7vA6bUT02Swrf4nI2P77oG29phTqOPqzm
+	 v0+V9lnUUCyxOmXgZ4SOOmHfMzEALQSFS52dgSwfVbFcqqrDJKhSPYjr2hL85QgHwrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chiark.greenend.org.uk;
-	spf=pass smtp.mailfrom=chiark.greenend.org.uk;
-	dkim=pass header.d=chiark.greenend.org.uk header.i=@chiark.greenend.org.uk header.a=rsa-sha256 header.s=d.chiark header.b=Jr8GPzYo;
-	arc=none smtp.remote-ip=93.93.131.194
-Received: from permutation-city.chiark.greenend.org.uk (permutation-city.chiark.greenend.org.uk [93.93.131.194])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6x8Uri5;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EFA606A31F
-	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74EFA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chiark.greenend.org.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chiark.greenend.org.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F29606A31F
+	for <git@vger.kernel.org>; Fri,  1 Jan 2027 18:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chiark.greenend.org.uk header.i=@chiark.greenend.org.uk header.a=rsa-sha256 header.s=d.chiark header.b=Jr8GPzYo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=chiark.greenend.org.uk; s=d.chiark; h=DKIM-Signature-Warning:References:
-	In-Reply-To:Subject:Cc:To:Date:Message-ID:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:From:Subject:To:Date:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:From:Sender:Reply-To:Cc:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	DKIM-Signature-Warning; bh=ZgyybKUO3yxlvA/Nv/J4slTUNoV53SYOHGAMP5wcoag=; b=Jr
-	8GPzYoglb3bs4Z5iOIuurPMICEsEWIV/u99TXwJ/Halh+vAVQiK8pTSIBj3iAde/3t2o7Ys8meYAE
-	DR/Re1vgjUhFc+U7Gop56w03ZCMLqtUOMNuOc1IlvZqQRpB5GYD4Rf4aP1QGGsDC7yzuf6o8QIt4h
-	U0hzK8Vj2WfJz92JpFq9oKfW0BizyOUEiiplcJ5P8yxl+nS2LInahQF3BNRo6I9mTE/W+0c2DPrLS
-	NkF8vXieJrahaer4v8Ug0FHzds6ie1Iy8zi1eHwKt0sXQU4V3KsHgWS5YC5ylD768u4h+qc8Ll9lN
-	cHSOWnH4fH91UaGWfhrNHskn6OyN7JJA==;
-Received: by chiark.greenend.org.uk (Debian Exim 4.94.2 #2) with local
-	(return-path ijackson@chiark.greenend.org.uk)
-	id 1xjgyu-00077I-LL; Fri, 01 Jan 2027 18:04:00 +0000
-From: Ian Jackson <ijackson@chiark.greenend.org.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6x8Uri5
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso5442707b3a.1
+        for <git@vger.kernel.org>; Fri, 01 Jan 2027 10:08:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798826885; x=1799431685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
+        b=P6x8Uri5uV9htsKmUR9j5J2T3+s3Nt6+Jpi1raf3W5D9hFwfzNnrJN+LzuxFgyDJrE
+         9TpWfi3uVadZuCxlIihBg8oFfah+uam9TxKgCTDkiPkmJP8cKEx7CiYHFhd6NduJiTRP
+         QRjpp3ViGsLXQK9o0qvhMpKiGREyb5H0bgkCvwdJ0mwta9r4kJPqKx77mq91lVdPSkir
+         os6S2fi62jYewORYVLwsH2qdJylmRBRvp0+5loCY2qf9N9Mh24nzVfQouOoVN798heDk
+         p+1BcE12GVYHIVo16S7AEnJx/08s8XqySrKHtnnRuvuJ6aGKQj0qiPJy+DUTT+6hRrTv
+         2HIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798826885; x=1799431685;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OUat/FneDNAICHgtKFPILWhCS5E7Sf8KHQFAMaTptBg=;
+        b=opdCWaAwgexkdPYDnJhy6vRzQm5eJoRNwhl400NerhStbz3N5gjAjO+NJy5YK7MCDE
+         ZZIa3TrcvxBR+Jo265xM5FKPzKyShZB9ougDzouORQjXiq9jN3EOiK/dR2gsAWc+QXtY
+         BTPVOoXxhmKaNsVc6qNGIs1qg0XsAFt25eXsEIR6bZRLQXifBfdoxldQ5RJ0k//AQhhP
+         C9vhse4xy+UInvHJ60dWqAI0nF9fnQEGixIM+ODKyXANrgadKLNQ97DNM/BwbmgWg4KX
+         0w53x9e7CLQopilCL2a1YQU1yU2KgMbYEZLodQ76O5q+HfRX1L4q4CsrcO6uhD6M9/8n
+         2IIw==
+X-Gm-Message-State: AB4q+uFPPcYexftg2zsYzwKiVvlcjyTgaHOk30xVsiiCMXWvHLGTJyBg
+	FWxjqRQ9ywdWmFslfUF25xnfbfQn/vrznroQaLG0xavqE941pu/eE5165ypweOtw
+X-Gm-Gg: AZFdTZew/x8sYO0U+NoakZISWFu9CDbN+QI3Jm7JhL5dADurRPtuaOJWMeLcbkUgNRB
+	z/VwQc56OMw3zxrqayFdjOy0jaJZdnM8o/o8hCJIngWWLTM4NC001yk5FzvPKStHFUNnB5k9zW9
+	HV7wzGPFTsUH4W/1pRqFF4X4rG78ATmKHA1yVzdsJnqts/YfpMOxMUOJvNL0L+fM9EzhGTjR9tQ
+	mF8OwM2b4qUfkE4Bhgt5k8xrzg9vZQMRPdkFPHmrCVxIuZlrbSmxUWuTDfFUXqsmCgIzYkXtzss
+	8SYzlKXZQ72sFHcReRQ6X+B8QguEu6iq7O4GnVEUstTRU0AlFYPe/BM0j+ttCuNIt4tFYRtHw09
+	lasqryhXx/bWcr1fYv93lcGD7BzOPoAtWWlZvN9tP7O50mQIE3sMgwH0uI/VMCbR5gcSJaaO7Ms
+	Vfag1BmRWULMcMlliLW/1ag+LTrLFSrtBoJgVTfQtUxXe0pYIIOHCudhQkNrog7LBCALgpX0/Ir
+	RqeaZ/eZ9ubOyzyD5z8oDkS31Cpxhd8DMOCRKqmlQTRoEhijMXILJLG0j6Pk7kRDEoAVF/PU7tu
+	Btb40RIJhFML9bFOaREiHjYDyGuV3tt0rSlZEkGxVt6OalTuD8K6aR/mGW0H+S4YeAoPtNPI7oL
+	8PRULQQ==
+X-Received: by 2002:a05:6a00:2291:b0:8e1:8f12:3131 with SMTP id d2e1a72fcca58-8f274d9a4c2mr18477871b3a.9.1798826885368;
+        Fri, 01 Jan 2027 10:08:05 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm29350225b3a.44.2027.01.01.10.08.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 10:08:05 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: git@vger.kernel.org
+Cc: Seth Phillips <sethphillips97@gmail.com>,
+	Junio C Hamano <gitster@pobox.com>,
+	Elijah Newren <newren@gmail.com>,
+	Jiang Xin <worldhello.net@gmail.com>,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH] clone: do not delete files in the work tree that clone did not create
+Date: Fri,  1 Jan 2027 18:07:43 +0000
+Message-ID: <20270101180743.1824024-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CABbF-9Py3QhVqZLZ53V7BKo7pvvFULATNdVLHpd4gRnq115w5Q@mail.gmail.com>
+References: <CABbF-9Py3QhVqZLZ53V7BKo7pvvFULATNdVLHpd4gRnq115w5Q@mail.gmail.com>
 X-Mailing-List: git@vger.kernel.org
 List-Id: <git.vger.kernel.org>
 List-Post: <mailto:git@vger.kernel.org>
@@ -59,108 +100,110 @@ List-Unsubscribe: <mailto:git+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:git+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Message-ID: <27447.60048.603336.835346@chiark.greenend.org.uk>
-Date: Fri, 1 Jan 2027 18:04:00 +0000
-To: Jonathan Nieder <jrnieder@gmail.com>
-Cc: Nicolas Sigounis <nicolas.sigounis@gmail.com>,
-    git@vger.kernel.org,
-    Paul Gevers <elbrus@debian.org>,
-    Jeff King <peff@peff.net>,
-    Adrian Ratiu <adrian.ratiu@collabora.com>
-Subject: Re: git invokes hook scripts with SIGPIPE ignored
-In-Reply-To: <azfiZKc1uG1DfxMu@google.com>
-References: <27294.41562.886194.838010@chiark.greenend.org.uk>
-	<CAGaRcztnmmkuZ7_caz98vfGVVVyDUcOsEpELJyqPQu4sBVoeeQ@mail.gmail.com>
-	<azfiZKc1uG1DfxMu@google.com>
-X-Mailer: VM 8.2.0b under 27.1 (x86_64-pc-linux-gnu)
-DKIM-Signature-Warning: NOTE REGARDING DKIM KEY COMPROMISE https://www.chiark.greenend.org.uk/dkim-rotate/README.txt https://www.chiark.greenend.org.uk/dkim-rotate/ce/ce0a284c014bd0617193cd2ac25638d0.pem
+Content-Transfer-Encoding: 8bit
 
-Firstly, I should say that I haven't read the patch.
+When clone fails before checkout, remove_junk() removes the work tree
+recursively. Clone has put nothing there but ".git" at that point, so
+anything else in it was written by somebody else while the clone was
+running, and it is lost.
 
-Jonathan Nieder writes ("Re: git invokes hook scripts with SIGPIPE ignored"):
-> So, I think our "I think the root of the issue is that we should not
-> be trying to propagate SIGPIPE to the child in this case at all"
+Remove only what clone created: the git directory, and the ".git" file
+with --separate-git-dir. Then remove the work tree with rmdir() if clone
+created it, and warn if that fails. As a pre-existing empty directory no
+longer has its contents removed, remove ".git" in it entirely.
 
-For clarity: here I think "trying to propagate SIGPIPE to the child"
-is speaking slightly loosely.  In the scenario in Debian bug #1147088
-the SIGPIPE is experienced solely by the child.  There is no
-propagation *of SIGPIPE itself*.  What is being propagated is the
-*disposition* of SIGPIPE as SIG_IGN.
+Files that are added inside the new git directory are still removed.
 
-Reading the statement that way, it seems likely to be correct.
+Reported-by: Seth Phillips <sethphillips97@gmail.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
+ builtin/clone.c               | 16 +++++++++++-----
+ t/t5600-clone-fail-cleanup.sh | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+), 5 deletions(-)
 
-In a program that doesn't continue in the child after forking, but
-rather execs, it is undesirable to exec the new program with
-non-default signal dispositions.  (Continuing in the child after
-forking is unusual.)
-
-Resetting of SIGPIPE should be done in or near the central function(s)
-that perform the exec/spawn.
-
-
-I'm glad to see in this thread that it looks like this is going to be
-fixed in git.
-
-But I'm afraid I need to quibble about the rights and wrongs of the
-Unix process API.
-
-> Fundamentally that is a problem in the Unix signal handling model,
-> that inheritance of signal disposition forces child processes to
-> defend against an unexpected case.  I am personally of the view that
-> it's hopeless to expect every parent process to work around this,
-
-No, it is the parent's responsibility to ensure that the process
-environment inherited by its children is sensible.
-
-In practical terms, there are an untold number of possible inmherited
-process properties, some of which aren't even available on every
-platform.  It would be almost impossible for a program to try to reset
-them all (and, in mnay cases quite undesirable).  Conversely, the
-parent which sets some non-default property (such as, here, ignoring
-SIGPIPE), knows what it has done, and can reset it before exec.
-
-De jure, POSIX etc. say what any program is allowed to expect of its
-environment.  There, un-ignored SIGPIPE is the default.  Therefore if
-one invokes *any* program with non-default SIGPIPE, the program is not
-obliged to operate correctly.
-
-And, as a matter of lived tradition, this rule, that it is wrong to
-invoke a nonconsenting program with non-default SIGPIPE disposition,
-is not new.  It has exixsted forever.  git is merely the most recent
-in a long line of programs where such bugs have arisen and then later
-been fixed.  I can recall getting precisely this bug fixed in some
-window system component in the 90s.
-
->   Hence I would recomment dgit (the motivating example) operating
-> more defensively
-
-Not ignoring SIGPIPE is necessary for even cat(1) to operate
-correctly.  See my comments under DISCUSSION in
-  https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1147088#5
-
-One can hardly say that `cat` and `seq` and so on should all have code
-to mess with SIGPIPE.
-
-dgit is operating defensively by detecting this erroneous invocation
-environment.  It is right for dgit to stop, rather than trying to fix
-it up, because less careful prograams might malfunction.  The purpose
-is to detect the bug.
-
-> - after all, we can imagine a parent of the git
-> process changing signal disposition, too.
-
-That would be a bug in such a parent.  Just as cat and seq and dgit
-are entitled to assume signals are unblocked and have the default
-dispositions[1], so is git.
-
-Ian.
-
-[1] SIGHUP is a highly special case, due to nohup(1) etc.
-
+diff --git a/builtin/clone.c b/builtin/clone.c
+index 3df93a3f2a..e3d4b3d366 100644
+--- a/builtin/clone.c
++++ b/builtin/clone.c
+@@ -418,6 +418,7 @@ static const char *junk_work_tree;
+ static int junk_work_tree_flags;
+ static const char *junk_git_dir;
+ static int junk_git_dir_flags;
++static char *junk_gitlink;
+ static enum {
+ 	JUNK_LEAVE_NONE,
+ 	JUNK_LEAVE_REPO,
+@@ -449,10 +450,13 @@ static void remove_junk(void)
+ 		remove_dir_recursively(&sb, junk_git_dir_flags);
+ 		strbuf_reset(&sb);
+ 	}
+-	if (junk_work_tree) {
+-		strbuf_addstr(&sb, junk_work_tree);
+-		remove_dir_recursively(&sb, junk_work_tree_flags);
+-	}
++	if (junk_gitlink)
++		unlink(junk_gitlink);
++	if (junk_work_tree &&
++	    !(junk_work_tree_flags & REMOVE_DIR_KEEP_TOPLEVEL) &&
++	    rmdir(junk_work_tree) && errno != ENOENT)
++		warning_errno(_("could not remove work tree dir '%s'"),
++			      junk_work_tree);
+ 	strbuf_release(&sb);
+ }
+ 
+@@ -1193,8 +1197,10 @@ int cmd_clone(int argc,
+ 		if (real_dest_exists)
+ 			junk_git_dir_flags |= REMOVE_DIR_KEEP_TOPLEVEL;
+ 		junk_git_dir = real_git_dir;
++		if (work_tree)
++			junk_gitlink = mkpathdup("%s/.git", work_tree);
+ 	} else {
+-		if (dest_exists)
++		if (dest_exists && !strcmp(git_dir, dir))
+ 			junk_git_dir_flags |= REMOVE_DIR_KEEP_TOPLEVEL;
+ 		junk_git_dir = git_dir;
+ 	}
+diff --git a/t/t5600-clone-fail-cleanup.sh b/t/t5600-clone-fail-cleanup.sh
+index 34b3df4027..0f7944480d 100755
+--- a/t/t5600-clone-fail-cleanup.sh
++++ b/t/t5600-clone-fail-cleanup.sh
+@@ -106,4 +106,36 @@ test_expect_success 'transport failure cleans up directory' '
+ 	test_path_is_missing broken-clone
+ '
+ 
++test_expect_success 'failed clone keeps files it did not create' '
++	test_when_finished "rm -rf src.git dst dst-git" &&
++	git init --bare src.git &&
++	test_must_fail git clone --no-local \
++		-u "f() { >dst/notes; return 1; }; f" \
++		src.git dst &&
++	test_path_is_file dst/notes &&
++	test_path_is_missing dst/.git
++'
++
++test_expect_success 'failed clone into empty directory keeps files it did not create' '
++	test_when_finished "rm -rf src.git dst dst-git" &&
++	git init --bare src.git &&
++	mkdir dst &&
++	test_must_fail git clone --no-local \
++		-u "f() { >dst/notes; return 1; }; f" \
++		src.git dst &&
++	test_path_is_file dst/notes &&
++	test_path_is_missing dst/.git
++'
++
++test_expect_success 'failed clone --separate-git-dir keeps files it did not create' '
++	test_when_finished "rm -rf src.git dst dst-git" &&
++	git init --bare src.git &&
++	test_must_fail git clone --no-local --separate-git-dir dst-git \
++		-u "f() { >dst/notes; return 1; }; f" \
++		src.git dst &&
++	test_path_is_file dst/notes &&
++	test_path_is_missing dst/.git &&
++	test_path_is_missing dst-git
++'
++
+ test_done
 -- 
-Ian Jackson <ijackson@chiark.greenend.org.uk>   These opinions are my own.  
+2.43.0
 
-Pronouns: they/he.  If I emailed you from @fyvzl.net or @evade.org.uk,
-that is a private address which bypasses my fierce spamfilter.
